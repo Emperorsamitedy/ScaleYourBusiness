@@ -15,7 +15,7 @@ here is what the platform's own page says, not what somebody saw while doing it.
 | Mark | Meaning |
 | --- | --- |
 | **seen** | Seen on the official page: the names come from the platform's own help page or manual, read in full. |
-| **not confirmed** | No official page read says so. It comes from a search result, another firm's guide, or is a gap. Don't put its names in a drawing as if they were certain. |
+| **not confirmed** | No official page read says so. It comes from a search result, another firm's guide, or is a gap. Don't give its names in a guide as if they were certain. |
 | **ScaleX** | Our own screen, read in the code. |
 
 Letters in square brackets, like [S1], point to the source in section 9.
@@ -42,7 +42,7 @@ These came out of comparing the screens with what ScaleX says today. Nothing in 
    there are screens the six steps skip (section 7). `lib/connectors/nav/guide.ts` and the six screenshots should follow
    section 7 before anybody takes them.
 3. **Square: today's way probably ends in a refusal.** Square's own token opens the whole account; ScaleX accepts only
-   permissions to read. Don't draw or film it. The proper way is a "Sign in with Square" (section 4.4).
+   permissions to read. Don't take pictures of it. The proper way is a "Sign in with Square" (section 4.4).
 4. **Bank file: lines above the header row stop the import.** Some banks put the account's name and the period above
    the column names; ScaleX then says "no date column found". Either skip such lines in `lib/balance/import.ts`, or
    tell the owner how to delete them (6.3).
@@ -159,7 +159,7 @@ payments, orders, customers, shipping or taxes.
 
 | # | Fix id | Address | Title | What the owner sees | One thing | Next | Mark |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `start` | ScaleX /connections, the part for changes | Shopify store changes | What may change and what never can; the button **Grant** | press **Grant** | The steps, three boxes and a box to type a word in | ScaleX |
+| 1 | `start` | ScaleX /connections, in Shopify's row | Shopify store changes | What may change and what never can; the button **Grant** | press **Grant** | The steps, three boxes and a box to type a word in | ScaleX |
 | 2 | `start` | dev.shopify.com/dashboard | as 1.1, screen 2 | **ScaleX** from section 1 may already be in the list: leave it alone | press **Create app** | as 1.1 | seen [S1] |
 | 3 | *`name`* | same | as 1.1, screen 3 | Box for the name | type **ScaleX changes**, press **Create** | The version form | seen [S1] |
 | 4 | *`app_url`* | the app, **Versions** | as 1.1, screen 4 | as 1.1 | the same **App URL** | Same page | seen [S1] |
@@ -235,7 +235,7 @@ Stripe never shows a live key twice. The guide should say so **before** the owne
 
 ## 4. Square
 
-**Read this first: don't draw this one yet.** Square's own token opens the whole account and can't be limited [Q1].
+**Read this first: no pictures of this one yet.** Square's own token opens the whole account and can't be limited [Q1].
 ScaleX accepts only permissions to read, so an owner who does everything right will probably still be refused. The steps
 are here so that the fault is known, and because the page around them is the same one a proper sign-in would be set up on.
 
@@ -272,7 +272,7 @@ are here so that the fault is known, and because the page around them is the sam
 
 "Sign in with Square" (OAuth): the owner presses one button in ScaleX, signs in on Square's page, reads the list of
 what ScaleX may see, and agrees. No token is copied. It needs a Square application of ScaleX's own [Q4]. Square's page
-doesn't give its buttons' names, so nobody should draw that screen from this file. The owner ends it in the Square
+doesn't give its buttons' names, so nobody should describe that screen from this file. The owner ends it in the Square
 Dashboard: **Settings**, **App integrations**, the three dots, **Disconnect App** [Q5].
 
 ---
@@ -341,7 +341,7 @@ reads the date and the balance, and adds up the money coming in. Nothing stays s
 | 1 | `start` | the bank's own site or app | differs | The account and its history | open **Statements**, **Transactions** or **Account history** (names differ) | A choice of dates | not confirmed, differs by bank |
 | 2 | *`period`* | same | differs | From and to | choose the last months, up to today. ScaleX takes at most 400 days and 20,000 rows | A choice of file | not confirmed |
 | 3 | *`format`* | same | differs | PDF, CSV, sometimes Excel, MT940, CAMT | choose **CSV**. Not PDF, not Excel: ScaleX can't read those | The file lands in **Downloads** (8.1) | not confirmed |
-| 4 | *`file`* | ScaleX /connections, tab **Files** | The cash in your bank, from a statement | **The statement (CSV)** with **Choose a file**, and a box to paste into | press **Choose a file**, open Downloads, pick the newest file, press **Open** | The file's name shows | ScaleX; the file window in 8.4 |
+| 4 | *`file`* | ScaleX /connections, **Your own files** | The cash in your bank, from a statement | **The statement (CSV)** with **Choose a file**, and a box to paste into | press **Choose a file**, open Downloads, pick the newest file, press **Open** | The file's name shows | ScaleX; the file window in 8.4 |
 | 5 | *`currency`* | same | same | **Currency of the account** | type three letters, like **HUF** | Two questions about dates and amounts: leave both at "Work it out from the file" | ScaleX |
 | 6 | *`import`* | same | same | **Import this statement** | press it | "Reading…", then how many rows and days were read, and the last balance | ScaleX |
 

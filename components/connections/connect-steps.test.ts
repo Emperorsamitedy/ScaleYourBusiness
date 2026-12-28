@@ -200,6 +200,32 @@ describe("a platform the server isn't set up for", () => {
     }
   });
 
+  it("a Google permission given for reading only is not said to post anything", () => {
+    const { google: G, change } = en.connections;
+    const held = (earlier: boolean) =>
+      drawn(GoogleBusinessSection, {
+        view: {
+          ...google(true),
+          connection: {
+            id: "g1",
+            status: "connected",
+            location_title: "Fernhill",
+            account_label: null,
+            created_at: "2026-10-01T10:00:00Z",
+            disconnected_at: null,
+            last_error: null,
+            granted_scopes: [],
+          },
+        } as unknown as GoogleView,
+        earlier,
+        onChanged,
+      });
+    expect(held(true)).toContain(G.earlier);
+    expect(held(true)).not.toContain(change.may.google_business_reviews);
+    expect(held(false)).toContain(change.may.google_business_reviews);
+    expect(held(false)).not.toContain(G.earlier);
+  });
+
   it("and where it is set up, it can be connected", () => {
     for (const [id, html] of Object.entries(cards(true))) {
       expect(html, id).not.toContain("isn’t available in ScaleX yet.");

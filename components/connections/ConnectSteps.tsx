@@ -342,7 +342,6 @@ export function SignInSteps({ id, platform }: { id: ConnectId; platform: string 
     <Guide
       steps={(SIGN_IN_STEPS[id] ?? []).map((step) => ({
         words: t(`opening.signIn.${step}`, { platform }),
-        scene: null,
       }))}
     />
   );
@@ -362,12 +361,12 @@ export function NotAvailable({
   const { t, locale } = useCn();
   const line = t("unavailable", { label });
   return (
-    <section className="cs cn-write-card" aria-labelledby={titleId}>
-      <header className="cs-head cn-write-head">
+    <section className="cn-change" aria-labelledby={titleId}>
+      <header className="cn-write-head">
         <div>
-          <h2 className="cs-title" id={titleId}>
+          <h3 className="cs-title" id={titleId}>
             {label}
-          </h2>
+          </h3>
           <p className="cn-wp-state">
             {meanwhile === undefined
               ? line

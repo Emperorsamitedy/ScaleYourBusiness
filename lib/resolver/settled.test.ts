@@ -343,6 +343,54 @@ describe("37 — an implied answer is confirmed, not asked", () => {
   });
 });
 
+// TASKS-TEDI 139: one question to the owner, in the words that fit the business.
+describe("139 — where the business markets", () => {
+  const WANT = "8.1e1";
+  const POST = "8.1e2";
+  const ADS = "marketing.advertising_status";
+  const POSTS = "marketing.creates_content";
+  const which = (facts: Facts) => [WANT, POST].filter((id) => asked(facts).has(id));
+
+  it("asks where they want to before the opening, and where they post after it", () => {
+    for (const stage of ["idea", "preparing_to_launch"]) {
+      expect(which({ ...BEFORE_LAUNCH, [STAGE]: { code: stage } })).toEqual([WANT]);
+      expect(which({ ...BEFORE_LAUNCH, [STAGE]: { code: stage }, [POSTS]: false })).toEqual([WANT]);
+    }
+    expect(which(SHOP)).toEqual([POST]);
+    expect(which({ ...SHOP, [ADS]: { code: "no" } })).toEqual([POST]);
+  });
+
+  it("asks an open business with no posts and no ads where it wants to", () => {
+    for (const code of ["no", "previously"]) {
+      expect(which({ ...SHOP, [POSTS]: false, [ADS]: { code } })).toEqual([WANT]);
+    }
+    expect(which({ ...SHOP, [POSTS]: false, [ADS]: SKIPPED })).toEqual([WANT]);
+  });
+
+  it("asks neither when paid ads are all there is: 8.1b has just asked where", () => {
+    const facts = { ...SHOP, [POSTS]: false };
+    expect(which(facts)).toEqual([]);
+    expect(asked(facts).has("8.1b")).toBe(true);
+  });
+
+  it("is still asked with the earlier answers missing or skipped", () => {
+    expect(which(without(SHOP, STAGE, POSTS))).toEqual([POST]);
+    expect(which({ ...SHOP, [STAGE]: SKIPPED, [POSTS]: SKIPPED })).toEqual([POST]);
+  });
+
+  it("comes once, after what it depends on and before the accounts' names", () => {
+    for (const [facts, id] of [
+      [SHOP, POST],
+      [BEFORE_LAUNCH, WANT],
+    ] as const) {
+      const order = interview({ ...facts, "marketing.platforms": [{ code: "instagram" }] });
+      expect(order.filter((x) => x === WANT || x === POST)).toEqual([id]);
+      expect(order.indexOf(id)).toBeGreaterThan(order.indexOf("8.1e"));
+      expect(order.indexOf(id)).toBeLessThan(order.indexOf("8.1h"));
+    }
+  });
+});
+
 describe("38 — VAT", () => {
   it("offers Not registered, beside the codes already stored", () => {
     expect(bank.vocabularies.vat_status).toEqual([

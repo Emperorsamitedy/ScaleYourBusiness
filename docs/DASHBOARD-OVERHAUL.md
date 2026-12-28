@@ -374,6 +374,8 @@ Nine pages were never brought into the frame: Plan and billing, the monthly stat
 
 Connections was the longest screen in the app, more than 6,000 px once everything on it had loaded: the patch panel, two import forms, and six permissions each listing everything it allows. Nothing was taken away; it is in three parts now (`components/ui/Tabs`).
 
+(Since 2026-12-28 it is one list again, each platform with all there is about it in its own row, closed until pressed: TASKS-TEDI 142, `specs/ux-spec-v1.md`.)
+
 - **What I read**: the patch panel alone (1,042 px at 1440 wide).
 - **Your own files**: the bookings and bank statement imports, side by side (1,148 px).
 - **What I may change**: the six permissions (1,781 px, from 5,418). What each one allows is in front of the person while they grant it (rule 13: a separate consent is given knowing what it covers) and folded under "What this allows" at any other time (`components/connections/ConsentFold.tsx`); the four with no note beside them sit two to a row.

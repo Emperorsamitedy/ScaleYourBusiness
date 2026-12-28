@@ -115,6 +115,7 @@
     "marketing.cost_per_purchase": "cost of a sale from ads",
     "marketing.past_ad_result": "past advertising",
     "marketing.creates_content": "posts content",
+    "marketing.platforms": "platforms for marketing",
     "marketing.content_frequency": "how often it posts",
     "marketing.best_performing_content": "content that worked best",
     "marketing.social_accounts": "social accounts",

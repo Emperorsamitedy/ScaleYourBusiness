@@ -2,7 +2,7 @@
 
 // Google Ads on /connections — P2-20 / P3-22, rule 13.
 //
-// Its own section under write access, because Google's only Google Ads
+// Its own section in its platform's row, because Google's only Google Ads
 // permission can change campaigns, budgets and ads, even though SYB reads
 // with it every day and changes anything only through a proposal the owner
 // approves. The section says that plainly, renders the registry's consent
@@ -25,7 +25,7 @@ import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { RefusalSteps } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
@@ -201,14 +201,14 @@ export function GoogleAdsSection({
   );
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby={TITLE}>
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id={TITLE}>
-              {view.label}
-            </h2>
-            <CardState held={c} none={tg("notGranted")} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby={TITLE}>
+        <ChangeHead
+          card="google_ads"
+          titleId={TITLE}
+          held={c}
+          none={tg("notGranted")}
+          locale={locale}
+        >
           {c === null && view.pick === null && view.configured && (
             <button
               type="button"
@@ -220,8 +220,8 @@ export function GoogleAdsSection({
               {open ? tg("close") : tg("connect")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             {!granting && consent}
             {c !== null && (

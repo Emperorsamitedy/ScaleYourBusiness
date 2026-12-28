@@ -154,6 +154,8 @@ export interface PlanInputs {
   underperforming_id: string | null;
   hours_per_week: Known<number> | null;
   posts_now: string | null;
+  /** The platforms they market on, or want to (questions 8.1e1 and 8.1e2), by their codes. Left out: not known. */
+  markets_on?: readonly string[] | null;
   /** Of every hundred taken in, what is left (question 5.3a), in percent. */
   business_margin: Known<number> | null;
   ceiling: Money | null;
@@ -441,6 +443,9 @@ function rankChannel(c: ChannelInput, p: PlanInputs): Ranked {
   }
   const best = foundAt(p.best_post, c) !== null;
   if (best) because.push(answer("marketing.best_performing_content", "channel_best_post"));
+  // Said to be where they market: a reason, but the last of them to put one before another.
+  const chosen = p.markets_on?.some((m) => m === c.platform || m === c.type) === true;
+  if (chosen) because.push(answer("marketing.platforms", "channel_chosen"));
   // M-6: what was tried and read comes before what was said.
   const tried =
     p.last?.what === "main_channel" && p.last.main_channel === c.channel_id ? p.last.verdict : null;
@@ -459,6 +464,7 @@ function rankChannel(c: ChannelInput, p: PlanInputs): Ranked {
       c.posts_did_well ? 0 : 1,
       best ? 0 : 1,
       weak ? 1 : 0,
+      chosen ? 0 : 1,
     ],
     weak,
     stopped,
@@ -502,7 +508,10 @@ export function chooseChannels(p: PlanInputs): MarketingPlanBody["channels"] {
   const tryNext = shown[0]?.stopped === true && ranked[0] !== shown[0] ? ranked[0]! : null;
   const main = tryNext ?? shown[0] ?? (ranked.length === 1 ? ranked[0]! : null);
   // Several channels and nothing that tells them apart: that is a question, not a coin toss.
-  if (!main) return null;
+  // Two they market on, and nothing more about either, is the same.
+  const said = (r: Ranked) => r.because.every((b) => b.say === "channel_chosen");
+  const beside = main === shown[0] ? shown[1] : undefined;
+  if (!main || (beside && said(main) && said(beside) && byRank(main, beside) === 0)) return null;
 
   const pace = paceOf(p);
   const most = (r: Ranked) => PIECE_CHANNELS[r.channel.type!]!;

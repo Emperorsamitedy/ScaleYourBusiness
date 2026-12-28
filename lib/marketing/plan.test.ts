@@ -308,6 +308,18 @@ describe("where", () => {
     expect(plan.missing.find((m) => m.part === "channels")?.question_id).toBe("6.3a");
     expect(plan.jobs).toEqual({ get_noticed: 0, build_trust: 0, ask_for_the_sale: 0 });
   });
+  it("takes where they said they market when nothing else tells channels apart", () => {
+    const at = (markets_on: readonly string[] | null, discovery = "Word of mouth") =>
+      chooseChannels(inputs({ discovery, markets_on }));
+    const one = at(["facebook", "pinterest"]);
+    expect(one?.value.main.channel).toBe("facebook");
+    expect(one?.because[0]).toMatchObject({ key: "marketing.platforms", say: "channel_chosen" });
+    // Both of them, or neither: still a question. Where customers come from says more.
+    expect(at(["facebook", "instagram"])).toBeNull();
+    expect(at(["none_yet"])).toBeNull();
+    expect(at(null)).toBeNull();
+    expect(at(["facebook"], "Mostly Instagram")?.value.main.channel).toBe("instagram");
+  });
   it("never plans on a channel that carries no pieces, or a second one that sells too little", () => {
     const till = channel("till", { type: "physical_store", platform: "in_person" });
     expect(chooseChannels(inputs({ channels: [till], discovery: null }))).toBeNull();

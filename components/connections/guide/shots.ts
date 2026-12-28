@@ -1,7 +1,7 @@
 // The real screenshots a walk shows (task 115). They are files:
 // public/connect-guide/<connection>/<step id>.webp, listed in
 // public/connect-guide/index.json, which holds a ShotIndex. A step that isn't
-// listed keeps its drawing. Where a device has its own screen, that picture's
+// listed is told in words (Walk.tsx). Where a device has its own screen, that picture's
 // id is the step's and the device's: "account.phone". Two connections that
 // pass the same screen may name one file. This is read in the browser, so it
 // opens no file: shotFaults is told how to look one up (shots.test.ts).
@@ -26,7 +26,7 @@ export interface Shot {
   h: number;
   /** How many of its pixels make one of the page's: 2 from a sharp screen. One unless given. */
   density?: number;
-  /** A key under "connections" in the catalogue; without one the step's own label or name is used. */
+  /** A key under "connections" in the catalogue; without one the page's title and the step's name are used. */
   alt_key?: string;
   /** The day it was taken: "2026-12-28". */
   taken: string;

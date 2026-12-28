@@ -19,6 +19,7 @@ const guide: ConnectGuide = {
       name: "Make the key",
       expect: "A list",
       do: "Press Create.",
+      place: { where: "At the top right.", then: "A form." },
       variants: [{ when: "It asks for a code", do: "Type the code." }],
       stuck: [{ says: "No access", do: "Ask the owner." }],
       devices: { phone: { do: "Tap Create." } },

@@ -76,13 +76,15 @@ export function stepsForModel(
   return said.steps
     .map((s) => {
       const step = versionOf(s, device);
-      const scene = step.scene;
+      const { address, top, where, then } = step.place;
+      const page = [address, top].filter((p) => p !== undefined).join(", ");
       return [
         `STEP ${step.id}: ${step.name}`,
-        ...(scene ? [`page: ${[scene.address, scene.title].join(", ")}`] : []),
-        ...(scene ? [`on it: ${scene.rows.map((r) => r.text).join(" | ")}`] : []),
+        ...(page === "" ? [] : [`page: ${page}`]),
+        `on it: ${String(where)}`,
         `they should see: ${String(step.expect)}`,
         `do: ${String(step.do)}`,
+        ...(then === undefined ? [] : [`after it: ${String(then)}`]),
         ...(step.variants ?? []).map((v, i) => `variants_${i}: when ${String(v.when)}`),
         ...(step.stuck ?? []).map((v, i) => `stuck_${i}: the page says ${String(v.says)}`),
       ].join("\n");

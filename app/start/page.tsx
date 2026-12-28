@@ -12,10 +12,12 @@ import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { WantedList } from "../../components/start/WantedList";
 import { AssistantForm } from "../../components/watch/AssistantForm";
 import { FirstStep } from "../../components/locale/LocalePicker";
 import { assistantMannerOf, requestAssistantName } from "../../lib/assistant/name-store";
 import { AUTH_COOKIE } from "../../lib/auth/access";
+import { roleAllows, roleOf } from "../../lib/auth/roles";
 import { currentSession } from "../../lib/auth/service";
 import { profileKind } from "../../lib/ideas/keep";
 import { pickerContext } from "../../lib/i18n/server";
@@ -68,6 +70,10 @@ export default async function StartPage() {
   const next = journey.next;
   const total = JOURNEY_STEPS.length;
   const ways = interviewWays(journey);
+  // The platforms named in the answers, listed under the connect step (lib/connectors/wanted).
+  const wanted = journey.wanted;
+  const mayConnect =
+    access.session !== null && roleAllows(roleOf(access) ?? "viewer", "connections.manage");
   // They gave the free check their website: reading it comes first for that hour.
   const siteFirst = !journey.core_done && store.get(ENTRY_SITE_COOKIE) !== undefined;
   // The interview's own way in is chosen on its card; Continue takes the first one there.
@@ -144,7 +150,11 @@ export default async function StartPage() {
                   (step === "interview" && journey.keep_answering !== null)) && (
                   <p className="gs-line">
                     {step !== "interview" || !journey.interview_started
-                      ? t(`step.${step}.line`)
+                      ? t(
+                          step === "connect" && wanted.length > 0
+                            ? "step.connect.named"
+                            : `step.${step}.line`,
+                        )
                       : journey.core_done && journey.keep_answering !== null
                         ? t("step.interview.left", {
                             count: journey.keep_answering,
@@ -153,6 +163,11 @@ export default async function StartPage() {
                         : t("step.interview.started")}
                   </p>
                 )}
+                {/* Done, it stays only while something was put aside, so that can be taken back. */}
+                {step === "connect" &&
+                  (open ? wanted.length > 0 : wanted.some((w) => w.state === "not_needed")) && (
+                    <WantedList platforms={wanted} mayChange={mayConnect} />
+                  )}
                 {status === "done" && (
                   <p className="gs-change">
                     <Link href={CHANGE_HREF[step]}>{t(`change.${step}`)}</Link>

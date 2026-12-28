@@ -3,8 +3,8 @@
 // The write-access section of /connections — P3-20h/i (Session D, layer
 // D1), in the owner's Connections design (2026-10-17).
 //
-// Write access, kept visibly apart from the read-only list of platforms: its own
-// sheet, its own consent, its own typed confirmation. What it renders is
+// Write access, kept apart from reading: it stands in its platform's own row
+// (TASKS-TEDI 142), with its own key, its own consent, its own typed confirmation. What it renders is
 // data: the consent lines come verbatim from the execution scope registry,
 // the setup steps from lib/execution/setup,
 // and the access-level wording from META_ACCESS_LEVEL (P3-20i), so the
@@ -41,8 +41,7 @@ import { KeyNote, ShowMeHow, WithSteps, useKeyCheck, useSteps } from "./ConnectS
 import type { FixStep } from "./fix";
 import { refusedAt, stepAt } from "./fix";
 import { Guide } from "./guide";
-import { guideScene } from "./guide-scenes";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import type { OwnAppId } from "./openings";
 import { nowKey, openingKey } from "./openings";
 import { platformGroup } from "./patch";
@@ -312,7 +311,6 @@ function ConnectedWrite({
           </dd>
         </dl>
       )}
-      {c.earlier_consent === true && <p className="cn-note">{t("earlier")}</p>}
       {c.status === "paused" && (
         <Refusal
           id={ownApp ? ownAppId(card) : null}
@@ -657,7 +655,6 @@ function ConsentForm({
         const key = `ownAppSteps.${provider.id}.s${i}`;
         return {
           words: t.has(key) ? t(key) : step,
-          scene: guideScene(`own_app.${provider.id}`, `s${i}`),
         };
       })}
     />
@@ -852,14 +849,14 @@ export function ExecutionSection({
           {notice}
         </p>
       )}
-      <section className="cs cn-write-card" aria-labelledby={titleId}>
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id={titleId}>
-              {writeLabel(t, p.id, p.label, locale)}
-            </h2>
-            <CardState held={c} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby={titleId}>
+        <ChangeHead
+          card={provider}
+          titleId={titleId}
+          held={c}
+          earlier={c?.earlier_consent === true ? t("earlier") : null}
+          locale={locale}
+        >
           {c === null && !picking && (
             <button
               type="button"
@@ -871,8 +868,8 @@ export function ExecutionSection({
               {isOpen ? t("close") : t("grant")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             {!(grantable && isOpen && !picking) && consent}
             {/* Meta's own access level: nothing to do with a shop. On both of its cards, since

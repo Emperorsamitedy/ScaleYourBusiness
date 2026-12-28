@@ -210,11 +210,11 @@ export function accessLevelCopy(level: MetaAccessLevel, facebookLogin = false): 
 
 /** Said beside every consent: connecting proves and records; it publishes nothing. */
 export const NOTHING_SENT_YET =
-  "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item.";
+  "Connecting checks that the key works and records your consent. Nothing is published or changed until you approve each item.";
 
 /** Said beside disconnect: SYB's side forgets; Meta's side is the owner's to revoke. */
 export const DISCONNECT_NOTE =
-  "Disconnecting deletes the token here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.";
+  "Disconnecting deletes the key here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.";
 
 /**
  * P3-22d: the Marketing API access tier, said honestly. Meta reports it on

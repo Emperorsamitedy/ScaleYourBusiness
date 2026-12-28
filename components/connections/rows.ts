@@ -1,0 +1,354 @@
+// The one list of /connections (TASKS-TEDI 140, 142): each platform once, with
+// all there is about it in its own row. Pure, so it is tested. A row's reading
+// key and its permission to change things stay two connections with two
+// consents (rule 13); this only says which stand in the same row.
+
+import type { WantedPlatform } from "../../lib/connectors/wanted";
+import type { Raise } from "../../lib/execution/raises";
+import type { AppLocale } from "../../lib/i18n/locales";
+import { needsFixing } from "./fix";
+import type { CountedConnection, SocialRow } from "./patch";
+import { canConnect, joinSentences, lastRead, listParts, socialRows } from "./patch";
+import type { WriteCardId } from "./raise";
+import { WRITE_CARDS, WRITE_CARD_IDS, returnCard } from "./raise";
+import type { Connection, ProviderOption } from "./types";
+import type { CnTr } from "./words";
+import { givesText, sentence } from "./words";
+
+/** One platform of the list, whichever way it is connected. */
+export interface ListRow {
+  id: string;
+  label: string;
+  /** What it gives, in a few words. */
+  gives: string;
+  /** Connected, for reading, for changes or for both. */
+  held: boolean;
+  broken: boolean;
+  /** False when it can't be connected here yet: nothing to press. */
+  available: boolean;
+  /** Where it stands couldn't be read just now: nothing to press either. */
+  unread: boolean;
+  /** When it was last read, as the row prints it; null when it isn't, or never was. */
+  at: string | null;
+  /** The key that reads it, and its form. */
+  source: { provider: ProviderOption | null; connection: Connection | null } | null;
+  /** Its permission to change things: the card drawn in its row. */
+  card: WriteCardId | null;
+  /** Its reading key and its permission are two connections, and the permission is held and working. */
+  changes: boolean;
+  /** The row that holds its connection, where that isn't its own: Instagram, through the Page. */
+  through: "facebook" | null;
+}
+
+type Status = CountedConnection["status"];
+interface SignIn {
+  configured: boolean;
+  connection: { status: Status; last_error: string | null } | null;
+}
+
+export interface ListInput {
+  providers: readonly ProviderOption[];
+  /** The reading connections still held. */
+  live: readonly Connection[];
+  /** The permissions to change things still held; what a card's own data says comes first. */
+  writes: readonly { provider: string; status: Status }[];
+  /** The cards that could be read, so can be drawn. */
+  drawn: ReadonlySet<WriteCardId>;
+  /** Meta's connection has the Page's Instagram account with it. */
+  metaHasInstagram: boolean;
+  instagram: SignIn | null;
+  tiktok: (SignIn & { audited: boolean }) | null;
+  google: (SignIn & { last_read: string | null }) | null;
+  gads: (SignIn & { last_read: string | null }) | null;
+  ttads: (SignIn & { last_read: string | null }) | null;
+  email: { connection: { status: Status } | null } | null;
+  /** Cards asked for by the address: their row is there, set up or not. */
+  shown: ReadonlySet<WriteCardId>;
+  /** The platforms the owner's answers name. */
+  wanted: readonly WantedPlatform[];
+}
+
+/** The permission card behind each social connection. */
+const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
+  meta_publish: "meta_publish",
+  instagram: "instagram_publish",
+  tiktok: "tiktok_publish",
+};
+
+/** The permission in the row of a platform a key reads; null where there is none. */
+const cardApart = (id: string): WriteCardId | null =>
+  WRITE_CARD_IDS.find((c) => WRITE_CARDS[c].row === id && WRITE_CARDS[c].reads === "apart") ?? null;
+
+/** Pure: every platform once. */
+export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number): ListRow[] {
+  const at = (read: string | null) => (read === null ? null : lastRead(read, now, locale));
+  const source = (
+    id: string,
+    label: string,
+    provider: ProviderOption | null,
+    connection: Connection | null,
+  ): ListRow => {
+    const apart = cardApart(id);
+    const change = i.writes.find((w) => w.provider === apart)?.status ?? null;
+    const changeBroken = change !== null && needsFixing(change, null);
+    return {
+      id,
+      label,
+      gives: t.has(`panel.gives.${id}`)
+        ? t(`panel.gives.${id}`)
+        : provider === null
+          ? ""
+          : givesText(t, id, provider.guide, locale),
+      held: connection !== null || change !== null,
+      broken:
+        changeBroken ||
+        (connection !== null && needsFixing(connection.status, connection.last_error)),
+      available:
+        connection !== null || change !== null || canConnect(id, provider?.one_button != null),
+      unread: false,
+      at: at(connection?.last_sync_at ?? null),
+      source: { provider, connection },
+      card: apart !== null && i.drawn.has(apart) ? apart : null,
+      changes: change !== null && !changeBroken,
+      through: null,
+    };
+  };
+  const signIn = (
+    card: "google_business_reviews" | "google_ads" | "tiktok_ads",
+    /** The platform's own name, the same in every language. */
+    label: string,
+    view: (SignIn & { last_read: string | null }) | null,
+  ): ListRow[] => {
+    if (view === null) return [];
+    const on = view.connection;
+    if (!view.configured && on === null && !i.shown.has(card)) return [];
+    return [
+      {
+        id: card,
+        label,
+        gives: t(`panel.gives.${card}`),
+        held: on !== null,
+        broken: on !== null && needsFixing(on.status, on.last_error),
+        available: view.configured || on !== null,
+        unread: false,
+        at: at(view.last_read),
+        source: null,
+        card,
+        changes: false,
+        through: null,
+      },
+    ];
+  };
+  const social = socialRows({
+    meta: i.writes.find((w) => w.provider === "meta_publish")?.status ?? null,
+    metaHasInstagram: i.metaHasInstagram,
+    instagram:
+      i.instagram === null
+        ? null
+        : {
+            configured: i.instagram.configured,
+            status: i.instagram.connection?.status ?? null,
+          },
+    tiktok:
+      i.tiktok === null
+        ? null
+        : { configured: i.tiktok.configured, status: i.tiktok.connection?.status ?? null },
+  }).map((s): ListRow => {
+    const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
+    const card = SOCIAL_CARD[s.via];
+    const through = s.id === "instagram" && s.via === "meta_publish" ? "facebook" : null;
+    return {
+      id: s.id,
+      label: s.label,
+      gives: !s.available
+        ? t("panel.tiktok.soon")
+        : s.id === "tiktok" && i.tiktok?.audited === false
+          ? joinSentences([sentence(posts, locale), t("panel.tiktok.private")], locale)
+          : posts,
+      held: s.status !== null,
+      broken: s.status !== null && needsFixing(s.status, null),
+      available: s.available,
+      unread: s.available && !i.drawn.has(card),
+      at: null,
+      source: null,
+      card: through === null && i.drawn.has(card) ? card : null,
+      changes: false,
+      through,
+    };
+  });
+  const rows: ListRow[] = [
+    ...i.providers.map((p) =>
+      source(p.id, p.label, p, i.live.find((c) => c.provider === p.id) ?? null),
+    ),
+    // A live connection to a source no longer offered still gets its row.
+    ...i.live
+      .filter((c) => !i.providers.some((p) => p.id === c.provider))
+      .map((c) => source(c.provider, c.label, null, c)),
+    ...social,
+    // Google's and TikTok's own sign-ins, where this server has them.
+    ...signIn("google_business_reviews", "Google Business Profile", i.google),
+    ...signIn("google_ads", "Google Ads", i.gads),
+    ...signIn("tiktok_ads", "TikTok Ads", i.ttads),
+    ...(i.email === null
+      ? []
+      : [
+          {
+            id: "email_campaign",
+            label: t("write.label.email_campaign"),
+            gives: t("panel.gives.email_campaign"),
+            held: i.email.connection !== null,
+            broken: i.email.connection !== null && needsFixing(i.email.connection.status, null),
+            available: true,
+            unread: false,
+            at: null,
+            source: null,
+            card: "email_campaign" as const,
+            changes: false,
+            through: null,
+          },
+        ]),
+  ];
+  // Named in an answer, with no row above: ScaleX can't connect it, or it couldn't be read.
+  for (const w of i.wanted) {
+    if (rows.some((r) => r.id === w.id)) continue;
+    const known = w.state === "connected" || w.state === "to_connect";
+    rows.push({
+      id: w.id,
+      label: w.label,
+      gives: "",
+      held: false,
+      broken: false,
+      available: known,
+      unread: known,
+      at: null,
+      source: null,
+      card: null,
+      changes: false,
+      through: null,
+    });
+  }
+  return rows;
+}
+
+export type PagePart = "yours" | "connected" | "start" | "more";
+export const PAGE_PARTS: readonly PagePart[] = ["yours", "connected", "start", "more"];
+
+type Placed = Pick<ListRow, "id" | "held" | "broken" | "available">;
+
+/**
+ * Pure: where each row stands, once. The owner's own platforms come first:
+ * what must be put right, what is left to connect, what is connected, and
+ * what ScaleX can't connect yet. "Best to connect first" is there only when
+ * none of their own is left to connect.
+ */
+export function pageParts<T extends Placed>(
+  rows: readonly T[],
+  first: readonly string[],
+  wanted: readonly Pick<WantedPlatform, "id" | "state">[],
+): Record<PagePart, T[]> {
+  const named = wanted.filter((w) => w.state !== "not_needed").map((w) => w.id);
+  const own = named.flatMap((id) => rows.filter((r) => r.id === id));
+  const rest = listParts(
+    rows.filter((r) => !named.includes(r.id)),
+    first,
+  );
+  const left = own.filter((r) => !r.held && r.available);
+  const yours = [
+    ...own.filter((r) => r.broken),
+    ...left,
+    ...own.filter((r) => r.held && !r.broken),
+    ...own.filter((r) => !r.held && !r.available),
+  ];
+  return left.length > 0
+    ? { yours, connected: rest.connected, start: [], more: [...rest.start, ...rest.more] }
+    : { yours, ...rest };
+}
+
+/** Pure: the one row whose button is filled: what to do next. */
+export function leadRow<T extends Placed & Pick<ListRow, "unread">>(
+  parts: Record<PagePart, readonly T[]>,
+): T | null {
+  const all = PAGE_PARTS.flatMap((p) => parts[p]);
+  return (
+    all.find((r) => r.broken) ??
+    [...parts.yours, ...parts.start].find((r) => !r.held && r.available && !r.unread) ??
+    null
+  );
+}
+
+/**
+ * Pure: whether a row shows its permission to change things. Where a key reads
+ * the platform, connecting comes first: until then it is there only when it is
+ * held, or was asked for by name.
+ */
+export function showsChanges(
+  row: Pick<ListRow, "source" | "card">,
+  writeHeld: ReadonlySet<string>,
+  shown: ReadonlySet<string>,
+): boolean {
+  if (row.card === null) return false;
+  if (row.source === null || row.source.connection !== null) return true;
+  return writeHeld.has(row.card) || shown.has(row.card);
+}
+
+/**
+ * Pure: what a connected row could still be given, said in the row itself:
+ * the permission to change things, or the rest of one given for less. One that
+ * stopped is the row's own "Fix".
+ */
+export function couldGive(
+  row: Pick<ListRow, "source" | "card">,
+  more: readonly Raise[],
+): "allow" | "renew" | null {
+  const how = more.find((r) => r.write === row.card)?.how ?? null;
+  if (how === "renew") return "renew";
+  return how === "allow" && row.source !== null ? "allow" : null;
+}
+
+/** What an address is about, and what to bring into sight for it. */
+export interface Landing {
+  /** The row to open. */
+  row: string | null;
+  card: WriteCardId | null;
+  /** Its form opens with it. */
+  form: boolean;
+  /** What is scrolled to; null where the page's own deep link does it (DeepLinkMark). */
+  bring: "card" | "row" | "files" | null;
+}
+
+const ROW_PLACE = "cn-src-";
+
+/**
+ * Pure: where an address lands. The page once had three parts, and links and
+ * emails still name them (`?tab=`): one to a permission opens its platform's
+ * row with that permission in it, and one to the owner's files goes to them.
+ */
+export function landing(search: string): Landing | null {
+  const q = new URLSearchParams(search);
+  const focus = q.get("focus");
+  const named = WRITE_CARD_IDS.find((id) => WRITE_CARDS[id].title === focus);
+  if (named !== undefined) {
+    return { row: WRITE_CARDS[named].row, card: named, form: true, bring: null };
+  }
+  const back = returnCard(search);
+  if (back !== null) return { row: WRITE_CARDS[back].row, card: back, form: false, bring: "card" };
+  if (q.get("guide") === "page") return { row: "facebook", card: null, form: false, bring: "row" };
+  if (focus?.startsWith(ROW_PLACE)) {
+    return { row: focus.slice(ROW_PLACE.length), card: null, form: false, bring: null };
+  }
+  if (q.get("tab") === "files" && focus === null) {
+    return { row: null, card: null, form: false, bring: "files" };
+  }
+  return null;
+}
+
+/**
+ * Pure: the same for an address that comes while the page is open already (the
+ * bell's link, or one of Lex's). Its row may only be unfolded, which the page's
+ * own deep link doesn't see, so the screen goes to it itself.
+ */
+export function landingLater(search: string): Landing | null {
+  const land = landing(search);
+  if (land === null || land.bring !== null) return land;
+  return { ...land, bring: land.card !== null ? "card" : "row" };
+}

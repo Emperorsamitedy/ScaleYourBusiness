@@ -46,6 +46,11 @@ const words = (v: unknown): string | null => {
   const tidy = text?.replace(/\s+/g, " ").trim() ?? "";
   return tidy === "" ? null : tidy;
 };
+/** The codes of a choice of several; null when it holds none. */
+const platformCodes = (v: unknown): readonly string[] | null => {
+  const codes = (Array.isArray(v) ? v : []).flatMap((x) => enumCode(x) ?? []);
+  return codes.length > 0 ? codes : null;
+};
 const count = (v: unknown): number | null =>
   typeof v === "number" && Number.isFinite(v) && v >= 0 ? v : null;
 const percent = (v: unknown): number | null =>
@@ -231,6 +236,7 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
     underperforming_id: code("channels.underperforming_id"),
     hours_per_week: known(HOURS_KEY, count),
     posts_now: code("marketing.content_frequency"),
+    markets_on: known("marketing.platforms", platformCodes)?.value ?? null,
     business_margin: known("costs.gross_margin", percent),
     ceiling: known("marketing.monthly_ad_ceiling", amount)?.value ?? null,
     advertising: code("marketing.advertising_status"),

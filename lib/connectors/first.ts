@@ -9,7 +9,7 @@ import { fieldRecords } from "../../db/schema";
 import { TYPE_KEY } from "../benchmarks/load";
 import { enumCode } from "../core/enum-value";
 import type { NamedPlatform } from "./named-tools";
-import { connectReminders } from "./named-tools";
+import { readWanted } from "./wanted-read";
 
 /** The platforms of the list: those a business can name, and Google's reviews. */
 export type ListedPlatform = NamedPlatform | "google_business_reviews";
@@ -86,12 +86,12 @@ export const KIND_OF: Readonly<Record<string, Kind>> = {
 export function connectOrder(
   /** The business's type, null while it isn't known. */
   type: string | null,
-  /** What it said it uses and hasn't connected. */
-  named: readonly NamedPlatform[],
+  /** What its answers name (wanted.ts). */
+  named: readonly string[],
 ): ListedPlatform[] {
   const kind = type !== null && Object.hasOwn(KIND_OF, type) ? KIND_OF[type] : undefined;
   const base = [...new Set([...FIRST[kind ?? "other"], ...REST])];
-  const said = new Set<ListedPlatform>(named);
+  const said = new Set(named);
   return [...base.filter((p) => said.has(p)), ...base.filter((p) => !said.has(p))];
 }
 
@@ -115,11 +115,11 @@ export async function connectFirst(
           ),
         )
         .limit(1),
-      connectReminders(accountId, profileId),
+      readWanted(accountId, profileId),
     ]);
     return connectOrder(
       enumCode(types[0]?.value),
-      named.map((n) => n.platform),
+      named.filter((n) => n.state !== "not_needed").map((n) => n.id),
     );
   } catch (error) {
     // The list is still whole without it.

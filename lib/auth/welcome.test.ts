@@ -323,6 +323,7 @@ describe("what it says", () => {
       has_report: false,
       connections: 0,
       mode_decided: false,
+      wanted: [],
     };
     const at = (facts: Partial<typeof f>) => welcomeNext(journeyOf({ ...f, ...facts }));
     expect(at({})).toBe("next");

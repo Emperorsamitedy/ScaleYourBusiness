@@ -1,8 +1,8 @@
 /* Connections — the list of platforms and write access (the owner's
    Connections design, 2026-10-17). components/connections/*. Built on
    sheet.css: the page head, the .cs paper sheet and the .rt ruled table.
-   Read and write are separated by structure — two sheets — never by
-   colour alone. */
+   A platform's permission to change things stands in its own row, under a
+   rule and a title of its own: apart from reading, never by colour alone. */
 
 .cn-copy {
   margin: 0 0 15px;
@@ -69,10 +69,9 @@
 }
 
 /* A link to a section stops under the bar across the top. */
-#cn-write-start,
-#cn-write-rest,
-.cn-write-card,
-.cn-raise {
+.cn-table tbody > tr,
+.cn-change,
+.cn-files {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
 
@@ -100,12 +99,11 @@
   color: var(--sheet-ink-2);
 }
 .cn-table td.cn-last {
-  width: 1%;
+  width: 34%;
   padding: 12px 20px;
   font-size: 13px;
   line-height: 1.4;
   text-align: right;
-  white-space: nowrap;
   color: var(--sheet-ink-2);
 }
 .cn-at {
@@ -162,8 +160,47 @@
 .cn-last > .word.alarm::first-letter {
   text-transform: uppercase;
 }
-.cn-table tbody:last-child > tr:last-child > * {
+/* What is under a closed row waits in the page, unseen (it keeps what was typed). */
+.cn-table tbody > tr.cn-open[hidden],
+.cn-part[hidden] {
+  display: none;
+}
+.cn-table tbody > tr:last-child > *,
+.cn-table tbody > tr:has(+ tr.cn-open[hidden]:last-child) > * {
   border-bottom: 0;
+}
+/* A few quiet words to press, in a row that has its button already. */
+.cn-quiet {
+  display: block;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--sheet-ink-2);
+  cursor: pointer;
+}
+.cn-last > .cn-quiet {
+  margin-left: auto;
+}
+.cn-quiet:hover {
+  color: var(--sheet-ink);
+}
+.cn-quiet:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+@media (max-width: 719px), (pointer: coarse) {
+  .cn-quiet {
+    min-height: 44px;
+    margin-top: 0;
+  }
 }
 /* The one thing to do next. */
 .cn-screen .prop-btn.cn-lead {
@@ -174,14 +211,8 @@
 .cn-screen .prop-btn.cn-lead:hover {
   background: var(--sheet-ink-2);
 }
-/* The two lists: what is connected, in full ink; what isn't yet, lighter, after a gap. */
-.cn-table .cn-on .cn-group th {
-  color: var(--sheet-ink);
-}
-.cn-table tbody + .cn-off .cn-group th {
-  padding-top: 36px;
-}
-.cn-off .cn-name {
+/* What isn't connected yet is lighter. */
+.cn-table .off .cn-name {
   font-weight: 500 !important;
 }
 .cn-table .cn-group th {
@@ -194,6 +225,19 @@
   text-transform: none;
   color: var(--sheet-ink-2);
 }
+.cn-table tr:not(:first-child).cn-group th {
+  padding-top: 36px;
+}
+/* The owner's own platforms, and how many of them are connected. */
+.cn-table .cn-group.own th {
+  color: var(--sheet-ink);
+}
+.cn-group-count {
+  margin-left: 10px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--sheet-ink-2);
+}
 .cn-group-title {
   margin: 28px 0 0;
   font-size: 16px;
@@ -202,72 +246,6 @@
 }
 .cn-group-title + .cn-pairs {
   margin-top: 12px;
-}
-/* The platforms, and beside them the accounts that could be given more access
-   (RaiseCard.tsx). The card comes first in the page: with one column it stands
-   above the long list, where an account just connected also moves to. The room
-   is what the left columns, and Lex beside the page, leave: measured here. */
-.cn-screen {
-  container: cn-page / inline-size;
-}
-.cn-two {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
-  align-items: start;
-}
-.cn-two[hidden] {
-  display: none;
-}
-/* What stopped comes before what more could be given. */
-@container cn-page (max-width: 779.98px) {
-  .cn-two:has(.cn-table .word.alarm) > .cn-raise {
-    order: 1;
-  }
-}
-@container cn-page (min-width: 780px) {
-  .cn-two {
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 20px;
-  }
-  .cn-two > .cn-raise {
-    position: sticky;
-    top: calc(var(--sx-top, 0px) + 20px);
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .cn-two > .role-lock {
-    grid-column: 1;
-    grid-row: 1;
-  }
-}
-.cn-raise-list {
-  list-style: none;
-  margin: 0;
-  padding: 0 20px;
-}
-.cn-raise-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px solid var(--rule-soft);
-}
-.cn-raise-list li:first-child {
-  border-top: 0;
-}
-.cn-raise-list .cn-name {
-  min-width: 0;
-}
-.cn-raise-list .prop-btn {
-  flex: none;
-  min-width: 96px;
-}
-@media (max-width: 719px) {
-  .cn-raise-list {
-    padding: 0 14px;
-  }
 }
 .cn-table tbody tr.cn-open > td {
   padding: 0 0 4px;
@@ -662,33 +640,49 @@
   color: var(--sheet-ink);
 }
 
-/* A permission to change something: one card each, its name and where it stands
-   on the left, its button on the right. */
-.cn-write {
-  display: grid;
-  gap: 20px;
+/* A permission to change something, in its platform's row: what it means and
+   where it stands on the left, its button on the right. Under what reads the
+   platform it has a rule of its own. */
+.cn-part {
+  max-width: 1000px;
+  padding: 12px 17px 17px;
 }
-.cs-head.cn-write-head {
-  flex-direction: row;
+.role-lock + .cn-part {
+  border-top: 1px solid var(--rule);
+}
+.cn-write-head {
+  display: flex;
   align-items: center;
-  border-bottom: 0;
+  justify-content: space-between;
+  gap: 14px;
+}
+.cn-change-line {
+  margin: 4px 0 0;
+  max-width: var(--measure);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.cn-part > .cn-change-line + .prop-btn {
+  margin-top: 12px;
+}
+/* With nothing else in the row, its own button closes it: one is enough. */
+.cn-only .cn-write-head .prop-btn[aria-expanded="true"] {
+  display: none;
 }
 .cn-write-head :is(.prop-btn, .ghost) {
   flex: none;
   min-width: 96px;
   background: var(--paper);
 }
-.cs-body.cn-write-body {
-  padding-top: 0;
-}
-.cn-write-card {
-  scroll-margin-top: calc(var(--sx-top, 0px) + 16px);
+.cn-write-body {
+  padding-top: 12px;
 }
 .cn-write-head .cs-title {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
-/* It takes the keyboard's place when its card is opened from the list, but it is nothing to press. */
-.cn-write-head .cs-title:focus {
+/* It takes the keyboard's place when it is brought into sight, but it is nothing to press. */
+.cn-write-head .cs-title:focus,
+#cn-panel-title:focus {
   outline: none;
 }
 .cn-wp-state {
@@ -827,7 +821,8 @@
     padding: 12px 0;
     border-bottom: 1px solid var(--rule-soft);
   }
-  .cn-table tbody tr:last-child {
+  .cn-table tbody > tr:last-child,
+  .cn-table tbody > tr:has(+ tr.cn-open[hidden]:last-child) {
     border-bottom: 0;
   }
   .cn-table tbody tr > * {
@@ -837,6 +832,12 @@
   }
   .cn-table tbody tr.cn-group {
     padding: 20px 0 8px;
+  }
+  .cn-table tbody tr.cn-group:not(:first-child) {
+    padding-top: 36px;
+  }
+  .cn-table tbody tr.cn-group > th {
+    grid-column: 1 / -1;
   }
   .cn-table td.cn-last {
     width: auto;
@@ -852,11 +853,14 @@
   .cn-last > .cn-live {
     transform-origin: left center;
   }
+  .cn-last > .cn-quiet {
+    margin-left: 0;
+  }
   .cn-table .cn-act {
     grid-column: 2;
     grid-row: 1 / span 2;
   }
-  .cn-table tbody tr.cn-open {
+  .cn-table tbody tr.cn-open:not([hidden]) {
     display: block;
     padding: 0;
     border-bottom: 1px solid var(--sheet-ink);
@@ -866,6 +870,9 @@
   }
   .cn-detail {
     padding: 4px 0 14px;
+  }
+  .cn-part {
+    padding: 12px 0 14px;
   }
   .cn-table tbody tr.on > *,
   .cn-table tbody tr.cn-open > td {
@@ -960,9 +967,13 @@
   text-transform: var(--caps-first, inherit);
 }
 
-/* The permissions with no note beside them sit two to a row (the third part
-   of the screen); each is its own card, so one growing while it is granted
-   does not move its neighbour. */
+/* The owner's own files, under the list: two cards side by side where there is room. */
+.cn-files {
+  margin-top: 36px;
+}
+.cn-files > .cn-group-title {
+  margin: 0;
+}
 .cn-pairs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -981,64 +992,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
   }
-}
-
-/* The last part's one list: headings across it, a card in each place, and what
-   isn't given folded under a line that opens it. */
-.cn-writes > .cn-group-title {
-  grid-column: 1 / -1;
-  margin: 0;
-}
-.cn-writes > h3.cn-group-title {
-  font-size: 14px;
-}
-/* While a card's form is open the page is long enough to bring that card to the
-   top (show-card.ts): a short one near the end would otherwise stop halfway.
-   The shop's stands open by itself, and is long enough with its steps. */
-.cn-writes:has(> .cn-slot:not([hidden]) [id^="cn-grant-"]:not(#cn-grant-shopify_write))::after {
-  content: "";
-  grid-column: 1 / -1;
-  height: calc(100vh / var(--sx-zoom, 1) - var(--sx-top, 0px) - 360px);
-  height: calc(100dvh / var(--sx-zoom, 1) - var(--sx-top, 0px) - 360px);
-}
-.cn-slot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.cn-slot[hidden] {
-  display: none;
-}
-/* While its form is open a card takes the row, so the steps and the box fit side by side. */
-.cn-writes > .cn-slot:has([id^="cn-grant-"]) {
-  grid-column: 1 / -1;
-}
-.cn-rest {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.cn-rest::before {
-  content: "+";
-  width: 1ch;
-}
-.cn-rest[aria-expanded="true"]::before {
-  content: "\2212";
-}
-.cn-rest:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.cn-rest:focus-visible {
-  outline: 2px solid var(--desk-ink);
-  outline-offset: 2px;
 }
 
 /* A permission being granted: its short lines, under the platform's name. */
@@ -1062,11 +1015,23 @@
 }
 
 /* ── Guided page set-up (components/connections/PageSetupSection.tsx) ──
-   One sentence above the write access it leads to, whose link opens the card:
+   One sentence in the Facebook row, whose link opens the guide:
    one paragraph and three numbered steps; each piece of the kit is a
    row with its text, where it came from, and a button that copies it. */
-.cn-setup {
-  margin-top: 20px;
+/* In the Facebook row it is a part of the row, not a sheet of its own. */
+.cn-part > .cn-setup {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.cn-part > .cn-setup > :is(.cs-head, .cs-body, .cs-foot) {
+  padding-inline: 0;
+}
+.cn-part > .cn-setup > .cs-head {
+  padding-top: 0;
+}
+.cn-part:empty {
+  display: none;
 }
 .cn-setup-lede {
   margin: 0;
@@ -1074,12 +1039,11 @@
   font-size: 14px;
   line-height: 1.55;
 }
-/* Until it is opened: one sentence and its link, on the desk. */
+/* Until it is opened: one sentence and its link. */
 .cn-setup-line {
-  margin: 20px 0 0;
+  margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--desk-ink);
 }
 .cn-setup-line a {
   color: inherit;
@@ -1220,19 +1184,5 @@
   }
   .cn-kit-row dt {
     grid-column: 1 / -1;
-  }
-}
-
-.cn-screen .ui-tabs {
-  margin-bottom: 16px;
-}
-/* On a phone each part's name is read whole, on two lines where it has to be. */
-@media (max-width: 719px) {
-  .cn-screen .ui-tabs > .ui-tab {
-    flex: 1 1 auto;
-    min-width: 0;
-    padding: 4px 6px;
-    line-height: 1.25;
-    white-space: normal;
   }
 }

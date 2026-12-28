@@ -3,7 +3,7 @@
 // Instagram posting through Instagram's own sign-in, on /connections —
 // 2026-12-15 (the owner: "Yes, build it"), rule 13.
 //
-// Its own card under write access, beside Meta publishing: what ScaleX may
+// Its own part of its platform's row, beside Meta publishing: what ScaleX may
 // post (the registry's consent lines, verbatim), that Instagram doesn't let
 // ScaleX delete a post made this way, what has to be in place, a typed
 // word before sending the owner to Instagram's own sign-in, and disconnect
@@ -18,11 +18,10 @@ import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { Refusal } from "./Refusal";
 import { Guide } from "./guide";
-import { guideScene } from "./guide-scenes";
 import { INSTAGRAM_STEPS } from "./setup-steps";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences } from "./words";
@@ -178,14 +177,14 @@ export function InstagramLoginSection({
   );
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby={INSTAGRAM_TITLE}>
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id={INSTAGRAM_TITLE}>
-              {t("label")}
-            </h2>
-            <CardState held={c} none={t("notGranted")} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby={INSTAGRAM_TITLE}>
+        <ChangeHead
+          card="instagram_publish"
+          titleId={INSTAGRAM_TITLE}
+          held={c}
+          none={t("notGranted")}
+          locale={locale}
+        >
           {grantable && view.configured && (
             <button
               type="button"
@@ -197,8 +196,8 @@ export function InstagramLoginSection({
               {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             {!granting && consent}
             {c !== null && (
@@ -268,7 +267,6 @@ export function InstagramLoginSection({
                     <Guide
                       steps={INSTAGRAM_STEPS.map((step) => ({
                         words: t.rich(`steps.${step}`, { ...bold }),
-                        scene: guideScene("instagram", step),
                       }))}
                     />
                   }

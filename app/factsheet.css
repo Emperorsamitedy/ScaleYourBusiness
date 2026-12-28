@@ -714,6 +714,7 @@
   margin: 4px 0 0;
   font-family: var(--f-fig);
   font-size: 28px;
+  font-weight: 650;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }

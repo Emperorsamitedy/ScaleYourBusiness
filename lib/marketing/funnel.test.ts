@@ -2,6 +2,7 @@
 // gap, no weak step named on thin or equal counts, one next thing at a time.
 
 import { describe, expect, it } from "vitest";
+import { landing } from "../../components/connections/rows";
 import en from "../../messages/en.json";
 import type { FunnelInputs, FunnelPiece } from "./funnel";
 import { FUNNEL, funnelOf, inHow, stepOf, whereMostStop } from "./funnel";
@@ -109,6 +110,9 @@ describe("the plan as a funnel", () => {
     expect(v.stages.map((s) => s.why)).toEqual(["connect", "connect", "connect"]);
     expect(v).toMatchObject({ look: null, buy: null, stop: null, title: "start" });
     expect(v.next?.say).toBe("views");
+    // Where it is given: a row of the list, not only the page's top.
+    expect(landing(v.next?.href.split("/connections")[1] ?? "")).toMatchObject({ row: "facebook" });
+    expect(landing("?tab=write")).toBeNull();
     expect(funnelOf(inputs({ visits: "connect" })).next?.say).toBe("visits");
     expect(funnelOf(inputs({ visits: "no_site" })).next?.say).toBe("address");
     expect(funnelOf(inputs({ sales: "connect" })).next?.say).toBe("sales");

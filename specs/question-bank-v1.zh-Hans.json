@@ -1,7 +1,7 @@
 {
-  "about": "Simplified Chinese words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Simplified Chinese words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "zh-Hans",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "您的企业叫什么名字？",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "您会为企业在网上发布任何东西吗，例如照片、视频或文章？",
       "help_text": "只要您或别人替您在网上发过东西，就选“是”：社交媒体、视频、博客或邮件通讯都算。多久发一次，在这里不重要。付费广告和商品页面不算。"
+    },
+    "8.1e1": {
+      "prompt": "您想用哪些平台做营销？",
+      "help_text": "选出所有您想发内容或做广告的地方，还没有主页也可以选。“Google”指别人在 Google 搜索和地图上找到您。如果还没决定，就选“暂时没有”。"
+    },
+    "8.1e2": {
+      "prompt": "您在哪些平台上为企业发布内容？",
+      "help_text": "指您免费发布内容的所有地方，偶尔发也算。邮件通讯和自己的网站也算。付费广告不算在这里。"
     },
     "8.1f": {
       "prompt": "您多久发布一次？",
@@ -1206,6 +1214,20 @@
       "offline_print": "传单、海报、报纸",
       "events": "活动和展会",
       "cold_outreach": "陌生拓客",
+      "other": "其他"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google（搜索和地图）",
+      "website": "自有网站",
+      "email": "邮件",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "暂时没有",
       "other": "其他"
     },
     "content_frequency": {

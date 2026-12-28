@@ -2,20 +2,21 @@
 
 // The connections screen — P2-12, extended for stores (Session C) and for
 // analytics and ads (Session D); the owner's Connections design
-// (2026-10-17): a list of every source and a separate sheet for
-// write access.
+// (2026-10-17), one page since TASKS-TEDI 142: one list, each platform once,
+// with everything about it in its own row; the owner's own files under it.
 //
 // What an owner sees about each data source: what it reads (the scope
-// registry's own words), whether it is on, that it can never write, and
+// registry's own words), whether it is on, that its key can never write, and
 // when it last read. Settings opens the rest — the permissions it was
 // granted (verbatim from the database), whether those were verified or
 // only tested, how far its history reaches, the last error, matching,
 // sync and disconnect. Connect opens the setup steps and the credential
 // form, which render the scope registry (SCOPE_GUIDE), so the screen
 // cannot promise a permission the code doesn't declare. Write access
-// (P3-20h) keeps visibly apart: its own part and its own consents. Beside the
-// list, only the accounts already connected that could be given more
-// (TASKS-TEDI 103), each leading to its own consent there.
+// (P3-20h) stands in the platform's row too, and stays its own permission:
+// its own key where the platform has one, its own consent and typed word, its
+// own record. Connecting for reading never gives it (rule 13). The platforms
+// the owner's answers name come first (TASKS-TEDI 140).
 //
 // L-3d: the screen's fixed words are the "connections" catalogue, and so
 // are the registry's guide lines and form labels, word for word in English
@@ -23,10 +24,10 @@
 // words (its errors, the role refusals) stays English until L-4.
 
 import type { ReactNode } from "react";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Fold } from "../sheet/Fold";
-import { TabPanel, Tabs } from "../ui/Tabs";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { ExecView } from "./ExecutionSection";
@@ -50,40 +51,41 @@ import { KeyNote, WithSteps, stepLink, useKeyCheck, useSteps } from "./ConnectSt
 import { FilePick } from "./FilePick";
 import type { GoogleDataFailed } from "./GoogleData";
 import { GoogleData, googleDataCardIn, isGoogleDataCard } from "./GoogleData";
-import type { OneButtonOffer, OneButtonResult } from "../../lib/connectors/oauth/platforms";
+import type { OneButtonResult } from "../../lib/connectors/oauth/platforms";
 import { isOneButtonPlatform } from "../../lib/connectors/oauth/platforms";
 import { OneButton, oneButtonSaid, useOneButtonReturn } from "./OneButton";
 import type { FixStep } from "./fix";
 import { needsFixing, needsNewKey, refusedAt, stepAt } from "./fix";
 import { Guide } from "./guide";
-import { guideScene } from "./guide-scenes";
 import { guideFor } from "./guide-data";
 import { KEY_FILE_MAX_BYTES, isGoogleKeyFile } from "./key-file";
-import { LiveWord } from "./LiveWord";
 import type { ConnectId } from "./openings";
 import { isConnectId, nowKey } from "./openings";
-import { RaiseCard, raiseName } from "./RaiseCard";
+import type { Need } from "./PlatformRow";
+import { PlatformRow } from "./PlatformRow";
 import { OwnPages } from "../pages/OwnPages";
 import type { WriteCardId } from "./raise";
-import { canAsk, cardFromSearch, isWriteCard, stillRaisable, writePlaces } from "./raise";
+import { WRITE_CARDS, canAsk, isWriteCard } from "./raise";
 import { Permissions, Refusal, RefusalSteps } from "./Refusal";
+import type { Landing, ListRow } from "./rows";
+import {
+  PAGE_PARTS,
+  couldGive,
+  landing,
+  landingLater,
+  leadRow,
+  listRows,
+  pageParts,
+  showsChanges,
+} from "./rows";
 import { SETUP_STEPS } from "./setup-steps";
-import { showCard } from "./show-card";
+import { cardDrawn, openForm, showCard } from "./show-card";
+import { wantedDone } from "../../lib/connectors/wanted";
+import { useWanted } from "./useWanted";
 import type { HeldConnection } from "../../lib/execution/raises";
 import { raises } from "../../lib/execution/raises";
-import type { CnTab, SocialRow } from "./patch";
-import {
-  PLATFORM_GROUPS,
-  canConnect,
-  headline,
-  keyOnlyRefused,
-  lastRead,
-  listParts,
-  platformGroup,
-  socialRows,
-  tabCounts,
-  tabFromSearch,
-} from "./patch";
+import type { WriteConnection } from "./patch";
+import { headline, keyOnlyRefused } from "./patch";
 import "../../app/connections.css";
 import { useRole } from "../auth/RoleContext";
 import type {
@@ -96,65 +98,10 @@ import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stre
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
 import type { CnTr } from "./words";
-import {
-  givesText,
-  guideLine,
-  joinSentences,
-  labelList,
-  moment,
-  percent,
-  sentence,
-  storedDay,
-} from "./words";
+import { guideLine, joinSentences, moment, percent, storedDay } from "./words";
 import { Retry } from "../sheet/Retry";
 
-type Verification = "reported" | "probed";
-type Matching = "product" | "channel" | null;
-
-import type { GuideEntry } from "./words";
-
-interface CredentialField {
-  name: string;
-  label: string;
-  placeholder: string;
-  secret: boolean;
-  multiline?: boolean;
-}
-
-interface ProviderOption {
-  id: string;
-  label: string;
-  scope_verification: Verification;
-  guide: GuideEntry[];
-  credential_fields: CredentialField[];
-  matching: Matching;
-  /** One button in place of a key, where ScaleX's side is set up for it (task 120). */
-  one_button: OneButtonOffer | null;
-}
-
-interface Connection {
-  id: string;
-  provider: string;
-  label: string;
-  status: "connected" | "paused" | "failed" | "disconnected";
-  scope_verification: Verification;
-  granted_scopes: string[];
-  cursor: string | null;
-  last_sync_at: string | null;
-  failure_count: number;
-  last_error: string | null;
-  created_at: string;
-  disconnected_at: string | null;
-  history_days: number;
-  matching: Matching;
-}
-
-interface View {
-  connections: Connection[];
-  /** The platforms in the order they are worth connecting (lib/connectors/first.ts). */
-  first?: string[];
-  providers: ProviderOption[];
-}
+import type { Connection, CredentialField, ProviderOption, View } from "./types";
 
 interface ExternalItem {
   ref: string;
@@ -437,7 +384,6 @@ function Steps({ provider }: { provider: ProviderOption }) {
               {step === plan.guideAfter && <GuideList provider={provider} />}
             </>
           ),
-          scene: guideScene(provider.id, step),
         }))}
       />
       {plan.guideAfter === null && plan.reads !== undefined && (
@@ -492,7 +438,7 @@ function ReadsNote({ provider }: { provider: ProviderOption }) {
 /** A read under way: whose, where it was asked for, how far it has got. */
 interface ReadState {
   id: string;
-  /** Asked for in the source's own row, or by the buttons above the tabs. */
+  /** Asked for in the source's own row, or by the buttons above the list. */
   from: "row" | "top";
   label: string;
   step: SyncProgressLine["step"];
@@ -731,7 +677,6 @@ function KeyFileField({
 function ConnectPanel({
   provider,
   start,
-  onStart,
   onConnected,
   googleFailed,
   onGoogle,
@@ -740,7 +685,6 @@ function ConnectPanel({
   provider: ProviderOption;
   /** The step to open at, when another key is needed. */
   start: FixStep | null;
-  onStart: () => void;
   onConnected: (made: Connection | null) => Promise<void>;
   /** Google's one sign-in had this one too, and it didn't connect. */
   googleFailed: GoogleDataFailed | null;
@@ -777,7 +721,6 @@ function ConnectPanel({
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onStart();
     setBusy(true);
     setError(null);
     setRefused(null);
@@ -904,99 +847,20 @@ function ConnectPanel({
 
 /* ── the screen ── */
 
-/** One platform of the list, whichever way it is connected. */
-interface ListRow {
-  id: string;
-  label: string;
-  /** What it gives, in a few words. */
-  gives: string;
-  held: boolean;
-  broken: boolean;
-  /** False when it can't be connected here yet: nothing to press. */
-  available: boolean;
-  /** When it was last read, as the row prints it; null when it isn't, or never was. */
-  at: string | null;
-  /** The key that reads it, and its form: opened in the row itself. */
-  source: { provider: ProviderOption | null; connection: Connection | null } | null;
-  /** The permission that holds it: opened on the last part. */
-  card: WriteCardId | null;
+function bringIntoSight(id: string): void {
+  document.getElementById(id)?.scrollIntoView({ block: "start" });
 }
 
-/** Where a platform stands, at a glance. */
-function Standing({ row }: { row: ListRow }) {
-  const { t } = useCn();
-  if (!row.available) return <>{t("tiktok.notSetUpYet")}</>;
-  if (!row.held) return null;
-  if (row.broken) return <span className="word alarm">{t("fix.needs")}</span>;
-  return (
-    <>
-      <LiveWord>{t("status.connected")}</LiveWord>
-      {row.at !== null && <span className="cn-at">{t("panel.readAt", { at: row.at })}</span>}
-    </>
-  );
-}
-
-/** A platform's name, what it gives, where it stands, and its one button. */
-function PlatformRow({
-  row,
-  lead,
-  open,
-  onPress,
-}: {
-  row: ListRow;
-  /** The one row whose button is filled: what to do next. */
-  lead: boolean;
-  /** Its form or its settings are open under it; null when its button leads to its card. */
-  open: boolean | null;
-  onPress: () => void;
-}) {
-  const { t } = useCn();
-  const pressable =
-    row.available && (row.held || row.card !== null || row.source?.provider != null);
-  return (
-    <tr id={`cn-src-${row.id}`} className={open === true ? "on" : undefined}>
-      <th scope="row" className="cn-name">
-        {row.label}
-        {row.gives !== "" && <span className="cn-gives">{row.gives}</span>}
-      </th>
-      <td className="cn-last">
-        <Standing row={row} />
-      </td>
-      <td className="cn-act">
-        {pressable && (
-          <button
-            type="button"
-            className={lead && open !== true ? "prop-btn cn-lead" : "prop-btn"}
-            aria-expanded={open ?? undefined}
-            aria-controls={open === null ? undefined : `cn-row-${row.id}`}
-            onClick={onPress}
-          >
-            {open === true
-              ? t("panel.close")
-              : row.broken
-                ? t("panel.fix")
-                : row.held
-                  ? t("panel.settings")
-                  : t("panel.connect")}
-            <span className="sr-only"> {row.label}</span>
-          </button>
-        )}
-      </td>
-    </tr>
-  );
-}
-
-/** The permission card behind each social connection in the list. */
-const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
-  meta_publish: "meta_publish",
-  instagram: "instagram_publish",
-  tiktok: "tiktok_publish",
-};
-
-/** Where the person is taken on the last part: one permission's card. */
-interface GoTo {
-  card: WriteCardId;
-  open: boolean;
+/** A link to this page followed while it is open: what was in the address when it opened isn't one. */
+function LaterAddress({ onArrive }: { onArrive: (search: string) => void }) {
+  const search = useSearchParams().toString();
+  const last = useRef(search);
+  useEffect(() => {
+    if (last.current === search) return;
+    last.current = search;
+    onArrive(search);
+  }, [search, onArrive]);
+  return null;
 }
 
 export function ConnectionsScreen() {
@@ -1010,27 +874,24 @@ export function ConnectionsScreen() {
   const consentWhy = role.why("write_access.manage");
   const [view, setView] = useState<View | null>(null);
   const [exec, setExec] = useState<ExecView | null>(null);
-  // L6: the screen in three parts. The address is read after the first paint,
-  // so the server's and the browser's first render agree (as useAddressParam
-  // does), and before any section is drawn: they wait for the screen's data,
-  // and a section clears its own sign-in result from the address.
-  const [tab, setTab] = useState<CnTab>("read");
-  // TASKS-TEDI 103: the permission asked for, by a button or by the address; the others fold away.
-  const [asked, setAsked] = useState<WriteCardId | null>(null);
-  /** Cards that just changed: they stay in sight, with what they say about it. */
-  const [kept, setKept] = useState<ReadonlySet<WriteCardId>>(new Set());
-  const [restOpen, setRestOpen] = useState(false);
-  /** The source just connected, until its row under "Give more access" has been said. */
-  const [connected, setConnected] = useState<string | null>(null);
-  /** What it could be given, said to a screen reader until the next connect or disconnect. */
-  const [raisedNow, setRaisedNow] = useState<readonly WriteCardId[]>([]);
+  /** Permissions asked for by name, or that just changed: in sight, whatever is connected. */
+  const [shown, setShown] = useState<ReadonlySet<WriteCardId>>(new Set());
+  /** Where the person is taken, once it is drawn. */
+  const [goTo, setGoTo] = useState<Landing | null>(null);
+  // The address is read after the first paint, so the server's and the
+  // browser's first render agree (as useAddressParam does), and before any
+  // section is drawn: they wait for the screen's data, and a section clears
+  // its own sign-in result from the address.
   useEffect(() => {
-    const part = tabFromSearch(window.location.search);
-    if (part !== null) setTab(part);
-    setAsked(cardFromSearch(window.location.search));
+    const land = landing(window.location.search);
     // Back from Google's sign-in: its card opens, and says how it went.
-    setOpen(googleDataCardIn(window.location.search));
+    setOpen(googleDataCardIn(window.location.search) ?? land?.row ?? null);
+    if (land === null) return;
+    if (land.card !== null) setShown(new Set([land.card]));
+    setGoTo(land);
   }, []);
+  // TASKS-TEDI 140: the platforms the owner's answers name.
+  const { wanted, load: loadWanted, say: sayNeeded } = useWanted();
   // P4-15: campaign email, its own consent.
   const [email, setEmail] = useState<EmailView | null>(null);
   // I-45a: Google Business Profile, its own consent, used only to read reviews.
@@ -1041,14 +902,6 @@ export function ConnectionsScreen() {
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
   // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
   const [page, setPage] = useState<{ page: boolean; instagram: boolean } | null>(null);
-  // TASKS-TEDI 92: the permission whose button was pressed in the list, and whether its form opens with it.
-  const [goTo, setGoTo] = useState<GoTo | null>(null);
-  useEffect(() => {
-    // Once its part is on screen: a hidden section can't be scrolled to.
-    if (goTo === null || tab !== "write") return;
-    showCard(goTo);
-    setGoTo(null);
-  }, [goTo, tab]);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
   const [gads, setGads] = useState<GoogleAdsView | null>(null);
   // TikTok Ads: reading and acting, one consent (TikTok can't separate them for one app).
@@ -1070,6 +923,20 @@ export function ConnectionsScreen() {
   const [open, setOpen] = useState<string | null>(null);
   /** The one of Google's two that didn't connect in the last sign-in. */
   const [googleFailed, setGoogleFailed] = useState<GoogleDataFailed | null>(null);
+
+  const ready = state === "ready" && execDone && wanted !== null;
+  useEffect(() => {
+    // Once it is on the page: each permission's own data comes in its own time.
+    if (goTo === null || !ready) return;
+    if (goTo.card !== null && !cardDrawn(goTo.card)) return;
+    setGoTo(null);
+    if (goTo.card !== null) {
+      if (goTo.bring === "card") showCard({ card: goTo.card, open: goTo.form });
+      else if (goTo.form) openForm(goTo.card);
+    }
+    if (goTo.bring === "row" && goTo.row !== null) bringIntoSight(`cn-src-${goTo.row}`);
+    if (goTo.bring === "files") bringIntoSight("cn-files");
+  }, [goTo, ready, open, exec, instagram, tiktok, google, gads, ttads, email]);
 
   const loadExec = useCallback(async () => {
     try {
@@ -1137,6 +1004,7 @@ export function ConnectionsScreen() {
   }, []);
 
   const load = useCallback(async () => {
+    void loadWanted();
     try {
       const res = await fetch("/api/connections");
       if (res.status === 401) {
@@ -1152,7 +1020,7 @@ export function ConnectionsScreen() {
     } catch {
       setState("error");
     }
-  }, []);
+  }, [loadWanted]);
 
   useEffect(() => {
     void load();
@@ -1178,16 +1046,14 @@ export function ConnectionsScreen() {
 
   /** A permission was given or taken back: read it again, and stay with its card where it now stands. */
   const changed = async (card: WriteCardId, ...reload: (() => Promise<void>)[]) => {
-    setKept((k) => new Set(k).add(card));
-    await Promise.all([loadExec(), ...reload.map((f) => f())]);
-    setGoTo({ card, open: false });
+    setShown((k) => new Set(k).add(card));
+    await Promise.all([loadExec(), loadWanted(), ...reload.map((f) => f())]);
+    setGoTo({ row: null, card, form: false, bring: "card" });
   };
 
   // What an account already connected could still be given, and what paused (lib/execution/raises).
   const live = (view?.connections ?? []).filter((c) => c.status !== "disconnected");
   const held: HeldConnection[] = exec?.connections.filter((c) => c.status !== "disconnected") ?? [];
-  const holds = (id: WriteCardId) => held.some((c) => c.provider === id);
-  const instagramApart = instagram?.configured === true || holds("instagram_publish");
   const more = raises({
     reads: live,
     writes: exec === null ? null : held,
@@ -1202,28 +1068,10 @@ export function ConnectionsScreen() {
         },
         listed: exec?.providers.map((p) => p.id) ?? [],
       }),
-    // Until it is known that the Page has no Instagram with it, nothing more is offered for it.
-    covered: new Set(
-      holds("meta_publish") && page?.instagram !== false ? (["instagram_publish"] as const) : [],
-    ),
-  }).filter((r) => isWriteCard(r.write));
-  const raised = more.filter((r) => r.from !== null && r.from === connected).map((r) => r.write);
-  const raisedKey = raised.join(" ");
-  useEffect(() => {
-    if (connected === null) return;
-    const now = raisedKey.split(" ").filter(isWriteCard);
-    if (now.length > 0) {
-      setRaisedNow(now);
-    }
-    setConnected(null);
-  }, [connected, raisedKey]);
-  const raisedNames = stillRaisable(raisedNow, more).map((id) =>
-    raiseName(t, id, instagramApart, locale),
-  );
-
+  });
   /**
    * Read one source again now. Its progress and how it ended are said where it
-   * was asked for: in the source's own row, or by the buttons above the tabs.
+   * was asked for: in the source's own row, or by the buttons above the list.
    * The first read starts by itself once a source is connected, and ends with
    * what ScaleX can do now.
    */
@@ -1283,17 +1131,14 @@ export function ConnectionsScreen() {
   };
 
   // Back from a one-button sign-in: the first read starts, or its card opens and says why not.
-  const cameBack = useOneButtonReturn(state === "ready" && execDone, (back) => {
+  const cameBack = useOneButtonReturn(ready, (back) => {
     const made = live.find((c) => c.provider === back.platform);
     if (made === undefined) setOpen(back.platform);
-    else if (back.kind === "connected") {
-      setConnected(made.provider);
-      void syncNow(made, "top", true);
-    } else setNotice(oneButtonSaid(t, back, made.label));
+    else if (back.kind === "connected") void syncNow(made, "top", true);
+    else setNotice(oneButtonSaid(t, back, made.label));
   });
 
   const disconnectOne = async (c: Connection) => {
-    setRaisedNow([]);
     setBusy(c.id);
     try {
       const { ok, payload } = await send("/api/connections", "DELETE", { id: c.id });
@@ -1316,7 +1161,7 @@ export function ConnectionsScreen() {
     }
   };
 
-  if (state === "loading" || (state === "ready" && !execDone)) {
+  if (state === "loading" || (state === "ready" && !ready)) {
     return (
       <main className="screen cn-screen">
         <PageHead kicker={<BusinessKicker screen="connections" />} title={t("loading")} />
@@ -1352,124 +1197,20 @@ export function ConnectionsScreen() {
   const past = view.connections.filter((c) => c.status === "disconnected");
   const now = Date.now();
 
-  // The write side's names in the reader's words (English keeps the server's).
-  const writes =
+  // The write side by the platform's own name. Meta's one permission holds the Page and its Instagram.
+  const writes: WriteConnection[] | null =
     exec === null
       ? null
-      : exec.connections.map((c) => ({
-          ...c,
-          label:
-            locale !== "en" && t.has(`write.label.${c.provider}`)
-              ? t(`write.label.${c.provider}`)
-              : c.label,
-        }));
-  const title = headline(live, writes, t, locale);
-  const counts = tabCounts(live, writes);
-  const social = socialRows({
-    meta:
-      exec?.connections.find((c) => c.provider === "meta_publish" && c.status !== "disconnected")
-        ?.status ?? null,
-    metaHasInstagram: page?.instagram === true,
-    instagram:
-      instagram === null
-        ? null
-        : { configured: instagram.configured, status: instagram.connection?.status ?? null },
-    tiktok:
-      tiktok === null
-        ? null
-        : { configured: tiktok.configured, status: tiktok.connection?.status ?? null },
-  });
-  // One list: what a key reads, what a permission holds, and which it is worth starting with.
-  const source = (
-    id: string,
-    label: string,
-    provider: ProviderOption | null,
-    connection: Connection | null,
-  ): ListRow => ({
-    id,
-    label,
-    gives: t.has(`panel.gives.${id}`)
-      ? t(`panel.gives.${id}`)
-      : provider === null
-        ? ""
-        : givesText(t, id, provider.guide, locale),
-    held: connection !== null,
-    broken: connection !== null && needsFixing(connection.status, connection.last_error),
-    available: connection !== null || canConnect(id, provider?.one_button != null),
-    at: connection?.last_sync_at == null ? null : lastRead(connection.last_sync_at, now, locale),
-    source: { provider, connection },
-    card: null,
-  });
-  const signIn = (
-    card: "google_business_reviews" | "google_ads" | "tiktok_ads",
-    /** The platform's own name, the same in every language. */
-    label: string,
-    on: { status: Connection["status"]; last_error: string | null } | null,
-    read: string | null,
-  ): ListRow => ({
-    id: card,
-    label,
-    gives: t(`panel.gives.${card}`),
-    held: on !== null,
-    broken: on !== null && needsFixing(on.status, on.last_error),
-    available: true,
-    at: read === null ? null : lastRead(read, now, locale),
-    source: null,
-    card,
-  });
-  const rows: ListRow[] = [
-    ...view.providers.map((p) =>
-      source(p.id, p.label, p, live.find((c) => c.provider === p.id) ?? null),
-    ),
-    // A live connection to a source no longer offered still gets its row.
-    ...live
-      .filter((c) => !view.providers.some((p) => p.id === c.provider))
-      .map((c) => source(c.provider, c.label, null, c)),
-    ...social.map((s): ListRow => {
-      const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
-      return {
-        id: s.id,
-        label: s.label,
-        gives: !s.available
-          ? t("panel.tiktok.soon")
-          : s.id === "tiktok" && tiktok?.audited === false
-            ? joinSentences([sentence(posts, locale), t("panel.tiktok.private")], locale)
-            : posts,
-        held: s.status !== null,
-        broken: s.status !== null && needsFixing(s.status, null),
-        available: s.available,
-        at: null,
-        source: null,
-        card: SOCIAL_CARD[s.via],
-      };
-    }),
-    // Google's and TikTok's own sign-ins, where this server has them.
-    ...(google !== null && (google.configured || google.connection !== null)
-      ? [
-          signIn(
-            "google_business_reviews",
-            "Google Business Profile",
-            google.connection,
-            google.last_read?.at ?? null,
-          ),
-        ]
-      : []),
-    ...(gads !== null && (gads.configured || gads.connection !== null)
-      ? [signIn("google_ads", "Google Ads", gads.connection, gads.last_read?.at ?? null)]
-      : []),
-    ...(ttads !== null && (ttads.configured || ttads.connection !== null)
-      ? [signIn("tiktok_ads", "TikTok Ads", ttads.connection, ttads.last_read)]
-      : []),
-  ];
-  const parts = listParts(rows, view.first ?? []);
-  const lead = parts.connected.find((r) => r.broken) ?? parts.start[0] ?? null;
-  const show = (where: GoTo) => {
-    setTab("write");
-    setGoTo(where);
-    setRestOpen(false);
-    setAsked(where.card);
-    setKept(new Set());
-  };
+      : exec.connections.flatMap((c) => {
+          const known = isWriteCard(c.provider)
+            ? (WRITE_CARDS[c.provider].name ?? t(`write.label.${c.provider}`))
+            : c.label;
+          const names =
+            c.provider === "meta_publish" && page?.instagram === true
+              ? [known, "Instagram"]
+              : [known];
+          return names.map((label) => ({ ...c, label }));
+        });
 
   const execCard = (id: "meta_ads" | "meta_publish" | "shopify_write"): ReactNode =>
     exec !== null && exec.providers.some((p) => p.id === id) ? (
@@ -1515,90 +1256,250 @@ export function ConnectionsScreen() {
       <EmailCampaignSection view={email} onChanged={() => changed("email_campaign", loadEmail)} />
     ),
   };
-  const places = writePlaces({
-    drawn: (Object.keys(cards) as WriteCardId[]).filter((id) => Boolean(cards[id])),
-    // The write side's own list, and each card's own word where that couldn't be read.
-    held: new Set([
-      ...held.map((c) => c.provider),
-      ...(instagram?.connection ? ["instagram_publish"] : []),
-      ...(tiktok?.connection ? ["tiktok_publish"] : []),
-      ...(ttads?.connection ? ["tiktok_ads"] : []),
-      ...(google?.connection ? ["google_business_reviews"] : []),
-      ...(gads?.connection ? ["google_ads"] : []),
-      ...(email?.connection ? ["email_campaign"] : []),
-    ]),
-    raisable: new Set(more.map((r) => r.write)),
-    asked,
-    // A sign-in waiting for its account to be picked is not folded away.
-    kept: new Set([
-      ...kept,
-      ...(google?.pick ? ["google_business_reviews"] : []),
-      ...(gads?.pick ? ["google_ads"] : []),
-    ]),
-  });
-  /** One card, in its own lock: the fold's button beside it works for every role. */
-  const slot = (id: WriteCardId, folded = false) => (
-    <fieldset key={id} className="role-lock cn-slot" disabled={consentWhy !== null} hidden={folded}>
-      {cards[id]}
-    </fieldset>
-  );
-  // One list, so a card that moves within it keeps what it says and what was typed.
-  const writeList: ReactNode[] = [
-    // Nothing given yet needs no line of its own over what could be: it is only said.
-    <h2
-      key="given"
-      className={
-        places.given.length === 0 && places.next.length > 0 && exec !== null
-          ? "sr-only"
-          : "cn-group-title"
-      }
-      id="cn-write-start"
-      tabIndex={-1}
-    >
-      {places.given.length > 0
-        ? t("write.given")
-        : t(exec === null ? "headline.writesUnknown" : "write.none")}
-    </h2>,
-    ...places.given.map((id) => slot(id)),
-  ];
-  if (places.next.length > 0) {
-    writeList.push(
-      <h2 key="next" className="cn-group-title">
-        {t("raise.title")}
-      </h2>,
-      ...places.next.map((id) => slot(id)),
-    );
+  // The write side's own list, and each card's own word where that couldn't be read.
+  const writeStatus = new Map<string, Connection["status"]>();
+  for (const [id, own] of [
+    ["instagram_publish", instagram?.connection],
+    ["tiktok_publish", tiktok?.connection],
+    ["tiktok_ads", ttads?.connection],
+    ["google_business_reviews", google?.connection],
+    ["google_ads", gads?.connection],
+    ["email_campaign", email?.connection],
+  ] as const) {
+    if (own && own.status !== "disconnected") writeStatus.set(id, own.status);
   }
-  if (places.rest.length > 0) {
-    writeList.push(
-      <h2 key="rest" className="cn-group-title">
-        <button
-          type="button"
-          className="cn-rest"
-          id="cn-write-rest"
-          aria-expanded={restOpen}
-          onClick={() => setRestOpen(!restOpen)}
-        >
-          {t("write.rest", { count: places.rest.length })}
-        </button>
-      </h2>,
+  for (const c of held) writeStatus.set(c.provider, c.status);
+  const named = wanted ?? [];
+  const rows = listRows(
+    {
+      providers: view.providers,
+      live,
+      writes: [...writeStatus].map(([provider, status]) => ({ provider, status })),
+      drawn: new Set((Object.keys(cards) as WriteCardId[]).filter((id) => Boolean(cards[id]))),
+      metaHasInstagram: page?.instagram === true,
+      instagram,
+      tiktok,
+      google: google === null ? null : { ...google, last_read: google.last_read?.at ?? null },
+      gads: gads === null ? null : { ...gads, last_read: gads.last_read?.at ?? null },
+      ttads,
+      email,
+      shown,
+      wanted: named,
+    },
+    t,
+    locale,
+    now,
+  );
+  const title = headline(rows, writes, t, locale);
+  const parts = pageParts(rows, view.first ?? [], named);
+  const lead = leadRow(parts);
+  const done = wantedDone(named);
+  const needOf = (id: string): Need => {
+    const said = named.find((w) => w.id === id);
+    return said === undefined ? null : said.state === "not_needed" ? "not_needed" : "own";
+  };
+  const need = async (row: ListRow, needed: boolean) => {
+    const kept = await sayNeeded(row.id, needed);
+    if (kept) {
+      // The row has moved to another heading, and the keyboard's place went with it.
+      const heading = document.getElementById("cn-panel-title");
+      if (heading !== null) heading.tabIndex = -1;
+      heading?.focus({ preventScroll: true });
+    }
+    setNotice(!kept ? t("need.failed") : needed ? null : t("need.off", { label: row.label }));
+  };
+  const openRow = (id: string | null) => {
+    setOpen(id);
+    setConfirming(null);
+    setRenewing(null);
+    setRenewed(null);
+  };
+  /** A row's own button: what is under it opens, with the form where that is what was asked for. */
+  const press = (row: ListRow) => {
+    if (open === row.id) {
+      openRow(null);
+      return;
+    }
+    openRow(row.id);
+    const { card } = row;
+    if (card === null) return;
+    const readBroken =
+      row.source?.connection != null &&
+      needsFixing(row.source.connection.status, row.source.connection.last_error);
+    if (row.source === null) {
+      if (!row.held || row.broken) setGoTo({ row: null, card, form: true, bring: null });
+    } else if (row.broken && !readBroken) {
+      setGoTo({ row: null, card, form: true, bring: "card" });
+    }
+  };
+
+  const arrive = (search: string) => {
+    const land = landingLater(search);
+    if (land === null) return;
+    const { row, card } = land;
+    if (row !== null) openRow(row);
+    if (card !== null) setShown((k) => new Set(k).add(card));
+    setGoTo(land);
+  };
+
+  /** What opens under a row: the key that reads it, and its permission to change things. */
+  const under = (r: ListRow, isOpen: boolean): ReactNode => {
+    const c = r.source?.connection ?? null;
+    const provider = r.source?.provider ?? null;
+    return (
+      <>
+        {isOpen && r.source !== null && (
+          <fieldset className="role-lock" disabled={connectWhy !== null}>
+            {c !== null ? (
+              <SourceSettings
+                connection={c}
+                provider={provider}
+                busy={busy === c.id}
+                confirming={confirming === c.id}
+                progress={progress?.id === c.id && progress.from === "row" ? progress : null}
+                note={rowNote?.id === c.id ? rowNote.text : null}
+                onSync={() => void syncNow(c, "row")}
+                onAskDisconnect={() => {
+                  setRenewing(null);
+                  setConfirming(c.id);
+                }}
+                onNewKey={() => {
+                  const point = c.last_error === null ? null : refusedAt(c.last_error);
+                  setRenewing({
+                    step:
+                      point !== null && isConnectId(c.provider) ? stepAt(c.provider, point) : null,
+                  });
+                  setConfirming(c.id);
+                }}
+                onCancel={() => {
+                  setRenewing(null);
+                  setConfirming(null);
+                }}
+                onDisconnect={() => void disconnectOne(c)}
+              />
+            ) : provider !== null ? (
+              <ConnectPanel
+                provider={provider}
+                start={renewed?.row === r.id ? renewed.step : null}
+                onConnected={async (made) => {
+                  setOpen(null);
+                  setRenewed(null);
+                  // The form that was just sent may have been a long way down.
+                  document.querySelector(".cn-screen")?.scrollIntoView({ block: "start" });
+                  await load();
+                  if (made !== null) void syncNow(made, "top", true);
+                }}
+                cameBack={cameBack}
+                googleFailed={googleFailed?.provider === r.id ? googleFailed : null}
+                onGoogle={async (made, failed) => {
+                  // The one that didn't connect stays open, with why.
+                  setGoogleFailed(failed);
+                  setOpen(failed?.provider ?? null);
+                  setRenewed(null);
+                  document.querySelector(".cn-screen")?.scrollIntoView({ block: "start" });
+                  await load();
+                  // One after the other: each says how its first read went.
+                  void (async () => {
+                    for (const c of made) await syncNow(c, "top", true);
+                  })();
+                }}
+              />
+            ) : null}
+          </fieldset>
+        )}
+        {r.through !== null && (
+          <div className="cn-part">
+            <p className="cn-change-line">{t("change.through")}</p>
+            <button
+              type="button"
+              className="prop-btn"
+              onClick={() => {
+                openRow(r.through);
+                setGoTo({ row: null, card: "meta_publish", form: true, bring: "card" });
+              }}
+            >
+              {t("change.openFacebook")}
+            </button>
+          </div>
+        )}
+        {r.card !== null && (
+          // Drawn while its row is closed too: what was typed, and what it says, stays.
+          <div
+            className={r.source === null ? "cn-part cn-only" : "cn-part"}
+            hidden={!showsChanges(r, new Set(writeStatus.keys()), shown)}
+          >
+            {consentWhy !== null && (
+              <p className="cn-note" role="note">
+                {consentWhy}
+              </p>
+            )}
+            <fieldset className="role-lock" disabled={consentWhy !== null}>
+              {cards[r.card]}
+            </fieldset>
+          </div>
+        )}
+        {/* Guided page set-up: for an owner with no Page yet. It reads and copies only, so it
+            sits outside the lock that keeps a manager from granting write access. */}
+        {r.id === "facebook" && (
+          <div className="cn-part">
+            <PageSetupSection onRead={setPage} />
+          </div>
+        )}
+      </>
     );
-    for (const group of PLATFORM_GROUPS) {
-      const ids = places.rest.filter((id) => platformGroup(id) === group);
-      if (ids.length === 0) continue;
-      if (restOpen) {
-        writeList.push(
-          <h3 key={group} className="cn-group-title">
-            {t(`group.${group}`)}
-          </h3>,
-        );
-      }
-      writeList.push(...ids.map((id) => slot(id, !restOpen)));
+  };
+
+  // One list with its headings between the rows, so a row that moves to another
+  // heading keeps what it says and what was typed in it.
+  const list: ReactNode[] = [];
+  for (const part of PAGE_PARTS) {
+    if (parts[part].length === 0) continue;
+    list.push(
+      <tr key={`part:${part}`} className={part === "yours" ? "cn-group own" : "cn-group"}>
+        <th colSpan={3}>
+          {t(part === "connected" ? "group.connected" : `panel.${part}`)}
+          {part === "yours" && done.total > 0 && (
+            <span className="cn-group-count">
+              {done.done
+                ? t("panel.yoursDone")
+                : t("panel.yoursCount", { connected: done.connected, total: done.total })}
+            </span>
+          )}
+        </th>
+      </tr>,
+    );
+    for (const r of parts[part]) {
+      const isOpen = open === r.id;
+      list.push(
+        <Fragment key={r.id}>
+          <PlatformRow
+            row={r}
+            lead={r === lead && connectWhy === null}
+            open={isOpen}
+            need={needOf(r.id)}
+            give={couldGive(r, more)}
+            onPress={() => press(r)}
+            onGive={() => {
+              openRow(r.id);
+              if (r.card !== null) setGoTo({ row: null, card: r.card, form: true, bring: "card" });
+            }}
+            onNeed={connectWhy === null ? (needed) => void need(r, needed) : null}
+          />
+          {(isOpen || r.card !== null || r.id === "facebook") && (
+            <tr className="cn-open" id={`cn-row-${r.id}`} hidden={!isOpen}>
+              <td colSpan={3}>{under(r, isOpen)}</td>
+            </tr>
+          )}
+        </Fragment>,
+      );
     }
   }
 
   return (
     <main className="screen cn-screen">
+      <Suspense fallback={null}>
+        <LaterAddress onArrive={arrive} />
+      </Suspense>
       <PageHead kicker={<BusinessKicker screen="connections" />} title={title} />
 
       {notice !== null && (
@@ -1635,214 +1536,59 @@ export function ConnectionsScreen() {
         </div>
       )}
 
-      <Tabs
-        id="cn"
-        label={t("tabs.label")}
-        tabs={[
-          { key: "read", label: t("tabs.read"), count: counts.read },
-          { key: "files", label: t("tabs.files") },
-          { key: "write", label: t("tabs.write"), count: counts.write },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
-
-      {/* Each part stays in the page while another is open: a file half pasted is not lost. */}
-      <TabPanel
-        id="cn"
-        tab="read"
-        open={tab === "read"}
-        keep
-        className={more.length > 0 ? "cn-two" : ""}
-      >
-        <p className="sr-only" role="status">
-          {raisedNames.length > 0 && t("raise.added", { label: labelList(raisedNames, locale) })}
-        </p>
-        <RaiseCard
-          rows={more}
-          instagramApart={instagramApart}
-          why={consentWhy}
-          onRaise={(card) => show({ card, open: true })}
-        />
+      <section className="cs cn-panel" aria-labelledby="cn-panel-title">
+        <header className="cs-head">
+          <h2 className="cs-title" id="cn-panel-title">
+            {t("panel.platforms")}
+          </h2>
+        </header>
         <fieldset className="role-lock" disabled={connectWhy !== null}>
-          <section className="cs cn-panel" aria-labelledby="cn-panel-title">
-            <header className="cs-head">
-              <h2 className="cs-title" id="cn-panel-title">
-                {t("panel.platforms")}
-              </h2>
-            </header>
-            <OwnPages place="connections" />
-            <div className="cn-table-wrap">
-              <table className="rt cn-table">
-                <thead className="sr-only">
-                  <tr>
-                    <th scope="col">{t("panel.source")}</th>
-                    <th scope="col">{t("panel.lastRead")}</th>
-                    <th scope="col">{t("panel.action")}</th>
-                  </tr>
-                </thead>
-                {(["connected", "start", "more"] as const).map((part) => {
-                  const listed = parts[part];
-                  if (listed.length === 0) return null;
-                  return (
-                    <tbody key={part} className={part === "connected" ? "cn-on" : "cn-off"}>
-                      <tr className="cn-group">
-                        <th colSpan={3} scope="rowgroup">
-                          {t(part === "connected" ? "group.connected" : `panel.${part}`)}
-                        </th>
-                      </tr>
-                      {listed.map((r) => {
-                        const { card } = r;
-                        const c = r.source?.connection ?? null;
-                        const provider = r.source?.provider ?? null;
-                        const isOpen = r.source !== null && open === r.id;
-                        const panelId = `cn-row-${r.id}`;
-                        return (
-                          <Fragment key={r.id}>
-                            <PlatformRow
-                              row={r}
-                              lead={r === lead}
-                              open={r.source === null ? null : isOpen}
-                              onPress={() => {
-                                if (card !== null) {
-                                  show({ card, open: !r.held || r.broken });
-                                  return;
-                                }
-                                setOpen(isOpen ? null : r.id);
-                                setConfirming(null);
-                                setRenewing(null);
-                                setRenewed(null);
-                              }}
-                            />
-                            {isOpen && (
-                              <tr className="cn-open" id={panelId}>
-                                <td colSpan={3}>
-                                  {c !== null ? (
-                                    <SourceSettings
-                                      connection={c}
-                                      provider={provider}
-                                      busy={busy === c.id}
-                                      confirming={confirming === c.id}
-                                      progress={
-                                        progress?.id === c.id && progress.from === "row"
-                                          ? progress
-                                          : null
-                                      }
-                                      note={rowNote?.id === c.id ? rowNote.text : null}
-                                      onSync={() => void syncNow(c, "row")}
-                                      onAskDisconnect={() => {
-                                        setRenewing(null);
-                                        setConfirming(c.id);
-                                      }}
-                                      onNewKey={() => {
-                                        const point =
-                                          c.last_error === null ? null : refusedAt(c.last_error);
-                                        setRenewing({
-                                          step:
-                                            point !== null && isConnectId(c.provider)
-                                              ? stepAt(c.provider, point)
-                                              : null,
-                                        });
-                                        setConfirming(c.id);
-                                      }}
-                                      onCancel={() => {
-                                        setRenewing(null);
-                                        setConfirming(null);
-                                      }}
-                                      onDisconnect={() => void disconnectOne(c)}
-                                    />
-                                  ) : provider !== null ? (
-                                    <ConnectPanel
-                                      provider={provider}
-                                      onStart={() => setRaisedNow([])}
-                                      start={renewed?.row === r.id ? renewed.step : null}
-                                      onConnected={async (made) => {
-                                        setOpen(null);
-                                        setRenewed(null);
-                                        // The form that was just sent may have been a long way down.
-                                        document
-                                          .querySelector(".cn-screen")
-                                          ?.scrollIntoView({ block: "start" });
-                                        await load();
-                                        setConnected(r.id);
-                                        if (made !== null) void syncNow(made, "top", true);
-                                      }}
-                                      cameBack={cameBack}
-                                      googleFailed={
-                                        googleFailed?.provider === r.id ? googleFailed : null
-                                      }
-                                      onGoogle={async (made, failed) => {
-                                        // The one that didn't connect stays open, with why.
-                                        setGoogleFailed(failed);
-                                        setOpen(failed?.provider ?? null);
-                                        setRenewed(null);
-                                        document
-                                          .querySelector(".cn-screen")
-                                          ?.scrollIntoView({ block: "start" });
-                                        await load();
-                                        setConnected(made[0]?.provider ?? null);
-                                        // One after the other: each says how its first read went.
-                                        void (async () => {
-                                          for (const c of made) await syncNow(c, "top", true);
-                                        })();
-                                      }}
-                                    />
-                                  ) : null}
-                                </td>
-                              </tr>
-                            )}
-                          </Fragment>
-                        );
-                      })}
-                    </tbody>
-                  );
-                })}
-              </table>
-            </div>
-            <footer className="cs-foot cn-foot">
-              {past.length > 0 && (
-                <ul className="cn-past">
-                  {past.map((c) => (
-                    <li key={c.id}>
-                      <span className="cn-past-at">
-                        {storedDay(c.disconnected_at ?? c.created_at, locale)}
-                      </span>{" "}
-                      {t("panel.past", { label: c.label })}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              <Fold>
-                <p>{t("panel.readOnly")}</p>
-                <p>{t("panel.foot")}</p>
-              </Fold>
-            </footer>
-          </section>
+          <OwnPages place="connections" />
         </fieldset>
-      </TabPanel>
+        <div className="cn-table-wrap">
+          <table className="rt cn-table">
+            <thead className="sr-only">
+              <tr>
+                <th scope="col">{t("panel.source")}</th>
+                <th scope="col">{t("panel.lastRead")}</th>
+                <th scope="col">{t("panel.action")}</th>
+              </tr>
+            </thead>
+            <tbody>{list}</tbody>
+          </table>
+        </div>
+        <footer className="cs-foot cn-foot">
+          {past.length > 0 && (
+            <ul className="cn-past">
+              {past.map((c) => (
+                <li key={c.id}>
+                  <span className="cn-past-at">
+                    {storedDay(c.disconnected_at ?? c.created_at, locale)}
+                  </span>{" "}
+                  {t("panel.past", { label: c.label })}
+                </li>
+              ))}
+            </ul>
+          )}
+          <Fold>
+            <p>{t("panel.readOnly")}</p>
+            <p>{t("panel.foot")}</p>
+          </Fold>
+        </footer>
+      </section>
 
-      <TabPanel id="cn" tab="files" open={tab === "files"} keep>
+      {/* Bookings (specs/bookings.md §5) and bank statements: a file from the owner, read once. */}
+      <section className="cn-files" id="cn-files" aria-labelledby="cn-files-title">
+        <h2 className="cn-group-title" id="cn-files-title">
+          {t("panel.files")}
+        </h2>
         <fieldset className="role-lock" disabled={connectWhy !== null}>
-          {/* Bookings (specs/bookings.md §5): an export from any booking system, read once. */}
           <div className="cn-pairs">
             <BookingsImportSection />
             <BankStatementSection />
           </div>
         </fieldset>
-      </TabPanel>
-
-      <TabPanel id="cn" tab="write" open={tab === "write"} keep>
-        {/* Guided page set-up: for an owner with no Page yet. It reads and copies only, so it
-            sits outside the lock that keeps a manager from granting write access. */}
-        <PageSetupSection onRead={setPage} />
-        {consentWhy !== null && (
-          <p className="cn-banner" role="note">
-            {consentWhy}
-          </p>
-        )}
-        {/* P3-20h: write access, visibly apart from what is read. What is given comes first. */}
-        <div className="cn-pairs cn-writes">{writeList}</div>
-      </TabPanel>
+      </section>
     </main>
   );
 }

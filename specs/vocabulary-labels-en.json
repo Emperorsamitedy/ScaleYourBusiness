@@ -93,6 +93,14 @@
       "offline_print": "Flyers, posters, newspapers",
       "events": "Events and fairs"
     },
+    "marketing_platform": {
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (Search and Maps)",
+      "website": "Your own website",
+      "whatsapp": "WhatsApp",
+      "linkedin": "LinkedIn"
+    },
     "payment_provider": {
       "stripe": "Stripe",
       "paypal": "PayPal",

@@ -1,16 +1,17 @@
-// The walk (TASKS-MARKETING G-4, G-5): one screen at a time, the device's own
-// version of it, the place kept in the browser, the result at the end, and a
-// guide's faults named.
+// The walk (TASKS-MARKETING G-4, G-5; TASKS-TEDI 141): one screen at a time, a
+// real picture or words that say which page and where on it, never a drawing;
+// the device's own version, the place kept in the browser, the result at the
+// end, and a guide's faults named.
 
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../../../messages/en.json";
-import { Guide, guideFaults, sayGuide, sceneFault } from "./index";
-import type { ConnectGuide, Device, GuideStep, Scene, WalkStep } from "./index";
-import { DOTS } from "./scene";
+import { Guide, guideFaults, sayGuide } from "./index";
+import type { ConnectGuide, Device, GuideStep, Place, WalkStep } from "./index";
+import { looksLikeKey } from "./key-like";
 import { BoxBeside } from "./box";
 import type { ShotIndex } from "./shots";
 import { NARROW, WIDE } from "./shots";
@@ -22,28 +23,11 @@ const CSS = readFileSync(new URL("../../../app/connect-guide.css", import.meta.u
 // Put together here so no test file holds anything shaped like a real key.
 const MADE_UP_KEY = ["rk", "test", "abc123def456ghi789"].join("_");
 
-const PRESS: Scene = {
+const KEYS_PAGE: Place = {
   address: "dashboard.example.com/apikeys",
-  title: "API keys",
-  rows: [{ kind: "button", text: "Create key", target: true }],
-  action: "press",
-};
-const PASTE: Scene = {
-  address: "dashboard.example.com/new",
-  title: "New key",
-  rows: [{ kind: "field", text: "Name", typed: "ScaleX", target: true, keys: ["Ctrl", "V"] }],
-  action: "type",
-};
-const MAC_PASTE: Scene = {
-  ...PASTE,
-  rows: [{ kind: "field", text: "Name", typed: "ScaleX", target: true, keys: ["Cmd", "V"] }],
-};
-const FOLDER: Scene = {
-  address: "Downloads",
-  title: "Choose a file",
-  rows: [{ kind: "file", text: "key-file.json", target: true }],
-  action: "choose",
-  frame: "files",
+  top: "API keys",
+  where: "At the top right.",
+  then: "A short form.",
 };
 
 const OPEN: WalkStep = {
@@ -51,10 +35,8 @@ const OPEN: WalkStep = {
   name: "Open your keys",
   expect: "A page called API keys.",
   do: "Press Create key.",
-  scene: PRESS,
-  variants: [
-    { when: "It asks for a password first.", do: "Type your own password.", scene: FOLDER },
-  ],
+  place: KEYS_PAGE,
+  variants: [{ when: "It asks for a password first.", do: "Type your own password." }],
   stuck: [{ says: "You don't have access.", do: "Ask the account's owner." }],
 };
 const PASTE_STEP: WalkStep = {
@@ -62,14 +44,13 @@ const PASTE_STEP: WalkStep = {
   name: "Name the key",
   expect: "An empty box called Name.",
   do: "Press Ctrl and V.",
-  scene: PASTE,
-  label: "The Name box",
-  devices: { mac: { do: "Press Cmd and V.", scene: MAC_PASTE } },
+  place: { address: "dashboard.example.com", where: "The first box." },
+  devices: { mac: { do: "Press Cmd and V." } },
 };
 const GUIDE: ConnectGuide = {
   id: "example",
   steps: [OPEN, PASTE_STEP],
-  done: { platform: "Example", boxes: [{ name: "Secret key" }] },
+  done: { platform: "Example", form: true },
 };
 
 const inEnglish = (node: React.ReactNode): string =>
@@ -85,27 +66,29 @@ const view = (at: number, device: Device | null = null, guide = GUIDE): string =
   inEnglish(createElement(WalkView, { guide, at, device, onGo: () => {}, onDevice: () => {} }));
 const count = (html: string, part: string): number => html.split(part).length - 1;
 
-/** What is under the picture shown, and that picture alone. */
-const slide = (html: string): string =>
-  html.split('<div class="gv-slide"').find((part, i) => i > 0 && !part.startsWith(" inert")) ?? "";
+/** The screen shown, and that one alone. */
+const slide = (html: string): string => {
+  const own = html
+    .split('<div class="gv-slide"')
+    .find((part, i) => i > 0 && !part.slice(0, part.indexOf(">")).includes("inert"));
+  return own?.split('<div class="gw-under"')[0] ?? "";
+};
 
-describe("one picture at a time", () => {
-  it("shows the step's picture with one instruction under it; what to see is folded away", () => {
+describe("one screen at a time", () => {
+  it("shows the step with one instruction under it, and no other step's words", () => {
     const html = view(0);
     expect(html).toContain("Step 1 of 3");
     expect(html).toContain("Press Create key.");
-    expect(slide(html)).toContain('aria-label="API keys: Create key"');
-    expect(slide(html)).not.toContain('aria-label="The Name box"');
-    expect(html.indexOf("A page called API keys.")).toBeGreaterThan(html.indexOf("<details"));
-    expect(html).not.toContain("An empty box called Name.");
+    expect(slide(html)).toContain("A page called API keys.");
+    expect(slide(html)).not.toContain("An empty box called Name.");
   });
 
-  it("the pictures beside it are ready but can't be reached, and no other is drawn", () => {
+  it("the screens beside it are ready but can't be reached, and no other is there", () => {
     const long = { ...GUIDE, steps: [OPEN, PASTE_STEP, { ...OPEN, id: "again" }] };
     const html = view(0, null, long);
     expect(count(html, 'class="gv-slide"')).toBe(4);
-    expect(count(html, 'class="gv-slide" inert=""')).toBe(3);
-    expect(count(html, "gv-drawn")).toBe(2);
+    expect(count(html, 'inert=""')).toBe(3);
+    expect(count(html, "<dl")).toBe(2);
   });
 
   it("Back only after the first step, Done only before the last", () => {
@@ -155,7 +138,54 @@ describe("one picture at a time", () => {
     ]) {
       expect(html).toContain(words);
     }
-    expect(html).toContain('aria-label="Choose a file: key-file.json"');
+  });
+});
+
+describe("a step with no picture", () => {
+  it("says which page it is, by its address and its top, and what it shows", () => {
+    const html = slide(view(0));
+    expect(html).toContain("<dt>Am I on the right page?</dt>");
+    expect(html).toContain(
+      'The address starts with <strong class="gk-address">dashboard.example.com/apikeys</strong>',
+    );
+    expect(html).toContain("At the top it says <strong>API keys</strong>");
+  });
+
+  it("says where on it to look, and what comes after", () => {
+    const html = slide(view(0));
+    expect(html).toContain("<dt>Where is it?</dt>");
+    expect(html).toContain("At the top right.");
+    expect(html).toContain("A short form.");
+    expect(html.indexOf("Where is it?")).toBeGreaterThan(html.indexOf("A page called API keys."));
+  });
+
+  it("leaves out what isn't known, and guesses nothing", () => {
+    const html = slide(view(1));
+    expect(html).toContain("The first box.");
+    expect(html).not.toContain("At the top it says");
+    expect(html).not.toContain("After that:");
+    const nowhere = { ...PASTE_STEP, place: { where: "The newest file." } };
+    const file = slide(view(0, null, { ...GUIDE, steps: [nowhere] }));
+    expect(file).not.toContain("The address starts with");
+    expect(file).toContain("Am I on the right page?");
+  });
+
+  it("shows no picture and draws none", () => {
+    for (const at of [0, 1, 2]) {
+      expect(view(at)).not.toContain("<img");
+      expect(view(at)).not.toMatch(/Drawing|class="g[cv]-(?!slide)|role="img"/);
+      // The only pictures of code are the small signs on buttons.
+      expect(slide(view(at))).not.toContain("<svg");
+    }
+    for (const gone of ["GuideClip.tsx", "scene.ts", "../guide-scenes.ts"]) {
+      expect(existsSync(new URL(gone, import.meta.url)), gone).toBe(false);
+    }
+    expect(existsSync(new URL("ShotPicture.tsx", import.meta.url))).toBe(true);
+  });
+
+  it("isn't said twice: the page's line is in the step, not behind the fold too", () => {
+    expect(count(view(0), "A page called API keys.")).toBe(1);
+    expect(view(0)).not.toContain("You should see");
   });
 });
 
@@ -180,14 +210,14 @@ describe("a real picture", () => {
       }),
     );
 
-  it("takes the drawing's place, named, loaded when near, with its ring", () => {
+  it("shows by itself once it is listed, named, loaded when near, with its ring", () => {
     const html = slide(real({ example: { open: shot } }));
     expect(html).toContain('src="/connect-guide/example/open.webp"');
-    expect(html).toContain('alt="API keys: Create key"');
+    expect(html).toContain('alt="API keys: Open your keys"');
     expect(html).toContain('loading="lazy"');
     expect(count(html, 'class="gs-mark"')).toBe(1);
     expect(html).toContain("--x:50%;--y:25%;--r:40%;--b:70%");
-    expect(html).not.toContain("Drawing");
+    expect(html).not.toContain("Am I on the right page?");
     // One place to press needs no number.
     expect(html).not.toContain("gs-n");
     // It opens large, and says so.
@@ -200,15 +230,19 @@ describe("a real picture", () => {
     expect(slide(real({ example: { open: two } }))).toMatch(/gs-n">1<.*gs-n">2</);
   });
 
-  it("without one the drawing says that it is a drawing", () => {
-    expect(slide(real({}))).toContain('<span class="gv-tag">Drawing</span>');
-    expect(slide(real({}))).not.toContain("<img");
+  it("keeps its page's words behind the fold, for whoever can't make it out", () => {
+    const html = real({ example: { open: shot } });
+    const fold = html.slice(html.indexOf("<details"));
+    for (const words of ["You should see", "A page called API keys.", "At the top right."]) {
+      expect(fold).toContain(words);
+    }
+    expect(fold).toContain("dashboard.example.com/apikeys");
+    expect(slide(real({}))).toContain("Am I on the right page?");
   });
 
-  it("with neither, what the page should show stands there, and isn't said twice", () => {
-    const html = view(0, null, { ...GUIDE, steps: [{ ...OPEN, scene: null }, PASTE_STEP] });
-    expect(slide(html)).toContain('<p class="gv-words">A page called API keys.</p>');
-    expect(count(html, "A page called API keys.")).toBe(1);
+  it("with words of its own for it, those name it", () => {
+    const named = { ...shot, alt_key: "walk.all" };
+    expect(slide(real({ example: { open: named } }))).toContain('alt="All steps"');
   });
 });
 
@@ -250,59 +284,42 @@ describe("ScaleX's own box beside the walk", () => {
       ),
     );
 
-  it("is where the walk ends, with no drawing of it", () => {
+  it("is where the walk ends, shown itself", () => {
     const html = beside(2);
     expect(html).toContain('data-box="yes"');
     expect(html).toContain(en.connections.walk.finish);
     expect(html).toContain("Fill this in, then press <strong>Connect Example</strong>.");
     expect(count(html, 'class="gv-slide"')).toBe(2);
-    expect(html).not.toContain("gc-stands");
   });
 
   it("is shown for a step that happens in it, and for no other", () => {
     const guide = { ...GUIDE, steps: [{ ...OPEN, here: true as const }, PASTE_STEP] };
     expect(beside(0, guide)).toContain("data-box");
     expect(beside(1, guide)).not.toContain("data-box");
-    // With no box beside it, the step keeps its drawing.
+    // With no box beside it, the step says where it is.
     expect(view(0, null, guide)).not.toContain("data-box");
   });
 
-  it("a sign-in ends on the platform's page, so its end stays drawn", () => {
+  it("a sign-in ends on the platform's page, so its end is told", () => {
     const html = beside(2, { ...GUIDE, done: { platform: "Example" } });
     expect(html).not.toContain("data-box");
-    expect(html).toContain("gc-connected");
+    expect(slide(html)).toContain("Example stands as connected in ScaleX.");
   });
 });
 
 describe("the result", () => {
-  it("the key as dots in ScaleX's box, its button, and the connection standing as connected", () => {
+  it("says how it stands once it is done, and what is left to press", () => {
     const html = view(2);
     expect(html).toContain("Step 3 of 3");
-    expect(html).toContain("Example stands as connected in ScaleX.");
+    expect(slide(html)).toContain("Example stands as connected in ScaleX.");
+    expect(count(html, "Example stands as connected in ScaleX.")).toBe(1);
     expect(html).toContain("<strong>Connect Example</strong>");
-    expect(html).toContain(">Drawing<");
-    expect(html).toMatch(/Secret key<\/span>.*?gc-first">•+<\/span>/);
-    expect(html).toMatch(/gc-button gc-spot">Connect Example/);
-    expect(html).toMatch(/gc-connected">.*connected<\/span>/);
   });
 
-  it("a key given by mistake is dots; what is no key may be read", () => {
-    const boxes = [
-      { name: "Secret key", typed: MADE_UP_KEY },
-      { name: "Store address", typed: "your-shop.example.com" },
-    ];
-    const html = view(2, null, { ...GUIDE, done: { platform: "Example", boxes } });
-    expect(html).not.toContain(MADE_UP_KEY);
-    expect(html).toContain(DOTS);
-    expect(html).toContain("your-shop.example.com");
-  });
-
-  it("where you sign in on the platform's page there is no box and no button to press", () => {
+  it("where you sign in on the platform's page there is no button of ScaleX's to press", () => {
     const html = view(2, null, { ...GUIDE, done: { platform: "Example" } });
     expect(html).toContain("Allow it on Example’s own page.");
-    expect(slide(html)).not.toContain("gc-box");
-    expect(slide(html)).not.toContain("gc-ring");
-    expect(html).toContain("gc-connected");
+    expect(html).not.toContain("Connect Example");
   });
 
   it("a platform's own words come before the guide's", () => {
@@ -317,9 +334,7 @@ describe("the result", () => {
 describe("the device", () => {
   it("shows its own version, and the step's where it has none", () => {
     expect(view(1, "mac")).toContain("Press Cmd and V.");
-    expect(view(1, "mac")).toContain('gc-key">Cmd<');
     expect(view(1, "mac")).toContain("An empty box called Name.");
-    expect(slide(view(1, "mac"))).toContain('aria-label="New key: Name"');
     expect(view(1, "windows")).toContain("Press Ctrl and V.");
     expect(view(1, null)).toContain("Press Ctrl and V.");
   });
@@ -337,13 +352,14 @@ describe("the device", () => {
     expect(view(1, "mac")).not.toContain("Computer</option>");
   });
 
-  it("a picture of its own is not named after the step's", () => {
-    expect(versionOf(PASTE_STEP, "mac").label).toBeUndefined();
-    expect(versionOf(PASTE_STEP, "linux").label).toBe("The Name box");
-    const wordsOnly: WalkStep = { ...PASTE_STEP, devices: { phone: { do: "Hold the box." } } };
-    expect(versionOf(wordsOnly, "phone")).toMatchObject({ label: "The Name box", scene: PASTE });
-    const without: WalkStep = { ...PASTE_STEP, devices: { phone: { scene: null } } };
-    expect(versionOf(without, "phone").scene).toBeNull();
+  it("with a screen of its own, says its own place", () => {
+    const place: Place = { where: "The three lines at the top right." };
+    const own: WalkStep = { ...OPEN, devices: { phone: { place } } };
+    expect(versionOf(own, "phone").place).toBe(place);
+    expect(versionOf(own, "mac").place).toBe(KEYS_PAGE);
+    const html = slide(view(0, "phone", { ...GUIDE, steps: [own] }));
+    expect(html).toContain("The three lines at the top right.");
+    expect(html).not.toContain("dashboard.example.com");
   });
 });
 
@@ -400,17 +416,22 @@ describe("a guide written as catalogue keys", () => {
         name: "a.name",
         expect: "a.expect",
         do: "a.do",
-        scene: PRESS,
+        place: { address: "say:a.at", top: "API keys", where: "a.where", then: "a.next" },
         open: { name: "say:a.open", address: "example.com" },
         here: true,
-        variants: [{ when: "a.when", do: "a.then", scene: FOLDER }],
+        variants: [{ when: "a.when", do: "a.then" }],
         stuck: [{ says: "a.says", do: "a.fix" }],
         devices: {
-          mac: { do: "a.mac", scene: null, open: null, stuck: [{ says: "a.m1", do: "a.m2" }] },
+          mac: {
+            do: "a.mac",
+            place: { where: "a.mac_where" },
+            open: null,
+            stuck: [{ says: "a.m1", do: "a.m2" }],
+          },
         },
       },
     ],
-    done: { platform: "Example", boxes: [{ name: "box", typed: "x.example.com" }], button: "go" },
+    done: { platform: "say:platform", name: "done.name", form: true, button: "go" },
   };
 
   it("has every key said and everything else as it was", () => {
@@ -423,81 +444,30 @@ describe("a guide written as catalogue keys", () => {
           name: "text a.name",
           expect: "rich a.expect",
           do: "rich a.do",
-          scene: PRESS,
+          place: {
+            address: "text a.at",
+            top: "API keys",
+            where: "rich a.where",
+            then: "rich a.next",
+          },
           open: { name: "text a.open", address: "example.com" },
           here: true,
-          variants: [{ when: "rich a.when", do: "rich a.then", scene: FOLDER }],
+          variants: [{ when: "rich a.when", do: "rich a.then" }],
           stuck: [{ says: "rich a.says", do: "rich a.fix" }],
           devices: {
             mac: {
               do: "rich a.mac",
-              scene: null,
+              place: { where: "rich a.mac_where" },
               open: null,
               stuck: [{ says: "rich a.m1", do: "rich a.m2" }],
             },
           },
         },
       ],
-      done: {
-        platform: "Example",
-        boxes: [{ name: "text box", typed: "x.example.com" }],
-        button: "text go",
-      },
+      done: { platform: "text platform", name: "text done.name", form: true, button: "text go" },
     });
-  });
-});
-
-describe("a picture's own words", () => {
-  const said = sayGuide(
-    {
-      id: "file",
-      steps: [
-        {
-          id: "a",
-          name: "a.name",
-          expect: "a.expect",
-          do: "a.do",
-          label: "say:a.label",
-          scene: {
-            address: "example.com",
-            title: "say:a.title",
-            rows: [{ kind: "field", text: "CSV", typed: "say:a.typed", target: true }],
-            action: "type",
-          },
-        },
-      ],
-      done: {
-        platform: "say:platform",
-        name: "done.name",
-        stands: "done.stands",
-        label: "done.label",
-        boxes: [{ name: "box", typed: "say:box.typed" }],
-      },
-    },
-    { text: (k) => `text ${k}`, rich: (k) => `rich ${k}` },
-  );
-
-  it("are the catalogue's where they say so, the platform's own elsewhere", () => {
-    expect(said.steps[0]?.scene).toEqual({
-      address: "example.com",
-      title: "text a.title",
-      rows: [{ kind: "field", text: "CSV", typed: "text a.typed", target: true }],
-      action: "type",
-    });
-    expect(said.steps[0]?.label).toBe("text a.label");
-    expect(said.done).toEqual({
-      platform: "text platform",
-      name: "text done.name",
-      stands: "text done.stands",
-      label: "text done.label",
-      boxes: [{ name: "text box", typed: "text box.typed" }],
-    });
-  });
-
-  it("the end of what is no connection has a name of its own", () => {
     const html = view(1, null, said);
     expect(html).toContain("text done.name");
-    expect(html).toContain("text done.stands");
     expect(html).not.toContain(en.connections.walk.doneName);
     expect(view(2)).toContain(en.connections.walk.doneName);
   });
@@ -506,41 +476,36 @@ describe("a picture's own words", () => {
 describe("a guide's faults", () => {
   it("a right guide has none", () => {
     expect(guideFaults(GUIDE)).toEqual([]);
-    expect(sceneFault(FOLDER)).toBeNull();
-    expect(sceneFault(MAC_PASTE)).toBeNull();
+    // An address may be told in words where it is the owner's own.
+    const own = { ...OPEN, place: { address: "your shop’s address", where: "At the top." } };
+    expect(guideFaults({ ...GUIDE, steps: [own] })).toEqual([]);
   });
 
-  it("each is named with its step, wherever the picture is", () => {
-    const bad: Scene = { ...PRESS, rows: [{ kind: "button", text: "Save" }] };
+  it("each is named with its step, the devices' own too", () => {
+    const at = (place: Partial<Place>, device?: Device): string[] => {
+      const own = { ...KEYS_PAGE, ...place };
+      const step =
+        device === undefined ? { place: own } : { devices: { [device]: { place: own } } };
+      return guideFaults({ ...GUIDE, steps: [{ ...OPEN, ...step }] });
+    };
     expect(guideFaults({ ...GUIDE, steps: [] })).toEqual(["example: no_steps"]);
     expect(guideFaults({ ...GUIDE, steps: [OPEN, OPEN] })).toEqual(["open: id_twice"]);
     expect(guideFaults({ ...GUIDE, steps: [{ ...OPEN, id: "done" }] })).toEqual(["done: id_taken"]);
-    expect(guideFaults({ ...GUIDE, steps: [{ ...OPEN, scene: bad }] })).toEqual([
-      "open: no_target",
-    ]);
-    expect(
-      guideFaults({
-        ...GUIDE,
-        steps: [
-          {
-            ...PASTE_STEP,
-            variants: [{ when: "", do: "", scene: bad }],
-            devices: { phone: { scene: bad } },
-          },
-        ],
-      }),
-    ).toEqual(["paste: no_target", "paste phone: no_target"]);
-    expect(
-      guideFaults({
-        ...GUIDE,
-        done: { platform: "Example", boxes: [{ name: "Key", typed: MADE_UP_KEY }] },
-      }),
-    ).toEqual(["done: key_in_words"]);
+    expect(at({ where: " " })).toEqual(["open: no_place"]);
+    expect(at({ then: "" }, "phone")).toEqual(["open phone: no_place"]);
+    expect(at({ address: "https://example.com" })).toEqual(["open: not_an_address"]);
+    expect(at({ address: "example.com?id=4" })).toEqual(["open: not_an_address"]);
+    expect(at({ address: `example.com/${MADE_UP_KEY}` })).toEqual(["open: key_in_words"]);
+    expect(at({ top: MADE_UP_KEY })).toEqual(["open: key_in_words"]);
   });
 
-  it("keys stand only where something is filled in or copied", () => {
-    const row = { kind: "button", text: "Save", target: true, keys: ["Ctrl", "S"] } as const;
-    expect(sceneFault({ ...PRESS, rows: [row] })).toBe("keys_misplaced");
+  it("a real key is told from words, a long name and an address", () => {
+    for (const key of [MADE_UP_KEY, ["AIza", "SyA1b2C3d4E5"].join(""), "a1".repeat(12)]) {
+      expect(looksLikeKey(key), key).toBe(true);
+    }
+    for (const words of ["Create secret key", "scalex-reader", "sk_", "a".repeat(30)]) {
+      expect(looksLikeKey(words), words).toBe(false);
+    }
   });
 });
 
@@ -565,6 +530,7 @@ describe("Guide", () => {
       expect(html).toContain("Press Create key.");
       expect(html).not.toContain("Step 1 of");
     }
+    expect(draw({ steps: [] })).toBe("");
   });
 });
 
@@ -592,6 +558,22 @@ describe("the walk's look", () => {
     const phone = CSS.slice(CSS.indexOf("@container (max-width: 559.98px)"));
     expect(phone).toMatch(/\.gv-slide \{\s*aspect-ratio: 1;/);
     expect(NARROW.ratio).toBe(1);
+  });
+
+  it("a step in words fills the same frame, and grows only while it is read", () => {
+    // As shares of the frame's width: 10/16 of it, and all of it on a phone.
+    expect(rule(".gk")).toContain("min-height: 62.5cqw;");
+    const phone = CSS.slice(
+      CSS.indexOf("@container (max-width: 559.98px)", CSS.indexOf("\n.gk {")),
+    );
+    expect(phone).toMatch(/\.gk \{[^}]*min-height: 100cqw;/);
+    expect(rule(".gv-slide[data-words]:not([inert])")).toContain("aspect-ratio: auto;");
+    expect(rule(".gv")).toContain("align-items: flex-start;");
+  });
+
+  it("nothing of the drawings is left in it", () => {
+    expect(CSS).not.toMatch(/\.gc\b|gc-|gv-drawn|gv-tag|infinite/);
+    expect(CSS).toContain(".gs-mark");
   });
 
   it("the ring moves only where motion is wanted", () => {

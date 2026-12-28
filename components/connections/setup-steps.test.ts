@@ -6,8 +6,6 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { PROVIDER_IDS } from "../../lib/connectors/scopes";
 import { LOCALES } from "../../lib/i18n/locales";
-import type { Scene } from "./guide";
-import { GUIDE_SCENES, guideScene } from "./guide-scenes";
 import { INSTAGRAM_STEPS, SETUP_STEPS } from "./setup-steps";
 
 interface Words {
@@ -79,33 +77,5 @@ describe("the setup steps", () => {
       expect(Object.keys(instagram.steps).length, l).toBe(4);
     }
     expect(load("en").instagram.steps["s1"]).toContain("<b>Account type and tools</b>");
-  });
-});
-
-describe("a step's picture", () => {
-  const scene: Scene = {
-    address: "example.com",
-    title: "Example",
-    rows: [{ kind: "button", text: "Create", target: true }],
-    action: "press",
-  };
-
-  it("is looked up by platform and step, and is nothing when there is none", () => {
-    const scenes = { stripe: { s2: scene } };
-    expect(guideScene("stripe", "s2", scenes)).toBe(scene);
-    expect(guideScene("stripe", "s3", scenes)).toBeNull();
-    expect(guideScene("shopify", "s2", scenes)).toBeNull();
-  });
-
-  it("belongs to a step that exists", () => {
-    const own = load("en").write.ownAppSteps;
-    for (const [id, steps] of Object.entries(GUIDE_SCENES)) {
-      const known = id.startsWith("own_app.")
-        ? Object.keys(own[id.slice("own_app.".length)] ?? {})
-        : id === "instagram"
-          ? INSTAGRAM_STEPS
-          : (SETUP_STEPS[id]?.steps ?? []);
-      for (const step of Object.keys(steps)) expect(known, `${id} ${step}`).toContain(step);
-    }
   });
 });

@@ -20,7 +20,7 @@ import { emailConsentLines, senderIdentity } from "../../lib/execution/email-sen
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import { bold, useCn, useSaid } from "./useCn";
 
 export interface EmailView {
@@ -124,14 +124,8 @@ export function EmailCampaignSection({
 
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("aria")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-email-title">
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id="cn-email-title">
-              {t("label")}
-            </h2>
-            <CardState held={c} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby="cn-email-title">
+        <ChangeHead card="email_campaign" titleId="cn-email-title" held={c} locale={locale}>
           {c === null && (
             <button
               type="button"
@@ -143,8 +137,8 @@ export function EmailCampaignSection({
               {open ? t("close") : t("grant")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             <ConsentFold of="email" open={c === null && open}>
               <p className="cn-note">{t("nothingSent")}</p>

@@ -221,7 +221,10 @@ describe("the list of platforms in another language", () => {
   it("counts in the reader's words, and names a write connection's labels in their list", () => {
     const de = cn("de-DE");
     const line = headline(
-      [{ status: "connected" }, { status: "connected" }],
+      [
+        { held: true, broken: false },
+        { held: true, broken: false },
+      ],
       [
         { status: "connected", label: "A" },
         { status: "connected", label: "B" },
@@ -231,8 +234,8 @@ describe("the list of platforms in another language", () => {
     );
     expect(line).toContain("2");
     expect(line).toContain("A und B");
-    expect(line).not.toMatch(/sources read/);
-    const zh = headline([{ status: "connected" }], [], cn("zh-Hans"), "zh-Hans");
+    expect(line).not.toMatch(/ connected\./);
+    const zh = headline([{ held: true, broken: false }], [], cn("zh-Hans"), "zh-Hans");
     expect(zh).not.toMatch(/ /);
   });
 

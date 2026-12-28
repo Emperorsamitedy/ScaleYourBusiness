@@ -1,53 +1,32 @@
 // What a guide is made of (TASKS-MARKETING G-1, G-4, G-5): plain data, so a
-// platform's steps are written once as words and drawn by code. Never a filmed
-// account, a logo or a real key.
+// platform's steps are written once as words. A step's picture is a real
+// screenshot, kept apart (shots.ts); nothing is drawn (TASKS-TEDI 141).
 //
 // W is what the words are. A platform's file may hold catalogue keys
 // (ConnectGuide<string>), and sayGuide (steps.ts) turns them into the reader's
 // own words where the guide is shown: <Guide {...sayGuide(guide, say)} />.
-// A picture's words are the platform's own names as they are; one that starts
-// with "say:" is a catalogue key too (saidName, steps.ts).
+// An address or a title is the platform's own as it is; one that starts with
+// "say:" is a catalogue key too (saidName, steps.ts).
 
 import type { ReactNode } from "react";
 
-/* ── a picture ── */
-
-/** "file" is a file in a folder or in the window that opens to choose one. */
-export type SceneRowKind = "menu" | "button" | "field" | "toggle" | "key" | "text" | "file";
-
-export interface SceneRow {
-  kind: SceneRowKind;
-  /** The name as the platform's own page shows it; for a key, what the key is called. */
-  text: string;
-  /** The one row the pointer goes to. */
-  target?: true;
-  /** What stands in the box, or the chosen file's name. A key is drawn as dots whatever is given. */
-  typed?: string;
-  /** The keys pressed together there, drawn beside a box: ["Ctrl", "V"]. */
-  keys?: readonly string[];
-}
-
-export type SceneAction = "press" | "type" | "copy" | "choose" | "open_file";
-
-export interface Scene {
-  /** The page's address, without https; the folder's name for frame "files", the app's for "app". */
-  address: string;
-  title: string;
-  /** Up to six, one of them the target. */
-  rows: readonly SceneRow[];
-  action: SceneAction;
-  /** Whose window it is: a web page unless said, a folder of files, or an app on a phone. */
-  frame?: "page" | "files" | "app";
+/** How the reader knows the page, and where on it to look: said where there is no picture. */
+export interface Place<W = ReactNode> {
+  /** How the address begins, without https. None where nothing has one: a file, an app, ScaleX. */
+  address?: string;
+  /** What stands at the top of the page, as the page writes it. Only where somebody saw it. */
+  top?: string;
+  /** Where on the page to look. Where nobody saw it, what the button says and no more. */
+  where: W;
+  /** What comes after it is pressed. */
+  then?: W;
 }
 
 /* ── the steps ── */
 
-/** A step as words with a picture: what the numbered list shows. */
+/** A step of the numbered list. */
 export interface PlainStep<W = ReactNode> {
   words: W;
-  scene?: Scene | null;
-  /** What the picture shows, for a screen reader. Without one, the page and the named row. */
-  label?: string;
 }
 
 export type Device = "windows" | "mac" | "linux" | "phone";
@@ -57,8 +36,6 @@ export interface StepVariant<W = ReactNode> {
   /** How to tell: "The page asks for a password first." */
   when: W;
   do: W;
-  scene?: Scene | null;
-  label?: string;
 }
 
 /** What the page says when it goes wrong, and what to do. */
@@ -73,9 +50,8 @@ export interface StepVersion<W = ReactNode> {
   open?: OpenPage | null;
   expect?: W;
   do?: W;
-  /** Null takes the picture away; left out keeps the step's. */
-  scene?: Scene | null;
-  label?: string;
+  /** Its own where the screen is another one there: the computer's picture isn't shown then. */
+  place?: Place<W>;
   variants?: readonly StepVariant<W>[];
   stuck?: readonly StepStuck<W>[];
 }
@@ -84,7 +60,7 @@ export interface StepVersion<W = ReactNode> {
 export interface OpenPage {
   /** As its button names it: "Stripe". */
   name: string;
-  /** Without https, like a picture's address. */
+  /** Without https. */
   address: string;
 }
 
@@ -102,8 +78,7 @@ export interface WalkStep<W = ReactNode> {
   expect: W;
   /** One line: what to press. */
   do: W;
-  scene?: Scene | null;
-  label?: string;
+  place: Place<W>;
   variants?: readonly StepVariant<W>[];
   stuck?: readonly StepStuck<W>[];
   /** Only the devices where something differs. */
@@ -112,26 +87,16 @@ export interface WalkStep<W = ReactNode> {
 
 export type GuideStep<W = ReactNode> = PlainStep<W> | WalkStep<W>;
 
-/** A box of ScaleX's own form. Drawn as dots unless what is typed there may be shown. */
-export interface DoneBox {
-  /** The box's name as ScaleX shows it. */
-  name: string;
-  /** For what is no key: a shop's address, an account's number. */
-  typed?: string;
-}
-
 /** The end: the key in ScaleX's own box, then the connection standing as connected. */
 export interface DoneStep<W = ReactNode> {
   /** The platform's name as ScaleX lists it: "Stripe". */
   platform: string;
-  /** None where the owner signs in on the platform's own page. */
-  boxes?: readonly DoneBox[];
+  /** ScaleX's own form is filled in at the end. Left out where the owner signs in on the platform's page. */
+  form?: true;
   /** ScaleX's own button, as it is named on the card. "Connect" and the platform unless said. */
   button?: string;
-  /** For what is no connection, like a file read once: the step's name, how it stands, the picture's name. */
+  /** The step's name, for what is no connection, like a file read once. */
   name?: string;
-  stands?: string;
-  label?: string;
   /** Said by the guide itself unless given. */
   expect?: W;
   do?: W;

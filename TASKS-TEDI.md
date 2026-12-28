@@ -245,7 +245,8 @@ Listed to the owner on 28 December; none starts before they say which.
 
 - [ ] 115. The connection guides show real screenshots, not drawings; "Done" moves to the next, back and forth
       (the step-by-step view is built, with thirteen real pictures in `public/connect-guide`). Left: the key and
-      permission pages of Stripe, Shopify, Meta and Google, which need somebody signed in there; drawings until then
+      permission pages of Stripe, Shopify, Meta and Google, which need somebody signed in there; until then those steps are told
+      in words (141), and `docs/CONNECT-GUIDE-PICTURES.md` lists every picture still to take
 - [x] 116. "Set up the store-changes app in Shopify" is always open until the permission is given; closed, it stays
       so for that visit
 - [x] 117. When Shopify's store-changes connection is refused, say what to do, not a list of permission codes
@@ -286,6 +287,29 @@ Listed to the owner on 28 December; none starts before they say which.
 - [ ] 136. A phone app in the app stores
 - [ ] 137. A button to ask for a custom feature and its price
 - [ ] 138. A short list of the features on hold
+
+## New from #tedi, 28 December 2026, 17:06 to 17:13
+
+- [x] 139. A question: which platforms the owner wants to market on (getting ready to launch), or uses now for ads and
+      videos (already running). One question, and none that an earlier answer already settles
+      (`specs/question-bank-v1.json` 1.15.0: 8.1e1 before the opening, 8.1e2 once running, one field, never both.
+      The marketing plan uses it where nothing else picks a channel). Not tried in a browser or against a database yet
+- [x] 140. "Connect your data" lists those platforms and every other one named in the answers (Shopify, for example), and
+      says "Done" only when all of them are connected. One that can't be connected yet doesn't count, and the owner can
+      say "I don't need this one", or it could never be done
+      (`lib/connectors/wanted.ts`, listed on `/start` by `components/start/WantedList.tsx`). Not tried in a browser,
+      against a database or with a real account yet
+- [x] 141. The guides show real screenshots, never a drawing, and say how to tell that this is the right page
+      (`components/connections/guide/Walk.tsx`, `guide-data.ts`: the drawings and their code are gone; a step with no
+      picture yet says "Am I on the right page?" and "Where is it?", in seven languages). Left: the pictures themselves,
+      69 lines in `docs/CONNECT-GUIDE-PICTURES.md` (Shopify is done), made with `scripts/connect-guide-picture.py` (115). Not tried: in
+      a browser or on a phone. Where a button's place on the page isn't known, the step says only what it reads
+- [x] 142. The page "What I may change" goes: everything about a platform stands with that platform. The separate
+      permission to change things stays
+      (`components/connections/rows.ts`, `ConnectionsScreen.tsx`: one list, each platform once, "Let ScaleX make
+      changes" in its row, its own consent and typed word unchanged; old links open the right row; "From your
+      answers" first, for 140). Looked at at 1440 and 375; not tried with a real account yet
+- [x] 143. The four figures at the top of the fact sheet are bold again (`app/factsheet.css`), as they were before 98
 
 ## Waiting on them
 

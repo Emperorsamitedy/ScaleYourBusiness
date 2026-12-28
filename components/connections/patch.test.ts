@@ -2,7 +2,6 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  CN_TABS,
   gives,
   headline,
   canConnect,
@@ -11,8 +10,6 @@ import {
   lastRead,
   platformGroup,
   socialRows,
-  tabCounts,
-  tabFromSearch,
 } from "./patch";
 
 describe("gives", () => {
@@ -156,51 +153,52 @@ describe("Facebook, Instagram and TikTok by name (TASKS-TEDI 92)", () => {
 });
 
 describe("headline", () => {
-  it("counts only sources that are actually reading", () => {
-    expect(
-      headline([{ status: "connected" }, { status: "connected" }, { status: "failed" }], []),
-    ).toBe("2 sources read. I can't change anything.");
-    expect(headline([{ status: "connected" }], [])).toBe("1 source read. I can't change anything.");
-  });
-  it("says when nothing is reading, and when nothing is connected", () => {
-    expect(headline([{ status: "failed" }], [])).toBe(
-      "Nothing is reading right now. I can't change anything.",
+  const on = { held: true, broken: false };
+  const off = { held: false, broken: false };
+  const bad = { held: true, broken: true };
+  it("counts the platforms that are connected and working, and those to put right", () => {
+    expect(headline([on, on, bad, off], [])).toBe(
+      "2 connected. 1 needs fixing. I can't change anything.",
     );
-    expect(headline([], [])).toBe("Nothing is connected yet. I can't change anything.");
+    expect(headline([on, off], [])).toBe("1 connected. I can't change anything.");
+    expect(headline([bad, bad], [])).toBe("2 need fixing. I can't change anything.");
   });
-  it("never hides a write connection", () => {
-    expect(
-      headline([{ status: "connected" }], [{ status: "failed", label: "Meta publishing" }]),
-    ).toBe("1 source read. Meta publishing can write: only what you approve.");
-    expect(
-      headline([{ status: "connected" }], [{ status: "disconnected", label: "Meta publishing" }]),
-    ).toBe("1 source read. I can't change anything.");
+  it("says when nothing is connected", () => {
+    expect(headline([off], [])).toBe("Nothing is connected yet. I can't change anything.");
+    expect(headline([on], [])).not.toContain("Nothing is connected");
   });
-  it("I-45a: a consent held only to read says so, and never hides a real write beside it", () => {
+  it("never hides a permission to change things, working or not", () => {
+    expect(headline([on], [{ status: "failed", label: "Facebook" }])).toBe(
+      "1 connected. Facebook: I may make changes, with your yes each time.",
+    );
+    expect(headline([on], [{ status: "disconnected", label: "Facebook" }])).toBe(
+      "1 connected. I can't change anything.",
+    );
+  });
+  it("I-45a: Google's reviews given for reading only say so, and given for replies they change things", () => {
     const google = {
       status: "connected" as const,
-      label: "Google Business Profile reviews",
+      label: "Google Business Profile",
       provider: "google_business_reviews",
     };
-    expect(headline([], [google])).toBe(
-      "Nothing is connected yet. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
+    const earlier = { ...google, earlier_consent: true };
+    expect(headline([on], [earlier])).toBe("1 connected. Google Business Profile: I only read.");
+    expect(headline([on], [google])).toBe(
+      "1 connected. Google Business Profile: I may make changes, with your yes each time.",
     );
+    expect(headline([on], [earlier, { status: "connected", label: "Facebook" }])).toBe(
+      "1 connected. Facebook: I may make changes, with your yes each time. Google Business Profile: I only read.",
+    );
+    // Ads given under earlier wording may still pause and change budgets.
     expect(
       headline(
-        [],
-        [google, { status: "connected", label: "Meta publishing", provider: "meta_publish" }],
+        [on],
+        [{ status: "connected", label: "Meta Ads", provider: "meta_ads", earlier_consent: true }],
       ),
-    ).toBe(
-      "Nothing is connected yet. Meta publishing can write: only what you approve. Google Business Profile reviews holds a permission that could write; ScaleX only reads with it.",
-    );
-    expect(headline([], [{ ...google, status: "disconnected" }])).toBe(
-      "Nothing is connected yet. I can't change anything.",
-    );
+    ).toContain("Meta Ads: I may make changes");
   });
-  it("doesn't claim nothing can write when the write side is unknown", () => {
-    expect(headline([{ status: "connected" }], null)).toBe(
-      "1 source read. Write access couldn't be read.",
-    );
+  it("doesn't claim nothing can be changed when that side is unknown", () => {
+    expect(headline([on], null)).toBe("1 connected. I couldn't check what I'm allowed to change.");
   });
 });
 
@@ -210,70 +208,5 @@ describe("lastRead", () => {
     expect(lastRead(at, Date.parse(at))).toMatch(/^\d\d:\d\d$/);
     expect(lastRead("2026-10-09 12:00:00+00", Date.parse(at))).toBe("9 Oct");
     expect(lastRead(null, Date.parse(at))).toBe("-");
-  });
-});
-
-// L6: the screen in three parts (what is read, the owner's own files, what may be changed).
-describe("the part of the screen an address opens on", () => {
-  it("is the first when the address says nothing", () => {
-    expect(tabFromSearch("")).toBeNull();
-    expect(tabFromSearch("?connected=shopify")).toBeNull(); // a source being read is the first part
-  });
-
-  it("is the one the address names, and only one of the three", () => {
-    for (const tab of CN_TABS) expect(tabFromSearch(`?tab=${tab}`)).toBe(tab);
-    expect(tabFromSearch("?tab=everything")).toBeNull();
-    expect(tabFromSearch("?tab=")).toBeNull();
-  });
-
-  it("is the last when a sign-in for a permission to change comes back", () => {
-    expect(tabFromSearch("?meta=pick&provider=meta_publish")).toBe("write");
-    expect(tabFromSearch("?instagram=connected")).toBe("write");
-    expect(tabFromSearch("?google=connected")).toBe("write");
-    expect(tabFromSearch("?gads=error&reason=denied")).toBe("write");
-    expect(tabFromSearch("?tiktok=cancelled")).toBe("write");
-    expect(tabFromSearch("?tiktokads=connected")).toBe("write");
-    // The page set-up guide lives there too.
-    expect(tabFromSearch("?guide=page")).toBe("write");
-    // The address's own word wins over a return it also carries.
-    expect(tabFromSearch("?tab=read&meta=pick")).toBe("read");
-    // A reason alone is nobody's return.
-    expect(tabFromSearch("?reason=denied")).toBeNull();
-  });
-});
-
-describe("the counts on the parts", () => {
-  it("counts what is being read now, never what is stalled or gone", () => {
-    expect(
-      tabCounts(
-        [
-          { status: "connected" },
-          { status: "connected" },
-          { status: "failed" },
-          { status: "paused" },
-        ],
-        [],
-      ),
-    ).toEqual({ read: 2, write: 0 });
-  });
-
-  it("counts a permission to change that is held, and not one held only to read", () => {
-    const meta = {
-      status: "connected" as const,
-      label: "Meta publishing",
-      provider: "meta_publish",
-    };
-    const reviews = {
-      status: "connected" as const,
-      label: "Google Business Profile reviews",
-      provider: "google_business_reviews",
-    };
-    expect(tabCounts([], [meta, reviews])).toEqual({ read: 0, write: 1 });
-    expect(tabCounts([], [{ ...meta, status: "failed" }])).toEqual({ read: 0, write: 1 }); // the token is still held
-    expect(tabCounts([], [{ ...meta, status: "disconnected" }])).toEqual({ read: 0, write: 0 });
-  });
-
-  it("says nothing it does not know: an unread write side counts as none", () => {
-    expect(tabCounts([{ status: "connected" }], null)).toEqual({ read: 1, write: 0 });
   });
 });

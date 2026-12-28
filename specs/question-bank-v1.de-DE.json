@@ -1,7 +1,7 @@
 {
-  "about": "German words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "German words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "Wie heißt das Unternehmen?",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "Veröffentlichen Sie für das Unternehmen etwas im Internet, zum Beispiel Fotos, Videos oder Artikel?",
       "help_text": "Ja, wenn Sie oder jemand für Sie etwas veröffentlicht: in sozialen Medien, als Video, in einem Blog oder Newsletter. Wie oft das passiert, ist hier egal. Bezahlte Werbung und Ihre Produktseiten zählen nicht."
+    },
+    "8.1e1": {
+      "prompt": "Welche Plattformen möchten Sie für Ihr Marketing nutzen?",
+      "help_text": "Wählen Sie alle Orte, an denen Sie posten oder werben möchten, auch wenn Sie dort noch keine Seite haben. „Google“ heißt, dass man Sie in der Google-Suche und auf Maps findet. Haben Sie noch nichts ausgesucht, wählen Sie „Noch keine“."
+    },
+    "8.1e2": {
+      "prompt": "Auf welchen Plattformen posten Sie für das Unternehmen?",
+      "help_text": "Alle Orte, an denen Sie kostenlos etwas veröffentlichen, auch wenn es selten ist. Newsletter und die eigene Website zählen auch. Bezahlte Werbung zählt hier nicht."
     },
     "8.1f": {
       "prompt": "Wie oft posten Sie?",
@@ -1207,6 +1215,20 @@
       "events": "Veranstaltungen und Messen",
       "cold_outreach": "Kaltakquise",
       "other": "Sonstiges"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (Suche und Maps)",
+      "website": "Eigene Website",
+      "email": "E-Mail",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "Noch keine",
+      "other": "Sonstige"
     },
     "content_frequency": {
       "daily": "Jeden Tag",

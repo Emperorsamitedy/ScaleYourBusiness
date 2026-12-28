@@ -17,7 +17,10 @@ import { googleAdsEnv, instagramLoginEnv, tiktokAdsEnv, tiktokPostingEnv } from 
 import type { ExecutionProviderId } from "../execution/scopes";
 import { PRESENCE_FIELDS, namesPlatform } from "../presence/detect";
 import { saidInUse } from "./in-use";
+import { oneButtonOffer } from "./oauth/config";
 import type { ProviderId } from "./scopes";
+import { stillUsed } from "./wanted-names";
+import { notNeeded } from "./wanted-read";
 
 export const NAMED_PLATFORMS = [
   "shopify",
@@ -68,7 +71,13 @@ export const PLATFORMS: Readonly<Record<NamedPlatform, PlatformRow>> = {
     href: read("woocommerce"),
   },
   stripe: { name: "Stripe", providers: ["stripe"], offered: always, href: read("stripe") },
-  square: { name: "Square", providers: ["square"], offered: always, href: read("square") },
+  // Only by its own sign-in, where this server has it (wanted-read.ts openPlatforms).
+  square: {
+    name: "Square",
+    providers: ["square"],
+    offered: () => oneButtonOffer("square") !== null,
+    href: read("square"),
+  },
   ga4: { name: "Google Analytics", providers: ["ga4"], offered: always, href: read("ga4") },
   search_console: {
     name: "Google Search Console",
@@ -248,12 +257,13 @@ export async function connectReminders(
 ): Promise<ConnectReminder[]> {
   const fixed = [
     ...Object.keys(ANSWER_CODES).filter((k) => k !== CHANNEL_PLATFORM),
+    "marketing.advertising_status",
     SOCIAL_FIELD,
     TOOLS_FIELD,
   ];
-  const [answers, spine, rows, switches] = await Promise.all([
+  const [answers, spine, rows, switches, unneeded] = await Promise.all([
     db
-      .select({ key: fieldRecords.field_key, value: fieldRecords.value })
+      .select({ field: fieldRecords.field_key, value: fieldRecords.value })
       .from(fieldRecords)
       .where(
         and(
@@ -288,17 +298,22 @@ export async function connectReminders(
           like(accountModules.module, `${SWITCH}%`),
         ),
       ),
+    notNeeded(accountId),
   ]);
   // A channel taken off the list keeps its history; it is no longer in use.
   const live = new Set(spine.map((c) => `channels.${c.id}.platform`));
   const named = new Set(
-    answers
-      .filter((a) => !a.key.startsWith("channels.") || live.has(a.key))
-      .flatMap((a) => namedIn(a.key, a.value)),
+    // Ads that stopped are not in use either.
+    stillUsed(answers)
+      .filter((a) => !a.field.startsWith("channels.") || live.has(a.field))
+      .flatMap((a) => namedIn(a.field, a.value)),
   );
   return remindersFor({
     named,
     held: new Set(rows.filter((r) => r.status !== "disconnected").map((r) => r.provider)),
-    putAway: new Set(switches.map((s) => s.module.slice(SWITCH.length)).filter(isNamedPlatform)),
+    // "I don't need this one" (wanted-read.ts) is not reminded about either.
+    putAway: new Set(
+      [...switches.map((s) => s.module.slice(SWITCH.length)), ...unneeded].filter(isNamedPlatform),
+    ),
   });
 }

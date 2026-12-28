@@ -250,6 +250,83 @@
   gap: 10px;
 }
 
+/* the platforms named in the answers, under the connect step: a plain list, a
+   thin line between two */
+.gs-wanted {
+  margin-top: 6px;
+  max-width: 60ch;
+  font-family: var(--f-prose);
+}
+.gs-wanted-count {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--sheet-ink);
+}
+.gs-wanted-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gs-wanted-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 16px;
+  min-height: 44px;
+  padding: 6px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.gs-wanted-name {
+  grid-column: 1;
+  font-size: 15px;
+  color: var(--sheet-ink);
+}
+.gs-wanted-state {
+  grid-column: 1;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.gs-wanted-row.is-connected .gs-wanted-state {
+  color: var(--ok);
+  font-weight: 600;
+}
+.gs-wanted-row.is-not_yet .gs-wanted-name,
+.gs-wanted-row.is-not_needed .gs-wanted-name {
+  color: var(--sheet-ink-2);
+}
+.gs-wanted-act {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink);
+  font: inherit;
+  font-size: 14px;
+  text-align: right;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gs-wanted-act:hover:not(:disabled) {
+  text-decoration-thickness: 2px;
+}
+.gs-wanted-act:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.gs-wanted-act:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.gs-wanted-failed {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--err);
+}
+
 /* a finished step opened again, and the way past the questions: a quiet link */
 .gs-change {
   margin: 2px 0 0;
@@ -293,7 +370,8 @@
     grid-column: 3;
     grid-row: 1;
   }
-  .gs-step.is-done .gs-line {
+  .gs-step.is-done .gs-line,
+  .gs-step.is-done .gs-wanted {
     grid-column: 1 / -1;
     grid-row: 2;
   }

@@ -1,8 +1,8 @@
 // Connections — the words the list of platforms prints, pure so they are tested
 // (the owner's Connections design, 2026-10-17). Every line is read off the
 // API: what a source gives is the scope registry's own "why" (SCOPE_GUIDE),
-// trimmed to its subject; the headline counts connections that are actually
-// reading, and it says so the moment anything can write (P3-20h).
+// trimmed to its subject; the headline counts the platforms that are
+// connected and working, and says so the moment anything can write (P3-20h).
 //
 // L-3d: the headline's words are the "connections" catalogue and the
 // last-read time is the reader's writing; English, the default, is what
@@ -38,14 +38,18 @@ export interface CountedConnection {
 export interface WriteConnection extends CountedConnection {
   label: string;
   provider?: string;
+  /** Given before the consent covered all it does now. */
+  earlier_consent?: boolean;
 }
 
 /**
- * I-45a: write consents SYB holds only to READ — Google's one Business
- * Profile scope can write, but the provider has no operations. Said as what
- * it is, never as "can write — only what you approve", which promises writes.
+ * I-45a: Google's one Business Profile permission was once given for reading
+ * only. Held under that wording it changes nothing (lib/google-business/consent
+ * refuses it), so it is said as what it is. Given under today's, it also posts
+ * the replies and hours the owner approves.
  */
-export const READ_ONLY_WRITE_CONSENTS: readonly string[] = ["google_business_reviews"];
+const readsOnly = (c: WriteConnection): boolean =>
+  c.provider === "google_business_reviews" && c.earlier_consent === true;
 
 /** Sentences side by side: a space, except in Chinese. */
 export function joinSentences(parts: readonly string[], locale: AppLocale = "en"): string {
@@ -58,47 +62,40 @@ export function labelList(labels: readonly string[], locale: AppLocale = "en"): 
   return new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(labels);
 }
 
-/** The screen's one line: what reads, and whether anything can write. */
+/** The screen's one line: how much is connected, and what may be changed. */
 export function headline(
-  reads: readonly CountedConnection[],
+  /** The rows of the list: each platform once, whichever way it is connected. */
+  rows: readonly { held: boolean; broken: boolean }[],
   /** null when the write side couldn't be read — then the line doesn't guess. */
   writes: readonly WriteConnection[] | null,
   tr: Tr = englishTr("connections"),
   locale: AppLocale = "en",
 ): string {
-  const reading = reads.filter((c) => c.status === "connected").length;
-  const stalled = reads.filter((c) => c.status === "failed" || c.status === "paused").length;
-  const readPart =
-    reading > 0
-      ? tr("headline.reading", { count: reading })
-      : stalled > 0
-        ? tr("headline.stalled")
-        : tr("headline.none");
-  // Any write consent still on record counts, working or not: the token is held.
-  if (writes === null) return joinSentences([readPart, tr("headline.writesUnknown")], locale);
+  const connected = rows.filter((r) => r.held && !r.broken).length;
+  const broken = rows.filter((r) => r.broken).length;
+  const parts: string[] = [
+    connected > 0 ? tr("headline.connected", { count: connected }) : "",
+    broken > 0 ? tr("headline.broken", { count: broken }) : "",
+    connected + broken === 0 ? tr("headline.none") : "",
+  ];
+  if (writes === null) return joinSentences([...parts, tr("headline.writesUnknown")], locale);
+  // Any permission still on record counts, working or not: the token is held.
   const held = writes.filter((c) => c.status !== "disconnected");
-  const readOnly = held.filter((c) => READ_ONLY_WRITE_CONSENTS.includes(c.provider ?? ""));
-  const writing = held.filter((c) => !READ_ONLY_WRITE_CONSENTS.includes(c.provider ?? ""));
+  const reading = held.filter(readsOnly);
+  const writing = held.filter((c) => !readsOnly(c));
   const names = (cs: readonly WriteConnection[]) =>
     labelList(
       cs.map((c) => c.label),
       locale,
     );
-  const parts: string[] = [readPart];
-  if (writing.length > 0) {
-    parts.push(tr("headline.canWrite", { labels: names(writing) }));
-  } else if (readOnly.length === 0) {
-    parts.push(tr("headline.nothingWritten"));
-  }
-  if (readOnly.length > 0) {
-    parts.push(tr("headline.readOnly", { labels: names(readOnly) }));
-  }
+  if (writing.length > 0) parts.push(tr("headline.canWrite", { labels: names(writing) }));
+  else if (reading.length === 0) parts.push(tr("headline.nothingWritten"));
+  if (reading.length > 0) parts.push(tr("headline.readOnly", { labels: names(reading) }));
   return joinSentences(parts, locale);
 }
 
-/** The two groups the platforms are listed under, in this order (TASKS-TEDI 21). */
+/** Social media, and everything else (TASKS-TEDI 21). */
 export type PlatformGroup = "social" | "other";
-export const PLATFORM_GROUPS: readonly PlatformGroup[] = ["social", "other"];
 
 /** The three social platforms an owner looks for by name, each with its own row (TASKS-TEDI 92). */
 export type SocialPlatform = "facebook" | "instagram" | "tiktok";
@@ -205,48 +202,6 @@ export const keyOnlyRefused = (id: string): boolean => id === "square";
 /** Whether a platform a key reads can be connected here now. */
 export const canConnect = (id: string, oneButton: boolean): boolean =>
   oneButton || !keyOnlyRefused(id);
-
-/** The screen's three parts (L6): what is read, the owner's own files, what may be changed. */
-export type CnTab = "read" | "files" | "write";
-export const CN_TABS: readonly CnTab[] = ["read", "files", "write"];
-
-/** The keys a sign-in for a write permission comes back with (each section reads its own). */
-const WRITE_RETURNS: readonly string[] = [
-  "meta",
-  "instagram",
-  "google",
-  "gads",
-  "tiktok",
-  "tiktokads",
-];
-
-/**
- * Pure: the part an address opens on, or null for the first. `?tab=` names
- * one; a sign-in that returns for a write permission opens that part, so its
- * result is in front of the person who just did it. So does the page set-up
- * guide ("?guide=page"), which lives there.
- */
-export function tabFromSearch(search: string): CnTab | null {
-  const q = new URLSearchParams(search);
-  const asked = q.get("tab");
-  if (asked === "read" || asked === "files" || asked === "write") return asked;
-  if (q.get("guide") === "page") return "write";
-  return WRITE_RETURNS.some((k) => q.has(k)) ? "write" : null;
-}
-
-/** Pure: how many sources are being read, and how many permissions to change are held. */
-export function tabCounts(
-  reads: readonly CountedConnection[],
-  writes: readonly WriteConnection[] | null,
-): { read: number; write: number } {
-  return {
-    read: reads.filter((c) => c.status === "connected").length,
-    // The headline's own rule: a permission held only to read is not one to change.
-    write: (writes ?? []).filter(
-      (c) => c.status !== "disconnected" && !READ_ONLY_WRITE_CONSENTS.includes(c.provider ?? ""),
-    ).length,
-  };
-}
 
 /** Postgres prints "2026-10-17 15:20:35.26+00"; make it ISO before parsing. */
 export function parseTs(s: string): number {

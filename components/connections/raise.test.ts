@@ -1,25 +1,11 @@
-// "Give more access" and the permission cards it leads to (TASKS-TEDI 103).
+// Each platform's permission to change things, and going to it (TASKS-TEDI 103, 142).
 
 import { readFileSync, readdirSync } from "node:fs";
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import { NO_READ_SIDE, RAISES } from "../../lib/execution/raises";
-import type { Raise } from "../../lib/execution/raises";
-import { RaiseCard } from "./RaiseCard";
-import type { WriteCardId } from "./raise";
-import {
-  WRITE_CARDS,
-  WRITE_CARD_IDS,
-  canAsk,
-  cardFromSearch,
-  isWriteCard,
-  stillRaisable,
-  writePlaces,
-} from "./raise";
-import { showCard } from "./show-card";
+import { WRITE_CARDS, WRITE_CARD_IDS, canAsk, isWriteCard, returnCard } from "./raise";
+import { cardDrawn, openForm, showCard } from "./show-card";
 
 const C = en.connections;
 
@@ -36,8 +22,20 @@ describe("the permission cards", () => {
             .includes(id as never),
         id,
       ).toBe(true);
-      expect(C.raise.does, id).toHaveProperty(id);
+      // What it means, and what it says once given, for every one.
+      expect(C.change.does, id).toHaveProperty(id);
+      expect(C.change.may, id).toHaveProperty(id);
     }
+  });
+
+  it("no two stand in one row, so each platform has its own", () => {
+    const rows = WRITE_CARD_IDS.map((id) => WRITE_CARDS[id].row);
+    expect(new Set(rows).size).toBe(rows.length);
+    // Read with a key of its own: exactly those an account being read can be raised to in its own row.
+    expect(WRITE_CARD_IDS.filter((id) => WRITE_CARDS[id].reads === "apart")).toEqual([
+      "meta_ads",
+      "shopify_write",
+    ]);
   });
 
   it("leads to a title and a button the sections really draw", () => {
@@ -104,6 +102,14 @@ describe("taking someone to a card", () => {
       expect(p.did).toEqual(["scroll", "focus"]);
     }
   });
+
+  it("opens the form where it stands, without moving the page, and knows a card that isn't there", () => {
+    const p = page("false");
+    openForm("shopify_write", p.doc);
+    expect(p.did).toEqual(["press"]);
+    expect(cardDrawn("shopify_write", p.doc)).toBe(true);
+    expect(cardDrawn("google_ads", p.doc)).toBe(false);
+  });
 });
 
 describe("whether a permission can be asked for here", () => {
@@ -124,135 +130,20 @@ describe("whether a permission can be asked for here", () => {
   });
 });
 
-describe("what is said after connecting", () => {
-  it("goes once the account is disconnected or its access given, so the next time is said anew", () => {
-    const row: Raise = { write: "shopify_write", from: "shopify", how: "allow" };
-    expect(stillRaisable(["shopify_write"], [row])).toEqual(["shopify_write"]);
-    expect(stillRaisable(["shopify_write"], [])).toEqual([]);
-    expect(stillRaisable([], [row])).toEqual([]);
-    expect(stillRaisable(["shopify_write"], [{ ...row, from: null, how: "reconnect" }])).toEqual(
-      [],
-    );
-  });
-});
-
-describe("the card an address is about", () => {
-  it("is the one it names, or the one a sign-in comes back for", () => {
-    expect(cardFromSearch("?tab=write&focus=cn-gads-title")).toBe("google_ads");
-    expect(cardFromSearch("?tab=write&focus=cn-write-title-social")).toBe("meta_publish");
-    expect(cardFromSearch("?meta=pick&provider=meta_ads")).toBe("meta_ads");
-    expect(cardFromSearch("?meta=error&reason=signed_out")).toBe("meta_publish");
-    expect(cardFromSearch("?instagram=error&reason=scope")).toBe("instagram_publish");
-    expect(cardFromSearch("?tiktok=cancelled")).toBe("tiktok_publish");
-    expect(cardFromSearch("?tiktokads=error")).toBe("tiktok_ads");
-    expect(cardFromSearch("?google=pick")).toBe("google_business_reviews");
+describe("the card a sign-in comes back for", () => {
+  it("is the one its address names", () => {
+    expect(returnCard("?meta=pick&provider=meta_ads")).toBe("meta_ads");
+    expect(returnCard("?meta=error&reason=signed_out")).toBe("meta_publish");
+    expect(returnCard("?instagram=error&reason=scope")).toBe("instagram_publish");
+    expect(returnCard("?tiktok=cancelled")).toBe("tiktok_publish");
+    expect(returnCard("?tiktokads=error")).toBe("tiktok_ads");
+    expect(returnCard("?google=pick")).toBe("google_business_reviews");
+    expect(returnCard("?gads=pick")).toBe("google_ads");
   });
 
   it("is none for a source being read, the set-up guide or a plain address", () => {
     for (const s of ["", "?tab=write", "?focus=cn-src-shopify", "?guide=page", "?reason=scope"]) {
-      expect(cardFromSearch(s), s).toBeNull();
+      expect(returnCard(s), s).toBeNull();
     }
-  });
-});
-
-describe("which cards are in sight", () => {
-  const places = (i: Partial<Parameters<typeof writePlaces>[0]>) =>
-    writePlaces({
-      drawn: WRITE_CARD_IDS,
-      held: new Set(),
-      raisable: new Set(),
-      asked: null,
-      kept: new Set(),
-      ...i,
-    });
-  const some = (...ids: WriteCardId[]) => new Set<string>(ids);
-
-  it("puts what is given first and folds the rest, losing none", () => {
-    const p = places({ held: some("google_ads"), raisable: some("shopify_write") });
-    expect(p.given).toEqual(["google_ads"]);
-    expect(p.next).toEqual(["shopify_write"]);
-    expect([...p.given, ...p.next, ...p.rest].sort()).toEqual([...WRITE_CARD_IDS].sort());
-  });
-
-  it("asked for one, folds the others not given, but never one given", () => {
-    const p = places({
-      held: some("google_ads"),
-      raisable: some("shopify_write", "meta_ads"),
-      asked: "meta_ads",
-    });
-    expect(p).toMatchObject({ given: ["google_ads"], next: ["meta_ads"] });
-    expect(p.rest).toContain("shopify_write");
-  });
-
-  it("once the one asked for is given, the others that can be are back in sight", () => {
-    const p = places({
-      held: some("meta_ads"),
-      raisable: some("shopify_write"),
-      asked: "meta_ads",
-    });
-    expect(p).toMatchObject({ given: ["meta_ads"], next: ["shopify_write"] });
-  });
-
-  it("keeps in sight a card that just said something, and draws none it couldn't read", () => {
-    expect(places({ kept: some("tiktok_publish") }).next).toEqual(["tiktok_publish"]);
-    expect(places({ drawn: ["email_campaign"], raisable: some("shopify_write") })).toEqual({
-      given: [],
-      next: [],
-      rest: ["email_campaign"],
-    });
-  });
-});
-
-describe("the card beside the platforms", () => {
-  const card = (rows: Raise[], why: string | null = null, instagramApart = true) =>
-    renderToStaticMarkup(
-      createElement(
-        NextIntlClientProvider,
-        { locale: "en", messages: en, timeZone: "UTC" } as never,
-        createElement(RaiseCard, { rows, why, instagramApart, onRaise: () => undefined }),
-      ),
-    );
-  const shop: Raise = { write: "shopify_write", from: "shopify", how: "allow" };
-  const page: Raise = { write: "meta_publish", from: "meta_ads", how: "allow" };
-
-  it("is not drawn with nothing to raise", () => {
-    expect(card([])).toBe("");
-  });
-
-  it("one row each: the account, what it allows, one button that works", () => {
-    const html = card([shop, page]);
-    expect(html.match(/<li/g)).toHaveLength(2);
-    expect(html).toContain("Shopify");
-    expect(html).toContain(C.raise.does.shopify_write);
-    expect(html.match(/<button/g)).toHaveLength(2);
-    expect(html).not.toContain("disabled");
-    expect(html).toContain(C.consent.approval);
-  });
-
-  it("a paused one says so and reconnects", () => {
-    const html = card([{ write: "instagram_publish", from: null, how: "reconnect" }]);
-    expect(html).toContain(C.write.status.paused);
-    expect(html).toContain(C.write.reconnect);
-    expect(html).not.toContain(`>${C.raise.allow}<`);
-  });
-
-  it("one given under earlier wording is reconnected, and isn't called paused", () => {
-    const html = card([{ write: "google_business_reviews", from: null, how: "renew" }]);
-    expect(html).toContain(C.write.reconnect);
-    expect(html).not.toContain(`>${C.raise.allow}<`);
-    expect(html).toContain(C.raise.does.google_business_reviews);
-    expect(html).not.toContain(C.write.status.paused);
-  });
-
-  it("names Instagram with the Page only where it has no sign-in of its own", () => {
-    expect(card([page], null, false)).toContain("Facebook and Instagram");
-    expect(card([page])).not.toContain("Instagram");
-  });
-
-  it("a role that can't give access sees the rows, no working button, and why", () => {
-    const html = card([shop], "Only an owner can.");
-    expect(html).toContain("Shopify");
-    expect(html).toMatch(/<button[^>]*disabled/);
-    expect(html).toContain("Only an owner can.");
   });
 });

@@ -8,15 +8,15 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 
 | | Count |
 |---|---|
-| Questions | 170 |
-| Controlled vocabularies | 60 |
+| Questions | 172 |
+| Controlled vocabularies | 61 |
 | Entity schemas | 8 |
 | Core questions, always asked | 21 |
 | Core questions including conditional branches | 46 |
-| Important | 114 |
+| Important | 116 |
 | Deep | 10 |
 
-Counts as of bank 1.14.0, as `lint_bank.py` prints them (1.14.0, TASKS-TEDI 74, gave five lists a "None" answer and changed the words and choices of running costs and marketing, see section 4c; 1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.15.0, as `lint_bank.py` prints them (1.15.0, TASKS-TEDI 139, added the platforms the business markets on, 8.1e1 and 8.1e2, with the vocabulary `marketing_platform`, see section 4d; 1.14.0, TASKS-TEDI 74, gave five lists a "None" answer and changed the words and choices of running costs and marketing, see section 4c; 1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -198,9 +198,26 @@ Every question has a small "i" beside it. Pressed, it says in two or three short
 
 ---
 
+## 4d. Where the business markets (bank 1.15.0, TASKS-TEDI 139)
+
+One question to the owner, asked in one of two ways, both writing `marketing.platforms` with the same codes (`marketing_platform`): the platforms the business markets on, or wants to.
+
+| Asked | When | Words |
+|---|---|---|
+| 8.1e1 | Not open yet (1.5 is an idea or preparing to launch), or open but posting nothing (8.1e is no) and paying for no ads (8.1 is not yes) | "Which platforms do you want to use for marketing?" It offers "None yet" |
+| 8.1e2 | Open, and 8.1e isn't no | "Which platforms do you post on for the business?" It has no "None yet": 8.1e has just said the business posts |
+| neither | Open, no posts, but paid ads | 8.1b asks where the ads run, and that is all the marketing there is |
+
+- **Why not one wording.** Someone who hasn't opened can't say where they post, and someone who posts every day shouldn't be asked what they would like. The conditions can never both hold; the linter tries every answer.
+- **What stays.** 8.1b (where money goes) and 8.1h (the accounts and their names) ask for something this one doesn't hold: a page on Facebook is not an ad account, and "Instagram" is not "@annasbakery". So neither lost a business. The id puts it before both: 8.1h then only asks for the names.
+- **What reads it.** The list of platforms to connect (`lib/connectors/wanted.ts`): "Connect your data" is done when all of them that can be connected are. The plan's choice of channels (`lib/marketing/plan.ts`) takes it as a reason for a channel the business already has. The bell doesn't read it: it says "you said you use this", which a wish isn't.
+- **Late.** A business that finished its interview has one more open question, like any added later. It is `important`, so the core stays 46 and nobody's diagnosis goes.
+
+---
+
 ## 5. Deliberate additions beyond MAIN.txt
 
-Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in bank 1.8.0, and 6.1f in bank 1.9.0. Each exists because a later module cannot function without it.
+Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in bank 1.8.0, 6.1f in bank 1.9.0, and 8.1e1 with 8.1e2 in bank 1.15.0. Each exists because a later module cannot function without it.
 
 | ID | Question | Why |
 |---|---|---|
@@ -211,6 +228,7 @@ Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in 
 | 5.3e | Cash available today (Money) | The 13-week cash forecast's starting point (Phase 5, P5-06/07). `important`, asked beside 5.3b when money is coming in (`revenue.generates_revenue = yes`), "I don't know" allowed; with no figure the forecast refuses and says so. It means the bank balance, not money a payment provider still owes: that is added from the measured sales of the last few days |
 | 5.3f | The least the owner wants in the account (Money, the buffer) | The line the forecast's tight-week warning is drawn against (P5-08). Conditioned on 5.3e having a value (`answered`), and unlocked by it; "I don't know" allowed, and then the line is zero |
 | 6.4b | Marketing consent status | Nothing can be emailed without this; GDPR exposure |
+| 8.1e1, 8.1e2 | The platforms the business markets on, or wants to | "Connect your data" lists them (section 4d) |
 | 10.1c | Existing automations | Direct mode-decision input |
 | 13.5 | Hard limits | Binds every future proposal |
 

@@ -2,7 +2,7 @@
 
 // TikTok posting on /connections — 2026-11-08, rule 13.
 //
-// Its own card under write access: what SYB may post (the registry's
+// Its own part of its platform's row: what SYB may post (the registry's
 // consent lines, verbatim), that TikTok's API can't delete a post, what
 // TikTok allows until it has audited SYB's app (everything private, "only
 // me"), a typed word before sending the owner to TikTok, and revoke in one
@@ -17,7 +17,7 @@ import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { Refusal } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
@@ -184,14 +184,14 @@ export function TikTokPostingSection({
   );
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby={TIKTOK_TITLE}>
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id={TIKTOK_TITLE}>
-              {t("label")}
-            </h2>
-            <CardState held={c} none={t("notGranted")} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby={TIKTOK_TITLE}>
+        <ChangeHead
+          card="tiktok_publish"
+          titleId={TIKTOK_TITLE}
+          held={c}
+          none={t("notGranted")}
+          locale={locale}
+        >
           {grantable && view.configured && (
             <button
               type="button"
@@ -203,8 +203,8 @@ export function TikTokPostingSection({
               {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             {!granting && consent}
             {c !== null && (

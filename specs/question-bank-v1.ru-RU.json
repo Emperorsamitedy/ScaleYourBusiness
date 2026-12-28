@@ -1,7 +1,7 @@
 {
-  "about": "Russian words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Russian words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "ru-RU",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "Как называется ваш бизнес?",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "Публикуете ли вы что-нибудь в интернете для бизнеса, например фото, видео или статьи?",
       "help_text": "Да, если вы или кто-то за вас что-нибудь публикует: в соцсетях, на видео, в блоге или в рассылке. Как часто, здесь неважно. Платная реклама и страницы товаров не считаются."
+    },
+    "8.1e1": {
+      "prompt": "Какие площадки вы хотите использовать для маркетинга?",
+      "help_text": "Отметьте все места, где хотите публиковать посты или рекламу, даже если страницы там ещё нет. «Google» значит, что вас находят в поиске Google и на Картах. Если вы ещё ничего не выбрали, отметьте «Пока никакие»."
+    },
+    "8.1e2": {
+      "prompt": "На каких площадках вы публикуете посты для бизнеса?",
+      "help_text": "Все места, где вы что-то публикуете бесплатно, даже если редко. Рассылка и собственный сайт тоже считаются. Платная реклама сюда не относится."
     },
     "8.1f": {
       "prompt": "Как часто вы публикуете?",
@@ -1206,6 +1214,20 @@
       "offline_print": "Листовки, плакаты, газеты",
       "events": "Мероприятия и ярмарки",
       "cold_outreach": "Холодные рассылки и звонки",
+      "other": "Другое"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (поиск и Карты)",
+      "website": "Собственный сайт",
+      "email": "Электронная почта",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "Пока никакие",
       "other": "Другое"
     },
     "content_frequency": {

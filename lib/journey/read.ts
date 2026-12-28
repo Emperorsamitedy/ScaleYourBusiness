@@ -13,6 +13,7 @@ import {
   intakeEvents,
   modeDecisions,
 } from "../../db/schema";
+import { readWanted } from "../connectors/wanted-read";
 import type { FieldStatus } from "../core/field-status";
 import { measuredMetricsFor } from "../interviewer/first-interview";
 import { countOpenQuestions } from "../profile/open-questions";
@@ -20,7 +21,7 @@ import { buildConditionContext } from "../resolver/applicability";
 import { type Journey, type JourneyFacts, journeyOf } from "./stage";
 
 export async function journeyFacts(accountId: string, profileId: string): Promise<JourneyFacts> {
-  const [currency, factRows, conditions, core, report, connRows, mode, measured] =
+  const [currency, factRows, conditions, core, report, connRows, mode, measured, wanted] =
     await Promise.all([
       db
         .select({ chosen_at: accounts.reporting_currency_chosen_at })
@@ -58,6 +59,7 @@ export async function journeyFacts(accountId: string, profileId: string): Promis
         .where(eq(modeDecisions.profile_id, profileId))
         .limit(1),
       measuredMetricsFor(accountId),
+      readWanted(accountId, profileId),
     ]);
   const statuses = new Map(factRows.map((r) => [r.key, r.status as FieldStatus]));
   return {
@@ -68,6 +70,7 @@ export async function journeyFacts(accountId: string, profileId: string): Promis
     has_report: report.length > 0,
     connections: Number(connRows[0]?.n ?? 0),
     mode_decided: mode.length > 0,
+    wanted,
   };
 }
 

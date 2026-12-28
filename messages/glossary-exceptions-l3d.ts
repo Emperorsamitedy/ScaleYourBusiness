@@ -114,11 +114,9 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     terms: ["account"],
     reason: "what was in the bank account, not a sign-in or connected account",
   },
-  "connections.guides.name.viewer": { terms: ["viewer"], reason: GOOGLE_ROLE },
   "connections.guides.ga.reader.do": { terms: ["viewer"], reason: GOOGLE_ROLE },
-  "connections.guides.name.service_accounts": { terms: ["account"], reason: GOOGLE_READER },
-  "connections.guides.name.create_reader": { terms: ["account"], reason: GOOGLE_READER },
-  "connections.guides.name.ig_business": { terms: ["business"], reason: INSTAGRAM_KIND },
+  "connections.guides.top.service_accounts": { terms: ["account"], reason: GOOGLE_READER },
+  "connections.guides.cloud.make_reader.where": { terms: ["account"], reason: GOOGLE_READER },
   "connections.guides.ig.switch.do": { terms: ["business"], reason: INSTAGRAM_KIND },
   "connections.guides.tkads.inbox.other.do": { terms: ["business"], reason: TIKTOK_BUSINESS },
   "connections.guides.tkads.sign_in.do": { terms: ["business"], reason: TIKTOK_BUSINESS },
@@ -126,6 +124,30 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
   "connections.guides.shopify.permissions.carts.do": {
     terms: ["customer"],
     reason: "the Shopify scope code read_customers, not a word to translate",
+  },
+  "connections.guides.shopify.customer_data.where": {
+    terms: ["customer"],
+    reason: "Protected customer data access: the line as Shopify's own page writes it",
+  },
+  "connections.guides.shopify.customer_data.then": {
+    terms: ["customer"],
+    reason: "Customer data use: the words as Shopify's own page writes them",
+  },
+  "connections.guides.shopify.request.expect": {
+    terms: ["customer"],
+    reason: "Customer data use, Customer data: the words as Shopify's own page writes them",
+  },
+  "connections.guides.shopify.request.do": {
+    terms: ["customer"],
+    reason: "Customer data: the words as Shopify's own page writes them",
+  },
+  "connections.guides.shopify.request.where": {
+    terms: ["customer"],
+    reason: "Customer data: the words as Shopify's own page writes them",
+  },
+  "connections.guides.stripe.balance.then": {
+    terms: ["review"],
+    reason: "Name and review your key: the title of Stripe's own page, not a customer's review",
   },
   "connections.guides.meta.use_case.other.do": {
     terms: ["business"],
@@ -136,10 +158,12 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     reason: "the address business.facebook.com, not a word to translate",
   },
   "connections.guides.meta.reader.do": { terms: ["account"], reason: META_LISTS },
+  "connections.guides.meta.reader.where": { terms: ["account"], reason: META_LISTS },
   "connections.guides.meta.reader.missing.do": { terms: ["account"], reason: META_LISTS },
   "connections.guides.meta.reader.ads.do": { terms: ["account"], reason: META_LISTS },
   "connections.guides.meta.reader.page.missing.do": { terms: ["account"], reason: META_LISTS },
   "connections.guides.bank.start.expect": { terms: ["account"], reason: BANK_ACCOUNT },
+  "connections.guides.bank.start.where": { terms: ["account"], reason: BANK_ACCOUNT },
   "connections.guides.bank.start.do": { terms: ["account"], reason: BANK_ACCOUNT },
   "connections.guides.bank.currency.expect": { terms: ["account"], reason: BANK_ACCOUNT },
 };

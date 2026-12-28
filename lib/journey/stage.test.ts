@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { WantedPlatform } from "../connectors/wanted";
 import {
   CHANGE_HREF,
   JOURNEY_STEPS,
@@ -17,6 +18,7 @@ const NEW: JourneyFacts = {
   has_report: false,
   connections: 0,
   mode_decided: false,
+  wanted: [],
 };
 
 describe("journeyOf: where an owner stands in getting started", () => {
@@ -80,6 +82,7 @@ describe("journeyOf: where an owner stands in getting started", () => {
       has_report: true,
       connections: 2,
       mode_decided: true,
+      wanted: [],
     });
     expect(j.next).toBeNull();
     expect(j.done).toBe(5);
@@ -89,6 +92,35 @@ describe("journeyOf: where an owner stands in getting started", () => {
     const j = journeyOf({ ...NEW, connections: 1 });
     expect(j.next).toBe("language");
     expect(j.steps.find((s) => s.step === "connect")?.done).toBe(true);
+  });
+});
+
+// TASKS-TEDI 140: one connection isn't all of them.
+describe("connecting is done when every platform named that can be connected is", () => {
+  const platform = (id: string, state: WantedPlatform["state"]): WantedPlatform => ({
+    id,
+    label: id,
+    why: "sells",
+    state,
+  });
+  const done = (connections: number, ...wanted: WantedPlatform[]) =>
+    journeyOf({ ...NEW, has_report: true, connections, wanted }).steps.find(
+      (s) => s.step === "connect",
+    )?.done;
+
+  it("waits for the second of two, and not for one that can't be connected yet", () => {
+    const [shop, etsy] = [platform("shopify", "connected"), platform("etsy", "not_yet")];
+    expect(done(1, shop, platform("instagram", "to_connect"), etsy)).toBe(false);
+    expect(done(2, shop, platform("instagram", "connected"), etsy)).toBe(true);
+    expect(done(1, shop, platform("instagram", "not_needed"), etsy)).toBe(true);
+  });
+
+  it("holds nobody: with none named, or none that can be connected, one connection is enough", () => {
+    expect(done(1)).toBe(true);
+    expect(done(0)).toBe(false);
+    expect(done(1, platform("etsy", "not_yet"))).toBe(true);
+    expect(done(0, platform("etsy", "not_yet"))).toBe(false);
+    expect(done(0, platform("shopify", "not_needed"))).toBe(true);
   });
 });
 

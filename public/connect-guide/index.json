@@ -469,5 +469,423 @@
         }
       ]
     }
+  },
+  "shopify": {
+    "start": {
+      "src": "/connect-guide/shopify/start.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0229,
+          "y": 0.2191,
+          "w": 0.1535,
+          "h": 0.0619,
+          "n": 1
+        },
+        {
+          "x": 0.9003,
+          "y": 0.0552,
+          "w": 0.0878,
+          "h": 0.0502,
+          "n": 2
+        },
+        {
+          "x": 0.7152,
+          "y": 0.3579,
+          "w": 0.2674,
+          "h": 0.0803,
+          "n": 3
+        }
+      ]
+    },
+    "name": {
+      "src": "/connect-guide/shopify/name.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.2074,
+          "w": 0.7129,
+          "h": 0.0502,
+          "n": 1
+        }
+      ]
+    },
+    "app_url": {
+      "src": "/connect-guide/shopify/app_url.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.6237,
+          "w": 0.7129,
+          "h": 0.0502,
+          "n": 1
+        }
+      ]
+    },
+    "permissions": {
+      "src": "/connect-guide/shopify/permissions.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.6823,
+          "w": 0.7129,
+          "h": 0.1003,
+          "n": 1
+        }
+      ]
+    },
+    "create": {
+      "src": "/connect-guide/shopify/create.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.8931,
+          "y": 0.0552,
+          "w": 0.0941,
+          "h": 0.0502,
+          "n": 1
+        }
+      ]
+    },
+    "customer_data": {
+      "src": "/connect-guide/shopify/customer_data.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0324,
+          "y": 0.3796,
+          "w": 0.144,
+          "h": 0.0518,
+          "n": 1
+        },
+        {
+          "x": 0.8283,
+          "y": 0.8545,
+          "w": 0.0601,
+          "h": 0.0502,
+          "n": 2
+        }
+      ]
+    },
+    "request": {
+      "src": "/connect-guide/shopify/request.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.804,
+          "y": 0.1823,
+          "w": 0.0584,
+          "h": 0.0502,
+          "n": 1
+        },
+        {
+          "x": 0.8634,
+          "y": 0.0552,
+          "w": 0.1238,
+          "h": 0.0502,
+          "n": 2
+        }
+      ]
+    },
+    "install": {
+      "src": "/connect-guide/shopify/install.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.9533,
+          "y": 0.3679,
+          "w": 0.0222,
+          "h": 0.0452,
+          "n": 1
+        },
+        {
+          "x": 0.8544,
+          "y": 0.4365,
+          "w": 0.1155,
+          "h": 0.0535,
+          "n": 2
+        }
+      ]
+    },
+    "pick_store": {
+      "src": "/connect-guide/shopify/pick_store.webp",
+      "w": 800,
+      "h": 500,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.23,
+          "y": 0.356,
+          "w": 0.5375,
+          "h": 0.096,
+          "n": 1
+        }
+      ]
+    },
+    "copy_key": {
+      "src": "/connect-guide/shopify/copy_key.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0324,
+          "y": 0.3796,
+          "w": 0.144,
+          "h": 0.0518,
+          "n": 1
+        },
+        {
+          "x": 0.8639,
+          "y": 0.2207,
+          "w": 0.0245,
+          "h": 0.0518,
+          "n": 2
+        }
+      ]
+    },
+    "secret": {
+      "src": "/connect-guide/shopify/secret.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.7218,
+          "y": 0.3361,
+          "w": 0.0307,
+          "h": 0.0518,
+          "n": 1
+        },
+        {
+          "x": 0.7584,
+          "y": 0.3361,
+          "w": 0.0307,
+          "h": 0.0518,
+          "n": 2
+        }
+      ]
+    },
+    "address": {
+      "src": "/connect-guide/shopify/address.webp",
+      "w": 976,
+      "h": 534,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1352,
+          "y": 0.3839,
+          "w": 0.1906,
+          "h": 0.0562,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "own_app.shopify_write": {
+    "start": {
+      "src": "/connect-guide/shopify/start.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0229,
+          "y": 0.2191,
+          "w": 0.1535,
+          "h": 0.0619,
+          "n": 1
+        },
+        {
+          "x": 0.9003,
+          "y": 0.0552,
+          "w": 0.0878,
+          "h": 0.0502,
+          "n": 2
+        },
+        {
+          "x": 0.7152,
+          "y": 0.3579,
+          "w": 0.2674,
+          "h": 0.0803,
+          "n": 3
+        }
+      ]
+    },
+    "name": {
+      "src": "/connect-guide/shopify/name.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.2074,
+          "w": 0.7129,
+          "h": 0.0502,
+          "n": 1
+        }
+      ]
+    },
+    "app_url": {
+      "src": "/connect-guide/own_app.shopify_write/app_url.webp",
+      "w": 1010,
+      "h": 542,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.6882,
+          "w": 0.7129,
+          "h": 0.0554,
+          "n": 1
+        }
+      ]
+    },
+    "permissions": {
+      "src": "/connect-guide/own_app.shopify_write/permissions.webp",
+      "w": 1010,
+      "h": 542,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1366,
+          "y": 0.679,
+          "w": 0.7129,
+          "h": 0.1107,
+          "n": 1
+        }
+      ]
+    },
+    "create": {
+      "src": "/connect-guide/own_app.shopify_write/create.webp",
+      "w": 1010,
+      "h": 542,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.8931,
+          "y": 0.0609,
+          "w": 0.0941,
+          "h": 0.0554,
+          "n": 1
+        }
+      ]
+    },
+    "install": {
+      "src": "/connect-guide/own_app.shopify_write/install.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.9533,
+          "y": 0.3679,
+          "w": 0.0222,
+          "h": 0.0452,
+          "n": 1
+        },
+        {
+          "x": 0.8544,
+          "y": 0.4365,
+          "w": 0.1155,
+          "h": 0.0535,
+          "n": 2
+        }
+      ]
+    },
+    "pick_store": {
+      "src": "/connect-guide/shopify/pick_store.webp",
+      "w": 800,
+      "h": 500,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.23,
+          "y": 0.356,
+          "w": 0.5375,
+          "h": 0.096,
+          "n": 1
+        }
+      ]
+    },
+    "copy_key": {
+      "src": "/connect-guide/own_app.shopify_write/copy_key.webp",
+      "w": 1264,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0324,
+          "y": 0.3796,
+          "w": 0.144,
+          "h": 0.0518,
+          "n": 1
+        },
+        {
+          "x": 0.8639,
+          "y": 0.2207,
+          "w": 0.0245,
+          "h": 0.0518,
+          "n": 2
+        }
+      ]
+    },
+    "secret": {
+      "src": "/connect-guide/own_app.shopify_write/secret.webp",
+      "w": 1010,
+      "h": 598,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.7218,
+          "y": 0.3361,
+          "w": 0.0307,
+          "h": 0.0518,
+          "n": 1
+        },
+        {
+          "x": 0.7584,
+          "y": 0.3361,
+          "w": 0.0307,
+          "h": 0.0518,
+          "n": 2
+        }
+      ]
+    },
+    "address": {
+      "src": "/connect-guide/shopify/address.webp",
+      "w": 976,
+      "h": 534,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.1352,
+          "y": 0.3839,
+          "w": 0.1906,
+          "h": 0.0562,
+          "n": 1
+        }
+      ]
+    }
   }
 }

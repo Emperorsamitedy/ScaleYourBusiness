@@ -56,6 +56,32 @@ describe("the pictures listed", () => {
   });
 });
 
+describe("the pictures still to take", () => {
+  const PLAN = readFileSync(join(process.cwd(), "docs", "CONNECT-GUIDE-PICTURES.md"), "utf8");
+  /** The steps with no picture that the list doesn't name. */
+  const unlisted = (plan: string): string[] =>
+    Object.entries(GUIDE_DATA).flatMap(([id, guide]) =>
+      guide.steps
+        .filter((s) => shotOf(id, s.id) === null)
+        .map((s) => `${id}/${s.id}`)
+        .filter((step) => !plan.includes(`\`${step}\``)),
+    );
+
+  it("name every step that has none, so none is forgotten", () => {
+    expect(unlisted(PLAN)).toEqual([]);
+    expect(unlisted(PLAN.replaceAll("`stripe/start`", ""))).toEqual(["stripe/start"]);
+  });
+
+  it("name only steps there are", () => {
+    const named = (plan: string) =>
+      [...plan.matchAll(/`([a-z0-9_.]+)\/([a-z_.]+)`/g)]
+        .filter(([, id = "", step = ""]) => !stepsOf(id)?.includes(step))
+        .map(([all]) => all);
+    expect(named(PLAN)).toEqual([]);
+    expect(named("`stripe/nowhere` and `stripe/start`")).toEqual(["`stripe/nowhere`"]);
+  });
+});
+
 describe("a fault in the list", () => {
   const check: ShotCheck = {
     sizeOf: (src) => (src.includes("missing") ? null : { w: 1440, h: 900 }),
@@ -111,6 +137,7 @@ describe("which picture a step has", () => {
     name: "Open",
     expect: "",
     do: "",
+    place: { address: "example.com", where: "" },
     ...(devices === undefined ? {} : { devices }),
   });
   const list: ShotIndex = { stripe: { start: SHOT } };
@@ -127,7 +154,7 @@ describe("which picture a step has", () => {
     expect(shotFor("stripe", step(), "phone", both)).toBe(PHONE);
     expect(shotFor("stripe", step(), "mac", both)).toBe(SHOT);
     expect(shotFor("stripe", step({ phone: { do: "Hold it." } }), "phone", list)).toBe(SHOT);
-    const another = step({ phone: { scene: null } });
+    const another = step({ phone: { place: { where: "In the app." } } });
     expect(shotFor("stripe", another, "phone", list)).toBeNull();
     expect(shotFor("stripe", another, null, list)).toBe(SHOT);
   });

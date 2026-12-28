@@ -2,7 +2,7 @@
 
 // Google Business Profile on /connections — I-45a, rule 13.
 //
-// Its own section under write access, because Google's only Business
+// Its own section in its platform's row, because Google's only Business
 // Profile permission can write (reply to reviews, edit the listing), even
 // though SYB uses it only to read reviews. The section says that plainly,
 // renders the registry's consent lines verbatim, asks for a typed word
@@ -22,7 +22,7 @@ import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
 import { heldAt, reasonAt } from "./fix";
-import { CardState } from "./LiveWord";
+import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { RefusalSteps } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
@@ -212,14 +212,15 @@ export function GoogleBusinessSection({
   );
   return (
     <div className="cn-write cn-email-wrap" aria-label={tg("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby={TITLE}>
-        <header className="cs-head cn-write-head">
-          <div>
-            <h2 className="cs-title" id={TITLE}>
-              {t("label")}
-            </h2>
-            <CardState held={c} none={t("notGranted")} locale={locale} />
-          </div>
+      <section className="cn-change" aria-labelledby={TITLE}>
+        <ChangeHead
+          card="google_business_reviews"
+          titleId={TITLE}
+          held={c}
+          none={t("notGranted")}
+          earlier={earlier ? t("earlier") : null}
+          locale={locale}
+        >
           {c === null && view.pick === null && view.configured && (
             <button
               type="button"
@@ -231,8 +232,8 @@ export function GoogleBusinessSection({
               {open ? t("close") : t("connect")}
             </button>
           )}
-        </header>
-        <div className="cs-body cn-write-body">
+        </ChangeHead>
+        <div className="cn-write-body">
           <div className="cn-wp">
             {!granting && consent}
             {c !== null && (
@@ -253,7 +254,6 @@ export function GoogleBusinessSection({
                       : t("fact.notYet")}
                   </dd>
                 </dl>
-                {earlier && <p className="cn-note">{t("earlier")}</p>}
                 {c.last_error && (
                   <div className="cn-wrong">
                     <RefusalSteps

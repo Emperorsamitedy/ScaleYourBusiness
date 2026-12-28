@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -343,6 +343,20 @@
       "offline_print",
       "events",
       "cold_outreach",
+      "other"
+    ],
+    "marketing_platform": [
+      "instagram",
+      "facebook",
+      "tiktok",
+      "youtube",
+      "google",
+      "website",
+      "email",
+      "whatsapp",
+      "pinterest",
+      "linkedin",
+      "none_yet",
       "other"
     ],
     "content_frequency": [
@@ -5590,9 +5604,124 @@
       "priority": "core",
       "cost": 1,
       "unlocks": [
+        "8.1e1",
+        "8.1e2",
         "8.1f",
         "8.1g"
       ]
+    },
+    {
+      "id": "8.1e1",
+      "version": 1,
+      "section": "marketing",
+      "writes_to": "marketing.platforms",
+      "prompt": {
+        "en": "Which platforms do you want to use for marketing?"
+      },
+      "help_text": {
+        "en": "Choose every place where you want to post or advertise, even if you have no page there yet. \"Google\" means people finding you on Google Search and Maps. If you haven't picked any, choose \"None yet\"."
+      },
+      "input": {
+        "type": "multi_select",
+        "vocabulary_id": "marketing_platform",
+        "allow_unknown": true
+      },
+      "condition": {
+        "op": "or",
+        "terms": [
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "idea"
+          },
+          {
+            "op": "eq",
+            "field": "identity.stage",
+            "value": "preparing_to_launch"
+          },
+          {
+            "op": "and",
+            "terms": [
+              {
+                "op": "eq",
+                "field": "marketing.creates_content",
+                "value": false
+              },
+              {
+                "op": "not",
+                "term": {
+                  "op": "eq",
+                  "field": "marketing.advertising_status",
+                  "value": "yes"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "priority": "important",
+      "cost": 1
+    },
+    {
+      "id": "8.1e2",
+      "version": 1,
+      "section": "marketing",
+      "writes_to": "marketing.platforms",
+      "prompt": {
+        "en": "Which platforms do you post on for the business?"
+      },
+      "help_text": {
+        "en": "Every place where you put something out for free, even if only now and then. Newsletters and your own website count too. Paid ads don't count here."
+      },
+      "input": {
+        "type": "multi_select",
+        "vocabulary_id": "marketing_platform",
+        "options": [
+          "instagram",
+          "facebook",
+          "tiktok",
+          "youtube",
+          "google",
+          "website",
+          "email",
+          "whatsapp",
+          "pinterest",
+          "linkedin",
+          "other"
+        ],
+        "allow_unknown": true
+      },
+      "condition": {
+        "op": "and",
+        "terms": [
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "idea"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "identity.stage",
+              "value": "preparing_to_launch"
+            }
+          },
+          {
+            "op": "not",
+            "term": {
+              "op": "eq",
+              "field": "marketing.creates_content",
+              "value": false
+            }
+          }
+        ]
+      },
+      "priority": "important",
+      "cost": 1
     },
     {
       "id": "8.1f",

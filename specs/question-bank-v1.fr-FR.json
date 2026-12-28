@@ -1,7 +1,7 @@
 {
-  "about": "French words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "French words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "fr-FR",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "Quel est le nom de l’entreprise ?",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "Publiez-vous quelque chose en ligne pour l’entreprise, comme des photos, des vidéos ou des articles ?",
       "help_text": "Oui si vous, ou quelqu’un pour vous, publiez quoi que ce soit : sur les réseaux sociaux, en vidéo, sur un blog ou dans une newsletter. Peu importe la fréquence. Les publicités payantes et vos fiches produits ne comptent pas."
+    },
+    "8.1e1": {
+      "prompt": "Quelles plateformes voulez-vous utiliser pour votre marketing ?",
+      "help_text": "Choisissez tous les endroits où vous voulez publier ou faire de la publicité, même si vous n’y avez pas encore de page. « Google » veut dire qu’on vous trouve dans la recherche Google et sur Maps. Si vous n’avez encore rien choisi, prenez « Aucune pour l’instant »."
+    },
+    "8.1e2": {
+      "prompt": "Sur quelles plateformes publiez-vous pour l’entreprise ?",
+      "help_text": "Tous les endroits où vous publiez gratuitement, même de temps en temps. Les newsletters et votre propre site web comptent aussi. Les publicités payantes ne comptent pas ici."
     },
     "8.1f": {
       "prompt": "À quelle fréquence publiez-vous ?",
@@ -1206,6 +1214,20 @@
       "offline_print": "Prospectus, affiches, journaux",
       "events": "Événements et salons",
       "cold_outreach": "Prospection à froid",
+      "other": "Autre"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (recherche et Maps)",
+      "website": "Votre propre site web",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "Aucune pour l’instant",
       "other": "Autre"
     },
     "content_frequency": {

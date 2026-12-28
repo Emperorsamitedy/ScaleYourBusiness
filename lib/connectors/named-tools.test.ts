@@ -30,6 +30,9 @@ import {
 } from "./named-tools";
 import { sectionOfFieldKey } from "../profile/sections";
 import { SCOPE_REGISTRY } from "./scopes";
+import { isWantedId } from "./wanted";
+import { WANTED_CODES } from "./wanted-names";
+import { readWanted, setNeeded } from "./wanted-read";
 
 const bank = JSON.parse(readFileSync("specs/question-bank-v1.json", "utf8")) as {
   vocabularies: Record<string, string[]>;
@@ -50,6 +53,14 @@ describe("the table", () => {
       }
     }
     expect(bank.questions.some((q) => q.writes_to === TOOLS_FIELD)).toBe(true);
+  });
+
+  // The list on Getting started and /connections (wanted.ts) and these reminders say one thing.
+  it("is known, by the same id for the same code, to the list of platforms to connect", () => {
+    for (const p of NAMED_PLATFORMS) expect(isWantedId(p), p).toBe(true);
+    for (const [field, { codes }] of Object.entries(ANSWER_CODES)) {
+      expect(WANTED_CODES[field]?.codes, field).toMatchObject(codes);
+    }
   });
 
   it("names only connections that exist, each with its own place on Connections", () => {
@@ -231,6 +242,9 @@ describe("one business, from the database", () => {
     await db.insert(fieldRecords).values([
       row("presence.platforms", [{ code: "shopify" }], "owner_input"),
       row(TOOLS_FIELD, "Stripe for payments", "conversation"),
+      // Ads that stopped: nothing to connect, in the bell or on the list.
+      row("marketing.ad_platforms", [{ code: "facebook_ads" }], "owner_input"),
+      row("marketing.advertising_status", { code: "previously" }, "owner_input"),
       // Read on their page, not said by them.
       row("marketing.social_accounts", "facebook.com/fernhill", "web_research"),
       // A channel since taken off the list.
@@ -262,6 +276,19 @@ describe("one business, from the database", () => {
     await putReminderAway(accountId, "stripe");
     await putReminderAway(accountId, "stripe"); // twice is the same as once
     expect(await now()).toEqual(["shopify"]);
+    // "I don't need this one" ends the reminder and the wait for it, and can be taken back.
+    const standing = async () =>
+      (await readWanted(accountId, profileId)).map((p) => [p.id, p.state]);
+    expect(await standing()).toEqual([
+      ["shopify", "to_connect"],
+      ["stripe", "to_connect"],
+    ]);
+    await setNeeded(accountId, "shopify", false);
+    expect(await now()).toEqual([]);
+    expect((await standing())[0]).toEqual(["shopify", "not_needed"]);
+    await setNeeded(accountId, "shopify", true);
+    expect(await now()).toEqual(["shopify"]);
+    expect((await standing())[0]).toEqual(["shopify", "to_connect"]);
     const switches = await db
       .select()
       .from(accountModules)

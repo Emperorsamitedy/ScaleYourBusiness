@@ -21,9 +21,9 @@ describe("system prompt — stable, cached, complete", () => {
     expect(blocksA[1]?.text).toBe(blocksB[1]?.text);
   });
 
-  it("carries all 170 questions and puts the cache breakpoint on the bank block", async () => {
+  it("carries all 172 questions and puts the cache breakpoint on the bank block", async () => {
     const bank = await loadInterviewerBank();
-    expect(bank.questions).toHaveLength(170);
+    expect(bank.questions).toHaveLength(172);
     const blocks = buildSystemBlocks(bank);
     expect(blocks[0]?.cache_control).toBeUndefined();
     expect(blocks[1]?.cache_control).toEqual({ type: "ephemeral" });
@@ -41,7 +41,7 @@ describe("system prompt — stable, cached, complete", () => {
     const text = buildSystemBlocks(await loadInterviewerBank())
       .map((b) => b.text)
       .join("");
-    expect(raw.questions).toHaveLength(170);
+    expect(raw.questions).toHaveLength(172);
     for (const q of raw.questions) expect(text).not.toContain(JSON.stringify(q.help_text.en));
     expect(text).not.toContain("help_text");
   });

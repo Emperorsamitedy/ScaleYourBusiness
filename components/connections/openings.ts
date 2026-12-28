@@ -13,7 +13,7 @@ export type ReadId = Exclude<ProviderId, "fixture">;
 /** Connected by signing in on the platform's own page. */
 export type SignInId =
   "instagram" | "tiktok_publish" | "tiktok_ads" | "google_ads" | "google_business_reviews";
-/** Connected with the owner's own app, under write access (guide-scenes.ts names them the same). */
+/** Connected with the owner's own app, under write access. */
 export type OwnAppId = "own_app.meta_publish" | "own_app.meta_ads" | "own_app.shopify_write";
 export type ConnectId = ReadId | SignInId | OwnAppId;
 

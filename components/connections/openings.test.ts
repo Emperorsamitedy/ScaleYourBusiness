@@ -51,7 +51,7 @@ const points = (id: ConnectId) => Object.keys(POINTS[id]) as FixPoint[];
 const walk = (id: ConnectId, steps: string[]): GuideData => ({
   [id]: {
     id,
-    steps: steps.map((s) => ({ id: s, name: "n", expect: "e", do: "d", scene: null })),
+    steps: steps.map((s) => ({ id: s, name: "n", expect: "e", do: "d" })),
     done: {},
   } as unknown as ConnectGuide<string>,
 });

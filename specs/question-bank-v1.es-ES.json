@@ -1,7 +1,7 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "¿Cómo se llama el negocio?",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "¿Publica algo en internet para el negocio, como fotos, vídeos o artículos?",
       "help_text": "Elija «Sí» si usted, o alguien en su nombre, publica lo que sea: en redes sociales, en vídeo, en un blog o en un boletín. Aquí da igual la frecuencia. Los anuncios de pago y las páginas de sus productos no cuentan."
+    },
+    "8.1e1": {
+      "prompt": "¿Qué plataformas quiere usar para su marketing?",
+      "help_text": "Elija todos los sitios donde quiere publicar o anunciarse, aunque aún no tenga página allí. «Google» significa que le encuentren en la Búsqueda de Google y en Maps. Si aún no ha decidido ninguna, elija «Ninguna todavía»."
+    },
+    "8.1e2": {
+      "prompt": "¿En qué plataformas publica para el negocio?",
+      "help_text": "Todos los sitios donde publica algo gratis, aunque sea de vez en cuando. Los boletines y su propia web también cuentan. Los anuncios de pago no cuentan aquí."
     },
     "8.1f": {
       "prompt": "¿Con qué frecuencia publica?",
@@ -1207,6 +1215,20 @@
       "events": "Eventos y ferias",
       "cold_outreach": "Captación en frío",
       "other": "Otro"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (Búsqueda y Maps)",
+      "website": "Web propia",
+      "email": "Correo electrónico",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "Ninguna todavía",
+      "other": "Otra"
     },
     "content_frequency": {
       "daily": "Todos los días",

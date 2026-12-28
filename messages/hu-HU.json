@@ -2320,12 +2320,6 @@
     "meta": {
       "title": "Összekapcsolt platformok · ScaleX"
     },
-    "tabs": {
-      "label": "A képernyő részei",
-      "read": "Amit olvasok",
-      "files": "Saját fájljai",
-      "write": "Amit módosíthatok"
-    },
     "loading": "Az összekapcsolt fiókjai beolvasása…",
     "unreachable": "Nem értem el a szervert. Próbálja újra.",
     "error": {
@@ -2340,13 +2334,13 @@
       "signIn": "Bejelentkezés"
     },
     "headline": {
-      "reading": "{count, plural, one {# forrásból olvasok.} other {# forrásból olvasok.}}",
-      "stalled": "Jelenleg egyetlen forrásból sem olvasok.",
+      "connected": "{count, number} összekapcsolva.",
+      "broken": "{count, number} javításra szorul.",
       "none": "Még semmi sincs összekapcsolva.",
-      "writesUnknown": "Az írási hozzáférést nem sikerült beolvasni.",
-      "canWrite": "{labels}: írási joggal, de csak arra, amit Ön jóváhagy.",
+      "writesUnknown": "Nem tudtam ellenőrizni, mit módosíthatok.",
+      "canWrite": "{labels}: módosíthatok, de minden alkalommal csak az Ön jóváhagyásával.",
       "nothingWritten": "Semmit sem módosíthatok.",
-      "readOnly": "{labels}: olyan engedély birtokában, amellyel írni is lehetne; a ScaleX csak olvasásra használja."
+      "readOnly": "{labels}: csak olvasok."
     },
     "status": {
       "connected": "összekapcsolva",
@@ -2508,7 +2502,7 @@
       "past": "{label}: leválasztva. A ScaleX hozzáférése törlődött. A már beolvasott számok megmaradnak a profiljában.",
       "foot": "A jelentésben a mért számok váltják fel a becsléseit, a becslései pedig megmaradnak az előzményei között.",
       "platforms": "Platformok",
-      "readOnly": "A ScaleX ezeket a platformokat csak olvassa. A közzétételhez és a módosításhoz külön engedély kell.",
+      "readOnly": "Az olvasás és a módosítás két külön engedély, kivéve, ha a platformon csak egy közös van. Minden módosításhoz az Ön jóváhagyása kell.",
       "fix": "Javítás",
       "readAt": "beolvasva: {at}",
       "start": "Ezekkel érdemes kezdeni",
@@ -2523,34 +2517,61 @@
         "meta_ads": "Mennyibe kerülnek és mit hoznak a Facebook- és Instagram-hirdetései",
         "google_ads": "Mennyibe kerülnek és mit hoznak a Google-hirdetései",
         "tiktok_ads": "Mennyibe kerülnek és mit hoznak a TikTok-hirdetései",
-        "google_business_reviews": "Google-értékelései, az Ön által jóváhagyott válaszokkal"
+        "google_business_reviews": "Google-értékelései, az Ön által jóváhagyott válaszokkal",
+        "email_campaign": "E-mailek azoknak az ügyfeleknek, akik ezt kérték"
       },
       "tiktok": {
         "soon": "Egyelőre a TikTok alkalmazásban tegye közzé a videóit",
         "private": "Egyelőre csak Ön látja a bejegyzéseket"
+      },
+      "yours": "A válaszai alapján",
+      "yoursCount": "{connected, number} / {total, number} összekapcsolva",
+      "yoursDone": "Mind összekapcsolva",
+      "unread": "Ezt most nem tudtam ellenőrizni. Próbálja újra később.",
+      "files": "Saját fájljai"
+    },
+    "change": {
+      "title": "Módosítás engedélyezése a ScaleX-nek",
+      "titleBoth": "Olvasás és módosítás engedélyezése a ScaleX-nek",
+      "rest": "A többi engedélyezése",
+      "also": "módosíthat is, az Ön jóváhagyásával",
+      "only": "módosíthat, de még nem olvas",
+      "through": "Az Instagram a Facebook-oldalával együtt kapcsolódik.",
+      "openFacebook": "Facebook megnyitása",
+      "does": {
+        "meta_ads": "Az Ön által jóváhagyott hirdetések létrehozása, szüneteltetése, keretek módosítása",
+        "meta_publish": "Az Ön által jóváhagyott bejegyzések közzététele",
+        "instagram_publish": "Az Ön által jóváhagyott bejegyzések közzététele",
+        "tiktok_publish": "Az Ön által jóváhagyott videók közzététele",
+        "tiktok_ads": "Kampányok olvasása. Szüneteltetés és keretmódosítás, ha Ön jóváhagyja",
+        "shopify_write": "Árak csökkentése, oldalak szövegének módosítása és csomagok létrehozása, ha Ön jóváhagyja",
+        "google_business_reviews": "Értékelések olvasása. Válaszok és nyitvatartás közzététele, ha Ön jóváhagyja",
+        "google_ads": "Kampányok olvasása. Szüneteltetés és keretmódosítás, ha Ön jóváhagyja",
+        "email_campaign": "Az Ön által jóváhagyott kampány-e-mailek küldése"
+      },
+      "may": {
+        "meta_ads": "Hirdetést hozhat létre, szüneteltethet, és keretet módosíthat, mindig az Ön jóváhagyásával",
+        "meta_publish": "Közzétehet, mindig az Ön jóváhagyásával",
+        "instagram_publish": "Közzétehet, mindig az Ön jóváhagyásával",
+        "tiktok_publish": "Videót tehet közzé, mindig az Ön jóváhagyásával",
+        "tiktok_ads": "Olvassa a kampányait. Szüneteltetheti őket, és keretet módosíthat, mindig az Ön jóváhagyásával",
+        "shopify_write": "Árat csökkenthet, oldalszöveget módosíthat, csomagot hozhat létre, mindig az Ön jóváhagyásával",
+        "google_business_reviews": "Olvassa az értékeléseit. Választ és nyitvatartást tehet közzé, mindig az Ön jóváhagyásával",
+        "google_ads": "Olvassa a kampányait. Szüneteltetheti őket, és keretet módosíthat, mindig az Ön jóváhagyásával",
+        "email_campaign": "Kampány-e-mailt küldhet, mindig az Ön jóváhagyásával"
       }
     },
-    "raise": {
-      "title": "További hozzáférés megadása",
-      "allow": "Engedélyezés",
-      "added": "{label}: most már további hozzáférést is adhat.",
-      "does": {
-        "meta_ads": "Hirdetések létrehozása, szüneteltetése, keretek módosítása",
-        "meta_publish": "Bejegyzések közzététele",
-        "instagram_publish": "Bejegyzések közzététele",
-        "tiktok_publish": "Videók közzététele",
-        "tiktok_ads": "Kampányok szüneteltetése, keretek módosítása",
-        "shopify_write": "Csomagok létrehozása, árak csökkentése, oldalak szövegének módosítása",
-        "google_business_reviews": "Válasz az értékelésekre, nyitvatartás módosítása",
-        "google_ads": "Kampányok szüneteltetése, keretek módosítása",
-        "email_campaign": "Kampány-e-mailek küldése"
-      }
+    "need": {
+      "no": "Erre nincs szükségem",
+      "said": "Erre nincs szüksége",
+      "yes": "Erre szükségem van",
+      "failed": "Nem sikerült menteni. Próbálja újra.",
+      "off": "{label} lekerült a listájáról. Lejjebb megtalálja."
     },
     "settings": {
       "access": "hozzáférés",
-      "readOnly": "csak olvasható",
+      "readOnly": "Ezzel az összekapcsolással a ScaleX csak olvas, semmit sem tud módosítani.",
       "granted": "megadva",
-      "nothingRecorded": "nincs rögzítve semmi",
       "checked": "ellenőrizve",
       "checkedReported": "{label} pontosan ezeket az engedélyeket jelezte, és én ellenőriztem őket: itt semmi sem változtathat meg semmit az Ön oldalán.",
       "checkedProbed": "Ezeket az olvasásokat kipróbáltam, és működnek. {label} egyetlen alkalmazásnak sem tudja megmondani, mi mást enged még a kulcs.",
@@ -2561,7 +2582,6 @@
       "cartsRead": "Ugyanazzal a read_orders engedéllyel a befejezetlenül hagyott fizetéseket is beolvasom, a tartalmukkal együtt.",
       "cartsCustomers": "A read_customers engedéllyel minden kosár vásárlójának e-mail-címét és e-mail-marketing beállítását is beolvasom. A kosarak csak egy elkódolt másolatot őriznek meg. Azok a vásárlók, akiket a Shopify feliratkozottként tart nyilván, az e-mail-címükkel együtt kapcsolattartóvá válnak, és Ön törölheti őket.",
       "cartsNoCustomers": "A Shopify csak olyan alkalmazásnak árulja el, ki hagyott el egy kosarat, amely olvashatja az ügyfeleit. Adja hozzá a nem kötelező read_customers engedélyt, és a kosarakat párosítom a kapcsolattartóival; enélkül egyik sincs párosítva.",
-      "inARow": "({count} egymás után)",
       "syncing": "Szinkronizálás…",
       "syncNow": "Szinkronizálás most",
       "hideMatching": "Párosítás elrejtése",
@@ -2931,7 +2951,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Még nincs engedélyezve",
       "grant": "Engedélyezés",
       "allows": "Mit enged ez meg",
@@ -2944,7 +2963,7 @@
       "unreachable": "Nem értem el a szervert. Próbálja újra.",
       "disconnectFailed": "A leválasztás nem sikerült.",
       "connectFailed": "Az összekapcsolás nem sikerült.",
-      "disconnected": "{label}: leválasztva. A token itt törölve lett.",
+      "disconnected": "{label}: leválasztva. A kulcs itt törölve lett.",
       "connected": "{label}: összekapcsolva, és a hozzájárulása rögzítve van.",
       "fact": {
         "permissions": "engedélyek",
@@ -3013,7 +3032,7 @@
         "create_bundle": "A jóváhagyott pár létrehozása egyetlen csomagtermékként a két termék teljes árán; a visszavonás archiválja, soha nem törli.",
         "set_variant_price": "Egy jóváhagyott, lassan fogyó termék leárazása a jóváhagyott arányban, a régi árat összehasonlító árként mutatva; a visszavonás mindkettőt visszaállítja."
       },
-      "readback": "Hogy lássa, hogyan teljesítenek a bejegyzések, ugyanez a token ezeket is beolvassa:",
+      "readback": "Hogy lássa, hogyan teljesítenek a bejegyzések, ugyanez a kulcs ezeket is beolvassa:",
       "ownApp": "Vagy: állítsa be a saját Meta-alkalmazását",
       "ownAppSteps": {
         "meta_publish": {
@@ -3105,10 +3124,10 @@
         "internal": "Nálunk történt hiba. Semmi sem lett összekapcsolva.",
         "generic": "A Facebookos bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       },
-      "nothingSent": "Az összekapcsolás ellenőrzi a tokent, és rögzíti a hozzájárulását. Csak az jelenik meg és csak az változik, amit Ön egyenként jóváhagy.",
-      "nothingSentShop": "Az összekapcsolás ellenőrzi a tokent, és rögzíti a hozzájárulását. A boltjában csak az változik, amit Ön egyenként jóváhagy.",
-      "disconnectNote": "A leválasztás azonnal törli itt a tokent. A Meta oldalán semmit sem von vissza: az ottani engedélyek visszavonásához távolítsa el az alkalmazást az üzleti beállításaiból.",
-      "disconnectNoteShop": "A leválasztás azonnal törli itt a tokent. Ha a Shopifyban is vissza szeretné vonni az engedélyt, távolítsa el az alkalmazást a Shopify adminfelületén.",
+      "nothingSent": "Az összekapcsolás ellenőrzi, hogy működik-e a kulcs, és rögzíti a hozzájárulását. Csak az jelenik meg és csak az változik, amit Ön egyenként jóváhagy.",
+      "nothingSentShop": "Az összekapcsolás ellenőrzi, hogy működik-e a kulcs, és rögzíti a hozzájárulását. A boltjában csak az változik, amit Ön egyenként jóváhagy.",
+      "disconnectNote": "A leválasztás azonnal törli itt a kulcsot. A Meta oldalán semmit sem von vissza: az ottani engedélyek visszavonásához távolítsa el az alkalmazást az üzleti beállításaiból.",
+      "disconnectNoteShop": "A leválasztás azonnal törli itt a kulcsot. Ha a Shopifyban is vissza szeretné vonni az engedélyt, távolítsa el az alkalmazást a Shopify adminfelületén.",
       "access": {
         "label": "Meta-hozzáférési szint · {level}",
         "standard": {
@@ -3141,9 +3160,6 @@
         "note": "A Meta szintenként korlátozza, hány hívást indíthat a ScaleX óránként ezen a hirdetési fiókon. Ez egy vállalkozásnak elég, egy egész ügyfélkörnek nem. Amikor a Meta szerint a korlátból már {share} elfogyott, a ScaleX megvárja a következő futást. A magasabb korlátokhoz a Meta felülvizsgálata kell, amelyet a ScaleX akkor kér, amikor {days, plural, one {# nap} other {# nap}} alatt már {calls, plural, one {# sikeres hívás} other {# sikeres hívás}} gyűlt össze."
       },
       "onRecord": "A rögzített szöveg, angolul",
-      "given": "Engedélyezve",
-      "none": "Még semmi sincs engedélyezve",
-      "rest": "További platformok ({count})",
       "earlier": "Ez az engedély a mostaninál kevesebbre szól. A többihez válassza le, majd adja meg újra."
     },
     "email": {
@@ -3155,7 +3171,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs megadva",
       "grant": "Engedélyezés",
       "close": "Bezárás",
@@ -3199,7 +3214,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
@@ -3374,7 +3388,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
       "notSetUpYet": "Még nem érhető el",
       "connect": "Összekapcsolás",
@@ -3448,7 +3461,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
@@ -3527,7 +3539,6 @@
         "failed": "sikertelen",
         "disconnected": "leválasztva"
       },
-      "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
@@ -3578,10 +3589,7 @@
       }
     },
     "group": {
-      "social": "Közösségi média",
-      "other": "Minden más",
-      "connected": "Összekapcsolva",
-      "open": "Még nincs összekapcsolva"
+      "connected": "Összekapcsolva"
     },
     "filePick": {
       "choose": "Fájl kiválasztása",
@@ -3603,7 +3611,6 @@
     "walk": {
       "position": "{step}. lépés, összesen {total}",
       "expect": "Ezt kell látnia",
-      "do": "Mi a teendő",
       "back": "Vissza",
       "next": "Kész",
       "different": "Nálam másképp néz ki",
@@ -3620,16 +3627,18 @@
       "doneExpect": "{platform}: a ScaleX-ben összekapcsolva áll.",
       "doneFill": "Töltse ki a ScaleX saját űrlapját, majd nyomja meg ezt: <b>{button}</b>.",
       "doneSignIn": "Engedélyezze a hozzáférést a platform saját oldalán ({platform}). Onnan visszakerül a ScaleX-be.",
-      "donePicture": "ScaleX: az űrlap ki van töltve, {platform} összekapcsolva",
-      "donePictureSignIn": "ScaleX: {platform} összekapcsolva",
-      "drawing": "Rajz",
       "open": "{name} megnyitása",
       "larger": "Nagyítás",
       "close": "Bezárás",
       "step": "{step}. lépés: {name}",
       "stepDone": "{step}. lépés, kész: {name}",
       "finish": "Befejezés a ScaleX-ben",
-      "finishDo": "Töltse ki, majd nyomja meg ezt: <b>{button}</b>."
+      "finishDo": "Töltse ki, majd nyomja meg ezt: <b>{button}</b>.",
+      "right": "Jó oldalon vagyok?",
+      "where": "Hol van?",
+      "starts": "A cím így kezdődik",
+      "top": "Felül ez áll",
+      "then": "Utána:"
     },
     "unavailable": "{label}: a ScaleX-ben még nem érhető el.",
     "opening": {
@@ -3765,99 +3774,6 @@
       }
     },
     "guides": {
-      "name": {
-        "admin": "Adminisztrálás",
-        "access": "Hozzáférés-kezelés",
-        "add_users": "Felhasználók hozzáadása",
-        "notify": "Új felhasználók értesítése e-mailben",
-        "viewer": "Megtekintő",
-        "add": "Hozzáadás",
-        "settings": "Beállítások",
-        "people": "Felhasználók és engedélyek",
-        "add_user": "Felhasználó hozzáadása",
-        "library": "Library",
-        "enable": "Enable",
-        "service_accounts": "Service accounts",
-        "create_reader": "Create service account",
-        "done": "Done",
-        "keys": "Keys",
-        "add_key": "Add key",
-        "new_key": "Create new key",
-        "create": "Create",
-        "ig_type": "Fióktípus és eszközök",
-        "ig_switch": "Váltás professzionális fiókra",
-        "ig_business": "Vállalkozás",
-        "wp_settings": "Settings",
-        "wp_permalinks": "Permalinks",
-        "wp_plain": "Plain",
-        "wp_advanced": "Advanced",
-        "wp_add": "Add key",
-        "wp_permissions": "Permissions",
-        "wp_read": "Read",
-        "wp_generate": "Generate API key",
-        "property": "Property details",
-        "restricted": "Korlátozott jogú felhasználó"
-      },
-      "part": {
-        "allow_word": "engedélyezem",
-        "word": "A megerősítéshez írja be",
-        "agree": "(a beleegyezés gombja)",
-        "go_on": "(a továbblépés gombja)",
-        "save": "(a mentés gombja)",
-        "download": "(a letöltés gombja)",
-        "log_in": "(a belépés gombja)",
-        "login_page": "(az oldal, amely azt kérdezi, ki Ön)",
-        "allow_page": "(az oldal, amely azt kérdezi, mit tehet a ScaleX)",
-        "code_page": "(a kódot kérő oldal)",
-        "your_account": "(az Ön fiókja)",
-        "other_account": "(egy másik fiók)",
-        "email": "(az Ön e-mail-címe)",
-        "password": "(az Ön jelszava)",
-        "code": "(a kapott kód)",
-        "asks": "(amit a ScaleX kér)",
-        "your_app": "(az Ön alkalmazása)",
-        "your_page": "(az Ön oldala)",
-        "your_ads": "(az Ön hirdetési fiókja)",
-        "your_shop": "(az Ön webshopja)",
-        "your_site": "(az Ön webhelye)",
-        "your_place": "(az Ön helyszíne)",
-        "portfolio": "(az Ön portfóliója)",
-        "reader": "(az olvasó címe)",
-        "number": "(a szám)",
-        "downloads": "Letöltések",
-        "open_window": "(az ablak a fájljaival)",
-        "other_file": "(egy másik fájl)",
-        "name_box": "(a név mezője)",
-        "reader_page": "(az olvasó saját oldala)",
-        "third_party": "(más által készített szolgáltatás)",
-        "agent": "(egy AI-ügynök)",
-        "template": "(kész sablon)",
-        "custom": "(saját választás)",
-        "full": "(teljes hozzáférés)",
-        "search": "(a keresőmező)",
-        "protected": "(védett adatok)",
-        "first_kind": "(az első adatfajta)",
-        "description": "(a leírás mezője)",
-        "user": "(a felhasználó mezője)",
-        "you": "(Ön)",
-        "uses": "(mire való az alkalmazás)",
-        "use_page": "(egy oldal kezelése)",
-        "look_right": "(az eredmények megtekintése)",
-        "ads_right": "(hirdetések kezelése)",
-        "post_right": "(közzététel)",
-        "lasts": "(meddig érvényes)",
-        "never": "(soha nem jár le)",
-        "listed": "(mind, amit a ScaleX felsorol)",
-        "your_insta": "(az Ön Instagramja)",
-        "edit_choice": "(a beállítások szerkesztésének hivatkozása)",
-        "lines": "(a három vonal)",
-        "mail": "(az Ön postafiókja)",
-        "bank_site": "(a bankja oldala)",
-        "currency_code": "(három betű)",
-        "permission": "(mit tehet)",
-        "add": "(a hozzáadás gombja)",
-        "today": "(a mai nap)"
-      },
       "device": {
         "copy": {
           "when": "Nincs mellette másolás gomb.",
@@ -3883,7 +3799,8 @@
           "pale": {
             "says": "A fájl halvány, és nem választható ki.",
             "do": "Ez másfajta fájl. Lépjen vissza egyet, és a megfelelő fajtát vegye."
-          }
+          },
+          "then": "A fájl neve megjelenik a ScaleX-ben."
         }
       },
       "common": {
@@ -3894,7 +3811,9 @@
           "pale": {
             "says": "A gomb halvány marad.",
             "do": "A szó nem úgy van beírva, ahogy látható. Írja be betűről betűre."
-          }
+          },
+          "where": "A szó mezője, közvetlenül alatta a gomb.",
+          "then": "Megnyílik a platform saját oldala."
         },
         "late": {
           "says": "A ScaleX azt írja, kezdje újra.",
@@ -3907,6 +3826,25 @@
         "done": {
           "do": "Itt nincs több teendő.",
           "word": "Töltse ki a mezőket, írja be a ScaleX által mutatott szót, majd nyomja meg ezt: <b>Engedélyezés és összekapcsolás</b>."
+        },
+        "agree": {
+          "where": "Az a gomb, amelyik elfogad vagy továbbvisz, nem az, amelyik megszakít. A felirata eltérhet."
+        },
+        "back": {
+          "then": "Újra a ScaleX-ben van."
+        },
+        "box": {
+          "then": "Illessze be a saját mezőjébe a ScaleX-ben."
+        },
+        "allow": {
+          "then": "Az oldal, amely megkérdezi, mit tehet a ScaleX."
+        },
+        "list": {
+          "where": "A ScaleX listájában. A gomb alatta van.",
+          "then": "A ScaleX-ben összekapcsolva áll."
+        },
+        "login": {
+          "where": "A gomb a két mező alatt."
         }
       },
       "cloud": {
@@ -3921,43 +3859,56 @@
           "second": {
             "when": "A Google egy második lépést kér, például a telefonját, mielőtt továbbmehet.",
             "do": "Kapcsolja be úgy, ahogy a Google mutatja, majd nyissa meg újra ezt az oldalt."
-          }
+          },
+          "then": "Egy oldal, felül a Google Cloud felirattal."
         },
         "project": {
           "name": "Projekt létrehozása",
           "expect": "Egy űrlap egy név mezővel. A projekt egy mappa a Google-beállításainak.",
-          "do": "A menüben válassza az <b>IAM & Admin</b>, majd a <b>Create a Project</b> pontot. Írja be, hogy ScaleX, és nyomja meg ezt: <b>Create</b>.",
+          "do": "Törölje az ott lévő nevet, írja be, hogy ScaleX, és nyomja meg ezt: <b>Create</b>.",
           "have": {
             "when": "Már van projektje, vagy készített egyet a Google Analyticshez.",
             "do": "Azt használja. A nevének a következő oldalak mindegyikén felül kell állnia."
-          }
+          },
+          "where": "A név mezője felül van, bal alul ez: <b>Create</b>.",
+          "then": "Értesítés, amikor a projekt kész. Eltarthat néhány percig."
         },
         "api": {
           "expect": "Egy csempés oldal keresőmezővel. Az API az az ajtó, amelyen át egy program olvas.",
           "other": {
             "says": "A ScaleX később azt írja, hogy az API nincs használatban vagy le van tiltva.",
             "do": "Másik projektben kapcsolta be. Nézze meg felül a nevet, majd ott nyomja meg ezt: <b>Enable</b>."
-          }
+          },
+          "where": "A bal felső három vonal nyitja a menüt. Az API neve alatt ez áll: <b>Enable</b>.",
+          "then": "Az API saját oldala. Be van kapcsolva."
         },
         "make_reader": {
           "name": "Olvasó létrehozása",
           "expect": "Egy lista, elsőre üresen. A szolgáltatásfiók egy program belépése; ez az útmutató olvasónak hívja.",
-          "do": "Nyissa meg az <b>IAM & Admin</b>, majd a fiókok oldalát: <b>Service accounts</b>. Nyomja meg ezt: <b>Create service account</b>."
+          "do": "Nyissa meg az <b>IAM & Admin</b>, majd a fiókok oldalát: <b>Service accounts</b>. Nyomja meg ezt: <b>Create service account</b>.",
+          "where": "A bal felső három vonal nyitja a menüt. Magán az oldalon van ez a gomb: <b>Create service account</b>.",
+          "then": "Egy űrlap egy mezővel a névnek."
         },
         "name_reader": {
           "name": "Az olvasó elnevezése",
           "expect": "Egy űrlap egy név mezővel. Az alatta lévő sor magától kitöltődik.",
-          "do": "Írja be, hogy scalex-reader, nyomja meg a <b>Create and continue</b>, majd a <b>Done</b> gombot. Szerepkör nem kell."
+          "do": "Írja be, hogy scalex-reader, nyomja meg a <b>Create and continue</b>, majd a <b>Done</b> gombot. Szerepkör nem kell.",
+          "where": "Az űrlap első mezője. A két gomb utána jön.",
+          "then": "Újra a lista, most már egy címmel."
         },
         "address": {
           "name": "Az olvasó címének másolása",
           "expect": "Ismét a lista, most már egy .iam.gserviceaccount.com végű címmel.",
-          "do": "Másolja ki a címet, és tegye el egy jegyzetbe: hamarosan kell. Utána kattintson magára a címre."
+          "do": "Másolja ki a címet, és tegye el egy jegyzetbe: hamarosan kell. Utána kattintson magára a címre.",
+          "where": "A listában az a cím, amely így kezdődik: scalex-reader.",
+          "then": "Az olvasó saját oldala."
         },
         "keys": {
           "name": "A kulcsai megnyitása",
           "expect": "Az olvasó saját oldala, felül fülekkel.",
-          "do": "Nyomja meg sorban: <b>Keys</b>, <b>Add key</b>, <b>Create new key</b>."
+          "do": "Nyomja meg sorban: <b>Keys</b>, <b>Add key</b>, <b>Create new key</b>.",
+          "where": "Felül a fülek között: <b>Keys</b>.",
+          "then": "Egy kis ablak kétféle kulccsal."
         },
         "copy_key": {
           "name": "A kulcsfájl letöltése",
@@ -3970,10 +3921,13 @@
           "lost": {
             "says": "Elveszett a fájl.",
             "do": "Készítsen ugyanígy egy új kulcsot. A Google minden fájlt csak egyszer ad oda."
-          }
+          },
+          "where": "Az imént megnyílt kis ablakban.",
+          "then": "Egy .json végű fájl kerül a Letöltések mappába."
         },
         "file": {
-          "name": "A fájl kiválasztása a ScaleX-ben"
+          "name": "A fájl kiválasztása a ScaleX-ben",
+          "where": "A legújabb fájl. A neve így végződik: <b>.json</b>."
         }
       },
       "ga": {
@@ -3992,7 +3946,9 @@
           "empty": {
             "when": "A Google a mérés indítását ajánlja, és nem mutat számokat.",
             "do": "Ehhez a Google-fiókhoz még nincs Analytics. Azzal kell bejelentkeznie, amelyikhez van: ez sokszor a weboldal készítőjéé."
-          }
+          },
+          "where": "Bal alul a fogaskerék: <b>Adminisztrálás</b> (Admin). A tulajdon alatt áll ez: <b>Hozzáférés-kezelés</b> (Access Management).",
+          "then": "Az emberek listája."
         },
         "add_user": {
           "name": "Új személy hozzáadása",
@@ -4001,7 +3957,9 @@
           "pale": {
             "when": "Nincs pluszjel, vagy halvány.",
             "do": "Csak rendszergazda adhat hozzá embereket. Küldje el neki az olvasó címét, és kérje meg erre és a következő lépésre."
-          }
+          },
+          "where": "Jobb felül a kék <b>+</b>.",
+          "then": "Egy űrlap egy címnek és egy szerepkörnek."
         },
         "reader": {
           "name": "Az olvasó beengedése",
@@ -4014,7 +3972,9 @@
           "other": {
             "says": "A ScaleX később azt írja, hogy az olvasó nem olvashatja a tulajdont.",
             "do": "Másik tulajdonhoz adta hozzá. Nyissa meg újra a listát, és keresse meg benne az olvasót."
-          }
+          },
+          "where": "Elöl a cím mezője, aztán az értesítés, végül a szerepkörök.",
+          "then": "Az olvasó ott áll az emberek listájában."
         },
         "number": {
           "name": "A tulajdon számának másolása",
@@ -4023,7 +3983,8 @@
           "tag": {
             "when": "Az Öné G- jellel kezdődik.",
             "do": "Az egy másik kód, a weboldala címkéjéből. A helyes szám itt van: <b>Property details</b>."
-          }
+          },
+          "where": "Jobb felül, a <b>Property ID</b> mellett."
         }
       },
       "sc": {
@@ -4042,7 +4003,9 @@
           "welcome": {
             "when": "Egy üdvözlőoldal, amely weboldal hozzáadását kínálja.",
             "do": "Ezzel a belépéssel nincs beállított webhely. Azt használja, amelyikhez van: ez sokszor a weboldal készítőjéé."
-          }
+          },
+          "where": "A webhelye a bal felső mezőben van, a bal oldali menü alján ez: <b>Beállítások</b> (Settings).",
+          "then": "A webhelye beállításai."
         },
         "people": {
           "name": "Az emberek listájának megnyitása",
@@ -4051,14 +4014,18 @@
           "missing": {
             "when": "Ez a sor nincs ott.",
             "do": "Csak a webhely tulajdonosa látja. Küldje el a tulajdonosnak az olvasó címét, és kérje meg, hogy adja hozzá."
-          }
+          },
+          "where": "Jobb felül, ha az emberek listája már nyitva van: <b>Felhasználó hozzáadása</b> (Add user).",
+          "then": "Egy kis ablak egy címnek és egy jogosultságnak."
         },
         "reader": {
           "expect": "Egy kis ablak egy cím mezővel és egy választható engedéllyel.",
           "do": "Illessze be az olvasó címét, válassza ezt: <b>Korlátozott jogú felhasználó</b> (Restricted), majd nyomja meg a hozzáadás gombját.",
           "new": {
             "says": "A Google azt írja, hogy az e-mail-cím nem található."
-          }
+          },
+          "where": "A kis ablakban: a cím mezője, majd a jogosultság.",
+          "then": "Az olvasó ott áll az emberek listájában."
         },
         "address": {
           "name": "A webhely címének másolása",
@@ -4071,7 +4038,8 @@
           "other": {
             "says": "A ScaleX azt írja, hogy az olvasó nem olvashatja a webhelyet.",
             "do": "A cím egy betűben eltér, vagy az olvasót másik webhelyhez adta hozzá. Másolja ki újra bal felülről."
-          }
+          },
+          "where": "A bal felső mezőben."
         }
       },
       "google": {
@@ -4081,7 +4049,9 @@
           "inside": {
             "says": "A Google ezt írja: disallowed_useragent.",
             "do": "Az oldal egy másik alkalmazáson belül nyílt meg, például a Facebookban. Nyissa meg a ScaleX-et Chrome-ban vagy Safariban, és kezdje újra."
-          }
+          },
+          "where": "A fiókja a listában. Ha nincs ott, válassza másik fiók használatát.",
+          "then": "Egy kérdés a telefonján, vagy egy mező a kódnak."
         },
         "second": {
           "name": "Igazolja, hogy Ön az",
@@ -4094,7 +4064,8 @@
           "off": {
             "says": "A Google azt írja, hogy nem tudta ellenőrizni, az Öné-e a fiók.",
             "do": "A második lépés ki van kapcsolva. A Google-fiókjában, a biztonságnál kapcsolja be. Várjon néhány percet, majd kezdje újra a ScaleX-ben."
-          }
+          },
+          "where": "A telefonján, vagy ezen az oldalon a mezőben."
         },
         "permissions": {
           "name": "A ScaleX beengedése",
@@ -4115,7 +4086,8 @@
           "company": {
             "says": "A Google ezt írja: admin_policy_enforced.",
             "do": "A cége tiltja a külső alkalmazásokat. Kérje meg a Google-rendszergazdát, hogy engedélyezze a ScaleX-et."
-          }
+          },
+          "where": "Alul a <b>Continue</b>, mellette a <b>Cancel</b>."
         }
       },
       "gads": {
@@ -4166,7 +4138,8 @@
           "phone": {
             "when": "A TikTokot eddig csak a telefonján használta.",
             "do": "Ha az oldalon egy négyzetes kód látható, olvassa be a telefonján a TikTok alkalmazással."
-          }
+          },
+          "where": "A bejelentkezési módok listájában. A beolvasható kód az első."
         },
         "permissions": {
           "name": "Engedélyezés a TikTokon",
@@ -4196,14 +4169,18 @@
           "other": {
             "when": "Az a postafiók egy ügynökségé vagy egy korábbi kollégáé.",
             "do": "A saját TikTok for Business belépését használja. Egy ottani rendszergazda hozzárendeli a hirdetési fiókját."
-          }
+          },
+          "where": "Egy másik lapon, emellett."
         },
         "sign_in": {
-          "do": "A TikTok for Business belépésével kell bejelentkeznie, nem a TikTok alkalmazáséval."
+          "do": "A TikTok for Business belépésével kell bejelentkeznie, nem a TikTok alkalmazáséval.",
+          "where": "Csak ha a TikTok megkérdezi, ki Ön. Ha már bejelentkezett, rögtön továbblép."
         },
         "permissions": {
           "expect": "A ScaleX neve és a lista arról, amit kér.",
-          "do": "Nézze meg, hogy minden be van-e jelölve, olvassa el és fogadja el a TikTok feltételeit, majd nyomja meg a <b>Confirm</b> gombot."
+          "do": "Nézze meg, hogy minden be van-e jelölve, olvassa el és fogadja el a TikTok feltételeit, majd nyomja meg a <b>Confirm</b> gombot.",
+          "where": "A listát mutató oldalon ez a gomb: <b>Confirm</b>.",
+          "then": "Egy ablak egy kódnak."
         },
         "code": {
           "name": "Az e-mailben kapott kód beírása",
@@ -4216,7 +4193,8 @@
           "late": {
             "says": "Nem érkezik e-mail.",
             "do": "Nézze meg a levélszemét mappát, és ellenőrizze, kié a cím. Egy perc múlva nyomja meg újra a <b>Send Code</b> gombot."
-          }
+          },
+          "where": "Az ablakban: előbb a <b>Send Code</b>, aztán a kód mezője."
         },
         "done": {
           "none": {
@@ -4232,8 +4210,11 @@
           "do": "Nyomja meg a <b>More</b>, majd a <b>Settings</b> gombot, végül ezt: <b>Fióktípus és eszközök</b> (Account type and tools).",
           "phone": {
             "expect": "Az Instagram alkalmazás, a boltja profilján.",
-            "do": "Nyomja meg jobb felül a három vonalat, majd ezt: <b>Fióktípus és eszközök</b> (Account type and tools)."
-          }
+            "do": "Nyomja meg jobb felül a három vonalat, majd ezt: <b>Fióktípus és eszközök</b> (Account type and tools).",
+            "where": "A három vonal jobb felül van. A keresett sor a professzionális fiókok részénél áll."
+          },
+          "where": "Elsőként a <b>More</b>. Minden gombnyomás a következő listát nyitja meg.",
+          "then": "Egy sor a professzionális fiókokról."
         },
         "switch": {
           "name": "Professzionális fiókká alakítás",
@@ -4246,7 +4227,9 @@
           "facebook": {
             "when": "Az Instagram egy Facebook-oldalra kérdez rá.",
             "do": "Hagyja ki. Ehhez az összekapcsoláshoz nem kell oldal."
-          }
+          },
+          "where": "Egy sor ezzel a felirattal: <b>Váltás professzionális fiókra</b> (Switch to professional account).",
+          "then": "Még néhány kérdés a vállalkozásáról és az elérhetőségéről."
         },
         "sign_in": {
           "name": "Bejelentkezés az Instagramba",
@@ -4269,7 +4252,8 @@
         "sign_in": {
           "name": "Bejelentkezés a Facebookba",
           "expect": "A Facebook saját oldala, amely az e-mail-címét és a jelszavát kéri. Ha már bejelentkezett, rögtön továbblép.",
-          "do": "A saját nevében kell bejelentkeznie, nem az oldaláéban. A ScaleX soha nem látja a jelszavát."
+          "do": "A saját nevében kell bejelentkeznie, nem az oldaláéban. A ScaleX soha nem látja a jelszavát.",
+          "then": "A ScaleX név és az Ön neve."
         },
         "go_on": {
           "name": "Erősítse meg, hogy Ön az",
@@ -4282,7 +4266,8 @@
           "off": {
             "says": "A Facebook azt írja, hogy ez nem érhető el, vagy az alkalmazás nem aktív.",
             "do": "A ScaleX alkalmazása még tesztelés alatt áll, és csak a meghívottaknak működik. Kérjen meghívót a ScaleX-től."
-          }
+          },
+          "then": "Listák arról, mit használhat a ScaleX."
         },
         "pick": {
           "name": "Jelölje be, mit használhat a ScaleX",
@@ -4292,7 +4277,8 @@
             "missing": {
               "when": "Az oldala nincs a listában.",
               "do": "Nincs teljes hozzáférése. Aki rendelkezik vele, az oldal beállításaiban, a <b>Page access</b> alatt adja hozzá Önt."
-            }
+            },
+            "where": "A listában, az oldala neve mellett."
           },
           "ad": {
             "expect": "A hirdetési fiókjai listája, előtte az oldalaié, ha a Facebook azokra is rákérdez.",
@@ -4300,8 +4286,10 @@
             "missing": {
               "when": "A hirdetési fiókja nincs a listában.",
               "do": "Nincs benne szerepköre. Aki kezeli, a Metában ad Önnek egyet, majd Ön újrakezdi."
-            }
-          }
+            },
+            "where": "A listában, a hirdetési fiókja neve mellett."
+          },
+          "then": "Mit tehet majd a ScaleX, mindegyik mellett egy kapcsoló."
         },
         "permissions": {
           "name": "Hagyjon mindent bekapcsolva",
@@ -4335,7 +4323,9 @@
           "role": {
             "says": "Nincs kulcslétrehozó gomb.",
             "do": "Az Ön belépése csak megtekintésre jó. Kérje meg erre a Stripe-fiók egyik rendszergazdáját vagy fejlesztőjét."
-          }
+          },
+          "where": "A kulcsokat mutató oldalon ez a gomb: <b>Create secret key</b>.",
+          "then": "Egy oldal ezzel a címmel: <b>Choose how you’ll use this key</b>."
         },
         "make_key": {
           "name": "Adja meg, ki használja majd",
@@ -4344,7 +4334,9 @@
           "level": {
             "when": "A Stripe előbb azt kérdezi, szervezeti vagy fiókszintű legyen-e.",
             "do": "Válassza az <b>Account level</b> lehetőséget és a boltja fiókját."
-          }
+          },
+          "where": "A válaszok listájában az, amelyik harmadik félről (third party) beszél.",
+          "then": "Egy oldal ezzel a címmel: <b>Assign permissions to your key</b>."
         },
         "permissions": {
           "name": "Saját engedélyek választása",
@@ -4353,7 +4345,9 @@
           "name_first": {
             "when": "A Stripe előbb egy nevet kér.",
             "do": "Írja be, hogy ScaleX. A többi változatlan."
-          }
+          },
+          "where": "A lehetőségek listájában az, amelyikben a custom szó áll.",
+          "then": "Egy hosszú lista, minden sor <b>None</b> értéken."
         },
         "balance": {
           "name": "Egyetlen dolgot olvashasson",
@@ -4362,7 +4356,9 @@
           "missing": {
             "says": "A ScaleX később azt írja, hogy hiányzik egy olvasási engedély.",
             "do": "A Stripe listájában nyomja meg a kulcs melletti három pontot, majd az <b>Edit key</b> gombot, és állítsa ezt a sort <b>Read</b> értékre. A kulcs ugyanaz marad."
-          }
+          },
+          "where": "A keresőmező a lista felett van, ezzel a felirattal: <b>Search by resource or endpoint</b>.",
+          "then": "Egy oldal ezzel a címmel: <b>Name and review your key</b>."
         },
         "create": {
           "name": "A kulcs elnevezése",
@@ -4371,7 +4367,9 @@
           "code": {
             "when": "A Stripe a telefonjáról kéri a kódot.",
             "do": "Írja be. Az új kulcs rögtön utána megjelenik."
-          }
+          },
+          "where": "A név mezője, majd ez a gomb: <b>Create key</b>.",
+          "then": "A telefonjára érkező kód kérése, majd az új kulcs."
         },
         "copy_key": {
           "name": "A kulcs másolása",
@@ -4384,14 +4382,15 @@
           "gone": {
             "says": "Az oldal bezárult, és a kulcs már rejtve van.",
             "do": "Készítsen egy újat az első lépéstől. Két perc az egész."
-          }
+          },
+          "where": "A kulcsok listájában a ScaleX nevű sor."
         }
       },
       "shopify": {
         "start": {
           "name": "Alkalmazás létrehozása a Shopifyban",
           "expect": "A Shopify Dev Dashboard, a bal oldali menüben az <b>Apps</b> ponttal. Az alkalmazás csak egy belépő a ScaleX-nek.",
-          "do": "Nyomja meg az <b>Apps</b>, majd jobb felül a <b>Create app</b> gombot.",
+          "do": "Nyomja meg az <b>Apps</b>, majd jobb felül a <b>Create app</b>, végül a <b>Create app manually</b> gombot.",
           "org": {
             "when": "A felül látható név nem a boltjáé.",
             "do": "Váltson ott arra a szervezetre, amelyhez a boltja tartozik, mielőtt létrehozza az alkalmazást. Csak abban működik."
@@ -4406,23 +4405,29 @@
           },
           "write": {
             "expect": "A Dev Dashboard. Az az alkalmazás, amellyel a ScaleX olvas, már ott lehet: ahhoz ne nyúljon, ez egy második."
-          }
+          },
+          "where": "Az <b>Apps</b> a bal oldali menüben van. A <b>Create app</b> jobb felül, és egy kis menüt nyit meg.",
+          "then": "Egy űrlap, a címe <b>Create an app</b>."
         },
         "name": {
           "name": "Az alkalmazás elnevezése",
-          "expect": "Két kezdési mód. Az egyik a <b>Start from Dev Dashboard</b>, egy név mezővel.",
-          "do": "Írja be oda, hogy ScaleX, és nyomja meg a <b>Create</b> gombot.",
+          "expect": "A <b>Create an app</b> űrlap. Az első mezője az <b>App name</b>.",
+          "do": "Írja be az <b>App name</b> mezőbe, hogy ScaleX.",
           "write": {
-            "do": "Írja be oda, hogy ScaleX changes, így meg tudja különböztetni a kettőt, és nyomja meg a <b>Create</b> gombot."
-          }
+            "do": "Írja be az <b>App name</b> mezőbe, hogy ScaleX changes, így meg tudja különböztetni a kettőt."
+          },
+          "where": "Az űrlap első mezője.",
+          "then": "Maradjon ezen az oldalon. Az egész alkalmazás ezen az egy űrlapon készül el."
         },
         "app_url": {
           "name": "Az alkalmazás címének kitöltése",
-          "expect": "Egy hosszú űrlap. Az első mező az <b>App URL</b>, az alkalmazás webcíme.",
-          "do": "Másolja bele ezt: <b>https://shopify.dev/apps/default-app-home</b>. Az <b>Allowed redirection URL(s)</b> maradjon üres."
+          "expect": "Az <b>URLs</b> rész. Az <b>App URL</b> mezőben már áll egy példacím.",
+          "do": "Törölje ki az <b>App URL</b> mezőt, és másolja bele ezt: <b>https://shopify.dev/apps/default-app-home</b>. Az <b>Allowed redirection URL(s)</b> maradjon üres.",
+          "where": "Az <b>URLs</b> részben, a név alatt.",
+          "then": "Maradjon ezen az oldalon, és görgessen lejjebb."
         },
         "permissions": {
-          "name": "Adja meg, mit láthat",
+          "name": "Az engedélyek megadása",
           "expect": "Ugyanazon az oldalon lejjebb egy <b>Scopes</b> mező: annak listája, mit tehet az alkalmazás.",
           "do": "Írja be ezt: <b>read_orders,read_products</b>, és semmi mást.",
           "carts": {
@@ -4431,29 +4436,35 @@
           },
           "missing": {
             "says": "A ScaleX azt írja, hogy az alkalmazásnak még kell valami, vagy túl sokat tehet.",
-            "do": "Javítsa ki itt, nyomja meg kétszer a <b>Release</b> gombot, majd a boltja adminfelületén nyissa meg egyszer az alkalmazást, és fogadja el a változást."
+            "do": "Nyissa meg az alkalmazást, majd a <b>Versions</b> és a <b>Create version</b> pontot. Javítsa ki ott, és nyomja meg a <b>Release</b> gombot. Ezután a boltja adminfelületén nyissa meg egyszer az alkalmazást, és fogadja el a változást."
           },
           "write": {
             "do": "Írja be ezt: <b>write_products,write_online_store_pages</b>, és semmi mást."
-          }
+          },
+          "where": "Görgessen le az <b>API access</b> részhez.",
+          "then": "Maradjon ezen az oldalon: a <b>Create app</b> következik."
         },
-        "release": {
-          "name": "Kiadás, kétszer",
-          "expect": "A <b>Release</b> gomb. A kiadás az alkalmazás használatba vétele. Utána egy kis ablak nyílik, saját <b>Release</b> gombbal.",
-          "do": "Nyomja meg a <b>Release</b> gombot, majd a kis ablakban még egyszer a <b>Release</b> gombot. A mezői üresen maradhatnak."
+        "create": {
+          "name": "Az alkalmazás létrehozása",
+          "expect": "Ugyanaz az űrlap, kitöltött névvel, címmel és engedélyekkel.",
+          "do": "Nyomja meg a <b>Create app</b> gombot. Ha utána megjelenik egy <b>Release</b> gomb, azt is nyomja meg.",
+          "where": "A <b>Create app</b> az űrlap jobb felső sarkában van.",
+          "then": "Az alkalmazás saját oldala, a menüjében a <b>Settings</b> ponttal."
         },
         "customer_data": {
           "name": "A védett adatok megkeresése",
           "expect": "Az alkalmazás <b>Settings</b> oldala, benne egy <b>Access requests</b> résszel. E lépés nélkül a Shopify elrejti a rendeléseit a ScaleX elől.",
-          "do": "Az alkalmazásban nyissa meg a <b>Settings</b> oldalt, és a védett adatok mellett nyomja meg a <b>Manage</b> gombot."
+          "do": "Az alkalmazásban nyissa meg a <b>Settings</b> oldalt, és a védett adatok mellett nyomja meg a <b>Manage</b> gombot.",
+          "where": "Az <b>Access requests</b> alatt: a <b>Manage</b> a <b>Protected customer data access</b> mellett áll.",
+          "then": "Egy oldal, a címe <b>Customer data use</b>."
         },
         "request": {
           "name": "Hozzáférés kérése a rendelésekhez",
-          "expect": "Választható adatfajták. A rendelések az elsőhöz tartoznak.",
-          "do": "Válassza az első fajtát, és nyomja meg a <b>Request access</b> gombot. Azonnal megkapja.",
+          "expect": "A <b>Customer data use</b> oldal. A rendelések az első részhez, a <b>Customer data</b> alá tartoznak.",
+          "do": "Nyomja meg a <b>Select</b> gombot a <b>Customer data</b> mellett, majd a <b>Request access</b> gombot. Azonnal megkapja.",
           "carts": {
             "when": "Az otthagyott kosarakat is kérte.",
-            "do": "Válassza ki az e-mail-címet is, a második fajta alatt. Nélküle senkinek sem lehet írni a kosaráról."
+            "do": "Válassza ki az <b>Email</b> sort is, a második részben. Nélküle senkinek sem lehet írni a kosaráról."
           },
           "included": {
             "when": "Ez olvasható: <b>Included by default</b>.",
@@ -4462,21 +4473,27 @@
           "refused": {
             "says": "A ScaleX össze van kapcsolva, de nem olvas rendeléseket: a Shopify szerint az alkalmazás ehhez nem kapott jogot.",
             "do": "Végezze el most ezt a lépést, majd nyomja meg a ScaleX-ben ezt: <b>Szinkronizálás most</b>."
-          }
+          },
+          "where": "A <b>Select</b> a <b>Customer data</b> mellett van. A <b>Request access</b> jobb felül.",
+          "then": "Azonnal megkapja. Nem kell várni."
         },
         "install": {
           "name": "A telepítés indítása",
-          "expect": "Az alkalmazás főoldala, rajta az <b>Installs</b> kártya.",
-          "do": "Nyomja meg az <b>Install app</b> gombot."
+          "expect": "Az alkalmazásai listája, a bal oldali menü <b>Apps</b> pontja alatt.",
+          "do": "Menjen vissza az <b>Apps</b> oldalra, nyomja meg az alkalmazás sorának végén a <b>⋮</b> jelet, majd az <b>Install app</b> gombot.",
+          "where": "A három pont a sor jobb szélén van.",
+          "then": "Egy új lap a boltok listájával."
         },
         "pick_store": {
           "name": "Telepítés a boltjába",
           "expect": "Egy új lap a boltjaival, majd azzal, mit láthat az alkalmazás. Utána egy majdnem üres oldal nyílik meg: ez így jó.",
           "do": "Válassza ki a boltját, és nyomja meg az <b>Install</b> gombot.",
           "missing": {
-            "when": "A boltja nincs a listában.",
+            "when": "A boltja nincs a listában, vagy ez olvasható: <b>This installation link can’t be used</b>.",
             "do": "Az alkalmazás másik szervezetben készült. Térjen vissza az első lépéshez, váltson szervezetet, és hozza létre újra."
-          }
+          },
+          "where": "A boltja a listában, majd ez a gomb: <b>Install</b>.",
+          "then": "Az alkalmazás megnyílik a boltja kezelőfelületén."
         },
         "copy_key": {
           "name": "A Client ID másolása",
@@ -4485,12 +4502,14 @@
           "refused": {
             "says": "A ScaleX azt írja, hogy nincs ilyen azonosítójú alkalmazás, vagy nem fogadták el.",
             "do": "Lemaradt egy betű, vagy másik számot másolt ki. Másolja ki újra mindkettőt a <b>Credentials</b> kártyáról."
-          }
+          },
+          "where": "A <b>Credentials</b> kártyán, jól láthatóan."
         },
         "secret": {
           "name": "A Client secret másolása",
           "expect": "Ugyanaz a kártya. A <b>Client secret</b> rejtve van, amíg meg nem jeleníti.",
-          "do": "Jelenítse meg a <b>Client secret</b> értékét, és másolja a saját mezőjébe a ScaleX-ben."
+          "do": "Jelenítse meg a <b>Client secret</b> értékét, és másolja a saját mezőjébe a ScaleX-ben.",
+          "where": "Ugyanazon a kártyán: <b>Credentials</b>."
         },
         "address": {
           "name": "A boltja címének másolása",
@@ -4499,7 +4518,8 @@
           "other": {
             "when": "Nem találja ezt az oldalt.",
             "do": "Másolja ki a böngésző tetejéről a boltja adminfelületének teljes címét. A ScaleX azt is elfogadja, a bolt saját domainjét viszont nem."
-          }
+          },
+          "where": "A címek listájában az, amelyik így végződik: <b>.myshopify.com</b>."
         },
         "done": {
           "refused": {
@@ -4515,7 +4535,8 @@
           "folded": {
             "when": "Bal oldalt nincs menü, például telefonon.",
             "do": "Nyomja meg bal felül a három vonalat: megnyílik a menü."
-          }
+          },
+          "where": "A bal oldali menü alján: <b>Settings</b>. Az alatta lévő listában: <b>Permalinks</b>."
         },
         "make_key": {
           "name": "Új kulcs indítása",
@@ -4524,7 +4545,9 @@
           "missing": {
             "when": "A menüben nincs <b>WooCommerce</b>.",
             "do": "Az Ön belépése ehhez kevés. Kérjen rendszergazdai belépést attól, aki a webhelyet gondozza, vagy kérje meg a kulcs létrehozására."
-          }
+          },
+          "where": "A <b>WooCommerce</b> a bal oldali menüben van. Felül a fülek között: <b>Advanced</b>, az alatta lévő sorban a <b>REST API</b>.",
+          "then": "Egy rövid űrlap az új kulcshoz."
         },
         "permissions": {
           "name": "Csak olvashasson",
@@ -4533,12 +4556,15 @@
           "missing": {
             "says": "A ScaleX azt írja, hogy hiányzik egy olvasási engedély, pedig megadta.",
             "do": "Felhasználónak rendszergazdát válasszon. Ha így is marad, egy biztonsági bővítmény tiltja a ScaleX-et: kérdezze meg azt, aki a webhelyet gondozza."
-          }
+          },
+          "where": "Három mező egymás alatt. Alattuk ez: <b>Generate API key</b>.",
+          "then": "Két hosszú sor: a kulcs és a titkos párja."
         },
         "copy_key": {
           "name": "A Consumer key másolása",
           "expect": "Két hosszú sor. Az első, ck_ kezdetű, a ScaleX neve a boltban. A négyzetes kód nem kell.",
-          "do": "Másolja a <b>Consumer Key</b> értékét a ScaleX-be. Maradjon ezen az oldalon: a másik sor csak most látható."
+          "do": "Másolja a <b>Consumer Key</b> értékét a ScaleX-be. Maradjon ezen az oldalon: a másik sor csak most látható.",
+          "where": "A két hosszú sor közül az első."
         },
         "secret": {
           "name": "A Consumer secret másolása",
@@ -4547,7 +4573,8 @@
           "gone": {
             "says": "Elhagyta az oldalt, és a titkos kulcs eltűnt.",
             "do": "Készítsen ugyanígy egy másik kulcsot, majd a réginél nyomja meg a <b>Revoke Key</b> gombot."
-          }
+          },
+          "where": "A két hosszú sor közül a második."
         },
         "address": {
           "name": "A boltja címének beírása",
@@ -4556,19 +4583,24 @@
           "missing": {
             "says": "A ScaleX azt írja, hogy ott nem talált REST API-t.",
             "do": "Csak a nyitóoldal címét adja meg, ne egy termékét. Ha így is marad, térjen vissza az első lépéshez."
-          }
+          },
+          "where": "A böngészője legfelső sávjában."
         }
       },
       "square": {
         "start": {
           "name": "Az alkalmazás megnyitása a Square-ben",
           "expect": "A Square alkalmazásainak oldala. Előre tudja: a Square saját tokenje mindent megnyit, a ScaleX viszont csak olvasást fogad el, ezért valószínűleg elutasítja.",
-          "do": "Bejelentkezés után, tulajdonosként, nyissa meg az alkalmazását, vagy hozzon létre egyet ScaleX néven."
+          "do": "Bejelentkezés után, tulajdonosként, nyissa meg az alkalmazását, vagy hozzon létre egyet ScaleX néven.",
+          "where": "Az alkalmazása az alkalmazások listájában.",
+          "then": "Az alkalmazás saját oldala."
         },
         "credentials": {
           "name": "Váltás a valódi boltra",
           "expect": "Az alkalmazás <b>Credentials</b> oldala, felül a <b>Sandbox</b> és a <b>Production</b> gombbal. A sandboxban csak próbaeladások vannak.",
-          "do": "Nyomja meg a <b>Production</b> gombot."
+          "do": "Nyomja meg a <b>Production</b> gombot.",
+          "where": "Az oldal tetején, a <b>Sandbox</b> mellett.",
+          "then": "A valódi boltja mezői."
         },
         "copy_key": {
           "name": "A hozzáférési token másolása",
@@ -4581,7 +4613,8 @@
           "other": {
             "says": "A ScaleX azt írja, hogy ez nem hozzáférési token.",
             "do": "Az oldalon <b>Application ID</b> és <b>Application secret</b> is látható. A <b>Production Access token</b> nevűt másolja ki."
-          }
+          },
+          "where": "A <b>Production Access token</b> sorban."
         }
       },
       "meta": {
@@ -4596,12 +4629,16 @@
           "login": {
             "when": "A <b>Get Started</b> helyén <b>Login</b> áll.",
             "do": "Nyomja meg, és jelentkezzen be a saját Facebook-fiókjával. Bejelentkezés után ott áll a <b>Get Started</b>."
-          }
+          },
+          "where": "Az oldal jobb felső sarkában.",
+          "then": "Oldalak, amelyek a telefonjára és e-mailjére küldött kódokat kérik."
         },
         "app": {
           "name": "Alkalmazás létrehozása",
           "expect": "Egy mező a névnek és egy az e-mail-címének. Az alkalmazás csak az engedélyt őrzi: más nem használja.",
-          "do": "Írja be, hogy ScaleX, és nyomja meg a <b>Next</b> gombot."
+          "do": "Írja be, hogy ScaleX, és nyomja meg a <b>Next</b> gombot.",
+          "where": "Az alkalmazás nevének mezője, majd ez a gomb: <b>Next</b>.",
+          "then": "Egy lista arról, mire való lehet egy alkalmazás."
         },
         "use_case": {
           "name": "Adja meg, mire való",
@@ -4611,12 +4648,15 @@
             "do": "Jelölje be ezt: <b>Create & manage ads with Marketing API</b>, és nyomja meg a <b>Next</b> gombot."
           },
           "page": {
-            "do": "Jelölje be azt, amelyik egy oldal kezeléséről szól, és az Instagramról szólót is, ha oda is közzétesz. Majd nyomja meg a <b>Next</b> gombot."
+            "do": "Jelölje be azt, amelyik egy oldal kezeléséről szól, és az Instagramról szólót is, ha oda is közzétesz. Majd nyomja meg a <b>Next</b> gombot.",
+            "where": "A listában azok a sorok, amelyek egy oldalról és az Instagramról szólnak."
           },
           "other": {
             "when": "A listában nincs ilyen.",
             "do": "Válassza az <b>Other</b>, <b>Next</b>, majd a <b>Business</b> és ismét a <b>Next</b> lehetőséget. Ne a fogyasztóknak szólót."
-          }
+          },
+          "where": "A listában az a sor, amelyen pontosan ez áll.",
+          "then": "A portfóliói listája."
         },
         "portfolio": {
           "name": "A portfólió kiválasztása",
@@ -4628,12 +4668,16 @@
           "none": {
             "when": "Nincs mit választani.",
             "do": "Hozzon létre egyet a Meta által ott kínált gombbal. Portfólió nélkül nem készíthető kulcs."
-          }
+          },
+          "where": "A listában a cége neve.",
+          "then": "Amit a Meta kér Öntől, majd egy összegzés."
         },
         "dashboard": {
           "name": "Az alkalmazás befejezése",
           "expect": "Összefoglaló arról, amit választott.",
-          "do": "Nyomja a <b>Next</b> gombot, amíg meg nem jelenik a <b>Go to dashboard</b>, majd nyomja meg azt. Az alkalmazás kész."
+          "do": "Nyomja a <b>Next</b> gombot, amíg meg nem jelenik a <b>Go to dashboard</b>, majd nyomja meg azt. Az alkalmazás kész.",
+          "where": "Ez a gomb: <b>Next</b>. Az utolsó oldalon ez áll rajta: <b>Go to dashboard</b>.",
+          "then": "Az alkalmazás saját oldala. Ott nincs teendő."
         },
         "system_users": {
           "name": "A rendszerfelhasználók megkeresése",
@@ -4646,7 +4690,9 @@
           "none": {
             "says": "A menüben nincs <b>System users</b>.",
             "do": "Teljes hozzáférés kell a portfólióhoz: kérje attól, akinek van. A Meta nem minden cégnek adja meg ezt. Ha ő sem látja, ez az út Önnek nem járható."
-          }
+          },
+          "where": "A bal oldali menüben. A <b>System users</b> a <b>Users</b> alatti listában van.",
+          "then": "A rendszerfelhasználók listája, elsőre üresen."
         },
         "new_user": {
           "name": "Rendszerfelhasználó létrehozása",
@@ -4655,7 +4701,9 @@
           "pale": {
             "says": "Az <b>Add</b> gomb halvány marad.",
             "do": "A Meta előbb egy alkalmazást vár ebben a portfólióban. Hozza létre az alkalmazást ugyanebben a portfólióban, majd töltse be újra az oldalt."
-          }
+          },
+          "where": "Az <b>Add</b> a <b>System users</b> oldalon van. A név és a szerepkör egy kis ablakban jön.",
+          "then": "Az új felhasználó, a saját gombjaival."
         },
         "assign_app": {
           "name": "Az alkalmazás hozzárendelése",
@@ -4664,7 +4712,9 @@
           "missing": {
             "when": "Az alkalmazása nincs ott.",
             "do": "Várjon néhány percet, és töltse be újra az oldalt. Ha továbbra sincs ott, az alkalmazás másik portfólióban készült."
-          }
+          },
+          "where": "Az <b>Assign assets</b> a felhasználó gombjai között van. Az ablakban az <b>Apps</b> a bal oldalon.",
+          "then": "Az alkalmazása megjelenik a felhasználó alatt. Eltarthat néhány percig."
         },
         "reader": {
           "name": "A hirdetési fiók hozzárendelése",
@@ -4685,8 +4735,11 @@
             "missing": {
               "when": "Az oldala nincs ott.",
               "do": "Még nincs ebben a portfólióban. Vegye fel ugyanitt a beállításokban, az <b>Accounts</b>, <b>Pages</b> alatt."
-            }
-          }
+            },
+            "where": "Ugyanaz a gomb. Az ablakban a <b>Pages</b> a bal oldalon van."
+          },
+          "where": "Ugyanaz a gomb. Az ablakban az <b>Ad accounts</b> a bal oldalon van.",
+          "then": "Mindkettő ott áll a felhasználó alatt."
         },
         "make_key": {
           "name": "A kulcs indítása",
@@ -4703,7 +4756,9 @@
           "back": {
             "when": "Később tér vissza, új kulcsért.",
             "do": "Nyissa meg a <link>business.facebook.com/settings</link> oldalt, ott a <b>Users</b>, majd a <b>System users</b> pontot, és kattintson a ScaleX nevű felhasználóra. Ott van a gomb."
-          }
+          },
+          "where": "A <b>Generate token</b> a felhasználó gombjai között van.",
+          "then": "A jogosultságok hosszú listája."
         },
         "permissions": {
           "name": "Egyetlen engedély bejelölése",
@@ -4715,8 +4770,11 @@
           },
           "own": {
             "name": "A felsorolt engedélyek bejelölése",
-            "do": "Pontosan azokat jelölje be, amelyeket a ScaleX ezen a kártyán felsorol. Se többet, se kevesebbet."
-          }
+            "do": "Pontosan azokat jelölje be, amelyeket a ScaleX ezen a kártyán felsorol. Se többet, se kevesebbet.",
+            "where": "A listában, azok a nevek, amelyeket a ScaleX a kártyáján mutat."
+          },
+          "where": "A listában ez a sor: <b>ads_read</b>.",
+          "then": "Most már megnyomható ez: <b>Generate token</b>."
         },
         "copy_key": {
           "name": "A token másolása",
@@ -4729,7 +4787,8 @@
           "refused": {
             "says": "A ScaleX azt írja, hogy a tokent nem fogadták el.",
             "do": "Másoláskor lemaradt egy része, vagy lejárt. A régi nem jeleníthető meg újra: készítsen másikat."
-          }
+          },
+          "where": "Ugyanabban az ablakban, a <b>Generate token</b> megnyomása után."
         },
         "number": {
           "name": "A hirdetési fiók számának másolása",
@@ -4750,20 +4809,26 @@
             "insta": {
               "when": "A ScaleX-ben az Instagram számának is van mezője.",
               "do": "Hagyja üresen, ha csak a Facebookra tesz közzé. A szám az Instagram-fiók mellett áll a portfólió beállításaiban."
-            }
-          }
+            },
+            "where": "A szám a <b>Page ID</b> felirat alatt van."
+          },
+          "where": "A felső listában, a hirdetési fiók nevénél."
         }
       },
       "bank": {
         "start": {
           "name": "A kivonatok megnyitása a banknál",
           "expect": "A bankja saját oldala, és a számlája a be- és kimenő tételekkel.",
-          "do": "Nyissa meg a számlát, és keresse a kivonat, a számlatörténet vagy az export szót."
+          "do": "Nyissa meg a számlát, és keresse a kivonat, a számlatörténet vagy az export szót.",
+          "where": "A számlája mellett. Minden bank a saját szavait használja.",
+          "then": "Két dátum választható."
         },
         "period": {
           "name": "Az időszak kiválasztása",
           "expect": "Két dátum: mettől és meddig.",
-          "do": "Az elmúlt hónapokat válassza, a mai napig. A ScaleX egyszerre legfeljebb egy évet olvas."
+          "do": "Az elmúlt hónapokat válassza, a mai napig. A ScaleX egyszerre legfeljebb egy évet olvas.",
+          "where": "Az első dátum a legrégebbi nap, a második a mai.",
+          "then": "Választható fájlfajták."
         },
         "format": {
           "name": "A fájl letöltése CSV-ként",
@@ -4776,20 +4841,23 @@
           "packed": {
             "when": "A fájl .zip végű.",
             "do": "Be van csomagolva. Nyissa meg: a .csv fájl belül van."
-          }
+          },
+          "where": "A fajták listájában a <b>CSV</b> nevű.",
+          "then": "A fájl a Letöltések mappába kerül."
         },
         "file": {
-          "name": "A fájl kiválasztása a ScaleX-ben"
+          "name": "A fájl kiválasztása a ScaleX-ben",
+          "where": "A legújabb fájl. A neve így végződik: <b>.csv</b>."
         },
         "currency": {
           "name": "A pénznem megadása",
           "expect": "A fájl neve látszik a ScaleX-ben, alatta ez: <b>A bankszámla pénzneme</b>.",
-          "do": "Írja be a három betűt, amelyet a bankja használ. A többi kérdést hagyja úgy, ahogy van."
+          "do": "Írja be a három betűt, amelyet a bankja használ. A többi kérdést hagyja úgy, ahogy van.",
+          "where": "A ScaleX-ben, a fájl alatti mezőben.",
+          "then": "A gomb, amely importálja a fájlt."
         },
         "done": {
           "name": "Importálva a ScaleX-be",
-          "stands": "importálva",
-          "picture": "ScaleX: a kivonat kiválasztva és importálva",
           "expect": "A ScaleX kiírja, hány sort és napot olvasott be, és mi az utolsó egyenleg.",
           "do": "Nyomja meg ezt: <b>A kivonat importálása</b>.",
           "balance": {
@@ -4805,10 +4873,17 @@
             "do": "Adja meg, hogy a nap vagy a hónap áll-e elöl, majd importálja újra."
           }
         },
-        "pick": "(a bankja kivonatai)",
-        "from": "(mettől)",
-        "to": "(meddig)",
         "statement": "Bankszámlakivonat"
+      },
+      "page": {
+        "wp": "a webshopja címe, utána /wp-admin",
+        "shop": "a webshopja saját címe"
+      },
+      "top": {
+        "service_accounts": "Service accounts",
+        "access": "Hozzáférés-kezelés (Access Management)",
+        "property": "Property details",
+        "settings": "Beállítások (Settings)"
       }
     },
     "card": {
@@ -14718,6 +14793,7 @@
       "connect": {
         "title": "Adatai összekapcsolása",
         "line": "Nem kötelező, csak olvasási hozzáférés. Becslések helyett valódi számok.",
+        "named": "A válaszaiban szereplő platformok. Nem kötelező, ráér később is.",
         "open": "Válassza ki, mit kapcsol össze"
       },
       "mode": {
@@ -14746,7 +14822,12 @@
       "connect": "Összekapcsolt fiókok módosítása",
       "mode": "Lex munkamódjának módosítása"
     },
-    "steps": "Beállítási lépések"
+    "steps": "Beállítási lépések",
+    "wanted": {
+      "connected": "Összekapcsolva",
+      "to_connect": "Nincs összekapcsolva",
+      "not_yet": "Ezt a ScaleX még nem tudja összekapcsolni"
+    }
   },
   "warningStop": {
     "meta": "Figyelmeztető e-mailek · ScaleX",
@@ -15154,6 +15235,7 @@
       "channel_sales": "Havonta körülbelül {sales, number} eladás jön innen.",
       "channel_posts_did_well": "Itt több bejegyzése szerepelt a szokásosnál jobban, mint rosszabbul.",
       "channel_best_post": "Az eddigi legjobb bejegyzése itt jelent meg.",
+      "channel_chosen": "Ön ezt is megjelölte a marketing helyeként.",
       "channel_only": "Az egyetlen csatornája rendszeres bejegyzésekhez vagy e-mailekhez.",
       "leave_sells_too_little": "Ön szerint kevesebbet hoz, mint kellene.",
       "leave_not_named": "Egyik válasza sem mondja, hogy innen jönnének ügyfelek.",

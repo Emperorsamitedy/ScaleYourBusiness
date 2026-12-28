@@ -78,9 +78,38 @@ describe("the write-access card of each permission", () => {
     expect(shopOn).not.toContain(T.notGranted);
   });
 
+  it("says in one plain line what it would mean, and once given that each change needs a yes", () => {
+    const C = en.connections.change;
+    for (const card of ["meta_publish", "meta_ads", "shopify_write"] as const) {
+      const asked = section(card, []);
+      expect(asked).toContain(C.title);
+      expect(asked).toContain(C.does[card]);
+      expect(asked).not.toContain(C.may[card]);
+      const given = section(card, [card]);
+      expect(given).toContain(C.may[card]);
+      expect(given).not.toContain(C.does[card]);
+    }
+  });
+
+  it("the shop's steps stand open until its permission is given (TASKS-TEDI 116); the others wait", () => {
+    expect(section("shopify_write", [])).toContain('id="cn-grant-shopify_write"');
+    expect(section("shopify_write", ["shopify_write"])).not.toContain('id="cn-grant-');
+    expect(section("meta_publish", [])).not.toContain('id="cn-grant-');
+  });
+
+  it("the typed confirmation is still asked for, and nothing is granted without it", () => {
+    const html = section("shopify_write", []);
+    expect(html).toContain(T.allowConnect);
+    expect(html).toMatch(/<button class="next" type="submit" disabled/);
+  });
+
   it("one given under earlier wording says how to allow the rest; one given today doesn't", () => {
     expect(section("meta_ads", ["meta_ads"], "en", en, ["meta_ads"])).toContain(T.earlier);
     expect(section("meta_ads", ["meta_ads"])).not.toContain(T.earlier);
+    // …and is never said to hold what it was not asked for.
+    const { may } = en.connections.change;
+    expect(section("meta_ads", ["meta_ads"], "en", en, ["meta_ads"])).not.toContain(may.meta_ads);
+    expect(section("meta_ads", ["meta_ads"])).toContain(may.meta_ads);
   });
 
   it("the social cards keep their own words, also while the shop is connected", () => {
@@ -100,6 +129,17 @@ describe("the write-access card of each permission", () => {
       expect(section(card, [])).toContain(level);
     }
     expect(section("shopify_write", [])).not.toContain(level);
+  });
+
+  it("speaks of a key, never of a token", () => {
+    const jargon = (said: string) => /token|jeton|токен|令牌/i.test(said);
+    for (const m of [en, de, es, fr, hu, ru, zh]) {
+      const w = m.connections.write;
+      for (const said of [w.nothingSent, w.nothingSentShop, w.disconnectNote, w.disconnected]) {
+        expect(jargon(said), said).toBe(false);
+      }
+    }
+    expect(jargon("Connecting proves the token.")).toBe(true);
   });
 
   it("in every language", () => {

@@ -36,7 +36,7 @@ export function CardState({
 }: {
   held: { status: string; created_at: string } | null;
   /** What it says with nothing held, where that isn't "Not allowed yet". */
-  none?: string;
+  none?: string | undefined;
   locale: AppLocale;
 }) {
   const { t } = useCn("connections.write");

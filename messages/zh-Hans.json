@@ -2320,12 +2320,6 @@
     "meta": {
       "title": "已连接的平台 · ScaleX"
     },
-    "tabs": {
-      "label": "本页的各部分",
-      "read": "我读取的内容",
-      "files": "您自己的文件",
-      "write": "我可以更改的内容"
-    },
     "loading": "正在读取您的连接…",
     "unreachable": "我无法连接服务器。请重试。",
     "error": {
@@ -2340,13 +2334,13 @@
       "signIn": "登录"
     },
     "headline": {
-      "reading": "{count, plural, =1 {正在读取一个来源。} other {正在读取 # 个来源。}}",
-      "stalled": "目前没有任何来源在读取。",
+      "connected": "{count, plural, =1 {已连接一个。} other {已连接 # 个。}}",
+      "broken": "{count, plural, =1 {一个需要修复。} other {# 个需要修复。}}",
       "none": "还没有连接任何来源。",
-      "writesUnknown": "无法读取写入权限。",
-      "canWrite": "{labels} 可以写入：仅限您批准的内容。",
+      "writesUnknown": "我无法确认自己可以更改什么。",
+      "canWrite": "{labels}：我可以进行更改，每次都须经您批准。",
       "nothingWritten": "我不能更改任何内容。",
-      "readOnly": "{labels} 持有一项可以写入的权限；ScaleX 只用它读取。"
+      "readOnly": "{labels}：我只读取。"
     },
     "status": {
       "connected": "已连接",
@@ -2508,7 +2502,7 @@
       "past": "{label} 已断开。ScaleX 的访问权限已删除。已读取的数字仍保留在您的档案中。",
       "foot": "测量到的数字会在报告中取代您的估计值，而您的估计值仍保留在您的历史记录中。",
       "platforms": "平台",
-      "readOnly": "ScaleX 只读取这些平台。发布和更改需要单独的权限。",
+      "readOnly": "读取和更改是两项单独的权限，除非平台只提供一项合并的权限。每次更改都需要您的批准。",
       "fix": "修复",
       "readAt": "{at} 已读取",
       "start": "建议先连接",
@@ -2523,34 +2517,61 @@
         "meta_ads": "您的 Facebook 和 Instagram 广告花费与成交",
         "google_ads": "您的 Google 广告花费与收益",
         "tiktok_ads": "您的 TikTok 广告花费与收益",
-        "google_business_reviews": "您的 Google 评价，附上您批准的回复"
+        "google_business_reviews": "您的 Google 评价，附上您批准的回复",
+        "email_campaign": "发给同意接收的客户的邮件"
       },
       "tiktok": {
         "soon": "目前请在 TikTok 应用中发布您的视频",
         "private": "目前只有您能看到帖子"
+      },
+      "yours": "来自您的回答",
+      "yoursCount": "已连接 {connected, number} / {total, number}",
+      "yoursDone": "全部已连接",
+      "unread": "暂时无法检查这个平台。请稍后再试。",
+      "files": "您自己的文件"
+    },
+    "change": {
+      "title": "允许 ScaleX 进行更改",
+      "titleBoth": "允许 ScaleX 读取和更改",
+      "rest": "允许其余部分",
+      "also": "经您批准可以更改",
+      "only": "可以更改，尚未读取",
+      "through": "Instagram 与您的 Facebook 公共主页一起连接。",
+      "openFacebook": "打开 Facebook",
+      "does": {
+        "meta_ads": "创建和暂停广告、更改预算，仅限您批准的内容",
+        "meta_publish": "发布您批准的内容",
+        "instagram_publish": "发布您批准的内容",
+        "tiktok_publish": "发布您批准的视频",
+        "tiktok_ads": "读取您的营销活动。经您批准后暂停活动、更改预算",
+        "shopify_write": "降低价格、更改页面文字、创建组合商品，仅限您批准的内容",
+        "google_business_reviews": "读取您的评价。发布您批准的回复和营业时间",
+        "google_ads": "读取您的营销活动。经您批准后暂停活动、更改预算",
+        "email_campaign": "发送您批准的营销活动邮件"
+      },
+      "may": {
+        "meta_ads": "可以创建和暂停广告、更改预算，每次都须经您批准",
+        "meta_publish": "可以发布，每次都须经您批准",
+        "instagram_publish": "可以发布，每次都须经您批准",
+        "tiktok_publish": "可以发布视频，每次都须经您批准",
+        "tiktok_ads": "读取您的营销活动。可以暂停活动、更改预算，每次都须经您批准",
+        "shopify_write": "可以降低价格、更改页面文字、创建组合商品，每次都须经您批准",
+        "google_business_reviews": "读取您的评价。可以发布回复和营业时间，每次都须经您批准",
+        "google_ads": "读取您的营销活动。可以暂停活动、更改预算，每次都须经您批准",
+        "email_campaign": "可以发送营销活动邮件，每次都须经您批准"
       }
     },
-    "raise": {
-      "title": "授予更多权限",
-      "allow": "允许",
-      "added": "{label}：现在可以授予更多权限。",
-      "does": {
-        "meta_ads": "创建和暂停广告，更改预算",
-        "meta_publish": "发布帖子",
-        "instagram_publish": "发布帖子",
-        "tiktok_publish": "发布视频",
-        "tiktok_ads": "暂停营销活动，更改预算",
-        "shopify_write": "创建组合商品、降低价格、更改页面文字",
-        "google_business_reviews": "回复评价，更改营业时间",
-        "google_ads": "暂停营销活动，更改预算",
-        "email_campaign": "发送营销活动邮件"
-      }
+    "need": {
+      "no": "我不需要这个",
+      "said": "您不需要这个",
+      "yes": "我需要这个",
+      "failed": "没有保存。请重试。",
+      "off": "{label} 已移出您的列表，可在下方找到。"
     },
     "settings": {
       "access": "访问权限",
-      "readOnly": "只读",
+      "readOnly": "通过此连接，ScaleX 只读取数据，无法更改任何内容。",
       "granted": "已授予",
-      "nothingRecorded": "没有记录",
       "checked": "已核查",
       "checkedReported": "{label} 报告的权限正是这些，我也逐一核查过：这里的任何权限都无法更改您这边的任何内容。",
       "checkedProbed": "这些读取已经过测试，可以正常使用。{label} 无法告诉任何应用这个密钥还允许做什么。",
@@ -2561,7 +2582,6 @@
       "cartsRead": "在同一个 read_orders 权限下，我还会读取未完成的结账及其中的商品。",
       "cartsCustomers": "有了 read_customers，我还会读取每个购物车的购物者邮箱及其邮件营销设置。购物车只保留一份经过哈希处理、无法还原的副本。Shopify 标记为已订阅的购物者会连同邮箱成为联系人，您可以删除他们。",
       "cartsNoCustomers": "Shopify 只会把谁留下了购物车告诉有权读取您客户的应用。添加可选的 read_customers，我就会把购物车与您的联系人匹配；没有它，就不会匹配任何购物车。",
-      "inARow": "（连续 {count} 次）",
       "syncing": "正在同步…",
       "syncNow": "立即同步",
       "hideMatching": "隐藏匹配",
@@ -2931,7 +2951,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "尚未允许",
       "grant": "允许",
       "allows": "这会允许什么",
@@ -2944,7 +2963,7 @@
       "unreachable": "我无法连接服务器。请重试。",
       "disconnectFailed": "断开未成功。",
       "connectFailed": "连接未成功。",
-      "disconnected": "{label} 已断开。令牌已在这里删除。",
+      "disconnected": "{label} 已断开。密钥已在这里删除。",
       "connected": "{label} 已连接，您的同意已记录在案。",
       "fact": {
         "permissions": "权限",
@@ -3013,7 +3032,7 @@
         "create_bundle": "把已批准的两件商品按两者全价建成一个组合商品；撤销会将其归档，绝不删除。",
         "set_variant_price": "按已批准的比例为一件已批准的滞销商品降价，并把原价显示为对比价；撤销会把两个价格都恢复。"
       },
-      "readback": "为了查看每条帖子的表现，同一个令牌还会读取：",
+      "readback": "为了查看每条帖子的表现，同一个密钥还会读取：",
       "ownApp": "或者：设置您自己的 Meta 应用",
       "ownAppSteps": {
         "meta_publish": {
@@ -3105,10 +3124,10 @@
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Facebook 登录没有完成。没有连接任何内容。"
       },
-      "nothingSent": "连接会验证令牌并记录您的同意。在您逐项批准之前，不会发布或更改任何内容。",
-      "nothingSentShop": "连接会验证令牌并记录您的同意。在您逐项批准之前，您店铺中的任何内容都不会更改。",
-      "disconnectNote": "断开连接会立即删除这里的令牌。它不会撤销 Meta 那边的任何权限：如需在那边收回权限，请从您的业务设置中移除该应用。",
-      "disconnectNoteShop": "断开连接会立即删除这里的令牌。如需在 Shopify 那边也收回权限，请在 Shopify 后台卸载该应用。",
+      "nothingSent": "连接会检查密钥是否有效，并记录您的同意。在您逐项批准之前，不会发布或更改任何内容。",
+      "nothingSentShop": "连接会检查密钥是否有效，并记录您的同意。在您逐项批准之前，您店铺中的任何内容都不会更改。",
+      "disconnectNote": "断开连接会立即删除这里的密钥。它不会撤销 Meta 那边的任何权限：如需在那边收回权限，请从您的业务设置中移除该应用。",
+      "disconnectNoteShop": "断开连接会立即删除这里的密钥。如需在 Shopify 那边也收回权限，请在 Shopify 后台卸载该应用。",
       "access": {
         "label": "Meta 访问级别 · {level}",
         "standard": {
@@ -3141,9 +3160,6 @@
         "note": "Meta 按层级限制 ScaleX 每小时可以对这个广告账户进行的调用次数。这足够一家企业使用，但不足以服务大量客户。每当 Meta 报告已用掉限额的 {share}，ScaleX 就会等到下一次运行。更高的限额需要通过 Meta 的审核；一旦在 {days, plural, other {# 天}}内累计 {calls, plural, other {# 次成功调用}}，ScaleX 就会提出申请。"
       },
       "onRecord": "存档的英文原文",
-      "given": "已允许",
-      "none": "尚未允许任何操作",
-      "rest": "其他平台（{count}）",
       "earlier": "这项权限的范围比现在的小。要允许其余部分，请断开连接后重新授予。"
     },
     "email": {
@@ -3155,7 +3171,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未授予",
       "grant": "允许",
       "close": "关闭",
@@ -3199,7 +3214,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未连接",
       "connect": "连接",
       "close": "关闭",
@@ -3374,7 +3388,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "于 {day} 同意 · {status}",
       "notGranted": "未连接",
       "notSetUpYet": "尚不可用",
       "connect": "连接",
@@ -3448,7 +3461,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未连接",
       "connect": "连接",
       "close": "关闭",
@@ -3527,7 +3539,6 @@
         "failed": "失败",
         "disconnected": "已断开"
       },
-      "consentedOn": "于 {day} 同意 · {status}",
       "notGranted": "未连接",
       "connect": "连接",
       "close": "关闭",
@@ -3578,10 +3589,7 @@
       }
     },
     "group": {
-      "social": "社交媒体",
-      "other": "其他平台",
-      "connected": "已连接",
-      "open": "尚未连接"
+      "connected": "已连接"
     },
     "filePick": {
       "choose": "选择文件",
@@ -3603,7 +3611,6 @@
     "walk": {
       "position": "第 {step} 步，共 {total} 步",
       "expect": "您应该看到",
-      "do": "该做什么",
       "back": "上一步",
       "next": "完成",
       "different": "我的界面不一样",
@@ -3620,16 +3627,18 @@
       "doneExpect": "{platform} 在 ScaleX 中显示为已连接。",
       "doneFill": "填写 ScaleX 自己的表单，然后点按 <b>{button}</b>。",
       "doneSignIn": "在 {platform} 自己的页面上允许访问，之后会带您回到 ScaleX。",
-      "donePicture": "ScaleX：表单已填好，{platform} 已连接",
-      "donePictureSignIn": "ScaleX：{platform} 已连接",
-      "drawing": "示意图",
       "open": "打开 {name}",
       "larger": "放大查看",
       "close": "关闭",
       "step": "第 {step} 步：{name}",
       "stepDone": "第 {step} 步，已完成：{name}",
       "finish": "在 ScaleX 中完成",
-      "finishDo": "在这里填写，然后点按 <b>{button}</b>。"
+      "finishDo": "在这里填写，然后点按 <b>{button}</b>。",
+      "right": "我在正确的页面上吗？",
+      "where": "在哪里？",
+      "starts": "网址开头是",
+      "top": "顶部写着",
+      "then": "之后："
     },
     "unavailable": "ScaleX 暂不支持 {label}。",
     "opening": {
@@ -3765,99 +3774,6 @@
       }
     },
     "guides": {
-      "name": {
-        "admin": "管理",
-        "access": "访问权限管理",
-        "add_users": "添加用户",
-        "notify": "通过电子邮件通知新用户",
-        "viewer": "查看者",
-        "add": "添加",
-        "settings": "设置",
-        "people": "用户和权限",
-        "add_user": "添加用户",
-        "library": "库",
-        "enable": "启用",
-        "service_accounts": "服务账户",
-        "create_reader": "创建服务账户",
-        "done": "完成",
-        "keys": "密钥",
-        "add_key": "添加密钥",
-        "new_key": "创建新密钥",
-        "create": "创建",
-        "ig_type": "账户类型和工具",
-        "ig_switch": "切换为专业账户",
-        "ig_business": "企业",
-        "wp_settings": "Settings",
-        "wp_permalinks": "Permalinks",
-        "wp_plain": "Plain",
-        "wp_advanced": "Advanced",
-        "wp_add": "Add key",
-        "wp_permissions": "Permissions",
-        "wp_read": "Read",
-        "wp_generate": "Generate API key",
-        "property": "媒体资源详情",
-        "restricted": "权限受限制的用户"
-      },
-      "part": {
-        "allow_word": "允许",
-        "word": "输入以确认",
-        "agree": "（表示同意的按钮）",
-        "go_on": "（继续的按钮）",
-        "save": "（保存的按钮）",
-        "download": "（下载的按钮）",
-        "log_in": "（进入的按钮）",
-        "login_page": "（询问您身份的页面）",
-        "allow_page": "（询问 ScaleX 可以做什么的页面）",
-        "code_page": "（要求输入验证码的页面）",
-        "your_account": "（您的账户）",
-        "other_account": "（另一个账户）",
-        "email": "（您的邮箱）",
-        "password": "（您的密码）",
-        "code": "（您收到的验证码）",
-        "asks": "（ScaleX 请求的内容）",
-        "your_app": "（您的应用）",
-        "your_page": "（您的公共主页）",
-        "your_ads": "（您的广告账户）",
-        "your_shop": "（您的网店）",
-        "your_site": "（您的网站）",
-        "your_place": "（您的地点）",
-        "portfolio": "（您的资产组合）",
-        "reader": "（读取者的地址）",
-        "number": "（编号）",
-        "downloads": "下载",
-        "open_window": "（显示您文件的窗口）",
-        "other_file": "（另一个文件）",
-        "name_box": "（名称输入框）",
-        "reader_page": "（读取者的页面）",
-        "third_party": "（他人制作的服务）",
-        "agent": "（AI 代理）",
-        "template": "（现成模板）",
-        "custom": "（自选）",
-        "full": "（完全访问）",
-        "search": "（搜索框）",
-        "protected": "（受保护的数据）",
-        "first_kind": "（第一类数据）",
-        "description": "（描述输入框）",
-        "user": "（用户输入框）",
-        "you": "（您）",
-        "uses": "（应用的用途）",
-        "use_page": "（管理公共主页）",
-        "look_right": "（查看效果）",
-        "ads_right": "（投放广告）",
-        "post_right": "（发布）",
-        "lasts": "（有效期）",
-        "never": "（永久）",
-        "listed": "（ScaleX 列出的每一项）",
-        "your_insta": "（您的 Instagram）",
-        "edit_choice": "（修改设置的链接）",
-        "lines": "（三条横线）",
-        "mail": "（您的收件箱）",
-        "bank_site": "（您银行的网站）",
-        "currency_code": "（三个字母）",
-        "permission": "（它可以做什么）",
-        "add": "（添加的按钮）",
-        "today": "（今天）"
-      },
       "device": {
         "copy": {
           "when": "旁边没有复制按钮。",
@@ -3883,7 +3799,8 @@
           "pale": {
             "says": "文件显示为灰色，无法选择。",
             "do": "这是另一种文件。请返回上一步，取正确的那种。"
-          }
+          },
+          "then": "文件名会显示在 ScaleX 中。"
         }
       },
       "common": {
@@ -3894,7 +3811,9 @@
           "pale": {
             "says": "按钮一直是灰色。",
             "do": "输入的词与显示的不同。请逐字输入。"
-          }
+          },
+          "where": "填写该词的输入框，按钮就在它下方。",
+          "then": "平台自己的页面会打开。"
         },
         "late": {
           "says": "ScaleX 提示重新开始。",
@@ -3907,6 +3826,25 @@
         "done": {
           "do": "这里没有其他要做的了。",
           "word": "填好各输入框，输入 ScaleX 显示的词，然后按<b>允许并连接</b>。"
+        },
+        "agree": {
+          "where": "表示同意或继续的按钮，不是取消的那个。文字可能有所不同。"
+        },
+        "back": {
+          "then": "您会回到 ScaleX。"
+        },
+        "box": {
+          "then": "把它粘贴到 ScaleX 中对应的输入框。"
+        },
+        "allow": {
+          "then": "询问 ScaleX 可以做什么的页面。"
+        },
+        "list": {
+          "where": "在 ScaleX 的列表中，按钮在列表下方。",
+          "then": "它在 ScaleX 中显示为已连接。"
+        },
+        "login": {
+          "where": "两个输入框下方的按钮。"
         }
       },
       "cloud": {
@@ -3921,43 +3859,56 @@
           "second": {
             "when": "Google 要求先完成第二步验证，例如用您的手机。",
             "do": "按 Google 的提示开启，然后重新打开这个页面。"
-          }
+          },
+          "then": "一个顶部写着 Google Cloud 的页面。"
         },
         "project": {
           "name": "新建项目",
           "expect": "一个填写名称的表单。项目就是存放您 Google 设置的文件夹。",
-          "do": "在菜单中选择 <b>IAM & Admin</b>，再选择 <b>Create a Project</b>。输入 ScaleX，然后按<b>创建</b>（Create）。",
+          "do": "删除框中已有的名称，输入 ScaleX，然后按<b>创建</b>（Create）。",
           "have": {
             "when": "您已经有项目，或为 Google Analytics 建过一个。",
             "do": "就用那一个。接下来的每个页面顶部都应显示它的名称。"
-          }
+          },
+          "where": "名称输入框在顶部，<b>创建</b>（Create）在左下角。",
+          "then": "项目就绪后会有通知，可能需要几分钟。"
         },
         "api": {
           "expect": "一个带搜索框的卡片页面。API 是程序读取数据的入口。",
           "other": {
             "says": "ScaleX 之后提示该 API 未使用或已停用。",
             "do": "它是在另一个项目中启用的。请核对顶部的名称，然后在那里按<b>启用</b>（Enable）。"
-          }
+          },
+          "where": "左上角的三条横线打开菜单。<b>启用</b>（Enable）在 API 名称下方。",
+          "then": "该 API 自己的页面，表示已启用。"
         },
         "make_reader": {
           "name": "创建读取者",
           "expect": "一个列表，第一次打开时是空的。服务账户是供程序使用的登录身份，本指南称它为“读取者”。",
-          "do": "打开 <b>IAM & Admin</b>，再打开<b>服务账户</b>（Service accounts）。按<b>创建服务账户</b>（Create service account）。"
+          "do": "打开 <b>IAM & Admin</b>，再打开<b>服务账户</b>（Service accounts）。按<b>创建服务账户</b>（Create service account）。",
+          "where": "左上角的三条横线打开菜单。<b>创建服务账户</b>（Create service account）按钮就在页面上。",
+          "then": "一个带名称输入框的表单。"
         },
         "name_reader": {
           "name": "为读取者命名",
           "expect": "一个填写名称的表单。下面一行会自动填好。",
-          "do": "输入 scalex-reader，按 <b>Create and continue</b>，再按<b>完成</b>（Done）。不需要选择角色。"
+          "do": "输入 scalex-reader，按 <b>Create and continue</b>，再按<b>完成</b>（Done）。不需要选择角色。",
+          "where": "表单的第一个输入框，两个按钮在它之后。",
+          "then": "又回到列表，现在里面有一个地址。"
         },
         "address": {
           "name": "复制读取者的地址",
           "expect": "还是那个列表，现在多了一个以 .iam.gserviceaccount.com 结尾的地址。",
-          "do": "复制该地址并记在便签里，很快会用到。然后点一下这个地址。"
+          "do": "复制该地址并记在便签里，很快会用到。然后点一下这个地址。",
+          "where": "列表中以 scalex-reader 开头的地址。",
+          "then": "读取者自己的页面。"
         },
         "keys": {
           "name": "打开它的密钥",
           "expect": "读取者自己的页面，顶部有几个标签。",
-          "do": "依次按<b>密钥</b>（Keys）、<b>添加密钥</b>（Add key）、<b>创建新密钥</b>（Create new key）。"
+          "do": "依次按<b>密钥</b>（Keys）、<b>添加密钥</b>（Add key）、<b>创建新密钥</b>（Create new key）。",
+          "where": "<b>密钥</b>（Keys）是顶部的标签之一。",
+          "then": "一个小窗口，有两种密钥。"
         },
         "copy_key": {
           "name": "下载密钥文件",
@@ -3970,10 +3921,13 @@
           "lost": {
             "says": "文件找不到了。",
             "do": "用同样的方法再建一个密钥。每个文件 Google 只给一次。"
-          }
+          },
+          "where": "在刚刚打开的小窗口中。",
+          "then": "一个以 .json 结尾的文件会进入您的下载文件夹。"
         },
         "file": {
-          "name": "在 ScaleX 中选择文件"
+          "name": "在 ScaleX 中选择文件",
+          "where": "最新的文件，名称以 <b>.json</b> 结尾。"
         }
       },
       "ga": {
@@ -3992,7 +3946,9 @@
           "empty": {
             "when": "Google 提示开始衡量，但没有显示任何数据。",
             "do": "这个 Google 账户还没有 Analytics。请用有 Analytics 的那个登录，通常是帮您做网站的人的账户。"
-          }
+          },
+          "where": "<b>管理</b>（Admin）是左下角的齿轮。<b>访问权限管理</b>（Access Management）在媒体资源下方。",
+          "then": "一份人员列表。"
         },
         "add_user": {
           "name": "添加一位用户",
@@ -4001,7 +3957,9 @@
           "pale": {
             "when": "没有加号，或加号是灰色的。",
             "do": "只有管理员才能添加人员。请把读取者的地址发给他，请他完成这一步和下一步。"
-          }
+          },
+          "where": "蓝色的 <b>+</b> 在右上角。",
+          "then": "一个填写地址和角色的表单。"
         },
         "reader": {
           "name": "允许读取者进入",
@@ -4014,7 +3972,9 @@
           "other": {
             "says": "ScaleX 之后提示读取者无法读取该媒体资源。",
             "do": "它被加到了另一个媒体资源。请重新打开列表，在里面找一下读取者。"
-          }
+          },
+          "where": "先是地址输入框，然后是通知，再是角色。",
+          "then": "读取者出现在人员列表中。"
         },
         "number": {
           "name": "复制媒体资源的编号",
@@ -4023,7 +3983,8 @@
           "tag": {
             "when": "您的编号以 G- 开头。",
             "do": "那是另一个代码，来自您网站的标签。正确的编号在<b>媒体资源详情</b>（Property details）中。"
-          }
+          },
+          "where": "在右上角，<b>Property ID</b> 旁边。"
         }
       },
       "sc": {
@@ -4042,7 +4003,9 @@
           "welcome": {
             "when": "一个提示添加网站的欢迎页面。",
             "do": "这个登录下没有设置网站。请用有网站的那个，通常是帮您做网站的人的登录。"
-          }
+          },
+          "where": "您的网站在左上角的框中，<b>设置</b>（Settings）在左侧菜单底部。",
+          "then": "您网站的设置。"
         },
         "people": {
           "name": "打开人员列表",
@@ -4051,14 +4014,18 @@
           "missing": {
             "when": "没有这一行。",
             "do": "只有网站的所有者能看到。请把读取者的地址发给所有者，请他添加。"
-          }
+          },
+          "where": "打开人员列表后，<b>添加用户</b>（Add user）在右上角。",
+          "then": "一个填写地址和权限的小窗口。"
         },
         "reader": {
           "expect": "一个填写地址并选择权限的小窗口。",
           "do": "粘贴读取者的地址，选择<b>权限受限制的用户</b>（Restricted），然后按添加按钮。",
           "new": {
             "says": "Google 提示找不到该邮箱。"
-          }
+          },
+          "where": "在小窗口中：先是地址输入框，再是权限。",
+          "then": "读取者出现在人员列表中。"
         },
         "address": {
           "name": "复制网站的地址",
@@ -4071,7 +4038,8 @@
           "other": {
             "says": "ScaleX 提示读取者无法读取该网站。",
             "do": "地址有出入，或读取者被加到了另一个网站。请从左上角重新复制。"
-          }
+          },
+          "where": "在左上角的框中。"
         }
       },
       "google": {
@@ -4081,7 +4049,9 @@
           "inside": {
             "says": "Google 显示 disallowed_useragent。",
             "do": "页面是在另一个应用（如 Facebook）里打开的。请在 Chrome 或 Safari 中打开 ScaleX 并重新开始。"
-          }
+          },
+          "where": "列表中您的账户。如果没有，请选择使用其他账户。",
+          "then": "手机上的询问，或填写验证码的输入框。"
         },
         "second": {
           "name": "证明是您本人",
@@ -4094,7 +4064,8 @@
           "off": {
             "says": "Google 提示无法验证该账户属于您。",
             "do": "第二步验证未开启。请在您的 Google 账户的安全设置中开启，等几分钟后在 ScaleX 中重新开始。"
-          }
+          },
+          "where": "在您的手机上，或此页面的输入框中。"
         },
         "permissions": {
           "name": "允许 ScaleX 访问",
@@ -4115,7 +4086,8 @@
           "company": {
             "says": "Google 显示 admin_policy_enforced。",
             "do": "您的公司禁止外部应用。请让公司的 Google 管理员允许 ScaleX。"
-          }
+          },
+          "where": "<b>Continue</b> 在底部，旁边是 <b>Cancel</b>。"
         }
       },
       "gads": {
@@ -4166,7 +4138,8 @@
           "phone": {
             "when": "您一直只在手机上用 TikTok。",
             "do": "如果页面显示方形码，请用手机上的 TikTok 应用扫描。"
-          }
+          },
+          "where": "在登录方式列表中，第一项是扫码。"
         },
         "permissions": {
           "name": "在 TikTok 上允许",
@@ -4196,14 +4169,18 @@
           "other": {
             "when": "那个邮箱属于代理机构或以前的同事。",
             "do": "请用您自己的 TikTok for Business 登录。那里的管理员会把广告账户分配给它。"
-          }
+          },
+          "where": "在此标签页旁边的另一个标签页中。"
         },
         "sign_in": {
-          "do": "用您的 TikTok for Business 登录信息登录，不要用 TikTok 应用的。"
+          "do": "用您的 TikTok for Business 登录信息登录，不要用 TikTok 应用的。",
+          "where": "仅当 TikTok 询问您的身份时才需要。如果已登录，会直接继续。"
         },
         "permissions": {
           "expect": "ScaleX 的名称和它请求内容的列表。",
-          "do": "确认全部已勾选，阅读并同意 TikTok 的条款，然后按 <b>Confirm</b>。"
+          "do": "确认全部已勾选，阅读并同意 TikTok 的条款，然后按 <b>Confirm</b>。",
+          "where": "列表所在页面上写着 <b>Confirm</b> 的按钮。",
+          "then": "一个填写验证码的窗口。"
         },
         "code": {
           "name": "输入邮件中的验证码",
@@ -4216,7 +4193,8 @@
           "late": {
             "says": "一直收不到邮件。",
             "do": "查看垃圾邮件文件夹，并确认那是谁的地址。一分钟后再按一次 <b>Send Code</b>。"
-          }
+          },
+          "where": "在窗口中：先按 <b>Send Code</b>，再填写验证码。"
         },
         "done": {
           "none": {
@@ -4232,8 +4210,11 @@
           "do": "依次按 <b>More</b>、<b>Settings</b>、<b>账户类型和工具</b>（Account type and tools）。",
           "phone": {
             "expect": "Instagram 应用，停在您店铺的主页上。",
-            "do": "点右上角的三条横线，再点<b>账户类型和工具</b>（Account type and tools）。"
-          }
+            "do": "点右上角的三条横线，再点<b>账户类型和工具</b>（Account type and tools）。",
+            "where": "三条横线在右上角。您要找的那一行在面向专业人士的部分。"
+          },
+          "where": "先按 <b>More</b>。每按一次都会打开下一个列表。",
+          "then": "关于专业账户的一行。"
         },
         "switch": {
           "name": "改为专业账户",
@@ -4246,7 +4227,9 @@
           "facebook": {
             "when": "Instagram 询问 Facebook 公共主页。",
             "do": "跳过即可。这种连接方式不需要公共主页。"
-          }
+          },
+          "where": "写着<b>切换为专业账户</b>（Switch to professional account）的一行。",
+          "then": "还会有几个问题，关于您的企业和联系方式。"
         },
         "sign_in": {
           "name": "登录 Instagram",
@@ -4269,7 +4252,8 @@
         "sign_in": {
           "name": "登录 Facebook",
           "expect": "Facebook 自己的页面，要求输入邮箱和密码。如果您已登录，会直接进入下一步。",
-          "do": "以您本人的身份登录，不要用公共主页的身份。ScaleX 看不到您的密码。"
+          "do": "以您本人的身份登录，不要用公共主页的身份。ScaleX 看不到您的密码。",
+          "then": "ScaleX 的名称和您自己的名字。"
         },
         "go_on": {
           "name": "确认是您本人",
@@ -4282,7 +4266,8 @@
           "off": {
             "says": "Facebook 提示此功能不可用，或应用未启用。",
             "do": "ScaleX 的应用仍在测试中，只对受邀的人有效。请向 ScaleX 索取邀请。"
-          }
+          },
+          "then": "ScaleX 可以使用的内容列表。"
         },
         "pick": {
           "name": "勾选 ScaleX 可以使用的内容",
@@ -4292,7 +4277,8 @@
             "missing": {
               "when": "列表中没有您的公共主页。",
               "do": "您没有它的完全控制权。请有权限的人在公共主页设置的 <b>Page access</b> 中添加您。"
-            }
+            },
+            "where": "在列表中，您的主页名称旁边。"
           },
           "ad": {
             "expect": "您的广告账户列表；如果 Facebook 询问，前面还会有公共主页列表。",
@@ -4300,8 +4286,10 @@
             "missing": {
               "when": "列表中没有您的广告账户。",
               "do": "您在其中没有角色。请管理它的人在 Meta 中给您分配一个，然后重新开始。"
-            }
-          }
+            },
+            "where": "在列表中，您的广告账户名称旁边。"
+          },
+          "then": "ScaleX 将能做什么，每项都有一个开关。"
         },
         "permissions": {
           "name": "保持全部开启",
@@ -4335,7 +4323,9 @@
           "role": {
             "says": "没有创建密钥的按钮。",
             "do": "您的登录只能查看。请 Stripe 账户的管理员或开发者来操作。"
-          }
+          },
+          "where": "密钥页面上写着 <b>Create secret key</b> 的按钮。",
+          "then": "标题为 <b>Choose how you’ll use this key</b> 的页面。"
         },
         "make_key": {
           "name": "说明由谁使用",
@@ -4344,7 +4334,9 @@
           "level": {
             "when": "Stripe 先询问是组织级别还是账户级别。",
             "do": "选择 <b>Account level</b> 和您店铺的账户。"
-          }
+          },
+          "where": "答案列表中提到第三方（third party）的那一个。",
+          "then": "标题为 <b>Assign permissions to your key</b> 的页面。"
         },
         "permissions": {
           "name": "自选权限",
@@ -4353,7 +4345,9 @@
           "name_first": {
             "when": "Stripe 先要求填写名称。",
             "do": "在那里填 ScaleX。其余不变。"
-          }
+          },
+          "where": "选项列表中带有 custom 一词的那一个。",
+          "then": "一个很长的列表，每行都是 <b>None</b>。"
         },
         "balance": {
           "name": "只允许读取一项",
@@ -4362,7 +4356,9 @@
           "missing": {
             "says": "ScaleX 之后提示缺少读取权限。",
             "do": "在 Stripe 的列表中点密钥旁的三个点，再按 <b>Edit key</b>，把这一行设为 <b>Read</b>。密钥保持不变。"
-          }
+          },
+          "where": "搜索框在列表上方，写着 <b>Search by resource or endpoint</b>。",
+          "then": "标题为 <b>Name and review your key</b> 的页面。"
         },
         "create": {
           "name": "为密钥命名",
@@ -4371,7 +4367,9 @@
           "code": {
             "when": "Stripe 要求输入手机上的验证码。",
             "do": "输入即可。新密钥随后就会显示。"
-          }
+          },
+          "where": "名称输入框，然后是写着 <b>Create key</b> 的按钮。",
+          "then": "先询问手机上的验证码，然后显示新密钥。"
         },
         "copy_key": {
           "name": "复制密钥",
@@ -4384,14 +4382,15 @@
           "gone": {
             "says": "页面已关闭，密钥已隐藏。",
             "do": "从第一步重新建一个，只需两分钟。"
-          }
+          },
+          "where": "密钥列表中名为 ScaleX 的那一行。"
         }
       },
       "shopify": {
         "start": {
           "name": "在 Shopify 中创建应用",
           "expect": "Shopify 的 Dev Dashboard，左侧菜单中有 <b>Apps</b>。这个应用只是让 ScaleX 进入的通行证。",
-          "do": "按 <b>Apps</b>，再按右上角的 <b>Create app</b>。",
+          "do": "按 <b>Apps</b>，再按右上角的 <b>Create app</b>，然后按 <b>Create app manually</b>。",
           "org": {
             "when": "顶部的名称不是您的网店。",
             "do": "创建应用之前，请在那里切换到您网店所属的组织。应用只在该组织中有效。"
@@ -4406,23 +4405,29 @@
           },
           "write": {
             "expect": "Dev Dashboard。ScaleX 用来读取的应用可能已经在那里：不要动它，这里要建第二个。"
-          }
+          },
+          "where": "<b>Apps</b> 在左侧菜单中。<b>Create app</b> 在右上角，会打开一个小菜单。",
+          "then": "一个标题为 <b>Create an app</b> 的表单。"
         },
         "name": {
           "name": "为应用命名",
-          "expect": "有两种开始方式。其中一种是 <b>Start from Dev Dashboard</b>，带有名称输入框。",
-          "do": "在那里输入 ScaleX，然后按 <b>Create</b>。",
+          "expect": "<b>Create an app</b> 表单。第一个输入框是 <b>App name</b>。",
+          "do": "在 <b>App name</b> 中输入 ScaleX。",
           "write": {
-            "do": "在那里输入 ScaleX changes，以便区分两个应用，然后按 <b>Create</b>。"
-          }
+            "do": "在 <b>App name</b> 中输入 ScaleX changes，以便区分两个应用。"
+          },
+          "where": "表单的第一个输入框。",
+          "then": "留在此页面。整个应用都在这一个表单中创建。"
         },
         "app_url": {
           "name": "填写应用的地址",
-          "expect": "一个很长的表单。第一个输入框是 <b>App URL</b>，即应用的网址。",
-          "do": "把 <b>https://shopify.dev/apps/default-app-home</b> 复制进去。<b>Allowed redirection URL(s)</b> 留空。"
+          "expect": "<b>URLs</b> 部分。<b>App URL</b> 输入框里已有一个示例网址。",
+          "do": "清空 <b>App URL</b>，把 <b>https://shopify.dev/apps/default-app-home</b> 复制进去。<b>Allowed redirection URL(s)</b> 留空。",
+          "where": "在 <b>URLs</b> 部分，名称的下方。",
+          "then": "留在此页面，向下滚动。"
         },
         "permissions": {
-          "name": "说明它可以查看什么",
+          "name": "设置权限",
           "expect": "同一页面的下方有 <b>Scopes</b> 输入框：即应用可以做的事的清单。",
           "do": "输入 <b>read_orders,read_products</b>，不要填其他内容。",
           "carts": {
@@ -4431,29 +4436,35 @@
           },
           "missing": {
             "says": "ScaleX 提示应用缺少权限或权限过多。",
-            "do": "在这里改正，按两次 <b>Release</b>，然后在网店后台打开一次该应用并接受更改。"
+            "do": "打开应用，依次按 <b>Versions</b> 和 <b>Create version</b>。在那里改正，然后按 <b>Release</b>。再在网店后台打开一次该应用并接受更改。"
           },
           "write": {
             "do": "输入 <b>write_products,write_online_store_pages</b>，不要填其他内容。"
-          }
+          },
+          "where": "向下滚动到 <b>API access</b> 部分。",
+          "then": "留在此页面：下一步是 <b>Create app</b>。"
         },
-        "release": {
-          "name": "发布，按两次",
-          "expect": "<b>Release</b> 按钮。它让应用投入使用。之后会打开一个小窗口，里面还有一个 <b>Release</b>。",
-          "do": "按 <b>Release</b>，再在小窗口中按一次 <b>Release</b>。其中的输入框可以留空。"
+        "create": {
+          "name": "创建应用",
+          "expect": "同一个表单，名称、网址和权限都已填好。",
+          "do": "按 <b>Create app</b>。如果之后出现 <b>Release</b> 按钮，也按一下。",
+          "where": "<b>Create app</b> 在表单的右上角。",
+          "then": "您的应用自己的页面，菜单中有 <b>Settings</b>。"
         },
         "customer_data": {
           "name": "找到受保护的数据",
           "expect": "应用的 <b>Settings</b>，其中有 <b>Access requests</b> 部分。没有这一步，Shopify 会对 ScaleX 隐藏您的订单。",
-          "do": "在应用中打开 <b>Settings</b>，按受保护数据旁的 <b>Manage</b>。"
+          "do": "在应用中打开 <b>Settings</b>，按受保护数据旁的 <b>Manage</b>。",
+          "where": "在 <b>Access requests</b> 下：<b>Manage</b> 在 <b>Protected customer data access</b> 旁边。",
+          "then": "一个标题为 <b>Customer data use</b> 的页面。"
         },
         "request": {
           "name": "申请访问订单",
-          "expect": "可选择的数据类型。订单属于第一类。",
-          "do": "选择第一类，按 <b>Request access</b>。会立即获得。",
+          "expect": "<b>Customer data use</b> 页面。订单属于第一部分 <b>Customer data</b>。",
+          "do": "按 <b>Customer data</b> 旁的 <b>Select</b>，再按 <b>Request access</b>。会立即获得。",
           "carts": {
             "when": "您还选择了被留下的购物车。",
-            "do": "请在第二类数据中也选择邮箱地址。没有它，就无法就购物车联系任何人。"
+            "do": "请在第二部分中也选择 <b>Email</b>。没有它，就无法就购物车联系任何人。"
           },
           "included": {
             "when": "显示 <b>Included by default</b>。",
@@ -4462,21 +4473,27 @@
           "refused": {
             "says": "ScaleX 已连接，但读不到订单：Shopify 表示应用未获准读取。",
             "do": "现在完成这一步，然后在 ScaleX 中按<b>立即同步</b>。"
-          }
+          },
+          "where": "<b>Select</b> 在 <b>Customer data</b> 旁边。<b>Request access</b> 在右上角。",
+          "then": "立即获得，无需等待。"
         },
         "install": {
           "name": "开始安装",
-          "expect": "应用的首页，有一张 <b>Installs</b> 卡片。",
-          "do": "按 <b>Install app</b>。"
+          "expect": "您的应用列表，在左侧菜单的 <b>Apps</b> 下。",
+          "do": "回到 <b>Apps</b>，按您的应用那一行末尾的 <b>⋮</b>，再按 <b>Install app</b>。",
+          "where": "三个点在该行的最右边。",
+          "then": "一个显示店铺列表的新标签页。"
         },
         "pick_store": {
           "name": "装到您的网店",
           "expect": "新标签页列出您的网店，然后是应用可查看的内容。之后会打开一个几乎空白的页面，这是正常的。",
           "do": "选择您的网店，然后按 <b>Install</b>。",
           "missing": {
-            "when": "列表中没有您的网店。",
+            "when": "列表中没有您的网店，或显示 <b>This installation link can’t be used</b>。",
             "do": "应用建在了另一个组织中。请回到第一步，切换组织后重新创建。"
-          }
+          },
+          "where": "列表中您的店铺，然后是写着 <b>Install</b> 的按钮。",
+          "then": "应用会在您店铺的后台中打开。"
         },
         "copy_key": {
           "name": "复制 Client ID",
@@ -4485,12 +4502,14 @@
           "refused": {
             "says": "ScaleX 提示没有应用使用此 ID，或未被接受。",
             "do": "漏了字符，或复制了别的编号。请从 <b>Credentials</b> 重新复制两者。"
-          }
+          },
+          "where": "在 <b>Credentials</b> 卡片中，直接可见。"
         },
         "secret": {
           "name": "复制 Client secret",
           "expect": "同一张卡片。<b>Client secret</b> 默认隐藏，需要点开显示。",
-          "do": "显示 <b>Client secret</b>，复制到 ScaleX 中对应的输入框。"
+          "do": "显示 <b>Client secret</b>，复制到 ScaleX 中对应的输入框。",
+          "where": "在同一张 <b>Credentials</b> 卡片中。"
         },
         "address": {
           "name": "复制您网店的地址",
@@ -4499,7 +4518,8 @@
           "other": {
             "when": "您找不到那个页面。",
             "do": "从浏览器顶部复制网店后台的完整地址。ScaleX 也接受它，但不接受网店自己的域名。"
-          }
+          },
+          "where": "地址列表中以 <b>.myshopify.com</b> 结尾的那一个。"
         },
         "done": {
           "refused": {
@@ -4515,7 +4535,8 @@
           "folded": {
             "when": "左侧没有菜单，例如在手机上。",
             "do": "按左上角的三条横线，菜单就会打开。"
-          }
+          },
+          "where": "<b>Settings</b> 在左侧菜单靠下的位置。<b>Permalinks</b> 在它下面的列表中。"
         },
         "make_key": {
           "name": "新建密钥",
@@ -4524,7 +4545,9 @@
           "missing": {
             "when": "菜单中没有 <b>WooCommerce</b>。",
             "do": "您的登录没有此权限。请向维护网站的人索取管理员登录，或请他创建密钥。"
-          }
+          },
+          "where": "<b>WooCommerce</b> 在左侧菜单中。<b>Advanced</b> 是顶部的标签，<b>REST API</b> 在它下面一行。",
+          "then": "一个关于新密钥的简短表单。"
         },
         "permissions": {
           "name": "只允许读取",
@@ -4533,12 +4556,15 @@
           "missing": {
             "says": "您已授予读取权限，但 ScaleX 仍提示缺少。",
             "do": "请选择管理员作为用户。如果仍然如此，说明安全插件拦截了 ScaleX：请询问维护网站的人。"
-          }
+          },
+          "where": "三个输入框上下排列，<b>Generate API key</b> 在它们下方。",
+          "then": "两行长字符：密钥及其密码。"
         },
         "copy_key": {
           "name": "复制 Consumer key",
           "expect": "两行长字符。第一行以 ck_ 开头，是给 ScaleX 用的名称。方形码用不到。",
-          "do": "把 <b>Consumer Key</b> 复制到 ScaleX。请留在此页面：另一行只在此时显示。"
+          "do": "把 <b>Consumer Key</b> 复制到 ScaleX。请留在此页面：另一行只在此时显示。",
+          "where": "两行长字符中的第一行。"
         },
         "secret": {
           "name": "复制 Consumer secret",
@@ -4547,7 +4573,8 @@
           "gone": {
             "says": "您离开了页面，密钥已消失。",
             "do": "用同样的方法再建一个密钥，然后对旧密钥按 <b>Revoke Key</b>。"
-          }
+          },
+          "where": "两行长字符中的第二行。"
         },
         "address": {
           "name": "填写您网店的地址",
@@ -4556,19 +4583,24 @@
           "missing": {
             "says": "ScaleX 提示在那里找不到 REST API。",
             "do": "只填首页地址，不要填某个商品的地址。如果仍然如此，请回到第一步。"
-          }
+          },
+          "where": "在浏览器最顶部的地址栏中。"
         }
       },
       "square": {
         "start": {
           "name": "打开您在 Square 中的应用",
           "expect": "Square 的应用页面。请先了解：Square 自己的令牌可以访问一切，而 ScaleX 只接受读取，所以很可能会拒绝它。",
-          "do": "以所有者身份登录。打开您的应用，或新建一个名为 ScaleX 的应用。"
+          "do": "以所有者身份登录。打开您的应用，或新建一个名为 ScaleX 的应用。",
+          "where": "应用列表中您的应用。",
+          "then": "该应用自己的页面。"
         },
         "credentials": {
           "name": "切换到真实店铺",
           "expect": "应用的 <b>Credentials</b>，顶部有 <b>Sandbox</b> 和 <b>Production</b>。沙盒里只有练习用的销售。",
-          "do": "按 <b>Production</b>。"
+          "do": "按 <b>Production</b>。",
+          "where": "在页面顶部，<b>Sandbox</b> 旁边。",
+          "then": "您真实店铺的各个字段。"
         },
         "copy_key": {
           "name": "复制访问令牌",
@@ -4581,7 +4613,8 @@
           "other": {
             "says": "ScaleX 提示这不是访问令牌。",
             "do": "页面上还有 <b>Application ID</b> 和 <b>Application secret</b>。请复制名为 <b>Production Access token</b> 的那个。"
-          }
+          },
+          "where": "在 <b>Production Access token</b> 那一行。"
         }
       },
       "meta": {
@@ -4596,12 +4629,16 @@
           "login": {
             "when": "<b>Get Started</b> 的位置显示的是 <b>Login</b>。",
             "do": "按它，用您自己的 Facebook 账户登录。之后那里会显示 <b>Get Started</b>。"
-          }
+          },
+          "where": "在页面右上角。",
+          "then": "要求填写手机和邮箱验证码的页面。"
         },
         "app": {
           "name": "创建应用",
           "expect": "一个填写名称、一个填写邮箱的输入框。这个应用只用来保存权限，没有别人使用。",
-          "do": "输入 ScaleX，然后按 <b>Next</b>。"
+          "do": "输入 ScaleX，然后按 <b>Next</b>。",
+          "where": "应用名称输入框，然后是写着 <b>Next</b> 的按钮。",
+          "then": "应用可能用途的列表。"
         },
         "use_case": {
           "name": "说明应用的用途",
@@ -4611,12 +4648,15 @@
             "do": "勾选 <b>Create & manage ads with Marketing API</b>，然后按 <b>Next</b>。"
           },
           "page": {
-            "do": "勾选关于管理公共主页的一项；如果您也在 Instagram 发布，再勾选 Instagram 那一项。然后按 <b>Next</b>。"
+            "do": "勾选关于管理公共主页的一项；如果您也在 Instagram 发布，再勾选 Instagram 那一项。然后按 <b>Next</b>。",
+            "where": "列表中提到主页和 Instagram 的那些行。"
           },
           "other": {
             "when": "列表中没有这一项。",
             "do": "依次选择 <b>Other</b>、<b>Next</b>，再选 <b>Business</b>，再按 <b>Next</b>。不要选面向消费者的类型。"
-          }
+          },
+          "where": "列表中文字完全一致的那一行。",
+          "then": "您的业务组合列表。"
         },
         "portfolio": {
           "name": "选择您的资产组合",
@@ -4628,12 +4668,16 @@
           "none": {
             "when": "没有可选的。",
             "do": "用 Meta 提供的按钮新建一个。没有资产组合就无法创建密钥。"
-          }
+          },
+          "where": "列表中您公司的名称。",
+          "then": "Meta 需要您提供的内容，然后是摘要。"
         },
         "dashboard": {
           "name": "完成应用",
           "expect": "您所选内容的摘要。",
-          "do": "一直按 <b>Next</b>，直到出现 <b>Go to dashboard</b>，再按它。应用就建好了。"
+          "do": "一直按 <b>Next</b>，直到出现 <b>Go to dashboard</b>，再按它。应用就建好了。",
+          "where": "写着 <b>Next</b> 的按钮，最后一页上写着 <b>Go to dashboard</b>。",
+          "then": "该应用自己的页面，在那里无需操作。"
         },
         "system_users": {
           "name": "找到系统用户",
@@ -4646,7 +4690,9 @@
           "none": {
             "says": "菜单中没有 <b>System users</b>。",
             "do": "您需要该资产组合的完全控制权：请询问拥有它的人。Meta 并不向每家公司提供此功能。如果对方也看不到，这条路就走不通。"
-          }
+          },
+          "where": "在左侧菜单中。<b>System users</b> 在 <b>Users</b> 下的列表里。",
+          "then": "系统用户列表，第一次打开时是空的。"
         },
         "new_user": {
           "name": "新建系统用户",
@@ -4655,7 +4701,9 @@
           "pale": {
             "says": "<b>Add</b> 一直是灰色。",
             "do": "Meta 要求这个资产组合中先有一个应用。请在同一个资产组合中新建应用，然后重新加载页面。"
-          }
+          },
+          "where": "<b>Add</b> 在 <b>System users</b> 页面上。名称和角色在一个小窗口中填写。",
+          "then": "新用户及其自己的按钮。"
         },
         "assign_app": {
           "name": "分配您的应用",
@@ -4664,7 +4712,9 @@
           "missing": {
             "when": "那里没有您的应用。",
             "do": "等几分钟并重新加载页面。如果仍然没有，说明应用建在了另一个资产组合中。"
-          }
+          },
+          "where": "<b>Assign assets</b> 是该用户的按钮之一。在窗口中，<b>Apps</b> 在左侧。",
+          "then": "您的应用会显示在该用户下方，可能需要几分钟。"
         },
         "reader": {
           "name": "分配您的广告账户",
@@ -4685,8 +4735,11 @@
             "missing": {
               "when": "那里没有您的公共主页。",
               "do": "它还不在这个资产组合里。请在同一设置的 <b>Accounts</b>、<b>Pages</b> 下添加。"
-            }
-          }
+            },
+            "where": "同一个按钮。在窗口中，<b>Pages</b> 在左侧。"
+          },
+          "where": "同一个按钮。在窗口中，<b>Ad accounts</b> 在左侧。",
+          "then": "两者都会显示在该用户下方。"
         },
         "make_key": {
           "name": "开始创建密钥",
@@ -4703,7 +4756,9 @@
           "back": {
             "when": "您之后回来创建新密钥。",
             "do": "打开 <link>business.facebook.com/settings</link>，依次按 <b>Users</b>、<b>System users</b>，再按 ScaleX。按钮就在那里。"
-          }
+          },
+          "where": "<b>Generate token</b> 是该用户的按钮之一。",
+          "then": "一个很长的权限列表。"
         },
         "permissions": {
           "name": "只勾选一项权限",
@@ -4715,8 +4770,11 @@
           },
           "own": {
             "name": "勾选列出的权限",
-            "do": "准确勾选 ScaleX 在此卡片上列出的权限。不多也不少。"
-          }
+            "do": "准确勾选 ScaleX 在此卡片上列出的权限。不多也不少。",
+            "where": "在列表中，按 ScaleX 卡片上显示的名称查找。"
+          },
+          "where": "列表中写着 <b>ads_read</b> 的那一行。",
+          "then": "现在可以按 <b>Generate token</b> 了。"
         },
         "copy_key": {
           "name": "复制 token",
@@ -4729,7 +4787,8 @@
           "refused": {
             "says": "ScaleX 提示 token 未被接受。",
             "do": "复制时漏了一部分，或已过期。旧的无法再次显示：请新建一个。"
-          }
+          },
+          "where": "在同一窗口中，按下 <b>Generate token</b> 之后。"
         },
         "number": {
           "name": "复制广告账户编号",
@@ -4750,20 +4809,26 @@
             "insta": {
               "when": "ScaleX 还有一个 Instagram 编号的输入框。",
               "do": "如果只在 Facebook 发布，请留空。编号在资产组合设置中 Instagram 账户的旁边。"
-            }
-          }
+            },
+            "where": "编号在 <b>Page ID</b> 字样下方。"
+          },
+          "where": "在顶部的列表中，与广告账户名称在一起。"
         }
       },
       "bank": {
         "start": {
           "name": "在银行打开对账单",
           "expect": "您银行自己的网站，以及账户的收支记录。",
-          "do": "打开账户，查找“对账单”、“交易记录”或“导出”字样。"
+          "do": "打开账户，查找“对账单”、“交易记录”或“导出”字样。",
+          "where": "在您的账户旁边。每家银行的用词不同。",
+          "then": "需要选择两个日期。"
         },
         "period": {
           "name": "选择日期",
           "expect": "两个日期：起始和截止。",
-          "do": "选择最近几个月，直到今天。ScaleX 一次最多读取一年。"
+          "do": "选择最近几个月，直到今天。ScaleX 一次最多读取一年。",
+          "where": "第一个日期是最早的一天，第二个是今天。",
+          "then": "可选择的文件类型。"
         },
         "format": {
           "name": "下载 CSV 文件",
@@ -4776,20 +4841,23 @@
           "packed": {
             "when": "文件以 .zip 结尾。",
             "do": "这是压缩包。打开它，里面就是 .csv 文件。"
-          }
+          },
+          "where": "类型列表中名为 <b>CSV</b> 的那一个。",
+          "then": "文件会进入您的下载文件夹。"
         },
         "file": {
-          "name": "在 ScaleX 中选择文件"
+          "name": "在 ScaleX 中选择文件",
+          "where": "最新的文件，名称以 <b>.csv</b> 结尾。"
         },
         "currency": {
           "name": "填写货币",
           "expect": "ScaleX 中显示文件名，下方是<b>账户的货币</b>。",
-          "do": "输入您银行使用的三个字母。其他问题保持不变。"
+          "do": "输入您银行使用的三个字母。其他问题保持不变。",
+          "where": "在 ScaleX 中，文件下方的输入框里。",
+          "then": "导入文件的按钮。"
         },
         "done": {
           "name": "已导入 ScaleX",
-          "stands": "已导入",
-          "picture": "ScaleX：对账单已选择并导入",
           "expect": "ScaleX 会显示读取了多少行和多少天，以及最后的余额。",
           "do": "按<b>导入这份对账单</b>。",
           "balance": {
@@ -4805,10 +4873,17 @@
             "do": "说明是日在前还是月在前，然后重新导入。"
           }
         },
-        "pick": "（您银行的对账单）",
-        "from": "（起始）",
-        "to": "（截止）",
         "statement": "银行对账单"
+      },
+      "page": {
+        "wp": "您店铺的网址，后面加 /wp-admin",
+        "shop": "您店铺自己的网址"
+      },
+      "top": {
+        "service_accounts": "服务账户（Service accounts）",
+        "access": "访问权限管理（Access Management）",
+        "property": "媒体资源详情（Property details）",
+        "settings": "设置（Settings）"
       }
     },
     "card": {
@@ -14718,6 +14793,7 @@
       "connect": {
         "title": "连接您的数据",
         "line": "可选且只读。用真实数字代替估算。",
+        "named": "您在回答中提到的平台。可选，以后再做也行。",
         "open": "选择要连接的内容"
       },
       "mode": {
@@ -14746,7 +14822,12 @@
       "connect": "更改已连接的内容",
       "mode": "更改 Lex 的工作方式"
     },
-    "steps": "设置步骤"
+    "steps": "设置步骤",
+    "wanted": {
+      "connected": "已连接",
+      "to_connect": "未连接",
+      "not_yet": "ScaleX 暂时还不能连接这个平台"
+    }
   },
   "warningStop": {
     "meta": "提醒邮件 · ScaleX",
@@ -15154,6 +15235,7 @@
       "channel_sales": "每月约有 {sales, number} 笔销售来自这里。",
       "channel_posts_did_well": "您在这里表现好于平常的帖子多于差于平常的。",
       "channel_best_post": "您迄今最好的帖子就在这里。",
+      "channel_chosen": "您选了它来做营销。",
       "channel_only": "您唯一可以定期发帖或发邮件的渠道。",
       "leave_sells_too_little": "您说它的销售低于应有水平。",
       "leave_not_named": "您的回答都没有提到客户来自这里。",

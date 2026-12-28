@@ -1,15 +1,14 @@
 "use client";
 
-// A connection walked one picture at a time (TASKS-MARKETING G-4, G-5; task
-// 115): the steps' pictures side by side in a strip that is swiped, stepped
-// through with "Done" and "Back" or the arrow keys, or jumped along by the
-// numbers above it. Under the picture, one short instruction. A step's picture
-// is the platform's own page (shots.ts); where there is none yet, the drawing
-// stands with the word "Drawing" on it. What the page should show, and the
-// other ways it can look, are behind "Mine looks different".
+// A connection walked one screen at a time (TASKS-MARKETING G-4, G-5; tasks 115
+// and 141): the steps side by side in a strip that is swiped, stepped through
+// with "Done" and "Back" or the arrow keys, or jumped along by the numbers above
+// it. Each shows the platform's own page from a real screenshot (shots.ts).
+// Where there is none yet nothing is drawn in its place: the step says how to
+// tell that this is the page, and where on it to look. Under it, one short
+// instruction. The other ways a page can look are behind "Mine looks different".
 //
-// The walk ends in ScaleX's own box where one stands beside it (box.ts), and in
-// a drawing of the connection standing as connected elsewhere.
+// The walk ends in ScaleX's own box where one stands beside it (box.ts).
 //
 // Walk keeps the reader's place, what they have done and their device in their
 // browser; WalkView draws the steps.
@@ -21,13 +20,11 @@ import "../../../app/connect-guide.css";
 import { bold, useCn } from "../useCn";
 import { BoxBeside } from "./box";
 import { DEVICES, browserHints, deviceOf, isDevice } from "./device";
-import { DoneClip, GuideClip } from "./GuideClip";
-import { sceneLabel } from "./scene";
 import { ShotPicture } from "./ShotPicture";
 import type { Slider } from "./slide";
 import { sliderOf } from "./slide";
 import type { ShotIndex } from "./shots";
-import type { ConnectGuide, Device, Scene, StepStuck, StepVariant } from "./types";
+import type { ConnectGuide, Device, Place, StepStuck, StepVariant } from "./types";
 import {
   DEVICE_KEY,
   DONE,
@@ -126,15 +123,15 @@ export function WalkView({
   const [opened, setOpened] = useState(NOTHING);
 
   const end = guide.done;
-  const boxes = end.boxes ?? [];
+  const form = end.form === true;
   const last = guide.steps.length;
   const step = guide.steps[at];
   const shown = step === undefined ? null : versionOf(step, device);
   const id = step?.id ?? DONE;
   const button = end.button ?? t("connect.button", { label: end.platform });
   /** The end is ScaleX's box itself where it stands beside the walk. */
-  const endsInBox = toBox !== null && boxes.length > 0;
-  const inBox = toBox !== null && (step === undefined ? boxes.length > 0 : step.here === true);
+  const endsInBox = toBox !== null && form;
+  const inBox = toBox !== null && (step === undefined ? form : step.here === true);
   const names = [
     ...guide.steps.map((s) => s.name),
     end.name ?? t(endsInBox ? "walk.finish" : "walk.doneName"),
@@ -235,60 +232,45 @@ export function WalkView({
     expect = end.expect ?? t("walk.doneExpect", { platform: end.platform });
     press =
       end.do ??
-      (boxes.length > 0
+      (form
         ? t.rich(inBox ? "walk.finishDo" : "walk.doneFill", { ...bold, button })
         : t("walk.doneSignIn", { platform: end.platform }));
   }
 
-  const picture = (i: number): ReactNode => {
+  const shotAt = (i: number) => {
     const of = guide.steps[i];
+    return of === undefined ? null : shotFor(guide.id, of, device, shots);
+  };
+  const screen = (i: number): ReactNode => {
+    const of = guide.steps[i];
+    // The end: how it stands once it is done.
     if (of === undefined) {
       return (
-        <Drawn>
-          <DoneClip
-            platform={end.platform}
-            boxes={boxes}
-            button={button}
-            connected={end.stands ?? t("status.connected")}
-            label={
-              end.label ??
-              t(boxes.length > 0 ? "walk.donePicture" : "walk.donePictureSignIn", {
-                platform: end.platform,
-              })
-            }
-          />
-        </Drawn>
+        <div className="gk">
+          <p>{end.expect ?? t("walk.doneExpect", { platform: end.platform })}</p>
+        </div>
       );
     }
     const version = versionOf(of, device);
-    const shot = shotFor(guide.id, of, device, shots);
-    const label = version.label ?? (version.scene ? sceneLabel(version.scene) : of.name);
-    if (shot !== null) {
-      return (
-        <ShotPicture
-          shot={shot}
-          alt={shot.alt_key === undefined ? label : t(shot.alt_key)}
-          words={version.do}
-        />
-      );
-    }
-    if (version.scene) {
-      return (
-        <Drawn>
-          <GuideClip key={device ?? ""} scene={version.scene} label={label} />
-        </Drawn>
-      );
-    }
-    // No picture at all: what the page should show stands in its place.
-    return <p className="gv-words">{version.expect}</p>;
+    const shot = shotAt(i);
+    if (shot === null) return <InWords place={version.place} expect={version.expect} />;
+    const { top } = version.place;
+    const named = top === undefined ? of.name : `${top}: ${of.name}`;
+    return (
+      <ShotPicture
+        shot={shot}
+        alt={shot.alt_key === undefined ? named : t(shot.alt_key)}
+        words={version.do}
+      />
+    );
   };
 
   const open = shown?.open ?? null;
   // Until the page is open, opening it is the thing to do.
   const openFirst = open !== null && !opened.has(id) && !done.has(id);
   const other = shown ?? end;
-  const saidInPicture =
-    shown !== null && !shown.scene && shotFor(guide.id, shown, device, shots) === null;
+  /** Without a picture the step has said already what its page shows; a box says it itself. */
+  const inWords = !inBox && shotAt(at) === null;
 
   return (
     <div className="gd">
@@ -314,12 +296,17 @@ export function WalkView({
           </ol>
         </nav>
 
-        {/* Only the pictures beside the one shown are drawn: the rest are loaded when they come near. */}
+        {/* Only the screens beside the one shown are here: the rest come when they are near. */}
         <div ref={strip} className="gv">
           {names.map((_, i) =>
             i === last && endsInBox ? null : (
-              <div key={i} className="gv-slide" inert={i !== at}>
-                {Math.abs(i - at) <= 1 ? picture(i) : null}
+              <div
+                key={i}
+                className="gv-slide"
+                data-words={shotAt(i) === null ? "yes" : undefined}
+                inert={i !== at}
+              >
+                {Math.abs(i - at) <= 1 ? screen(i) : null}
               </div>
             ),
           )}
@@ -368,7 +355,8 @@ export function WalkView({
         <div className="gw-foot">
           <Different
             key={id}
-            expect={saidInPicture ? null : expect}
+            expect={inWords ? null : expect}
+            place={inWords || inBox ? undefined : shown?.place}
             variants={other.variants ?? []}
             stuck={other.stuck ?? []}
           />
@@ -396,14 +384,49 @@ export function WalkView({
   );
 }
 
-/** A picture ScaleX drew, said to be one: it is no screenshot. */
-function Drawn({ children }: { children: ReactNode }) {
+/** How the address begins and what stands at the top, as far as they are known. */
+function PageSigns({ place }: { place: Place }) {
   const { t } = useCn();
   return (
-    <div className="gv-drawn">
-      {children}
-      <span className="gv-tag">{t("walk.drawing")}</span>
-    </div>
+    <>
+      {place.address === undefined ? null : (
+        <p>
+          {t("walk.starts")} <strong className="gk-address">{place.address}</strong>
+        </p>
+      )}
+      {place.top === undefined ? null : (
+        <p>
+          {t("walk.top")} <strong>{place.top}</strong>
+        </p>
+      )}
+    </>
+  );
+}
+
+/** A step with no picture yet: whether this is the page, and where on it to look. */
+function InWords({ place, expect }: { place: Place; expect: ReactNode }) {
+  const { t } = useCn();
+  return (
+    <dl className="gk">
+      <div>
+        <dt>{t("walk.right")}</dt>
+        <dd>
+          <PageSigns place={place} />
+          <p>{expect}</p>
+        </dd>
+      </div>
+      <div>
+        <dt>{t("walk.where")}</dt>
+        <dd>
+          <p>{place.where}</p>
+          {place.then === undefined ? null : (
+            <p>
+              <span className="gk-then">{t("walk.then")}</span> {place.then}
+            </p>
+          )}
+        </dd>
+      </div>
+    </dl>
   );
 }
 
@@ -413,18 +436,21 @@ function Drawn({ children }: { children: ReactNode }) {
  */
 function Different({
   expect,
+  place,
   variants,
   stuck,
 }: {
   expect: ReactNode;
+  /** The page, in words for whoever can't make out the picture. */
+  place: Place | undefined;
   variants: readonly StepVariant[];
   stuck: readonly StepStuck[];
 }) {
   const { t } = useCn();
   if (expect === null && variants.length + stuck.length === 0) return null;
-  const ways: { sign: ReactNode; do: ReactNode; scene?: Scene | null; label?: string }[] = [
-    ...variants.map(({ when, ...way }) => ({ sign: when, ...way })),
-    ...stuck.map(({ says, ...way }) => ({ sign: says, ...way })),
+  const ways: { sign: ReactNode; do: ReactNode }[] = [
+    ...variants.map((v) => ({ sign: v.when, do: v.do })),
+    ...stuck.map((s) => ({ sign: s.says, do: s.do })),
   ];
   return (
     <details className="gw-other">
@@ -434,18 +460,18 @@ function Different({
           <li>
             <p className="gw-sign">{t("walk.expect")}</p>
             <p>{expect}</p>
+            {place === undefined ? null : (
+              <>
+                <PageSigns place={place} />
+                <p>{place.where}</p>
+              </>
+            )}
           </li>
         )}
         {ways.map((way, i) => (
           <li key={i}>
             <p className="gw-sign">{way.sign}</p>
             <p>{way.do}</p>
-            {way.scene ? (
-              <div className="gw-way">
-                <GuideClip scene={way.scene} label={way.label ?? sceneLabel(way.scene)} />
-                <span className="gv-tag">{t("walk.drawing")}</span>
-              </div>
-            ) : null}
           </li>
         ))}
       </ul>

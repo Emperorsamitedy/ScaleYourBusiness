@@ -41,10 +41,10 @@ afterAll(async () => {
 });
 
 describe("P0-30 — vocabulary tables loaded from the bank JSON", () => {
-  it("loads all 60 vocabularies verbatim and is idempotent", async () => {
+  it("loads all 61 vocabularies verbatim and is idempotent", async () => {
     const bank = readBankVocabularies("specs/question-bank-v1.json");
     const first = await loadVocabularies(bank);
-    expect(first.vocabularies).toBe(60);
+    expect(first.vocabularies).toBe(61);
     expect(first.entries).toBeGreaterThan(60);
 
     // Reload replaces, never accumulates.

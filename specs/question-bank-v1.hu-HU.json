@@ -1,7 +1,7 @@
 {
-  "about": "Hungarian words for question bank 1.14.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Hungarian words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "hu-HU",
-  "bank_version": "1.14.0",
+  "bank_version": "1.15.0",
   "questions": {
     "1.1": {
       "prompt": "Mi a vállalkozás neve?",
@@ -477,6 +477,14 @@
     "8.1e": {
       "prompt": "Közzétesz bármit az interneten a vállalkozásról, például fotókat, videókat vagy cikkeket?",
       "help_text": "Igen, ha Ön vagy más az Ön nevében bármit közzétesz: közösségi oldalon, videóban, blogon vagy hírlevélben. Itt nem számít, milyen gyakran. A fizetett hirdetések és a termékoldalak nem tartoznak ide."
+    },
+    "8.1e1": {
+      "prompt": "Mely platformokat szeretné használni a marketinghez?",
+      "help_text": "Jelöljön be minden helyet, ahol posztolni vagy hirdetni szeretne, akkor is, ha ott még nincs oldala. A „Google” azt jelenti, hogy a Google Keresésben és a Térképen megtalálják. Ha még egyet sem választott ki, jelölje be a „Még egyik sem” lehetőséget."
+    },
+    "8.1e2": {
+      "prompt": "Mely platformokon posztol a vállalkozás nevében?",
+      "help_text": "Minden hely, ahol ingyen közzétesz valamit, akkor is, ha csak néha. A hírlevél és a saját weboldal is számít. A fizetett hirdetések nem tartoznak ide."
     },
     "8.1f": {
       "prompt": "Milyen gyakran posztol?",
@@ -1206,6 +1214,20 @@
       "offline_print": "Szórólap, plakát, újság",
       "events": "Rendezvények, vásárok",
       "cold_outreach": "Hideg megkeresés",
+      "other": "Egyéb"
+    },
+    "marketing_platform": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "tiktok": "TikTok",
+      "youtube": "YouTube",
+      "google": "Google (Keresés és Térkép)",
+      "website": "Saját weboldal",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp",
+      "pinterest": "Pinterest",
+      "linkedin": "LinkedIn",
+      "none_yet": "Még egyik sem",
       "other": "Egyéb"
     },
     "content_frequency": {

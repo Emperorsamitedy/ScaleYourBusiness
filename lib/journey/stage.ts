@@ -9,7 +9,8 @@
 //   interview – the core questions, then on until fewer than
 //               QUESTIONS_LEFT are open, with Lex or on the form
 //   diagnosis – the first report
-//   connect   – a read-only data connection (optional)
+//   connect   – the platforms the answers name (optional): done when every
+//               one that can be connected is (lib/connectors/wanted)
 //   mode      – how Lex works for this business
 //
 // An owner is SET UP once the first diagnosis exists. Before that, Home
@@ -21,6 +22,9 @@
 // that. "I don't know" closes a question like any answer, so nobody has to
 // know everything to get through, and the diagnosis can always be opened
 // with what has been answered so far.
+
+import type { WantedPlatform } from "../connectors/wanted";
+import { connectStepDone } from "../connectors/wanted";
 
 export const JOURNEY_STEPS = ["language", "interview", "diagnosis", "connect", "mode"] as const;
 export type JourneyStep = (typeof JOURNEY_STEPS)[number];
@@ -45,6 +49,8 @@ export interface JourneyFacts {
   has_report: boolean;
   /** Connections that are connected now. */
   connections: number;
+  /** The platforms the answers name, each with where it stands; empty when they name none. */
+  wanted: readonly WantedPlatform[];
   /** A "how Lex works" decision exists. */
   mode_decided: boolean;
 }
@@ -67,6 +73,8 @@ export interface Journey {
   keep_answering: number | null;
   /** Steps done, of five. */
   done: number;
+  /** The platforms the answers name, for the connect step to list. */
+  wanted: readonly WantedPlatform[];
 }
 
 /** Pure: where this business stands. */
@@ -79,7 +87,7 @@ export function journeyOf(f: JourneyFacts): Journey {
     language: f.currency_chosen || f.has_report,
     interview: (f.core_done && keepAnswering === null) || f.has_report,
     diagnosis: f.has_report,
-    connect: f.connections > 0,
+    connect: connectStepDone(f.wanted, f.connections),
     mode: f.mode_decided,
   };
   const steps = JOURNEY_STEPS.map((step) => ({ step, done: doneBy[step] }));
@@ -92,6 +100,7 @@ export function journeyOf(f: JourneyFacts): Journey {
     core_done: f.core_done,
     keep_answering: keepAnswering,
     done: steps.filter((s) => s.done).length,
+    wanted: f.wanted,
   };
 }
 

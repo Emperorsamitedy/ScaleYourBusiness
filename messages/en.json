@@ -2320,12 +2320,6 @@
     "meta": {
       "title": "Connected platforms · ScaleX"
     },
-    "tabs": {
-      "label": "The parts of this screen",
-      "read": "What I read",
-      "files": "Your own files",
-      "write": "What I may change"
-    },
     "loading": "Reading your connections…",
     "unreachable": "I couldn't reach the server. Try again.",
     "error": {
@@ -2340,13 +2334,13 @@
       "signIn": "Sign in"
     },
     "headline": {
-      "reading": "{count, plural, one {# source read.} other {# sources read.}}",
-      "stalled": "Nothing is reading right now.",
+      "connected": "{count, number} connected.",
+      "broken": "{count, plural, one {# needs fixing.} other {# need fixing.}}",
       "none": "Nothing is connected yet.",
-      "writesUnknown": "Write access couldn't be read.",
-      "canWrite": "{labels} can write: only what you approve.",
+      "writesUnknown": "I couldn't check what I'm allowed to change.",
+      "canWrite": "{labels}: I may make changes, with your yes each time.",
       "nothingWritten": "I can't change anything.",
-      "readOnly": "{labels} holds a permission that could write; ScaleX only reads with it."
+      "readOnly": "{labels}: I only read."
     },
     "status": {
       "connected": "connected",
@@ -2508,7 +2502,7 @@
       "past": "{label} is disconnected. ScaleX's access was deleted. The figures already read stay in your profile.",
       "foot": "Measured figures replace your estimates in the report, and your estimates stay in your history.",
       "platforms": "Platforms",
-      "readOnly": "ScaleX only reads these platforms. Posting and changing need a separate permission.",
+      "readOnly": "Reading and making changes are two separate permissions, unless the platform has only one for both. Every change needs your yes.",
       "fix": "Fix",
       "readAt": "read {at}",
       "start": "Best to connect first",
@@ -2523,34 +2517,61 @@
         "meta_ads": "What your Facebook and Instagram ads cost and sell",
         "google_ads": "What your Google ads cost and bring in",
         "tiktok_ads": "What your TikTok ads cost and bring in",
-        "google_business_reviews": "Your Google reviews, with the replies you approve"
+        "google_business_reviews": "Your Google reviews, with the replies you approve",
+        "email_campaign": "Emails to customers who agreed to get them"
       },
       "tiktok": {
         "soon": "For now, post your videos in the TikTok app",
         "private": "For now, only you can see the posts"
+      },
+      "yours": "From your answers",
+      "yoursCount": "{connected, number} of {total, number} connected",
+      "yoursDone": "All connected",
+      "unread": "I couldn't check this one. Try again later.",
+      "files": "Your own files"
+    },
+    "change": {
+      "title": "Let ScaleX make changes",
+      "titleBoth": "Let ScaleX read and make changes",
+      "rest": "Allow the rest",
+      "also": "may make changes, with your yes",
+      "only": "may make changes, isn't reading yet",
+      "through": "Instagram is connected together with your Facebook Page.",
+      "openFacebook": "Open Facebook",
+      "does": {
+        "meta_ads": "Create ads, pause ads and change budgets you approve",
+        "meta_publish": "Post what you approve",
+        "instagram_publish": "Post what you approve",
+        "tiktok_publish": "Post the videos you approve",
+        "tiktok_ads": "Read your campaigns. Pause them and change budgets, as you approve",
+        "shopify_write": "Lower prices, change page text and make bundles you approve",
+        "google_business_reviews": "Read your reviews. Post the replies and opening hours you approve",
+        "google_ads": "Read your campaigns. Pause them and change budgets, as you approve",
+        "email_campaign": "Send the campaign emails you approve"
+      },
+      "may": {
+        "meta_ads": "May create and pause ads and change budgets, with your yes each time",
+        "meta_publish": "May post, with your yes each time",
+        "instagram_publish": "May post, with your yes each time",
+        "tiktok_publish": "May post videos, with your yes each time",
+        "tiktok_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
+        "shopify_write": "May lower prices, change page text and make bundles, with your yes each time",
+        "google_business_reviews": "Reads your reviews. May post replies and opening hours, with your yes each time",
+        "google_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
+        "email_campaign": "May send campaign emails, with your yes each time"
       }
     },
-    "raise": {
-      "title": "Give more access",
-      "allow": "Allow",
-      "added": "{label}: you can now give more access.",
-      "does": {
-        "meta_ads": "Create and pause ads, change budgets",
-        "meta_publish": "Publish posts",
-        "instagram_publish": "Publish posts",
-        "tiktok_publish": "Publish videos",
-        "tiktok_ads": "Pause campaigns, change budgets",
-        "shopify_write": "Make bundles, lower prices, edit page text",
-        "google_business_reviews": "Reply to reviews, change opening hours",
-        "google_ads": "Pause campaigns, change budgets",
-        "email_campaign": "Send campaign emails"
-      }
+    "need": {
+      "no": "I don't need this one",
+      "said": "You don't need this one",
+      "yes": "I need this one",
+      "failed": "That wasn't saved. Try again.",
+      "off": "{label} is off your list. You'll find it further down."
     },
     "settings": {
       "access": "access",
-      "readOnly": "read-only",
+      "readOnly": "ScaleX only reads here. It can’t change anything with this connection.",
       "granted": "granted",
-      "nothingRecorded": "nothing recorded",
       "checked": "checked",
       "checkedReported": "{label} reported exactly these permissions, and I checked them: nothing here can change anything on your side.",
       "checkedProbed": "These reads were tested and work. {label} can't tell any app what else the key allows.",
@@ -2561,7 +2582,6 @@
       "cartsRead": "I read the checkouts left unfinished, with what was in them, under the same read_orders.",
       "cartsCustomers": "With read_customers I also read each cart's shopper email and their email marketing setting. Carts keep only a scrambled copy. Shoppers Shopify lists as subscribed become contacts, with their email, which you can erase.",
       "cartsNoCustomers": "Shopify only says who left a cart to an app that may read your customers. Add the optional read_customers and I match carts to your contacts; without it none is matched.",
-      "inARow": "({count} in a row)",
       "syncing": "Syncing…",
       "syncNow": "Sync now",
       "hideMatching": "Hide matching",
@@ -2931,7 +2951,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not allowed yet",
       "grant": "Allow",
       "allows": "What this allows",
@@ -2944,7 +2963,7 @@
       "unreachable": "I couldn't reach the server. Try again.",
       "disconnectFailed": "That didn't disconnect.",
       "connectFailed": "That didn't connect.",
-      "disconnected": "{label} is disconnected. The token is deleted here.",
+      "disconnected": "{label} is disconnected. The key is deleted here.",
       "connected": "{label} is connected, and your consent is on record.",
       "fact": {
         "permissions": "permissions",
@@ -3013,7 +3032,7 @@
         "create_bundle": "Create the approved pair as one bundle product at the two items' full price; undo archives it, never deletes it.",
         "set_variant_price": "Mark an approved slow item down by the approved share, showing the old price as the compare-at price; undo puts both back."
       },
-      "readback": "To see how each post does, the same token also reads:",
+      "readback": "To see how each post does, the same key also reads:",
       "ownApp": "Or: set up your own Meta app",
       "ownAppSteps": {
         "meta_publish": {
@@ -3105,10 +3124,10 @@
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Facebook sign-in didn't finish. Nothing was connected."
       },
-      "nothingSent": "Connecting proves the token and records your consent. Nothing is published or changed until you approve each item.",
-      "nothingSentShop": "Connecting proves the token and records your consent. Nothing in your shop changes until you approve each item.",
-      "disconnectNote": "Disconnecting deletes the token here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.",
-      "disconnectNoteShop": "Disconnecting deletes the token here at once. To take the permission back at Shopify too, uninstall the app in your Shopify admin.",
+      "nothingSent": "Connecting checks that the key works and records your consent. Nothing is published or changed until you approve each item.",
+      "nothingSentShop": "Connecting checks that the key works and records your consent. Nothing in your shop changes until you approve each item.",
+      "disconnectNote": "Disconnecting deletes the key here at once. It revokes nothing on Meta's side: to withdraw the permissions there, remove the app from your business settings.",
+      "disconnectNoteShop": "Disconnecting deletes the key here at once. To take the permission back at Shopify too, uninstall the app in your Shopify admin.",
       "access": {
         "label": "Meta access level · {level}",
         "standard": {
@@ -3141,9 +3160,6 @@
         "note": "Meta limits how many calls ScaleX may make on this ad account each hour, by tier. That is enough for one business, not a customer base. ScaleX waits for the next run whenever Meta reports {share} of the limit used. Higher limits need Meta's review, which ScaleX applies for once {calls, plural, one {# successful call} other {# successful calls}} in {days, plural, one {# day} other {# days}} exist."
       },
       "onRecord": "The wording on record, in English",
-      "given": "Allowed",
-      "none": "Nothing allowed yet",
-      "rest": "Other platforms ({count})",
       "earlier": "Given when this permission covered less. To allow the rest, disconnect, then grant it again."
     },
     "email": {
@@ -3155,7 +3171,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not granted",
       "grant": "Allow",
       "close": "Close",
@@ -3199,7 +3214,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not connected",
       "connect": "Connect",
       "close": "Close",
@@ -3374,7 +3388,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not connected",
       "notSetUpYet": "Not available yet",
       "connect": "Connect",
@@ -3448,7 +3461,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not connected",
       "connect": "Connect",
       "close": "Close",
@@ -3527,7 +3539,6 @@
         "failed": "failed",
         "disconnected": "disconnected"
       },
-      "consentedOn": "consented {day} · {status}",
       "notGranted": "Not connected",
       "connect": "Connect",
       "close": "Close",
@@ -3578,10 +3589,7 @@
       }
     },
     "group": {
-      "social": "Social media",
-      "other": "Everything else",
-      "connected": "Connected",
-      "open": "Not connected yet"
+      "connected": "Connected"
     },
     "filePick": {
       "choose": "Choose a file",
@@ -3603,7 +3611,6 @@
     "walk": {
       "position": "Step {step} of {total}",
       "expect": "You should see",
-      "do": "What to do",
       "back": "Back",
       "next": "Done",
       "different": "Mine looks different",
@@ -3620,16 +3627,18 @@
       "doneExpect": "{platform} stands as connected in ScaleX.",
       "doneFill": "Fill in ScaleX’s own form, then press <b>{button}</b>.",
       "doneSignIn": "Allow it on {platform}’s own page. It then brings you back to ScaleX.",
-      "donePicture": "ScaleX: the form is filled in and {platform} is connected",
-      "donePictureSignIn": "ScaleX: {platform} is connected",
-      "drawing": "Drawing",
       "open": "Open {name}",
       "larger": "See it larger",
       "close": "Close",
       "step": "Step {step}: {name}",
       "stepDone": "Step {step}, done: {name}",
       "finish": "Finish in ScaleX",
-      "finishDo": "Fill this in, then press <b>{button}</b>."
+      "finishDo": "Fill this in, then press <b>{button}</b>.",
+      "right": "Am I on the right page?",
+      "where": "Where is it?",
+      "starts": "The address starts with",
+      "top": "At the top it says",
+      "then": "After that:"
     },
     "unavailable": "{label} isn’t available in ScaleX yet.",
     "opening": {
@@ -3765,99 +3774,6 @@
       }
     },
     "guides": {
-      "name": {
-        "admin": "Admin",
-        "access": "Access Management",
-        "add_users": "Add users",
-        "notify": "Notify new users by email",
-        "viewer": "Viewer",
-        "add": "Add",
-        "settings": "Settings",
-        "people": "Users and permissions",
-        "add_user": "Add user",
-        "library": "Library",
-        "enable": "Enable",
-        "service_accounts": "Service accounts",
-        "create_reader": "Create service account",
-        "done": "Done",
-        "keys": "Keys",
-        "add_key": "Add key",
-        "new_key": "Create new key",
-        "create": "Create",
-        "ig_type": "Account type and tools",
-        "ig_switch": "Switch to professional account",
-        "ig_business": "Business",
-        "wp_settings": "Settings",
-        "wp_permalinks": "Permalinks",
-        "wp_plain": "Plain",
-        "wp_advanced": "Advanced",
-        "wp_add": "Add key",
-        "wp_permissions": "Permissions",
-        "wp_read": "Read",
-        "wp_generate": "Generate API key",
-        "property": "Property details",
-        "restricted": "Restricted"
-      },
-      "part": {
-        "allow_word": "allow",
-        "word": "To confirm, type",
-        "agree": "(the button that agrees)",
-        "go_on": "(the button that goes on)",
-        "save": "(the button that saves)",
-        "download": "(the button that downloads)",
-        "log_in": "(the button that lets you in)",
-        "login_page": "(the page that asks who you are)",
-        "allow_page": "(the page that asks what ScaleX may do)",
-        "code_page": "(the page that asks for a code)",
-        "your_account": "(your account)",
-        "other_account": "(another account)",
-        "email": "(your email)",
-        "password": "(your password)",
-        "code": "(the code you get)",
-        "asks": "(what ScaleX asks for)",
-        "your_app": "(your app)",
-        "your_page": "(your Page)",
-        "your_ads": "(your ad account)",
-        "your_shop": "(your shop)",
-        "your_site": "(your site)",
-        "your_place": "(your location)",
-        "portfolio": "(your portfolio)",
-        "reader": "(the reader’s address)",
-        "number": "(the number)",
-        "downloads": "Downloads",
-        "open_window": "(the window with your files)",
-        "other_file": "(another file)",
-        "name_box": "(the box for a name)",
-        "reader_page": "(the reader’s own page)",
-        "third_party": "(a service made by someone else)",
-        "agent": "(an AI agent)",
-        "template": "(a ready template)",
-        "custom": "(your own choice)",
-        "full": "(full access)",
-        "search": "(the search box)",
-        "protected": "(protected data)",
-        "first_kind": "(the first kind of data)",
-        "description": "(the box for a description)",
-        "user": "(the box for a user)",
-        "you": "(you)",
-        "uses": "(what the app is for)",
-        "use_page": "(looking after a Page)",
-        "look_right": "(looking at results)",
-        "ads_right": "(running ads)",
-        "post_right": "(posting)",
-        "lasts": "(how long it lasts)",
-        "never": "(it never ends)",
-        "listed": "(each one ScaleX lists)",
-        "your_insta": "(your Instagram)",
-        "edit_choice": "(the link to edit the settings)",
-        "lines": "(the three lines)",
-        "mail": "(your inbox)",
-        "bank_site": "(your bank’s site)",
-        "currency_code": "(three letters)",
-        "permission": "(what it may do)",
-        "add": "(the button that adds)",
-        "today": "(today)"
-      },
       "device": {
         "copy": {
           "when": "There is no copy button beside it.",
@@ -3883,7 +3799,8 @@
           "pale": {
             "says": "The file looks pale and can’t be chosen.",
             "do": "It is another kind of file. Go back a step and take the right kind."
-          }
+          },
+          "then": "The file’s name stands in ScaleX."
         }
       },
       "common": {
@@ -3894,7 +3811,9 @@
           "pale": {
             "says": "The button stays pale.",
             "do": "The word isn’t typed as shown. Type it letter for letter."
-          }
+          },
+          "where": "The box for the word, then the button right below it.",
+          "then": "The platform’s own page opens."
         },
         "late": {
           "says": "ScaleX says to start again.",
@@ -3907,6 +3826,25 @@
         "done": {
           "do": "There is nothing more to do here.",
           "word": "Fill in the boxes, type the word ScaleX shows, then press <b>Allow and connect</b>."
+        },
+        "agree": {
+          "where": "A button that agrees or goes on, not the one that cancels. Its words can differ."
+        },
+        "back": {
+          "then": "You are back in ScaleX."
+        },
+        "box": {
+          "then": "Paste it into its own box in ScaleX."
+        },
+        "allow": {
+          "then": "The page that asks what ScaleX may do."
+        },
+        "list": {
+          "where": "In the list in ScaleX. The button is below it.",
+          "then": "It stands as connected in ScaleX."
+        },
+        "login": {
+          "where": "The button under the two boxes."
         }
       },
       "cloud": {
@@ -3921,43 +3859,56 @@
           "second": {
             "when": "Google wants a second step, such as your phone, before you go on.",
             "do": "Turn it on the way Google shows, then open this page again."
-          }
+          },
+          "then": "A page with Google Cloud at the top."
         },
         "project": {
           "name": "Make a project",
           "expect": "A form with a box for a name. A project is a folder for your Google settings.",
-          "do": "In the menu, choose <b>IAM & Admin</b>, then <b>Create a Project</b>. Type ScaleX and press <b>Create</b>.",
+          "do": "Take out the name that is there, type ScaleX and press <b>Create</b>.",
           "have": {
             "when": "You already have a project, or made one for Google Analytics.",
             "do": "Use that one. Its name has to stand at the top on every page that follows."
-          }
+          },
+          "where": "The box for the name is at the top, <b>Create</b> at the bottom left.",
+          "then": "A notice when the project is ready. It can take some minutes."
         },
         "api": {
           "expect": "A page of tiles with a search box. An API is the door a program reads through.",
           "other": {
             "says": "ScaleX later says the API isn’t used or is disabled.",
             "do": "It was turned on in another project. Check the name at the top, then press <b>Enable</b> there."
-          }
+          },
+          "where": "The three lines at the top left open the menu. <b>Enable</b> stands under the API’s name.",
+          "then": "The API’s own page. It is on."
         },
         "make_reader": {
           "name": "Make a reader",
           "expect": "A list, empty the first time. A service account is a login for a program; this guide calls it the reader.",
-          "do": "Open <b>IAM & Admin</b>, then <b>Service accounts</b>. Press <b>Create service account</b>."
+          "do": "Open <b>IAM & Admin</b>, then <b>Service accounts</b>. Press <b>Create service account</b>.",
+          "where": "The three lines at the top left open the menu. The button <b>Create service account</b> is on the page itself.",
+          "then": "A form with a box for a name."
         },
         "name_reader": {
           "name": "Name the reader",
           "expect": "A form with a box for a name. The line under it fills itself in.",
-          "do": "Type scalex-reader, press <b>Create and continue</b>, then <b>Done</b>. It needs no role."
+          "do": "Type scalex-reader, press <b>Create and continue</b>, then <b>Done</b>. It needs no role.",
+          "where": "The first box on the form. The two buttons come after it.",
+          "then": "The list again, now with one address in it."
         },
         "address": {
           "name": "Copy the reader’s address",
           "expect": "The list again, now with an address that ends in .iam.gserviceaccount.com.",
-          "do": "Copy the address and keep it in a note: you need it soon. Then press the address itself."
+          "do": "Copy the address and keep it in a note: you need it soon. Then press the address itself.",
+          "where": "In the list, the address that starts with scalex-reader.",
+          "then": "The reader’s own page."
         },
         "keys": {
           "name": "Open its keys",
           "expect": "The reader’s own page, with tabs along the top.",
-          "do": "Press <b>Keys</b>, then <b>Add key</b>, then <b>Create new key</b>."
+          "do": "Press <b>Keys</b>, then <b>Add key</b>, then <b>Create new key</b>.",
+          "where": "<b>Keys</b> is one of the tabs along the top.",
+          "then": "A small window with two kinds of key."
         },
         "copy_key": {
           "name": "Download the key file",
@@ -3970,10 +3921,13 @@
           "lost": {
             "says": "You lost the file.",
             "do": "Make another key the same way. Google gives each file only once."
-          }
+          },
+          "where": "In the small window that just opened.",
+          "then": "A file that ends in .json goes to your Downloads folder."
         },
         "file": {
-          "name": "Choose the file in ScaleX"
+          "name": "Choose the file in ScaleX",
+          "where": "The newest file. Its name ends in <b>.json</b>."
         }
       },
       "ga": {
@@ -3992,7 +3946,9 @@
           "empty": {
             "when": "Google offers to start measuring, and shows no figures.",
             "do": "This Google account has no Analytics yet. Sign in with the one that has it, often that of whoever made your website."
-          }
+          },
+          "where": "<b>Admin</b> is the cog at the bottom left. <b>Access Management</b> stands under the property.",
+          "then": "A list of people."
         },
         "add_user": {
           "name": "Add a person",
@@ -4001,7 +3957,9 @@
           "pale": {
             "when": "There is no plus sign, or it is pale.",
             "do": "Only an administrator can add people. Send them the reader’s address and ask them to do this step and the next."
-          }
+          },
+          "where": "The blue <b>+</b> is at the top right.",
+          "then": "A form for an address and a role."
         },
         "reader": {
           "name": "Let the reader in",
@@ -4014,7 +3972,9 @@
           "other": {
             "says": "ScaleX later says the reader can’t read the property.",
             "do": "It was added to another property. Open the list again and look for the reader there."
-          }
+          },
+          "where": "The box for the address comes first, then the notice, then the roles.",
+          "then": "The reader stands in the list of people."
         },
         "number": {
           "name": "Copy the property’s number",
@@ -4023,7 +3983,8 @@
           "tag": {
             "when": "Yours starts with G-.",
             "do": "That is another code, from your website’s tag. The right number is on <b>Property details</b>."
-          }
+          },
+          "where": "At the top right, beside <b>Property ID</b>."
         }
       },
       "sc": {
@@ -4042,7 +4003,9 @@
           "welcome": {
             "when": "A welcome page that offers to add a website.",
             "do": "No site is set up with this login. Use the one that has it, often that of whoever made your website."
-          }
+          },
+          "where": "Your site is in the box at the top left, <b>Settings</b> at the bottom of the menu on the left.",
+          "then": "The settings of your site."
         },
         "people": {
           "name": "Open the list of people",
@@ -4051,14 +4014,18 @@
           "missing": {
             "when": "That line isn’t there.",
             "do": "Only an owner of the site sees it. Send the owner the reader’s address and ask them to add it."
-          }
+          },
+          "where": "<b>Add user</b> is at the top right, once the list of people is open.",
+          "then": "A small window for an address and a permission."
         },
         "reader": {
           "expect": "A small window with a box for an address, and a permission to choose.",
           "do": "Paste the reader’s address, choose <b>Restricted</b>, then press the button that adds it.",
           "new": {
             "says": "Google says the email wasn’t found."
-          }
+          },
+          "where": "In the small window: the box for the address, then the permission.",
+          "then": "The reader stands in the list of people."
         },
         "address": {
           "name": "Copy the site’s address",
@@ -4071,7 +4038,8 @@
           "other": {
             "says": "ScaleX says the reader can’t read the site.",
             "do": "The address differs by a letter, or the reader was added to another site. Copy it again from the top left."
-          }
+          },
+          "where": "In the box at the top left."
         }
       },
       "google": {
@@ -4081,7 +4049,9 @@
           "inside": {
             "says": "Google says disallowed_useragent.",
             "do": "The page opened inside another app, such as Facebook. Open ScaleX in Chrome or Safari and start again."
-          }
+          },
+          "where": "Your account in the list. If it isn’t there, choose to use another one.",
+          "then": "A question on your phone, or a box for a code."
         },
         "second": {
           "name": "Show it is you",
@@ -4094,7 +4064,8 @@
           "off": {
             "says": "Google says it couldn’t verify that the account is yours.",
             "do": "The second step is off. In your Google account, under security, turn it on. Wait some minutes, then start again in ScaleX."
-          }
+          },
+          "where": "On your phone, or in the box on this page."
         },
         "permissions": {
           "name": "Let ScaleX in",
@@ -4115,7 +4086,8 @@
           "company": {
             "says": "Google says admin_policy_enforced.",
             "do": "Your company blocks outside apps. Ask its Google administrator to allow ScaleX."
-          }
+          },
+          "where": "<b>Continue</b> is at the bottom, beside <b>Cancel</b>."
         }
       },
       "gads": {
@@ -4166,7 +4138,8 @@
           "phone": {
             "when": "You only ever used TikTok on your phone.",
             "do": "If the page shows a square code, scan it with the TikTok app on your phone."
-          }
+          },
+          "where": "In the list of ways to sign in. The code to scan is the first one."
         },
         "permissions": {
           "name": "Allow it on TikTok",
@@ -4196,14 +4169,18 @@
           "other": {
             "when": "That inbox belongs to an agency or a former colleague.",
             "do": "Use your own TikTok for Business login. An administrator there gives it your ad account."
-          }
+          },
+          "where": "In another tab, beside this one."
         },
         "sign_in": {
-          "do": "Sign in with your TikTok for Business login, not the one from the TikTok app."
+          "do": "Sign in with your TikTok for Business login, not the one from the TikTok app.",
+          "where": "Only if TikTok asks who you are. Signed in already, you go straight on."
         },
         "permissions": {
           "expect": "The name ScaleX and the list of what it asks for.",
-          "do": "Check that everything is ticked, read TikTok’s terms and agree, then press <b>Confirm</b>."
+          "do": "Check that everything is ticked, read TikTok’s terms and agree, then press <b>Confirm</b>.",
+          "where": "A button that reads <b>Confirm</b>, on the page with the list.",
+          "then": "A window for a code."
         },
         "code": {
           "name": "Type the code from the email",
@@ -4216,7 +4193,8 @@
           "late": {
             "says": "No email comes.",
             "do": "Look in the spam folder and check whose address it is. After a minute, press <b>Send Code</b> again."
-          }
+          },
+          "where": "In the window: <b>Send Code</b> first, then the box for the code."
         },
         "done": {
           "none": {
@@ -4232,8 +4210,11 @@
           "do": "Press <b>More</b>, then <b>Settings</b>, then <b>Account type and tools</b>.",
           "phone": {
             "expect": "The Instagram app, on your shop’s profile.",
-            "do": "Press the three lines at the top right, then <b>Account type and tools</b>."
-          }
+            "do": "Press the three lines at the top right, then <b>Account type and tools</b>.",
+            "where": "The three lines are at the top right. The line you need is under the part for professionals."
+          },
+          "where": "<b>More</b> comes first. Each press opens the next list.",
+          "then": "A line about professional accounts."
         },
         "switch": {
           "name": "Make it a professional account",
@@ -4246,7 +4227,9 @@
           "facebook": {
             "when": "Instagram asks about a Facebook Page.",
             "do": "Skip it. This way of connecting needs no Page."
-          }
+          },
+          "where": "A line that reads <b>Switch to professional account</b>.",
+          "then": "Some more questions, about your business and how to reach it."
         },
         "sign_in": {
           "name": "Sign in to Instagram",
@@ -4269,7 +4252,8 @@
         "sign_in": {
           "name": "Sign in to Facebook",
           "expect": "Facebook’s own page, asking for your email and password. If you are signed in already, it goes straight on.",
-          "do": "Sign in as yourself, not as your Page. ScaleX never sees your password."
+          "do": "Sign in as yourself, not as your Page. ScaleX never sees your password.",
+          "then": "The name ScaleX and your own name."
         },
         "go_on": {
           "name": "Say it is you",
@@ -4282,7 +4266,8 @@
           "off": {
             "says": "Facebook says this isn’t available, or that the app isn’t active.",
             "do": "ScaleX’s app is still in testing and works only for people it invited. Ask ScaleX for an invitation."
-          }
+          },
+          "then": "Lists of what ScaleX may use."
         },
         "pick": {
           "name": "Tick what ScaleX may use",
@@ -4292,7 +4277,8 @@
             "missing": {
               "when": "Your Page isn’t in the list.",
               "do": "You don’t have full control of it. Whoever has it adds you in the Page’s settings, under <b>Page access</b>."
-            }
+            },
+            "where": "In the list, beside your Page’s name."
           },
           "ad": {
             "expect": "A list of your ad accounts, after one of your Pages if Facebook asks for them.",
@@ -4300,8 +4286,10 @@
             "missing": {
               "when": "Your ad account isn’t in the list.",
               "do": "You have no role on it. Whoever runs it gives you one in Meta, then you start again."
-            }
-          }
+            },
+            "where": "In the list, beside your ad account’s name."
+          },
+          "then": "What ScaleX will be able to do, each with a switch."
         },
         "permissions": {
           "name": "Leave everything on",
@@ -4335,7 +4323,9 @@
           "role": {
             "says": "There is no button to create a key.",
             "do": "Your login may only look. Ask an administrator or a developer of the Stripe account to do this."
-          }
+          },
+          "where": "A button that reads <b>Create secret key</b>, on the page with the keys.",
+          "then": "A page called <b>Choose how you’ll use this key</b>."
         },
         "make_key": {
           "name": "Say who will use it",
@@ -4344,7 +4334,9 @@
           "level": {
             "when": "Stripe first asks for an organization or an account level.",
             "do": "Choose <b>Account level</b> and your shop’s account."
-          }
+          },
+          "where": "In the list of answers, the one that speaks of a third party.",
+          "then": "A page called <b>Assign permissions to your key</b>."
         },
         "permissions": {
           "name": "Choose your own permissions",
@@ -4353,7 +4345,9 @@
           "name_first": {
             "when": "Stripe asks for a name first.",
             "do": "Type ScaleX there. The rest stays the same."
-          }
+          },
+          "where": "In the list of choices, the one with the word custom.",
+          "then": "A long list, every line at <b>None</b>."
         },
         "balance": {
           "name": "Let it read one thing",
@@ -4362,7 +4356,9 @@
           "missing": {
             "says": "ScaleX later says a read permission is missing.",
             "do": "In Stripe’s list, press the three dots beside the key, then <b>Edit key</b>, and set this line to <b>Read</b>. The key stays the same."
-          }
+          },
+          "where": "The search box is above the list. It reads <b>Search by resource or endpoint</b>.",
+          "then": "A page called <b>Name and review your key</b>."
         },
         "create": {
           "name": "Name the key",
@@ -4371,7 +4367,9 @@
           "code": {
             "when": "Stripe asks for the code from your phone.",
             "do": "Type it. The new key shows straight after."
-          }
+          },
+          "where": "The box for a name, then a button that reads <b>Create key</b>.",
+          "then": "A question for the code from your phone, then the new key."
         },
         "copy_key": {
           "name": "Copy the key",
@@ -4384,14 +4382,15 @@
           "gone": {
             "says": "The page is closed and the key is hidden.",
             "do": "Make a new one from the first step. It takes two minutes."
-          }
+          },
+          "where": "In the list of keys, the line named ScaleX."
         }
       },
       "shopify": {
         "start": {
           "name": "Make an app in Shopify",
           "expect": "Shopify’s Dev Dashboard, with <b>Apps</b> in the menu on the left. Your app is only a pass that lets ScaleX in.",
-          "do": "Press <b>Apps</b>, then <b>Create app</b> at the top right.",
+          "do": "Press <b>Apps</b>, then <b>Create app</b> at the top right, then <b>Create app manually</b>.",
           "org": {
             "when": "The name at the top isn’t your shop’s.",
             "do": "Switch there to the organization your shop is in, before you make the app. It works only in that one."
@@ -4406,23 +4405,29 @@
           },
           "write": {
             "expect": "The Dev Dashboard. The app ScaleX reads with may be there already: leave it alone, this is a second one."
-          }
+          },
+          "where": "<b>Apps</b> is in the menu on the left. <b>Create app</b> is at the top right and opens a small menu.",
+          "then": "A form called <b>Create an app</b>."
         },
         "name": {
           "name": "Name the app",
-          "expect": "Two ways to start. One is <b>Start from Dev Dashboard</b>, with a box for a name.",
-          "do": "Type ScaleX there and press <b>Create</b>.",
+          "expect": "The form <b>Create an app</b>. Its first box is <b>App name</b>.",
+          "do": "Type ScaleX in <b>App name</b>.",
           "write": {
-            "do": "Type ScaleX changes there, so you can tell the two apart, and press <b>Create</b>."
-          }
+            "do": "Type ScaleX changes in <b>App name</b>, so you can tell the two apart."
+          },
+          "where": "The first box of the form.",
+          "then": "Stay on this page. The whole app is made on this one form."
         },
         "app_url": {
           "name": "Fill in the app’s address",
-          "expect": "A long form. The first box is <b>App URL</b>, the app’s web address.",
-          "do": "Copy <b>https://shopify.dev/apps/default-app-home</b> into it. Leave <b>Allowed redirection URL(s)</b> empty."
+          "expect": "The part called <b>URLs</b>. Its box <b>App URL</b> already holds an example address.",
+          "do": "Clear <b>App URL</b> and copy <b>https://shopify.dev/apps/default-app-home</b> into it. Leave <b>Allowed redirection URL(s)</b> empty.",
+          "where": "In the part called <b>URLs</b>, under the name.",
+          "then": "Stay on this page and scroll down."
         },
         "permissions": {
-          "name": "Say what it may see",
+          "name": "Set its permissions",
           "expect": "Further down the same page, a box called <b>Scopes</b>: the list of what the app may do.",
           "do": "Type <b>read_orders,read_products</b> and nothing else.",
           "carts": {
@@ -4431,29 +4436,35 @@
           },
           "missing": {
             "says": "ScaleX says the app needs something more, or may do too much.",
-            "do": "Put it right here, press <b>Release</b> twice, then open the app once in your shop’s admin and accept the change."
+            "do": "Open the app, then <b>Versions</b> and <b>Create version</b>. Put it right there and press <b>Release</b>. Then open the app once in your shop’s admin and accept the change."
           },
           "write": {
             "do": "Type <b>write_products,write_online_store_pages</b> and nothing else."
-          }
+          },
+          "where": "Scroll down to the part called <b>API access</b>.",
+          "then": "Stay on this page: <b>Create app</b> comes next."
         },
-        "release": {
-          "name": "Release it, twice",
-          "expect": "The button <b>Release</b>. To release is to put the app in use. After it a small window opens with its own <b>Release</b>.",
-          "do": "Press <b>Release</b>, then <b>Release</b> again in the small window. Its boxes can stay empty."
+        "create": {
+          "name": "Create the app",
+          "expect": "The same form, with the name, the address and the permissions filled in.",
+          "do": "Press <b>Create app</b>. If a button <b>Release</b> appears afterwards, press that too.",
+          "where": "<b>Create app</b> is at the top right of the form.",
+          "then": "Your app’s own page, with <b>Settings</b> in its menu."
         },
         "customer_data": {
           "name": "Find the protected data",
           "expect": "The app’s <b>Settings</b>, with a part called <b>Access requests</b>. Without this step Shopify hides your orders from ScaleX.",
-          "do": "In the app, open <b>Settings</b> and press <b>Manage</b> beside the protected data."
+          "do": "In the app, open <b>Settings</b> and press <b>Manage</b> beside the protected data.",
+          "where": "Under <b>Access requests</b>: <b>Manage</b> stands beside <b>Protected customer data access</b>.",
+          "then": "A page called <b>Customer data use</b>."
         },
         "request": {
           "name": "Ask for access to orders",
-          "expect": "Kinds of data to choose from. Orders fall under the first.",
-          "do": "Choose the first kind and press <b>Request access</b>. It is given at once.",
+          "expect": "The page <b>Customer data use</b>. Orders fall under its first part, <b>Customer data</b>.",
+          "do": "Press <b>Select</b> beside <b>Customer data</b>, then <b>Request access</b>. It is given at once.",
           "carts": {
             "when": "You also asked for the carts people left behind.",
-            "do": "Choose the email address too, under the second kind. Without it nobody can be written to about a cart."
+            "do": "Choose <b>Email</b> too, in the second part. Without it nobody can be written to about a cart."
           },
           "included": {
             "when": "It says <b>Included by default</b>.",
@@ -4462,21 +4473,27 @@
           "refused": {
             "says": "ScaleX is connected, but reads no orders: Shopify says the app isn’t cleared for them.",
             "do": "Do this step now, then press <b>Sync now</b> in ScaleX."
-          }
+          },
+          "where": "<b>Select</b> is beside <b>Customer data</b>. <b>Request access</b> is at the top right.",
+          "then": "You have it at once. There is no wait."
         },
         "install": {
           "name": "Start the installation",
-          "expect": "The app’s front page, with a card called <b>Installs</b>.",
-          "do": "Press <b>Install app</b>."
+          "expect": "The list of your apps, under <b>Apps</b> in the menu on the left.",
+          "do": "Go back to <b>Apps</b>, press <b>⋮</b> at the end of your app’s row, then <b>Install app</b>.",
+          "where": "The three dots are at the right end of the row.",
+          "then": "A new tab with a list of shops."
         },
         "pick_store": {
           "name": "Put it in your shop",
           "expect": "A new tab with your shops, then what the app may see. Afterwards a nearly empty page opens: that is right.",
           "do": "Choose your shop and press <b>Install</b>.",
           "missing": {
-            "when": "Your shop isn’t in the list.",
+            "when": "Your shop isn’t in the list, or it says <b>This installation link can’t be used</b>.",
             "do": "The app was made in another organization. Go back to the first step, switch the organization and make it again."
-          }
+          },
+          "where": "Your shop in the list, then a button that reads <b>Install</b>.",
+          "then": "The app opens in your shop’s admin."
         },
         "copy_key": {
           "name": "Copy the client ID",
@@ -4485,12 +4502,14 @@
           "refused": {
             "says": "ScaleX says no app has this ID, or that it wasn’t accepted.",
             "do": "A letter was lost, or another number was copied. Copy both again from <b>Credentials</b>."
-          }
+          },
+          "where": "In the card called <b>Credentials</b>, in plain sight."
         },
         "secret": {
           "name": "Copy the client secret",
           "expect": "The same card. The <b>Client secret</b> is hidden until you show it.",
-          "do": "Show the <b>Client secret</b> and copy it into its own box in ScaleX."
+          "do": "Show the <b>Client secret</b> and copy it into its own box in ScaleX.",
+          "where": "In the same card, <b>Credentials</b>."
         },
         "address": {
           "name": "Copy your shop’s address",
@@ -4499,7 +4518,8 @@
           "other": {
             "when": "You can’t find that page.",
             "do": "Copy the whole address of your shop’s admin from the top of the browser. ScaleX takes that too, but not your shop’s own domain."
-          }
+          },
+          "where": "In the list of addresses, the one that ends in <b>.myshopify.com</b>."
         },
         "done": {
           "refused": {
@@ -4515,7 +4535,8 @@
           "folded": {
             "when": "You see no menu on the left, as on a phone.",
             "do": "Press the three lines at the top left: the menu opens."
-          }
+          },
+          "where": "<b>Settings</b> is near the bottom of the menu on the left. <b>Permalinks</b> is in the list under it."
         },
         "make_key": {
           "name": "Start a new key",
@@ -4524,7 +4545,9 @@
           "missing": {
             "when": "There is no <b>WooCommerce</b> in the menu.",
             "do": "Your login may not do this. Ask whoever looks after the site for an administrator login, or to make the key."
-          }
+          },
+          "where": "<b>WooCommerce</b> is in the menu on the left. <b>Advanced</b> is a tab at the top, <b>REST API</b> in the line under it.",
+          "then": "A short form for the new key."
         },
         "permissions": {
           "name": "Let it only read",
@@ -4533,12 +4556,15 @@
           "missing": {
             "says": "ScaleX says a read permission is missing, though you gave it.",
             "do": "Choose an administrator as the user. If it stays, a security plugin blocks ScaleX: ask whoever looks after the site."
-          }
+          },
+          "where": "Three boxes, one below the other. <b>Generate API key</b> is under them.",
+          "then": "Two long lines: the key and its secret."
         },
         "copy_key": {
           "name": "Copy the consumer key",
           "expect": "Two long lines. The first, starting with ck_, is the shop’s name for ScaleX. The square code isn’t needed.",
-          "do": "Copy the <b>Consumer Key</b> into ScaleX. Stay on this page: the other line shows only now."
+          "do": "Copy the <b>Consumer Key</b> into ScaleX. Stay on this page: the other line shows only now.",
+          "where": "The first of the two long lines."
         },
         "secret": {
           "name": "Copy the consumer secret",
@@ -4547,7 +4573,8 @@
           "gone": {
             "says": "You left the page, and the secret is gone.",
             "do": "Make another key the same way, then press <b>Revoke Key</b> on the old one."
-          }
+          },
+          "where": "The second of the two long lines."
         },
         "address": {
           "name": "Type your shop’s address",
@@ -4556,19 +4583,24 @@
           "missing": {
             "says": "ScaleX says it found no REST API there.",
             "do": "Give only the front page’s address, not that of one product. If it stays, go back to the first step."
-          }
+          },
+          "where": "In the bar at the very top of your browser."
         }
       },
       "square": {
         "start": {
           "name": "Open your application in Square",
           "expect": "Square’s page of applications. Know this first: Square’s own token opens everything, and ScaleX takes only reading, so it will most likely refuse it.",
-          "do": "Sign in as the owner. Open your application, or make one named ScaleX."
+          "do": "Sign in as the owner. Open your application, or make one named ScaleX.",
+          "where": "Your application in the list of applications.",
+          "then": "The application’s own page."
         },
         "credentials": {
           "name": "Switch to the real shop",
           "expect": "The application’s <b>Credentials</b>, with <b>Sandbox</b> and <b>Production</b> at the top. The sandbox holds only practice sales.",
-          "do": "Press <b>Production</b>."
+          "do": "Press <b>Production</b>.",
+          "where": "At the top of the page, beside <b>Sandbox</b>.",
+          "then": "The boxes of your real shop."
         },
         "copy_key": {
           "name": "Copy the access token",
@@ -4581,7 +4613,8 @@
           "other": {
             "says": "ScaleX says this isn’t an access token.",
             "do": "The page also shows an <b>Application ID</b> and an <b>Application secret</b>. Copy the one named <b>Production Access token</b>."
-          }
+          },
+          "where": "In the line <b>Production Access token</b>."
         }
       },
       "meta": {
@@ -4596,12 +4629,16 @@
           "login": {
             "when": "It says <b>Login</b> where <b>Get Started</b> should be.",
             "do": "Press it and sign in with your own Facebook account. Then <b>Get Started</b> stands there."
-          }
+          },
+          "where": "At the top right of the page.",
+          "then": "Pages that ask for codes from your phone and email."
         },
         "app": {
           "name": "Make an app",
           "expect": "A box for a name and one for your email. The app only holds the permission: nobody else uses it.",
-          "do": "Type ScaleX and press <b>Next</b>."
+          "do": "Type ScaleX and press <b>Next</b>.",
+          "where": "The box for the app’s name, then a button that reads <b>Next</b>.",
+          "then": "A list of things an app can be for."
         },
         "use_case": {
           "name": "Say what the app is for",
@@ -4611,12 +4648,15 @@
             "do": "Tick <b>Create & manage ads with Marketing API</b> and press <b>Next</b>."
           },
           "page": {
-            "do": "Tick the one about looking after a Page, and the one about Instagram if you post there. Then press <b>Next</b>."
+            "do": "Tick the one about looking after a Page, and the one about Instagram if you post there. Then press <b>Next</b>.",
+            "where": "In the list, the lines that speak of a Page and of Instagram."
           },
           "other": {
             "when": "The list doesn’t have it.",
             "do": "Choose <b>Other</b>, <b>Next</b>, then <b>Business</b> and <b>Next</b> again. Not the kind for consumers."
-          }
+          },
+          "where": "In the list, the line with exactly those words.",
+          "then": "A list of your portfolios."
         },
         "portfolio": {
           "name": "Pick your portfolio",
@@ -4628,12 +4668,16 @@
           "none": {
             "when": "There is none to choose.",
             "do": "Make one with the button Meta offers there. Without a portfolio the key can’t be made."
-          }
+          },
+          "where": "In the list, the name of your company.",
+          "then": "What Meta needs from you, then a summary."
         },
         "dashboard": {
           "name": "Finish the app",
           "expect": "A summary of what you chose.",
-          "do": "Press <b>Next</b> until you see <b>Go to dashboard</b>, then press that. The app is ready."
+          "do": "Press <b>Next</b> until you see <b>Go to dashboard</b>, then press that. The app is ready.",
+          "where": "A button that reads <b>Next</b>. On the last page it reads <b>Go to dashboard</b>.",
+          "then": "The app’s own page. There is nothing to do there."
         },
         "system_users": {
           "name": "Find the system users",
@@ -4646,7 +4690,9 @@
           "none": {
             "says": "<b>System users</b> isn’t in the menu.",
             "do": "You need full control of the portfolio: ask whoever has it. Meta doesn’t give this to every company. If they don’t see it either, this way is closed to you."
-          }
+          },
+          "where": "In the menu on the left. <b>System users</b> is in the list under <b>Users</b>.",
+          "then": "A list of system users, empty the first time."
         },
         "new_user": {
           "name": "Make a system user",
@@ -4655,7 +4701,9 @@
           "pale": {
             "says": "<b>Add</b> stays pale.",
             "do": "Meta wants an app in this portfolio first. Make the app in this same portfolio, then load the page again."
-          }
+          },
+          "where": "<b>Add</b> is on the page <b>System users</b>. The name and the role come in a small window.",
+          "then": "The new user, with its own buttons."
         },
         "assign_app": {
           "name": "Give it your app",
@@ -4664,7 +4712,9 @@
           "missing": {
             "when": "Your app isn’t there.",
             "do": "Wait a few minutes and load the page again. If it stays away, the app was made in another portfolio."
-          }
+          },
+          "where": "<b>Assign assets</b> is one of the user’s buttons. In the window, <b>Apps</b> is on the left.",
+          "then": "Your app stands under the user. It can take some minutes."
         },
         "reader": {
           "name": "Give it your ad account",
@@ -4685,8 +4735,11 @@
             "missing": {
               "when": "Your Page isn’t there.",
               "do": "It isn’t in this portfolio yet. Add it in the same settings under <b>Accounts</b>, <b>Pages</b>."
-            }
-          }
+            },
+            "where": "The same button. In the window, <b>Pages</b> is on the left."
+          },
+          "where": "The same button. In the window, <b>Ad accounts</b> is on the left.",
+          "then": "Both stand under the user."
         },
         "make_key": {
           "name": "Start the key",
@@ -4703,7 +4756,9 @@
           "back": {
             "when": "You come back later, for a new key.",
             "do": "Open <link>business.facebook.com/settings</link>, <b>Users</b>, <b>System users</b>, and press ScaleX. The button is there."
-          }
+          },
+          "where": "<b>Generate token</b> is one of the user’s buttons.",
+          "then": "A long list of permissions."
         },
         "permissions": {
           "name": "Tick one permission",
@@ -4715,8 +4770,11 @@
           },
           "own": {
             "name": "Tick the listed permissions",
-            "do": "Tick exactly the ones ScaleX lists on this card. No more, no fewer."
-          }
+            "do": "Tick exactly the ones ScaleX lists on this card. No more, no fewer.",
+            "where": "In the list, by the names ScaleX shows on its card."
+          },
+          "where": "In the list, the line that reads <b>ads_read</b>.",
+          "then": "<b>Generate token</b> can now be pressed."
         },
         "copy_key": {
           "name": "Copy the token",
@@ -4729,7 +4787,8 @@
           "refused": {
             "says": "ScaleX says the token wasn’t accepted.",
             "do": "A part was lost in copying, or it has ended. The old one can’t be shown again: make another."
-          }
+          },
+          "where": "In the same window, once <b>Generate token</b> is pressed."
         },
         "number": {
           "name": "Copy your ad account’s number",
@@ -4750,20 +4809,26 @@
             "insta": {
               "when": "ScaleX also has a box for Instagram’s number.",
               "do": "Leave it empty if you post only to Facebook. The number stands beside the Instagram account in your portfolio’s settings."
-            }
-          }
+            },
+            "where": "The number is under the words <b>Page ID</b>."
+          },
+          "where": "In the list at the top, with the ad account’s name."
         }
       },
       "bank": {
         "start": {
           "name": "Open your statements at the bank",
           "expect": "Your bank’s own site, and your account with what came in and went out.",
-          "do": "Open the account and look for the word statements, history or export."
+          "do": "Open the account and look for the word statements, history or export.",
+          "where": "Beside your account. Every bank uses its own words.",
+          "then": "Two dates to choose."
         },
         "period": {
           "name": "Choose the dates",
           "expect": "Two dates: from and to.",
-          "do": "Take the last months, up to today. A year is the most ScaleX reads at once."
+          "do": "Take the last months, up to today. A year is the most ScaleX reads at once.",
+          "where": "The first date is the oldest day, the second is today.",
+          "then": "Kinds of file to choose from."
         },
         "format": {
           "name": "Take the file as CSV",
@@ -4776,20 +4841,23 @@
           "packed": {
             "when": "The file ends in .zip.",
             "do": "It is packed. Open it: the .csv file is inside."
-          }
+          },
+          "where": "In the list of kinds, the one called <b>CSV</b>.",
+          "then": "The file goes to your Downloads folder."
         },
         "file": {
-          "name": "Choose the file in ScaleX"
+          "name": "Choose the file in ScaleX",
+          "where": "The newest file. Its name ends in <b>.csv</b>."
         },
         "currency": {
           "name": "Say which currency",
           "expect": "The file’s name stands in ScaleX, and below it <b>Currency of the account</b>.",
-          "do": "Type the three letters your bank uses for it. Leave the other questions as they are."
+          "do": "Type the three letters your bank uses for it. Leave the other questions as they are.",
+          "where": "In ScaleX, in the box below the file.",
+          "then": "The button that imports the file."
         },
         "done": {
           "name": "Imported in ScaleX",
-          "stands": "imported",
-          "picture": "ScaleX: the statement is chosen and imported",
           "expect": "ScaleX says how many rows and days it read, and the last balance.",
           "do": "Press <b>Import this statement</b>.",
           "balance": {
@@ -4805,10 +4873,17 @@
             "do": "Tell it whether the day or the month comes first, then import again."
           }
         },
-        "pick": "(your bank’s statements)",
-        "from": "(from)",
-        "to": "(to)",
         "statement": "Bank statement"
+      },
+      "page": {
+        "wp": "your shop’s address, then /wp-admin",
+        "shop": "your shop’s own address"
+      },
+      "top": {
+        "service_accounts": "Service accounts",
+        "access": "Access Management",
+        "property": "Property details",
+        "settings": "Settings"
       }
     },
     "card": {
@@ -14718,6 +14793,7 @@
       "connect": {
         "title": "Connect your data",
         "line": "Optional and read-only. Real figures instead of estimates.",
+        "named": "The platforms from your answers. Optional: it can wait.",
         "open": "Choose what to connect"
       },
       "mode": {
@@ -14746,7 +14822,12 @@
       "connect": "Change what’s connected",
       "mode": "Change how Lex works"
     },
-    "steps": "Set-up steps"
+    "steps": "Set-up steps",
+    "wanted": {
+      "connected": "Connected",
+      "to_connect": "Not connected",
+      "not_yet": "ScaleX can't connect this one yet"
+    }
   },
   "warningStop": {
     "meta": "Warning emails · ScaleX",
@@ -15154,6 +15235,7 @@
       "channel_sales": "About {sales, number} sales a month come from here.",
       "channel_posts_did_well": "More of your posts here did better than usual than did worse.",
       "channel_best_post": "Your best post so far was here.",
+      "channel_chosen": "You named it as a place for your marketing.",
       "channel_only": "The one channel you have for regular posts or emails.",
       "leave_sells_too_little": "You said it sells less than it should.",
       "leave_not_named": "None of your answers say customers come from here.",

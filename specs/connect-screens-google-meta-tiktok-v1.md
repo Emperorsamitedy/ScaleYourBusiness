@@ -15,7 +15,8 @@ are in `connect-screens-shops-and-devices-v1.md`.
   ScaleX's own screens are marked **ScaleX's code**.
 - **Where on the page** a thing stands (a corner, a colour, a cog) and how a list
   looks when it is empty is general knowledge of these products unless a source is
-  given for it. The help pages rarely say. Check it on the live page before drawing it.
+  given for it. The help pages rarely say. Check it on the live page when its
+  picture is taken (`docs/CONNECT-GUIDE-PICTURES.md`); the guides draw nothing.
 - **[n]** points to the source list at the end, which gives the address, the
   page's date and whether it was read or only seen in a search result.
 - **Point** is the walk's own name for a step (`components/connections/fix.ts`):
@@ -42,7 +43,7 @@ are in `connect-screens-shops-and-devices-v1.md`.
 After that the owner returns to a message to start again. So: be signed in to the
 right account first, and have the phone or inbox that gets codes at hand.
 
-**True of every "What I may change" card.** The first press on **Connect** opens
+**True of every permission to make changes.** The first press on **Connect** opens
 the consent. The owner types the confirm word (**allow**; also permitir, erlauben,
 autoriser, engedélyezem, разрешаю, 允许) before the sign-in button works.
 Until then the button stays grey: that is not a fault.
@@ -62,7 +63,7 @@ the reader is too new. Way out: under "What goes wrong".
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | start | ScaleX, /connections, "What I read" | The card "Google Analytics" with two boxes: Property ID, Service account key file | Leave this tab open; open Google Cloud in a new one | Google's page | ScaleX's code |
+| 1 | start | ScaleX, /connections | The card "Google Analytics" with two boxes: Property ID, Service account key file | Leave this tab open; open Google Cloud in a new one | Google's page | ScaleX's code |
 | 2 | start | console.cloud.google.com | Google sign-in, if not signed in. Then the console, with "Google Cloud" at the top | Sign in with the business's account | First visit: 2a. Otherwise 3 | Not confirmed (sign-in is standard; page not shown on a help page) |
 | 2a | start | same | A window with Google Cloud's terms, a country list and a box to tick | Choose the country, tick the terms, **Agree and continue** | The console | Not confirmed (only others describe it) [1] |
 | 2b | start | same, or the Google Account's Security page | Google asks for 2-Step Verification before letting you go on | Turn on 2-Step Verification, then come back | The console | Seen on the official page: the requirement; the window's wording not confirmed [2] |
@@ -116,7 +117,7 @@ step 3 with this API, make a new key only if the file is gone, then go on at 5.
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | start | ScaleX, "What I read" | The card "Google Search Console": Property, Service account key file | Open Google Cloud in a new tab | | ScaleX's code |
+| 1 | start | ScaleX, /connections | The card "Google Search Console": Property, Service account key file | Open Google Cloud in a new tab | | ScaleX's code |
 | 2 | start | console.cloud.google.com | As Analytics 2 to 3 | As there | A project | As there |
 | 3 | make_key | APIs & Services > Library | Search box | **Google Search Console API** > **Enable** | The API's page | Seen on the official page [4] |
 | 4 | copy_key | IAM & Admin > Service Accounts | As Analytics 5 to 9 | As there | The reader's address and the .json file | Seen on the official page [5][6] |
@@ -189,7 +190,7 @@ access; its 10-digit number (xxx-xxx-xxxx).
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | sign_in | ScaleX, "What I may change" | The card "Google Ads" | **Connect** | The consent and its word box | ScaleX's code |
+| 1 | sign_in | ScaleX, /connections, the platform's row | The card "Google Ads" | **Connect** | The consent and its word box | ScaleX's code |
 | 2 | sign_in | same | What ScaleX may do and never does | Type **allow**, press **Sign in with Google and allow Google Ads** | "Opening Google...", then Google | ScaleX's code |
 | 3 | sign_in | accounts.google.com | G1 to G3 above | As there | Back in ScaleX | As there |
 | 4 | account | ScaleX | "Signed in with Google. Pick the ad account ScaleX should read." A list: name, number, currency | Choose the one whose number matches Google Ads | The button works | ScaleX's code |
@@ -269,7 +270,7 @@ developer before an app can be made, and **not every business has system users**
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | start | ScaleX, "What I read" | The card "Meta Ads": Ad account ID, System user access token | Open Meta in a new tab | | ScaleX's code |
+| 1 | start | ScaleX, /connections | The card "Meta Ads": Ad account ID, System user access token | Open Meta in a new tab | | ScaleX's code |
 | 2 | start | developers.facebook.com | Meta's developer page. First time: **Get Started** | **Get Started** > **Next** (accepts the terms) > code from the phone and the email > what describes you | You are registered. Been here before: skip | Seen on the official page [32] |
 | 3 | make_key | developers.facebook.com/apps/creation | App name and contact email | Type a name, for example ScaleX, press **Next** | Use cases | Seen on the official page [33] |
 | 4 | make_key | same | A list of use cases, some greyed once one is chosen | Tick **Measure ad performance data with Marketing API**, press **Next** | Business | Seen on the official page [35] |
@@ -327,7 +328,7 @@ posts should go there too.
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | sign_in | facebook.com/settings/?tab=applications | Testing only: "Requests" with ScaleX's invitation | **Accept** | | Seen on the official page [39], for a close kind of tester; not confirmed for a plain one |
-| 1 | sign_in | ScaleX, "What I may change" | The card, with "Invited testers: sign in with Facebook" | **Connect**, type **allow** | The button works | ScaleX's code |
+| 1 | sign_in | ScaleX, /connections, the platform's row | The card, with "Invited testers: sign in with Facebook" | **Connect**, type **allow** | The button works | ScaleX's code |
 | 2 | sign_in | same | | **Sign in with Facebook and pick the Page** (or **...pick the ad account**) | Facebook | ScaleX's code |
 | 3 | sign_in | www.facebook.com | Facebook's login, only if you are not signed in | Email and password, then the code if asked | 4 | Seen on the official page [40] |
 | 4 | sign_in | same | ScaleX's name, your own name, what is asked | **Continue** or **Continue as (your name)** | The list of Pages, one or more windows | Seen on the official page: that this window comes [40]. Button names not confirmed [42] |
@@ -408,7 +409,7 @@ Done > Continue > Save > Done [47].
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | account | instagram.com > Settings > Apps and websites > **Tester invites** | While ScaleX's app is in testing: its invitation | **Accept** | | Not confirmed (others describe it) |
-| 1 | sign_in | ScaleX, "What I may change" | The card "Instagram" | **Connect**, type **allow** | The button works | ScaleX's code |
+| 1 | sign_in | ScaleX, /connections, the platform's row | The card "Instagram" | **Connect**, type **allow** | The button works | ScaleX's code |
 | 2 | sign_in | same | | **Sign in with Instagram and allow posting** | Instagram | ScaleX's code |
 | 3 | sign_in | www.instagram.com | Instagram's login, only if you are not signed in | Name and password, then the code | 4 | Seen on the official page [48] |
 | 4 | sign_in | same | ScaleX's name, **the account's name**, what is asked: basics and posting | Check the account. Leave everything on. **Allow** | Back in ScaleX | Seen on the official page: the window [48]. The name "Allow": not confirmed |
@@ -440,7 +441,7 @@ open in another tab**: TikTok emails a code in the middle, and ScaleX waits 10 m
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | sign_in | ScaleX, "What I may change" | The card "TikTok ad management" | **Connect**, type **allow** | The button works | ScaleX's code |
+| 1 | sign_in | ScaleX, /connections, the platform's row | The card "TikTok ad management" | **Connect**, type **allow** | The button works | ScaleX's code |
 | 2 | sign_in | same | | **Sign in with TikTok and allow these** | TikTok for Business | ScaleX's code |
 | 3 | sign_in | business-api.tiktok.com/portal/auth | A login, only if you are not signed in | Email and password of TikTok for Business, not of the TikTok app | 4 | Not confirmed |
 | 4 | sign_in | same | ScaleX's name and the list of what it asks | Check every permission is ticked. Tick that you agree to TikTok's terms. **Confirm** | A window for a code | Seen on the official page [50]. That there are ticks: not confirmed [51] |
@@ -483,7 +484,7 @@ and privacy > **Private account** > on [54].
 
 | # | Point | Address | Title / what you should see | Press, type or copy | What comes next | Mark |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | sign_in | ScaleX, "What I may change" | The card "TikTok" | **Connect**, type **allow** | The button works | ScaleX's code |
+| 1 | sign_in | ScaleX, /connections, the platform's row | The card "TikTok" | **Connect**, type **allow** | The button works | ScaleX's code |
 | 2 | sign_in | same | | **Sign in with TikTok and allow posting** | TikTok | ScaleX's code |
 | 3 | sign_in | www.tiktok.com | TikTok's login, only if you are not signed in: a code to scan, phone or email, or Google | The way you always sign in | 4 | Seen on the official page [55]; the ways offered not confirmed |
 | 4 | sign_in | same | ScaleX's name, your account's picture and name, what is asked | Check the account. Leave everything on; if there is **Edit access**, open it and see that all is on (not confirmed [57]). Then **Continue** or **Authorize** | Back in ScaleX | Seen on the official page: the window, its switches and **Cancel** [55][56]. The button's name differs between sources: not confirmed [57] |

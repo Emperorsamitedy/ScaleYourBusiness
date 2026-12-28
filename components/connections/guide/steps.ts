@@ -2,14 +2,13 @@
 // sees, where the reader was, and what is wrong with a guide. Nothing here draws.
 
 import type { ReactNode } from "react";
-import { looksLikeKey, sceneFault } from "./scene";
-import type { SceneFault } from "./scene";
+import { looksLikeKey } from "./key-like";
 import type {
   ConnectGuide,
   Device,
   GuideStep,
   OpenPage,
-  Scene,
+  Place,
   StepStuck,
   StepVariant,
   WalkStep,
@@ -28,15 +27,11 @@ export function isWalkStep<W>(step: GuideStep<W>): step is WalkStep<W> {
 /** The step as one device shows it. Null is a computer we don't know more about. */
 export function versionOf<W>(step: WalkStep<W>, device: Device | null): WalkStep<W> {
   const own = device === null ? undefined : step.devices?.[device];
-  if (own === undefined) return step;
-  // A picture of its own needs a name of its own: the step's names another picture.
-  const { label, ...rest } = step;
-  const kept = own.scene === undefined ? label : undefined;
-  return { ...rest, ...(kept === undefined ? {} : { label: kept }), ...own };
+  return own === undefined ? step : { ...step, ...own };
 }
 
 /**
- * The real picture of a step on a device, or null: then its drawing is shown.
+ * The real picture of a step on a device, or null: then it is told in words.
  * The computer's picture never stands for a screen that looks another way there.
  */
 export function shotFor(
@@ -47,7 +42,7 @@ export function shotFor(
 ): Shot | null {
   const own = device === null ? null : shotOf(guide, `${step.id}.${device}`, shots);
   if (own !== null) return own;
-  const another = device !== null && step.devices?.[device]?.scene !== undefined;
+  const another = device !== null && step.devices?.[device]?.place !== undefined;
   return another ? null : shotOf(guide, step.id, shots);
 }
 
@@ -63,13 +58,13 @@ export const DEVICE_KEY = "scalex.connect_guide.device";
 /** Long enough to wait for a platform's email; after it the walk starts at its beginning. */
 export const PLACE_KEPT_MS = 7 * 24 * 60 * 60 * 1000;
 
-interface Place {
+interface Kept {
   step: string;
   at: number;
   /** The steps the reader pressed "Done" on. */
   done?: readonly string[];
 }
-type Places = Record<string, Place>;
+type Places = Record<string, Kept>;
 
 function readPlaces(raw: string | null, now: number): Places {
   let parsed: unknown;
@@ -119,7 +114,7 @@ export function withPlace(
 ): string {
   const done = new Set(doneIn(raw, guide, now));
   if (finished !== null) done.add(finished);
-  const place: Place = { step, at: now, ...(done.size === 0 ? {} : { done: [...done] }) };
+  const place: Kept = { step, at: now, ...(done.size === 0 ? {} : { done: [...done] }) };
   return JSON.stringify({ ...readPlaces(raw, now), [guide]: place });
 }
 
@@ -132,10 +127,10 @@ export interface Say {
   rich: (key: string) => ReactNode;
 }
 
-/** What a picture's word starts with when it is a catalogue key, not a platform's own name. */
+/** What an address or a title starts with when it is a catalogue key, not a platform's own name. */
 export const SAY = "say:";
 
-/** A picture's word: the platform's own name as it is, or the catalogue's. */
+/** Such a word: the platform's own name as it is, or the catalogue's. */
 export function saidName(name: string, text: Say["text"]): string {
   return name.startsWith(SAY) ? text(name.slice(SAY.length)) : name;
 }
@@ -143,26 +138,17 @@ export function saidName(name: string, text: Say["text"]): string {
 /** A guide of catalogue keys as the reader's own words. */
 export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
   const named = (name: string) => saidName(name, say.text);
-  const drawn = (s: Scene): Scene => ({
-    ...s,
-    address: named(s.address),
-    title: named(s.title),
-    rows: s.rows.map((r) => ({
-      ...r,
-      text: named(r.text),
-      ...(r.typed === undefined ? {} : { typed: named(r.typed) }),
-    })),
-  });
-  const picture = (of: { scene?: Scene | null; label?: string }) => ({
-    ...(of.scene === undefined ? {} : { scene: of.scene === null ? null : drawn(of.scene) }),
-    ...(of.label === undefined ? {} : { label: named(of.label) }),
+  const placed = (p: Place<string>): Place => ({
+    ...(p.address === undefined ? {} : { address: named(p.address) }),
+    ...(p.top === undefined ? {} : { top: named(p.top) }),
+    where: say.rich(p.where),
+    ...(p.then === undefined ? {} : { then: say.rich(p.then) }),
   });
   const opens = (of: { open?: OpenPage | null }) =>
     of.open === undefined
       ? {}
       : { open: of.open === null ? null : { ...of.open, name: named(of.open.name) } };
   const variant = (v: StepVariant<string>): StepVariant => ({
-    ...picture(v),
     when: say.rich(v.when),
     do: say.rich(v.do),
   });
@@ -187,57 +173,55 @@ export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
     const devices: NonNullable<WalkStep["devices"]> = {};
     for (const d of DEVICES) {
       const own = of.devices?.[d];
-      if (own !== undefined) devices[d] = { ...picture(own), ...opens(own), ...said(own) };
+      if (own === undefined) continue;
+      const place = own.place === undefined ? {} : { place: placed(own.place) };
+      devices[d] = { ...opens(own), ...said(own), ...place };
     }
     return {
       id: of.id,
       name: say.text(of.name),
       ...(of.here === undefined ? {} : { here: of.here }),
-      ...picture(of),
       ...opens(of),
       ...said(of),
       expect: say.rich(of.expect),
       do: say.rich(of.do),
+      place: placed(of.place),
       devices,
     };
   };
 
-  const { platform, boxes, button, name, stands, label } = guide.done;
+  const { platform, form, button, name } = guide.done;
   return {
     id: guide.id,
     steps: guide.steps.map(step),
     done: {
       platform: named(platform),
       ...said(guide.done),
-      ...(boxes === undefined
-        ? {}
-        : {
-            boxes: boxes.map((b) => ({
-              ...b,
-              name: say.text(b.name),
-              ...(b.typed === undefined ? {} : { typed: named(b.typed) }),
-            })),
-          }),
+      ...(form === undefined ? {} : { form }),
       ...(button === undefined ? {} : { button: say.text(button) }),
       ...(name === undefined ? {} : { name: say.text(name) }),
-      ...(stands === undefined ? {} : { stands: say.text(stands) }),
-      ...(label === undefined ? {} : { label: say.text(label) }),
     },
   };
 }
 
 /* ── for the tests of every platform's guide ── */
 
-export type GuideFault = "no_steps" | "id_twice" | "id_taken" | "key_in_words" | SceneFault;
+export type GuideFault =
+  "no_steps" | "id_twice" | "id_taken" | "no_place" | "not_an_address" | "key_in_words";
 
-/** Every fault in a guide, each with the step it is in: "s2: no_target". Empty when it is right. */
+const blank = (words: unknown) => typeof words === "string" && words.trim() === "";
+
+function placeFault({ address = "", top = "", where, then }: Place<unknown>): GuideFault | null {
+  if (address.includes("://") || address.includes("?")) return "not_an_address";
+  if ([...address.split("/"), top].some(looksLikeKey)) return "key_in_words";
+  return blank(where) || blank(then) ? "no_place" : null;
+}
+
+/** Every fault in a guide, each with the step it is in: "s2: no_place". Empty when it is right. */
 export function guideFaults(guide: ConnectGuide<unknown>): string[] {
   const faults: string[] = [];
   const add = (where: string, fault: GuideFault | null) => {
     if (fault !== null) faults.push(`${where}: ${fault}`);
-  };
-  const scene = (where: string, s: Scene | null | undefined) => {
-    if (s) add(where, sceneFault(s));
   };
 
   if (guide.steps.length === 0) add(guide.id, "no_steps");
@@ -246,15 +230,11 @@ export function guideFaults(guide: ConnectGuide<unknown>): string[] {
     if (step.id === DONE) add(step.id, "id_taken");
     if (seen.has(step.id)) add(step.id, "id_twice");
     seen.add(step.id);
-    scene(step.id, step.scene);
-    for (const v of step.variants ?? []) scene(step.id, v.scene);
+    add(step.id, placeFault(step.place));
     for (const d of DEVICES) {
-      const own = step.devices?.[d];
-      scene(`${step.id} ${d}`, own?.scene);
-      for (const v of own?.variants ?? []) scene(`${step.id} ${d}`, v.scene);
+      const own = step.devices?.[d]?.place;
+      if (own !== undefined) add(`${step.id} ${d}`, placeFault(own));
     }
   }
-  for (const v of guide.done.variants ?? []) scene(DONE, v.scene);
-  if ((guide.done.boxes ?? []).some((b) => looksLikeKey(b.typed ?? ""))) add(DONE, "key_in_words");
   return faults;
 }

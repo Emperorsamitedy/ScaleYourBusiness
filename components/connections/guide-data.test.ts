@@ -1,17 +1,17 @@
 // TASKS-MARKETING G-4, G-5, G-6: every connection on the screen is walked from
-// its first screen to its last, each step says what to see and what to press
-// with a picture that is right, and every word exists in every language.
+// its first screen to its last, each step says what to see, what to press, how
+// to know its page and where on it to look (TASKS-TEDI 141), and every word
+// exists in every language.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { consentWord } from "../../lib/execution/consent-word";
 import { LOCALES } from "../../lib/i18n/locales";
 import type { FixPoint } from "./fix";
 import { POINTS } from "./fix";
-import type { ConnectGuide, Scene, StepVersion, WalkStep } from "./guide";
+import type { ConnectGuide, WalkStep } from "./guide";
 import { SAY, guideFaults, sayGuide } from "./guide";
-import { looksLikeKey } from "./guide/scene";
+import { looksLikeKey } from "./guide/key-like";
 import { GUIDE_DATA, guideFor } from "./guide-data";
 import type { WalkId } from "./guide-data";
 import { CONNECT_IDS } from "./openings";
@@ -46,17 +46,17 @@ function keysOf(guide: Walk): string[] {
   return keys;
 }
 
-/** A step's versions: as written, and each device's own. */
-const versions = (s: WalkStep<string>): StepVersion<string>[] => [
-  s,
-  ...Object.values(s.devices ?? {}),
-];
-
-const scenesOf = (guide: Walk): Scene[] =>
-  guide.steps
-    .flatMap(versions)
-    .flatMap((v) => [v.scene, ...(v.variants ?? []).map((w) => w.scene)])
-    .filter((s): s is Scene => s !== null && s !== undefined);
+/**
+ * The steps on a page of no website, whose address can't be said: ScaleX's own
+ * boxes and lists, a window of files, the owner's own inbox and their bank. And
+ * TikTok's sign-in for ads, whose address nobody has confirmed.
+ */
+const NO_ADDRESS = new Set(["word", "account", "file", "currency"]);
+const UNSAID = new Set(["tiktok_ads/start", "tiktok_ads/sign_in"]);
+const elsewhere = (id: string, step: string) =>
+  id !== "instagram"
+    ? NO_ADDRESS.has(step) || id === "bank_statement" || UNSAID.has(`${id}/${step}`)
+    : step === "word";
 
 /** What a walk lacks, for the owner who follows it. */
 function lacks(id: string, guide: Walk): string[] {
@@ -66,12 +66,12 @@ function lacks(id: string, guide: Walk): string[] {
     for (const part of ["name", "expect", "do"] as const) {
       if (s[part].trim() === "") out.push(`${s.id}: no ${part}`);
     }
-    if (!s.scene && id !== "square") out.push(`${s.id}: no picture`);
+    if ((s.place.address === undefined) !== elsewhere(id, s.id)) out.push(`${s.id}: address`);
   }
-  const { platform, boxes, do: press } = guide.done;
+  const { platform, form, do: press } = guide.done;
   if (platform === "") out.push("done: no platform");
   // A key ends in ScaleX's box; a sign-in says there is nothing more to do.
-  if ((boxes ?? []).length === 0 && press === undefined) out.push("done: no result");
+  if (form === undefined && press === undefined) out.push("done: no result");
   return out;
 }
 
@@ -88,25 +88,20 @@ describe("every connection's walk", () => {
     expect(guideFor("stripe", {})).toBeNull();
   });
 
-  it("says at each step what to see and what to press, with a right picture, and ends in a result", () => {
+  it("says at each step what to see and what to press, where to look, and ends in a result", () => {
     for (const [id, guide] of WALKS) expect(lacks(id, guide), id).toEqual([]);
   });
 
   it("a walk that lacks something is caught", () => {
     const [first, ...rest] = GUIDE_DATA.stripe.steps;
     if (first === undefined) throw new Error("no steps");
-    const bad = (s: Partial<WalkStep<string>>, done: Partial<Walk["done"]> = {}): string[] =>
-      lacks("stripe", {
-        ...GUIDE_DATA.stripe,
-        steps: [{ ...first, ...s }, ...rest],
-        done: { ...GUIDE_DATA.stripe.done, ...done },
-      });
+    const bad = (s: Partial<WalkStep<string>>): string[] =>
+      lacks("stripe", { ...GUIDE_DATA.stripe, steps: [{ ...first, ...s }, ...rest] });
     expect(bad({ do: "" })).toEqual(["start: no do"]);
-    expect(bad({ scene: null })).toEqual(["start: no picture"]);
-    expect(bad({ scene: { address: "a", title: "b", action: "press", rows: [] } })).toEqual([
-      "start: no_rows",
-    ]);
-    expect(bad({}, { boxes: [] })).toEqual(["done: no result"]);
+    expect(bad({ place: { where: "a" } })).toEqual(["start: address"]);
+    expect(bad({ place: { ...first.place, where: "" } })).toEqual(["start: no_place"]);
+    const done = { platform: "Stripe" };
+    expect(lacks("stripe", { ...GUIDE_DATA.stripe, done })).toEqual(["done: no result"]);
     expect(lacks("shopify", GUIDE_DATA.stripe)).toEqual(["another id"]);
   });
 
@@ -139,6 +134,28 @@ describe("every connection's walk", () => {
       expect(GUIDE_DATA[id].steps[0]?.open, id).toBeTruthy();
     }
     expect(guideFor("instagram")?.steps[0]?.devices?.phone?.open).toBeNull();
+  });
+
+  it("a step that opens the page itself sends nobody through a menu to it", () => {
+    // The first words of what to do, where the button beside it has already gone there.
+    const menu = (did: string) => /^In the menu/.test(did);
+    const opened = WALKS.flatMap(([id, g]) =>
+      g.steps
+        .filter((s) => s.open?.address.includes("/") && s.open.address === s.place.address)
+        .map((s) => [`${id}/${s.id}`, FLAT.get("en")?.get(s.do) ?? ""] as const),
+    );
+    expect(opened.map(([at]) => at)).toContain("ga4/project");
+    expect(opened.filter(([, did]) => menu(did))).toEqual([]);
+    expect(menu("In the menu, choose <b>IAM & Admin</b>, then <b>Create a Project</b>.")).toBe(
+      true,
+    );
+  });
+
+  it("names no address nobody has confirmed", () => {
+    const at = (id: WalkId, step: string) =>
+      GUIDE_DATA[id].steps.find((s) => s.id === step)?.place.address;
+    expect(at("tiktok_ads", "sign_in")).toBeUndefined();
+    expect(at("google_ads", "sign_in")).toBeDefined();
   });
 
   it("shows ScaleX's own box for the word of consent alone", () => {
@@ -192,20 +209,21 @@ describe("the walks' words", () => {
   const unknown = (keys: Iterable<string>) =>
     LOCALES.flatMap((l) => [...keys].filter((k) => !FLAT.get(l)?.has(k)).map((k) => `${l} ${k}`));
 
-  it("exist in every language, in the pictures too", () => {
+  it("exist in every language, the page's titles too", () => {
     expect(unknown(asked)).toEqual([]);
-    expect([...asked]).toContain("guides.part.agree");
+    expect([...asked]).toContain("guides.top.settings");
     expect(unknown(["guides.stripe.start.nowhere"])).toHaveLength(LOCALES.length);
   });
 
   it("are all used: none is left over", () => {
     const guides = [...(FLAT.get("en")?.keys() ?? [])].filter((k) => k.startsWith("guides."));
-    // The names the words themselves were written from (guides.name) are drawn or said in bold.
-    const left = guides.filter((k) => !asked.has(k) && !k.startsWith("guides.name."));
-    expect(left).toEqual([]);
+    const left = (used: ReadonlySet<string>) => guides.filter((k) => !used.has(k));
+    expect(left(asked)).toEqual([]);
+    const but = new Set([...asked].filter((k) => k !== "guides.top.settings"));
+    expect(left(but)).toEqual(["guides.top.settings"]);
   });
 
-  it("draw a picture that is still right once said, in every language", () => {
+  it("are still right once said, in every language", () => {
     for (const l of LOCALES) {
       const said = (k: string) => FLAT.get(l)?.get(k) ?? "";
       for (const [id, guide] of WALKS) {
@@ -221,14 +239,27 @@ describe("the walks' words", () => {
     for (const l of LOCALES) {
       for (const k of asked) expect(keyLike(FLAT.get(l)?.get(k) ?? ""), `${l} ${k}`).toEqual([]);
     }
-    for (const [id, guide] of WALKS) {
-      const drawn = scenesOf(guide).flatMap((s) => s.rows.flatMap((r) => [r.text, r.typed ?? ""]));
-      expect(drawn.flatMap(keyLike), id).toEqual([]);
-    }
     expect(keyLike(`paste ${["rk", "live", "abc123def456ghi789"].join("_")} here`)).toHaveLength(1);
   });
 
-  it("draw the word ScaleX asks for, and name its buttons as they stand", () => {
+  it("ask the reader's two questions with the page's own words", () => {
+    // Where a step names a button, the place names it the same way.
+    const bold = (said: string) => [...said.matchAll(/<b>(.*?)<\/b>/g)].map((m) => m[1] ?? "");
+    const named = (of: string, l: (typeof LOCALES)[number]) => {
+      const said = (part: string) => FLAT.get(l)?.get(`guides.${of}.${part}`) ?? "";
+      const inDo = bold(said("do"));
+      return bold(said("where")).every((b) => inDo.includes(b));
+    };
+    for (const l of LOCALES) {
+      for (const of of ["cloud.project", "cloud.keys", "ga.access", "sc.settings", "ig.switch"]) {
+        expect(named(of, l), `${l} ${of}`).toBe(true);
+      }
+      // "Sandbox" is said to find the button by, and is not the one to press.
+      expect(named("square.credentials", l), l).toBe(false);
+    }
+  });
+
+  it("name ScaleX's buttons as they stand", () => {
     const BUTTONS: Record<string, string> = {
       "guides.device.file.see": "filePick.choose",
       "guides.common.done.word": "write.allowConnect",
@@ -243,7 +274,6 @@ describe("the walks' words", () => {
     };
     for (const l of LOCALES) {
       const said = (k: string) => (FLAT.get(l)?.get(k) ?? "").replace(/'/g, "’");
-      expect(said("guides.part.allow_word"), l).toBe(consentWord(l));
       for (const [words, button] of Object.entries(BUTTONS)) {
         expect(said(words), `${l} ${words}`).toContain(`<b>${said(button)}</b>`);
       }

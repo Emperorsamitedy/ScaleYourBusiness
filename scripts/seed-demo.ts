@@ -962,6 +962,7 @@ async function seed(): Promise<void> {
       await answer("8.1b", ["facebook_ads", "instagram_ads"]);
       await dontKnow("8.1c");
       await answer("8.1e", true);
+      await answer("8.1e2", ["instagram", "tiktok"]);
       await answer("8.1f", "several_weekly");
       await answer(
         "8.1g",
