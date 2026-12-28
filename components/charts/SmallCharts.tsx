@@ -21,15 +21,14 @@
 // data, in the reader's language from the server (L-4b, "chartsWords"),
 // and a campaign's name and a source's brand are shown as they are.
 
-import { useMemo, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { stepKey } from "../../lib/charts/keys";
 import { dayMoney, shortDate } from "../../lib/charts/model";
 import { rangeWhole } from "../../lib/charts/opportunity";
-import type { AdsChartModel, BookingsChartModel } from "../../lib/charts/small";
-import { Fold } from "../sheet/Fold";
+import type { BookingsChartModel } from "../../lib/charts/small";
 import { SheetCard } from "../sheet/PageHead";
 import { textWidth, useChartWidth } from "./useChartWidth";
 
@@ -276,138 +275,6 @@ export function BookingsChart({ model }: { model: BookingsChartModel }) {
           </tbody>
         </table>
       </div>
-    </SheetCard>
-  );
-}
-
-/** Brand names, the same in every language. */
-const AD_PLATFORM_NAME: Readonly<Record<AdsChartModel["platforms"][number], string>> = {
-  meta: "Meta Ads",
-  google: "Google Ads",
-  tiktok: "TikTok Ads",
-};
-
-export function AdsChart({ model }: { model: AdsChartModel }) {
-  const words = useTranslations("charts.small.ads");
-  // Meta alone keeps Meta's own words; any other platform reads platform-neutral.
-  const metaOnly = model.platforms.every((p) => p === "meta");
-  const { tr, locale } = useTr("charts.small");
-  const { tr: sheet } = useTr("sheet");
-  const byCurrency = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const c of model.campaigns) {
-      m.set(c.currency, Math.max(m.get(c.currency) ?? 1, c.spend_minor, c.value_minor));
-    }
-    return m;
-  }, [model.campaigns]);
-  // Bars only, no text inside: the drawing stretches to its cell.
-  const barW = 200;
-  return (
-    <SheetCard
-      className="sc"
-      label={tr("ads.label", { count: model.window.days })}
-      title={
-        model.losing === 0 ? tr("ads.titleNone") : tr("ads.titleLosing", { count: model.losing })
-      }
-      meta={
-        <>
-          {metaOnly
-            ? tr("ads.window", {
-                from: shortDate(model.window.from, locale),
-                to: shortDate(model.window.to, locale),
-              })
-            : tr("ads.windowPlatforms", {
-                platforms: model.platforms.map((p) => AD_PLATFORM_NAME[p]).join(" + "),
-                from: shortDate(model.window.from, locale),
-                to: shortDate(model.window.to, locale),
-              })}
-          <br />
-          {words.rich(metaOnly ? "derivedFrom" : "derivedFromPlatforms", {
-            derived: sheet("basis.DERIVED"),
-            word: (chunks: ReactNode) => <span className="word">{chunks}</span>,
-          })}
-        </>
-      }
-    >
-      <ul className="sc-keys" aria-label={tr("keyLabel")}>
-        <li>
-          <span className="sc-key spend" aria-hidden="true" /> {tr("ads.keySpent")}
-        </li>
-        <li>
-          <span className="sc-key ret" aria-hidden="true" />{" "}
-          {tr(metaOnly ? "ads.keyBack" : "ads.keyBackPlatforms")}
-        </li>
-      </ul>
-      <table className="rt rt-stack sc-ads">
-        <caption className="sr-only">{model.summary}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{tr("ads.colCampaign")}</th>
-            <th scope="col">{tr("ads.colSpentBack")}</th>
-            <th scope="col" className="num">
-              {tr("ads.colReturn")}
-            </th>
-            <th scope="col">{tr("ads.colFlag")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {model.campaigns.map((c) => {
-            const max = byCurrency.get(c.currency) ?? 1;
-            const sw = (c.spend_minor / max) * (barW - 4); // not money: a bar's width in pixels
-            const vw = (c.value_minor / max) * (barW - 4); // not money: a bar's width in pixels
-            return (
-              <tr key={c.campaign_ref}>
-                <th scope="row">{c.campaign_name}</th>
-                <td data-label={tr("ads.cellSpentBack")}>
-                  <svg
-                    className="sc-bars"
-                    viewBox={`0 0 ${barW} 30`}
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    <rect
-                      className="spend"
-                      x={1}
-                      y={2}
-                      width={Math.max(1, sw)}
-                      height={11}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                    <rect className="ret" x={1} y={17} width={Math.max(1, vw)} height={11} />
-                    <line
-                      className="even"
-                      x1={1 + sw}
-                      x2={1 + sw}
-                      y1={0}
-                      y2={30}
-                      vectorEffect="non-scaling-stroke"
-                    />
-                  </svg>
-                  <span className="sc-note">
-                    {tr("ads.spentBack", {
-                      spent: dayMoney(c.spend_minor, c.currency, locale),
-                      back: dayMoney(c.value_minor, c.currency, locale),
-                    })}
-                  </span>
-                </td>
-                <td className="num" data-label={tr("ads.colReturn")}>
-                  {c.roas === null ? "-" : num(c.roas, 2, locale)}
-                </td>
-                <td data-label={tr("ads.colFlag")}>
-                  {c.losing ? (
-                    <span className="flag alarm">{tr("ads.losing")}</span>
-                  ) : (
-                    <span className="flag ok">{tr("ads.paysBack")}</span>
-                  )}
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <Fold>
-        <p>{tr(metaOnly ? "ads.foot" : "ads.footPlatforms", { even: num(1, 1, locale) })}</p>
-      </Fold>
     </SheetCard>
   );
 }

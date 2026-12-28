@@ -19,6 +19,7 @@ import {
   fieldRecords,
   goals as goalsTable,
   intakeEvents,
+  marketingPlans,
   modeDecisions,
   offers,
   proposals,
@@ -33,12 +34,17 @@ import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
 import { writeField } from "../profile/field-store";
 import { readFieldHistory } from "../profile/field-store";
+import type { MarketingPlanBody } from "../marketing/types";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { approveProposal } from "../proposals/service";
 import type { DraftLlm } from "./draft";
 import { draftItem } from "./draft";
 import { disclosureLabel, withDisclosure } from "./disclosure";
 import { addGoal, listGoals, suggestGoalsFromReport, updateGoal } from "./goals";
+import { linksIn } from "./links";
+import { type MarketingAnswer, numberedAnswers } from "./marketing-answers";
+import { loadOfferChoice } from "./offer-choice-load";
+import type { PlannedItem } from "./plan";
 import { listChannels, proposeContentPlan } from "./plan";
 import { contentQueue, produceFromProposal } from "./produce";
 import { proposeShotList } from "./shotlist";
@@ -141,6 +147,74 @@ afterAll(async () => {
   for (const s of created) {
     await db.delete(accounts).where(eq(accounts.id, s.account_id));
   }
+});
+
+// TASKS-MARKETING M-2: one approved plan steers the calendar and the offer put forward.
+describe("a calendar while a marketing plan runs", () => {
+  it("keeps to the plan's channels, pace, offer, goal and jobs, and only once it is approved", async () => {
+    const s = await business();
+    const [quiet] = await db
+      .insert(channels)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: channels.id });
+    await owner(s.profile_id, `channels.${quiet!.id}.type`, "social_organic");
+    await owner(s.profile_id, `channels.${quiet!.id}.platform`, "facebook");
+    const [second] = await db
+      .insert(offers)
+      .values({ profile_id: s.profile_id, kind: "physical" })
+      .returning({ id: offers.id });
+    await owner(s.profile_id, `offers.${second!.id}.name`, "Cedar Candle");
+    const now = new Date("2027-01-01T09:00:00Z");
+    const body = {
+      version: 1,
+      from: "2027-01-04",
+      to: "2027-01-31",
+      goal: null,
+      audience: null,
+      offer: {
+        value: { offer_id: second!.id, name: "Cedar Candle", way: "single" },
+        because: [],
+      },
+      channels: {
+        value: {
+          main: { channel: s.channel_id, name: "Instagram", per_week: 3 },
+          second: null,
+          leave: [],
+        },
+        because: [],
+      },
+      money: null,
+      jobs: { get_noticed: 6, build_trust: 4, ask_for_the_sale: 2 },
+      test: null,
+      missing: [],
+    } as unknown as MarketingPlanBody;
+    const [plan] = await db
+      .insert(marketingPlans)
+      .values({ account_id: s.account_id, profile_id: s.profile_id, body, basis: {} })
+      .returning({ id: marketingPlans.id });
+    expect((await loadOfferChoice(s.profile_id, now))?.by).not.toBe("plan");
+
+    await db
+      .update(marketingPlans)
+      .set({ status: "approved", approved_at: now.toISOString(), approved_by: s.user_id })
+      .where(eq(marketingPlans.id, plan!.id));
+    expect(await loadOfferChoice(s.profile_id, now)).toMatchObject({
+      offer: { offer_id: second!.id },
+      by: "plan",
+    });
+    const calendar = await proposeContentPlan(s.profile_id, {
+      weeks: 4,
+      now,
+      limitLlm: limitsLlm,
+    });
+    const items = (calendar.action as { detail: { items: PlannedItem[] } }).detail.items;
+    expect(items).toHaveLength(12);
+    expect(new Set(items.map((i) => i.channel_id))).toEqual(new Set([s.channel_id]));
+    const jobs = items.map((i) => i.job);
+    expect(jobs.filter((j) => j === "get_noticed")).toHaveLength(6);
+    expect(jobs.filter((j) => j === "ask_for_the_sale")).toHaveLength(2);
+    expect(JSON.stringify(calendar)).toContain("It follows the marketing plan you approved");
+  });
 });
 
 describe("P3-14 — goals, end to end", () => {
@@ -268,6 +342,90 @@ describe("P3-15 — the calendar proposal", () => {
     expect(items.find((i) => i.brief.includes("headaches"))!.evidence).toContain(
       "customers.objections",
     );
+  });
+
+  type Slot = {
+    format: string;
+    goal_id: string | null;
+    focus: string;
+    brief: string;
+    job?: string;
+    link?: string;
+    channel_label: string;
+    evidence: string[];
+  };
+  const slotsOf = (p: { action: unknown }) =>
+    (p.action as { detail: { items: Slot[] } }).detail.items;
+  const channel = async (profileId: string, type: string, platform?: string) => {
+    const [ch] = await db
+      .insert(channels)
+      .values({ profile_id: profileId })
+      .returning({ id: channels.id });
+    await owner(profileId, `channels.${ch!.id}.type`, type);
+    if (platform) await owner(profileId, `channels.${ch!.id}.platform`, platform);
+    return ch!.id;
+  };
+
+  it("M-4: is about the offer that earns the most, as the shot list is", async () => {
+    const s = await business(); // the candle: 120 a month, its cost unknown
+    const [lamp] = await db
+      .insert(offers)
+      .values({ profile_id: s.profile_id, kind: "physical" })
+      .returning({ id: offers.id });
+    await owner(s.profile_id, `offers.${lamp!.id}.name`, "Ash Lamp");
+    await owner(s.profile_id, `offers.${lamp!.id}.price`, { amount_minor: 9000, currency: "EUR" });
+    await owner(s.profile_id, `offers.${lamp!.id}.cost_to_deliver`, {
+      amount_minor: 4000,
+      currency: "EUR",
+    });
+    await owner(s.profile_id, `offers.${lamp!.id}.volume_period`, 20);
+    const plan = await proposeContentPlan(s.profile_id, { weeks: 1, limitLlm: limitsLlm });
+    expect(new Set(slotsOf(plan).map((i) => i.focus))).toEqual(new Set(["Ash Lamp"]));
+    expect(slotsOf(plan)[0]!.evidence).toContain(`offers.${lamp!.id}.cost_to_deliver`);
+    // The named best seller can't be compared (no cost), so it isn't passed over.
+    await owner(s.profile_id, "offers.best_seller_id", { code: s.offer_id });
+    const shots = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
+    expect((shots.action as { summary: string }).summary).toContain("Ember Candle");
+  });
+
+  it("M-4: a goal marketing can't move is attached to nothing; one it can is", async () => {
+    const s = await business();
+    await addGoal(s.profile_id, { statement: "Cut supplier costs", area: "reduce_costs" });
+    const none = await proposeContentPlan(s.profile_id, { weeks: 1, limitLlm: limitsLlm });
+    expect(slotsOf(none).every((i) => i.goal_id === null)).toBe(true);
+    await db.delete(proposals).where(eq(proposals.id, none.id));
+    const sell = await addGoal(s.profile_id, {
+      statement: "Reach 200 candles a month",
+      area: "increase_revenue",
+    });
+    const plan = await proposeContentPlan(s.profile_id, { weeks: 1, limitLlm: limitsLlm });
+    expect(slotsOf(plan).every((i) => i.goal_id === sell.goal_id)).toBe(true);
+  });
+
+  it("M-4, M-7: gives every piece a job, uses the proof first, and links only where the sale is asked for", async () => {
+    const s = await business();
+    await channel(s.profile_id, "email");
+    await channel(s.profile_id, "direct_message", "whatsapp");
+    await owner(s.profile_id, "positioning.proof", "400 five-star reviews on Google");
+    await owner(s.profile_id, "presence.website_url", "emberworks.example");
+    const plan = await proposeContentPlan(s.profile_id, {
+      weeks: 2,
+      now: new Date("2026-09-22T10:00:00Z"),
+      limitLlm: limitsLlm,
+    });
+    const items = slotsOf(plan);
+    for (const i of items)
+      expect(["get_noticed", "build_trust", "ask_for_the_sale"]).toContain(i.job);
+    const emails = items.filter((i) => i.format === "email");
+    expect(emails[0]).toMatchObject({ job: "build_trust" });
+    expect(emails[0]!.brief).toContain("400 five-star reviews on Google");
+    expect(emails[0]!.evidence).toContain("positioning.proof");
+    expect(emails[0]!.link).toBeUndefined();
+    expect(emails[1]).toMatchObject({
+      job: "ask_for_the_sale",
+      link: "https://emberworks.example?utm_source=email&utm_medium=email&utm_campaign=calendar-2026-09-28",
+    });
+    expect(items.filter((i) => i.format === "short_video" && i.link)).toEqual([]);
   });
 
   it("a profile with no plannable channels is a 422, not an invented calendar", async () => {
@@ -436,6 +594,68 @@ describe("Session C — production from an approved plan", () => {
     expect(result.body).toContain("[voice:card]"); // the card reached the prompt
     expect(result.body.trimEnd()).toMatch(/Written with AI assistance\.$/);
     expect(result.provenance.voice_card.boundaries).toContain("never sound corporate");
+  });
+});
+
+describe("M-4, M-7 — what a draft is given, and the link it ends on", () => {
+  const draftWith = async (over: Partial<PlannedItem>, answers: MarketingAnswer[] = []) => {
+    let prompt = "";
+    let brief = "";
+    const result = await draftItem({
+      card: { traits: [], exemplars: [], boundaries: [] },
+      item: {
+        date: "2026-09-28",
+        channel_id: "c",
+        channel_label: "facebook",
+        format: "post",
+        goal_id: null,
+        focus: "Ember Candle",
+        brief: "A post about the Ember Candle.",
+        evidence: [],
+        ...over,
+      },
+      kind: "post",
+      accountId: "a",
+      language: "en",
+      answers,
+      llm: async ({ system, user }) => {
+        prompt = system;
+        brief = user;
+        return { text: "The kiln is lit." };
+      },
+    });
+    return { result, prompt, brief };
+  };
+  const LINK =
+    "https://ember.example?utm_source=facebook&utm_medium=social&utm_campaign=first-posts";
+
+  it("the owner's answers reach the prompt numbered, and the record names them", async () => {
+    const answers = numberedAnswers([
+      { key: "marketing.past_ad_result", text: "No orders came" },
+      { key: "positioning.proof", text: "400 reviews" },
+    ]);
+    const { result, prompt } = await draftWith({}, answers);
+    expect(prompt).toContain("[F1] What the business can show as proof: 400 reviews");
+    expect(result.provenance.answers).toEqual([
+      { id: "F1", key: "positioning.proof" },
+      { id: "F2", key: "marketing.past_ad_result" },
+    ]);
+  });
+
+  it("the body carries exactly the planned link, before the disclosure", async () => {
+    const { result, brief } = await draftWith({ job: "ask_for_the_sale", link: LINK });
+    expect(result.body).toMatch(/^The kiln is lit\.\n\nhttps:/);
+    expect(linksIn(result.body)).toEqual([LINK]);
+    expect(result.body.trimEnd()).toMatch(/Written with AI assistance\.$/);
+    expect(brief).toContain("ask for the sale");
+  });
+
+  it("with no answers, no job and no link, nothing is added", async () => {
+    const { result, prompt, brief } = await draftWith({});
+    expect(prompt).not.toMatch(/FACTS the owner gave|BACKGROUND/);
+    expect(brief).not.toContain("Its job is");
+    expect(linksIn(result.body)).toEqual([]);
+    expect(result.provenance.answers).toBeUndefined();
   });
 });
 

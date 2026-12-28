@@ -23,7 +23,7 @@ import { money } from "../core/money";
 import { bootstrapIntake } from "../intake/service";
 import { writeField } from "../profile/field-store";
 import { CohortCurrencyError, PEER_K, PEER_MAX_SHARE, peerAggregate } from "./aggregate";
-import { hasPeerConsent, optIntoPeers, optOutOfPeers } from "./consent";
+import { contributesFrom, hasPeerConsent, optIntoPeers, optOutOfPeers } from "./consent";
 import { peerAverageOrderValue } from "./serve";
 
 const even = (n: number, num = 1_000, den = 10) =>
@@ -151,6 +151,18 @@ async function shop(
 }
 
 describe("§5.5 (supersedes D7) — contribution is on by default, one tap out", () => {
+  it("a choice made within the same second as the last one still counts as the later one", () => {
+    const row = (consented_at: string, withdrawn_at: string | null) => ({
+      profile_id: "p",
+      consented_at,
+      withdrawn_at,
+    });
+    const out = row("2026-12-28 11:33:01+00", "2026-12-28 11:33:01+00");
+    const back = row("2026-12-28 11:33:01.005+00", null);
+    expect(contributesFrom([out, back])).toBe(true);
+    expect(contributesFrom([back, out])).toBe(true);
+  });
+
   it("starts in; opting out and back in are each recorded, and every row is kept", async () => {
     const s = await shop(`peer_test_${randomUUID()}`, 100_000, 10, { consent: false });
     expect(await hasPeerConsent(s.profile_id)).toBe(true); // the default

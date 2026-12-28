@@ -33,11 +33,24 @@ const HORIZONS = [8, 13] as const;
 type Horizon = (typeof HORIZONS)[number];
 const HORIZON_KEY = "scalex.home.money_weeks";
 
-export function MoneyBand({ read, onRetry }: { read: Read<MoneyView>; onRetry: () => void }) {
+export function MoneyBand({
+  read,
+  onRetry,
+  drawn = false,
+  ahead = null,
+}: {
+  read: Read<MoneyView>;
+  onRetry: () => void;
+  /** The cash figure stands right under this band: the small drawing here gives way to it. */
+  drawn?: boolean;
+  /** The week that figure says money could run short, so the two never disagree. */
+  ahead?: string | null;
+}) {
   const t = useTranslations("home");
   const nav = useTranslations("nav");
   const { tr: cash, locale } = useTr("cash");
   const tc = useTranslations("charts.cash");
+  const could = useTranslations("cash.plain");
   const [weeks, setWeeks] = useState<Horizon>(8);
 
   useEffect(() => {
@@ -85,9 +98,15 @@ export function MoneyBand({ read, onRetry }: { read: Read<MoneyView>; onRetry: (
 
   const money = (minor: number) => whole(minor, f.currency, locale);
   const head = moneyHeadline(f);
-  const title = head.week
-    ? t(`money.${head.key}`, { date: shortDate(head.week, locale) })
-    : t(`money.${head.key}`);
+  const title =
+    ahead && (head.key === "clear" || head.key === "clearZero")
+      ? could("title.short", {
+          when: ahead === f.weeks[0]?.start ? "now" : "later",
+          day: shortDate(ahead, locale),
+        })
+      : head.week
+        ? t(`money.${head.key}`, { date: shortDate(head.week, locale) })
+        : t(`money.${head.key}`);
   const shown = f.weeks.slice(0, weeks);
   const lowest = Math.min(f.start.amount_minor, ...shown.map((w) => w.balance.low));
   const tight = firstTight(f, weeks);
@@ -160,7 +179,7 @@ export function MoneyBand({ read, onRetry }: { read: Read<MoneyView>; onRetry: (
           </Link>
         </div>
       </div>
-      <CashChart model={model} tightWord={t("flag.tight")} bare pins={pins} />
+      {!drawn && <CashChart model={model} tightWord={t("flag.tight")} bare pins={pins} />}
     </section>
   );
 }

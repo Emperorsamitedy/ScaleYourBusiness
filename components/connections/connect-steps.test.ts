@@ -1,0 +1,193 @@
+// What surrounds a connection's steps, as drawn (TASKS-MARKETING G-4): the
+// opening, what a pasted key is, the step to go back to, and one line where a
+// platform isn't available yet.
+
+import { createElement } from "react";
+import type { ComponentType } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it } from "vitest";
+import en from "../../messages/en.json";
+import type { StepsState } from "./ConnectSteps";
+import { FixNote, KeyNote, ShowMeHow, SignInSteps, StepsView, WithSteps } from "./ConnectSteps";
+import { stepAt } from "./fix";
+import { GUIDE_DATA } from "./guide-data";
+import type { GoogleAdsView } from "./GoogleAdsSection";
+import { GoogleAdsSection } from "./GoogleAdsSection";
+import type { GoogleView } from "./GoogleBusinessSection";
+import { GoogleBusinessSection } from "./GoogleBusinessSection";
+import type { TikTokView } from "./TikTokAdsSection";
+import { TikTokAdsSection } from "./TikTokAdsSection";
+import type { TikTokPostingView } from "./TikTokPostingSection";
+import { TikTokPostingSection } from "./TikTokPostingSection";
+
+const C = en.connections;
+const nothing = () => undefined;
+
+function drawn<P extends object>(of: ComponentType<P>, props: P): string {
+  return renderToStaticMarkup(
+    createElement(
+      NextIntlClientProvider,
+      { locale: "en", messages: en, timeZone: "UTC" } as never,
+      createElement(of, props),
+    ),
+  ).replace(/&#x27;/g, "'");
+}
+
+const steps = (open: boolean): StepsState => ({
+  open,
+  asked: null,
+  toggle: nothing,
+  show: nothing,
+});
+
+describe("a connection's opening", () => {
+  const opening = (id: "ga4" | "google_ads", open: boolean) =>
+    drawn(WithSteps, {
+      id,
+      steps: steps(open),
+      written: "THE STEPS",
+      children: "THE BOX",
+    });
+
+  it("says what it gives, how many steps and what to have ready, beside the box", () => {
+    const html = opening("ga4", false);
+    expect(html).toContain(C.opening.ga4.gives);
+    expect(html).toContain(`About ${GUIDE_DATA.ga4.steps.length + 1} steps.`);
+    expect(html).toContain(C.opening.ga4.ready);
+    expect(html).toContain(C.opening.computer);
+    expect(html).toContain("THE BOX");
+    // The way to the steps comes before the box, on a phone too.
+    expect(html.indexOf(C.opening.show)).toBeLessThan(html.indexOf("THE BOX"));
+    expect(html).not.toContain("THE STEPS");
+  });
+
+  it("shows the steps when asked, with the box still there", () => {
+    const html = opening("ga4", true);
+    // The walk stands in place of the written steps.
+    expect(html).toContain(C.guides.cloud.start.name);
+    expect(html).not.toContain("THE STEPS");
+    expect(html).toContain("THE BOX");
+    expect(html).toContain('aria-expanded="true"');
+  });
+
+  it("what opens with words of its own has the same way to its steps, folded at first", () => {
+    const html = drawn(ShowMeHow, { id: "bank_statement" });
+    expect(html).toContain(C.opening.show);
+    expect(html).not.toContain(C.guides.bank.start.name);
+    const open = drawn(StepsView, { id: "bank_statement", asked: null, written: null });
+    expect(open).toContain(C.guides.bank.start.name);
+    expect(open).toContain(C.guides.bank.done.name);
+    // A picture's words are said too, never left as a key.
+    expect(open).not.toContain("say:");
+  });
+
+  it("asks for no computer where a phone will do", () => {
+    expect(opening("google_ads", false)).not.toContain(C.opening.computer);
+  });
+
+  it("a sign-in's steps name its platform, and only Google asks which one to read", () => {
+    const google = drawn(SignInSteps, { id: "google_ads", platform: "Google" });
+    expect(google).toContain("Google’s own page");
+    expect(google).toContain(C.opening.signIn.pick);
+    const tiktok = drawn(SignInSteps, { id: "tiktok_ads", platform: "TikTok" });
+    expect(tiktok).toContain("TikTok’s own page");
+    expect(tiktok).not.toContain(C.opening.signIn.pick);
+  });
+});
+
+describe("a pasted key", () => {
+  it("of the wrong kind is named, with the step to go back to", () => {
+    const html = drawn(KeyNote, {
+      id: "stripe",
+      verdict: { state: "wrong", kind: "stripe_public", point: "copy_key" },
+      onStep: nothing,
+    });
+    expect(html).toContain(C.keyKind.is.stripe_public);
+    expect(html).toContain(`Go back to step ${stepAt("stripe", "copy_key")?.n}`);
+  });
+
+  it("of the right kind is said to be, with no step", () => {
+    const html = drawn(KeyNote, { id: "stripe", verdict: { state: "right" }, onStep: nothing });
+    expect(html).toContain(C.keyKind.right);
+    expect(html).not.toContain("<button");
+  });
+});
+
+describe("a refused connection", () => {
+  it("names its step, and nothing where no step puts it right", () => {
+    const html = drawn(FixNote, { id: "shopify", point: "install", onStep: nothing });
+    const n = GUIDE_DATA.shopify.steps.findIndex((s) => s.id === "install") + 1;
+    expect(html).toContain(`Step ${n} puts this right.`);
+    expect(html).toContain(`Show me step ${n}`);
+    expect(drawn(FixNote, { id: "shopify", point: null, onStep: nothing })).toBe("");
+  });
+});
+
+describe("a platform the server isn't set up for", () => {
+  const shared = { consent: [], confirm_phrase: "", connection: null, scope: "" };
+  const onChanged = async () => undefined;
+  const gads = (configured: boolean): GoogleAdsView => ({
+    ...shared,
+    label: "Google Ads",
+    configured,
+    missing: configured ? [] : ["GOOGLE_ADS_DEVELOPER_TOKEN"],
+    access_level: null,
+    account: null,
+    last_read: null,
+    pick: null,
+  });
+  const google = (configured: boolean): GoogleView => ({
+    ...shared,
+    label: "Google Business Profile",
+    configured,
+    not_set_up: configured ? null : "GOOGLE_CLIENT_ID is missing",
+    what_it_can_do: "",
+    needs: ["ScaleX's approval from Google"],
+    nothing_written: "",
+    revoke_note: "",
+    location_title: null,
+    last_read: null,
+    pick: null,
+  });
+  const tiktokAds = (configured: boolean): TikTokView => ({
+    label: "TikTok Ads",
+    configured,
+    missing: configured ? [] : ["TIKTOK_ADS_APP_ID"],
+    consent: [],
+    scopes: [],
+    confirm_phrase: "",
+    connection: null,
+    advertisers: null,
+    last_read: null,
+  });
+  const tiktok = (configured: boolean): TikTokPostingView => ({
+    ...shared,
+    label: "TikTok posting",
+    configured,
+    audited: false,
+    readback_scopes: [],
+    account: null,
+  });
+  const cards = (configured: boolean) => ({
+    google_ads: drawn(GoogleAdsSection, { view: gads(configured), onChanged }),
+    google: drawn(GoogleBusinessSection, { view: google(configured), earlier: false, onChanged }),
+    tiktok_ads: drawn(TikTokAdsSection, { view: tiktokAds(configured), onChanged }),
+    tiktok: drawn(TikTokPostingSection, { view: tiktok(configured), onChanged }),
+  });
+
+  it("says so in one line, with nothing to press and no word of how it is set up", () => {
+    for (const [id, html] of Object.entries(cards(false))) {
+      expect(html, id).toContain("isn’t available in ScaleX yet.");
+      expect(html.match(/<p/g), id).toHaveLength(1);
+      expect(html, id).not.toMatch(/<button|<details|[A-Z]+_[A-Z_]+|developer|callback|approval/);
+    }
+  });
+
+  it("and where it is set up, it can be connected", () => {
+    for (const [id, html] of Object.entries(cards(true))) {
+      expect(html, id).not.toContain("isn’t available in ScaleX yet.");
+      expect(html, id).toContain("<button");
+    }
+  });
+});

@@ -10,6 +10,7 @@ describe("Grow's tools", () => {
   it("names each tool's screen once, and finds the tool from the screen", () => {
     const hrefs = GROW_TOOLS.map((t) => TOOL_HREF[t]);
     expect(new Set(hrefs).size).toBe(GROW_TOOLS.length);
+    expect(toolFor("/plan")).toBe("plan");
     expect(toolFor("/content")).toBe("posts");
     expect(toolFor("/support")).toBe("messages");
     expect(toolFor("/cash")).toBeNull(); // not one of Grow's

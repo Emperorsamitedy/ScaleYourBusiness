@@ -19,6 +19,7 @@
 //   ad_purchases.daily                 per day, summed over the campaigns
 //   ad_spend.campaign.daily            per campaign (campaign_ref), per day it ran
 //   ad_purchase_value.campaign.daily   the same, the purchase value
+//   ad_purchases.campaign.daily        the same, the purchases themselves
 //
 // Money is integer minor units of the ad account's currency (rule 1); a row
 // in another currency than its ad account's is an error, never a blend.
@@ -178,6 +179,13 @@ export function aggregateTikTok(
         period_date: row.date,
         dimensions,
         value_minor: value,
+        observed_at: observedAt,
+      },
+      {
+        metric_key: "ad_purchases.campaign.daily",
+        period_date: row.date,
+        dimensions: { campaign_ref: row.campaign_id, campaign_name: row.campaign_name },
+        value_num: count(row.purchases),
         observed_at: observedAt,
       },
     );

@@ -39,6 +39,7 @@ import { createProposal } from "../proposals/service";
 import { suppressedKinds } from "../trust/suppression";
 import { enumCode } from "../core/enum-value";
 import { mediaOf } from "./media-item";
+import { linksIn } from "./links";
 import type { PublishBlock } from "./publish-words";
 import { ZONE_UNKNOWN, blockWords } from "./publish-words";
 
@@ -358,6 +359,13 @@ export async function proposePublishing(
     const irreversible = isTikTok || viaInstagramLogin;
     const hh = `${String(hour).padStart(2, "0")}:00`;
     const evidence = evidenceOf(item.provenance);
+    const carried = (item.provenance as { link?: unknown } | null)?.link;
+    const links = [
+      ...new Set([
+        ...(typeof carried === "string" && carried.startsWith("https://") ? [carried] : []),
+        ...linksIn(item.body),
+      ]),
+    ];
     const expires = Math.min(now.getTime() + PUBLISH_EXPIRY_DAYS * 86_400_000, publishAt.getTime());
     const row = await createProposal({
       profile_id: profileId,
@@ -375,6 +383,8 @@ export async function proposePublishing(
           publish_at: publishAt.toISOString(),
           disclosure: item.disclosure,
           evidence,
+          // M-7: every link in the post, exactly as it goes out, for the approval to show.
+          ...(links.length > 0 ? { links } : {}),
           ...(viaInstagramLogin ? { route: INSTAGRAM_LOGIN_ROUTE } : {}),
           // TikTok's AI-generated content label goes on generated clips (rule 17).
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),

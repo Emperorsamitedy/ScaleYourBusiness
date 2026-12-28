@@ -37,6 +37,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
 import type { ChartsBundle } from "../../lib/charts/load";
+import type { HomeStart } from "../../lib/home/home-start";
 import { minorUnitExponent } from "../../lib/core/money";
 import { dayMoney, shortDate, volumeWord } from "../../lib/charts/model";
 import { niceTicks } from "../../lib/charts/ticks";
@@ -63,6 +64,8 @@ import { shows } from "./home-layout";
 import type { LogLike } from "./activity-model";
 import { mergeFeed } from "./activity-model";
 import { FailedRead } from "./FailedRead";
+import { FirstDayConnect, FirstDayReady, FirstDayTop } from "./FirstDay";
+import { firstDayParts } from "./first-day-model";
 import type { CashLike, PendingLike } from "./home-model";
 import {
   cashReading,
@@ -74,12 +77,14 @@ import {
   waitingCount,
 } from "./home-model";
 import { LiveVisitors } from "./LiveVisitors";
+import { FigureList, takesPlace, useFigures } from "../graphs/Figures";
 import { MoneyBand } from "./MoneyBand";
+import { shortAhead } from "../../lib/graphs/cash";
 import type { MoneyView } from "./MoneyBand";
 import { MadeList } from "./MadeList";
 import { madeRows } from "./made-model";
 import { NeedsList } from "./NeedsList";
-import { knowsNothing, nextSteps } from "./next-steps";
+import { NEXT_HREF, knowsNothing, nextSteps } from "./next-steps";
 import { StatusCard } from "./StatusCard";
 import { useAddressParam } from "./useAddressParam";
 import { useFeedNews } from "./useFeedNews";
@@ -119,6 +124,8 @@ const isWorkTab = (v: string | null): v is WorkTab => v === "activity" || v === 
 
 /** How often the open tab reads again. */
 const EVERY = { counts: 60_000, queue: 60_000, feed: 30_000 } as const;
+/** Under the money band: the cash ahead, and where the money goes. */
+const HOME_FIGURES = ["cash", "flow"] as const;
 /** Where the sales period the owner chose last is kept. */
 const PERIOD_KEY = "syb.home.sales_days";
 
@@ -140,9 +147,15 @@ const COMPONENT_HREF: Readonly<Record<ComponentKey, string>> = {
 
 export function HomeScreen({
   setup = null,
+  start = null,
+  questions = null,
 }: {
   /** The journey (ux-spec §7.0): set up, with optional steps left; null once all are done. */
   setup?: { done: number; total: number } | null;
+  /** A business with too little measured to fill Home: what its answers already say (lib/home/home-start.ts). */
+  start?: HomeStart | null;
+  /** Questions still open while that is still too many (lib/journey/stage.ts). */
+  questions?: number | null;
 } = {}) {
   const t = useTranslations("home");
   const jt = useTranslations("journey");
@@ -159,6 +172,7 @@ export function HomeScreen({
   const [queueRead, reloadQueue] = useRead<Queue>("/api/proposals", { every: EVERY.queue });
   const [cashRead, reloadCash] = useRead<CashLike & MoneyView>("/api/cash");
   const [chartsRead, reloadCharts] = useRead<ChartsBundle>("/api/charts");
+  const figures = useFigures(HOME_FIGURES);
   const [watchRead, reloadWatch] = useRead<{ log?: LogLike[] }>("/api/watch", {
     every: EVERY.feed,
   });
@@ -471,7 +485,66 @@ export function HomeScreen({
       </>
     ),
   };
-  const numbersOn = layout.order.some((block) => shows(layout, block));
+  // A business's first days: its own answers stand where the measured figures
+  // come later, and each part gives way once its figures are there.
+  const first = firstDayParts(start, {
+    cash: cashView ? cashView.forecast.status === "ready" : null,
+    sales: charts ? charts.market.status === "drawn" : null,
+    live,
+    needs: queue && needsCount !== null ? needsCount - (nav?.plan_waiting ?? 0) : null,
+    // What waits stands under "Needs you"; his lists come once they hold more than that.
+    work:
+      queue && watch
+        ? feed.some((r) => !queue.pending.some((p) => p.id === r.proposal)) ||
+          made.some((r) => r.state !== "waiting")
+        : null,
+  });
+  const drawn = (block: NumbersBlock) =>
+    shows(layout, block) &&
+    (first === null || (block === "visitors" ? first.visitors : first.sales));
+  const numbersOn = layout.order.some(drawn);
+
+  /** What needs the owner: a column of its own, or over what Lex has ready on the first days. */
+  const needsColumn = (
+    <section className="hx-col" aria-labelledby="home-needs-title">
+      <header className="hx-col-head">
+        <h2 className="hx-col-title" id="home-needs-title" tabIndex={-1}>
+          {t("tabs.needs")}
+          {needsCount !== null && needsCount > 0 && (
+            <span className="hx-count is-needed">{needsCount}</span>
+          )}
+        </h2>
+        <Link href="/proposals" className="hx-col-link">
+          {navT("item.proposals")}
+        </Link>
+      </header>
+      <div className="hx-needs" aria-busy={queueRead.state === "reading"}>
+        {queue ? (
+          <NeedsList
+            ranked={ranked}
+            total={count}
+            signedIn={signedIn}
+            paused={paused}
+            support={nav?.support_open ?? 0}
+            plan={nav?.plan_waiting ?? 0}
+            steps={first ? [] : steps}
+            open={nav?.open_questions ?? 0}
+            locale={locale}
+            onDecided={afterAnswer}
+            onReview={openReview}
+          />
+        ) : queueRead.state === "failed" ? (
+          <div className="hx-card">
+            <FailedRead onRetry={reloadQueue} />
+          </div>
+        ) : (
+          <div className="hx-card">
+            <Skeleton lines={5} />
+          </div>
+        )}
+      </div>
+    </section>
+  );
 
   if (out) return null;
   return (
@@ -494,8 +567,21 @@ export function HomeScreen({
         </section>
       ) : (
         <>
-          <MoneyBand read={cashRead} onRetry={reloadCash} />
-          {setup && (
+          {start && first?.top ? (
+            <FirstDayTop day={start.day} figure={start.figure} moneyLeads={start.money_leads} />
+          ) : (
+            <MoneyBand
+              read={cashRead}
+              onRetry={reloadCash}
+              drawn={takesPlace(figures, "cash")}
+              ahead={shortAhead(figures.figures)}
+            />
+          )}
+          {/* The first day's own sheet already draws where the money goes when it can. */}
+          {!(first?.top && start?.figure?.key === "flow") && (
+            <FigureList read={figures} className="two" />
+          )}
+          {setup && !first && (
             <section className="hm-setup" aria-label={jt("finish.title")}>
               <span className="hm-setup-name">{jt("finish.title")}</span>
               <span className="hm-setup-count">
@@ -509,44 +595,18 @@ export function HomeScreen({
         </>
       )}
 
-      <div className={numbersOn ? "hx-cols" : "hx-cols hx-two"}>
-        <section className="hx-col" aria-labelledby="home-needs-title">
-          <header className="hx-col-head">
-            <h2 className="hx-col-title" id="home-needs-title" tabIndex={-1}>
-              {t("tabs.needs")}
-              {needsCount !== null && needsCount > 0 && (
-                <span className="hx-count is-needed">{needsCount}</span>
-              )}
-            </h2>
-            <Link href="/proposals" className="hx-col-link">
-              {navT("item.proposals")}
-            </Link>
-          </header>
-          <div className="hx-needs" aria-busy={queueRead.state === "reading"}>
-            {queue ? (
-              <NeedsList
-                ranked={ranked}
-                total={count}
-                signedIn={signedIn}
-                paused={paused}
-                support={nav?.support_open ?? 0}
-                steps={steps}
-                open={nav?.open_questions ?? 0}
-                locale={locale}
-                onDecided={afterAnswer}
-                onReview={openReview}
-              />
-            ) : queueRead.state === "failed" ? (
-              <div className="hx-card">
-                <FailedRead onRetry={reloadQueue} />
-              </div>
-            ) : (
-              <div className="hx-card">
-                <Skeleton lines={5} />
-              </div>
-            )}
+      <div className={numbersOn ? "hx-cols" : first ? "hx-cols fd-cols" : "hx-cols hx-two"}>
+        {start && first && (
+          <div className="hx-col fd-main">
+            {first.needs && needsColumn}
+            <FirstDayReady
+              day={start.day}
+              under={{ needs: first.needs, plan: (nav?.plan_waiting ?? 0) > 0 }}
+            />
+            <FirstDayConnect day={start.day} />
           </div>
-        </section>
+        )}
+        {!first && needsColumn}
 
         {numbersOn && (
           <section className="hx-col" aria-labelledby="home-numbers-title">
@@ -557,7 +617,7 @@ export function HomeScreen({
             </header>
 
             {layout.order.map((block) =>
-              shows(layout, block) ? <Fragment key={block}>{numbers[block]}</Fragment> : null,
+              drawn(block) ? <Fragment key={block}>{numbers[block]}</Fragment> : null,
             )}
           </section>
         )}
@@ -572,8 +632,32 @@ export function HomeScreen({
             </Link>
           </header>
           <StatusCard nav={nav} face={face} onHalted={setHalted} onRead={reloadWatch} />
+          {first && (setup || questions !== null) && (
+            <section className="fd-one" aria-label={jt("finish.title")}>
+              {setup ? (
+                <>
+                  <h3 className="fd-row-title">{jt("finish.title")}</h3>
+                  <p className="fd-row-line">
+                    {jt("progress", { done: setup.done, total: setup.total })}
+                  </p>
+                  <Link className="home-btn" href="/start">
+                    {jt("finish.open")}
+                  </Link>
+                </>
+              ) : (
+                <>
+                  <p className="fd-row-line">
+                    {t("next.questions.text", { count: questions ?? 0 })}
+                  </p>
+                  <Link className="home-btn" href={NEXT_HREF.questions}>
+                    {t("next.questions.go")}
+                  </Link>
+                </>
+              )}
+            </section>
+          )}
 
-          {shows(layout, "work") && (
+          {shows(layout, "work") && (!first || first.work) && (
             <div className="home-work" id="home-work">
               <Tabs<WorkTab>
                 id="home-work"

@@ -92,7 +92,9 @@
       "erasure": "Eliminar este negocio",
       "home": "Inicio",
       "grow": "Todas las herramientas",
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "plan": "Plan de marketing",
+      "charts": "Gráficos"
     },
     "count": {
       "paused": "{count} en pausa",
@@ -130,7 +132,8 @@
       "connect": "Usted usa esto. Conéctelo",
       "putAway": "No recordarme más {name}",
       "summary": "Su resumen semanal se envió el {date}",
-      "summaryNew": "Se ha enviado su resumen semanal"
+      "summaryNew": "Se ha enviado su resumen semanal",
+      "plan": "{count, plural, one {El plan de marketing le espera} many {# planes de marketing le esperan} other {# planes de marketing le esperan}}"
     },
     "place": {
       "decisions": "Decisiones"
@@ -988,28 +991,6 @@
         "colNoShows": "Ausencias sin aviso",
         "colLate": "Cancelaciones tardías",
         "colMissed": "Perdidas, valor ({currency})"
-      },
-      "ads": {
-        "label": "Anuncios · {count, plural, one {el último día} many {los últimos # días} other {los últimos # días}}",
-        "titleNone": "Todas las campañas recuperan lo que cuestan",
-        "titleLosing": "{count, plural, one {# campaña cuesta más de lo que recupera} many {# campañas cuestan más de lo que recuperan} other {# campañas cuestan más de lo que recuperan}}",
-        "window": "Meta Ads · {from} a {to}",
-        "windowPlatforms": "{platforms} · {from} a {to}",
-        "derivedFrom": "<word>{derived}</word> a partir de la atribución propia de Meta",
-        "derivedFromPlatforms": "<word>{derived}</word> a partir de la atribución propia de cada plataforma",
-        "foot": "Rendimiento = el valor de compra que Meta atribuye a la campaña ÷ lo que gastó. Por debajo de {even} pierde dinero según el propio cálculo de Meta: es el umbral en el que propongo una pausa.",
-        "footPlatforms": "Rendimiento = el valor que la plataforma atribuye a la campaña ÷ lo que gastó. Por debajo de {even} pierde dinero según el propio cálculo de esa plataforma: es el umbral en el que propongo una pausa.",
-        "keySpent": "Gastado",
-        "keyBack": "Recuperado, según Meta",
-        "keyBackPlatforms": "Recuperado, según la plataforma",
-        "colCampaign": "Campaña",
-        "colSpentBack": "Gastado frente a recuperado",
-        "colReturn": "Rendimiento",
-        "colFlag": "Indicador",
-        "cellSpentBack": "Gastado / recuperado",
-        "spentBack": "{spent} gastado · {back} recuperado",
-        "losing": "Pierde",
-        "paysBack": "Se recupera"
       }
     },
     "stockHistory": {
@@ -1027,6 +1008,80 @@
       "unchanged": "sin cambios",
       "down": "baja {amount}",
       "up": "sube {amount}"
+    },
+    "told": {
+      "sales": {
+        "name": "Sus ventas frente a un día habitual",
+        "usual": "Las ventas van como siempre: {amount} en los últimos {count, plural, one {# día} many {# días} other {# días}}",
+        "learning": "Ha vendido {amount} en los últimos {count, plural, one {# día} many {# días} other {# días}}",
+        "under": "{amount} menos de lo habitual en {count, plural, one {# día} many {# días} other {# días}}",
+        "over": "{amount} más de lo habitual en {count, plural, one {# día} many {# días} other {# días}}",
+        "back": "Las ventas vuelven a lo normal tras {count, plural, one {# día flojo} many {# días flojos} other {# días flojos}}",
+        "whyLearning": "Lex sabrá qué es habitual para usted a partir del {date}.",
+        "range": "lo habitual es de {low} a {high}",
+        "key": "La banda de color es lo habitual para cada día de la semana.",
+        "next": "Ver lo que Lex ha notado"
+      },
+      "week": {
+        "name": "La semana pasada frente a la anterior",
+        "usual": "Una semana normal: {amount}",
+        "up": "Las ventas suben {amount} frente a la semana anterior",
+        "down": "Las ventas bajan {amount} frente a la semana anterior",
+        "upBy": {
+          "visits": "Las ventas suben {amount}: {count, plural, one {# visita más} many {# visitas más} other {# visitas más}}",
+          "share": "Las ventas suben {amount}: compraron más de sus visitantes",
+          "orders": "Las ventas suben {amount}: {count, plural, one {# pedido más} many {# pedidos más} other {# pedidos más}}",
+          "bookings": "Las ventas suben {amount}: {count, plural, one {# reserva más} many {# reservas más} other {# reservas más}}",
+          "size": "Las ventas suben {amount}: cada venta fue mayor"
+        },
+        "downBy": {
+          "visits": "Las ventas bajan {amount}: {count, plural, one {# visita menos} many {# visitas menos} other {# visitas menos}}",
+          "share": "Las ventas bajan {amount}: compraron menos de sus visitantes",
+          "orders": "Las ventas bajan {amount}: {count, plural, one {# pedido menos} many {# pedidos menos} other {# pedidos menos}}",
+          "bookings": "Las ventas bajan {amount}: {count, plural, one {# reserva menos} many {# reservas menos} other {# reservas menos}}",
+          "size": "Las ventas bajan {amount}: cada venta fue menor"
+        },
+        "before": "La semana anterior",
+        "last": "La semana pasada",
+        "part": {
+          "visits": "Visitas",
+          "share": "Parte que compró",
+          "orders": "Pedidos",
+          "bookings": "Reservas",
+          "size": "Venta media"
+        },
+        "next": {
+          "visits": "Atraer más visitas",
+          "share": "Revisar su sitio web",
+          "orders": "Conseguir más pedidos",
+          "size": "Probar otro precio"
+        },
+        "shaded": "sombreado: una semana habitual, de {low} a {high}",
+        "wasIs": "{part}: antes {was}, la semana pasada {is}"
+      },
+      "ads": {
+        "name": "Sus anuncios en {count, plural, one {# día} many {# días} other {# días}}",
+        "earned": "Sus anuncios ganaron {amount} más de lo que costaron{losing, plural, =0 {} one {, # de {total} pierde dinero} many {, # de {total} pierden dinero} other {, # de {total} pierden dinero}}",
+        "lost": "Sus anuncios costaron {amount} más de lo que ganaron{losing, plural, =0 {} one {, # de {total} pierde dinero} many {, # de {total} pierden dinero} other {, # de {total} pierden dinero}}",
+        "losing": "Anuncios: {losing, plural, one {# de {total} pierde dinero} many {# de {total} pierden dinero} other {# de {total} pierden dinero}}",
+        "unknown": "Si sus anuncios compensan depende de su margen",
+        "even": "Ninguno de sus anuncios pierde dinero",
+        "answer": "Decirle su margen a Lex",
+        "next": "Probar un cambio sobre el papel",
+        "source": "{platform}, del {from} al {to}, ventas según las cuenta la plataforma.",
+        "breaksEven": "se paga sola con {back}",
+        "spentBack": "{spent} gastados, {back} de vuelta",
+        "rowLost": "{amount} perdidos",
+        "rowEarned": "{amount} ganados",
+        "call": {
+          "pause": "Páuselo",
+          "more": "Admite más",
+          "leave": "Déjelo como está",
+          "early": "Es pronto para saberlo",
+          "unknown": "Necesita su margen"
+        },
+        "axis": "Ventas por cada {spent} gastados"
+      }
     }
   },
   "stop": {
@@ -2319,7 +2374,7 @@
       },
       "step2": {
         "title": "Convierta su Instagram en cuenta profesional y conéctelo a la página",
-        "lede": "En la app de Instagram, abra Editar perfil, cambie a una cuenta profesional y conecte su página de Facebook en Página. Use la misma descripción breve.",
+        "lede": "En los ajustes de la app de Instagram, abra Tipo de cuenta y herramientas y cambie a una cuenta profesional. Después, abra Editar perfil y conecte su página de Facebook en Página. Use la misma descripción breve.",
         "open": "Abrir la guía de Instagram"
       },
       "step3": {
@@ -2472,7 +2527,6 @@
       "cartsRead": "Leo los pagos que se quedaron sin terminar, con lo que contenían, con el mismo read_orders.",
       "cartsCustomers": "Con read_customers también leo el correo electrónico del comprador de cada carrito y su preferencia de marketing por correo. Los carritos solo guardan una copia codificada. Los compradores que Shopify indica como suscritos pasan a ser contactos, con su correo, que usted puede borrar.",
       "cartsNoCustomers": "Shopify solo indica quién dejó un carrito a una aplicación que pueda leer sus clientes. Añada el permiso opcional read_customers y relacionaré los carritos con sus contactos; sin él, no se relaciona ninguno.",
-      "lastError": "último error",
       "inARow": "({count} seguidos)",
       "syncing": "Sincronizando…",
       "syncNow": "Sincronizar ahora",
@@ -2524,11 +2578,7 @@
       }
     },
     "connect": {
-      "sub": "{label}, solo lectura",
       "failed": "No se ha podido conectar.",
-      "doneProduct": "Se ha conectado {label}. Pulse Sincronizar ahora para leer sus pedidos y, después, empareje sus productos.",
-      "doneChannel": "Se ha conectado {label}. Pulse Sincronizar ahora para leer su tráfico y, después, empareje sus canales.",
-      "done": "Se ha conectado {label}. Pulse Sincronizar ahora para leer el último año.",
       "checking": "Comprobando…",
       "button": "Conectar {label}",
       "encrypted": "Todo lo que introduce se cifra antes de guardarse y nunca se vuelve a mostrar, ni siquiera a usted."
@@ -2640,41 +2690,73 @@
     },
     "steps": {
       "stripe": {
-        "s1": "En el Dashboard de Stripe, abra <b>Desarrolladores</b>, luego <b>Claves de API</b>, y elija <b>Crear clave restringida</b>. Para empezar, el modo de prueba sirve.",
-        "s2": "Deje todos los permisos en <b>None</b>, excepto:",
-        "s3": "Cree la clave y péguela abajo. Empieza por <b>rk_test_</b> o <b>rk_live_</b>."
+        "s1": "Abra <link>dashboard.stripe.com/apikeys</link> y compruebe que está en modo real. Un entorno de prueba solo contiene ventas de prueba.",
+        "s2": "Elija <b>Create secret key</b>. Cuando Stripe le pregunte para qué usará la clave, elija la opción de un complemento de terceros.",
+        "s3": "En <b>Assign permissions to your key</b>, elija los permisos personalizados. No elija nunca el acceso completo.",
+        "s4": "Deje todos los permisos en <b>None</b>, excepto:",
+        "s5": "Llame a la clave ScaleX y elija <b>Create key</b>. Es posible que Stripe le pida su código de verificación en dos pasos.",
+        "s6": "Haga clic en la clave para copiarla ahora. Stripe muestra una clave real solo una vez.",
+        "s7": "Péguela abajo en <b>Clave restringida</b>, el nombre que Stripe le daba antes. Empieza por <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "Abra <link>dev.shopify.com/dashboard</link> con su cuenta de Shopify. Elija <b>Create app</b>, luego <b>Start from Dev Dashboard</b>, póngale un nombre y elija <b>Create</b>.",
-        "s2": "En <b>Versions</b>, añada solo estos en <b>Scopes</b> y elija <b>Release</b>:",
-        "s3": "Elija <b>Install app</b>, seleccione su tienda y elija <b>Install</b>.",
-        "s4": "Copie <b>Client ID</b> y <b>Client secret</b> desde <b>Settings</b> en los campos de abajo, junto con la dirección .myshopify.com de su tienda."
+        "s1": "Abra <link>dev.shopify.com/dashboard</link> con su cuenta de Shopify. Use la organización a la que pertenece su tienda: la aplicación solo funciona allí.",
+        "s2": "Elija <b>Create app</b>, luego <b>Start from Dev Dashboard</b>. Llámela ScaleX y elija <b>Create</b>.",
+        "s3": "En <b>Versions</b>, ponga <b>https://shopify.dev/apps/default-app-home</b> en <b>App URL</b>. Deje vacío <b>Allowed redirection URL(s)</b>.",
+        "s4": "En <b>Scopes</b>, es decir, lo que la aplicación puede ver, añada solo:",
+        "s5": "Elija <b>Release</b> y después <b>Release</b> otra vez en la ventana pequeña. Sus campos pueden quedar vacíos.",
+        "s6": "Abra los <b>Settings</b> de la aplicación. Junto a los datos protegidos elija <b>Manage</b>, luego el primer tipo y <b>Request access</b>. Sin esto, Shopify oculta sus pedidos.",
+        "s7": "Elija <b>Install app</b>, seleccione su tienda y elija <b>Install</b>.",
+        "s8": "Abra <b>Settings</b> en la aplicación y copie <b>Client ID</b> y <b>Client secret</b> en los campos de abajo.",
+        "s9": "Introduzca la dirección de su tienda que termina en .myshopify.com. Está en el panel de control de Shopify, en <b>Configuración</b>, <b>Dominios</b>."
       },
       "woocommerce": {
-        "s1": "En WordPress, abra <b>WooCommerce</b>, luego <b>Ajustes</b>, <b>Avanzado</b>, <b>REST API</b>, y elija <b>Añadir clave</b>.",
-        "s2": "Ponga <b>Permisos</b> en <b>Lectura</b>. El acceso de lectura incluye:",
-        "s3": "Genere la clave e introduzca abajo la clave de cliente y la clave secreta de cliente junto con la dirección de su tienda."
+        "s1": "Vaya a la dirección de su tienda con <b>/wp-admin</b> detrás. En WordPress, abra <b>Ajustes</b>, luego <b>Enlaces permanentes</b>. Si está elegido <b>Simple</b>, elija otro y guarde.",
+        "s2": "Abra <b>WooCommerce</b>, luego <b>Ajustes</b>, <b>Avanzado</b>, <b>REST API</b>, y elija <b>Create an API key</b> o <b>Añadir clave</b>.",
+        "s3": "Escriba ScaleX como descripción y selecciónese a usted como usuario.",
+        "s4": "Ponga <b>Permisos</b> en <b>Lectura</b>. El acceso de lectura incluye:",
+        "s5": "Elija <b>Generar clave de API</b> y copie las dos claves antes de salir de la página. La clave secreta se muestra solo una vez.",
+        "s6": "Introduzca abajo las dos claves con la dirección de su tienda, que empieza por https://."
       },
       "ga4": {
-        "s1": "En <b>Google Cloud Console</b>, cree un proyecto (o use uno existente), habilite la <b>Google Analytics Data API</b> y, en <b>IAM y administración</b>, <b>Cuentas de servicio</b>, cree una cuenta de servicio y descargue una <b>clave JSON</b> para ella.",
-        "s2": "En <b>Google Analytics</b>, abra <b>Administrar</b>, luego <b>Gestión del acceso a la propiedad</b>, y añada la dirección de correo electrónico de la cuenta de servicio con el rol:",
-        "s3": "Copie el ID de propiedad de <b>Administrar</b>, <b>Detalles de la propiedad</b>, y péguelo abajo con el contenido del archivo de clave."
+        "s1": "Abra <link>console.cloud.google.com</link> y elija un proyecto, o cree uno. Un proyecto es una carpeta para sus ajustes de Google.",
+        "s2": "Abra <b>APIs y servicios</b>, luego <b>Biblioteca</b>. Busque la <b>Google Analytics Data API</b> y elija <b>Habilitar</b>.",
+        "s3": "Abra <b>IAM y administración</b>, luego <b>Cuentas de servicio</b>, y elija <b>Crear cuenta de servicio</b>. Es un acceso para un programa: llámela scalex-reader y elija <b>Hecho</b>.",
+        "s4": "Copie de la lista la dirección de correo electrónico de la nueva cuenta y haga clic en ella.",
+        "s5": "Abra <b>Claves</b>, luego <b>Añadir clave</b>, <b>Crear clave nueva</b>, <b>JSON</b>, <b>Crear</b>. Se descarga un archivo de clave: un archivo pequeño que crea Google y que permite a Lex leer, nunca cambiar nada.",
+        "s6": "En <b>Google Analytics</b>, abra <b>Administrar</b>, luego <b>Gestión de accesos</b>. Elija <b>+</b> y después <b>Añadir usuarios</b>.",
+        "s7": "Pegue la dirección de correo que ha copiado, elija el rol de abajo y después <b>Añadir</b>:",
+        "s8": "En <b>Administrar</b>, <b>Detalles de la propiedad</b>, copie el ID de propiedad en el campo de abajo. Solo tiene cifras: un código que empieza por G- es otro distinto.",
+        "s9": "Elija abajo el archivo de clave, o pegue su contenido."
       },
       "square": {
-        "s1": "En la <b>Square Developer Console</b>, cree una aplicación (o abra una) y copie su <b>Production access token</b>.",
-        "s2": "Concédale solo estos permisos:",
-        "s3": "Pegue el token abajo. Se leen los pagos registrados en Square, con tarjeta o en efectivo; el efectivo que nunca pasa por la caja no lo puede ver nada. Con los dos permisos de citas, también se leen sus reservas de Square Appointments."
+        "s1": "Abra <link>developer.squareup.com/apps</link> con su cuenta de Square. Abra su aplicación, o cree una.",
+        "s2": "Elija <b>Credentials</b> y después <b>Production</b>, arriba.",
+        "s3": "En <b>Production Access token</b>, elija <b>Show</b> y copie el token.",
+        "s4": "Pegue el token abajo e introduzca production como entorno."
       },
       "search_console": {
-        "s1": "En <b>Google Cloud Console</b>, habilite la <b>Google Search Console API</b> en un proyecto y cree una cuenta de servicio con una <b>clave JSON</b>; sirve la misma que usa para Google Analytics.",
-        "s2": "En <b>Search Console</b>, abra <b>Settings</b>, luego <b>Users and permissions</b>, y añada el correo electrónico de la cuenta de servicio:",
-        "s3": "Introduzca la propiedad tal como la nombra Search Console, con el contenido del archivo de clave. Google oculta las búsquedas poco frecuentes por privacidad, así que las búsquedas que leo suman algo menos que el total del propio Google."
+        "s1": "Abra <link>console.cloud.google.com</link> y elija el proyecto que usó para Google Analytics, o cree uno.",
+        "s2": "Abra <b>APIs y servicios</b>, luego <b>Biblioteca</b>. Busque la <b>Google Search Console API</b> y elija <b>Habilitar</b>.",
+        "s3": "Abra <b>IAM y administración</b>, luego <b>Cuentas de servicio</b>. Si creó una para Google Analytics, use esa; si no, elija <b>Crear cuenta de servicio</b>, llámela scalex-reader y elija <b>Hecho</b>.",
+        "s4": "Copie de la lista la dirección de correo electrónico de la cuenta y haga clic en ella.",
+        "s5": "Si aún no tiene un archivo de clave, abra <b>Claves</b>, luego <b>Añadir clave</b>, <b>Crear clave nueva</b>, <b>JSON</b>, <b>Crear</b>. Un archivo de clave es un archivo pequeño que crea Google y que permite a Lex leer, nunca cambiar nada.",
+        "s6": "En <b>Search Console</b>, abra <b>Settings</b>, luego <b>Users and permissions</b>, y elija <b>Add user</b>.",
+        "s7": "Pegue la dirección de correo que ha copiado y elija <b>Restricted</b>:",
+        "s8": "Introduzca abajo la propiedad tal como la nombra Search Console. Si solo aparece un nombre, como example.com, introduzca sc-domain:example.com.",
+        "s9": "Elija abajo el archivo de clave, o pegue su contenido."
       },
       "meta_ads": {
-        "s1": "En <b>Meta Business Suite</b>, abra <b>Configuración del negocio</b>, luego <b>Usuarios</b>, <b>Usuarios del sistema</b>, y añada un usuario del sistema (basta con el rol de empleado).",
-        "s2": "En <b>Asignar activos</b>, asígnele su cuenta publicitaria solo con <b>Ver rendimiento</b>.",
-        "s3": "Elija <b>Generate token</b>, seleccione su aplicación y marque solo:",
-        "s4": "Pegue el token abajo junto con el ID de su cuenta publicitaria, que aparece en el <b>Administrador de anuncios</b>."
+        "s1": "Abra <link>developers.facebook.com</link>. La primera vez, elija <b>Get Started</b> y regístrese como desarrollador: Meta solo da claves a ellos. No escribirá código.",
+        "s2": "Abra <link>developers.facebook.com/apps/creation</link>, ponga un nombre a la aplicación y elija <b>Next</b>. La aplicación solo contiene el permiso: nadie más la usa.",
+        "s3": "Elija <b>Measure ad performance data with Marketing API</b> y después <b>Next</b>. Si no aparece, elija <b>Other</b> y luego <b>Business</b>.",
+        "s4": "Elija el portfolio comercial, como llama Meta a la cuenta de su negocio, que contiene su cuenta publicitaria. Continúe hasta <b>Go to dashboard</b>.",
+        "s5": "Abra <link>business.facebook.com/settings</link>, luego <b>Usuarios</b>, <b>Usuarios del sistema</b>, y elija <b>Añadir</b>. Un usuario del sistema es un acceso para un programa: llámelo ScaleX, con el rol <b>Empleado</b>.",
+        "s6": "Elija <b>Asignar activos</b>, seleccione su aplicación, active <b>Manage app</b> y guarde.",
+        "s7": "Elija de nuevo <b>Asignar activos</b>, seleccione su cuenta publicitaria y active solo el permiso de ver resultados.",
+        "s8": "Elija <b>Generate token</b>, después su aplicación y cuánto dura el token. Cuando caduque, conéctese de nuevo con otro.",
+        "s9": "En la lista de permisos, marque solo:",
+        "s10": "Elija <b>Generate token</b> y cópielo ahora. Meta lo muestra solo una vez.",
+        "s11": "Pegue el token abajo junto con el ID de su cuenta publicitaria, que aparece en el <b>Administrador de anuncios</b>."
       }
     },
     "field": {
@@ -2847,7 +2929,6 @@
           "ad": "Iniciar sesión con Facebook y elegir la cuenta publicitaria",
           "page": "Iniciar sesión con Facebook y elegir la página"
         },
-        "signIn": "Iniciar sesión con Facebook",
         "devMode": "Mientras la aplicación de Meta de ScaleX esté en modo de desarrollo, Meta muestra lo que publica solo a las personas con un rol en la aplicación. Una publicación puede parecerle publicada y seguir oculta para sus clientes: compruébela desde una cuenta sin rol en la aplicación."
       },
       "facebookOff": "Todavía no está activado.",
@@ -2900,29 +2981,31 @@
       },
       "readback": "Para ver qué resultado da cada publicación, el mismo token también lee:",
       "ownApp": "O bien: configure su propia aplicación de Meta",
-      "ownAppFor": {
-        "shopify_write": "Configure la aplicación de cambios en la tienda en Shopify"
-      },
       "ownAppSteps": {
         "meta_publish": {
           "s0": "En Meta Business Suite, compruebe que su página de Facebook y su cuenta de Instagram están ambas en su portfolio comercial.",
-          "s1": "En developers.facebook.com, cree una aplicación de tipo Negocios que sea propiedad de ese mismo portfolio.",
+          "s1": "En developers.facebook.com, regístrese como desarrollador si es la primera vez. Después, cree una aplicación de tipo Negocios que sea propiedad de ese mismo portfolio.",
           "s2": "Añada a la aplicación los casos de uso de páginas e Instagram.",
-          "s3": "En la configuración del negocio, añada un usuario del sistema, asígnele su página y su cuenta de Instagram, y genere un token para su aplicación con exactamente los permisos indicados arriba, ni más ni menos.",
-          "s4": "Pegue aquí el token con el ID de su página y, para publicar también en Instagram, el ID de la cuenta de Instagram."
+          "s3": "En la configuración del negocio, abra Usuarios, luego Usuarios del sistema, y añada un usuario del sistema: un acceso para un programa.",
+          "s4": "En Asignar activos, asigne al usuario del sistema su aplicación, con Manage app activado, y después su página y su cuenta de Instagram.",
+          "s5": "Elija Generate token, seleccione su aplicación y marque exactamente los permisos indicados arriba, ni más ni menos.",
+          "s6": "Pegue aquí el token con el ID de su página y, para publicar también en Instagram, el ID de la cuenta de Instagram."
         },
         "meta_ads": {
           "s0": "En Meta Business Suite, compruebe que su cuenta publicitaria está en su portfolio comercial.",
-          "s1": "En developers.facebook.com, cree una aplicación de tipo Negocios que sea propiedad de ese mismo portfolio.",
+          "s1": "En developers.facebook.com, regístrese como desarrollador si es la primera vez. Después, cree una aplicación de tipo Negocios que sea propiedad de ese mismo portfolio.",
           "s2": "Añada a la aplicación el caso de uso de la Marketing API.",
-          "s3": "En la configuración del negocio, añada un usuario del sistema, asígnele su cuenta publicitaria y genere un token para su aplicación con exactamente el permiso indicado arriba, ni uno más.",
-          "s4": "Pegue aquí el token con el ID de la cuenta publicitaria que aparece en el Administrador de anuncios."
+          "s3": "En la configuración del negocio, abra Usuarios, luego Usuarios del sistema, y añada un usuario del sistema: un acceso para un programa.",
+          "s4": "En Asignar activos, asigne al usuario del sistema su aplicación, con Manage app activado, y después su cuenta publicitaria.",
+          "s5": "Elija Generate token, seleccione su aplicación y marque exactamente el permiso indicado arriba, ni uno más.",
+          "s6": "Pegue aquí el token con el ID de la cuenta publicitaria que aparece en el Administrador de anuncios."
         },
         "shopify_write": {
-          "s0": "En el Dev Dashboard de Shopify, cree una segunda aplicación para su tienda: no la que usa ScaleX para leer, que debe conservar solo permisos de lectura.",
-          "s1": "Concédale exactamente los permisos indicados arriba, write_products y write_online_store_pages, y ninguno más.",
-          "s2": "Instálela en su tienda.",
-          "s3": "Pegue aquí la dirección myshopify.com de su tienda y el ID de cliente y el secreto de cliente de la nueva aplicación."
+          "s0": "En el Dev Dashboard de Shopify, en la organización a la que pertenece su tienda, cree una segunda aplicación: no la que usa ScaleX para leer, que debe conservar solo permisos de lectura.",
+          "s1": "En Versions, ponga https://shopify.dev/apps/default-app-home en App URL.",
+          "s2": "En Scopes, añada exactamente los permisos indicados arriba, write_products y write_online_store_pages, y ninguno más. Después, elija Release y otra vez Release en la ventana pequeña.",
+          "s3": "Elija Install app y seleccione su tienda.",
+          "s4": "Pegue aquí la dirección myshopify.com de su tienda y el ID de cliente y el secreto de cliente de la nueva aplicación."
         }
       },
       "field": {
@@ -3084,7 +3167,6 @@
       },
       "consentedOn": "consentimiento del {day} · {status}",
       "notGranted": "Sin conectar",
-      "notSetUpYet": "Aún no disponible",
       "connect": "Conectar",
       "close": "Cerrar",
       "cancel": "Cancelar",
@@ -3281,13 +3363,6 @@
         "audited": "TikTok ha auditado la app de ScaleX: usted elige quién puede ver cada publicación, entre las opciones de TikTok.",
         "privateAccount": "TikTok además bloquea toda publicación de ScaleX salvo que la propia cuenta de TikTok sea privada. Para probar antes de la auditoría, conecte una cuenta de repuesto, no la de su tienda, para que la cuenta de su tienda siga siendo pública."
       },
-      "before": "Antes de que funcione",
-      "needs": {
-        "app": "Una app de TikTok propia de ScaleX, con Login Kit y la API de publicación de TikTok (Direct Post) activados.",
-        "signIn": "Usted inicia sesión con la cuenta de TikTok a la que van las publicaciones y permite lo que TikTok pregunte.",
-        "choose": "Cada publicación es un vídeo con su aprobación, tras elegir usted quién puede verlo."
-      },
-      "notSetUp": "Aún sin configurar: faltan las claves de la app de TikTok de ScaleX. Hasta entonces no se puede publicar nada en TikTok.",
       "revokeAsk": "ScaleX dejará de publicar en TikTok. Las publicaciones que ya están allí se quedan.",
       "revoking": "Revocando…",
       "yesRevoke": "Sí, revocar",
@@ -3333,22 +3408,6 @@
       "opening": "Abriendo TikTok…",
       "signIn": "Iniciar sesión con TikTok y permitir estos",
       "nothingWritten": "Al conectar, se registra su consentimiento y se leen sus campañas una vez al día. Nada cambia en TikTok hasta que usted haya aprobado una propuesta.",
-      "access": {
-        "title": "El acceso, con claridad",
-        "check": "TikTok revisa cada app de desarrollador antes de que funcione el inicio de sesión con ella, normalmente en dos o tres días laborables. Hasta que la app de ScaleX lo supere, TikTok rechaza el inicio de sesión, y ScaleX lo dice.",
-        "sandbox": "ScaleX solo conecta cuentas publicitarias reales. TikTok retira sus cuentas de prueba (sandbox) este diciembre, así que ScaleX no las usa: pruebe con su propia cuenta publicitaria y una campaña pequeña."
-      },
-      "missing": {
-        "title": "Todavía no configurado. Faltan estos ajustes en el servidor de ScaleX:"
-      },
-      "steps": {
-        "title": "Configuración, una sola vez, para el servidor de ScaleX",
-        "developer": "Regístrese como desarrollador en el sitio para desarrolladores de TikTok, {site}, con el acceso de TikTok con el que gestiona sus anuncios, y espere a que se acepte su perfil de desarrollador.",
-        "app": "En «My Apps», cree una app e indique {callback} como su URL de redirección para anunciantes.",
-        "scopes": "En «Scope of permission», marque exactamente estos y nada más: {scopes}.",
-        "submit": "Envíe la app. TikTok la revisa, normalmente en dos o tres días laborables.",
-        "keys": "Cuando la haya superado, copie el App ID y el Secret de la «Basic Information» de la app en {appId} y {secret} en el servidor de ScaleX, y la URL de redirección en {redirect}."
-      },
       "status": {
         "connected": "conectada",
         "paused": "en pausa",
@@ -3357,7 +3416,6 @@
       },
       "consentedOn": "consentimiento del {day} · {status}",
       "notGranted": "Sin conectar",
-      "notSetUpYet": "Aún no disponible",
       "connect": "Conectar",
       "close": "Cerrar",
       "keepIt": "Mantenerlo",
@@ -3389,14 +3447,8 @@
     "googleAds": {
       "label": "Google Ads",
       "whatItCanDo": "El permiso de Google también puede cambiar sus campañas, presupuestos y anuncios. ScaleX lee con él su gasto y sus resultados una vez al día, y solo cambia algo mediante una propuesta aprobada por usted. Puede revocarlo en cualquier momento.",
-      "notSetUp": "Aún no está configurado por parte de ScaleX. Falta: {keys}.",
       "accessLevel": {
-        "title": "La aprobación de Google para ScaleX",
-        "test": "Solo cuentas de prueba. Google aún no ha aprobado ScaleX para cuentas publicitarias reales, así que una real se rechaza hasta que lo haga.",
-        "explorer": "Cuentas publicitarias reales, hasta {ops} operaciones al día entre todos los que usan ScaleX.",
-        "basic": "Cuentas publicitarias reales, hasta {ops} operaciones al día entre todos los que usan ScaleX. Google revisó ScaleX antes.",
-        "standard": "Cuentas publicitarias reales, sin límite diario más allá de los límites de frecuencia de Google.",
-        "unknown": "Aún no indicado, así que cuente solo con cuentas de prueba."
+        "test": "Solo cuentas de prueba. Google aún no ha aprobado ScaleX para cuentas publicitarias reales, así que una real se rechaza hasta que lo haga."
       },
       "fact": {
         "account": "cuenta publicitaria"
@@ -3443,13 +3495,11 @@
       },
       "consentedOn": "consentimiento dado el {day} · {status}",
       "notGranted": "Sin conectar",
-      "notSetUpYet": "Aún no disponible",
       "connect": "Conectar",
       "close": "Cerrar",
       "keepIt": "Mantenerlo",
       "unreachable": "No he podido llegar al servidor. Inténtelo de nuevo.",
       "typeToConfirm": "Para confirmar, escriba <b>{phrase}</b>",
-      "before": "Antes de que funcione",
       "label": "Publicación en Instagram",
       "disconnectFailed": "No se ha podido desconectar.",
       "connected": "Instagram tiene la sesión iniciada y su consentimiento queda registrado.",
@@ -3461,18 +3511,11 @@
         "noUndo": "solo en la app de Instagram"
       },
       "trade": "El inicio de sesión con Instagram no necesita una página de Facebook, pero Instagram no deja a ScaleX borrar una publicación hecha así. A través de Facebook, ScaleX sí puede retirar una publicación.",
-      "needs": {
-        "professional": "La cuenta de Instagram es una cuenta profesional, cambiada en los ajustes de Instagram. No hace falta una página de Facebook.",
-        "tester": "Mientras la app de Meta de ScaleX esté en pruebas, la cuenta se añade a ella como tester de Instagram y acepta la invitación en los ajustes de Instagram.",
-        "password": "Usted inicia sesión en la página propia de Instagram con el nombre de usuario y la contraseña de la cuenta. ScaleX nunca ve la contraseña."
-      },
-      "notSetUp": "Aún sin configurar: faltan las claves de la app de Instagram de ScaleX. Hasta entonces no se puede publicar nada por esta vía.",
       "disconnectAsk": "ScaleX deja de publicar en Instagram por esta vía. Las publicaciones que ya están allí se quedan.",
       "disconnecting": "Desconectando…",
       "yesDisconnect": "Sí, desconectar",
       "disconnect": "Desconectar",
       "disconnectNote": "Desconectar borra al instante el acceso de ScaleX aquí. Las publicaciones que ya están en Instagram se quedan. Para quitar ScaleX también en Instagram, abra los ajustes de Instagram y quítelo de la lista de apps.",
-      "instagramScreen": "Instagram muestra entonces su propia página de inicio de sesión. Inicie sesión allí con el nombre de usuario y la contraseña de la cuenta, permita publicar y volverá aquí. ScaleX nunca ve la contraseña.",
       "opening": "Abriendo Instagram…",
       "signIn": "Iniciar sesión con Instagram y permitir publicar",
       "nothingWritten": "No se publica nada hasta que usted da su aprobación. ScaleX solo lee el nombre y el identificador de la cuenta.",
@@ -3492,16 +3535,1231 @@
         "instagram_refused": "Instagram ha rechazado el inicio de sesión. No se ha conectado nada.",
         "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada.",
         "generic": "El inicio de sesión con Instagram no ha terminado. No se ha conectado nada."
+      },
+      "steps": {
+        "s1": "En la app de Instagram, abra su perfil, luego el menú, y elija <b>Tipo de cuenta y herramientas</b>.",
+        "s2": "Elija <b>Cambiar a cuenta profesional</b> y después <b>Empresa</b>. Una cuenta privada pasa a ser pública.",
+        "s3": "Mientras la app de Meta de ScaleX esté en pruebas, el equipo de ScaleX añade primero su cuenta como tester de Instagram. Acepte la invitación en los ajustes de Instagram.",
+        "s4": "Elija <b>Iniciar sesión con Instagram y permitir publicar</b>; después, inicie sesión en la página propia de Instagram y permita publicar. ScaleX nunca ve la contraseña."
       }
     },
     "group": {
       "social": "Redes sociales",
       "other": "Todo lo demás",
-      "connected": "Conectadas"
+      "connected": "Conectadas",
+      "open": "Aún no conectadas"
     },
     "filePick": {
       "choose": "Elegir un archivo",
       "none": "Ningún archivo elegido"
+    },
+    "stepNotes": {
+      "square_before": "El token propio de Square abre toda la cuenta y no se puede limitar. ScaleX solo acepta permisos de lectura, así que puede rechazar este token.",
+      "square_reads": "Lo que ScaleX lee en Square:",
+      "square_after": "Se leen los pagos registrados en Square, con tarjeta o en efectivo; el efectivo que nunca pasa por la caja no lo puede ver nada.",
+      "google_blocked": "Si Google indica que la creación de claves está inhabilitada, su organización la bloquea. Solo su administrador de Google puede permitirla.",
+      "search_after": "Google oculta las búsquedas poco frecuentes por privacidad, así que las búsquedas que leo suman algo menos que el total del propio Google.",
+      "google_new": "Si Google dice que el correo nuevo no corresponde a una cuenta de Google, solo es demasiado reciente. Espere dos horas e inténtelo de nuevo. No cree otro.",
+      "meta_before": "No todas las empresas tienen usuarios del sistema en Meta. Si no los ve y tiene el control total, este camino no está disponible por ahora."
+    },
+    "keyFile": {
+      "orPaste": "O pegue el contenido del archivo de clave",
+      "refused": "Eso no es un archivo de clave de Google. Elija el archivo .json que se descargó al crear la clave."
+    },
+    "walk": {
+      "position": "Paso {step} de {total}",
+      "expect": "Debería ver",
+      "do": "Qué hacer",
+      "back": "Atrás",
+      "next": "Siguiente",
+      "different": "A mí me sale distinto",
+      "all": "Todos los pasos",
+      "device": "Su dispositivo",
+      "devices": {
+        "computer": "Ordenador",
+        "windows": "Windows",
+        "mac": "Mac",
+        "linux": "Linux",
+        "phone": "Teléfono o tableta"
+      },
+      "doneName": "Conectada en ScaleX",
+      "doneExpect": "{platform} figura como conectada en ScaleX.",
+      "doneFill": "Rellene el formulario de ScaleX y pulse <b>{button}</b>.",
+      "doneSignIn": "Permítalo en la página de {platform}. Después volverá a ScaleX.",
+      "donePicture": "ScaleX: el formulario está relleno y {platform} está conectada",
+      "donePictureSignIn": "ScaleX: {platform} está conectada"
+    },
+    "unavailable": "{label} todavía no está disponible en ScaleX.",
+    "opening": {
+      "show": "Muéstreme cómo",
+      "hide": "Ocultar los pasos",
+      "steps": "{count, plural, one {Alrededor de # paso.} many {Alrededor de # pasos.} other {Alrededor de # pasos.}}",
+      "ready": "Tenga a mano: {what}",
+      "computer": "Use un ordenador: aquí no sirve un teléfono.",
+      "reads": "Qué lee ScaleX y cómo se comprueba",
+      "stripe": {
+        "gives": "Sus ventas y reembolsos reales, leídos cada día en lugar de sus estimaciones.",
+        "ready": "un acceso de Stripe de administrador o desarrollador y su teléfono para el código."
+      },
+      "shopify": {
+        "gives": "Sus pedidos, productos y existencias, leídos cada día, para que los consejos partan de lo que de verdad se vende.",
+        "ready": "el acceso de Shopify del propietario de la tienda, o uno que pueda crear aplicaciones."
+      },
+      "woocommerce": {
+        "gives": "Sus pedidos y productos, leídos cada día, para que los consejos partan de lo que de verdad se vende.",
+        "ready": "un acceso de administrador al WordPress de su tienda."
+      },
+      "ga4": {
+        "gives": "Cuántas personas visitan su web y de dónde vienen, leído cada día.",
+        "ready": "el acceso de Google que es administrador en Google Analytics."
+      },
+      "search_console": {
+        "gives": "Qué busca la gente en Google antes de encontrarle, leído cada día.",
+        "ready": "el acceso de Google con el rol de propietario en Search Console."
+      },
+      "square": {
+        "gives": "Lo que ingresan sus cajas, por día y por hora.",
+        "ready": "el acceso de Square del propietario."
+      },
+      "meta_ads": {
+        "gives": "Lo que cuestan y lo que venden sus anuncios de Facebook e Instagram, leído cada día.",
+        "ready": "un acceso de Facebook con control total de su negocio en Meta y su cuenta publicitaria."
+      },
+      "instagram": {
+        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
+        "ready": "su acceso de Instagram, de una cuenta profesional."
+      },
+      "tiktok_publish": {
+        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos.",
+        "ready": "el acceso de TikTok en el que saldrán los vídeos."
+      },
+      "tiktok_ads": {
+        "gives": "Lo que cuestan y lo que aportan sus anuncios de TikTok, leído una vez al día. Solo se cambia lo que usted aprueba.",
+        "ready": "el acceso de TikTok con el que gestiona sus anuncios y su correo para el código."
+      },
+      "google_ads": {
+        "gives": "Lo que cuestan y lo que aportan sus anuncios de Google, leído una vez al día. Solo se cambia lo que usted aprueba.",
+        "ready": "el acceso de Google que puede cambiar sus anuncios."
+      },
+      "google_business_reviews": {
+        "gives": "Sus reseñas de Google en un solo lugar, con las respuestas que usted aprueba.",
+        "ready": "el acceso de Google que administra su negocio en Google."
+      },
+      "own_app_meta_publish": {
+        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook y en Instagram.",
+        "ready": "un acceso de Facebook con control total de su página."
+      },
+      "own_app_meta_ads": {
+        "gives": "Anuncios creados, pausados o con otro presupuesto, siempre después de que usted lo apruebe.",
+        "ready": "un acceso de Facebook con control total de su negocio en Meta y su cuenta publicitaria."
+      },
+      "own_app_shopify_write": {
+        "gives": "Packs, precios más bajos y textos nuevos en su tienda, siempre después de que usted lo apruebe.",
+        "ready": "el acceso de Shopify del propietario de la tienda, o uno que pueda crear aplicaciones."
+      },
+      "signIn": {
+        "word": "Escriba la palabra en el recuadro y pulse el botón.",
+        "sign_in": "Inicie sesión en la propia página de {platform}. ScaleX nunca ve su contraseña.",
+        "allow": "Permita todo lo que {platform} le pregunte. Después volverá aquí.",
+        "code": "{platform} le envía un código por correo. Abra antes esa bandeja: ScaleX espera diez minutos.",
+        "pick": "Si hay varias opciones, elija la que ScaleX debe leer."
+      }
+    },
+    "keyKind": {
+      "right": "Es el tipo de clave correcto.",
+      "test": "Esta clave es del entorno de prueba de Stripe, así que solo muestra ventas de prueba.",
+      "back": "Volver al paso {step}",
+      "is": {
+        "stripe_full": "Es la clave de acceso completo de Stripe, que puede mover dinero. ScaleX no la acepta.",
+        "stripe_public": "Es la clave publicable de Stripe, que no puede leer las ventas.",
+        "stripe_webhook": "Es el secreto de webhook de Stripe, no una clave que lea las ventas.",
+        "stripe_limited": "Es una clave de Stripe, y este campo es para otra cosa.",
+        "shopify_token": "Es un token de acceso de Shopify, no el ID ni el secreto de cliente.",
+        "shopify_secret": "Es un secreto de cliente de Shopify, y este campo es para otra cosa.",
+        "shopify_id": "Es otra vez el ID de cliente. El secreto de cliente es el otro valor.",
+        "woo_key": "Es la clave de cliente de WooCommerce, que empieza por ck_.",
+        "woo_secret": "Es el secreto de cliente de WooCommerce, que empieza por cs_.",
+        "google_file": "Es un archivo de clave de Google, y este campo es para otra cosa.",
+        "google_client": "Es un ID o un secreto de cliente de Google, no un archivo de clave.",
+        "google_api": "Es una clave de API de Google, no un archivo de clave.",
+        "google_measurement": "Es el código de la etiqueta de su web. El ID de propiedad solo tiene cifras.",
+        "meta_token": "Es un token de acceso de Meta, y este campo es para otra cosa.",
+        "meta_secret": "Es la clave secreta de una aplicación de Meta, no el token de acceso.",
+        "square_app": "Es el ID o el secreto de una aplicación de Square, no el token de acceso.",
+        "email": "Es una dirección de correo electrónico.",
+        "address": "Es una dirección de internet.",
+        "number": "Es un número de identificación.",
+        "not_key": "No es la clave que pide este campo.",
+        "not_file": "No es un archivo de clave de Google completo. Pegue todo su contenido o elija el archivo.",
+        "not_address": "No es la dirección que pide este campo.",
+        "not_number": "No es el número que pide este campo."
+      }
+    },
+    "fix": {
+      "needs": "necesita arreglo",
+      "step": "El paso {step} lo soluciona.",
+      "show": "Mostrar el paso {step}",
+      "newKey": "Desconectar e introducir otra clave"
+    },
+    "firstRead": {
+      "start": "Se ha conectado {label}. Ahora se están leyendo sus cifras.",
+      "done": "Se ha conectado {label}. {count, plural, =0 {Aún no había cifras que leer.} one {Primero se ha leído # cifra diaria.} many {Primero se han leído # cifras diarias.} other {Primero se han leído # cifras diarias.}}",
+      "now": {
+        "stripe": "Su informe usa ahora sus ventas reales.",
+        "shopify": "Su informe usa ahora sus ventas reales. Empareje sus productos en Configuración para ver cada uno.",
+        "woocommerce": "Su informe usa ahora sus ventas reales. Empareje sus productos en Configuración para ver cada uno.",
+        "ga4": "Su informe usa ahora sus visitas reales. Empareje sus canales en Configuración para ver qué aporta cada uno.",
+        "search_console": "Lex ya puede mostrar qué búsquedas le traen gente.",
+        "square": "Lex ya puede mostrar sus horas de más venta y lo que ingresa cada día.",
+        "meta_ads": "Lex ya puede comparar lo que cuestan sus anuncios con lo que venden.",
+        "instagram": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "own_app_meta_publish": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "tiktok_publish": "A partir de ahora, los vídeos que usted aprueba salen solos.",
+        "tiktok_ads": "Su gasto y sus resultados se leen en el plazo de un día y, después, una vez al día.",
+        "google_ads": "Su gasto y sus resultados se leen en el plazo de un día y, después, una vez al día.",
+        "google_business_reviews": "Sus reseñas se leen en el plazo de un día y, después, una vez al día.",
+        "own_app_meta_ads": "A partir de ahora, los cambios en los anuncios que usted aprueba se hacen por usted.",
+        "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted."
+      }
+    },
+    "guides": {
+      "name": {
+        "admin": "Administrador",
+        "access": "Gestión de accesos",
+        "add_users": "Añadir usuarios",
+        "notify": "Notificar a los usuarios nuevos por correo electrónico",
+        "viewer": "Lector",
+        "add": "Añadir",
+        "settings": "Ajustes",
+        "people": "Usuarios y permisos",
+        "add_user": "Añadir usuario",
+        "library": "Biblioteca",
+        "enable": "Habilitar",
+        "service_accounts": "Cuentas de servicio",
+        "create_reader": "Crear cuenta de servicio",
+        "done": "Hecho",
+        "keys": "Claves",
+        "add_key": "Añadir clave",
+        "new_key": "Crear clave",
+        "create": "Crear",
+        "ig_type": "Tipo de cuenta y herramientas",
+        "ig_switch": "Cambiar a cuenta profesional",
+        "ig_business": "Empresa",
+        "wp_settings": "Ajustes",
+        "wp_permalinks": "Enlaces permanentes",
+        "wp_plain": "Simple",
+        "wp_advanced": "Avanzado",
+        "wp_add": "Añadir clave",
+        "wp_permissions": "Permisos",
+        "wp_read": "Lectura",
+        "wp_generate": "Generar clave de API",
+        "property": "Detalles de la propiedad",
+        "restricted": "Usuario con acceso restringido"
+      },
+      "part": {
+        "allow_word": "permitir",
+        "word": "Para confirmar, escriba",
+        "agree": "(el botón para aceptar)",
+        "go_on": "(el botón para continuar)",
+        "save": "(el botón para guardar)",
+        "download": "(el botón para descargar)",
+        "log_in": "(el botón para entrar)",
+        "login_page": "(la página que pregunta quién es usted)",
+        "allow_page": "(la página que pregunta qué puede hacer ScaleX)",
+        "code_page": "(la página que pide un código)",
+        "your_account": "(su cuenta)",
+        "other_account": "(otra cuenta)",
+        "email": "(su correo)",
+        "password": "(su contraseña)",
+        "code": "(el código que recibe)",
+        "asks": "(lo que pide ScaleX)",
+        "your_app": "(su aplicación)",
+        "your_page": "(su página)",
+        "your_ads": "(su cuenta publicitaria)",
+        "your_shop": "(su tienda)",
+        "your_site": "(su sitio)",
+        "your_place": "(su ubicación)",
+        "portfolio": "(su portfolio)",
+        "reader": "(la dirección del lector)",
+        "number": "(el número)",
+        "downloads": "Descargas",
+        "open_window": "(la ventana con sus archivos)",
+        "other_file": "(otro archivo)",
+        "name_box": "(el campo del nombre)",
+        "reader_page": "(la página del lector)",
+        "third_party": "(un servicio hecho por otra empresa)",
+        "agent": "(un agente de IA)",
+        "template": "(una plantilla)",
+        "custom": "(su propia elección)",
+        "full": "(acceso total)",
+        "search": "(el buscador)",
+        "protected": "(datos protegidos)",
+        "first_kind": "(el primer tipo de datos)",
+        "description": "(el campo de la descripción)",
+        "user": "(el campo del usuario)",
+        "you": "(usted)",
+        "uses": "(para qué es la aplicación)",
+        "use_page": "(llevar una página)",
+        "look_right": "(ver resultados)",
+        "ads_right": "(llevar anuncios)",
+        "post_right": "(publicar)",
+        "lasts": "(cuánto dura)",
+        "never": "(no caduca)",
+        "listed": "(cada uno que indica ScaleX)",
+        "your_insta": "(su Instagram)",
+        "edit_choice": "(el enlace para editar los ajustes)",
+        "lines": "(las tres líneas)",
+        "mail": "(su bandeja de entrada)",
+        "bank_site": "(la página de su banco)",
+        "currency_code": "(tres letras)",
+        "permission": "(lo que puede hacer)",
+        "add": "(el botón para añadir)",
+        "today": "(hoy)"
+      },
+      "device": {
+        "copy": {
+          "when": "No hay un botón para copiar al lado.",
+          "computer": "Selecciónelo con el ratón, pulse el botón derecho y elija copiar. Donde deba ir, haga lo mismo y elija pegar.",
+          "ctrl": "Selecciónelo con el ratón y pulse Ctrl y C a la vez. Pulse donde deba ir y luego Ctrl y V.",
+          "mac": "Selecciónelo con el ratón y pulse ⌘ y C a la vez. Pulse donde deba ir y luego ⌘ y V.",
+          "phone": "Mantenga el dedo encima y elija copiar. Manténgalo donde deba ir y elija pegar."
+        },
+        "find": {
+          "when": "No ve dónde ha ido el archivo.",
+          "computer": "Pulse el signo de descargas de su navegador, la flecha pequeña de arriba. El archivo va a la carpeta Descargas.",
+          "windows": "Pulse Ctrl y J a la vez y luego el signo de carpeta junto al archivo. Está en la carpeta Descargas.",
+          "mac": "Pulse arriba a la derecha el signo de descargas y luego la lupa o la carpeta junto al archivo. Está en Descargas, en el Finder.",
+          "phone": "Abra en su teléfono la aplicación de archivos, a menudo llamada Archivos. Está en Descargas."
+        },
+        "file": {
+          "see": "Una ventana con sus carpetas y archivos. Se abre al pulsar <b>Elegir un archivo</b> en ScaleX.",
+          "computer": "Abra Descargas a la izquierda, pulse el archivo más nuevo y luego el botón para abrirlo.",
+          "windows": "Abra Descargas a la izquierda y pulse el archivo más nuevo. El botón para abrirlo está abajo a la derecha.",
+          "mac": "Pulse Descargas en Favoritos, a la izquierda, y luego el archivo más nuevo. El botón para abrirlo está abajo a la derecha.",
+          "linux": "Pulse Descargas a la izquierda y luego el archivo más nuevo. El botón para abrirlo suele estar arriba a la derecha.",
+          "phone": "Elija los archivos, no las fotos, y toque el archivo más nuevo en Descargas.",
+          "pale": {
+            "says": "El archivo se ve pálido y no se puede elegir.",
+            "do": "Es otro tipo de archivo. Vuelva un paso atrás y tome el tipo correcto."
+          }
+        }
+      },
+      "common": {
+        "word": {
+          "name": "Diga que sí en ScaleX",
+          "expect": "Lo que ScaleX puede hacer, lo que nunca hace y un campo para una palabra.",
+          "do": "Lea antes los pasos siguientes: la página de la plataforma se abre en lugar de ScaleX y luego le trae de vuelta. Después escriba la palabra que muestra ScaleX y pulse el botón de debajo.",
+          "pale": {
+            "says": "El botón sigue pálido.",
+            "do": "La palabra no está escrita como se muestra. Escríbala letra por letra."
+          }
+        },
+        "late": {
+          "says": "ScaleX le dice que empiece de nuevo.",
+          "do": "Han pasado más de diez minutos o cambió de ventana. Pulse otra vez el botón en ScaleX y quédese en la misma ventana, no en una privada."
+        },
+        "app_opened": {
+          "when": "En su teléfono se abre la aplicación de la plataforma.",
+          "do": "Diga que sí allí y vuelva al navegador. Si ScaleX no queda conectado, hágalo otra vez en un ordenador."
+        },
+        "done": {
+          "do": "Aquí no hay nada más que hacer.",
+          "word": "Rellene los campos, escriba la palabra que muestra ScaleX y pulse <b>Permitir y conectar</b>."
+        }
+      },
+      "cloud": {
+        "start": {
+          "name": "Abrir Google Cloud",
+          "expect": "Google pregunta quién es usted y luego muestra una página con Google Cloud arriba. Contiene los ajustes que hay detrás de los programas de Google.",
+          "do": "Abra <link>console.cloud.google.com</link> con la cuenta de Google que usa su tienda.",
+          "terms": {
+            "when": "Primero se abre una ventana con condiciones.",
+            "do": "Elija su país, lea las condiciones y acéptelas."
+          },
+          "second": {
+            "when": "Google pide un segundo paso, como su teléfono, antes de seguir.",
+            "do": "Actívelo como indica Google y abra de nuevo esta página."
+          }
+        },
+        "project": {
+          "name": "Crear un proyecto",
+          "expect": "Un formulario con un campo para el nombre. Un proyecto es una carpeta para sus ajustes de Google.",
+          "do": "Abra el menú con las tres líneas de arriba a la izquierda. Elija <b>IAM & Admin</b> y luego <b>Create a Project</b>. Escriba ScaleX y pulse <b>Crear</b> (Create).",
+          "have": {
+            "when": "Ya tiene un proyecto o creó uno para Google Analytics.",
+            "do": "Use ese. Su nombre debe aparecer arriba en todas las páginas siguientes."
+          }
+        },
+        "api": {
+          "expect": "Una página de mosaicos con un buscador. Una API es la puerta por la que lee un programa.",
+          "other": {
+            "says": "ScaleX dice después que la API no se usa o está inhabilitada.",
+            "do": "Se activó en otro proyecto. Compruebe el nombre de arriba y pulse allí <b>Habilitar</b> (Enable)."
+          }
+        },
+        "make_reader": {
+          "name": "Crear un lector",
+          "expect": "Una lista, vacía la primera vez. Una cuenta de servicio es un acceso para un programa; aquí la llamamos el lector.",
+          "do": "Abra <b>IAM & Admin</b> y luego <b>Cuentas de servicio</b> (Service accounts). Pulse <b>Crear cuenta de servicio</b> (Create service account)."
+        },
+        "name_reader": {
+          "name": "Dar nombre al lector",
+          "expect": "Un formulario con un campo para el nombre. La línea de debajo se rellena sola.",
+          "do": "Escriba scalex-reader, pulse <b>Create and continue</b> y luego <b>Hecho</b> (Done). No necesita ningún rol."
+        },
+        "address": {
+          "name": "Copiar la dirección del lector",
+          "expect": "La lista otra vez, ahora con una dirección que termina en .iam.gserviceaccount.com.",
+          "do": "Copie la dirección y guárdela en una nota: la necesitará pronto. Después pulse la propia dirección."
+        },
+        "keys": {
+          "name": "Abrir sus claves",
+          "expect": "La página del lector, con pestañas arriba.",
+          "do": "Pulse <b>Claves</b> (Keys), luego <b>Añadir clave</b> (Add key) y después <b>Crear clave</b> (Create new key)."
+        },
+        "copy_key": {
+          "name": "Descargar el archivo de clave",
+          "expect": "Una ventana pequeña con dos tipos de clave. El archivo de clave permite a ScaleX leer, nunca cambiar.",
+          "do": "Elija <b>JSON</b> y pulse <b>Crear</b> (Create). Se descarga un archivo pequeño.",
+          "blocked": {
+            "says": "Google dice que aquí no se pueden crear claves.",
+            "do": "Su organización lo bloquea. Pida a su administrador de Google que lo permita, o cree el proyecto con una cuenta personal de Google."
+          },
+          "lost": {
+            "says": "Ha perdido el archivo.",
+            "do": "Cree otra clave de la misma forma. Google entrega cada archivo una sola vez."
+          }
+        },
+        "file": {
+          "name": "Elegir el archivo en ScaleX"
+        }
+      },
+      "ga": {
+        "api": {
+          "name": "Abrir la puerta de Analytics",
+          "do": "Abra <b>APIs & Services</b> y luego <b>Biblioteca</b> (Library). Busque <b>Google Analytics Data API</b> y pulse <b>Habilitar</b> (Enable)."
+        },
+        "access": {
+          "name": "Ir a Google Analytics",
+          "expect": "Google Analytics, con la propiedad de su tienda arriba. Una propiedad contiene las cifras de un sitio web.",
+          "do": "Abra <link>analytics.google.com</link> y pulse <b>Administrador</b> (Admin) abajo a la izquierda. En la propiedad, pulse <b>Gestión de accesos</b> (Access Management).",
+          "older": {
+            "when": "La línea tiene un nombre más largo o aparece dos veces.",
+            "do": "<b>Property access management</b> es la misma página. Tome la que está en la propiedad, no la de encima."
+          },
+          "empty": {
+            "when": "Google le propone empezar a medir y no muestra cifras.",
+            "do": "Esta cuenta de Google aún no tiene Analytics. Inicie sesión con la que lo tiene, a menudo la de quien hizo su sitio web."
+          }
+        },
+        "add_user": {
+          "name": "Añadir una persona",
+          "expect": "Una lista de personas, con un signo más azul arriba a la derecha.",
+          "do": "Pulse <b>+</b> y luego <b>Añadir usuarios</b> (Add users).",
+          "pale": {
+            "when": "No hay signo más, o está pálido.",
+            "do": "Solo un administrador puede añadir personas. Envíele la dirección del lector y pídale que haga este paso y el siguiente."
+          }
+        },
+        "reader": {
+          "name": "Dar acceso al lector",
+          "expect": "Un formulario con un campo para una dirección y roles para elegir.",
+          "do": "Pegue la dirección del lector, desmarque <b>Notificar a los usuarios nuevos por correo electrónico</b> (Notify new users by email), elija <b>Lector</b> (Viewer) y pulse <b>Añadir</b> (Add).",
+          "new": {
+            "says": "Google dice que el correo no corresponde a ninguna cuenta de Google.",
+            "do": "Compruebe que está la dirección entera. Si es así, el lector es solo demasiado nuevo: espere dos horas o pruebe mañana. No cree otro: la espera volvería a empezar."
+          },
+          "other": {
+            "says": "ScaleX dice después que el lector no puede leer la propiedad.",
+            "do": "Se añadió a otra propiedad. Abra de nuevo la lista y busque allí al lector."
+          }
+        },
+        "number": {
+          "name": "Copiar el número de la propiedad",
+          "expect": "<b>Property ID</b> arriba a la derecha: solo cifras.",
+          "do": "En <b>Administrador</b> (Admin), abra <b>Detalles de la propiedad</b> (Property details) y copie las cifras en ScaleX.",
+          "tag": {
+            "when": "El suyo empieza por G-.",
+            "do": "Ese es otro código, el de la etiqueta de su sitio web. El número correcto está en <b>Detalles de la propiedad</b> (Property details)."
+          }
+        }
+      },
+      "sc": {
+        "api": {
+          "name": "Abrir la puerta de Search Console",
+          "do": "Abra <b>APIs & Services</b> y luego <b>Biblioteca</b> (Library). Busque <b>Google Search Console API</b> y pulse <b>Habilitar</b> (Enable)."
+        },
+        "same": {
+          "when": "Ya creó un lector para Google Analytics.",
+          "do": "Use ese: pulse su dirección en la lista. Si aún tiene su archivo de clave, copie la dirección y siga en Search Console."
+        },
+        "settings": {
+          "name": "Ir a Search Console",
+          "expect": "Search Console, con el nombre de su sitio en el campo de arriba a la izquierda.",
+          "do": "Abra <link>search.google.com/search-console</link>, elija su sitio y pulse <b>Ajustes</b> (Settings) al final del menú.",
+          "welcome": {
+            "when": "Una página de bienvenida con dos campos para una dirección.",
+            "do": "Con este acceso no hay ningún sitio configurado. Use el que lo tiene, a menudo el de quien hizo su sitio web."
+          }
+        },
+        "people": {
+          "name": "Abrir la lista de personas",
+          "expect": "Los ajustes de su sitio.",
+          "do": "Pulse <b>Usuarios y permisos</b> (Users and permissions) y luego <b>Añadir usuario</b> (Add user) arriba a la derecha.",
+          "missing": {
+            "when": "Esa línea no está.",
+            "do": "Solo la ve un propietario del sitio. Envíele al propietario la dirección del lector y pídale que la añada."
+          }
+        },
+        "reader": {
+          "expect": "Una ventana pequeña con un campo para una dirección y un permiso para elegir.",
+          "do": "Pegue la dirección del lector, elija <b>Usuario con acceso restringido</b> (Restricted) y pulse el botón para añadirla.",
+          "new": {
+            "says": "Google dice que no ha encontrado el correo."
+          }
+        },
+        "address": {
+          "name": "Copiar la dirección del sitio",
+          "expect": "Su sitio arriba a la izquierda, escrito como lo conoce Search Console.",
+          "do": "Cópiela en ScaleX exactamente igual, con https:// al principio y la barra al final.",
+          "domain": {
+            "when": "Solo muestra un nombre, como example.com.",
+            "do": "Escriba sc-domain: delante del nombre, como en sc-domain:example.com."
+          },
+          "other": {
+            "says": "ScaleX dice que el lector no puede leer el sitio.",
+            "do": "La dirección difiere en algo, o el lector se añadió a otro sitio. Cópiela de nuevo de arriba a la izquierda."
+          }
+        }
+      },
+      "google": {
+        "sign_in": {
+          "name": "Elegir su cuenta de Google",
+          "expect": "La página de Google con sus cuentas o un campo para su correo. ScaleX nunca ve su contraseña.",
+          "inside": {
+            "says": "Google dice disallowed_useragent.",
+            "do": "La página se abrió dentro de otra aplicación, como Facebook. Abra ScaleX en Chrome o Safari y empiece de nuevo."
+          }
+        },
+        "second": {
+          "name": "Demostrar que es usted",
+          "expect": "Un mensaje en su teléfono o un campo para un código.",
+          "do": "Diga que sí en su teléfono o escriba el código.",
+          "none": {
+            "when": "Google no pide nada más.",
+            "do": "Ya lo demostró antes. Siga con el paso siguiente."
+          },
+          "off": {
+            "says": "Google dice que no pudo comprobar que la cuenta es suya.",
+            "do": "El segundo paso está desactivado. Actívelo en su cuenta de Google, en seguridad. Espere unos minutos y empiece de nuevo en ScaleX."
+          }
+        },
+        "permissions": {
+          "name": "Dar acceso a ScaleX",
+          "expect": "El nombre ScaleX, su dirección y lo que pide. Las palabras de Google suenan más amplias que lo que hace ScaleX: nada cambia sin su sí.",
+          "do": "Compruebe que la dirección es la correcta y pulse <b>Continue</b>.",
+          "box": {
+            "when": "Hay una casilla vacía junto a lo que pide.",
+            "do": "Márquela antes de seguir: si queda vacía, ScaleX no recibe nada."
+          },
+          "unchecked": {
+            "when": "Google dice que no ha verificado esta aplicación.",
+            "do": "Siga solo si llegó desde el botón de ScaleX. Pulse <b>Advanced</b> y luego la línea que lleva a ScaleX. Si tiene dudas, pare y pregunte a ScaleX."
+          },
+          "blocked": {
+            "says": "Google dice que el acceso está bloqueado: access_denied.",
+            "do": "Google aún no ha dado paso a ScaleX para su cuenta. Usted no puede cambiarlo: avise a ScaleX."
+          },
+          "company": {
+            "says": "Google dice admin_policy_enforced.",
+            "do": "Su empresa bloquea las aplicaciones externas. Pida a su administrador de Google que permita ScaleX."
+          }
+        }
+      },
+      "gads": {
+        "sign_in": {
+          "do": "Pulse la cuenta con la que abre Google Ads."
+        },
+        "account": {
+          "name": "Elegir su cuenta publicitaria",
+          "expect": "De vuelta en ScaleX: una lista de sus cuentas publicitarias, cada una con su número.",
+          "do": "Elija la suya y pulse <b>Conectar esta cuenta publicitaria</b>.",
+          "which": {
+            "when": "No sabe cuál es la suya.",
+            "do": "En <link>ads.google.com</link>, pulse su foto arriba a la derecha. El número está debajo del nombre de la cuenta."
+          },
+          "none": {
+            "when": "No hay ninguna cuenta publicitaria, o todas están pálidas.",
+            "do": "Este acceso no lleva los anuncios directamente. Empiece de nuevo con el que sí, o pida a un administrador de la cuenta publicitaria que invite a su dirección."
+          },
+          "role": {
+            "says": "ScaleX lee sus anuncios, pero Google rechaza después un cambio.",
+            "do": "Su rol allí solo permite mirar. Pida <b>Standard</b> o <b>Admin</b> en <b>Access and security</b>, en Google Ads."
+          }
+        }
+      },
+      "gbp": {
+        "sign_in": {
+          "do": "Pulse la cuenta que lleva su tienda en Google."
+        },
+        "account": {
+          "name": "Elegir su ubicación",
+          "expect": "De vuelta en ScaleX: sus ubicaciones, cada una con su nombre y dirección.",
+          "do": "Elija la correcta y pulse <b>Leer las reseñas de esta ubicación</b>.",
+          "none": {
+            "when": "No hay ninguna ubicación.",
+            "do": "Otra cuenta de Google tiene su tienda. Empiece de nuevo con esa, o pida que le inviten en <b>People and access</b>."
+          },
+          "unproved": {
+            "when": "Google le pide que verifique el perfil.",
+            "do": "Aún no está demostrado que la tienda sea suya. Termine eso primero en Google: puede tardar unos días."
+          }
+        }
+      },
+      "tiktok": {
+        "sign_in": {
+          "name": "Iniciar sesión en TikTok",
+          "expect": "La página de TikTok, que pregunta quién es usted. Si ya tiene la sesión iniciada, sigue adelante sola.",
+          "do": "Inicie sesión como siempre. ScaleX nunca ve su contraseña.",
+          "phone": {
+            "when": "Solo ha usado TikTok en su teléfono.",
+            "do": "Si la página muestra un código cuadrado, escanéelo con la aplicación de TikTok de su teléfono."
+          }
+        },
+        "permissions": {
+          "name": "Permitirlo en TikTok",
+          "expect": "El nombre ScaleX, el nombre y la foto de su cuenta, y lo que pide.",
+          "do": "Compruebe la cuenta, deje todo activado y pulse el botón para aceptar.",
+          "other": {
+            "when": "Muestra otra cuenta.",
+            "do": "Busque debajo de la foto cómo cambiar. Si no lo hay, cierre la sesión en tiktok.com y pulse otra vez el botón en ScaleX."
+          },
+          "missing": {
+            "says": "ScaleX dice que algo no se permitió.",
+            "do": "Uno de los interruptores estaba apagado. Pulse otra vez el botón en ScaleX y déjelos todos activados."
+          }
+        },
+        "done": {
+          "hidden": {
+            "says": "Está conectado, pero nadie más ve sus publicaciones.",
+            "do": "TikTok no ha terminado de comprobar la aplicación de ScaleX, así que las publicaciones son privadas por ahora. Usted no ha hecho nada mal."
+          }
+        }
+      },
+      "tkads": {
+        "inbox": {
+          "name": "Abrir antes su correo",
+          "expect": "La bandeja del correo que usa para los anuncios de TikTok. TikTok envía allí un código, y ScaleX solo espera diez minutos.",
+          "do": "Ábrala en otra pestaña y déjela ahí.",
+          "other": {
+            "when": "Ese correo es de una agencia o de un antiguo compañero.",
+            "do": "Use su propio acceso a TikTok for Business. Un administrador le asigna allí su cuenta publicitaria."
+          }
+        },
+        "sign_in": {
+          "do": "Inicie sesión con su acceso a TikTok for Business, no con el de la aplicación de TikTok."
+        },
+        "permissions": {
+          "expect": "El nombre ScaleX y la lista de lo que pide.",
+          "do": "Compruebe que todo está marcado, lea las condiciones de TikTok, acéptelas y pulse <b>Confirm</b>."
+        },
+        "code": {
+          "name": "Escribir el código del correo",
+          "expect": "Una ventana con su correo medio oculto y un campo para un código.",
+          "do": "Pulse <b>Send Code</b>, copie el código del correo, escríbalo aquí y pulse <b>Confirm</b>.",
+          "none": {
+            "when": "TikTok no pide ningún código.",
+            "do": "Ya dio uno en los últimos dos días. Siga con el paso siguiente."
+          },
+          "late": {
+            "says": "No llega ningún correo.",
+            "do": "Mire en la carpeta de spam y compruebe de quién es la dirección. Al cabo de un minuto, pulse otra vez <b>Send Code</b>."
+          }
+        },
+        "done": {
+          "none": {
+            "says": "ScaleX dice que TikTok no mostró ninguna cuenta publicitaria.",
+            "do": "Otro acceso lleva los anuncios. Use ese, o pida a un administrador de TikTok for Business que dé la cuenta publicitaria al suyo."
+          }
+        }
+      },
+      "ig": {
+        "account": {
+          "name": "Abrir el tipo de cuenta",
+          "expect": "Instagram en su navegador, con la sesión iniciada en la cuenta de su tienda.",
+          "do": "Abra <link>instagram.com</link>, pulse <b>More</b>, luego <b>Settings</b> y después <b>Tipo de cuenta y herramientas</b> (Account type and tools).",
+          "phone": {
+            "expect": "La aplicación de Instagram, en el perfil de su tienda.",
+            "do": "Pulse las tres líneas de arriba a la derecha y luego <b>Tipo de cuenta y herramientas</b> (Account type and tools)."
+          }
+        },
+        "switch": {
+          "name": "Convertirla en cuenta profesional",
+          "expect": "Una línea sobre las cuentas profesionales. ScaleX solo puede publicar en estas.",
+          "do": "Pulse <b>Cambiar a cuenta profesional</b> (Switch to professional account), elija <b>Empresa</b> (Business) y siga las páginas hasta el final. Una cuenta privada pasa a ser pública.",
+          "already": {
+            "when": "No hay esa línea, sino herramientas para profesionales.",
+            "do": "Su cuenta ya es profesional. Siga con el paso siguiente."
+          },
+          "facebook": {
+            "when": "Instagram pregunta por una página de Facebook.",
+            "do": "Omítalo. Esta forma de conectar no necesita ninguna página."
+          }
+        },
+        "sign_in": {
+          "name": "Iniciar sesión en Instagram",
+          "expect": "La página de Instagram, que pide su nombre y contraseña. Si ya tiene la sesión iniciada, sigue adelante sola.",
+          "do": "Inicie sesión con la cuenta de su tienda y escriba el código si Instagram envía uno. ScaleX nunca ve su contraseña."
+        },
+        "permissions": {
+          "name": "Permitirlo en Instagram",
+          "expect": "El nombre ScaleX, el nombre de su cuenta y lo que pide: lo básico y publicar.",
+          "other": {
+            "do": "Abra instagram.com, cambie a la cuenta de su tienda y pulse otra vez el botón en ScaleX."
+          },
+          "invite": {
+            "says": "Instagram lo rechaza y habla de un rol o de un desarrollador.",
+            "do": "La aplicación de ScaleX aún está en pruebas. Pida una invitación a ScaleX, acéptela en los ajustes de Instagram y empiece de nuevo."
+          }
+        }
+      },
+      "fb": {
+        "sign_in": {
+          "name": "Iniciar sesión en Facebook",
+          "expect": "La página de Facebook, que pide su correo y contraseña. Si ya tiene la sesión iniciada, sigue adelante sola.",
+          "do": "Inicie sesión como usted, no como su página. ScaleX nunca ve su contraseña."
+        },
+        "go_on": {
+          "name": "Confirmar que es usted",
+          "expect": "El nombre ScaleX y el suyo. Si aparece el de otra persona, cierre antes la sesión en Facebook.",
+          "do": "Pulse el botón para continuar.",
+          "again": {
+            "when": "Ya lo hizo una vez y Facebook no muestra ninguna lista.",
+            "do": "No siga todavía: Facebook usaría su elección anterior. Pulse el enlace para editar los ajustes y marque lo que falta y lo que ya tenía."
+          },
+          "off": {
+            "says": "Facebook dice que esto no está disponible o que la aplicación no está activa.",
+            "do": "La aplicación de ScaleX aún está en pruebas y solo funciona para personas invitadas. Pida una invitación a ScaleX."
+          }
+        },
+        "pick": {
+          "name": "Marcar lo que ScaleX puede usar",
+          "page": {
+            "expect": "Una lista de sus páginas y después otra de sus cuentas de Instagram.",
+            "do": "Marque la página de su tienda y su Instagram, y continúe.",
+            "missing": {
+              "when": "Su página no está en la lista.",
+              "do": "No tiene control total sobre ella. Quien lo tiene le añade en los ajustes de la página, en <b>Page access</b>."
+            }
+          },
+          "ad": {
+            "expect": "Una lista de sus cuentas publicitarias, después de la de sus páginas si Facebook la pide.",
+            "do": "Marque la cuenta publicitaria donde están sus anuncios y continúe.",
+            "missing": {
+              "when": "Su cuenta publicitaria no está en la lista.",
+              "do": "No tiene ningún rol en ella. Quien la lleva le da uno en Meta y usted empieza de nuevo."
+            }
+          }
+        },
+        "permissions": {
+          "name": "Dejar todo activado",
+          "expect": "Lo que ScaleX podrá hacer, cada cosa con un interruptor. Nada se hace sin su sí.",
+          "do": "Deje todos los interruptores activados y pulse el botón para guardar o aceptar. Después volverá a ScaleX."
+        },
+        "account": {
+          "page": {
+            "name": "Elegir la página en ScaleX",
+            "expect": "Sus páginas en ScaleX. Junto a cada una pone si tiene una cuenta de Instagram vinculada.",
+            "do": "Elija la correcta y pulse <b>Permitir y conectar esta página</b>."
+          },
+          "ad": {
+            "do": "Elija la correcta y pulse <b>Permitir y conectar esta cuenta publicitaria</b>."
+          }
+        }
+      },
+      "stripe": {
+        "start": {
+          "name": "Abrir sus claves en Stripe",
+          "expect": "Una página llamada API keys con una lista. Una clave es una contraseña larga que usa un programa.",
+          "do": "Abra <link>dashboard.stripe.com/apikeys</link> y pulse <b>Create secret key</b>.",
+          "sandbox": {
+            "when": "Las claves de la lista llevan la palabra test.",
+            "do": "Es el entorno de prueba de Stripe, con ventas de práctica. Cambie antes al modo real: allí están sus ventas de verdad."
+          },
+          "older": {
+            "when": "El botón dice <b>Create restricted key</b>.",
+            "do": "Es la misma clave con su nombre antiguo. Púlselo."
+          },
+          "role": {
+            "says": "No hay ningún botón para crear una clave.",
+            "do": "Su acceso solo permite mirar. Pídaselo a un administrador o desarrollador de la cuenta de Stripe."
+          }
+        },
+        "make_key": {
+          "name": "Decir quién la usará",
+          "expect": "Una pregunta sobre cómo usará esta clave, con varias respuestas.",
+          "do": "Elija la respuesta para un servicio hecho por otra empresa. No la de un agente de IA.",
+          "level": {
+            "when": "Stripe pregunta antes por el nivel de organización o de cuenta.",
+            "do": "Elija <b>Account level</b> y la cuenta de su tienda."
+          }
+        },
+        "permissions": {
+          "name": "Elegir usted los permisos",
+          "expect": "Una página sobre lo que puede hacer la clave: una plantilla, su propia elección o acceso total.",
+          "do": "Elija los permisos personalizados. Nunca el acceso total: podría mover dinero.",
+          "name_first": {
+            "when": "Stripe pide antes un nombre.",
+            "do": "Escriba ScaleX. Lo demás no cambia."
+          }
+        },
+        "balance": {
+          "name": "Permitir leer una sola cosa",
+          "expect": "Una lista larga con todas las líneas en <b>None</b> y un buscador encima.",
+          "do": "Busque balance y ponga la línea de balance transactions en <b>Read</b>: sus ventas, reembolsos y comisiones. Deje lo demás y pase a la página siguiente.",
+          "missing": {
+            "says": "ScaleX dice después que falta un permiso de lectura.",
+            "do": "En la lista de Stripe, pulse los tres puntos junto a la clave, luego <b>Edit key</b>, y ponga esta línea en <b>Read</b>. La clave sigue siendo la misma."
+          }
+        },
+        "create": {
+          "name": "Dar nombre a la clave",
+          "expect": "Una página con un campo para el nombre y lo que puede hacer la clave. Debe figurar una sola cosa: leer.",
+          "do": "Escriba ScaleX y pulse <b>Create key</b>.",
+          "code": {
+            "when": "Stripe pide el código de su teléfono.",
+            "do": "Escríbalo. La clave nueva aparece enseguida."
+          }
+        },
+        "copy_key": {
+          "name": "Copiar la clave",
+          "expect": "La clave nueva, que empieza por rk_live_. Stripe la muestra una sola vez.",
+          "do": "Pulse la clave: así se copia. Péguela en ScaleX antes de salir de la página.",
+          "other": {
+            "says": "ScaleX dice que es otro tipo de clave.",
+            "do": "Copie la que se llama ScaleX, no las que ya estaban arriba en la lista."
+          },
+          "gone": {
+            "says": "La página se cerró y la clave está oculta.",
+            "do": "Cree otra desde el primer paso. Son dos minutos."
+          }
+        }
+      },
+      "shopify": {
+        "start": {
+          "name": "Crear una aplicación en Shopify",
+          "expect": "El Dev Dashboard de Shopify, con <b>Apps</b> en el menú de la izquierda. Su aplicación es solo un pase para ScaleX.",
+          "do": "Abra <link>dev.shopify.com/dashboard</link>, pulse <b>Apps</b> y luego <b>Create app</b> arriba a la derecha.",
+          "org": {
+            "when": "El nombre de arriba no es el de su tienda.",
+            "do": "Cambie allí a la organización de su tienda antes de crear la aplicación. Solo funciona en esa."
+          },
+          "admin": {
+            "when": "Está en el panel de su tienda, no en esa página.",
+            "do": "Abra <b>Settings</b>, <b>Apps</b>, <b>Develop apps</b> y luego <b>Build apps in Dev Dashboard</b>."
+          },
+          "role": {
+            "says": "Pone <b>No developer access yet.</b>",
+            "do": "El propietario de la tienda le da el rol <b>App developer</b> en los usuarios. Alguien de fuera no puede tenerlo: entonces lo hace el propietario."
+          },
+          "write": {
+            "expect": "El Dev Dashboard. Puede que ya esté la aplicación con la que lee ScaleX: déjela, esta es otra."
+          }
+        },
+        "name": {
+          "name": "Dar nombre a la aplicación",
+          "expect": "Dos formas de empezar. Una es <b>Start from Dev Dashboard</b>, con un campo para el nombre.",
+          "do": "Escriba allí ScaleX y pulse <b>Create</b>.",
+          "write": {
+            "do": "Escriba allí ScaleX changes, para distinguir las dos, y pulse <b>Create</b>."
+          }
+        },
+        "app_url": {
+          "name": "Rellenar la dirección de la aplicación",
+          "expect": "Un formulario largo. El primer campo es <b>App URL</b>, la dirección web de la aplicación.",
+          "do": "Copie en él <b>https://shopify.dev/apps/default-app-home</b>. Deje vacío <b>Allowed redirection URL(s)</b>."
+        },
+        "permissions": {
+          "name": "Decir qué puede ver",
+          "expect": "Más abajo, en la misma página, un campo <b>Scopes</b>: la lista de lo que puede hacer la aplicación.",
+          "do": "Escriba <b>read_orders,read_products</b> y nada más.",
+          "carts": {
+            "when": "También quiere que ScaleX ayude con las cestas que la gente dejó.",
+            "do": "Añada <b>read_customers</b> después de una coma."
+          },
+          "missing": {
+            "says": "ScaleX dice que a la aplicación le falta algo o que puede hacer demasiado.",
+            "do": "Corríjalo aquí, pulse <b>Release</b> dos veces, abra la aplicación una vez en el panel de su tienda y acepte el cambio."
+          },
+          "write": {
+            "do": "Escriba <b>write_products,write_online_store_pages</b> y nada más."
+          }
+        },
+        "release": {
+          "name": "Publicarla, dos veces",
+          "expect": "El botón <b>Release</b>. Sirve para poner en uso la aplicación. Después se abre una ventana pequeña con su propio <b>Release</b>.",
+          "do": "Pulse <b>Release</b> y luego <b>Release</b> otra vez en la ventana pequeña. Sus campos pueden quedar vacíos."
+        },
+        "customer_data": {
+          "name": "Encontrar los datos protegidos",
+          "expect": "Los <b>Settings</b> de la aplicación, con una parte llamada <b>Access requests</b>. Sin este paso, Shopify oculta sus pedidos a ScaleX.",
+          "do": "En la aplicación, abra <b>Settings</b> y pulse <b>Manage</b> junto a los datos protegidos."
+        },
+        "request": {
+          "name": "Pedir acceso a los pedidos",
+          "expect": "Tipos de datos para elegir. Los pedidos están en el primero.",
+          "do": "Elija el primer tipo y pulse <b>Request access</b>. Se concede al momento.",
+          "carts": {
+            "when": "También ha pedido las cestas que la gente dejó.",
+            "do": "Elija también la dirección de correo, en el segundo tipo. Sin ella no se puede escribir a nadie sobre su cesta."
+          },
+          "included": {
+            "when": "Pone <b>Included by default</b>.",
+            "do": "Entonces ya lo tiene. Siga con el paso siguiente."
+          },
+          "refused": {
+            "says": "ScaleX está conectado, pero no lee pedidos: Shopify dice que la aplicación no tiene permiso.",
+            "do": "Haga ahora este paso y pulse <b>Sincronizar ahora</b> en ScaleX."
+          }
+        },
+        "install": {
+          "name": "Empezar la instalación",
+          "expect": "La página principal de la aplicación, con una tarjeta <b>Installs</b>.",
+          "do": "Pulse <b>Install app</b>."
+        },
+        "pick_store": {
+          "name": "Ponerla en su tienda",
+          "expect": "Una pestaña nueva con sus tiendas y luego lo que puede ver la aplicación. Después se abre una página casi vacía: es correcto.",
+          "do": "Elija su tienda y pulse <b>Install</b>.",
+          "missing": {
+            "when": "Su tienda no está en la lista.",
+            "do": "La aplicación se creó en otra organización. Vuelva al primer paso, cambie de organización y créela de nuevo."
+          }
+        },
+        "copy_key": {
+          "name": "Copiar el Client ID",
+          "expect": "Los <b>Settings</b> de la aplicación, con una tarjeta <b>Credentials</b>: el nombre y la contraseña de la aplicación para ScaleX.",
+          "do": "Vuelva a la aplicación, abra <b>Settings</b> y copie el <b>Client ID</b> en ScaleX.",
+          "refused": {
+            "says": "ScaleX dice que ninguna aplicación tiene ese ID o que no se aceptó.",
+            "do": "Se perdió una letra o se copió otro número. Copie los dos otra vez desde <b>Credentials</b>."
+          }
+        },
+        "secret": {
+          "name": "Copiar el Client secret",
+          "expect": "La misma tarjeta. El <b>Client secret</b> está oculto hasta que lo muestra.",
+          "do": "Muestre el <b>Client secret</b> y cópielo en su propio campo de ScaleX."
+        },
+        "address": {
+          "name": "Copiar la dirección de su tienda",
+          "expect": "Las direcciones de su tienda. Una de ellas termina en .myshopify.com.",
+          "do": "En el panel de su tienda, abra <b>Settings</b> y luego <b>Domains</b>. Copie esa en ScaleX.",
+          "other": {
+            "when": "No encuentra esa página.",
+            "do": "Copie de la parte de arriba del navegador la dirección completa del panel de su tienda. ScaleX también la acepta, pero no el dominio propio de la tienda."
+          }
+        },
+        "done": {
+          "refused": {
+            "do": "Vuelva al paso <b>Pedir acceso a los pedidos</b>, hágalo y pulse <b>Sincronizar ahora</b> en ScaleX."
+          }
+        }
+      },
+      "woo": {
+        "permalinks": {
+          "name": "Comprobar cómo se escriben las direcciones",
+          "expect": "WordPress, con varias formas de escribir las direcciones de su sitio.",
+          "do": "Vaya a la dirección de su tienda con <b>/wp-admin</b> detrás e inicie sesión. Abra <b>Ajustes</b> (Settings) y luego <b>Enlaces permanentes</b> (Permalinks). Si está elegido <b>Simple</b> (Plain), elija otra opción y guarde. Si no, no cambie nada.",
+          "folded": {
+            "when": "No ve ningún menú a la izquierda, como en un teléfono.",
+            "do": "Pulse las tres líneas de arriba a la izquierda: se abre el menú."
+          }
+        },
+        "make_key": {
+          "name": "Empezar una clave nueva",
+          "expect": "Una lista de claves o una página vacía. La REST API es la puerta por la que los programas leen su tienda.",
+          "do": "Abra <b>WooCommerce</b>, <b>Ajustes</b> (Settings), <b>Avanzado</b> (Advanced) y luego <b>REST API</b>. Pulse <b>Create an API key</b> o <b>Añadir clave</b> (Add key).",
+          "missing": {
+            "when": "En el menú no está <b>WooCommerce</b>.",
+            "do": "Su acceso no lo permite. Pida a quien cuida el sitio un acceso de administrador, o que cree la clave."
+          }
+        },
+        "permissions": {
+          "name": "Permitir solo leer",
+          "expect": "Un formulario corto: descripción, usuario y permisos.",
+          "do": "Escriba ScaleX, elíjase a usted, ponga <b>Permisos</b> (Permissions) en <b>Lectura</b> (Read) y pulse <b>Generar clave de API</b> (Generate API key).",
+          "missing": {
+            "says": "ScaleX dice que falta un permiso de lectura, aunque usted lo dio.",
+            "do": "Elija a un administrador como usuario. Si sigue igual, un plugin de seguridad bloquea ScaleX: pregunte a quien cuida el sitio."
+          }
+        },
+        "copy_key": {
+          "name": "Copiar la Consumer key",
+          "expect": "Dos líneas largas. La primera empieza por ck_ y es el nombre para ScaleX. El código cuadrado no hace falta.",
+          "do": "Copie la <b>Consumer Key</b> en ScaleX. Quédese en la página: la otra línea solo se ve ahora."
+        },
+        "secret": {
+          "name": "Copiar el Consumer secret",
+          "expect": "La segunda línea, que empieza por cs_: la contraseña que le corresponde.",
+          "do": "Copie el <b>Consumer Secret</b> en su propio campo de ScaleX. No pulse <b>Revoke Key</b>.",
+          "gone": {
+            "says": "Salió de la página y la clave secreta ya no está.",
+            "do": "Cree otra clave de la misma forma y pulse <b>Revoke Key</b> en la antigua."
+          }
+        },
+        "address": {
+          "name": "Escribir la dirección de su tienda",
+          "expect": "La página principal de su tienda, con su dirección arriba en el navegador.",
+          "do": "Copie esa dirección en ScaleX, con https:// al principio.",
+          "missing": {
+            "says": "ScaleX dice que allí no encontró la REST API.",
+            "do": "Ponga solo la dirección de la página principal, no la de un producto. Si sigue igual, vuelva al primer paso."
+          }
+        }
+      },
+      "square": {
+        "start": {
+          "name": "Abrir su aplicación en Square",
+          "expect": "La página de aplicaciones de Square. Sepa esto antes: el token propio de Square lo abre todo y ScaleX solo acepta lectura, así que lo más probable es que lo rechace.",
+          "do": "Abra <link>developer.squareup.com/apps</link> con el acceso de Square del propietario. Abra su aplicación o cree una llamada ScaleX."
+        },
+        "credentials": {
+          "name": "Cambiar a la tienda real",
+          "expect": "Las <b>Credentials</b> de la aplicación, con <b>Sandbox</b> y <b>Production</b> arriba. En la sandbox solo hay ventas de práctica.",
+          "do": "Pulse <b>Production</b>."
+        },
+        "copy_key": {
+          "name": "Copiar el token de acceso",
+          "expect": "<b>Production Access token</b>, oculto. Un token es una contraseña larga para un programa.",
+          "do": "Pulse <b>Show</b> y cópielo en ScaleX.",
+          "beyond": {
+            "says": "ScaleX dice que el token permite más que leer.",
+            "do": "Es cosa de Square, no suya: su token no se puede limitar. Por ahora no hay otra forma."
+          },
+          "other": {
+            "says": "ScaleX dice que esto no es un token de acceso.",
+            "do": "La página también muestra <b>Application ID</b> y <b>Application secret</b>. Copie el que se llama <b>Production Access token</b>."
+          }
+        }
+      },
+      "meta": {
+        "start": {
+          "name": "Registrarse como desarrollador de Meta",
+          "expect": "La página de Meta para desarrolladores. No escribirá código: Meta solo da claves a quien se registra aquí.",
+          "do": "Abra <link>developers.facebook.com</link>, pulse <b>Get Started</b> y siga las páginas. Meta envía códigos a su teléfono y a su correo.",
+          "done": {
+            "when": "No hay <b>Get Started</b>, sino sus aplicaciones.",
+            "do": "Ya se registró antes. Siga con el paso siguiente."
+          }
+        },
+        "app": {
+          "name": "Crear una aplicación",
+          "expect": "Un campo para el nombre y otro para su correo. La aplicación solo guarda el permiso: nadie más la usa.",
+          "do": "Abra <link>developers.facebook.com/apps/creation</link>, escriba ScaleX y pulse <b>Next</b>."
+        },
+        "use_case": {
+          "name": "Decir para qué es",
+          "expect": "Una lista de usos posibles de una aplicación.",
+          "do": "Marque <b>Measure ad performance data with Marketing API</b> y pulse <b>Next</b>.",
+          "ads": {
+            "do": "Marque <b>Create & manage ads with Marketing API</b> y pulse <b>Next</b>."
+          },
+          "page": {
+            "do": "Marque el que trata de llevar una página, y el de Instagram si publica allí. Luego pulse <b>Next</b>."
+          },
+          "other": {
+            "when": "La lista no lo tiene.",
+            "do": "Elija <b>Other</b>, <b>Next</b>, luego <b>Business</b> y otra vez <b>Next</b>. No la de consumidores."
+          }
+        },
+        "portfolio": {
+          "name": "Elegir su portafolio",
+          "expect": "Sus portafolios. Un portafolio es la carpeta de Meta para todo lo de una empresa.",
+          "do": "Elija el que contiene su cuenta publicitaria y pulse <b>Next</b>.",
+          "page": {
+            "do": "Elija el que contiene su página y pulse <b>Next</b>."
+          },
+          "none": {
+            "when": "No hay ninguno para elegir.",
+            "do": "Cree uno con el botón que ofrece Meta. Sin portafolio no se puede crear la clave."
+          }
+        },
+        "dashboard": {
+          "name": "Terminar la aplicación",
+          "expect": "Un resumen de lo que eligió.",
+          "do": "Pulse <b>Next</b> hasta ver <b>Go to dashboard</b> y púlselo. La aplicación está lista."
+        },
+        "system_users": {
+          "name": "Encontrar los usuarios del sistema",
+          "expect": "Los ajustes de su portafolio, con su nombre arriba a la izquierda. Un usuario del sistema es un acceso para un programa, no para una persona.",
+          "do": "Abra <link>business.facebook.com/settings</link>, pulse <b>Users</b> y luego <b>System users</b>.",
+          "other": {
+            "when": "El nombre de arriba a la izquierda es de otra empresa.",
+            "do": "Pulse el nombre y cambie al portafolio donde creó la aplicación."
+          },
+          "none": {
+            "says": "<b>System users</b> no está en el menú.",
+            "do": "Necesita el control total del portafolio: pregunte a quien lo tiene. Meta no lo da a todas las empresas. Si esa persona tampoco lo ve, este camino no está disponible para usted."
+          }
+        },
+        "new_user": {
+          "name": "Crear un usuario del sistema",
+          "expect": "Una lista, vacía la primera vez, y luego una ventana pequeña con un nombre y un rol.",
+          "do": "Pulse <b>Add</b>, escriba ScaleX, elija <b>Employee</b> y pulse <b>Create system user</b>."
+        },
+        "assign_app": {
+          "name": "Darle su aplicación",
+          "expect": "El usuario nuevo, con sus botones. Luego una ventana con tipos de cosas a la izquierda.",
+          "do": "Pulse <b>Assign assets</b>, luego <b>Apps</b>, su aplicación y <b>Manage app</b>. Pulse otra vez <b>Assign assets</b> para guardar.",
+          "missing": {
+            "when": "Su aplicación no está.",
+            "do": "Espere unos minutos y vuelva a cargar la página. Si sigue sin estar, la aplicación se creó en otro portafolio."
+          }
+        },
+        "reader": {
+          "name": "Darle su cuenta publicitaria",
+          "expect": "La misma ventana. Esta vez le da los anuncios para mirar.",
+          "do": "Pulse <b>Assign assets</b>, luego <b>Ad accounts</b> y la suya. Active solo el permiso de ver resultados y guarde.",
+          "missing": {
+            "when": "Su cuenta publicitaria no está.",
+            "do": "Es de una persona o de una agencia. Añádala en <b>Accounts</b>, <b>Ad accounts</b>, o pida a la agencia que la comparta con su portafolio."
+          },
+          "ads": {
+            "expect": "La misma ventana. Esta vez le da los anuncios que ScaleX puede cambiar cuando usted diga que sí.",
+            "do": "Pulse <b>Assign assets</b>, luego <b>Ad accounts</b> y la suya. Active el permiso para llevar anuncios, no el control total, y guarde."
+          },
+          "page": {
+            "name": "Darle su página",
+            "expect": "La misma ventana. Esta vez le da la página donde ScaleX puede publicar cuando usted diga que sí.",
+            "do": "Pulse <b>Assign assets</b>, luego <b>Pages</b> y la suya, y active el permiso para publicar. Guarde y haga lo mismo con su Instagram.",
+            "missing": {
+              "when": "Su página no está.",
+              "do": "Aún no está en este portafolio. Añádala en los mismos ajustes, en <b>Accounts</b>, <b>Pages</b>."
+            }
+          }
+        },
+        "make_key": {
+          "name": "Empezar la clave",
+          "expect": "Una ventana que pregunta qué aplicación y luego cuánto dura la clave. Meta llama token a la clave.",
+          "do": "Pulse <b>Generate token</b> y elija su aplicación. En la duración, elija que no caduque si Meta lo ofrece.",
+          "sixty": {
+            "when": "Meta solo ofrece sesenta días.",
+            "do": "Acéptelo. Cuando termine, ScaleX le avisa y usted crea otra clave desde este paso."
+          },
+          "none": {
+            "says": "No hay ninguna aplicación para elegir, o ningún permiso.",
+            "do": "El usuario aún no tiene su aplicación. Repita el paso que se la da, espere unos minutos y vuelva a cargar la página."
+          },
+          "back": {
+            "when": "Vuelve más tarde a por una clave nueva.",
+            "do": "Abra <link>business.facebook.com/settings</link>, <b>Users</b>, <b>System users</b> y pulse ScaleX. Ahí está el botón."
+          }
+        },
+        "permissions": {
+          "name": "Marcar un solo permiso",
+          "expect": "Una lista larga de nombres con casillas.",
+          "do": "Marque <b>ads_read</b> y nada más. Si hay otro marcado, desmárquelo.",
+          "beyond": {
+            "says": "ScaleX dice que la clave permite más que leer.",
+            "do": "Había otra casilla marcada. Cree una clave nueva desde el paso anterior, solo con <b>ads_read</b>."
+          },
+          "own": {
+            "name": "Marcar los permisos indicados",
+            "do": "Marque exactamente los que ScaleX indica en esta tarjeta. Ni más ni menos."
+          }
+        },
+        "copy_key": {
+          "name": "Copiar el token",
+          "expect": "Una línea larga de letras. Meta la muestra una sola vez.",
+          "do": "Pulse <b>Generate token</b> y copie la línea en ScaleX enseguida.",
+          "again": {
+            "when": "Meta pide antes su contraseña o un código.",
+            "do": "Póngalo en la página de Meta, nunca en ScaleX. Volverá al mismo sitio."
+          },
+          "refused": {
+            "says": "ScaleX dice que el token no se aceptó.",
+            "do": "Se perdió una parte al copiar o ya caducó. El anterior no se puede volver a ver: cree otro."
+          }
+        },
+        "number": {
+          "name": "Copiar el número de su cuenta publicitaria",
+          "expect": "Sus anuncios, con el nombre y el número de la cuenta publicitaria en la lista de arriba.",
+          "do": "Abra <link>adsmanager.facebook.com</link> y copie el número en ScaleX.",
+          "hidden": {
+            "when": "No ve el número.",
+            "do": "Mire la dirección en la parte de arriba del navegador: está después de act=, hasta el signo siguiente."
+          },
+          "other": {
+            "says": "ScaleX dice que la clave no puede leer esta cuenta publicitaria.",
+            "do": "Compare el número con la cuenta publicitaria que dio al usuario ScaleX en Meta. Tienen que ser iguales."
+          },
+          "page": {
+            "name": "Copiar el número de su página",
+            "expect": "Su página en Facebook. Su número se llama <b>Page ID</b> y solo tiene cifras.",
+            "do": "Pulse el nombre de la página y luego <b>Transparency and privacy policy</b>. Copie en ScaleX el número de <b>Page ID</b>.",
+            "insta": {
+              "when": "ScaleX tiene también un campo para el número de Instagram.",
+              "do": "Déjelo vacío si solo publica en Facebook. El número está junto a la cuenta de Instagram en los ajustes de su portafolio."
+            }
+          }
+        }
+      },
+      "bank": {
+        "start": {
+          "name": "Abrir sus extractos en el banco",
+          "expect": "La página de su banco y su cuenta con lo que entró y salió.",
+          "do": "Abra la cuenta y busque la palabra extractos, movimientos o exportar."
+        },
+        "period": {
+          "name": "Elegir las fechas",
+          "expect": "Dos fechas: desde y hasta.",
+          "do": "Elija los últimos meses, hasta hoy. ScaleX lee como mucho un año cada vez."
+        },
+        "format": {
+          "name": "Descargar el archivo en CSV",
+          "expect": "Tipos de archivo para elegir. CSV es una lista simple que un programa puede leer.",
+          "do": "Elija <b>CSV</b>, no PDF ni Excel, y descárguelo. No lo abra antes: Excel cambia las fechas.",
+          "excel": {
+            "when": "El banco solo da Excel.",
+            "do": "Ábralo y guarde una copia en CSV, en Archivo, Guardar como."
+          },
+          "packed": {
+            "when": "El archivo termina en .zip.",
+            "do": "Está comprimido. Ábralo: el archivo .csv está dentro."
+          }
+        },
+        "file": {
+          "name": "Elegir el archivo en ScaleX"
+        },
+        "currency": {
+          "name": "Indicar la moneda",
+          "expect": "El nombre del archivo aparece en ScaleX y, debajo, <b>Moneda de la cuenta</b>.",
+          "do": "Escriba las tres letras que usa su banco. Deje las demás preguntas como están."
+        },
+        "done": {
+          "name": "Importado en ScaleX",
+          "stands": "importado",
+          "picture": "ScaleX: el extracto está elegido e importado",
+          "expect": "ScaleX dice cuántas filas y días leyó, y el último saldo.",
+          "do": "Pulse <b>Importar este extracto</b>.",
+          "balance": {
+            "says": "ScaleX dice que no encontró una columna de saldo.",
+            "do": "El archivo solo tiene importes. En el banco, descargue el extracto, no la lista de pagos."
+          },
+          "lines": {
+            "says": "ScaleX dice que no encontró una columna de fecha, aunque hay fechas.",
+            "do": "El banco puso líneas encima de los nombres de las columnas. Abra el archivo en un editor de texto simple, copie desde los nombres hasta el final y péguelo en ScaleX."
+          },
+          "dates": {
+            "says": "ScaleX dice que una fecha se puede leer de dos formas.",
+            "do": "Indique si va primero el día o el mes e importe otra vez."
+          }
+        },
+        "pick": "(los extractos de su banco)",
+        "from": "(desde)",
+        "to": "(hasta)",
+        "statement": "Extracto bancario"
+      }
     }
   },
   "landing": {
@@ -6281,7 +7539,12 @@
       }
     },
     "wholeBusiness": "El propio negocio",
-    "again": "Reintentar"
+    "again": "Reintentar",
+    "job": {
+      "get_noticed": "alcance",
+      "build_trust": "confianza",
+      "ask_for_the_sale": "venta"
+    }
   },
   "customers": {
     "meta": {
@@ -7855,7 +9118,8 @@
       "perSaleOneItem": "costes por artículo + costes por pedido + precio × parte de cada venta: supone un artículo por pedido",
       "aov": "ingresos mensuales ÷ pedidos mensuales",
       "cpa": "gasto en anuncios ÷ (pedidos × ({one} − tasa de repetición))",
-      "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)"
+      "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)",
+      "blendedTakings": "Σ(margen de la oferta × precio × unidades vendidas) ÷ Σ(precio × unidades vendidas)"
     },
     "live": {
       "label": "Lo que le queda de cada venta",
@@ -8088,7 +9352,8 @@
       "specialValue": "{categories}: se aplica la segmentación restringida de Meta",
       "note": "Nota",
       "createsPaused": "Se crea en pausa; activarlo requiere una aprobación aparte; los objetos creados no se pueden eliminar, solo pausar.",
-      "goLiveNote": "Activa el anuncio, su conjunto de anuncios y después la campaña. Volver a pausarlo detiene el gasto."
+      "goLiveNote": "Activa el anuncio, su conjunto de anuncios y después la campaña. Volver a pausarlo detiene el gasto.",
+      "link": "Enlace"
     },
     "span": {
       "over": "en {days, plural, one {# día} many {# días} other {# días}}",
@@ -8096,6 +9361,20 @@
     },
     "evidence": {
       "noSource": "sin fuente registrada"
+    },
+    "adWhy": {
+      "loses": "Con un margen del {margin} %, el punto de equilibrio es un retorno de {even} ({whole} ÷ {margin}). Esta campaña ha tenido un retorno de {roas}, así que pierde dinero.",
+      "more": "Con un margen del {margin} %, el punto de equilibrio es un retorno de {even} ({whole} ÷ {margin}). Esta campaña ha tenido un retorno de {roas}. El límite propio de ScaleX para gastar más es {from}.",
+      "sum": "Con un margen del {margin} %, el punto de equilibrio es un retorno de {even} ({whole} ÷ {margin}). Esta campaña ha tenido un retorno de {roas}.",
+      "never": "Con un margen del {margin} %, ningún retorno paga un anuncio: cada venta cuesta tanto como ingresa, o más.",
+      "lossAtAny": "Por debajo de un retorno de {even}, un anuncio pierde dinero con cualquier margen. El suyo aún no está registrado.",
+      "notKnown": "Su margen no está registrado, así que no se puede calcular el punto de equilibrio.",
+      "offer": "Es el margen de «{name}», lo que vende este anuncio.",
+      "two": "Hay dos márgenes registrados: un margen del {stated} % en su respuesta y otro del {computed} % según sus precios y costes. Se usa el más prudente.",
+      "fromPrices": "sus precios y costes",
+      "condition": "un retorno de la inversión publicitaria de {even}, con un margen del {margin} %",
+      "conditionNotKnown": "no se conoce hasta que su margen esté registrado",
+      "saleCosts": "El {margin} % es su margen del {before} % menos el {costs} % que se llevan de cada venta las comisiones de tarjeta, el embalaje y el envío."
     },
     "duration": {
       "s": "{s} s",
@@ -9045,7 +10324,8 @@
         "computed": "calculado a partir de sus ofertas: {formula}",
         "formulaDefault": "precio menos coste de entrega",
         "stated": "tal como me lo indicó (su margen bruto)",
-        "needs": "su margen bruto, o lo que le cuesta entregar cada producto; así se puede calcular el beneficio"
+        "needs": "su margen bruto, o lo que le cuesta entregar cada producto; así se puede calcular el beneficio",
+        "lessSaleCosts": "{source}, menos el {costs} de cada venta que se llevan las comisiones de tarjeta, el embalaje y el envío"
       },
       "aov": {
         "measured": "ingresos ÷ pedidos en {count, plural, one {# día medido} many {# días medidos} other {# días medidos}} de los últimos {window}, mitad central",
@@ -9778,7 +11058,9 @@
       "onTheTable": "{count, plural, one {# propuesta pendiente} many {# propuestas pendientes} other {# propuestas pendientes}}, del escenario base al optimista, al mes: {parts}",
       "adsAllPaidPlatforms": "cada campaña recuperó al menos lo que costó, según la atribución de su plataforma ({count, plural, one {# campaña} many {# campañas} other {# campañas}})",
       "adsLoserGoogle": "{campaign} en Google Ads: gastó {spent}, Google le atribuye {value} en valor de conversión (rendimiento {roas}) → {loss}",
-      "adsLoserTikTok": "{campaign} en TikTok Ads: gastó {spent}, TikTok le atribuye {value} en valor de compra (rendimiento {roas}) → {loss}"
+      "adsLoserTikTok": "{campaign} en TikTok Ads: gastó {spent}, TikTok le atribuye {value} en valor de compra (rendimiento {roas}) → {loss}",
+      "adsAllEarned": "cada campaña ganó al menos lo que costó, contando lo que le queda de una venta ({count, plural, one {# campaña} many {# campañas} other {# campañas}})",
+      "adsLoserKept": "{campaign}: gastó {spent}, {platform} le atribuye {value}, de lo que le quedan {kept} con un margen del {margin} % → {loss}"
     },
     "basisNote": {
       "capacity": "a partir de una capacidad {basis, select, ESTIMATED {estimada} other {declarada}} por usted ({perWeek} a la semana)",
@@ -9814,7 +11096,8 @@
       "adsCampaignGoogleLosing": "{campaign} en Google Ads gastó {spent}, Google le atribuye {value} ({roas}), pierde dinero",
       "adsPlatformsEach": "Gasto frente al valor que atribuye cada plataforma, por campaña, del {from} al {to}: {campaigns}. Pierde dinero si el rendimiento es inferior a {even}.",
       "adsCampaignTikTok": "{campaign} en TikTok Ads gastó {spent}, TikTok le atribuye {value} ({roas})",
-      "adsCampaignTikTokLosing": "{campaign} en TikTok Ads gastó {spent}, TikTok le atribuye {value} ({roas}), pierde dinero"
+      "adsCampaignTikTokLosing": "{campaign} en TikTok Ads gastó {spent}, TikTok le atribuye {value} ({roas}), pierde dinero",
+      "adsNever": "Gasto frente al valor que atribuye cada plataforma, por campaña, del {from} al {to}: {campaigns}. Con su margen, ningún rendimiento paga un anuncio."
     }
   },
   "watchNoticed": {
@@ -10284,6 +11567,13 @@
         "winback": "{count, plural, one {Recuperar a {n} cliente inactivo que aceptó recibir correos} many {Recuperar a {n} clientes inactivos que aceptaron recibir correos} other {Recuperar a {n} clientes inactivos que aceptaron recibir correos}}",
         "vip": "{count, plural, one {Dar las gracias a su {n} mejor cliente} many {Dar las gracias a sus {n} mejores clientes} other {Dar las gracias a sus {n} mejores clientes}}",
         "cart": "{count, plural, one {Recordar a {n} comprador que dejó un carrito esta semana y aceptó recibir correos} many {Recordar a {n} compradores que dejaron un carrito esta semana y aceptaron recibir correos} other {Recordar a {n} compradores que dejaron un carrito esta semana y aceptaron recibir correos}}"
+      },
+      "case": {
+        "winbackBase": "Algunos vuelven; la comprobación posterior cuenta los pedidos que siguen.",
+        "downside": "Nadie responde y algunos se dan de baja (se respeta al momento y para siempre).",
+        "winbackUpside": "Vuelven a comprar. Sus datos recogen hasta ahora {count, plural, one {{n} pedido} many {{n} pedidos} other {{n} pedidos}} de estas personas.",
+        "winbackUpsideUnknown": "Vuelven a comprar. Sus datos no recogen cuántos pedidos hicieron antes.",
+        "winbackUpsideEarlier": "Recuperar a un cliente inactivo cuesta menos que ganar a un desconocido."
       }
     },
     "compliance": {
@@ -10581,9 +11871,9 @@
         "requestFailedSaid": "{provider}: la solicitud ha fallado. {message}",
         "throttled": "{provider}: sigue limitado tras {attempts, plural, one {# intento} many {# intentos} other {# intentos}}",
         "busy": "{provider}: sigue con límite de frecuencia o no disponible tras {attempts, plural, one {# intento} many {# intentos} other {# intentos}}",
-        "stripeFullAccess": "esa es una clave secreta de acceso completo, que puede mover dinero. Cree en su lugar una clave restringida con acceso de lectura",
-        "stripePublishable": "esa es una clave publicable, que no puede leer pagos. Cree en su lugar una clave restringida",
-        "stripeNotRestricted": "eso no parece una clave restringida de Stripe. Empiezan por rk_test_ o rk_live_",
+        "stripeFullAccess": "esa es una clave secreta de acceso completo, que puede mover dinero. Cree en su lugar otra clave secreta en Stripe con permisos personalizados",
+        "stripePublishable": "esa es una clave publicable, que no puede leer pagos. Cree en su lugar una clave secreta en Stripe con permisos personalizados",
+        "stripeNotRestricted": "eso no parece una clave de Stripe con permisos personalizados. Empiezan por rk_test_ o rk_live_",
         "stripeRejected": "{provider}: no se ha aceptado esa clave. Puede estar mal escrita, revocada o caducada",
         "keyMissing": "{provider}: a la clave le falta un permiso de lectura",
         "stripeMissingSaid": "{provider}: a la clave le falta un permiso de lectura. Stripe dice: {message}",
@@ -10642,7 +11932,8 @@
         "metaRejected": "{provider}: no se ha aceptado ese token. Puede haber caducado o haberse revocado",
         "metaCantRead": "{provider}: el token no puede leer la cuenta publicitaria act_{account}. Asigne la cuenta publicitaria al usuario del sistema y dé al token ads_read",
         "metaNeedsAdsRead": "{provider}: el token necesita el permiso ads_read",
-        "metaPerms": "{provider}: no se han podido leer los permisos del token"
+        "metaPerms": "{provider}: no se han podido leer los permisos del token",
+        "shopifyProtected": "{provider}: la aplicación todavía no puede leer los pedidos. En sus Settings, elija Manage junto a los datos protegidos de clientes y después Request access"
       },
       "posting": {
         "tiktokAuth": "TikTok ya no acepta el inicio de sesión de ScaleX. Vuelva a conectar TikTok en Plataformas conectadas.",
@@ -12371,6 +13662,227 @@
       "buffer": "Colchón",
       "weeks": "{count} sem",
       "horizon": "Horizonte"
+    },
+    "firstDayScreen": {
+      "gain": "más beneficio al mes, estimado",
+      "swing": "cambio en el beneficio al mes, estimado",
+      "upTo": "hasta {amount}",
+      "price": "Una venta trae",
+      "costs": "Costes",
+      "leaves": "Queda",
+      "now": "Sus ventas al mes",
+      "coverBills": "{count, plural, one {cubre} many {cubren} other {cubren}} sus facturas de {bills}",
+      "cover": "Sus ventas y lo que cubre sus facturas",
+      "connect": "Qué conectar primero",
+      "opening": {
+        "keeps": "{name} cubre sus facturas con el {share} de sus ventas",
+        "short": "{name} cubre el {share} de sus facturas",
+        "even": "{name} cubre justo sus facturas cada mes"
+      },
+      "each": "De cada venta",
+      "nowMoney": "Sus ingresos al mes",
+      "coverMoney": "cubren sus facturas de {bills}"
+    },
+    "firstDay": {
+      "basis": {
+        "answers": "De sus respuestas",
+        "worked_out": "Calculado con sus respuestas",
+        "diagnosis": "De su primer diagnóstico"
+      },
+      "step": {
+        "answer": "Responder"
+      },
+      "who": {
+        "b2c": "particulares",
+        "b2b": "empresas",
+        "both": "particulares y empresas"
+      },
+      "where": {
+        "local": "de su zona",
+        "national": "de todo el país",
+        "international": "de varios países",
+        "mixed": "de dentro y fuera del país"
+      },
+      "you": {
+        "title": {
+          "name": "{name}",
+          "place": "{name}, {place}"
+        },
+        "line": {
+          "full": "{offers}, para {who} {where}.",
+          "who": "{offers}, para {who}.",
+          "where": "{offers}, para clientes {where}.",
+          "offers": "{offers}.",
+          "said": "«{said}»"
+        },
+        "next": "Ver sus respuestas",
+        "ask": {
+          "name": {
+            "title": "¿Cómo se llama su negocio?",
+            "line": "Una respuesta y esta página hablará de su negocio."
+          },
+          "does": {
+            "title": "¿A qué se dedica {name}?",
+            "line": "Unas frases y esta página hablará de su negocio."
+          }
+        }
+      },
+      "money": {
+        "title": {
+          "found": "{finding}",
+          "finance": "Mire primero sus precios y costes",
+          "marketing": "Mire primero su marketing",
+          "sales": "Mire primero cómo vende",
+          "operations": "Mire primero el trabajo diario",
+          "product": "Mire primero lo que vende",
+          "customers": "Mire primero a sus clientes"
+        },
+        "line": {
+          "gain": "{first}: entre {low} y {high} más al mes, según la estimación.",
+          "gainOnly": "Entre {low} y {high} más al mes, según la estimación. El informe dice cómo.",
+          "upTo": "{first}: hasta {high} más al mes, según la estimación.",
+          "upToOnly": "Hasta {high} más al mes, según la estimación. El informe dice cómo.",
+          "swing": "{first}: entre {low} menos y {high} más al mes, según la estimación.",
+          "swingOnly": "Entre {low} menos y {high} más al mes, según la estimación. El informe dice cómo.",
+          "first": "Haga esto primero: {first}.",
+          "open": "Su informe dice por qué y qué hacer primero."
+        },
+        "next": "Ver cómo",
+        "ask": {
+          "report": {
+            "title": "Ahora toca su primer diagnóstico",
+            "line": "Encuentra dónde se le escapa el dinero y qué hacer primero.",
+            "next": "Obtener mi diagnóstico"
+          },
+          "more": {
+            "title": "¿Dónde se le escapa el dinero?",
+            "line": "Una respuesta más y su próximo diagnóstico podrá decirlo."
+          }
+        }
+      },
+      "sale": {
+        "title": {
+          "one": "Cada {offer} le deja {leaves}",
+          "average": "Una venta media le deja unos {leaves}",
+          "oneLoss": "Cada {offer} le hace perder {loss}",
+          "averageLoss": "Una venta media le hace perder {loss}",
+          "margin": "De cada venta le queda cerca del {percent}"
+        },
+        "line": {
+          "over": "{cover, plural, one {# venta al mes cubre} many {# de ventas al mes cubren} other {# ventas al mes cubren}} sus facturas de {bills}. Ahora hace {now, number}.",
+          "under": "{cover, plural, one {Hace falta # venta} many {Hacen falta # de ventas} other {Hacen falta # ventas}} al mes para cubrir sus facturas de {bills}. Ahora hace {now, number}.",
+          "cover": "{cover, plural, one {# venta al mes cubre} many {# de ventas al mes cubren} other {# ventas al mes cubren}} sus facturas de {bills}.",
+          "takeOver": "Unos {needed} al mes cubren sus facturas de {bills}. Usted ingresa {now}.",
+          "takeUnder": "Hacen falta unos {needed} al mes para cubrir sus facturas de {bills}. Usted ingresa {now}.",
+          "takeCover": "Unos {needed} de ventas al mes cubren sus facturas de {bills}.",
+          "noBills": "No tiene facturas mensuales, así que no se descuenta nada más.",
+          "bills": "Diga qué paga cada mes y calculo las ventas que lo cubren.",
+          "billWithout": "Una factura mensual está incompleta. Complétela y calculo las ventas que las cubren todas.",
+          "others": "Complete el resto de lo que vende y calculo las ventas que cubren sus facturas.",
+          "loss": "El precio no cubre lo que cuesta. Cambie primero uno de los dos."
+        },
+        "next": {
+          "price": "Probar otro precio",
+          "report": "Ver las cifras"
+        },
+        "ask": {
+          "offers": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Haga la lista de lo que vende, con precio y coste, y lo calculo."
+          },
+          "price": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Indique el precio de {offer} y empiezo a calcularlo."
+          },
+          "cost": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Diga cuánto le cuesta {offer} y lo calculo."
+          },
+          "perSale": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Un gasto de cada venta está incompleto. Complételo y lo calculo."
+          },
+          "currency": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Dé sus precios en la moneda en que paga sus facturas y lo calculo."
+          }
+        }
+      },
+      "ready": {
+        "title": "{count, plural, one {Lex tiene # cosa lista para usted} many {Lex tiene # de cosas listas para usted} other {Lex tiene # cosas listas para usted}}",
+        "line": "No hay que conectar nada, y nada sale sin su sí.",
+        "decision": {
+          "title": "Su primera decisión",
+          "line": "{summary}",
+          "lineLong": "Lea lo que propone Lex y diga sí o no.",
+          "step": "Decidir"
+        },
+        "plan": {
+          "title": "Un plan de marketing para las próximas cuatro semanas",
+          "titleDraft": "Su plan de marketing está hecho",
+          "titleRunning": "Su plan de marketing está en marcha",
+          "line": "Empieza con {offer}, por {channel}.",
+          "lineOffer": "Empieza con {offer}.",
+          "step": "Prepararlo",
+          "stepDraft": "Leerlo",
+          "stepRunning": "Verlo"
+        },
+        "site": {
+          "title": "Una revisión de su sitio web",
+          "line": "Con qué rapidez se abre {site} y qué falla en él.",
+          "step": "Revisar mi sitio web"
+        },
+        "price": {
+          "title": "Lo que aguanta un precio más alto",
+          "line": "{offer} con un {percent} más: aunque venda {fewer, plural, one {# menos} many {# menos} other {# menos}} al mes, gana lo mismo.",
+          "step": "Probarlo"
+        },
+        "ask": {
+          "offers": {
+            "title": "¿Por dónde empieza Lex?",
+            "line": "Haga la lista de lo que vende y Lex podrá preparar su plan de marketing."
+          }
+        }
+      },
+      "connect": {
+        "calendar": {
+          "title": "Añada su agenda de reservas",
+          "line": "Vea ausencias, horas llenas y huecos libres, semana a semana."
+        },
+        "shop": {
+          "title": "Conecte su tienda en línea",
+          "line": "Vea qué se vende de verdad, día a día, en lugar de estimaciones."
+        },
+        "named": {
+          "title": "Conecte {name}"
+        },
+        "till": {
+          "title": "Conecte su caja o añada un archivo del banco",
+          "line": "Vea lo que ingresa de verdad, día a día."
+        },
+        "payments": {
+          "line": "Vea sus pagos y reembolsos reales, día a día."
+        },
+        "bank": {
+          "title": "Añada su extracto bancario",
+          "line": "Vea lo que entra y sale de verdad, mes a mes."
+        },
+        "done": {
+          "title": "Sus cifras reales están llegando",
+          "line": "Sustituyen a sus estimaciones."
+        },
+        "step": {
+          "file": "Añadir el archivo",
+          "connect": "Conectar",
+          "see": "Ver qué se lee"
+        },
+        "ask": {
+          "type": {
+            "title": "¿Qué tipo de negocio es?",
+            "line": "Entonces le digo qué conviene conectar primero."
+          }
+        }
+      }
     }
   },
   "landingV2": {
@@ -12698,6 +14210,13 @@
     "waiting": "{count, plural, one {# esperando su decisión} many {# esperando su decisión} other {# esperando su decisión}}",
     "unanswered": "{count, plural, one {# esperando respuesta} many {# esperando respuesta} other {# esperando respuesta}}",
     "tools": {
+      "plan": {
+        "line": "A quién primero, con qué, dónde y por cuánto, para las próximas cuatro semanas.",
+        "go": "Ver mi plan",
+        "s1": "Responda lo que aún falta",
+        "s2": "Dé su aprobación al plan",
+        "s3": "Diga sí a cada publicación, correo y anuncio por separado"
+      },
       "posts": {
         "line": "Publicaciones para las próximas semanas, planificadas y redactadas.",
         "go": "Planificar mis publicaciones",
@@ -12886,14 +14405,25 @@
     "team": "Quién puede iniciar sesión",
     "mandates": "Quién puede ayudar con su negocio",
     "assistant": {
-      "title": "El nombre de su asistente",
-      "label": "Nombre",
+      "title": "Su asistente",
+      "label": "¿Cómo se llamará?",
       "note": "Déjelo vacío para volver al nombre habitual.",
       "why": {
         "long": "Use {max} letras como máximo.",
         "letters": "Use solo letras. Puede haber un espacio o un guion entre ellas.",
         "reserved": "Ese nombre no se puede usar. Elija otro.",
         "failed": "No se ha guardado. Inténtelo de nuevo."
+      },
+      "talk": {
+        "label": "¿Cómo debe hablar?",
+        "short": "Breve",
+        "friendly": "Cercano",
+        "reasons": "Con motivos",
+        "example": {
+          "short": "«Suba el precio del juego de tazas. Deja muy poco.»",
+          "friendly": "«Su juego de tazas trabaja mucho y deja muy poco. Subamos su precio.»",
+          "reasons": "«Suba el precio del juego de tazas. Su coste ha subido y el precio no.»"
+        }
       }
     }
   },
@@ -13115,6 +14645,832 @@
       "list": "Con uno basta para empezar.",
       "closest": "Elija lo que más se acerque.",
       "guess": "Basta con lo que usted crea más probable."
+    }
+  },
+  "marketingPlan": {
+    "meta": {
+      "title": "Plan de marketing · ScaleX"
+    },
+    "title": "Su plan de marketing",
+    "head": {
+      "none": "Aún no hay plan de marketing",
+      "ended": "Su último plan ha terminado",
+      "both": "Primero {who}, por {channel}",
+      "who": "Primero {who}",
+      "channel": "Cuatro semanas por {channel}",
+      "open": "A su plan le faltan respuestas"
+    },
+    "status": {
+      "draft": "Borrador, del {from} al {to}",
+      "approved": "Aprobado, del {from} al {to}"
+    },
+    "empty": "A quién primero, con qué, dónde y por cuánto, para cuatro semanas.",
+    "act": {
+      "draw_up": "Preparar mi plan",
+      "again": "Volver a preparar",
+      "approve": "Aprobar el plan",
+      "end": "Terminar el plan",
+      "endAsk": "¿Terminar este plan ahora?",
+      "keep": "Mantener el plan",
+      "aside": "Ahora no"
+    },
+    "approveNote": "Cada publicación, correo y anuncio sigue pidiendo su propio sí.",
+    "outdated": "Ha cambiado algo en lo que se basa este plan.",
+    "viewer": "Solo un propietario o un gestor puede decidirlo.",
+    "failed": "No se ha podido hacer. Inténtelo de nuevo.",
+    "part": {
+      "goal": "Objetivo",
+      "audience": "A quién primero",
+      "offer": "Con qué",
+      "channels": "Dónde",
+      "money": "Por cuánto",
+      "test": "Qué se prueba"
+    },
+    "missing": "Aún no se sabe",
+    "open": "Aún no está en el plan",
+    "answer": "Responder",
+    "answerFor": "Responder: {part}",
+    "near": "{who}, en un radio de {km} km",
+    "way": {
+      "as_it_is": "{name}, tal como está",
+      "bundle": "{name}, en un paquete",
+      "first_visit": "{name}, para la primera visita",
+      "guarantee": "{name}, con garantía"
+    },
+    "leave": "Por ahora se dejan ({count})",
+    "money": {
+      "none": "Sin gasto en anuncios",
+      "budget": "{amount} para la prueba de anuncios.",
+      "lose": "Puede perderlo todo.",
+      "profit": "Beneficio por primer pedido",
+      "breakEven": "Retorno en el punto de equilibrio",
+      "back": "{back} de vuelta por cada {spent} gastados",
+      "ceiling": "Su límite mensual"
+    },
+    "test": {
+      "lines": "{measure}: con {pass} o más ha funcionado, por debajo de {stop} se para.",
+      "measure": {
+        "orders": "Pedidos",
+        "enquiries": "Consultas",
+        "visits": "Visitas",
+        "roas": "Retorno de los anuncios"
+      },
+      "what": {
+        "one_ad": "Un anuncio de {offer}, revisado a los {days, number} días.",
+        "main_channel": "{offer} en {channel} durante {weeks, number} semanas."
+      },
+      "called": {
+        "first": "{measure}: con {pass} o más basta para darlo por bueno. Por debajo de {stop} es claramente peor. Entre medias está demasiado igualado: cambie una cosa y pruebe otra vez.",
+        "firstLow": "{measure}: con {pass} o más basta para darlo por bueno. Con menos está demasiado igualado: cambie una cosa y pruebe otra vez.",
+        "second": "{measure}: con {pass} o más basta para darlo por bueno. Por debajo de {stop} es claramente peor. Es el segundo intento, así que entre medias también se para.",
+        "secondLow": "{measure}: con {pass} o más basta para darlo por bueno. Es el segundo intento, así que con menos se para."
+      }
+    },
+    "weeks": {
+      "title": "Las cuatro semanas",
+      "week": "Semana {n}",
+      "span": "{from} a {to}",
+      "read": "Los resultados se leen el {day}."
+    },
+    "jobs": {
+      "get_noticed": "Para darse a conocer",
+      "build_trust": "Para generar confianza",
+      "ask_for_the_sale": "Para pedir la venta",
+      "count": "{count, plural, one {# pieza} many {# piezas} other {# piezas}}"
+    },
+    "channel": "{name}, {count, plural, one {# pieza} many {# piezas} other {# piezas}} por semana",
+    "because": {
+      "goal_yours": "Su propio objetivo, el primero en el que el marketing puede ayudar.",
+      "audience_only_group": "El único grupo de clientes que indicó.",
+      "audience_worth_most": "Los que más valen al año: lo que gastan por las veces que compran.",
+      "audience_buys_offer": "Usted dijo que son quienes más compran {offer}.",
+      "audience_spends_most": "Son los que más gastan en cada compra.",
+      "audience_typical": "Así describió a su cliente habitual.",
+      "audience_near": "Usted dijo que vienen de un radio de {km, number} km.",
+      "offer_earns_most": "Es lo que más le deja: queda el {margin, number} % del precio y se venden unos {volume, number} al mes.",
+      "offer_best_seller": "Usted lo indicó como lo que más vende.",
+      "offer_only": "Lo único que vende ahora.",
+      "offer_sells_most": "Es lo que más se vende: unos {volume, number} al mes.",
+      "way_first_visit": "Los clientes acuden a usted, así que ofrezca la primera visita.",
+      "way_guarantee": "Su propia política de reembolso, dicha desde el principio.",
+      "channel_found_here": "Usted dijo que los clientes le encuentran aquí.",
+      "channel_sells_most": "Usted dijo que es el que más ventas trae.",
+      "channel_sales": "Unas {sales, number} ventas al mes vienen de aquí.",
+      "channel_posts_did_well": "Aquí, más publicaciones suyas fueron mejor de lo habitual que peor.",
+      "channel_best_post": "Su mejor publicación hasta ahora fue aquí.",
+      "channel_only": "El único canal que tiene para publicaciones o correos periódicos.",
+      "leave_sells_too_little": "Usted dijo que vende menos de lo que debería.",
+      "leave_not_named": "Ninguna de sus respuestas dice que vengan clientes de aquí.",
+      "leave_later": "Se deja para más adelante, para dedicar el tiempo a lo que más cuenta.",
+      "pace_hours": "Cabe en las {hours, number} horas semanales que tiene para ello.",
+      "pace_now": "Más o menos con la frecuencia con la que publica ahora.",
+      "pace_modest": "Se mantiene bajo hasta saber de cuánto tiempo dispone.",
+      "money_cost": "El precio de {offer}, menos lo que le cuesta cada uno.",
+      "money_offer_margin": "El margen que indicó: {margin, number} %.",
+      "money_business_margin": "El margen que indicó para todo el negocio: {margin, number} %.",
+      "money_sales": "Se recupera con {sales, number} primeras ventas. Ese número es una suposición nuestra.",
+      "money_held": "Limitado a su tope mensual para anuncios.",
+      "money_no_profit": "Una venta no deja nada tras sus costes, así que un anuncio solo podría perder dinero.",
+      "money_no_ads": "Usted dijo que no se volvieran a probar los anuncios, así que no se gasta nada en ellos.",
+      "money_limit_currency": "Su tope mensual está en otra moneda, así que no se fija presupuesto.",
+      "money_limit_none": "Su tope mensual para anuncios no deja nada que gastar.",
+      "money_ads_before": "Ya se anunció antes y lo dejó, así que valore esto con cuidado.",
+      "test_pays_back": "{orders, plural, one {# pedido cubre} many {# de pedidos cubren} other {# pedidos cubren}} lo que cuesta la prueba.",
+      "test_orders_now": "Ahora recibe unos {orders, number} pedidos al mes.",
+      "test_clear_rise": "Una subida del {percent, number} % es lo que tomamos como un cambio claro. Es una suposición nuestra.",
+      "test_first_order": "Aún no hay ventas, así que lo que cuenta es el primer pedido.",
+      "last_channel_worked": "La última prueba mostró que este canal funciona.",
+      "last_channel_between": "La última prueba aquí quedó entre los dos límites, así que se cambia una cosa y se repite.",
+      "last_channel_stopped": "La última prueba aquí terminó por debajo del límite de parada.",
+      "last_ad_stopped": "El último anuncio de esta oferta terminó por debajo del límite de parada, así que no se gasta en anuncios para ella.",
+      "last_ad_paid": "El último anuncio de esta oferta se pagó solo.",
+      "last_ad_between": "El último anuncio de esta oferta quedó entre los dos límites, así que se prueba una vez más con un cambio.",
+      "last_channel_next": "El canal probado antes no funcionó con claridad, así que ahora toca este.",
+      "test_usual": "Recibe unos {orders, number} pedidos al mes, es decir, unos {usual, number} en estas {weeks, number} semanas.",
+      "test_chance": "Si en realidad nada ha cambiado, el azar cruza cada límite como mucho el {percent, number} % de las veces. Ese tope es una suposición nuestra.",
+      "test_big_change": "Con tan pocos pedidos, una prueba solo deja ver un cambio grande.",
+      "test_ad_chance": "Un anuncio rentable termina por debajo de {stop, number} como mucho el {percent, number} % de las veces. Ese tope es una suposición nuestra.",
+      "last_channel_twice": "Aquí dos pruebas seguidas quedaron demasiado igualadas, así que este canal se para.",
+      "last_ad_twice": "Dos anuncios seguidos de esta oferta quedaron demasiado igualados, así que no se gasta en anuncios para ella."
+    },
+    "over": "Estas cuatro semanas han terminado. El próximo plan parte de lo que mostraron.",
+    "result": {
+      "title": "Cómo fue la prueba",
+      "keep": {
+        "one_ad": "El anuncio funcionó. Manténgalo activo.",
+        "main_channel": "El canal funcionó. Siga así."
+      },
+      "change": {
+        "one_ad": "Demasiado igualado. Cambie una cosa y pruebe otra vez.",
+        "main_channel": "Demasiado igualado. Cambie una cosa y pruebe otra vez."
+      },
+      "stop": {
+        "one_ad": "El anuncio se quedó corto. Deténgalo.",
+        "main_channel": "El canal se quedó corto. Pruebe el siguiente."
+      },
+      "not_run": {
+        "one_ad": "El anuncio nunca se publicó, así que no hay nada que valorar.",
+        "main_channel": "Esto nunca se probó, así que no hay nada que valorar."
+      },
+      "orders": "{count, plural, one {# pedido.} many {# pedidos.} other {# pedidos.}}",
+      "measured": "Contado por sus cuentas conectadas.",
+      "owner": "Su propio recuento.",
+      "ask": {
+        "one_ad": "¿Cuántos pedidos llegaron por el anuncio entre el {from} y el {to}?",
+        "main_channel": "¿Cuántos pedidos llegaron entre el {from} y el {to}?"
+      },
+      "save": "Guardar",
+      "notRun": "No se publicó",
+      "number": "Escriba un número entero, por ejemplo {example}.",
+      "twice": {
+        "one_ad": "Demasiado igualado por segunda vez. Detenga el anuncio.",
+        "main_channel": "Demasiado igualado por segunda vez. Pruebe el siguiente canal."
+      }
+    }
+  },
+  "graphs": {
+    "common": {
+      "how": "Cómo leerlo",
+      "explore": "Leer el gráfico: muévase con las teclas de flecha",
+      "give": "Añadirlo",
+      "wait": "{name}"
+    },
+    "cash": {
+      "name": "Dinero previsto",
+      "label": "Su dinero en las próximas trece semanas, como intervalo",
+      "title": {
+        "short": "Hay un <b>{pct}</b> de probabilidad de que le falte dinero la semana del {week}",
+        "clear": "Se mantiene por encima de {amount} en el <g>{pct}</g> de los casos posibles",
+        "clearZero": "Se mantiene por encima de cero en el <g>{pct}</g> de los casos posibles",
+        "sure": "La semana del {week} casi seguro que <b>le faltará dinero</b>",
+        "clearOver": "Se mantiene por encima de {amount} en <g>más del {pct}</g> de los casos posibles",
+        "clearZeroOver": "Se mantiene por encima de cero en <g>más del {pct}</g> de los casos posibles"
+      },
+      "line": "su límite, {amount}",
+      "zero": "sin dinero",
+      "good": "bueno",
+      "middle": "medio",
+      "slow": "flojo",
+      "under": "riesgo de quedarse corto",
+      "how": {
+        "bands": "Cuanto más oscuro el verde, más probable.",
+        "ring": "El anillo es su momento más justo.",
+        "strip": "La franja roja es la probabilidad de quedarse corto."
+      },
+      "src": "{runs} simulaciones con sus propias facturas y ventas de {source}.",
+      "next": {
+        "short": "Mover un pago",
+        "clear": "Probar un cambio"
+      },
+      "read": "{day}: unos {middle}, entre {low} y {high}. Probabilidad de quedar bajo su límite: {chance}",
+      "table": {
+        "day": "Día",
+        "slow": "Si va flojo",
+        "middle": "Medio",
+        "good": "Si va bien",
+        "chance": "Probabilidad de quedarse corto"
+      },
+      "notYet": {
+        "weeks": "necesita {need} semanas completas de ventas; tiene {have}.",
+        "sales": "necesita sus ventas. Conecte su tienda o su caja.",
+        "no_cash": "necesita el dinero que tiene hoy.",
+        "currency": "necesita su dinero en la misma moneda que sus ventas."
+      },
+      "over": "más del {pct}",
+      "less": "menos del {pct}"
+    },
+    "stock": {
+      "name": "Cuándo se agota: {item}",
+      "label": "{item}: las existencias hasta hoy, cuánto podrían durar y el último día para pedir",
+      "title": {
+        "by": "{item}: pida a más tardar el <b>{day}</b> o podría agotarse",
+        "today": "{item}: pida <b>hoy</b> o podría agotarse",
+        "late": "{item}: pida <b>hoy</b>, se agota antes de que llegue la entrega",
+        "easy": "Sin prisa: {item} dura al menos <g>{months, plural, one {# mes} many {# de meses} other {# meses}}</g>",
+        "no_lead": "{item} podría agotarse a partir del <b>{day}</b>"
+      },
+      "shelf": "en existencias",
+      "countToday": "{units} hoy",
+      "countOn": "{units} el {day}",
+      "orderBy": "pida hasta el {day}",
+      "orderToday": "pida hoy",
+      "arrive": "{days, plural, one {# día} many {# de días} other {# días}} en llegar",
+      "out": "se agota",
+      "how": {
+        "bands": "Cuanto más oscuro el verde, más probable.",
+        "order": "Si pide después de esta línea, llega demasiado tarde.",
+        "block": "La franja pálida es lo que tarda una entrega.",
+        "out": "El rojo marca los días en que es más probable que se agote.",
+        "middle": "La línea discontinua es el punto medio de todas las posibilidades."
+      },
+      "src": "Existencias y ventas: {source}. Plazo: su proveedor. Los días futuros son una estimación.",
+      "srcNoLead": "Existencias y ventas: {source}. Los días futuros son una estimación.",
+      "next": {
+        "order": "Pedir más",
+        "easy": "Ver todas sus existencias",
+        "no_lead": "Añadir el plazo de entrega"
+      },
+      "read": "{day}: quedan unas {middle}, entre {low} y {high}",
+      "readPast": "{day}: {units} en existencias",
+      "table": {
+        "day": "Día",
+        "low": "Si se vende rápido",
+        "middle": "Punto medio",
+        "high": "Si se vende despacio"
+      },
+      "notYet": {
+        "counts": "necesita sus existencias. Conecte su tienda o añada un archivo de existencias.",
+        "days": "necesita {need} días de ventas; usted tiene {have}.",
+        "noSales": "necesita un producto que se haya vendido en las últimas cuatro semanas.",
+        "soldOut": "necesita existencias; esto está agotado."
+      }
+    },
+    "screen": {
+      "meta": {
+        "title": "Gráficos"
+      },
+      "title": {
+        "ready": "{count, plural, one {Su negocio en un gráfico} many {Su negocio en # gráficos} other {Su negocio en # gráficos}}",
+        "none": "Sus gráficos esperan sus cifras",
+        "loading": "Dibujando sus gráficos…"
+      },
+      "failed": {
+        "title": "Sus gráficos no se han cargado",
+        "body": "No se ha perdido nada. Inténtelo otra vez."
+      },
+      "rest": "Lo que falta para los demás",
+      "need": "Lo que necesitan",
+      "empty": "Conecte aquello con lo que vende y sus gráficos aparecerán aquí solos.",
+      "short": {
+        "map": "Mapa de beneficio",
+        "price": "Mejor precio",
+        "stock": "Cuándo se agota"
+      }
+    },
+    "flow": {
+      "name": "Adónde va su dinero",
+      "label": "De dónde vino el dinero de un mes y adónde fue",
+      "title": {
+        "cents": "De cada {one}, {cents, plural, one {<g># céntimo</g> se queda} many {<g># céntimos</g> se quedan} other {<g># céntimos</g> se quedan}} con usted",
+        "share": "De cada {hundred}, <g>{part}</g> se quedan con usted",
+        "under": "De cada {hundred}, menos de {part} se queda con usted",
+        "even": "No quedó nada después de pagar sus costes",
+        "loss": "Pagó <b>{amount}</b> más de lo que vendió"
+      },
+      "src": "{period}: ventas ({source}){ads, select, none {} other { y anuncios ({ads})}}, costes según usted.",
+      "typical": "Mes típico ({weeks, plural, one {# semana} many {# semanas} other {# semanas}})",
+      "how": {
+        "wide": "Más ancho significa más dinero.",
+        "kept": "El verde es lo que queda después de todos los costes que me dijo.",
+        "savings": "La banda roja a rayas es lo que sus ventas no cubrieron.",
+        "products": "Cada producto: unidades vendidas multiplicadas por su precio."
+      },
+      "next": {
+        "kept": "Repase sus costes",
+        "loss": "Ver el dinero previsto"
+      },
+      "read": "{name}: {amount}, {share} de todo el dinero",
+      "table": {
+        "name": "Qué",
+        "amount": "Importe",
+        "share": "Parte"
+      },
+      "notYet": {
+        "sales": "necesita sus ventas. Conecte su tienda o su caja.",
+        "sold_nothing": "necesita un mes con ventas.",
+        "weeks": "necesita {need} semanas completas de ventas; tiene {have}.",
+        "offers": "necesita el precio, el coste y las unidades vendidas de cada producto.",
+        "orders": "necesita cuántos pedidos recibe al mes.",
+        "bills": "necesita sus facturas habituales.",
+        "bill": "necesita el importe de cada coste y cada cuánto lo paga.",
+        "currency": "necesita sus costes y precios en la misma moneda que sus ventas."
+      },
+      "sold": "{amount} vendidos",
+      "paid": "{amount} pagados",
+      "band": {
+        "sales": "Todas las ventas",
+        "rest_sales": "Otras ventas",
+        "savings": "De sus ahorros",
+        "kept": "Se queda",
+        "make": "Coste del producto",
+        "post": "Envíos y cajas",
+        "fees": "Comisiones",
+        "wages": "Sueldos",
+        "software": "Programas",
+        "rent": "Alquiler",
+        "insurance": "Seguro",
+        "utilities": "Energía y agua",
+        "loan": "Préstamo",
+        "accounting": "Asesoría",
+        "vehicle": "Vehículo",
+        "marketing": "Marketing",
+        "ads": "Anuncios",
+        "other": "Otras facturas",
+        "rest_costs": "{count, plural, one {# coste menor} many {# costes menores} other {# costes menores}}"
+      }
+    },
+    "parts": {
+      "name": "Sus ventas, por partes",
+      "label": "Sus ventas diarias separadas en crecimiento, ritmo semanal y sorpresas",
+      "title": {
+        "grew": "Sin fines de semana ni azar, las ventas crecieron un <g>{pct}</g>",
+        "fell": "Sin fines de semana ni azar, las ventas cayeron un <b>{pct}</b>",
+        "steady": "Sin fines de semana ni azar, las ventas <g>se mantuvieron</g>",
+        "unclear": "Sus ventas varían demasiado para hablar ya de subida o bajada",
+        "early": "{n, plural, =0 {Ningún día se salió de sus ventas habituales} one {<g>#</g> día se salió de sus ventas habituales} many {<g>#</g> de días se salieron de sus ventas habituales} other {<g>#</g> días se salieron de sus ventas habituales}}"
+      },
+      "sales": "ventas",
+      "growth": "crecimiento",
+      "rhythm": "ritmo semanal",
+      "surprises": "sorpresas",
+      "bookings": "su archivo de reservas",
+      "how": {
+        "sales": "Lo que entró, día a día.",
+        "growth": "Lo mismo, sin fines de semana ni azar.",
+        "surprises": "Solo los días fuera de la banda verde son noticia."
+      },
+      "src": {
+        "plain": "{n, plural, one {# día de {source}.} many {# de días de {source}.} other {# días de {source}.}}",
+        "change": "{n, plural, one {# día} many {# de días} other {# días}} de {source}. El cambio es una estimación, de {low} a {high}."
+      },
+      "next": {
+        "some": "Ver las sorpresas",
+        "none": "Probar un cambio"
+      },
+      "read": "{weekday}, {day}: {sales}. Lo habitual ese día: {usual}",
+      "table": {
+        "week": "Semana del",
+        "sales": "Ventas",
+        "growth": "Línea de crecimiento",
+        "rhythm": "Ritmo semanal",
+        "surprises": "Sorpresas"
+      },
+      "notYet": {
+        "sales": "necesita sus ventas. Conecte su tienda o su caja.",
+        "weeks": "necesita {need} semanas completas de ventas; tiene {have}.",
+        "sparse": "necesita ventas la mayoría de los días: al menos {need}, tiene {have}.",
+        "stale": "necesita sus últimas ventas. Revise la conexión con su tienda o su caja."
+      }
+    },
+    "hours": {
+      "name": "Cuándo compran sus clientes",
+      "label": "Cuándo compran sus clientes, por hora y día de la semana",
+      "title": {
+        "one": "El <g>{pct}</g> de sus {measure, select, orders {pedidos} other {ventas}} llega el {d, select, d0 {lunes} d1 {martes} d2 {miércoles} d3 {jueves} d4 {viernes} d5 {sábado} d6 {domingo} other {domingo}}, de {from} a {to}",
+        "some": "El <g>{pct}</g> de sus {measure, select, orders {pedidos} other {ventas}} llega en {part, select, morning {{n, plural, one {# mañana} many {# mañanas} other {# mañanas}}} midday {{n, plural, one {# mediodía} many {# mediodías} other {# mediodías}}} afternoon {{n, plural, one {# tarde} many {# tardes} other {# tardes}}} evening {{n, plural, one {# noche} many {# noches} other {# noches}}} other {{n, plural, one {# noche} many {# noches} other {# noches}}}} por semana, de {from} a {to}",
+        "every": "El <g>{pct}</g> de sus {measure, select, orders {pedidos} other {ventas}} llega entre las {from} y las {to}",
+        "even": "Sus {measure, select, orders {pedidos están <g>bien repartidos</g>} other {ventas están <g>bien repartidas</g>}}: ninguna hora destaca"
+      },
+      "how": {
+        "hill": "Colina más alta, más ventas.",
+        "best": "El verde oscuro marca sus mejores horas.",
+        "share": "La parte de la semana de cada día."
+      },
+      "src": "{measure, select, orders {Pedidos} other {Ventas}} por hora de {source}, {n, plural, one {# semana} many {# de semanas} other {# semanas}}.",
+      "next": {
+        "best": "Publicar a estas horas",
+        "even": "Ver su horario"
+      },
+      "read": {
+        "sales": "{day}, de {from} a {to}: unos {amount}",
+        "orders": "{day}, de {from} a {to}: {amount} pedidos de media"
+      },
+      "table": {
+        "day": "Día",
+        "share": "Parte de la semana",
+        "usual": "Día habitual",
+        "peak": "Hora más fuerte"
+      },
+      "notYet": {
+        "hourly": "necesita sus ventas por hora. Conecte su tienda o su caja.",
+        "zone": "necesita su zona horaria, para que cada hora sea la suya.",
+        "weeks": "necesita {need} semanas medidas de cada día; tiene {have}.",
+        "selling": "necesita {need} horas con alguna venta; tiene {have}."
+      }
+    },
+    "arcs": {
+      "name": "Se compran juntos",
+      "label": "Qué cosas se compran juntas más de lo que daría el azar",
+      "title": "{first} y {second} se venden juntos <g>{times} {k, plural, one {vez} many {de veces} other {veces}}</g> lo que daría el azar",
+      "how": {
+        "arc": "Un arco une dos cosas compradas juntas.",
+        "thick": "Más grueso: más a menudo que por azar."
+      },
+      "src": "{unit, select, visits {{n, plural, one {# visita} many {# de visitas} other {# visitas}}} other {{n, plural, one {# pedido} many {# de pedidos} other {# pedidos}}}} de {source}.",
+      "next": "Crear un lote",
+      "read": {
+        "arc": "{first} y {second}: juntos en {unit, select, visits {{n, plural, one {# visita} many {# de visitas} other {# visitas}}} other {{n, plural, one {# pedido} many {# de pedidos} other {# pedidos}}}}, {times} veces el azar",
+        "item": "{first}: en {unit, select, visits {{n, plural, one {# visita} many {# de visitas} other {# visitas}}} other {{n, plural, one {# pedido} many {# de pedidos} other {# pedidos}}}}"
+      },
+      "count": "{unit, select, visits {{n, plural, one {# visita} many {# de visitas} other {# visitas}}} other {{n, plural, one {# pedido} many {# de pedidos} other {# pedidos}}}}",
+      "table": {
+        "pair": "Se compran juntos",
+        "together": "Con qué frecuencia",
+        "times": "Veces el azar"
+      },
+      "notYet": {
+        "orders": "necesita {need} pedidos con sus productos; tiene {have}.",
+        "pairs": "necesita dos cosas que se vendan claramente juntas. Sus pedidos aún no muestran ninguna."
+      }
+    },
+    "map": {
+      "name": "Mapa de beneficio: {name}",
+      "label": "Beneficio mensual de {name} con cada precio y número de ventas",
+      "title": {
+        "above": "Le deja <g>{profit}</g> al mes, {n, plural, one {# venta} many {# ventas} other {# ventas}} por encima del punto de equilibrio",
+        "even": "Le deja <g>{profit}</g> al mes, justo en el punto de equilibrio",
+        "below": "Le hace perder <b>{profit}</b> al mes, {n, plural, one {# venta} many {# ventas} other {# ventas}} por debajo del punto de equilibrio",
+        "never": "A {price} nunca llega al punto de equilibrio: una venta le cuesta <b>{cost}</b>"
+      },
+      "even": "punto de equilibrio",
+      "arrow": {
+        "sale": "+{n} venta: {adds}",
+        "price": "+{step} de precio: {adds}"
+      },
+      "axis": {
+        "price": "precio",
+        "sales": "ventas al mes"
+      },
+      "how": {
+        "lines": "Cada línea es el mismo beneficio, como la altura en un mapa.",
+        "red": "En el terreno rojo se pierde dinero.",
+        "path": "El camino son sus meses pasados."
+      },
+      "src": {
+        "counted": "Ventas contadas por su tienda.",
+        "told": "Precio, costes y ventas según sus datos.",
+        "shared": "Facturas repartidas según los ingresos: aquí el {pct}.",
+        "left": "Quedan fuera los productos en otra moneda o sin ventas.",
+        "join": " "
+      },
+      "next": "Probar otro precio",
+      "read": "Precio {price}, ventas {units}: beneficio {profit} al mes",
+      "readMonth": "{month}: precio {price}, ventas {units}, beneficio {profit}",
+      "table": {
+        "what": "Qué",
+        "price": "Precio",
+        "sales": "Ventas al mes",
+        "profit": "Beneficio al mes",
+        "now": "Ahora",
+        "moreSale": "Una venta más",
+        "morePrice": "Un paso más de precio",
+        "even": "Punto de equilibrio"
+      },
+      "notYet": {
+        "price": "necesita un producto con su precio.",
+        "units": "necesita cuántas unidades vende al mes.",
+        "cost": "necesita lo que le cuesta hacer y entregar el producto.",
+        "bills": "necesita todas sus facturas del mes y lo que le cuesta cada venta.",
+        "currency": "necesita el precio del producto en la misma moneda que sus facturas."
+      }
+    },
+    "price": {
+      "name": "Mejor precio: {name}",
+      "label": "Lo que se paga por {name}, lo que cuesta y el precio que más le deja",
+      "title": {
+        "raise": "Unos <g>{best}</g> es su mejor precio: cerca de <g>{gain}</g> más al mes",
+        "lower": "Le conviene un precio más bajo, unos <g>{best}</g>: cerca de <g>{gain}</g> más al mes",
+        "at_least": "Su mejor precio es al menos <g>{best}</g>: cerca de <g>{gain}</g> más al mes",
+        "at_most": "Su mejor precio es como mucho <g>{best}</g>: cerca de <g>{gain}</g> más al mes",
+        "stay": "Quédese en <g>{now}</g> por ahora: no es seguro que {best} le deje más",
+        "right": "<g>{now}</g> ya es su mejor precio"
+      },
+      "best": "mejor, {price}",
+      "maybe": "quizá, {price}",
+      "bestNow": "mejor y actual, {price}",
+      "now": "ahora",
+      "cost": "coste",
+      "pay": "lo que pagarían",
+      "extra": "ingreso de la próxima venta",
+      "extraShort": "ingreso extra",
+      "axis": {
+        "price": "precio",
+        "sales": "ventas al mes",
+        "kept": "queda, antes de facturas",
+        "keptShort": "queda"
+      },
+      "how": {
+        "circles": "Cada círculo es un mes a un precio.",
+        "block": "El bloque verde es lo que le quedaría antes de las facturas.",
+        "hill": "La cima de la colina es el mejor precio.",
+        "hillEdge": "La colina aún sube donde acaban los precios que ha probado."
+      },
+      "src": "{months} meses completos, {prices} precios. Estimación sin descontar temporadas ni anuncios.",
+      "next": {
+        "test": "Probar este precio",
+        "try": "Probar otro precio"
+      },
+      "readMonth": "Mes desde el {day}: precio {price}, ventas {units}",
+      "readNow": "Ahora, {price}: unas {units} ventas al mes, quedan cerca de {kept} antes de facturas",
+      "readBest": "{price}: unas {units} ventas al mes. Frente a ahora: entre {low} y {high} al mes",
+      "table": {
+        "what": "Qué",
+        "price": "Precio",
+        "sales": "Ventas al mes",
+        "kept": "Queda antes de facturas",
+        "gain": "Más que ahora",
+        "now": "Ahora",
+        "best": "Mejor",
+        "tried": "Probado",
+        "range": "de {low} a {high}"
+      },
+      "notYet": {
+        "units": "necesita las ventas de este producto en su tienda. Conecte la tienda y enlace el producto.",
+        "cost": "necesita lo que le cuestan el producto y cada venta.",
+        "prices": "necesita {need} precios, cada uno durante un mes completo; tiene {have}.",
+        "months": "necesita {need} meses completos de ventas; tiene {have}.",
+        "slope": "necesita precios más separados: de momento sus ventas no siguen con claridad al precio.",
+        "fresh": "necesita un mes completo de ventas al precio actual.",
+        "under": "necesita un precio por encima de lo que le cuesta cada venta: hasta ahora todos están por debajo."
+      }
+    },
+    "moves": {
+      "name": "Qué mueve su beneficio",
+      "label": "Cuánto cambia el beneficio del mes cuando cada cosa cambia un {by}",
+      "title": {
+        "price": "El precio es lo que más mueve su beneficio: un {by} más suma <g>{adds}</g> al mes",
+        "sales": "Las ventas son lo que más mueve su beneficio: un {by} más suma <g>{adds}</g> al mes",
+        "making": "El coste de hacerlo es lo que más mueve su beneficio: un {by} menos suma <g>{adds}</g> al mes",
+        "bills": "Sus facturas son lo que más mueve su beneficio: un {by} menos suma <g>{adds}</g> al mes",
+        "each": "Los costes de cada venta son lo que más mueve su beneficio: un {by} menos suma <g>{adds}</g> al mes"
+      },
+      "loss": {
+        "price": "Pierde <b>{lost}</b> al mes. Lo que más ayuda es el precio: un {by} más suma <g>{adds}</g>",
+        "sales": "Pierde <b>{lost}</b> al mes, y un {by} más de ventas le haría perder otros <b>{adds}</b>",
+        "making": "Pierde <b>{lost}</b> al mes. Lo que más ayuda es el coste de hacerlo: un {by} menos suma <g>{adds}</g>",
+        "bills": "Pierde <b>{lost}</b> al mes. Lo que más ayuda son sus facturas: un {by} menos suma <g>{adds}</g>",
+        "each": "Pierde <b>{lost}</b> al mes. Lo que más ayuda son los costes de cada venta: un {by} menos suma <g>{adds}</g>"
+      },
+      "rows": {
+        "price": "Precio",
+        "sales": "Número de ventas",
+        "making": "Coste de hacerlo",
+        "bills": "Facturas",
+        "each": "Costes de cada venta"
+      },
+      "now": "ahora, {profit}",
+      "axis": "beneficio al mes",
+      "how": {
+        "good": "Verde: un {by} a su favor.",
+        "bad": "Rayas rojas: un {by} en su contra."
+      },
+      "src": "Sus precios, costes, facturas y ventas al mes. Cada uno cambia por separado.",
+      "left": "Quedan fuera los productos en otra moneda o sin ventas.",
+      "join": " ",
+      "next": "Probar un cambio",
+      "read": "{what}: un {by} más es {more} al mes, un {by} menos es {less}",
+      "table": {
+        "what": "Qué cambia",
+        "more": "{by} más",
+        "less": "{by} menos"
+      },
+      "notYet": {
+        "price": "necesita lo que vende y su precio.",
+        "units": "necesita cuántas unidades vende al mes.",
+        "cost": "necesita el coste de cada producto; ha dado {have} de {need}.",
+        "bills": "necesita todas sus facturas del mes y lo que le cuesta cada venta."
+      }
+    },
+    "ads": {
+      "name": "Gasto en anuncios",
+      "label": "Las ventas que vuelven con cada nivel de gasto en anuncios y lo que trae la siguiente cantidad",
+      "title": {
+        "less": "<g>{best} al día</g> es su mejor gasto en anuncios. Ahora está en {now}",
+        "more": "Puede gastar más en anuncios: <g>{best} al día</g> es lo mejor. Ahora está en {now}",
+        "atLeast": "Su mejor gasto en anuncios es de <g>al menos {best} al día</g>. Ahora está en {now}",
+        "right": "Su gasto en anuncios está <g>más o menos bien</g>: {now} al día",
+        "loses": "<b>Sus anuncios pierden dinero</b> en todos los niveles que ha probado"
+      },
+      "best": "mejor",
+      "atLeast": "al menos",
+      "you": "usted",
+      "back": "ventas al día por anuncios",
+      "needed": "{amount} necesarios",
+      "nextBrings": "lo que trae gastar {unit} más",
+      "axis": "gasto en anuncios al día",
+      "how": {
+        "dots": "Cada círculo es un día de anuncios.",
+        "best": "En el punto verde, gastar {unit} más apenas se paga.",
+        "past": "Más allá, gastar {unit} más es perder.",
+        "step": "El punto verde es la respuesta prudente: su mejor gasto puede ser mayor.",
+        "still": "Ahí, gastar {unit} más todavía se paga.",
+        "line": "La línea discontinua es lo que deben traer sus anuncios para pagarse.",
+        "short": "En todos los niveles traen menos."
+      },
+      "src": "{days, plural, one {# día} many {# de días} other {# días}} de anuncios de {platforms}. La curva es una estimación.",
+      "next": {
+        "change": "Cambiar el presupuesto",
+        "right": "Probar un cambio",
+        "loses": "Pausar un anuncio"
+      },
+      "read": "{spend} de anuncios al día traen unos {back}, entre {low} y {high}. Gastar {unit} más trae {next}.",
+      "table": {
+        "spend": "Gasto en anuncios al día",
+        "back": "Ventas que trae",
+        "low": "Si va flojo",
+        "high": "Si va bien"
+      },
+      "notYet": {
+        "days": "necesita más días de anuncios: {have} de {need} hasta ahora.",
+        "levels": "necesita más niveles distintos de gasto diario: {have} de {need} hasta ahora.",
+        "off": "sus anuncios llevan más de dos semanas parados.",
+        "clear": "necesita una relación más clara entre gasto y ventas. Cada semana de anuncios la afina.",
+        "margin": "necesita su margen: lo que queda de una venta tras sus costes.",
+        "noMargin": "con su margen, una venta no deja nada para pagar anuncios. Revise sus precios y costes."
+      },
+      "nameOn": "Gasto en anuncios: {platform}"
+    },
+    "duel": {
+      "name": "Dos anuncios, un ganador",
+      "label": "Cuán seguro es cuál de dos anuncios trae más pedidos por su dinero",
+      "title": {
+        "over": "<g>Más del {pct}</g> seguro: «{first}» gana a «{second}»",
+        "clear": "<g>{pct}</g> seguro: «{first}» gana a «{second}»",
+        "leaning": "«{first}» va por delante de «{second}», pero solo es <g>{pct}</g> seguro",
+        "close": "Demasiado igualado: «{first}» o «{second}»"
+      },
+      "better": "es mejor",
+      "axis": "{name}: pedidos por cada {unit}",
+      "how": {
+        "peak": "El punto es la respuesta más probable.",
+        "red": "En el lado rojo ganaría «{second}».",
+        "width": "Una colina estrecha es más segura que una ancha."
+      },
+      "src": "{orders, plural, one {# pedido} many {# de pedidos} other {# pedidos}} con {spend} de anuncios en {platform}. La colina es una estimación.",
+      "next": {
+        "move": "Mover el presupuesto",
+        "try": "Probar un cambio"
+      },
+      "read": "{name}: {orders, plural, one {# pedido} many {# de pedidos} other {# pedidos}} con {spend}. Probablemente de {low} a {high} por cada {unit}.",
+      "readBoth": "Lo más probable: {a} frente a {b} pedidos por cada {unit}.",
+      "table": {
+        "ad": "Anuncio",
+        "orders": "Pedidos",
+        "spend": "Gasto",
+        "rate": "Pedidos por cada {unit}",
+        "low": "Si va flojo",
+        "high": "Si va bien",
+        "chance": "Probabilidad de ser mejor"
+      },
+      "notYet": {
+        "one_ad": "necesita dos anuncios en marcha las mismas semanas en una plataforma.",
+        "measure": "necesita los pedidos de cada anuncio, día a día: {have} de {need} días hasta ahora.",
+        "orders": "necesita más pedidos de los dos anuncios: {have} de {need} hasta ahora."
+      }
+    },
+    "goal": {
+      "name": "Qué probable es su objetivo",
+      "label": "Las últimas cuatro semanas como un mes, los caminos posibles hasta la fecha límite y la parte que alcanza el objetivo",
+      "title": {
+        "likely": "Tiene un <g>{pct}</g> de probabilidad de alcanzar {target} al mes para el {day}",
+        "even": "Muy igualado: {pct} de probabilidad de llegar a {target} al mes el {day}",
+        "unlikely": "Solo un <b>{pct}</b> de probabilidad de alcanzar {target} al mes para el {day}",
+        "holding": "Ya alcanzó {target} al mes, con un <g>{pct}</g> de probabilidad de seguir ahí el {day}",
+        "slipping": "Ya alcanzó {target} al mes, pero solo con un <b>{pct}</b> de probabilidad de seguir ahí el {day}",
+        "past_hit": "<g>Alcanzó</g> su objetivo de {target} al mes el {day}",
+        "past_missed": "Terminó con <b>{now}</b> el {day}; el objetivo era {target} al mes"
+      },
+      "amount": {
+        "orders": "{count, plural, one {# pedido} many {# de pedidos} other {# pedidos}}",
+        "sessions": "{count, plural, one {# visita} many {# de visitas} other {# visitas}}"
+      },
+      "axis": {
+        "revenue": "ventas en treinta días",
+        "orders": "pedidos en treinta días",
+        "sessions": "visitas en treinta días"
+      },
+      "over": "más del {pct}",
+      "under": "menos del {pct}",
+      "goal": "objetivo: {amount}",
+      "today": "hoy",
+      "reach": "lo alcanza",
+      "fall": "no llega",
+      "how": {
+        "runs": "Cada línea fina es una forma en que podría ir.",
+        "reach": "Verde sólido: la parte que alcanza el objetivo.",
+        "fall": "Rayas rojas: la parte que no llega.",
+        "line": "La línea son las últimas cuatro semanas, como un mes.",
+        "goal": "La línea discontinua es su objetivo."
+      },
+      "src": {
+        "yearly": "{weeks} semanas de {source}, comparadas con el año pasado. El resto es una estimación.",
+        "plain": "{weeks} semanas de {source}. Lo que sigue es una estimación, aún sin temporadas.",
+        "over": "Medido por {source}, en las cuatro semanas hasta la fecha límite."
+      },
+      "next": {
+        "help": "Ver qué ayudaría",
+        "likely": "Ver sus objetivos",
+        "over": "Fijar el próximo objetivo"
+      },
+      "read": "{day}: unos {middle}, entre {low} y {high}",
+      "readPast": "{day}: {amount}",
+      "table": {
+        "day": "Día",
+        "low": "Bajo",
+        "middle": "Punto medio",
+        "high": "Alto"
+      },
+      "notYet": {
+        "goal": "necesita un objetivo con una cifra y una fecha.",
+        "source": "necesita cifras para su objetivo. Conecte donde se miden.",
+        "currency": "necesita su objetivo en la misma moneda que sus ventas.",
+        "weeks": "necesita {need} semanas completas de cifras; usted tiene {have}.",
+        "long": "necesita {need} semanas de cifras para una fecha tan lejana; usted tiene {have}.",
+        "gap": "necesita datos de las últimas cuatro semanas. Revise su conexión.",
+        "zero": "necesita cifras por encima de cero: en las últimas semanas no hay ninguna."
+      }
+    },
+    "track": {
+      "name": "¿Se cumplieron las previsiones?",
+      "label": "Dónde debía quedar cada previsión y dónde quedó",
+      "title": {
+        "all": "Las <g>{graded}</g> previsiones quedaron donde dijo Lex",
+        "some": "<g>{inside} de {graded}</g> previsiones quedaron donde dijo Lex",
+        "few": "Solo <b>{inside} de {graded}</b> previsiones quedaron donde dijo Lex",
+        "none": "<b>Ninguna</b> de {graded} previsiones quedó donde dijo Lex"
+      },
+      "said": "donde Lex dijo que quedaría",
+      "saidShort": "donde dijo Lex",
+      "lower": "más bajo",
+      "higher": "más alto",
+      "row": {
+        "sales": "Ventas, semana del {day}",
+        "orders": "Pedidos, semana del {day}",
+        "week": "Semana del {day}",
+        "stock": "Existencias: {item}",
+        "cash": "Dinero, {day}",
+        "deals": "Oportunidades ganadas hasta el {day}",
+        "salesShort": "Ventas, {day}",
+        "ordersShort": "Pedidos, {day}",
+        "weekShort": "{day}"
+      },
+      "range": "de {low} a {high}",
+      "still": "aún había existencias el {day}",
+      "read": "{name}: Lex dijo {range}. Resultado: {actual}.",
+      "word": {
+        "inside": "dentro",
+        "above": "más alto",
+        "below": "más bajo"
+      },
+      "cantTell": "{count, plural, one {# previsión más no se puede comprobar} many {# de previsiones más no se pueden comprobar} other {# previsiones más no se pueden comprobar}}",
+      "how": {
+        "inside": "En el verde, quedó donde dijo Lex.",
+        "outside": "Un aro rojo quedó fuera."
+      },
+      "src": {
+        "every": "Todas las previsiones con resultado, comprobadas con sus propias cifras.",
+        "newest": "Se dibujan las {shown} más recientes, comprobadas con sus propias cifras."
+      },
+      "next": "Ver cada una",
+      "table": {
+        "name": "Previsión",
+        "said": "Lex dijo",
+        "came": "Resultado",
+        "word": "Dónde quedó"
+      },
+      "notYet": {
+        "graded": "necesita {need} previsiones con resultado; usted tiene {have}."
+      }
     }
   }
 }

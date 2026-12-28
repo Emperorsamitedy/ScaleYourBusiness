@@ -131,7 +131,7 @@ describe("P2-20 — campaign days into observations", () => {
     // Every money value is an integer (rule 1); no ad_purchases.daily from Google.
     for (const o of obs)
       if (o.value_minor !== undefined) expect(Number.isSafeInteger(o.value_minor)).toBe(true);
-    expect(obs.some((o) => o.metric_key === "ad_purchases.daily")).toBe(false);
+    expect(obs.some((o) => o.metric_key.startsWith("ad_purchases."))).toBe(false);
   });
 });
 

@@ -8,6 +8,8 @@
 // its currency; a series is ONE connection's, never a sum across two (a
 // Shopify store and a Stripe account can both report the same sale).
 
+import type { AdMargin } from "../ads/break-even";
+import { loadAdMargins } from "../ads/break-even";
 import { and, eq, gte, inArray, isNotNull, lte, or } from "drizzle-orm";
 import { db } from "../../db";
 import { anomalies, connections, metricObservations, proposals } from "../../db/schema";
@@ -48,6 +50,8 @@ import { buildAdsChart, buildBookingsChart } from "./small";
 import type { SlowItemKey, SnapshotRow, StockHistoryModel } from "./stock-history";
 import { HISTORY_ITEMS, buildStockHistory } from "./stock-history";
 import type { Words } from "./words";
+import type { WeekChange } from "./week-change";
+import { weekChange } from "./week-change";
 import { capitalFirst, englishChartWords, percentText, sentenceDay } from "./words";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
@@ -132,6 +136,8 @@ export interface ChartsBundle {
   market: MarketChartModel;
   bookings: BookingsChartModel | null;
   ads: AdsChartModel | null;
+  /** What changed since last week; null when either week has a day missing. */
+  week: WeekChange | null;
 }
 
 /**
@@ -159,7 +165,13 @@ export async function loadCharts(
     ads:
       inputs.campaigns === null
         ? null
-        : buildAdsChart(campaignWindows(inputs.campaigns, ads), ads, words),
+        : buildAdsChart(
+            campaignWindows(inputs.campaigns, ads),
+            ads,
+            words,
+            inputs.ad_margin ?? null,
+          ),
+    week: inputs.week ?? null,
   };
 }
 
@@ -210,6 +222,9 @@ export async function loadMarketInputs(
       ...row.price.map((p) => p.metric),
       ...row.volume.map((v) => v.metric),
       ...BOOKING_METRICS,
+      // What a change in sales splits into (./week-change).
+      "orders.daily",
+      "sessions.daily",
     ]),
   ];
   const rows =
@@ -291,6 +306,22 @@ export async function loadMarketInputs(
     break;
   }
 
+  // The last two full weeks, and what moved between them: the count comes from
+  // the sales' own source, the visits from whichever source measures them.
+  const booked = priceGroup?.metric === "booking_revenue.daily";
+  const counts = ofMetric(booked ? "appointments_completed.daily" : "orders.daily");
+  const week =
+    priceGroup === null || price === null
+      ? null
+      : weekChange({
+          today,
+          currency: price.currency,
+          sales: price.values,
+          orders: best(counts.filter((g) => g.conn.id === priceGroup!.conn.id))?.values ?? null,
+          visits: booked ? null : (best(ofMetric("sessions.daily"))?.values ?? null),
+          counted: booked ? "bookings" : "orders",
+        });
+
   // Bookings: the source with the most completed days, and its other series.
   let bookings: BookingsInput | null = null;
   const completed = best(ofMetric("appointments_completed.daily"));
@@ -345,18 +376,20 @@ export async function loadMarketInputs(
     (c) => c.provider === "meta_ads" || EXECUTE_READ_PROVIDERS.includes(c.provider),
   );
   let campaigns: CampaignInput[] | null = null;
+  let adMargin: AdMargin | null = null;
   if (ads) {
     const end = price ? [...price.values.keys()].sort().at(-1)! : yesterday;
-    const series = await loadCampaignSeries(
-      accountId,
-      shiftDay(end, -(OPPORTUNITY.window_days - 1)),
-      end,
-    );
+    const [series, margins] = await Promise.all([
+      loadCampaignSeries(accountId, shiftDay(end, -(OPPORTUNITY.window_days - 1)), end),
+      loadAdMargins(profileId),
+    ]);
+    adMargin = margins.business;
     campaigns = series.map((s) => ({
       ...(s.platform !== undefined && s.platform !== "meta" ? { platform: s.platform } : {}),
       campaign_ref: s.campaign_ref,
       campaign_name: s.campaign_name,
       currency: s.currency,
+      margin: margins.of(s),
       days: s.days.map((d) => ({
         date: d.date,
         spend_minor: d.spend_minor,
@@ -408,6 +441,8 @@ export async function loadMarketInputs(
     bookings,
     capacity,
     campaigns,
+    ad_margin: adMargin,
+    week,
     stock,
     waiting,
     events,

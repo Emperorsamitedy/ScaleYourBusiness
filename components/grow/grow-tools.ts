@@ -8,6 +8,7 @@
 import type { NavCounts } from "../../app/api/nav/route";
 
 export const GROW_TOOLS = [
+  "plan",
   "posts",
   "ads",
   "site",
@@ -22,6 +23,7 @@ export type GrowTool = (typeof GROW_TOOLS)[number];
 
 /** Each tool's screen. */
 export const TOOL_HREF: Readonly<Record<GrowTool, string>> = {
+  plan: "/plan",
   posts: "/content",
   ads: "/studio",
   site: "/site",

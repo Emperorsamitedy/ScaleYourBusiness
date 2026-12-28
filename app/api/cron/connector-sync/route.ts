@@ -20,6 +20,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { runNavSync } from "../../../../lib/connectors/nav/service";
 import { runConnectorSync } from "../../../../lib/connectors/sync";
 import { runGoogleReviewReads } from "../../../../lib/google-business/read";
+import { runPlanDay } from "../../../../lib/marketing/plan-day";
 import { runRecordingUpkeep } from "../../../../lib/phone-recording/recordings";
 
 async function isolated<T>(step: string, run: () => Promise<T>): Promise<T | null> {
@@ -44,14 +45,16 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const phone_recordings = await isolated("phone_recordings", () => runRecordingUpkeep());
     // The multi-market spec Part E: NAV keeps its own runner and keys.
     const nav = await isolated("nav", () => runNavSync());
+    // TASKS-MARKETING M-6: after the sync, so a plan's test is read on the day's own figures.
+    const marketing_plans = await isolated("marketing_plans", () => runPlanDay());
     // A failed sync is still the job failing, as before; the other steps ran anyway.
     if (result === null) {
       return NextResponse.json(
-        { error: "job failed", google_reviews, phone_recordings, nav },
+        { error: "job failed", google_reviews, phone_recordings, nav, marketing_plans },
         { status: 500 },
       );
     }
-    const body = { ...result, google_reviews, phone_recordings, nav };
+    const body = { ...result, google_reviews, phone_recordings, nav, marketing_plans };
     console.log(JSON.stringify({ event: "connector_sync_run", ...body }));
     return NextResponse.json(body);
   } catch (error) {

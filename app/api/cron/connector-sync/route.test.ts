@@ -49,6 +49,7 @@ describe("GET /api/cron/connector-sync", () => {
       google_reviews: null,
       phone_recordings: { stored: 0, released: 0, purged: 0, failed: 0 },
       nav: { connections: 0, synced: 0, failed: 0, skipped: "not_configured" },
+      marketing_plans: { read: 0, drawn_up: 0, failed: 0 },
     });
     const logged = vi.mocked(console.error).mock.calls.map((c) => String(c[0]));
     expect(logged.some((l) => l.includes('"step":"google_reviews"'))).toBe(true);

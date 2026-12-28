@@ -608,7 +608,10 @@ describe("P3-54 — the proposal", () => {
       optimization_goal: "LINK_CLICKS",
       destination_type: "WEBSITE",
       call_to_action: "LEARN_MORE",
-      link: "https://emberandoak.test",
+      // M-7: tagged for this ad, and with nothing about a person in it.
+      link: expect.stringMatching(
+        /^https:\/\/emberandoak\.test\?utm_source=meta&utm_medium=paid_social&utm_campaign=ad-\d{4}-\d{2}-\d{2}-[0-9a-f]{4}$/,
+      ),
       page_id: PAGE,
       ig_user_id: IG,
       special_ad_categories: [],

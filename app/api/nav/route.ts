@@ -39,6 +39,7 @@ import { roleOf } from "../../../lib/auth/roles";
 import { loadBankWords } from "../../../lib/bank/words";
 import { type ConnectReminder, connectReminders } from "../../../lib/connectors/named-tools";
 import { requestLocale } from "../../../lib/i18n/server";
+import { planWaiting } from "../../../lib/marketing/plan-service";
 import { summarySentLately } from "../../../lib/summary/sent";
 
 /**
@@ -102,6 +103,8 @@ export interface NavCounts {
   needs_reconnect: number;
   /** P4-11: support tickets waiting for a person — chat and email alike. */
   support_open: number;
+  /** TASKS-MARKETING M-6: 1 while the marketing plan waits for a yes, or for its test to be read. */
+  plan_waiting: number;
   /**
    * The business's size band (lib/profile/size-band.ts): the owner's own
    * answer, else inferred from the headcount; null when neither exists,
@@ -191,6 +194,7 @@ export async function GET(): Promise<NextResponse> {
       pipeline,
       carts,
       summarySent,
+      planWaits,
     ] = await Promise.all([
       db
         .select({ module: proposals.module, n: count() })
@@ -251,6 +255,7 @@ export async function GET(): Promise<NextResponse> {
       conditions.then((ctx) => pipelineApplies(profileId, ctx)),
       cartsApply(access.account_id),
       access.session !== null ? summarySentLately(profileId) : null,
+      planWaiting(profileId),
     ]);
     const memberships = access.session ? await membershipsFor(access.session.email) : [];
     const firstReport = await db
@@ -289,6 +294,7 @@ export async function GET(): Promise<NextResponse> {
       connections: Number(connRows[0]?.n ?? 0),
       needs_reconnect: pausedCount + stoppedCount,
       support_open: Number(openRows[0]?.n ?? 0),
+      plan_waiting: planWaits,
       size_band: sized ? { band: sized.band, via: sized.via } : null,
       stock,
       team,

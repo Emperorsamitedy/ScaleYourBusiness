@@ -28,6 +28,7 @@ import { channelWord, disclosureWords, itemTitle } from "../../lib/content/shown
 import { formatMinor } from "../content/content-view";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Figures } from "../graphs/Figures";
 import { AdsTabs } from "../grow/AdsTabs";
 import { ToolIntro } from "../grow/ToolIntro";
 import { useTr } from "../sheet/useTr";
@@ -1064,6 +1065,8 @@ export function StudioScreen() {
           onPick={(id) => void pickVideo(id)}
         />
       )}
+      {/* How their own ads did, above what others in the trade keep running. */}
+      <Figures keys={["ads", "duel"]} className="two" />
       <NicheAds niche={data.niche} busy={reading} onRead={research} />
     </Frame>
   );

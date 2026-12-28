@@ -33,7 +33,7 @@
 //                       (capacity × measured days ÷ 7 − appointments still
 //                       held when their time came) × the same price range,
 //                       spread over the week's open days for the line.
-//   losing_ads          per campaign with return on ad spend below 1 over
+//   losing_ads          per campaign that cost more than was kept of its sales over
 //                       the last 14 days (the pause rule's window): spend −
 //                       the purchase value Meta attributes to it. Meta's
 //                       attribution, named.
@@ -42,6 +42,8 @@
 //   on_the_table        the waiting proposals' base case to upside case,
 //                       per month: a FORECAST, shown ahead of today.
 
+import type { AdMargin } from "../ads/margin";
+import { WHOLE_BP, earnedMinor, losesMoney } from "../ads/margin";
 import { listSep } from "../i18n/punctuation";
 import type { Basis } from "../../components/report/basis";
 import { moneyText, num } from "../../components/sheet/num";
@@ -67,7 +69,7 @@ export const OPPORTUNITY = {
   month_days: 30,
   /** A week's average booking price counts toward the price range only past this many completed. */
   min_week_completed: 5,
-  /** ROAS strictly below this over the window: the campaign is losing (lib/ads's pause line). */
+  /** ROAS strictly below this loses at any margin: the line while none is known (lib/ads's pause line). */
   losing_roas_below: 1.0,
   /**
    * Ads are read over the pause rule's own window (lib/ads ADS.pause_window_days,
@@ -640,7 +642,7 @@ export function revenueDips(
   });
 }
 
-/* ── ads that cost more than Meta says they bring back ── */
+/* ── ads that cost more than the business kept of what they brought ── */
 
 /** P2-20 / TikTok Ads: whose attribution a campaign's value is. */
 export type CampaignPlatform = "meta" | "google" | "tiktok";
@@ -668,6 +670,8 @@ export interface CampaignInput {
   currency: string;
   /** Measured days: spend and Meta's attributed purchase value, minor units. */
   days: readonly { date: string; spend_minor: number; value_minor: number }[];
+  /** What the business keeps of a sale this ad brings (lib/ads/margin); absent or null when not known. */
+  margin?: AdMargin | null;
 }
 
 export interface CampaignWindow {
@@ -680,7 +684,9 @@ export interface CampaignWindow {
   value_minor: number;
   /** value ÷ spend; null when nothing was spent. */
   roas: number | null;
+  /** The proposals' own rule: it cost more than what was kept of its sales. */
   losing: boolean;
+  margin?: AdMargin | null;
 }
 
 export function campaignWindows(campaigns: readonly CampaignInput[], w: Window): CampaignWindow[] {
@@ -699,12 +705,20 @@ export function campaignWindows(campaigns: readonly CampaignInput[], w: Window):
         spend_minor: spend,
         value_minor: value,
         roas,
-        losing: roas !== null && roas < OPPORTUNITY.losing_roas_below,
+        losing: losesMoney({ spend_minor: spend, value_minor: value }, c.margin ?? null),
+        ...(c.margin ? { margin: c.margin } : {}),
       };
     })
     .filter((c) => c.measured_days > 0)
     .sort((a, b) => b.spend_minor - a.spend_minor);
 }
+
+/** Brand names, the same in every language. */
+const PLATFORM_NAME: Readonly<Record<CampaignPlatform, string>> = {
+  meta: "Meta",
+  google: "Google",
+  tiktok: "TikTok",
+};
 
 const LOSER_KEY: Readonly<Record<CampaignPlatform, string>> = {
   meta: "formula.adsLoser",
@@ -730,7 +744,8 @@ export function losingAds(
   const mine = all.filter((c) => c.currency === currency);
   const other = all.filter((c) => c.currency !== currency);
   const losers = mine.filter((c) => c.losing);
-  const loss = losers.reduce((n, c) => n + (c.spend_minor - c.value_minor), 0);
+  const lost = (c: CampaignWindow) => -earnedMinor(c, c.margin?.high_bp ?? WHOLE_BP);
+  const loss = losers.reduce((n, c) => n + lost(c), 0);
   const roas = (c: CampaignWindow) => (c.roas === null ? NO_VALUE : num(c.roas, 2, locale));
   // P2-20: Google Ads and TikTok Ads campaigns sit beside Meta's, each on its
   // own platform's attribution.
@@ -758,19 +773,32 @@ export function losingAds(
     ]),
     formula:
       losers.length === 0
-        ? tr(only === "meta" ? "formula.adsAllPaid" : "formula.adsAllPaidPlatforms", {
-            count: mine.length,
-          })
+        ? mine.some((c) => c.margin)
+          ? tr("formula.adsAllEarned", { count: mine.length })
+          : tr(only === "meta" ? "formula.adsAllPaid" : "formula.adsAllPaidPlatforms", {
+              count: mine.length,
+            })
         : losers
-            .map((c) =>
-              tr(LOSER_KEY[c.platform ?? "meta"], {
+            .map((c) => {
+              if (c.margin) {
+                return tr("formula.adsLoserKept", {
+                  campaign: c.campaign_name,
+                  spent: fig(c.spend_minor, c.currency, locale),
+                  platform: PLATFORM_NAME[c.platform ?? "meta"],
+                  value: fig(c.value_minor, c.currency, locale),
+                  kept: fig(c.spend_minor - lost(c), c.currency, locale),
+                  margin: num(c.margin.high_bp / 100, 1, locale),
+                  loss: fig(lost(c), c.currency, locale),
+                });
+              }
+              return tr(LOSER_KEY[c.platform ?? "meta"], {
                 campaign: c.campaign_name,
                 spent: fig(c.spend_minor, c.currency, locale),
                 value: fig(c.value_minor, c.currency, locale),
                 roas: roas(c),
-                loss: fig(c.spend_minor - c.value_minor, c.currency, locale),
-              }),
-            )
+                loss: fig(lost(c), c.currency, locale),
+              });
+            })
             .join(listSep(locale)),
     note:
       other.length > 0

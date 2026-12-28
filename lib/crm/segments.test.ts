@@ -6,7 +6,7 @@
 // — through posture, suppression and the hard limits like everything.
 
 import "dotenv/config";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, isNull } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import {
@@ -284,6 +284,10 @@ describe("P4-13/14 — segments and the win-back proposal", () => {
     expect((winback.action as { summary: string }).summary).toBe(
       "Win back 2 lapsed customers who said yes to email",
     );
+    // The best case is what these two bought before (2 + 1), and nothing about finding new customers.
+    expect((winback.scenario as { upside_case: { statement: string } }).upside_case.statement).toBe(
+      "They start buying again. Your records hold 3 orders from them so far.",
+    );
 
     const queue = await proposalQueue(s.profile_id, NOW);
     expect(queue.pending.map((p) => p.id)).toContain(winback.id);
@@ -295,6 +299,39 @@ describe("P4-13/14 — segments and the win-back proposal", () => {
       "already proposed this month",
       "already proposed this month",
     ]);
+  });
+
+  it("M-7: a win-back carries one tagged link, the same for everyone; a thank-you, or no website, none", async () => {
+    const links = async (website: string | null) => {
+      const s = await fresh();
+      if (website) await owner(s.profile_id, "presence.website_url", website);
+      for (const [n, orders] of [
+        [300, 1],
+        [2, 9],
+      ] as const) {
+        await addContact(s.account_id, {
+          email: `m7-${n}@example.com`,
+          consent: { status: "explicit_consent", source: "checkout" },
+        });
+        await db
+          .update(contacts)
+          .set({ last_purchase_at: daysAgo(n), orders_count: orders })
+          .where(and(eq(contacts.account_id, s.account_id), isNull(contacts.last_purchase_at)));
+      }
+      const out = await proposeFromSegments(s.profile_id, { now: NOW, limitLlm: noLimits });
+      return Object.fromEntries(
+        out.created.map((p) => {
+          const d = (p.action as { detail: { segment: string; link?: string } }).detail;
+          return [d.segment, d.link ?? null];
+        }),
+      );
+    };
+    expect(await links("https://ember.example/shop")).toEqual({
+      lapsed:
+        "https://ember.example/shop?utm_source=email&utm_medium=email&utm_campaign=win-back-2026-10-13",
+      vip: null,
+    });
+    expect(await links(null)).toEqual({ lapsed: null, vip: null });
   });
 
   it("nobody emailable → nothing proposed, with the reason; posture 'no consent' switches outbound off wholesale", async () => {

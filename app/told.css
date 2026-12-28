@@ -1,0 +1,323 @@
+/* A chart that says what it means (specs/chart-screens-v1.md, components/
+   charts/Told.tsx): name, meaning, why, marks, next step, source. One sheet,
+   nothing boxed inside it. Green is solid, a loss is striped and outlined. */
+
+.told {
+  padding: 18px 20px 16px;
+}
+.told-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  min-height: 20px;
+}
+.told-name {
+  margin: 0;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.told-means {
+  margin: 8px 0 0;
+  max-width: 46ch;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  color: var(--sheet-ink);
+  text-wrap: pretty;
+}
+.told-why {
+  margin: 6px 0 0;
+  max-width: 68ch;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+  text-wrap: pretty;
+}
+.told-next {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+  font-size: 14px;
+}
+.told-next a {
+  display: inline-block;
+  padding: 2px 0;
+  font-weight: 650;
+  color: var(--sheet-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.told-src {
+  margin: 10px 0 0;
+  max-width: 80ch;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+}
+.told-stripe-bg {
+  fill: var(--paper);
+}
+.told-stripe {
+  stroke: var(--alarm);
+  stroke-width: 2.4;
+}
+.told .is-earned {
+  color: var(--ok);
+}
+.told .is-lost {
+  color: var(--alarm);
+}
+
+/* bars from zero, as page elements: the words beside them stay words */
+.told-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.told-bar.pale {
+  background: var(--rule-soft);
+}
+.told-bar.ink {
+  background: var(--sheet-ink);
+}
+.told-bar.good {
+  background: var(--ok);
+}
+.told-bar.bad {
+  background: repeating-linear-gradient(45deg, var(--alarm) 0 2.4px, var(--paper) 2.4px 6px);
+  border: 1.5px solid var(--alarm);
+}
+.told-bar.outline {
+  border: 1.5px solid var(--sheet-ink);
+  background: var(--paper);
+}
+.told-line {
+  position: absolute;
+  top: -14px;
+  bottom: -14px;
+  width: 0;
+  border-left: 1.5px dashed var(--sheet-ink);
+}
+
+/* ── ads against break-even ── */
+
+.ta {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.ta-row,
+.ta-foot {
+  display: grid;
+  grid-template-columns: minmax(130px, 1fr) minmax(0, 2.1fr) minmax(112px, auto);
+  gap: 0 16px;
+}
+.ta-row {
+  align-items: center;
+  padding: 11px 0;
+}
+.ta-row p {
+  margin: 0;
+}
+.ta-name {
+  font-size: 14px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+.ta-sub {
+  font-size: 12px;
+  color: var(--sheet-ink-2);
+}
+.ta-end {
+  text-align: right;
+}
+.ta-end .ta-fig {
+  font-size: 14px;
+  font-weight: 650;
+}
+.ta-end .ta-call {
+  font-size: 12px;
+}
+.ta-track {
+  position: relative;
+  height: 18px;
+  border-left: 1px solid var(--rule);
+}
+.ta-even {
+  position: relative;
+  height: 16px;
+  font-size: 12px;
+  font-weight: 650;
+}
+.ta-even span,
+.ta-scale span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.ta-even span.at-start,
+.ta-scale span.at-start {
+  transform: none;
+}
+.ta-even span.at-end {
+  transform: translateX(-100%);
+}
+.ta-scale {
+  position: relative;
+  height: 34px;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 4px;
+  font-size: 12px;
+  color: var(--sheet-ink-2);
+}
+.ta-scale p {
+  position: absolute;
+  top: 18px;
+  margin: 0;
+}
+
+/* On a phone the ad's own line sits right over its bar: the mark stays clear of it. */
+@media (max-width: 719px) {
+  .ta-track .told-line {
+    top: -4px;
+  }
+}
+
+/* ── sales against a usual day ── */
+
+.tu {
+  margin: 12px 0 0;
+}
+.tu svg {
+  display: block;
+  max-width: 100%;
+}
+.tu text {
+  font-size: 12px;
+  fill: var(--sheet-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.tu .strong {
+  font-weight: 650;
+  fill: var(--sheet-ink);
+}
+.tu .band {
+  fill: var(--ok-band);
+}
+.tu .grid {
+  stroke: var(--rule-soft);
+}
+.tu .line {
+  fill: none;
+  stroke: var(--sheet-ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.tu .gap {
+  stroke: var(--alarm);
+  stroke-width: 1;
+}
+.tu .ring-low {
+  fill: var(--paper);
+  stroke: var(--alarm);
+  stroke-width: 2.5;
+}
+.tu .ring-high {
+  fill: var(--ok);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.tu .cross {
+  stroke: var(--sheet-ink-2);
+  stroke-dasharray: 2 3;
+}
+.tu .dot {
+  fill: var(--sheet-ink);
+  stroke: var(--paper);
+  stroke-width: 2;
+}
+.tu svg:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.tu-read {
+  margin: 4px 0 0;
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── steps from one amount to another: a week to the next, a price to what is kept ── */
+
+.tw {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+.tw li {
+  display: grid;
+  grid-template-columns: minmax(120px, 1fr) minmax(0, 2.1fr) minmax(84px, auto);
+  gap: 0 16px;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 14px;
+}
+.tw-track {
+  position: relative;
+  height: 20px;
+}
+.tw-usual {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  background: var(--inset);
+}
+.tw-fig {
+  text-align: right;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.tw .is-total .tw-name {
+  font-weight: 650;
+}
+.tw-gap {
+  margin-top: 10px;
+}
+
+@media (max-width: 640px) {
+  .told {
+    padding: 14px 14px 14px;
+  }
+  .told-means {
+    font-size: 17px;
+  }
+  .ta-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 10px 0 16px;
+    row-gap: 6px;
+  }
+  .ta-row .ta-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ta-row .ta-end {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .ta-foot {
+    display: block;
+  }
+  .tw li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 4px;
+  }
+  .tw-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

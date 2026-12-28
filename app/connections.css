@@ -123,7 +123,16 @@
 .cn-table tbody tr.on > * {
   background: var(--inset);
 }
-/* The two groups the platforms are listed under: social media, everything else. */
+/* The two lists: what is connected, in full ink; what isn't yet, lighter, after a gap. */
+.cn-table .cn-on .cn-group th {
+  color: var(--sheet-ink);
+}
+.cn-table .cn-on + .cn-off .cn-group th {
+  padding-top: 36px;
+}
+.cn-off .cn-name {
+  font-weight: 500 !important;
+}
 .cn-table .cn-group th {
   padding: 20px 0 8px;
   font-family: var(--f-prose);
@@ -214,6 +223,86 @@
   padding: 4px 17px 17px;
   max-width: 760px;
 }
+/* How a connection opens (ConnectSteps.tsx): what it gives, what to have ready
+   and its steps; the box for the key beside them where the panel is wide
+   enough for both, under them where it isn't. */
+.cn-detail.cn-connect {
+  max-width: none;
+}
+.cn-with {
+  container-type: inline-size;
+  margin-top: 8px;
+}
+.cn-with-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@container (min-width: 640px) {
+  .cn-with-in {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 32px;
+    align-items: start;
+  }
+  .cn-with-box {
+    position: sticky;
+    top: calc(var(--sx-top, 0px) + 20px);
+  }
+}
+.cn-with-box > :first-child {
+  margin-top: 0;
+}
+.cn-gain {
+  margin: 0;
+  max-width: var(--measure);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.cn-ready {
+  display: grid;
+  gap: 4px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-width: var(--measure);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.cn-ready + .cn-note {
+  font-family: var(--f-prose);
+}
+.cn-how {
+  min-height: 44px;
+  margin-top: 14px;
+  background: var(--paper);
+}
+.cn-steps-box {
+  margin-top: 18px;
+  scroll-margin-top: calc(var(--sx-top, 0px) + 20px);
+  font-size: 13px;
+  line-height: 1.55;
+}
+/* A step brought into sight stops under the bar across the top. */
+.cn-steps-box :is(.gd-steps > li, .gw-title) {
+  scroll-margin-top: calc(var(--sx-top, 0px) + 24px);
+}
+/* What a pasted key is, and the step that puts a refused one right. */
+.cn-key-note,
+.cn-fix {
+  margin: 6px 0 0;
+  max-width: var(--measure);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.cn-key-note.wrong {
+  color: var(--alarm);
+}
+.cn-wrong {
+  margin: 10px 0 16px;
+}
 .cn-facts {
   display: grid;
   grid-template-columns: 120px minmax(0, 1fr);
@@ -278,8 +367,16 @@
 .cn-list li {
   margin-bottom: 8px;
 }
-.cn-steps .cn-list {
+.cn-steps .cn-list,
+.gd-words .cn-list {
   margin: 8px 0 4px;
+}
+/* The numbered steps with their pictures (components/connections/guide). */
+.cn-detail > .gd,
+.cn-wp-detail .gd {
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.55;
 }
 .cn-note {
   margin: 10px 0 0;
@@ -766,6 +863,10 @@
 }
 .cn-slot[hidden] {
   display: none;
+}
+/* While its form is open a card takes the row, so the steps and the box fit side by side. */
+.cn-writes > .cn-slot:has([id^="cn-grant-"]) {
+  grid-column: 1 / -1;
 }
 .cn-rest {
   display: inline-flex;

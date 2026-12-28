@@ -46,10 +46,13 @@ export const METRIC_KEYS = [
    * P3-22a: Meta spend and the purchase value Meta attributes, per day, per
    * campaign (dimension campaign_ref). What "pause campaign X — return on
    * ad spend below 1.0 for 14 days" is computed from. Business-wide totals
-   * stay in ad_spend.daily; these never enter them.
+   * stay in ad_spend.daily; these never enter them. ad_purchases.campaign
+   * .daily is how many purchases that value came from (a count), from Meta
+   * and TikTok; Google's conversions keep their own series below.
    */
   "ad_spend.campaign.daily",
   "ad_purchase_value.campaign.daily",
+  "ad_purchases.campaign.daily",
   /**
    * P2-20: Google Ads clicks and conversions, business-wide per day and per
    * campaign (campaign_ref). Google's conversions are the actions it counts

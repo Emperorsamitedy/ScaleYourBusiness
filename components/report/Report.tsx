@@ -71,6 +71,7 @@ import type {
   StatedVsMeasuredRow,
 } from "./types";
 import { Logo } from "../brand/Mark";
+import { niceTicks } from "../../lib/charts/ticks";
 import { HBars } from "../charts/Viz";
 import { Retry } from "../sheet/Retry";
 
@@ -968,6 +969,9 @@ export function ReportBody({
         .sort((a, b) => b.margin - a.margin),
     [eco.offers],
   );
+  // A product sold for less than it costs runs left of zero, as far as it loses.
+  const worst = margins.at(-1)?.margin ?? 0;
+  const marginTicks = worst < 0 ? niceTicks(worst, 100, 5) : [0, 20, 40, 60, 80, 100];
 
   // A margin the chart below already draws is not repeated among the figures; one
   // that could not be worked out, or needs attention, stays in the list.
@@ -1105,7 +1109,7 @@ export function ReportBody({
           <HBars
             label={t("viz.marginsTitle")}
             max={100}
-            axis={{ ticks: [0, 20, 40, 60, 80, 100], format: (v) => `${num(v, 0, locale)} %` }}
+            axis={{ ticks: marginTicks, format: (v) => `${num(v, 0, locale)} %` }}
             {...(eco.blended_margin_pct
               ? {
                   refAt: eco.blended_margin_pct.value,
@@ -1126,9 +1130,9 @@ export function ReportBody({
                       ),
                     })
                   : undefined,
-              value: Math.max(0, o.margin),
+              value: o.margin,
               display: `${num(o.margin, 1, locale)} %`,
-              tone: "ok" as const,
+              tone: o.margin < 0 ? ("loss" as const) : ("ok" as const),
             }))}
           />
         </SheetCard>

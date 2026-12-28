@@ -15,8 +15,15 @@ import { useEffect, useState } from "react";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, NotAvailable, WithSteps, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { heldAt, reasonAt } from "./fix";
+import { nowKey } from "./openings";
+import { Guide } from "./guide";
+import { guideScene } from "./guide-scenes";
+import { INSTAGRAM_STEPS } from "./setup-steps";
 import { bold, useCn, useSaid } from "./useCn";
-import { storedDay } from "./words";
+import { joinSentences, storedDay } from "./words";
 
 export interface InstagramLoginView {
   label: string;
@@ -76,7 +83,11 @@ export function InstagramLoginSection({
 }) {
   const { t, locale } = useCn("connections.instagram");
   const { t: tw } = useCn("connections.write");
+  const { t: tc } = useCn();
   const said = useSaid();
+  const steps = useSteps();
+  /** Where a sign-in that came back without connecting is put right. */
+  const [fix, setFix] = useState<FixPoint | null>(null);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -85,17 +96,26 @@ export function InstagramLoginSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const connectedNow = () => joinSentences([t("connected"), tc(nowKey("instagram"))], locale);
+  const showStep = (step: FixStep) => {
+    setOpen(true);
+    steps.show(step);
+  };
+
   useEffect(() => {
     const back = readReturn();
     if (back === null) return;
     clearReturn();
-    if (back.kind === "connected") setNotice(t("connected"));
-    else if (back.kind === "cancelled") setNotice(t("youCancelled"));
-    // A code from the closed set, never text from the URL.
-    else
+    if (back.kind === "connected") setNotice(connectedNow());
+    else if (back.kind === "cancelled") {
+      setNotice(t("youCancelled"));
+    } else {
+      // A code from the closed set, never text from the URL.
       setError(
         t(back.reason && REASONS.has(back.reason) ? `reason.${back.reason}` : "reason.generic"),
       );
+      setFix(reasonAt(back.reason));
+    }
   }, []);
 
   const c = view.connection;
@@ -130,6 +150,30 @@ export function InstagramLoginSection({
     }
   };
 
+  const granting = grantable && view.configured && open;
+  if (c === null && !view.configured)
+    return <NotAvailable titleId={INSTAGRAM_TITLE} label={t("label")} />;
+
+  const consent = (
+    <ConsentFold of="instagram" open={grantable && open}>
+      <p className="cn-note">{t("nothingWritten")}</p>
+      {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
+      {/* The trade, stated before anything is granted: no Page needed, no delete. */}
+      <p className="cn-note">{t("trade")}</p>
+      <ul className="cn-consent">
+        {view.consent.map((line) => (
+          <li key={line}>
+            <span className="cn-consent-why">{said(line)}</span>
+            <span className="cn-scope">{view.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={view.consent} />
+      <p className="cn-note">
+        {t("readback")} <span className="cn-scope">{view.readback_scopes.join(" · ")}</span>
+      </p>
+    </ConsentFold>
+  );
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
       <section className="cs cn-write-card cn-email" aria-labelledby={INSTAGRAM_TITLE}>
@@ -144,9 +188,7 @@ export function InstagramLoginSection({
                     day: storedDay(c.created_at, locale),
                     status: status(c.status),
                   })
-                : view.configured
-                  ? t("notGranted")
-                  : t("notSetUpYet")}
+                : t("notGranted")}
             </p>
           </div>
           {grantable && view.configured && (
@@ -160,44 +202,10 @@ export function InstagramLoginSection({
               {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
-          {c === null && !view.configured && (
-            <button type="button" className="ghost" disabled>
-              {t("connect")}
-            </button>
-          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="instagram" open={grantable && open}>
-              <p className="cn-note">{t("nothingWritten")}</p>
-              {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
-              {/* The trade, stated before anything is granted: no Page needed, no delete. */}
-              <p className="cn-note">{t("trade")}</p>
-              <ul className="cn-consent">
-                {view.consent.map((line) => (
-                  <li key={line}>
-                    <span className="cn-consent-why">{said(line)}</span>
-                    <span className="cn-scope">{view.scope}</span>
-                  </li>
-                ))}
-              </ul>
-              <ConsentRecord lines={view.consent} />
-              <p className="cn-note">
-                {t("readback")} <span className="cn-scope">{view.readback_scopes.join(" · ")}</span>
-              </p>
-              {c === null && !view.configured && <p className="cn-note">{t("notSetUp")}</p>}
-              {grantable && (
-                <div className="cn-wp-detail">
-                  <p className="cn-sub">{t("before")}</p>
-                  <ul className="cn-list">
-                    <li>{t("needs.professional")}</li>
-                    <li>{t("needs.tester")}</li>
-                    <li>{t("needs.password")}</li>
-                  </ul>
-                </div>
-              )}
-              {grantable && <p className="cn-note">{t("instagramScreen")}</p>}
-            </ConsentFold>
+            {!granting && consent}
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
@@ -210,7 +218,16 @@ export function InstagramLoginSection({
                   <dt>{t("fact.undo")}</dt>
                   <dd>{t("fact.noUndo")}</dd>
                 </dl>
-                {c.last_error && <p className="cn-error">{said(c.last_error)}</p>}
+                {c.last_error && (
+                  <div className="cn-wrong">
+                    <p className="cn-error">{said(c.last_error)}</p>
+                    <FixNote
+                      id="instagram"
+                      point={heldAt(c.status, c.last_error)}
+                      onStep={showStep}
+                    />
+                  </div>
+                )}
                 <div className="cn-acts">
                   {confirmRevoke ? (
                     <>
@@ -244,40 +261,55 @@ export function InstagramLoginSection({
                 </div>
               </div>
             )}
-            {grantable && view.configured && open && (
+            {granting && (
               <div className="cn-wp-detail" id="cn-grant-instagram">
-                <form
-                  className="cn-form"
-                  method="post"
-                  action="/api/connections/instagram/start"
-                  onSubmit={() => setLeaving(true)}
-                >
-                  <label className="cn-field">
-                    <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-                    </span>
-                    <input
-                      className="cn-input"
-                      type="text"
-                      name="confirmation"
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={typed}
-                      onChange={(e) => setTyped(e.target.value)}
-                      // Locked, not disabled: a disabled field is left out of the form it submits.
-                      readOnly={leaving}
+                <WithSteps
+                  id="instagram"
+                  steps={steps}
+                  written={
+                    <Guide
+                      steps={INSTAGRAM_STEPS.map((step) => ({
+                        words: t.rich(`steps.${step}`, { ...bold }),
+                        scene: guideScene("instagram", step),
+                      }))}
                     />
-                  </label>
-                  <button className="next" type="submit" disabled={leaving || !confirmed}>
-                    {leaving ? t("opening") : t("signIn")}
-                  </button>
-                </form>
+                  }
+                >
+                  {consent}
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/instagram/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <label className="cn-field">
+                      <span className="cn-field-label">
+                        {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+                      </span>
+                      <input
+                        className="cn-input"
+                        type="text"
+                        name="confirmation"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={typed}
+                        onChange={(e) => setTyped(e.target.value)}
+                        // Locked, not disabled: a disabled field is left out of the form it submits.
+                        readOnly={leaving}
+                      />
+                    </label>
+                    <button className="next" type="submit" disabled={leaving || !confirmed}>
+                      {leaving ? t("opening") : t("signIn")}
+                    </button>
+                  </form>
+                </WithSteps>
               </div>
             )}
             {error !== null && (
-              <p className="cn-error" role="alert">
-                {error}
-              </p>
+              <div role="alert">
+                <p className="cn-error">{error}</p>
+                {grantable && <FixNote id="instagram" point={fix} onStep={showStep} />}
+              </div>
             )}
             {notice !== null && (
               <p className="cn-notice" aria-live="polite">

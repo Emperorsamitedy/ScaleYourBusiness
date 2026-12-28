@@ -36,6 +36,7 @@ import { dayMonth, dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import { holidaysInStretch } from "../../lib/signals/view";
 import { holidaySource, leadHolidayLine } from "../signals/holiday-words";
 import { StockHistoryChart } from "../charts/StockHistoryChart";
+import { Figures } from "../graphs/Figures";
 import { fullStop, listSep } from "../../lib/i18n/punctuation";
 import { DraftForm, Orders } from "./PurchaseOrders";
 import { Fold } from "../sheet/Fold";
@@ -863,6 +864,8 @@ export function StockScreen() {
           reordered={reordered}
         />
       )}
+      {/* The item that runs out first. */}
+      {cover && <Figures keys={["stock"]} />}
       {cover && <LastsCard view={view} cover={cover} />}
       {slow.length > 0 ? (
         <SlowCard

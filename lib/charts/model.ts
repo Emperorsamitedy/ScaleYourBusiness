@@ -5,6 +5,8 @@
 // text alternative. JSON-serialisable, so the API hands it to the client
 // as is, and the client buckets it (./candles) for the 1D/1W/1M switch.
 
+import type { AdMargin } from "../ads/margin";
+import type { WeekChange } from "./week-change";
 import { listSep } from "../i18n/punctuation";
 import type { AppLocale } from "../i18n/locales";
 import { dayMonth, intlMoney, monthYear } from "../i18n/format";
@@ -99,6 +101,10 @@ export interface MarketInputs {
   capacity: CapacityInput | null;
   /** Null when Meta Ads isn't connected. */
   campaigns: CampaignInput[] | null;
+  /** What the business keeps of a sale, for its ads; null when not known. */
+  ad_margin?: AdMargin | null;
+  /** The two full weeks behind today, split into what moved; null when a day is missing. */
+  week?: WeekChange | null;
   /** Null when no stock source exists. */
   stock: { items: SlowItemInput[]; as_of: string | null } | null;
   waiting: WaitingProposal[];

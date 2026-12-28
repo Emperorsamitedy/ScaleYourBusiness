@@ -179,14 +179,27 @@ describe("P1-07 — margin per offer", () => {
 });
 
 describe("P1-08 — blended margin", () => {
-  it("weights by units sold, not by offer count", async () => {
+  it("weights by the money each offer brings in, not by offer count", async () => {
     await addOffer("Szörp 0.5L", 5000, 4100, 900); // 18%, high volume
     await addOffer("Gift box", 10000, 3900, 100); // 61%, low volume
     const e = await economics();
 
-    // Unweighted this would be ~39.5%; weighted it must sit near the 0.5L.
-    expect(e.blended_margin_pct?.value).toBeCloseTo(22.3, 0);
-    expect(e.blended_margin_pct?.formula).toContain("units sold");
+    // 5,000 × 900 = 4,500,000 at 18% and 10,000 × 100 = 1,000,000 at 61%:
+    // (810,000 + 610,000) ÷ 5,500,000 = 25.8%. By offer count it would be 39.5%.
+    expect(e.blended_margin_pct?.value).toBe(25.8);
+    expect(e.blended_margin_pct?.formula).toBe(
+      "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)",
+    );
+  });
+
+  it("coffee and cake: many cheap coffees don't hide what the cakes keep", async () => {
+    await addOffer("Coffee", 1000, 200, 100); // 80%, brings in 100,000
+    await addOffer("Cake", 10000, 7000, 10); // 30%, brings in 100,000
+    const e = await economics();
+
+    // Kept: 80,000 + 30,000 of 200,000 taken = 55%. By units it would read
+    // (80 × 100 + 30 × 10) ÷ 110 = 75.5%, which the till never sees.
+    expect(e.blended_margin_pct?.value).toBe(55);
   });
 
   it("says so when it had no volumes to weight with", async () => {

@@ -1,6 +1,6 @@
 // P3-54b — the unprompted "Run this ad". What must hold: it is suggested only
-// where the business's own Meta ads returned 3.0 or more over 28 days with 14
-// measured; one at a time (nothing within 14 days of another ad proposal);
+// where the business's own Meta ads returned 1.25 times its break-even or more
+// over 28 days with 14 measured, and its margin is on record; one at a time (nothing within 14 days of another ad proposal);
 // the newest item that can run as an ad is the one put forward; and every
 // other gate is proposeAdRun's — here, an account with no ad consent stops
 // there, naming it.
@@ -23,6 +23,12 @@ import {
 import { bootstrapIntake } from "../intake/service";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { shiftDay } from "../trust/series";
+import { confidence } from "../core/confidence";
+import { createField } from "../core/field";
+import { fieldId } from "../core/ids";
+import { isoDateTime } from "../core/iso";
+import { writeField } from "../profile/field-store";
+import { adMarginOf } from "./break-even";
 import type { CampaignSeries } from "./proposals";
 import { SUGGEST, evidenceSentence, metaAdsEvidence, suggestAdRun } from "./suggest-ad";
 
@@ -49,40 +55,61 @@ function series(
   };
 }
 
+/** A 40% margin: break-even at 2.50, more spend from 3.125. */
+const M40 = adMarginOf({
+  computed_pct: null,
+  computed_formula: null,
+  stated_pct: 40,
+  stated_basis: null,
+});
+
 describe("P3-54b — the evidence", () => {
-  it("needs the account's Meta campaigns, together, at 3.0 or more over 14 measured days", () => {
-    expect(metaAdsEvidence([series(14, 1_000, 3_000)], TODAY)).toMatchObject({
+  it("needs the account's Meta campaigns, together, at 1.25 times break-even or more over 14 measured days", () => {
+    expect(metaAdsEvidence([series(14, 1_000, 3_125)], TODAY, M40)).toMatchObject({
       currency: "EUR",
       measured_days: 14,
       spend_minor: 14_000,
-      value_minor: 42_000,
+      value_minor: 43_750,
     });
-    expect(metaAdsEvidence([series(14, 1_000, 2_990)], TODAY)).toBeNull();
-    expect(metaAdsEvidence([series(13, 1_000, 9_000)], TODAY)).toBeNull();
+    expect(metaAdsEvidence([series(14, 1_000, 3_120)], TODAY, M40)).toBeNull();
+    expect(metaAdsEvidence([series(14, 1_000, 9_000)], TODAY, null)).toBeNull();
+    expect(metaAdsEvidence([series(13, 1_000, 9_000)], TODAY, M40)).toBeNull();
+  });
+
+  it("counts what a sale costs: 60% less 20% is the same line as 40%", () => {
+    const m = adMarginOf({
+      computed_pct: 60,
+      computed_formula: null,
+      stated_pct: null,
+      stated_basis: null,
+      sale_costs_pct: 20,
+    });
+    expect(metaAdsEvidence([series(14, 1_000, 3_125)], TODAY, m)).not.toBeNull();
+    expect(metaAdsEvidence([series(14, 1_000, 3_120)], TODAY, m)).toBeNull();
   });
 
   it("sums campaigns, counts a day once, and leaves out Google and TikTok", () => {
     const a = series(10, 1_000, 2_000, { campaign_ref: "a" });
     const b = series(14, 1_000, 4_000, { campaign_ref: "b" });
     // 24,000 spent, 76,000 back: 3.17 over 14 distinct days.
-    expect(metaAdsEvidence([a, b], TODAY)).toMatchObject({
+    expect(metaAdsEvidence([a, b], TODAY, M40)).toMatchObject({
       measured_days: 14,
       spend_minor: 24_000,
     });
     const google = series(20, 1_000, 9_000, { campaign_ref: "g", platform: "google" });
-    expect(metaAdsEvidence([google], TODAY)).toBeNull();
+    expect(metaAdsEvidence([google], TODAY, M40)).toBeNull();
   });
 
   it("never adds two currencies: the one with the most spend is judged alone (rule 1)", () => {
     const eur = series(14, 1_000, 4_000, { campaign_ref: "e" });
     const huf = series(14, 50, 0, { campaign_ref: "h", currency: "HUF" });
-    expect(metaAdsEvidence([eur, huf], TODAY)?.currency).toBe("EUR");
+    expect(metaAdsEvidence([eur, huf], TODAY, M40)?.currency).toBe("EUR");
   });
 
   it("says why in figures, as the proposal's first assumption", () => {
-    const e = metaAdsEvidence([series(14, 1_000, 3_500)], TODAY)!;
+    const e = metaAdsEvidence([series(14, 1_000, 3_500)], TODAY, M40)!;
     expect(evidenceSentence(e)).toMatch(
-      /returned 3\.50 on ad spend over the last 28 days \(€140(\.00)? spent, €490(\.00)? in purchases Meta attributes, 14 days measured\)/,
+      /returned 3\.50 on ad spend over the last 28 days \(€140(\.00)? spent, €490(\.00)? in purchases Meta attributes, 14 days measured\)\. Break-even is 2\.50 at a 40% margin/,
     );
   });
 });
@@ -117,9 +144,24 @@ afterAll(async () => {
   await db.delete(accounts).where(inArray(accounts.id, accountIds));
 });
 
-async function business(roasValue: number) {
+async function business(roasValue: number, marginPct: number | null = 40) {
   const s = await bootstrapIntake();
   created.push(s);
+  if (marginPct !== null) {
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      s.profile_id,
+      createField<number>({
+        id: fieldId("costs.gross_margin"),
+        value: marginPct,
+        status: "answered",
+        confidence: confidence(0.8),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+  }
   await db.insert(modeDecisions).values({
     profile_id: s.profile_id,
     mode: "instant",
@@ -191,7 +233,13 @@ describe("P3-54b — suggestAdRun", () => {
   it("no measured return, no suggestion: it says so", async () => {
     const b = await business(2_000); // ROAS 2.0
     const out = await suggestAdRun(b.profile_id, { now: NOW, limitLlm: noLimits });
-    expect(out).toEqual({ skipped: expect.stringMatching(/haven't returned 3\.0 or more/) });
+    expect(out).toEqual({ skipped: expect.stringMatching(/haven't returned 3\.13 or more/) });
+  });
+
+  it("M-3: no margin on record, no suggestion, however good the return", async () => {
+    const b = await business(9_000, null);
+    const out = await suggestAdRun(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(out).toEqual({ skipped: expect.stringMatching(/your margin isn't on record/) });
   });
 
   it("puts forward the newest item that can run, and stops at proposeAdRun's own gates", async () => {

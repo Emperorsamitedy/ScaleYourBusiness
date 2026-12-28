@@ -29,6 +29,7 @@
 // type is consent-word.ts's; the consent lines are said in the reader's language, with
 // the registry's English the consent's hash covers beside them (ConsentRecord).
 
+import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Fold } from "../sheet/Fold";
 import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
@@ -36,12 +37,19 @@ import { consentWord, consentWordMatches } from "../../lib/execution/consent-wor
 import type { ConsentId } from "./ConsentFold";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, KeyNote, ShowMeHow, WithSteps, useKeyCheck, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { refusedAt } from "./fix";
+import { Guide } from "./guide";
+import { guideScene } from "./guide-scenes";
+import type { OwnAppId } from "./openings";
+import { nowKey, openingKey } from "./openings";
 import { platformGroup } from "./patch";
 import { WRITE_CARDS, metaReturnCard } from "./raise";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";
-import { percent, storedDay } from "./words";
+import { joinSentences, percent, storedDay } from "./words";
 import { ADS_TIER_FIGURES, accessWords, tierNote, tierWords } from "./write-words";
 
 interface ConsentEntry {
@@ -115,6 +123,9 @@ export interface ExecView {
   providers: ExecProvider[];
 }
 
+/** The permissions this section draws a card for. */
+type ExecCard = "meta_ads" | "meta_publish" | "shopify_write";
+
 interface PageCandidate {
   id: string;
   name: string;
@@ -179,6 +190,9 @@ const errorText = (payload: Payload, fallback: string, said: (text: string) => s
 export function writeLabel(t: CnTr, provider: string, label: string, locale: AppLocale): string {
   return locale !== "en" && t.has(`label.${provider}`) ? t(`label.${provider}`) : label;
 }
+
+/** The connection of the owner's own app behind a permission: its opening, its steps, its key. */
+const ownAppId = (card: ExecCard): OwnAppId => `own_app.${card}`;
 
 const statusOf = (t: CnTr, status: string) =>
   t.has(`status.${status}`) ? t(`status.${status}`) : status;
@@ -248,8 +262,15 @@ function ConnectedWrite({
   onDone,
   onReconnect,
   reconnecting,
+  card,
+  ownApp,
+  onStep,
 }: {
   c: ExecConnection;
+  card: ExecCard;
+  /** Its own app's key is the way in: a refusal has a step there. */
+  ownApp: boolean;
+  onStep: (step: FixStep) => void;
   /** P3-22d: shown under an ad connection, beside its access tier. */
   tierNote: string | null;
   onDone: (message: string) => Promise<void>;
@@ -303,9 +324,18 @@ function ConnectedWrite({
       </dl>
       {c.earlier_consent === true && <p className="cn-note">{t("earlier")}</p>}
       {c.status === "paused" && (
-        <p className="cn-error" role="alert">
-          {c.last_error != null ? said(c.last_error) : t("pausedDefault")}
-        </p>
+        <div className="cn-wrong" role="alert">
+          <p className="cn-error">
+            {c.last_error != null ? said(c.last_error) : t("pausedDefault")}
+          </p>
+          {ownApp && (
+            <FixNote
+              id={ownAppId(card)}
+              point={(c.last_error != null ? refusedAt(c.last_error) : null) ?? "copy_key"}
+              onStep={onStep}
+            />
+          )}
+        </div>
       )}
       <div className="cn-acts">
         {c.status === "paused" && (
@@ -341,13 +371,7 @@ function ConnectedWrite({
  * and sends the owner to Meta's dialog. A plain form post, so the browser
  * follows the redirect itself.
  */
-function FacebookSignIn({
-  provider,
-  login,
-}: {
-  provider: ExecProvider;
-  login: ExecView["facebook_login"];
-}) {
+function FacebookSignIn({ provider }: { provider: ExecProvider }) {
   const { t, locale } = useCn("connections.write");
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -357,44 +381,34 @@ function FacebookSignIn({
   return (
     <>
       <p className="cn-sub">{t("facebook.sub")}</p>
-      {login.available ? (
-        <>
-          <form
-            className="cn-form"
-            method="post"
-            action="/api/connections/meta/start"
-            onSubmit={() => setLeaving(true)}
-          >
-            <input type="hidden" name="provider" value={provider.id} />
-            <label className="cn-field">
-              <span className="cn-field-label">
-                {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-              </span>
-              <input
-                className="cn-input"
-                type="text"
-                name="confirmation"
-                autoComplete="off"
-                spellCheck={false}
-                value={typed}
-                onChange={(e) => setTyped(e.target.value)}
-                // Locked, not disabled: a disabled field is left out of the form it submits.
-                readOnly={leaving}
-              />
-            </label>
-            <button className="next" type="submit" disabled={leaving || !confirmed}>
-              {leaving ? t("facebook.opening") : t(`facebook.signInPick.${asset}`)}
-            </button>
-          </form>
-        </>
-      ) : (
-        <div className="cn-acts">
-          <button type="button" className="ghost" disabled>
-            {t("facebook.signIn")}
-          </button>
-          <span className="cn-note">{t("facebookOff")}</span>
-        </div>
-      )}
+      <ShowMeHow id={provider.id === "meta_ads" ? "facebook.meta_ads" : "facebook.meta_publish"} />
+      <form
+        className="cn-form"
+        method="post"
+        action="/api/connections/meta/start"
+        onSubmit={() => setLeaving(true)}
+      >
+        <input type="hidden" name="provider" value={provider.id} />
+        <label className="cn-field">
+          <span className="cn-field-label">
+            {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+          </span>
+          <input
+            className="cn-input"
+            type="text"
+            name="confirmation"
+            autoComplete="off"
+            spellCheck={false}
+            value={typed}
+            onChange={(e) => setTyped(e.target.value)}
+            // Locked, not disabled: a disabled field is left out of the form it submits.
+            readOnly={leaving}
+          />
+        </label>
+        <button className="next" type="submit" disabled={leaving || !confirmed}>
+          {leaving ? t("facebook.opening") : t(`facebook.signInPick.${asset}`)}
+        </button>
+      </form>
     </>
   );
 }
@@ -406,14 +420,17 @@ function FacebookSignIn({
  */
 function MetaPicker({
   provider,
+  card,
   onDone,
   onCancel,
 }: {
   provider: ExecProvider;
+  card: ExecCard;
   onDone: (message: string) => Promise<void>;
   onCancel: (message: string) => void;
 }) {
   const { t, locale } = useCn("connections.write");
+  const { t: tc } = useCn();
   const said = useSaid();
   const [list, setList] = useState<Candidates | null>(null);
   const [picked, setPicked] = useState<string>("");
@@ -460,7 +477,13 @@ function MetaPicker({
         return;
       }
       await onDone(
-        t("pick.connected", { label: writeLabel(t, provider.id, provider.label, locale) }),
+        joinSentences(
+          [
+            t("pick.connected", { label: writeLabel(t, provider.id, provider.label, locale) }),
+            tc(nowKey(ownAppId(card))),
+          ],
+          locale,
+        ),
       );
     } catch {
       setError(t("unreachable"));
@@ -553,16 +576,29 @@ function MetaPicker({
 
 function ConsentForm({
   provider,
+  card,
+  start,
+  consent,
   login,
   onDone,
 }: {
   provider: ExecProvider;
+  card: ExecCard;
+  /** The step to open at, for a key that was refused. */
+  start: FixStep | null;
+  /** What is being allowed, said beside the way in. */
+  consent: ReactNode;
   login: ExecView["facebook_login"];
   onDone: (message: string) => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.write");
+  const { t: tc } = useCn();
   const said = useSaid();
+  const id = ownAppId(card);
+  const steps = useSteps(start);
   const [values, setValues] = useState<Record<string, string>>({});
+  const { verdict, look, forget, wrong } = useKeyCheck(id, values);
+  const [refused, setRefused] = useState<FixPoint | null>(null);
   const [typed, setTyped] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -583,6 +619,7 @@ function ConsentForm({
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setRefused(null);
     const secret = JSON.stringify(
       Object.fromEntries(
         provider.credential_fields.map((f) => [f.name, (values[f.name] ?? "").trim()]),
@@ -596,11 +633,20 @@ function ConsentForm({
       });
       if (!ok) {
         setError(errorText(payload, t("connectFailed"), said));
+        setRefused(typeof payload?.error === "string" ? refusedAt(payload.error) : null);
         return;
       }
       setValues({});
       setTyped("");
-      await onDone(t("connected", { label: writeLabel(t, provider.id, provider.label, locale) }));
+      await onDone(
+        joinSentences(
+          [
+            t("connected", { label: writeLabel(t, provider.id, provider.label, locale) }),
+            tc(nowKey(id)),
+          ],
+          locale,
+        ),
+      );
     } catch {
       setError(t("unreachable"));
     } finally {
@@ -609,33 +655,46 @@ function ConsentForm({
   };
 
   const bySignIn = provider.id.startsWith("meta_") && login.available;
-  const ownApp = t.has(`ownAppFor.${provider.id}`) ? t(`ownAppFor.${provider.id}`) : t("ownApp");
-  const steps = (
-    <ol className="cn-steps">
-      {provider.own_app_steps.map((step, i) => {
+  const written = (
+    <Guide
+      steps={provider.own_app_steps.map((step, i) => {
         const key = `ownAppSteps.${provider.id}.s${i}`;
-        return <li key={step}>{t.has(key) ? t(key) : step}</li>;
+        return {
+          words: t.has(key) ? t(key) : step,
+          scene: guideScene(`own_app.${provider.id}`, `s${i}`),
+        };
       })}
-    </ol>
+    />
   );
   const form = (
     <form className="cn-form" onSubmit={(e) => void submit(e)}>
       {provider.credential_fields.map((f) => (
-        <label key={f.name} className="cn-field">
-          <span className="cn-field-label">
-            {f.optional ? t("optionalField", { label: fieldWords(f).label }) : fieldWords(f).label}
-          </span>
-          <input
-            className="cn-input"
-            type={f.secret ? "password" : "text"}
-            autoComplete="off"
-            spellCheck={false}
-            placeholder={fieldWords(f).placeholder}
-            value={values[f.name] ?? ""}
-            onChange={(e) => setValues((prev) => ({ ...prev, [f.name]: e.target.value }))}
-            disabled={busy}
-          />
-        </label>
+        <div key={f.name} className="cn-field-said">
+          <label className="cn-field">
+            <span className="cn-field-label">
+              {f.optional
+                ? t("optionalField", { label: fieldWords(f).label })
+                : fieldWords(f).label}
+            </span>
+            <input
+              className="cn-input"
+              type={f.secret ? "password" : "text"}
+              autoComplete="off"
+              spellCheck={false}
+              placeholder={fieldWords(f).placeholder}
+              value={values[f.name] ?? ""}
+              onChange={(e) => {
+                const text = e.target.value;
+                setValues((prev) => ({ ...prev, [f.name]: text }));
+                if (text === "") forget(f.name);
+              }}
+              onPaste={() => look(f.name)}
+              onBlur={() => look(f.name)}
+              disabled={busy}
+            />
+          </label>
+          <KeyNote id={id} verdict={verdict(f.name)} onStep={steps.show} />
+        </div>
       ))}
       <label className="cn-field">
         <span className="cn-field-label">
@@ -652,31 +711,44 @@ function ConsentForm({
         />
       </label>
       {error !== null && (
-        <p className="cn-error" role="alert">
-          {error}
-        </p>
+        <div role="alert">
+          <p className="cn-error">{error}</p>
+          <FixNote id={id} point={refused} onStep={steps.show} />
+        </div>
       )}
-      <button className="next" type="submit" disabled={busy || !complete || !confirmed}>
+      <button className="next" type="submit" disabled={busy || !complete || !confirmed || wrong}>
         {busy ? t("checking") : t("allowConnect")}
       </button>
     </form>
   );
 
+  const byKey = (
+    <WithSteps
+      id={id}
+      steps={steps}
+      written={written}
+      writtenCount={provider.own_app_steps.length}
+      gain={!bySignIn}
+    >
+      {!bySignIn && consent}
+      {form}
+    </WithSteps>
+  );
+
   return (
     <div className="cn-wp-detail" id={`cn-grant-${provider.id}`}>
-      {provider.id.startsWith("meta_") && <FacebookSignIn provider={provider} login={login} />}
-
       {/* The token from the owner's own app: folded when Facebook sign-in does the same job above. */}
       {bySignIn ? (
-        <Fold summary={ownApp}>
-          {steps}
-          {form}
-        </Fold>
-      ) : (
         <>
-          <Fold summary={ownApp}>{steps}</Fold>
-          {form}
+          <p className="cn-gain">{tc(`${openingKey(id)}.gives`)}</p>
+          {consent}
+          <FacebookSignIn provider={provider} />
+          <Fold summary={t("ownApp")} open={start !== null}>
+            {byKey}
+          </Fold>
         </>
+      ) : (
+        byKey
       )}
     </div>
   );
@@ -692,7 +764,7 @@ export function ExecutionSection({
 }: {
   view: ExecView;
   /** The one permission this card asks for: each has its own. */
-  provider: "meta_ads" | "meta_publish" | "shopify_write";
+  provider: ExecCard;
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.write");
@@ -704,6 +776,8 @@ export function ExecutionSection({
   const [failure, setFailure] = useState<string | null>(null);
   const [isOpen, setOpen] = useState(false);
   const [picking, setPicking] = useState(false);
+  /** The step the form opens at, for a connection whose key was refused; asked twice, it opens twice. */
+  const [startAt, setStartAt] = useState<{ step: FixStep; round: number } | null>(null);
 
   // The Facebook sign-in comes back to /connections with its outcome in the query.
   useEffect(() => {
@@ -730,6 +804,7 @@ export function ExecutionSection({
     setFailure(null);
     setOpen(false);
     setPicking(false);
+    setStartAt(null);
     await onChanged();
   };
 
@@ -738,6 +813,18 @@ export function ExecutionSection({
     view.connections.find((x) => x.provider === provider && x.status !== "disconnected") ?? null;
   // P3-24b: a paused connection is granted again through the same two ways in.
   const grantable = c === null || c.status === "paused";
+  const consent = (
+    <ConsentFold
+      of={p.id as ConsentId}
+      open={grantable && (isOpen || picking)}
+      limit={view.facebook_login.available && view.access.level !== "advanced"}
+    >
+      <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
+      {c !== null && <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>}
+      <ConsentLines provider={p} />
+      {grantable && <ActionLines provider={p} login={view.facebook_login} />}
+    </ConsentFold>
+  );
   return (
     <>
       {failure !== null && (
@@ -779,18 +866,7 @@ export function ExecutionSection({
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold
-              of={p.id as ConsentId}
-              open={grantable && (isOpen || picking)}
-              limit={view.facebook_login.available && view.access.level !== "advanced"}
-            >
-              <p className="cn-note">{t(shop ? "nothingSentShop" : "nothingSent")}</p>
-              {c !== null && (
-                <p className="cn-note">{t(shop ? "disconnectNoteShop" : "disconnectNote")}</p>
-              )}
-              <ConsentLines provider={p} />
-              {grantable && <ActionLines provider={p} login={view.facebook_login} />}
-            </ConsentFold>
+            {!(grantable && isOpen && !picking) && consent}
             {/* Meta's own access level: nothing to do with a shop. On both of its cards, since
                 either may be the only one in sight. */}
             {!shop && (
@@ -825,13 +901,23 @@ export function ExecutionSection({
                     : null
                 }
                 onDone={done}
-                onReconnect={() => setOpen(!isOpen)}
+                onReconnect={() => {
+                  setStartAt(null);
+                  setOpen(!isOpen);
+                }}
                 reconnecting={isOpen}
+                card={provider}
+                ownApp={shop || !view.facebook_login.available}
+                onStep={(step) => {
+                  setStartAt((was) => ({ step, round: (was?.round ?? 0) + 1 }));
+                  setOpen(true);
+                }}
               />
             )}
             {grantable && picking && (
               <MetaPicker
                 provider={p}
+                card={provider}
                 onDone={done}
                 onCancel={(message) => {
                   setPicking(false);
@@ -840,7 +926,15 @@ export function ExecutionSection({
               />
             )}
             {grantable && isOpen && !picking && (
-              <ConsentForm provider={p} login={view.facebook_login} onDone={done} />
+              <ConsentForm
+                key={startAt?.round ?? 0}
+                provider={p}
+                card={provider}
+                start={startAt?.step ?? null}
+                consent={consent}
+                login={view.facebook_login}
+                onDone={done}
+              />
             )}
           </div>
         </div>

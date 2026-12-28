@@ -10,6 +10,13 @@ const META_PORTFOLIO =
 const GOOGLE_PROFILE =
   "Google Business Profile: Google's product name, as Google names it in each language";
 
+const GOOGLE_ROLE = "Google Analytics' own Viewer role, as Google names it in each language";
+const GOOGLE_READER = "Google Cloud's own Service accounts page, as Google names it";
+const INSTAGRAM_KIND = "Instagram's own kind of account, Business, as Instagram names it";
+const TIKTOK_BUSINESS = "TikTok for Business: TikTok's product name";
+const META_LISTS = "Accounts and Ad accounts: menu names, as Meta's own page writes them";
+const BANK_ACCOUNT = "the bank account the statement is for, not a sign-in or connected account";
+
 export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> = {
   "connections.guide.shopify.s2.grant": {
     terms: ["customer"],
@@ -36,12 +43,23 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     reason:
       "“Meta reports” (the verb) and Meta's own app review, not SYB's report or customer reviews",
   },
-  "connections.steps.meta_ads.s1": { terms: ["business"], reason: META_PORTFOLIO },
-  "connections.steps.meta_ads.s4": {
+  "connections.steps.meta_ads.s3": {
+    terms: ["business"],
+    reason: "Business: the kind of app, as Meta's own page writes it",
+  },
+  "connections.steps.meta_ads.s5": {
+    terms: ["business"],
+    reason: "only the address business.facebook.com, not a word to translate",
+  },
+  "connections.instagram.steps.s2": {
+    terms: ["business"],
+    reason: "Instagram's own account type, as Instagram names it in each language",
+  },
+  "connections.steps.meta_ads.s11": {
     terms: ["manager"],
     reason: "Ads Manager: Meta's product name, not SYB's manager role",
   },
-  "connections.write.ownAppSteps.meta_ads.s4": {
+  "connections.write.ownAppSteps.meta_ads.s6": {
     terms: ["manager"],
     reason: "Ads Manager: Meta's product name, not SYB's manager role",
   },
@@ -96,12 +114,36 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     terms: ["account"],
     reason: "what was in the bank account, not a sign-in or connected account",
   },
-  "connections.steps.ga4.s3": {
-    terms: ["content"],
-    reason: "“the contents of the key file”: what a file holds, not marketing content",
+  "connections.guides.name.viewer": { terms: ["viewer"], reason: GOOGLE_ROLE },
+  "connections.guides.ga.reader.do": { terms: ["viewer"], reason: GOOGLE_ROLE },
+  "connections.guides.name.service_accounts": { terms: ["account"], reason: GOOGLE_READER },
+  "connections.guides.name.create_reader": { terms: ["account"], reason: GOOGLE_READER },
+  "connections.guides.name.ig_business": { terms: ["business"], reason: INSTAGRAM_KIND },
+  "connections.guides.ig.switch.do": { terms: ["business"], reason: INSTAGRAM_KIND },
+  "connections.guides.tkads.inbox.other.do": { terms: ["business"], reason: TIKTOK_BUSINESS },
+  "connections.guides.tkads.sign_in.do": { terms: ["business"], reason: TIKTOK_BUSINESS },
+  "connections.guides.tkads.done.none.do": { terms: ["business"], reason: TIKTOK_BUSINESS },
+  "connections.guides.shopify.permissions.carts.do": {
+    terms: ["customer"],
+    reason: "the Shopify scope code read_customers, not a word to translate",
   },
-  "connections.steps.search_console.s3": {
-    terms: ["content"],
-    reason: "“the contents of the key file”: what a file holds, not marketing content",
+  "connections.guides.meta.use_case.other.do": {
+    terms: ["business"],
+    reason: "Business: the kind of app, as Meta's own page writes it",
   },
+  "connections.guides.meta.system_users.do": {
+    terms: ["business"],
+    reason: "the address business.facebook.com, not a word to translate",
+  },
+  "connections.guides.meta.make_key.back.do": {
+    terms: ["business"],
+    reason: "the address business.facebook.com, not a word to translate",
+  },
+  "connections.guides.meta.reader.do": { terms: ["account"], reason: META_LISTS },
+  "connections.guides.meta.reader.missing.do": { terms: ["account"], reason: META_LISTS },
+  "connections.guides.meta.reader.ads.do": { terms: ["account"], reason: META_LISTS },
+  "connections.guides.meta.reader.page.missing.do": { terms: ["account"], reason: META_LISTS },
+  "connections.guides.bank.start.expect": { terms: ["account"], reason: BANK_ACCOUNT },
+  "connections.guides.bank.start.do": { terms: ["account"], reason: BANK_ACCOUNT },
+  "connections.guides.bank.currency.expect": { terms: ["account"], reason: BANK_ACCOUNT },
 };

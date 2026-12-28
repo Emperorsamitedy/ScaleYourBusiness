@@ -46,6 +46,13 @@
   box-shadow: inset 0 0 0 1.5px var(--alarm);
 }
 
+/* Money lost, beside money kept on one scale: striped, so it isn't colour alone. */
+.vz-loss {
+  background: repeating-linear-gradient(45deg, var(--alarm) 0 2.4px, var(--paper) 2.4px 6px);
+  border: 1.5px solid var(--alarm);
+  box-sizing: border-box;
+}
+
 /* ── the key under a visual ── */
 
 .vz-keys {
@@ -225,6 +232,23 @@
   top: 0;
   bottom: 0;
   border-left: 1px dotted var(--rule-soft);
+}
+/* A scale that runs under zero: the zero line is drawn where zero is. */
+.vz-bar-track.under {
+  border-left: 0;
+}
+.vz-bar-zero {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--sheet-ink);
+}
+.vz-axis-row .vz-axis.under {
+  border-left: 0;
+}
+.vz-bar-fig.is-loss {
+  color: var(--alarm);
+  font-weight: 600;
 }
 .vz-axis {
   position: relative;

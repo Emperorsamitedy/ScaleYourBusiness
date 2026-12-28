@@ -48,6 +48,7 @@ import {
   toCsv,
 } from "./ledger";
 import { TrackRecord } from "./TrackRecord";
+import { Figures } from "../graphs/Figures";
 import "../../app/history.css";
 
 interface Entry {
@@ -419,7 +420,12 @@ export function HistoryScreen({
           </Fold>
         </section>
 
-        {track && <TrackRecord track={track} />}
+        {track && (
+          <div className="hi-side">
+            <Figures keys={["track"]} />
+            <TrackRecord track={track} />
+          </div>
+        )}
       </div>
     </main>
   );

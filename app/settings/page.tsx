@@ -7,7 +7,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { WatchSettingsScreen } from "../../components/watch/WatchScreen";
-import { requestAssistantName } from "../../lib/assistant/name-store";
+import { assistantMannerOf, requestAssistantName } from "../../lib/assistant/name-store";
 import { resolveAccess } from "../../lib/auth/access";
 import { LANGUAGE_NAMES } from "../../lib/i18n/locales";
 import { pickerContext } from "../../lib/i18n/server";
@@ -25,9 +25,10 @@ export default async function SettingsPage() {
     resolveAccess(),
     requestAssistantName(),
   ]);
+  const manner = access ? await assistantMannerOf(access.profile_id) : null;
   return (
     <WatchSettingsScreen
-      assistant={access ? assistant : null}
+      assistant={manner ? { name: assistant, manner } : null}
       language={[LANGUAGE_NAMES[picker.data.language], picker.business?.currency]
         .filter(Boolean)
         .join(" · ")}

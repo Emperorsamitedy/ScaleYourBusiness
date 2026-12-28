@@ -17,6 +17,11 @@ describe("§E.4 — the Hungarian guide and its screenshot slots", () => {
       /CSAK a Számlák lekérdezése/,
     );
     expect(NAV_GUIDE_STEPS.find((s) => s.image === "step-5-keys.png")?.hu).toMatch(/soha nem kéri/);
+    // NAV never shows the password: the owner chooses it on the form, before saving.
+    expect(NAV_GUIDE_STEPS.find((s) => s.image === "step-4-rights.png")?.hu).toMatch(
+      /A jelszót Ön találja ki/,
+    );
+    expect(NAV_GUIDE_STEPS.find((s) => s.image === "step-5-keys.png")?.hu).not.toMatch(/jelsz/);
   });
 
   it("refuses to go live while any slot is empty, and names the empty ones", () => {

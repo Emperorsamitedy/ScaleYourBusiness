@@ -14,15 +14,24 @@
 
 import { and, eq } from "drizzle-orm";
 import { db } from "../../db";
-import { channels, offers, proposals } from "../../db/schema";
+import { channels, proposals } from "../../db/schema";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
+import { jobInTurn, marketingGoals, videoJob } from "./jobs";
+import { pieceLink, siteLink } from "./links";
+import { PROOF_KEY } from "./marketing-answers";
+import { offerEvidence, offerWhy } from "./offer-choice";
+import { loadOfferChoice } from "./offer-choice-load";
 import { evidenceAssumption, performanceEvidence } from "./performance";
 import { enumCode, ownWordsIn } from "../core/enum-value";
+import { isOwnersAnswer } from "../core/source-ref";
+import { approvedPlan } from "../marketing/running";
+import type { PieceJob } from "../marketing/types";
+import { followPlan } from "./follow-plan";
 import type { Assumption, ScenarioBlock } from "../diagnosis/recommendations";
 import type { SimulationAttachment } from "../simulate/scenario";
 import { attachSimulation } from "../simulate/scenario";
@@ -115,6 +124,10 @@ export interface PlannedItem {
    * split the research of 2026-12-01 advised for a new account).
    */
   angle?: VideoAngle;
+  /** M-4: what the piece is for, one of three; absent on calendars made before it. */
+  job?: PieceJob;
+  /** M-7: the exact tagged link the piece ends on (./links); absent where none belongs. */
+  link?: string;
   /** Field keys and entity ids this slot rests on. */
   evidence: string[];
 }
@@ -140,27 +153,20 @@ function weekOffsets(cadence: { per_week: number; every_days?: number }, week: n
   return WEEK_SLOTS.slice(0, cadence.per_week).map((slot) => first + slot);
 }
 
+/** M-4: the offer the plan is about, by the rule the videos share (./offer-choice). */
 async function topOffer(
   profileId: string,
-): Promise<{ offer_id: string; name: string; evidence: string[] } | null> {
-  const spine = await db
-    .select({ id: offers.id })
-    .from(offers)
-    .where(eq(offers.profile_id, profileId))
-    .orderBy(offers.created_at);
-  let best: { offer_id: string; name: string; volume: number; evidence: string[] } | null = null;
-  for (const row of spine) {
-    const name = await readCurrentField<string>(profileId, `offers.${row.id}.name`);
-    const volume = await readCurrentField<number>(profileId, `offers.${row.id}.volume_period`);
-    const label = typeof name?.value === "string" ? name.value : "the flagship";
-    const v = typeof volume?.value === "number" ? volume.value : -1;
-    const evidence = [
-      `offers.${row.id}.name`,
-      ...(v >= 0 ? [`offers.${row.id}.volume_period`] : []),
-    ];
-    if (!best || v > best.volume) best = { offer_id: row.id, name: label, volume: v, evidence };
-  }
-  return best ? { offer_id: best.offer_id, name: best.name, evidence: best.evidence } : null;
+  now: Date,
+): Promise<{ offer_id: string; name: string; evidence: string[]; why: string } | null> {
+  const choice = await loadOfferChoice(profileId, now);
+  if (!choice) return null;
+  const name = choice.offer.name ?? "the flagship";
+  return {
+    offer_id: choice.offer.offer_id,
+    name,
+    evidence: offerEvidence(choice),
+    why: offerWhy(choice, name),
+  };
 }
 
 /** One thing a post or an email can be about, resting on a fact the owner stated. */
@@ -169,27 +175,43 @@ interface SlotTheme {
   about: string;
   /** The fact it rests on; null for the offer itself, whose evidence every slot carries. */
   key: string | null;
+  /** What a piece about it is for; null for the offer when it is all there is to write about. */
+  job: PieceJob | null;
 }
 
 /** D110: the facts a calendar's posts and emails take turns on, in order. */
-const THEME_FACTS: readonly { key: string; about: (words: string, what: string) => string }[] = [
+const THEME_FACTS: readonly {
+  key: string;
+  job: PieceJob;
+  about: (words: string, what: string) => string;
+}[] = [
+  {
+    key: PROOF_KEY,
+    job: "build_trust",
+    about: (w) =>
+      `that shows the proof the business has: "${w}". Say it exactly as it stands. If it says there is none yet, show one real detail of the work instead`,
+  },
   {
     key: "customers.main_problem_solved",
+    job: "get_noticed",
     about: (w, what) =>
       `on the problem people come with: "${w}". Show it, and how ${what} solves it`,
   },
   {
     key: "customers.objections",
+    job: "build_trust",
     about: (w) =>
       `that answers what makes people hesitate: "${w}". Answer it plainly, and only with what you know`,
   },
   {
     key: "operations.common_questions",
+    job: "build_trust",
     about: (w) =>
       `on what customers ask most: "${w}". Answer it only with what you know, else invite them to ask`,
   },
   {
     key: "positioning.differentiator",
+    job: "build_trust",
     about: (w) => `on what makes the business different: "${w}". Show it in one real detail`,
   },
 ];
@@ -202,9 +224,10 @@ async function slotThemes(profileId: string, what: string): Promise<SlotTheme[]>
     const field = await readCurrentField<unknown>(profileId, t.key);
     const said = field?.status === "answered" && typeof field.value === "string" ? field.value : "";
     const words = said.replace(/\s+/g, " ").trim().slice(0, THEME_WORDS_MAX);
-    if (words !== "") themes.push({ key: t.key, about: t.about(words, what) });
+    if (words !== "") themes.push({ key: t.key, job: t.job, about: t.about(words, what) });
   }
-  return [...themes, { key: null, about: `about ${what}` }];
+  const job = themes.length > 0 ? ("ask_for_the_sale" as const) : null;
+  return [...themes, { key: null, job, about: `about ${what}` }];
 }
 
 export interface PlanArgs {
@@ -222,6 +245,8 @@ export interface PlanArgs {
 /** G-5: how many posts the guide's first plan holds, and what each one is about. */
 export const FIRST_POSTS = 3;
 const FIRST_POST_PLATFORMS = ["facebook", "instagram"] as const;
+/** Who you are, what you sell, how to buy: one job each, in that order. */
+const FIRST_POST_JOBS: readonly PieceJob[] = ["get_noticed", "build_trust", "ask_for_the_sale"];
 const FIRST_POST_BRIEFS: readonly ((focus: string) => string)[] = [
   () =>
     "Introduce the business on its new Page: who you are, what you do, and why you started. In the owner's voice.",
@@ -254,7 +279,6 @@ export async function proposeContentPlan(
   profileId: string,
   args: PlanArgs = {},
 ): Promise<ProposalRow> {
-  const weeks = args.weeks ?? 2;
   const now = args.now ?? new Date();
 
   // The watch blocks proposing, as for every other generator (rule 15;
@@ -281,28 +305,54 @@ export async function proposeContentPlan(
 
   const allChannels = await listChannels(profileId);
   // First posts: Facebook before Instagram, since a Page post needs no picture and an Instagram one does.
-  const plannable = args.firstPosts
+  const channelsKnown = args.firstPosts
     ? FIRST_POST_PLATFORMS.flatMap((p) => allChannels.filter((c) => c.platform === p))
     : allChannels.filter((c) => c.type !== null && c.type in CADENCE);
-  if (plannable.length === 0 && args.firstPosts) {
+  if (channelsKnown.length === 0 && args.firstPosts) {
     throw new ContentError(
       "no Facebook or Instagram channel on your fact sheet yet: add it where you're asked where your sales come from, then plan your first posts",
       422,
     );
   }
-  if (plannable.length === 0) {
+  if (channelsKnown.length === 0) {
     throw new ContentError(
       "no plannable channels on the profile: the calendar only plans onto channels you already run",
       422,
     );
   }
 
-  const goals = (await listGoals(profileId)).filter((g) => g.statement !== null);
-  const focus = await topOffer(profileId);
+  // M-4: only goals a post, a video or an email can move; with none, a piece names none.
+  const stated = marketingGoals(await listGoals(profileId)).filter((g) => g.statement !== null);
+  const website = await readCurrentField<unknown>(profileId, "presence.website_url");
+  const site = isOwnersAnswer(website) ? siteLink(website.value) : null;
+  const focus = await topOffer(profileId, now);
 
   // Start next Monday — a plan that starts mid-week starts ragged.
   const start = new Date(now);
   start.setUTCDate(start.getUTCDate() + ((8 - start.getUTCDay()) % 7 || 7));
+
+  // M-2: while an approved marketing plan runs, the calendar keeps to its channels, pace, goal and
+  // jobs. A new Page's first posts and a simulated calendar hold what the owner was shown instead.
+  const running = args.firstPosts || args.simulation ? null : await approvedPlan(profileId, now);
+  const follow =
+    running &&
+    followPlan(
+      running.body,
+      start.toISOString().slice(0, 10),
+      args.weeks ?? 2,
+      channelsKnown.map((c) => c.channel_id),
+    );
+  const weeks = follow?.weeks ?? args.weeks ?? 2;
+  const plannable = follow
+    ? follow.channels.map((f) => channelsKnown.find((c) => c.channel_id === f.channel_id)!)
+    : channelsKnown;
+  const planGoal = stated.filter((g) => `goals.${g.goal_id}.statement` === follow?.goal_key);
+  const goals = planGoal.length > 0 ? planGoal : stated;
+
+  // M-7: what the shop's own figures will call this plan.
+  const campaign = args.firstPosts ? "first-posts" : `calendar-${start.toISOString().slice(0, 10)}`;
+  const linkFor = (job: PieceJob, channel: ChannelView) =>
+    job === "ask_for_the_sale" ? pieceLink(site, channel, campaign) : null;
 
   const items: PlannedItem[] = [];
   for (let n = 0; args.firstPosts && n < FIRST_POSTS; n++) {
@@ -310,6 +360,8 @@ export async function proposeContentPlan(
     const day = new Date(start);
     day.setUTCDate(day.getUTCDate() + (WEEK_SLOTS[n] ?? 0));
     const goal = goals[n % Math.max(goals.length, 1)] ?? null;
+    const job = FIRST_POST_JOBS[n]!;
+    const link = linkFor(job, channel);
     items.push({
       date: day.toISOString().slice(0, 10),
       channel_id: channel.channel_id,
@@ -318,6 +370,8 @@ export async function proposeContentPlan(
       goal_id: goal?.goal_id ?? null,
       focus: focus?.name ?? "the business itself",
       brief: FIRST_POST_BRIEFS[n]!(focus?.name ?? "what you sell"),
+      job,
+      ...(link ? { link } : {}),
       evidence: [
         `channels.${channel.channel_id}.platform`,
         ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
@@ -329,25 +383,46 @@ export async function proposeContentPlan(
   // D110: posts and emails each take their themes in turn, so a plan doesn't repeat itself.
   const themes = args.firstPosts ? [] : await slotThemes(profileId, focus?.name ?? "the business");
   const themed = { post: 0, email: 0 };
+  const themedFor = new Map<PieceJob, number>();
+  /** M-2: the plan says what a piece is for, so its theme is the next one with that job. */
+  const themeFor = (job: PieceJob, what: string): SlotTheme => {
+    const fits = themes.filter((t) => t.key !== null && t.job === job);
+    const n = themedFor.get(job) ?? 0;
+    themedFor.set(job, n + 1);
+    return fits[n % Math.max(fits.length, 1)] ?? { key: null, job, about: `about ${what}` };
+  };
   for (let week = 0; !args.firstPosts && week < weeks; week++) {
     for (const channel of plannable) {
-      const cadence = CADENCE[channel.type as keyof typeof CADENCE];
-      if (!cadence) continue;
+      const usual = CADENCE[channel.type as keyof typeof CADENCE];
+      if (!usual) continue;
+      const pace = follow?.channels.find((c) => c.channel_id === channel.channel_id)?.per_week;
+      const cadence = pace === undefined ? usual : { per_week: pace, format: usual.format };
       for (const offset of weekOffsets(cadence, week)) {
         const day = new Date(start);
         day.setUTCDate(day.getUTCDate() + offset);
         const goal = goals[items.length % Math.max(goals.length, 1)] ?? null;
         const what = focus?.name ?? "the business";
         let angle: VideoAngle | undefined;
+        const planned = follow?.jobAt(items.length) ?? null;
+        let job: PieceJob | null = planned;
         if (cadence.format === "short_video") {
           const n = videoSlots.get(channel.channel_id) ?? 0;
           videoSlots.set(channel.channel_id, n + 1);
-          angle = videoAngle(n);
+          // A trend is there to be seen; trust and the sale are filmed as a straight demo.
+          angle = planned ? (planned === "get_noticed" ? "trend_bridge" : "demo") : videoAngle(n);
+          job = planned ?? videoJob(n);
         }
         const theme =
           cadence.format === "short_video"
             ? null
-            : (themes[themed[cadence.format]++ % themes.length] ?? null);
+            : planned
+              ? themeFor(planned, what)
+              : (themes[themed[cadence.format] % themes.length] ?? null);
+        if (cadence.format !== "short_video") {
+          job = theme?.job ?? jobInTurn(themed[cadence.format]);
+          themed[cadence.format]++;
+        }
+        const link = job && cadence.format !== "short_video" ? linkFor(job, channel) : null;
         items.push({
           date: day.toISOString().slice(0, 10),
           channel_id: channel.channel_id,
@@ -357,13 +432,15 @@ export async function proposeContentPlan(
           focus: focus?.name ?? "the business itself",
           brief:
             cadence.format === "email"
-              ? `One useful email ${theme?.about ?? `about ${what}`}, serving: ${goal?.statement ?? "the owner's stated direction"}.`
+              ? `One useful email ${theme?.about ?? `about ${what}`}${goal ? `, serving: ${goal.statement}` : ""}.`
               : angle === "trend_bridge"
                 ? `A trend-bridge video about ${what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into ${what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.`
                 : angle === "demo"
                   ? `A problem-and-demo video about ${what}: the problem in the first 2 seconds, then ${what} solving it, filmed for real, in the owner's voice.`
                   : `A post ${theme?.about ?? `about ${what}`}, in the owner's voice.`,
           ...(angle ? { angle } : {}),
+          ...(job ? { job } : {}),
+          ...(link ? { link } : {}),
           evidence: [
             `channels.${channel.channel_id}.type`,
             ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
@@ -382,6 +459,16 @@ export async function proposeContentPlan(
 
   const planScenario: ScenarioBlock = {
     assumptions: [
+      ...(follow
+        ? [
+            {
+              statement: `It follows the marketing plan you approved: ${follow.channels.reduce((n, c) => n + c.per_week, 0)} pieces a week on ${plannable.map((c) => c.label).join(" and ")}`,
+              value: null,
+              source_field: follow.goal_key,
+              sensitivity: "medium" as const,
+            },
+          ]
+        : []),
       ...(args.occasion ? [args.occasion.assumption] : []),
       ...(performed ? [evidenceAssumption(performed)] : []),
       {
@@ -393,7 +480,7 @@ export async function proposeContentPlan(
       ...(focus
         ? [
             {
-              statement: `${focus.name} is the strongest offer on current numbers`,
+              statement: focus.why,
               value: null,
               source_field: focus.evidence[focus.evidence.length - 1] ?? null,
               sensitivity: "medium" as const,
@@ -440,9 +527,10 @@ export async function proposeContentPlan(
       summary,
       detail: {
         items,
+        ...(follow && running ? { marketing_plan_id: running.id } : {}),
         ...(args.occasion ? { season: args.occasion.detail } : {}),
         manual_limits: verdict.manual.map((l) => l.quote),
-        rationale: `Every slot serves a stated goal and leans on ${focus?.name ?? "the business"}; nothing publishes anywhere you don't already run.`,
+        rationale: `${goals.length > 0 ? "Every slot serves a stated goal" : "None of the stated goals is one marketing can move, so no slot claims to serve one"}, has one job, and leans on ${focus?.name ?? "the business"}; nothing publishes anywhere you don't already run.`,
         ...(performed ? { performance: performed } : {}),
       },
     },

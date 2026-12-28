@@ -39,6 +39,7 @@ import type { GoalChart } from "../../lib/care/charts";
 import type { GoalWord } from "../../lib/care/chart-view";
 import { goalWord, onPath } from "../../lib/care/chart-view";
 import { GoalLine } from "./GoalLine";
+import { Figures } from "../graphs/Figures";
 import { barShares, pastTarget } from "./goal-view";
 import { WhyFold } from "../report/WhyFold";
 import { Retry } from "../sheet/Retry";
@@ -460,7 +461,11 @@ function GoalCard({
         </div>
         <div className="gl-right">
           {chart ? (
-            <GoalLine chart={chart} metric={capitalFirst(metricWord(m.metric, tr))} />
+            <Figures
+              keys={["goal"]}
+              subject={goal.goal_id}
+              instead={<GoalLine chart={chart} metric={capitalFirst(metricWord(m.metric, tr))} />}
+            />
           ) : (
             <p className="gl-nochart">{tr("card.chartFailed")}</p>
           )}

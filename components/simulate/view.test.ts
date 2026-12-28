@@ -193,6 +193,9 @@ describe("the ads chart beside the options", () => {
         value_minor: 30_000,
         roas: 30_000 / 42_000,
         losing: true,
+        even: null,
+        earned_minor: null,
+        call: "unknown",
       },
       {
         platform: "google",
@@ -204,10 +207,15 @@ describe("the ads chart beside the options", () => {
         value_minor: 21_000,
         roas: 21_000 / 9_000,
         losing: false,
+        even: null,
+        earned_minor: null,
+        call: "unknown",
       },
     ],
     platforms: ["meta", "google"],
     losing: 1,
+    margin: null,
+    total: null,
     summary: "",
   };
 

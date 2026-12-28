@@ -6,11 +6,21 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { placeFor } from "../../components/nav/AppFrame";
-import { GUIDE, guideText, linksIn, screenFor, withoutCitations } from "./guide";
+import { FIGURE_KEYS, figurePath } from "../graphs/kinds";
+import {
+  CHART_ANSWERS,
+  GUIDE,
+  chartIn,
+  guideText,
+  linksIn,
+  screenFor,
+  withoutCitations,
+} from "./guide";
 
 const ROOT = process.cwd();
 const english = JSON.parse(readFileSync(join(ROOT, "messages", "en.json"), "utf8")) as {
   nav: { item: Record<string, string> };
+  graphs: { common: { how: string } };
   simulate: { option: { propose: string }; tabs: { pricing: string } };
 };
 
@@ -132,5 +142,48 @@ describe("the screens a reply names", () => {
       "The range [low to high] is shown.",
     );
     expect(withoutCitations("Try [/nowhere].")).toBe("Try [/nowhere].");
+  });
+});
+
+describe("the chart a reply cites", () => {
+  it("lists every chart in the guide by its path, each with the question it answers", () => {
+    const text = guideText();
+    for (const key of FIGURE_KEYS) {
+      expect(text).toContain(`- [${figurePath(key)}] ${CHART_ANSWERS[key]}`);
+      expect(CHART_ANSWERS[key], key).toMatch(/\?$/);
+      expect(CHART_ANSWERS[key], key).not.toMatch(/[–—]/);
+    }
+    expect(text).toContain("How to read this");
+    expect(english.graphs.common.how).toBe("How to read this");
+  });
+
+  it("is found, opens Charts, and leaves the words without its path", () => {
+    const reply = "You may run short in January [/charts/cash].";
+    expect(chartIn(reply)).toBe("cash");
+    expect(linksIn(reply).map((s) => s.route)).toEqual(["/charts"]);
+    expect(withoutCitations(reply)).toBe("You may run short in January.");
+  });
+
+  it("is the first of two, with one button for both", () => {
+    const reply = "Try another price [/charts/price], then the ads [/charts/ads].";
+    expect(chartIn(reply)).toBe("price");
+    expect(linksIn(reply).map((s) => s.route)).toEqual(["/charts"]);
+    expect(withoutCitations(reply)).toBe("Try another price, then the ads.");
+  });
+
+  it("never comes from a name that isn't one of the thirteen", () => {
+    for (const path of ["/charts/moon", "/charts/constructor", "/charts/", "/charts/cash/x"]) {
+      expect(chartIn(`See [${path}].`), path).toBeNull();
+      expect(linksIn(`See [${path}].`), path).toEqual([]);
+      expect(withoutCitations(`See [${path}].`)).toBe(`See [${path}].`);
+    }
+    // An unknown one before a real one doesn't take its place.
+    expect(chartIn("See [/charts/moon] or [/charts/flow].")).toBe("flow");
+  });
+
+  it("is none in a reply from before there were charts, or that names only the screen", () => {
+    expect(chartIn("Open Cash flow [/cash].")).toBeNull();
+    expect(chartIn("Open Charts [/charts].")).toBeNull();
+    expect(linksIn("Open Charts [/charts].").map((s) => s.route)).toEqual(["/charts"]);
   });
 });

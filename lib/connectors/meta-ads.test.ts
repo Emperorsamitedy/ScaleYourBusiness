@@ -302,6 +302,11 @@ describe("P3-22a — spend and attributed purchase value, per campaign", () => {
             { action_type: "purchase", value: "30.00" },
             { action_type: "omni_purchase", value: "36.00" }, // wins: never a sum
           ],
+          actions: [
+            { action_type: "purchase", value: "1" },
+            { action_type: "omni_purchase", value: "2" }, // the same type wins here
+            { action_type: "link_click", value: "40" },
+          ],
         },
         {
           date: "2026-09-01",
@@ -323,6 +328,12 @@ describe("P3-22a — spend and attributed purchase value, per campaign", () => {
     expect(pick("ad_purchase_value.campaign.daily", "120000001")).toBe(3_600);
     expect(pick("ad_purchase_value.campaign.daily", "120000002")).toBe(0);
     expect(obs[0]?.dimensions).toMatchObject({ currency: "EUR", campaign_name: "Autumn menu" });
+    // How many purchases that was: a count, so it carries no currency. None is a measured 0.
+    const orders = obs.filter((o) => o.metric_key === "ad_purchases.campaign.daily");
+    expect(orders.map((o) => [o.dimensions, o.value_num, o.value_minor])).toEqual([
+      [{ campaign_ref: "120000001", campaign_name: "Autumn menu" }, 2, undefined],
+      [{ campaign_ref: "120000002", campaign_name: "Brand" }, 0, undefined],
+    ]);
   });
 
   it("a campaign day in another currency is an error, never a blend (rule 1)", () => {
@@ -356,6 +367,7 @@ describe("P3-22a — spend and attributed purchase value, per campaign", () => {
           campaign_name: "Autumn menu",
           spend: "50.00",
           purchase_value: "120.00",
+          purchases: "3",
         },
       ],
     });
@@ -364,13 +376,24 @@ describe("P3-22a — spend and attributed purchase value, per campaign", () => {
     expect(campaign.map((o) => [o.metric_key, o.value_minor])).toEqual([
       ["ad_spend.campaign.daily", 5_000],
       ["ad_purchase_value.campaign.daily", 12_000],
+      ["ad_purchases.campaign.daily", undefined],
     ]);
+    expect(campaign[2]?.value_num).toBe(3);
+    // The account's own purchases that day are its own row, not the campaigns' added up.
+    expect(
+      page.observations.find(
+        (o) => o.metric_key === "ad_purchases.daily" && o.period_date === "2026-09-10",
+      )?.value_num,
+    ).toBe(0);
     expect(spendOf(page.observations)).toBe(5_000); // business total unchanged by the campaign rows
     const campaignCalls = fake.calls.filter((c) => c.url.searchParams.get("level") === "campaign");
     expect(campaignCalls.length).toBeGreaterThan(0);
     for (const call of campaignCalls) {
       expect(call.init.method).toBe("GET");
       expect(call.url.pathname).toBe(`/v25.0/act_${FAKE_META_ACCOUNT}/insights`);
+      expect(call.url.searchParams.get("fields")?.split(",")).toEqual(
+        expect.arrayContaining(["spend", "actions", "action_values"]),
+      );
     }
   });
 });

@@ -2,19 +2,15 @@
 //
 // The system tells the owner exactly what to film, and every shot says
 // WHY it earns its place — anchored to the profile's own facts (the
-// offer that actually sells, the channel it will run on, the goal it
+// offer the calendar and the videos put forward too, the channel it will run on, the goal it
 // serves). Deterministic: a shot list is a checklist derived from
-// evidence, not a mood board. The evidence is measured volume and
+// evidence, not a mood board. The evidence is the offer's own figures and
 // stated goals, each shot naming its source — and, once per-post
 // readback has measured enough (P3-23c, lib/content/performance.ts),
 // what performed before: "your three Reels out-performed your four
 // photo posts 4:1", counted and divided here, never worded by a model.
 // Too little measured data and the line is simply absent.
 
-import { desc, eq } from "drizzle-orm";
-import { db } from "../../db";
-import { offers } from "../../db/schema";
-import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
@@ -23,6 +19,10 @@ import { listGoals } from "./goals";
 import { evidenceAssumption, performanceEvidence } from "./performance";
 import { listChannels, videoChannelOf } from "./plan";
 import { ContentError } from "./plan";
+import { marketingGoals } from "./jobs";
+import { offerEvidence as keysOf, offerWhy } from "./offer-choice";
+import { approvedPlan } from "../marketing/running";
+import { loadOfferChoice } from "./offer-choice-load";
 import { assertNotWatching } from "./watch";
 
 export interface Shot {
@@ -46,40 +46,23 @@ export async function proposeShotList(
   const now = args.now ?? new Date();
   await assertNotWatching(profileId, now);
 
-  const spine = await db
-    .select({ id: offers.id })
-    .from(offers)
-    .where(eq(offers.profile_id, profileId))
-    .orderBy(desc(offers.created_at));
-  if (spine.length === 0) {
+  // M-4: the same offer the calendar and the video brief put forward (./offer-choice).
+  const choice = await loadOfferChoice(profileId, now);
+  if (!choice) {
     throw new ContentError("no offers on the profile: nothing to film yet", 422);
   }
-
-  // Strongest offer by current volume fact (measured supersedes stated
-  // upstream, so this read already prefers Stripe/Shopify truth).
-  let offerId = spine[0]!.id;
-  let offerName = "the flagship";
-  let bestVolume = -1;
-  const offerEvidence: string[] = [];
-  for (const row of spine) {
-    const name = await readCurrentField<string>(profileId, `offers.${row.id}.name`);
-    const volume = await readCurrentField<number>(profileId, `offers.${row.id}.volume_period`);
-    const v = typeof volume?.value === "number" ? volume.value : -1;
-    if (v > bestVolume || offerEvidence.length === 0) {
-      offerId = row.id;
-      offerName = typeof name?.value === "string" ? name.value : "the flagship";
-      bestVolume = v;
-      offerEvidence.length = 0;
-      offerEvidence.push(`offers.${row.id}.name`);
-      if (v >= 0) offerEvidence.push(`offers.${row.id}.volume_period`);
-    }
-  }
+  const offerId = choice.offer.offer_id;
+  const offerName = choice.offer.name ?? "the flagship";
+  const offerEvidence = keysOf(choice);
 
   const videoChannel = videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const channelEvidence = videoChannel ? [`channels.${videoChannel.channel_id}.platform`] : [];
 
-  const goal = (await listGoals(profileId)).find((g) => g.statement !== null) ?? null;
+  const goals = marketingGoals(await listGoals(profileId)).filter((g) => g.statement !== null);
+  // M-2: the approved plan's goal before the first one stated.
+  const planGoal = (await approvedPlan(profileId, now))?.body.goal?.value.field_key;
+  const goal = goals.find((g) => `goals.${g.goal_id}.statement` === planGoal) ?? goals[0] ?? null;
   const goalEvidence = goal ? [`goals.${goal.goal_id}.statement`] : [];
 
   const shots: Shot[] = [
@@ -155,10 +138,7 @@ export async function proposeShotList(
       assumptions: [
         ...(performed ? [evidenceAssumption(performed)] : []),
         {
-          statement:
-            bestVolume >= 0
-              ? `${offerName} carries the strongest measured volume on the profile`
-              : `${offerName} is the lead offer on the profile (no measured volume yet)`,
+          statement: offerWhy(choice, offerName),
           value: null,
           source_field: offerEvidence[offerEvidence.length - 1] ?? null,
           sensitivity: "medium",

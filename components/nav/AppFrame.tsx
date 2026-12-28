@@ -207,6 +207,7 @@ export const GROUPS: readonly Group[] = [
     label: "Insights",
     items: [
       { href: "/report", label: "Report", feature: "nav.report" },
+      { href: "/charts", label: "Charts", feature: "nav.charts" },
       {
         href: "/watch",
         label: "Watching",
@@ -261,6 +262,7 @@ export const GROUPS: readonly Group[] = [
       // 2026-11-23, the owner: Grow's screens "can't really be comprehended
       // easily". The place opens on a page that says what each tool does.
       { href: "/grow", label: "All tools", feature: "nav.grow", front: true },
+      { href: "/plan", label: "Marketing plan", feature: "nav.plan" },
       {
         href: "/content",
         label: "Posts",
@@ -500,7 +502,7 @@ export interface SideSection {
 
 /** Insights' screens in three groups an owner would look under, six at most in each. */
 export const INSIGHT_SECTIONS: readonly { key: SectionKey; hrefs: readonly string[] }[] = [
-  { key: "doing", hrefs: ["/report", "/watch", "/progress"] },
+  { key: "doing", hrefs: ["/report", "/charts", "/watch", "/progress"] },
   {
     key: "running",
     hrefs: ["/cash", "/payments", "/stock", "/hours", "/team", "/patterns"],

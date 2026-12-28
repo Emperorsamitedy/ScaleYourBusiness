@@ -78,7 +78,8 @@ import type { AppLocale } from "../i18n/locales";
 import { entryFor } from "../assistant/catalogue";
 import { guideText, screenFor } from "../assistant/guide";
 import { namedScreens } from "../assistant/name";
-import { assistantNameOf } from "../assistant/name-store";
+import { mannerLine } from "../assistant/manner";
+import { assistantMannerOf, assistantNameOf } from "../assistant/name-store";
 import { ASSISTANT } from "../core/assistant";
 import type { Role, RoleAction } from "../auth/role-actions";
 import { refusalFor, roleAllows } from "../auth/role-actions";
@@ -137,6 +138,7 @@ const ANSWER_SYSTEM = `You are ScaleX, a small business's own agent, answering i
 Two kinds of question reach you, and each has its one source:
 - About the business (its numbers, its customers, what to do next): answer ONLY from the business context below. Every number you cite exists there. If the answer isn't in it, say what's missing and name the question that would make it answerable. Never drift into generic business advice.
 - About ScaleX itself (where something is, what a screen is for, how to do something, how to answer the interview): answer ONLY from the guide to ScaleX. Give the shortest answer that works: one or two sentences, or at most four short numbered steps, one per line. Name a screen exactly as the guide names it, and cite its path once in square brackets, like [/connections]: the app turns that into a button, so never write a web address. If the guide doesn't cover it, say so plainly; never invent a screen, a button or a setting.
+- A chart: when one of the guide's charts shows the answer to a question about the business, cite that one chart's path in square brackets at the end, like [/charts/cash]: the app draws it under your words. One chart at most, only from the guide's list, and none when no chart shows the answer. The figures in your words still come only from the business context.
 
 Rules that are not negotiable:
 - Never claim certainty the data doesn't support — "based on the estimate you gave" is a sentence you say often.
@@ -556,9 +558,12 @@ export async function postMessage(
   const context = await businessContext(profileId);
   // TASKS-LEX LX-1: every module the asker's role may read, in the cached block.
   const reach = await (seams.reach ?? liveReach)(profileId, accountId, role);
-  const name = await assistantNameOf(profileId);
+  const [name, manner] = await Promise.all([
+    assistantNameOf(profileId),
+    assistantMannerOf(profileId),
+  ]);
   const { text: written, calls: answerCalls } = await answerLlm({
-    system: `${ANSWER_SYSTEM}${calledLine(name)}\n\n${context}\n\n${reach}`,
+    system: `${ANSWER_SYSTEM}${calledLine(name)}${mannerLine(manner)}\n\n${context}\n\n${reach}`,
     user: whole === null ? askedFrom(trimmed, at) : `${askedFrom(whole, at)}\n\n${LONGER_LINE}`,
     accountId,
     language: ownerLanguageLine(locale),

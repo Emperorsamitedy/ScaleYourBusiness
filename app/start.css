@@ -301,6 +301,13 @@
 
 /* the language step answered in place: the entrance's form (app/auth-v2.css,
    app/locale.css) in this page's ink, corners and button */
+/* the assistant: its name and how it talks, before the first question */
+.gs-assistant {
+  margin: 12px 0 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule);
+}
+
 .gs-lang.ax {
   --ax-ink: var(--sheet-ink);
   --ax-muted: var(--sheet-ink-2);

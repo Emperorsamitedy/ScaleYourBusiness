@@ -31,6 +31,8 @@ import { fieldRecords } from "../../db/schema";
 import { factWords } from "../bank/fact-words";
 import { ENGLISH_WORDS } from "../bank/words";
 import { repr } from "../profile/factsheet";
+import { BEST_SELLER_KEY, offerIdOf } from "./offer-choice";
+import { loadOfferChoice } from "./offer-choice-load";
 import { GENERATED_CLIP_SECONDS } from "./generate/provider";
 import { type HookOpening, type VideoPattern, aiFirstFrame } from "./hooks";
 
@@ -46,8 +48,7 @@ export const VIDEO_FACT_KEYS: readonly string[] = [
   "positioning.differentiator",
 ];
 
-/** The best seller is a pointer to an offer; these of its attributes are read. */
-export const BEST_SELLER_KEY = "offers.best_seller_id";
+/** The product a video is about (./offer-choice) is one offer; these of its attributes are read. */
 export const BEST_SELLER_ATTRS: readonly string[] = ["name", "description"];
 
 /**
@@ -176,7 +177,7 @@ export function buildVideoPrompts(args: {
       const name = best.find((x) => x.key.endsWith(".name"));
       const desc = best.find((x) => x.key.endsWith(".description"));
       lines.push(
-        `Its best seller: ${[name, desc]
+        `The product to show: ${[name, desc]
           .filter((x): x is VideoFact => x !== undefined)
           .map((x) => cleanFact(x.value))
           .join(" — ")}.`,
@@ -222,17 +223,6 @@ function wordsFor(key: string, value: unknown): string | null {
   return ENGLISH_FACTS.value(key, value) ?? repr(value);
 }
 
-/** The offer id the best-seller fact points at, or null. */
-export function offerIdOf(value: unknown): string | null {
-  const v =
-    typeof value === "string"
-      ? value
-      : typeof (value as { code?: unknown } | null)?.code === "string"
-        ? (value as { code: string }).code
-        : null;
-  return v && /^[0-9a-f-]{36}$/i.test(v) ? v : null;
-}
-
 /** The business's current facts for a video, each with its provenance. Reads field_records only. */
 export async function readVideoFacts(profileId: string): Promise<VideoFact[]> {
   const current = and(
@@ -245,7 +235,10 @@ export async function readVideoFacts(profileId: string): Promise<VideoFact[]> {
     .from(fieldRecords)
     .where(and(current, inArray(fieldRecords.field_key, [...VIDEO_FACT_KEYS, BEST_SELLER_KEY])));
   const best = rows.find((r) => r.field_key === BEST_SELLER_KEY);
-  const offerId = best && sourceAllowed(best.source) ? offerIdOf(best.value) : null;
+  // M-4: the product the calendar and the brief are about, so the clip shows the same one.
+  const offerId =
+    (await loadOfferChoice(profileId))?.offer.offer_id ??
+    (best && sourceAllowed(best.source) ? offerIdOf(best.value) : null);
   const offerRows = offerId
     ? await db
         .select()

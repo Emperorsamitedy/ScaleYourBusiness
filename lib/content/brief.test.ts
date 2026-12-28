@@ -71,6 +71,7 @@ import {
   gatherBriefSources,
   proposeShotListFromBrief,
   renderBriefPrompt,
+  statedIn,
   writeBrief,
 } from "./brief";
 import { borrowedIndex } from "./overlap";
@@ -370,6 +371,13 @@ describe("D110 — a real idea, and hooks that differ", () => {
     // The real price passes when it is cited, and not when it isn't.
     expect(check({ caption: "4,900 Ft, thumbprint included." }, ["F3"])).toEqual([]);
     expect(check({ caption: "4,900 Ft, thumbprint included." })).toHaveLength(1);
+    // Nor is what past ads did: background chooses, and is never said (M-4).
+    const ref = "marketing.past_ad_result";
+    const told = [
+      { id: "F5", kind: "fact" as const, ref, text: `${ref} (background) = 30% came back` },
+    ];
+    expect(statedIn(told, new Set(["F5"]))).toEqual([]);
+    expect(statedIn([{ ...told[0]!, text: `${ref} = 30%` }], new Set(["F5"]))).toHaveLength(1);
     // An estimate is not a figure to promise.
     expect(check({ caption: "20% off in January." }, ["F1", "F4"])).toHaveLength(1);
   });
@@ -777,6 +785,40 @@ describe("P3-51 — writing, refusing, capping", () => {
     const theirs = await slotOf(other.profile_id);
     await expect(makeFrom(theirs.id)).rejects.toMatchObject({ status: 404 });
     await expect(makeFrom("not-an-id")).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("M-4: numbers the marketing answers, proof first and the rest as background", async () => {
+    const s = await studio();
+    const [ch] = await db
+      .insert(channels)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: channels.id });
+    await owner(s.profile_id, `channels.${ch!.id}.platform`, { code: "etsy" });
+    await owner(s.profile_id, "channels.underperforming_id", { code: ch!.id });
+    await owner(s.profile_id, "marketing.past_ad_result", "Two weeks on Facebook, no orders");
+    await owner(s.profile_id, "customers.decision_time", "about a week", "inferred");
+    await owner(s.profile_id, "positioning.proof", "212 reviews, all five stars");
+    const g = await gatherBriefSources(s.profile_id, {}, { limitLlm: noLimits });
+    const of = (ref: string) => g.sources.find((x) => x.ref === ref);
+    expect(of("positioning.proof")).toMatchObject({
+      id: "F1",
+      text: "positioning.proof = 212 reviews, all five stars",
+    });
+    expect(of("marketing.past_ad_result")!.text).toBe(
+      "marketing.past_ad_result (background) = Two weeks on Facebook, no orders",
+    );
+    expect(of("customers.decision_time")!.text).toBe(
+      "customers.decision_time (background) (estimate) = about a week",
+    );
+    // A pointer is the channel's name, never its id.
+    expect(of("channels.underperforming_id")!.text).toBe(
+      "channels.underperforming_id (background) = Etsy",
+    );
+    // No answer, no source.
+    expect(of("channels.sales_process")).toBeUndefined();
+    expect(renderBriefPrompt(g)).toContain(
+      "THE PRODUCT, unless the campaign names another: Speckled Everyday Mug",
+    );
   });
 
   it("D110: puts the best seller first and marks an estimate as one", async () => {

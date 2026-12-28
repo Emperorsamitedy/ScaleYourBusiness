@@ -16,6 +16,8 @@
 // is the same for every business and safe to send to a browser, which
 // uses it to turn a screen Lex names into a button (components/chat).
 
+import { FIGURE_KEYS, figurePath, type FigureKey } from "../graphs/kinds";
+
 export interface GuideScreen {
   /** The owner screen's route: app<route>/page.tsx exists (tested). */
   route: string;
@@ -76,6 +78,17 @@ export const GUIDE: readonly GuideScreen[] = [
       "To see how a figure was worked out: press Why beside it.",
       "To answer a recommendation: Look into this, or Not for us with a reason.",
       "To print it or save a PDF: Print / PDF. To send it to someone: Share this report at the bottom makes a link that stops working after the days you choose.",
+    ],
+  },
+  {
+    route: "/charts",
+    nav: "charts",
+    name: "Charts",
+    place: "Insights",
+    what: "The business in up to thirteen charts, each with its answer in one sentence above it: cash ahead, where the money goes, what each part brings, prices, ads, busy hours, stock, goals and how past forecasts turned out.",
+    how: [
+      "To read a chart: press How to read this under it. Numbered marks appear on the chart with a short line for each. Pointing at the chart, or the arrow keys on it, reads one place at a time.",
+      "A chart that needs more numbers is one line at the end of the page, saying what it needs, with a link to give it.",
     ],
   },
   {
@@ -179,6 +192,17 @@ export const GUIDE: readonly GuideScreen[] = [
     what: "Every tool under Grow on one page, each with one line on what it does and whether it is ready, waiting for a connection or not set up yet.",
     how: [
       "To open a tool: press its card. Each tool's own page starts with what it does and what it needs.",
+    ],
+  },
+  {
+    route: "/plan",
+    nav: "plan",
+    name: "Marketing plan",
+    place: "Grow",
+    what: "The marketing plan for the next four weeks: who to go after first, with what offer, on which channels, for how much, the one test and the day its results are read.",
+    how: [
+      "To get one: open Marketing plan and press Draw up my plan. Each choice shows the answer or figure it rests on, and a part that is missing has an Answer button.",
+      "To use it: press Approve plan. That posts, sends and spends nothing: each post, email and ad still asks for its own yes.",
     ],
   },
   {
@@ -395,6 +419,26 @@ export const GUIDE: readonly GuideScreen[] = [
   },
 ];
 
+/**
+ * The question each chart answers (lib/graphs/kinds). Lex cites a chart by its
+ * path, and the conversation draws it under the reply (chartIn, below).
+ */
+export const CHART_ANSWERS: Readonly<Record<FigureKey, string>> = {
+  cash: "Will I run short of cash in the next thirteen weeks, when, and how likely is it?",
+  flow: "Where does the money that comes in go, and what is left at the end?",
+  map: "At which price and number of sales does one product make or lose money each month?",
+  price: "Which price for one product is likely to leave the most?",
+  moves: "Which one change would move my profit the most?",
+  ads: "Do my ads earn back what they cost, and is there room to spend more?",
+  duel: "Which of my ads or posts is really the better one, or is it too close to call?",
+  parts: "What are my sales made of: the trend, the days of the week and the one-off days?",
+  hours: "Which hours of the week are busy, and which are quiet?",
+  arcs: "What do people buy together?",
+  stock: "When does an item run out, and when should I order it again?",
+  goal: "Will I reach my goal by its day, and how likely is it?",
+  track: "How often have Lex's own forecasts come true?",
+};
+
 /** Things that are not one screen. */
 const EVERYWHERE: readonly string[] = [
   "The four places at the top of every screen are Home, Decisions, Insights and Grow. Customer list, Reviews, Abandoned carts, Business deals and Messages are under Grow, and All tools lists every Grow tool on one page. The business's own screens (Fact sheet, Connected platforms, Monthly statement, History, How Lex works, Partner console, Plan and billing, Settings) are in the left column on every screen. Decisions, Insights and Grow list all their own screens in a second column beside it, or in a row above the page on a smaller screen.",
@@ -420,6 +464,8 @@ export function guideText(): string {
     lines.push(`- ${s.name} [${s.route}] (${s.place}): ${s.what}`);
     for (const h of s.how ?? []) lines.push(`    - ${h}`);
   }
+  lines.push("", "Charts, each with its path and the question it answers:");
+  for (const key of FIGURE_KEYS) lines.push(`- [${figurePath(key)}] ${CHART_ANSWERS[key]}`);
   return lines.join("\n");
 }
 
@@ -438,15 +484,36 @@ export function screenFor(path: string | null | undefined): GuideScreen | null {
 
 const CITATION = /\[(\/[a-z0-9/_-]*)\]/gi;
 
+/** Pure: the chart a cited path names ("/charts/cash"), or null. */
+const chartAt = (path: string | undefined): FigureKey | null =>
+  FIGURE_KEYS.find((key) => figurePath(key) === path) ?? null;
+
+/** Pure: the screen a cited path opens: its own, or Charts for a chart's. */
+const screenAt = (path: string | undefined): GuideScreen | undefined =>
+  GUIDE.find((s) => s.route === (chartAt(path) === null ? path : "/charts"));
+
+/**
+ * Pure: the chart to draw under a reply: the first one it cites, and only that
+ * one. Null when it cites none, or one that does not exist.
+ */
+export function chartIn(text: string): FigureKey | null {
+  for (const m of text.matchAll(CITATION)) {
+    const key = chartAt(m[1]);
+    if (key !== null) return key;
+  }
+  return null;
+}
+
 /**
  * Pure: the screens a reply names by their path in square brackets
- * ("[/connections]"), in order, each once. Only a path of the guide counts:
- * whatever else a model writes in brackets is never made into a link.
+ * ("[/connections]"), in order, each once; a chart's path is the Charts
+ * screen. Only a path of the guide counts: whatever else a model writes in
+ * brackets is never made into a link.
  */
 export function linksIn(text: string): GuideScreen[] {
   const out: GuideScreen[] = [];
   for (const m of text.matchAll(CITATION)) {
-    const screen = GUIDE.find((s) => s.route === m[1]);
+    const screen = screenAt(m[1]);
     if (screen && !out.includes(screen)) out.push(screen);
   }
   return out;
@@ -455,9 +522,7 @@ export function linksIn(text: string): GuideScreen[] {
 /** Pure: a reply's words without the paths it cites (they are drawn as buttons under it). */
 export function withoutCitations(text: string): string {
   return text
-    .replace(CITATION, (whole, route: string) =>
-      GUIDE.some((s) => s.route === route) ? "" : whole,
-    )
+    .replace(CITATION, (whole, path: string) => (screenAt(path) ? "" : whole))
     .replace(/[ \t]+([.,;:!?])/g, "$1")
     .replace(/[ \t]{2,}/g, " ")
     .replace(/[ \t]+$/gm, "");

@@ -28,6 +28,7 @@ import { withDisclosure } from "./disclosure";
 import type { DraftLessons } from "./lessons";
 import { lessonsForChannel } from "./lessons-load";
 import { businessLanguage } from "../llm/language-of";
+import { readMarketingAnswers } from "./marketing-answers";
 import type { PublishRun } from "./publish";
 import { isPublishProposal, proposePublishing } from "./publish";
 import type { PlannedItem } from "./plan";
@@ -132,6 +133,10 @@ export async function produceFromProposal(
 
   // D110: each draft sees how the plan's earlier posts, or emails, open.
   const openings: Record<"post" | "email", string[]> = { post: [], email: [] };
+  // M-4: what the owner said about their marketing, read once for the whole plan.
+  const answers = (action.detail?.items ?? []).some((i) => i.format !== "short_video")
+    ? await readMarketingAnswers(proposal.profile_id)
+    : [];
   for (const item of action.detail?.items ?? []) {
     if (item.format === "short_video") {
       // The slot exists; the footage does not. What the queue holds is
@@ -163,6 +168,7 @@ export async function produceFromProposal(
       language,
       ...(lessons ? { lessons } : {}),
       openings: openings[kind],
+      answers,
       ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
     });
     openings[kind].push(openingLine(draft.body));

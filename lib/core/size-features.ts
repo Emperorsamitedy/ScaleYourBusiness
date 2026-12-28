@@ -61,6 +61,11 @@ export const SIZE_FEATURES = {
     bands: EVERY,
     reason: "The diagnosis is the product; a sole trader needs it as much as anyone.",
   },
+  "nav.charts": {
+    bands: EVERY,
+    reason:
+      "One look at the week, the cash ahead and what brings customers saves the most time where there is nobody to prepare it.",
+  },
   "nav.watch": {
     bands: EVERY,
     reason: "The watch is how I learn the business before acting, at every size.",
@@ -116,6 +121,11 @@ export const SIZE_FEATURES = {
     bands: EVERY,
     reason:
       "Grow's front page says what each of its tools does and what to press next; the less time an owner has, the more that saves.",
+  },
+  "nav.plan": {
+    bands: EVERY,
+    reason:
+      "A one-person business has the least time and money to spread, so who first, where and for how much matters most there.",
   },
   "nav.content": {
     bands: EVERY,

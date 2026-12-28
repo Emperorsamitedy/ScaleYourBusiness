@@ -8,6 +8,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import { calendarSummary } from "../content/calendar";
+import { winbackUpside } from "../crm/segment-proposals";
 import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { englishPatterns } from "../i18n/stored";
@@ -555,6 +556,38 @@ describe("a proposal as a screen reads it", () => {
         expect(read.action.detail, l).toEqual(detail);
       }
     }
+  });
+
+  it("says a win-back's outcomes in the reader's language, the way it was worded before too", () => {
+    const outcomes = (base: string, upside: string) => ({
+      module: "crm",
+      action: { summary: "Win back 3 lapsed customers who said yes to email" },
+      scenario: { base_case: { statement: base }, upside_case: { statement: upside } },
+    });
+    const base = "Some of them come back; the readback counts the orders that follow.";
+    const earlier = "A lapsed customer is cheaper to win back than a stranger is to win.";
+    for (const upside of [
+      earlier,
+      winbackUpside(1),
+      winbackUpside(1_200),
+      winbackUpside(null),
+      winbackUpside(0),
+    ]) {
+      const stored = outcomes(base, upside);
+      expect(proposalIn(stored, "en").scenario).toEqual(stored.scenario);
+      for (const l of OTHERS) {
+        const said = proposalIn(stored, l).scenario;
+        expect(said.base_case.statement, l).not.toBe(base);
+        expect(said.upside_case.statement, `${l} ${upside}`).not.toBe(upside);
+      }
+    }
+    expect(
+      sp(proposalIn(outcomes(base, winbackUpside(12)), "hu-HU").scenario.upside_case.statement),
+    ).toBe("Újra vásárolni kezdenek. Az adatai szerint eddig 12 rendelés érkezett tőlük.");
+    // Words of anyone else's stay as they are, and no new proposal says the old sentence.
+    const theirs = outcomes("They will love it", "Best month yet");
+    expect(proposalIn(theirs, "hu-HU").scenario).toEqual(theirs.scenario);
+    expect(readFileSync(join("lib", "crm", "segment-proposals.ts"), "utf8")).not.toContain(earlier);
   });
 
   it("says a website change's own sentences too, and leaves another module's as written", () => {

@@ -6,9 +6,9 @@
 // reading campaigns from changing them: an advertiser grants an app its
 // whole permission list, so SYB holds both as one consent. The card says
 // that plainly, renders the registry's consent lines verbatim, asks for a
-// typed word before sending the owner to TikTok, names exactly which of
-// SYB's settings are missing when the app isn't set up, says what TikTok's
-// app check means for access, and revokes in one confirmed click.
+// typed word before sending the owner to TikTok, and revokes in one confirmed
+// click. When the server has no TikTok app it says only that it isn't available
+// yet: what is missing there is /ops' to say (lib/ops/readiness).
 //
 // The section's words are the "connections.tiktokAds" catalogue. The word to
 // type is consent-word.ts's; the consent lines are said in the reader's language, with
@@ -19,8 +19,12 @@ import { isTikTokReason } from "../../lib/tiktok/reasons";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { heldAt, reasonAt } from "./fix";
+import { nowKey } from "./openings";
 import { bold, useCn, useSaid } from "./useCn";
-import { storedDay } from "./words";
+import { joinSentences, storedDay } from "./words";
 
 export interface TikTokView {
   label: string;
@@ -40,14 +44,6 @@ export interface TikTokView {
   last_read: string | null;
 }
 
-/** TikTok's own names for the four permissions the app must tick — what its screen shows. */
-const TIKTOK_PERMISSION_NAMES = [
-  "Read Ad Account Information",
-  "Read Campaigns",
-  "Create and Update Campaigns",
-  "Consolidated Report",
-];
-
 /** What TikTok's redirect back to /connections says, read once from the URL. */
 function readReturn(): { kind: string; reason: string | null } | null {
   const q = new URLSearchParams(window.location.search);
@@ -62,6 +58,9 @@ function clearReturn(): void {
   window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
+/** The title of this section: links lead to it. */
+const TITLE = "cn-ttads-title";
+
 export function TikTokAdsSection({
   view,
   onChanged,
@@ -70,7 +69,11 @@ export function TikTokAdsSection({
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.tiktokAds");
+  const { t: tc } = useCn();
   const said = useSaid();
+  const steps = useSteps();
+  /** Where a sign-in that came back without connecting is put right. */
+  const [fix, setFix] = useState<FixPoint | null>(null);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -79,24 +82,29 @@ export function TikTokAdsSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const connectedNow = () => joinSentences([t("connected"), tc(nowKey("tiktok_ads"))], locale);
+  const showStep = (step: FixStep) => {
+    setOpen(true);
+    steps.show(step);
+  };
+
   useEffect(() => {
     const back = readReturn();
     if (back === null) return;
     clearReturn();
-    if (back.kind === "connected") setNotice(t("connected"));
-    else if (back.kind === "cancelled") setNotice(t("youCancelled"));
-    // A code from the closed set, never text from the URL (lib/tiktok/reasons).
-    else setError(t(isTikTokReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
+    if (back.kind === "connected") setNotice(connectedNow());
+    else if (back.kind === "cancelled") {
+      setNotice(t("youCancelled"));
+    } else {
+      // A code from the closed set, never text from the URL.
+      setError(t(isTikTokReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
+      setFix(reasonAt(back.reason));
+    }
   }, []);
 
   const c = view.connection;
   const status = (s: string) => (t.has(`status.${s}`) ? t(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
-  const callback =
-    typeof window === "undefined"
-      ? "/api/connections/tiktok/callback"
-      : `${window.location.origin}/api/connections/tiktok/callback`;
-
   const revoke = async () => {
     if (!c) return;
     setBusy(true);
@@ -122,12 +130,31 @@ export function TikTokAdsSection({
     }
   };
 
+  const granting = c === null && view.configured && open;
+  if (c === null && !view.configured) return <NotAvailable titleId={TITLE} label={t("label")} />;
+
+  const consent = (
+    <ConsentFold of="tiktok_ads" open={c === null && open}>
+      <p className="cn-note">{t("nothingWritten")}</p>
+      {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
+      <p className="cn-note">{t("whyOne")}</p>
+      <ul className="cn-consent">
+        {view.consent.map((line) => (
+          <li key={line}>
+            <span className="cn-consent-why">{said(line)}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={view.consent} />
+      {c === null && <p className="cn-note">{t("tiktokScreen")}</p>}
+    </ConsentFold>
+  );
   return (
     <div className="cn-write cn-email-wrap" aria-label={view.label}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-ttads-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby={TITLE}>
         <header className="cs-head cn-write-head">
           <div>
-            <h2 className="cs-title" id="cn-ttads-title">
+            <h2 className="cs-title" id={TITLE}>
               {t("label")}
             </h2>
             <p className="cn-wp-state">
@@ -136,16 +163,13 @@ export function TikTokAdsSection({
                     day: storedDay(c.created_at, locale),
                     status: status(c.status),
                   })
-                : view.configured
-                  ? t("notGranted")
-                  : t("notSetUpYet")}
+                : t("notGranted")}
             </p>
           </div>
           {c === null && (
             <button
               type="button"
-              className={view.configured ? "prop-btn" : "ghost"}
-              disabled={!view.configured}
+              className="prop-btn"
               aria-expanded={open}
               aria-controls="cn-grant-tiktok-ads"
               onClick={() => setOpen(!open)}
@@ -156,53 +180,7 @@ export function TikTokAdsSection({
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="tiktok_ads" open={c === null && open}>
-              <p className="cn-note">{t("nothingWritten")}</p>
-              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
-              <p className="cn-note">{t("whyOne")}</p>
-              <ul className="cn-consent">
-                {view.consent.map((line) => (
-                  <li key={line}>
-                    <span className="cn-consent-why">{said(line)}</span>
-                  </li>
-                ))}
-              </ul>
-              <ConsentRecord lines={view.consent} />
-              <div className="cn-wp-detail">
-                <p className="cn-sub">{t("access.title")}</p>
-                <ul className="cn-list">
-                  <li>{t("access.check")}</li>
-                  <li>{t("access.sandbox")}</li>
-                </ul>
-              </div>
-              {c === null && !view.configured && (
-                <div className="cn-wp-detail">
-                  <p className="cn-sub">{t("missing.title")}</p>
-                  <ul className="cn-list">
-                    {view.missing.map((key) => (
-                      <li key={key}>
-                        <code>{key}</code>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="cn-sub">{t("steps.title")}</p>
-                  <ol className="cn-list">
-                    <li>{t("steps.developer", { site: "business-api.tiktok.com" })}</li>
-                    <li>{t("steps.app", { callback })}</li>
-                    <li>{t("steps.scopes", { scopes: TIKTOK_PERMISSION_NAMES.join(", ") })}</li>
-                    <li>{t("steps.submit")}</li>
-                    <li>
-                      {t("steps.keys", {
-                        appId: "TIKTOK_ADS_APP_ID",
-                        secret: "TIKTOK_ADS_SECRET",
-                        redirect: "TIKTOK_ADS_REDIRECT_URI",
-                      })}
-                    </li>
-                  </ol>
-                </div>
-              )}
-              {c === null && <p className="cn-note">{t("tiktokScreen")}</p>}
-            </ConsentFold>
+            {!granting && consent}
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
@@ -215,7 +193,16 @@ export function TikTokAdsSection({
                   <dt>{t("fact.lastRead")}</dt>
                   <dd>{view.last_read ? storedDay(view.last_read, locale) : t("fact.notYet")}</dd>
                 </dl>
-                {c.last_error && <p className="cn-error">{said(c.last_error)}</p>}
+                {c.last_error && (
+                  <div className="cn-wrong">
+                    <p className="cn-error">{said(c.last_error)}</p>
+                    <FixSteps
+                      id="tiktok_ads"
+                      point={heldAt(c.status, c.last_error)}
+                      written={<SignInSteps id="tiktok_ads" platform="TikTok" />}
+                    />
+                  </div>
+                )}
                 <div className="cn-acts">
                   {confirmRevoke ? (
                     <>
@@ -249,40 +236,48 @@ export function TikTokAdsSection({
                 </div>
               </div>
             )}
-            {c === null && view.configured && open && (
+            {granting && (
               <div className="cn-wp-detail" id="cn-grant-tiktok-ads">
-                <form
-                  className="cn-form"
-                  method="post"
-                  action="/api/connections/tiktok/start"
-                  onSubmit={() => setLeaving(true)}
+                <WithSteps
+                  id="tiktok_ads"
+                  steps={steps}
+                  written={<SignInSteps id="tiktok_ads" platform="TikTok" />}
                 >
-                  <label className="cn-field">
-                    <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-                    </span>
-                    <input
-                      className="cn-input"
-                      type="text"
-                      name="confirmation"
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={typed}
-                      onChange={(e) => setTyped(e.target.value)}
-                      // Locked, not disabled: a disabled field is left out of the form it submits.
-                      readOnly={leaving}
-                    />
-                  </label>
-                  <button className="next" type="submit" disabled={leaving || !confirmed}>
-                    {leaving ? t("opening") : t("signIn")}
-                  </button>
-                </form>
+                  {consent}
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/tiktok/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <label className="cn-field">
+                      <span className="cn-field-label">
+                        {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+                      </span>
+                      <input
+                        className="cn-input"
+                        type="text"
+                        name="confirmation"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={typed}
+                        onChange={(e) => setTyped(e.target.value)}
+                        // Locked, not disabled: a disabled field is left out of the form it submits.
+                        readOnly={leaving}
+                      />
+                    </label>
+                    <button className="next" type="submit" disabled={leaving || !confirmed}>
+                      {leaving ? t("opening") : t("signIn")}
+                    </button>
+                  </form>
+                </WithSteps>
               </div>
             )}
             {error !== null && (
-              <p className="cn-error" role="alert">
-                {error}
-              </p>
+              <div role="alert">
+                <p className="cn-error">{error}</p>
+                {c === null && <FixNote id="tiktok_ads" point={fix} onStep={showStep} />}
+              </div>
             )}
             {notice !== null && (
               <p className="cn-notice" aria-live="polite">

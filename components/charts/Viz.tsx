@@ -14,7 +14,7 @@ import { niceTicks } from "../../lib/charts/ticks";
 import { useChartWidth } from "./useChartWidth";
 
 export type Tone =
-  "ink" | "ink2" | "soft" | "faint" | "hollow" | "ok" | "okband" | "drift" | "alarm";
+  "ink" | "ink2" | "soft" | "faint" | "hollow" | "ok" | "okband" | "drift" | "alarm" | "loss";
 
 const share = (v: number, max: number) =>
   `${Math.min(100, Math.max(0, max > 0 ? (v / max) * 100 : 0)).toFixed(2)}%`;
@@ -98,7 +98,7 @@ export interface BarRow {
   label: ReactNode;
   /** A mono line under the label. */
   note?: ReactNode;
-  /** The bar's length, on the shared scale. */
+  /** The bar's length, on the shared scale; under zero it runs left of the zero line. */
   value: number;
   /** For a range: the sure end. The bar is solid to here and lighter to `value`. */
   low?: number;
@@ -108,7 +108,7 @@ export interface BarRow {
   href?: string;
 }
 
-/** Horizontal bars on one zero-based scale, each with its figure printed. */
+/** Horizontal bars from one zero line, each with its figure printed; the scale runs under zero only where a value does. */
 export function HBars({
   rows,
   max,
@@ -138,6 +138,10 @@ export function HBars({
     ...(axis?.ticks ?? []),
     0,
   );
+  const foot = Math.min(0, ...rows.map((r) => r.value), ...(axis?.ticks ?? []));
+  /** Where a value sits, and how long a part of the scale is. */
+  const at = (v: number) => share(v - foot, top - foot);
+  const long = (v: number) => share(v, top - foot);
   const ruled = axis !== undefined && axis.ticks.length > 1;
   return (
     <div className="vz-block">
@@ -150,11 +154,11 @@ export function HBars({
                   runs off the chart (a phone's axis is narrower than the name). */}
               <b
                 style={
-                  refAt / (top || 1) > 0.6
-                    ? { right: share(top - refAt, top), transform: "none" }
-                    : refAt / (top || 1) < 0.25
-                      ? { left: share(refAt, top), transform: "none" }
-                      : { left: share(refAt, top) }
+                  (refAt - foot) / (top - foot || 1) > 0.6
+                    ? { right: long(top - refAt), transform: "none" }
+                    : (refAt - foot) / (top - foot || 1) < 0.25
+                      ? { left: at(refAt), transform: "none" }
+                      : { left: at(refAt) }
                 }
               >
                 {refLabel}
@@ -188,37 +192,40 @@ export function HBars({
               ) : (
                 <span className="vz-bar-label">{inner}</span>
               )}
-              <span className="vz-bar-track" aria-hidden="true">
+              <span className={`vz-bar-track${foot < 0 ? " under" : ""}`} aria-hidden="true">
                 {ruled &&
                   axis.ticks
                     .slice(1)
-                    .map((t) => (
-                      <i key={t} className="vz-bar-grid" style={{ left: share(t, top) }} />
-                    ))}
+                    .map((t) => <i key={t} className="vz-bar-grid" style={{ left: at(t) }} />)}
                 {r.low !== undefined && r.low < r.value && (
                   <span
                     className={`vz-bar-rest vz-${r.tone ?? "ink"}`}
-                    style={{ left: 0, width: share(r.value, top) }}
+                    style={{ left: at(0), width: long(r.value) }}
                   />
                 )}
                 <span
                   className={`vz-bar-fill vz-${r.tone ?? "ink"}`}
-                  style={{ left: 0, width: share(r.low ?? r.value, top) }}
+                  style={
+                    r.value < 0
+                      ? { left: at(r.value), width: long(-r.value) }
+                      : { left: at(0), width: long(r.low ?? r.value) }
+                  }
                 />
-                {refAt !== undefined && (
-                  <span className="vz-bar-ref" style={{ left: share(refAt, top) }} />
-                )}
+                {foot < 0 && <i className="vz-bar-zero" style={{ left: at(0) }} />}
+                {refAt !== undefined && <span className="vz-bar-ref" style={{ left: at(refAt) }} />}
               </span>
-              <span className="vz-bar-fig">{r.display}</span>
+              <span className={`vz-bar-fig${r.tone === "loss" ? " is-loss" : ""}`}>
+                {r.display}
+              </span>
             </li>
           );
         })}
         {ruled && (
           <li className="vz-axis-row" aria-hidden="true">
             <span />
-            <span className="vz-axis">
+            <span className={`vz-axis${foot < 0 ? " under" : ""}`}>
               {axis.ticks.map((t) => (
-                <i key={t} style={{ left: share(t, top) }}>
+                <i key={t} style={{ left: at(t) }}>
                   {axis.format(t)}
                 </i>
               ))}

@@ -30,6 +30,7 @@ import { businessProfiles, contentItems, proposals } from "../../db/schema";
 import type { DraftLlm } from "../content/draft";
 import { draftItem } from "../content/draft";
 import { disclosureLabel } from "../content/disclosure";
+import { readMarketingAnswers } from "../content/marketing-answers";
 import type { PlannedItem } from "../content/plan";
 import { buildVoiceCard } from "../content/voice";
 import { readCurrentField } from "../profile/field-store";
@@ -200,6 +201,8 @@ export async function draftCampaign(
       contact_ids?: unknown[];
       evidence?: string[];
       products?: unknown[];
+      /** M-7: the tagged link the proposal showed; the email ends on exactly this one. */
+      link?: unknown;
     };
   };
   if (proposal.module !== SEGMENT_MODULE || action.kind !== SEGMENT_KIND) {
@@ -253,6 +256,7 @@ export async function draftCampaign(
       : `${detail.what ?? "One email to this group of customers"}. One email for everyone in the group — ` +
         "no names, no personal details, no greeting by name. Don't invent offers, prices or discounts. " +
         "No sign-off block: the footer is added separately.",
+    ...(typeof detail.link === "string" ? { link: detail.link } : {}),
     evidence: detail.evidence ?? [],
   };
   const card = await buildVoiceCard(profileId, opts.limitLlm);
@@ -263,6 +267,7 @@ export async function draftCampaign(
     accountId: acct?.account_id ?? profileId,
     // L-5: a campaign email is read by customers — the business's language.
     language: await businessLanguage(profileId),
+    answers: await readMarketingAnswers(profileId),
     ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
   });
 

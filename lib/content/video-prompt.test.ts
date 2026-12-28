@@ -46,7 +46,7 @@ describe("P6-03 — the video prompt (rule 33)", () => {
       expect(p).toMatch(/^Photorealistic, true-to-life footage/);
       expect(p).toContain(SHOT_ANGLES[i]);
       expect(p).toContain("What the business sells: Sourdough bread and pastries, baked daily.");
-      expect(p).toContain("Its best seller: Rye sourdough loaf — Dark crust, 48-hour ferment.");
+      expect(p).toContain("The product to show: Rye sourdough loaf — Dark crust, 48-hour ferment.");
       expect(p).toContain("The feeling the footage should leave: Warm and unhurried");
       expect(p).toContain("Its customers: Local families.");
       expect(p).toContain(

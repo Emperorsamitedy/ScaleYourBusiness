@@ -88,6 +88,7 @@ import {
   monthlyAdCeiling,
 } from "./proposals";
 import { briefAudienceOf, briefForItem } from "../content/brief-links";
+import { taggedLink } from "../content/links";
 import type { AdAudienceInput, AdGoal } from "./targeting";
 import {
   AD_GOALS,
@@ -356,11 +357,19 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   const site = website && /^https:\/\/\S+$/i.test(website) ? website : null;
   const goal: AdGoal = site ? "traffic" : "awareness";
   const g = AD_GOALS[goal];
-  const link = site ?? `https://www.facebook.com/${identity.page_id}`;
+  const tag = randomBytes(4).toString("hex");
+  // M-7: the website link says it came from this ad, so the shop's own figures show it.
+  const link = site
+    ? taggedLink(site, {
+        source: "meta",
+        medium: "paid_social",
+        campaign: `ad-${today}-${tag.slice(0, 4)}`,
+      })
+    : `https://www.facebook.com/${identity.page_id}`;
   const caption = publishCaption(item);
   const name = item.title.trim().slice(0, 100) || "ScaleX ad";
   const ad: AdRunParams = {
-    build_tag: `SYB-${randomBytes(4).toString("hex")}`,
+    build_tag: `SYB-${tag}`,
     item_id: item.id,
     approved_hash: approvedPublishHash(item),
     name,

@@ -1,0 +1,323 @@
+/* Home's first days (components/home/FirstDay.tsx): the business's own
+   answers in the places its measured figures take later. One sheet with the
+   finding that leads and what a sale leaves, a figure under it, and the rows
+   in Home's own columns. Everything is laid out by the room it has, not the
+   window's: Lex docked beside the page takes a third of it. */
+
+.fd {
+  container: fd / inline-size;
+  display: grid;
+  gap: 22px;
+}
+.fd > *,
+.fd-sheet > * {
+  min-width: 0;
+}
+
+/* on the desk: who they are, in one sentence */
+.fd-open {
+  display: grid;
+  gap: 10px;
+  color: var(--desk-ink);
+}
+.fd-title {
+  margin: 0;
+  max-width: 24em;
+  font-family: var(--f-display);
+  font-size: 34px;
+  font-weight: var(--w-display, 650);
+  line-height: 1.12;
+  letter-spacing: var(--ls-display, -0.02em);
+  text-wrap: balance;
+}
+.fd-lede {
+  margin: 0;
+  text-wrap: pretty;
+  max-width: 68ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--desk-ink-2);
+}
+/* An offer keeps the owner's own spelling; a line still starts with a capital. */
+.fd-lede::first-letter,
+.fd-row-line::first-letter {
+  text-transform: uppercase;
+}
+.fd-lede a {
+  color: var(--desk-ink);
+  text-underline-offset: 3px;
+}
+
+/* the sheet: the money finding, a hairline, what a sale leaves */
+.fd-sheet {
+  display: grid;
+  border-radius: var(--r-card, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.fd-money,
+.fd-sale {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  /* the figure's own edge (app/graphs.css), so the two sheets line up */
+  padding: 24px 32px 22px;
+}
+.fd-sale {
+  border-top: 1px solid var(--rule-soft);
+}
+.fd-h {
+  margin: 0;
+  font-family: var(--f-display);
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+/* With no estimate to print large, the finding itself leads (v1 build spec §6.2). */
+.fd-money:not(:has(.fd-fig)) .fd-h {
+  font-size: clamp(25px, 7.4cqi, 32px);
+  line-height: 1.16;
+  letter-spacing: -0.022em;
+}
+.fd-money:not(:has(.fd-fig)) .fd-line {
+  margin-top: 14px;
+  font-size: 17px;
+}
+.fd-fig {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  margin: 14px 0 0;
+}
+.fd-fig-val {
+  font-family: var(--f-fig);
+  font-size: clamp(25px, calc(100cqi / (var(--fd-len) * 0.56)), 56px);
+  font-weight: 650;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.fd-fig-per {
+  font-size: 16px;
+  color: var(--sheet-ink-2);
+}
+.fd-line {
+  margin: 12px 0 0;
+  max-width: 56ch;
+  text-wrap: pretty;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+/* The action stands on the sheet's foot, so the two halves end on one line. */
+.fd-act {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 40px;
+  margin-top: auto;
+  padding-top: 20px;
+}
+.fd-basis {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+}
+.home .home-btn.fd-go {
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+.home .home-btn.fd-go:hover {
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+
+/* a sale as a bar, and the month against the number that covers the bills */
+.fd-draw {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+.fd-split,
+.fd-cover {
+  display: grid;
+  gap: 7px;
+}
+.fd-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheet-ink-2);
+}
+.fd-row b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--sheet-ink);
+}
+.fd-row .fd-good,
+.fd-row .fd-good b {
+  color: var(--ok);
+}
+.fd-row .fd-bad,
+.fd-row .fd-bad b {
+  color: var(--alarm);
+}
+.fd-bar {
+  position: relative;
+  display: flex;
+  gap: 2px;
+  height: 34px;
+}
+.fd-bar i {
+  display: block;
+  height: 100%;
+}
+.fd-out {
+  background: var(--rule-soft);
+}
+.fd-kept {
+  background: var(--ok);
+}
+.fd-short {
+  background: repeating-linear-gradient(135deg, #d39c94 0 4px, #f1e3df 4px 8px);
+}
+.fd-track {
+  height: 12px;
+  background: var(--inset);
+}
+.fd-track em {
+  position: absolute;
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sheet-ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.fd-need span {
+  margin-left: calc(var(--at) * 100%);
+  transform: translateX(calc(var(--at) * -100%));
+  white-space: nowrap;
+}
+
+/* the figure keeps its own sheet (app/graphs.css) */
+.fd-figure > .fig {
+  border-radius: var(--r-card, 0);
+}
+
+@container fd (min-width: 720px) {
+  .fd-sheet {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .fd-sale {
+    border-top: 0;
+    border-left: 1px solid var(--rule-soft);
+  }
+}
+@media (max-width: 640px) {
+  .fd-money,
+  .fd-sale {
+    padding: 20px 18px;
+  }
+}
+@container fd (max-width: 560px) {
+  .fd-title {
+    font-size: 26px;
+  }
+}
+
+/* ── in Home's columns: what Lex can start, and the one connection ── */
+
+/* Side by side while both have room, else under each other: no window width to
+   know, so it is right beside a docked Lex too. */
+.hx-cols.fd-cols {
+  display: flex;
+  flex-wrap: wrap;
+}
+.fd-cols > .hx-col {
+  flex: 1 1 270px;
+}
+.fd-cols > .hx-col:first-child {
+  flex: 1.6 1 390px;
+}
+.fd-main {
+  gap: 22px;
+}
+/* Lex's card says one thing until there is a last read to name. */
+.fd-cols .home-now-line:has(> :only-child:empty) {
+  display: none;
+}
+.fd-ready {
+  display: grid;
+  gap: 12px;
+}
+/* The rows share one button column, as wide as its longest label. */
+.fd-rows {
+  container: fdrows / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: var(--r-card, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.fd-rows li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  row-gap: 12px;
+  padding: 18px;
+}
+.fd-rows .home-btn {
+  min-width: 150px;
+}
+.fd-rows li + li {
+  border-top: 1px solid var(--rule-soft);
+}
+.fd-rows li > div {
+  min-width: 0;
+}
+.fd-row-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.fd-row-line {
+  margin: 4px 0 0;
+  text-wrap: pretty;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.fd-one {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 18px;
+  border-radius: var(--r-card, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.fd-one .home-btn {
+  margin-top: 12px;
+}
+@container fdrows (max-width: 440px) {
+  .fd-rows li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}

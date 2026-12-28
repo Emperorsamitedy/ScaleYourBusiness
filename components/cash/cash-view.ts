@@ -402,11 +402,21 @@ export function plainRange(r: Range, currency: string, w: CashWords = PLAIN()): 
 }
 
 /** The page's title, from the first tight week or the line it stays above. */
-export function plainTitle(view: CashView, w: CashWords = PLAIN()): string {
+export function plainTitle(
+  view: CashView,
+  w: CashWords = PLAIN(),
+  /** The week the figure on this page says money could run short (lib/graphs/cash). */
+  ahead: string | null = null,
+): string {
   const f = view.forecast;
   if (f.status !== "ready") return f.headline;
   const t = view.tight;
   if (t) return w.tr("title.short", { when: nowOr(t.index), day: shortDate(t.start, w.locale) });
+  if (ahead)
+    return w.tr("title.short", {
+      when: nowOr(f.weeks.findIndex((x) => x.start === ahead)),
+      day: shortDate(ahead, w.locale),
+    });
   return f.line.kind === "buffer"
     ? w.tr("title.clearBuffer", {
         weeks: CASH.horizon_weeks,

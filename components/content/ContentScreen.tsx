@@ -49,6 +49,7 @@ import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { PostsContext } from "../../lib/content/context";
 import type { FilmSheetData } from "../../lib/content/film";
+import { isPieceJob } from "../../lib/content/jobs";
 import { minorUnitExponent } from "../../lib/core/money";
 import {
   channelWord,
@@ -127,7 +128,7 @@ interface ContentItem {
   provenance: {
     evidence?: string[];
     /** The calendar slot it was made for; `angle` on a video slot (lib/content/plan). */
-    item?: { focus?: string; angle?: string };
+    item?: { focus?: string; angle?: string; job?: string };
     shots?: unknown[];
     brief_id?: string;
     /** The shot list or post a video was made from. */
@@ -377,6 +378,11 @@ export function ContentScreen() {
   const day = (iso: string) => dayWord(iso, locale);
   const short = (iso: string) => shortDay(iso, locale);
   const kindWord = (kind: ContentItem["kind"]) => tr(`kind.${kind}`);
+  /** M-4: what a calendar's piece is for, as one word; nothing on a piece that has no job. */
+  const jobWord = (item: ContentItem) => {
+    const job = item.provenance?.item?.job;
+    return isPieceJob(job) ? ` · ${tr(`job.${job}`)}` : null;
+  };
   const titleOf = (item: ContentItem) => itemTitle(item, tr);
 
   const load = useCallback(async () => {
@@ -948,6 +954,7 @@ export function ContentScreen() {
                           <span className="src ct-sub">
                             {channelWord(item.channel_label, tr)}
                             {item.channel_label !== item.kind && ` · ${kindWord(item.kind)}`}
+                            {jobWord(item)}
                           </span>
                         </th>
                         {goalsShown && (
@@ -980,8 +987,8 @@ export function ContentScreen() {
               <div>
                 <p className="cs-label">
                   {channelWord(open.channel_label, tr)}
-                  {open.channel_label !== open.kind && ` · ${kindWord(open.kind)}`} ·{" "}
-                  {open.scheduled_for ? day(open.scheduled_for) : tr("anytime")}
+                  {open.channel_label !== open.kind && ` · ${kindWord(open.kind)}`}
+                  {jobWord(open)} · {open.scheduled_for ? day(open.scheduled_for) : tr("anytime")}
                 </p>
                 <h2 className="cs-title">{titleOf(open)}</h2>
               </div>

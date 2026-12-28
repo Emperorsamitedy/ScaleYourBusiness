@@ -232,6 +232,8 @@ export interface MarginRaw {
   /** The owner's own answer (costs.gross_margin), percentage points. */
   stated_pct: number | null;
   stated_basis: Basis | null;
+  /** What a sale costs besides the product (card fees, packing), as points of the price: off either margin. */
+  sale_costs_pct?: number;
 }
 
 export interface AovRaw {
@@ -574,32 +576,38 @@ export function marginInput(m: MarginRaw, w: SimText = englishSimText()): SimInp
   const base = { key: "margin", ...labelled(t, "margin"), unit: "rate" as const };
   const c = m.computed_pct;
   const s = m.stated_pct;
+  const costs = m.sale_costs_pct ?? 0;
+  const kept = (pct: number) => (pct - costs) / 100;
+  const less = (source: string) =>
+    costs > 0 ? t("margin.lessSaleCosts", { source, costs: pointsPct(costs, L) }) : source;
   if (c !== null && s !== null) {
     return {
       ...base,
-      range: range(c / 100, s / 100),
+      range: range(kept(c), kept(s)),
       basis: "DERIVED",
-      source: t("margin.both", { computed: pointsPct(c, L), stated: pointsPct(s, L) }),
+      source: less(t("margin.both", { computed: pointsPct(c, L), stated: pointsPct(s, L) })),
       needs: null,
     };
   }
   if (c !== null) {
     return {
       ...base,
-      range: point(c / 100),
+      range: point(kept(c)),
       basis: "DERIVED",
-      source: t("margin.computed", {
-        formula: m.computed_formula ?? t("margin.formulaDefault"),
-      }),
+      source: less(
+        t("margin.computed", {
+          formula: m.computed_formula ?? t("margin.formulaDefault"),
+        }),
+      ),
       needs: null,
     };
   }
   if (s !== null) {
     return {
       ...base,
-      range: point(s / 100),
+      range: point(kept(s)),
       basis: m.stated_basis ?? "STATED",
-      source: t("margin.stated"),
+      source: less(t("margin.stated")),
       needs: null,
     };
   }

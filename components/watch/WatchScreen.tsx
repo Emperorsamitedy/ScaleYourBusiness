@@ -25,7 +25,8 @@ import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
 import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
-import { AssistantNameCard } from "./AssistantNameCard";
+import type { Manner } from "../../lib/assistant/manner";
+import { AssistantCard } from "./AssistantForm";
 import { PhoneAlertsCard } from "./PhoneAlertsCard";
 import { Spark, Trend } from "../charts/Viz";
 import { Sheet } from "../ui/Sheet";
@@ -1014,8 +1015,8 @@ export function WatchSettingsScreen({
   language,
   signedIn,
 }: {
-  /** What the assistant is called; null when there is no business to name it for. */
-  assistant: string | null;
+  /** What the assistant is called and how it talks; null when there is no business to name it for. */
+  assistant: { name: string; manner: Manner } | null;
   /** What is chosen now: "English · HUF". */
   language: string;
   /** There is a team once someone has signed up (idea 52). */
@@ -1091,7 +1092,7 @@ export function WatchSettingsScreen({
               </Link>
             </li>
           </ul>
-          {assistant !== null && <AssistantNameCard name={assistant} />}
+          {assistant !== null && <AssistantCard {...assistant} />}
           <PhoneAlertsCard />
           {modules && (
             <ModulesCard

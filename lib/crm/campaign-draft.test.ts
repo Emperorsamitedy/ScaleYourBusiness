@@ -18,6 +18,7 @@ import {
   users,
 } from "../../db/schema";
 import type { DraftLlm } from "../content/draft";
+import { linksIn } from "../content/links";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -142,7 +143,7 @@ function fakeDraft(): DraftLlm & { calls: number; system: string } {
   return state;
 }
 
-async function campaign(status: "approved" | "pending") {
+async function campaign(status: "approved" | "pending", link?: string) {
   const s = await bootstrapIntake();
   created.push(s);
   await owner(s.profile_id, "identity.legal_name", "Emberworks");
@@ -172,6 +173,7 @@ async function campaign(status: "approved" | "pending") {
           "contact-never-in-a-draft-3",
         ],
         evidence: ["3 contacts last bought over 180 days ago"],
+        ...(link ? { link } : {}),
       },
     },
     scenario: {} as never,
@@ -228,6 +230,28 @@ describe("P4-16 — draftCampaign", () => {
         expectedProfileId: pending.profile_id,
       }),
     ).rejects.toMatchObject({ status: 404 });
+  });
+});
+
+describe("M-4, M-7 — the link and the owner's marketing answers", () => {
+  it("the email the owner reads carries exactly the proposal's link, and the proof reaches the draft", async () => {
+    const link =
+      "https://ember.example?utm_source=email&utm_medium=email&utm_campaign=win-back-2026-10-13";
+    const c = await campaign("approved", link);
+    await owner(c.profile_id, "positioning.proof", "400 five-star reviews");
+    const llm = fakeDraft();
+    const { draft } = await draftCampaign(c.proposal_id, { draftLlm: llm, limitLlm: limitsLlm });
+    expect(linksIn(draft.body)).toEqual([link]);
+    expect(llm.system).toContain("[F1] What the business can show as proof: 400 five-star reviews");
+  });
+
+  it("a proposal without a link makes an email without one", async () => {
+    const c = await campaign("approved");
+    const { draft } = await draftCampaign(c.proposal_id, {
+      draftLlm: fakeDraft(),
+      limitLlm: limitsLlm,
+    });
+    expect(linksIn(draft.body)).toEqual([]);
   });
 });
 

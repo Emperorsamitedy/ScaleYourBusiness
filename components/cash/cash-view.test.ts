@@ -10,6 +10,7 @@ import type { CashReady } from "../../lib/cash/model";
 import { forecastCash } from "../../lib/cash/model";
 import { compareScenarios, defaultChoice } from "../../lib/cash/scenarios";
 import { tightWeek } from "../../lib/cash/warnings";
+import { shortAhead } from "../../lib/graphs/cash";
 import {
   PLANNING_NOTE,
   billsLine,
@@ -168,6 +169,26 @@ describe("said plainly (2026-11-29)", () => {
       expect(plainTitle(v)).toMatch(/stays above/);
       expect(plainLede(v)).toBeNull();
     }
+  });
+
+  it("the title never says the money stays above when the figure under it gives a chance of running short", () => {
+    const calm = viewOf(forecastCash(baseInputs({ revenue: daily(TODAY, 120, () => 100_000) })));
+    expect(calm.tight).toBeNull();
+    const weeks = (calm.forecast as CashReady).weeks;
+    const at = (k: number, share: number) =>
+      shortAhead([
+        { key: "cash", status: "ready", worst: { week: weeks[k]!.start, share, day: 1 } },
+      ] as never);
+    expect(plainTitle(calm, undefined, at(0, 0.3))).toBe("Money could run short this week");
+    expect(plainTitle(calm, undefined, at(2, 0.05))).toMatch(
+      /^Money could run short in the week of /,
+    );
+    // Too small to be the news, for the figure as for the title.
+    expect(plainTitle(calm, undefined, at(2, 0.04))).toMatch(/stays above/);
+    expect(shortAhead(null)).toBeNull();
+    expect(shortAhead([{ key: "cash", status: "none" }] as never)).toBeNull();
+    // A tight week of the forecast's own keeps its name.
+    expect(plainTitle(view, undefined, at(5, 0.5))).toBe(plainTitle(view));
   });
 
   it("three quiet figures: where it starts, the lowest point if sales are slow, and the end", () => {

@@ -12,7 +12,7 @@
 
 import "dotenv/config";
 import { eq } from "drizzle-orm";
-import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as CostLog from "./cost-log";
 import type { LlmCallRecord } from "./cost-log";
 
@@ -103,6 +103,9 @@ function expectClean(params: Record<string, unknown>): void {
 }
 
 const schemaFormat = { type: "json_schema", schema: expect.any(Object) };
+
+// Its own question bank: no other test file is sure to have loaded one before.
+beforeAll(() => loadBank("specs/question-bank-v1.json"));
 
 beforeEach(() => {
   fake.sent.length = 0;

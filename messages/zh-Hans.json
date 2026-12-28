@@ -92,7 +92,9 @@
       "erasure": "删除此企业",
       "home": "首页",
       "grow": "全部工具",
-      "settings": "设置"
+      "settings": "设置",
+      "plan": "营销计划",
+      "charts": "图表"
     },
     "count": {
       "paused": "{count} 个已暂停",
@@ -130,7 +132,8 @@
       "connect": "您在使用这些，请连接",
       "putAway": "不再提醒我 {name}",
       "summary": "您的每周摘要已于 {date} 发送",
-      "summaryNew": "您的每周摘要已发送"
+      "summaryNew": "您的每周摘要已发送",
+      "plan": "{count, plural, other {# 个营销计划等您处理}}"
     },
     "place": {
       "decisions": "决定"
@@ -1229,28 +1232,6 @@
         "colNoShows": "爽约",
         "colLate": "临时取消",
         "colMissed": "错过的价值（{currency}）"
-      },
-      "ads": {
-        "label": "广告 · {count, plural, other {最近 # 天}}",
-        "titleNone": "每项营销活动都能赚回其成本",
-        "titleLosing": "{count, plural, other {有 # 项营销活动的成本高于其带回的收入}}",
-        "window": "Meta Ads · {from}-{to}",
-        "windowPlatforms": "{platforms} · {from}-{to}",
-        "derivedFrom": "<word>{derived}</word>，依据 Meta 自己的归因",
-        "derivedFromPlatforms": "<word>{derived}</word>，依据各平台自己的归因",
-        "foot": "回报 = Meta 归因于该营销活动的购买价值 ÷ 其花费。低于 {even} 时，按 Meta 自己的统计它在亏钱：这就是我提议暂停的那条线。",
-        "footPlatforms": "回报 = 平台归因于该营销活动的价值 ÷ 其花费。低于 {even} 时，按该平台自己的统计它在亏钱：这就是我提议暂停的那条线。",
-        "keySpent": "花费",
-        "keyBack": "带回收入（Meta 统计）",
-        "keyBackPlatforms": "带回收入（平台统计）",
-        "colCampaign": "营销活动",
-        "colSpentBack": "花费对比回收",
-        "colReturn": "回报",
-        "colFlag": "标记",
-        "cellSpentBack": "花费 / 回收",
-        "spentBack": "花费 {spent} · 回收 {back}",
-        "losing": "亏损",
-        "paysBack": "能回本"
       }
     },
     "stockHistory": {
@@ -1268,6 +1249,80 @@
       "unchanged": "未变化",
       "down": "下降 {amount}",
       "up": "上升 {amount}"
+    },
+    "told": {
+      "sales": {
+        "name": "您的销售与平常日子的对比",
+        "usual": "销售如常：最近{count, plural, other {#天}}共{amount}",
+        "learning": "最近{count, plural, other {#天}}您卖出了{amount}",
+        "under": "{count, plural, other {#天}}内比平常少{amount}",
+        "over": "{count, plural, other {#天}}内比平常多{amount}",
+        "back": "经过{count, plural, other {#个淡日}}，销售已恢复正常",
+        "whyLearning": "从{date}起，Lex 就能知道您的平常水平。",
+        "range": "平常为{low}至{high}",
+        "key": "浅色带表示每个星期几的平常水平。",
+        "next": "看看 Lex 发现了什么"
+      },
+      "week": {
+        "name": "上周与前一周的对比",
+        "usual": "平常的一周：{amount}",
+        "up": "销售比前一周增加{amount}",
+        "down": "销售比前一周减少{amount}",
+        "upBy": {
+          "visits": "销售增加{amount}：{count, plural, other {访问多了#次}}",
+          "share": "销售增加{amount}：更多访客下了单",
+          "orders": "销售增加{amount}：{count, plural, other {订单多了#笔}}",
+          "bookings": "销售增加{amount}：{count, plural, other {预约多了#个}}",
+          "size": "销售增加{amount}：每笔销售更大"
+        },
+        "downBy": {
+          "visits": "销售减少{amount}：{count, plural, other {访问少了#次}}",
+          "share": "销售减少{amount}：下单的访客变少",
+          "orders": "销售减少{amount}：{count, plural, other {订单少了#笔}}",
+          "bookings": "销售减少{amount}：{count, plural, other {预约少了#个}}",
+          "size": "销售减少{amount}：每笔销售更小"
+        },
+        "before": "前一周",
+        "last": "上周",
+        "part": {
+          "visits": "访问",
+          "share": "下单比例",
+          "orders": "订单",
+          "bookings": "预约",
+          "size": "平均每笔销售"
+        },
+        "next": {
+          "visits": "带来更多访问",
+          "share": "看看您的网站",
+          "orders": "带来更多订单",
+          "size": "试试其他价格"
+        },
+        "shaded": "阴影：平常的一周，{low}至{high}",
+        "wasIs": "{part}：之前{was}，上周{is}"
+      },
+      "ads": {
+        "name": "您最近{count, plural, other {#天}}的广告",
+        "earned": "您的广告比花费多赚{amount}{losing, plural, =0 {} other {，{total}个中有#个在亏钱}}",
+        "lost": "您的广告花费比收益多{amount}{losing, plural, =0 {} other {，{total}个中有#个在亏钱}}",
+        "losing": "广告：{losing, plural, other {{total}个中有#个在亏钱}}",
+        "unknown": "广告是否划算取决于您的利润率",
+        "even": "您的广告没有一个在亏钱",
+        "answer": "把利润率告诉 Lex",
+        "next": "先在纸上试一个改动",
+        "source": "{platform}，{from}至{to}，销售按平台的统计。",
+        "breaksEven": "达到{back}回本",
+        "spentBack": "花费{spent}，带回{back}",
+        "rowLost": "亏损{amount}",
+        "rowEarned": "赚得{amount}",
+        "call": {
+          "pause": "暂停它",
+          "more": "可以多投",
+          "leave": "保持不变",
+          "early": "现在下结论还太早",
+          "unknown": "需要您的利润率"
+        },
+        "axis": "每花{spent}带来的销售"
+      }
     }
   },
   "factsheet": {
@@ -2319,7 +2374,7 @@
       },
       "step2": {
         "title": "把您的 Instagram 改为专业账户，并关联到公共主页",
-        "lede": "在 Instagram 应用中打开“编辑主页”，切换为专业账户，然后在“公共主页”下关联您的 Facebook 公共主页。使用同一段简短说明。",
+        "lede": "在 Instagram 应用的设置中打开“账户类型和工具”，切换为专业账户。然后打开“编辑主页”，在“公共主页”下关联您的 Facebook 公共主页。使用同一段简短说明。",
         "open": "打开 Instagram 的官方指南"
       },
       "step3": {
@@ -2472,7 +2527,6 @@
       "cartsRead": "在同一个 read_orders 权限下，我还会读取未完成的结账及其中的商品。",
       "cartsCustomers": "有了 read_customers，我还会读取每个购物车的购物者邮箱及其邮件营销设置。购物车只保留一份经过哈希处理、无法还原的副本。Shopify 标记为已订阅的购物者会连同邮箱成为联系人，您可以删除他们。",
       "cartsNoCustomers": "Shopify 只会把谁留下了购物车告诉有权读取您客户的应用。添加可选的 read_customers，我就会把购物车与您的联系人匹配；没有它，就不会匹配任何购物车。",
-      "lastError": "上次错误",
       "inARow": "（连续 {count} 次）",
       "syncing": "正在同步…",
       "syncNow": "立即同步",
@@ -2524,11 +2578,7 @@
       }
     },
     "connect": {
-      "sub": "{label}，只读",
       "failed": "连接未成功。",
-      "doneProduct": "{label} 已连接。按“立即同步”读取您的订单，然后匹配您的产品。",
-      "doneChannel": "{label} 已连接。按“立即同步”读取您的流量，然后匹配您的渠道。",
-      "done": "{label} 已连接。按“立即同步”读取过去一年的数据。",
       "checking": "正在核查…",
       "button": "连接 {label}",
       "encrypted": "您输入的所有内容在存储前都会加密，之后不会再显示，连您自己也看不到。"
@@ -2640,41 +2690,73 @@
     },
     "steps": {
       "stripe": {
-        "s1": "在您的 Stripe Dashboard 中，打开 <b>Developers</b>，然后打开 <b>API keys</b>，并选择 <b>Create restricted key</b>。一开始使用测试模式也可以。",
-        "s2": "除以下几项外，把每一项权限都保留为 <b>None</b>：",
-        "s3": "创建密钥并粘贴到下方。它以 <b>rk_test_</b> 或 <b>rk_live_</b> 开头。"
+        "s1": "打开 <link>dashboard.stripe.com/apikeys</link>，确认您处于正式模式。沙盒中只有测试销售。",
+        "s2": "选择 <b>Create secret key</b>。当 Stripe 询问您如何使用该密钥时，选择用于第三方插件的选项。",
+        "s3": "在 <b>Assign permissions to your key</b> 页面，选择自定义权限。切勿选择完全访问权限。",
+        "s4": "除以下一项外，把每一项权限都保留为 <b>None</b>：",
+        "s5": "把密钥命名为 ScaleX，然后选择 <b>Create key</b>。Stripe 可能会要求您输入双重验证码。",
+        "s6": "现在点击密钥进行复制。正式密钥 Stripe 只显示一次。",
+        "s7": "把它粘贴到下方的<b>受限密钥</b>中，这是 Stripe 以前的叫法。它以 <b>rk_live_</b> 开头。"
       },
       "shopify": {
-        "s1": "用您的 Shopify 账号打开 <link>dev.shopify.com/dashboard</link>。选择 <b>Create app</b>，然后选择 <b>Start from Dev Dashboard</b>，输入名称并选择 <b>Create</b>。",
-        "s2": "在 <b>Versions</b> 的 <b>Scopes</b> 中只添加以下权限，然后选择 <b>Release</b>：",
-        "s3": "选择 <b>Install app</b>，选择您的网店，然后选择 <b>Install</b>。",
-        "s4": "从 <b>Settings</b> 复制 <b>Client ID</b> 和 <b>Client secret</b>，连同您网店的 .myshopify.com 地址一起填入下方。"
+        "s1": "用您的 Shopify 账号打开 <link>dev.shopify.com/dashboard</link>。请使用您网店所属的组织：应用只在那里有效。",
+        "s2": "选择 <b>Create app</b>，然后选择 <b>Start from Dev Dashboard</b>。将其命名为 ScaleX 并选择 <b>Create</b>。",
+        "s3": "在 <b>Versions</b> 的 <b>App URL</b> 中填入 <b>https://shopify.dev/apps/default-app-home</b>。<b>Allowed redirection URL(s)</b> 留空。",
+        "s4": "在 <b>Scopes</b>（即应用可以查看的内容）中只添加：",
+        "s5": "选择 <b>Release</b>，再在小窗口中选择一次 <b>Release</b>。其中的输入框可以留空。",
+        "s6": "打开应用的 <b>Settings</b>。在受保护的数据旁选择 <b>Manage</b>，再选择第一类和 <b>Request access</b>。否则 Shopify 会隐藏您的订单。",
+        "s7": "选择 <b>Install app</b>，选择您的网店，然后选择 <b>Install</b>。",
+        "s8": "打开该应用的 <b>Settings</b>，把 <b>Client ID</b> 和 <b>Client secret</b> 复制到下方的输入框。",
+        "s9": "填写您网店以 .myshopify.com 结尾的地址。它在您的 Shopify 后台的 <b>Settings</b>、<b>Domains</b> 中。"
       },
       "woocommerce": {
-        "s1": "在 WordPress 中，打开 <b>WooCommerce</b>，然后依次打开 <b>Settings</b>、<b>Advanced</b>、<b>REST API</b>，并选择 <b>Add key</b>。",
-        "s2": "把 <b>Permissions</b> 设置为 <b>Read</b>。Read 访问权限涵盖：",
-        "s3": "生成密钥，然后把 Consumer key 和 Consumer secret 连同您网店的地址一起填写在下方。"
+        "s1": "打开您店铺的网址，在后面加上 <b>/wp-admin</b>。在 WordPress 中，打开 <b>Settings</b>，然后打开 <b>Permalinks</b>。如果选中的是 <b>Plain</b>，请改选其他选项并保存。",
+        "s2": "打开 <b>WooCommerce</b>，然后依次打开 <b>Settings</b>、<b>Advanced</b>、<b>REST API</b>，并选择 <b>Create an API key</b> 或 <b>Add key</b>。",
+        "s3": "在描述中填写 ScaleX，并选择您自己作为用户。",
+        "s4": "把 <b>Permissions</b> 设置为 <b>Read</b>。Read 访问权限涵盖：",
+        "s5": "选择 <b>Generate API key</b>，并在离开页面前复制两个密钥。Consumer secret 只显示一次。",
+        "s6": "把两个密钥连同您网店以 https:// 开头的地址一起填写在下方。"
       },
       "ga4": {
-        "s1": "在 <b>Google Cloud Console</b> 中，创建一个项目（或使用现有项目），启用 <b>Google Analytics Data API</b>，然后在 <b>IAM 和管理</b>中的<b>服务账户</b>下，创建一个服务账户，并为它下载一个 <b>JSON 密钥</b>。",
-        "s2": "在 <b>Google Analytics</b> 中，打开<b>管理</b>，然后打开<b>媒体资源访问权限管理</b>，添加服务账户的邮箱地址，并赋予以下角色：",
-        "s3": "从<b>管理</b>中的<b>媒体资源详情</b>复制媒体资源 ID，并将它与密钥文件的内容一起粘贴到下方。"
+        "s1": "打开 <link>console.cloud.google.com</link>，选择一个项目，或新建一个。项目就是存放您 Google 设置的文件夹。",
+        "s2": "打开 <b>API 和服务</b>，然后打开<b>库</b>。找到 <b>Google Analytics Data API</b> 并选择<b>启用</b>。",
+        "s3": "打开 <b>IAM 和管理</b>，然后打开<b>服务账户</b>，并选择<b>创建服务账户</b>。它是供程序使用的登录身份：将其命名为 scalex-reader，然后选择<b>完成</b>。",
+        "s4": "从列表中复制新账户的邮箱地址，然后点击它。",
+        "s5": "打开<b>密钥</b>，然后依次选择<b>添加密钥</b>、<b>创建新密钥</b>、<b>JSON</b>、<b>创建</b>。随后会下载一个密钥文件：由 Google 生成的小文件，Lex 凭它只能读取，不能更改任何内容。",
+        "s6": "在 <b>Google Analytics</b> 中，打开<b>管理</b>，然后打开<b>访问权限管理</b>。选择 <b>+</b>，然后选择<b>添加用户</b>。",
+        "s7": "粘贴您复制的邮箱地址，选择以下角色，然后选择<b>添加</b>：",
+        "s8": "在<b>管理</b>的<b>媒体资源详情</b>中，把媒体资源 ID 复制到下方的输入框。它只包含数字：以 G- 开头的代码是另一个编号。",
+        "s9": "在下方选择密钥文件，或粘贴其内容。"
       },
       "square": {
-        "s1": "在 <b>Square Developer Console</b> 中，创建一个应用（或打开现有应用），并复制它的 <b>Production access token</b>。",
-        "s2": "只给它以下权限：",
-        "s3": "把令牌粘贴到下方。在 Square 中记录的付款（刷卡和现金）都会被读取；从不经过收银机的现金，任何工具都看不到。有了这两项预约权限，您在 Square Appointments 中的预约也会被读取。"
+        "s1": "用您的 Square 账号打开 <link>developer.squareup.com/apps</link>。打开您的应用，或创建一个。",
+        "s2": "选择 <b>Credentials</b>，然后在顶部选择 <b>Production</b>。",
+        "s3": "在 <b>Production Access token</b> 中选择 <b>Show</b>，并复制令牌。",
+        "s4": "把令牌粘贴到下方，并在环境中填写 production。"
       },
       "search_console": {
-        "s1": "在 <b>Google Cloud Console</b> 中，为某个项目启用 <b>Google Search Console API</b>，并创建一个带 <b>JSON 密钥</b>的服务账户：用于 Google Analytics 的那个也可以。",
-        "s2": "在 <b>Search Console</b> 中，打开<b>设置</b>，然后打开<b>用户和权限</b>，并添加服务账户的邮箱：",
-        "s3": "按 Search Console 中显示的名称原样填写媒体资源，并附上密钥文件的内容。出于隐私考虑，Google 会隐藏罕见的搜索，所以我读取到的搜索总数会比 Google 自己的总数略少一些。"
+        "s1": "打开 <link>console.cloud.google.com</link>，选择您用于 Google Analytics 的项目，或新建一个。",
+        "s2": "打开 <b>API 和服务</b>，然后打开<b>库</b>。找到 <b>Google Search Console API</b> 并选择<b>启用</b>。",
+        "s3": "打开 <b>IAM 和管理</b>，然后打开<b>服务账户</b>。如果您已为 Google Analytics 创建过，就使用那一个；否则选择<b>创建服务账户</b>，将其命名为 scalex-reader，然后选择<b>完成</b>。",
+        "s4": "从列表中复制该账户的邮箱地址，然后点击它。",
+        "s5": "如果您还没有密钥文件，打开<b>密钥</b>，然后依次选择<b>添加密钥</b>、<b>创建新密钥</b>、<b>JSON</b>、<b>创建</b>。密钥文件是由 Google 生成的小文件，Lex 凭它只能读取，不能更改任何内容。",
+        "s6": "在 <b>Search Console</b> 中，打开<b>设置</b>，然后打开<b>用户和权限</b>，并选择<b>添加用户</b>。",
+        "s7": "粘贴您复制的邮箱地址，并选择<b>受限</b>：",
+        "s8": "在下方按 Search Console 中显示的名称填写媒体资源。如果只显示名称，例如 example.com，请填写 sc-domain:example.com。",
+        "s9": "在下方选择密钥文件，或粘贴其内容。"
       },
       "meta_ads": {
-        "s1": "在 <b>Meta Business Suite</b> 中，打开 <b>Business settings</b>，然后依次打开 <b>Users</b>、<b>System users</b>，并添加一个系统用户（Employee 角色就足够了）。",
-        "s2": "在 <b>Assign assets</b> 下，把您的广告账户分配给它，并且只给予 <b>View performance</b> 权限。",
-        "s3": "选择 <b>Generate token</b>，选择您的应用，并只勾选：",
-        "s4": "把令牌连同您的广告账户 ID 一起粘贴到下方，该 ID 显示在 <b>Ads Manager</b> 中。"
+        "s1": "打开 <link>developers.facebook.com</link>。第一次使用时，选择 <b>Get Started</b> 并注册为开发者：Meta 只向开发者提供密钥。您不需要写代码。",
+        "s2": "打开 <link>developers.facebook.com/apps/creation</link>，为应用命名，然后选择 <b>Next</b>。该应用只用来承载权限：没有其他人会使用它。",
+        "s3": "选择 <b>Measure ad performance data with Marketing API</b>，然后选择 <b>Next</b>。如果没有列出，请选择 <b>Other</b>，再选择 <b>Business</b>。",
+        "s4": "选择您的广告账户所在的业务资产组合，这是 Meta 对您企业账户的叫法。继续操作，直到出现 <b>Go to dashboard</b>。",
+        "s5": "打开 <link>business.facebook.com/settings</link>，然后依次打开 <b>Users</b>、<b>System users</b>，并选择 <b>Add</b>。系统用户是供程序使用的登录身份：将其命名为 ScaleX，角色选择 <b>Employee</b>。",
+        "s6": "选择 <b>Assign assets</b>，选择您的应用，开启 <b>Manage app</b> 并保存。",
+        "s7": "再次选择 <b>Assign assets</b>，选择您的广告账户，并且只开启查看效果的权限。",
+        "s8": "选择 <b>Generate token</b>，然后选择您的应用和令牌的有效期。令牌到期后，请用新的令牌重新连接。",
+        "s9": "在权限列表中只勾选：",
+        "s10": "选择 <b>Generate token</b>，并立即复制令牌。Meta 只显示一次。",
+        "s11": "把令牌连同您的广告账户 ID 一起粘贴到下方，该 ID 显示在 <b>Ads Manager</b> 中。"
       }
     },
     "field": {
@@ -2847,7 +2929,6 @@
           "ad": "使用 Facebook 登录并选择广告账户",
           "page": "使用 Facebook 登录并选择公共主页"
         },
-        "signIn": "使用 Facebook 登录",
         "devMode": "在 ScaleX 的 Meta 应用处于开发模式期间，Meta 只向在该应用中有角色的人展示它发布的内容。一条帖子在您看来已发布，但对您的客户仍可能是隐藏的：请用一个在该应用中没有角色的账户检查。"
       },
       "facebookOff": "尚未开启。",
@@ -2900,29 +2981,31 @@
       },
       "readback": "为了查看每条帖子的表现，同一个令牌还会读取：",
       "ownApp": "或者：设置您自己的 Meta 应用",
-      "ownAppFor": {
-        "shopify_write": "在 Shopify 中设置用于修改店铺的应用"
-      },
       "ownAppSteps": {
         "meta_publish": {
           "s0": "在 Meta Business Suite 中，确认您的 Facebook 公共主页及其 Instagram 账户都在您的业务资产组合中。",
-          "s1": "在 developers.facebook.com 上，创建一个归属于同一业务资产组合的 Business 类型应用。",
+          "s1": "在 developers.facebook.com 上，第一次使用时请先注册为开发者。然后创建一个归属于同一业务资产组合的 Business 类型应用。",
           "s2": "为应用添加 Pages 和 Instagram 用例。",
-          "s3": "在您的业务设置中，添加一个系统用户，把您的公共主页和 Instagram 账户分配给它，并为您的应用生成一个令牌，权限与上面列出的完全一致。不多也不少。",
-          "s4": "把令牌连同您的公共主页 ID 粘贴到这里；如果也要发布到 Instagram，还需填写 Instagram 账户 ID。"
+          "s3": "在您的业务设置中，打开 Users，然后打开 System users，并添加一个系统用户：供程序使用的登录身份。",
+          "s4": "在 Assign assets 下，把您的应用分配给该系统用户并开启 Manage app，然后分配您的公共主页和 Instagram 账户。",
+          "s5": "选择 Generate token，选择您的应用，并勾选与上面列出的完全一致的权限。不多也不少。",
+          "s6": "把令牌连同您的公共主页 ID 粘贴到这里；如果也要发布到 Instagram，还需填写 Instagram 账户 ID。"
         },
         "meta_ads": {
           "s0": "在 Meta Business Suite 中，确认您的广告账户在您的业务资产组合中。",
-          "s1": "在 developers.facebook.com 上，创建一个归属于同一业务资产组合的 Business 类型应用。",
+          "s1": "在 developers.facebook.com 上，第一次使用时请先注册为开发者。然后创建一个归属于同一业务资产组合的 Business 类型应用。",
           "s2": "为应用添加 Marketing API 用例。",
-          "s3": "在您的业务设置中，添加一个系统用户，把您的广告账户分配给它，并为您的应用生成一个令牌，权限与上面列出的完全一致。不能多。",
-          "s4": "把令牌连同 Ads Manager 中的广告账户 ID 一起粘贴到这里。"
+          "s3": "在您的业务设置中，打开 Users，然后打开 System users，并添加一个系统用户：供程序使用的登录身份。",
+          "s4": "在 Assign assets 下，把您的应用分配给该系统用户并开启 Manage app，然后分配您的广告账户。",
+          "s5": "选择 Generate token，选择您的应用，并勾选与上面列出的完全一致的权限。不能多。",
+          "s6": "把令牌连同 Ads Manager 中的广告账户 ID 一起粘贴到这里。"
         },
         "shopify_write": {
-          "s0": "在 Shopify 的 Dev Dashboard 中为您的店铺创建第二个应用：不是 ScaleX 用来读取数据的那个，那个应用只能保留读取权限。",
-          "s1": "只授予它上面列出的权限，即 write_products 和 write_online_store_pages，其他一概不给。",
-          "s2": "把它安装到您的店铺。",
-          "s3": "把店铺的 myshopify.com 地址以及新应用的客户端 ID 和客户端密钥粘贴到这里。"
+          "s0": "在 Shopify 的 Dev Dashboard 中，在您店铺所属的组织里创建第二个应用：不是 ScaleX 用来读取数据的那个，那个应用只能保留读取权限。",
+          "s1": "在 Versions 的 App URL 中填入 https://shopify.dev/apps/default-app-home。",
+          "s2": "在 Scopes 中只添加上面列出的权限，即 write_products 和 write_online_store_pages，其他一概不给。然后选择 Release，再在小窗口中选择一次 Release。",
+          "s3": "选择 Install app，并选择您的店铺。",
+          "s4": "把店铺的 myshopify.com 地址以及新应用的客户端 ID 和客户端密钥粘贴到这里。"
         }
       },
       "field": {
@@ -3084,7 +3167,6 @@
       },
       "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未连接",
-      "notSetUpYet": "尚不可用",
       "connect": "连接",
       "close": "关闭",
       "cancel": "取消",
@@ -3281,13 +3363,6 @@
         "audited": "TikTok 已审核 ScaleX 的应用：您可以从 TikTok 自己的选项中选择每个帖子谁能看到。",
         "privateAccount": "此外，除非 TikTok 账户本身设为私密，否则 TikTok 会拦截 ScaleX 的每条帖子。如需在审核前测试，请连接一个备用账户，而不是店铺自己的账户，让店铺账户保持公开。"
       },
-      "before": "开始使用之前",
-      "needs": {
-        "app": "ScaleX 自己的 TikTok 应用，并开启 Login Kit 和 TikTok 的发布 API（Direct Post）。",
-        "signIn": "您用帖子要发往的 TikTok 账户登录，并允许 TikTok 询问的权限。",
-        "choose": "每个帖子都是您批准的一段视频，并由您先选择谁能看到。"
-      },
-      "notSetUp": "尚未设置：ScaleX 的 TikTok 应用密钥还没有到位。在此之前，无法向 TikTok 发布任何内容。",
       "revokeAsk": "ScaleX 将停止向 TikTok 发布。已经发布的帖子会保留。",
       "revoking": "正在撤销…",
       "yesRevoke": "是的，撤销",
@@ -3333,22 +3408,6 @@
       "opening": "正在打开 TikTok…",
       "signIn": "用 TikTok 登录并允许这些权限",
       "nothingWritten": "连接会记录您的同意，并每天读取一次您的营销活动。在您批准提案之前，TikTok 上不会有任何变化。",
-      "access": {
-        "title": "关于访问权限，直说",
-        "check": "TikTok 会在每个开发者应用的登录可用之前对其进行审核，通常需要两到三个工作日。在 ScaleX 的应用通过审核之前，TikTok 会拒绝登录，ScaleX 也会如实告知。",
-        "sandbox": "ScaleX 只连接真实的广告账户。TikTok 将在十二月停用其沙盒账户，因此 ScaleX 不使用它们：请用您自己的广告账户和一个小型营销活动来测试。"
-      },
-      "missing": {
-        "title": "尚未设置。ScaleX 的服务器缺少以下设置："
-      },
-      "steps": {
-        "title": "设置步骤（只需一次，在 ScaleX 的服务器上）",
-        "developer": "使用投放您广告的 TikTok 账号，在 TikTok 开发者网站 {site} 上注册为开发者，并等待您的开发者资料获得通过。",
-        "app": "在“My Apps”下创建一个应用，并将 {callback} 填为其广告主重定向 URL。",
-        "scopes": "在“Scope of permission”下，只勾选以下几项，其余都不要勾选：{scopes}。",
-        "submit": "提交该应用。TikTok 会对其进行审核，通常需要两到三个工作日。",
-        "keys": "通过后，将应用“Basic Information”中的 App ID 和 Secret 复制到 ScaleX 服务器上的 {appId} 和 {secret}，并将重定向 URL 复制到 {redirect}。"
-      },
       "status": {
         "connected": "已连接",
         "paused": "已暂停",
@@ -3357,7 +3416,6 @@
       },
       "consentedOn": "{day} 已同意 · {status}",
       "notGranted": "未连接",
-      "notSetUpYet": "尚不可用",
       "connect": "连接",
       "close": "关闭",
       "keepIt": "保留",
@@ -3389,14 +3447,8 @@
     "googleAds": {
       "label": "Google Ads",
       "whatItCanDo": "Google 的权限也能更改您的营销活动、预算和广告。ScaleX 每天用它读取一次您的花费和效果，只有通过您批准的提案才会更改任何内容。您可以随时撤销。",
-      "notSetUp": "ScaleX 这边尚未设置。缺少：{keys}。",
       "accessLevel": {
-        "title": "Google 对 ScaleX 的批准",
-        "test": "仅限测试账户。Google 尚未批准 ScaleX 使用真实广告账户，因此在批准之前，真实账户会被拒绝。",
-        "explorer": "真实广告账户，ScaleX 服务的所有用户合计每天最多 {ops} 次操作。",
-        "basic": "真实广告账户，ScaleX 服务的所有用户合计每天最多 {ops} 次操作。Google 已先审核过 ScaleX。",
-        "standard": "真实广告账户，除 Google 自身的速率限制外没有每日上限。",
-        "unknown": "尚未说明，所以请按仅限测试账户对待。"
+        "test": "仅限测试账户。Google 尚未批准 ScaleX 使用真实广告账户，因此在批准之前，真实账户会被拒绝。"
       },
       "fact": {
         "account": "广告账户"
@@ -3443,13 +3495,11 @@
       },
       "consentedOn": "于 {day} 同意 · {status}",
       "notGranted": "未连接",
-      "notSetUpYet": "尚不可用",
       "connect": "连接",
       "close": "关闭",
       "keepIt": "保留",
       "unreachable": "我无法连接到服务器。请重试。",
       "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
-      "before": "开始使用之前",
       "label": "发布到 Instagram",
       "disconnectFailed": "断开没有成功。",
       "connected": "Instagram 已登录，您的同意已记录在案。",
@@ -3461,18 +3511,11 @@
         "noUndo": "只能在 Instagram 应用中进行"
       },
       "trade": "使用 Instagram 登录不需要 Facebook 主页，但 Instagram 不允许 ScaleX 删除这样发布的帖子。通过 Facebook，ScaleX 可以再撤下帖子。",
-      "needs": {
-        "professional": "该 Instagram 账户是专业账户，已在 Instagram 的设置中切换。不需要 Facebook 主页。",
-        "tester": "在 ScaleX 的 Meta 应用处于测试阶段时，需要把该账户添加为 Instagram 测试人员，并在 Instagram 的设置中接受邀请。",
-        "password": "您在 Instagram 自己的页面上用该账户的用户名和密码登录。ScaleX 永远看不到密码。"
-      },
-      "notSetUp": "尚未设置：ScaleX 的 Instagram 应用密钥还没有到位。在此之前，无法通过这种方式发布任何内容。",
       "disconnectAsk": "ScaleX 将停止通过这种方式向 Instagram 发布。已经发布的帖子会保留。",
       "disconnecting": "正在断开…",
       "yesDisconnect": "是的，断开",
       "disconnect": "断开",
       "disconnectNote": "断开会立即删除 ScaleX 在这里的访问权限。Instagram 上已有的帖子会保留。如果也要在 Instagram 那边移除 ScaleX，请打开 Instagram 的设置，从那里列出的应用中移除它。",
-      "instagramScreen": "随后 Instagram 会显示它自己的登录页面。请在那里用该账户的用户名和密码登录，允许发布，然后您会回到这里。ScaleX 永远看不到密码。",
       "opening": "正在打开 Instagram…",
       "signIn": "使用 Instagram 登录并允许发布",
       "nothingWritten": "在您批准之前不会发布任何内容。ScaleX 只读取该账户的名称和编号。",
@@ -3492,16 +3535,1231 @@
         "instagram_refused": "Instagram 拒绝了这次登录。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Instagram 登录没有完成。没有连接任何内容。"
+      },
+      "steps": {
+        "s1": "在 Instagram 应用中，打开您的主页，然后打开菜单，并选择<b>账户类型和工具</b>。",
+        "s2": "选择<b>切换为专业账户</b>，然后选择<b>企业</b>。私密账户会变为公开。",
+        "s3": "在 ScaleX 的 Meta 应用处于测试阶段时，ScaleX 团队会先把您的账户添加为 Instagram 测试人员。请在 Instagram 的设置中接受邀请。",
+        "s4": "选择<b>使用 Instagram 登录并允许发布</b>，然后在 Instagram 自己的页面上登录并允许发布。ScaleX 永远看不到密码。"
       }
     },
     "group": {
       "social": "社交媒体",
       "other": "其他平台",
-      "connected": "已连接"
+      "connected": "已连接",
+      "open": "尚未连接"
     },
     "filePick": {
       "choose": "选择文件",
       "none": "尚未选择文件"
+    },
+    "stepNotes": {
+      "square_before": "Square 自己的令牌可以访问整个账户，且无法加以限制。ScaleX 只接受读取权限，因此可能会拒绝该令牌。",
+      "square_reads": "ScaleX 在 Square 中读取的内容：",
+      "square_after": "在 Square 中记录的付款（刷卡和现金）都会被读取；从不经过收银机的现金，任何工具都看不到。",
+      "google_blocked": "如果 Google 提示已停用密钥创建功能，说明您的组织禁止了它。只有该组织的 Google 管理员可以允许。",
+      "search_after": "出于隐私考虑，Google 会隐藏罕见的搜索，所以我读取到的搜索总数会比 Google 自己的总数略少一些。",
+      "google_new": "如果 Google 提示新邮箱与 Google 账户不匹配，只是因为它太新。请等两小时后再试。不要再建一个。",
+      "meta_before": "并非每家公司在 Meta 上都有系统用户。如果您有完全控制权却看不到，这条路目前走不通。"
+    },
+    "keyFile": {
+      "orPaste": "或粘贴密钥文件的内容",
+      "refused": "这不是 Google 密钥文件。请选择创建密钥时下载的 .json 文件。"
+    },
+    "walk": {
+      "position": "第 {step} 步，共 {total} 步",
+      "expect": "您应该看到",
+      "do": "该做什么",
+      "back": "上一步",
+      "next": "下一步",
+      "different": "我的界面不一样",
+      "all": "全部步骤",
+      "device": "您的设备",
+      "devices": {
+        "computer": "电脑",
+        "windows": "Windows",
+        "mac": "Mac",
+        "linux": "Linux",
+        "phone": "手机或平板"
+      },
+      "doneName": "已在 ScaleX 中连接",
+      "doneExpect": "{platform} 在 ScaleX 中显示为已连接。",
+      "doneFill": "填写 ScaleX 自己的表单，然后点按 <b>{button}</b>。",
+      "doneSignIn": "在 {platform} 自己的页面上允许访问，之后会带您回到 ScaleX。",
+      "donePicture": "ScaleX：表单已填好，{platform} 已连接",
+      "donePictureSignIn": "ScaleX：{platform} 已连接"
+    },
+    "unavailable": "ScaleX 暂不支持 {label}。",
+    "opening": {
+      "show": "教我怎么做",
+      "hide": "收起步骤",
+      "steps": "{count, plural, other {大约 # 步。}}",
+      "ready": "请准备好：{what}",
+      "computer": "请使用电脑：这里用手机无法完成。",
+      "reads": "ScaleX 读取什么，以及如何核查",
+      "stripe": {
+        "gives": "每天读取您真实的销售和退款，取代您的估算。",
+        "ready": "具有管理员或开发者角色的 Stripe 登录信息，以及用来接收验证码的手机。"
+      },
+      "shopify": {
+        "gives": "每天读取您的订单、商品和库存，让建议以真正卖得动的商品为依据。",
+        "ready": "店铺所有者的 Shopify 登录信息，或有权创建应用的登录信息。"
+      },
+      "woocommerce": {
+        "gives": "每天读取您的订单和商品，让建议以真正卖得动的商品为依据。",
+        "ready": "您店铺 WordPress 的管理员登录信息。"
+      },
+      "ga4": {
+        "gives": "每天读取有多少人访问您的网站，以及他们来自哪里。",
+        "ready": "在 Google Analytics 中担任管理员的 Google 登录信息。"
+      },
+      "search_console": {
+        "gives": "每天读取人们在 Google 上搜索什么之后找到您。",
+        "ready": "在 Search Console 中拥有所有者角色的 Google 登录信息。"
+      },
+      "square": {
+        "gives": "您的收银台每天、每小时收了多少钱。",
+        "ready": "所有者的 Square 登录信息。"
+      },
+      "meta_ads": {
+        "gives": "每天读取您的 Facebook 和 Instagram 广告花了多少、卖了多少。",
+        "ready": "对您在 Meta 上的企业拥有完全控制权的 Facebook 登录信息，以及您的广告账户。"
+      },
+      "instagram": {
+        "gives": "您批准的帖子会发布到 Instagram，无需您打开它。",
+        "ready": "您的 Instagram 登录信息，须为专业账户。"
+      },
+      "tiktok_publish": {
+        "gives": "您批准的视频会发布到 TikTok，无需您上传。",
+        "ready": "用来发布视频的 TikTok 登录信息。"
+      },
+      "tiktok_ads": {
+        "gives": "每天读取一次您的 TikTok 广告花了多少、带来多少。只有您批准后才会更改。",
+        "ready": "用来投放广告的 TikTok 登录信息，以及接收验证码的邮箱。"
+      },
+      "google_ads": {
+        "gives": "每天读取一次您的 Google 广告花了多少、带来多少。只有您批准后才会更改。",
+        "ready": "可以更改您广告的 Google 登录信息。"
+      },
+      "google_business_reviews": {
+        "gives": "在一处查看您的 Google 评价，并附上您批准的回复。",
+        "ready": "管理您企业在 Google 上信息的 Google 登录信息。"
+      },
+      "own_app_meta_publish": {
+        "gives": "您批准的帖子会发布到您的 Facebook 公共主页和 Instagram。",
+        "ready": "对您的公共主页拥有完全控制权的 Facebook 登录信息。"
+      },
+      "own_app_meta_ads": {
+        "gives": "创建、暂停广告或更改预算，每次都要先经您批准。",
+        "ready": "对您在 Meta 上的企业拥有完全控制权的 Facebook 登录信息，以及您的广告账户。"
+      },
+      "own_app_shopify_write": {
+        "gives": "在您的店铺里创建组合商品、降低价格、更改页面文字，每次都要先经您批准。",
+        "ready": "店铺所有者的 Shopify 登录信息，或有权创建应用的登录信息。"
+      },
+      "signIn": {
+        "word": "在输入框中输入该词，然后按下按钮。",
+        "sign_in": "在 {platform} 自己的页面上登录。ScaleX 看不到您的密码。",
+        "allow": "允许 {platform} 询问的所有内容，之后您会回到这里。",
+        "code": "{platform} 会用邮件发送验证码。请先打开该邮箱：ScaleX 会等十分钟。",
+        "pick": "如果有多个可选，请选择 ScaleX 应读取的那一个。"
+      }
+    },
+    "keyKind": {
+      "right": "密钥类型正确。",
+      "test": "这个密钥来自 Stripe 的沙盒，只能显示测试销售。",
+      "back": "返回第 {step} 步",
+      "is": {
+        "stripe_full": "这是 Stripe 的完全访问密钥，可以动用资金。ScaleX 不接受它。",
+        "stripe_public": "这是 Stripe 的可公开密钥，无法读取销售数据。",
+        "stripe_webhook": "这是 Stripe 的 webhook 密钥，不能用来读取销售数据。",
+        "stripe_limited": "这是 Stripe 密钥，而这个输入框需要的是别的内容。",
+        "shopify_token": "这是 Shopify 访问令牌，不是客户端 ID 或客户端密钥。",
+        "shopify_secret": "这是 Shopify 客户端密钥，而这个输入框需要的是别的内容。",
+        "shopify_id": "这又是客户端 ID。客户端密钥是另一个。",
+        "woo_key": "这是以 ck_ 开头的 Consumer key。",
+        "woo_secret": "这是以 cs_ 开头的 Consumer secret。",
+        "google_file": "这是 Google 密钥文件，而这个输入框需要的是别的内容。",
+        "google_client": "这是 Google 客户端 ID 或客户端密钥，不是密钥文件。",
+        "google_api": "这是 Google API 密钥，不是密钥文件。",
+        "google_measurement": "这是您网站代码中的编号。媒体资源 ID 只包含数字。",
+        "meta_token": "这是 Meta 访问令牌，而这个输入框需要的是别的内容。",
+        "meta_secret": "这是 Meta 应用密钥，不是访问令牌。",
+        "square_app": "这是 Square 应用的 ID 或密钥，不是访问令牌。",
+        "email": "这是一个电子邮件地址。",
+        "address": "这是一个网址。",
+        "number": "这是一个 ID 编号。",
+        "not_key": "这不是此输入框需要的密钥。",
+        "not_file": "这不是完整的 Google 密钥文件。请粘贴全部内容，或选择该文件。",
+        "not_address": "这不是此输入框需要的地址。",
+        "not_number": "这不是此输入框需要的编号。"
+      }
+    },
+    "fix": {
+      "needs": "需要修复",
+      "step": "第 {step} 步可以解决这个问题。",
+      "show": "查看第 {step} 步",
+      "newKey": "断开并输入新密钥"
+    },
+    "firstRead": {
+      "start": "{label} 已连接，正在读取数字。",
+      "done": "{label} 已连接。{count, plural, =0 {目前还没有可读取的数字。} other {首次读取了 # 个每日数字。}}",
+      "now": {
+        "stripe": "您的报告现在使用真实的销售数据。",
+        "shopify": "您的报告现在使用真实的销售数据。请在“设置”中匹配商品，以便逐一查看。",
+        "woocommerce": "您的报告现在使用真实的销售数据。请在“设置”中匹配商品，以便逐一查看。",
+        "ga4": "您的报告现在使用真实的访问数据。请在“设置”中匹配渠道，以便查看每个渠道带来什么。",
+        "search_console": "Lex 现在可以告诉您哪些搜索为您带来访客。",
+        "square": "Lex 现在可以显示您的繁忙时段和每天的收入。",
+        "meta_ads": "Lex 现在可以比较您的广告花费和销售成果。",
+        "instagram": "从现在起，您批准的帖子会自动发布。",
+        "own_app_meta_publish": "从现在起，您批准的帖子会自动发布。",
+        "tiktok_publish": "从现在起，您批准的视频会自动发布。",
+        "tiktok_ads": "您的支出和成效将在一天内读取，之后每天读取一次。",
+        "google_ads": "您的支出和成效将在一天内读取，之后每天读取一次。",
+        "google_business_reviews": "您的评价将在一天内读取，之后每天读取一次。",
+        "own_app_meta_ads": "从现在起，您批准的广告更改会自动为您完成。",
+        "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。"
+      }
+    },
+    "guides": {
+      "name": {
+        "admin": "管理",
+        "access": "访问权限管理",
+        "add_users": "添加用户",
+        "notify": "通过电子邮件通知新用户",
+        "viewer": "查看者",
+        "add": "添加",
+        "settings": "设置",
+        "people": "用户和权限",
+        "add_user": "添加用户",
+        "library": "库",
+        "enable": "启用",
+        "service_accounts": "服务账户",
+        "create_reader": "创建服务账户",
+        "done": "完成",
+        "keys": "密钥",
+        "add_key": "添加密钥",
+        "new_key": "创建新密钥",
+        "create": "创建",
+        "ig_type": "账户类型和工具",
+        "ig_switch": "切换为专业账户",
+        "ig_business": "企业",
+        "wp_settings": "Settings",
+        "wp_permalinks": "Permalinks",
+        "wp_plain": "Plain",
+        "wp_advanced": "Advanced",
+        "wp_add": "Add key",
+        "wp_permissions": "Permissions",
+        "wp_read": "Read",
+        "wp_generate": "Generate API key",
+        "property": "媒体资源详情",
+        "restricted": "权限受限制的用户"
+      },
+      "part": {
+        "allow_word": "允许",
+        "word": "输入以确认",
+        "agree": "（表示同意的按钮）",
+        "go_on": "（继续的按钮）",
+        "save": "（保存的按钮）",
+        "download": "（下载的按钮）",
+        "log_in": "（进入的按钮）",
+        "login_page": "（询问您身份的页面）",
+        "allow_page": "（询问 ScaleX 可以做什么的页面）",
+        "code_page": "（要求输入验证码的页面）",
+        "your_account": "（您的账户）",
+        "other_account": "（另一个账户）",
+        "email": "（您的邮箱）",
+        "password": "（您的密码）",
+        "code": "（您收到的验证码）",
+        "asks": "（ScaleX 请求的内容）",
+        "your_app": "（您的应用）",
+        "your_page": "（您的公共主页）",
+        "your_ads": "（您的广告账户）",
+        "your_shop": "（您的网店）",
+        "your_site": "（您的网站）",
+        "your_place": "（您的地点）",
+        "portfolio": "（您的资产组合）",
+        "reader": "（读取者的地址）",
+        "number": "（编号）",
+        "downloads": "下载",
+        "open_window": "（显示您文件的窗口）",
+        "other_file": "（另一个文件）",
+        "name_box": "（名称输入框）",
+        "reader_page": "（读取者的页面）",
+        "third_party": "（他人制作的服务）",
+        "agent": "（AI 代理）",
+        "template": "（现成模板）",
+        "custom": "（自选）",
+        "full": "（完全访问）",
+        "search": "（搜索框）",
+        "protected": "（受保护的数据）",
+        "first_kind": "（第一类数据）",
+        "description": "（描述输入框）",
+        "user": "（用户输入框）",
+        "you": "（您）",
+        "uses": "（应用的用途）",
+        "use_page": "（管理公共主页）",
+        "look_right": "（查看效果）",
+        "ads_right": "（投放广告）",
+        "post_right": "（发布）",
+        "lasts": "（有效期）",
+        "never": "（永久）",
+        "listed": "（ScaleX 列出的每一项）",
+        "your_insta": "（您的 Instagram）",
+        "edit_choice": "（修改设置的链接）",
+        "lines": "（三条横线）",
+        "mail": "（您的收件箱）",
+        "bank_site": "（您银行的网站）",
+        "currency_code": "（三个字母）",
+        "permission": "（它可以做什么）",
+        "add": "（添加的按钮）",
+        "today": "（今天）"
+      },
+      "device": {
+        "copy": {
+          "when": "旁边没有复制按钮。",
+          "computer": "用鼠标选中它，按右键并选择复制。在要填入的地方同样按右键，选择粘贴。",
+          "ctrl": "用鼠标选中它，同时按 Ctrl 和 C。点一下要填入的地方，再同时按 Ctrl 和 V。",
+          "mac": "用鼠标选中它，同时按 ⌘ 和 C。点一下要填入的地方，再同时按 ⌘ 和 V。",
+          "phone": "用手指按住它，选择复制。再按住要填入的地方，选择粘贴。"
+        },
+        "find": {
+          "when": "您看不到文件去了哪里。",
+          "computer": "点一下浏览器上方的下载标志，也就是小箭头。文件会保存到“下载”文件夹。",
+          "windows": "同时按 Ctrl 和 J，再点文件旁边的文件夹标志。文件在“下载”文件夹里。",
+          "mac": "点右上角的下载标志，再点文件旁边的放大镜或文件夹。文件在访达的“下载”里。",
+          "phone": "打开手机上管理文件的应用，通常叫“文件”。文件在“下载”里。"
+        },
+        "file": {
+          "see": "一个显示您的文件夹和文件的窗口。在 ScaleX 中按<b>选择文件</b>后会打开。",
+          "computer": "在左侧打开“下载”，选中最新的文件，再点打开按钮。",
+          "windows": "在左侧打开“下载”，选中最新的文件。打开按钮在右下角。",
+          "mac": "在左侧“个人收藏”下点“下载”，再选最新的文件。打开按钮在右下角。",
+          "linux": "在左侧点“下载”，再选最新的文件。打开按钮通常在右上角。",
+          "phone": "选择文件而不是照片，然后点“下载”里最新的文件。",
+          "pale": {
+            "says": "文件显示为灰色，无法选择。",
+            "do": "这是另一种文件。请返回上一步，取正确的那种。"
+          }
+        }
+      },
+      "common": {
+        "word": {
+          "name": "在 ScaleX 中表示同意",
+          "expect": "ScaleX 可以做什么、绝不会做什么，以及一个只填一个词的输入框。",
+          "do": "请先看完后面的步骤：平台的页面会取代 ScaleX 打开，之后再带您回来。然后输入 ScaleX 显示的词，按下方的按钮。",
+          "pale": {
+            "says": "按钮一直是灰色。",
+            "do": "输入的词与显示的不同。请逐字输入。"
+          }
+        },
+        "late": {
+          "says": "ScaleX 提示重新开始。",
+          "do": "已超过十分钟，或换了窗口。请再次按 ScaleX 中的按钮，并留在同一个窗口，不要用无痕窗口。"
+        },
+        "app_opened": {
+          "when": "手机上打开了该平台自己的应用。",
+          "do": "在那里表示同意，然后回到浏览器。如果 ScaleX 没有连接上，请在电脑上再做一次。"
+        },
+        "done": {
+          "do": "这里没有其他要做的了。",
+          "word": "填好各输入框，输入 ScaleX 显示的词，然后按<b>允许并连接</b>。"
+        }
+      },
+      "cloud": {
+        "start": {
+          "name": "打开 Google Cloud",
+          "expect": "Google 会先询问您的身份，然后显示一个顶部写着 Google Cloud 的页面。Google 各程序背后的设置都在这里。",
+          "do": "用您店铺使用的 Google 账户打开 <link>console.cloud.google.com</link>。",
+          "terms": {
+            "when": "先打开了一个条款窗口。",
+            "do": "选择您的国家，阅读条款并同意。"
+          },
+          "second": {
+            "when": "Google 要求先完成第二步验证，例如用您的手机。",
+            "do": "按 Google 的提示开启，然后重新打开这个页面。"
+          }
+        },
+        "project": {
+          "name": "新建项目",
+          "expect": "一个填写名称的表单。项目就是存放您 Google 设置的文件夹。",
+          "do": "按左上角的三条横线打开菜单。选择 <b>IAM & Admin</b>，再选择 <b>Create a Project</b>。输入 ScaleX，然后按<b>创建</b>（Create）。",
+          "have": {
+            "when": "您已经有项目，或为 Google Analytics 建过一个。",
+            "do": "就用那一个。接下来的每个页面顶部都应显示它的名称。"
+          }
+        },
+        "api": {
+          "expect": "一个带搜索框的卡片页面。API 是程序读取数据的入口。",
+          "other": {
+            "says": "ScaleX 之后提示该 API 未使用或已停用。",
+            "do": "它是在另一个项目中启用的。请核对顶部的名称，然后在那里按<b>启用</b>（Enable）。"
+          }
+        },
+        "make_reader": {
+          "name": "创建读取者",
+          "expect": "一个列表，第一次打开时是空的。服务账户是供程序使用的登录身份，本指南称它为“读取者”。",
+          "do": "打开 <b>IAM & Admin</b>，再打开<b>服务账户</b>（Service accounts）。按<b>创建服务账户</b>（Create service account）。"
+        },
+        "name_reader": {
+          "name": "为读取者命名",
+          "expect": "一个填写名称的表单。下面一行会自动填好。",
+          "do": "输入 scalex-reader，按 <b>Create and continue</b>，再按<b>完成</b>（Done）。不需要选择角色。"
+        },
+        "address": {
+          "name": "复制读取者的地址",
+          "expect": "还是那个列表，现在多了一个以 .iam.gserviceaccount.com 结尾的地址。",
+          "do": "复制该地址并记在便签里，很快会用到。然后点一下这个地址。"
+        },
+        "keys": {
+          "name": "打开它的密钥",
+          "expect": "读取者自己的页面，顶部有几个标签。",
+          "do": "依次按<b>密钥</b>（Keys）、<b>添加密钥</b>（Add key）、<b>创建新密钥</b>（Create new key）。"
+        },
+        "copy_key": {
+          "name": "下载密钥文件",
+          "expect": "一个有两种密钥可选的小窗口。ScaleX 凭密钥文件只能读取，不能更改。",
+          "do": "选择 <b>JSON</b>，然后按<b>创建</b>（Create）。会下载一个小文件。",
+          "blocked": {
+            "says": "Google 提示这里不能创建密钥。",
+            "do": "您的组织禁止了此操作。请让组织的 Google 管理员允许，或用个人 Google 账户新建项目。"
+          },
+          "lost": {
+            "says": "文件找不到了。",
+            "do": "用同样的方法再建一个密钥。每个文件 Google 只给一次。"
+          }
+        },
+        "file": {
+          "name": "在 ScaleX 中选择文件"
+        }
+      },
+      "ga": {
+        "api": {
+          "name": "开启 Analytics 的入口",
+          "do": "打开 <b>APIs & Services</b>，再打开<b>库</b>（Library）。找到 <b>Google Analytics Data API</b>，按<b>启用</b>（Enable）。"
+        },
+        "access": {
+          "name": "前往 Google Analytics",
+          "expect": "Google Analytics，顶部是您店铺的媒体资源。一个媒体资源存放一个网站的数据。",
+          "do": "打开 <link>analytics.google.com</link>，按左下角的<b>管理</b>（Admin）。在媒体资源下按<b>访问权限管理</b>（Access Management）。",
+          "older": {
+            "when": "这一行的名称更长，或出现了两次。",
+            "do": "<b>Property access management</b> 是同一个页面。请选媒体资源下的那一个，不要选上面的。"
+          },
+          "empty": {
+            "when": "Google 提示开始衡量，但没有显示任何数据。",
+            "do": "这个 Google 账户还没有 Analytics。请用有 Analytics 的那个登录，通常是帮您做网站的人的账户。"
+          }
+        },
+        "add_user": {
+          "name": "添加一位用户",
+          "expect": "人员列表，右上角有一个蓝色加号。",
+          "do": "按 <b>+</b>，再按<b>添加用户</b>（Add users）。",
+          "pale": {
+            "when": "没有加号，或加号是灰色的。",
+            "do": "只有管理员才能添加人员。请把读取者的地址发给他，请他完成这一步和下一步。"
+          }
+        },
+        "reader": {
+          "name": "允许读取者进入",
+          "expect": "一个填写地址并选择角色的表单。",
+          "do": "粘贴读取者的地址，取消勾选<b>通过电子邮件通知新用户</b>（Notify new users by email），选择<b>查看者</b>（Viewer），然后按<b>添加</b>（Add）。",
+          "new": {
+            "says": "Google 提示该邮箱与任何 Google 账户都不匹配。",
+            "do": "请检查地址是否完整。如果完整，只是读取者太新了：请等两小时再试，或明天再试。不要另建一个，否则又要重新等待。"
+          },
+          "other": {
+            "says": "ScaleX 之后提示读取者无法读取该媒体资源。",
+            "do": "它被加到了另一个媒体资源。请重新打开列表，在里面找一下读取者。"
+          }
+        },
+        "number": {
+          "name": "复制媒体资源的编号",
+          "expect": "右上角的 <b>Property ID</b>：只有数字。",
+          "do": "在<b>管理</b>（Admin）中打开<b>媒体资源详情</b>（Property details），把数字复制到 ScaleX。",
+          "tag": {
+            "when": "您的编号以 G- 开头。",
+            "do": "那是另一个代码，来自您网站的标签。正确的编号在<b>媒体资源详情</b>（Property details）中。"
+          }
+        }
+      },
+      "sc": {
+        "api": {
+          "name": "开启 Search Console 的入口",
+          "do": "打开 <b>APIs & Services</b>，再打开<b>库</b>（Library）。找到 <b>Google Search Console API</b>，按<b>启用</b>（Enable）。"
+        },
+        "same": {
+          "when": "您已为 Google Analytics 建过读取者。",
+          "do": "就用它：在列表中点它的地址。如果密钥文件还在，复制地址后直接进入 Search Console 的步骤。"
+        },
+        "settings": {
+          "name": "前往 Search Console",
+          "expect": "Search Console，左上角的框里是您网站的名称。",
+          "do": "打开 <link>search.google.com/search-console</link>，选择您的网站，然后按菜单底部的<b>设置</b>（Settings）。",
+          "welcome": {
+            "when": "一个有两个地址输入框的欢迎页面。",
+            "do": "这个登录下没有设置网站。请用有网站的那个，通常是帮您做网站的人的登录。"
+          }
+        },
+        "people": {
+          "name": "打开人员列表",
+          "expect": "您网站的设置页面。",
+          "do": "按<b>用户和权限</b>（Users and permissions），再按右上角的<b>添加用户</b>（Add user）。",
+          "missing": {
+            "when": "没有这一行。",
+            "do": "只有网站的所有者能看到。请把读取者的地址发给所有者，请他添加。"
+          }
+        },
+        "reader": {
+          "expect": "一个填写地址并选择权限的小窗口。",
+          "do": "粘贴读取者的地址，选择<b>权限受限制的用户</b>（Restricted），然后按添加按钮。",
+          "new": {
+            "says": "Google 提示找不到该邮箱。"
+          }
+        },
+        "address": {
+          "name": "复制网站的地址",
+          "expect": "左上角是您的网站，写法与 Search Console 中的一致。",
+          "do": "原样复制到 ScaleX，开头要有 https://，结尾要有斜杠。",
+          "domain": {
+            "when": "只显示一个名称，例如 example.com。",
+            "do": "在名称前加上 sc-domain:，例如 sc-domain:example.com。"
+          },
+          "other": {
+            "says": "ScaleX 提示读取者无法读取该网站。",
+            "do": "地址有出入，或读取者被加到了另一个网站。请从左上角重新复制。"
+          }
+        }
+      },
+      "google": {
+        "sign_in": {
+          "name": "选择您的 Google 账户",
+          "expect": "Google 自己的页面，列出您的账户，或要求填写邮箱。ScaleX 看不到您的密码。",
+          "inside": {
+            "says": "Google 显示 disallowed_useragent。",
+            "do": "页面是在另一个应用（如 Facebook）里打开的。请在 Chrome 或 Safari 中打开 ScaleX 并重新开始。"
+          }
+        },
+        "second": {
+          "name": "证明是您本人",
+          "expect": "手机上的一条消息，或一个填写验证码的输入框。",
+          "do": "在手机上确认，或输入验证码。",
+          "none": {
+            "when": "Google 没有要求其他验证。",
+            "do": "您已经验证过了。继续下一步。"
+          },
+          "off": {
+            "says": "Google 提示无法验证该账户属于您。",
+            "do": "第二步验证未开启。请在您的 Google 账户的安全设置中开启，等几分钟后在 ScaleX 中重新开始。"
+          }
+        },
+        "permissions": {
+          "name": "允许 ScaleX 访问",
+          "expect": "ScaleX 的名称、您的地址，以及它请求的内容。Google 的措辞听起来比 ScaleX 实际做的更宽：没有您的同意，什么都不会改变。",
+          "do": "确认地址无误，然后按 <b>Continue</b>。",
+          "box": {
+            "when": "请求内容旁边有一个空的勾选框。",
+            "do": "继续之前请勾选它：不勾选的话，ScaleX 什么也得不到。"
+          },
+          "unchecked": {
+            "when": "Google 提示尚未验证此应用。",
+            "do": "只有当您是从 ScaleX 自己的按钮过来时才继续。按 <b>Advanced</b>，再按前往 ScaleX 的那一行。如果不确定，请停下来询问 ScaleX。"
+          },
+          "blocked": {
+            "says": "Google 提示访问被阻止：access_denied。",
+            "do": "Google 还没有对您的账户放行 ScaleX。您无法更改这一点，请告诉 ScaleX。"
+          },
+          "company": {
+            "says": "Google 显示 admin_policy_enforced。",
+            "do": "您的公司禁止外部应用。请让公司的 Google 管理员允许 ScaleX。"
+          }
+        }
+      },
+      "gads": {
+        "sign_in": {
+          "do": "点击您用来打开 Google Ads 的账户。"
+        },
+        "account": {
+          "name": "选择您的广告账户",
+          "expect": "回到 ScaleX：您的广告账户列表，每个都有编号。",
+          "do": "选择您的账户，然后按<b>连接这个广告账户</b>。",
+          "which": {
+            "when": "您不确定哪个是自己的。",
+            "do": "在 <link>ads.google.com</link> 点右上角的头像。编号就在账户名称下面。"
+          },
+          "none": {
+            "when": "没有广告账户，或全部是灰色的。",
+            "do": "这个登录本身不管理广告。请换用管理广告的那个重新开始，或请广告账户的管理员邀请您的地址。"
+          },
+          "role": {
+            "says": "ScaleX 能读取您的广告，但 Google 之后拒绝了更改。",
+            "do": "您在那里的角色只能查看。请在 Google Ads 的 <b>Access and security</b> 中申请 <b>Standard</b> 或 <b>Admin</b>。"
+          }
+        }
+      },
+      "gbp": {
+        "sign_in": {
+          "do": "点击在 Google 上管理您店铺的账户。"
+        },
+        "account": {
+          "name": "选择您的地点",
+          "expect": "回到 ScaleX：您的地点，每个都有名称和地址。",
+          "do": "选择正确的地点，然后按<b>读取这个地点的评价</b>。",
+          "none": {
+            "when": "没有任何地点。",
+            "do": "您的店铺在另一个 Google 账户下。请用那个账户重新开始，或请对方在 <b>People and access</b> 中邀请您。"
+          },
+          "unproved": {
+            "when": "Google 要求您验证商家资料。",
+            "do": "尚未证明店铺属于您。请先在 Google 上完成验证，可能需要几天。"
+          }
+        }
+      },
+      "tiktok": {
+        "sign_in": {
+          "name": "登录 TikTok",
+          "expect": "TikTok 自己的页面，询问您的身份。如果您已登录，会直接进入下一步。",
+          "do": "按您平时的方式登录。ScaleX 看不到您的密码。",
+          "phone": {
+            "when": "您一直只在手机上用 TikTok。",
+            "do": "如果页面显示方形码，请用手机上的 TikTok 应用扫描。"
+          }
+        },
+        "permissions": {
+          "name": "在 TikTok 上允许",
+          "expect": "ScaleX 的名称、您账户的名称和头像，以及它请求的内容。",
+          "do": "核对账户，保持全部开启，然后按表示同意的按钮。",
+          "other": {
+            "when": "显示的是另一个账户。",
+            "do": "在头像下方找切换的方式。如果没有，请在 tiktok.com 退出，再按一次 ScaleX 中的按钮。"
+          },
+          "missing": {
+            "says": "ScaleX 提示有内容未被允许。",
+            "do": "有一个开关是关闭的。请再按一次 ScaleX 中的按钮，并保持全部开启。"
+          }
+        },
+        "done": {
+          "hidden": {
+            "says": "已连接，但其他人看不到您的帖子。",
+            "do": "TikTok 还没有完成对 ScaleX 应用的检查，所以帖子暂时是私密的。您没有做错什么。"
+          }
+        }
+      },
+      "tkads": {
+        "inbox": {
+          "name": "先打开您的邮箱",
+          "expect": "您用于 TikTok 广告的邮箱。TikTok 会把验证码发到那里，而 ScaleX 只等十分钟。",
+          "do": "在另一个标签页打开它，并保持打开。",
+          "other": {
+            "when": "那个邮箱属于代理机构或以前的同事。",
+            "do": "请用您自己的 TikTok for Business 登录。那里的管理员会把广告账户分配给它。"
+          }
+        },
+        "sign_in": {
+          "do": "用您的 TikTok for Business 登录信息登录，不要用 TikTok 应用的。"
+        },
+        "permissions": {
+          "expect": "ScaleX 的名称和它请求内容的列表。",
+          "do": "确认全部已勾选，阅读并同意 TikTok 的条款，然后按 <b>Confirm</b>。"
+        },
+        "code": {
+          "name": "输入邮件中的验证码",
+          "expect": "一个窗口，显示部分隐藏的邮箱和一个验证码输入框。",
+          "do": "按 <b>Send Code</b>，从邮件中复制验证码，填在这里，再按 <b>Confirm</b>。",
+          "none": {
+            "when": "TikTok 没有要求验证码。",
+            "do": "您在最近两天内已输入过。继续下一步。"
+          },
+          "late": {
+            "says": "一直收不到邮件。",
+            "do": "查看垃圾邮件文件夹，并确认那是谁的地址。一分钟后再按一次 <b>Send Code</b>。"
+          }
+        },
+        "done": {
+          "none": {
+            "says": "ScaleX 提示 TikTok 没有显示广告账户。",
+            "do": "广告由另一个登录管理。请用那个登录，或请 TikTok for Business 的管理员把广告账户分配给您的登录。"
+          }
+        }
+      },
+      "ig": {
+        "account": {
+          "name": "打开账户类型",
+          "expect": "浏览器中的 Instagram，已登录您店铺的账户。",
+          "do": "打开 <link>instagram.com</link>，依次按 <b>More</b>、<b>Settings</b>、<b>账户类型和工具</b>（Account type and tools）。",
+          "phone": {
+            "expect": "Instagram 应用，停在您店铺的主页上。",
+            "do": "点右上角的三条横线，再点<b>账户类型和工具</b>（Account type and tools）。"
+          }
+        },
+        "switch": {
+          "name": "改为专业账户",
+          "expect": "一行关于专业账户的内容。ScaleX 只能在这类账户上发布。",
+          "do": "按<b>切换为专业账户</b>（Switch to professional account），选择<b>企业</b>（Business），并按页面走到最后。私密账户会变为公开。",
+          "already": {
+            "when": "没有这一行，而是显示专业工具。",
+            "do": "您的账户已经是专业账户。继续下一步。"
+          },
+          "facebook": {
+            "when": "Instagram 询问 Facebook 公共主页。",
+            "do": "跳过即可。这种连接方式不需要公共主页。"
+          }
+        },
+        "sign_in": {
+          "name": "登录 Instagram",
+          "expect": "Instagram 自己的页面，要求输入用户名和密码。如果您已登录，会直接进入下一步。",
+          "do": "用您店铺的账户登录；如果 Instagram 发送验证码，请填入。ScaleX 看不到您的密码。"
+        },
+        "permissions": {
+          "name": "在 Instagram 上允许",
+          "expect": "ScaleX 的名称、您账户的名称，以及它请求的内容：基本信息和发布。",
+          "other": {
+            "do": "打开 instagram.com，切换到您店铺的账户，再按一次 ScaleX 中的按钮。"
+          },
+          "invite": {
+            "says": "Instagram 拒绝，并提到角色或开发者。",
+            "do": "ScaleX 的应用仍在测试中。请向 ScaleX 索取邀请，在 Instagram 的设置中接受，然后重新开始。"
+          }
+        }
+      },
+      "fb": {
+        "sign_in": {
+          "name": "登录 Facebook",
+          "expect": "Facebook 自己的页面，要求输入邮箱和密码。如果您已登录，会直接进入下一步。",
+          "do": "以您本人的身份登录，不要用公共主页的身份。ScaleX 看不到您的密码。"
+        },
+        "go_on": {
+          "name": "确认是您本人",
+          "expect": "ScaleX 的名称和您自己的名字。如果是别人的名字，请先退出 Facebook。",
+          "do": "按继续的按钮。",
+          "again": {
+            "when": "您以前做过一次，Facebook 没有显示列表。",
+            "do": "先别继续：Facebook 会沿用您以前的选择。请点修改设置的链接，勾选缺少的和原来已有的。"
+          },
+          "off": {
+            "says": "Facebook 提示此功能不可用，或应用未启用。",
+            "do": "ScaleX 的应用仍在测试中，只对受邀的人有效。请向 ScaleX 索取邀请。"
+          }
+        },
+        "pick": {
+          "name": "勾选 ScaleX 可以使用的内容",
+          "page": {
+            "expect": "您的公共主页列表，之后是您的 Instagram 账户列表。",
+            "do": "勾选您店铺的公共主页及其 Instagram，然后继续。",
+            "missing": {
+              "when": "列表中没有您的公共主页。",
+              "do": "您没有它的完全控制权。请有权限的人在公共主页设置的 <b>Page access</b> 中添加您。"
+            }
+          },
+          "ad": {
+            "expect": "您的广告账户列表；如果 Facebook 询问，前面还会有公共主页列表。",
+            "do": "勾选投放广告所用的广告账户，然后继续。",
+            "missing": {
+              "when": "列表中没有您的广告账户。",
+              "do": "您在其中没有角色。请管理它的人在 Meta 中给您分配一个，然后重新开始。"
+            }
+          }
+        },
+        "permissions": {
+          "name": "保持全部开启",
+          "expect": "ScaleX 将能做的事，每项都有一个开关。没有您的同意，什么都不会执行。",
+          "do": "保持所有开关开启，按保存或同意的按钮。之后您会回到 ScaleX。"
+        },
+        "account": {
+          "page": {
+            "name": "在 ScaleX 中选择公共主页",
+            "expect": "ScaleX 中您的公共主页。每个旁边都标明是否关联了 Instagram 账户。",
+            "do": "选择正确的那个，然后按<b>允许并连接这个公共主页</b>。"
+          },
+          "ad": {
+            "do": "选择正确的那个，然后按<b>允许并连接这个广告账户</b>。"
+          }
+        }
+      },
+      "stripe": {
+        "start": {
+          "name": "打开 Stripe 中的密钥",
+          "expect": "一个名为 API keys 的页面，里面有列表。密钥是供程序使用的长密码。",
+          "do": "打开 <link>dashboard.stripe.com/apikeys</link>，按 <b>Create secret key</b>。",
+          "sandbox": {
+            "when": "列表中的密钥带有 test 字样。",
+            "do": "这是 Stripe 的沙盒，只有练习用的销售。请先切换到正式模式，您的真实销售在那里。"
+          },
+          "older": {
+            "when": "按钮上写的是 <b>Create restricted key</b>。",
+            "do": "这是同一种密钥的旧名称。按下即可。"
+          },
+          "role": {
+            "says": "没有创建密钥的按钮。",
+            "do": "您的登录只能查看。请 Stripe 账户的管理员或开发者来操作。"
+          }
+        },
+        "make_key": {
+          "name": "说明由谁使用",
+          "expect": "询问您如何使用此密钥，有几个答案可选。",
+          "do": "选择用于他人制作的服务的那一项。不要选用于 AI 代理的。",
+          "level": {
+            "when": "Stripe 先询问是组织级别还是账户级别。",
+            "do": "选择 <b>Account level</b> 和您店铺的账户。"
+          }
+        },
+        "permissions": {
+          "name": "自选权限",
+          "expect": "关于密钥可以做什么的页面：现成模板、自选，或完全访问。",
+          "do": "选择自定义权限。绝不要选完全访问：那样可以转移资金。",
+          "name_first": {
+            "when": "Stripe 先要求填写名称。",
+            "do": "在那里填 ScaleX。其余不变。"
+          }
+        },
+        "balance": {
+          "name": "只允许读取一项",
+          "expect": "一个很长的列表，每行都是 <b>None</b>，上方有搜索框。",
+          "do": "搜索 balance，把 balance transactions 那一行设为 <b>Read</b>：即您的销售、退款和手续费。其余不动，然后进入下一页。",
+          "missing": {
+            "says": "ScaleX 之后提示缺少读取权限。",
+            "do": "在 Stripe 的列表中点密钥旁的三个点，再按 <b>Edit key</b>，把这一行设为 <b>Read</b>。密钥保持不变。"
+          }
+        },
+        "create": {
+          "name": "为密钥命名",
+          "expect": "一个填写名称的页面，并列出密钥可做的事：只有一项读取。",
+          "do": "输入 ScaleX，然后按 <b>Create key</b>。",
+          "code": {
+            "when": "Stripe 要求输入手机上的验证码。",
+            "do": "输入即可。新密钥随后就会显示。"
+          }
+        },
+        "copy_key": {
+          "name": "复制密钥",
+          "expect": "新密钥，以 rk_live_ 开头。Stripe 只显示一次。",
+          "do": "点一下密钥即可复制。离开页面前请粘贴到 ScaleX。",
+          "other": {
+            "says": "ScaleX 提示这是另一种密钥。",
+            "do": "复制名为 ScaleX 的那个，不要复制列表顶部原有的。"
+          },
+          "gone": {
+            "says": "页面已关闭，密钥已隐藏。",
+            "do": "从第一步重新建一个，只需两分钟。"
+          }
+        }
+      },
+      "shopify": {
+        "start": {
+          "name": "在 Shopify 中创建应用",
+          "expect": "Shopify 的 Dev Dashboard，左侧菜单中有 <b>Apps</b>。这个应用只是让 ScaleX 进入的通行证。",
+          "do": "打开 <link>dev.shopify.com/dashboard</link>，按 <b>Apps</b>，再按右上角的 <b>Create app</b>。",
+          "org": {
+            "when": "顶部的名称不是您的网店。",
+            "do": "创建应用之前，请在那里切换到您网店所属的组织。应用只在该组织中有效。"
+          },
+          "admin": {
+            "when": "您在网店后台，而不是那个页面。",
+            "do": "依次打开 <b>Settings</b>、<b>Apps</b>、<b>Develop apps</b>，再按 <b>Build apps in Dev Dashboard</b>。"
+          },
+          "role": {
+            "says": "显示 <b>No developer access yet.</b>",
+            "do": "网店的所有者在用户设置中给您 <b>App developer</b> 角色。外部人员无法获得，需由所有者完成这些步骤。"
+          },
+          "write": {
+            "expect": "Dev Dashboard。ScaleX 用来读取的应用可能已经在那里：不要动它，这里要建第二个。"
+          }
+        },
+        "name": {
+          "name": "为应用命名",
+          "expect": "有两种开始方式。其中一种是 <b>Start from Dev Dashboard</b>，带有名称输入框。",
+          "do": "在那里输入 ScaleX，然后按 <b>Create</b>。",
+          "write": {
+            "do": "在那里输入 ScaleX changes，以便区分两个应用，然后按 <b>Create</b>。"
+          }
+        },
+        "app_url": {
+          "name": "填写应用的地址",
+          "expect": "一个很长的表单。第一个输入框是 <b>App URL</b>，即应用的网址。",
+          "do": "把 <b>https://shopify.dev/apps/default-app-home</b> 复制进去。<b>Allowed redirection URL(s)</b> 留空。"
+        },
+        "permissions": {
+          "name": "说明它可以查看什么",
+          "expect": "同一页面的下方有 <b>Scopes</b> 输入框：即应用可以做的事的清单。",
+          "do": "输入 <b>read_orders,read_products</b>，不要填其他内容。",
+          "carts": {
+            "when": "您还希望 ScaleX 帮忙处理被留下的购物车。",
+            "do": "在逗号后加上 <b>read_customers</b>。"
+          },
+          "missing": {
+            "says": "ScaleX 提示应用缺少权限或权限过多。",
+            "do": "在这里改正，按两次 <b>Release</b>，然后在网店后台打开一次该应用并接受更改。"
+          },
+          "write": {
+            "do": "输入 <b>write_products,write_online_store_pages</b>，不要填其他内容。"
+          }
+        },
+        "release": {
+          "name": "发布，按两次",
+          "expect": "<b>Release</b> 按钮。它让应用投入使用。之后会打开一个小窗口，里面还有一个 <b>Release</b>。",
+          "do": "按 <b>Release</b>，再在小窗口中按一次 <b>Release</b>。其中的输入框可以留空。"
+        },
+        "customer_data": {
+          "name": "找到受保护的数据",
+          "expect": "应用的 <b>Settings</b>，其中有 <b>Access requests</b> 部分。没有这一步，Shopify 会对 ScaleX 隐藏您的订单。",
+          "do": "在应用中打开 <b>Settings</b>，按受保护数据旁的 <b>Manage</b>。"
+        },
+        "request": {
+          "name": "申请访问订单",
+          "expect": "可选择的数据类型。订单属于第一类。",
+          "do": "选择第一类，按 <b>Request access</b>。会立即获得。",
+          "carts": {
+            "when": "您还选择了被留下的购物车。",
+            "do": "请在第二类数据中也选择邮箱地址。没有它，就无法就购物车联系任何人。"
+          },
+          "included": {
+            "when": "显示 <b>Included by default</b>。",
+            "do": "说明您已经有了。继续下一步。"
+          },
+          "refused": {
+            "says": "ScaleX 已连接，但读不到订单：Shopify 表示应用未获准读取。",
+            "do": "现在完成这一步，然后在 ScaleX 中按<b>立即同步</b>。"
+          }
+        },
+        "install": {
+          "name": "开始安装",
+          "expect": "应用的首页，有一张 <b>Installs</b> 卡片。",
+          "do": "按 <b>Install app</b>。"
+        },
+        "pick_store": {
+          "name": "装到您的网店",
+          "expect": "新标签页列出您的网店，然后是应用可查看的内容。之后会打开一个几乎空白的页面，这是正常的。",
+          "do": "选择您的网店，然后按 <b>Install</b>。",
+          "missing": {
+            "when": "列表中没有您的网店。",
+            "do": "应用建在了另一个组织中。请回到第一步，切换组织后重新创建。"
+          }
+        },
+        "copy_key": {
+          "name": "复制 Client ID",
+          "expect": "应用的 <b>Settings</b>，有一张 <b>Credentials</b> 卡片：即应用给 ScaleX 用的名称和密码。",
+          "do": "回到应用，打开 <b>Settings</b>，把 <b>Client ID</b> 复制到 ScaleX。",
+          "refused": {
+            "says": "ScaleX 提示没有应用使用此 ID，或未被接受。",
+            "do": "漏了字符，或复制了别的编号。请从 <b>Credentials</b> 重新复制两者。"
+          }
+        },
+        "secret": {
+          "name": "复制 Client secret",
+          "expect": "同一张卡片。<b>Client secret</b> 默认隐藏，需要点开显示。",
+          "do": "显示 <b>Client secret</b>，复制到 ScaleX 中对应的输入框。"
+        },
+        "address": {
+          "name": "复制您网店的地址",
+          "expect": "您网店的各个地址。其中一个以 .myshopify.com 结尾。",
+          "do": "在网店后台打开 <b>Settings</b>，再打开 <b>Domains</b>。把那个地址复制到 ScaleX。",
+          "other": {
+            "when": "您找不到那个页面。",
+            "do": "从浏览器顶部复制网店后台的完整地址。ScaleX 也接受它，但不接受网店自己的域名。"
+          }
+        },
+        "done": {
+          "refused": {
+            "do": "回到<b>申请访问订单</b>这一步并完成它，然后在 ScaleX 中按<b>立即同步</b>。"
+          }
+        }
+      },
+      "woo": {
+        "permalinks": {
+          "name": "检查网址的写法",
+          "expect": "WordPress，列出您网站地址的几种写法。",
+          "do": "打开您店铺的网址，在后面加上 <b>/wp-admin</b>，然后登录。打开 <b>Settings</b>，再打开 <b>Permalinks</b>。如果选中的是 <b>Plain</b>，请改选其他并保存。否则不要更改。",
+          "folded": {
+            "when": "左侧没有菜单，例如在手机上。",
+            "do": "按左上角的三条横线，菜单就会打开。"
+          }
+        },
+        "make_key": {
+          "name": "新建密钥",
+          "expect": "密钥列表，或空白页面。REST API 是程序读取您网店的入口。",
+          "do": "依次打开 <b>WooCommerce</b>、<b>Settings</b>、<b>Advanced</b>、<b>REST API</b>。按 <b>Create an API key</b> 或 <b>Add key</b>。",
+          "missing": {
+            "when": "菜单中没有 <b>WooCommerce</b>。",
+            "do": "您的登录没有此权限。请向维护网站的人索取管理员登录，或请他创建密钥。"
+          }
+        },
+        "permissions": {
+          "name": "只允许读取",
+          "expect": "一个简短的表单：描述、用户和权限。",
+          "do": "输入 ScaleX，选择您自己，把 <b>Permissions</b> 设为 <b>Read</b>，然后按 <b>Generate API key</b>。",
+          "missing": {
+            "says": "您已授予读取权限，但 ScaleX 仍提示缺少。",
+            "do": "请选择管理员作为用户。如果仍然如此，说明安全插件拦截了 ScaleX：请询问维护网站的人。"
+          }
+        },
+        "copy_key": {
+          "name": "复制 Consumer key",
+          "expect": "两行长字符。第一行以 ck_ 开头，是给 ScaleX 用的名称。方形码用不到。",
+          "do": "把 <b>Consumer Key</b> 复制到 ScaleX。请留在此页面：另一行只在此时显示。"
+        },
+        "secret": {
+          "name": "复制 Consumer secret",
+          "expect": "第二行，以 cs_ 开头：与之配套的密码。",
+          "do": "把 <b>Consumer Secret</b> 复制到 ScaleX 中对应的输入框。不要按 <b>Revoke Key</b>。",
+          "gone": {
+            "says": "您离开了页面，密钥已消失。",
+            "do": "用同样的方法再建一个密钥，然后对旧密钥按 <b>Revoke Key</b>。"
+          }
+        },
+        "address": {
+          "name": "填写您网店的地址",
+          "expect": "您网店的首页，地址在浏览器顶部。",
+          "do": "把这个地址复制到 ScaleX，开头要有 https://。",
+          "missing": {
+            "says": "ScaleX 提示在那里找不到 REST API。",
+            "do": "只填首页地址，不要填某个商品的地址。如果仍然如此，请回到第一步。"
+          }
+        }
+      },
+      "square": {
+        "start": {
+          "name": "打开您在 Square 中的应用",
+          "expect": "Square 的应用页面。请先了解：Square 自己的令牌可以访问一切，而 ScaleX 只接受读取，所以很可能会拒绝它。",
+          "do": "用所有者的 Square 登录打开 <link>developer.squareup.com/apps</link>。打开您的应用，或新建一个名为 ScaleX 的应用。"
+        },
+        "credentials": {
+          "name": "切换到真实店铺",
+          "expect": "应用的 <b>Credentials</b>，顶部有 <b>Sandbox</b> 和 <b>Production</b>。沙盒里只有练习用的销售。",
+          "do": "按 <b>Production</b>。"
+        },
+        "copy_key": {
+          "name": "复制访问令牌",
+          "expect": "<b>Production Access token</b>，处于隐藏状态。令牌是供程序使用的长密码。",
+          "do": "按 <b>Show</b>，复制到 ScaleX。",
+          "beyond": {
+            "says": "ScaleX 提示该令牌的权限不止读取。",
+            "do": "这是 Square 的限制，不是您的问题：它的令牌无法限制权限。目前还没有别的办法。"
+          },
+          "other": {
+            "says": "ScaleX 提示这不是访问令牌。",
+            "do": "页面上还有 <b>Application ID</b> 和 <b>Application secret</b>。请复制名为 <b>Production Access token</b> 的那个。"
+          }
+        }
+      },
+      "meta": {
+        "start": {
+          "name": "注册为 Meta 开发者",
+          "expect": "Meta 的开发者页面。您不需要写代码：Meta 只向在此注册的人提供密钥。",
+          "do": "打开 <link>developers.facebook.com</link>，按 <b>Get Started</b>，按页面走完。Meta 会把验证码发到您的手机和邮箱。",
+          "done": {
+            "when": "没有 <b>Get Started</b>，而是显示您的应用。",
+            "do": "您之前已注册。继续下一步。"
+          }
+        },
+        "app": {
+          "name": "创建应用",
+          "expect": "一个填写名称、一个填写邮箱的输入框。这个应用只用来保存权限，没有别人使用。",
+          "do": "打开 <link>developers.facebook.com/apps/creation</link>，输入 ScaleX，然后按 <b>Next</b>。"
+        },
+        "use_case": {
+          "name": "说明应用的用途",
+          "expect": "应用可选用途的列表。",
+          "do": "勾选 <b>Measure ad performance data with Marketing API</b>，然后按 <b>Next</b>。",
+          "ads": {
+            "do": "勾选 <b>Create & manage ads with Marketing API</b>，然后按 <b>Next</b>。"
+          },
+          "page": {
+            "do": "勾选关于管理公共主页的一项；如果您也在 Instagram 发布，再勾选 Instagram 那一项。然后按 <b>Next</b>。"
+          },
+          "other": {
+            "when": "列表中没有这一项。",
+            "do": "依次选择 <b>Other</b>、<b>Next</b>，再选 <b>Business</b>，再按 <b>Next</b>。不要选面向消费者的类型。"
+          }
+        },
+        "portfolio": {
+          "name": "选择您的资产组合",
+          "expect": "您的资产组合。资产组合是 Meta 用来存放一家公司所有资产的文件夹。",
+          "do": "选择您的广告账户所在的那个，然后按 <b>Next</b>。",
+          "page": {
+            "do": "选择您的公共主页所在的那个，然后按 <b>Next</b>。"
+          },
+          "none": {
+            "when": "没有可选的。",
+            "do": "用 Meta 提供的按钮新建一个。没有资产组合就无法创建密钥。"
+          }
+        },
+        "dashboard": {
+          "name": "完成应用",
+          "expect": "您所选内容的摘要。",
+          "do": "一直按 <b>Next</b>，直到出现 <b>Go to dashboard</b>，再按它。应用就建好了。"
+        },
+        "system_users": {
+          "name": "找到系统用户",
+          "expect": "您的资产组合的设置，名称在左上角。系统用户是给程序用的登录，而不是给人用的。",
+          "do": "打开 <link>business.facebook.com/settings</link>，按 <b>Users</b>，再按 <b>System users</b>。",
+          "other": {
+            "when": "左上角是另一家公司的名称。",
+            "do": "点击名称，切换到您创建应用所在的资产组合。"
+          },
+          "none": {
+            "says": "菜单中没有 <b>System users</b>。",
+            "do": "您需要该资产组合的完全控制权：请询问拥有它的人。Meta 并不向每家公司提供此功能。如果对方也看不到，这条路就走不通。"
+          }
+        },
+        "new_user": {
+          "name": "新建系统用户",
+          "expect": "一个列表（第一次为空），然后是填写名称和角色的小窗口。",
+          "do": "按 <b>Add</b>，输入 ScaleX，选择 <b>Employee</b>，然后按 <b>Create system user</b>。"
+        },
+        "assign_app": {
+          "name": "分配您的应用",
+          "expect": "新用户及其按钮。然后是一个窗口，左侧列出各类资产。",
+          "do": "按 <b>Assign assets</b>，再按 <b>Apps</b>、您的应用和 <b>Manage app</b>。再按一次 <b>Assign assets</b> 保存。",
+          "missing": {
+            "when": "那里没有您的应用。",
+            "do": "等几分钟并重新加载页面。如果仍然没有，说明应用建在了另一个资产组合中。"
+          }
+        },
+        "reader": {
+          "name": "分配您的广告账户",
+          "expect": "同一个窗口。这次是让它可以查看广告。",
+          "do": "按 <b>Assign assets</b>，再按 <b>Ad accounts</b> 和您的账户。只打开查看效果的权限，然后保存。",
+          "missing": {
+            "when": "那里没有您的广告账户。",
+            "do": "它属于某个人或代理机构。请在 <b>Accounts</b>、<b>Ad accounts</b> 下添加，或请代理机构共享给您的资产组合。"
+          },
+          "ads": {
+            "expect": "同一个窗口。这次是分配 ScaleX 在您同意后可以更改的广告。",
+            "do": "按 <b>Assign assets</b>，再按 <b>Ad accounts</b> 和您的账户。打开投放广告的权限，不要开完全控制权，然后保存。"
+          },
+          "page": {
+            "name": "分配您的公共主页",
+            "expect": "同一个窗口。这次是分配 ScaleX 在您同意后可以发布的公共主页。",
+            "do": "按 <b>Assign assets</b>，再按 <b>Pages</b> 和您的主页，打开发布权限。保存后，对您的 Instagram 做同样操作。",
+            "missing": {
+              "when": "那里没有您的公共主页。",
+              "do": "它还不在这个资产组合里。请在同一设置的 <b>Accounts</b>、<b>Pages</b> 下添加。"
+            }
+          }
+        },
+        "make_key": {
+          "name": "开始创建密钥",
+          "expect": "一个窗口，询问选哪个应用，以及密钥的有效期。Meta 把密钥称为 token。",
+          "do": "按 <b>Generate token</b>，选择您的应用。有效期请选永久（如果 Meta 提供）。",
+          "sixty": {
+            "when": "Meta 只提供六十天。",
+            "do": "就选它。到期时 ScaleX 会告诉您，您再从这一步创建新密钥。"
+          },
+          "none": {
+            "says": "没有可选的应用，或没有权限。",
+            "do": "该用户还没有您的应用。请重做分配应用的步骤，等几分钟后重新加载页面。"
+          },
+          "back": {
+            "when": "您之后回来创建新密钥。",
+            "do": "打开 <link>business.facebook.com/settings</link>，依次按 <b>Users</b>、<b>System users</b>，再按 ScaleX。按钮就在那里。"
+          }
+        },
+        "permissions": {
+          "name": "只勾选一项权限",
+          "expect": "一长串带勾选框的名称。",
+          "do": "只勾选 <b>ads_read</b>。如果勾选了其他项，请取消。",
+          "beyond": {
+            "says": "ScaleX 提示该密钥的权限不止读取。",
+            "do": "还勾选了其他项。请从上一步重新创建密钥，只勾选 <b>ads_read</b>。"
+          },
+          "own": {
+            "name": "勾选列出的权限",
+            "do": "准确勾选 ScaleX 在此卡片上列出的权限。不多也不少。"
+          }
+        },
+        "copy_key": {
+          "name": "复制 token",
+          "expect": "一长串字符。Meta 只显示一次。",
+          "do": "按 <b>Generate token</b>，立即把这一串复制到 ScaleX。",
+          "again": {
+            "when": "Meta 先要求输入密码或验证码。",
+            "do": "请在 Meta 的页面上输入，绝不要在 ScaleX 中输入。之后您会回到原处。"
+          },
+          "refused": {
+            "says": "ScaleX 提示 token 未被接受。",
+            "do": "复制时漏了一部分，或已过期。旧的无法再次显示：请新建一个。"
+          }
+        },
+        "number": {
+          "name": "复制广告账户编号",
+          "expect": "您的广告，顶部列表中有广告账户的名称和编号。",
+          "do": "打开 <link>adsmanager.facebook.com</link>，把编号复制到 ScaleX。",
+          "hidden": {
+            "when": "您看不到编号。",
+            "do": "看浏览器顶部的地址：编号在 act= 之后，到下一个符号为止。"
+          },
+          "other": {
+            "says": "ScaleX 提示该密钥无法读取此广告账户。",
+            "do": "将编号与您在 Meta 中分配给 ScaleX 用户的广告账户核对。两者必须一致。"
+          },
+          "page": {
+            "name": "复制公共主页编号",
+            "expect": "您在 Facebook 上的公共主页。它的编号叫 <b>Page ID</b>，只有数字。",
+            "do": "点主页名称，再按 <b>Transparency and privacy policy</b>。把 <b>Page ID</b> 下的编号复制到 ScaleX。",
+            "insta": {
+              "when": "ScaleX 还有一个 Instagram 编号的输入框。",
+              "do": "如果只在 Facebook 发布，请留空。编号在资产组合设置中 Instagram 账户的旁边。"
+            }
+          }
+        }
+      },
+      "bank": {
+        "start": {
+          "name": "在银行打开对账单",
+          "expect": "您银行自己的网站，以及账户的收支记录。",
+          "do": "打开账户，查找“对账单”、“交易记录”或“导出”字样。"
+        },
+        "period": {
+          "name": "选择日期",
+          "expect": "两个日期：起始和截止。",
+          "do": "选择最近几个月，直到今天。ScaleX 一次最多读取一年。"
+        },
+        "format": {
+          "name": "下载 CSV 文件",
+          "expect": "可选的文件类型。CSV 是程序可读的简单列表。",
+          "do": "选择 <b>CSV</b>，不要选 PDF 或 Excel，然后下载。不要先打开：Excel 会改动日期。",
+          "excel": {
+            "when": "银行只提供 Excel。",
+            "do": "打开后，用“文件”中的“另存为”保存一份 CSV 副本。"
+          },
+          "packed": {
+            "when": "文件以 .zip 结尾。",
+            "do": "这是压缩包。打开它，里面就是 .csv 文件。"
+          }
+        },
+        "file": {
+          "name": "在 ScaleX 中选择文件"
+        },
+        "currency": {
+          "name": "填写货币",
+          "expect": "ScaleX 中显示文件名，下方是<b>账户的货币</b>。",
+          "do": "输入您银行使用的三个字母。其他问题保持不变。"
+        },
+        "done": {
+          "name": "已导入 ScaleX",
+          "stands": "已导入",
+          "picture": "ScaleX：对账单已选择并导入",
+          "expect": "ScaleX 会显示读取了多少行和多少天，以及最后的余额。",
+          "do": "按<b>导入这份对账单</b>。",
+          "balance": {
+            "says": "ScaleX 提示找不到余额列。",
+            "do": "文件只列出金额。请在银行下载对账单，而不是付款列表。"
+          },
+          "lines": {
+            "says": "文件中有日期，但 ScaleX 提示找不到日期列。",
+            "do": "银行在列名上方加了几行。请用纯文本编辑器打开文件，从列名复制到末尾，粘贴到 ScaleX。"
+          },
+          "dates": {
+            "says": "ScaleX 提示某个日期有两种读法。",
+            "do": "说明是日在前还是月在前，然后重新导入。"
+          }
+        },
+        "pick": "（您银行的对账单）",
+        "from": "（起始）",
+        "to": "（截止）",
+        "statement": "银行对账单"
+      }
     }
   },
   "landing": {
@@ -6281,7 +7539,12 @@
       }
     },
     "wholeBusiness": "企业本身",
-    "again": "重试"
+    "again": "重试",
+    "job": {
+      "get_noticed": "曝光",
+      "build_trust": "信任",
+      "ask_for_the_sale": "成交"
+    }
   },
   "customers": {
     "meta": {
@@ -7855,7 +9118,8 @@
       "perSaleOneItem": "每件成本 + 每单成本 + 价格 × 每笔销售的比例：假设每单一件",
       "aov": "月营收 ÷ 月订单数",
       "cpa": "广告支出 ÷ (订单数 × ({one} − 复购率))",
-      "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）"
+      "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）",
+      "blendedTakings": "Σ(产品利润率 × 价格 × 销量) ÷ Σ(价格 × 销量)"
     },
     "live": {
       "label": "每笔销售您能留下多少",
@@ -8088,7 +9352,8 @@
       "specialValue": "{categories}：适用 Meta 的受限定向规则",
       "note": "备注",
       "createsPaused": "创建时处于暂停状态；上线需要另行批准；已创建的对象无法删除，只能暂停。",
-      "goLiveNote": "依次开启广告、它的广告组，然后是营销活动。再次暂停即可停止花费。"
+      "goLiveNote": "依次开启广告、它的广告组，然后是营销活动。再次暂停即可停止花费。",
+      "link": "链接"
     },
     "span": {
       "over": "{days} 天内",
@@ -8096,6 +9361,20 @@
     },
     "evidence": {
       "noSource": "未记录来源"
+    },
+    "adWhy": {
+      "loses": "利润率为 {margin}% 时，盈亏平衡点是回报率 {even}（{whole} ÷ {margin}）。此营销活动的回报率为 {roas}，因此在亏钱。",
+      "more": "利润率为 {margin}% 时，盈亏平衡点是回报率 {even}（{whole} ÷ {margin}）。此营销活动的回报率为 {roas}。ScaleX 自定的增加支出界线是 {from}。",
+      "sum": "利润率为 {margin}% 时，盈亏平衡点是回报率 {even}（{whole} ÷ {margin}）。此营销活动的回报率为 {roas}。",
+      "never": "利润率为 {margin}% 时，任何回报率都无法收回广告费：每笔销售的成本不低于其收入。",
+      "lossAtAny": "回报率低于 {even} 时，无论利润率多少，广告都会亏钱。您的利润率尚未记录。",
+      "notKnown": "您的利润率尚未记录，因此无法计算盈亏平衡点。",
+      "offer": "这是“{name}”的利润率，即此广告所销售的产品或服务。",
+      "two": "记录中有两个利润率：您的回答为 {stated}%，按您的价格和成本计算为 {computed}%。这里采用更谨慎的一个。",
+      "fromPrices": "您的价格和成本",
+      "condition": "广告支出回报率达到 {even}（利润率为 {margin}%）",
+      "conditionNotKnown": "在记录您的利润率之前无法得知",
+      "saleCosts": "{margin}% 是您 {before}% 的利润率减去每笔销售中刷卡费、包装和配送占去的 {costs}%。"
     },
     "duration": {
       "s": "{s} 秒",
@@ -9045,7 +10324,8 @@
         "computed": "根据您的产品和服务计算：{formula}",
         "formulaDefault": "价格减去交付成本",
         "stated": "按您告诉我的（您的毛利率）",
-        "needs": "您的毛利率，或每件产品的交付成本，然后就能算出利润"
+        "needs": "您的毛利率，或每件产品的交付成本，然后就能算出利润",
+        "lessSaleCosts": "{source}，减去每笔销售中刷卡费、包装和配送占去的 {costs}"
       },
       "aov": {
         "measured": "最近 {window} 中{count, plural, other { # 个已测量日}}的营收 ÷ 订单数，取中间一半",
@@ -9778,7 +11058,9 @@
       "onTheTable": "{count, plural, other {# 条等待中的提案}}，每月从基准情形到乐观情形：{parts}",
       "adsAllPaidPlatforms": "按各平台自己的归因，每项营销活动带回的都至少等于其成本（{count, plural, other {# 项营销活动}}）",
       "adsLoserGoogle": "{campaign}（Google Ads）：花费 {spent}，Google 归因 {value} 的转化价值（回报 {roas}）→ {loss}",
-      "adsLoserTikTok": "{campaign}（TikTok Ads）：花费 {spent}，TikTok 归因 {value} 的购买价值（回报 {roas}）→ {loss}"
+      "adsLoserTikTok": "{campaign}（TikTok Ads）：花费 {spent}，TikTok 归因 {value} 的购买价值（回报 {roas}）→ {loss}",
+      "adsAllEarned": "按每笔销售您能留下的部分计算，每项营销活动赚得的都至少等于其成本（{count, plural, other {# 项营销活动}}）",
+      "adsLoserKept": "{campaign}：花费 {spent}，{platform} 归因 {value}，按 {margin}% 的利润率您留下 {kept} → {loss}"
     },
     "basisNote": {
       "capacity": "来自您{basis, select, ESTIMATED {估计} other {提供}}的接待能力（每周 {perWeek} 个）",
@@ -9814,7 +11096,8 @@
       "adsCampaignGoogleLosing": "{campaign}（Google Ads）花费 {spent}，Google 归因 {value}（{roas}），亏损",
       "adsPlatformsEach": "按营销活动列出花费与各平台归因价值的对比，{from} 至 {to}：{campaigns}。亏损表示回报低于 {even}。",
       "adsCampaignTikTok": "{campaign}（TikTok Ads）花费 {spent}，TikTok 归因 {value}（{roas}）",
-      "adsCampaignTikTokLosing": "{campaign}（TikTok Ads）花费 {spent}，TikTok 归因 {value}（{roas}），亏损"
+      "adsCampaignTikTokLosing": "{campaign}（TikTok Ads）花费 {spent}，TikTok 归因 {value}（{roas}），亏损",
+      "adsNever": "按营销活动列出花费与各平台归因价值的对比，{from} 至 {to}：{campaigns}。按您的利润率，任何回报都无法收回广告费。"
     }
   },
   "watchNoticed": {
@@ -10284,6 +11567,13 @@
         "winback": "{count, plural, other {赢回 {n} 位同意接收邮件的已沉寂客户}}",
         "vip": "{count, plural, other {感谢您的 {n} 位最佳客户}}",
         "cart": "{count, plural, other {提醒 {n} 位本周留下购物车并同意接收邮件的顾客}}"
+      },
+      "case": {
+        "winbackBase": "其中一些人会回来；事后核对会统计随后的订单。",
+        "downside": "没有人回应，还有几个人退订（立即并永久生效）。",
+        "winbackUpside": "他们重新开始购买。您的记录中目前有他们的 {count, plural, other {{n} 笔订单}}。",
+        "winbackUpsideUnknown": "他们重新开始购买。您的记录中没有他们以前下过多少订单。",
+        "winbackUpsideEarlier": "赢回一位已沉寂的客户比赢得一位陌生人更省钱。"
       }
     },
     "compliance": {
@@ -10581,9 +11871,9 @@
         "requestFailedSaid": "{provider}：请求失败。{message}",
         "throttled": "{provider}：尝试 {attempts, plural, other {# 次}}后仍被限流",
         "busy": "{provider}：尝试 {attempts, plural, other {# 次}}后仍受速率限制或不可用",
-        "stripeFullAccess": "这是一个拥有完全访问权限的密钥，可以转移资金。请改为创建一个具有读取权限的受限密钥",
-        "stripePublishable": "这是一个可发布密钥，无法读取付款。请改为创建一个受限密钥",
-        "stripeNotRestricted": "这看起来不像 Stripe 受限密钥。受限密钥以 rk_test_ 或 rk_live_ 开头",
+        "stripeFullAccess": "这是一个拥有完全访问权限的密钥，可以转移资金。请改为在 Stripe 中另建一个具有自定义权限的密钥",
+        "stripePublishable": "这是一个可发布密钥，无法读取付款。请改为在 Stripe 中创建一个具有自定义权限的密钥",
+        "stripeNotRestricted": "这看起来不像具有自定义权限的 Stripe 密钥。这类密钥以 rk_test_ 或 rk_live_ 开头",
         "stripeRejected": "{provider}：该密钥未被接受。它可能输错了、已被撤销或已过期",
         "keyMissing": "{provider}：该密钥缺少一项读取权限",
         "stripeMissingSaid": "{provider}：该密钥缺少一项读取权限。Stripe 的说明：{message}",
@@ -10642,7 +11932,8 @@
         "metaRejected": "{provider}：该令牌未被接受。它可能已过期或已被撤销",
         "metaCantRead": "{provider}：该令牌无法读取广告账户 act_{account}。请把该广告账户分配给系统用户，并给令牌 ads_read 权限",
         "metaNeedsAdsRead": "{provider}：该令牌需要 ads_read 权限",
-        "metaPerms": "{provider}：无法读取该令牌的权限"
+        "metaPerms": "{provider}：无法读取该令牌的权限",
+        "shopifyProtected": "{provider}：该应用尚未获准读取订单。请在其 Settings 中选择受保护客户数据旁的 Manage，然后选择 Request access"
       },
       "posting": {
         "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“已连接的平台”中重新连接 TikTok。",
@@ -12371,6 +13662,227 @@
       "buffer": "缓冲金额",
       "weeks": "{count} 周",
       "horizon": "预测范围"
+    },
+    "firstDayScreen": {
+      "gain": "每月可多赚的利润（估算）",
+      "swing": "每月利润的变化（估算）",
+      "upTo": "最多 {amount}",
+      "price": "每笔销售收入",
+      "costs": "成本",
+      "leaves": "留下",
+      "now": "您每月的销量",
+      "coverBills": "{count, plural, other {笔}}可支付您 {bills} 的账单",
+      "cover": "您的销量与可付清账单的销量",
+      "connect": "最值得先连接的",
+      "opening": {
+        "keeps": "{name} 用 {share} 的销售就能付清账单",
+        "short": "{name} 的收入能支付 {share} 的账单",
+        "even": "{name} 每月的收入刚好够付账单"
+      },
+      "each": "每笔销售中",
+      "nowMoney": "您每月的收入",
+      "coverMoney": "可付清您 {bills} 的账单"
+    },
+    "firstDay": {
+      "basis": {
+        "answers": "来自您的回答",
+        "worked_out": "根据您的回答计算",
+        "diagnosis": "来自您的首次诊断"
+      },
+      "step": {
+        "answer": "回答"
+      },
+      "who": {
+        "b2c": "个人客户",
+        "b2b": "企业客户",
+        "both": "个人和企业客户"
+      },
+      "where": {
+        "local": "您所在地区",
+        "national": "全国",
+        "international": "多个国家",
+        "mixed": "国内外"
+      },
+      "you": {
+        "title": {
+          "name": "{name}",
+          "place": "{name}，{place}"
+        },
+        "line": {
+          "full": "{offers}，面向{where}的{who}。",
+          "who": "{offers}，面向{who}。",
+          "where": "{offers}，面向{where}的客户。",
+          "offers": "{offers}。",
+          "said": "“{said}”"
+        },
+        "next": "查看您的回答",
+        "ask": {
+          "name": {
+            "title": "您的企业叫什么名字？",
+            "line": "只需一个回答，这个页面就会谈您的企业。"
+          },
+          "does": {
+            "title": "{name}是做什么的？",
+            "line": "写几句话，这个页面就会谈您的企业。"
+          }
+        }
+      },
+      "money": {
+        "title": {
+          "found": "{finding}",
+          "finance": "先看您的价格和成本",
+          "marketing": "先看您的营销",
+          "sales": "先看您的销售方式",
+          "operations": "先看日常工作",
+          "product": "先看您卖的东西",
+          "customers": "先看您的客户"
+        },
+        "line": {
+          "gain": "{first}：预计每月多 {low} 至 {high}。",
+          "gainOnly": "预计每月多 {low} 至 {high}。报告会告诉您怎么做。",
+          "upTo": "{first}：预计每月最多多 {high}。",
+          "upToOnly": "预计每月最多多 {high}。报告会告诉您怎么做。",
+          "swing": "{first}：预计每月在少 {low} 到多 {high} 之间。",
+          "swingOnly": "预计每月在少 {low} 到多 {high} 之间。报告会告诉您怎么做。",
+          "first": "先做这件事：{first}。",
+          "open": "报告会告诉您原因，以及先做什么。"
+        },
+        "next": "查看做法",
+        "ask": {
+          "report": {
+            "title": "接下来是您的首次诊断",
+            "line": "它会找出钱从哪里流失，以及先做什么。",
+            "next": "获取诊断"
+          },
+          "more": {
+            "title": "您的钱从哪里流失？",
+            "line": "再回答一个问题，下次诊断就能告诉您。"
+          }
+        }
+      },
+      "sale": {
+        "title": {
+          "one": "每卖一份{offer}，您留下 {leaves}",
+          "average": "平均每笔销售您约留下 {leaves}",
+          "oneLoss": "每卖一份{offer}，您亏 {loss}",
+          "averageLoss": "平均每笔销售您亏 {loss}",
+          "margin": "每笔销售约有 {percent} 留在您手里"
+        },
+        "line": {
+          "over": "{cover, plural, other {每月 # 笔销售}}就能付清 {bills} 的账单。您现在有 {now, number} 笔。",
+          "under": "{cover, plural, other {每月需要 # 笔销售}}才能付清 {bills} 的账单。您现在有 {now, number} 笔。",
+          "cover": "{cover, plural, other {每月 # 笔销售}}就能付清 {bills} 的账单。",
+          "takeOver": "每月约 {needed} 就能付清 {bills} 的账单。您收入 {now}。",
+          "takeUnder": "每月约需 {needed} 才能付清 {bills} 的账单。您收入 {now}。",
+          "takeCover": "每月约 {needed} 的销售额就能付清 {bills} 的账单。",
+          "noBills": "您没有每月账单，所以不再扣除其他费用。",
+          "bills": "告诉我您每月付多少，我来算需要多少销售才够。",
+          "billWithout": "有一项每月账单不完整。补全后，我来算需要多少销售才够付清全部。",
+          "others": "补全其他在售项目，我来算需要多少销售才够付账单。",
+          "loss": "价格抵不过成本。请先调整其中一项。"
+        },
+        "next": {
+          "price": "试试别的价格",
+          "report": "查看数据"
+        },
+        "ask": {
+          "offers": {
+            "title": "一笔销售能留下多少？",
+            "line": "列出您卖什么、价格和成本，我来计算。"
+          },
+          "price": {
+            "title": "一笔销售能留下多少？",
+            "line": "告诉我{offer}的价格，我就开始计算。"
+          },
+          "cost": {
+            "title": "一笔销售能留下多少？",
+            "line": "告诉我一份{offer}的成本，我来计算。"
+          },
+          "perSale": {
+            "title": "一笔销售能留下多少？",
+            "line": "有一项每笔销售的费用不完整。补全后我来计算。"
+          },
+          "currency": {
+            "title": "一笔销售能留下多少？",
+            "line": "请用您付账单的货币给出价格，我来计算。"
+          }
+        }
+      },
+      "ready": {
+        "title": "{count, plural, other {Lex 为您准备好了 # 件事}}",
+        "line": "无需连接任何东西，没有您的同意，什么都不会发出。",
+        "decision": {
+          "title": "您的第一个决定",
+          "line": "{summary}",
+          "lineLong": "看看 Lex 的建议，然后同意或拒绝。",
+          "step": "做决定"
+        },
+        "plan": {
+          "title": "未来四周的营销计划",
+          "titleDraft": "您的营销计划已拟好",
+          "titleRunning": "您的营销计划正在进行",
+          "line": "从{offer}开始，通过{channel}。",
+          "lineOffer": "从{offer}开始。",
+          "step": "拟定计划",
+          "stepDraft": "阅读",
+          "stepRunning": "查看"
+        },
+        "site": {
+          "title": "检查您的网站",
+          "line": "{site} 打开有多快，哪里有问题。",
+          "step": "检查我的网站"
+        },
+        "price": {
+          "title": "涨价能承受多少",
+          "line": "{offer}涨价 {percent}：{fewer, plural, other {每月少卖 # 份}}，您仍赚得一样多。",
+          "step": "试一试"
+        },
+        "ask": {
+          "offers": {
+            "title": "Lex 该从哪里开始？",
+            "line": "列出您卖什么，Lex 就能拟定营销计划。"
+          }
+        }
+      },
+      "connect": {
+        "calendar": {
+          "title": "添加您的预约日历",
+          "line": "每周查看爽约、繁忙时段和空档。"
+        },
+        "shop": {
+          "title": "连接您的网店",
+          "line": "每天看到真实销量，不再靠估计。"
+        },
+        "named": {
+          "title": "连接 {name}"
+        },
+        "till": {
+          "title": "连接收银机或添加银行文件",
+          "line": "每天看到真实的收入。"
+        },
+        "payments": {
+          "line": "每天看到真实的付款和退款。"
+        },
+        "bank": {
+          "title": "添加您的银行对账单",
+          "line": "每月看到真实的收支。"
+        },
+        "done": {
+          "title": "您的真实数据正在进来",
+          "line": "它们会取代您的估计。"
+        },
+        "step": {
+          "file": "添加文件",
+          "connect": "连接",
+          "see": "查看已读取的内容"
+        },
+        "ask": {
+          "type": {
+            "title": "这是什么类型的企业？",
+            "line": "然后我就能告诉您先连接什么最值得。"
+          }
+        }
+      }
     }
   },
   "landingV2": {
@@ -12698,6 +14210,13 @@
     "waiting": "{count, plural, other {# 项等待您处理}}",
     "unanswered": "{count, plural, other {# 条等待回复}}",
     "tools": {
+      "plan": {
+        "line": "未来四周先面向谁、用什么、在哪里、花多少。",
+        "go": "查看我的计划",
+        "s1": "回答还缺少的内容",
+        "s2": "批准计划",
+        "s3": "对每条帖子、每封邮件和每个广告单独同意"
+      },
       "posts": {
         "line": "未来几周的帖子，规划好并起草好。",
         "go": "规划我的帖子",
@@ -12886,14 +14405,25 @@
     "team": "谁可以登录",
     "mandates": "谁可以协助您的企业",
     "assistant": {
-      "title": "您的助手的名字",
-      "label": "名字",
+      "title": "您的助手",
+      "label": "给它起什么名字？",
       "note": "留空即可恢复原来的名字。",
       "why": {
         "long": "最多使用 {max} 个字。",
         "letters": "只能使用文字，中间可以有空格或连字符。",
         "reserved": "这个名字不能使用，请换一个。",
         "failed": "未能保存，请重试。"
+      },
+      "talk": {
+        "label": "它该怎么说话？",
+        "short": "简短",
+        "friendly": "亲切",
+        "reasons": "说明理由",
+        "example": {
+          "short": "“请提高杯子套装的价格，它剩下的太少。”",
+          "friendly": "“您的杯子套装卖得很努力，留下的却很少。我们把价格提一提吧。”",
+          "reasons": "“请提高杯子套装的价格。成本涨了，价格没涨。”"
+        }
       }
     }
   },
@@ -13115,6 +14645,832 @@
       "list": "先写一个就够了。",
       "closest": "选最接近的一项即可。",
       "guess": "按您的估计回答即可。"
+    }
+  },
+  "marketingPlan": {
+    "meta": {
+      "title": "营销计划 · ScaleX"
+    },
+    "title": "您的营销计划",
+    "head": {
+      "none": "还没有营销计划",
+      "ended": "您上一个计划已结束",
+      "both": "先面向{who}，渠道：{channel}",
+      "who": "先面向{who}",
+      "channel": "四周，渠道：{channel}",
+      "open": "您的计划还缺几个答案"
+    },
+    "status": {
+      "draft": "草稿，{from} 至 {to}",
+      "approved": "已批准，{from} 至 {to}"
+    },
+    "empty": "未来四周：先面向谁、用什么、在哪里、花多少。",
+    "act": {
+      "draw_up": "制定我的计划",
+      "again": "重新制定",
+      "approve": "批准计划",
+      "end": "结束计划",
+      "endAsk": "现在结束这个计划吗？",
+      "keep": "保留计划",
+      "aside": "暂不"
+    },
+    "approveNote": "每条帖子、每封邮件和每个广告仍会单独征求您的同意。",
+    "outdated": "这个计划所依据的内容有了变化。",
+    "viewer": "只有所有者或经理可以决定。",
+    "failed": "没有成功。请重试。",
+    "part": {
+      "goal": "目标",
+      "audience": "先面向谁",
+      "offer": "用什么",
+      "channels": "在哪里",
+      "money": "花多少",
+      "test": "测试什么"
+    },
+    "missing": "尚不清楚",
+    "open": "计划中暂无",
+    "answer": "回答",
+    "answerFor": "回答：{part}",
+    "near": "{who}，{km} 公里以内",
+    "way": {
+      "as_it_is": "{name}，保持原样",
+      "bundle": "{name}，组合出售",
+      "first_visit": "{name}，面向首次到店",
+      "guarantee": "{name}，附带保证"
+    },
+    "leave": "暂时不做（{count}）",
+    "money": {
+      "none": "不花广告费",
+      "budget": "广告测试 {amount}。",
+      "lose": "这笔钱可能全部亏掉。",
+      "profit": "首单利润",
+      "breakEven": "盈亏平衡回报",
+      "back": "每花 {spent}，收回 {back}",
+      "ceiling": "您的每月上限"
+    },
+    "test": {
+      "lines": "{measure}：达到 {pass} 即有效，低于 {stop} 就停止。",
+      "measure": {
+        "orders": "订单",
+        "enquiries": "咨询",
+        "visits": "访问",
+        "roas": "广告回报"
+      },
+      "what": {
+        "one_ad": "为{offer}投放一个广告，{days, number} 天后查看结果。",
+        "main_channel": "在{channel}上推广{offer}，为期 {weeks, number} 周。"
+      },
+      "called": {
+        "first": "{measure}：达到 {pass} 就足以判定有效。低于 {stop} 就是明显变差。介于两者之间则难以判定：请改动一处，再测试一次。",
+        "firstLow": "{measure}：达到 {pass} 就足以判定有效。不到这个数则难以判定：请改动一处，再测试一次。",
+        "second": "{measure}：达到 {pass} 就足以判定有效。低于 {stop} 就是明显变差。这是第二次尝试，因此介于两者之间也会停止。",
+        "secondLow": "{measure}：达到 {pass} 就足以判定有效。这是第二次尝试，因此不到这个数就会停止。"
+      }
+    },
+    "weeks": {
+      "title": "这四周",
+      "week": "第 {n} 周",
+      "span": "{from} 至 {to}",
+      "read": "{day} 查看结果。"
+    },
+    "jobs": {
+      "get_noticed": "引起注意",
+      "build_trust": "建立信任",
+      "ask_for_the_sale": "促成购买",
+      "count": "{count, plural, other {# 条}}"
+    },
+    "channel": "{name}，每周 {count, plural, other {# 条}}",
+    "because": {
+      "goal_yours": "您自己的目标，也是营销能帮上忙的第一个。",
+      "audience_only_group": "您提到的唯一客户群。",
+      "audience_worth_most": "一年中价值最高：每次消费乘以购买次数。",
+      "audience_buys_offer": "您说过，主要是他们购买{offer}。",
+      "audience_spends_most": "他们每次消费最多。",
+      "audience_typical": "这是您对典型客户的描述。",
+      "audience_near": "您说过，他们来自 {km, number} 公里以内。",
+      "offer_earns_most": "它为您赚得最多：售价中留下 {margin, number}%，每月约售出 {volume, number} 份。",
+      "offer_best_seller": "您说这是您卖得最好的。",
+      "offer_only": "这是您目前唯一销售的。",
+      "offer_sells_most": "销量最高：每月约 {volume, number} 份。",
+      "way_first_visit": "客户会亲自上门，所以推荐首次到访。",
+      "way_guarantee": "把您自己的退款政策说在前面。",
+      "channel_found_here": "您说客户在这里找到您。",
+      "channel_sells_most": "您说它带来的销售最多。",
+      "channel_sales": "每月约有 {sales, number} 笔销售来自这里。",
+      "channel_posts_did_well": "您在这里表现好于平常的帖子多于差于平常的。",
+      "channel_best_post": "您迄今最好的帖子就在这里。",
+      "channel_only": "您唯一可以定期发帖或发邮件的渠道。",
+      "leave_sells_too_little": "您说它的销售低于应有水平。",
+      "leave_not_named": "您的回答都没有提到客户来自这里。",
+      "leave_later": "先放一放，把时间用在更重要的地方。",
+      "pace_hours": "符合您每周可用的 {hours, number} 小时。",
+      "pace_now": "与您目前的发帖频率差不多。",
+      "pace_modest": "在了解您有多少时间之前，先保持少量。",
+      "money_cost": "{offer}的售价减去您的单份成本。",
+      "money_offer_margin": "您为它提供的利润率：{margin, number}%。",
+      "money_business_margin": "您为整个企业提供的利润率：{margin, number}%。",
+      "money_sales": "{sales, number} 笔首次销售即可收回。这个数字是我们的假设。",
+      "money_held": "控制在您的每月广告上限内。",
+      "money_no_profit": "扣除成本后一笔销售没有剩余，投广告只会亏钱。",
+      "money_no_ads": "您说过不要再尝试广告，因此不在广告上花钱。",
+      "money_limit_currency": "您的每月上限使用另一种货币，因此未设定预算。",
+      "money_limit_none": "您的每月广告上限没有可用金额。",
+      "money_ads_before": "您以前投过广告后来停了，请仔细考虑这一项。",
+      "test_pays_back": "{orders, plural, other {# 笔订单}}即可收回测试费用。",
+      "test_orders_now": "您目前每月约有 {orders, number} 笔订单。",
+      "test_clear_rise": "我们把增长 {percent, number}% 视为明显变化。这是我们的假设。",
+      "test_first_order": "目前还没有销售，所以先看第一笔订单。",
+      "last_channel_worked": "上次测试表明这个渠道有效。",
+      "last_channel_between": "上次在这里的测试结果介于两条线之间，因此改动一处后再试。",
+      "last_channel_stopped": "上次在这里的测试低于停止线。",
+      "last_ad_stopped": "这个产品上次的广告低于停止线，因此不再为它投放广告。",
+      "last_ad_paid": "这个产品上次的广告收回了成本。",
+      "last_ad_between": "这个产品上次的广告介于两条线之间，因此改动一处后再试一次。",
+      "last_channel_next": "之前尝试的渠道没有明显见效，因此接下来尝试这个。",
+      "test_usual": "您每月大约有 {orders, number} 笔订单，因此这 {weeks, number} 周大约有 {usual, number} 笔。",
+      "test_chance": "如果实际上没有变化，仅凭偶然越过任一条线的可能性最多为 {percent, number}%。这个上限是我们的假设。",
+      "test_big_change": "订单这么少时，一次测试只能看出较大的变化。",
+      "test_ad_chance": "能赚回费用的广告，结果低于 {stop, number} 的可能性最多为 {percent, number}%。这个上限是我们的假设。",
+      "last_channel_twice": "这里连续两次测试都难以判定，因此停止这个渠道。",
+      "last_ad_twice": "这个产品连续两次广告都难以判定，因此不再为它投放广告。"
+    },
+    "over": "这四周已经结束。下一个计划会以这次的结果为基础。",
+    "result": {
+      "title": "测试结果",
+      "keep": {
+        "one_ad": "广告有效。请继续投放。",
+        "main_channel": "渠道有效。请继续。"
+      },
+      "change": {
+        "one_ad": "难以判定。请改动一处，再测试一次。",
+        "main_channel": "难以判定。请改动一处，再测试一次。"
+      },
+      "stop": {
+        "one_ad": "广告没有达到要求。请停止投放。",
+        "main_channel": "渠道没有达到要求。请尝试下一个。"
+      },
+      "not_run": {
+        "one_ad": "广告从未投放，因此没有可评估的结果。",
+        "main_channel": "这项从未尝试，因此没有可评估的结果。"
+      },
+      "orders": "{count, plural, other {# 笔订单。}}",
+      "measured": "由您已连接的账户统计。",
+      "owner": "您自己的统计。",
+      "ask": {
+        "one_ad": "{from} 至 {to}，广告带来了多少笔订单？",
+        "main_channel": "{from} 至 {to}，一共有多少笔订单？"
+      },
+      "save": "保存",
+      "notRun": "从未投放",
+      "number": "请输入整数，例如 {example}。",
+      "twice": {
+        "one_ad": "第二次仍难以判定。请停止投放广告。",
+        "main_channel": "第二次仍难以判定。请尝试下一个渠道。"
+      }
+    }
+  },
+  "graphs": {
+    "common": {
+      "how": "如何看这张图",
+      "explore": "读图：用方向键移动",
+      "give": "去补充",
+      "wait": "{name}"
+    },
+    "cash": {
+      "name": "未来现金",
+      "label": "未来十三周的现金范围",
+      "title": {
+        "short": "{week}那一周，资金不足的可能性为<b>{pct}</b>",
+        "clear": "在<g>{pct}</g>的可能情况下，您的现金保持在{amount}以上",
+        "clearZero": "在<g>{pct}</g>的可能情况下，您的现金保持在零以上",
+        "sure": "{week}那一周，您的<b>资金几乎肯定会不足</b>",
+        "clearOver": "在<g>超过 {pct}</g> 的可能情况下，您的现金保持在{amount}以上",
+        "clearZeroOver": "在<g>超过 {pct}</g> 的可能情况下，您的现金保持在零以上"
+      },
+      "line": "您的底线，{amount}",
+      "zero": "现金用完",
+      "good": "较好",
+      "middle": "居中",
+      "slow": "较差",
+      "under": "低于底线的可能性",
+      "how": {
+        "bands": "绿色越深，可能性越大。",
+        "ring": "圆环是最紧张的时刻。",
+        "strip": "红色条带是资金不足的可能性。"
+      },
+      "src": "用您自己的账单和来自{source}的销售推算{runs}次。",
+      "next": {
+        "short": "调整一笔付款",
+        "clear": "试一个改动"
+      },
+      "read": "{day}：约{middle}，在{low}到{high}之间。低于底线的可能性：{chance}",
+      "table": {
+        "day": "日期",
+        "slow": "较差时",
+        "middle": "居中",
+        "good": "较好时",
+        "chance": "资金不足的可能性"
+      },
+      "notYet": {
+        "weeks": "需要{need}个完整周的销售数据；您有{have}个。",
+        "sales": "需要您的销售数据。请连接您的店铺或收银系统。",
+        "no_cash": "需要您今天的现金数额。",
+        "currency": "需要与销售相同货币的现金数额。"
+      },
+      "over": "超过 {pct}",
+      "less": "不到 {pct}"
+    },
+    "stock": {
+      "name": "何时售罄：{item}",
+      "label": "{item}：至今的库存、还能维持多久，以及最晚订货日",
+      "title": {
+        "by": "请在 <b>{day}</b> 前（含当天）订购{item}，否则可能断货",
+        "today": "请<b>今天</b>订购{item}，否则可能断货",
+        "late": "请<b>今天</b>订购{item}：新货送到之前就会断货",
+        "easy": "不用着急：{item}至少还能卖 <g>{months, plural, other {# 个月}}</g>",
+        "no_lead": "{item}从 <b>{day}</b> 起可能断货"
+      },
+      "shelf": "库存",
+      "countToday": "今天 {units}",
+      "countOn": "{day}：{units}",
+      "orderBy": "最晚 {day} 订货",
+      "orderToday": "今天订货",
+      "arrive": "{days, plural, other {# 天}}到货",
+      "out": "售罄",
+      "how": {
+        "bands": "绿色越深，可能性越大。",
+        "order": "过了这条线再订货，就来不及了。",
+        "block": "浅色区域是送货所需的时间。",
+        "out": "红色标出最可能售罄的日子。",
+        "middle": "虚线是所有可能情况的中间值。"
+      },
+      "src": "您在 {source} 的库存和销量，以及供应商的送货时间。未来的日子为估算。",
+      "srcNoLead": "您在 {source} 的库存和销量。未来的日子为估算。",
+      "next": {
+        "order": "补货",
+        "easy": "查看全部库存",
+        "no_lead": "填写送货时间"
+      },
+      "read": "{day}：大约剩 {middle}，在 {low} 到 {high} 之间",
+      "readPast": "{day}：库存 {units}",
+      "table": {
+        "day": "日期",
+        "low": "卖得快时",
+        "middle": "中间值",
+        "high": "卖得慢时"
+      },
+      "notYet": {
+        "counts": "需要您的库存数据。请连接您的店铺或添加库存文件。",
+        "days": "需要 {need} 天的销售数据；您现在有 {have} 天。",
+        "noSales": "需要一件最近四周内卖出过的商品。",
+        "soldOut": "需要有库存；这件商品已售罄。"
+      }
+    },
+    "screen": {
+      "meta": {
+        "title": "图表"
+      },
+      "title": {
+        "ready": "{count, plural, other {用#张图看您的企业}}",
+        "none": "图表正在等待您的数字",
+        "loading": "正在绘制您的图表…"
+      },
+      "failed": {
+        "title": "您的图表未能加载",
+        "body": "没有丢失任何内容。请再试一次。"
+      },
+      "rest": "其余图表还需要什么",
+      "need": "它们需要什么",
+      "empty": "连接您的销售渠道，图表就会自动出现在这里。",
+      "short": {
+        "map": "利润地图",
+        "price": "最佳价格",
+        "stock": "何时售罄"
+      }
+    },
+    "flow": {
+      "name": "您的钱去了哪里",
+      "label": "一个月的钱从哪里来，到哪里去",
+      "title": {
+        "cents": "每{one}收入，您留下{cents, plural, other {<g>#欧分</g>}}",
+        "share": "每{hundred}收入，您留下<g>{part}</g>",
+        "under": "每{hundred}收入，您留下不到{part}",
+        "even": "付清成本后没有剩余",
+        "loss": "您的支出比销售多<b>{amount}</b>"
+      },
+      "src": "{period}：销售（{source}）{ads, select, none {} other {和广告（{ads}）}}为实测，成本按您所说。",
+      "typical": "典型月份（{weeks, plural, other {#周}}）",
+      "how": {
+        "wide": "越宽，钱越多。",
+        "kept": "绿色是扣除您告诉我的所有成本后留下的。",
+        "savings": "红色条纹是销售没有覆盖的部分。",
+        "products": "每个产品：售出件数乘以您的价格。"
+      },
+      "next": {
+        "kept": "检查您的成本",
+        "loss": "查看未来现金"
+      },
+      "read": "{name}：{amount}，占全部资金的{share}",
+      "table": {
+        "name": "项目",
+        "amount": "金额",
+        "share": "占比"
+      },
+      "notYet": {
+        "sales": "需要您的销售数据。请连接您的店铺或收银系统。",
+        "sold_nothing": "需要一个有销售的月份。",
+        "weeks": "需要{need}个完整周的销售数据；您有{have}个。",
+        "offers": "需要每个产品的价格、成本和售出数量。",
+        "orders": "需要您每月的订单数。",
+        "bills": "需要您的固定账单。",
+        "bill": "需要每项成本的金额和付款频率。",
+        "currency": "需要与销售相同货币的成本和价格。"
+      },
+      "sold": "售出{amount}",
+      "paid": "支出{amount}",
+      "band": {
+        "sales": "全部销售",
+        "rest_sales": "其他销售",
+        "savings": "来自您的积蓄",
+        "kept": "您留下",
+        "make": "货品成本",
+        "post": "邮寄和包装",
+        "fees": "手续费",
+        "wages": "工资",
+        "software": "软件",
+        "rent": "租金",
+        "insurance": "保险",
+        "utilities": "水电",
+        "loan": "贷款",
+        "accounting": "会计",
+        "vehicle": "车辆",
+        "marketing": "营销",
+        "ads": "广告",
+        "other": "其他账单",
+        "rest_costs": "{count, plural, other {#项较小成本}}"
+      }
+    },
+    "parts": {
+      "name": "拆开看您的销售额",
+      "label": "每日销售额拆分为增长、每周规律和意外",
+      "title": {
+        "grew": "去掉周末和偶然因素，销售额增长了 <g>{pct}</g>",
+        "fell": "去掉周末和偶然因素，销售额下降了 <b>{pct}</b>",
+        "steady": "去掉周末和偶然因素，销售额<g>保持平稳</g>",
+        "unclear": "您的销售额波动较大，暂时看不出是增长还是下降",
+        "early": "{n, plural, =0 {没有哪一天偏离您平常的销售额} other {有 <g>#</g> 天偏离了您平常的销售额}}"
+      },
+      "sales": "销售额",
+      "growth": "增长",
+      "rhythm": "每周规律",
+      "surprises": "意外",
+      "bookings": "您的预约文件",
+      "how": {
+        "sales": "每天的收入。",
+        "growth": "去掉周末和偶然因素后的收入。",
+        "surprises": "只有绿色带以外的日子才值得注意。"
+      },
+      "src": {
+        "plain": "{n, plural, other {# 天，来自 {source}。}}",
+        "change": "{n, plural, other {# 天}}，来自 {source}。变化为估算值，介于 {low} 和 {high} 之间。"
+      },
+      "next": {
+        "some": "查看意外",
+        "none": "试一个改变"
+      },
+      "read": "{day} {weekday}：{sales}。这一天通常为 {usual}",
+      "table": {
+        "week": "周起始日",
+        "sales": "销售额",
+        "growth": "增长线",
+        "rhythm": "每周规律",
+        "surprises": "意外"
+      },
+      "notYet": {
+        "sales": "需要您的销售数据。请连接您的店铺或收银系统。",
+        "weeks": "需要 {need} 个完整周的销售数据；您现有 {have} 个。",
+        "sparse": "需要大多数日子都有销售：至少 {need} 天，您有 {have} 天。",
+        "stale": "需要您最新的销售数据。请检查店铺或收银系统的连接。"
+      }
+    },
+    "hours": {
+      "name": "客户什么时候购买",
+      "label": "一周中每天各小时的客户购买情况",
+      "title": {
+        "one": "您 <g>{pct}</g> 的{measure, select, orders {订单} other {销售额}}来自{d, select, d0 {周一} d1 {周二} d2 {周三} d3 {周四} d4 {周五} d5 {周六} d6 {周日} other {周日}} {from} 至 {to}",
+        "some": "您 <g>{pct}</g> 的{measure, select, orders {订单} other {销售额}}来自每周 {part, select, morning {{n, plural, other {# 个上午}}} midday {{n, plural, other {# 个中午}}} afternoon {{n, plural, other {# 个下午}}} evening {{n, plural, other {# 个晚上}}} other {{n, plural, other {# 个深夜}}}}，{from} 至 {to}",
+        "every": "您 <g>{pct}</g> 的{measure, select, orders {订单} other {销售额}}来自 {from} 至 {to}",
+        "even": "您的{measure, select, orders {订单} other {销售额}}<g>分布均匀</g>：没有特别突出的时段"
+      },
+      "how": {
+        "hill": "山越高，卖得越多。",
+        "best": "深绿色是您最好的时段。",
+        "share": "这一天占全周的比例。"
+      },
+      "src": "来自 {source} 的每小时{measure, select, orders {订单} other {销售额}}，{n, plural, other {# 周}}。",
+      "next": {
+        "best": "在这些时段发帖",
+        "even": "查看营业时间"
+      },
+      "read": {
+        "sales": "{day} {from} 至 {to}：约 {amount}",
+        "orders": "{day} {from} 至 {to}：平均 {amount} 个订单"
+      },
+      "table": {
+        "day": "日期",
+        "share": "占全周比例",
+        "usual": "平常一天",
+        "peak": "最忙的小时"
+      },
+      "notYet": {
+        "hourly": "需要按小时的销售数据。请连接您的店铺或收银系统。",
+        "zone": "需要您的时区，这样小时才是您当地的小时。",
+        "weeks": "每个星期几都需要 {need} 周的数据；您现有 {have} 周。",
+        "selling": "需要 {need} 个有销售的小时；您现有 {have} 个。"
+      }
+    },
+    "arcs": {
+      "name": "常一起购买",
+      "label": "哪些商品一起购买的次数多于偶然",
+      "title": "{first}和{second}一起售出的频率是偶然的 <g>{times} {k, plural, other {倍}}</g>",
+      "how": {
+        "arc": "弧线连接一起购买的两样东西。",
+        "thick": "越粗，越比偶然更常见。"
+      },
+      "src": "{unit, select, visits {{n, plural, other {# 次到访}}} other {{n, plural, other {# 个订单}}}}，来自 {source}。",
+      "next": "做一个组合",
+      "read": {
+        "arc": "{first}和{second}：一起出现在 {unit, select, visits {{n, plural, other {# 次到访}}} other {{n, plural, other {# 个订单}}}}，是偶然的 {times} 倍",
+        "item": "{first}：{unit, select, visits {{n, plural, other {# 次到访}}} other {{n, plural, other {# 个订单}}}}"
+      },
+      "count": "{unit, select, visits {{n, plural, other {# 次到访}}} other {{n, plural, other {# 个订单}}}}",
+      "table": {
+        "pair": "一起购买",
+        "together": "多常见",
+        "times": "相对偶然的倍数"
+      },
+      "notYet": {
+        "orders": "需要 {need} 个含商品明细的订单；您现有 {have} 个。",
+        "pairs": "需要两样明显一起售出的东西。您的订单里还没有。"
+      }
+    },
+    "map": {
+      "name": "利润地图：{name}",
+      "label": "{name} 在各种价格和销量下的每月利润",
+      "title": {
+        "above": "它每月为您带来 <g>{profit}</g>，比盈亏平衡点多卖 {n, plural, other {# 件}}",
+        "even": "它每月为您带来 <g>{profit}</g>，正好在盈亏平衡点上",
+        "below": "它每月让您亏损 <b>{profit}</b>，离盈亏平衡点还差 {n, plural, other {# 件}}",
+        "never": "定价 {price} 永远到不了盈亏平衡点：每卖一件的成本是 <b>{cost}</b>"
+      },
+      "even": "盈亏平衡点",
+      "arrow": {
+        "sale": "多卖 {n} 件：{adds}",
+        "price": "价格加 {step}：{adds}"
+      },
+      "axis": {
+        "price": "价格",
+        "sales": "每月销量"
+      },
+      "how": {
+        "lines": "同一条线上利润相同，就像地图上的等高线。",
+        "red": "红色区域会亏钱。",
+        "path": "这条路径是您过去的几个月。"
+      },
+      "src": {
+        "counted": "销量由您的店铺统计。",
+        "told": "价格、成本和销量由您提供。",
+        "shared": "账单按销售额分摊：这里占 {pct}。",
+        "left": "使用其他货币或没有销量的产品未计入。",
+        "join": " "
+      },
+      "next": "试试另一个价格",
+      "read": "价格 {price}，销量 {units}：每月利润 {profit}",
+      "readMonth": "{month}：价格 {price}，销量 {units}，利润 {profit}",
+      "table": {
+        "what": "项目",
+        "price": "价格",
+        "sales": "每月销量",
+        "profit": "每月利润",
+        "now": "现在",
+        "moreSale": "多卖一件",
+        "morePrice": "价格加一档",
+        "even": "盈亏平衡点"
+      },
+      "notYet": {
+        "price": "需要一个有价格的产品。",
+        "units": "需要您每月的销量。",
+        "cost": "需要产品的制作和配送成本。",
+        "bills": "需要您每月的全部账单和每笔销售的成本。",
+        "currency": "需要产品价格与账单使用同一种货币。"
+      }
+    },
+    "price": {
+      "name": "最佳价格：{name}",
+      "label": "顾客愿意为 {name} 付多少、它的成本，以及留下最多钱的价格",
+      "title": {
+        "raise": "您的最佳价格约为 <g>{best}</g>：每月大约多赚 <g>{gain}</g>",
+        "lower": "降价更好，约 <g>{best}</g>：每月大约多赚 <g>{gain}</g>",
+        "at_least": "您的最佳价格至少是 <g>{best}</g>：每月大约多赚 <g>{gain}</g>",
+        "at_most": "您的最佳价格最多是 <g>{best}</g>：每月大约多赚 <g>{gain}</g>",
+        "stay": "暂时保持 <g>{now}</g>：{best} 不一定能赚得更多",
+        "right": "<g>{now}</g> 已经是您的最佳价格"
+      },
+      "best": "最佳，{price}",
+      "maybe": "也许，{price}",
+      "bestNow": "最佳且现价，{price}",
+      "now": "现在",
+      "cost": "成本",
+      "pay": "顾客愿意付的",
+      "extra": "再卖一件的收入",
+      "extraShort": "额外收入",
+      "axis": {
+        "price": "价格",
+        "sales": "每月销量",
+        "kept": "付账单前留下",
+        "keptShort": "留下"
+      },
+      "how": {
+        "circles": "每个圆圈是某一价格下的一个月。",
+        "block": "绿色方块是付账单前您能留下的钱。",
+        "hill": "山顶就是最佳价格。",
+        "hillEdge": "在您试过的价格尽头，山坡仍在上升。"
+      },
+      "src": "{months} 个完整月份，{prices} 个价格。估算值，未剔除季节和广告的影响。",
+      "next": {
+        "test": "测试这个价格",
+        "try": "试试另一个价格"
+      },
+      "readMonth": "{day} 起的一个月：价格 {price}，销量 {units}",
+      "readNow": "现在 {price}：每月约卖 {units} 件，付账单前约留下 {kept}",
+      "readBest": "{price}：每月约卖 {units} 件。与现在相比：每月 {low} 到 {high} 之间",
+      "table": {
+        "what": "项目",
+        "price": "价格",
+        "sales": "每月销量",
+        "kept": "付账单前留下",
+        "gain": "比现在多",
+        "now": "现在",
+        "best": "最佳",
+        "tried": "试过",
+        "range": "{low} 到 {high}"
+      },
+      "notYet": {
+        "units": "需要该产品在您店铺的销量。请连接店铺并匹配该产品。",
+        "cost": "需要产品本身和每笔销售的成本。",
+        "prices": "需要 {need} 个价格，每个都用满一个月；现在有 {have} 个。",
+        "months": "需要 {need} 个完整月份的销量；现在有 {have} 个。",
+        "slope": "需要差距更大的价格：目前您的销量还没有明显随价格变化。",
+        "fresh": "需要按现价卖满一个月的销量。",
+        "under": "需要高于每笔销售成本的价格：目前所有价格都低于成本。"
+      }
+    },
+    "moves": {
+      "name": "什么最影响您的利润",
+      "label": "每一项变动 {by} 时，每月利润变化多少",
+      "title": {
+        "price": "价格对利润影响最大：提高 {by}，每月多赚 <g>{adds}</g>",
+        "sales": "销量对利润影响最大：增加 {by}，每月多赚 <g>{adds}</g>",
+        "making": "制作成本对利润影响最大：降低 {by}，每月多赚 <g>{adds}</g>",
+        "bills": "账单对利润影响最大：减少 {by}，每月多赚 <g>{adds}</g>",
+        "each": "每笔销售的成本对利润影响最大：降低 {by}，每月多赚 <g>{adds}</g>"
+      },
+      "loss": {
+        "price": "您每月亏损 <b>{lost}</b>。价格最有帮助：提高 {by}，可多得 <g>{adds}</g>",
+        "sales": "您每月亏损 <b>{lost}</b>，销量再增加 {by} 会多亏 <b>{adds}</b>",
+        "making": "您每月亏损 <b>{lost}</b>。制作成本最有帮助：降低 {by}，可多得 <g>{adds}</g>",
+        "bills": "您每月亏损 <b>{lost}</b>。账单最有帮助：减少 {by}，可多得 <g>{adds}</g>",
+        "each": "您每月亏损 <b>{lost}</b>。每笔销售的成本最有帮助：降低 {by}，可多得 <g>{adds}</g>"
+      },
+      "rows": {
+        "price": "价格",
+        "sales": "销量",
+        "making": "制作成本",
+        "bills": "账单",
+        "each": "每笔销售的成本"
+      },
+      "now": "现在，{profit}",
+      "axis": "每月利润",
+      "how": {
+        "good": "绿色：对您有利的 {by}。",
+        "bad": "红色条纹：对您不利的 {by}。"
+      },
+      "src": "您的价格、成本、账单和每月销量。每次只变动一项。",
+      "left": "使用其他货币或没有销量的产品未计入。",
+      "join": " ",
+      "next": "试试一项改变",
+      "read": "{what}：增加 {by} 为每月 {more}，减少 {by} 为 {less}",
+      "table": {
+        "what": "变动项",
+        "more": "增加 {by}",
+        "less": "减少 {by}"
+      },
+      "notYet": {
+        "price": "需要您出售的产品及其价格。",
+        "units": "需要您每月的销量。",
+        "cost": "需要每个产品的成本；您已提供 {need} 个中的 {have} 个。",
+        "bills": "需要您每月的全部账单和每笔销售的成本。"
+      }
+    },
+    "ads": {
+      "name": "广告花费",
+      "label": "每一档广告花费带回的销售额，以及再多花一点能带来多少",
+      "title": {
+        "less": "<g>每天 {best}</g>是您最合适的广告花费。您现在是 {now}",
+        "more": "您可以多花一些广告费：<g>每天 {best}</g>最合适。您现在是 {now}",
+        "atLeast": "您最合适的广告花费<g>至少是每天 {best}</g>。您现在是 {now}",
+        "right": "您的广告花费<g>差不多正好</g>：每天 {now}",
+        "loses": "在您试过的每一档花费上，<b>广告都在亏钱</b>"
+      },
+      "best": "最合适",
+      "atLeast": "至少",
+      "you": "您",
+      "back": "广告每天带回的销售额",
+      "needed": "需要 {amount}",
+      "nextBrings": "再花 {unit} 能带来多少",
+      "axis": "每天的广告花费",
+      "how": {
+        "dots": "每个圆圈是一天的广告。",
+        "best": "在绿点处，再花 {unit} 刚好回本。",
+        "past": "过了绿点，每多花 {unit} 都会亏。",
+        "step": "绿点是谨慎的答案：最合适的花费可能更高。",
+        "still": "在那里，再花 {unit} 仍然划算。",
+        "line": "虚线是广告要回本必须带回的金额。",
+        "short": "每一档带回的都比它少。"
+      },
+      "src": "来自 {platforms} 的 {days, plural, other {# 天}}广告。曲线是估算。",
+      "next": {
+        "change": "调整预算",
+        "right": "试一个改动",
+        "loses": "暂停一个广告"
+      },
+      "read": "每天 {spend} 的广告大约带回 {back}，在 {low} 到 {high} 之间。再花 {unit} 能带来 {next}。",
+      "table": {
+        "spend": "每天的广告花费",
+        "back": "带回的销售额",
+        "low": "较差时",
+        "high": "较好时"
+      },
+      "notYet": {
+        "days": "还需要更多天的广告数据：目前 {have} 天，共需 {need} 天。",
+        "levels": "还需要更多不同的每日花费档位：目前 {have} 档，共需 {need} 档。",
+        "off": "您的广告已经停了两个多星期。",
+        "clear": "还需要更清楚的花费与销售关系。每多一周广告就更准。",
+        "margin": "需要您的利润率：一笔销售扣除成本后剩下多少。",
+        "noMargin": "按您的利润率，一笔销售剩不下钱付广告费。请检查价格和成本。"
+      },
+      "nameOn": "广告花费：{platform}"
+    },
+    "duel": {
+      "name": "两个广告，一个赢家",
+      "label": "两个广告中，哪个花同样的钱带来更多订单，有多大把握",
+      "title": {
+        "over": "把握<g>超过 {pct}</g>：“{first}”胜过“{second}”",
+        "clear": "把握 <g>{pct}</g>：“{first}”胜过“{second}”",
+        "leaning": "“{first}”领先“{second}”，但只有 <g>{pct}</g> 的把握",
+        "close": "还分不出胜负：“{first}”还是“{second}”"
+      },
+      "better": "更好",
+      "axis": "{name}：每 {unit} 的订单数",
+      "how": {
+        "peak": "圆点是最可能的答案。",
+        "red": "在红色一侧，“{second}”会赢。",
+        "width": "窄的山比宽的山更有把握。"
+      },
+      "src": "{platform} 上 {spend} 广告带来 {orders, plural, other {# 个订单}}。山形是估算。",
+      "next": {
+        "move": "调整预算分配",
+        "try": "试一个改动"
+      },
+      "read": "{name}：{spend} 带来 {orders, plural, other {# 个订单}}。每 {unit} 大概 {low} 到 {high} 个。",
+      "readBoth": "最可能：每 {unit} 分别 {a} 个和 {b} 个订单。",
+      "table": {
+        "ad": "广告",
+        "orders": "订单",
+        "spend": "花费",
+        "rate": "每 {unit} 的订单数",
+        "low": "较差时",
+        "high": "较好时",
+        "chance": "更好的可能性"
+      },
+      "notYet": {
+        "one_ad": "需要两个广告在同一平台、同几周里投放。",
+        "measure": "需要每个广告每天各自的订单：目前 {have} 天，共需 {need} 天。",
+        "orders": "需要两个广告带来更多订单：目前 {have} 个，共需 {need} 个。"
+      }
+    },
+    "goal": {
+      "name": "目标实现的可能性",
+      "label": "最近四周折算成月的水平、到截止日的各种可能，以及达到目标的比例",
+      "title": {
+        "likely": "在 {day} 前达到每月 {target} 的可能性为 <g>{pct}</g>",
+        "even": "目前难下定论：在 {day} 前达到每月 {target} 的可能性为 {pct}",
+        "unlikely": "在 {day} 前达到每月 {target} 的可能性只有 <b>{pct}</b>",
+        "holding": "您已达到每月 {target}，到 {day} 仍能保持的可能性为 <g>{pct}</g>",
+        "slipping": "您已达到每月 {target}，但到 {day} 仍能保持的可能性只有 <b>{pct}</b>",
+        "past_hit": "您在 {day} <g>达到</g>了每月 {target} 的目标",
+        "past_missed": "{day} 的结果是 <b>{now}</b>；目标是每月 {target}"
+      },
+      "amount": {
+        "orders": "{count, plural, other {# 个订单}}",
+        "sessions": "{count, plural, other {# 次访问}}"
+      },
+      "axis": {
+        "revenue": "三十天的销售额",
+        "orders": "三十天的订单数",
+        "sessions": "三十天的访问量"
+      },
+      "over": "超过 {pct}",
+      "under": "不到 {pct}",
+      "goal": "目标：{amount}",
+      "today": "今天",
+      "reach": "达到",
+      "fall": "未达到",
+      "how": {
+        "runs": "每条细线是一种可能的走向。",
+        "reach": "实心绿色：达到目标的比例。",
+        "fall": "红色条纹：未达到的比例。",
+        "line": "这条线是最近四周折算成月的水平。",
+        "goal": "虚线是您的目标。"
+      },
+      "src": {
+        "yearly": "来自 {source} 的 {weeks} 周数据，并与去年同期对比。之后的走势为估算。",
+        "plain": "来自 {source} 的 {weeks} 周数据。之后的走势为估算，尚未计入淡旺季。",
+        "over": "由 {source} 测量，取截止日前的四周。"
+      },
+      "next": {
+        "help": "看看什么会有帮助",
+        "likely": "查看您的目标",
+        "over": "设定下一个目标"
+      },
+      "read": "{day}：大约 {middle}，在 {low} 到 {high} 之间",
+      "readPast": "{day}：{amount}",
+      "table": {
+        "day": "日期",
+        "low": "低",
+        "middle": "中间值",
+        "high": "高"
+      },
+      "notYet": {
+        "goal": "需要一个有数字和日期的目标。",
+        "source": "需要与目标相关的数据。请连接测量这些数据的地方。",
+        "currency": "需要目标与销售额使用同一种货币。",
+        "weeks": "需要 {need} 个完整星期的数据；您现在有 {have} 个。",
+        "long": "截止日这么远，需要 {need} 周的数据；您现在有 {have} 周。",
+        "gap": "需要最近四周的数据。请检查您的连接。",
+        "zero": "需要大于零的数据：最近几周都是零。"
+      }
+    },
+    "track": {
+      "name": "预测成真了吗？",
+      "label": "每个预测说会落在哪里，实际落在哪里",
+      "title": {
+        "all": "全部 <g>{graded}</g> 个预测都落在 Lex 所说的范围内",
+        "some": "{graded} 个预测中有 <g>{inside}</g> 个落在 Lex 所说的范围内",
+        "few": "{graded} 个预测中只有 <b>{inside}</b> 个落在 Lex 所说的范围内",
+        "none": "{graded} 个预测中<b>没有一个</b>落在 Lex 所说的范围内"
+      },
+      "said": "Lex 所说的范围",
+      "saidShort": "Lex 所说的范围",
+      "lower": "更低",
+      "higher": "更高",
+      "row": {
+        "sales": "销售额，{day}起的一周",
+        "orders": "订单，{day}起的一周",
+        "week": "{day}起的一周",
+        "stock": "库存：{item}",
+        "cash": "现金，{day}",
+        "deals": "截至{day}赢得的交易",
+        "salesShort": "销售额，{day}",
+        "ordersShort": "订单，{day}",
+        "weekShort": "{day}"
+      },
+      "range": "{low} 到 {high}",
+      "still": "{day}仍有库存",
+      "read": "{name}：Lex 说是 {range}，实际是 {actual}。",
+      "word": {
+        "inside": "范围内",
+        "above": "更高",
+        "below": "更低"
+      },
+      "cantTell": "{count, plural, other {另有 # 个预测无法核对}}",
+      "how": {
+        "inside": "在绿色里，说明落在 Lex 所说的范围内。",
+        "outside": "红圈表示落在范围外。"
+      },
+      "src": {
+        "every": "所有已有结果的预测，用您自己的数据核对。",
+        "newest": "图中是最新的 {shown} 个，用您自己的数据核对。"
+      },
+      "next": "逐个查看",
+      "table": {
+        "name": "预测",
+        "said": "Lex 说",
+        "came": "实际",
+        "word": "结果"
+      },
+      "notYet": {
+        "graded": "需要 {need} 个已有结果的预测；您现在有 {have} 个。"
+      }
     }
   }
 }

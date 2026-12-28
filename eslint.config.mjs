@@ -14,6 +14,8 @@ export default tseslint.config(
       "productos/",
       "next-env.d.ts",
       "mockups/",
+      // The scripts that drew the approved chart designs; nothing in the app runs them.
+      "specs/chart-screens/",
       "public/",
     ],
   },

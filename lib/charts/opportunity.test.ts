@@ -303,6 +303,27 @@ describe("ads that lose money — Meta's attribution", () => {
     expect(c.basis_note).toMatch(/Meta's own attribution/);
   });
 
+  it("with a margin, an ad is judged on what is kept of its sales", () => {
+    const margin = {
+      low_bp: 4240,
+      high_bp: 4240,
+      offer: null,
+      sale_costs_bp: 1840,
+      stated_bp: null,
+      computed_bp: 6080,
+    };
+    // €150.00 at 42.4% keeps €63.60 against €100.00 spent: €36.40 lost, at a return of 1.5.
+    const c = priced(losingAds([{ ...camp("a", 10000, 15000), margin }], W, "EUR"));
+    expect(c.total).toEqual({ low_minor: 3640, high_minor: 3640, currency: "EUR" });
+    expect(c.formula).toMatch(
+      /^Campaign a: spent €100(\.00)?, Meta attributes €150(\.00)?, of which you keep €63\.60 at a 42\.4% margin → €36\.40$/,
+    );
+    // €300.00 keeps €127.20, more than it cost.
+    const fine = priced(losingAds([{ ...camp("a", 10000, 30000), margin }], W, "EUR"));
+    expect(fine.total.high_minor).toBe(0);
+    expect(fine.formula).toMatch(/^every campaign earned at least what it cost.*\(1 campaign\)$/);
+  });
+
   it("never adds a campaign in another currency", () => {
     const c = priced(losingAds([camp("a", 10000, 5000), camp("b", 9000, 1000, "USD")], W, "EUR"));
     expect(c.total.high_minor).toBe(5000);

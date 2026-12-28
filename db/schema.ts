@@ -155,6 +155,8 @@ export const businessProfiles = pgTable(
     benchmark_eligible: boolean("benchmark_eligible").notNull().default(false),
     /** The business's own name for Lex (TASKS-TEDI 97, lib/assistant/name.ts). Null: still Lex. */
     assistant_name: text("assistant_name"),
+    /** How Lex talks to this business (TASKS-TEDI 110, lib/assistant/manner.ts). Null: short, the usual way. */
+    assistant_manner: text("assistant_manner"),
     /**
      * The v1 spec §4.2: a new business spends its first 30 days with every
      * capability at station 2 (shadow). Set when its intake starts through
@@ -205,6 +207,10 @@ export const businessProfiles = pgTable(
     check(
       "business_profiles_assistant_name",
       sql`${t.assistant_name} IS NULL OR char_length(${t.assistant_name}) BETWEEN 1 AND 20`,
+    ),
+    check(
+      "business_profiles_assistant_manner",
+      sql`${t.assistant_manner} IS NULL OR ${t.assistant_manner} in ('friendly', 'reasons')`,
     ),
     check("business_profiles_kind_known", sql`${t.kind} in ('operating', 'idea')`),
   ],
@@ -539,6 +545,10 @@ export const decisionKind = pgEnum("decision_kind", [
   "idea_test_result", // I-32: the owner recorded what a test showed; ref is the idea_test_results row
   "idea_launch", // I-50: the idea was launched and became an operating business; ref is the profile
   "followup_approval", // P5-16b: the owner approved the exact deal follow-up email; ref is the proposal, ids and hashes only
+  "marketing_plan", // TASKS-MARKETING M-1: a marketing plan was drawn up; ref is the marketing_plans row
+  "marketing_plan_approval", // M-1: a person approved it (it carries nothing out by itself); ref is the marketing_plans row
+  "marketing_plan_end", // M-1: a person ended it; ref is the marketing_plans row
+  "marketing_plan_result", // M-6: its test was read, by a connection or from the owner's number; ref is the marketing_plans row
 ]);
 
 export const decisionLog = pgTable(
@@ -6416,5 +6426,61 @@ export const productReads = pgTable(
   (t) => [
     index("product_reads_profile_idx").on(t.profile_id, t.read_at),
     index("product_reads_at_idx").on(t.read_at),
+  ],
+);
+
+// ── The marketing plan (TASKS-MARKETING M-1) ──
+//
+// One row per plan drawn up. `body` is the whole plan with what each choice
+// rests on, and never changes once written (a trigger, migration 0140), so
+// the test's lines are the ones set before it started. Approving it carries
+// nothing out: every post, email and ad keeps its own yes (rule 12). An idea
+// has no plan (the same migration's trigger, rule 40).
+export const marketingPlans = pgTable(
+  "marketing_plans",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id, { onDelete: "cascade" }),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    status: text("status")
+      .$type<"draft" | "approved" | "ended" | "replaced">()
+      .notNull()
+      .default("draft"),
+    /** MarketingPlanBody, typed by lib/marketing/stored.ts: this file imports no module (support and unsubscribe fences). */
+    body: jsonb("body").notNull(),
+    /** The choices alone, flat (lib/marketing/plan basisOf): compared with today's to tell when it is outdated. */
+    basis: jsonb("basis").$type<Record<string, string | number | null>>().notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    approved_at: timestamp("approved_at", { withTimezone: true, mode: "string" }),
+    /** The users row that approved it. Not a foreign key, like decision_log.user_id. */
+    approved_by: uuid("approved_by"),
+    /** When it was ended, or put aside for a newer one. */
+    ended_at: timestamp("ended_at", { withTimezone: true, mode: "string" }),
+    /** M-6: how its one test came out, read on the day the plan set (lib/marketing/result). */
+    result: jsonb("result"),
+  },
+  (t) => [
+    uniqueIndex("marketing_plans_draft_uq")
+      .on(t.profile_id)
+      .where(sql`status = 'draft'`),
+    uniqueIndex("marketing_plans_approved_uq")
+      .on(t.profile_id)
+      .where(sql`status = 'approved'`),
+    index("marketing_plans_profile_idx").on(t.profile_id, t.created_at),
+    check("marketing_plans_status", sql`${t.status} IN ('draft', 'approved', 'ended', 'replaced')`),
+    check(
+      "marketing_plans_approval_whole",
+      sql`(${t.approved_at} IS NULL) = (${t.approved_by} IS NULL)`,
+    ),
+    check(
+      "marketing_plans_approved_by_someone",
+      sql`${t.status} <> 'approved' OR ${t.approved_by} IS NOT NULL`,
+    ),
   ],
 );

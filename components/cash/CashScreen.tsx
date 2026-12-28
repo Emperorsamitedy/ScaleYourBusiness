@@ -43,6 +43,8 @@ import {
   weekHolidayLine,
 } from "../signals/holiday-words";
 import { CashChart } from "../charts/CashChart";
+import { FigureList, takesPlace, useFigures, type FiguresRead } from "../graphs/Figures";
+import { shortAhead } from "../../lib/graphs/cash";
 import { shortDate } from "../../lib/charts/model";
 import { wholeMoney } from "../../lib/cash/model";
 import { num } from "../sheet/num";
@@ -626,6 +628,20 @@ function BuiltOn({ f, note }: { f: CashReady; note: string }) {
   );
 }
 
+/**
+ * The forecast drawn: the thousand runs (components/graphs) once they are
+ * there, with what they are built on under them; the plain chart otherwise.
+ */
+function Ahead({ read, built, chart }: { read: FiguresRead; built: ReactNode; chart: ReactNode }) {
+  if (!takesPlace(read, "cash")) return <>{chart}</>;
+  return (
+    <>
+      <FigureList read={read} />
+      {built}
+    </>
+  );
+}
+
 /** The page's shape while the forecast is read: the figures, then the chart. */
 function Reading() {
   return (
@@ -655,6 +671,7 @@ export function CashScreen() {
   const [busy, setBusy] = useState(false);
   const plain = usePlain();
   const cp = plain.tr;
+  const figures = useFigures(["cash"]);
   const load = useCallback(async (q?: URLSearchParams) => {
     setBusy(true);
     try {
@@ -712,9 +729,15 @@ export function CashScreen() {
     );
   }
   const model = cashChartModel(f, view.tight?.index ?? null, words, sentences);
+  const built = (
+    <BuiltOn
+      f={f}
+      note={cp(f.pattern.kind === "season" && !f.pattern.growth ? "chart.noteSpan" : "chart.note")}
+    />
+  );
   return (
     <Frame
-      title={plainTitle(view, plain)}
+      title={plainTitle(view, plain, shortAhead(figures.figures))}
       lede={plainLede(view, plain)}
       aside={<HeadActions f={f} />}
       notes={<HeadNotes f={f} />}
@@ -726,29 +749,28 @@ export function CashScreen() {
           {tr("failedTitle")} {tr("failedBody")}
         </p>
       )}
-      <CashChart
-        model={{ ...model, label: cp("chart.title", { weeks: CASH.horizon_weeks }) }}
-        tightWord={cp("chart.short")}
-        plain={{
-          good: (a) => cp("chart.good", { amount: a }),
-          slow: (a) => cp("chart.slow", { amount: a }),
-          line: (a) =>
-            f.line.kind === "buffer"
-              ? cp("chart.line", { amount: a })
-              : cp("chart.zero", { amount: a }),
-          under: f.line.kind === "buffer" ? cp("chart.under") : cp("chart.overdrawn"),
-          meta: cp("chart.meta"),
-          foot: (
-            <BuiltOn
-              f={f}
-              note={cp(
-                f.pattern.kind === "season" && !f.pattern.growth ? "chart.noteSpan" : "chart.note",
-              )}
-            />
-          ),
-          slowCol: cp("chart.slowCol", { currency: f.currency }),
-          goodCol: cp("chart.goodCol", { currency: f.currency }),
-        }}
+      <Ahead
+        read={figures}
+        built={built}
+        chart={
+          <CashChart
+            model={{ ...model, label: cp("chart.title", { weeks: CASH.horizon_weeks }) }}
+            tightWord={cp("chart.short")}
+            plain={{
+              good: (a) => cp("chart.good", { amount: a }),
+              slow: (a) => cp("chart.slow", { amount: a }),
+              line: (a) =>
+                f.line.kind === "buffer"
+                  ? cp("chart.line", { amount: a })
+                  : cp("chart.zero", { amount: a }),
+              under: f.line.kind === "buffer" ? cp("chart.under") : cp("chart.overdrawn"),
+              meta: cp("chart.meta"),
+              foot: built,
+              slowCol: cp("chart.slowCol", { currency: f.currency }),
+              goodCol: cp("chart.goodCol", { currency: f.currency }),
+            }}
+          />
+        }
       />
       <Weeks f={f} outside={view.outside ?? null} />
       <WhatIf view={view} f={f} onRun={(q) => void load(q)} busy={busy} />

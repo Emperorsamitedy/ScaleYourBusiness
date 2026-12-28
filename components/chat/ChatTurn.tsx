@@ -8,11 +8,12 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { linksIn } from "../../lib/assistant/guide";
+import { chartIn, linksIn } from "../../lib/assistant/guide";
 import type { GuideScreen } from "../../lib/assistant/guide";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { LexFace } from "../brand/LexFace";
+import { Figures, figureAnchor } from "../graphs/Figures";
 import { useTr } from "../sheet/useTr";
 import { ChangeCard } from "./ChangeCard";
 import type { ChangeCardView, Turn } from "./chat-view";
@@ -70,6 +71,11 @@ export function ChatTurn({
   // round: Lex guides). Only the guide's own screens: nothing a model writes
   // is ever made into a link.
   const screens = turn.role === "system" ? linksIn(turn.text) : [];
+  // One chart at most: the first a reply cites, drawn under its words. Not
+  // ready, it leaves only the button to Charts.
+  const chart = turn.role === "system" ? chartIn(turn.text) : null;
+  const hrefOf = (s: GuideScreen): string =>
+    chart !== null && s.route === "/charts" ? `/charts#${figureAnchor(chart)}` : s.route;
   return (
     <article id={`turn-${turn.id}`} className={`ak-turn ${turn.role}`}>
       <p className="ak-who">
@@ -82,6 +88,11 @@ export function ChatTurn({
         ) : (
           paragraphs(turn.text).map((p, i) => <p key={i}>{p}</p>)
         )}
+        {chart !== null && (
+          <div className="ak-chart">
+            <Figures keys={[chart]} />
+          </div>
+        )}
         {screens.length > 0 && (
           <p className="ak-links">
             {onInterview && screens.some((s) => s.route === "/intake") && (
@@ -90,7 +101,7 @@ export function ChatTurn({
               </button>
             )}
             {screens.map((s) => (
-              <Link key={s.route} className="act" href={s.route}>
+              <Link key={s.route} className="act" href={hrefOf(s)}>
                 {nameOf(s)}
               </Link>
             ))}

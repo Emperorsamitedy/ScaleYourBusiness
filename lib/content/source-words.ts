@@ -11,7 +11,7 @@ import type { AppLocale } from "../i18n/locales";
 import { moneyAgain } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
 
-const FACT = /^([a-z_]+(?:\.[a-z0-9_-]+)+)( \(estimate\))? = (.*)$/s;
+const FACT = /^([a-z_]+(?:\.[a-z0-9_-]+)+)(?: \(background\))?( \(estimate\))? = (.*)$/s;
 const OFFER_NAME = /^offers\.([0-9a-f-]{36})\.name = (.*)$/s;
 const AD =
   /^(.+?)( \(a competitor you listed\))?: (video|image|several cards or versions), running (\d+) days?( and still live)?, (\d+) versions?((?:; .*)?)$/s;

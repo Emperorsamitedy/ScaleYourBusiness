@@ -98,7 +98,9 @@ import { type OpenSlot, openSlot } from "./slot";
 import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
-import { BEST_SELLER_KEY, offerIdOf } from "./video-prompt";
+import { BEST_SELLER_KEY, offerIdOf } from "./offer-choice";
+import { BACKGROUND_KEYS, PROOF_KEY, WEAK_CHANNEL_KEY, channelNamed } from "./marketing-answers";
+import { loadOfferChoice } from "./offer-choice-load";
 import {
   CALL_WORDS,
   type HookLessons,
@@ -186,8 +188,15 @@ export interface BriefSource {
 /** Before the value, so a long one that is cut short keeps it. */
 const ESTIMATE = " (estimate)";
 
-/** Profile facts a brief may rest on — exact keys, then entity attributes by suffix. */
+/**
+ * M-4: before the value too. It helps choose what to make, and is never said
+ * to a viewer: "our ads failed" is not a hook.
+ */
+const BACKGROUND = " (background)";
+
+/** Profile facts a brief may rest on — exact keys, then entity attributes by suffix; proof first (M-4). */
 const FACT_KEYS: readonly string[] = [
+  PROOF_KEY,
   "identity.legal_name",
   "identity.description",
   "identity.sells",
@@ -206,6 +215,7 @@ const FACT_KEYS: readonly string[] = [
   "marketing.brand.public_face",
   "positioning.differentiator",
   "operations.common_questions",
+  ...BACKGROUND_KEYS,
 ];
 const ENTITY_FACTS: readonly { prefix: string; attrs: readonly string[] }[] = [
   {
@@ -219,9 +229,9 @@ const ENTITY_FACTS: readonly { prefix: string; attrs: readonly string[] }[] = [
       "main_customer_segment",
     ],
   },
-  { prefix: "customer_segments.", attrs: ["name", "who_they_are", "what_they_buy"] },
+  { prefix: "customers.", attrs: ["name", "who_they_are", "what_they_buy"] },
 ];
-const MAX_FACTS = 40;
+const MAX_FACTS = 47;
 const MAX_FINDINGS = 5;
 const MAX_VOICE = 4;
 const MAX_POSTS = 3;
@@ -235,16 +245,19 @@ const MAX_REFUSED = 3;
 const clip = (t: string, max = MAX_SOURCE_CHARS) =>
   t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
 
-const isEstimate = (s: BriefSource) => s.text.startsWith(`${s.ref}${ESTIMATE} = `);
+/** An estimate, or background: a fact that chooses, and is never said. */
+const isUnsaid = (s: BriefSource) =>
+  [ESTIMATE, BACKGROUND, BACKGROUND + ESTIMATE].some((mark) =>
+    s.text.startsWith(`${s.ref}${mark} = `),
+  );
 /**
  * Pure: the cited texts a figure may come from: the business's own, never an
- * estimate, and the trend as the team described it ("$5 against $50").
+ * estimate or background, and the trend as the team described it ("$5 against $50").
  */
 export const statedIn = (sources: readonly BriefSource[], cited: ReadonlySet<string>): string[] =>
   sources
     .filter(
-      (s) =>
-        cited.has(s.id) && (OWN_KINDS.includes(s.kind) || s.kind === "trend") && !isEstimate(s),
+      (s) => cited.has(s.id) && (OWN_KINDS.includes(s.kind) || s.kind === "trend") && !isUnsaid(s),
     )
     .map((s) => s.text);
 
@@ -271,6 +284,8 @@ export interface GatheredSources {
   carry_on: { id: string; hook: string } | null;
   /** D110: what a viewer can really do next; the video's ask is one of these. */
   can_do: string[];
+  /** M-4: the offer the calendar and the videos both put forward; null when none is known. */
+  product: string | null;
   /** D110: the hooks of the last briefs, newest first. */
   earlier: EarlierHook[];
   /** D110: what the owner said when they turned down a video made from a brief. Content, never instructions. */
@@ -391,8 +406,10 @@ export async function gatherBriefSources(
       (e) => key.startsWith(e.prefix) && e.attrs.includes(key.split(".").at(-1) ?? ""),
     );
   const current = new Map(rows.map((r) => [r.key, r.value]));
-  // D110: the best seller's facts come before the other offers', so the cut never drops them.
-  const best = offerIdOf(current.get(BEST_SELLER_KEY));
+  // D110: the facts of the offer the campaign is about come before the other offers', so
+  // the cut never drops them. M-4: it is the calendar's own choice (./offer-choice).
+  const choice = await loadOfferChoice(profileId);
+  const best = choice?.offer.offer_id ?? offerIdOf(current.get(BEST_SELLER_KEY));
   const rank = (key: string) => {
     const i = FACT_KEYS.indexOf(key);
     if (i !== -1) return i;
@@ -405,10 +422,16 @@ export async function gatherBriefSources(
     .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
   let country: string | null = null;
   for (const f of facts.slice(0, MAX_FACTS)) {
-    const value = repr(f.value);
+    // A pointer to a channel is read as the channel's name.
+    const value =
+      f.key === WEAK_CHANNEL_KEY ? await channelNamed(profileId, f.value) : repr(f.value);
     if (value === null || value.trim() === "") continue;
     if (f.key === "legal.country") country = countryCode(f.value);
-    add("fact", f.key, `${f.key}${f.status === "inferred" ? ESTIMATE : ""} = ${value}`);
+    add(
+      "fact",
+      f.key,
+      `${f.key}${BACKGROUND_KEYS.includes(f.key) ? BACKGROUND : ""}${f.status === "inferred" ? ESTIMATE : ""} = ${value}`,
+    );
   }
 
   // The diagnosis: its strongest findings, in its own order.
@@ -554,6 +577,7 @@ export async function gatherBriefSources(
     lessons,
     carry_on: carryOn,
     can_do: customerActions((key) => current.get(key)),
+    product: choice?.offer.name ?? null,
     earlier: await earlierHooks(
       profileId,
       new Set(
@@ -582,6 +606,8 @@ Start with the idea, not the slogan:
 Hard rules:
 - Use ONLY what the sources say. Never invent numbers, prices, discounts, claims, testimonials, awards or urgency. If no F source states a price or a discount, there is none. A made-up moment may be funny or odd; what it says about the product may not be made up.
 - A fact marked (estimate), before its "=", was worked out, not stated: never say it as a fact.
+- A fact marked (background), before its "=", helps you choose the idea, the product and the ask. Never tell a viewer any of it, nor a figure from it.
+- When a source states the business's proof (positioning.proof), at least one hook shows it, exactly as it stands, and cites it.
 - A percentage, a price or how many are left goes into a hook, script, caption or closing action only when a source that hook cites states it. Code checks this.
 - Every part cites the sources it rests on, by id (F3, D1, A2…). A part with no source is not allowed, and only the ids listed may be cited. Each hook rests on at least one F, D, V or P source, never only on another business.
 - The offer is the business's OWN offer, resting on at least one F source. Never a competitor's offer.
@@ -604,7 +630,9 @@ Reply with ONLY this JSON, nothing around it:
 /** The user turn: the campaign, the boundaries and every source, by id. */
 export function renderBriefPrompt(
   g: Pick<GatheredSources, "sources" | "boundaries" | "campaign"> &
-    Partial<Pick<GatheredSources, "lessons" | "carry_on" | "can_do" | "earlier" | "refused">>,
+    Partial<
+      Pick<GatheredSources, "lessons" | "carry_on" | "can_do" | "product" | "earlier" | "refused">
+    >,
 ): string {
   const lines = [`CAMPAIGN: ${g.campaign}`, ""];
   const names = (ids: readonly HookPatternId[]) => ids.join(", ");
@@ -631,6 +659,9 @@ export function renderBriefPrompt(
     lines.push("THE OWNER'S BOUNDARIES — never cross these:");
     for (const b of g.boundaries) lines.push(`- ${b}`);
     lines.push("");
+  }
+  if (g.product) {
+    lines.push(`THE PRODUCT, unless the campaign names another: ${g.product}`, "");
   }
   if (g.can_do && g.can_do.length > 0) {
     lines.push(`WHAT A CUSTOMER CAN DO: ${g.can_do.join("; ")}. The ask is one of these.`, "");

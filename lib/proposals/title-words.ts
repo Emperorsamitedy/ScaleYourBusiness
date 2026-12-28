@@ -207,6 +207,15 @@ const siteLines = sayer("siteWords", [
   "change.reverse.engine",
 ]);
 
+/** What a win-back says of its outcomes (lib/crm/segment-proposals); the last is how it was worded once. */
+const campaignCases = sayer("customersWords", [
+  "campaign.case.winbackBase",
+  "campaign.case.downside",
+  "campaign.case.winbackUpside",
+  "campaign.case.winbackUpsideUnknown",
+  "campaign.case.winbackUpsideEarlier",
+]);
+
 /** `node` with the named texts said again, wherever they sit in it; the rest is the same object. */
 function sayNamed(node: unknown, names: ReadonlySet<string>, say: (s: string) => string): unknown {
   if (Array.isArray(node)) return node.map((x) => sayNamed(x, names, say));
@@ -258,7 +267,7 @@ interface Said {
 
 /**
  * A proposal as a screen reads it: its title in `locale`, and for a website
- * change the sentences ScaleX wrote about it. Everything else, and any words
+ * change or a win-back email the sentences ScaleX wrote about it. Everything else, and any words
  * of a person's or a model's, as stored. For the read routes only: nothing
  * said here is ever written back.
  */
@@ -266,8 +275,15 @@ export function proposalIn<P extends Said>(proposal: P, locale: AppLocale): P {
   const action = record(proposal.action);
   const title = titleIn(action, locale);
   if (title === null) return proposal;
-  if (proposal.module !== "site")
-    return { ...proposal, action: { ...action, summary: title } as P["action"] };
+  if (proposal.module !== "site") {
+    const other = { ...proposal, action: { ...action, summary: title } as P["action"] };
+    if (proposal.module === "crm" && proposal.scenario !== undefined) {
+      const crm = words(locale, "customersWords");
+      const say = (line: string) => campaignCases.say(line, crm, locale);
+      other.scenario = sayNamed(proposal.scenario, CASE_LINES, say) as P["scenario"];
+    }
+    return other;
+  }
   const tr = words(locale, "siteWords");
   // Only a title ScaleX wrote is shortened: a person's own stays as written.
   const own = siteChanges.parse(String(action.summary).trim()) !== null;

@@ -37,6 +37,7 @@ import type { BundleSource } from "../../lib/bundles/load";
 import { shortDate } from "../../lib/charts/model";
 import type { SeasonResult } from "../../lib/seasons/forecast";
 import { SeasonChart } from "../charts/SeasonChart";
+import { Figures } from "../graphs/Figures";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { num } from "../sheet/num";
@@ -261,7 +262,9 @@ function Pairs({
   onPropose,
   busyKey,
   note,
+  id,
 }: {
+  id: string;
   source: BundleSource;
   view: PatternsView;
   onPropose: (key: string) => void;
@@ -278,7 +281,7 @@ function Pairs({
   const title = tr("pairs.title", { kind });
   if (r.status === "too_few") {
     return (
-      <SheetCard className="pt-card" title={title}>
+      <SheetCard className="pt-card" title={title} id={id}>
         <p className="pt-copy">
           {tr("pairs.tooFew", { amount: amount(r.baskets) })}{" "}
           {tr("pairs.tooFewBody", { amount: amount(r.needed) })}
@@ -292,6 +295,7 @@ function Pairs({
   return (
     <SheetCard
       className="pt-card"
+      id={id}
       title={title}
       meta={tr("pairs.src", { amount: amount(r.baskets), source: source.label })}
     >
@@ -477,6 +481,7 @@ function HowFold({ view }: { view: PatternsView }) {
 export function PatternsScreen() {
   const w = useWords();
   const { tr } = w;
+  const nav = useTranslations("nav.item");
   const t = useTranslations("patterns");
   const [view, setView] = useState<PatternsView | null>(null);
   const [failed, setFailed] = useState<"signed_out" | "error" | null>(null);
@@ -497,6 +502,12 @@ export function PatternsScreen() {
   useEffect(() => {
     void load();
   }, [load]);
+  // The figure "Bought together" links to #bundles, which is only here once the data is.
+  const loaded = view !== null;
+  useEffect(() => {
+    if (loaded && window.location.hash === "#bundles")
+      document.getElementById("bundles")?.scrollIntoView();
+  }, [loaded]);
 
   const propose = async (key: string) => {
     setBusyKey(key);
@@ -541,8 +552,10 @@ export function PatternsScreen() {
 
   const r = view.seasons.result;
   const named = r.status === "ready" ? titleOf(r) : null;
-  const title = named ? tr(named.key, named) : headline(view, w);
   const sources = view.bundles.sources;
+  // The pairs' fact is the figure's own title below, so the page keeps its plain name then.
+  const paired = sources.some((s) => s.pairs.length > 0);
+  const title = named ? tr(named.key, named) : paired ? nav("patterns") : headline(view, w);
 
   return (
     <Frame title={title}>
@@ -554,8 +567,9 @@ export function PatternsScreen() {
       ) : (
         <EarlySeasons view={view} />
       )}
+      <Figures keys={["arcs"]} />
       {sources.length === 0 ? (
-        <SheetCard className="pt-card" title={tr("bundles.emptyTitle")}>
+        <SheetCard className="pt-card" id="bundles" title={tr("bundles.emptyTitle")}>
           <p className="pt-copy">
             {tr("bundles.emptyBody")}
             {view.bundles.without_lines.length > 0 &&
@@ -564,9 +578,10 @@ export function PatternsScreen() {
           </p>
         </SheetCard>
       ) : (
-        sources.map((s) => (
+        sources.map((s, i) => (
           <Pairs
             key={s.connection_id + s.kind}
+            id={i === 0 ? "bundles" : `bundles-${i + 1}`}
             source={s}
             view={view}
             onPropose={(k) => void propose(k)}

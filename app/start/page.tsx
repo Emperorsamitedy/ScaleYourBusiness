@@ -12,7 +12,9 @@ import { getTranslations } from "next-intl/server";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AssistantForm } from "../../components/watch/AssistantForm";
 import { FirstStep } from "../../components/locale/LocalePicker";
+import { assistantMannerOf, requestAssistantName } from "../../lib/assistant/name-store";
 import { AUTH_COOKIE } from "../../lib/auth/access";
 import { currentSession } from "../../lib/auth/service";
 import { profileKind } from "../../lib/ideas/keep";
@@ -57,9 +59,11 @@ export default async function StartPage() {
   }
   const journey = await journeyFor(access.account_id, access.profile_id);
 
-  const [t, tDone] = await Promise.all([
+  const [t, tDone, name, manner] = await Promise.all([
     getTranslations("journey"),
     getTranslations("intake.done"),
+    requestAssistantName(),
+    assistantMannerOf(access.profile_id),
   ]);
   const next = journey.next;
   const total = JOURNEY_STEPS.length;
@@ -157,6 +161,11 @@ export default async function StartPage() {
                 {step === "language" && status === "next" && (
                   <div className="ax gs-lang">
                     <FirstStep data={picker.data} />
+                  </div>
+                )}
+                {step === "interview" && status === "next" && (
+                  <div className="gs-assistant">
+                    <AssistantForm name={name} manner={manner} />
                   </div>
                 )}
                 {step === "interview" && open && (

@@ -55,6 +55,7 @@ import {
   activeChip,
   applyReasonChip,
   approvalNote,
+  adWhyWords,
   changeLines,
   clockWord,
   consequence,
@@ -964,7 +965,7 @@ export function QueueScreen() {
         )}
         <p className="q-breakeven">
           <span className="q-mono-label">{t("evidence.breakEven")}</span>{" "}
-          {p.scenario.breakeven_condition}
+          {adWhyWords(p.scenario.breakeven_condition, qw)}
         </p>
       </>
     );

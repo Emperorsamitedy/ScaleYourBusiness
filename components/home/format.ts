@@ -27,7 +27,7 @@ export const longDay = (d: Date, locale: AppLocale): string =>
 export const whole = (minor: number, currency: string, locale: AppLocale): string => {
   const unit = 10 ** minorUnitExponent(currency);
   const text = moneyText(Math.abs(Math.round(minor / unit)) * unit, currency, locale);
-  return minor < 0 ? `−${text}` : text;
+  return Math.round(minor / unit) < 0 ? `−${text}` : text;
 };
 
 /** A money range as a decision states it: "+€134 – +€1,238" (the queue's own wording). */

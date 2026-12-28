@@ -1,7 +1,7 @@
 // What a yes posts, orders or prepares is on the card in full, wherever it is decided.
 import { describe, expect, it } from "vitest";
 import { previewOf } from "../home/made-model";
-import { NOTHING_BEFORE, changeLines } from "./queue-model";
+import { NOTHING_BEFORE, adFacts, changeLines, readsAsWords } from "./queue-model";
 
 const eur = (amount_minor: number) => ({ amount_minor, currency: "EUR" });
 
@@ -15,6 +15,22 @@ describe("the exact words and items of a yes", () => {
     expect(previewOf(action.detail, changeLines(action))).toBe(comment);
     // A comment that belongs to no review is nobody's reply.
     expect(changeLines({ summary: "x", detail: { comment } })).toBeNull();
+  });
+
+  it("shows the exact link an email, a post or an ad goes out with, and no line without one", () => {
+    const link = "https://ember.example?utm_source=email&utm_medium=email&utm_campaign=win-back";
+    const line = { line: "Link", sub: null, before: NOTHING_BEFORE, after: link };
+    const email = { contact_ids: ["c"], what: "One email" };
+    expect(changeLines({ summary: "x", detail: { ...email, link } })).toContainEqual(line);
+    const post = { platform: "facebook", publish_at: "2026-10-20T08:00:00.000Z" };
+    expect(changeLines({ summary: "x", detail: { ...post, links: [link] } })).toContainEqual(line);
+    expect(changeLines({ summary: "x", detail: email })?.map((l) => l.line)).not.toContain("Link");
+    expect(changeLines({ summary: "x", detail: post })).toHaveLength(1);
+    const facts = (ad: object) =>
+      adFacts({ summary: "x", detail: { change: "run_ad", ad } })?.facts;
+    expect(facts({ link })).toContainEqual({ label: "Link", value: link });
+    expect(readsAsWords(link)).toBe(true); // set as text, never as a figure
+    expect(facts({})?.map((f) => f.label)).not.toContain("Link");
   });
 
   it("lists a purchase order's items, where it goes and its note", () => {

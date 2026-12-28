@@ -30,6 +30,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Figures } from "../graphs/Figures";
 import { moneyText } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { minorUnitExponent } from "../../lib/core/money";
@@ -568,6 +569,7 @@ export function HoursScreen({ cost }: { cost: HourCost | null }) {
       title={title}
       notes={lede.length > 0 ? <p className="hr-lede">{lede.join(" ")}</p> : undefined}
     >
+      <Figures keys={["hours"]} />
       <SheetCard
         className="hr-card"
         title={tr("plain.gridTitle")}

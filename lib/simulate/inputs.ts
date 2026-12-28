@@ -21,7 +21,7 @@ import { CADENCE, listChannels } from "../content/plan";
 import { listContacts, outboundPosture } from "../crm/contacts";
 import { SEGMENT_KIND, SEGMENT_MODULE } from "../crm/segment-proposals";
 import { computeSegments } from "../crm/segments";
-import { computeEconomics, perCount } from "../economics/unit-economics";
+import { computeEconomics, perCount, saleCostsBp } from "../economics/unit-economics";
 import { perUnit } from "../core/money";
 import type { ProposalRow } from "../proposals/service";
 import type { Field } from "../core/field";
@@ -243,6 +243,7 @@ export async function gatherInputs(
       computed_formula: economics.blended_margin_pct?.formula ?? null,
       stated_pct: statedPct,
       stated_basis: statedPct === null ? null : factBasis(statedMargin),
+      sale_costs_pct: saleCostsBp(economics) / 100,
     },
     aov: {
       measured_daily_minor: aovDays,

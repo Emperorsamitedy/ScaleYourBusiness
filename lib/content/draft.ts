@@ -29,6 +29,10 @@ import { withDisclosure } from "./disclosure";
 import type { DraftLessons, LessonsRecord } from "./lessons";
 import { lessonsRecord, renderLessons } from "./lessons";
 import { wordCount } from "./word-count";
+import { JOB_BRIEF } from "./jobs";
+import { placeLink } from "./links";
+import type { MarketingAnswer } from "./marketing-answers";
+import { renderAnswers } from "./marketing-answers";
 import { customerLanguageLine, withLanguage } from "../llm/language";
 import type { AppLocale } from "../i18n/locales";
 
@@ -137,6 +141,8 @@ export interface DraftResult {
     brief: string;
     /** The business's own judged posts the draft had in view, by id; absent when it had none. */
     lessons?: LessonsRecord;
+    /** M-4: the owner's marketing answers the draft had in view, by number and key. */
+    answers?: { id: string; key: string }[];
   };
 }
 
@@ -163,26 +169,34 @@ export async function draftItem(args: {
   lessons?: DraftLessons | null;
   /** D110: how the same plan's other pieces open (openingLine); absent, nothing is said about them. */
   openings?: readonly string[];
+  /** M-4: the owner's marketing answers (./marketing-answers); absent or empty, nothing is said. */
+  answers?: readonly MarketingAnswer[];
   llm?: DraftLlm;
 }): Promise<DraftResult> {
   const llm = args.llm ?? liveDraftLlm;
   const lessons = args.lessons ?? null;
+  const answers = args.answers ?? [];
   const brief =
     `Format: ${args.item.format}. Channel: ${JSON.stringify(args.item.channel_label)}. ` +
-    `Scheduled for ${args.item.date}. Focus: ${args.item.focus}. Brief: ${args.item.brief}`;
+    `Scheduled for ${args.item.date}. Focus: ${args.item.focus}. Brief: ${args.item.brief}` +
+    (args.item.job ? ` ${JOB_BRIEF[args.item.job]}` : "") +
+    // M-7: the link is put in by code, so its tags arrive exactly as they are shown.
+    (args.item.link ? " A link to the website is added at the end: don't write one." : "");
   const system = withLanguage(
     [
       SYSTEM_BASE,
       ...(args.kind === "post" ? [POST_RULES] : []),
       renderVoiceCard(args.card),
+      ...(answers.length > 0 ? [renderAnswers(answers)] : []),
       ...(lessons ? [renderLessons(lessons)] : []),
       ...(args.openings && args.openings.length > 0 ? [openingsPart(args.openings)] : []),
     ].join("\n\n"),
     customerLanguageLine(args.language),
   );
   const { text } = await llm({ system, user: brief, accountId: args.accountId });
-  const body = text.trim();
-  if (body === "") throw new Error("the draft came back empty");
+  const written = text.trim();
+  if (written === "") throw new Error("the draft came back empty");
+  const body = args.item.link ? placeLink(written, args.item.link) : written;
   return {
     body: withDisclosure(args.kind, body),
     provenance: {
@@ -190,6 +204,7 @@ export async function draftItem(args: {
       voice_card: args.card,
       brief,
       ...(lessons ? { lessons: lessonsRecord(lessons) } : {}),
+      ...(answers.length > 0 ? { answers: answers.map(({ id, key }) => ({ id, key })) } : {}),
     },
   };
 }

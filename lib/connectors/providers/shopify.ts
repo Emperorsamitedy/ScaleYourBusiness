@@ -505,6 +505,25 @@ const CREDENTIALS_REFUSED =
 const PERMISSION_MISSING =
   "shopify: the app is missing a permission. In its Versions, add read_orders and read_products under Scopes, choose Release, then accept the change in Shopify";
 
+/**
+ * The app holds read_orders, but orders are protected customer data and the
+ * app hasn't asked for them (Settings, Access requests in the Dev Dashboard).
+ */
+const ORDERS_PROTECTED =
+  "shopify: the app isn't allowed to read orders yet. In its Settings, choose Manage beside the protected customer data, then Request access";
+
+/**
+ * Pure: Shopify withheld protected data other than a customer's: "This app is
+ * not approved to access the Order object. See …/protected-customer-data". A
+ * refused customer keeps its own handling (customerDataRefused).
+ */
+export function ordersProtected(message: string): boolean {
+  return (
+    /not approved to access|protected[ -]customer[ -]data/i.test(message) &&
+    !/(?:not approved to access the|access denied for) customers?\b/i.test(message)
+  );
+}
+
 /** The sentence for a refused token request. A code may come as JSON or inside a page. */
 async function tokenRefusal(response: ShopifyResponse): Promise<string> {
   const body = await (
@@ -624,7 +643,8 @@ async function graphql(
       );
     }
     if (response.status === 403) {
-      throw new ProviderError(PERMISSION_MISSING);
+      const said = (await response.text?.().catch(() => "")) ?? "";
+      throw new ProviderError(ordersProtected(said) ? ORDERS_PROTECTED : PERMISSION_MISSING);
     }
     if ((response.status === 429 || response.status >= 500) && attempt < SHOPIFY_MAX_ATTEMPTS) {
       await ctx.sleep(backoffMs(attempt));
@@ -650,6 +670,7 @@ async function graphql(
       const message = errors
         .map((e) => (typeof e?.message === "string" ? e.message : "unknown error"))
         .join("; ");
+      if (ordersProtected(message)) throw new ProviderError(ORDERS_PROTECTED);
       // A scope taken off after connecting. Customer data keeps its own handling (customerDataRefused).
       if (/required access/i.test(message) && !/customer/i.test(message)) {
         throw new ProviderError(PERMISSION_MISSING);

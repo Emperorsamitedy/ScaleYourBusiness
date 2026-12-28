@@ -144,6 +144,3 @@ export function dateOrderExample(order: "dmy" | "mdy", locale: AppLocale): strin
     timeZone: "UTC",
   });
 }
-
-/** GOOGLE_NEEDS (lib/google-business/words.ts), in order, as "reviews.google.needs" keys them. */
-export const GOOGLE_NEED_KEYS = ["approval", "signIn", "location"] as const;

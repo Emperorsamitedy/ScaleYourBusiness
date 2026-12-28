@@ -6,11 +6,11 @@
 // permission can change campaigns, budgets and ads, even though SYB reads
 // with it every day and changes anything only through a proposal the owner
 // approves. The section says that plainly, renders the registry's consent
-// lines verbatim, states Google's access level for SYB honestly (test
-// accounts only until Google approves more), names exactly which keys are
-// missing when it isn't set up, asks for a typed word before sending the
-// owner to Google, lets them pick an ad account when they reach several,
-// and revokes in one confirmed click.
+// lines verbatim, says when Google still refuses real ad accounts, asks for a
+// typed word before sending the owner to Google, lets them pick an ad account
+// when they reach several, and revokes in one confirmed click. When the server
+// isn't set up it says only that it isn't available yet: what is missing there
+// is /ops' to say (lib/ops/readiness).
 //
 // The words are the "connections.googleAds" catalogue, sharing the plain
 // verbs with "connections.google". The word to
@@ -22,8 +22,12 @@ import { isGoogleAdsReason } from "../../lib/google-ads/reasons";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { heldAt, reasonAt } from "./fix";
+import { nowKey } from "./openings";
 import { bold, useCn, useSaid } from "./useCn";
-import { storedDay } from "./words";
+import { joinSentences, storedDay } from "./words";
 
 export interface GoogleAdsView {
   label: string;
@@ -44,9 +48,6 @@ export interface GoogleAdsView {
   last_read: { at: string; error: string | null } | null;
   pick: { id: string; name: string; currency: string; manager: boolean }[] | null;
 }
-
-/** Google's published daily operation caps per access level (access-levels page, 2026-11-08). */
-const DAILY_OPS: Readonly<Record<string, number>> = { explorer: 2880, basic: 15000 };
 
 function readReturn(): { kind: string; reason: string | null } | null {
   const q = new URLSearchParams(window.location.search);
@@ -76,6 +77,9 @@ async function call(path: string, method: "POST" | "DELETE", body: unknown) {
 /** "1234567890" → "123-456-7890", the way Google Ads shows a customer id. */
 const dashed = (id: string) => id.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
 
+/** The title of this section: links lead to it. */
+const TITLE = "cn-gads-title";
+
 export function GoogleAdsSection({
   view,
   onChanged,
@@ -85,7 +89,11 @@ export function GoogleAdsSection({
 }) {
   const { t, locale } = useCn("connections.googleAds");
   const { t: tg } = useCn("connections.google");
+  const { t: tc } = useCn();
   const said = useSaid();
+  const steps = useSteps();
+  /** Where a sign-in that came back without connecting is put right. */
+  const [fix, setFix] = useState<FixPoint | null>(null);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -95,25 +103,32 @@ export function GoogleAdsSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const connectedNow = () => joinSentences([t("connected"), tc(nowKey("google_ads"))], locale);
+  const showStep = (step: FixStep) => {
+    setOpen(true);
+    steps.show(step);
+  };
+
   useEffect(() => {
     const back = readReturn();
     if (back === null) return;
     clearReturn();
-    if (back.kind === "connected") setNotice(t("connected"));
+    if (back.kind === "connected") setNotice(connectedNow());
     else if (back.kind === "pick") setNotice(t("signedInPick"));
-    else if (back.kind === "cancelled") setNotice(tg("youCancelled"));
-    // A code from the closed set, never text from the URL (lib/google-ads/reasons).
-    else setError(t(isGoogleAdsReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
+    else if (back.kind === "cancelled") {
+      setNotice(tg("youCancelled"));
+    } else {
+      // A code from the closed set, never text from the URL.
+      setError(t(isGoogleAdsReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
+      setFix(reasonAt(back.reason));
+    }
   }, []);
 
   const c = view.connection;
   const status = (s: string) => (tg.has(`status.${s}`) ? tg(`status.${s}`) : s);
   const confirmed = consentWordMatches(typed);
-  const level = view.access_level;
-  const levelWords =
-    level === null
-      ? t("accessLevel.unknown")
-      : t(`accessLevel.${level}`, { ops: (DAILY_OPS[level] ?? 0).toLocaleString(locale) });
+  /** Google lets ScaleX into real ad accounts; not stated counts as not yet. */
+  const realAccounts = view.access_level !== null && view.access_level !== "test";
 
   const finish = async () => {
     setBusy(true);
@@ -123,7 +138,7 @@ export function GoogleAdsSection({
         customer_id: picked,
       });
       if (!out.ok) setError(out.error !== null ? said(out.error) : tg("connectFailed"));
-      else setNotice(t("connected"));
+      else setNotice(connectedNow());
       await onChanged();
     } catch {
       setError(tg("unreachable"));
@@ -163,12 +178,32 @@ export function GoogleAdsSection({
     }
   };
 
+  const granting = c === null && view.pick === null && view.configured && open;
+  if (c === null && !view.configured) return <NotAvailable titleId={TITLE} label={view.label} />;
+
+  const consent = (
+    <ConsentFold of="google_ads" open={c === null && open}>
+      <p className="cn-note">{t("nothingWritten")}</p>
+      {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
+      <p className="cn-note">{t("whatItCanDo")}</p>
+      <ul className="cn-consent">
+        {view.consent.map((line) => (
+          <li key={line}>
+            <span className="cn-consent-why">{said(line)}</span>
+            <span className="cn-scope">{view.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={view.consent} />
+      {c === null && <p className="cn-note">{tg("googleScreen")}</p>}
+    </ConsentFold>
+  );
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-gads-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby={TITLE}>
         <header className="cs-head cn-write-head">
           <div>
-            <h2 className="cs-title" id="cn-gads-title">
+            <h2 className="cs-title" id={TITLE}>
               {view.label}
             </h2>
             <p className="cn-wp-state">
@@ -177,9 +212,7 @@ export function GoogleAdsSection({
                     day: storedDay(c.created_at, locale),
                     status: status(c.status),
                   })
-                : view.configured
-                  ? tg("notGranted")
-                  : tg("notSetUpYet")}
+                : tg("notGranted")}
             </p>
           </div>
           {c === null && view.pick === null && view.configured && (
@@ -193,36 +226,10 @@ export function GoogleAdsSection({
               {open ? tg("close") : tg("connect")}
             </button>
           )}
-          {c === null && !view.configured && (
-            <button type="button" className="ghost" disabled>
-              {tg("connect")}
-            </button>
-          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="google_ads" open={c === null && open}>
-              <p className="cn-note">{t("nothingWritten")}</p>
-              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
-              <p className="cn-note">{t("whatItCanDo")}</p>
-              <ul className="cn-consent">
-                {view.consent.map((line) => (
-                  <li key={line}>
-                    <span className="cn-consent-why">{said(line)}</span>
-                    <span className="cn-scope">{view.scope}</span>
-                  </li>
-                ))}
-              </ul>
-              <ConsentRecord lines={view.consent} />
-              <dl className="cn-facts">
-                <dt>{t("accessLevel.title")}</dt>
-                <dd>{levelWords}</dd>
-              </dl>
-              {!view.configured && view.missing.length > 0 && (
-                <p className="cn-note">{t("notSetUp", { keys: view.missing.join(", ") })}</p>
-              )}
-              {c === null && <p className="cn-note">{tg("googleScreen")}</p>}
-            </ConsentFold>
+            {!granting && consent}
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
@@ -240,7 +247,16 @@ export function GoogleAdsSection({
                     {view.last_read ? storedDay(view.last_read.at, locale) : tg("fact.notYet")}
                   </dd>
                 </dl>
-                {c.last_error && <p className="cn-error">{said(c.last_error)}</p>}
+                {c.last_error && (
+                  <div className="cn-wrong">
+                    <p className="cn-error">{said(c.last_error)}</p>
+                    <FixSteps
+                      id="google_ads"
+                      point={heldAt(c.status, c.last_error)}
+                      written={<SignInSteps id="google_ads" platform="Google" />}
+                    />
+                  </div>
+                )}
                 <div className="cn-acts">
                   {confirmRevoke ? (
                     <>
@@ -315,40 +331,49 @@ export function GoogleAdsSection({
                 </div>
               </div>
             )}
-            {c === null && view.pick === null && view.configured && open && (
+            {granting && (
               <div className="cn-wp-detail" id="cn-grant-gads">
-                <form
-                  className="cn-form"
-                  method="post"
-                  action="/api/connections/google-ads/start"
-                  onSubmit={() => setLeaving(true)}
+                <WithSteps
+                  id="google_ads"
+                  steps={steps}
+                  written={<SignInSteps id="google_ads" platform="Google" />}
+                  note={realAccounts ? null : <p className="cn-note">{t("accessLevel.test")}</p>}
                 >
-                  <label className="cn-field">
-                    <span className="cn-field-label">
-                      {tg.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-                    </span>
-                    <input
-                      className="cn-input"
-                      type="text"
-                      name="confirmation"
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={typed}
-                      onChange={(e) => setTyped(e.target.value)}
-                      // Locked, not disabled: a disabled field is left out of the form it submits.
-                      readOnly={leaving}
-                    />
-                  </label>
-                  <button className="next" type="submit" disabled={leaving || !confirmed}>
-                    {leaving ? tg("opening") : t("signIn")}
-                  </button>
-                </form>
+                  {consent}
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/google-ads/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <label className="cn-field">
+                      <span className="cn-field-label">
+                        {tg.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+                      </span>
+                      <input
+                        className="cn-input"
+                        type="text"
+                        name="confirmation"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={typed}
+                        onChange={(e) => setTyped(e.target.value)}
+                        // Locked, not disabled: a disabled field is left out of the form it submits.
+                        readOnly={leaving}
+                      />
+                    </label>
+                    <button className="next" type="submit" disabled={leaving || !confirmed}>
+                      {leaving ? tg("opening") : t("signIn")}
+                    </button>
+                  </form>
+                </WithSteps>
               </div>
             )}
             {error !== null && (
-              <p className="cn-error" role="alert">
-                {error}
-              </p>
+              <div role="alert">
+                <p className="cn-error">{error}</p>
+                {c === null && <FixNote id="google_ads" point={fix} onStep={showStep} />}
+              </div>
             )}
             {notice !== null && (
               <p className="cn-notice" aria-live="polite">

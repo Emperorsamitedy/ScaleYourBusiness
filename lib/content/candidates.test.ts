@@ -427,7 +427,7 @@ describe("P6-03 — proposing three candidates", () => {
     expect(prompts).toHaveLength(3);
     for (const prompt of prompts) {
       expect(prompt).toContain("Sourdough bread and pastries");
-      expect(prompt).toContain("Its best seller: Rye sourdough loaf.");
+      expect(prompt).toContain("The product to show: Rye sourdough loaf.");
       expect(prompt).toContain("What 48 hours does to flour");
       expect(prompt).not.toContain("SCRAPED-FROM-THE-WEB");
     }

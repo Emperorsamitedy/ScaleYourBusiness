@@ -102,6 +102,10 @@ describe("what a brief was written from", () => {
     const sold = read(`offers.${id}.volume_period (estimate) = 746`);
     expect(sold).toMatch(/^Mug · .+: 746 \(estimate\)$/);
     expect(sold).not.toContain(id);
+    // Background is the model's instruction, not something the owner reads.
+    const ads = read("marketing.past_ad_result (background) = No orders came");
+    expect(ads).toMatch(/: No orders came$|\? No orders came$/);
+    expect(ads).not.toContain("background");
   });
 
   it("reads an ad's line and a competitor's, and keeps their own words", () => {

@@ -101,16 +101,16 @@ export function classifyStripeKey(secret: string): StripeKeyKind {
   if (key.startsWith("rk_live_")) return "restricted_live";
   if (key.startsWith("sk_")) {
     throw new ProviderError(
-      "that is a full-access secret key, which can move money. Create a restricted key with read access instead",
+      "that is a full-access secret key, which can move money. Create another secret key in Stripe with custom permissions instead",
     );
   }
   if (key.startsWith("pk_")) {
     throw new ProviderError(
-      "that is a publishable key, which cannot read payments. Create a restricted key instead",
+      "that is a publishable key, which cannot read payments. Create a secret key in Stripe with custom permissions instead",
     );
   }
   throw new ProviderError(
-    "that doesn't look like a Stripe restricted key. They start with rk_test_ or rk_live_",
+    "that doesn't look like a Stripe key with custom permissions. They start with rk_test_ or rk_live_",
   );
 }
 

@@ -42,7 +42,7 @@ import { and, eq, ne } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, connections, decisionLog } from "../../db/schema";
 import type { DateOrder } from "../bookings/parse";
-import { parseDateTime, parseDelimited, slashEvidence } from "../bookings/parse";
+import { detectDelimiter, parseDateTime, parseDelimited, slashEvidence } from "../bookings/parse";
 import { upsertObservations } from "../connectors/service";
 import type { Observation } from "../connectors/provider";
 import type { DecimalStyle } from "../core/money";
@@ -61,6 +61,8 @@ export const BALANCE_IMPORT_LIMITS = {
   max_bytes: 2_000_000,
   /** Days one statement may cover, first row to the day it runs to. */
   max_days: 400,
+  /** Lines a bank may put above its header row (its name, the account, the period). */
+  max_lines_above: 20,
 } as const;
 
 /**
@@ -217,6 +219,28 @@ export function mapBalanceHeader(header: readonly string[]): Record<BalanceRole,
   return out;
 }
 
+/**
+ * Pure: the file from its header row on. Many banks write a few lines above
+ * it, so up to `max_lines_above` are passed over until a row names a date and
+ * an amount or a balance. Each line is split by its own separator: a line above
+ * may hold none, or another one. With no such row the file is returned whole,
+ * and is refused by what its first row lacks.
+ */
+export function fromHeader(text: string): string {
+  let start = 0;
+  for (let n = 0; n <= BALANCE_IMPORT_LIMITS.max_lines_above && start < text.length; n++) {
+    const line = /^[^\r\n]*/.exec(text.slice(start, start + 10_000))![0];
+    const cells = parseDelimited(line, detectDelimiter(line))[0] ?? [];
+    const col = mapBalanceHeader(cells);
+    if (col.date !== -1 && (col.balance !== -1 || mapMoneyInHeader(cells) !== null)) {
+      return text.slice(start);
+    }
+    start += line.length;
+    start += text.startsWith("\r\n", start) ? 2 : 1;
+  }
+  return text;
+}
+
 const DAY_MS = 86_400_000;
 const addDay = (day: string, n: number) =>
   new Date(Date.parse(`${day}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
@@ -237,7 +261,7 @@ export function statementBalances(
   if (!isIsoCurrency(currency)) {
     throw new BalanceImportError("say which currency the account is in (three letters, e.g. EUR)");
   }
-  const text = csv.charCodeAt(0) === 0xfeff ? csv.slice(1) : csv;
+  const text = fromHeader(csv.charCodeAt(0) === 0xfeff ? csv.slice(1) : csv);
   const rows = parseDelimited(text).filter((r) => r.some((c) => c.trim() !== ""));
   if (rows.length < 2) throw new BalanceImportError("the file needs a header row and one row");
   if (rows.length - 1 > BALANCE_IMPORT_LIMITS.max_rows) {

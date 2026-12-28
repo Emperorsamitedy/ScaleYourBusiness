@@ -19,6 +19,7 @@ import { moneyText } from "../sheet/num";
 import { englishTr } from "../../lib/i18n/tr";
 import type { Tr } from "../../lib/i18n/tr";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { ShowMeHow } from "./ConnectSteps";
 import { FilePick } from "./FilePick";
 import { useCn } from "./useCn";
 import { IMPORT_SAMPLES, calendarDay, dateOrderExample, joinSentences } from "./words";
@@ -148,6 +149,7 @@ export function BankStatementSection() {
         <Fold className="cn-fold">
           <p>{t("lede")}</p>
         </Fold>
+        <ShowMeHow id="bank_statement" />
 
         <form className="cn-form" onSubmit={(e) => void submit(e)}>
           <label className="cn-field">

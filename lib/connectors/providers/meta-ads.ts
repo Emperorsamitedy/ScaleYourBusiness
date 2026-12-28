@@ -26,7 +26,9 @@
 // Meta attributes to the ads. Since P3-22a also, per campaign: spend and
 // the purchase VALUE Meta attributes (action_values), keyed by campaign id
 // with its current name as a label, so a campaign's return on ad spend can
-// be computed from measured days. Same read scope (ads_read), same path. Meta reports purchases under overlapping
+// be computed from measured days; and, from the same call, how many
+// purchases that value came from (actions), so two campaigns can be told
+// apart from luck. Same read scope (ads_read), same path. Meta reports purchases under overlapping
 // action types, so they are never summed: omni_purchase is used when
 // present, then purchase, then the pixel's purchase event. Meta keeps
 // attributing conversions for days after a click, so every sync re-reads
@@ -281,6 +283,8 @@ export interface MetaCampaignRow {
   campaign_name: string;
   spend: string;
   currency: string;
+  /** What Meta counts under actions: the purchases behind the value. */
+  actions?: MetaAction[];
   action_values: MetaAction[];
 }
 
@@ -294,8 +298,8 @@ export function purchaseValueFrom(values: readonly MetaAction[]): string | null 
 }
 
 /**
- * Per-campaign spend and attributed purchase value, one pair per campaign
- * per day Meta reported (a campaign that didn't run reports nothing — that
+ * Per-campaign spend, attributed purchase value and purchases, one of each
+ * per campaign per day Meta reported (a campaign that didn't run reports nothing — that
  * day is not "measured" for it). Money in minor units of the account
  * currency; a row in another currency is an error, never a blend (rule 1).
  */
@@ -350,10 +354,28 @@ export function aggregateCampaignInsights(
         value_minor: value,
         observed_at: observedAt,
       },
+      {
+        metric_key: "ad_purchases.campaign.daily",
+        period_date: row.date,
+        dimensions: { campaign_ref: row.campaign_id, campaign_name: row.campaign_name },
+        value_num: purchasesFrom(row.actions ?? []),
+        observed_at: observedAt,
+      },
     );
   }
   return out;
 }
+
+/** Meta's action list, entries without a type or a value left out. */
+const actionsOf = (list: unknown): MetaAction[] =>
+  Array.isArray(list)
+    ? list.flatMap((a) => {
+        const v = a as { action_type?: unknown; value?: unknown } | null;
+        return typeof v?.action_type === "string" && typeof v.value === "string"
+          ? [{ action_type: v.action_type, value: v.value }]
+          : [];
+      })
+    : [];
 
 function parseCampaignRow(value: unknown, fallbackCurrency: string): MetaCampaignRow {
   const r = value as {
@@ -362,6 +384,7 @@ function parseCampaignRow(value: unknown, fallbackCurrency: string): MetaCampaig
     campaign_name?: unknown;
     spend?: unknown;
     account_currency?: unknown;
+    actions?: unknown;
     action_values?: unknown;
   } | null;
   if (!r || typeof r.date_start !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date_start)) {
@@ -370,14 +393,6 @@ function parseCampaignRow(value: unknown, fallbackCurrency: string): MetaCampaig
   if (typeof r.campaign_id !== "string" || !/^\d+$/.test(r.campaign_id)) {
     throw new ProviderError("meta: a campaign insights row is missing its campaign id");
   }
-  const values = Array.isArray(r.action_values)
-    ? r.action_values.flatMap((a) => {
-        const v = a as { action_type?: unknown; value?: unknown } | null;
-        return typeof v?.action_type === "string" && typeof v.value === "string"
-          ? [{ action_type: v.action_type, value: v.value }]
-          : [];
-      })
-    : [];
   return {
     date: r.date_start,
     campaign_id: r.campaign_id,
@@ -385,7 +400,8 @@ function parseCampaignRow(value: unknown, fallbackCurrency: string): MetaCampaig
       typeof r.campaign_name === "string" ? r.campaign_name.slice(0, 200) : r.campaign_id,
     spend: typeof r.spend === "string" ? r.spend : "0",
     currency: typeof r.account_currency === "string" ? r.account_currency : fallbackCurrency,
-    action_values: values,
+    actions: actionsOf(r.actions),
+    action_values: actionsOf(r.action_values),
   };
 }
 
@@ -399,19 +415,11 @@ function parseInsightRow(value: unknown, fallbackCurrency: string): MetaInsightR
   if (!r || typeof r.date_start !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.date_start)) {
     throw new ProviderError("meta: an insights row is missing its date");
   }
-  const actions = Array.isArray(r.actions)
-    ? r.actions.flatMap((a) => {
-        const action = a as { action_type?: unknown; value?: unknown } | null;
-        return typeof action?.action_type === "string" && typeof action.value === "string"
-          ? [{ action_type: action.action_type, value: action.value }]
-          : [];
-      })
-    : [];
   return {
     date: r.date_start,
     spend: typeof r.spend === "string" ? r.spend : "0",
     currency: typeof r.account_currency === "string" ? r.account_currency : fallbackCurrency,
-    actions,
+    actions: actionsOf(r.actions),
   };
 }
 
@@ -516,7 +524,8 @@ export function createMetaAdsProvider(options: MetaProviderOptions = {}): Provid
           throw new ProviderError("meta: more campaign insights pages than one sync reads");
         }
         const body = await metaGet(ctx, cred, "insights", {
-          fields: "campaign_id,campaign_name,spend,action_values,account_currency,date_start",
+          fields:
+            "campaign_id,campaign_name,spend,actions,action_values,account_currency,date_start",
           level: "campaign",
           time_increment: "1",
           time_range: JSON.stringify({ since: dayString(plan.start), until: dayString(plan.end) }),

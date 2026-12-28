@@ -166,6 +166,13 @@ function sayValue(name: string, value: string | number, tr: Tr): string | number
 /** The class name a sync stores before the message ("ProviderError: …"). */
 const NAMED = /^([A-Za-z]*Error): ([\s\S]+)$/;
 
+/** Pure: which of SYB's own sentences this is ("source.stripeRejected"), or null when it is none. */
+export function serverKey(text: string): string | null {
+  const named = NAMED.exec(text);
+  const parsed = (named ? parseServer(named[2] as string) : null) ?? parseServer(text);
+  return parsed === null ? null : parsed.key.replace(/^said\./, "");
+}
+
 /**
  * A server sentence in the reader's language: said again from the
  * catalogue when it is one of SYB's own, and shown as it came when it is

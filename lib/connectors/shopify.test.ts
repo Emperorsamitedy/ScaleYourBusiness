@@ -22,6 +22,7 @@ import { describe, expect, it } from "vitest";
 import type { Observation, Provider, PullPage } from "./provider";
 import { ProviderError } from "./provider";
 import { parseServer } from "../../components/connections/server-words";
+import { refusedAt } from "../../components/connections/fix";
 import type { ShopifyOrder } from "./providers/shopify";
 import {
   SHOPIFY_API_VERSION,
@@ -30,6 +31,7 @@ import {
   SHOPIFY_MAX_ATTEMPTS,
   SHOPIFY_QUERIES,
   marketingSearch,
+  ordersProtected,
   SHOPIFY_REREAD_DAYS,
   aggregateOrders,
   createShopifyProvider,
@@ -275,6 +277,40 @@ describe("P2-14 — connecting reads the real scopes", () => {
     });
     const error = await provider.pull(FAKE_SHOPIFY_SECRET, null, NOW).catch((e: unknown) => e);
     expect(parseServer((error as Error).message)?.key).toBe("said.source.shopifyMissing");
+  });
+
+  it("orders kept back as protected data have their own refusal, at the step that asks for them", async () => {
+    const refusal = (what: string) => ({
+      data: null,
+      errors: [
+        {
+          message: `This app is not approved to access the ${what} object. See https://shopify.dev/docs/apps/launch/protected-customer-data for more details.`,
+          extensions: { code: "ACCESS_DENIED" },
+        },
+      ],
+    });
+    const page = "[API] This app is not approved to access endpoints with protected customer data.";
+    for (const answer of [
+      shopifyJson(200, refusal("Order")),
+      { status: 403, json: async () => ({ errors: page }), text: async () => page },
+    ]) {
+      const { provider } = shopify({
+        respond: (call) => (call.query?.startsWith("query Orders") ? answer : null),
+      });
+      const error = await provider.pull(FAKE_SHOPIFY_SECRET, null, NOW).catch((e: unknown) => e);
+      const { message } = error as Error;
+      expect(parseServer(message)?.key).toBe("said.source.shopifyProtected");
+      expect(refusedAt(`ProviderError: ${message}`)).toBe("customer_data");
+    }
+    // A plain 403 is still a missing permission, and a customer kept back is not an order.
+    const { provider } = shopify({
+      respond: (call) => (call.query?.startsWith("query Orders") ? shopifyJson(403, {}) : null),
+    });
+    const plain = await provider.pull(FAKE_SHOPIFY_SECRET, null, NOW).catch((e: unknown) => e);
+    expect(refusedAt((plain as Error).message)).toBe("permissions");
+    expect(ordersProtected(refusal("Order").errors[0]!.message)).toBe(true);
+    expect(ordersProtected(refusal("Customer").errors[0]!.message)).toBe(false);
+    expect(ordersProtected("Access denied for customer field. Required access: x")).toBe(false);
   });
 
   it("Shopify being down is not called a wrong secret", async () => {

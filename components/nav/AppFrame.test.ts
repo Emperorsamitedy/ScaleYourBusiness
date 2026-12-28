@@ -52,6 +52,7 @@ const COUNTS: NavCounts = {
   connections: 0,
   needs_reconnect: 0,
   support_open: 0,
+  plan_waiting: 0,
   size_band: null,
   stock: false,
   team: false,
@@ -126,11 +127,11 @@ describe("app navigation", () => {
       sideSections(place, GROUPS).map((s) => [s.title, s.items.map((i) => i.label)]);
     expect(listed("grow")).toEqual([
       [null, ["All tools"]],
-      ["marketing", ["Posts", "Ads and videos", "Website", "Test an idea"]],
+      ["marketing", ["Marketing plan", "Posts", "Ads and videos", "Website", "Test an idea"]],
       ["customers", ["Customer list", "Reviews", "Abandoned carts", "Business deals", "Messages"]],
     ]);
     expect(listed("insights")).toEqual([
-      ["doing", ["Report", "Watching", "Goals"]],
+      ["doing", ["Report", "Charts", "Watching", "Goals"]],
       [
         "running",
         ["Cash flow", "Payments", "Stock", "Trading hours", "Team cover", "Seasons & bundles"],
@@ -304,6 +305,7 @@ describe("app navigation", () => {
       connections: 0,
       needs_reconnect: 0,
       support_open: 0,
+      plan_waiting: 0,
       size_band: null,
       stock: false,
       team: false,
@@ -334,6 +336,7 @@ describe("app navigation", () => {
       connections: 1,
       needs_reconnect: 0,
       support_open: 0,
+      plan_waiting: 0,
       size_band: null,
       stock: true,
       team: false,
@@ -374,6 +377,7 @@ describe("several businesses and the team", () => {
     connections: 0,
     needs_reconnect: 0,
     support_open: 0,
+    plan_waiting: 0,
     size_band: null,
     stock: false,
     team: false,

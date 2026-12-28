@@ -4,8 +4,8 @@ on:
   push:
   pull_request:
 
-# Three jobs side by side, each with its own database: the same checks as one
-# job after another, in about half the time (5 minutes, was 10).
+# Jobs side by side, each with its own database: the same checks as one job
+# after another. The tests run in ten parts, so an answer comes in minutes.
 jobs:
   checks:
     runs-on: ubuntu-latest
@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -97,8 +97,8 @@ jobs:
       - name: Apply migrations
         run: npm run db:migrate
 
-      - name: Tests (part ${{ matrix.part }} of 3)
-        run: npm test -- --shard=${{ matrix.part }}/3
+      - name: Tests (part ${{ matrix.part }} of 10)
+        run: npm test -- --shard=${{ matrix.part }}/10
 
   build:
     runs-on: ubuntu-latest

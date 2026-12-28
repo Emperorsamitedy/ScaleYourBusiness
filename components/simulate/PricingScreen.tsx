@@ -47,6 +47,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
+import { Figures } from "../graphs/Figures";
 import { minorUnitExponent } from "../../lib/core/money";
 import { moneyFig, moneyText, num } from "../sheet/num";
 import { SimTabs } from "./SimTabs";
@@ -556,6 +557,14 @@ export function PricingScreen() {
             exact={exact}
             setExact={setExact}
             exactNote={exactNote}
+          />
+        )}
+        {/* A service has no costs and sales of its own on record, so only an offer has these. */}
+        {item?.key.startsWith("offer:") && (
+          <Figures
+            keys={["map", "price"]}
+            subject={item.key.slice("offer:".length)}
+            className="two"
           />
         )}
         {cmp && cmp.results.length > 0 ? (

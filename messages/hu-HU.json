@@ -92,7 +92,9 @@
       "erasure": "A vállalkozás törlése",
       "home": "Kezdőlap",
       "grow": "Minden eszköz",
-      "settings": "Beállítások"
+      "settings": "Beállítások",
+      "plan": "Marketingterv",
+      "charts": "Ábrák"
     },
     "count": {
       "paused": "{count} szüneteltetve",
@@ -130,7 +132,8 @@
       "connect": "Ön ezeket használja. Kapcsolja össze őket",
       "putAway": "Erre ne emlékeztessen többet: {name}",
       "summary": "A heti összefoglalóját elküldtük: {date}",
-      "summaryNew": "A heti összefoglalóját elküldtük"
+      "summaryNew": "A heti összefoglalóját elküldtük",
+      "plan": "{count, plural, one {A marketingterv Önre vár} other {# marketingterv vár Önre}}"
     },
     "place": {
       "decisions": "Döntések"
@@ -1229,28 +1232,6 @@
         "colNoShows": "Meg nem jelenések",
         "colLate": "Késői lemondások",
         "colMissed": "Elmaradt, értéke ({currency})"
-      },
-      "ads": {
-        "label": "Hirdetések · az utolsó {count, plural, one {# nap} other {# nap}}",
-        "titleNone": "Minden kampány visszahozza a költségét",
-        "titleLosing": "{count, plural, one {# kampány többe kerül, mint amennyit visszahoz} other {# kampány többe kerül, mint amennyit visszahoz}}",
-        "window": "Meta Ads · {from}-{to}",
-        "windowPlatforms": "{platforms} · {from}-{to}",
-        "derivedFrom": "<word>{derived}</word> a Meta saját hozzárendeléséből",
-        "derivedFromPlatforms": "<word>{derived}</word> minden platform saját hozzárendeléséből",
-        "foot": "Megtérülés = a vásárlási érték, amelyet a Meta a kampánynak tulajdonít ÷ a költése. {even} alatt a Meta saját számítása szerint is pénzt veszít: ennél a határnál javaslok szüneteltetést.",
-        "footPlatforms": "Megtérülés = az érték, amelyet a platform a kampánynak tulajdonít ÷ a költése. {even} alatt az adott platform saját számítása szerint is pénzt veszít: ennél a határnál javaslok szüneteltetést.",
-        "keySpent": "Költés",
-        "keyBack": "Visszahozott, a Meta szerint",
-        "keyBackPlatforms": "Visszahozott, a platform szerint",
-        "colCampaign": "Kampány",
-        "colSpentBack": "Költés és visszahozott érték",
-        "colReturn": "Megtérülés",
-        "colFlag": "Jelzés",
-        "cellSpentBack": "Költés / visszahozott",
-        "spentBack": "{spent} költés · {back} visszahozott",
-        "losing": "Veszteséges",
-        "paysBack": "Megtérül"
       }
     },
     "stockHistory": {
@@ -1268,6 +1249,80 @@
       "unchanged": "változatlan",
       "down": "{amount} csökkenés",
       "up": "{amount} növekedés"
+    },
+    "told": {
+      "sales": {
+        "name": "Az eladásai egy szokásos naphoz képest",
+        "usual": "Az eladások a szokásosak: {amount} az elmúlt {count, plural, one {# nap} other {# nap}} alatt",
+        "learning": "{amount} értékben adott el az elmúlt {count, plural, one {# nap} other {# nap}} alatt",
+        "under": "{amount} összeggel kevesebb a szokásosnál, {count, plural, one {# nap} other {# nap}} alatt",
+        "over": "{amount} összeggel több a szokásosnál, {count, plural, one {# nap} other {# nap}} alatt",
+        "back": "Az eladások {count, plural, one {# csendes nap} other {# csendes nap}} után újra a szokásosak",
+        "whyLearning": "Lex ettől a naptól tudja, mi a szokásos Önnél: {date}.",
+        "range": "általában {low} és {high} között",
+        "key": "A színezett sáv az, ami az adott hétköznapon szokásos.",
+        "next": "Nézze meg, mit vett észre Lex"
+      },
+      "week": {
+        "name": "A múlt hét az azt megelőző héthez képest",
+        "usual": "Szokásos hét: {amount}",
+        "up": "Az eladások {amount} összeggel nőttek az előző héthez képest",
+        "down": "Az eladások {amount} összeggel csökkentek az előző héthez képest",
+        "upBy": {
+          "visits": "Az eladások {amount} összeggel nőttek: {count, plural, one {# látogatással több} other {# látogatással több}}",
+          "share": "Az eladások {amount} összeggel nőttek: a látogatók nagyobb része vásárolt",
+          "orders": "Az eladások {amount} összeggel nőttek: {count, plural, one {# rendeléssel több} other {# rendeléssel több}}",
+          "bookings": "Az eladások {amount} összeggel nőttek: {count, plural, one {# foglalással több} other {# foglalással több}}",
+          "size": "Az eladások {amount} összeggel nőttek: egy eladás értéke nőtt"
+        },
+        "downBy": {
+          "visits": "Az eladások {amount} összeggel csökkentek: {count, plural, one {# látogatással kevesebb} other {# látogatással kevesebb}}",
+          "share": "Az eladások {amount} összeggel csökkentek: a látogatók kisebb része vásárolt",
+          "orders": "Az eladások {amount} összeggel csökkentek: {count, plural, one {# rendeléssel kevesebb} other {# rendeléssel kevesebb}}",
+          "bookings": "Az eladások {amount} összeggel csökkentek: {count, plural, one {# foglalással kevesebb} other {# foglalással kevesebb}}",
+          "size": "Az eladások {amount} összeggel csökkentek: egy eladás értéke csökkent"
+        },
+        "before": "Az előző hét",
+        "last": "A múlt hét",
+        "part": {
+          "visits": "Látogatások",
+          "share": "A vásárlók aránya",
+          "orders": "Rendelések",
+          "bookings": "Foglalások",
+          "size": "Átlagos eladás"
+        },
+        "next": {
+          "visits": "Hozzon több látogatót",
+          "share": "Nézze meg a weboldalát",
+          "orders": "Hozzon több rendelést",
+          "size": "Próbáljon ki másik árat"
+        },
+        "shaded": "árnyékolva: egy szokásos hét, {low} és {high} között",
+        "wasIs": "{part}: előtte {was}, a múlt héten {is}"
+      },
+      "ads": {
+        "name": "A hirdetései {count, plural, one {# nap} other {# nap}} alatt",
+        "earned": "A hirdetései {amount} összeggel többet hoztak, mint amennyibe kerültek{losing, plural, =0 {} one {, {total} közül # veszteséges} other {, {total} közül # veszteséges}}",
+        "lost": "A hirdetései {amount} összeggel többe kerültek, mint amennyit hoztak{losing, plural, =0 {} one {, {total} közül # veszteséges} other {, {total} közül # veszteséges}}",
+        "losing": "Hirdetések: {losing, plural, one {{total} közül # veszteséges} other {{total} közül # veszteséges}}",
+        "unknown": "Az árrésén múlik, megérik-e a hirdetései",
+        "even": "Egyik hirdetése sem veszteséges",
+        "answer": "Adja meg az árrését",
+        "next": "Próbáljon ki egy változtatást papíron",
+        "source": "{platform}, {from} és {to} között, az eladások a platform számolása szerint.",
+        "breaksEven": "itt térül meg: {back}",
+        "spentBack": "{spent} kiadás, {back} bevétel",
+        "rowLost": "{amount} veszteség",
+        "rowEarned": "{amount} nyereség",
+        "call": {
+          "pause": "Állítsa le",
+          "more": "Többet is elbírna",
+          "leave": "Hagyja így",
+          "early": "Még korai megmondani",
+          "unknown": "Az árrése kell hozzá"
+        },
+        "axis": "Eladás minden elköltött {spent} után"
+      }
     }
   },
   "factsheet": {
@@ -2319,7 +2374,7 @@
       },
       "step2": {
         "title": "Állítsa át Instagramját professzionális fiókra, és kapcsolja az oldalhoz",
-        "lede": "Az Instagram alkalmazásban nyissa meg a Profil szerkesztése menüt, váltson professzionális fiókra, majd az Oldal pontnál kapcsolja hozzá a Facebook-oldalát. Használja ugyanazt a rövid leírást.",
+        "lede": "Az Instagram alkalmazás beállításaiban nyissa meg a Fióktípus és eszközök menüt, és váltson professzionális fiókra. Ezután a Profil szerkesztése menüben, az Oldal pontnál kapcsolja hozzá a Facebook-oldalát. Használja ugyanazt a rövid leírást.",
         "open": "Az Instagram saját útmutatója"
       },
       "step3": {
@@ -2472,7 +2527,6 @@
       "cartsRead": "Ugyanazzal a read_orders engedéllyel a befejezetlenül hagyott fizetéseket is beolvasom, a tartalmukkal együtt.",
       "cartsCustomers": "A read_customers engedéllyel minden kosár vásárlójának e-mail-címét és e-mail-marketing beállítását is beolvasom. A kosarak csak egy elkódolt másolatot őriznek meg. Azok a vásárlók, akiket a Shopify feliratkozottként tart nyilván, az e-mail-címükkel együtt kapcsolattartóvá válnak, és Ön törölheti őket.",
       "cartsNoCustomers": "A Shopify csak olyan alkalmazásnak árulja el, ki hagyott el egy kosarat, amely olvashatja az ügyfeleit. Adja hozzá a nem kötelező read_customers engedélyt, és a kosarakat párosítom a kapcsolattartóival; enélkül egyik sincs párosítva.",
-      "lastError": "utolsó hiba",
       "inARow": "({count} egymás után)",
       "syncing": "Szinkronizálás…",
       "syncNow": "Szinkronizálás most",
@@ -2524,11 +2578,7 @@
       }
     },
     "connect": {
-      "sub": "{label}, csak olvasható",
       "failed": "Az összekapcsolás nem sikerült.",
-      "doneProduct": "{label}: összekapcsolva. Nyomja meg a Szinkronizálás most gombot a rendelései beolvasásához, majd párosítsa a termékeit.",
-      "doneChannel": "{label}: összekapcsolva. Nyomja meg a Szinkronizálás most gombot a forgalma beolvasásához, majd párosítsa a csatornáit.",
-      "done": "{label}: összekapcsolva. Nyomja meg a Szinkronizálás most gombot az elmúlt év beolvasásához.",
       "checking": "Ellenőrzés…",
       "button": "{label} összekapcsolása",
       "encrypted": "Minden, amit megad, tárolás előtt titkosítva lesz, és soha többé nem jelenik meg, még Önnek sem."
@@ -2640,41 +2690,73 @@
     },
     "steps": {
       "stripe": {
-        "s1": "A Stripe Dashboardon nyissa meg a <b>Developers</b> menüt, majd az <b>API keys</b> oldalt, és válassza a <b>Create restricted key</b> lehetőséget. Kezdésnek a tesztmód is megfelel.",
-        "s2": "Hagyjon minden engedélyt <b>None</b> értéken, kivéve ezeket:",
-        "s3": "Hozza létre a kulcsot, és illessze be lent. A kulcs eleje <b>rk_test_</b> vagy <b>rk_live_</b>."
+        "s1": "Nyissa meg a <link>dashboard.stripe.com/apikeys</link> oldalt, és ellenőrizze, hogy éles módban van. A tesztkörnyezetben csak próbaeladások vannak.",
+        "s2": "Válassza a <b>Create secret key</b> gombot. Amikor a Stripe megkérdezi, mire használja a kulcsot, a külső bővítményre vonatkozó választ jelölje be.",
+        "s3": "Az <b>Assign permissions to your key</b> oldalon válassza az egyéni engedélyeket. Soha ne válasszon teljes hozzáférést.",
+        "s4": "Hagyjon minden engedélyt <b>None</b> értéken, kivéve ezt:",
+        "s5": "Adja a kulcsnak a ScaleX nevet, és válassza a <b>Create key</b> gombot. A Stripe kérheti a kétlépcsős azonosítás kódját.",
+        "s6": "Kattintson a kulcsra, és másolja ki most. Az éles kulcsot a Stripe csak egyszer mutatja meg.",
+        "s7": "Illessze be lent a <b>Korlátozott kulcs</b> mezőbe: a Stripe korábban így nevezte. A kulcs eleje <b>rk_live_</b>."
       },
       "shopify": {
-        "s1": "Nyissa meg a <link>dev.shopify.com/dashboard</link> oldalt a Shopify-fiókjával. Válassza a <b>Create app</b>, majd a <b>Start from Dev Dashboard</b> lehetőséget, adjon nevet az alkalmazásnak, és válassza a <b>Create</b> gombot.",
-        "s2": "A <b>Versions</b> oldalon a <b>Scopes</b> mezőben csak ezeket adja hozzá, majd válassza a <b>Release</b> gombot:",
-        "s3": "Válassza az <b>Install app</b> gombot, jelölje ki a webshopját, majd válassza az <b>Install</b> gombot.",
-        "s4": "Másolja a <b>Client ID</b> és a <b>Client secret</b> értékét a <b>Settings</b> oldalról az alábbi mezőkbe, és adja meg a webshopja .myshopify.com végű címét."
+        "s1": "Nyissa meg a <link>dev.shopify.com/dashboard</link> oldalt a Shopify-fiókjával. Azt a szervezetet használja, amelyhez a webshopja tartozik: az alkalmazás csak ott működik.",
+        "s2": "Válassza a <b>Create app</b>, majd a <b>Start from Dev Dashboard</b> lehetőséget. Adja neki a ScaleX nevet, és válassza a <b>Create</b> gombot.",
+        "s3": "A <b>Versions</b> oldalon az <b>App URL</b> mezőbe írja ezt: <b>https://shopify.dev/apps/default-app-home</b>. Az <b>Allowed redirection URL(s)</b> mezőt hagyja üresen.",
+        "s4": "A <b>Scopes</b> mezőben, amely azt mondja meg, mit láthat az alkalmazás, csak ezeket adja hozzá:",
+        "s5": "Válassza a <b>Release</b> gombot, majd a kis ablakban még egyszer a <b>Release</b> gombot. A mezők üresen maradhatnak.",
+        "s6": "Nyissa meg az alkalmazás <b>Settings</b> oldalát. A védett adatok mellett válassza a <b>Manage</b> gombot, majd az első fajtát és a <b>Request access</b> gombot. Enélkül a Shopify elrejti a rendeléseit.",
+        "s7": "Válassza az <b>Install app</b> gombot, jelölje ki a webshopját, majd válassza az <b>Install</b> gombot.",
+        "s8": "Nyissa meg az alkalmazás <b>Settings</b> oldalát, és másolja a <b>Client ID</b> és a <b>Client secret</b> értékét az alábbi mezőkbe.",
+        "s9": "Adja meg a webshopja .myshopify.com végű címét. A Shopify adminfelületén a <b>Settings</b>, <b>Domains</b> alatt találja."
       },
       "woocommerce": {
-        "s1": "A WordPressben nyissa meg a <b>WooCommerce</b> menüt, majd a <b>Settings</b>, <b>Advanced</b>, <b>REST API</b> pontot, és válassza az <b>Add key</b> lehetőséget.",
-        "s2": "A <b>Permissions</b> mezőt állítsa <b>Read</b> értékre. Az olvasási hozzáférés ezekre terjed ki:",
-        "s3": "Generálja a kulcsot, majd adja meg lent a fogyasztói kulcsot (consumer key) és a fogyasztói titkos kulcsot (consumer secret) a webshopja címével együtt."
+        "s1": "Írja a webshopja címe után, hogy <b>/wp-admin</b>. A WordPressben nyissa meg a <b>Settings</b>, majd a <b>Permalinks</b> oldalt. Ha a <b>Plain</b> van kiválasztva, válasszon másikat, és mentse el.",
+        "s2": "Nyissa meg a <b>WooCommerce</b> menüt, majd a <b>Settings</b>, <b>Advanced</b>, <b>REST API</b> pontot, és válassza a <b>Create an API key</b> vagy az <b>Add key</b> lehetőséget.",
+        "s3": "Leírásnak írja be, hogy ScaleX, felhasználónak pedig saját magát válassza.",
+        "s4": "A <b>Permissions</b> mezőt állítsa <b>Read</b> értékre. Az olvasási hozzáférés ezekre terjed ki:",
+        "s5": "Válassza a <b>Generate API key</b> gombot, és másolja ki mindkét kulcsot, mielőtt elhagyja az oldalt. A titkos kulcs csak egyszer látható.",
+        "s6": "Adja meg lent mindkét kulcsot a webshopja https:// kezdetű címével együtt."
       },
       "ga4": {
-        "s1": "A <b>Google Cloud Console</b> felületén hozzon létre egy projektet (vagy használjon egy meglévőt), engedélyezze a <b>Google Analytics Data API</b> szolgáltatást, majd az <b>IAM & Admin</b>, <b>Service accounts</b> alatt hozzon létre egy szolgáltatásfiókot, és töltsön le hozzá egy <b>JSON key</b> típusú kulcsot.",
-        "s2": "A <b>Google Analytics</b> felületén nyissa meg az <b>Admin</b> részt, majd a <b>Property access management</b> oldalt, és adja hozzá a szolgáltatásfiók e-mail-címét ezzel a szerepkörrel:",
-        "s3": "Másolja ki a tulajdonazonosítót (property ID) az <b>Admin</b>, <b>Property details</b> helyről, és illessze be lent a kulcsfájl tartalmával együtt."
+        "s1": "Nyissa meg a <link>console.cloud.google.com</link> oldalt, és válasszon egy projektet, vagy hozzon létre egyet. A projekt egy mappa a Google-beállításainak.",
+        "s2": "Nyissa meg az <b>APIs & Services</b>, majd a <b>Library</b> oldalt. Keresse meg a <b>Google Analytics Data API</b> szolgáltatást, és válassza az <b>Enable</b> gombot.",
+        "s3": "Nyissa meg az <b>IAM & Admin</b>, majd a <b>Service accounts</b> oldalt, és válassza a <b>Create service account</b> lehetőséget. Ez egy fiók egy programnak: adja neki a scalex-reader nevet, és válassza a <b>Done</b> gombot.",
+        "s4": "Másolja ki a listából az új fiók e-mail-címét, majd kattintson rá.",
+        "s5": "Nyissa meg a <b>Keys</b> lapot, majd válassza az <b>Add key</b>, <b>Create new key</b>, <b>JSON</b>, <b>Create</b> lehetőségeket. Letöltődik egy kulcsfájl: a Google által készített kis fájl, amellyel Lex olvashat, de semmit nem módosíthat.",
+        "s6": "A <b>Google Analytics</b> felületén nyissa meg az <b>Admin</b>, majd a <b>Hozzáférés-kezelés</b> oldalt. Válassza a <b>+</b> jelet, majd az <b>Add users</b> lehetőséget.",
+        "s7": "Illessze be a kimásolt e-mail-címet, válassza az alábbi szerepkört, majd az <b>Add</b> gombot:",
+        "s8": "Az <b>Admin</b>, <b>Property details</b> oldalról másolja a tulajdonazonosítót (property ID) az alábbi mezőbe. Csak számjegyekből áll: a G- kezdetű kód egy másik azonosító.",
+        "s9": "Válassza ki lent a kulcsfájlt, vagy illessze be a tartalmát."
       },
       "square": {
-        "s1": "A <b>Square Developer Console</b> felületén hozzon létre egy alkalmazást (vagy nyisson meg egy meglévőt), és másolja ki a <b>Production access token</b> értékét.",
-        "s2": "Csak ezeket az engedélyeket adja meg neki:",
-        "s3": "Illessze be lent a tokent. A Square-ben rögzített fizetéseket (kártyásat és készpénzeset) beolvasom; a pénztárgépen soha át nem futó készpénzt semmi sem láthatja. A két időpont-engedéllyel a Square Appointments foglalásait is beolvasom."
+        "s1": "Nyissa meg a <link>developer.squareup.com/apps</link> oldalt a Square-fiókjával. Nyissa meg az alkalmazását, vagy hozzon létre egyet.",
+        "s2": "Válassza a <b>Credentials</b> oldalt, majd fent a <b>Production</b> lehetőséget.",
+        "s3": "A <b>Production Access token</b> alatt válassza a <b>Show</b> gombot, és másolja ki a tokent.",
+        "s4": "Illessze be lent a tokent, a környezethez pedig írja be, hogy production."
       },
       "search_console": {
-        "s1": "A <b>Google Cloud Console</b> felületén engedélyezze egy projektben a <b>Google Search Console API</b> szolgáltatást, és hozzon létre egy szolgáltatásfiókot <b>JSON key</b> típusú kulccsal: a Google Analyticshez használt is megfelel.",
-        "s2": "A <b>Search Console</b> felületén nyissa meg a <b>Settings</b>, majd a <b>Users and permissions</b> részt, és adja hozzá a szolgáltatásfiók e-mail-címét:",
-        "s3": "Adja meg a tulajdont pontosan úgy, ahogy a Search Console nevezi, a kulcsfájl tartalmával együtt. A ritka kereséseket a Google adatvédelmi okokból elrejti, így az általam beolvasott keresések összege kicsit kevesebb a Google saját összesítésénél."
+        "s1": "Nyissa meg a <link>console.cloud.google.com</link> oldalt, és válassza a Google Analyticshez használt projektet, vagy hozzon létre egyet.",
+        "s2": "Nyissa meg az <b>APIs & Services</b>, majd a <b>Library</b> oldalt. Keresse meg a <b>Google Search Console API</b> szolgáltatást, és válassza az <b>Enable</b> gombot.",
+        "s3": "Nyissa meg az <b>IAM & Admin</b>, majd a <b>Service accounts</b> oldalt. Ha a Google Analyticshez már készített fiókot, használja azt; ha nem, válassza a <b>Create service account</b> lehetőséget, adja neki a scalex-reader nevet, és válassza a <b>Done</b> gombot.",
+        "s4": "Másolja ki a listából a fiók e-mail-címét, majd kattintson rá.",
+        "s5": "Ha még nincs kulcsfájlja, nyissa meg a <b>Keys</b> lapot, majd válassza az <b>Add key</b>, <b>Create new key</b>, <b>JSON</b>, <b>Create</b> lehetőségeket. A kulcsfájl a Google által készített kis fájl, amellyel Lex olvashat, de semmit nem módosíthat.",
+        "s6": "A <b>Search Console</b> felületén nyissa meg a <b>Settings</b>, majd a <b>Users and permissions</b> részt, és válassza az <b>Add user</b> gombot.",
+        "s7": "Illessze be a kimásolt e-mail-címet, és válassza a <b>Restricted</b> engedélyt:",
+        "s8": "Adja meg lent a tulajdont úgy, ahogy a Search Console nevezi. Ha csak egy név látszik, például example.com, ezt írja be: sc-domain:example.com.",
+        "s9": "Válassza ki lent a kulcsfájlt, vagy illessze be a tartalmát."
       },
       "meta_ads": {
-        "s1": "A <b>Meta Business Suite</b> felületén nyissa meg a <b>Business settings</b>, majd a <b>Users</b>, <b>System users</b> részt, és adjon hozzá egy rendszerfelhasználót (az Employee szerepkör elég).",
-        "s2": "Az <b>Assign assets</b> alatt adja hozzá a hirdetési fiókját, kizárólag <b>View performance</b> joggal.",
-        "s3": "Válassza a <b>Generate token</b> lehetőséget, válassza ki az alkalmazását, és csak ezt jelölje be:",
-        "s4": "Illessze be lent a tokent a hirdetési fiókja azonosítójával együtt, amely az <b>Ads Manager</b> felületén látható."
+        "s1": "Nyissa meg a <link>developers.facebook.com</link> oldalt. Első alkalommal válassza a <b>Get Started</b> gombot, és regisztráljon fejlesztőként: a Meta csak nekik ad kulcsot. Kódot nem kell írnia.",
+        "s2": "Nyissa meg a <link>developers.facebook.com/apps/creation</link> oldalt, adjon nevet az alkalmazásnak, és válassza a <b>Next</b> gombot. Az alkalmazás csak az engedélyt hordozza: más nem használja.",
+        "s3": "Válassza a <b>Measure ad performance data with Marketing API</b> lehetőséget, majd a <b>Next</b> gombot. Ha nem szerepel, válassza az <b>Other</b>, majd a <b>Business</b> lehetőséget.",
+        "s4": "Válassza azt az üzleti portfóliót (a Meta így nevezi a vállalkozása fiókját), amelyben a hirdetési fiókja van. Haladjon tovább a <b>Go to dashboard</b> gombig.",
+        "s5": "Nyissa meg a <link>business.facebook.com/settings</link> oldalt, majd a <b>Users</b>, <b>System users</b> részt, és válassza az <b>Add</b> gombot. A rendszerfelhasználó egy program belépése: adja neki a ScaleX nevet és az <b>Employee</b> szerepkört.",
+        "s6": "Válassza az <b>Assign assets</b> gombot, jelölje ki az alkalmazását, kapcsolja be a <b>Manage app</b> jogot, és mentse el.",
+        "s7": "Válassza újra az <b>Assign assets</b> gombot, jelölje ki a hirdetési fiókját, és csak az eredmények megtekintésének jogát kapcsolja be.",
+        "s8": "Válassza a <b>Generate token</b> gombot, majd az alkalmazását és azt, meddig legyen érvényes a token. Ha lejár, egy újjal kell ismét csatlakoznia.",
+        "s9": "Az engedélyek listájában csak ezt jelölje be:",
+        "s10": "Válassza a <b>Generate token</b> gombot, és másolja ki most a tokent. A Meta csak egyszer mutatja meg.",
+        "s11": "Illessze be lent a tokent a hirdetési fiókja azonosítójával együtt, amely az <b>Ads Manager</b> felületén látható."
       }
     },
     "field": {
@@ -2847,7 +2929,6 @@
           "ad": "Bejelentkezés Facebookkal és a hirdetési fiók kiválasztása",
           "page": "Bejelentkezés Facebookkal és az oldal kiválasztása"
         },
-        "signIn": "Bejelentkezés Facebookkal",
         "devMode": "Amíg a ScaleX Meta-alkalmazása fejlesztői módban van, a Meta csak azoknak mutatja meg az általa közzétett tartalmat, akiknek szerepkörük van az alkalmazásban. Egy bejegyzés Önnek közzétettnek tűnhet, az ügyfelei elől mégis rejtve maradhat: ellenőrizze egy olyan fiókból, amelynek nincs szerepköre az alkalmazásban."
       },
       "facebookOff": "Még nincs bekapcsolva.",
@@ -2900,29 +2981,31 @@
       },
       "readback": "Hogy lássa, hogyan teljesítenek a bejegyzések, ugyanez a token ezeket is beolvassa:",
       "ownApp": "Vagy: állítsa be a saját Meta-alkalmazását",
-      "ownAppFor": {
-        "shopify_write": "Állítsa be a boltmódosító alkalmazást a Shopifyban"
-      },
       "ownAppSteps": {
         "meta_publish": {
           "s0": "A Meta Business Suite-ban ellenőrizze, hogy a Facebook-oldala és a hozzá tartozó Instagram-fiók is az üzleti portfóliójában van.",
-          "s1": "A developers.facebook.com oldalon hozzon létre egy Business típusú alkalmazást, amely ugyanennek a portfóliónak a tulajdonában van.",
+          "s1": "A developers.facebook.com oldalon első alkalommal regisztráljon fejlesztőként. Ezután hozzon létre egy Business típusú alkalmazást, amely ugyanennek a portfóliónak a tulajdonában van.",
           "s2": "Adja hozzá az alkalmazáshoz a Pages és az Instagram felhasználási esetet.",
-          "s3": "Az üzleti beállításaiban adjon hozzá egy rendszerfelhasználót, adja meg neki az oldalát és az Instagram-fiókját, és generáljon tokent az alkalmazásához pontosan a fent felsorolt engedélyekkel. Se többel, se kevesebbel.",
-          "s4": "Illessze be ide a tokent az oldala azonosítójával, és ha az Instagramon is közzé szeretne tenni, az Instagram-fiók azonosítójával."
+          "s3": "Az üzleti beállításaiban nyissa meg a Users, majd a System users részt, és adjon hozzá egy rendszerfelhasználót: ez egy program belépése.",
+          "s4": "Az Assign assets alatt adja meg a rendszerfelhasználónak az alkalmazását bekapcsolt Manage app joggal, majd az oldalát és az Instagram-fiókját.",
+          "s5": "Válassza a Generate token gombot, jelölje ki az alkalmazását, és pontosan a fent felsorolt engedélyeket jelölje be. Se többet, se kevesebbet.",
+          "s6": "Illessze be ide a tokent az oldala azonosítójával, és ha az Instagramon is közzé szeretne tenni, az Instagram-fiók azonosítójával."
         },
         "meta_ads": {
           "s0": "A Meta Business Suite-ban ellenőrizze, hogy a hirdetési fiókja az üzleti portfóliójában van.",
-          "s1": "A developers.facebook.com oldalon hozzon létre egy Business típusú alkalmazást, amely ugyanennek a portfóliónak a tulajdonában van.",
+          "s1": "A developers.facebook.com oldalon első alkalommal regisztráljon fejlesztőként. Ezután hozzon létre egy Business típusú alkalmazást, amely ugyanennek a portfóliónak a tulajdonában van.",
           "s2": "Adja hozzá az alkalmazáshoz a Marketing API felhasználási esetet.",
-          "s3": "Az üzleti beállításaiban adjon hozzá egy rendszerfelhasználót, adja meg neki a hirdetési fiókját, és generáljon tokent az alkalmazásához pontosan a fent felsorolt engedéllyel. Se többel.",
-          "s4": "Illessze be ide a tokent az Ads Managerben látható hirdetésifiók-azonosítóval együtt."
+          "s3": "Az üzleti beállításaiban nyissa meg a Users, majd a System users részt, és adjon hozzá egy rendszerfelhasználót: ez egy program belépése.",
+          "s4": "Az Assign assets alatt adja meg a rendszerfelhasználónak az alkalmazását bekapcsolt Manage app joggal, majd a hirdetési fiókját.",
+          "s5": "Válassza a Generate token gombot, jelölje ki az alkalmazását, és pontosan a fent felsorolt engedélyt jelölje be. Se többet.",
+          "s6": "Illessze be ide a tokent az Ads Managerben látható hirdetésifiók-azonosítóval együtt."
         },
         "shopify_write": {
-          "s0": "A Shopify Dev Dashboardjában hozzon létre egy második alkalmazást a boltjához: ne azt, amellyel a ScaleX olvas, mert annak csak olvasási jogosultsága maradhat.",
-          "s1": "Adja meg neki pontosan a fent felsorolt jogosultságokat, a write_products és a write_online_store_pages jogosultságot, és semmi mást.",
-          "s2": "Telepítse a boltjára.",
-          "s3": "Illessze be ide a bolt myshopify.com-os címét, valamint az új alkalmazás ügyfél-azonosítóját és ügyféltitkát."
+          "s0": "A Shopify Dev Dashboardjában, abban a szervezetben, amelyhez a boltja tartozik, hozzon létre egy második alkalmazást: ne azt, amellyel a ScaleX olvas, mert annak csak olvasási jogosultsága maradhat.",
+          "s1": "A Versions oldalon az App URL mezőbe írja ezt: https://shopify.dev/apps/default-app-home.",
+          "s2": "A Scopes mezőben pontosan a fent felsorolt jogosultságokat adja hozzá, a write_products és a write_online_store_pages jogosultságot, és semmi mást. Ezután válassza a Release gombot, majd a kis ablakban még egyszer a Release gombot.",
+          "s3": "Válassza az Install app gombot, és jelölje ki a boltját.",
+          "s4": "Illessze be ide a bolt myshopify.com-os címét, valamint az új alkalmazás ügyfél-azonosítóját és ügyféltitkát."
         }
       },
       "field": {
@@ -2956,11 +3039,11 @@
             "placeholder": "az-on-boltja.myshopify.com"
           },
           "client_id": {
-            "label": "ügyfél-azonosító",
+            "label": "kliensazonosító (Client ID)",
             "placeholder": "Ügyfél-azonosító"
           },
           "client_secret": {
-            "label": "ügyféltitok",
+            "label": "titkos klienskulcs (Client secret)",
             "placeholder": "Ügyféltitok"
           }
         }
@@ -3084,7 +3167,6 @@
       },
       "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
-      "notSetUpYet": "Még nem érhető el",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
       "cancel": "Mégse",
@@ -3281,13 +3363,6 @@
         "audited": "A TikTok auditálta a ScaleX alkalmazását: a TikTok saját lehetőségei közül Ön választja meg, ki láthatja az egyes bejegyzéseket.",
         "privateAccount": "A TikTok emellett a ScaleX minden bejegyzését letiltja, amíg maga a TikTok-fiók nincs privátra állítva. Ha már az audit előtt kipróbálná, egy tartalék fiókot kapcsoljon össze, ne az üzletéét, hogy az üzlete fiókja nyilvános maradjon."
       },
-      "before": "Ami a működéséhez kell",
-      "needs": {
-        "app": "A ScaleX saját TikTok-alkalmazása, bekapcsolt Login Kittel és a TikTok közzétételi API-jával (Direct Post).",
-        "signIn": "Bejelentkezik azzal a TikTok-fiókkal, ahová a bejegyzések mennek, és engedélyezi, amit a TikTok kérdez.",
-        "choose": "Minden bejegyzés egy Ön által jóváhagyott videó, és előbb Ön választja meg, ki láthatja."
-      },
-      "notSetUp": "Még nincs beállítva: a ScaleX TikTok-alkalmazásának kulcsai hiányoznak. Addig semmit sem lehet közzétenni TikTokon.",
       "revokeAsk": "A ScaleX abbahagyja a TikTok-közzétételt. A már kint lévő bejegyzések maradnak.",
       "revoking": "Visszavonás…",
       "yesRevoke": "Igen, visszavonom",
@@ -3333,22 +3408,6 @@
       "opening": "A TikTok megnyitása…",
       "signIn": "Bejelentkezés a TikTokkal, és ezek engedélyezése",
       "nothingWritten": "Az összekapcsolás rögzíti a hozzájárulását, és a ScaleX naponta egyszer beolvassa a kampányait. A TikTokon csak az változik, amit Ön egy javaslatban jóváhagy.",
-      "access": {
-        "title": "A hozzáférés, őszintén",
-        "check": "A TikTok minden fejlesztői alkalmazást ellenőriz, mielőtt a bejelentkezés működne vele, általában két-három munkanapon belül. Amíg a ScaleX alkalmazása át nem megy rajta, a TikTok elutasítja a bejelentkezést, és a ScaleX ezt meg is mondja.",
-        "sandbox": "A ScaleX csak valódi hirdetési fiókokat kapcsol össze. A TikTok decemberben megszünteti a sandbox fiókjait, ezért a ScaleX nem használja őket: tesztelje a saját hirdetési fiókjával és egy kis kampány segítségével."
-      },
-      "missing": {
-        "title": "Még nincs beállítva. Ezek a beállítások hiányoznak a ScaleX szerveréről:"
-      },
-      "steps": {
-        "title": "Beállítás, egyszer, a ScaleX szerverén",
-        "developer": "Regisztráljon fejlesztőként a TikTok fejlesztői oldalán ({site}) azzal a TikTok-belépéssel, amellyel a hirdetéseit kezeli, és várja meg, amíg elfogadják a fejlesztői profilját.",
-        "app": "A „My Apps” alatt hozzon létre egy alkalmazást, és adja meg a(z) {callback} címet hirdetői átirányítási URL-ként.",
-        "scopes": "A „Scope of permission” alatt pontosan ezeket jelölje be, és semmi mást: {scopes}.",
-        "submit": "Küldje be az alkalmazást. A TikTok ellenőrzi, általában két-három munkanapon belül.",
-        "keys": "Ha átment, másolja az App ID-t és a Secretet az alkalmazás „Basic Information” részéből a ScaleX szerverén a(z) {appId} és {secret} beállításba, az átirányítási URL-t pedig a(z) {redirect} beállításba."
-      },
       "status": {
         "connected": "összekapcsolva",
         "paused": "szüneteltetve",
@@ -3357,7 +3416,6 @@
       },
       "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
-      "notSetUpYet": "Még nem érhető el",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
       "keepIt": "Megtartom",
@@ -3389,14 +3447,8 @@
     "googleAds": {
       "label": "Google Ads",
       "whatItCanDo": "A Google engedélye a kampányait, költségkereteit és hirdetéseit is módosíthatja. A ScaleX naponta egyszer a költéseit és eredményeit olvassa vele, és csak az Ön által jóváhagyott javaslaton keresztül módosít bármit. Bármikor visszavonhatja.",
-      "notSetUp": "A ScaleX oldalán még nincs beállítva. Hiányzik: {keys}.",
       "accessLevel": {
-        "title": "A Google jóváhagyása a ScaleX számára",
-        "test": "Csak tesztfiókok. A Google még nem hagyta jóvá a ScaleX-et valódi hirdetési fiókokhoz, ezért egy valódit addig elutasít.",
-        "explorer": "Valódi hirdetési fiókok, naponta legfeljebb {ops} művelet mindazok között, akiket a ScaleX kiszolgál.",
-        "basic": "Valódi hirdetési fiókok, naponta legfeljebb {ops} művelet mindazok között, akiket a ScaleX kiszolgál. A Google előbb ellenőrizte a ScaleX-et.",
-        "standard": "Valódi hirdetési fiókok, napi korlát nélkül, csak a Google saját sebességkorlátaival.",
-        "unknown": "Még nincs megadva, ezért csak tesztfiókokkal számoljon."
+        "test": "Csak tesztfiókok. A Google még nem hagyta jóvá a ScaleX-et valódi hirdetési fiókokhoz, ezért egy valódit addig elutasít."
       },
       "fact": {
         "account": "hirdetési fiók"
@@ -3443,13 +3495,11 @@
       },
       "consentedOn": "hozzájárulás: {day} · {status}",
       "notGranted": "Nincs összekapcsolva",
-      "notSetUpYet": "Még nem érhető el",
       "connect": "Összekapcsolás",
       "close": "Bezárás",
       "keepIt": "Megtartom",
       "unreachable": "Nem értem el a szervert. Próbálja újra.",
       "typeToConfirm": "A megerősítéshez írja be: <b>{phrase}</b>",
-      "before": "Ami a működéséhez kell",
       "label": "Közzététel Instagramon",
       "disconnectFailed": "A leválasztás nem sikerült.",
       "connected": "Az Instagram-bejelentkezés kész, és a hozzájárulása rögzítve van.",
@@ -3461,18 +3511,11 @@
         "noUndo": "csak az Instagram alkalmazásban"
       },
       "trade": "Az Instagram-bejelentkezéshez nem kell Facebook-oldal, de az Instagram nem engedi, hogy a ScaleX töröljön egy így közzétett bejegyzést. A Facebookon keresztül közzétett bejegyzést a ScaleX le is tudja venni.",
-      "needs": {
-        "professional": "Az Instagram-fióknak professzionális fióknak kell lennie; erre az Instagram beállításaiban lehet átállítani. Facebook-oldal nem kell hozzá.",
-        "tester": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a fiókot Instagram-tesztelőként hozzáadják, és a fiók az Instagram beállításaiban elfogadja a meghívást.",
-        "password": "A bejelentkezés az Instagram saját oldalán történik, a fiók felhasználónevével és jelszavával. A ScaleX soha nem látja a jelszót."
-      },
-      "notSetUp": "Még nincs beállítva: a ScaleX Instagram-alkalmazásának kulcsai hiányoznak. Addig ezen az úton semmit sem lehet közzétenni.",
       "disconnectAsk": "A ScaleX ezen az úton nem tesz közzé többet Instagramon. A már kint lévő bejegyzések maradnak.",
       "disconnecting": "Leválasztás…",
       "yesDisconnect": "Igen, leválasztom",
       "disconnect": "Leválasztás",
       "disconnectNote": "A leválasztás azonnal törli a ScaleX itt tárolt hozzáférését. Az Instagramon lévő bejegyzések ott maradnak. Ha az Instagramban is el akarja távolítani a ScaleX-et, nyissa meg az Instagram beállításait, és törölje az ott felsorolt alkalmazások közül.",
-      "instagramScreen": "Ezután az Instagram a saját bejelentkezési oldalát mutatja. Jelentkezzen be ott a fiók felhasználónevével és jelszavával, engedélyezze a közzétételt, és visszajut ide. A ScaleX soha nem látja a jelszót.",
       "opening": "Az Instagram megnyitása…",
       "signIn": "Bejelentkezés Instagrammal és a közzététel engedélyezése",
       "nothingWritten": "Semmi sem kerül ki a jóváhagyása előtt. A ScaleX csak a fiók nevét és azonosítóját olvassa.",
@@ -3492,16 +3535,1231 @@
         "instagram_refused": "Az Instagram elutasította a bejelentkezést. Semmi sem lett összekapcsolva.",
         "internal": "Nálunk történt valami hiba. Semmi sem lett összekapcsolva.",
         "generic": "Az Instagram-bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
+      },
+      "steps": {
+        "s1": "Az Instagram alkalmazásban nyissa meg a profilját, majd a menüt, és válassza a <b>Fióktípus és eszközök</b> lehetőséget.",
+        "s2": "Válassza a <b>Váltás professzionális fiókra</b>, majd a <b>Vállalkozás</b> lehetőséget. A privát fiók ezzel nyilvánossá válik.",
+        "s3": "Amíg a ScaleX Meta-alkalmazása tesztelés alatt áll, a ScaleX csapata előbb Instagram-tesztelőként hozzáadja a fiókját. A meghívást az Instagram beállításaiban fogadja el.",
+        "s4": "Válassza a <b>Bejelentkezés Instagrammal és a közzététel engedélyezése</b> gombot, majd az Instagram saját oldalán jelentkezzen be, és engedélyezze a közzétételt. A ScaleX soha nem látja a jelszót."
       }
     },
     "group": {
       "social": "Közösségi média",
       "other": "Minden más",
-      "connected": "Összekapcsolva"
+      "connected": "Összekapcsolva",
+      "open": "Még nincs összekapcsolva"
     },
     "filePick": {
       "choose": "Fájl kiválasztása",
       "none": "Még nincs kiválasztva fájl"
+    },
+    "stepNotes": {
+      "square_before": "A Square saját tokenje a teljes fiókot megnyitja, és nem korlátozható. A ScaleX csak olvasási engedélyeket fogad el, ezért ezt a tokent elutasíthatja.",
+      "square_reads": "Ezt olvassa a ScaleX a Square-ben:",
+      "square_after": "A Square-ben rögzített fizetéseket (kártyásat és készpénzeset) beolvasom; a pénztárgépen soha át nem futó készpénzt semmi sem láthatja.",
+      "google_blocked": "Ha a Google azt írja, hogy a kulcs létrehozása le van tiltva, a szervezete tiltja. Csak a szervezet Google-rendszergazdája engedélyezheti.",
+      "search_after": "A ritka kereséseket a Google adatvédelmi okokból elrejti, így az általam beolvasott keresések összege kicsit kevesebb a Google saját összesítésénél.",
+      "google_new": "Ha a Google azt írja, hogy az új e-mail-cím nem tartozik Google-fiókhoz, csak túl új. Várjon két órát, és próbálja újra. Ne készítsen másikat.",
+      "meta_before": "Nem minden cégnek vannak rendszerfelhasználói a Metán. Ha teljes hozzáféréssel sem látja őket, ez az út egyelőre nem járható."
+    },
+    "keyFile": {
+      "orPaste": "Vagy illessze be a kulcsfájl tartalmát",
+      "refused": "Ez nem Google-kulcsfájl. Válassza azt a .json fájlt, amely a kulcs létrehozásakor letöltődött."
+    },
+    "walk": {
+      "position": "{step}. lépés, összesen {total}",
+      "expect": "Ezt kell látnia",
+      "do": "Mi a teendő",
+      "back": "Vissza",
+      "next": "Tovább",
+      "different": "Nálam másképp néz ki",
+      "all": "Minden lépés",
+      "device": "Az Ön eszköze",
+      "devices": {
+        "computer": "Számítógép",
+        "windows": "Windows",
+        "mac": "Mac",
+        "linux": "Linux",
+        "phone": "Telefon vagy táblagép"
+      },
+      "doneName": "Összekapcsolva a ScaleX-ben",
+      "doneExpect": "{platform}: a ScaleX-ben összekapcsolva áll.",
+      "doneFill": "Töltse ki a ScaleX saját űrlapját, majd nyomja meg ezt: <b>{button}</b>.",
+      "doneSignIn": "Engedélyezze a hozzáférést a platform saját oldalán ({platform}). Onnan visszakerül a ScaleX-be.",
+      "donePicture": "ScaleX: az űrlap ki van töltve, {platform} összekapcsolva",
+      "donePictureSignIn": "ScaleX: {platform} összekapcsolva"
+    },
+    "unavailable": "{label}: a ScaleX-ben még nem érhető el.",
+    "opening": {
+      "show": "Mutassa meg",
+      "hide": "Lépések elrejtése",
+      "steps": "{count, plural, one {Körülbelül # lépés.} other {Körülbelül # lépés.}}",
+      "ready": "Legyen kéznél: {what}",
+      "computer": "Számítógépet használjon: telefonon ez nem megy.",
+      "reads": "Mit olvas a ScaleX, és hogyan ellenőrizzük",
+      "stripe": {
+        "gives": "A valós eladásai és visszatérítései, naponta beolvasva a becslések helyett.",
+        "ready": "rendszergazdai vagy fejlesztői Stripe-belépés, és a telefonja a kódhoz."
+      },
+      "shopify": {
+        "gives": "A rendelései, termékei és készlete, naponta beolvasva, hogy a tanács arra épüljön, ami valóban fogy.",
+        "ready": "a webshop tulajdonosának Shopify-belépése, vagy olyan, amellyel alkalmazás hozható létre."
+      },
+      "woocommerce": {
+        "gives": "A rendelései és termékei, naponta beolvasva, hogy a tanács arra épüljön, ami valóban fogy.",
+        "ready": "rendszergazdai belépés a webshopja WordPress-felületére."
+      },
+      "ga4": {
+        "gives": "Hányan látogatják a weboldalát, és honnan érkeznek, naponta beolvasva.",
+        "ready": "az a Google-belépés, amely rendszergazda a Google Analyticsben."
+      },
+      "search_console": {
+        "gives": "Mire keresnek rá a Google-ban, mielőtt Önt megtalálják, naponta beolvasva.",
+        "ready": "az a Google-belépés, amely tulajdonosi szerepű a Search Console-ban."
+      },
+      "square": {
+        "gives": "Mennyit forgalmaznak a kasszái, napra és órára bontva.",
+        "ready": "a tulajdonos Square-belépése."
+      },
+      "meta_ads": {
+        "gives": "Mennyibe kerülnek és mennyit adnak el a Facebook- és Instagram-hirdetései, naponta beolvasva.",
+        "ready": "olyan Facebook-belépés, amely teljes körűen kezeli a vállalkozását a Metán, és a hirdetési fiókja."
+      },
+      "instagram": {
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná.",
+        "ready": "az Instagram-belépése egy professzionális fiókhoz."
+      },
+      "tiktok_publish": {
+        "gives": "Az Ön által jóváhagyott videók megjelennek a TikTokon anélkül, hogy feltöltené őket.",
+        "ready": "az a TikTok-belépés, ahová a videók kerülnek."
+      },
+      "tiktok_ads": {
+        "gives": "Mennyibe kerülnek és mennyit hoznak a TikTok-hirdetései, naponta egyszer beolvasva. Csak az változik, amit Ön jóváhagy.",
+        "ready": "az a TikTok-belépés, amellyel a hirdetéseit kezeli, és a hozzá tartozó e-mail-fiók a kódhoz."
+      },
+      "google_ads": {
+        "gives": "Mennyibe kerülnek és mennyit hoznak a Google-hirdetései, naponta egyszer beolvasva. Csak az változik, amit Ön jóváhagy.",
+        "ready": "az a Google-belépés, amely módosíthatja a hirdetéseit."
+      },
+      "google_business_reviews": {
+        "gives": "A Google-értékelései egy helyen, az Ön által jóváhagyott válaszokkal.",
+        "ready": "az a Google-belépés, amely a vállalkozását kezeli a Google-on."
+      },
+      "own_app_meta_publish": {
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek a Facebook-oldalán és az Instagramon.",
+        "ready": "olyan Facebook-belépés, amely teljes körűen kezeli az oldalát."
+      },
+      "own_app_meta_ads": {
+        "gives": "Hirdetések létrehozása, szüneteltetése vagy új keret, mindig csak azután, hogy Ön jóváhagyta.",
+        "ready": "olyan Facebook-belépés, amely teljes körűen kezeli a vállalkozását a Metán, és a hirdetési fiókja."
+      },
+      "own_app_shopify_write": {
+        "gives": "Csomagok, alacsonyabb árak és új oldalszövegek a webshopjában, mindig csak azután, hogy Ön jóváhagyta.",
+        "ready": "a webshop tulajdonosának Shopify-belépése, vagy olyan, amellyel alkalmazás hozható létre."
+      },
+      "signIn": {
+        "word": "Írja be a szót a mezőbe, majd nyomja meg a gombot.",
+        "sign_in": "A bejelentkezés a {platform} saját oldalán történik. A ScaleX soha nem látja a jelszavát.",
+        "allow": "Engedélyezzen mindent, amire a {platform} rákérdez. Ezután visszakerül ide.",
+        "code": "A {platform} kódot küld e-mailben. Előbb nyissa meg azt a postafiókot: a ScaleX tíz percet vár.",
+        "pick": "Ha több közül lehet választani, válassza ki azt, amelyiket a ScaleX olvassa."
+      }
+    },
+    "keyKind": {
+      "right": "Ez a megfelelő fajta kulcs.",
+      "test": "Ez a kulcs a Stripe tesztkörnyezetéből való, ezért csak teszteladásokat mutat.",
+      "back": "Vissza ehhez a lépéshez: {step}",
+      "is": {
+        "stripe_full": "Ez a Stripe teljes hozzáférésű kulcsa, amellyel pénz is mozgatható. A ScaleX nem fogadja el.",
+        "stripe_public": "Ez a Stripe nyilvános kulcsa, amely nem tudja olvasni az eladásokat.",
+        "stripe_webhook": "Ez a Stripe webhook-titka, nem olyan kulcs, amely az eladásokat olvassa.",
+        "stripe_limited": "Ez egy Stripe-kulcs, ez a mező pedig másra való.",
+        "shopify_token": "Ez egy Shopify hozzáférési token, nem a Client ID vagy a Client secret.",
+        "shopify_secret": "Ez egy Shopify Client secret, ez a mező pedig másra való.",
+        "shopify_id": "Ez ismét a Client ID. A Client secret a másik érték.",
+        "woo_key": "Ez a WooCommerce ck_ kezdetű kulcsa (Consumer key).",
+        "woo_secret": "Ez a WooCommerce cs_ kezdetű titkos kulcsa (Consumer secret).",
+        "google_file": "Ez egy Google-kulcsfájl, ez a mező pedig másra való.",
+        "google_client": "Ez egy Google-kliensazonosító vagy titkos klienskulcs, nem kulcsfájl.",
+        "google_api": "Ez egy Google API-kulcs, nem kulcsfájl.",
+        "google_measurement": "Ez a weboldala címkéjének kódja. A tulajdonazonosító (property ID) csak számjegyekből áll.",
+        "meta_token": "Ez egy Meta hozzáférési token, ez a mező pedig másra való.",
+        "meta_secret": "Ez egy Meta-alkalmazás titkos kulcsa, nem a hozzáférési token.",
+        "square_app": "Ez egy Square-alkalmazás azonosítója vagy titkos kulcsa, nem a hozzáférési token.",
+        "email": "Ez egy e-mail-cím.",
+        "address": "Ez egy internetcím.",
+        "number": "Ez egy azonosítószám.",
+        "not_key": "Ez nem az a kulcs, amely ebbe a mezőbe való.",
+        "not_file": "Ez nem egy teljes Google-kulcsfájl. Illessze be a teljes tartalmát, vagy válassza ki a fájlt.",
+        "not_address": "Ez nem az a cím, amely ebbe a mezőbe való.",
+        "not_number": "Ez nem az a szám, amely ebbe a mezőbe való."
+      }
+    },
+    "fix": {
+      "needs": "javítani kell",
+      "step": "Ezt ez a lépés oldja meg: {step}.",
+      "show": "Lépés megnyitása: {step}",
+      "newKey": "Leválasztás és új kulcs megadása"
+    },
+    "firstRead": {
+      "start": "{label}: összekapcsolva. A számok beolvasása folyamatban van.",
+      "done": "{label}: összekapcsolva. {count, plural, =0 {Még nem volt beolvasható szám.} one {Elsőként # napi szám lett beolvasva.} other {Elsőként # napi szám lett beolvasva.}}",
+      "now": {
+        "stripe": "A jelentés mostantól a valós eladásaival számol.",
+        "shopify": "A jelentés mostantól a valós eladásaival számol. A Beállításokban párosítsa a termékeit, hogy egyenként is lássa őket.",
+        "woocommerce": "A jelentés mostantól a valós eladásaival számol. A Beállításokban párosítsa a termékeit, hogy egyenként is lássa őket.",
+        "ga4": "A jelentés mostantól a valós látogatásokkal számol. A Beállításokban párosítsa a csatornáit, hogy lássa, melyik mit hoz.",
+        "search_console": "Lex mostantól meg tudja mutatni, mely keresések hoznak Önhöz embereket.",
+        "square": "Lex mostantól meg tudja mutatni a forgalmas órákat és a napi bevételt.",
+        "meta_ads": "Lex mostantól össze tudja vetni, mennyibe kerülnek a hirdetései, és mennyit adnak el.",
+        "instagram": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek.",
+        "own_app_meta_publish": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek.",
+        "tiktok_publish": "Mostantól az Ön által jóváhagyott videók maguktól megjelennek.",
+        "tiktok_ads": "A költéseit és eredményeit egy napon belül beolvassuk, utána naponta egyszer.",
+        "google_ads": "A költéseit és eredményeit egy napon belül beolvassuk, utána naponta egyszer.",
+        "google_business_reviews": "Az értékeléseit egy napon belül beolvassuk, utána naponta egyszer.",
+        "own_app_meta_ads": "Mostantól az Ön által jóváhagyott hirdetésmódosításokat elvégezzük.",
+        "own_app_shopify_write": "Mostantól az Ön által jóváhagyott webshop-módosításokat elvégezzük."
+      }
+    },
+    "guides": {
+      "name": {
+        "admin": "Adminisztrálás",
+        "access": "Hozzáférés-kezelés",
+        "add_users": "Felhasználók hozzáadása",
+        "notify": "Új felhasználók értesítése e-mailben",
+        "viewer": "Megtekintő",
+        "add": "Hozzáadás",
+        "settings": "Beállítások",
+        "people": "Felhasználók és engedélyek",
+        "add_user": "Felhasználó hozzáadása",
+        "library": "Library",
+        "enable": "Enable",
+        "service_accounts": "Service accounts",
+        "create_reader": "Create service account",
+        "done": "Done",
+        "keys": "Keys",
+        "add_key": "Add key",
+        "new_key": "Create new key",
+        "create": "Create",
+        "ig_type": "Fióktípus és eszközök",
+        "ig_switch": "Váltás professzionális fiókra",
+        "ig_business": "Vállalkozás",
+        "wp_settings": "Settings",
+        "wp_permalinks": "Permalinks",
+        "wp_plain": "Plain",
+        "wp_advanced": "Advanced",
+        "wp_add": "Add key",
+        "wp_permissions": "Permissions",
+        "wp_read": "Read",
+        "wp_generate": "Generate API key",
+        "property": "Property details",
+        "restricted": "Korlátozott jogú felhasználó"
+      },
+      "part": {
+        "allow_word": "engedélyezem",
+        "word": "A megerősítéshez írja be",
+        "agree": "(a beleegyezés gombja)",
+        "go_on": "(a továbblépés gombja)",
+        "save": "(a mentés gombja)",
+        "download": "(a letöltés gombja)",
+        "log_in": "(a belépés gombja)",
+        "login_page": "(az oldal, amely azt kérdezi, ki Ön)",
+        "allow_page": "(az oldal, amely azt kérdezi, mit tehet a ScaleX)",
+        "code_page": "(a kódot kérő oldal)",
+        "your_account": "(az Ön fiókja)",
+        "other_account": "(egy másik fiók)",
+        "email": "(az Ön e-mail-címe)",
+        "password": "(az Ön jelszava)",
+        "code": "(a kapott kód)",
+        "asks": "(amit a ScaleX kér)",
+        "your_app": "(az Ön alkalmazása)",
+        "your_page": "(az Ön oldala)",
+        "your_ads": "(az Ön hirdetési fiókja)",
+        "your_shop": "(az Ön webshopja)",
+        "your_site": "(az Ön webhelye)",
+        "your_place": "(az Ön helyszíne)",
+        "portfolio": "(az Ön portfóliója)",
+        "reader": "(az olvasó címe)",
+        "number": "(a szám)",
+        "downloads": "Letöltések",
+        "open_window": "(az ablak a fájljaival)",
+        "other_file": "(egy másik fájl)",
+        "name_box": "(a név mezője)",
+        "reader_page": "(az olvasó saját oldala)",
+        "third_party": "(más által készített szolgáltatás)",
+        "agent": "(egy AI-ügynök)",
+        "template": "(kész sablon)",
+        "custom": "(saját választás)",
+        "full": "(teljes hozzáférés)",
+        "search": "(a keresőmező)",
+        "protected": "(védett adatok)",
+        "first_kind": "(az első adatfajta)",
+        "description": "(a leírás mezője)",
+        "user": "(a felhasználó mezője)",
+        "you": "(Ön)",
+        "uses": "(mire való az alkalmazás)",
+        "use_page": "(egy oldal kezelése)",
+        "look_right": "(az eredmények megtekintése)",
+        "ads_right": "(hirdetések kezelése)",
+        "post_right": "(közzététel)",
+        "lasts": "(meddig érvényes)",
+        "never": "(soha nem jár le)",
+        "listed": "(mind, amit a ScaleX felsorol)",
+        "your_insta": "(az Ön Instagramja)",
+        "edit_choice": "(a beállítások szerkesztésének hivatkozása)",
+        "lines": "(a három vonal)",
+        "mail": "(az Ön postafiókja)",
+        "bank_site": "(a bankja oldala)",
+        "currency_code": "(három betű)",
+        "permission": "(mit tehet)",
+        "add": "(a hozzáadás gombja)",
+        "today": "(a mai nap)"
+      },
+      "device": {
+        "copy": {
+          "when": "Nincs mellette másolás gomb.",
+          "computer": "Jelölje ki az egérrel, nyomja meg a jobb egérgombot, és válassza a másolást. Ahová kerül, ott tegye ugyanezt, és válassza a beillesztést.",
+          "ctrl": "Jelölje ki az egérrel, és nyomja meg együtt a Ctrl és a C billentyűt. Kattintson oda, ahová kerül, majd Ctrl és V.",
+          "mac": "Jelölje ki az egérrel, és nyomja meg együtt a ⌘ és a C billentyűt. Kattintson oda, ahová kerül, majd ⌘ és V.",
+          "phone": "Tartsa rajta az ujját, és válassza a másolást. Ahová kerül, ott is tartsa az ujját, és válassza a beillesztést."
+        },
+        "find": {
+          "when": "Nem látja, hová került a fájl.",
+          "computer": "Nyomja meg a böngészője letöltés jelét, a kis nyilat felül. A fájl a Letöltések mappába kerül.",
+          "windows": "Nyomja meg együtt a Ctrl és a J billentyűt, majd a mappa jelét a fájl mellett. A Letöltések mappában van.",
+          "mac": "Nyomja meg jobb felül a letöltés jelét, majd a nagyítót vagy a mappát a fájl mellett. A Finderben, a Letöltések mappában van.",
+          "phone": "Nyissa meg a telefonján a fájlok alkalmazását, amelynek neve sokszor Fájlok. A Letöltések között van."
+        },
+        "file": {
+          "see": "Egy ablak a mappáival és fájljaival. Akkor nyílik meg, amikor a ScaleX-ben megnyomja ezt: <b>Fájl kiválasztása</b>.",
+          "computer": "Bal oldalt nyissa meg a Letöltések mappát, válassza a legújabb fájlt, majd a megnyitás gombját.",
+          "windows": "Bal oldalt nyissa meg a Letöltések mappát, és válassza a legújabb fájlt. A megnyitás gombja jobb alul van.",
+          "mac": "Bal oldalt, a Kedvencek alatt válassza a Letöltések mappát, majd a legújabb fájlt. A megnyitás gombja jobb alul van.",
+          "linux": "Bal oldalt válassza a Letöltések mappát, majd a legújabb fájlt. A megnyitás gombja sokszor jobb felül van.",
+          "phone": "A fájlokat válassza, ne a fotókat, majd a Letöltések között koppintson a legújabb fájlra.",
+          "pale": {
+            "says": "A fájl halvány, és nem választható ki.",
+            "do": "Ez másfajta fájl. Lépjen vissza egyet, és a megfelelő fajtát vegye."
+          }
+        }
+      },
+      "common": {
+        "word": {
+          "name": "Mondjon igent a ScaleX-ben",
+          "expect": "Mit tehet a ScaleX, mit nem tesz soha, és egy mező egyetlen szónak.",
+          "do": "Előbb olvassa el a következő lépéseket: a platform oldala a ScaleX helyén nyílik meg, majd visszahozza Önt. Ezután írja be a ScaleX által mutatott szót, és nyomja meg az alatta lévő gombot.",
+          "pale": {
+            "says": "A gomb halvány marad.",
+            "do": "A szó nem úgy van beírva, ahogy látható. Írja be betűről betűre."
+          }
+        },
+        "late": {
+          "says": "A ScaleX azt írja, kezdje újra.",
+          "do": "Több mint tíz perc telt el, vagy másik ablakba került. Nyomja meg újra a gombot a ScaleX-ben, és maradjon ugyanabban az ablakban, ne privát ablakban."
+        },
+        "app_opened": {
+          "when": "A telefonján megnyílik a platform saját alkalmazása.",
+          "do": "Ott mondjon igent, majd térjen vissza a böngészőbe. Ha a ScaleX nincs összekapcsolva, csinálja meg újra számítógépen."
+        },
+        "done": {
+          "do": "Itt nincs több teendő.",
+          "word": "Töltse ki a mezőket, írja be a ScaleX által mutatott szót, majd nyomja meg ezt: <b>Engedélyezés és összekapcsolás</b>."
+        }
+      },
+      "cloud": {
+        "start": {
+          "name": "A Google Cloud megnyitása",
+          "expect": "A Google megkérdezi, ki Ön, majd megjelenik egy oldal, felül a Google Cloud felirattal. Itt vannak a Google programjai mögötti beállítások.",
+          "do": "Nyissa meg a <link>console.cloud.google.com</link> oldalt azzal a Google-fiókkal, amelyet a boltja használ.",
+          "terms": {
+            "when": "Először egy feltételeket tartalmazó ablak nyílik meg.",
+            "do": "Válassza ki az országát, olvassa el a feltételeket, és fogadja el."
+          },
+          "second": {
+            "when": "A Google egy második lépést kér, például a telefonját, mielőtt továbbmehet.",
+            "do": "Kapcsolja be úgy, ahogy a Google mutatja, majd nyissa meg újra ezt az oldalt."
+          }
+        },
+        "project": {
+          "name": "Projekt létrehozása",
+          "expect": "Egy űrlap egy név mezővel. A projekt egy mappa a Google-beállításainak.",
+          "do": "Bal felül a három vonallal nyissa meg a menüt. Válassza az <b>IAM & Admin</b>, majd a <b>Create a Project</b> pontot. Írja be, hogy ScaleX, és nyomja meg ezt: <b>Create</b>.",
+          "have": {
+            "when": "Már van projektje, vagy készített egyet a Google Analyticshez.",
+            "do": "Azt használja. A nevének a következő oldalak mindegyikén felül kell állnia."
+          }
+        },
+        "api": {
+          "expect": "Egy csempés oldal keresőmezővel. Az API az az ajtó, amelyen át egy program olvas.",
+          "other": {
+            "says": "A ScaleX később azt írja, hogy az API nincs használatban vagy le van tiltva.",
+            "do": "Másik projektben kapcsolta be. Nézze meg felül a nevet, majd ott nyomja meg ezt: <b>Enable</b>."
+          }
+        },
+        "make_reader": {
+          "name": "Olvasó létrehozása",
+          "expect": "Egy lista, elsőre üresen. A szolgáltatásfiók egy program belépése; ez az útmutató olvasónak hívja.",
+          "do": "Nyissa meg az <b>IAM & Admin</b>, majd a fiókok oldalát: <b>Service accounts</b>. Nyomja meg ezt: <b>Create service account</b>."
+        },
+        "name_reader": {
+          "name": "Az olvasó elnevezése",
+          "expect": "Egy űrlap egy név mezővel. Az alatta lévő sor magától kitöltődik.",
+          "do": "Írja be, hogy scalex-reader, nyomja meg a <b>Create and continue</b>, majd a <b>Done</b> gombot. Szerepkör nem kell."
+        },
+        "address": {
+          "name": "Az olvasó címének másolása",
+          "expect": "Ismét a lista, most már egy .iam.gserviceaccount.com végű címmel.",
+          "do": "Másolja ki a címet, és tegye el egy jegyzetbe: hamarosan kell. Utána kattintson magára a címre."
+        },
+        "keys": {
+          "name": "A kulcsai megnyitása",
+          "expect": "Az olvasó saját oldala, felül fülekkel.",
+          "do": "Nyomja meg sorban: <b>Keys</b>, <b>Add key</b>, <b>Create new key</b>."
+        },
+        "copy_key": {
+          "name": "A kulcsfájl letöltése",
+          "expect": "Egy kis ablak kétféle kulccsal. A kulcsfájllal a ScaleX olvashat, de semmit nem módosíthat.",
+          "do": "Válassza a <b>JSON</b> lehetőséget, és nyomja meg ezt: <b>Create</b>. Letöltődik egy kis fájl.",
+          "blocked": {
+            "says": "A Google azt írja, hogy itt nem hozható létre kulcs.",
+            "do": "A szervezete tiltja. Kérje meg a Google-rendszergazdát, hogy engedélyezze, vagy hozza létre a projektet egy személyes Google-fiókkal."
+          },
+          "lost": {
+            "says": "Elveszett a fájl.",
+            "do": "Készítsen ugyanígy egy új kulcsot. A Google minden fájlt csak egyszer ad oda."
+          }
+        },
+        "file": {
+          "name": "A fájl kiválasztása a ScaleX-ben"
+        }
+      },
+      "ga": {
+        "api": {
+          "name": "Az Analytics ajtajának megnyitása",
+          "do": "Nyissa meg az <b>APIs & Services</b>, majd a <b>Library</b> oldalt. Keresse meg ezt: <b>Google Analytics Data API</b>, és nyomja meg ezt: <b>Enable</b>."
+        },
+        "access": {
+          "name": "Ugrás a Google Analyticsbe",
+          "expect": "A Google Analytics, felül a boltja tulajdonával. Egy tulajdon egyetlen weboldal számait tartalmazza.",
+          "do": "Nyissa meg az <link>analytics.google.com</link> oldalt, és bal alul nyomja meg ezt: <b>Adminisztrálás</b> (Admin). A tulajdon alatt válassza ezt: <b>Hozzáférés-kezelés</b> (Access Management).",
+          "older": {
+            "when": "A sor neve hosszabb, vagy kétszer szerepel.",
+            "do": "A <b>Property access management</b> ugyanaz az oldal. A tulajdon alattit válassza, ne a felette lévőt."
+          },
+          "empty": {
+            "when": "A Google a mérés indítását ajánlja, és nem mutat számokat.",
+            "do": "Ehhez a Google-fiókhoz még nincs Analytics. Azzal kell bejelentkeznie, amelyikhez van: ez sokszor a weboldal készítőjéé."
+          }
+        },
+        "add_user": {
+          "name": "Új személy hozzáadása",
+          "expect": "Az emberek listája, jobb felül egy kék pluszjellel.",
+          "do": "Nyomja meg a <b>+</b> jelet, majd ezt: <b>Felhasználók hozzáadása</b> (Add users).",
+          "pale": {
+            "when": "Nincs pluszjel, vagy halvány.",
+            "do": "Csak rendszergazda adhat hozzá embereket. Küldje el neki az olvasó címét, és kérje meg erre és a következő lépésre."
+          }
+        },
+        "reader": {
+          "name": "Az olvasó beengedése",
+          "expect": "Egy űrlap egy cím mezővel és választható szerepkörökkel.",
+          "do": "Illessze be az olvasó címét, vegye ki innen a pipát: <b>Új felhasználók értesítése e-mailben</b> (Notify new users by email), válassza ezt: <b>Megtekintő</b> (Viewer), és nyomja meg ezt: <b>Hozzáadás</b> (Add).",
+          "new": {
+            "says": "A Google azt írja, hogy az e-mail-cím nem tartozik Google-fiókhoz.",
+            "do": "Nézze meg, hogy a teljes cím ott van-e. Ha igen, az olvasó csak túl új: várjon két órát, vagy próbálja meg holnap. Ne készítsen másikat: a várakozás újrakezdődne."
+          },
+          "other": {
+            "says": "A ScaleX később azt írja, hogy az olvasó nem olvashatja a tulajdont.",
+            "do": "Másik tulajdonhoz adta hozzá. Nyissa meg újra a listát, és keresse meg benne az olvasót."
+          }
+        },
+        "number": {
+          "name": "A tulajdon számának másolása",
+          "expect": "Jobb felül a <b>Property ID</b>: csak számjegyek.",
+          "do": "Itt: <b>Adminisztrálás</b> (Admin), nyissa meg ezt: <b>Property details</b>, és másolja a számjegyeket a ScaleX-be.",
+          "tag": {
+            "when": "Az Öné G- jellel kezdődik.",
+            "do": "Az egy másik kód, a weboldala címkéjéből. A helyes szám itt van: <b>Property details</b>."
+          }
+        }
+      },
+      "sc": {
+        "api": {
+          "name": "A Search Console ajtajának megnyitása",
+          "do": "Nyissa meg az <b>APIs & Services</b>, majd a <b>Library</b> oldalt. Keresse meg ezt: <b>Google Search Console API</b>, és nyomja meg ezt: <b>Enable</b>."
+        },
+        "same": {
+          "when": "Már készített olvasót a Google Analyticshez.",
+          "do": "Használja azt: kattintson a címére a listában. Ha megvan még a kulcsfájlja, másolja ki a címet, és folytassa a Search Console-nál."
+        },
+        "settings": {
+          "name": "Ugrás a Search Console-ba",
+          "expect": "A Search Console, bal felül a mezőben a webhelye nevével.",
+          "do": "Nyissa meg a <link>search.google.com/search-console</link> oldalt, válassza ki a webhelyét, majd a menü alján nyomja meg ezt: <b>Beállítások</b> (Settings).",
+          "welcome": {
+            "when": "Egy üdvözlőoldal két címmezővel.",
+            "do": "Ezzel a belépéssel nincs beállított webhely. Azt használja, amelyikhez van: ez sokszor a weboldal készítőjéé."
+          }
+        },
+        "people": {
+          "name": "Az emberek listájának megnyitása",
+          "expect": "A webhelye beállításai.",
+          "do": "Nyomja meg ezt: <b>Felhasználók és engedélyek</b> (Users and permissions), majd jobb felül ezt: <b>Felhasználó hozzáadása</b> (Add user).",
+          "missing": {
+            "when": "Ez a sor nincs ott.",
+            "do": "Csak a webhely tulajdonosa látja. Küldje el a tulajdonosnak az olvasó címét, és kérje meg, hogy adja hozzá."
+          }
+        },
+        "reader": {
+          "expect": "Egy kis ablak egy cím mezővel és egy választható engedéllyel.",
+          "do": "Illessze be az olvasó címét, válassza ezt: <b>Korlátozott jogú felhasználó</b> (Restricted), majd nyomja meg a hozzáadás gombját.",
+          "new": {
+            "says": "A Google azt írja, hogy az e-mail-cím nem található."
+          }
+        },
+        "address": {
+          "name": "A webhely címének másolása",
+          "expect": "Bal felül a webhelye, úgy írva, ahogy a Search Console ismeri.",
+          "do": "Másolja át pontosan a ScaleX-be, elöl a https:// résszel, a végén a perjellel.",
+          "domain": {
+            "when": "Csak egy név látható, például example.com.",
+            "do": "Írja a név elé, hogy sc-domain:, például sc-domain:example.com."
+          },
+          "other": {
+            "says": "A ScaleX azt írja, hogy az olvasó nem olvashatja a webhelyet.",
+            "do": "A cím egy betűben eltér, vagy az olvasót másik webhelyhez adta hozzá. Másolja ki újra bal felülről."
+          }
+        }
+      },
+      "google": {
+        "sign_in": {
+          "name": "A Google-fiók kiválasztása",
+          "expect": "A Google saját oldala a fiókjaival, vagy egy mező az e-mail-címének. A ScaleX soha nem látja a jelszavát.",
+          "inside": {
+            "says": "A Google ezt írja: disallowed_useragent.",
+            "do": "Az oldal egy másik alkalmazáson belül nyílt meg, például a Facebookban. Nyissa meg a ScaleX-et Chrome-ban vagy Safariban, és kezdje újra."
+          }
+        },
+        "second": {
+          "name": "Igazolja, hogy Ön az",
+          "expect": "Egy üzenet a telefonján, vagy egy mező egy kódnak.",
+          "do": "Mondjon igent a telefonján, vagy írja be a kódot.",
+          "none": {
+            "when": "A Google nem kér többet.",
+            "do": "Ezt már igazolta. Lépjen a következő lépésre."
+          },
+          "off": {
+            "says": "A Google azt írja, hogy nem tudta ellenőrizni, az Öné-e a fiók.",
+            "do": "A második lépés ki van kapcsolva. A Google-fiókjában, a biztonságnál kapcsolja be. Várjon néhány percet, majd kezdje újra a ScaleX-ben."
+          }
+        },
+        "permissions": {
+          "name": "A ScaleX beengedése",
+          "expect": "A ScaleX neve, az Ön címe, és amit kér. A Google szavai többet sejtetnek, mint amit a ScaleX tesz: az Ön igenje nélkül semmi nem változik.",
+          "do": "Nézze meg, hogy a jó cím áll-e ott, majd nyomja meg a <b>Continue</b> gombot.",
+          "box": {
+            "when": "Egy üres jelölőnégyzet van a kérés mellett.",
+            "do": "Jelölje be, mielőtt továbbmegy: üresen hagyva a ScaleX semmit nem kap."
+          },
+          "unchecked": {
+            "when": "A Google azt írja, hogy nem ellenőrizte ezt az alkalmazást.",
+            "do": "Csak akkor menjen tovább, ha a ScaleX saját gombjával jött ide. Nyomja meg az <b>Advanced</b> gombot, majd a ScaleX-hez vezető sort. Ha bizonytalan, álljon meg, és kérdezze meg a ScaleX-et."
+          },
+          "blocked": {
+            "says": "A Google azt írja, hogy a hozzáférés le van tiltva: access_denied.",
+            "do": "A Google még nem engedte be a ScaleX-et az Ön fiókjához. Ezen Ön nem tud változtatni: szóljon a ScaleX-nek."
+          },
+          "company": {
+            "says": "A Google ezt írja: admin_policy_enforced.",
+            "do": "A cége tiltja a külső alkalmazásokat. Kérje meg a Google-rendszergazdát, hogy engedélyezze a ScaleX-et."
+          }
+        }
+      },
+      "gads": {
+        "sign_in": {
+          "do": "Válassza azt a fiókot, amellyel a Google Adset nyitja meg."
+        },
+        "account": {
+          "name": "A hirdetési fiók kiválasztása",
+          "expect": "Ismét a ScaleX-ben: a hirdetési fiókjai listája, mindegyik a számával.",
+          "do": "Válassza ki a sajátját, majd nyomja meg ezt: <b>Ennek a hirdetési fióknak az összekapcsolása</b>.",
+          "which": {
+            "when": "Nem tudja, melyik az Öné.",
+            "do": "Az <link>ads.google.com</link> oldalon jobb felül kattintson a képére. A szám a fiók neve alatt áll."
+          },
+          "none": {
+            "when": "Nincs hirdetési fiók, vagy mindegyik halvány.",
+            "do": "Ez a belépés nem maga kezeli a hirdetéseket. Kezdje újra azzal, amelyik igen, vagy hívassa meg a címét a hirdetési fiók egyik rendszergazdájával."
+          },
+          "role": {
+            "says": "A ScaleX olvassa a hirdetéseit, de a Google később elutasít egy módosítást.",
+            "do": "Az ottani szerepköre csak nézni engedi. Kérjen <b>Standard</b> vagy <b>Admin</b> szintet a Google Adsben, az <b>Access and security</b> alatt."
+          }
+        }
+      },
+      "gbp": {
+        "sign_in": {
+          "do": "Válassza azt a fiókot, amely a boltját kezeli a Google-ben."
+        },
+        "account": {
+          "name": "A helyszín kiválasztása",
+          "expect": "Ismét a ScaleX-ben: a helyszínei, mindegyik a nevével és a címével.",
+          "do": "Válassza ki a megfelelőt, majd nyomja meg ezt: <b>A helyszín értékeléseinek olvasása</b>.",
+          "none": {
+            "when": "Nincs egyetlen helyszín sem.",
+            "do": "A boltja egy másik Google-fiókhoz tartozik. Kezdje újra azzal, vagy hívassa meg magát onnan a <b>People and access</b> alatt."
+          },
+          "unproved": {
+            "when": "A Google arra kéri, hogy igazolja a profilt.",
+            "do": "Még nincs igazolva, hogy a bolt az Öné. Előbb ezt fejezze be a Google-ben: eltarthat néhány napig."
+          }
+        }
+      },
+      "tiktok": {
+        "sign_in": {
+          "name": "Bejelentkezés a TikTokba",
+          "expect": "A TikTok saját oldala, amely azt kérdezi, ki Ön. Ha már bejelentkezett, rögtön továbblép.",
+          "do": "A szokásos módon kell bejelentkeznie. A ScaleX soha nem látja a jelszavát.",
+          "phone": {
+            "when": "A TikTokot eddig csak a telefonján használta.",
+            "do": "Ha az oldalon egy négyzetes kód látható, olvassa be a telefonján a TikTok alkalmazással."
+          }
+        },
+        "permissions": {
+          "name": "Engedélyezés a TikTokon",
+          "expect": "A ScaleX neve, a fiókja neve és képe, és amit kér.",
+          "do": "Nézze meg a fiókot, hagyjon mindent bekapcsolva, majd nyomja meg a beleegyezés gombját.",
+          "other": {
+            "when": "Egy másik fiók látható.",
+            "do": "Keressen váltási lehetőséget a kép alatt. Ha nincs, jelentkezzen ki a tiktok.com oldalon, és nyomja meg újra a gombot a ScaleX-ben."
+          },
+          "missing": {
+            "says": "A ScaleX azt írja, hogy valamit nem engedélyezett.",
+            "do": "Az egyik kapcsoló ki volt kapcsolva. Nyomja meg újra a gombot a ScaleX-ben, és hagyja mindet bekapcsolva."
+          }
+        },
+        "done": {
+          "hidden": {
+            "says": "Össze van kapcsolva, de más nem látja a bejegyzéseit.",
+            "do": "A TikTok még nem fejezte be a ScaleX alkalmazásának ellenőrzését, ezért a bejegyzések egyelőre privátak. Ön nem rontott el semmit."
+          }
+        }
+      },
+      "tkads": {
+        "inbox": {
+          "name": "Előbb nyissa meg a postafiókját",
+          "expect": "Annak az e-mail-címnek a postafiókja, amelyet a TikTok-hirdetésekhez használ. A TikTok oda küld egy kódot, és a ScaleX csak tíz percet vár.",
+          "do": "Nyissa meg egy másik lapon, és hagyja ott.",
+          "other": {
+            "when": "Az a postafiók egy ügynökségé vagy egy korábbi kollégáé.",
+            "do": "A saját TikTok for Business belépését használja. Egy ottani rendszergazda hozzárendeli a hirdetési fiókját."
+          }
+        },
+        "sign_in": {
+          "do": "A TikTok for Business belépésével kell bejelentkeznie, nem a TikTok alkalmazáséval."
+        },
+        "permissions": {
+          "expect": "A ScaleX neve és a lista arról, amit kér.",
+          "do": "Nézze meg, hogy minden be van-e jelölve, olvassa el és fogadja el a TikTok feltételeit, majd nyomja meg a <b>Confirm</b> gombot."
+        },
+        "code": {
+          "name": "Az e-mailben kapott kód beírása",
+          "expect": "Egy ablak a részben elrejtett e-mail-címével és egy kód mezővel.",
+          "do": "Nyomja meg a <b>Send Code</b> gombot, másolja ki a kódot az e-mailből, írja be ide, és nyomja meg a <b>Confirm</b> gombot.",
+          "none": {
+            "when": "A TikTok nem kér kódot.",
+            "do": "Az elmúlt két napban már megadott egyet. Lépjen a következő lépésre."
+          },
+          "late": {
+            "says": "Nem érkezik e-mail.",
+            "do": "Nézze meg a levélszemét mappát, és ellenőrizze, kié a cím. Egy perc múlva nyomja meg újra a <b>Send Code</b> gombot."
+          }
+        },
+        "done": {
+          "none": {
+            "says": "A ScaleX azt írja, hogy a TikTok nem mutatott hirdetési fiókot.",
+            "do": "Egy másik belépés kezeli a hirdetéseket. Azt használja, vagy kérje meg a TikTok for Business egyik rendszergazdáját, hogy adja meg az Önének a hirdetési fiókot."
+          }
+        }
+      },
+      "ig": {
+        "account": {
+          "name": "A fióktípus megnyitása",
+          "expect": "Az Instagram a böngészőjében, a boltja fiókjába bejelentkezve.",
+          "do": "Nyissa meg az <link>instagram.com</link> oldalt, nyomja meg a <b>More</b>, majd a <b>Settings</b> gombot, végül ezt: <b>Fióktípus és eszközök</b> (Account type and tools).",
+          "phone": {
+            "expect": "Az Instagram alkalmazás, a boltja profilján.",
+            "do": "Nyomja meg jobb felül a három vonalat, majd ezt: <b>Fióktípus és eszközök</b> (Account type and tools)."
+          }
+        },
+        "switch": {
+          "name": "Professzionális fiókká alakítás",
+          "expect": "Egy sor a professzionális fiókokról. A ScaleX csak ilyenbe tud közzétenni.",
+          "do": "Nyomja meg ezt: <b>Váltás professzionális fiókra</b> (Switch to professional account), válassza ezt: <b>Vállalkozás</b> (Business), és menjen végig az oldalakon. A privát fiók nyilvánossá válik.",
+          "already": {
+            "when": "Nincs ilyen sor, viszont vannak eszközök szakembereknek.",
+            "do": "A fiókja már professzionális. Lépjen a következő lépésre."
+          },
+          "facebook": {
+            "when": "Az Instagram egy Facebook-oldalra kérdez rá.",
+            "do": "Hagyja ki. Ehhez az összekapcsoláshoz nem kell oldal."
+          }
+        },
+        "sign_in": {
+          "name": "Bejelentkezés az Instagramba",
+          "expect": "Az Instagram saját oldala, amely a nevét és a jelszavát kéri. Ha már bejelentkezett, rögtön továbblép.",
+          "do": "A boltja fiókjával kell bejelentkeznie. Ha az Instagram kódot küld, írja be. A ScaleX soha nem látja a jelszavát."
+        },
+        "permissions": {
+          "name": "Engedélyezés az Instagramon",
+          "expect": "A ScaleX neve, a fiókja neve, és amit kér: az alapadatok és a közzététel.",
+          "other": {
+            "do": "Nyissa meg az instagram.com oldalt, váltson a boltja fiókjára, majd nyomja meg újra a gombot a ScaleX-ben."
+          },
+          "invite": {
+            "says": "Az Instagram elutasítja, és szerepkörről vagy fejlesztőről ír.",
+            "do": "A ScaleX alkalmazása még tesztelés alatt áll. Kérjen meghívót a ScaleX-től, fogadja el az Instagram beállításaiban, majd kezdje újra."
+          }
+        }
+      },
+      "fb": {
+        "sign_in": {
+          "name": "Bejelentkezés a Facebookba",
+          "expect": "A Facebook saját oldala, amely az e-mail-címét és a jelszavát kéri. Ha már bejelentkezett, rögtön továbblép.",
+          "do": "A saját nevében kell bejelentkeznie, nem az oldaláéban. A ScaleX soha nem látja a jelszavát."
+        },
+        "go_on": {
+          "name": "Erősítse meg, hogy Ön az",
+          "expect": "A ScaleX neve és az Ön neve. Ha másé látható, előbb jelentkezzen ki a Facebookból.",
+          "do": "Nyomja meg a továbblépés gombját.",
+          "again": {
+            "when": "Ezt már egyszer megcsinálta, és a Facebook nem mutat listát.",
+            "do": "Még ne lépjen tovább: a Facebook a régi választását használná. Nyomja meg a beállítások szerkesztésére szolgáló hivatkozást, majd jelölje be a hiányzót és a korábbiakat is."
+          },
+          "off": {
+            "says": "A Facebook azt írja, hogy ez nem érhető el, vagy az alkalmazás nem aktív.",
+            "do": "A ScaleX alkalmazása még tesztelés alatt áll, és csak a meghívottaknak működik. Kérjen meghívót a ScaleX-től."
+          }
+        },
+        "pick": {
+          "name": "Jelölje be, mit használhat a ScaleX",
+          "page": {
+            "expect": "Az oldalai listája, utána az Instagram-fiókjaié.",
+            "do": "Jelölje be a boltja oldalát és az Instagramját, majd lépjen tovább.",
+            "missing": {
+              "when": "Az oldala nincs a listában.",
+              "do": "Nincs teljes hozzáférése. Aki rendelkezik vele, az oldal beállításaiban, a <b>Page access</b> alatt adja hozzá Önt."
+            }
+          },
+          "ad": {
+            "expect": "A hirdetési fiókjai listája, előtte az oldalaié, ha a Facebook azokra is rákérdez.",
+            "do": "Jelölje be azt a hirdetési fiókot, amelyben a hirdetései futnak, majd lépjen tovább.",
+            "missing": {
+              "when": "A hirdetési fiókja nincs a listában.",
+              "do": "Nincs benne szerepköre. Aki kezeli, a Metában ad Önnek egyet, majd Ön újrakezdi."
+            }
+          }
+        },
+        "permissions": {
+          "name": "Hagyjon mindent bekapcsolva",
+          "expect": "Amit a ScaleX megtehet majd, mindegyik egy kapcsolóval. Az Ön igenje nélkül semmi nem történik.",
+          "do": "Hagyjon minden kapcsolót bekapcsolva, és nyomja meg a mentés vagy a beleegyezés gombját. Ezután visszakerül a ScaleX-be."
+        },
+        "account": {
+          "page": {
+            "name": "Az oldal kiválasztása a ScaleX-ben",
+            "expect": "Az oldalai a ScaleX-ben. Mindegyik mellett látszik, van-e hozzá kapcsolva Instagram-fiók.",
+            "do": "Válassza ki a megfelelőt, majd nyomja meg ezt: <b>Engedélyezés és az oldal összekapcsolása</b>."
+          },
+          "ad": {
+            "do": "Válassza ki a megfelelőt, majd nyomja meg ezt: <b>Engedélyezés és a hirdetési fiók összekapcsolása</b>."
+          }
+        }
+      },
+      "stripe": {
+        "start": {
+          "name": "A Stripe-kulcsok megnyitása",
+          "expect": "Egy API keys című oldal egy listával. A kulcs egy hosszú jelszó, amelyet egy program használ.",
+          "do": "Nyissa meg a <link>dashboard.stripe.com/apikeys</link> oldalt, és nyomja meg a <b>Create secret key</b> gombot.",
+          "sandbox": {
+            "when": "A listában szereplő kulcsokban ott a test szó.",
+            "do": "Ez a Stripe gyakorlófelülete, próbaeladásokkal. Előbb váltson éles módra: ott vannak a valódi eladásai."
+          },
+          "older": {
+            "when": "A gomb felirata <b>Create restricted key</b>.",
+            "do": "Ez ugyanaz a kulcs a régebbi nevén. Nyomja meg."
+          },
+          "role": {
+            "says": "Nincs kulcslétrehozó gomb.",
+            "do": "Az Ön belépése csak megtekintésre jó. Kérje meg erre a Stripe-fiók egyik rendszergazdáját vagy fejlesztőjét."
+          }
+        },
+        "make_key": {
+          "name": "Adja meg, ki használja majd",
+          "expect": "Egy kérdés arról, hogyan használja majd a kulcsot, több válasszal.",
+          "do": "Azt a választ válassza, amely más által készített szolgáltatásra szól. Ne az AI-ügynökre vonatkozót.",
+          "level": {
+            "when": "A Stripe előbb azt kérdezi, szervezeti vagy fiókszintű legyen-e.",
+            "do": "Válassza az <b>Account level</b> lehetőséget és a boltja fiókját."
+          }
+        },
+        "permissions": {
+          "name": "Saját engedélyek választása",
+          "expect": "Egy oldal arról, mit tehet a kulcs: kész sablon, saját választás vagy teljes hozzáférés.",
+          "do": "Az egyéni engedélyeket válassza. Soha ne a teljes hozzáférést: azzal pénzt is lehetne mozgatni.",
+          "name_first": {
+            "when": "A Stripe előbb egy nevet kér.",
+            "do": "Írja be, hogy ScaleX. A többi változatlan."
+          }
+        },
+        "balance": {
+          "name": "Egyetlen dolgot olvashasson",
+          "expect": "Egy hosszú lista, ahol minden sor <b>None</b> értéken áll, felette egy keresőmező.",
+          "do": "Keresse meg, hogy balance, és a balance transactions sort állítsa <b>Read</b> értékre: ezek az eladásai, visszatérítései és díjai. A többit hagyja, és lépjen a következő oldalra.",
+          "missing": {
+            "says": "A ScaleX később azt írja, hogy hiányzik egy olvasási engedély.",
+            "do": "A Stripe listájában nyomja meg a kulcs melletti három pontot, majd az <b>Edit key</b> gombot, és állítsa ezt a sort <b>Read</b> értékre. A kulcs ugyanaz marad."
+          }
+        },
+        "create": {
+          "name": "A kulcs elnevezése",
+          "expect": "Egy oldal egy név mezővel és azzal, mit tehet a kulcs. Egyetlen dolog álljon ott: olvasás.",
+          "do": "Írja be, hogy ScaleX, és nyomja meg a <b>Create key</b> gombot.",
+          "code": {
+            "when": "A Stripe a telefonjáról kéri a kódot.",
+            "do": "Írja be. Az új kulcs rögtön utána megjelenik."
+          }
+        },
+        "copy_key": {
+          "name": "A kulcs másolása",
+          "expect": "Az új kulcs, rk_live_ kezdettel. A Stripe csak egyszer mutatja meg.",
+          "do": "Nyomja meg a kulcsot: ezzel kimásolja. Illessze be a ScaleX-be, mielőtt elhagyja az oldalt.",
+          "other": {
+            "says": "A ScaleX azt írja, hogy ez másfajta kulcs.",
+            "do": "A ScaleX nevűt másolja ki, ne a lista tetején lévőket."
+          },
+          "gone": {
+            "says": "Az oldal bezárult, és a kulcs már rejtve van.",
+            "do": "Készítsen egy újat az első lépéstől. Két perc az egész."
+          }
+        }
+      },
+      "shopify": {
+        "start": {
+          "name": "Alkalmazás létrehozása a Shopifyban",
+          "expect": "A Shopify Dev Dashboard, a bal oldali menüben az <b>Apps</b> ponttal. Az alkalmazás csak egy belépő a ScaleX-nek.",
+          "do": "Nyissa meg a <link>dev.shopify.com/dashboard</link> oldalt, nyomja meg az <b>Apps</b>, majd jobb felül a <b>Create app</b> gombot.",
+          "org": {
+            "when": "A felül látható név nem a boltjáé.",
+            "do": "Váltson ott arra a szervezetre, amelyhez a boltja tartozik, mielőtt létrehozza az alkalmazást. Csak abban működik."
+          },
+          "admin": {
+            "when": "A boltja adminfelületén van, nem azon az oldalon.",
+            "do": "Nyissa meg sorban: <b>Settings</b>, <b>Apps</b>, <b>Develop apps</b>, majd <b>Build apps in Dev Dashboard</b>."
+          },
+          "role": {
+            "says": "Ez olvasható: <b>No developer access yet.</b>",
+            "do": "A bolt tulajdonosa a felhasználóknál megadja Önnek az <b>App developer</b> szerepkört. Külsős nem kaphatja meg: akkor a tulajdonos végzi el ezeket."
+          },
+          "write": {
+            "expect": "A Dev Dashboard. Az az alkalmazás, amellyel a ScaleX olvas, már ott lehet: ahhoz ne nyúljon, ez egy második."
+          }
+        },
+        "name": {
+          "name": "Az alkalmazás elnevezése",
+          "expect": "Két kezdési mód. Az egyik a <b>Start from Dev Dashboard</b>, egy név mezővel.",
+          "do": "Írja be oda, hogy ScaleX, és nyomja meg a <b>Create</b> gombot.",
+          "write": {
+            "do": "Írja be oda, hogy ScaleX changes, így meg tudja különböztetni a kettőt, és nyomja meg a <b>Create</b> gombot."
+          }
+        },
+        "app_url": {
+          "name": "Az alkalmazás címének kitöltése",
+          "expect": "Egy hosszú űrlap. Az első mező az <b>App URL</b>, az alkalmazás webcíme.",
+          "do": "Másolja bele ezt: <b>https://shopify.dev/apps/default-app-home</b>. Az <b>Allowed redirection URL(s)</b> maradjon üres."
+        },
+        "permissions": {
+          "name": "Adja meg, mit láthat",
+          "expect": "Ugyanazon az oldalon lejjebb egy <b>Scopes</b> mező: annak listája, mit tehet az alkalmazás.",
+          "do": "Írja be ezt: <b>read_orders,read_products</b>, és semmi mást.",
+          "carts": {
+            "when": "Azt is szeretné, hogy a ScaleX segítsen az otthagyott kosarakkal.",
+            "do": "Vessző után írja hozzá ezt is: <b>read_customers</b>."
+          },
+          "missing": {
+            "says": "A ScaleX azt írja, hogy az alkalmazásnak még kell valami, vagy túl sokat tehet.",
+            "do": "Javítsa ki itt, nyomja meg kétszer a <b>Release</b> gombot, majd a boltja adminfelületén nyissa meg egyszer az alkalmazást, és fogadja el a változást."
+          },
+          "write": {
+            "do": "Írja be ezt: <b>write_products,write_online_store_pages</b>, és semmi mást."
+          }
+        },
+        "release": {
+          "name": "Kiadás, kétszer",
+          "expect": "A <b>Release</b> gomb. A kiadás az alkalmazás használatba vétele. Utána egy kis ablak nyílik, saját <b>Release</b> gombbal.",
+          "do": "Nyomja meg a <b>Release</b> gombot, majd a kis ablakban még egyszer a <b>Release</b> gombot. A mezői üresen maradhatnak."
+        },
+        "customer_data": {
+          "name": "A védett adatok megkeresése",
+          "expect": "Az alkalmazás <b>Settings</b> oldala, benne egy <b>Access requests</b> résszel. E lépés nélkül a Shopify elrejti a rendeléseit a ScaleX elől.",
+          "do": "Az alkalmazásban nyissa meg a <b>Settings</b> oldalt, és a védett adatok mellett nyomja meg a <b>Manage</b> gombot."
+        },
+        "request": {
+          "name": "Hozzáférés kérése a rendelésekhez",
+          "expect": "Választható adatfajták. A rendelések az elsőhöz tartoznak.",
+          "do": "Válassza az első fajtát, és nyomja meg a <b>Request access</b> gombot. Azonnal megkapja.",
+          "carts": {
+            "when": "Az otthagyott kosarakat is kérte.",
+            "do": "Válassza ki az e-mail-címet is, a második fajta alatt. Nélküle senkinek sem lehet írni a kosaráról."
+          },
+          "included": {
+            "when": "Ez olvasható: <b>Included by default</b>.",
+            "do": "Akkor már megvan. Lépjen a következő lépésre."
+          },
+          "refused": {
+            "says": "A ScaleX össze van kapcsolva, de nem olvas rendeléseket: a Shopify szerint az alkalmazás ehhez nem kapott jogot.",
+            "do": "Végezze el most ezt a lépést, majd nyomja meg a ScaleX-ben ezt: <b>Szinkronizálás most</b>."
+          }
+        },
+        "install": {
+          "name": "A telepítés indítása",
+          "expect": "Az alkalmazás főoldala, rajta az <b>Installs</b> kártya.",
+          "do": "Nyomja meg az <b>Install app</b> gombot."
+        },
+        "pick_store": {
+          "name": "Telepítés a boltjába",
+          "expect": "Egy új lap a boltjaival, majd azzal, mit láthat az alkalmazás. Utána egy majdnem üres oldal nyílik meg: ez így jó.",
+          "do": "Válassza ki a boltját, és nyomja meg az <b>Install</b> gombot.",
+          "missing": {
+            "when": "A boltja nincs a listában.",
+            "do": "Az alkalmazás másik szervezetben készült. Térjen vissza az első lépéshez, váltson szervezetet, és hozza létre újra."
+          }
+        },
+        "copy_key": {
+          "name": "A Client ID másolása",
+          "expect": "Az alkalmazás <b>Settings</b> oldala a <b>Credentials</b> kártyával: ez az alkalmazás neve és jelszava a ScaleX számára.",
+          "do": "Térjen vissza az alkalmazáshoz, nyissa meg a <b>Settings</b> oldalt, és másolja a <b>Client ID</b> értékét a ScaleX-be.",
+          "refused": {
+            "says": "A ScaleX azt írja, hogy nincs ilyen azonosítójú alkalmazás, vagy nem fogadták el.",
+            "do": "Lemaradt egy betű, vagy másik számot másolt ki. Másolja ki újra mindkettőt a <b>Credentials</b> kártyáról."
+          }
+        },
+        "secret": {
+          "name": "A Client secret másolása",
+          "expect": "Ugyanaz a kártya. A <b>Client secret</b> rejtve van, amíg meg nem jeleníti.",
+          "do": "Jelenítse meg a <b>Client secret</b> értékét, és másolja a saját mezőjébe a ScaleX-ben."
+        },
+        "address": {
+          "name": "A boltja címének másolása",
+          "expect": "A boltja címei. Az egyik .myshopify.com végű.",
+          "do": "A boltja adminfelületén nyissa meg a <b>Settings</b>, majd a <b>Domains</b> oldalt. Azt másolja a ScaleX-be.",
+          "other": {
+            "when": "Nem találja ezt az oldalt.",
+            "do": "Másolja ki a böngésző tetejéről a boltja adminfelületének teljes címét. A ScaleX azt is elfogadja, a bolt saját domainjét viszont nem."
+          }
+        },
+        "done": {
+          "refused": {
+            "do": "Térjen vissza ehhez a lépéshez: <b>Hozzáférés kérése a rendelésekhez</b>. Végezze el, majd nyomja meg a ScaleX-ben ezt: <b>Szinkronizálás most</b>."
+          }
+        }
+      },
+      "woo": {
+        "permalinks": {
+          "name": "A címek írásmódjának ellenőrzése",
+          "expect": "A WordPress, a webhelye címeinek többféle írásmódjával.",
+          "do": "Írja a webshopja címe után, hogy <b>/wp-admin</b>. Bejelentkezés után nyissa meg a <b>Settings</b>, majd a <b>Permalinks</b> oldalt. Ha a <b>Plain</b> van kiválasztva, válasszon másikat, és mentse el. Egyébként ne módosítson semmit.",
+          "folded": {
+            "when": "Bal oldalt nincs menü, például telefonon.",
+            "do": "Nyomja meg bal felül a három vonalat: megnyílik a menü."
+          }
+        },
+        "make_key": {
+          "name": "Új kulcs indítása",
+          "expect": "A kulcsok listája vagy egy üres oldal. A REST API az az ajtó, amelyen át a programok a boltját olvassák.",
+          "do": "Nyissa meg sorban: <b>WooCommerce</b>, <b>Settings</b>, <b>Advanced</b>, majd <b>REST API</b>. Nyomja meg a <b>Create an API key</b> vagy a <b>Add key</b> gombot.",
+          "missing": {
+            "when": "A menüben nincs <b>WooCommerce</b>.",
+            "do": "Az Ön belépése ehhez kevés. Kérjen rendszergazdai belépést attól, aki a webhelyet gondozza, vagy kérje meg a kulcs létrehozására."
+          }
+        },
+        "permissions": {
+          "name": "Csak olvashasson",
+          "expect": "Egy rövid űrlap: leírás, felhasználó és engedélyek.",
+          "do": "Írja be, hogy ScaleX, válassza ki saját magát, a <b>Permissions</b> legyen <b>Read</b>, majd nyomja meg ezt: <b>Generate API key</b>.",
+          "missing": {
+            "says": "A ScaleX azt írja, hogy hiányzik egy olvasási engedély, pedig megadta.",
+            "do": "Felhasználónak rendszergazdát válasszon. Ha így is marad, egy biztonsági bővítmény tiltja a ScaleX-et: kérdezze meg azt, aki a webhelyet gondozza."
+          }
+        },
+        "copy_key": {
+          "name": "A Consumer key másolása",
+          "expect": "Két hosszú sor. Az első, ck_ kezdetű, a ScaleX neve a boltban. A négyzetes kód nem kell.",
+          "do": "Másolja a <b>Consumer Key</b> értékét a ScaleX-be. Maradjon ezen az oldalon: a másik sor csak most látható."
+        },
+        "secret": {
+          "name": "A Consumer secret másolása",
+          "expect": "A második sor, cs_ kezdettel: a hozzá tartozó jelszó.",
+          "do": "Másolja a <b>Consumer Secret</b> értékét a saját mezőjébe a ScaleX-ben. A <b>Revoke Key</b> gombot ne nyomja meg.",
+          "gone": {
+            "says": "Elhagyta az oldalt, és a titkos kulcs eltűnt.",
+            "do": "Készítsen ugyanígy egy másik kulcsot, majd a réginél nyomja meg a <b>Revoke Key</b> gombot."
+          }
+        },
+        "address": {
+          "name": "A boltja címének beírása",
+          "expect": "A boltja nyitóoldala, a címével a böngésző tetején.",
+          "do": "Másolja ezt a címet a ScaleX-be, elöl a https:// résszel.",
+          "missing": {
+            "says": "A ScaleX azt írja, hogy ott nem talált REST API-t.",
+            "do": "Csak a nyitóoldal címét adja meg, ne egy termékét. Ha így is marad, térjen vissza az első lépéshez."
+          }
+        }
+      },
+      "square": {
+        "start": {
+          "name": "Az alkalmazás megnyitása a Square-ben",
+          "expect": "A Square alkalmazásainak oldala. Előre tudja: a Square saját tokenje mindent megnyit, a ScaleX viszont csak olvasást fogad el, ezért valószínűleg elutasítja.",
+          "do": "Nyissa meg a <link>developer.squareup.com/apps</link> oldalt a tulajdonos Square-belépésével. Nyissa meg az alkalmazását, vagy hozzon létre egyet ScaleX néven."
+        },
+        "credentials": {
+          "name": "Váltás a valódi boltra",
+          "expect": "Az alkalmazás <b>Credentials</b> oldala, felül a <b>Sandbox</b> és a <b>Production</b> gombbal. A sandboxban csak próbaeladások vannak.",
+          "do": "Nyomja meg a <b>Production</b> gombot."
+        },
+        "copy_key": {
+          "name": "A hozzáférési token másolása",
+          "expect": "A <b>Production Access token</b>, elrejtve. A token egy program hosszú jelszava.",
+          "do": "Nyomja meg a <b>Show</b> gombot, és másolja a ScaleX-be.",
+          "beyond": {
+            "says": "A ScaleX azt írja, hogy a token többre jogosít az olvasásnál.",
+            "do": "Ez a Square miatt van, nem Ön miatt: a tokenje nem korlátozható. Egyelőre nincs megoldás."
+          },
+          "other": {
+            "says": "A ScaleX azt írja, hogy ez nem hozzáférési token.",
+            "do": "Az oldalon <b>Application ID</b> és <b>Application secret</b> is látható. A <b>Production Access token</b> nevűt másolja ki."
+          }
+        }
+      },
+      "meta": {
+        "start": {
+          "name": "Regisztráció Meta-fejlesztőként",
+          "expect": "A Meta fejlesztőknek szánt oldala. Önnek nem kell kódot írnia: a Meta csak az itt regisztráltaknak ad kulcsot.",
+          "do": "Nyissa meg a <link>developers.facebook.com</link> oldalt, nyomja meg a <b>Get Started</b> gombot, és menjen végig az oldalakon. A Meta kódokat küld a telefonjára és az e-mail-címére.",
+          "done": {
+            "when": "Nincs <b>Get Started</b> gomb, hanem az alkalmazásai látszanak.",
+            "do": "Már regisztrált korábban. Lépjen a következő lépésre."
+          }
+        },
+        "app": {
+          "name": "Alkalmazás létrehozása",
+          "expect": "Egy mező a névnek és egy az e-mail-címének. Az alkalmazás csak az engedélyt őrzi: más nem használja.",
+          "do": "Nyissa meg a <link>developers.facebook.com/apps/creation</link> oldalt, írja be, hogy ScaleX, és nyomja meg a <b>Next</b> gombot."
+        },
+        "use_case": {
+          "name": "Adja meg, mire való",
+          "expect": "Egy lista arról, mire való lehet egy alkalmazás.",
+          "do": "Jelölje be ezt: <b>Measure ad performance data with Marketing API</b>, és nyomja meg a <b>Next</b> gombot.",
+          "ads": {
+            "do": "Jelölje be ezt: <b>Create & manage ads with Marketing API</b>, és nyomja meg a <b>Next</b> gombot."
+          },
+          "page": {
+            "do": "Jelölje be azt, amelyik egy oldal kezeléséről szól, és az Instagramról szólót is, ha oda is közzétesz. Majd nyomja meg a <b>Next</b> gombot."
+          },
+          "other": {
+            "when": "A listában nincs ilyen.",
+            "do": "Válassza az <b>Other</b>, <b>Next</b>, majd a <b>Business</b> és ismét a <b>Next</b> lehetőséget. Ne a fogyasztóknak szólót."
+          }
+        },
+        "portfolio": {
+          "name": "A portfólió kiválasztása",
+          "expect": "A portfóliói. A portfólió a Meta mappája mindarra, ami egy céghez tartozik.",
+          "do": "Válassza azt, amelyikben a hirdetési fiókja van, és nyomja meg a <b>Next</b> gombot.",
+          "page": {
+            "do": "Válassza azt, amelyikben az oldala van, és nyomja meg a <b>Next</b> gombot."
+          },
+          "none": {
+            "when": "Nincs mit választani.",
+            "do": "Hozzon létre egyet a Meta által ott kínált gombbal. Portfólió nélkül nem készíthető kulcs."
+          }
+        },
+        "dashboard": {
+          "name": "Az alkalmazás befejezése",
+          "expect": "Összefoglaló arról, amit választott.",
+          "do": "Nyomja a <b>Next</b> gombot, amíg meg nem jelenik a <b>Go to dashboard</b>, majd nyomja meg azt. Az alkalmazás kész."
+        },
+        "system_users": {
+          "name": "A rendszerfelhasználók megkeresése",
+          "expect": "A portfólió beállításai, a nevével bal felül. A rendszerfelhasználó egy program belépése, nem egy személyé.",
+          "do": "Nyissa meg a <link>business.facebook.com/settings</link> oldalt, nyomja meg a <b>Users</b>, majd a <b>System users</b> pontot.",
+          "other": {
+            "when": "Bal felül egy másik cég neve látható.",
+            "do": "Kattintson a névre, és váltson arra a portfólióra, amelyikben az alkalmazást létrehozta."
+          },
+          "none": {
+            "says": "A menüben nincs <b>System users</b>.",
+            "do": "Teljes hozzáférés kell a portfólióhoz: kérje attól, akinek van. A Meta nem minden cégnek adja meg ezt. Ha ő sem látja, ez az út Önnek nem járható."
+          }
+        },
+        "new_user": {
+          "name": "Rendszerfelhasználó létrehozása",
+          "expect": "Egy lista, amely először üres, majd egy kis ablak névvel és szerepkörrel.",
+          "do": "Nyomja meg az <b>Add</b> gombot, írja be, hogy ScaleX, válassza az <b>Employee</b> szerepkört, majd nyomja meg a <b>Create system user</b> gombot."
+        },
+        "assign_app": {
+          "name": "Az alkalmazás hozzárendelése",
+          "expect": "Az új felhasználó a gombjaival. Utána egy ablak, bal oldalt a dolgok fajtáival.",
+          "do": "Nyomja meg az <b>Assign assets</b> gombot, majd az <b>Apps</b> pontot, az alkalmazását és a <b>Manage app</b> kapcsolót. A mentéshez nyomja meg újra az <b>Assign assets</b> gombot.",
+          "missing": {
+            "when": "Az alkalmazása nincs ott.",
+            "do": "Várjon néhány percet, és töltse be újra az oldalt. Ha továbbra sincs ott, az alkalmazás másik portfólióban készült."
+          }
+        },
+        "reader": {
+          "name": "A hirdetési fiók hozzárendelése",
+          "expect": "Ugyanaz az ablak. Most a megtekinthető hirdetéseket adja meg neki.",
+          "do": "Nyomja meg az <b>Assign assets</b> gombot, majd az <b>Ad accounts</b> pontot és a sajátját. Csak az eredmények megtekintésének jogát kapcsolja be, és mentse el.",
+          "missing": {
+            "when": "A hirdetési fiókja nincs ott.",
+            "do": "Egy személyé vagy egy ügynökségé. Vegye fel az <b>Accounts</b>, <b>Ad accounts</b> alatt, vagy kérje meg az ügynökséget, hogy ossza meg a portfóliójával."
+          },
+          "ads": {
+            "expect": "Ugyanaz az ablak. Most azokat a hirdetéseket adja meg, amelyeket a ScaleX az Ön igenje után módosíthat.",
+            "do": "Nyomja meg az <b>Assign assets</b> gombot, majd az <b>Ad accounts</b> pontot és a sajátját. A hirdetések kezelésének jogát kapcsolja be, ne a teljes hozzáférést, és mentse el."
+          },
+          "page": {
+            "name": "Az oldal hozzárendelése",
+            "expect": "Ugyanaz az ablak. Most azt az oldalt adja meg, ahová a ScaleX az Ön igenje után közzétehet.",
+            "do": "Nyomja meg az <b>Assign assets</b> gombot, majd a <b>Pages</b> pontot és a sajátját, és kapcsolja be a közzététel jogát. Mentse el, majd tegye meg ugyanezt az Instagramjával.",
+            "missing": {
+              "when": "Az oldala nincs ott.",
+              "do": "Még nincs ebben a portfólióban. Vegye fel ugyanitt a beállításokban, az <b>Accounts</b>, <b>Pages</b> alatt."
+            }
+          }
+        },
+        "make_key": {
+          "name": "A kulcs indítása",
+          "expect": "Egy ablak, amely megkérdezi, melyik alkalmazás, majd hogy meddig érvényes a kulcs. A Meta tokennek hívja a kulcsot.",
+          "do": "Nyomja meg a <b>Generate token</b> gombot, és válassza ki az alkalmazását. Az időtartamnál a soha le nem járót válassza, ha a Meta felkínálja.",
+          "sixty": {
+            "when": "A Meta csak hatvan napot kínál.",
+            "do": "Fogadja el. Ha lejár, a ScaleX szól, és ettől a lépéstől új kulcsot készít."
+          },
+          "none": {
+            "says": "Nincs választható alkalmazás, vagy nincsenek engedélyek.",
+            "do": "A felhasználóhoz még nincs hozzárendelve az alkalmazás. Végezze el újra a hozzárendelés lépését, várjon néhány percet, és töltse be újra az oldalt."
+          },
+          "back": {
+            "when": "Később tér vissza, új kulcsért.",
+            "do": "Nyissa meg a <link>business.facebook.com/settings</link> oldalt, ott a <b>Users</b>, majd a <b>System users</b> pontot, és kattintson a ScaleX nevű felhasználóra. Ott van a gomb."
+          }
+        },
+        "permissions": {
+          "name": "Egyetlen engedély bejelölése",
+          "expect": "Hosszú lista nevekkel és jelölőnégyzetekkel.",
+          "do": "Csak az <b>ads_read</b> legyen bejelölve. Ha más is be van jelölve, vegye ki.",
+          "beyond": {
+            "says": "A ScaleX azt írja, hogy a kulcs többre jogosít az olvasásnál.",
+            "do": "Más is be volt jelölve. Készítsen új kulcsot az előző lépéstől, egyedül az <b>ads_read</b> engedéllyel."
+          },
+          "own": {
+            "name": "A felsorolt engedélyek bejelölése",
+            "do": "Pontosan azokat jelölje be, amelyeket a ScaleX ezen a kártyán felsorol. Se többet, se kevesebbet."
+          }
+        },
+        "copy_key": {
+          "name": "A token másolása",
+          "expect": "Egy hosszú betűsor. A Meta csak egyszer mutatja meg.",
+          "do": "Nyomja meg a <b>Generate token</b> gombot, és rögtön másolja a sort a ScaleX-be.",
+          "again": {
+            "when": "A Meta előbb a jelszavát vagy egy kódot kér.",
+            "do": "A Meta oldalán adja meg, soha ne a ScaleX-ben. Ugyanide tér vissza."
+          },
+          "refused": {
+            "says": "A ScaleX azt írja, hogy a tokent nem fogadták el.",
+            "do": "Másoláskor lemaradt egy része, vagy lejárt. A régi nem jeleníthető meg újra: készítsen másikat."
+          }
+        },
+        "number": {
+          "name": "A hirdetési fiók számának másolása",
+          "expect": "A hirdetései, felül a listában a hirdetési fiók nevével és számával.",
+          "do": "Nyissa meg az <link>adsmanager.facebook.com</link> oldalt, és másolja a számot a ScaleX-be.",
+          "hidden": {
+            "when": "Nem látja a számot.",
+            "do": "Nézze meg a címet a böngésző tetején: az act= után áll, a következő jelig."
+          },
+          "other": {
+            "says": "A ScaleX azt írja, hogy a kulcs nem tudja olvasni ezt a hirdetési fiókot.",
+            "do": "Hasonlítsa össze a számot azzal a hirdetési fiókkal, amelyet a Metában a ScaleX felhasználóhoz rendelt. Egyezniük kell."
+          },
+          "page": {
+            "name": "Az oldal számának másolása",
+            "expect": "Az oldala a Facebookon. A száma a <b>Page ID</b>, és csak számjegyekből áll.",
+            "do": "Kattintson az oldal nevére, majd ezt nyomja meg: <b>Transparency and privacy policy</b>. Másolja a <b>Page ID</b> alatti számot a ScaleX-be.",
+            "insta": {
+              "when": "A ScaleX-ben az Instagram számának is van mezője.",
+              "do": "Hagyja üresen, ha csak a Facebookra tesz közzé. A szám az Instagram-fiók mellett áll a portfólió beállításaiban."
+            }
+          }
+        }
+      },
+      "bank": {
+        "start": {
+          "name": "A kivonatok megnyitása a banknál",
+          "expect": "A bankja saját oldala, és a számlája a be- és kimenő tételekkel.",
+          "do": "Nyissa meg a számlát, és keresse a kivonat, a számlatörténet vagy az export szót."
+        },
+        "period": {
+          "name": "Az időszak kiválasztása",
+          "expect": "Két dátum: mettől és meddig.",
+          "do": "Az elmúlt hónapokat válassza, a mai napig. A ScaleX egyszerre legfeljebb egy évet olvas."
+        },
+        "format": {
+          "name": "A fájl letöltése CSV-ként",
+          "expect": "Választható fájlfajták. A CSV egyszerű lista, amelyet egy program el tud olvasni.",
+          "do": "A <b>CSV</b>-t válassza, ne a PDF-et vagy az Excelt, és töltse le. Előbb ne nyissa meg: az Excel átírja a dátumokat.",
+          "excel": {
+            "when": "A bank csak Excelt ad.",
+            "do": "Nyissa meg, és mentsen róla egy másolatot CSV-ként a Fájl, Mentés másként alatt."
+          },
+          "packed": {
+            "when": "A fájl .zip végű.",
+            "do": "Be van csomagolva. Nyissa meg: a .csv fájl belül van."
+          }
+        },
+        "file": {
+          "name": "A fájl kiválasztása a ScaleX-ben"
+        },
+        "currency": {
+          "name": "A pénznem megadása",
+          "expect": "A fájl neve látszik a ScaleX-ben, alatta ez: <b>A bankszámla pénzneme</b>.",
+          "do": "Írja be a három betűt, amelyet a bankja használ. A többi kérdést hagyja úgy, ahogy van."
+        },
+        "done": {
+          "name": "Importálva a ScaleX-be",
+          "stands": "importálva",
+          "picture": "ScaleX: a kivonat kiválasztva és importálva",
+          "expect": "A ScaleX kiírja, hány sort és napot olvasott be, és mi az utolsó egyenleg.",
+          "do": "Nyomja meg ezt: <b>A kivonat importálása</b>.",
+          "balance": {
+            "says": "A ScaleX azt írja, hogy nem talált egyenleg oszlopot.",
+            "do": "A fájl csak az összegeket tartalmazza. A banknál a kivonatot töltse le, ne a tételek listáját."
+          },
+          "lines": {
+            "says": "A ScaleX azt írja, hogy nem talált dátum oszlopot, pedig vannak dátumok.",
+            "do": "A bank sorokat tett az oszlopnevek fölé. Nyissa meg a fájlt egy egyszerű szövegszerkesztőben, másolja ki az oszlopnevektől a végéig, és illessze be a ScaleX-be."
+          },
+          "dates": {
+            "says": "A ScaleX azt írja, hogy egy dátum kétféleképpen is olvasható.",
+            "do": "Adja meg, hogy a nap vagy a hónap áll-e elöl, majd importálja újra."
+          }
+        },
+        "pick": "(a bankja kivonatai)",
+        "from": "(mettől)",
+        "to": "(meddig)",
+        "statement": "Bankszámlakivonat"
+      }
     }
   },
   "landing": {
@@ -6281,7 +7539,12 @@
       }
     },
     "wholeBusiness": "Maga a vállalkozás",
-    "again": "Újrapróbálás"
+    "again": "Újrapróbálás",
+    "job": {
+      "get_noticed": "elérés",
+      "build_trust": "bizalom",
+      "ask_for_the_sale": "eladás"
+    }
   },
   "customers": {
     "meta": {
@@ -7855,7 +9118,8 @@
       "perSaleOneItem": "tételenkénti költségek + rendelésenkénti költségek + ár × az egyes eladások hányada: rendelésenként egy tételt feltételez",
       "aov": "havi árbevétel ÷ havi rendelések száma",
       "cpa": "hirdetési költés ÷ (rendelések × ({one} − visszatérési arány))",
-      "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)"
+      "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)",
+      "blendedTakings": "Σ(ajánlat árrése × ár × eladott darab) ÷ Σ(ár × eladott darab)"
     },
     "live": {
       "label": "Ennyi marad Önnek az eladásokból",
@@ -8088,7 +9352,8 @@
       "specialValue": "{categories}: a Meta korlátozott célzása érvényes",
       "note": "Megjegyzés",
       "createsPaused": "Szüneteltetve jön létre; az élesítés külön jóváhagyás; a létrehozott objektumok nem törölhetők, csak szüneteltethetők.",
-      "goLiveNote": "Bekapcsolja a hirdetést, a hirdetéssorozatát, majd a kampányt. Ha újra szünetelteti, a költés leáll."
+      "goLiveNote": "Bekapcsolja a hirdetést, a hirdetéssorozatát, majd a kampányt. Ha újra szünetelteti, a költés leáll.",
+      "link": "Link"
     },
     "span": {
       "over": "{days} nap alatt",
@@ -8096,6 +9361,20 @@
     },
     "evidence": {
       "noSource": "nincs rögzített forrás"
+    },
+    "adWhy": {
+      "loses": "A fedezeti pont {margin}%-os árrésnél {even} megtérülés ({whole} ÷ {margin}). Ennek a kampánynak a megtérülése {roas} volt, tehát veszteséges.",
+      "more": "A fedezeti pont {margin}%-os árrésnél {even} megtérülés ({whole} ÷ {margin}). Ennek a kampánynak a megtérülése {roas} volt. A ScaleX saját határa a keret emeléséhez: {from}.",
+      "sum": "A fedezeti pont {margin}%-os árrésnél {even} megtérülés ({whole} ÷ {margin}). Ennek a kampánynak a megtérülése {roas} volt.",
+      "never": "{margin}%-os árrésnél semmilyen megtérülés nem fedezi a hirdetést: minden eladás legalább annyiba kerül, mint amennyit hoz.",
+      "lossAtAny": "{even} alatti megtérülésnél a hirdetés bármilyen árrés mellett veszteséges. Az Ön árrése még nincs rögzítve.",
+      "notKnown": "Az Ön árrése nincs rögzítve, ezért a fedezeti pont nem számítható ki.",
+      "offer": "Az árrés ehhez tartozik: „{name}”. Ezt árulja a hirdetés.",
+      "two": "Két árrés van rögzítve: {stated}% az Ön válaszában, {computed}% az árai és költségei alapján. Az óvatosabbat használjuk.",
+      "fromPrices": "az Ön árai és költségei",
+      "condition": "{even} hirdetési megtérülés, {margin}%-os árrésnél",
+      "conditionNotKnown": "nem ismert, amíg az Ön árrése nincs rögzítve",
+      "saleCosts": "A {margin}% az Ön {before}%-os árrése, levonva belőle azt a {costs}%-ot, amelyet a kártyadíj, a csomagolás és a szállítás visz el egy eladásból."
     },
     "duration": {
       "s": "{s} mp",
@@ -9045,7 +10324,8 @@
         "computed": "az ajánlataiból kiszámítva: {formula}",
         "formulaDefault": "ár mínusz a teljesítés költsége",
         "stated": "ahogy Ön elmondta (az Ön bruttó árrése)",
-        "needs": "az Ön bruttó árrése, vagy hogy mennyibe kerül Önnek az egyes termékek teljesítése, ezekből kiszámítható a nyereség"
+        "needs": "az Ön bruttó árrése, vagy hogy mennyibe kerül Önnek az egyes termékek teljesítése, ezekből kiszámítható a nyereség",
+        "lessSaleCosts": "{source}, levonva azt a részt ({costs}), amelyet a kártyadíj, a csomagolás és a szállítás visz el minden eladásból"
       },
       "aov": {
         "measured": "árbevétel ÷ rendelések az utolsó {window} nap {count, plural, one {# mért napján} other {# mért napján}}, középső fele",
@@ -9778,7 +11058,9 @@
       "onTheTable": "{count, plural, one {# várakozó javaslat} other {# várakozó javaslat}}, havonta az alapesettől a kedvező esetig: {parts}",
       "adsAllPaidPlatforms": "a saját platformja hozzárendelése szerint minden kampány legalább annyit hozott, amennyibe került ({count, plural, one {# kampány} other {# kampány}})",
       "adsLoserGoogle": "{campaign} (Google Ads): költés {spent}, a Google szerint {value} konverziós érték (megtérülés: {roas}) → {loss}",
-      "adsLoserTikTok": "{campaign} (TikTok Ads): költés {spent}, a TikTok szerint {value} vásárlási érték (megtérülés: {roas}) → {loss}"
+      "adsLoserTikTok": "{campaign} (TikTok Ads): költés {spent}, a TikTok szerint {value} vásárlási érték (megtérülés: {roas}) → {loss}",
+      "adsAllEarned": "minden kampány legalább annyit keresett, amennyibe került, abból számolva, ami egy eladásból Önnél marad ({count, plural, one {# kampány} other {# kampány}})",
+      "adsLoserKept": "{campaign}: költés {spent}, a hozzárendelt érték {value} ({platform}), ebből {margin}%-os árrésnél {kept} marad Önnél → {loss}"
     },
     "basisNote": {
       "capacity": "egy Ön által {basis, select, ESTIMATED {becsült} other {megadott}} kapacitásból (heti {perWeek})",
@@ -9814,7 +11096,8 @@
       "adsCampaignGoogleLosing": "{campaign} (Google Ads): költés {spent}, a Google szerint {value} ({roas}), veszteséges",
       "adsPlatformsEach": "Költés az egyes platformok által hozzárendelt értékkel szemben, kampányonként, {from} - {to}: {campaigns}. Veszteséges az, aminek a megtérülése {even} alatt van.",
       "adsCampaignTikTok": "{campaign} (TikTok Ads): költés {spent}, a TikTok szerint {value} ({roas})",
-      "adsCampaignTikTokLosing": "{campaign} (TikTok Ads): költés {spent}, a TikTok szerint {value} ({roas}), veszteséges"
+      "adsCampaignTikTokLosing": "{campaign} (TikTok Ads): költés {spent}, a TikTok szerint {value} ({roas}), veszteséges",
+      "adsNever": "Költés az egyes platformok által hozzárendelt értékkel szemben, kampányonként, {from} - {to}: {campaigns}. Az Ön árrésénél semmilyen megtérülés nem fedezi a hirdetést."
     }
   },
   "watchNoticed": {
@@ -10284,6 +11567,13 @@
         "winback": "{count, plural, one {{n} elcsendesedett ügyfél visszacsábítása, aki igent mondott az e-mailre} other {{n} elcsendesedett ügyfél visszacsábítása, akik igent mondtak az e-mailre}}",
         "vip": "{count, plural, one {Köszönetmondás: {n} legjobb ügyfél} other {Köszönetmondás: {n} legjobb ügyfél}}",
         "cart": "{count, plural, one {Emlékeztető {n} vásárlónak, aki ezen a héten kosarat hagyott ott és igent mondott az e-mailre} other {Emlékeztető {n} vásárlónak, akik ezen a héten kosarat hagytak ott és igent mondtak az e-mailre}}"
+      },
+      "case": {
+        "winbackBase": "Néhányan visszatérnek; az utólagos ellenőrzés megszámolja az ezután érkező rendeléseket.",
+        "downside": "Senki sem válaszol, és néhányan leiratkoznak (ez azonnal és véglegesen érvényes).",
+        "winbackUpside": "Újra vásárolni kezdenek. Az adatai szerint eddig {count, plural, one {{n} rendelés} other {{n} rendelés}} érkezett tőlük.",
+        "winbackUpsideUnknown": "Újra vásárolni kezdenek. Az adataiban nem szerepel, hány rendelésük volt korábban.",
+        "winbackUpsideEarlier": "Egy elcsendesedett ügyfelet olcsóbb visszacsábítani, mint egy ismeretlent megnyerni."
       }
     },
     "compliance": {
@@ -10581,9 +11871,9 @@
         "requestFailedSaid": "{provider}: a kérés sikertelen. {message}",
         "throttled": "{provider}: {attempts} próbálkozás után is lassítva",
         "busy": "{provider}: {attempts} próbálkozás után is korlátozva vagy elérhetetlen",
-        "stripeFullAccess": "ez egy teljes hozzáférésű titkos kulcs, amely pénzt mozgathat. Hozzon létre helyette egy korlátozott kulcsot olvasási hozzáféréssel",
-        "stripePublishable": "ez egy publikus kulcs, amely nem tud fizetéseket olvasni. Hozzon létre helyette egy korlátozott kulcsot",
-        "stripeNotRestricted": "ez nem úgy néz ki, mint egy korlátozott Stripe-kulcs. Ezek így kezdődnek: rk_test_ vagy rk_live_",
+        "stripeFullAccess": "ez egy teljes hozzáférésű titkos kulcs, amely pénzt mozgathat. Hozzon létre helyette a Stripe-ban egy másik titkos kulcsot egyéni engedélyekkel",
+        "stripePublishable": "ez egy publikus kulcs, amely nem tud fizetéseket olvasni. Hozzon létre helyette a Stripe-ban egy titkos kulcsot egyéni engedélyekkel",
+        "stripeNotRestricted": "ez nem úgy néz ki, mint egy egyéni engedélyekkel létrehozott Stripe-kulcs. Ezek így kezdődnek: rk_test_ vagy rk_live_",
         "stripeRejected": "{provider}: a kulcsot nem fogadta el. Lehet, hogy elgépelték, visszavonták, vagy lejárt",
         "keyMissing": "{provider}: a kulcsból hiányzik egy olvasási engedély",
         "stripeMissingSaid": "{provider}: a kulcsból hiányzik egy olvasási engedély. A Stripe üzenete: {message}",
@@ -10642,7 +11932,8 @@
         "metaRejected": "{provider}: a tokent nem fogadta el. Lehet, hogy lejárt, vagy visszavonták",
         "metaCantRead": "{provider}: a token nem tudja olvasni ezt a hirdetési fiókot: act_{account}. Rendelje hozzá a hirdetési fiókot a rendszerfelhasználóhoz, és adjon a tokennek ads_read engedélyt",
         "metaNeedsAdsRead": "{provider}: a tokennek ads_read engedély kell",
-        "metaPerms": "{provider}: nem sikerült beolvasni a token engedélyeit"
+        "metaPerms": "{provider}: nem sikerült beolvasni a token engedélyeit",
+        "shopifyProtected": "{provider}: az alkalmazás még nem olvashatja a rendeléseket. A Settings oldalán a védett ügyféladatok mellett válassza a Manage, majd a Request access gombot"
       },
       "posting": {
         "tiktokAuth": "A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
@@ -12371,6 +13662,227 @@
       "buffer": "Tartalék",
       "weeks": "{count} hét",
       "horizon": "Előretekintés"
+    },
+    "firstDayScreen": {
+      "gain": "több nyereség havonta, becslés",
+      "swing": "a havi nyereség változása, becslés",
+      "upTo": "akár {amount}",
+      "price": "Egy eladás ennyit hoz",
+      "costs": "Költség",
+      "leaves": "Megmarad",
+      "now": "Havonta ennyit ad el",
+      "coverBills": "{count, plural, one {fedezi} other {fedezi}} a számláit ({bills})",
+      "cover": "Az eladásai és ami fedezi a számláit",
+      "connect": "Amit először érdemes összekötni",
+      "opening": {
+        "keeps": "{name}: az eladások {share}-⁠a fedezi a számlákat",
+        "short": "{name}: az eladások a számlák {share}-⁠át fedezik",
+        "even": "{name}: a bevétel havonta éppen fedezi a számlákat"
+      },
+      "each": "Minden eladásból",
+      "nowMoney": "Havi bevétele",
+      "coverMoney": "fedezi a számláit ({bills})"
+    },
+    "firstDay": {
+      "basis": {
+        "answers": "Az Ön válaszaiból",
+        "worked_out": "Az Ön válaszaiból kiszámolva",
+        "diagnosis": "Az első diagnózisból"
+      },
+      "step": {
+        "answer": "Válaszolok"
+      },
+      "who": {
+        "b2c": "magánszemélyek",
+        "b2b": "cégek",
+        "both": "magánszemélyek és cégek"
+      },
+      "where": {
+        "local": "a környéken",
+        "national": "az egész országban",
+        "international": "több országban",
+        "mixed": "itthon és külföldön"
+      },
+      "you": {
+        "title": {
+          "name": "{name}",
+          "place": "{name}, {place}"
+        },
+        "line": {
+          "full": "{offers}. Ügyfelei: {who} {where}.",
+          "who": "{offers}. Ügyfelei: {who}.",
+          "where": "{offers}. Ügyfelek {where}.",
+          "offers": "{offers}.",
+          "said": "„{said}”"
+        },
+        "next": "Válaszaim megnyitása",
+        "ask": {
+          "name": {
+            "title": "Mi a vállalkozása neve?",
+            "line": "Egyetlen válasz, és ez az oldal az Ön vállalkozásáról szól."
+          },
+          "does": {
+            "title": "Mivel foglalkozik: {name}?",
+            "line": "Néhány mondat, és ez az oldal az Ön vállalkozásáról szól."
+          }
+        }
+      },
+      "money": {
+        "title": {
+          "found": "{finding}",
+          "finance": "Először az árait és a költségeit nézze meg",
+          "marketing": "Először a marketingjét nézze meg",
+          "sales": "Először azt nézze meg, hogyan értékesít",
+          "operations": "Először a napi munkát nézze meg",
+          "product": "Először azt nézze meg, mit értékesít",
+          "customers": "Először az ügyfeleit nézze meg"
+        },
+        "line": {
+          "gain": "{first}: becslés szerint havi {low} és {high} közötti többlet.",
+          "gainOnly": "Becslés szerint havi {low} és {high} közötti többlet. A jelentés megmutatja, hogyan.",
+          "upTo": "{first}: becslés szerint havonta legfeljebb {high} többlet.",
+          "upToOnly": "Becslés szerint havonta legfeljebb {high} többlet. A jelentés megmutatja, hogyan.",
+          "swing": "{first}: becslés szerint havi {low} mínusz és {high} plusz között.",
+          "swingOnly": "Becslés szerint havi {low} mínusz és {high} plusz között. A jelentés megmutatja, hogyan.",
+          "first": "Ezzel kezdje: {first}.",
+          "open": "A jelentése megmutatja, miért, és mivel kezdje."
+        },
+        "next": "Megnézem, hogyan",
+        "ask": {
+          "report": {
+            "title": "Az első diagnózis következik",
+            "line": "Megmutatja, hol folyik el a pénze, és mivel kezdje.",
+            "next": "Kérem a diagnózist"
+          },
+          "more": {
+            "title": "Hol folyik el a pénze?",
+            "line": "Még egy válasz, és a következő diagnózis megmondja."
+          }
+        }
+      },
+      "sale": {
+        "title": {
+          "one": "Egy eladásból Önnél marad: {leaves} ({offer})",
+          "average": "Egy átlagos eladásból nagyjából {leaves} marad",
+          "oneLoss": "Egy eladáson {loss} a vesztesége ({offer})",
+          "averageLoss": "Egy átlagos eladáson {loss} a vesztesége",
+          "margin": "Minden eladásból nagyjából {percent} marad Önnél"
+        },
+        "line": {
+          "over": "{cover, plural, one {Havi # eladás} other {Havi # eladás}} fedezi a {bills} összegű számláit. Most {now, number} van.",
+          "under": "{cover, plural, one {Havi # eladás} other {Havi # eladás}} kell a {bills} összegű számláihoz. Most {now, number} van.",
+          "cover": "{cover, plural, one {Havi # eladás} other {Havi # eladás}} fedezi a {bills} összegű számláit.",
+          "takeOver": "Havi nagyjából {needed} bevétel fedezi a {bills} összegű számláit. Önnek {now} jön be.",
+          "takeUnder": "Havi nagyjából {needed} bevétel kell a {bills} összegű számláihoz. Most {now} jön be.",
+          "takeCover": "Havi nagyjából {needed} bevétel fedezi a {bills} összegű számláit.",
+          "noBills": "Nincsenek havi számlái, így ebből már semmi nem megy el.",
+          "bills": "Mondja el, mit fizet havonta, és kiszámolom, hány eladás fedezi.",
+          "billWithout": "Egy havi számla hiányos. Egészítse ki, és kiszámolom, hány eladás fedezi mindet.",
+          "others": "Egészítse ki a többi termékét vagy szolgáltatását, és kiszámolom, hány eladás fedezi a számláit.",
+          "loss": "Az ár nem fedezi, amibe kerül. Először az egyiken változtasson."
+        },
+        "next": {
+          "price": "Másik ár kipróbálása",
+          "report": "Számok megnézése"
+        },
+        "ask": {
+          "offers": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Sorolja fel, mit értékesít, árral és költséggel, és kiszámolom."
+          },
+          "price": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Adja meg az árat ({offer}), és elkezdem kiszámolni."
+          },
+          "cost": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Mondja el, mennyibe kerül Önnek egy darab ({offer}), és kiszámolom."
+          },
+          "perSale": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Az eladások egyik költsége hiányos. Egészítse ki, és kiszámolom."
+          },
+          "currency": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Adja meg az árait abban a pénznemben, amelyben a számláit fizeti, és kiszámolom."
+          }
+        }
+      },
+      "ready": {
+        "title": "{count, plural, one {Lex # dologgal készen áll} other {Lex # dologgal készen áll}}",
+        "line": "Semmit nem kell csatlakoztatni, és az Ön igenje nélkül semmi nem megy ki.",
+        "decision": {
+          "title": "Az első döntése",
+          "line": "{summary}",
+          "lineLong": "Olvassa el, mit javasol Lex, majd mondjon igent vagy nemet.",
+          "step": "Döntök"
+        },
+        "plan": {
+          "title": "Marketingterv a következő négy hétre",
+          "titleDraft": "Elkészült a marketingterve",
+          "titleRunning": "A marketingterve már fut",
+          "line": "Ezzel indul: {offer}. Itt: {channel}.",
+          "lineOffer": "Ezzel indul: {offer}.",
+          "step": "Elkészítem",
+          "stepDraft": "Elolvasom",
+          "stepRunning": "Megnézem"
+        },
+        "site": {
+          "title": "A weboldala ellenőrzése",
+          "line": "Milyen gyorsan nyílik meg: {site}, és mi hibás rajta.",
+          "step": "Weboldalam ellenőrzése"
+        },
+        "price": {
+          "title": "Mit bír el egy magasabb ár",
+          "line": "{offer}, {percent} áremeléssel: havi {fewer, plural, one {# darabbal} other {# darabbal}} kevesebb eladással is ugyanannyit keres.",
+          "step": "Kipróbálom"
+        },
+        "ask": {
+          "offers": {
+            "title": "Mivel kezdjen Lex?",
+            "line": "Sorolja fel, mit értékesít, és Lex elkészítheti a marketingtervét."
+          }
+        }
+      },
+      "connect": {
+        "calendar": {
+          "title": "Adja hozzá a foglalási naptárát",
+          "line": "Hétről hétre láthatja a meg nem jelenteket, a csúcsidőt és az üres helyeket."
+        },
+        "shop": {
+          "title": "Csatlakoztassa a webáruházát",
+          "line": "Becslés helyett napról napra láthatja, mi fogy valóban."
+        },
+        "named": {
+          "title": "Csatlakoztassa: {name}"
+        },
+        "till": {
+          "title": "Kassza csatlakoztatása vagy bankfájl hozzáadása",
+          "line": "Napról napra láthatja, mennyi jön be valóban."
+        },
+        "payments": {
+          "line": "Napról napra láthatja a valós befizetéseket és visszatérítéseket."
+        },
+        "bank": {
+          "title": "Adja hozzá a bankszámlakivonatát",
+          "line": "Hónapról hónapra láthatja, mi jön be és mi megy ki valóban."
+        },
+        "done": {
+          "title": "Érkeznek a valós számai",
+          "line": "Ezek váltják fel a becsléseit."
+        },
+        "step": {
+          "file": "Fájl hozzáadása",
+          "connect": "Csatlakoztatom",
+          "see": "Megnézem, mit olvas be"
+        },
+        "ask": {
+          "type": {
+            "title": "Milyen vállalkozás ez?",
+            "line": "Akkor megmondom, mit érdemes először csatlakoztatni."
+          }
+        }
+      }
     }
   },
   "landingV2": {
@@ -12698,6 +14210,13 @@
     "waiting": "{count, plural, one {# vár Önre} other {# vár Önre}}",
     "unanswered": "{count, plural, one {# választ vár} other {# választ vár}}",
     "tools": {
+      "plan": {
+        "line": "Kik először, mivel, hol és mennyiért, a következő négy hétre.",
+        "go": "A tervem megnyitása",
+        "s1": "Válaszolja meg, ami még hiányzik",
+        "s2": "Ön jóváhagyja a tervet",
+        "s3": "Mondjon igent külön minden bejegyzésre, e-mailre és hirdetésre"
+      },
       "posts": {
         "line": "Bejegyzések a következő hetekre, megtervezve és megírva.",
         "go": "Bejegyzések tervezése",
@@ -12886,14 +14405,25 @@
     "team": "Ki tud bejelentkezni",
     "mandates": "Ki segíthet a vállalkozásában",
     "assistant": {
-      "title": "Az asszisztens neve",
-      "label": "Név",
+      "title": "Az asszisztense",
+      "label": "Mi legyen a neve?",
       "note": "Hagyja üresen, ha a megszokott nevet szeretné.",
       "why": {
         "long": "Legfeljebb {max} betűt használjon.",
         "letters": "Csak betűket használjon. Közöttük lehet szóköz vagy kötőjel.",
         "reserved": "Ez a név nem használható. Válasszon másikat.",
         "failed": "Nem sikerült menteni. Próbálja újra."
+      },
+      "talk": {
+        "label": "Hogyan beszéljen?",
+        "short": "Röviden",
+        "friendly": "Barátságosan",
+        "reasons": "Indoklással",
+        "example": {
+          "short": "„Emelje meg a bögrekészlet árát. Túl kevés marad belőle.”",
+          "friendly": "„A bögrekészlet sokat dolgozik, és alig marad belőle valami. Emeljük meg az árát!”",
+          "reasons": "„Emelje meg a bögrekészlet árát. A költsége nőtt, az ára nem.”"
+        }
       }
     }
   },
@@ -13115,6 +14645,832 @@
       "list": "Kezdésnek egy is elég.",
       "closest": "Válassza azt, amelyik a leginkább illik.",
       "guess": "Elég, ha megtippeli."
+    }
+  },
+  "marketingPlan": {
+    "meta": {
+      "title": "Marketingterv · ScaleX"
+    },
+    "title": "Az Ön marketingterve",
+    "head": {
+      "none": "Még nincs marketingterv",
+      "ended": "Az előző terve lezárult",
+      "both": "Először {who}, csatorna: {channel}",
+      "who": "Először {who}",
+      "channel": "Négy hét, csatorna: {channel}",
+      "open": "A tervhez még kell néhány válasz"
+    },
+    "status": {
+      "draft": "Vázlat, {from} és {to} között",
+      "approved": "Jóváhagyva, {from} és {to} között"
+    },
+    "empty": "Kik először, mivel, hol és mennyiért, négy hétre.",
+    "act": {
+      "draw_up": "Terv készítése",
+      "again": "Új terv készítése",
+      "approve": "Terv jóváhagyása",
+      "end": "Terv lezárása",
+      "endAsk": "Lezárja most ezt a tervet?",
+      "keep": "Terv megtartása",
+      "aside": "Most nem"
+    },
+    "approveNote": "Minden bejegyzéshez, e-mailhez és hirdetéshez külön is kell az Ön igenje.",
+    "outdated": "Megváltozott valami, amire ez a terv épül.",
+    "viewer": "Erről csak tulajdonos vagy menedzser dönthet.",
+    "failed": "Ez nem sikerült. Próbálja újra.",
+    "part": {
+      "goal": "Cél",
+      "audience": "Kik először",
+      "offer": "Mivel",
+      "channels": "Hol",
+      "money": "Mennyiért",
+      "test": "Mit próbálunk ki"
+    },
+    "missing": "Még nem ismert",
+    "open": "Még nincs a tervben",
+    "answer": "Válasz",
+    "answerFor": "Válasz: {part}",
+    "near": "{who}, {km} km-en belül",
+    "way": {
+      "as_it_is": "{name}, változtatás nélkül",
+      "bundle": "{name}, csomagban",
+      "first_visit": "{name}, első látogatásra",
+      "guarantee": "{name}, garanciával"
+    },
+    "leave": "Egyelőre kimarad ({count})",
+    "money": {
+      "none": "Nincs hirdetési költés",
+      "budget": "{amount} a hirdetési próbára.",
+      "lose": "Az egészet elveszítheti.",
+      "profit": "Haszon az első rendelésen",
+      "breakEven": "Megtérülés a fedezeti ponton",
+      "back": "{back} vissza minden elköltött {spent} után",
+      "ceiling": "Az Ön havi kerete"
+    },
+    "test": {
+      "lines": "{measure}: {pass} vagy több esetén bevált, {stop} alatt leáll.",
+      "measure": {
+        "orders": "Rendelések",
+        "enquiries": "Megkeresések",
+        "visits": "Látogatások",
+        "roas": "Hirdetések megtérülése"
+      },
+      "what": {
+        "one_ad": "Egy hirdetés ehhez: {offer}. Az eredményt {days, number} nap után nézzük meg.",
+        "main_channel": "{offer} itt: {channel}, {weeks, number} héten át."
+      },
+      "called": {
+        "first": "{measure}: {pass} vagy több már elég a sikerhez. {stop} alatt egyértelműen rosszabb. A kettő között nem dönthető el: változtasson egy dolgon, és próbálja újra.",
+        "firstLow": "{measure}: {pass} vagy több már elég a sikerhez. Ennél kevesebbnél nem dönthető el: változtasson egy dolgon, és próbálja újra.",
+        "second": "{measure}: {pass} vagy több már elég a sikerhez. {stop} alatt egyértelműen rosszabb. Ez a második próba, ezért a kettő között is leáll.",
+        "secondLow": "{measure}: {pass} vagy több már elég a sikerhez. Ez a második próba, ezért ennél kevesebbnél leáll."
+      }
+    },
+    "weeks": {
+      "title": "A négy hét",
+      "week": "{n}. hét",
+      "span": "{from} és {to} között",
+      "read": "Eredmények kiértékelése: {day}."
+    },
+    "jobs": {
+      "get_noticed": "Hogy észrevegyék",
+      "build_trust": "Hogy bízzanak Önben",
+      "ask_for_the_sale": "Hogy vásároljanak",
+      "count": "{count, plural, one {# darab} other {# darab}}"
+    },
+    "channel": "{name}, heti {count, plural, one {# darab} other {# darab}}",
+    "because": {
+      "goal_yours": "Az Ön saját célja, az első, amelyben a marketing segíthet.",
+      "audience_only_group": "Az egyetlen ügyfélcsoport, amelyet megadott.",
+      "audience_worth_most": "Egy évben ők érnek a legtöbbet: amennyit költenek, szorozva azzal, milyen gyakran vásárolnak.",
+      "audience_buys_offer": "Ön szerint főleg ők veszik ezt: {offer}.",
+      "audience_spends_most": "Vásárlásonként ők költenek a legtöbbet.",
+      "audience_typical": "Így írta le a jellemző ügyfelét.",
+      "audience_near": "Ön szerint {km, number} km-en belülről jönnek.",
+      "offer_earns_most": "Ez hozza Önnek a legtöbbet: az ár {margin, number}%-a marad meg, és havonta körülbelül {volume, number} fogy belőle.",
+      "offer_best_seller": "Ezt nevezte meg a legkelendőbb termékének.",
+      "offer_only": "Jelenleg ez az egyetlen, amit árul.",
+      "offer_sells_most": "Ebből fogy a legtöbb: havonta körülbelül {volume, number}.",
+      "way_first_visit": "Az ügyfelek Önhöz mennek, ezért az első látogatást érdemes ajánlani.",
+      "way_guarantee": "Az Ön saját visszatérítési szabálya, rögtön az elején elmondva.",
+      "channel_found_here": "Ön szerint az ügyfelek itt találják meg.",
+      "channel_sells_most": "Ön szerint ez hozza a legtöbb eladást.",
+      "channel_sales": "Havonta körülbelül {sales, number} eladás jön innen.",
+      "channel_posts_did_well": "Itt több bejegyzése szerepelt a szokásosnál jobban, mint rosszabbul.",
+      "channel_best_post": "Az eddigi legjobb bejegyzése itt jelent meg.",
+      "channel_only": "Az egyetlen csatornája rendszeres bejegyzésekhez vagy e-mailekhez.",
+      "leave_sells_too_little": "Ön szerint kevesebbet hoz, mint kellene.",
+      "leave_not_named": "Egyik válasza sem mondja, hogy innen jönnének ügyfelek.",
+      "leave_later": "Későbbre marad, hogy az idő oda jusson, ahol többet számít.",
+      "pace_hours": "Belefér a heti {hours, number} órába, amennyi erre jut.",
+      "pace_now": "Nagyjából olyan gyakran, ahogy most posztol.",
+      "pace_modest": "Kevés marad, amíg nem tudjuk, mennyi ideje van.",
+      "money_cost": "Ennek az ára: {offer}, levonva, amibe egy darab Önnek kerül.",
+      "money_offer_margin": "Az Ön által megadott árrés: {margin, number}%.",
+      "money_business_margin": "Az egész vállalkozásra megadott árrés: {margin, number}%.",
+      "money_sales": "{sales, number} első eladás hozza vissza. Ez a szám a mi feltevésünk.",
+      "money_held": "Az Ön havi hirdetési keretéhez igazítva.",
+      "money_no_profit": "Egy eladásból a költségek után semmi sem marad, így a hirdetés csak veszteséget hozhatna.",
+      "money_no_ads": "Azt mondta, hirdetéssel ne próbálkozzunk újra, ezért erre nem megy pénz.",
+      "money_limit_currency": "A havi kerete más pénznemben van, ezért nincs megadott keret.",
+      "money_limit_none": "A havi hirdetési kerete szerint erre nem költhető semmi.",
+      "money_ads_before": "Korábban hirdetett, majd abbahagyta, ezért ezt gondolja át alaposan.",
+      "test_pays_back": "{orders, plural, one {# rendelés} other {# rendelés}} hozza vissza a próba költségét.",
+      "test_orders_now": "Most havonta körülbelül {orders, number} rendelése van.",
+      "test_clear_rise": "A {percent, number}%-os emelkedést tekintjük egyértelmű változásnak. Ez a mi feltevésünk.",
+      "test_first_order": "Még nincs eladás, ezért az első rendelést figyeljük.",
+      "last_channel_worked": "Az előző próba azt mutatta, hogy ez a csatorna működik.",
+      "last_channel_between": "Az előző próba itt a két határ közé esett, ezért egy dolgon változtatunk, és újra megnézzük.",
+      "last_channel_stopped": "Az előző próba itt a leállítási határ alatt végződött.",
+      "last_ad_stopped": "Az ajánlat előző hirdetése a leállítási határ alatt végzett, ezért hirdetésre most nem megy pénz.",
+      "last_ad_paid": "Az ajánlat előző hirdetése behozta az árát.",
+      "last_ad_between": "Az ajánlat előző hirdetése a két határ közé esett, ezért egy változtatással még egyszer kipróbáljuk.",
+      "last_channel_next": "Az előzőleg kipróbált csatorna nem vált be egyértelműen, ezért most ez következik.",
+      "test_usual": "Havonta körülbelül {orders, number} rendelése van, így erre a {weeks, number} hétre nagyjából {usual, number} jut.",
+      "test_chance": "Ha valójában semmi sem változott, a véletlen legfeljebb az esetek {percent, number}%-ában lépi át bármelyik határt. Ez a határérték a mi feltevésünk.",
+      "test_big_change": "Ilyen kevés rendelésnél egy próba csak a nagy változást mutatja meg.",
+      "test_ad_chance": "Egy megtérülő hirdetés legfeljebb az esetek {percent, number}%-ában végez {stop, number} alatt. Ez a határérték a mi feltevésünk.",
+      "last_channel_twice": "Itt egymás után két próba sem dőlt el, ezért ez a csatorna leáll.",
+      "last_ad_twice": "Az ajánlat két egymás utáni hirdetése sem dőlt el, ezért hirdetésre most nem megy pénz."
+    },
+    "over": "Ez a négy hét lejárt. A következő terv arra épül, amit megmutatott.",
+    "result": {
+      "title": "A próba eredménye",
+      "keep": {
+        "one_ad": "A hirdetés bevált. Fusson tovább.",
+        "main_channel": "A csatorna bevált. Folytassa."
+      },
+      "change": {
+        "one_ad": "Nem dönthető el. Változtasson egy dolgon, és próbálja újra.",
+        "main_channel": "Nem dönthető el. Változtasson egy dolgon, és próbálja újra."
+      },
+      "stop": {
+        "one_ad": "A hirdetés nem hozta az elvártat. Állítsa le.",
+        "main_channel": "A csatorna nem hozta az elvártat. Próbálja a következőt."
+      },
+      "not_run": {
+        "one_ad": "A hirdetés nem futott, így nincs mit értékelni.",
+        "main_channel": "Ez nem indult el, így nincs mit értékelni."
+      },
+      "orders": "{count, plural, one {# rendelés.} other {# rendelés.}}",
+      "measured": "Az összekapcsolt fiókjai számolták.",
+      "owner": "Az Ön által megadott szám.",
+      "ask": {
+        "one_ad": "Hány rendelés jött a hirdetésből {from} és {to} között?",
+        "main_channel": "Hány rendelés érkezett {from} és {to} között?"
+      },
+      "save": "Mentés",
+      "notRun": "Nem futott",
+      "number": "Egész számot írjon be, például: {example}.",
+      "twice": {
+        "one_ad": "Másodszorra sem dőlt el. Állítsa le a hirdetést.",
+        "main_channel": "Másodszorra sem dőlt el. Próbálja a következő csatornát."
+      }
+    }
+  },
+  "graphs": {
+    "common": {
+      "how": "Így olvassa",
+      "explore": "Az ábra leolvasása: lépkedjen a nyílbillentyűkkel",
+      "give": "Megadom",
+      "wait": "{name}:"
+    },
+    "cash": {
+      "name": "Várható készpénz",
+      "label": "A készpénze a következő tizenhárom hétben, sávként",
+      "title": {
+        "short": "<b>{pct}</b> az esélye, hogy {week} hetében kevés lesz a pénze",
+        "clear": "A lehetséges kimenetelek <g>{pct}</g>-ában {amount} felett marad",
+        "clearZero": "A lehetséges kimenetelek <g>{pct}</g>-ában nulla felett marad",
+        "sure": "Szinte biztosan <b>kevés lesz a pénze</b> {week} hetében",
+        "clearOver": "A lehetséges kimenetelek <g>több mint {pct}</g>-ában {amount} felett marad",
+        "clearZeroOver": "A lehetséges kimenetelek <g>több mint {pct}</g>-ában nulla felett marad"
+      },
+      "line": "az Ön határa, {amount}",
+      "zero": "nincs több pénz",
+      "good": "jó",
+      "middle": "közepes",
+      "slow": "gyenge",
+      "under": "a pénzhiány esélye",
+      "how": {
+        "bands": "Minél sötétebb a zöld, annál valószínűbb.",
+        "ring": "A gyűrű a legszűkösebb pillanat.",
+        "strip": "A piros sáv a pénzhiány esélye."
+      },
+      "src": "{runs} lefuttatott változat a saját számláiból és eladásaiból ({source}).",
+      "next": {
+        "short": "Fizetés áthelyezése",
+        "clear": "Változtatás kipróbálása"
+      },
+      "read": "{day}: körülbelül {middle}, {low} és {high} között. Annak esélye, hogy a határ alatt lesz: {chance}",
+      "table": {
+        "day": "Nap",
+        "slow": "Ha gyenge",
+        "middle": "Közepes",
+        "good": "Ha jó",
+        "chance": "A pénzhiány esélye"
+      },
+      "notYet": {
+        "weeks": "{need} teljes hét eladásai kellenek hozzá; eddig {have} van.",
+        "sales": "az eladásai kellenek hozzá. Kapcsolja össze a boltját vagy a pénztárát.",
+        "no_cash": "a mai készpénze kell hozzá.",
+        "currency": "a készpénze kell hozzá ugyanabban a pénznemben, mint az eladásai."
+      },
+      "over": "több mint {pct}",
+      "less": "kevesebb mint {pct}"
+    },
+    "stock": {
+      "name": "Mikor fogy el: {item}",
+      "label": "{item}: az eddigi készlet, meddig tarthat ki, és a rendelés utolsó napja",
+      "title": {
+        "by": "{item}: <b>{day}</b> a rendelés utolsó napja, különben elfogyhat",
+        "today": "{item}: rendeljen <b>még ma</b>, különben elfogyhat",
+        "late": "{item}: rendeljen <b>még ma</b>, elfogy, mielőtt a szállítmány megjön",
+        "easy": "Nem sürgős: {item} még legalább <g>{months, plural, one {# hónapig} other {# hónapig}}</g> kitart",
+        "no_lead": "{item}: <b>{day}</b> az első nap, amikor elfogyhat"
+      },
+      "shelf": "készleten",
+      "countToday": "ma {units}",
+      "countOn": "{units} ({day})",
+      "orderBy": "rendelés eddig: {day}",
+      "orderToday": "rendeljen ma",
+      "arrive": "{days, plural, one {# nap} other {# nap}}, mire megérkezik",
+      "out": "elfogy",
+      "how": {
+        "bands": "Minél sötétebb a zöld, annál valószínűbb.",
+        "order": "Ha e vonal után rendel, túl későn érkezik.",
+        "block": "A halvány sáv a szállítás ideje.",
+        "out": "Piros: ezeken a napokon fogy el a legvalószínűbben.",
+        "middle": "A szaggatott vonal az összes lehetőség közepe."
+      },
+      "src": "Készlet és eladások: {source}. Szállítási idő: a beszállítója. A következő napok becslések.",
+      "srcNoLead": "Készlet és eladások: {source}. A következő napok becslések.",
+      "next": {
+        "order": "Rendeljen többet",
+        "easy": "Nézze meg a teljes készletét",
+        "no_lead": "Szállítási idő megadása"
+      },
+      "read": "{day}: körülbelül {middle} marad, {low} és {high} között",
+      "readPast": "{day}: {units} készleten",
+      "table": {
+        "day": "Nap",
+        "low": "Ha gyorsan fogy",
+        "middle": "Közép",
+        "high": "Ha lassan fogy"
+      },
+      "notYet": {
+        "counts": "ehhez a készletadatai kellenek. Kapcsolja össze a boltját, vagy adjon meg egy készletfájlt.",
+        "days": "ehhez {need} nap eladásai kellenek; eddig {have} van meg.",
+        "noSales": "ehhez olyan termék kell, amelyből az elmúlt négy hétben fogyott.",
+        "soldOut": "ehhez készlet kell a polcon; ez elfogyott."
+      }
+    },
+    "screen": {
+      "meta": {
+        "title": "Ábrák"
+      },
+      "title": {
+        "ready": "{count, plural, one {A vállalkozása egy ábrán} other {A vállalkozása # ábrán}}",
+        "none": "Az ábrái a számaira várnak",
+        "loading": "Az ábrái rajzolása…"
+      },
+      "failed": {
+        "title": "Az ábrái nem töltődtek be",
+        "body": "Semmi sem veszett el. Próbálja újra."
+      },
+      "rest": "Ami a többihez még kell",
+      "need": "Ami kell hozzájuk",
+      "empty": "Kapcsolja össze azt, amivel elad, és az ábrái itt maguktól megjelennek.",
+      "short": {
+        "map": "Nyereségtérkép",
+        "price": "A legjobb ár",
+        "stock": "Mikor fogy el"
+      }
+    },
+    "flow": {
+      "name": "Hová megy a pénze",
+      "label": "Honnan jött és hová ment egy hónap pénze",
+      "title": {
+        "cents": "Minden {one} bevételből {cents, plural, one {<g># cent</g>} other {<g># cent</g>}} marad Önnél",
+        "share": "Minden {hundred} bevételből <g>{part}</g> marad Önnél",
+        "under": "Minden {hundred} bevételből kevesebb mint {part} marad Önnél",
+        "even": "A költségek kifizetése után nem maradt semmi",
+        "loss": "A kiadásai <b>{amount}</b> összeggel meghaladták az eladásait"
+      },
+      "src": "{period}: mért eladás ({source}){ads, select, none {} other { és hirdetés ({ads})}}, a költségek Öntől.",
+      "typical": "Átlagos hónap ({weeks, plural, one {# hét} other {# hét}})",
+      "how": {
+        "wide": "Minél szélesebb, annál több pénz.",
+        "kept": "A zöld az, ami az Ön által megadott összes költség után marad.",
+        "savings": "A csíkos piros sáv az, amit az eladásai nem fedeztek.",
+        "products": "A termék összege: eladott darabszám szorozva az árral."
+      },
+      "next": {
+        "kept": "Nézze át a költségeit",
+        "loss": "Nézze meg a várható készpénzét"
+      },
+      "read": "{name}: {amount}, az összes pénz {share}-a",
+      "table": {
+        "name": "Mi",
+        "amount": "Összeg",
+        "share": "Arány"
+      },
+      "notYet": {
+        "sales": "az eladásai kellenek hozzá. Kapcsolja össze a boltját vagy a pénztárát.",
+        "sold_nothing": "egy olyan hónap kell hozzá, amelyben volt eladás.",
+        "weeks": "{need} teljes hét eladásai kellenek hozzá; eddig {have} van.",
+        "offers": "minden termék ára, költsége és eladott darabszáma kell hozzá.",
+        "orders": "a havi rendeléseinek száma kell hozzá.",
+        "bills": "a rendszeres számlái kellenek hozzá.",
+        "bill": "minden költség összege kell hozzá, és hogy milyen gyakran fizeti.",
+        "currency": "a költségei és az árai kellenek hozzá ugyanabban a pénznemben, mint az eladásai."
+      },
+      "sold": "{amount} eladás",
+      "paid": "{amount} kiadás",
+      "band": {
+        "sales": "Összes eladás",
+        "rest_sales": "Egyéb eladás",
+        "savings": "A megtakarításaiból",
+        "kept": "Önnél marad",
+        "make": "Áruk költsége",
+        "post": "Posta és doboz",
+        "fees": "Eladási díjak",
+        "wages": "Bérek",
+        "software": "Szoftver",
+        "rent": "Bérleti díj",
+        "insurance": "Biztosítás",
+        "utilities": "Energia és víz",
+        "loan": "Hitel",
+        "accounting": "Könyvelő",
+        "vehicle": "Jármű",
+        "marketing": "Marketing",
+        "ads": "Hirdetések",
+        "other": "Egyéb számlák",
+        "rest_costs": "{count, plural, one {# kisebb költség} other {# kisebb költség}}"
+      }
+    },
+    "parts": {
+      "name": "Az Ön eladásai részekre bontva",
+      "label": "A napi eladások növekedésre, heti ritmusra és meglepetésekre bontva",
+      "title": {
+        "grew": "Hétvégék és véletlenek nélkül az eladások <g>{pct}</g>-kal nőttek",
+        "fell": "Hétvégék és véletlenek nélkül az eladások <b>{pct}</b>-kal csökkentek",
+        "steady": "Hétvégék és véletlenek nélkül az eladások <g>stabilak</g>",
+        "unclear": "Az eladások túlságosan ingadoznak ahhoz, hogy növekedésről vagy csökkenésről beszéljünk",
+        "early": "{n, plural, =0 {Egy nap sem tért el a szokásos eladásoktól} one {<g>#</g> nap tért el a szokásos eladásoktól} other {<g>#</g> nap tért el a szokásos eladásoktól}}"
+      },
+      "sales": "eladások",
+      "growth": "növekedés",
+      "rhythm": "heti ritmus",
+      "surprises": "meglepetések",
+      "bookings": "az Ön foglalási fájlja",
+      "how": {
+        "sales": "Ami naponta befolyt.",
+        "growth": "Ugyanez hétvégék és véletlenek nélkül.",
+        "surprises": "Csak a zöld sávon kívüli napok számítanak hírnek."
+      },
+      "src": {
+        "plain": "{n, plural, one {# nap, forrás: {source}.} other {# nap, forrás: {source}.}}",
+        "change": "{n, plural, one {# nap} other {# nap}}, forrás: {source}. A változás becslés, {low} és {high} között."
+      },
+      "next": {
+        "some": "Meglepetések megtekintése",
+        "none": "Változtatás kipróbálása"
+      },
+      "read": "{day}, {weekday}: {sales}. Ezen a napon szokásos: {usual}",
+      "table": {
+        "week": "Hét kezdete",
+        "sales": "Eladások",
+        "growth": "Növekedési vonal",
+        "rhythm": "Heti ritmus",
+        "surprises": "Meglepetések"
+      },
+      "notYet": {
+        "sales": "az eladásai kellenek hozzá. Kapcsolja össze a boltját vagy a pénztárát.",
+        "weeks": "{need} teljes hét eladásai kellenek hozzá; eddig {have} van.",
+        "sparse": "a legtöbb napon eladás kell hozzá: legalább {need} nap, eddig {have} van.",
+        "stale": "a legfrissebb eladásai kellenek hozzá. Ellenőrizze a bolt vagy a pénztár összekapcsolását."
+      }
+    },
+    "hours": {
+      "name": "Mikor vásárolnak az ügyfelek",
+      "label": "Mikor vásárolnak az ügyfelek, óránként, a hét minden napján",
+      "title": {
+        "one": "{measure, select, orders {A rendelések} other {Az eladások}} <g>{pct}</g>-a {d, select, d0 {hétfőre} d1 {keddre} d2 {szerdára} d3 {csütörtökre} d4 {péntekre} d5 {szombatra} d6 {vasárnapra} other {vasárnapra}} esik, {from} és {to} közé",
+        "some": "{measure, select, orders {A rendelések} other {Az eladások}} <g>{pct}</g>-a heti {part, select, morning {{n, plural, one {# délelőttre} other {# délelőttre}}} midday {{n, plural, one {# déli időszakra} other {# déli időszakra}}} afternoon {{n, plural, one {# délutánra} other {# délutánra}}} evening {{n, plural, one {# estére} other {# estére}}} other {{n, plural, one {# éjszakára} other {# éjszakára}}}} esik, {from} és {to} közé",
+        "every": "{measure, select, orders {A rendelések} other {Az eladások}} <g>{pct}</g>-a {from} és {to} közé esik",
+        "even": "{measure, select, orders {A rendelések} other {Az eladások}} <g>egyenletesen oszlanak el</g>: nincs néhány kiemelkedő óra"
+      },
+      "how": {
+        "hill": "Magasabb domb, több eladás.",
+        "best": "A sötétzöld a legjobb órákat jelöli.",
+        "share": "A nap aránya a héten belül."
+      },
+      "src": "{measure, select, orders {Óránkénti rendelések} other {Óránkénti eladások}}, forrás: {source}, {n, plural, one {# hét} other {# hét}}.",
+      "next": {
+        "best": "Posztoljon ekkor",
+        "even": "Nyitvatartás megnyitása"
+      },
+      "read": {
+        "sales": "{day}, {from} és {to} között: körülbelül {amount}",
+        "orders": "{day}, {from} és {to} között: átlagosan {amount} rendelés"
+      },
+      "table": {
+        "day": "Nap",
+        "share": "Részesedés a hétből",
+        "usual": "Szokásos nap",
+        "peak": "Legforgalmasabb óra"
+      },
+      "notYet": {
+        "hourly": "az óránkénti eladásai kellenek hozzá. Kapcsolja össze a boltját vagy a pénztárát.",
+        "zone": "az időzónája kell hozzá, hogy az órák az Ön órái legyenek.",
+        "weeks": "a hét minden napjából {need} mért hét kell hozzá; eddig {have} van.",
+        "selling": "{need} olyan óra kell hozzá, amelyben volt eladás; eddig {have} van."
+      }
+    },
+    "arcs": {
+      "name": "Együtt vásárolják",
+      "label": "Mely termékeket veszik együtt gyakrabban a véletlennél",
+      "title": "{first} és {second} a véletlenhez képest <g>{times}{k, plural, one {×} other {×}}</g> olyan gyakran fogy együtt",
+      "how": {
+        "arc": "Az ív két együtt vásárolt dolgot köt össze.",
+        "thick": "A vastagabb gyakoribb a véletlennél."
+      },
+      "src": "{unit, select, visits {{n, plural, one {# látogatás} other {# látogatás}}} other {{n, plural, one {# rendelés} other {# rendelés}}}}, forrás: {source}.",
+      "next": "Csomag összeállítása",
+      "read": {
+        "arc": "{first} és {second}: együtt {unit, select, visits {{n, plural, one {# látogatáson} other {# látogatáson}}} other {{n, plural, one {# rendelésben} other {# rendelésben}}}}, a véletlenhez képest {times}×",
+        "item": "{first}: {unit, select, visits {{n, plural, one {# látogatáson} other {# látogatáson}}} other {{n, plural, one {# rendelésben} other {# rendelésben}}}}"
+      },
+      "count": "{unit, select, visits {{n, plural, one {# látogatás} other {# látogatás}}} other {{n, plural, one {# rendelés} other {# rendelés}}}}",
+      "table": {
+        "pair": "Együtt vásárolják",
+        "together": "Milyen gyakran",
+        "times": "A véletlenhez képest"
+      },
+      "notYet": {
+        "orders": "{need} rendelés kell hozzá a termékeivel; eddig {have} van.",
+        "pairs": "két olyan dolog kell hozzá, amely egyértelműen együtt fogy. A rendeléseiben még nincs ilyen."
+      }
+    },
+    "map": {
+      "name": "Nyereségtérkép: {name}",
+      "label": "{name} havi nyeresége minden ár és eladásszám mellett",
+      "title": {
+        "above": "Havi <g>{profit}</g> nyereséget hoz, {n, plural, one {# eladással} other {# eladással}} a fedezeti pont felett",
+        "even": "Havi <g>{profit}</g> nyereséget hoz, éppen a fedezeti ponton áll",
+        "below": "Havi <b>{profit}</b> veszteséget hoz, {n, plural, one {# eladással} other {# eladással}} a fedezeti pont alatt",
+        "never": "{price} áron nem érheti el a fedezeti pontot: egy eladás <b>{cost}</b> költséggel jár"
+      },
+      "even": "fedezeti pont",
+      "arrow": {
+        "sale": "+{n} eladás: {adds}",
+        "price": "+{step} ár: {adds}"
+      },
+      "axis": {
+        "price": "ár",
+        "sales": "eladás havonta"
+      },
+      "how": {
+        "lines": "Egy vonalon mindenhol ugyanannyi a nyereség, mint a magasság a térképen.",
+        "red": "A piros területen pénzt veszít.",
+        "path": "Az útvonal az elmúlt hónapjai."
+      },
+      "src": {
+        "counted": "Az eladásokat a boltja számolta.",
+        "told": "Az ár, a költségek és az eladások az Ön adatai.",
+        "shared": "A számlák bevétel szerint oszlanak meg: itt {pct}.",
+        "left": "A más pénznemű vagy eladás nélküli termékek kimaradnak.",
+        "join": " "
+      },
+      "next": "Másik ár kipróbálása",
+      "read": "Ár: {price}, eladás: {units}, havi nyereség: {profit}",
+      "readMonth": "{month}: ár {price}, eladás {units}, nyereség {profit}",
+      "table": {
+        "what": "Mi",
+        "price": "Ár",
+        "sales": "Eladás havonta",
+        "profit": "Havi nyereség",
+        "now": "Most",
+        "moreSale": "Eggyel több eladás",
+        "morePrice": "Egy lépéssel magasabb ár",
+        "even": "Fedezeti pont"
+      },
+      "notYet": {
+        "price": "egy termék kell hozzá az árával.",
+        "units": "az kell hozzá, hogy havonta mennyit ad el.",
+        "cost": "az kell hozzá, hogy mennyibe kerül a termék elkészítése és kiszállítása.",
+        "bills": "az összes havi számlája és az egyes eladások költsége kell hozzá.",
+        "currency": "a termék ára kell hozzá ugyanabban a pénznemben, mint a számlái."
+      }
+    },
+    "price": {
+      "name": "A legjobb ár: {name}",
+      "label": "Mennyit fizetnek ezért: {name}, mennyibe kerül, és melyik ár hagy a legtöbbet",
+      "title": {
+        "raise": "Körülbelül <g>{best}</g> a legjobb ár: havonta nagyjából <g>{gain}</g> többlet",
+        "lower": "Alacsonyabb ár a legjobb, körülbelül <g>{best}</g>: havonta nagyjából <g>{gain}</g> többlet",
+        "at_least": "A legjobb ár legalább <g>{best}</g>: havonta nagyjából <g>{gain}</g> többlet",
+        "at_most": "A legjobb ár legfeljebb <g>{best}</g>: havonta nagyjából <g>{gain}</g> többlet",
+        "stay": "Egyelőre maradjon ennél: <g>{now}</g>. Nem biztos, hogy {best} többet hoz",
+        "right": "<g>{now}</g> már most a legjobb ár"
+      },
+      "best": "legjobb, {price}",
+      "maybe": "talán, {price}",
+      "bestNow": "legjobb és mostani, {price}",
+      "now": "most",
+      "cost": "költség",
+      "pay": "amennyit fizetnének",
+      "extra": "a következő eladás bevétele",
+      "extraShort": "plusz bevétel",
+      "axis": {
+        "price": "ár",
+        "sales": "eladás havonta",
+        "kept": "marad, számlák előtt",
+        "keptShort": "marad"
+      },
+      "how": {
+        "circles": "Minden kör egy hónap, egy áron.",
+        "block": "A zöld mező az, ami a számlák előtt megmaradna.",
+        "hill": "A domb teteje a legjobb ár.",
+        "hillEdge": "A domb még emelkedik ott, ahol a kipróbált árai véget érnek."
+      },
+      "src": "{months} teljes hónap, {prices} ár. Becslés, az évszakok és a hirdetések hatásával együtt.",
+      "next": {
+        "test": "Az ár kipróbálása",
+        "try": "Másik ár kipróbálása"
+      },
+      "readMonth": "Hónap ettől: {day}. Ár: {price}, eladás: {units}",
+      "readNow": "Most, {price}: havonta körülbelül {units} eladás, a számlák előtt nagyjából {kept} marad",
+      "readBest": "{price}: havonta körülbelül {units} eladás. A mostanihoz képest: {low} és {high} között havonta",
+      "table": {
+        "what": "Mi",
+        "price": "Ár",
+        "sales": "Eladás havonta",
+        "kept": "Marad a számlák előtt",
+        "gain": "Több a mostaninál",
+        "now": "Most",
+        "best": "Legjobb",
+        "tried": "Kipróbált",
+        "range": "{low} és {high} között"
+      },
+      "notYet": {
+        "units": "a termék eladásai kellenek hozzá a boltjából. Kapcsolja össze a boltját, és párosítsa a terméket.",
+        "cost": "az kell hozzá, hogy mennyibe kerül a termék és egy-egy eladás.",
+        "prices": "{need} ár kell hozzá, mindegyik egy teljes hónapig; eddig {have} van.",
+        "months": "{need} teljes hónap eladásai kellenek hozzá; eddig {have} van.",
+        "slope": "egymástól távolabbi árak kellenek hozzá: az eladásai eddig nem követik egyértelműen az árat.",
+        "fresh": "egy teljes hónap eladásai kellenek hozzá a mostani áron.",
+        "under": "olyan ár kell hozzá, amely több, mint amennyibe egy eladás kerül Önnek: eddig minden ár ez alatt volt."
+      }
+    },
+    "moves": {
+      "name": "Mi mozgatja a nyereségét",
+      "label": "Mennyit változik a havi nyereség, ha egy-egy tényező {by}-ot változik",
+      "title": {
+        "price": "Az ár mozgatja leginkább a nyereségét: {by}-os emelés havi <g>{adds}</g> többlet",
+        "sales": "Az eladások mozgatják leginkább a nyereségét: {by}-os növekedés havi <g>{adds}</g> többlet",
+        "making": "Az előállítás költsége mozgatja leginkább a nyereségét: {by}-os csökkenés havi <g>{adds}</g> többlet",
+        "bills": "A számlái mozgatják leginkább a nyereségét: {by}-os csökkenés havi <g>{adds}</g> többlet",
+        "each": "Az egyes eladások költsége mozgatja leginkább a nyereségét: {by}-os csökkenés havi <g>{adds}</g> többlet"
+      },
+      "loss": {
+        "price": "Havi <b>{lost}</b> a vesztesége. {by}-kal magasabb ár segít a legtöbbet: <g>{adds}</g>",
+        "sales": "Havi <b>{lost}</b> a vesztesége, és {by}-kal több eladás további <b>{adds}</b> veszteséget hozna",
+        "making": "Havi <b>{lost}</b> a vesztesége. {by}-kal olcsóbb előállítás segít a legtöbbet: <g>{adds}</g>",
+        "bills": "Havi <b>{lost}</b> a vesztesége. {by}-kal kisebb számlák segítenek a legtöbbet: <g>{adds}</g>",
+        "each": "Havi <b>{lost}</b> a vesztesége. {by}-kal kisebb eladásonkénti költség segít a legtöbbet: <g>{adds}</g>"
+      },
+      "rows": {
+        "price": "Ár",
+        "sales": "Eladások száma",
+        "making": "Előállítás költsége",
+        "bills": "Számlák",
+        "each": "Egy-egy eladás költségei"
+      },
+      "now": "most, {profit}",
+      "axis": "havi nyereség",
+      "how": {
+        "good": "Zöld: {by} az Ön javára.",
+        "bad": "Piros csíkok: {by} az Ön kárára."
+      },
+      "src": "Az árai, költségei, számlái és havi eladásai. Mindegyik magában változik.",
+      "left": "A más pénznemű vagy eladás nélküli termékek kimaradnak.",
+      "join": " ",
+      "next": "Változtatás kipróbálása",
+      "read": "{what}: {by}-os növekedés {more} havonta, {by}-os csökkenés {less}",
+      "table": {
+        "what": "Mi változik",
+        "more": "{by} több",
+        "less": "{by} kevesebb"
+      },
+      "notYet": {
+        "price": "az kell hozzá, hogy mit ad el és mennyiért.",
+        "units": "az kell hozzá, hogy havonta mennyit ad el.",
+        "cost": "minden termék költsége kell hozzá; {need} közül {have} van meg.",
+        "bills": "az összes havi számlája és az egyes eladások költsége kell hozzá."
+      }
+    },
+    "ads": {
+      "name": "Hirdetési költés",
+      "label": "A hirdetésekből visszajövő eladás az egyes költési szinteken, és amit a következő összeg hoz",
+      "title": {
+        "less": "<g>Napi {best}</g> a legjobb hirdetési költés. Ön most itt tart: {now}",
+        "more": "Költhet többet hirdetésre: <g>napi {best}</g> a legjobb. Ön most itt tart: {now}",
+        "atLeast": "A legjobb hirdetési költés <g>legalább napi {best}</g>. Ön most itt tart: {now}",
+        "right": "A hirdetési költése <g>nagyjából jó</g>: napi {now}",
+        "loses": "<b>A hirdetései veszteségesek</b> minden szinten, amelyet kipróbált"
+      },
+      "best": "legjobb",
+      "atLeast": "legalább",
+      "you": "Ön",
+      "back": "napi eladás a hirdetésekből",
+      "needed": "{amount} kell",
+      "nextBrings": "amit a következő {unit} hoz",
+      "axis": "napi hirdetési költés",
+      "how": {
+        "dots": "Minden kör egy nap hirdetés.",
+        "best": "A zöld pontnál a következő {unit} épp megtérül.",
+        "past": "Azon túl minden további {unit} veszteség.",
+        "step": "A zöld pont az óvatos válasz: a legjobb költés lehet magasabb is.",
+        "still": "Ott a következő {unit} még megtérül.",
+        "line": "A szaggatott vonal az, amit a hirdetéseknek vissza kell hozniuk.",
+        "short": "Minden szinten kevesebbet hoznak vissza."
+      },
+      "src": "{days, plural, one {# nap} other {# nap}} hirdetés innen: {platforms}. A görbe becslés.",
+      "next": {
+        "change": "Költségkeret módosítása",
+        "right": "Változtatás kipróbálása",
+        "loses": "Hirdetés szüneteltetése"
+      },
+      "read": "Napi {spend} hirdetés nagyjából ennyit hoz: {back}, {low} és {high} között. A következő {unit} ennyit hoz: {next}.",
+      "table": {
+        "spend": "Napi hirdetési költés",
+        "back": "Eladás belőle",
+        "low": "Ha gyenge",
+        "high": "Ha jó"
+      },
+      "notYet": {
+        "days": "több nap hirdetés kell hozzá: eddig {have} a szükséges {need} napból.",
+        "levels": "többféle napi költési szint kell hozzá: eddig {have} a szükséges {need} szintből.",
+        "off": "a hirdetései több mint két hete állnak.",
+        "clear": "tisztább kapcsolat kell a költés és az eladás között. Minden hét hirdetés pontosítja.",
+        "margin": "az árrése kell hozzá: ami egy eladásból a költségek után megmarad.",
+        "noMargin": "ekkora árrésnél egy eladásból nem marad hirdetésre. Nézze át az árait és a költségeit."
+      },
+      "nameOn": "Hirdetési költés: {platform}"
+    },
+    "duel": {
+      "name": "Két hirdetés, egy győztes",
+      "label": "Mennyire biztos, hogy két hirdetés közül melyik hoz több rendelést a pénzéért",
+      "title": {
+        "over": "<g>Több mint {pct}</g> biztos: „{first}” jobb, mint „{second}”",
+        "clear": "<g>{pct}</g> biztos: „{first}” jobb, mint „{second}”",
+        "leaning": "„{first}” vezet „{second}” előtt, de ez csak <g>{pct}</g> biztos",
+        "close": "Még nem dőlt el: „{first}” vagy „{second}”"
+      },
+      "better": "a jobb",
+      "axis": "{name}: rendelés / {unit}",
+      "how": {
+        "peak": "A pont a legvalószínűbb válasz.",
+        "red": "A piros oldalon „{second}” nyerne.",
+        "width": "A keskeny domb biztosabb, mint a széles."
+      },
+      "src": "{orders, plural, one {# rendelés} other {# rendelés}} {spend} hirdetésből ({platform}). A domb becslés.",
+      "next": {
+        "move": "Keret átcsoportosítása",
+        "try": "Változtatás kipróbálása"
+      },
+      "read": "{name}: {orders, plural, one {# rendelés} other {# rendelés}} {spend} költésből. Valószínűleg {low} és {high} között, {unit} költésenként.",
+      "readBoth": "A legvalószínűbb: {a} és {b} rendelés, {unit} költésenként.",
+      "table": {
+        "ad": "Hirdetés",
+        "orders": "Rendelés",
+        "spend": "Költés",
+        "rate": "Rendelés / {unit}",
+        "low": "Ha gyenge",
+        "high": "Ha jó",
+        "chance": "Esély, hogy jobb"
+      },
+      "notYet": {
+        "one_ad": "két hirdetés kell hozzá, amely ugyanazokon a heteken, egy platformon fut.",
+        "measure": "hirdetésenként külön számolt napi rendelés kell hozzá: eddig {have} a szükséges {need} napból.",
+        "orders": "több rendelés kell a két hirdetésből: eddig {have} a szükséges {need} rendelésből."
+      }
+    },
+    "goal": {
+      "name": "Mennyire valószínű a célja",
+      "label": "Az elmúlt négy hét havi szinten, a határidőig vezető lehetőségek, és mekkora részük éri el a célt",
+      "title": {
+        "likely": "<g>{pct}</g> az esélye, hogy eléri a célját: havi {target} ({day})",
+        "even": "Még bármi lehet: {pct} az esélye, hogy eléri a célját: havi {target} ({day})",
+        "unlikely": "Csak <b>{pct}</b> az esélye, hogy eléri a célját: havi {target} ({day})",
+        "holding": "Elérte a célját: havi {target}. <g>{pct}</g> az esélye, hogy a határidőkor ({day}) is tartja",
+        "slipping": "Elérte a célját: havi {target}. Csak <b>{pct}</b> az esélye, hogy a határidőkor ({day}) is tartja",
+        "past_hit": "<g>Elérte</g> a célját: havi {target} ({day})",
+        "past_missed": "A határidőkor ({day}) <b>{now}</b> volt; a cél havi {target}"
+      },
+      "amount": {
+        "orders": "{count, plural, one {# rendelés} other {# rendelés}}",
+        "sessions": "{count, plural, one {# látogatás} other {# látogatás}}"
+      },
+      "axis": {
+        "revenue": "eladás harminc nap alatt",
+        "orders": "rendelés harminc nap alatt",
+        "sessions": "látogatás harminc nap alatt"
+      },
+      "over": "több mint {pct}",
+      "under": "kevesebb mint {pct}",
+      "goal": "cél: {amount}",
+      "today": "ma",
+      "reach": "eléri",
+      "fall": "elmarad",
+      "how": {
+        "runs": "Minden vékony vonal egy lehetséges alakulás.",
+        "reach": "Teli zöld: ennyi éri el a célt.",
+        "fall": "Piros csíkok: ennyi marad el tőle.",
+        "line": "A vonal az elmúlt négy hét, havi szinten.",
+        "goal": "A szaggatott vonal a célja."
+      },
+      "src": {
+        "yearly": "{weeks} hét innen: {source}, a tavalyihoz mérve. A folytatás becslés.",
+        "plain": "{weeks} hét innen: {source}. A folytatás becslés, még szezonok nélkül.",
+        "over": "Mérés: {source}, a határidő előtti négy hétben."
+      },
+      "next": {
+        "help": "Nézze meg, mi segítene",
+        "likely": "Nézze meg a céljait",
+        "over": "Tűzze ki a következő célt"
+      },
+      "read": "{day}: körülbelül {middle}, {low} és {high} között",
+      "readPast": "{day}: {amount}",
+      "table": {
+        "day": "Nap",
+        "low": "Alacsony",
+        "middle": "Közép",
+        "high": "Magas"
+      },
+      "notYet": {
+        "goal": "ehhez egy cél kell számmal és dátummal.",
+        "source": "ehhez a céljához tartozó adatok kellenek. Kapcsolja össze azt, ahol mérik.",
+        "currency": "ehhez a céljának az eladásaival azonos pénznemben kell lennie.",
+        "weeks": "ehhez {need} teljes hét adata kell; eddig {have} van meg.",
+        "long": "ilyen távoli határidőhöz {need} hét adata kell; eddig {have} van meg.",
+        "gap": "ehhez az elmúlt négy hét mérése kell. Ellenőrizze az összekapcsolást.",
+        "zero": "ehhez nullánál nagyobb adatok kellenek: az elmúlt hetekben nem volt ilyen."
+      }
+    },
+    "track": {
+      "name": "Beváltak az előrejelzések?",
+      "label": "Hová várta Lex az egyes előrejelzéseket, és mi lett belőlük",
+      "title": {
+        "all": "Mind a <g>{graded}</g> előrejelzés bevált",
+        "some": "{graded} előrejelzésből <g>{inside}</g> bevált",
+        "few": "{graded} előrejelzésből csak <b>{inside}</b> vált be",
+        "none": "{graded} előrejelzésből <b>egy sem</b> vált be"
+      },
+      "said": "ahová Lex várta",
+      "saidShort": "ahová Lex várta",
+      "lower": "alacsonyabb",
+      "higher": "magasabb",
+      "row": {
+        "sales": "Eladás, {day} hete",
+        "orders": "Rendelések, {day} hete",
+        "week": "{day} hete",
+        "stock": "Készlet: {item}",
+        "cash": "Pénz, {day}",
+        "deals": "Megnyert üzletek, {day}",
+        "salesShort": "Eladás, {day}",
+        "ordersShort": "Rendelés, {day}",
+        "weekShort": "{day}"
+      },
+      "range": "{low} és {high} között",
+      "still": "még volt készleten ekkor: {day}",
+      "read": "{name}. Lex szerint: {range}. Ez lett: {actual}.",
+      "word": {
+        "inside": "belül",
+        "above": "magasabb",
+        "below": "alacsonyabb"
+      },
+      "cantTell": "{count, plural, one {További # előrejelzés nem ellenőrizhető} other {További # előrejelzés nem ellenőrizhető}}",
+      "how": {
+        "inside": "A zöld sávban: bevált.",
+        "outside": "Piros karika: nem vált be."
+      },
+      "src": {
+        "every": "Minden előrejelzés, amelynek van eredménye, a saját adataival összevetve.",
+        "newest": "A legújabb {shown} látszik, a saját adataival összevetve."
+      },
+      "next": "Nézze meg egyenként",
+      "table": {
+        "name": "Előrejelzés",
+        "said": "Lex szerint",
+        "came": "Ez lett",
+        "word": "Eredmény"
+      },
+      "notYet": {
+        "graded": "ehhez {need} előrejelzés eredménye kell; eddig {have} van meg."
+      }
     }
   }
 }

@@ -157,6 +157,7 @@ export const CONNECTOR_READS: Readonly<Record<ProviderId, readonly MetricKey[]>>
     "ad_purchases.daily",
     "ad_spend.campaign.daily",
     "ad_purchase_value.campaign.daily",
+    "ad_purchases.campaign.daily",
   ],
   search_console: [
     "search_impressions.daily",

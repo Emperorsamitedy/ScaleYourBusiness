@@ -1,7 +1,8 @@
 // P3-22a / P3-22c (generation side) — ad proposals from measured facts
-// only. What must hold: a pause needs ROAS strictly below 1.0 over 14
-// measured days; a raise needs ROAS at or above 3.0 over 28 days with 14
-// measured; fewer than 14 measured days proposes nothing; a change beyond
+// only. What must hold: a pause needs ROAS strictly below the business's own
+// break-even over 14 measured days; a raise needs 1.25 times break-even or
+// more over 28 days with 14 measured, and a margin on record; fewer than 14
+// measured days proposes nothing; a change beyond
 // ±50% or over a stated ceiling is refused with the number named;
 // proposals are deduped, limited, never pre-bound to a plan (the runner
 // builds one from the row once approved — P3-22b), and never made while a
@@ -30,13 +31,16 @@ import { writeField } from "../profile/field-store";
 import { bootstrapIntake } from "../intake/service";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { shiftDay } from "../trust/series";
+import { adMarginOf } from "./break-even";
 import type { CampaignSeries } from "./proposals";
 import {
   ADS,
   adChangeFor,
   budgetGuard,
   campaignKeyOfRef,
+  TOO_FEW_SALES,
   isStopped,
+  loadCampaignSeries,
   proposeAdChanges,
   resumeFor,
 } from "./proposals";
@@ -60,30 +64,99 @@ function series(n: number, spend: number, value: number, ref = "1"): CampaignSer
   };
 }
 
-describe("P3-22a — what the measured days call for", () => {
-  it("pauses below 1.0 over 14 measured days — strictly below: 1.0 itself pays for itself", () => {
-    expect(adChangeFor(series(14, 1_000, 990), TODAY)?.change).toBe("pause");
-    expect(adChangeFor(series(14, 1_000, 1_000), TODAY)).toBeNull();
+const margin = (pct: number) =>
+  adMarginOf({ computed_pct: null, computed_formula: null, stated_pct: pct, stated_basis: null });
+/** Break-even at 4.00, more spend from 5.00. */
+const M25 = margin(25);
+
+describe("M-3 — what the measured days call for, at the business's own margin", () => {
+  it("pauses strictly below break-even over 14 measured days: at a 25% margin, 4.00 pays for itself", () => {
+    expect(adChangeFor(series(14, 1_000, 3_990), TODAY, M25)?.change).toBe("pause");
+    expect(adChangeFor(series(14, 1_000, 4_000), TODAY, M25)).toBeNull();
   });
 
-  it("raises at 3.0 and above over 28 days — 2.99 is not enough", () => {
-    expect(adChangeFor(series(20, 1_000, 3_000), TODAY)).toMatchObject({
+  it("raises at 1.25 times break-even and above over 28 days: 5.00 is enough, 4.99 is not", () => {
+    expect(adChangeFor(series(20, 1_000, 5_000), TODAY, M25)).toMatchObject({
       change: "raise_budget",
       share: ADS.raise_share,
     });
-    expect(adChangeFor(series(20, 1_000, 2_990), TODAY)).toBeNull();
+    expect(adChangeFor(series(20, 1_000, 4_990), TODAY, M25)).toBeNull();
+  });
+
+  it("the return of 3.0 that used to raise every business now pauses one at a 25% margin, and still raises one at 50%", () => {
+    expect(adChangeFor(series(20, 1_000, 3_000), TODAY, M25)?.change).toBe("pause");
+    expect(adChangeFor(series(20, 1_000, 3_000), TODAY, margin(50))?.change).toBe("raise_budget");
+  });
+
+  it("with no margin known: never a raise, and a pause only below 1.0", () => {
+    expect(adChangeFor(series(20, 1_000, 90_000), TODAY, null)).toBeNull();
+    expect(adChangeFor(series(14, 1_000, 990), TODAY, null)?.change).toBe("pause");
+    expect(adChangeFor(series(14, 1_000, 1_000), TODAY, null)).toBeNull();
   });
 
   it("proposes nothing without 14 measured days behind it, however bad or good", () => {
-    expect(adChangeFor(series(13, 1_000, 0), TODAY)).toBeNull();
-    expect(adChangeFor(series(13, 1_000, 9_000), TODAY)).toBeNull();
+    expect(adChangeFor(series(13, 1_000, 0), TODAY, M25)).toBeNull();
+    expect(adChangeFor(series(13, 1_000, 9_000), TODAY, M25)).toBeNull();
   });
 
   it("days outside the window, or today's partial day, don't count", () => {
     const s = series(14, 1_000, 500);
     s.days.push({ date: TODAY, spend_minor: 99_999, value_minor: 0 }); // today: never whole
-    const change = adChangeFor(s, TODAY);
+    const change = adChangeFor(s, TODAY, M25);
     expect(change?.window.spend_minor).toBe(14_000);
+  });
+});
+
+/** The same days with `each` orders behind each one. */
+const sold = (s: CampaignSeries, each: number): CampaignSeries => ({
+  ...s,
+  days: s.days.map((d) => ({ ...d, orders: each })),
+});
+
+describe("no campaign is called on what could easily be chance", () => {
+  const M50 = margin(50);
+
+  it("a loss: one order a day where two pay is a pause; the same money from a single order isn't", () => {
+    // €28 a day each way: 14 orders where 28 of them would have paid.
+    expect(adChangeFor(sold(series(14, 2_800, 2_800), 1), TODAY, M50)?.change).toBe("pause");
+    // The same money from one order: two would have paid, and one of two is no news.
+    const one = series(14, 2_800, 0);
+    one.days = one.days.map((d, i) => ({
+      ...d,
+      orders: i === 0 ? 1 : 0,
+      value_minor: i === 0 ? 39_200 : 0,
+    }));
+    expect(adChangeFor(one, TODAY, M50)).toBeNull();
+    // Orders not measured: the money alone decides, as before.
+    one.days = one.days.map((d) => ({ ...d, orders: null }));
+    expect(adChangeFor(one, TODAY, M50)?.change).toBe("pause");
+  });
+
+  it("a win: 40 orders where 20 pay is a raise; two where one pays isn't", () => {
+    expect(adChangeFor(sold(series(20, 1_000, 4_000), 2), TODAY, M50)?.change).toBe("raise_budget");
+    const two = series(20, 1_000, 0);
+    two.days = two.days.map((d, i) => ({
+      ...d,
+      orders: i < 2 ? 1 : 0,
+      value_minor: i < 2 ? 40_000 : 0,
+    }));
+    expect(adChangeFor(two, TODAY, M50)).toBeNull();
+  });
+
+  it("no order at all: held against the account's average order, and a day without a count means not measured", () => {
+    const none = sold(series(14, 1_000, 0), 0); // €140 spent
+    // €100 orders at a half margin: 2.8 would have paid; none in 2.8 is 6%.
+    expect(adChangeFor(none, TODAY, M50, 10_000)?.change).toBe("pause");
+    // €200 orders: 1.4 would have paid; none is a quarter of the time.
+    expect(adChangeFor(none, TODAY, M50, 20_000)).toBeNull();
+    none.days[3]!.orders = null;
+    expect(adChangeFor(none, TODAY, M50, 20_000)?.change).toBe("pause");
+  });
+
+  it("a stopped campaign is resumed on enough orders, not on two lucky ones", () => {
+    const quiet = stopped(20, 10, 1_000, 4_000);
+    expect(resumeFor(sold(quiet, 2), TODAY, M50)?.change).toBe("resume");
+    expect(resumeFor(sold(quiet, 0.1), TODAY, M50)).toBeNull(); // two orders in all
   });
 });
 
@@ -100,6 +173,9 @@ function stopped(
   return s;
 }
 
+/** Break-even at 2.50, more spend from 3.125. */
+const M40 = margin(40);
+
 describe("P3-22g — resuming a stopped campaign that earned it", () => {
   it("stopped is 7 days without spend; 6 isn't", () => {
     expect(isStopped(stopped(20, 8, 1_000, 3_500), TODAY)).toBe(true);
@@ -107,21 +183,22 @@ describe("P3-22g — resuming a stopped campaign that earned it", () => {
     expect(isStopped(series(20, 1_000, 3_500), TODAY)).toBe(false);
   });
 
-  it("resumes at 3.0 over its last 28 active days with 14 measured, and counts the quiet days", () => {
-    expect(resumeFor(stopped(20, 10, 1_000, 3_500), TODAY)).toMatchObject({
+  it("resumes at 1.25 times break-even over its last 28 active days with 14 measured, and counts the quiet days", () => {
+    expect(resumeFor(stopped(20, 10, 1_000, 3_500), TODAY, M40)).toMatchObject({
       change: "resume",
       last_spend_date: shiftDay(TODAY, -10),
       quiet_days: 9,
       window: { measured_days: 20, spend_minor: 20_000, value_minor: 70_000 },
     });
-    expect(resumeFor(stopped(20, 10, 1_000, 2_990), TODAY)).toBeNull();
-    expect(resumeFor(stopped(13, 10, 1_000, 9_000), TODAY)).toBeNull();
+    expect(resumeFor(stopped(20, 10, 1_000, 3_120), TODAY, M40)).toBeNull();
+    expect(resumeFor(stopped(20, 10, 1_000, 9_000), TODAY, null)).toBeNull();
+    expect(resumeFor(stopped(13, 10, 1_000, 9_000), TODAY, M40)).toBeNull();
   });
 
   it("leaves a campaign that stopped more than 90 days ago, and one still running", () => {
-    expect(resumeFor(stopped(20, 91, 1_000, 5_000), TODAY)).toBeNull();
-    expect(resumeFor(stopped(20, 90, 1_000, 5_000), TODAY)?.change).toBe("resume");
-    expect(resumeFor(series(20, 1_000, 5_000), TODAY)).toBeNull();
+    expect(resumeFor(stopped(20, 91, 1_000, 5_000), TODAY, M40)).toBeNull();
+    expect(resumeFor(stopped(20, 90, 1_000, 5_000), TODAY, M40)?.change).toBe("resume");
+    expect(resumeFor(series(20, 1_000, 5_000), TODAY, M40)).toBeNull();
   });
 
   it("reads the campaign a pause ref names, on every platform", () => {
@@ -212,9 +289,25 @@ const noPaidAds: LimitLlm = async () => ({
   calls: [],
 });
 
-async function business(mode: "instant" | "watching" = "instant") {
+/** A business whose stated margin is `marginPct` (50%: break-even 2.00, more spend from 2.50). */
+async function business(mode: "instant" | "watching" = "instant", marginPct: number | null = 50) {
   const s = await bootstrapIntake();
   created.push(s);
+  if (marginPct !== null) {
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      s.profile_id,
+      createField<number>({
+        id: fieldId("costs.gross_margin"),
+        value: marginPct,
+        status: "answered",
+        confidence: confidence(0.8),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+      }),
+    );
+  }
   await db.insert(modeDecisions).values({
     profile_id: s.profile_id,
     mode,
@@ -237,6 +330,8 @@ async function business(mode: "instant" | "watching" = "instant") {
     value: number,
     /** The last measured day is this many days before TODAY (1 = yesterday: still running). */
     endAgo = 1,
+    /** Orders on the first `sales` of those days; not measured when absent. */
+    sales: number | null = null,
   ) => {
     const rows = [];
     for (let i = endAgo; i < endAgo + days; i++) {
@@ -260,11 +355,46 @@ async function business(mode: "instant" | "watching" = "instant") {
       }
     }
     await db.insert(metricObservations).values(rows);
+    if (sales === null) return;
+    await db.insert(metricObservations).values(
+      Array.from({ length: days }, (_, i) => ({
+        connection_id: conn!.id,
+        provider: "meta_ads",
+        metric_key: "ad_purchases.campaign.daily",
+        dimensions: { campaign_ref: ref, campaign_name: name },
+        dimension_key: JSON.stringify({ campaign_ref: ref }),
+        period_date: shiftDay(TODAY, -(endAgo + i)),
+        value_num: String(i < sales ? 1 : 0),
+        observed_at: NOW.toISOString(),
+      })),
+    );
   };
   return { ...s, campaign };
 }
 
 describe("P3-22a — proposeAdChanges", () => {
+  it("reads the orders beside the money, and leaves a campaign alone whose sales are too few to tell", async () => {
+    const b = await business();
+    await b.campaign("140000001", "Two sales", 14, 1_000, 1_200, 1, 2); // 2 of 2.3 needed
+    await b.campaign("140000002", "Many", 14, 1_000, 1_200, 1, 14); // 14 of 23.3 needed
+    await b.campaign("140000003", "Not counted", 14, 1_000, 1_200);
+    const read = await loadCampaignSeries(b.account_id, shiftDay(TODAY, -30), YESTERDAY);
+    const orders = (ref: string) =>
+      read.find((c) => c.campaign_ref === ref)!.days.map((d) => d.orders);
+    expect(orders("140000001").filter((n) => n === 1)).toHaveLength(2);
+    expect(orders("140000001").filter((n) => n === 0)).toHaveLength(12);
+    expect(orders("140000003").every((n) => n === null)).toBe(true);
+
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(
+      run.created.map(
+        (p) => (p.action as { detail: { campaign_ref: string } }).detail.campaign_ref,
+      ),
+    ).toEqual(expect.arrayContaining(["140000002", "140000003"]));
+    expect(run.created).toHaveLength(2);
+    expect(run.skipped.find((s) => s.ref === "140000001")?.reason).toBe(TOO_FEW_SALES);
+  });
+
   it("a loss-maker gets a pause, a strong campaign a raise, a new one nothing — with the arithmetic, never pre-bound", async () => {
     const b = await business();
     await b.campaign("120000001", "Autumn menu", 14, 2_000, 1_200); // ROAS 0.6
@@ -299,6 +429,55 @@ describe("P3-22a — proposeAdChanges", () => {
 
     const again = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
     expect(again.created).toHaveLength(0);
+  });
+
+  const why = (p: ProposalRow) =>
+    p.scenario as { assumptions: { statement: string }[]; breakeven_condition: string };
+
+  it("M-3: at a 25% margin a return of 3.5 is a pause, and the card says the sum in one line", async () => {
+    const b = await business("instant", 25);
+    await b.campaign("130000001", "Looks good", 20, 1_000, 3_500);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toHaveLength(1);
+    const p = run.created[0]!;
+    // The title is the one the reader's language already knows.
+    expect((p.action as { summary: string }).summary).toBe(
+      'Pause "Looks good": return on ad spend 3.50 over 14 days',
+    );
+    expect(why(p).assumptions[1]).toMatchObject({
+      statement:
+        "Break-even is a return of 4.00 at a 25% margin (100 ÷ 25). This campaign returned 3.50, so it loses money.",
+      source_field: "costs.gross_margin",
+    });
+    expect(why(p).breakeven_condition).toBe("a return of 4.00 on ad spend, at a 25% margin");
+    // €140 spent, €490 back at 25% = €122.50 kept: €17.50 lost in 14 days, €37.50 a month.
+    expect((p.scenario as { base_case: { statement: string } }).base_case.statement).toMatch(
+      /About €37\.50 a month stops being lost/,
+    );
+  });
+
+  it("M-3: a raise names break-even and ScaleX's own line", async () => {
+    const b = await business("instant", 25);
+    await b.campaign("130000002", "Earns", 20, 1_000, 5_000);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toHaveLength(1);
+    expect(why(run.created[0]!).assumptions[1]?.statement).toBe(
+      "Break-even is a return of 4.00 at a 25% margin (100 ÷ 25). This campaign returned 5.00. ScaleX's own line for spending more is 5.00.",
+    );
+  });
+
+  it("M-3: with no margin on record a strong campaign gets no raise, and the skip says why; a loss is still paused", async () => {
+    const b = await business("instant", null);
+    await b.campaign("130000003", "Strong", 20, 1_000, 9_000);
+    await b.campaign("130000004", "Loss", 14, 1_000, 900);
+    const run = await proposeAdChanges(b.profile_id, { now: NOW, limitLlm: noLimits });
+    expect(run.created).toHaveLength(1);
+    expect(why(run.created[0]!).assumptions[1]?.statement).toBe(
+      "Below a return of 1.00, an ad loses money at any margin. Yours isn't on record yet.",
+    );
+    expect(run.skipped.find((s) => s.ref === "130000003")?.reason).toMatch(
+      /your margin isn't on record/,
+    );
   });
 
   it("a 'no paid ads' limit blocks the raise outright, and still lets a pause through", async () => {

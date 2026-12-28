@@ -13,6 +13,7 @@ import { businessProfiles } from "../../db/schema";
 import { INTAKE_COOKIE, parseProfileCookie, resolveAccess } from "../auth/access";
 import { ASSISTANT } from "../core/assistant";
 import { logSafeError } from "../core/log-safe";
+import { type Manner, USUAL_MANNER, parseManner } from "./manner";
 
 /** What this business calls its assistant: its own name, or Lex. */
 export async function assistantNameOf(profileId: string): Promise<string> {
@@ -28,6 +29,22 @@ export async function saveAssistantName(profileId: string, name: string | null):
   await db
     .update(businessProfiles)
     .set({ assistant_name: name })
+    .where(eq(businessProfiles.id, profileId));
+}
+
+/** How this business asked Lex to talk (TASKS-TEDI 110). */
+export async function assistantMannerOf(profileId: string): Promise<Manner> {
+  const [row] = await db
+    .select({ manner: businessProfiles.assistant_manner })
+    .from(businessProfiles)
+    .where(eq(businessProfiles.id, profileId));
+  return parseManner(row?.manner) ?? USUAL_MANNER;
+}
+
+export async function saveAssistantManner(profileId: string, manner: Manner): Promise<void> {
+  await db
+    .update(businessProfiles)
+    .set({ assistant_manner: manner === USUAL_MANNER ? null : manner })
     .where(eq(businessProfiles.id, profileId));
 }
 

@@ -55,6 +55,23 @@ export function sendingWords(text: string, w: QueueWords = QW()): string {
   return readStored(now, "queueWords.sending", (k, v) => w.tr(`sending.${k}`, v));
 }
 
+/**
+ * Pure: an ad proposal's stored break-even sentence (lib/ads/break-even) in the
+ * reader's language, its figures in the reader's writing; anything else as stored.
+ */
+export function adWhyWords(text: string, w: QueueWords = QW()): string {
+  if (w.locale === "en") return text;
+  return readStored(
+    text,
+    "queueWords.adWhy",
+    (k, v) => w.tr(`adWhy.${k}`, v),
+    (name, raw) => {
+      const m = name === "name" ? null : /^-?\d+(?:\.(\d+))?$/.exec(raw);
+      return m ? num(Number(raw), m[1]?.length ?? 0, w.locale) : raw;
+    },
+  );
+}
+
 /** The English words an ad proposal lists in detail.creates, by their key. */
 const CREATES: Record<string, string> = {
   campaign: "campaign",
@@ -413,6 +430,8 @@ export interface ChangeLine {
  */
 export function readsAsWords(value: string): boolean {
   const text = value.trim();
+  // A link is read, not measured, however short.
+  if (/^https?:\/\/\S+$/.test(text)) return true;
   if (text.length <= 32) return false;
   // A word is letters, perhaps joined by a hyphen or an apostrophe, perhaps
   // with a comma or a stop after it. A key (read_orders), a figure and a date
@@ -552,6 +571,9 @@ export function adFacts(
   }
   const goal = str(d.goal);
   if (goal) facts.push({ label: tr("fact.goal"), value: goal });
+  // M-7: where the ad sends people, exactly as Meta is given it.
+  const link = str(asDetail(d.ad)?.link);
+  if (link) facts.push({ label: tr("fact.link"), value: link });
   const special = Array.isArray(d.special_ad_categories)
     ? d.special_ad_categories.filter((c): c is string => typeof c === "string")
     : [];
@@ -597,6 +619,15 @@ function pageOf(url: unknown): string | null {
 
 /** The "before" of something new: an email, a reply, an order. The screens then print one side. */
 export const NOTHING_BEFORE = "-";
+
+/** M-7: each link a message goes out with, whole, so the yes is to that exact address. */
+function linkLines(links: unknown, tr: Tr): ChangeLine[] {
+  return (Array.isArray(links) ? links : [links]).flatMap((l) =>
+    typeof l === "string" && l !== ""
+      ? [{ line: tr("fact.link"), sub: null, before: NOTHING_BEFORE, after: l }]
+      : [],
+  );
+}
 
 /** A purchase order's items, each with its quantity and price, then where it goes and its note. */
 function orderLines(po: unknown, { tr, locale }: QueueWords): ChangeLine[] | null {
@@ -765,6 +796,7 @@ export function changeLines(
     const what = str(d.what);
     if (what)
       lines.push({ line: tr("change.email"), sub: null, before: NOTHING_BEFORE, after: what });
+    lines.push(...linkLines(d.link, tr));
     return lines;
   }
 
@@ -781,6 +813,7 @@ export function changeLines(
           clock: clockWord(at, timeZone, locale),
         }),
       },
+      ...linkLines(d.links, tr),
     ];
   }
   return null;
@@ -876,13 +909,19 @@ export function evidenceLines(
   /** The "sheet" catalogue, for the source words (L-3a); English by default. */
   st?: Tr,
 ): EvidenceLine[] {
-  return assumptions.map((a) => {
+  return assumptions.map((said) => {
+    const a = { ...said, statement: adWhyWords(said.statement, w) };
     const key = str(a.source_field);
     const leansHard = a.sensitivity === "high";
     if (!key) {
       const measured = str(a.measured);
       if (measured)
-        return { statement: a.statement, source: measured, basis: "DERIVED", leansHard };
+        return {
+          statement: a.statement,
+          source: adWhyWords(measured, w),
+          basis: "DERIVED",
+          leansHard,
+        };
       return {
         statement: a.statement,
         source: w.tr("evidence.noSource"),

@@ -35,7 +35,7 @@ import type { OfferEconomics } from "../economics/unit-economics";
 import { computeEconomics } from "../economics/unit-economics";
 import { readCurrentField } from "../profile/field-store";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
-import type { ItemEconomics, PairMargin, PairStat, PairsResult } from "./pairs";
+import type { ItemEconomics, PairMargin, PairStat, PairThresholds, PairsResult } from "./pairs";
 import { BUNDLES, minePairs, pairMargin, visitsOf } from "./pairs";
 
 export interface PairView extends PairStat {
@@ -178,6 +178,8 @@ export async function loadBundles(
   profileId: string,
   now: Date = new Date(),
   words: SeasonWords = englishSeasonWords(),
+  /** The figure "Bought together" asks for every pair, not only the few listed. */
+  limits: PairThresholds = BUNDLES,
 ): Promise<BundlesView> {
   const today = now.toISOString().slice(0, 10);
   const to = shiftDay(today, -1);
@@ -240,7 +242,10 @@ export async function loadBundles(
       lookup.byRef.get(`${conn.provider}|${ref}`)?.name ??
       titles.get(ref) ??
       fallbackName(conn.provider, ref, words);
-    const result = minePairs(store[1].map((items) => ({ items })));
+    const result = minePairs(
+      store[1].map((items) => ({ items })),
+      limits,
+    );
     view.sources.push({
       kind: "orders",
       connection_id: conn.id,
@@ -304,7 +309,7 @@ export async function loadBundles(
     const connId = [...counts.entries()].sort((x, y) => y[1] - x[1])[0]![0];
     const conn = conns.find((c) => c.id === connId)!;
     const { visits, ungrouped } = visitsOf(appts.filter((a) => a.connection_id === connId));
-    const result = minePairs(visits);
+    const result = minePairs(visits, limits);
     // A service's economics: an offer of exactly the same name, or none.
     const offerFor = (service: string) => lookup.byName.get(service.trim().toLowerCase());
     view.sources.push({

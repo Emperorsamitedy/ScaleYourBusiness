@@ -131,6 +131,28 @@ describe("reading a statement", () => {
     ).toThrow(/currency/);
   });
 
+  it("passes over the lines a bank writes above the header, whatever separates them", () => {
+    const table = ["Datum;Verwendungszweck;Betrag;Saldo", "28.10.2026;Miete;-1.200,00;800,25"];
+    const above = ["Kontoauszug", "IBAN: DE00, Girokonto, EUR, Oktober", "", "Zeitraum;Oktober"];
+    for (const end of ["\n", "\r\n"]) {
+      const r = read([...above, ...table].join(end));
+      expect(r.columns).toEqual({ date: "Datum", balance: "Saldo" });
+      expect([...r.closing.entries()]).toEqual([["2026-10-28", 80_025]]);
+      expect(r.rows_read).toBe(1);
+    }
+    const lines = (n: number) => [...Array<string>(n).fill("My bank"), ...table].join("\n");
+    expect(read(lines(20)).days).toBe(1);
+    expect(() => read(lines(21))).toThrow(/no date column/);
+  });
+
+  it("still refuses a file with no such row, by what is missing", () => {
+    expect(() => read("My bank\nPayee,Note\nAnna,rent")).toThrow(/no date column/);
+    // A date and an amount make a header, and an amount alone still can't say what was there.
+    expect(() => read("My bank\n\nDate,Amount\n2026-10-01,10.00")).toThrow(/amounts alone/);
+    // A line above that names only one of them is not the header.
+    expect(read("Date,1 November\nDate,Balance\n2026-10-01,10.00").days).toBe(1);
+  });
+
   it("counts what it leaves out: an unreadable row, a one-day file whose rows disagree", () => {
     const r = read(
       "Date,Balance\n2026-10-01,10.00\nnot a date,11.00\n2026-10-02,abc\n2026-10-03,12.00",

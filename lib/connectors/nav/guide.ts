@@ -19,8 +19,8 @@ export interface GuideStep {
 export const NAV_GUIDE_STEPS: readonly GuideStep[] = [
   {
     image: "step-1-login.png",
-    hu: "Lépjen be az Online Számla rendszerbe (onlineszamla.nav.gov.hu) az ügyfélkapus azonosításával.",
-    en: "Sign in to Online Számla (onlineszamla.nav.gov.hu) with your government login.",
+    hu: "Nyissa meg az onlineszamla.nav.gov.hu oldalt, és nyomja meg a Bejelentkezés gombot. A NAV Felhasználókezelő (uam.nav.gov.hu) nyílik meg: itt DÁP-pal vagy Ügyfélkapu+-szal lépjen be.",
+    en: "Open onlineszamla.nav.gov.hu and press Bejelentkezés. NAV Felhasználókezelő (uam.nav.gov.hu) opens: sign in there with DÁP or Ügyfélkapu+.",
   },
   {
     image: "step-2-users.png",
@@ -34,13 +34,13 @@ export const NAV_GUIDE_STEPS: readonly GuideStep[] = [
   },
   {
     image: "step-4-rights.png",
-    hu: "A jogosultságoknál CSAK a Számlák lekérdezése legyen bejelölve. A ScaleX csak olvas: semmilyen más jogot ne adjon.",
-    en: "Under permissions, tick ONLY Query invoices (Számlák lekérdezése). ScaleX only reads: give it nothing else.",
+    hu: "A jelszót Ön találja ki: írja be itt, és rögtön a ScaleX-be is, mert a NAV később nem mutatja meg. A jogosultságoknál CSAK a Számlák lekérdezése legyen bejelölve, a Saját számlák lekérdezése ne. A ScaleX csak olvas: semmilyen más jogot ne adjon. Majd nyomja meg a Mentés gombot.",
+    en: "You choose the password yourself: type it here and into ScaleX at once, because NAV doesn't show it later. Under permissions, tick ONLY Query invoices (Számlák lekérdezése), not Saját számlák lekérdezése. ScaleX only reads: give it nothing else. Then press Mentés.",
   },
   {
     image: "step-5-keys.png",
-    hu: "Mentés után a NAV megmutatja a felhasználónevet, a jelszót és az aláírókulcsot. Ezeket írja be a ScaleX-be. A cserekulcsra nincs szükség: a ScaleX soha nem kéri.",
-    en: "After saving, NAV shows the login, password and signature key. Enter those in ScaleX. The exchange key isn't needed: ScaleX never asks for it.",
+    hu: "Mentés után a Másolás gombbal másolja át a Felhasználónevet és az XML aláírókulcsot. A cserekulcsra nincs szükség: a ScaleX soha nem kéri.",
+    en: "After saving, copy the login (Felhasználónév) and the signature key (XML aláírókulcs) with Másolás. The exchange key isn't needed: ScaleX never asks for it.",
   },
   {
     image: "step-6-done.png",

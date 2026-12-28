@@ -1,0 +1,224 @@
+/* The figures (components/graphs, approved by the owner 2026-12-28). One
+   sheet each, nothing boxed inside it. The greens are one hue from pale to the
+   sheet's own --ok; the reds are its --alarm mixed into paper. */
+
+section.fig {
+  --fg-hair: #d3dfd8;
+  --fg-1: #e2eee7;
+  --fg-2: #cfe5d7;
+  --fg-3: #aed2bd;
+  --fg-4: #7db596;
+  --fg-5: #3f8a61;
+  --fr-1: #f1e3df;
+  --fr-2: #e6c6c0;
+  --fr-3: #d39c94;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px 32px 18px;
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font-variant-numeric: tabular-nums;
+}
+.figs {
+  display: grid;
+  gap: 20px;
+}
+.figs > div {
+  min-width: 0;
+}
+.fig-name {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--sheet-ink-2);
+}
+/* app/sheet.css keeps every ".fig" on one line; a figure's sentences wrap. */
+.fig-name,
+.fig-src {
+  white-space: normal;
+}
+.fig-title {
+  margin: 8px 0 0;
+  font-family: var(--f-display);
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: -0.012em;
+  color: var(--sheet-ink);
+  text-wrap: balance;
+}
+section.fig .is-kept {
+  color: var(--ok);
+}
+section.fig .is-lost {
+  color: var(--alarm);
+}
+.fig-draw {
+  position: relative;
+  margin: 20px 0 0;
+  touch-action: pan-y;
+}
+.fig-draw svg {
+  display: block;
+  max-width: 100%;
+  font-family: var(--f-prose);
+}
+.fig-draw:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 4px;
+}
+.fig-mark,
+.fig-n {
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--sheet-ink);
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 650;
+  text-align: center;
+}
+.fig-mark {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--paper);
+  line-height: 18px;
+  pointer-events: none;
+}
+.fig-read {
+  position: absolute;
+  z-index: 1;
+  margin: 0;
+  max-width: min(260px, 60%);
+  padding: 5px 9px;
+  background: var(--sheet-ink);
+  color: var(--paper);
+  font-size: 13px;
+  line-height: 18px;
+  pointer-events: none;
+}
+.fig-how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px 20px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 20px;
+}
+.fig-how li {
+  display: flex;
+  gap: 9px;
+  min-width: 0;
+}
+.fig-how li > span:last-child {
+  min-width: 0;
+  white-space: normal;
+}
+.fig-n {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+.fig-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 20px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-soft);
+}
+.fig-ask {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink);
+  font: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.fig-src {
+  margin-right: auto;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+.fig-next {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--sheet-ink);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+.fig-next:hover {
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+.fig-table {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fig-waits {
+  padding: 14px 32px;
+  background: var(--paper);
+  color: var(--sheet-ink-2);
+}
+.fig-wait {
+  margin: 0;
+  padding: 7px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.fig-wait b {
+  font-weight: 650;
+  color: var(--sheet-ink);
+}
+.fig-wait a {
+  color: var(--sheet-ink);
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  section.fig {
+    padding: 16px 18px 14px;
+  }
+  .fig-title {
+    margin-top: 6px;
+    font-size: 21px;
+  }
+  .fig-draw {
+    margin-top: 14px;
+  }
+  .fig-how {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .fig-src {
+    display: none;
+  }
+  .fig-waits {
+    padding: 10px 18px;
+  }
+}
+@media print {
+  .fig-ask,
+  .fig-next {
+    display: none;
+  }
+}

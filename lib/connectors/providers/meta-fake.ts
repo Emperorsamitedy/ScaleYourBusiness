@@ -33,6 +33,8 @@ export interface FakeMetaCampaignDay {
   spend: string;
   /** Attributed purchase value, as Meta reports it under action_values. */
   purchase_value?: string;
+  /** How many purchases that was, as Meta reports it under actions. */
+  purchases?: string;
 }
 
 export interface FakeMetaOptions {
@@ -109,6 +111,9 @@ export function fakeMeta(options: FakeMetaOptions = {}): FakeMeta {
           account_currency: currency,
           ...(d.purchase_value
             ? { action_values: [{ action_type: "omni_purchase", value: d.purchase_value }] }
+            : {}),
+          ...(d.purchases
+            ? { actions: [{ action_type: "omni_purchase", value: d.purchases }] }
             : {}),
           date_start: d.date,
           date_stop: d.date,

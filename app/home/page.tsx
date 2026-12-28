@@ -21,6 +21,7 @@ import { logSafeError } from "../../lib/core/log-safe";
 import { profileKind } from "../../lib/ideas/keep";
 import { journeyFor } from "../../lib/journey/read";
 import type { Journey } from "../../lib/journey/stage";
+import { type HomeStart, loadHomeStart } from "../../lib/home/home-start";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("home.meta");
@@ -35,24 +36,31 @@ export const dynamic = "force-dynamic";
  * lands here, so this is the one place that decides. An idea is kept on its
  * own page; a business without its first diagnosis is still getting started.
  */
-async function elsewhere(): Promise<{ to: string | null; journey: Journey | null }> {
+async function elsewhere(): Promise<{
+  to: string | null;
+  journey: Journey | null;
+  /** What a business with too little measured sees first; null once its figures fill Home. */
+  start: HomeStart | null;
+}> {
   const access = await resolveAccess();
   if (access) {
     if ((await profileKind(access.profile_id)) === "idea")
-      return { to: "/idea/mine", journey: null };
+      return { to: "/idea/mine", journey: null, start: null };
     const journey = await journeyFor(access.account_id, access.profile_id);
-    return { to: journey.set_up ? null : "/start", journey };
+    if (!journey.set_up) return { to: "/start", journey, start: null };
+    return { to: null, journey, start: await loadHomeStart(access.account_id, access.profile_id) };
   }
   const store = await cookies();
   const session = await currentSession(store.get(AUTH_COOKIE)?.value);
-  return { to: session ? "/login/choose" : "/login", journey: null };
+  return { to: session ? "/login/choose" : "/login", journey: null, start: null };
 }
 
 export default async function HomePage() {
   let to: string | null = null;
   let journey: Journey | null = null;
+  let start: HomeStart | null = null;
   try {
-    ({ to, journey } = await elsewhere());
+    ({ to, journey, start } = await elsewhere());
   } catch (error) {
     console.error(JSON.stringify({ event: "home_access_check_failed", ...logSafeError(error) }));
   }
@@ -64,5 +72,5 @@ export default async function HomePage() {
     journey && journey.next !== null && journey.keep_answering === null
       ? { done: journey.done, total: 5 }
       : null;
-  return <HomeScreen setup={setup} />;
+  return <HomeScreen setup={setup} start={start} questions={journey?.keep_answering ?? null} />;
 }

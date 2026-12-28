@@ -7,10 +7,11 @@
 // (no ceiling, no new spend), Meta's floor, the audience and special
 // categories, the hard limits, suppression — is proposeAdRun's, unchanged.
 //
-//   the evidence  the business's own Meta campaigns, together, returned 3.0 or
-//                 more on ad spend over the last 28 days with 14 of them
-//                 measured (the raise threshold): paid reach pays here. No
-//                 measured return, no unprompted new spend
+//   the evidence  the business's own Meta campaigns, together, returned 1.25
+//                 times its break-even or more over the last 28 days with 14
+//                 of them measured (the raise line, lib/ads/break-even): paid
+//                 reach pays here. No measured return, or no margin on
+//                 record, no unprompted new spend
 //   the item      the newest post or video that can run as an ad (its media
 //                 still in storage, drafted or queued, not already proposed)
 //   the pace      one suggestion at a time: nothing if any ad was proposed in
@@ -28,13 +29,20 @@ import type { LimitLlm } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
 import { shiftDay } from "../trust/series";
 import { adReadiness, proposeAdRun } from "./adcreate";
+import type { AdMargin } from "./break-even";
+import {
+  breakEvenReturn,
+  earnsMoreSpend,
+  loadAdMargins,
+  marginPoints,
+  raiseFrom,
+} from "./break-even";
 import type { CampaignSeries } from "./proposals";
-import { ADS, ADS_MODULE, loadCampaignSeries } from "./proposals";
+import { ADS, ADS_MODULE, NO_MARGIN_NO_SPEND, loadCampaignSeries } from "./proposals";
 
 export const SUGGEST = {
   window_days: ADS.raise_window_days,
   min_measured_days: ADS.min_measured_days,
-  roas_at_least: ADS.raise_roas_at_least,
   /** No suggestion when any ad was proposed this recently. */
   gap_days: 14,
   /** How many of the newest items are looked at for one that can run. */
@@ -48,16 +56,19 @@ export interface AccountEvidence {
   spend_minor: number;
   value_minor: number;
   roas: number;
+  /** The margin it was held to. */
+  margin: AdMargin;
 }
 
 /**
  * Pure: the account's Meta campaigns over the 28 days ending yesterday,
  * summed in one currency (rule 1: the currency with the most spend, never
- * converted), when they returned the threshold — else null.
+ * converted), when they earned more spend at the business's margin — else null.
  */
 export function metaAdsEvidence(
   campaigns: readonly CampaignSeries[],
   today: string,
+  margin: AdMargin | null,
 ): AccountEvidence | null {
   const end = shiftDay(today, -1);
   const from = shiftDay(end, -(SUGGEST.window_days - 1));
@@ -76,22 +87,23 @@ export function metaAdsEvidence(
   }
   const [currency, top] =
     [...byCurrency.entries()].sort((a, b) => b[1].spend - a[1].spend)[0] ?? [];
-  if (!currency || !top || top.spend <= 0) return null;
-  const roas = top.value / top.spend;
-  if (top.dates.size < SUGGEST.min_measured_days || roas < SUGGEST.roas_at_least) return null;
+  if (!currency || !top || top.spend <= 0 || margin === null) return null;
+  const returned = { spend_minor: top.spend, value_minor: top.value };
+  if (top.dates.size < SUGGEST.min_measured_days || !earnsMoreSpend(returned, margin)) return null;
   return {
     currency,
     measured_days: top.dates.size,
-    spend_minor: top.spend,
-    value_minor: top.value,
-    roas,
+    ...returned,
+    roas: top.value / top.spend,
+    margin,
   };
 }
 
 /** Pure: the evidence as the proposal's first assumption. */
 export function evidenceSentence(e: AccountEvidence): string {
   const fmt = (m: number) => format(money(m, e.currency));
-  return `Your Meta ads returned ${e.roas.toFixed(2)} on ad spend over the last ${SUGGEST.window_days} days (${fmt(e.spend_minor)} spent, ${fmt(e.value_minor)} in purchases Meta attributes, ${e.measured_days} days measured): paid reach has paid back here, so I suggest running your newest post as an ad.`;
+  const even = breakEvenReturn(e.margin.low_bp)?.toFixed(2) ?? "-";
+  return `Your Meta ads returned ${e.roas.toFixed(2)} on ad spend over the last ${SUGGEST.window_days} days (${fmt(e.spend_minor)} spent, ${fmt(e.value_minor)} in purchases Meta attributes, ${e.measured_days} days measured). Break-even is ${even} at a ${marginPoints(e.margin.low_bp)}% margin, so paid reach has paid back here, and I suggest running your newest post as an ad.`;
 }
 
 export type SuggestOutcome = { created: ProposalRow } | { skipped: string };
@@ -114,10 +126,16 @@ export async function suggestAdRun(
     shiftDay(today, -(SUGGEST.window_days + 1)),
     shiftDay(today, -1),
   );
-  const evidence = metaAdsEvidence(series, today);
+  const margin = (await loadAdMargins(profileId)).business;
+  if (margin === null) return { skipped: NO_MARGIN_NO_SPEND };
+  const evidence = metaAdsEvidence(series, today, margin);
   if (!evidence) {
+    const from = raiseFrom(margin);
     return {
-      skipped: `your Meta ads haven't returned ${SUGGEST.roas_at_least.toFixed(1)} or more over ${SUGGEST.window_days} measured days: I won't suggest new ad spend`,
+      skipped:
+        from === null
+          ? "no return on ads breaks even at your margin: I won't suggest new ad spend"
+          : `your Meta ads haven't returned ${from.toFixed(2)} or more over ${SUGGEST.window_days} days, ${SUGGEST.min_measured_days} of them measured: I won't suggest new ad spend`,
     };
   }
 

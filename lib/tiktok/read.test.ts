@@ -82,6 +82,11 @@ describe("TikTok Ads — the arithmetic", () => {
       ["1700000000001", 3550],
       ["1700000000002", 0],
     ]);
+    const orders = obs.filter((o) => o.metric_key === "ad_purchases.campaign.daily");
+    expect(orders.map((o) => [o.dimensions.campaign_ref, o.value_num])).toEqual([
+      ["1700000000001", 2],
+      ["1700000000002", 1],
+    ]);
     // A campaign only has rows for the days it reported.
     expect(obs.filter((o) => o.metric_key === "ad_spend.campaign.daily")).toHaveLength(2);
   });

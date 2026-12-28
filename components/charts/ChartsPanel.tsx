@@ -12,7 +12,8 @@ import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { ChartsBundle } from "../../lib/charts/load";
 import { MarketChart } from "./MarketChart";
-import { AdsChart, BookingsChart } from "./SmallCharts";
+import { AdsChart } from "./AdsChart";
+import { BookingsChart } from "./SmallCharts";
 import { Retry } from "../sheet/Retry";
 
 export function ChartsPanel() {

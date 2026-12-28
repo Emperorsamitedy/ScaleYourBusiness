@@ -46,9 +46,28 @@ import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
+import {
+  FixNote,
+  FixSteps,
+  KeyNote,
+  WithSteps,
+  stepLink,
+  useKeyCheck,
+  useSteps,
+} from "./ConnectSteps";
+import { FilePick } from "./FilePick";
+import type { FixPoint, FixStep } from "./fix";
+import { needsFixing, needsNewKey, refusedAt, stepAt } from "./fix";
+import { Guide } from "./guide";
+import { guideScene } from "./guide-scenes";
+import { guideFor } from "./guide-data";
+import { KEY_FILE_MAX_BYTES, isGoogleKeyFile } from "./key-file";
+import type { ConnectId } from "./openings";
+import { isConnectId, nowKey } from "./openings";
 import { RaiseCard, raiseName } from "./RaiseCard";
 import type { WriteCardId } from "./raise";
 import { canAsk, cardFromSearch, isWriteCard, stillRaisable, writePlaces } from "./raise";
+import { SETUP_STEPS } from "./setup-steps";
 import { showCard } from "./show-card";
 import type { HeldConnection } from "../../lib/execution/raises";
 import { raises } from "../../lib/execution/raises";
@@ -397,44 +416,55 @@ function GuideList({ provider }: { provider: ProviderOption }) {
   );
 }
 
-/** Each provider's setup steps, in order; the step that lists the guide says so. */
-const STEPS: Readonly<Record<string, { steps: readonly string[]; guideAfter: string }>> = {
-  stripe: { steps: ["s1", "s2", "s3"], guideAfter: "s2" },
-  shopify: { steps: ["s1", "s2", "s3", "s4"], guideAfter: "s2" },
-  woocommerce: { steps: ["s1", "s2", "s3"], guideAfter: "s2" },
-  ga4: { steps: ["s1", "s2", "s3"], guideAfter: "s2" },
-  square: { steps: ["s1", "s2", "s3"], guideAfter: "s2" },
-  search_console: { steps: ["s1", "s2", "s3"], guideAfter: "s2" },
-  meta_ads: { steps: ["s1", "s2", "s3", "s4"], guideAfter: "s3" },
-};
-
-/** An address a step names, opened beside this screen so the form stays. */
-const stepLink = (chunks: React.ReactNode) => (
-  <a href={`https://${String(chunks)}`} target="_blank" rel="noopener noreferrer">
-    {chunks}
-  </a>
-);
-
 function Steps({ provider }: { provider: ProviderOption }) {
   const { t } = useCn();
-  const plan = STEPS[provider.id];
+  const plan = SETUP_STEPS[provider.id];
   if (plan === undefined) return <GuideList provider={provider} />;
   return (
-    <ol className="cn-steps">
-      {plan.steps.map((step) => (
-        <li key={step}>
-          {t.rich(`steps.${provider.id}.${step}`, { ...bold, link: stepLink })}
-          {step === plan.guideAfter && <GuideList provider={provider} />}
-        </li>
+    <>
+      <Guide
+        steps={plan.steps.map((step) => ({
+          words: (
+            <>
+              {t.rich(`steps.${provider.id}.${step}`, { ...bold, link: stepLink })}
+              {step === plan.guideAfter && <GuideList provider={provider} />}
+            </>
+          ),
+          scene: guideScene(provider.id, step),
+        }))}
+      />
+      {plan.guideAfter === null && plan.reads !== undefined && (
+        <>
+          <p className="cn-note">{t(`stepNotes.${plan.reads}`)}</p>
+          <GuideList provider={provider} />
+        </>
+      )}
+      {plan.after?.map((note) => (
+        <p key={note} className="cn-note">
+          {t(`stepNotes.${note}`)}
+        </p>
       ))}
-    </ol>
+    </>
   );
 }
 
-function VerificationNote({ provider }: { provider: ProviderOption }) {
+/** What must be known before a platform's steps are started. */
+function BeforeNotes({ provider }: { provider: ProviderOption }) {
   const { t } = useCn();
+  return SETUP_STEPS[provider.id]?.before?.map((note) => (
+    <p key={note} className="cn-note">
+      {t(`stepNotes.${note}`)}
+    </p>
+  ));
+}
+
+/** What the key lets ScaleX read, why, and how that is checked: the registry's own list (rule 9). */
+function ReadsNote({ provider }: { provider: ProviderOption }) {
+  const { t } = useCn();
+  const walked = isConnectId(provider.id) && guideFor(provider.id) !== null;
   return (
-    <Fold>
+    <Fold summary={t("opening.reads")}>
+      <GuideList provider={provider} />
       <p>
         {provider.scope_verification === "reported"
           ? t("verify.reported", { label: provider.label })
@@ -442,6 +472,10 @@ function VerificationNote({ provider }: { provider: ProviderOption }) {
               label: provider.label,
             })}
       </p>
+      {/* Said under the written steps; a walk has no place for them. */}
+      {walked &&
+        SETUP_STEPS[provider.id]?.after?.map((note) => <p key={note}>{t(`stepNotes.${note}`)}</p>)}
+      <p>{t("connect.encrypted")}</p>
     </Fold>
   );
 }
@@ -483,16 +517,20 @@ function ReadProgress({ progress }: { progress: ReadState }) {
 
 function SourceSettings({
   connection: c,
+  provider,
   busy,
   confirming,
   progress,
   note,
   onSync,
   onAskDisconnect,
+  onNewKey,
   onCancel,
   onDisconnect,
 }: {
   connection: Connection;
+  /** The source as it is offered: its steps. Null when it no longer is. */
+  provider: ProviderOption | null;
   busy: boolean;
   confirming: boolean;
   /** This source's read, when it was asked for here and is under way. */
@@ -501,15 +539,34 @@ function SourceSettings({
   note: string | null;
   onSync: () => void;
   onAskDisconnect: () => void;
+  /** Disconnect, and open the form for another key at the step that makes one. */
+  onNewKey: () => void;
   onCancel: () => void;
   onDisconnect: () => void;
 }) {
   const { t, locale } = useCn();
   const said = useSaid();
   const [matching, setMatching] = useState(false);
+  const point = c.last_error === null ? null : refusedAt(c.last_error);
 
   return (
     <div className="cn-detail">
+      {c.last_error !== null && (
+        <div className="cn-wrong">
+          <p className="cn-error">
+            {joinSentences(
+              [
+                said(c.last_error),
+                c.failure_count > 1 ? t("settings.inARow", { count: c.failure_count }) : "",
+              ],
+              locale,
+            )}
+          </p>
+          {isConnectId(c.provider) && provider !== null && (
+            <FixSteps id={c.provider} point={point} written={<Steps provider={provider} />} />
+          )}
+        </div>
+      )}
       <dl className="cn-facts">
         <dt>{t("settings.access")}</dt>
         <dd>
@@ -548,26 +605,17 @@ function SourceSettings({
             </dd>
           </>
         )}
-        {c.last_error !== null && (
-          <>
-            <dt>{t("settings.lastError")}</dt>
-            <dd>
-              {joinSentences(
-                [
-                  said(c.last_error),
-                  c.failure_count > 1 ? t("settings.inARow", { count: c.failure_count }) : "",
-                ],
-                locale,
-              )}
-            </dd>
-          </>
-        )}
       </dl>
 
       <div className="cn-acts">
         {c.status === "connected" && !confirming && (
           <button type="button" className="ghost" disabled={busy} onClick={onSync}>
             {busy ? t("settings.syncing") : t("settings.syncNow")}
+          </button>
+        )}
+        {provider !== null && needsNewKey(c.status, point) && !confirming && (
+          <button type="button" className="ghost" disabled={busy} onClick={onNewKey}>
+            {t("fix.newKey")}
           </button>
         )}
         {c.matching !== null && c.status !== "disconnected" && !confirming && (
@@ -615,16 +663,97 @@ function SourceSettings({
 
 /* ── connecting one source ── */
 
+/**
+ * A Google key file: chosen from the computer, or pasted. A chosen file is
+ * read here in the browser, into the same box a paste fills; one that isn't a
+ * key file is refused and the box is left as it was.
+ */
+function KeyFileField({
+  label,
+  placeholder,
+  value,
+  disabled,
+  onChange,
+  onLook,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  disabled: boolean;
+  onChange: (text: string) => void;
+  /** What is in the box is whole: pasted, chosen or left. */
+  onLook: () => void;
+}) {
+  const { t } = useCn();
+  const [name, setName] = useState<string | null>(null);
+  const [refused, setRefused] = useState(false);
+
+  const pick = async (file: File) => {
+    const text = file.size > KEY_FILE_MAX_BYTES ? "" : await file.text().catch(() => "");
+    const good = isGoogleKeyFile(text);
+    setRefused(!good);
+    if (!good) return;
+    setName(file.name);
+    onChange(text);
+    onLook();
+  };
+
+  return (
+    <>
+      <label className="cn-field">
+        <span className="cn-field-label">{label}</span>
+        <FilePick
+          accept=".json,application/json"
+          disabled={disabled}
+          name={name}
+          onPick={(file) => void pick(file)}
+        />
+      </label>
+      {refused && (
+        <p className="cn-error" role="alert">
+          {t("keyFile.refused")}
+        </p>
+      )}
+      <label className="cn-field">
+        <span className="cn-field-label">{t("keyFile.orPaste")}</span>
+        <textarea
+          className="cn-input cn-textarea"
+          rows={6}
+          autoComplete="off"
+          spellCheck={false}
+          placeholder={placeholder}
+          value={value}
+          onChange={(e) => {
+            setName(null);
+            setRefused(false);
+            onChange(e.target.value);
+          }}
+          onPaste={onLook}
+          onBlur={onLook}
+          disabled={disabled}
+        />
+      </label>
+    </>
+  );
+}
+
 function ConnectPanel({
   provider,
+  start,
   onStart,
   onConnected,
 }: {
   provider: ProviderOption;
+  /** The step to open at, when another key is needed. */
+  start: FixStep | null;
   onStart: () => void;
-  onConnected: (message: string) => Promise<void>;
+  onConnected: (made: Connection | null) => Promise<void>;
 }) {
   const { t } = useCn();
+  const steps = useSteps(start);
+  // The fixture has no steps of its own: it is there for tests and local work.
+  const id: ConnectId | null = isConnectId(provider.id) ? provider.id : null;
+  const [refused, setRefused] = useState<FixPoint | null>(null);
   const said = useSaid();
   const [values, setValues] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
@@ -640,12 +769,18 @@ function ConnectPanel({
     };
   };
   const complete = fields.every((f) => (values[f.name] ?? "").trim() !== "");
+  const { verdict, look, forget, wrong } = useKeyCheck(id, values);
+  const change = (name: string, text: string) => {
+    setValues((prev) => ({ ...prev, [name]: text }));
+    if (text === "") forget(name);
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     onStart();
     setBusy(true);
     setError(null);
+    setRefused(null);
     // One field travels as itself; several travel as one JSON object,
     // encrypted and stored whole (lib/connectors/credentials.ts).
     const only = fields[0];
@@ -662,19 +797,11 @@ function ConnectPanel({
       });
       if (!ok) {
         setError(errorText(payload, t("connect.failed"), said));
+        setRefused(typeof payload?.error === "string" ? refusedAt(payload.error) : null);
         return;
       }
       setValues({});
-      await onConnected(
-        t(
-          provider.matching === "product"
-            ? "connect.doneProduct"
-            : provider.matching === "channel"
-              ? "connect.doneChannel"
-              : "connect.done",
-          { label: provider.label },
-        ),
-      );
+      await onConnected(payload as unknown as Connection | null);
     } catch {
       setError(t("unreachable"));
     } finally {
@@ -682,50 +809,69 @@ function ConnectPanel({
     }
   };
 
-  return (
-    <div className="cn-detail">
-      <p className="cn-sub">{t("connect.sub", { label: provider.label })}</p>
-      <Steps provider={provider} />
-      <VerificationNote provider={provider} />
-
+  const form = (
+    <>
       <form className="cn-form" onSubmit={(e) => void submit(e)}>
         {fields.map((f) => (
-          <label key={f.name} className="cn-field">
-            <span className="cn-field-label">{fieldWords(f).label}</span>
+          <div key={f.name} className="cn-field-said">
+            {/* The only fields of several lines are Google's key files. */}
             {f.multiline ? (
-              <textarea
-                className="cn-input cn-textarea"
-                rows={6}
-                spellCheck={false}
+              <KeyFileField
+                label={fieldWords(f).label}
                 placeholder={fieldWords(f).placeholder}
                 value={values[f.name] ?? ""}
-                onChange={(e) => setValues((prev) => ({ ...prev, [f.name]: e.target.value }))}
                 disabled={busy}
+                onChange={(text) => change(f.name, text)}
+                onLook={() => look(f.name)}
               />
             ) : (
-              <input
-                className="cn-input"
-                type={f.secret ? "password" : "text"}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder={fieldWords(f).placeholder}
-                value={values[f.name] ?? ""}
-                onChange={(e) => setValues((prev) => ({ ...prev, [f.name]: e.target.value }))}
-                disabled={busy}
-              />
+              <label className="cn-field">
+                <span className="cn-field-label">{fieldWords(f).label}</span>
+                <input
+                  className="cn-input"
+                  type={f.secret ? "password" : "text"}
+                  autoComplete="off"
+                  spellCheck={false}
+                  placeholder={fieldWords(f).placeholder}
+                  value={values[f.name] ?? ""}
+                  onChange={(e) => change(f.name, e.target.value)}
+                  onPaste={() => look(f.name)}
+                  onBlur={() => look(f.name)}
+                  disabled={busy}
+                />
+              </label>
             )}
-          </label>
+            {id !== null && <KeyNote id={id} verdict={verdict(f.name)} onStep={steps.show} />}
+          </div>
         ))}
         {error !== null && (
-          <p className="cn-error" role="alert">
-            {error}
-          </p>
+          <div role="alert">
+            <p className="cn-error">{error}</p>
+            {id !== null && <FixNote id={id} point={refused} onStep={steps.show} />}
+          </div>
         )}
-        <button className="next" type="submit" disabled={busy || !complete}>
+        <button className="next" type="submit" disabled={busy || !complete || wrong}>
           {busy ? t("connect.checking") : t("connect.button", { label: provider.label })}
         </button>
       </form>
-      <p className="cn-note">{t("connect.encrypted")}</p>
+      <ReadsNote provider={provider} />
+    </>
+  );
+
+  return (
+    <div className="cn-detail cn-connect">
+      {id === null ? (
+        form
+      ) : (
+        <WithSteps
+          id={id}
+          steps={steps}
+          written={<Steps provider={provider} />}
+          note={<BeforeNotes provider={provider} />}
+        >
+          {form}
+        </WithSteps>
+      )}
     </div>
   );
 }
@@ -740,23 +886,20 @@ interface PanelRow {
   connection: Connection | null;
 }
 
-/** Where a platform stands: when it was last read, or what is wrong with it. Nothing when it isn't connected. */
+/** Where a platform stands: when it was last read, or that it needs fixing. Nothing when it isn't connected. */
 function Standing({
   status,
+  error = null,
   at,
 }: {
   status: Connection["status"] | null;
+  /** The last refusal, as it was stored. */
+  error?: string | null;
   at?: string | undefined;
 }) {
   const { t } = useCn();
   if (status === null) return null;
-  if (status !== "connected") {
-    return (
-      <span className={`word ${status === "failed" ? "alarm" : "drift"}`}>
-        {statusWord(t, status)}
-      </span>
-    );
-  }
+  if (needsFixing(status, error)) return <span className="word alarm">{t("fix.needs")}</span>;
   return at === undefined || at === "-" ? (
     <span className="word ok">{t("status.connected")}</span>
   ) : (
@@ -869,6 +1012,10 @@ export function ConnectionsScreen() {
   /** How the last read asked for in a source's own row ended: said there, where the owner is looking. */
   const [rowNote, setRowNote] = useState<{ id: string; text: string } | null>(null);
   const [confirming, setConfirming] = useState<string | null>(null);
+  /** The confirmation is for putting another key in, at the step that makes one. */
+  const [renewing, setRenewing] = useState<{ step: FixStep | null } | null>(null);
+  /** The row whose form opens at a step: its old key was just taken out. */
+  const [renewed, setRenewed] = useState<{ row: string; step: FixStep | null } | null>(null);
   const [open, setOpen] = useState<string | null>(null);
 
   const loadExec = useCallback(async () => {
@@ -1014,8 +1161,6 @@ export function ConnectionsScreen() {
     const now = raisedKey.split(" ").filter(isWriteCard);
     if (now.length > 0) {
       setRaisedNow(now);
-      // The form that was just sent may have been a long way down.
-      document.getElementById("cn-raise")?.scrollIntoView({ block: "nearest" });
     }
     setConnected(null);
   }, [connected, raisedKey]);
@@ -1026,12 +1171,14 @@ export function ConnectionsScreen() {
   /**
    * Read one source again now. Its progress and how it ended are said where it
    * was asked for: in the source's own row, or by the buttons above the tabs.
+   * The first read starts by itself once a source is connected, and ends with
+   * what ScaleX can do now.
    */
-  const syncNow = async (c: Connection, from: ReadState["from"]) => {
+  const syncNow = async (c: Connection, from: ReadState["from"], first = false) => {
     const say = (text: string) =>
       from === "row" ? setRowNote({ id: c.id, text }) : setNotice(text);
     setBusy(c.id);
-    setNotice(null);
+    setNotice(first ? t("firstRead.start", { label: c.label }) : null);
     setRowNote(null);
     setProgress({ id: c.id, from, label: c.label, step: "reading", observations: 0 });
     try {
@@ -1050,7 +1197,17 @@ export function ConnectionsScreen() {
         say(t("sync.locked", { label: c.label }));
       } else if (payload?.ok === true) {
         const count = typeof payload.observations === "number" ? payload.observations : 0;
-        say(t("sync.done", { label: c.label, count }));
+        say(
+          first
+            ? joinSentences(
+                [
+                  t("firstRead.done", { label: c.label, count }),
+                  count > 0 && isConnectId(c.provider) ? t(nowKey(c.provider)) : "",
+                ],
+                locale,
+              )
+            : t("sync.done", { label: c.label, count }),
+        );
       } else {
         say(
           t("sync.failed", {
@@ -1079,8 +1236,12 @@ export function ConnectionsScreen() {
           : errorText(payload, t("settings.disconnectFailed"), said),
       );
       setConfirming(null);
-      setOpen(null);
+      const again = ok && renewing !== null;
+      setRenewing(null);
       await load();
+      // For another key its row stays open, now with the form.
+      setRenewed(again ? { row: c.provider, step: renewing.step } : null);
+      setOpen(again ? c.provider : null);
     } catch {
       setNotice(t("unreachable"));
     } finally {
@@ -1377,21 +1538,20 @@ export function ConnectionsScreen() {
                     <th scope="col">{t("panel.action")}</th>
                   </tr>
                 </thead>
-                {(["connected", ...PLATFORM_GROUPS] as const).map((group) => {
-                  // What is connected comes first, whatever its kind; the rest keeps its two groups.
-                  const listed =
-                    group === "connected"
-                      ? PLATFORM_GROUPS.flatMap((g) => inGroup(rows, g)).filter(
-                          (r) => r.connection !== null,
-                        )
-                      : inGroup(rows, group).filter((r) => r.connection === null);
-                  const posting =
-                    group === "other"
-                      ? []
-                      : social.filter((x) => (x.status !== null) === (group === "connected"));
+                {(["connected", "open"] as const).map((group) => {
+                  // Two lists: what is connected, those to be put right first, and what isn't yet.
+                  const on = group === "connected";
+                  const all = PLATFORM_GROUPS.flatMap((g) => inGroup(rows, g)).filter(
+                    (r) => (r.connection !== null) === on,
+                  );
+                  const broken = (r: PanelRow) =>
+                    r.connection !== null &&
+                    needsFixing(r.connection.status, r.connection.last_error);
+                  const listed = [...all.filter(broken), ...all.filter((r) => !broken(r))];
+                  const posting = social.filter((x) => (x.status !== null) === on);
                   if (listed.length + posting.length === 0) return null;
                   return (
-                    <tbody key={group}>
+                    <tbody key={group} className={on ? "cn-on" : "cn-off"}>
                       <tr className="cn-group">
                         <th colSpan={3} scope="rowgroup">
                           {t(`group.${group}`)}
@@ -1419,6 +1579,7 @@ export function ConnectionsScreen() {
                               <td className="cn-last">
                                 <Standing
                                   status={c?.status ?? null}
+                                  error={c?.last_error ?? null}
                                   at={
                                     c === null ? undefined : lastRead(c.last_sync_at, now, locale)
                                   }
@@ -1434,6 +1595,8 @@ export function ConnectionsScreen() {
                                     onClick={() => {
                                       setOpen(isOpen ? null : r.id);
                                       setConfirming(null);
+                                      setRenewing(null);
+                                      setRenewed(null);
                                     }}
                                   >
                                     {isOpen
@@ -1452,6 +1615,7 @@ export function ConnectionsScreen() {
                                   {c !== null ? (
                                     <SourceSettings
                                       connection={c}
+                                      provider={r.provider}
                                       busy={busy === c.id}
                                       confirming={confirming === c.id}
                                       progress={
@@ -1461,19 +1625,42 @@ export function ConnectionsScreen() {
                                       }
                                       note={rowNote?.id === c.id ? rowNote.text : null}
                                       onSync={() => void syncNow(c, "row")}
-                                      onAskDisconnect={() => setConfirming(c.id)}
-                                      onCancel={() => setConfirming(null)}
+                                      onAskDisconnect={() => {
+                                        setRenewing(null);
+                                        setConfirming(c.id);
+                                      }}
+                                      onNewKey={() => {
+                                        const point =
+                                          c.last_error === null ? null : refusedAt(c.last_error);
+                                        setRenewing({
+                                          step:
+                                            point !== null && isConnectId(c.provider)
+                                              ? stepAt(c.provider, point)
+                                              : null,
+                                        });
+                                        setConfirming(c.id);
+                                      }}
+                                      onCancel={() => {
+                                        setRenewing(null);
+                                        setConfirming(null);
+                                      }}
                                       onDisconnect={() => void disconnectOne(c)}
                                     />
                                   ) : r.provider !== null ? (
                                     <ConnectPanel
                                       provider={r.provider}
                                       onStart={() => setRaisedNow([])}
-                                      onConnected={async (message) => {
-                                        setNotice(message);
+                                      start={renewed?.row === r.id ? renewed.step : null}
+                                      onConnected={async (made) => {
                                         setOpen(null);
+                                        setRenewed(null);
+                                        // The form that was just sent may have been a long way down.
+                                        document
+                                          .querySelector(".cn-screen")
+                                          ?.scrollIntoView({ block: "start" });
                                         await load();
                                         setConnected(r.id);
+                                        if (made !== null) void syncNow(made, "top", true);
                                       }}
                                     />
                                   ) : null}

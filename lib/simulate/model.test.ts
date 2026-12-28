@@ -107,6 +107,16 @@ describe("the margin input", () => {
         stated_basis: "STATED",
       }).range,
     ).toEqual({ low: 0.3, high: 0.4 });
+    // 60.8% less the 18.4% that comes with each sale: 42.4% is kept.
+    const kept = marginInput({
+      computed_pct: 60.8,
+      computed_formula: "f",
+      stated_pct: null,
+      stated_basis: null,
+      sale_costs_pct: 18.4,
+    });
+    expect(kept.range!.low).toBeCloseTo(0.424, 10);
+    expect(kept.source).toMatch(/, less the 18\.4\s?% of each sale that card fees/);
     const gap = marginInput({
       computed_pct: null,
       computed_formula: null,

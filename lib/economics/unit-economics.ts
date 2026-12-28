@@ -21,7 +21,15 @@
 import { isMeasuredSource } from "../connectors/measured";
 import type { StatedVsMeasured } from "../connectors/measured";
 import type { Money } from "../core/money";
-import { money, multiply, perUnit, scaleMinor, scaleMinorBy, subtract } from "../core/money";
+import {
+  money,
+  multiply,
+  perUnit,
+  ratioBp,
+  scaleMinor,
+  scaleMinorBy,
+  subtract,
+} from "../core/money";
 import type { Grade } from "../core/grade";
 import { lowestGrade, provenanceGrade, sourceGrade } from "../core/grade";
 import { isOwnersAnswer } from "../core/source-ref";
@@ -286,30 +294,79 @@ function offerEconomics(view: SnapshotView, entities: SnapshotEntity[]): OfferEc
   return out.sort((a, b) => (b.margin_pct?.value ?? -1) - (a.margin_pct?.value ?? -1));
 }
 
-/** P1-08: blended margin, volume-weighted where volumes exist. */
+/** Offers that sell, with what each one takes, in the currency most of them are priced in. */
+function takings(offers: OfferEconomics[]): { offer: OfferEconomics; taken: number }[] {
+  const selling = offers.filter((o) => o.volume !== null && o.volume > 0);
+  const count = new Map<string, number>();
+  for (const o of selling) count.set(o.price.currency, (count.get(o.price.currency) ?? 0) + 1);
+  const currency = [...count].sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))[0]?.[0];
+  return selling
+    .filter((o) => o.price.currency === currency)
+    .map((o) => ({ offer: o, taken: scaleMinor(o.price.amount_minor, o.volume!) }));
+}
+
+/**
+ * P1-08: the margin across the offers, weighted by the money each one takes.
+ * Weighted by units it was wrong: 100 coffees at 80% and 10 cakes at 30% that
+ * bring as much money came out at 75.5%, where the business keeps 55%. An
+ * offer with no sales on record, or in another currency, can't be weighed and
+ * is left out; with no sales known at all each offer counts once.
+ */
 function blendedMargin(offers: OfferEconomics[]): Computed<number> | null {
   const priced = offers.filter((o) => o.margin_pct !== null);
   if (priced.length === 0) return null;
 
-  const weighted = priced.filter((o) => o.volume !== null && o.volume > 0);
-  const use = weighted.length > 0 ? weighted : priced;
-  const totalWeight =
-    weighted.length > 0 ? use.reduce((n, o) => n + (o.volume ?? 0), 0) : use.length;
-  const sum = use.reduce(
-    (n, o) => n + o.margin_pct!.value * (weighted.length > 0 ? (o.volume ?? 0) : 1),
-    0,
-  );
+  const weighted = takings(priced);
+  const total = weighted.reduce((n, w) => n + w.taken, 0);
+  const use = total > 0 ? weighted.map((w) => w.offer) : priced;
+  const points =
+    total > 0
+      ? weighted.reduce((n, w) => n + w.offer.margin_pct!.value * w.taken, 0) / total
+      : priced.reduce((n, o) => n + o.margin_pct!.value, 0) / priced.length;
 
   return {
-    value: Math.round((sum / totalWeight) * 10) / 10,
+    value: Math.round(points * 10) / 10,
     derived_from: use.flatMap((o) => o.margin_pct!.derived_from),
     formula:
-      weighted.length > 0
-        ? "Σ(offer margin × units sold) ÷ Σ(units sold)"
+      total > 0
+        ? "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)"
         : "mean(offer margins): no volumes recorded, so each offer counts once",
     confidence: Math.min(...use.map((o) => o.margin_pct!.confidence)),
     grade: lowestGrade(use.map((o) => o.margin_pct!.grade)),
   };
+}
+
+/**
+ * What a sale costs besides the product (card fees, packing, delivery: 5.2),
+ * in basis points of its price: for one offer, or across what the business
+ * takes. 0 when none is on record.
+ */
+export function saleCostsBp(e: EconomicsResult, offerId: string | null = null): number {
+  const costs = e.costs_per_sale?.value;
+  if (!costs) return 0;
+  const priced = e.offers.filter(
+    (o) => o.price.amount_minor > 0 && o.price.currency === costs.per_item.currency,
+  );
+  const of = (o: OfferEconomics) => perSaleMinor(costs, o.price.amount_minor);
+  if (offerId !== null) {
+    const o = priced.find((x) => x.offer_id === offerId);
+    if (o) return ratioBp(of(o), o.price.amount_minor);
+  }
+  const weighted = takings(priced);
+  const taken = weighted.reduce((n, w) => n + w.taken, 0);
+  if (taken > 0) {
+    return ratioBp(
+      Math.round(weighted.reduce((n, w) => n + of(w.offer) * w.offer.volume!, 0)),
+      taken,
+    );
+  }
+  const prices = priced.reduce((n, o) => n + o.price.amount_minor, 0);
+  return prices > 0
+    ? ratioBp(
+        priced.reduce((n, o) => n + of(o), 0),
+        prices,
+      )
+    : Math.round(costs.share_of_sale_pct * 100);
 }
 
 /**

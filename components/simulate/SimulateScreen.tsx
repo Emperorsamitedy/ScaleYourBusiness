@@ -29,7 +29,8 @@ import "../../app/simulate.css";
 import "../../app/charts.css";
 import type { ChartsBundle } from "../../lib/charts/load";
 import type { AdsChartModel } from "../../lib/charts/small";
-import { AdsChart } from "../charts/SmallCharts";
+import { AdsChart } from "../charts/AdsChart";
+import { Figures } from "../graphs/Figures";
 import { minorUnitExponent } from "../../lib/core/money";
 import { dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -473,7 +474,7 @@ function CampaignResults({ model }: { model: AdsChartModel }) {
   const { tr, locale } = useTr("simulate");
   return (
     <div className="sim-ads">
-      <AdsChart model={model} />
+      <AdsChart model={model} act={false} />
       <Fold className="on-desk">
         <ul className="sim-ads-days">
           {adsDays(model).map((d) => (
@@ -809,6 +810,8 @@ export function SimulateScreen() {
       steps={<PlanSteps inputs={ready.inputs} />}
     >
       <div className="sim-stack">
+        {/* Which change moves the profit most, before one is picked and tried. */}
+        <Figures keys={["moves"]} />
         <Picker
           catalog={ready.catalog}
           picks={picks}

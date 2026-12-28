@@ -35,11 +35,7 @@ import {
   accessTierWords,
 } from "../../lib/execution/setup";
 import { GOOGLE_GENERIC, GOOGLE_REASONS } from "../../lib/google-business/reasons";
-import {
-  GOOGLE_NEEDS,
-  GOOGLE_NOTHING_WRITTEN,
-  GOOGLE_REVOKE_NOTE,
-} from "../../lib/google-business/words";
+import { GOOGLE_NOTHING_WRITTEN, GOOGLE_REVOKE_NOTE } from "../../lib/google-business/words";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { LOCALES } from "../../lib/i18n/locales";
 import { englishTr } from "../../lib/i18n/tr";
@@ -47,7 +43,7 @@ import type { Tr } from "../../lib/i18n/tr";
 import { outcomeWords, skippedWords } from "./BankStatementSection";
 import { gives, headline, lastRead } from "./patch";
 import type { CnTr } from "./words";
-import { GOOGLE_NEED_KEYS, SHOPIFY_DEFAULT_DAYS, givesText, guideKey, guideLine } from "./words";
+import { SHOPIFY_DEFAULT_DAYS, givesText, guideKey, guideLine } from "./words";
 import { accessWords, tierNote, tierWords } from "./write-words";
 
 type Tree = { [key: string]: string | Tree };
@@ -190,9 +186,6 @@ describe("write access, said from the catalogue", () => {
     const google = englishTr("connections.google");
     expect(google("nothingWritten")).toBe(GOOGLE_NOTHING_WRITTEN);
     expect(google("revokeNote")).toBe(GOOGLE_REVOKE_NOTE);
-    const needs = englishTr("reviews.google");
-    GOOGLE_NEEDS.forEach((n, i) => expect(needs(`needs.${GOOGLE_NEED_KEYS[i] ?? ""}`)).toBe(n));
-    expect(GOOGLE_NEED_KEYS.length).toBe(GOOGLE_NEEDS.length);
   });
 });
 

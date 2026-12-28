@@ -28,6 +28,7 @@ export function NeedsList<P extends Waiting>({
   signedIn,
   paused,
   support,
+  plan,
   steps,
   open,
   locale,
@@ -43,6 +44,8 @@ export function NeedsList<P extends Waiting>({
   paused: number;
   /** Support tickets waiting for a person. */
   support: number;
+  /** The marketing plan waits for a yes, or for its test to be read. */
+  plan: number;
   steps: readonly NextStep[];
   /** Questions still open, for the step that says how many. */
   open: number;
@@ -52,7 +55,7 @@ export function NeedsList<P extends Waiting>({
 }) {
   const t = useTranslations("home");
   const nav = useTranslations("nav");
-  const quiet = ranked.length === 0 && paused === 0 && support === 0;
+  const quiet = ranked.length === 0 && paused === 0 && support === 0 && plan === 0;
   return (
     <>
       {ranked.length > 0 && (
@@ -70,7 +73,7 @@ export function NeedsList<P extends Waiting>({
           ))}
         </div>
       )}
-      {(paused > 0 || support > 0) && (
+      {(paused > 0 || support > 0 || plan > 0) && (
         <ul className="home-attn">
           {paused > 0 && (
             <li>
@@ -85,6 +88,14 @@ export function NeedsList<P extends Waiting>({
               <p>{nav("bell.support", { count: support })}</p>
               <Link className="home-btn" href="/support">
                 {nav("item.support")}
+              </Link>
+            </li>
+          )}
+          {plan > 0 && (
+            <li>
+              <p>{nav("bell.plan", { count: plan })}</p>
+              <Link className="home-btn" href="/plan">
+                {nav("item.plan")}
               </Link>
             </li>
           )}

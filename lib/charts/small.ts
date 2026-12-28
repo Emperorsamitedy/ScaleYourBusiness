@@ -13,6 +13,9 @@
 import { listSep } from "../i18n/punctuation";
 import { moneyText, num } from "../../components/sheet/num";
 import { weekStart } from "../care/chart-view";
+import type { AdCall, AdMargin } from "../ads/margin";
+import { adCall, breakEvenReturn, earnedMinor } from "../ads/margin";
+import { NO_VALUE } from "../i18n/range";
 import type { MarketChartModel } from "./model";
 import { shortDate } from "./model";
 import type {
@@ -157,13 +160,51 @@ export function buildBookingsChart(
   };
 }
 
+/** Measured days before an ad is judged by anything but a sure loss: the proposals' own line. */
+export const ADS_JUDGED_DAYS = 14;
+
+export interface AdRow extends CampaignWindow {
+  /** The return it breaks even at; null when its margin isn't known, or no return pays. */
+  even: number | null;
+  /** What was kept of its sales less what it cost; null when not known, or when two margins disagree on which side it is. */
+  earned_minor: number | null;
+  call: AdCall | "early" | "unknown";
+}
+
 export interface AdsChartModel {
   window: { from: string; to: string; days: number };
-  campaigns: CampaignWindow[];
+  campaigns: AdRow[];
   /** The ad platforms the campaigns come from, Meta first (the header and key follow them). */
   platforms: CampaignPlatform[];
   losing: number;
+  /** The business's own margin, as the ads read it. */
+  margin: AdMargin | null;
+  /** All of them together, when every one is known and in one currency. */
+  total: { earned_minor: number; currency: string } | null;
   summary: string;
+}
+
+/** Pure: one ad against its own break-even, by the proposals' rule. */
+export function adRow(c: CampaignWindow): AdRow {
+  const margin = c.margin ?? null;
+  // Two margins on record: a loss is counted at the kinder one and a profit at
+  // the careful one, so neither is ever said too big.
+  const best = margin === null ? null : earnedMinor(c, margin.high_bp);
+  const careful = margin === null ? null : earnedMinor(c, margin.low_bp);
+  const call = adCall(c, margin);
+  return {
+    ...c,
+    even:
+      margin === null ? null : breakEvenReturn(call === "pause" ? margin.high_bp : margin.low_bp),
+    earned_minor:
+      best === null || careful === null ? null : best < 0 ? best : careful >= 0 ? careful : null,
+    call:
+      margin === null && call !== "pause"
+        ? "unknown"
+        : c.measured_days < ADS_JUDGED_DAYS
+          ? "early"
+          : call,
+  };
 }
 
 const CAMPAIGN_KEY: Readonly<Record<CampaignPlatform, string>> = {
@@ -176,9 +217,10 @@ export function buildAdsChart(
   campaigns: readonly CampaignWindow[],
   w: Window,
   words: Words = englishChartWords(),
+  margin: AdMargin | null = null,
 ): AdsChartModel | null {
   const { tr, locale } = words;
-  const spent = campaigns.filter((c) => c.spend_minor > 0);
+  const spent = campaigns.filter((c) => c.spend_minor > 0).map(adRow);
   if (spent.length === 0) return null;
   const losing = spent.filter((c) => c.losing);
   const roas = (c: CampaignWindow) =>
@@ -187,8 +229,15 @@ export function buildAdsChart(
   const only = platforms.length === 1 ? platforms[0] : null;
   const metaGoogle =
     platforms.length === 2 && platforms.includes("meta") && platforms.includes("google");
+  const even = margin === null ? OPPORTUNITY.losing_roas_below : breakEvenReturn(margin.high_bp);
   const summary = tr(
-    only === "meta" ? "small.ads" : metaGoogle ? "small.adsPlatforms" : "small.adsPlatformsEach",
+    even === null
+      ? "small.adsNever"
+      : only === "meta"
+        ? "small.ads"
+        : metaGoogle
+          ? "small.adsPlatforms"
+          : "small.adsPlatformsEach",
     {
       from: shortDate(w.from, locale),
       to: shortDate(w.to, locale),
@@ -202,14 +251,20 @@ export function buildAdsChart(
           }),
         )
         .join(listSep(locale)),
-      even: num(OPPORTUNITY.losing_roas_below, 1, locale),
+      even: even === null ? NO_VALUE : num(even, margin === null ? 1 : 2, locale),
     },
   );
+  const currency = spent[0]!.currency;
+  const whole = spent.every((c) => c.earned_minor !== null && c.currency === currency);
   return {
     window: { from: w.from, to: w.to, days: daysInclusive(w.from, w.to) },
     campaigns: spent,
     platforms,
     losing: losing.length,
+    margin,
+    total: whole
+      ? { earned_minor: spent.reduce((n, c) => n + c.earned_minor!, 0), currency }
+      : null,
     summary,
   };
 }

@@ -20,6 +20,19 @@
 // pinned in AD_READBACK, boundary-tested both ways; Meta's attribution is
 // Meta's own, and the arithmetic says so.
 //
+// TASKS-MARKETING M-3: with the business's margin known (lib/ads/break-even)
+// what a held pause stopped is counted at that margin, so a campaign paused
+// below its break-even is judged by the line it was paused on: at a 25%
+// margin, ROAS 2.00 kept half of what it cost, and stopping it is +50%.
+//
+// TASKS-MARKETING M-5: a campaign with no spend before the change is a new ad.
+// It has no past to compare with, so it is judged on what it earned beyond
+// its own cost: attributed value × margin against spend. Its first day counts
+// (it only ran after the change), and it is read once it has spent on 5 days,
+// or on 3 when it has already stopped: an ad running the default 7 days is
+// read before it ends. With no margin known, only a return below 1.00 can be
+// called a loss; above it, the verdict says the margin is missing.
+//
 // Review 2026-11-08: a Google Ads or TikTok Ads change is judged the same
 // way on ITS platform's series — the execute connection whose daily read is
 // measurement (lib/connectors/execute-reads.ts) — never looked up in Meta's
@@ -27,7 +40,9 @@
 
 import { and, eq, gte, inArray, lte, type SQL } from "drizzle-orm";
 import { db } from "../../db";
-import { connections, metricObservations } from "../../db/schema";
+import { businessProfiles, connections, metricObservations } from "../../db/schema";
+import type { AdMargin } from "../ads/break-even";
+import { breakEvenReturn, earnedBp, loadAdMargins, marginPoints } from "../ads/break-even";
 import { format, money, perUnit, ratioBp, scaleMinorBy } from "../core/money";
 import { shiftDay } from "./series";
 
@@ -36,6 +51,10 @@ export const AD_READBACK = {
   after_days: 28,
   /** Fewer covered days after the change than this: too_early (Meta's attribution lags). */
   min_after_days: 7,
+  /** A new ad is read once it has spent on this many days… */
+  new_ad_min_days: 5,
+  /** …or on this many, when it has already stopped (the shortest run an ad can have). */
+  new_ad_ended_min_days: 3,
   /** Relative change at or above this: helped. */
   helped_at: 0.05,
   /** Relative change at or below this: backfired. */
@@ -84,6 +103,86 @@ interface Day {
   value_minor: number;
 }
 
+const HELPED_BP = Math.round(AD_READBACK.helped_at * 10_000);
+const BACKFIRED_BP = Math.round(AD_READBACK.backfired_at * 10_000);
+
+/** Basis points as a percentage at one decimal. */
+const pctOf = (bp: number): number => perUnit(bp, 10) / 10;
+const signed = (pct: number): string => `${pct >= 0 ? "+" : ""}${pct}%`;
+
+/**
+ * Pure: a new ad's verdict (M-5), from the days it spent since it went live.
+ * With two margins on record it earned money only if it did at the lower, and
+ * lost money only if it did at the higher; in between it did nothing.
+ */
+export function judgeNewAd(args: {
+  name: string;
+  currency: string;
+  changed_on: string;
+  /** The days it spent, its first day included. */
+  after: CampaignWindow;
+  /** Its account was read on a later day than its last spend: it has stopped. */
+  ended: boolean;
+  margin: AdMargin | null;
+  platform?: AdPlatform;
+}): CampaignOutcome {
+  const { after, margin } = args;
+  const who = PLATFORM[args.platform ?? "meta"].label;
+  const fmt = (minor: number) => format(money(minor, args.currency));
+  const base = { currency: args.currency, before: null, after };
+  const needs = args.ended ? AD_READBACK.new_ad_ended_min_days : AD_READBACK.new_ad_min_days;
+  if (after.days < needs) {
+    return {
+      ...base,
+      verdict: "too_early",
+      delta_pct: null,
+      arithmetic: `"${args.name}" is new and has spent on ${after.days} measured day(s) since ${args.changed_on}: the verdict needs ${needs}`,
+    };
+  }
+  const returned =
+    `"${args.name}" is new: it returned ${after.roas === null ? "-" : after.roas.toFixed(2)} on ad spend over the ` +
+    `${after.days} day(s) it spent since ${args.changed_on} (${fmt(after.spend_minor)} spent, ${fmt(after.value_minor)} ${who} attributes)`;
+  const note = `attribution is ${who}'s own`;
+  if (margin === null) {
+    // At a 100% margin, the kindest there is.
+    const best = earnedBp(after, 10_000);
+    if (best <= BACKFIRED_BP) {
+      return {
+        ...base,
+        verdict: "backfired",
+        delta_pct: pctOf(best),
+        arithmetic: `${returned}: below 1.00 it loses money at any margin (${note})`,
+      };
+    }
+    return {
+      ...base,
+      verdict: "unmeasured",
+      delta_pct: null,
+      arithmetic: `${returned}: your margin isn't on record, so I can't tell whether that pays for it`,
+    };
+  }
+  const worst = earnedBp(after, margin.low_bp);
+  const best = earnedBp(after, margin.high_bp);
+  const verdict: CampaignVerdict =
+    worst >= HELPED_BP ? "helped" : best <= BACKFIRED_BP ? "backfired" : "did_nothing";
+  const [judgedBp, earned] =
+    verdict === "backfired" ? [margin.high_bp, best] : [margin.low_bp, worst];
+  const even = breakEvenReturn(judgedBp);
+  const line =
+    even === null
+      ? `at a ${marginPoints(judgedBp)}% margin no return breaks even`
+      : `break-even is ${even.toFixed(2)} at a ${marginPoints(judgedBp)}% margin`;
+  const delta_pct = pctOf(earned);
+  return {
+    ...base,
+    verdict,
+    delta_pct,
+    arithmetic:
+      `${returned}; ${line}, so it earned ${signed(delta_pct)} of what it cost` +
+      ` (thresholds: helped at +${AD_READBACK.helped_at * 100}%, backfired at ${AD_READBACK.backfired_at * 100}%; ${note})`,
+  };
+}
+
 /** Pure: the verdict from the two windows. */
 export function judgeCampaign(args: {
   name: string;
@@ -93,6 +192,8 @@ export function judgeCampaign(args: {
   after: CampaignWindow;
   /** Whose attribution the value is (default Meta). */
   platform?: AdPlatform;
+  /** What a held pause is counted at (M-3); absent or null: the 1.00 any margin loses below. */
+  margin?: AdMargin | null;
 }): CampaignOutcome {
   const who = PLATFORM[args.platform ?? "meta"].label;
   const fmt = (minor: number) => format(money(minor, args.currency));
@@ -123,10 +224,20 @@ export function judgeCampaign(args: {
   let afterLine: string;
   // Integer cross-products, one division: a boundary like +5% lands exactly.
   if (after.spend_minor === 0) {
-    deltaBp = ratioBp(before.spend_minor - before.value_minor, before.spend_minor);
+    const margin = args.margin ?? null;
+    const high = margin?.high_bp ?? 10_000;
+    const low = margin?.low_bp ?? 10_000;
+    // It helped only if the campaign lost money at the higher margin, and cost
+    // something only if it earned at the lower; between the two, neither.
+    const lostAtHigh = -earnedBp(before, high);
+    const lostAtLow = -earnedBp(before, low);
+    const judgedBp = lostAtHigh >= HELPED_BP ? high : low;
+    deltaBp = lostAtHigh >= HELPED_BP ? lostAtHigh : lostAtLow < HELPED_BP ? lostAtLow : 0;
+    const even = breakEvenReturn(judgedBp);
+    const at = margin === null ? "" : ` at a ${marginPoints(judgedBp)}% margin`;
     afterLine =
       `after, it spent nothing on ${after.days} measured day(s), so a return of ` +
-      `${roasWord(before.roas)} against the 1.00 break-even stopped`;
+      `${roasWord(before.roas)} against ${even === null ? "no" : `the ${even.toFixed(2)}`} break-even${at} stopped`;
   } else {
     const cross = after.value_minor * before.spend_minor;
     const prior = before.value_minor * after.spend_minor;
@@ -148,24 +259,36 @@ export function judgeCampaign(args: {
       `after, ${roasWord(after.roas)} over ${after.days} measured day(s) ` +
       `(${fmt(after.spend_minor)} spent, ${fmt(after.value_minor)} ${who} attributes)`;
   }
-  const helpedBp = Math.round(AD_READBACK.helped_at * 10_000);
-  const backfiredBp = Math.round(AD_READBACK.backfired_at * 10_000);
   const verdict: CampaignVerdict =
-    deltaBp === null || deltaBp >= helpedBp
+    deltaBp === null || deltaBp >= HELPED_BP
       ? "helped"
-      : deltaBp <= backfiredBp
+      : deltaBp <= BACKFIRED_BP
         ? "backfired"
         : "did_nothing";
-  const tenths = deltaBp === null ? null : perUnit(deltaBp, 10);
-  const delta_pct = tenths === null ? null : tenths / 10;
+  const delta_pct = deltaBp === null ? null : pctOf(deltaBp);
   return {
     ...base,
     verdict,
     delta_pct,
     arithmetic:
-      `${beforeLine}; ${afterLine}: ${delta_pct === null ? "up from none" : `${delta_pct >= 0 ? "+" : ""}${delta_pct}%`}` +
+      `${beforeLine}; ${afterLine}: ${delta_pct === null ? "up from none" : signed(delta_pct)}` +
       ` (thresholds: helped at +${AD_READBACK.helped_at * 100}%, backfired at ${AD_READBACK.backfired_at * 100}%; attribution is ${who}'s own)`,
   };
+}
+
+/** The margin of what a campaign sells, or its business's (lib/ads/break-even). */
+async function campaignMargin(
+  accountId: string,
+  platform: AdPlatform,
+  campaignRef: string,
+): Promise<AdMargin | null> {
+  // One profile per account, held by the database.
+  const [profile] = await db
+    .select({ id: businessProfiles.id })
+    .from(businessProfiles)
+    .where(eq(businessProfiles.account_id, accountId));
+  if (!profile) return null;
+  return (await loadAdMargins(profile.id)).of({ platform, campaign_ref: campaignRef });
 }
 
 /** Judge an ad change on its campaign's own ROAS, from its platform's read connection(s). */
@@ -276,12 +399,29 @@ export async function campaignOutcome(args: {
       roas: spend > 0 ? value / spend : null,
     };
   };
-  return judgeCampaign({
+  const before = window(from, shiftDay(args.changedOn, -1), false);
+  const after = window(shiftDay(args.changedOn, 1), afterTo, true);
+  const base = {
     name: args.campaignName,
     currency,
     changed_on: args.changedOn,
-    before: window(from, shiftDay(args.changedOn, -1), false),
-    after: window(shiftDay(args.changedOn, 1), afterTo, true),
     platform,
-  });
+  };
+  // The margin is read only where the verdict turns on it.
+  const margin =
+    before.spend_minor === 0 || after.spend_minor === 0
+      ? await campaignMargin(args.accountId, platform, args.campaignRef)
+      : null;
+  // Nothing spent before: a new ad, judged from its first day on what it cost (M-5).
+  const run = window(args.changedOn, afterTo, false);
+  if (before.spend_minor === 0 && run.spend_minor > 0) {
+    const last = [...days].reduce((m, [d, v]) => (v.spend_minor > 0 && d > m ? d : m), "");
+    return judgeNewAd({
+      ...base,
+      after: run,
+      ended: [...covered].some((d) => d > last),
+      margin,
+    });
+  }
+  return judgeCampaign({ ...base, before, after, margin });
 }

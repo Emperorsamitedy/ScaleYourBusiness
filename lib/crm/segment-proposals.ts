@@ -21,10 +21,10 @@
 // proposed a reminder in the last 30 days. It names the products left
 // behind, never the person.
 
-import { and, eq, gte, like } from "drizzle-orm";
+import { and, eq, gte, inArray, like, sum } from "drizzle-orm";
 import { careState } from "../care/day-zero";
 import { db } from "../../db";
-import { businessProfiles, proposals } from "../../db/schema";
+import { businessProfiles, contacts, proposals } from "../../db/schema";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
@@ -44,6 +44,9 @@ import { abandonedCartSegment } from "../carts/segment";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { customersEnglish, fig } from "./words";
+import { siteLink, taggedLink } from "../content/links";
+import { isOwnersAnswer } from "../core/source-ref";
+import { readCurrentField } from "../profile/field-store";
 
 export const SEGMENT_MODULE = "crm";
 export const SEGMENT_KIND = "customer_email";
@@ -85,13 +88,37 @@ export function campaignSummary(
   return tr(`campaign.summary.${kind}`, { count: n, n: fig(n, locale) });
 }
 
+/**
+ * The best case for a win-back, from this business's own records alone: the
+ * orders these customers placed before. No comparison with finding a new
+ * customer: no source supports one as a rule (specs/evidence-marketing-v1.md,
+ * Change 7). Null orders: the shop's export gave no counts.
+ */
+export function winbackUpside(orders: number | null, tr: Tr = customersEnglish()): string {
+  return orders !== null && orders > 0
+    ? tr("campaign.case.winbackUpside", { count: orders, n: String(orders) })
+    : tr("campaign.case.winbackUpsideUnknown");
+}
+
+/** The orders on file from these contacts, or null when none of them has a count. */
+async function ordersOnFile(accountId: string, ids: readonly string[]): Promise<number | null> {
+  const [row] = await db
+    .select({ orders: sum(contacts.orders_count) })
+    .from(contacts)
+    .where(and(eq(contacts.account_id, accountId), inArray(contacts.id, [...ids])));
+  return row?.orders == null ? null : Number(row.orders);
+}
+
 interface Campaign {
   segment: Segment["key"];
   ref: string;
   summary: (n: number) => string;
   what: string;
   base: string;
-  upside: string;
+  /** Null for a win-back: worked out from what its customers bought before (winbackUpside). */
+  upside: string | null;
+  /** M-7: what the shop's own figures call it (utm_campaign); null for an email that asks for nothing. */
+  link_as: string | null;
 }
 
 const CAMPAIGNS: Record<"lapsed" | "vip", Campaign> = {
@@ -101,7 +128,8 @@ const CAMPAIGNS: Record<"lapsed" | "vip", Campaign> = {
     summary: (n) => campaignSummary("winback", n),
     what: "One email, in your voice, to customers who have not bought in six months and gave explicit consent to hear from you.",
     base: "Some of them come back; the readback counts the orders that follow.",
-    upside: "A lapsed customer is cheaper to win back than a stranger is to win.",
+    upside: null,
+    link_as: "win-back",
   },
   vip: {
     segment: "vip",
@@ -110,6 +138,7 @@ const CAMPAIGNS: Record<"lapsed" | "vip", Campaign> = {
     what: "One email, in your voice, thanking the customers who buy most often or spend most. No offer attached unless you add one.",
     base: "They feel seen; the readback watches whether they keep buying.",
     upside: "The customers most worth keeping are the ones most worth thanking.",
+    link_as: null,
   },
 };
 
@@ -137,6 +166,7 @@ function cartCampaign(products: readonly string[]): Campaign {
     what: `One email, in your voice, to shoppers who left a cart in the last week and gave explicit consent to hear from you, reminding them of ${named}.`,
     base: "Some of them finish the order; the readback counts the orders that follow.",
     upside: "A shopper who nearly bought is the easiest one to win.",
+    link_as: "cart-reminder",
   };
 }
 
@@ -249,6 +279,8 @@ export async function proposeFromSegments(
     .from(proposals)
     .where(and(eq(proposals.profile_id, profileId), eq(proposals.module, SEGMENT_MODULE)));
   const seen = new Set(existing.map((r) => r.ref));
+  const website = await readCurrentField<unknown>(profileId, "presence.website_url");
+  const site = isOwnersAnswer(website) ? siteLink(website.value) : null;
 
   for (const { campaign, segment, ref, cart } of targets) {
     if (seen.has(ref)) {
@@ -282,6 +314,15 @@ export async function proposeFromSegments(
     }
     const verdict = checkHardLimits(limits, SEGMENT_KIND);
     const n = segment.emailable_ids.length;
+    // M-7: the same tagged link for everyone in the group, so it says nothing about any of them.
+    const link =
+      site !== null && campaign.link_as !== null
+        ? taggedLink(site, {
+            source: "email",
+            medium: "email",
+            campaign: `${campaign.link_as}-${now.toISOString().slice(0, 10)}`,
+          })
+        : null;
     const row = await createProposal({
       profile_id: profileId,
       module: SEGMENT_MODULE,
@@ -298,6 +339,7 @@ export async function proposeFromSegments(
           excluded: segment.excluded,
           evidence: segment.evidence,
           posture,
+          ...(link ? { link } : {}),
           ...(cart
             ? {
                 products: cart.products,
@@ -341,7 +383,9 @@ export async function proposeFromSegments(
           },
           upside_case: {
             case: "upside",
-            statement: campaign.upside,
+            statement:
+              campaign.upside ??
+              winbackUpside(await ordersOnFile(profile.account_id, segment.emailable_ids)),
             profit_delta_monthly: null,
             formula: null,
           },

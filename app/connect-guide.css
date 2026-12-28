@@ -1,0 +1,676 @@
+/* The connection guides: numbered steps, each with a small moving picture of
+   where to press (TASKS-MARKETING G-1), and the walk that shows one screen at a
+   time (G-4). components/connections/guide/*.
+   Every rule outside the keyframes is the clip's last frame, so a finished clip,
+   and a still one under reduced motion, show the target ringed and the work done. */
+
+.gd {
+  container-type: inline-size;
+}
+.gd-steps {
+  margin: 0;
+  padding: 0 0 0 24px;
+  color: var(--sheet-ink);
+}
+.gd-steps > li + li {
+  margin-top: 22px;
+}
+.gd-step {
+  display: grid;
+  gap: 12px;
+}
+.gd-words {
+  min-width: 0;
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+}
+.gd-words > :first-child {
+  margin-top: 0;
+}
+.gd-words > :last-child {
+  margin-bottom: 0;
+}
+@container (min-width: 640px) {
+  .gd-step {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 28px;
+    align-items: start;
+  }
+}
+/* On a phone the picture takes the step's whole width, under the number too. */
+@container (max-width: 639.98px) {
+  .gd-step > .gc {
+    width: calc(100% + 24px);
+    margin-left: -24px;
+  }
+}
+
+/* ---------- the walk: one screen at a time ---------- */
+.gw {
+  display: grid;
+  gap: 24px;
+  color: var(--sheet-ink);
+  font-size: 14px;
+}
+.gw-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.gw-main > *,
+.gw p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gw p {
+  margin: 0;
+}
+.gw :is(button, select, summary, a):focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+.gw-title {
+  margin: 0;
+  /* Brought back into view, it stands clear of the bar at the top. */
+  scroll-margin-top: 96px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+/* It takes the keyboard's place when a button goes, but it is nothing to press. */
+.gw-title:focus {
+  outline: none;
+}
+.gw-at {
+  display: block;
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+  font-weight: 400;
+}
+.gw-lines {
+  display: grid;
+  gap: 2px;
+  max-width: var(--measure);
+  margin: 10px 0 0;
+}
+.gw-lines dt {
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+}
+.gw-lines dd {
+  min-width: 0;
+  margin: 0 0 8px;
+}
+.gw-lines dd:last-child {
+  margin-bottom: 0;
+}
+.gw-do {
+  font-weight: 500;
+}
+.gw-device {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+}
+.gw-device select {
+  width: auto;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font: inherit;
+  /* Smaller, and an iPhone zooms the page when it opens. */
+  font-size: 16px;
+}
+.gw-picture {
+  max-width: 600px;
+}
+.gw-picture:empty {
+  display: none;
+}
+.gw-picture > .gc {
+  font-size: 15px;
+}
+.gw-picture .gc-title {
+  font-size: 17px;
+}
+.gw-picture .gc-page {
+  align-content: start;
+  gap: 14px;
+  min-height: 260px;
+  padding: 20px 20px 26px;
+}
+.gw-nav {
+  display: flex;
+  gap: 12px;
+  max-width: 600px;
+}
+.gw-nav .next {
+  margin-left: auto;
+}
+/* A thumb's height everywhere: the app's own rule makes a button in a card's row lower. */
+.gw-nav button {
+  min-width: 96px;
+  min-height: 44px !important;
+}
+
+/* ---------- when it looks different ---------- */
+.gw-other > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sheet-ink-2);
+  font-size: 14px;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gw-other > summary::-webkit-details-marker {
+  display: none;
+}
+.gw-other > summary:hover {
+  color: var(--sheet-ink);
+}
+.gw-other ul {
+  display: grid;
+  gap: 18px;
+  max-width: var(--measure);
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gw-other li {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.gw-sign {
+  font-weight: 600;
+}
+.gw-other .gc {
+  max-width: 420px;
+  margin-top: 8px;
+}
+
+/* ---------- the whole list ---------- */
+.gw-all {
+  min-width: 0;
+}
+.gw-all button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink-2);
+  font: inherit;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.gw-all button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.gw-all button:hover {
+  color: var(--sheet-ink);
+}
+.gw-all button[aria-current="step"] {
+  background: var(--inset);
+  color: var(--sheet-ink);
+  font-weight: 600;
+}
+.gw-all button > .gw-n {
+  flex: none;
+  min-width: 2ch;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.gw-all ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gw-all .gw-all-open {
+  width: auto;
+  padding: 6px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@container (max-width: 759.98px) {
+  .gw-all ol[data-open="false"] {
+    display: none;
+  }
+}
+@container (min-width: 760px) {
+  .gw {
+    grid-template-columns: minmax(0, 1fr) 230px;
+    gap: 36px;
+    align-items: start;
+  }
+  .gw-all .gw-all-open {
+    display: none;
+  }
+  .gw-all {
+    padding-left: 14px;
+    border-left: 1px solid var(--rule-soft);
+  }
+}
+
+/* ---------- the window ---------- */
+.gc {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sheet-ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+.gc:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 3px;
+}
+.gc-window {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+}
+.gc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 14px;
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--inset);
+  color: var(--sheet-ink-2);
+  font-size: 12px;
+}
+.gc-again,
+.gc-icon {
+  flex: none;
+}
+.gc-where {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.gc-page {
+  display: grid;
+  gap: 10px;
+  padding: 14px 14px 18px;
+}
+.gc-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gc-cut {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- its rows ---------- */
+.gc-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.gc-line-apart {
+  justify-content: space-between;
+}
+.gc-text {
+  min-width: 0;
+  color: var(--sheet-ink-2);
+  overflow-wrap: anywhere;
+}
+.gc-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 -8px;
+  padding: 5px 34px 5px 8px;
+}
+.gc-menu.gc-spot {
+  background: var(--inset);
+}
+.gc-menu-name {
+  min-width: 0;
+}
+.gc-button {
+  min-width: 0;
+  padding: 6px 24px 6px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+}
+.gc-button.gc-spot {
+  border-color: var(--sheet-ink);
+  background: var(--sheet-ink);
+  color: var(--paper);
+}
+.gc-file {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 6px;
+  min-width: 90px;
+  padding-left: 6px;
+}
+.gc-file > svg {
+  flex: none;
+}
+.gc-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.gc-field-name {
+  color: var(--sheet-ink-2);
+  font-size: 12px;
+}
+.gc-box {
+  flex: 1;
+  min-width: 0;
+  min-height: 31px;
+  padding: 5px 30px 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+}
+.gc-switch {
+  flex: none;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.gc-knob {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--rule);
+}
+.gc-switch.gc-spot {
+  border-color: var(--sheet-ink);
+  background: var(--sheet-ink);
+}
+.gc-switch.gc-spot > .gc-knob {
+  background: var(--paper);
+  transform: translateX(14px);
+}
+.gc-copy {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 8px;
+}
+.gc-keys {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  margin-right: 8px;
+}
+.gc-key {
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--inset);
+  font-size: 12px;
+}
+/* The end of a guide: the connection as it stands in ScaleX. */
+.gc-stands {
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-soft);
+}
+.gc-connected {
+  flex: none;
+  gap: 6px;
+  color: var(--ok);
+  font-weight: 600;
+}
+.gc-copy > .gc-before,
+.gc-copy > .gc-after {
+  grid-area: 1 / 1;
+}
+.gc-before {
+  opacity: 0;
+}
+
+/* ---------- the pointer and what it presses ---------- */
+.gc-spot {
+  position: relative;
+  z-index: 1;
+}
+.gc-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--sheet-ink);
+  border-radius: calc(var(--r-ctl, 0px) + 3px);
+  pointer-events: none;
+}
+.gc-switch > .gc-ring {
+  border-radius: 14px;
+}
+.gc-pointer {
+  position: absolute;
+  top: 55%;
+  left: calc(100% - 20px);
+  fill: var(--sheet-ink);
+  stroke: var(--paper);
+}
+.gc-switch > .gc-pointer,
+.gc-copy > .gc-pointer,
+.gc-keys > .gc-pointer {
+  left: 60%;
+}
+
+/* ---------- the four seconds, twice ---------- */
+.gc {
+  --gc-from: 58px;
+}
+.gc[data-from="above"] {
+  --gc-from: -58px;
+}
+.gc-pointer,
+.gc-ring,
+.gc-spot,
+.gc-after,
+.gc-before,
+.gc-first,
+.gc-typed,
+.gc-spot > .gc-knob {
+  animation-duration: 4s;
+  animation-iteration-count: 2;
+  animation-fill-mode: both;
+  animation-timing-function: ease-in-out;
+}
+.gc[data-play="wait"] * {
+  animation-play-state: paused;
+}
+.gc-pointer {
+  animation-name: gc-pointer;
+}
+.gc-ring {
+  animation-name: gc-ring;
+}
+.gc-button.gc-spot,
+.gc-copy.gc-spot,
+.gc-keys.gc-spot {
+  animation-name: gc-press;
+}
+.gc-menu.gc-spot {
+  animation-name: gc-menu;
+}
+.gc-switch.gc-spot {
+  animation-name: gc-switch;
+}
+.gc-switch.gc-spot > .gc-knob {
+  animation-name: gc-knob;
+}
+.gc-after {
+  animation-name: gc-after;
+}
+.gc-before {
+  animation-name: gc-before;
+}
+.gc-first {
+  animation-name: gc-first;
+}
+.gc-typed {
+  animation-name: gc-typed;
+}
+
+@keyframes gc-pointer {
+  0% {
+    opacity: 0;
+    transform: translate(-64px, var(--gc-from));
+  }
+  10% {
+    opacity: 1;
+    transform: translate(-64px, var(--gc-from));
+  }
+  42%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gc-ring {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  54%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes gc-press {
+  0%,
+  44% {
+    transform: none;
+  }
+  48% {
+    transform: scale(0.96);
+  }
+  54%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes gc-menu {
+  0%,
+  46% {
+    background: transparent;
+  }
+  54%,
+  100% {
+    background: var(--inset);
+  }
+}
+@keyframes gc-switch {
+  0%,
+  46% {
+    border-color: var(--rule);
+    background: transparent;
+  }
+  54%,
+  100% {
+    border-color: var(--sheet-ink);
+    background: var(--sheet-ink);
+  }
+}
+@keyframes gc-knob {
+  0%,
+  46% {
+    background: var(--rule);
+    transform: none;
+  }
+  54%,
+  100% {
+    background: var(--paper);
+    transform: translateX(14px);
+  }
+}
+@keyframes gc-after {
+  0%,
+  52% {
+    opacity: 0;
+  }
+  60%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes gc-before {
+  0%,
+  52% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes gc-first {
+  0%,
+  8% {
+    opacity: 0;
+  }
+  20%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes gc-typed {
+  0%,
+  54% {
+    clip-path: inset(0 100% 0 0);
+    animation-timing-function: steps(14, end);
+  }
+  82%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Reduced motion: a still picture, the target ringed, nothing to play again. */
+@media (prefers-reduced-motion: reduce) {
+  .gc * {
+    animation: none !important;
+  }
+  .gc-again {
+    display: none;
+  }
+  .gc {
+    cursor: default;
+  }
+}

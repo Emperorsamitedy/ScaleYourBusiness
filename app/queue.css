@@ -577,6 +577,7 @@
 .q-after.q-words,
 .q-mline-words .q-before,
 .q-mline-words .q-after {
+  overflow-wrap: anywhere;
   font-family: var(--f-prose);
   font-size: 14px !important;
   line-height: 1.5;

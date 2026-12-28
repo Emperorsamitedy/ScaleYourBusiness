@@ -50,7 +50,7 @@ steps are drawn by script and could not be read); the Instagram Help Centre
 | The create form itself is at `https://www.facebook.com/pages/create` (third-party guides agree; Meta's own page not read)             | false    |
 | The form asks for a Page name and a category, and offers a bio                                                                        | false    |
 | On Instagram, a Page is connected from the profile: Edit profile, then Page, then "Create Facebook Page" or "Connect an existing Page" | true     |
-| The switch to a professional account is under Edit profile, "Switch to professional account", then Business or Creator                | false    |
+| The switch to a professional account is in the settings under Account type and tools, "Switch to professional account", then Business or Creator (Instagram's help, from search results on 2026-12-27; the page itself did not load) | false    |
 | Instagram's own guide to a business account is at `https://help.instagram.com/502981923235522` (others link it so; title not read)    | false    |
 | A private Instagram account becomes public when it turns professional                                                                 | false    |
 

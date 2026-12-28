@@ -608,6 +608,7 @@ export function metaInsights(today: string): {
       campaign_name: RETARGETING.name,
       spend: euros(rSpend),
       purchase_value: euros(value(rPurchases)),
+      purchases: String(rPurchases),
     });
     spend += rSpend;
     purchases += rPurchases;
@@ -624,6 +625,7 @@ export function metaInsights(today: string): {
         campaign_name: CHRISTMAS.name,
         spend: euros(cSpend),
         purchase_value: euros(value(cPurchases)),
+        purchases: String(cPurchases),
       });
       spend += cSpend;
       purchases += cPurchases;
@@ -637,7 +639,9 @@ export function metaInsights(today: string): {
         campaign_id: PROSPECTING.id,
         campaign_name: PROSPECTING.name,
         spend: euros(pSpend),
-        ...(pPurchases > 0 ? { purchase_value: euros(value(pPurchases)) } : {}),
+        ...(pPurchases > 0
+          ? { purchase_value: euros(value(pPurchases)), purchases: String(pPurchases) }
+          : {}),
       });
       spend += pSpend;
       purchases += pPurchases;

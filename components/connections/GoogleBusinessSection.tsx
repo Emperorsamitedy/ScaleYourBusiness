@@ -19,8 +19,12 @@ import { GOOGLE_READ_OUTCOMES, isGoogleReason } from "../../lib/google-business/
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, FixSteps, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { heldAt, reasonAt } from "./fix";
+import { nowKey } from "./openings";
 import { bold, useCn, useSaid } from "./useCn";
-import { GOOGLE_NEED_KEYS, storedDay } from "./words";
+import { joinSentences, storedDay } from "./words";
 
 export interface GoogleView {
   label: string;
@@ -71,6 +75,9 @@ async function call(path: string, method: "POST" | "DELETE", body: unknown) {
   return { ok: res.ok, error: typeof payload?.error === "string" ? payload.error : null };
 }
 
+/** The title of this section: links lead to it. */
+const TITLE = "cn-google-title";
+
 export function GoogleBusinessSection({
   view,
   earlier,
@@ -84,7 +91,11 @@ export function GoogleBusinessSection({
   const { t, locale } = useCn("connections.google");
   const { t: tg } = useCn("reviews.google");
   const { t: tr } = useCn("reviewsWords");
+  const { t: tc } = useCn();
   const said = useSaid();
+  const steps = useSteps();
+  /** Where a sign-in that came back without connecting is put right. */
+  const [fix, setFix] = useState<FixPoint | null>(null);
   const [open, setOpen] = useState(false);
   const [typed, setTyped] = useState("");
   const [leaving, setLeaving] = useState(false);
@@ -94,19 +105,27 @@ export function GoogleBusinessSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
+  const connectedNow = () =>
+    joinSentences([t("connected"), tc(nowKey("google_business_reviews"))], locale);
+  const showStep = (step: FixStep) => {
+    setOpen(true);
+    steps.show(step);
+  };
+
   useEffect(() => {
     const back = readReturn();
     if (back === null) return;
     clearReturn();
     if (back.kind === "connected") {
-      setNotice(t("connected"));
+      setNotice(connectedNow());
     } else if (back.kind === "pick") {
       setNotice(t("signedInPick"));
     } else if (back.kind === "cancelled") {
       setNotice(t("youCancelled"));
     } else {
-      // A code from the closed set, never text from the URL (lib/google-business/reasons).
+      // A code from the closed set, never text from the URL.
       setError(t(isGoogleReason(back.reason) ? `reason.${back.reason}` : "reason.generic"));
+      setFix(reasonAt(back.reason));
     }
   }, []);
 
@@ -129,7 +148,7 @@ export function GoogleBusinessSection({
       if (!out.ok) {
         setError(out.error !== null ? said(out.error) : t("connectFailed"));
       } else {
-        setNotice(t("connected"));
+        setNotice(connectedNow());
       }
       await onChanged();
     } catch {
@@ -170,12 +189,32 @@ export function GoogleBusinessSection({
     }
   };
 
+  const granting = c === null && view.pick === null && view.configured && open;
+  if (c === null && !view.configured) return <NotAvailable titleId={TITLE} label={t("label")} />;
+
+  const consent = (
+    <ConsentFold of="google" open={c === null && open}>
+      <p className="cn-note">{t("nothingWritten")}</p>
+      {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
+      <p className="cn-note">{tg("whatItCanDo")}</p>
+      <ul className="cn-consent">
+        {view.consent.map((line) => (
+          <li key={line}>
+            <span className="cn-consent-why">{said(line)}</span>
+            <span className="cn-scope">{view.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={view.consent} />
+      {c === null && <p className="cn-note">{t("googleScreen")}</p>}
+    </ConsentFold>
+  );
   return (
     <div className="cn-write cn-email-wrap" aria-label={tg("label")}>
-      <section className="cs cn-write-card cn-email" aria-labelledby="cn-google-title">
+      <section className="cs cn-write-card cn-email" aria-labelledby={TITLE}>
         <header className="cs-head cn-write-head">
           <div>
-            <h2 className="cs-title" id="cn-google-title">
+            <h2 className="cs-title" id={TITLE}>
               {t("label")}
             </h2>
             <p className="cn-wp-state">
@@ -184,9 +223,7 @@ export function GoogleBusinessSection({
                     day: storedDay(c.created_at, locale),
                     status: status(c.status),
                   })
-                : view.configured
-                  ? t("notGranted")
-                  : t("notSetUpYet")}
+                : t("notGranted")}
             </p>
           </div>
           {c === null && view.pick === null && view.configured && (
@@ -200,43 +237,10 @@ export function GoogleBusinessSection({
               {open ? t("close") : t("connect")}
             </button>
           )}
-          {c === null && !view.configured && (
-            <button type="button" className="ghost" disabled>
-              {t("connect")}
-            </button>
-          )}
         </header>
         <div className="cs-body cn-write-body">
           <div className="cn-wp">
-            <ConsentFold of="google" open={c === null && open}>
-              <p className="cn-note">{t("nothingWritten")}</p>
-              {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
-              <p className="cn-note">{tg("whatItCanDo")}</p>
-              <ul className="cn-consent">
-                {view.consent.map((line) => (
-                  <li key={line}>
-                    <span className="cn-consent-why">{said(line)}</span>
-                    <span className="cn-scope">{view.scope}</span>
-                  </li>
-                ))}
-              </ul>
-              <ConsentRecord lines={view.consent} />
-              {c === null && !view.configured && view.not_set_up && (
-                <p className="cn-note">{tg("notSetUp")}</p>
-              )}
-              {c === null && (
-                <div className="cn-wp-detail">
-                  <p className="cn-sub">{tg("before")}</p>
-                  <ul className="cn-list">
-                    {view.needs.map((n, i) => {
-                      const key = GOOGLE_NEED_KEYS[i];
-                      return <li key={n}>{key ? tg(`needs.${key}`) : n}</li>;
-                    })}
-                  </ul>
-                </div>
-              )}
-              {c === null && <p className="cn-note">{t("googleScreen")}</p>}
-            </ConsentFold>
+            {!granting && consent}
             {c !== null && (
               <div className="cn-wp-detail">
                 <dl className="cn-facts">
@@ -256,7 +260,16 @@ export function GoogleBusinessSection({
                   </dd>
                 </dl>
                 {earlier && <p className="cn-note">{t("earlier")}</p>}
-                {c.last_error && <p className="cn-error">{said(c.last_error)}</p>}
+                {c.last_error && (
+                  <div className="cn-wrong">
+                    <p className="cn-error">{said(c.last_error)}</p>
+                    <FixSteps
+                      id="google_business_reviews"
+                      point={heldAt(c.status, c.last_error)}
+                      written={<SignInSteps id="google_business_reviews" platform="Google" />}
+                    />
+                  </div>
+                )}
                 <div className="cn-acts">
                   {confirmRevoke ? (
                     <>
@@ -330,40 +343,50 @@ export function GoogleBusinessSection({
                 </div>
               </div>
             )}
-            {c === null && view.pick === null && view.configured && open && (
+            {granting && (
               <div className="cn-wp-detail" id="cn-grant-google">
-                <form
-                  className="cn-form"
-                  method="post"
-                  action="/api/connections/google-business/start"
-                  onSubmit={() => setLeaving(true)}
+                <WithSteps
+                  id="google_business_reviews"
+                  steps={steps}
+                  written={<SignInSteps id="google_business_reviews" platform="Google" />}
                 >
-                  <label className="cn-field">
-                    <span className="cn-field-label">
-                      {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-                    </span>
-                    <input
-                      className="cn-input"
-                      type="text"
-                      name="confirmation"
-                      autoComplete="off"
-                      spellCheck={false}
-                      value={typed}
-                      onChange={(e) => setTyped(e.target.value)}
-                      // Locked, not disabled: a disabled field is left out of the form it submits.
-                      readOnly={leaving}
-                    />
-                  </label>
-                  <button className="next" type="submit" disabled={leaving || !confirmed}>
-                    {leaving ? t("opening") : t("signIn")}
-                  </button>
-                </form>
+                  {consent}
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/google-business/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <label className="cn-field">
+                      <span className="cn-field-label">
+                        {t.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+                      </span>
+                      <input
+                        className="cn-input"
+                        type="text"
+                        name="confirmation"
+                        autoComplete="off"
+                        spellCheck={false}
+                        value={typed}
+                        onChange={(e) => setTyped(e.target.value)}
+                        // Locked, not disabled: a disabled field is left out of the form it submits.
+                        readOnly={leaving}
+                      />
+                    </label>
+                    <button className="next" type="submit" disabled={leaving || !confirmed}>
+                      {leaving ? t("opening") : t("signIn")}
+                    </button>
+                  </form>
+                </WithSteps>
               </div>
             )}
             {error !== null && (
-              <p className="cn-error" role="alert">
-                {error}
-              </p>
+              <div role="alert">
+                <p className="cn-error">{error}</p>
+                {c === null && (
+                  <FixNote id="google_business_reviews" point={fix} onStep={showStep} />
+                )}
+              </div>
             )}
             {notice !== null && (
               <p className="cn-notice" aria-live="polite">

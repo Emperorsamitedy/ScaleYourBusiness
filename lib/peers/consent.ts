@@ -22,7 +22,9 @@ type Row = { profile_id: string; consented_at: string; withdrawn_at: string | nu
 /** Pure: is a business in, from its rows (any order)? No rows: in. */
 export function contributesFrom(rows: readonly Row[]): boolean {
   if (rows.length === 0) return true;
-  const latest = [...rows].sort((a, b) => b.consented_at.localeCompare(a.consented_at))[0]!;
+  // Plain character order, not localeCompare: Postgres writes a whole second without
+  // its fraction ("01+00"), and a language's order puts "01.005+00" before that.
+  const latest = rows.reduce((a, b) => (b.consented_at > a.consented_at ? b : a));
   return latest.withdrawn_at === null;
 }
 

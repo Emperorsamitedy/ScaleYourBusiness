@@ -5,17 +5,25 @@
 // connector measures (ad_spend.campaign.daily, ad_purchase_value.campaign
 // .daily). No model anywhere near it (CLAUDE.md cost rule):
 //
-//   pause   return on ad spend below 1.0 over the last 14 measured days —
-//           the campaign spends more than Meta says it brings back
-//   raise   return on ad spend at or above 3.0 over the last 28 days, with
-//           at least 14 of them measured — a 20% daily-budget increase
+//   pause   return on ad spend below the business's own break-even over the
+//           last 14 measured days: what it brings back, at the margin,
+//           doesn't cover what it cost (TASKS-MARKETING M-3,
+//           lib/ads/break-even). With no margin known, below 1.0
+//   raise   return on ad spend at 1.25 times break-even or more over the last
+//           28 days, with at least 14 of them measured: a 20% daily-budget
+//           increase. With no margin known, never
 //   resume  a campaign that has spent nothing for 7 days (stopped), whose
-//           last 28 active days returned 3.0 or more with 14 measured, and
+//           last 28 active days earned a raise by the same line, and
 //           whose last spend is within 90 days — switched back on as it was.
 //           Never one ScaleX itself paused (that was for losing money), and
 //           a stopped campaign is never offered a pause or a raise. Added
 //           2026-11-29 (owner: "make all these automatic all the owner
 //           should do is just approve", then "build those")
+//
+// Where the orders behind the value are measured on every one of those days
+// (ad_purchases.campaign.daily), none of the three is called on a result a
+// campaign that only just pays for itself would often show (lib/ads/chance).
+// Where they aren't, the money alone decides.
 //
 // Every proposal carries its arithmetic (spend, attributed value, ROAS,
 // days) in minor units with the currency (rule 1), runs the hard limits
@@ -83,6 +91,19 @@ import { readCurrentField } from "../profile/field-store";
 import { shiftDay } from "../trust/series";
 import { MAX_CHANGE_SHARE, spendGuard } from "./guard";
 import { suppressedKinds } from "../trust/suppression";
+import type { AdMargin, AdMargins, WhyAsked } from "./break-even";
+import {
+  RAISE_OVER_BREAK_EVEN_PCT,
+  WHOLE_BP,
+  breakEvenCondition,
+  breakEvenReturn,
+  earnsMoreSpend,
+  loadAdMargins,
+  losesMoney,
+  marginPoints,
+  whyAssumptions,
+} from "./break-even";
+import { AD_CHANCE, couldBeChance } from "./chance";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import type { SimulationAttachment } from "../simulate/scenario";
 import { attachSimulation } from "../simulate/scenario";
@@ -97,13 +118,18 @@ export const ADS = {
   /** No ad proposal without at least this many measured days of the campaign. */
   min_measured_days: 14,
   pause_window_days: 14,
-  /** ROAS strictly below this over the pause window: propose a pause. */
+  /**
+   * ROAS strictly below this loses money at any margin: the pause line while no
+   * margin is known. With one, the line is break-even (lib/ads/break-even).
+   */
   pause_roas_below: 1.0,
   raise_window_days: 28,
-  /** ROAS at or above this over the raise window: propose a raise. */
-  raise_roas_at_least: 3.0,
+  /** ROAS at or above this share of break-even over the raise window: propose a raise. */
+  raise_over_break_even_pct: RAISE_OVER_BREAK_EVEN_PCT,
   /** The raise itself, as a share of the current daily budget. */
   raise_share: 0.2,
+  /** Orders measured: a result a break-even campaign shows more often than this is chance, and nothing is called. */
+  chance_at_most: AD_CHANCE.at_most,
   /** No spend for this many days ending yesterday: the campaign has stopped. */
   resume_quiet_days: 7,
   /** …and only when its platform was read this recently: a broken sync is not a stopped campaign. */
@@ -119,6 +145,8 @@ export interface CampaignDay {
   date: string;
   spend_minor: number;
   value_minor: number;
+  /** The purchases behind the value; null or absent when not measured. */
+  orders?: number | null;
 }
 
 /** Which ad platform a campaign runs on — and whose attribution its value is. */
@@ -165,6 +193,8 @@ export interface CampaignWindow {
   measured_days: number;
   spend_minor: number;
   value_minor: number;
+  /** The orders behind the value; null unless measured on every one of the days. */
+  orders: number | null;
   /** Attributed value ÷ spend; null when nothing was spent. */
   roas: number | null;
 }
@@ -178,6 +208,10 @@ export function windowOf(series: CampaignSeries, from: string, to: string): Camp
     measured_days: days.length,
     spend_minor: spend,
     value_minor: value,
+    orders:
+      days.length > 0 && days.every((d) => typeof d.orders === "number")
+        ? days.reduce((s, d) => s + (d.orders ?? 0), 0)
+        : null,
     roas: spend > 0 ? value / spend : null,
   };
 }
@@ -201,6 +235,28 @@ export type AdChange =
       quiet_days: number;
     };
 
+/** Pure: what an order from these campaigns brings on average; null when none is measured. */
+export function averageOrder(campaigns: readonly CampaignSeries[]): number | null {
+  let value = 0;
+  let orders = 0;
+  for (const d of campaigns.flatMap((c) => c.days)) {
+    if (typeof d.orders !== "number") continue;
+    value += d.value_minor;
+    orders += d.orders;
+  }
+  return orders > 0 && value > 0 ? value / orders : null;
+}
+
+/** Pure: earned more spend, and not by luck. */
+const wins = (w: CampaignWindow, margin: AdMargin | null): boolean =>
+  earnsMoreSpend(w, margin) && !couldBeChance(w, "wins", margin?.low_bp ?? 0);
+
+/** Pure: the same series as if its orders had not been measured. */
+const withoutOrders = (s: CampaignSeries): CampaignSeries => ({
+  ...s,
+  days: s.days.map((d) => ({ ...d, orders: null })),
+});
+
 /** Pure: no spend in the resume_quiet_days ending yesterday — the campaign isn't running. */
 export function isStopped(series: CampaignSeries, today: string): boolean {
   const end = shiftDay(today, -1);
@@ -209,12 +265,13 @@ export function isStopped(series: CampaignSeries, today: string): boolean {
 
 /**
  * Pure: a stopped campaign worth switching back on — its last 28 active days
- * returned resume-worthy money (the raise threshold), and it stopped within
+ * earned more spend (the raise line, from the margin), and it stopped within
  * the lookback. Null for anything else, including a campaign still running.
  */
 export function resumeFor(
   series: CampaignSeries,
   today: string,
+  margin: AdMargin | null,
 ): Extract<AdChange, { change: "resume" }> | null {
   if (!isStopped(series, today)) return null;
   const last = series.days
@@ -222,11 +279,7 @@ export function resumeFor(
     .reduce<string | null>((m, d) => (m === null || d.date > m ? d.date : m), null);
   if (last === null || last < shiftDay(today, -ADS.resume_lookback_days)) return null;
   const window = windowOf(series, shiftDay(last, -(ADS.raise_window_days - 1)), last);
-  if (
-    window.measured_days < ADS.min_measured_days ||
-    window.roas === null ||
-    window.roas < ADS.raise_roas_at_least
-  ) {
+  if (window.measured_days < ADS.min_measured_days || !wins(window, margin)) {
     return null;
   }
   const quiet = Math.round((Date.parse(today) - Date.parse(last)) / 86_400_000) - 1;
@@ -240,25 +293,34 @@ export function resumeFor(
 }
 
 /**
- * Pure: what the measured days say to do with one campaign, if anything.
+ * Pure: what the measured days say to do with one campaign, if anything, by
+ * the margin of what it sells (null when none is known: never more spend).
  * `today` is the run date; windows end yesterday (today is never whole).
+ * `order_value_minor` is the account's average order, for a campaign that has
+ * had none of its own: what it would have needed is counted in those.
  */
-export function adChangeFor(series: CampaignSeries, today: string): AdChange | null {
+export function adChangeFor(
+  series: CampaignSeries,
+  today: string,
+  margin: AdMargin | null,
+  order_value_minor: number | null = null,
+): AdChange | null {
   const end = shiftDay(today, -1);
   const pause = windowOf(series, shiftDay(end, -(ADS.pause_window_days - 1)), end);
   if (
     pause.measured_days >= ADS.min_measured_days &&
-    pause.roas !== null &&
-    pause.roas < ADS.pause_roas_below
+    losesMoney(pause, margin) &&
+    !couldBeChance(
+      pause,
+      "loses",
+      margin?.high_bp ?? WHOLE_BP,
+      averageOrder([series]) ?? order_value_minor,
+    )
   ) {
     return { change: "pause", window: pause, window_days: ADS.pause_window_days };
   }
   const raise = windowOf(series, shiftDay(end, -(ADS.raise_window_days - 1)), end);
-  if (
-    raise.measured_days >= ADS.min_measured_days &&
-    raise.roas !== null &&
-    raise.roas >= ADS.raise_roas_at_least
-  ) {
+  if (raise.measured_days >= ADS.min_measured_days && wins(raise, margin)) {
     return {
       change: "raise_budget",
       share: ADS.raise_share,
@@ -367,6 +429,7 @@ export async function loadCampaignSeries(
       dimensions: metricObservations.dimensions,
       period_date: metricObservations.period_date,
       value_minor: metricObservations.value_minor,
+      value_num: metricObservations.value_num,
       currency: metricObservations.currency,
     })
     .from(metricObservations)
@@ -379,6 +442,7 @@ export async function loadCampaignSeries(
         inArray(metricObservations.metric_key, [
           "ad_spend.campaign.daily",
           "ad_purchase_value.campaign.daily",
+          "ad_purchases.campaign.daily",
         ]),
         gte(metricObservations.period_date, from),
         lte(metricObservations.period_date, to),
@@ -386,6 +450,7 @@ export async function loadCampaignSeries(
     );
   const byCampaign = new Map<string, CampaignSeries & { byDate: Map<string, CampaignDay> }>();
   for (const r of rows) {
+    if (r.metric_key === "ad_purchases.campaign.daily") continue; // a count: joined below
     const ref = r.dimensions?.campaign_ref;
     if (!ref || r.value_minor === null || !r.currency) continue;
     const platform = platformOf.get(r.connection_id) ?? "meta";
@@ -404,11 +469,18 @@ export async function loadCampaignSeries(
       date: r.period_date,
       spend_minor: 0,
       value_minor: 0,
+      orders: null,
     };
     if (r.metric_key === "ad_spend.campaign.daily") day.spend_minor = r.value_minor;
     else day.value_minor = r.value_minor;
     series.byDate.set(r.period_date, day);
     byCampaign.set(key, series);
+  }
+  for (const r of rows) {
+    if (r.metric_key !== "ad_purchases.campaign.daily" || r.value_num === null) continue;
+    const key = `${platformOf.get(r.connection_id) ?? "meta"}:${r.dimensions?.campaign_ref ?? ""}`;
+    const day = byCampaign.get(key)?.byDate.get(r.period_date);
+    if (day) day.orders = Number(r.value_num);
   }
   return [...byCampaign.values()].map(({ byDate, ...s }) => ({
     ...s,
@@ -416,6 +488,14 @@ export async function loadCampaignSeries(
     days: [...byDate.values()].filter((d) => d.spend_minor > 0),
   }));
 }
+
+/** Why no more spend is suggested while the business's margin isn't on record. */
+export const NO_MARGIN_NO_SPEND =
+  "your margin isn't on record, so I can't tell where your ads break even and won't suggest more spend";
+
+/** Why a campaign whose money points one way is still left alone. */
+export const TOO_FEW_SALES =
+  "it has brought too few sales so far to tell a real difference from chance";
 
 const roasWord = (r: number | null) => (r === null ? "-" : r.toFixed(2));
 
@@ -432,6 +512,7 @@ interface AdContext {
   month: string;
   campaigns: CampaignSeries[];
   ceiling: Awaited<ReturnType<typeof monthlyAdCeiling>>;
+  margins: AdMargins;
   existing: Set<string | null>;
   /** "<platform>:<campaign_ref>" of every campaign a ScaleX pause was executed on. */
   pausedBySyb: Set<string>;
@@ -508,6 +589,7 @@ async function adContext(
     month: today.slice(0, 7),
     campaigns,
     ceiling: await monthlyAdCeiling(profileId),
+    margins: await loadAdMargins(profileId),
     existing,
     pausedBySyb,
     freshPlatforms,
@@ -614,8 +696,22 @@ async function recordAdChange(
     change.change === "resume"
       ? `${fmt(w.spend_minor)} spent, ${fmt(w.value_minor)} in ${pw.value}, over its last ${w.measured_days} active days up to ${change.last_spend_date}: return on ad spend ${roasWord(w.roas)}. It has spent nothing for ${change.quiet_days} days since.`
       : `${fmt(w.spend_minor)} spent, ${fmt(w.value_minor)} in ${pw.value}, over ${w.measured_days} measured days: return on ad spend ${roasWord(w.roas)}`;
+  // Break-even (M-3): what comes back counts at the margin; as it stands when none is known.
+  const margin = ctx.margins.of(c);
+  const asked: WhyAsked =
+    change.change === "pause"
+      ? "pause"
+      : change.change !== "lower_budget" && earnsMoreSpend(w, margin)
+        ? "more"
+        : "asked";
+  const keptMinor =
+    margin === null
+      ? w.value_minor
+      : scaleMinorBy(w.value_minor, Math.max(0, margin.high_bp), 10_000);
   const monthlyLoss =
-    w.measured_days > 0 ? scaleMinorBy(w.spend_minor - w.value_minor, 30, w.measured_days) : 0;
+    w.measured_days > 0 ? scaleMinorBy(w.spend_minor - keptMinor, 30, w.measured_days) : 0;
+  const even = margin === null ? null : breakEvenReturn(margin.high_bp);
+  const evenLow = margin === null ? null : breakEvenReturn(margin.low_bp);
   const sharePct =
     change.change === "pause" || change.change === "resume" ? 0 : Math.round(change.share * 100);
   // A resume brings back its whole average day; a budget change moves it by the share.
@@ -637,6 +733,7 @@ async function recordAdChange(
         source_field: null,
         sensitivity: "medium",
       },
+      ...whyAssumptions(w, margin, asked),
       {
         statement:
           platform === "google"
@@ -651,7 +748,9 @@ async function recordAdChange(
       case: "base",
       statement:
         change.change === "pause"
-          ? `About ${fmt(Math.max(0, monthlyLoss))} a month stops going out beyond what ${pw.name} says comes back.`
+          ? margin === null
+            ? `About ${fmt(Math.max(0, monthlyLoss))} a month stops going out beyond what ${pw.name} says comes back.`
+            : `About ${fmt(Math.max(0, monthlyLoss))} a month stops being lost: the spend beyond the margin on what ${pw.name} says comes back.`
           : change.change === "resume"
             ? `About ${fmt(deltaDaily * 30)} a month in spend again, with about ${attributed} in attributed purchases if it returns as it did before it stopped.`
             : change.change === "raise_budget"
@@ -660,7 +759,7 @@ async function recordAdChange(
       profit_delta_monthly: null,
       formula:
         change.change === "pause"
-          ? `(${fmt(w.spend_minor)} − ${fmt(w.value_minor)}) ÷ ${w.measured_days} days × 30`
+          ? `(${fmt(w.spend_minor)} − ${fmt(w.value_minor)}${margin === null ? "" : ` × ${marginPoints(Math.max(0, margin.high_bp))}%`}) ÷ ${w.measured_days} days × 30`
           : change.change === "resume"
             ? `${fmt(dailySpend)} a day × 30 × ROAS ${roasWord(w.roas)}`
             : `${fmt(dailySpend)} a day × ${sharePct}% × 30 × ROAS ${roasWord(w.roas)}`,
@@ -691,12 +790,7 @@ async function recordAdChange(
       profit_delta_monthly: null,
       formula: null,
     },
-    breakeven_condition:
-      change.change === "pause" || change.change === "resume"
-        ? "a return on ad spend of 1.0: the campaign paying for itself"
-        : change.change === "raise_budget"
-          ? "the extra spend returning at least what it costs"
-          : "the spend you cut returning less than it cost",
+    breakeven_condition: breakEvenCondition(margin, asked),
   };
   const row = await createProposal({
     profile_id: ctx.profileId,
@@ -737,6 +831,8 @@ async function recordAdChange(
         value_minor: w.value_minor,
         currency: c.currency,
         roas: w.roas,
+        // What it was judged by: two figures when two margins are on record (M-3).
+        break_even: margin === null ? null : { from: even, to: evenLow, offer: margin.offer },
         arithmetic,
         ...(platform === "meta" ? {} : { platform }),
         attribution: pw.attribution,
@@ -781,7 +877,10 @@ export async function proposeAdChanges(
     out.skipped.push({ ref: "profile", reason: ctx.skip });
     return out;
   }
+  const orderIn = (currency: string) =>
+    averageOrder(ctx.campaigns.filter((s) => s.currency === currency));
   for (const c of ctx.campaigns) {
+    const margin = ctx.margins.of(c);
     if (isStopped(c, ctx.today)) {
       // A stopped campaign is never paused or raised: only, when it earned it, resumed.
       if (!ctx.freshPlatforms.has(c.platform ?? "meta")) {
@@ -791,11 +890,16 @@ export async function proposeAdChanges(
         });
         continue;
       }
-      const resume = resumeFor(c, ctx.today);
+      const resume = resumeFor(c, ctx.today, margin);
       if (!resume) {
         out.skipped.push({
           ref: c.campaign_ref,
-          reason: "stopped, and its last active weeks don't call for switching it back on",
+          reason:
+            margin === null
+              ? `stopped, and ${NO_MARGIN_NO_SPEND}`
+              : resumeFor(withoutOrders(c), ctx.today, margin)
+                ? `stopped, and ${TOO_FEW_SALES}`
+                : "stopped, and its last active weeks don't call for switching it back on",
         });
         continue;
       }
@@ -804,9 +908,14 @@ export async function proposeAdChanges(
       else out.skipped.push(result.skipped);
       continue;
     }
-    const change = adChangeFor(c, ctx.today);
+    const change = adChangeFor(c, ctx.today, margin, orderIn(c.currency));
     if (!change) {
-      out.skipped.push({ ref: c.campaign_ref, reason: "nothing the measured days call for" });
+      out.skipped.push({
+        ref: c.campaign_ref,
+        reason: adChangeFor(withoutOrders(c), ctx.today, margin)
+          ? TOO_FEW_SALES
+          : `nothing the measured days call for${margin === null ? ` (${NO_MARGIN_NO_SPEND})` : ""}`,
+      });
       continue;
     }
     const result = await recordAdChange(ctx, c, change);
@@ -820,8 +929,8 @@ export async function proposeAdChanges(
  * Feature 36: the change the owner asked for from the campaign simulator,
  * through the same gates as the generator's own — the watch, dedupe,
  * suppression, the spend guard and the hard limits — with the simulated
- * scenario attached. The generator's thresholds (pause below 1.0, raise at
- * 3.0) say what I'd suggest unprompted; an owner's own ask still needs the
+ * scenario attached. The generator's lines (pause below break-even, raise at
+ * 1.25 times it) say what I'd suggest unprompted; an owner's own ask still needs the
  * 14 measured days every ad proposal needs. Nothing executes (rule 12).
  */
 export async function proposeRequestedAdChange(

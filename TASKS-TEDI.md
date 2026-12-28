@@ -225,19 +225,48 @@ From the messages of 27 December, 15:23 to 15:35 (and the thread under "most of 
 
 - [ ] 106. Instagram's own window still says "SYB-IG": that is the app's name in Meta's developer
       dashboard, so the owner changes it there. No code
-- [ ] 107. Step-by-step pictures of what to press when connecting (their users: gym owners). The
+- [x] 107. Step-by-step pictures of what to press when connecting (their users: gym owners). The
       walkthroughs of TASKS-MARKETING G-1 to G-6 in the worktree SYB-tedi-plan
 - [ ] 108. Connecting Instagram for posting stops on Instagram's page "Insufficient De…" (cut off in
       the picture; read as "Insufficient Developer Role", not confirmed). If so, the Instagram account
       has to be added as a tester of the app and accept, or the app has to pass Meta's review
 - [x] 109. Lex answers in one or two short sentences, with "Longer version" beside "Do it with Lex"
       that sends those words as the owner's message (`lib/chat/longer.ts`)
-- [ ] 110. Setting up the account asks for Lex's name and how he should work and talk. The name exists
+- [x] 110. Setting up the account asks for Lex's name and how he should work and talk. The name exists
       in Settings (97); the step in the set-up and the way of talking are not built
 - [ ] 111. Their idea ("maybe"): show ScaleX as many agents with one head agent, Lex, who reports
 - [x] 112. Lex's box ran over the line under the top bar.
 - [x] 113. The box opened last lies on top: notifications over Lex.
 - [x] 114. Lex's box slides away when closed.
+
+## New from #tedi, #tasks, #dev-team and the forums (read 28 December 2026)
+
+Listed to the owner on 28 December; none starts before they say which.
+
+- [ ] 115. The connection guides show real screenshots, not drawings; "Done" moves to the next, back and forth
+- [ ] 116. "Set up the store-changes app in Shopify" is always open
+- [ ] 117. When Shopify's store-changes connection is refused, say what to do, not a list of permission codes
+- [ ] 118. The green "connected" slowly grows and shrinks (still for people who turned motion off)
+- [ ] 119. TikTok can be connected (its row says "Not available yet"; cause not checked)
+- [ ] 120. Lex connects accounts for the owner by using a browser while they watch
+- [ ] 121. ScaleX finds the business's Instagram, Facebook and TikTok itself and asks "is this you?"
+- [ ] 122. Content funnels for a business, videos and account activity at the top
+- [ ] 123. The best account settings for reach on each platform, checked on the business's accounts
+- [ ] 124. A field for how the owner wants their social media and videos to look
+- [ ] 125. A "CRM agent" (needs a decision on what it is)
+- [ ] 126. The owner sees Lex go to the page and make the change, and confirms before anything is sent
+- [ ] 127. "A row with no name" says what is missing and what to fill in
+- [ ] 128. The middle mouse button opens anything that leads to a page in a new tab
+- [ ] 129. Downloads as Excel or PDF with the ScaleX brand, not .csv
+- [ ] 130. "Started trading" in plainer words
+- [ ] 131. A watching period of 2 weeks too (the project's rule says 4 to 8: the owner's yes is needed)
+- [ ] 132. Landing page: "See how it works" glides instead of jumping
+- [ ] 133. Landing page: "Leaking" fades to "Paused"
+- [ ] 134. An animation when the language changes
+- [ ] 135. Landing page: what happens if a business is too big
+- [ ] 136. A phone app in the app stores
+- [ ] 137. A button to ask for a custom feature and its price
+- [ ] 138. A short list of the features on hold
 
 ## Waiting on them
 
