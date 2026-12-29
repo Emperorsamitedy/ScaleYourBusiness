@@ -500,7 +500,6 @@
   background: var(--paper);
   color: var(--sheet-ink);
   border: 1px solid var(--sheet-ink);
-  border-top: 3px solid var(--live-rule);
   --ink: var(--sheet-ink);
   --mut: var(--sheet-ink-2);
   animation: ui-toast-in var(--d-move) var(--ease-out);
@@ -513,6 +512,11 @@
   padding: 0 16px;
   border-bottom: 1px solid var(--rule);
   color: var(--sheet-ink-2);
+}
+/* While the field has the keyboard, its line and its glass are in ink. */
+.ui-palette-field:has(input:focus) {
+  border-bottom-color: var(--sheet-ink);
+  color: var(--sheet-ink);
 }
 .ui-palette-x {
   flex: none;
@@ -527,7 +531,7 @@
   color: var(--sheet-ink);
   font: inherit;
   font-size: 16px;
-  /* the one field always holds the focus: the caret says so */
+  /* the caret says it has the focus, and the line under it (above) */
   outline: none;
 }
 .ui-palette-field input::placeholder {
@@ -605,7 +609,7 @@
     height: 100dvh;
     max-height: none;
     border: 0;
-    border-top: 3px solid var(--live-rule);
+    border-radius: 0; /* it is the whole screen */
   }
   /* no keyboard to hint at */
   .ui-palette-foot {

@@ -131,29 +131,35 @@
 .cn-table tbody tr.on > * {
   background: var(--inset);
 }
-/* Connected: the word, and under it when it was last read. It breathes: scale
-   only, so nothing beside it moves; still while it is off the screen
-   (LiveWord.tsx) and for people who turned motion off. */
+/* Connected: the word, and under it when it was last read. It breathes from its
+   middle: a transform only, so nothing beside it moves; still while it is off
+   the screen (LiveWord.tsx) and for people who turned motion off.
+   Its edges travel about 2 px in 1.8 s, far less than a pixel a frame, so any
+   rounding shows as a stop and a step (146). It has a layer of its own, or the
+   letters are set again on the pixel grid in every frame; and it is turned by
+   an angle nobody can see, or a picture that lies square to the grid is drawn
+   at rounded places. */
 .cn-live {
   display: inline-block;
+  will-change: transform;
   animation: cn-breathe 3.6s ease-in-out infinite;
   animation-play-state: paused;
-  /* It grows away from the edge it stands on. */
-  transform-origin: left center;
-}
-.cn-last > .cn-live {
-  transform-origin: right center;
 }
 .cn-live[data-seen] {
   animation-play-state: running;
 }
 @keyframes cn-breathe {
+  from,
+  to {
+    transform: scale(1) rotate(0.03deg);
+  }
   50% {
-    transform: scale(1.06);
+    transform: scale(1.06) rotate(0.03deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .cn-live {
+    will-change: auto;
     animation: none;
   }
 }
@@ -887,9 +893,6 @@
   }
   .cn-table td.cn-last:empty {
     display: none;
-  }
-  .cn-last > .cn-live {
-    transform-origin: left center;
   }
   .cn-last > .cn-quiet {
     margin-left: 0;

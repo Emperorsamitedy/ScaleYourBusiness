@@ -986,6 +986,53 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
   );
 }
 
+/**
+ * Settings' second stack: the weekly summary with the modules under it
+ * (TASKS-TEDI 151). It keeps its place while they are read; when neither
+ * could be, it is not there at all and the first stack takes the whole width.
+ */
+export function SwitchesColumn({
+  summary,
+  modules,
+  failed,
+  unsaved,
+  save,
+  onChanged,
+}: {
+  summary: SummaryView | null;
+  modules: ModulesView | null;
+  /** The modules couldn't be read just now; ones read before stay on the page. */
+  failed: boolean;
+  /** The card whose last switch didn't save. */
+  unsaved: "modules" | "summary" | null;
+  save: (card: "modules" | "summary", body: Record<string, unknown>) => void;
+  onChanged: () => void;
+}) {
+  const s = useTranslations("settings");
+  if (failed && !summary && !modules) return null;
+  return (
+    <div className="wt-settings-col">
+      {summary && (
+        <SummaryCard
+          summary={summary}
+          unsaved={unsaved === "summary"}
+          onToggle={(enabled) => save("summary", { enabled })}
+          onWarnings={(warnings) => save("summary", { warnings })}
+          onChanged={onChanged}
+        />
+      )}
+      {modules && (
+        <ModulesCard
+          modules={modules}
+          unsaved={unsaved === "modules"}
+          onToggle={(module, enabled) => save("modules", { module, enabled })}
+        />
+      )}
+      {!modules && !failed && <p className="wt-wait">{s("loading")}</p>}
+    </div>
+  );
+}
+
 function Frame({
   title,
   notes,
@@ -1009,6 +1056,11 @@ function Frame({
  * notifications and the modules, on the same APIs. Deleting the business is
  * the last line of the page. The list and that line stand even when the
  * switches can't be read.
+ *
+ * Two stacks side by side, each its own column (TASKS-TEDI 151), so a card
+ * that is long, open or missing moves only the cards under it. On a narrower
+ * screen the second stack follows the first: the order in the page is always
+ * the order on screen.
  */
 export function WatchSettingsScreen({
   assistant,
@@ -1094,31 +1146,21 @@ export function WatchSettingsScreen({
           </ul>
           {assistant !== null && <AssistantCard {...assistant} />}
           <PhoneAlertsCard />
-          {modules && (
-            <ModulesCard
-              modules={modules}
-              unsaved={unsaved === "modules"}
-              onToggle={(module, enabled) => void save("modules", { module, enabled })}
-            />
-          )}
         </div>
-        {summary && (
-          <SummaryCard
-            summary={summary}
-            unsaved={unsaved === "summary"}
-            onToggle={(enabled) => void save("summary", { enabled })}
-            onWarnings={(warnings) => void save("summary", { warnings })}
-            onChanged={() => void load()}
-          />
-        )}
+        <SwitchesColumn
+          summary={summary}
+          modules={modules}
+          failed={failed}
+          unsaved={unsaved}
+          save={(card, body) => void save(card, body)}
+          onChanged={() => void load()}
+        />
       </div>
-      {failed ? (
+      {failed && (
         <>
           <p className="wt-wait">{t("failed.lede")}</p>
           <Retry />
         </>
-      ) : (
-        !modules && <p className="wt-wait">{s("loading")}</p>
       )}
       <p className="wt-delete">
         <Link href="/settings/data">{nav("erasure")}</Link>

@@ -55,15 +55,28 @@ export function closedLists(b: BankLists): Set<string> {
  * these values and no other: words can pick one, never stand in for one.
  */
 const CLOSED: ReadonlySet<string> = closedLists(bank as unknown as BankLists).add("offer_kind");
-/** "__offers__": the options are the person's own records, and the answer is a record's id. */
-const OWN_RECORDS = /^__\w+__$/;
+const DECIDING = new Set<string>();
+for (const q of (bank as unknown as BankLists).questions) comparedFields(q.condition, DECIDING);
+
+/**
+ * Pure: whether an option of this field, "other" aside, decides what is asked
+ * next. Such a list can hold own words, but an option read from them is never
+ * passed over by a press of Next (TASKS-TEDI 152).
+ */
+export const decidesNext = (field: string): boolean => DECIDING.has(field);
+
+/**
+ * Pure: "__offers__": whether the options are the person's own things. The answer is a
+ * record's id, "all of them" (ALL_CODE), or words, which no reader takes for an id.
+ */
+export const ofOwnThings = (spec: { vocabulary_id?: string }): boolean =>
+  /^__\w+__$/.test(spec.vocabulary_id ?? "");
 
 /** Pure: whether this choice can hold words of the person's own. A yes or no can't. */
 export function takesOwnWords(spec: Pick<InputSpec, "type" | "vocabulary_id">): boolean {
   return (
     (spec.type === "single_select" || spec.type === "multi_select") &&
     spec.vocabulary_id !== undefined &&
-    !CLOSED.has(spec.vocabulary_id) &&
-    !OWN_RECORDS.test(spec.vocabulary_id)
+    !CLOSED.has(spec.vocabulary_id)
   );
 }

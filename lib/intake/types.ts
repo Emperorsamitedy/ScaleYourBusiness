@@ -29,13 +29,21 @@ export interface IntakeQuestion {
   allow_unknown: boolean;
   /**
    * Words no option fits can be the answer themselves (TASKS-TEDI 100). Absent
-   * on a yes or no, and on a list of the person's own records.
+   * on a yes or no, and where the answer decides what is asked next.
    */
   own_words?: true;
+  /** With own_words: an option of this list decides what is asked next (lib/intake/closed-lists). */
+  decides_next?: true;
   /** "Lex, check it yourself" is offered beside "Not sure" (TASKS-TEDI 101). */
   can_look_up?: true;
   /** For entity_list: "None" is a real answer here, and is offered (TASKS-TEDI 74). */
   allow_none?: true;
+  /**
+   * For entity_list: one answer in the person's own words comes first, and the
+   * rows after it (TASKS-TEDI 153). `said`: what they wrote before taking the
+   * answer back, to write on from.
+   */
+  in_words?: { example: string; said: string | null };
   /** ScaleX knows enough to suggest an answer, and "Suggest one" is offered (TASKS-TEDI 75). */
   can_suggest?: true;
   /** ScaleX looks for the pages this question asks about and shows them for a yes (lib/own-pages). */
@@ -410,6 +418,8 @@ export interface ChangeCard {
     | {
         kind: "rows";
         rows: StoredRow[];
+        /** The list's answer in the person's own words, when it has one. */
+        words: string | null;
         /** Set when one row was opened: the field pressed. The list itself then stays as it is. */
         field: string | null;
         /** Rows can be taken off this list. */

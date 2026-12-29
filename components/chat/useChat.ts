@@ -27,6 +27,7 @@ import { upsertCard } from "./chat-view";
 import type { ShowPress, ShowingView } from "../../lib/assistant/show";
 import type { Arrival, PressResult } from "./lex-show-model";
 import { mergeShowing, pressResult, readAgainIn } from "./lex-show-model";
+import { STOP_CHANGED } from "../execution/stop-model";
 
 export type ChatState =
   | { phase: "loading" }
@@ -94,6 +95,16 @@ export function withoutFailed(turns: readonly Turn[]): Turn[] {
   const before = turns[turns.length - 2];
   const cut = before && before.role === "owner" && before.id.startsWith("tmp-") ? 2 : 1;
   return turns.slice(0, turns.length - cut);
+}
+
+/** Pure: whether a change just made stopped everything or started it again: both are made on the stop. */
+export function movedTheStop(card: Pick<ChangeCardView, "status" | "link"> | null): boolean {
+  return card?.status === "applied" && card.link.endsWith("focus=emergency-stop");
+}
+
+/** Whatever shows the stop reads it again: the bar never offers to stop what Lex has stopped. */
+function tellTheStop(card: ChangeCardView | null): void {
+  if (movedTheStop(card)) window.dispatchEvent(new CustomEvent(STOP_CHANGED));
 }
 
 export interface Chat {
@@ -222,6 +233,7 @@ export function useChatCore(lazy = false): SharedChat {
     const result = pressResult(status, j);
     const fresh = Array.isArray(j.showing) ? j.showing : [];
     const card = j.change ?? null;
+    tellTheStop(card);
     setState((cur) =>
       cur.phase === "ready"
         ? {
@@ -295,6 +307,7 @@ export function useChatCore(lazy = false): SharedChat {
   }, []);
 
   const onChanged = useCallback((card: ChangeCardView) => {
+    tellTheStop(card);
     setState((cur) =>
       cur.phase === "ready" ? { ...cur, cards: upsertCard(cur.cards, card) } : cur,
     );
@@ -351,6 +364,7 @@ export function useChatCore(lazy = false): SharedChat {
         proposal = j.proposal_id ?? null;
         card = j.change ?? null;
         made = j.showing ?? [];
+        tellTheStop(card);
       } catch {
         // Unreachable server: `failed` says so below.
       }

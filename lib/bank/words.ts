@@ -24,7 +24,12 @@ import { factWords } from "./fact-words";
 export interface OverlayWords {
   questions?: Record<
     string,
-    { prompt?: string; help_text?: string; option_labels?: Record<string, string> }
+    {
+      prompt?: string;
+      help_text?: string;
+      in_words?: string;
+      option_labels?: Record<string, string>;
+    }
   >;
   entity_schemas?: Record<
     string,
@@ -40,6 +45,8 @@ export interface BankWords {
   prompt(questionId: string, en: string): string;
   /** What a question's "i" says, or null when the bank has none. */
   help(questionId: string, en: string | null): string | null;
+  /** The example of an answer in the person's own words, on a list that takes one. */
+  inWords(questionId: string, en: string): string;
   /**
    * An option's label: the question's own option_labels first, then the
    * vocabulary's words, then `en` (the bank's option label, or the
@@ -68,6 +75,10 @@ export function bankWords(locale: AppLocale, overlay: OverlayWords | null): Bank
     help: (id, en) => {
       if (en === null || en.trim() === "") return null;
       const t = o?.questions?.[id]?.help_text;
+      return present(t) ? t : en;
+    },
+    inWords: (id, en) => {
+      const t = o?.questions?.[id]?.in_words;
       return present(t) ? t : en;
     },
     option: (vocabularyId, code, en, questionId) => {

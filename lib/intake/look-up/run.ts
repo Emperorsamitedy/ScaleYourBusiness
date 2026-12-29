@@ -22,6 +22,7 @@ import type { LookUpFound } from "../../../db/schema";
 import { fieldRecords, offers, questionLookups } from "../../../db/schema";
 import { loadBankWords } from "../../bank/words";
 import { displaySourceKind, isMeasuredSource, measuredProvider } from "../../connectors/measured";
+import { ALL_CODE } from "../../core/enum-value";
 import type { FieldStatus } from "../../core/field-status";
 import { logSafeError } from "../../core/log-safe";
 import { withinRateLimit } from "../../core/rate-limit";
@@ -380,7 +381,8 @@ export async function runLookUps(
     const inWordsOf = async (w: typeof words) => ({
       prompt: w.prompt(q.id, english(q.prompt) ?? q.id),
       help: w.help(q.id, english(q.help_text)),
-      options: await optionsFor(profileId, input, w, q.id),
+      // A page can name one of their products; only they can say "all of them".
+      options: (await optionsFor(profileId, input, w, q.id)).filter((o) => o.code !== ALL_CODE),
     });
     asPage.set(q.id, {
       id: q.id,

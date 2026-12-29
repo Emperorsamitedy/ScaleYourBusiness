@@ -1,7 +1,7 @@
 {
-  "about": "French words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "French words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "fr-FR",
-  "bank_version": "1.15.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "Quel est le nom de l’entreprise ?",
@@ -171,7 +171,8 @@
     },
     "1.4.1.3": {
       "prompt": "Qui vous fournit vos produits, ou les matériaux avec lesquels vous les fabriquez ?",
-      "help_text": "Les entreprises ou les personnes à qui vous achetez des marchandises ou des matières, une ligne pour chacune ; commencez par celles dont vous ne pourriez pas vous passer. Votre fournisseur d’accès à internet, votre comptable et votre bailleur n’ont pas leur place ici. Si vous n’achetez à personne, choisissez « Aucun »."
+      "help_text": "Les entreprises ou les personnes à qui vous achetez des marchandises ou des matières ; commencez par celles dont vous ne pourriez pas vous passer. Votre fournisseur d’accès à internet, votre comptable et votre bailleur n’ont pas leur place ici. Si vous n’achetez à personne, choisissez « Aucun ».",
+      "in_words": "Par exemple : presque tout vient de Nord Grossiste, et une imprimerie du quartier fabrique les boîtes."
     },
     "1.4.1.4": {
       "prompt": "L’entreprise fabrique-t-elle ou personnalise-t-elle elle-même certains de ses produits ?",

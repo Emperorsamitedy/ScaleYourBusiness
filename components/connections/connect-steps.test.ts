@@ -74,7 +74,7 @@ describe("a connection's opening", () => {
   it("the steps are the filled button only where a key has to be fetched first", () => {
     expect(opening("ga4", false)).toContain('class="next cn-how"');
     // Signing in is on the card itself, and once open the walk has the filled one.
-    expect(opening("instagram", false)).toContain('class="ghost cn-how"');
+    expect(opening("google_ads", false)).toContain('class="ghost cn-how"');
     expect(opening("ga4", true)).toContain('class="ghost quiet cn-how"');
   });
 
@@ -87,6 +87,30 @@ describe("a connection's opening", () => {
     expect(open).toContain(C.guides.bank.done.name);
     // A picture's words are said too, never left as a key.
     expect(open).not.toContain("say:");
+  });
+
+  it("asks Instagram's own question first, and counts and shows no steps before the answer", () => {
+    for (const open of [false, true]) {
+      const html = opening("instagram", open);
+      expect(html).toContain(C.guides.ig.ask.question);
+      expect(html).toContain("THE BOX");
+      expect(html).not.toMatch(/About \d+ steps/);
+      expect(html).not.toContain(C.guides.ig.account.name);
+      expect(html).not.toContain("cn-how");
+      expect(html).toContain('data-steps="shut"');
+    }
+    expect(opening("google_ads", false)).not.toContain('class="gq"');
+  });
+
+  it("whoever is sent to a step sees it, answered or not", () => {
+    const html = drawn(WithSteps, {
+      id: "instagram",
+      steps: { ...steps(true), asked: { step: { id: "sign_in", n: 4 }, round: 1 } },
+      children: "THE BOX",
+    });
+    expect(html).not.toContain(C.guides.ig.ask.question);
+    expect(html).toContain('data-steps="open"');
+    expect(html).toContain("About 6 steps.");
   });
 
   it("asks for no computer where a phone will do", () => {

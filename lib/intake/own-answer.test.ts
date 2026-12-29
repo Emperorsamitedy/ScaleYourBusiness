@@ -6,8 +6,9 @@ import { MAX_OWN_WORDS, ownWordsIn, tidyWords } from "../core/enum-value";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "../parser/coerce";
 import { valueSaysUnknown } from "./basis";
-import { closedLists, takesOwnWords } from "./closed-lists";
+import { closedLists, decidesNext, takesOwnWords } from "./closed-lists";
 import {
+  UNSURE,
   afterReading,
   namedOptions,
   ownAnswer,
@@ -16,6 +17,7 @@ import {
   plainly,
   saysAnything,
   unknownOption,
+  unsureOffer,
 } from "./own-answer";
 import { saysLookItUp } from "./said-words";
 import bank from "../../specs/question-bank-v1.json";
@@ -81,11 +83,11 @@ describe("words that are an option already", () => {
 });
 
 describe("which choices can hold own words", () => {
-  it("a list of ours can; a yes or no, the person's own records and an offer's kind can't", () => {
+  it("a list of ours can, and one of the person's own things; a yes or no and an offer's kind can't", () => {
     expect(takesOwnWords(ONE)).toBe(true);
     expect(takesOwnWords(MANY)).toBe(true);
     expect(takesOwnWords({ type: "boolean" })).toBe(false);
-    expect(takesOwnWords({ type: "single_select", vocabulary_id: "__offers__" })).toBe(false);
+    expect(takesOwnWords({ type: "single_select", vocabulary_id: "__offers__" })).toBe(true);
     expect(takesOwnWords({ type: "single_select", vocabulary_id: "offer_kind" })).toBe(false);
     expect(takesOwnWords({ type: "text" })).toBe(false);
   });
@@ -142,9 +144,11 @@ describe("own words on their way in", () => {
     });
   });
 
-  it("are refused where a record's id is read, when empty and when too long", () => {
+  it("are kept beside the person's own things, and refused when empty and when too long", () => {
     const records: InputSpec = { type: "single_select", vocabulary_id: "__offers__" };
-    expect(take(records, ownAnswer("the mug"))).toMatchObject({ code: "unknown_option" });
+    expect(take(records, ownAnswer("the gift sets"))).toMatchObject({
+      value: { code: "other", label_raw: "the gift sets" },
+    });
     expect(take(ONE, ownAnswer("?!"))).toMatchObject({ code: "expected_text" });
     expect(take(ONE, ownAnswer("a".repeat(MAX_OWN_WORDS)))).toMatchObject({ ok: true });
     expect(take(ONE, ownAnswer("a".repeat(MAX_OWN_WORDS + 1)))).toMatchObject({
@@ -188,7 +192,7 @@ describe("own words on their way out", () => {
 describe("what Next does with typed words", () => {
   const one = (text: string, over = {}) => ({
     ...{ type: "single_select", text, offered: PAYS, picked: [], takesUnknown: true },
-    ...{ ownWords: true, canLookUp: true, ...over },
+    ...{ ownWords: true, canLookUp: true, decidesNext: false, ...over },
   });
   const many = (text: string, picked: string[]) => one(text, { type: "multi_select", picked });
   const FREE = { words: "it's free", codes: ["business_pays"], whole: true };
@@ -204,22 +208,25 @@ describe("what Next does with typed words", () => {
     expect(ownStep(one("a".repeat(MAX_OWN_WORDS + 1)), null)).toEqual({ do: "too_long" });
   });
 
-  it("an option that was read is only pressed; the next Next records it", () => {
-    expect(afterReading(one("it's free"), "options")).toEqual({ do: "check" });
-    const checked = one("it's free", { picked: ["business_pays"] });
-    expect(ownStep(checked, FREE)).toEqual({ do: "send", codes: ["business_pays"], words: null });
+  it("an option that was read is only offered; Next records the words, never the option", () => {
+    expect(afterReading(one("it's free"), "options")).toEqual({ do: "offer" });
+    expect(ownStep(one("it's free"), FREE)).toEqual({ do: "send", codes: [], words: "it's free" });
     // Other words since: they are read anew.
     const changed = one("it's free on Sundays", { picked: [] });
     expect(ownStep(changed, FREE)).toEqual({ do: "read", words: "it's free on Sundays" });
   });
 
-  it("several: what was read joins the ticks, words it doesn't cover stay, a tick taken off stands", () => {
-    const part = { words: "us, and by bike", codes: ["business_pays"], whole: false };
+  it("several: the ticks are the person's own, and the words stay beside them", () => {
     const ticked = ["customer_pays", "business_pays"];
-    expect(ownStep(many(part.words, ticked), part)).toEqual({
+    expect(ownStep(many("it's free", ticked), FREE)).toEqual({
       do: "send",
       codes: ticked,
-      words: part.words,
+      words: "it's free",
+    });
+    expect(afterReading(many("it's free", ticked), "ticked")).toEqual({
+      do: "send",
+      codes: ticked,
+      words: "it's free",
     });
     expect(ownStep(many("it's free", ["customer_pays"]), FREE)).toEqual({
       do: "send",
@@ -261,10 +268,17 @@ describe("what Next does with typed words", () => {
     expect(ownStep(closed, null, "by bike")).toEqual({ do: "read", words: "by bike" });
   });
 
-  it("a closed list never sends words, also when the tick read from them is taken off", () => {
+  it("a closed list never sends words, nor an option nobody pressed", () => {
     const closed = one("it's free", { type: "multi_select", ownWords: false });
-    expect(ownStep(closed, FREE)).toEqual({ do: "not_listed" });
-    expect(ownStep({ ...closed, picked: ["business_pays"] }, FREE)).toMatchObject({ do: "send" });
+    expect(ownStep(closed, FREE)).toEqual({ do: "take_or_choose" });
+    const yes = { words: "every day", codes: ["yes"] };
+    expect(ownStep(one("every day", { type: "boolean", ownWords: false }), yes)).toEqual({
+      do: "take_or_choose",
+    });
+    const pressed = { ...closed, picked: ["business_pays"] };
+    const send = { do: "send", codes: ["business_pays"], words: null };
+    expect(ownStep(pressed, FREE)).toEqual(send);
+    expect(afterReading(pressed, "ticked")).toEqual(send);
   });
 
   it("'look it up yourself' is the hand-over to Lex, never an answer", () => {
@@ -282,7 +296,6 @@ describe("what Next does with typed words", () => {
 
   it("'not sure' is that answer, the list's own 'unsure', or nothing beside ticks", () => {
     expect(ownStep(one("not sure"), null)).toEqual({ do: "unknown" });
-    expect(afterReading(one("beats me"), "unknown")).toEqual({ do: "unknown" });
     const listed = [...PAYS, { code: "unsure", label: "I can't tell" }];
     expect(ownStep(one("not sure", { takesUnknown: false, offered: listed }), null)).toEqual({
       do: "send",
@@ -295,6 +308,39 @@ describe("what Next does with typed words", () => {
       codes: ["customer_pays"],
       words: null,
     });
+  });
+
+  it("words read as not knowing are offered as 'not sure', and Next keeps them (TASKS-TEDI 152)", () => {
+    const said = "ask my husband";
+    expect(unsureOffer(one(said), "Not sure")).toEqual({ code: UNSURE, label: "Not sure" });
+    const listed = [...PAYS, { code: "unsure", label: "I can't tell" }];
+    const own = one(said, { takesUnknown: false, offered: listed });
+    expect(unsureOffer(own, "Not sure")?.code).toBe("unsure");
+    // Beside ticks, or where it isn't taken, there is nothing to offer.
+    expect(unsureOffer(many(said, ["customer_pays"]), "Not sure")).toBeNull();
+    expect(unsureOffer(one(said, { takesUnknown: false }), "Not sure")).toBeNull();
+    const read = { words: said, codes: [UNSURE] };
+    expect(ownStep(one(said), read)).toEqual({ do: "send", codes: [], words: said });
+    expect(ownStep(one(said, { type: "boolean", ownWords: false }), read)).toEqual({
+      do: "take_or_choose",
+    });
+  });
+
+  it("where an option decides what is asked next, Next on an offer asks which it is", () => {
+    const read = { words: "it's free", codes: ["business_pays"] };
+    const deciding = one("it's free", { decidesNext: true });
+    expect(ownStep(deciding, read)).toEqual({ do: "take_or_keep" });
+    // Taken already, or nothing was offered: the words are saved.
+    const ticked = { ...deciding, type: "multi_select", picked: ["business_pays"] };
+    expect(ownStep(ticked, read)).toMatchObject({ do: "send", words: "it's free" });
+    expect(ownStep(deciding, { ...read, codes: [] })).toMatchObject({ do: "send" });
+    for (const field of ["identity.sells", "legal.entity_type"]) {
+      expect(decidesNext(field), field).toBe(true);
+    }
+    // "Other" alone is compared: its words answer the question it brings.
+    for (const field of ["fulfilment.shipping_paid_by", "identity.business_type"]) {
+      expect(decidesNext(field), field).toBe(false);
+    }
   });
 
   it("an answer opened to change and left alone is not read again", () => {

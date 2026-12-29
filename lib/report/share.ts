@@ -402,13 +402,14 @@ export function sharedView(report: ReportView, sharedAt: string): SharedReport {
 
   const factMap: ReportView["fact_map"] = {};
   for (const [key, fact] of Object.entries(report.fact_map)) {
-    if (visible(key)) factMap[key] = fact;
+    // Words written for the owner's own list can hold a supplier's phone number or prices.
+    if (visible(key) && !fact.in_words) factMap[key] = fact;
   }
   const cutoff = new Date(sharedAt).getTime();
   const history: FactHistory = {};
   for (const [key, lines] of Object.entries(report.history)) {
     if (!visible(key)) continue;
-    const kept = lines.filter((h) => new Date(h.superseded_at).getTime() <= cutoff);
+    const kept = lines.filter((h) => !h.in_words && new Date(h.superseded_at).getTime() <= cutoff);
     if (kept.length > 0) history[key] = kept;
   }
 

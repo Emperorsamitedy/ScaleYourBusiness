@@ -9,6 +9,7 @@ import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import type { ChangeCard, EntityField, IntakeQuestion } from "@/lib/intake/types";
 import { SubField } from "./controls/EntityList";
+import { OwnOffer } from "./controls/OwnAnswer";
 import { QuestionCard } from "./QuestionCard";
 
 const OWN = en.intake.own.placeholder;
@@ -71,6 +72,28 @@ describe("the field for an answer of one's own", () => {
     expect(out).toContain('value="free by bike"');
     expect(out).not.toContain('aria-pressed="true"');
     expect(out).toContain(NEXT);
+  });
+});
+
+describe("a tile that seems to say the same (TASKS-TEDI 152)", () => {
+  const offer = (whole: boolean, onKeep: (() => void) | null) =>
+    wrap(
+      createElement(OwnOffer, {
+        read: { words: "it's free", codes: ["business_pays"], value: "Business pays", whole },
+        onTake: () => {},
+        onKeep,
+      }),
+    );
+  it("is asked about, with a way to take it and a way to keep the words", () => {
+    const out = offer(true, () => {});
+    expect(out).toContain("Do you mean “Business pays”?");
+    expect(out).toContain(`>${en.intake.own.take}</button>`);
+    expect(out).toContain(`>${en.intake.own.keep}</button>`);
+    expect(offer(false, () => {})).toContain("Do you also mean “Business pays”?");
+  });
+  it("has no way to keep the words where only an option can be the answer", () => {
+    expect(offer(true, null)).toContain(`>${en.intake.own.take}</button>`);
+    expect(offer(true, null)).not.toContain(en.intake.own.keep);
   });
 });
 

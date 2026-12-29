@@ -51,6 +51,15 @@ describe("the pictures listed", () => {
     expect(shotFaults(SHOTS, { sizeOf, stepsOf, today })).toEqual([]);
   });
 
+  it("stand still: none of them is a moving picture", () => {
+    const moves = (b: Buffer) => b.includes("ANIM", 0, "latin1") && b.includes("ANMF", 0, "latin1");
+    const files = new Set(Object.values(SHOTS).flatMap((s) => Object.values(s).map((x) => x.src)));
+    for (const src of files) {
+      expect(moves(readFileSync(join(process.cwd(), "public", src))), src).toBe(false);
+    }
+    expect(moves(Buffer.from("RIFF....WEBPVP8X....ANIM....ANMF", "latin1"))).toBe(true);
+  });
+
   it("the end of a walk is ScaleX's own and takes no picture", () => {
     expect(stepsOf("stripe")).not.toContain(DONE);
   });

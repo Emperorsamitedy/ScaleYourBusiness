@@ -203,6 +203,13 @@ describe("channel_without_revenue", () => {
     await w(p, `channels.${uuid()}.revenue_monthly`, money(800_000));
     expect(await open(p, "channel_without_revenue")).toBeNull();
   });
+  it("stays quiet when no single channel was named (TASKS-TEDI 154)", async () => {
+    const p = await newProfile();
+    await w(p, "channels.primary_id", { code: "all_of_them" });
+    expect(await open(p, "channel_without_revenue")).toBeNull();
+    await w(p, "channels.primary_id", { code: "other", label_raw: "word of mouth" });
+    expect(await open(p, "channel_without_revenue")).toBeNull();
+  });
 });
 
 describe("key_person_undocumented", () => {
@@ -276,6 +283,21 @@ describe("single_supplier_top_offer", () => {
 
     await w(p, `suppliers.${s}.has_alternative`, true);
     expect(await open(p, "single_supplier_top_offer")).toBeNull();
+  });
+
+  it("holds back when the owner's own words say more than the one row (TASKS-TEDI 153)", async () => {
+    const p = await newProfile();
+    const [row] = await db
+      .insert(suppliers)
+      .values({ profile_id: p })
+      .returning({ id: suppliers.id });
+    const entity_ids = [row!.id];
+    await w(p, `suppliers.${row!.id}.name`, "Nord");
+    await w(p, "suppliers", { entity_ids, in_words: "Nord, and nine others I didn't list" });
+    expect(await open(p, "single_supplier_top_offer")).toBeNull();
+    // The words are that one name: it is a single supplier after all.
+    await w(p, "suppliers", { entity_ids, in_words: "nord." });
+    expect((await open(p, "single_supplier_top_offer"))?.kind).toBe("gap");
   });
 });
 

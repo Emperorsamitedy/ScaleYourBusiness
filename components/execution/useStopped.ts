@@ -7,7 +7,7 @@
 // the reader is not signed in to a business.
 
 import { useEffect, useState } from "react";
-import { STOP_CHANGED } from "./EmergencyStop";
+import { STOP_CHANGED } from "./stop-model";
 
 export function useStopped(enabled = true): boolean | null {
   const [halted, setHalted] = useState<boolean | null>(null);

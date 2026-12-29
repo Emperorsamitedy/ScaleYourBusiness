@@ -35,7 +35,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
 }
-.fc-list > * {
+.fc-list > *,
+.fc-all > * {
   margin-bottom: 0;
 }
 .fc-none {

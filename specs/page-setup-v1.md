@@ -51,6 +51,10 @@ steps are drawn by script and could not be read); the Instagram Help Centre
 | The form asks for a Page name and a category, and offers a bio                                                                        | false    |
 | On Instagram, a Page is connected from the profile: Edit profile, then Page, then "Create Facebook Page" or "Connect an existing Page" | true     |
 | The switch to a professional account is in the settings under Account type and tools, "Switch to professional account", then Business or Creator (Instagram's help, from search results on 2026-12-27; the page itself did not load) | false    |
+| A professional account can be switched back to a personal one at any time (Instagram's help, `https://help.instagram.com/1717693135113805`, from search results on 2026-12-29; the page itself did not load). Its statistics are then erased | false    |
+| A professional account has no "Account type and tools": in its place, under "For professionals", stands "Business tools and controls" or "Creator tools and controls" (the same help page and guides by others, from search results on 2026-12-29) | false    |
+| Switching to a professional account is free (guides by others agree; Instagram's help calls a business profile a free tool, from search results on 2026-12-29) | false    |
+| Business suits a shop or a company, Creator a person people follow (Instagram's help, `https://help.instagram.com/138925576505882`: retailers and local businesses; public figures and artists; from search results on 2026-12-29); ScaleX can post to both | false    |
 | Instagram's own guide to a business account is at `https://help.instagram.com/502981923235522` (others link it so; title not read)    | false    |
 | A private Instagram account becomes public when it turns professional                                                                 | false    |
 

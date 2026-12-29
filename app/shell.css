@@ -262,6 +262,7 @@
 /* the emergency stop: the same place on every screen, and the only red control */
 .sx-top .es-mast {
   flex: none;
+  flex-wrap: nowrap;
 }
 .sx-top .es-mast-stop {
   display: inline-flex;
@@ -884,8 +885,29 @@
   .sx-top .es-short {
     display: inline;
   }
-  .sx-top .es-mast-note {
+  /* While everything is stopped the bar also holds the way back: the language
+     switch gives it the room (it is on the language settings too). */
+  .sx-top:has(.es-mast-halted) .sx-lang {
     display: none;
+  }
+  .sx-top .es-mast-halted {
+    gap: 8px;
+  }
+  .sx-top .es-mast-state {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 2px;
+    margin: -4px 0;
+    line-height: 1.2;
+  }
+  /* Alone, the word keeps to the edge the stop kept to. */
+  .sx-top .es-mast-state:not(:has(.es-mast-why)) {
+    align-items: flex-end;
+  }
+  .sx-top .es-mast-why {
+    max-width: 24ch;
+    font-size: 12px;
   }
   /* The business's menu and the column's foot are the sheet behind "More". */
   .sx-rail {
@@ -1186,12 +1208,25 @@
   }
 }
 
+/* The narrowest phones: while everything is stopped, search gives its room too,
+   or the word and the way back ran off the edge. */
+@media (max-width: 359px) {
+  .sx-top:has(.es-mast-halted) .sx-search {
+    display: none;
+  }
+}
+
 /* step 7: the tools sit closer still, so the longest stop word fits on a
    320px phone ("Leállítás"); every control keeps its full touch size. */
 .sx-top[data-fit="7"] {
   gap: 4px;
   padding-left: 10px;
   padding-right: 10px;
+}
+/* A page in neither English nor Hungarian shows both of the switch's buttons,
+   and the second pushed the stop off a 320px phone (2026-12-29). */
+.sx-top[data-fit="7"] .sx-lang:not(:has([aria-pressed="true"])) button + button {
+  display: none;
 }
 .sx-top[data-fit="7"] .es-mast-stop {
   gap: 6px;

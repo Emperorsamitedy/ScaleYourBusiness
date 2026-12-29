@@ -59,6 +59,9 @@ import {
   detectByRules,
   isQuestion,
   liveChangeIntentLlm,
+  meansEverything,
+  meansStartAll,
+  saysNotToStop,
 } from "../assistant/intent";
 import { proposeFromChat } from "../assistant/proposal";
 import { readAnswer } from "../llm/answer";
@@ -436,9 +439,12 @@ export async function postMessage(
   if (trimmed === "") throw new ChatError("say something and I'll answer", 422);
   if (trimmed.length > 4000)
     throw new ChatError("that's longer than I can take in one message", 422);
-  // The multi-market spec §B.4: a plan's AI allowance is a hard cap.
+  const ruled = detectByRules(trimmed);
+  // The multi-market spec §B.4: a plan's AI allowance is a hard cap. The stop
+  // asks no model, so an allowance that is used up never stands before it.
+  const stops = ruled.final && ruled.change?.kind === "stop";
   try {
-    await assertWithinQuota(accountId, profileId, "llm_tokens");
+    if (!stops) await assertWithinQuota(accountId, profileId, "llm_tokens");
   } catch (error) {
     if (error instanceof QuotaError) throw new ChatError(error.message, 429);
     throw error;
@@ -449,7 +455,6 @@ export async function postMessage(
   // already have it. A "never" row is answered here, whatever the phrasing.
   // A catalogue change the rules are certain of wins; a loose catalogue match
   // ("change X to Y") does not shadow an action the map names exactly.
-  const ruled = detectByRules(trimmed);
   const action = ruled.final && ruled.change !== null ? null : recogniseAction(trimmed);
   if (action !== null) {
     const [owner] = await db
@@ -520,8 +525,11 @@ export async function postMessage(
     const waits = mustWaitForPress({
       subject: change.kind,
       routed: null,
-      acts_on_word: word.onWord,
+      // "Don't stop everything" is no yes to a stop.
+      acts_on_word: word.onWord && !(change.kind === "stop" && saysNotToStop(trimmed)),
       show_first: word.showFirst,
+      // TASKS-TEDI 150: "stop everything", typed, is the stop's own yes.
+      plain: change.kind === "resume" ? meansStartAll(trimmed) : meansEverything(trimmed),
     });
     const showing = async (row: AssistantChangeRow): Promise<ShowingView[]> =>
       word.showFirst === false

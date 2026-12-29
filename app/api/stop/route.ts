@@ -2,11 +2,15 @@
 // owner-visible half.
 //
 //   GET    /api/stop   is everything halted, since when, by whom
-//   POST   /api/stop   HALT — one click, no confirmation, no reason
-//                      required. Stopping is the safe direction.
-//   DELETE /api/stop   resume — signed in, and the screen confirms
-//                      first. Restarting is the risky direction, so
-//                      the asymmetry matches P1-44's watch override.
+//   POST   /api/stop   HALT — no sign-in and no reason required.
+//                      Stopping is the safe direction.
+//   DELETE /api/stop   resume — an owner, signed in. Restarting is the
+//                      risky direction.
+//
+// The screen asked before restarting and never before stopping, matching
+// P1-44's watch override, until the owner turned it round on 29 December
+// 2026 (TASKS-TEDI 150): it asks once before the POST, and the DELETE is one
+// press. That is the screen's; who may do which is decided here, as before.
 //
 // Reading the state needs only the profile: an owner who is halted
 // must SEE it everywhere, including in a browser that isn't signed in.

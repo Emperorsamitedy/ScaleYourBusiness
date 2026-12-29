@@ -5,6 +5,8 @@
 
 import type { GuideData } from "./guide-data";
 import { GUIDE_DATA } from "./guide-data";
+import type { Answer } from "./guide";
+import { answerWith, pathOf } from "./guide/ask";
 import type { ConnectId } from "./openings";
 import { writtenSteps } from "./openings";
 import { serverKey } from "./server-words";
@@ -77,17 +79,23 @@ export interface FixStep {
   n: number;
 }
 
-/** The step at a place, numbered as it is shown; null when there is none to go back to. */
+/**
+ * The step at a place, numbered as it is shown; null when there is none to go
+ * back to. Where the walk's question was answered so that it has no such step,
+ * it is numbered as on the other answer, which showing it then takes (useFixStep).
+ */
 export function stepAt(
   id: ConnectId,
   point: FixPoint,
   data: GuideData = GUIDE_DATA,
+  answer: Answer | null = null,
 ): FixStep | null {
   const written = POINTS[id][point];
   if (written === undefined) return null;
   const walk = data[id];
   if (walk !== undefined) {
-    const at = walk.steps.findIndex((s) => s.id === point);
+    const shown = pathOf(walk, answerWith(walk, answer, point));
+    const at = shown.steps.findIndex((s) => s.id === point);
     return at < 0 ? null : { id: point, n: at + 1 };
   }
   // The owner's own app counts its written steps from s0.

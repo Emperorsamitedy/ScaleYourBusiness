@@ -1,11 +1,40 @@
 "use client";
 
 // The field under a question's tiles for an answer none of them says
-// (TASKS-TEDI 100), and what was read from it: which tile it was taken for,
-// with a way to keep the words as they stand instead.
+// (TASKS-TEDI 100). When a tile seems to say the same, it is offered under the
+// words: the person takes it or keeps what they typed (TASKS-TEDI 152).
 
 import type { OwnRead } from "../understand";
 import { useIntakeWords } from "../words";
+
+/** The option words were read as: taken only by its button, never by Next. */
+export function OwnOffer({
+  read,
+  disabled = false,
+  onTake,
+  onKeep,
+}: {
+  read: OwnRead;
+  disabled?: boolean;
+  onTake: () => void;
+  /** Keep the words themselves; null where only an option can be the answer. */
+  onKeep: (() => void) | null;
+}) {
+  const { tr } = useIntakeWords();
+  return (
+    <p className="ix-note ix-offer" role="status">
+      <span>{tr(read.whole ? "own.offer" : "own.offerPart", { value: read.value })}</span>
+      <button type="button" className="ix-link" disabled={disabled} onClick={onTake}>
+        {tr("own.take")}
+      </button>
+      {onKeep && (
+        <button type="button" className="ix-link" disabled={disabled} onClick={onKeep}>
+          {tr("own.keep")}
+        </button>
+      )}
+    </p>
+  );
+}
 
 export function OwnAnswer({
   value,
@@ -14,7 +43,7 @@ export function OwnAnswer({
   labelledBy,
   disabled,
   read,
-  saves,
+  onTake,
   onKeepWords,
 }: {
   value: string;
@@ -22,10 +51,9 @@ export function OwnAnswer({
   onEnter: () => void;
   labelledBy: string;
   disabled: boolean;
-  /** What the words were read as, until they change. */
+  /** What the words were read as and offers, until they change. */
   read: OwnRead | null;
-  /** An answer opened to change: its button says Save, not Next. */
-  saves: boolean;
+  onTake: () => void;
   /** Record the words themselves; null where only an option can be the answer. */
   onKeepWords: (() => void) | null;
 }) {
@@ -49,21 +77,7 @@ export function OwnAnswer({
           onEnter();
         }}
       />
-      {read && (
-        <p className="ix-note" role="status">
-          {read.whole
-            ? tr(saves ? "typed.readBackSave" : "typed.readBack", {
-                said: read.words,
-                value: read.value,
-              })
-            : tr("own.readPart", { value: read.value })}
-          {onKeepWords && (
-            <button type="button" className="ix-link" disabled={disabled} onClick={onKeepWords}>
-              {tr("own.keep")}
-            </button>
-          )}
-        </p>
-      )}
+      {read && <OwnOffer read={read} disabled={disabled} onTake={onTake} onKeep={onKeepWords} />}
     </div>
   );
 }

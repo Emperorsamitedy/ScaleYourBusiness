@@ -1,7 +1,7 @@
 {
-  "about": "Hungarian words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Hungarian words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "hu-HU",
-  "bank_version": "1.15.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "Mi a vállalkozás neve?",
@@ -171,7 +171,8 @@
     },
     "1.4.1.3": {
       "prompt": "Kiktől szerzi be a termékeit vagy az alapanyagokat, amelyekből készülnek?",
-      "help_text": "Azok a cégek vagy emberek, akiktől az árut vagy az alapanyagot veszi, mindegyik külön sorban; kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő és a bérbeadó nem tartozik ide. Ha senkitől sem vásárol, válassza a „Nincs” lehetőséget."
+      "help_text": "Azok a cégek vagy emberek, akiktől az árut vagy az alapanyagot veszi; kezdje azokkal, akik nélkül nem tudna dolgozni. Az internetszolgáltató, a könyvelő és a bérbeadó nem tartozik ide. Ha senkitől sem vásárol, válassza a „Nincs” lehetőséget.",
+      "in_words": "Például: a legtöbbet a Nord Nagykertől veszem, a dobozokat pedig egy közeli nyomda készíti."
     },
     "1.4.1.4": {
       "prompt": "A vállalkozás maga készíti vagy szabja személyre bármelyik termékét?",

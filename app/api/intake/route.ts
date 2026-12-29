@@ -4,7 +4,7 @@
 //   POST /api/intake            start (or resume) a session
 //   GET  /api/intake            current state
 //   PUT  /api/intake            submit an answer  { question_id, action }
-//   PATCH /api/intake           entity rows { question_id, rows } (or interim { count })
+//   PATCH /api/intake           entity rows { question_id, rows, words? } (or interim { count })
 //
 // GET ?section=, and `section` in a PUT/PATCH body, name an area the owner
 // chose on the tile row: the next question comes from that area while it
@@ -251,6 +251,8 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
       rows?: Record<string, unknown>[];
       /** Products ticked from a reading of the site: { read_id, picks } (TASKS-TEDI 50). */
       products?: { read_id?: unknown; picks?: unknown };
+      /** A list in the person's own words, with or without rows (TASKS-TEDI 153). */
+      words?: unknown;
       section?: unknown;
       again?: unknown;
       change?: unknown;
@@ -264,6 +266,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
         body.change,
         body.rows,
         await changeFrom(body),
+        body.words,
       );
       scheduleCompetitorLookUp(session.account_id, session.profile_id);
       return NextResponse.json({ state });
@@ -279,7 +282,7 @@ export async function PATCH(request: NextRequest): Promise<NextResponse> {
         body.rows,
         parseSection(body.section),
         await requestLocale(),
-        { since: parseAgain(body.again), products: body.products ?? undefined },
+        { since: parseAgain(body.again), products: body.products ?? undefined, words: body.words },
       );
       // D109: named competitors are looked up after the response; a no-op for any other list.
       scheduleCompetitorLookUp(session.account_id, session.profile_id);

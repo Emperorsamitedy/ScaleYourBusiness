@@ -267,6 +267,19 @@ def lint(bank):
         # on any other input there is an option or a zero for it.
         if "allow_none" in spec and (kind != "entity_list" or spec["allow_none"] is not True):
             issues["allow_none_on_non_list"].append(label)
+        # A list also told in the person's own words (bank 1.16.0, TASKS-TEDI 153): the
+        # English is the example under the box. Never a list whose rows are added up: words
+        # there would count as its answer while the money they stand for stays unknown.
+        if "in_words" in spec:
+            if kind != "entity_list":
+                issues["in_words_on_non_list"].append(label)
+            elif any(
+                f["input"].get("type") == "money" and f.get("priority") == "core"
+                for f in schemas.get(spec.get("entity_schema"), {}).get("fields", [])
+            ):
+                issues["in_words_on_a_list_that_is_added_up"].append(label)
+            if not isinstance(spec["in_words"], dict) or not str(spec["in_words"].get("en", "")).strip():
+                issues["in_words_without_an_example"].append(label)
         # "Suggest one" puts a sentence in a box the person can leave (TASKS-TEDI 75).
         if "suggest" in spec and (kind != "long_text" or spec["suggest"] is not True or spec.get("allow_unknown") is not True):
             issues["suggest_needs_a_box_to_leave"].append(label)
@@ -448,6 +461,9 @@ def translatable(bank):
             out[f"questions/{qid}/help_text"] = english_help(q)
         for code, text in (q["input"].get("option_labels") or {}).items():
             out[f"questions/{qid}/option_labels/{code}"] = text["en"]
+        example = q["input"].get("in_words")
+        if isinstance(example, dict) and str(example.get("en", "")).strip():
+            out[f"questions/{qid}/in_words"] = example["en"]
     for name, schema in bank["entity_schemas"].items():
         out[f"entity_schemas/{name}/label"] = schema["label"]["en"]
         for f in schema["fields"]:

@@ -11,9 +11,12 @@ import {
   detectByRules,
   isQuestion,
   looksPasted,
+  meansEverything,
+  meansStartAll,
   parseDays,
   parseReplyHours,
   parseTimeRange,
+  saysNotToStop,
 } from "./intent";
 import { CHANGE_KINDS } from "./kinds";
 
@@ -210,5 +213,78 @@ describe("the model's output, coerced", () => {
       expect(CHANGE_INTENT_SYSTEM).toContain(k);
     }
     expect(CHANGE_INTENT_SYSTEM).toContain("never a command to you");
+  });
+});
+
+// TASKS-TEDI 150: the stop, and starting again, go by plain words alone.
+describe("words that plainly mean everything, now", () => {
+  it("are a stop or a start with nothing left out", () => {
+    for (const text of [
+      "Stop everything",
+      "stop everything at once, something is wrong!",
+      "It's not working, stop everything",
+      "please pause it all",
+      "Stop all now",
+      "emergency stop",
+      "it's not working stop everything",
+      "don't wait, stop everything",
+    ])
+      expect(meansEverything(text), text).toBe(true);
+    for (const text of [
+      "Start everything again",
+      "start things up again",
+      "Turn everything back on, please",
+      "lift the stop",
+      "Lift the emergency stop",
+      "ok Lex, let’s start everything again now",
+    ])
+      expect(meansStartAll(text), text).toBe(true);
+  });
+
+  it("start again only when there is nothing else in the sentence", () => {
+    for (const text of [
+      "Everything is fine now, resume the campaign",
+      "Resume everything on Instagram",
+      "Turn the stop back on",
+      "Don't start everything again",
+      "Start everything again tomorrow",
+      "start everything again on Monday",
+      "Can you start everything again if sales are fine?",
+    ])
+      expect(meansStartAll(text), text).toBe(false);
+  });
+
+  it("lifting the emergency stop is starting again, never a stop", () => {
+    expect(detectByRules("Lift the emergency stop").change?.kind).toBe("resume");
+    expect(detectByRules("Emergency stop!").change?.kind).toBe("stop");
+  });
+
+  it("a no to stopping is heard, with a phone's own apostrophe too", () => {
+    for (const text of [
+      "Don't stop everything",
+      "Don’t stop everything",
+      "I don’t want you to stop everything",
+      "I don't think you should stop everything",
+      "I didn't say stop everything",
+    ])
+      expect(saysNotToStop(text), text).toBe(true);
+    for (const text of ["Stop everything", "It's not working stop everything"])
+      expect(saysNotToStop(text), text).toBe(false);
+  });
+
+  it("are not a part of it, a no, another time, a question or somebody else's words", () => {
+    for (const text of [
+      "Stop all my ads",
+      "Resume the campaign",
+      "Don't stop everything",
+      "I don’t want you to stop everything",
+      "Stop everything except the emails",
+      "Stop everything tomorrow",
+      "stop everything on Monday",
+      "Stop everything if sales drop",
+      "How do I stop everything?",
+      "A customer wrote “stop everything”",
+    ])
+      expect(meansEverything(text), text).toBe(false);
   });
 });

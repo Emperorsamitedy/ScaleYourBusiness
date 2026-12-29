@@ -83,7 +83,7 @@ export function OptionRows({
           {shown.map((row, i) => (
             <OptionRow
               key={row.id}
-              ref={i === 0 ? firstRef : undefined}
+              ref={row.id === rows[0]?.id ? firstRef : undefined}
               row={row}
               index={i}
               keyed={keyed}

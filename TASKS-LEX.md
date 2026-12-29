@@ -30,6 +30,7 @@ click:
   size, a standing rule, a goal, any single fact;
 - proposals: a customer-assistant answer, and a post's day or title;
 - links only: resuming after a stop, removing a limit, connecting an account.
+  (Since 2026-12-29 starting again after a stop is a direct write: TASKS-TEDI 150.)
 
 **What Lex could start.** Anything else the owner asked for became a
 proposal with `module: "conversation"` (`lib/assistant/proposal.ts`, P3-36).

@@ -59,6 +59,7 @@ import {
   revokeShare,
   shareStatus,
   shareTokenHash,
+  sharedView,
   viewSharedReport,
 } from "./share";
 
@@ -272,6 +273,22 @@ describe("pure rules", () => {
     expect(isPersonalKey("offers.3c941b9e-a4e2-48ad-8e6a-4f22ff2b20ee.price")).toBe(false);
     expect(isPersonalKey("customers.has_contact_database")).toBe(false);
     expect(isPersonalKey("identity.legal_name")).toBe(false);
+  });
+
+  it("a list in the owner's own words stays with them, now and in its history", () => {
+    const at = "2026-10-01T00:00:00.000Z";
+    const report = (own: { in_words?: true }) =>
+      ({
+        ...{ findings: [{ evidence: ["suppliers"] }], recommendations: [], prior: null },
+        fact_map: { suppliers: { value: "Nord, 06 30 123 4567", ...own } },
+        history: { suppliers: [{ value: "Nord, 320 Ft/kg", superseded_at: at, ...own }] },
+      }) as unknown as Parameters<typeof sharedView>[0];
+    const hidden = sharedView(report({ in_words: true }), "2026-10-02T00:00:00.000Z");
+    expect(hidden.fact_map).toEqual({});
+    expect(hidden.history).toEqual({});
+    const shown = sharedView(report({}), "2026-10-02T00:00:00.000Z");
+    expect(shown.fact_map).toHaveProperty("suppliers");
+    expect(shown.history["suppliers"]).toHaveLength(1);
   });
 });
 

@@ -26,6 +26,7 @@
 
 import { computeCompleteness } from "../scorer/completeness";
 import { displaySourceKind } from "../connectors/measured";
+import { saidAll } from "../core/enum-value";
 import type { Field } from "../core/field";
 import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
@@ -313,7 +314,9 @@ export function factLine(key: string, field: Field<unknown>): string {
   const source = displaySourceKind(field.source);
   const value =
     field.status === "answered" || field.status === "inferred"
-      ? (repr(field.value) ?? "—")
+      ? saidAll(field.value)
+        ? "all of them (no single one is named)"
+        : (repr(field.value) ?? "—")
       : `(${field.status})`;
   return `${key} = ${value} · status=${field.status} · confidence=${field.confidence} · source=${source}`;
 }

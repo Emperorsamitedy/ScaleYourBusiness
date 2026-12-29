@@ -410,6 +410,14 @@ describe("real requests: the roles on the same routes", () => {
     expect((await stopDELETE()).status).toBe(403);
     signInAs(biz.owner.token, biz.profile_id);
     expect((await stopDELETE()).status).toBe(200);
+    // TASKS-TEDI 150: one press now, and still who on the log.
+    const log = await db
+      .select()
+      .from(decisionLog)
+      .where(eq(decisionLog.profile_id, biz.profile_id));
+    const by = (kind: string) => log.filter((r) => r.kind === kind).map((r) => r.user_id);
+    expect(by("stop")).toEqual([viewer.user_id]);
+    expect(by("stop_release")).toEqual([biz.owner.user_id]);
   });
 
   it("reviews: a viewer can't paste one, and a manager can't change the forwarding address", async () => {

@@ -210,6 +210,21 @@ describe("the offer", () => {
     expect(plan.offer).toBeNull();
     expect(plan.missing.find((m) => m.part === "offer")?.question_id).toBe("3.2");
   });
+  it("asks how many of each sell, not the same question again, when all sell alike", () => {
+    const offers = [offer("a"), { ...offer("b"), volume: null }];
+    for (const best_seller_id of ["all_of_them", "other"]) {
+      const plan = choosePlan(inputs({ offers, best_seller_id }));
+      expect(plan.offer).toBeNull();
+      expect(plan.missing.find((m) => m.part === "offer")).toEqual({
+        ...{ part: "offer", question_id: "3.1", field_key: "offers.b.volume_period" },
+      });
+    }
+    // An id that is none of the offers for sale is still opened to be changed.
+    const gone = choosePlan(inputs({ offers, best_seller_id: "gone" }));
+    expect(gone.missing.find((m) => m.part === "offer")).toMatchObject({
+      ...{ field_key: "offers.best_seller_id", answered: true },
+    });
+  });
   it("never pushes a loss, a retired offer, or a figure in another currency as the best", () => {
     const loss = offer("loss", { cost: said(money(9_000, "EUR")), volume: said(500) });
     const old = offer("old", { lifecycle: "discontinued", volume: said(500) });

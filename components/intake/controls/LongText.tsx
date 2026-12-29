@@ -11,7 +11,10 @@ export function LongTextControl({
   onCommit,
   initial,
   readOnly = false,
+  placeholder,
 }: ControlProps & {
+  /** An example of an answer, while the box is empty. */
+  placeholder?: string;
   /** While a suggestion is on its way: it would write over what is typed meanwhile. */
   readOnly?: boolean;
 }) {
@@ -40,6 +43,7 @@ export function LongTextControl({
         aria-labelledby={`q-${question.id}`}
         className="ix-input ix-textarea"
         rows={3}
+        placeholder={placeholder}
         readOnly={readOnly}
         defaultValue={initial ?? undefined}
         onChange={(e) => onChange({ wire: wireOf(e.target.value) })}

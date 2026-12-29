@@ -17,7 +17,7 @@ import {
   storedCell,
   wireOf,
 } from "./controls/EntityList";
-import { filledFrom, filledNow, ownReadFrom, understand } from "./understand";
+import { filledFrom, filledNow, offerOf, ownOutcome, ownReadFrom, understand } from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
 afterEach(() => vi.unstubAllGlobals());
@@ -161,16 +161,37 @@ describe("words typed under a choice (TASKS-TEDI 100)", () => {
     { code: "customer_pays", label: "Customer pays" },
     { code: "business_pays", label: "Business pays" },
   ];
-  it("are the tiles that were read, told apart from the ones already ticked", () => {
+  it("offer the tiles that were read and aren't ticked already", () => {
     const codes = ["business_pays", "customer_pays"];
     const reading = { kind: "options" as const, codes, whole: false };
-    expect(ownReadFrom(reading, "both of us", PAYS, ["customer_pays"], "en")).toEqual({
+    const read = ownReadFrom(reading, "both of us", PAYS, ["customer_pays"], "en");
+    expect(read).toEqual({
       words: "both of us",
-      codes: ["customer_pays", "business_pays"],
-      added: ["business_pays"],
-      value: "Customer pays and Business pays",
+      codes: ["business_pays"],
+      value: "Business pays",
       whole: false,
     });
+    expect(ownOutcome(reading, read)).toBe("options");
+    expect(offerOf(read, ["customer_pays"])).toBe(read);
+    expect(offerOf(read, ["customer_pays", "business_pays"])).toBeNull();
+    expect(ownReadFrom(reading, "both of us", PAYS, [], "en")?.value).toBe(
+      "Customer pays and Business pays",
+    );
+  });
+  it("offer 'not sure' when they read as not knowing, where that can be the answer", () => {
+    const unsure = { code: "__unknown__", label: "Not sure" };
+    const reading = { kind: "unknown" as const };
+    const read = ownReadFrom(reading, "ask my husband", PAYS, [], "en", unsure);
+    expect(read).toMatchObject({ codes: ["__unknown__"], value: "Not sure", whole: true });
+    expect(ownOutcome(reading, read)).toBe("options");
+    expect(ownReadFrom(reading, "ask my husband", PAYS, [], "en")).toBeNull();
+    expect(ownOutcome(reading, null)).toBe("nothing");
+  });
+  it("offer nothing when all of them are ticked", () => {
+    const reading = { kind: "options" as const, codes: ["customer_pays"], whole: true };
+    const read = ownReadFrom(reading, "the customer", PAYS, ["customer_pays"], "en");
+    expect(ownOutcome(reading, read)).toBe("ticked");
+    expect(offerOf(read, ["customer_pays"])).toBeNull();
   });
   it("are no tile when nothing was read, or when it isn't offered", () => {
     const gone = { kind: "options" as const, codes: ["mixed"], whole: true };

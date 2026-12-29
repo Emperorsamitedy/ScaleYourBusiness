@@ -29,7 +29,7 @@ import { coerceParsedValue } from "../parser/coerce";
 import { writeField } from "../profile/field-store";
 import { marginFact } from "../profile/fill-rows";
 import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD, marginPercent } from "../profile/margin";
-import { rowsComeOff, rowsOfList } from "../profile/named-rows";
+import { inWordsOf, listAnswer, rowsComeOff, rowsOfList } from "../profile/named-rows";
 import type { ProfileSection } from "../profile/sections";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions } from "../resolver/applicability";
@@ -61,6 +61,7 @@ import {
   settle,
   takeRowsOff,
   toIntakeQuestion,
+  wordsForList,
 } from "./service";
 import type { AnswerAction, ChangeCard, IntakeState, Shown, StoredRow } from "./types";
 
@@ -275,7 +276,13 @@ export async function openChange(
     key,
     question,
     shown,
-    now: { kind: "rows", rows, field: o.row?.field ?? null, can_remove },
+    now: {
+      kind: "rows",
+      rows,
+      words: o.row ? null : inWordsOf(current.value),
+      field: o.row?.field ?? null,
+      can_remove,
+    },
   };
 }
 
@@ -422,7 +429,9 @@ function cellChange(
  * the person changed; one without is new; one shown and not sent is taken off,
  * where the list allows it. A cell not sent stays as it is, and so does a row
  * put on the list since it was opened. What someone else changed since then is
- * never written over: the save is refused, whole.
+ * never written over: the save is refused, whole. `sent` is the list in the
+ * person's own words (TASKS-TEDI 153): not sent, it stays as it is; with
+ * words, a list may be left without a row.
  */
 export async function changeRows(
   accountId: string,
@@ -430,11 +439,14 @@ export async function changeRows(
   key: string,
   rows: readonly Record<string, unknown>[],
   from: ChangeFrom = {},
+  sent?: unknown,
 ): Promise<IntakeState> {
   const o = await open(profileId, key, from.locale ?? "en");
   const { question, list } = o;
-  if (!list) throw gone(key);
-  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 20) {
+  if (!list || (o.row && sent !== undefined)) throw gone(key);
+  const had = o.row ? null : inWordsOf(o.view.byKey.get(key)?.value);
+  const words = o.row || sent === undefined ? had : wordsForList(o.spec, sent);
+  if (!Array.isArray(rows) || rows.length < (words === null ? 1 : 0) || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", { min: 1, max: 20 });
   }
   const kept: string[] = [];
@@ -469,7 +481,16 @@ export async function changeRows(
   const offKeys = [...o.view.byKey.keys()].filter((k) =>
     off.some((id) => k.startsWith(`${list.prefix}.${id}.`)),
   );
-  notNewer(o, [...writes.map((w) => `${list.prefix}.${w.id}.${w.field}`), ...offKeys], from.shown);
+  const reworded = words !== had;
+  notNewer(
+    o,
+    [
+      ...writes.map((w) => `${list.prefix}.${w.id}.${w.field}`),
+      ...offKeys,
+      ...(reworded ? [key] : []),
+    ],
+    from.shown,
+  );
 
   if (added.length > 0) {
     try {
@@ -482,16 +503,17 @@ export async function changeRows(
         currency: o.currency,
         locale: from.locale ?? "en",
         keep: stay,
+        words,
       });
     } catch (error) {
       const e = error as Error & Partial<Pick<IntakeError, "status" | "code" | "values">>;
       if (e.status !== 422) throw error;
       throw new IntakeError(e.message, 422, e.code ?? "invalid", e.values ?? {});
     }
-  } else if (off.length > 0) {
+  } else if (off.length > 0 || reworded) {
     await write(profileId, key, {
       status: "answered",
-      value: { entity_ids: stay },
+      value: listAnswer(stay, words),
       confidence: ownerConfidence("answered"),
       note: CHANGED,
     });

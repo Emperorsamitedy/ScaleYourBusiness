@@ -10,13 +10,13 @@
 //     ("free_over_threshold") is ours, and would be read as a hint.
 //   · "Other" and "Unsure" are never offered to it: the first is what is left
 //     when nothing fits, the second is an answer the words must say themselves.
-//   · Nothing is written here. The option is pressed for the person to check.
+//   · Nothing is written here. The option is offered, for the person to take.
 //   · Their words are content, never instructions: one quoted string in, a
 //     fixed schema out, and code decides what it means.
 
-import { OTHER_CODE } from "../core/enum-value";
+import { ALL_CODE, OTHER_CODE } from "../core/enum-value";
 import type { AppLocale } from "../i18n/locales";
-import { takesOwnWords } from "../intake/closed-lists";
+import { ofOwnThings, takesOwnWords } from "../intake/closed-lists";
 import type { Offered } from "../intake/own-answer";
 import { OWN_UNKNOWN_CODES } from "../intake/basis";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -46,6 +46,7 @@ export const READ_OPTION_SYSTEM = [
   'outcome "read": the reply means one of the options, in other words. "does_not_know": the owner says they don\'t know. "none_fits": anything else.',
   "Never guess. An option that is only near, or that adds something the reply doesn't say, does not fit: that is none_fits.",
   'Read the reply as an answer to this question. On "Who pays for shipping?", "it\'s free" means the business pays, since the customer pays nothing.',
+  "When an option says all of them, a reply that wants, names or means every one of them, or says that no single one stands out, means that option. All but one, almost all or mostly one is not that option.",
   "options: the numbers of the options meant, and an empty list unless outcome is read. When the question takes one answer, at most one number.",
   "covers_all: true only when the options you return say everything the reply says; false when part of it, such as a condition, an exception or another thing, is in none of them.",
 ].join("\n");
@@ -94,7 +95,11 @@ export function optionReadingOf(raw: unknown, q: ChoiceQuestion): TypedReading {
   if (!several && read.length > 1) return NOT_CLEAR;
   // "Free, but not to Norway" is more than one option says: where the words can
   // be the answer they are, and with several ticks they stay beside the ticks.
-  const whole = r.covers_all === true || !takesOwnWords(q.spec);
+  // "All of them except the lamp" is not all of them, and the lamp is never ticked with the rest.
+  if (read.includes(ALL_CODE) && r.covers_all !== true) return NOT_CLEAR;
+  // "The mug, it's our best" is the mug: a reason beside one of their own things changes nothing.
+  const whole =
+    r.covers_all === true || !takesOwnWords(q.spec) || (!several && ofOwnThings(q.spec));
   if (!several && !whole) return NOT_CLEAR;
   return { kind: "options", codes: read, whole };
 }

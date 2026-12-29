@@ -1,7 +1,7 @@
 {
-  "about": "German words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "German words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "de-DE",
-  "bank_version": "1.15.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "Wie heißt das Unternehmen?",
@@ -171,7 +171,8 @@
     },
     "1.4.1.3": {
       "prompt": "Wer liefert Ihnen Ihre Produkte oder das Material, aus dem Sie sie herstellen?",
-      "help_text": "Alle Firmen und Personen, bei denen Sie Ware oder Material einkaufen, je eine Zeile; beginnen Sie mit denen, ohne die nichts geht. Internetanbieter, Steuerberater und Vermieter gehören nicht hierher. Kaufen Sie bei niemandem ein, wählen Sie „Keine“."
+      "help_text": "Alle Firmen und Personen, bei denen Sie Ware oder Material einkaufen; beginnen Sie mit denen, ohne die nichts geht. Internetanbieter, Steuerberater und Vermieter gehören nicht hierher. Kaufen Sie bei niemandem ein, wählen Sie „Keine“.",
+      "in_words": "Zum Beispiel: Das meiste kommt von Nord Großhandel, und die Schachteln macht eine Druckerei in der Nähe."
     },
     "1.4.1.4": {
       "prompt": "Stellt das Unternehmen Produkte selbst her oder passt es sie selbst an?",

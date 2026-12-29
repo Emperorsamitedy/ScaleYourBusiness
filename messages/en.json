@@ -384,6 +384,8 @@
       "next": "Next",
       "yes": "Yes",
       "no": "No",
+      "all": "All of them",
+      "allAlike": "All of them equally",
       "unknown": "Not sure",
       "lookUp": "Lex, check it yourself",
       "emptyUnknown": "Answer this, or choose “Not sure” to move on.",
@@ -499,11 +501,20 @@
       "leaveEmpty": "Not sure? Leave this box empty. It stays on this list as missing.",
       "unreadSave": "I couldn’t read something in one of the rows. Fix it or clear it, then press Save."
     },
+    "inWords": {
+      "title": "Write it your own way",
+      "list": "Or list them one by one",
+      "names": "You named these. Tick any you also want on your list. Your own words are kept either way."
+    },
     "own": {
       "placeholder": "Or type your own answer",
       "choose": "Type your own answer",
       "keep": "Keep my words",
-      "readPart": "I ticked {value} from what you wrote, and your own words stay with it.",
+      "offer": "Do you mean “{value}”?",
+      "offerPart": "Do you also mean “{value}”? Your own words stay either way.",
+      "take": "Choose it",
+      "takeOrChoose": "Press “{take}” if that’s what you mean, or choose an answer above.",
+      "takeOrKeep": "What I ask next depends on this. Press “{take}” or “{keep}”.",
       "yesOrNo": "I couldn’t tell if that’s a yes or a no. Type one of the two, or choose above.",
       "notListed": "I can’t find that on this list. Choose from it, or “{leave}”.",
       "tooLong": "That’s too long to keep. Use at most {limit} characters.",
@@ -2198,23 +2209,28 @@
     "details": "Full details"
   },
   "stop": {
-    "failed": "that didn't work",
+    "notStopped": "Nothing was stopped: ScaleX didn't answer. Press again.",
+    "notStarted": "Everything is still stopped: ScaleX didn't answer. Press again.",
+    "signIn": "Nothing changed. Sign in, then press again.",
+    "started": "Everything runs again. Approved work that is due goes out at the next scheduled run.",
     "stopping": "Stopping…",
     "stop": "Stop everything",
-    "what": "Stops anything from running, right away. No sign-in needed. Reading and suggesting carry on.",
+    "what": "Asks once, then stops anything from running, right away. No sign-in needed. Reading and suggesting carry on.",
+    "ask": "Stop every post, ad, email and other change now?",
+    "yesStop": "Yes, stop",
+    "yesShort": "Yes",
     "stoppedAt": "Stopped {when} · nothing runs",
     "stoppedShort": "Stopped · nothing runs",
+    "stoppedWord": "Stopped",
     "starting": "Starting…",
-    "yesStart": "Yes, start again",
-    "stay": "Stay stopped",
-    "startNote": "Starting again lets approved actions run. It needs you signed in.",
+    "startNote": "Nothing goes out at once. Approved work that is due goes out at the next scheduled run.",
     "startUp": "Start things up again",
+    "startShort": "Start",
     "flag": "stopped · nothing will run",
     "title": "Everything is stopped.",
     "titleSince": "Everything has been stopped since {when}.",
     "copy": "Approved actions stay approved and wait. Nothing runs, nothing is posted and nothing changes on your site, not even what was already under way when you stopped it. Reading, planning and suggesting carry on.",
     "youSaid": "You said: “{reason}”",
-    "yesExecute": "Yes, start again",
     "stopShort": "Stop"
   },
   "history": {
@@ -2897,6 +2913,9 @@
     },
     "consent": {
       "approval": "Nothing is posted, changed or sent without your approval.",
+      "approvalFor": {
+        "email": "Nothing is sent without your approval."
+      },
       "full": "Full details",
       "may": {
         "meta_publish": {
@@ -3621,6 +3640,12 @@
       "refused": "That isn’t a Google key file. Choose the .json file that downloaded when you created the key."
     },
     "walk": {
+      "ask": {
+        "yes": "Yes",
+        "no": "No",
+        "unsure": "I’m not sure",
+        "change": "Change this"
+      },
       "position": "Step {step} of {total}",
       "expect": "You should see",
       "back": "Back",
@@ -3690,7 +3715,7 @@
       },
       "instagram": {
         "gives": "Posts you approve go out on Instagram without you opening it.",
-        "ready": "your Instagram login, for a professional account."
+        "ready": "your Instagram login."
       },
       "tiktok_publish": {
         "gives": "Videos you approve go out on TikTok without you uploading them.",
@@ -3729,7 +3754,7 @@
       },
       "instagram_service": {
         "gives": "Posts you approve go out on Instagram without you opening it.",
-        "ready": "your Instagram login, for a professional account."
+        "ready": "your Instagram login."
       },
       "facebook_service": {
         "gives": "Posts you approve go out on your Facebook Page without you opening it.",
@@ -4226,7 +4251,22 @@
         }
       },
       "ig": {
+        "ask": {
+          "question": "Is your Instagram account a professional one?",
+          "means": "That is an account set to Business or Creator.",
+          "tells": "If it says <b>Business tools and controls</b> or <b>Creator tools and controls</b> there instead, the answer is yes. If you find <b>Switch to professional account</b>, it is no.",
+          "yes": "Your account is professional already.",
+          "no": "First you make it a professional account. That is free, and you can switch back at any time."
+        },
         "account": {
+          "already": {
+            "when": "It says <b>Business tools and controls</b> or <b>Creator tools and controls</b> instead.",
+            "do": "Your account is professional already. Go on to the sign-in."
+          },
+          "none": {
+            "when": "You have no Instagram account yet.",
+            "do": "Make one first, in the Instagram app or on instagram.com. Then go on here."
+          },
           "name": "Open the account type",
           "expect": "Instagram in your browser, signed in to your shop’s account.",
           "do": "Press <b>More</b>, then <b>Settings</b>, then <b>Account type and tools</b>.",
@@ -4241,7 +4281,7 @@
         "switch": {
           "name": "Make it a professional account",
           "expect": "A line about professional accounts. Only these can be posted to by ScaleX.",
-          "do": "Press <b>Switch to professional account</b> and choose <b>Business</b>. A private account becomes public.",
+          "do": "Press <b>Switch to professional account</b>. Choose <b>Business</b> for a shop or a company, <b>Creator</b> if people follow you as a person. A private account becomes public.",
           "already": {
             "when": "There is no such line, but tools for professionals.",
             "do": "Your account is professional already. Go on to the next step."
@@ -16577,6 +16617,7 @@
     "press": {
       "change": "Make this change",
       "stop": "Stop everything",
+      "resume": "Start things up again",
       "send": "Send it",
       "post": "Post it",
       "order": "Order it",

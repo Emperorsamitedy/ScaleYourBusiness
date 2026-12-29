@@ -12,8 +12,12 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import type { FixPoint, FixStep } from "./fix";
 import { stepAt } from "./fix";
 import { Guide, sayGuide } from "./guide";
+import type { Answer, ConnectGuide } from "./guide";
+import { AskFirst } from "./guide/AskFirst";
+import { answerWith, pathOf } from "./guide/ask";
 import { BoxBeside } from "./guide/box";
 import { PLACE_KEY, withPlace } from "./guide/steps";
+import { useAnswer } from "./guide/useAnswer";
 import type { WalkId } from "./guide-data";
 import { guideFor } from "./guide-data";
 import type { Verdict } from "./key-kind";
@@ -72,20 +76,55 @@ function keepPlace(id: string, step: string): void {
   }
 }
 
+/** A walk's words, in the reader's language. */
+function useSaidGuide(walk: ConnectGuide<string> | null): ConnectGuide | null {
+  const { t } = useCn();
+  if (walk === null) return null;
+  return sayGuide(walk, {
+    text: (key) => t(key),
+    rich: (key) => t.rich(key, { ...bold, link: stepLink }),
+  });
+}
+
+/**
+ * The step that puts something right, numbered as the walk shows it, and the
+ * press that shows it: one only the other answer has takes that answer.
+ */
+export function useFixStep(
+  id: ConnectId | null,
+  point: FixPoint | null,
+  onStep: (step: FixStep) => void,
+): { step: FixStep | null; show: () => void } {
+  const walk = id === null ? null : guideFor(id);
+  const [answer, say] = useAnswer(walk);
+  const step = id === null || point === null ? null : stepAt(id, point, undefined, answer);
+  return {
+    step,
+    show: () => {
+      if (step === null) return;
+      if (walk !== null) say(answerWith(walk, answer, step.id));
+      onStep(step);
+    },
+  };
+}
+
 /** A connection's steps, brought into sight at the one asked for. */
 export function StepsView({
   id,
   asked,
   written,
+  over = null,
 }: {
   id: WalkId;
   asked: StepsState["asked"];
   /** Its written steps, for a connection with no walk. */
   written: ReactNode;
+  /** A line over the walk, brought into sight with it. */
+  over?: ReactNode;
 }) {
-  const { t } = useCn();
   const box = useRef<HTMLDivElement>(null);
   const walk = guideFor(id);
+  const [answer, say] = useAnswer(walk);
   /** Counts the times Lex found the reader's step, so the walk opens there each time. */
   const [found, setFound] = useState(0);
 
@@ -100,28 +139,25 @@ export function StepsView({
     );
     if (!step) return;
     step.tabIndex = -1;
-    // A walk is brought up whole: its picture stands above the title.
-    (step.closest(".gw") ?? step).scrollIntoView({ block: "start" });
+    // A walk is brought up whole: its picture stands above the title, and the answer's line above that.
+    const top = box.current?.querySelector(".gq-said") ?? step.closest(".gw") ?? step;
+    top.scrollIntoView({ block: "start" });
     step.focus({ preventScroll: true });
   }, [asked, walk]);
 
-  const said =
-    walk === null
-      ? null
-      : sayGuide(walk, {
-          text: (key) => t(key),
-          rich: (key) => t.rich(key, { ...bold, link: stepLink }),
-        });
+  const said = useSaidGuide(walk);
+  const shown = said === null ? null : pathOf(said, answer);
   return (
     <div ref={box} className="cn-steps-box">
-      {said === null ? (
+      {over}
+      {shown === null ? (
         written
       ) : (
         <Guide
-          key={`${asked?.round ?? 0}.${found}`}
-          id={said.id}
-          steps={said.steps}
-          done={said.done}
+          key={`${asked?.round ?? 0}.${found}.${answer ?? ""}`}
+          id={shown.id}
+          steps={shown.steps}
+          done={shown.done}
         />
       )}
       {said !== null && (
@@ -129,6 +165,8 @@ export function StepsView({
           id={id}
           guide={said}
           onStep={(step) => {
+            // Lex knows every step, also one this answer left out.
+            say(answerWith(said, answer, step));
             keepPlace(said.id, step);
             setFound((n) => n + 1);
           }}
@@ -150,7 +188,9 @@ function firstEmpty(form: HTMLElement): HTMLElement | null {
  * How a connection opens: one line on what it gives, what to have ready, and
  * its steps on the left; the box for the key or the sign-in on the right. On a
  * phone the box comes after them. A walk that comes to the box (guide/box.ts)
- * brings it up in the picture's place, at the first field still empty.
+ * brings it up in the picture's place, at the first field still empty. A walk
+ * with a question of its own asks it first, where "Show me how" stands: the
+ * answer opens the steps there are for it.
  */
 export function WithSteps({
   id,
@@ -175,8 +215,42 @@ export function WithSteps({
   const { t } = useCn();
   const stepsId = useId();
   const key = openingKey(id);
-  const count = stepCount(id, writtenCount);
-  const hasSteps = written !== null || guideFor(id) !== null;
+  const walk = guideFor(id);
+  // Said here only for its question.
+  const said = useSaidGuide(walk?.ask === undefined ? null : walk);
+  const [answer, say] = useAnswer(walk);
+  /** Not answered yet, and nobody was sent to a step. */
+  const asking = said?.ask !== undefined && answer === null && steps.asked === null;
+  const [askedAgain, setAskedAgain] = useState(false);
+  const count = asking ? null : stepCount(id, writtenCount, undefined, answer);
+  const hasSteps = written !== null || walk !== null;
+  const shows = steps.open && hasSteps && !asking;
+  const answered = (to: Answer) => {
+    say(to);
+    setAskedAgain(false);
+    const first = walk === null ? undefined : pathOf(walk, to).steps[0];
+    if (first !== undefined) steps.show({ id: first.id, n: 1 });
+  };
+  const askAgain = () => {
+    say(null);
+    setAskedAgain(true);
+    // Shut, it forgets the step it was sent to.
+    steps.toggle();
+  };
+  const toggle = () => {
+    // Sent to a step before answering, whoever shuts the steps is asked: this button goes.
+    if (answer === null) setAskedAgain(true);
+    steps.toggle();
+  };
+  /** What the answer means for the steps under it, and the way to change it. */
+  const saidOver = (line: ReactNode) => (
+    <p className="gq-said">
+      {line}{" "}
+      <button type="button" className="ghost quiet" onClick={askAgain}>
+        {t("walk.ask.change")}
+      </button>
+    </p>
+  );
   // Without a key there is nothing to put in the box: the steps are what to press first.
   const first = gain && !SIGNS_IN[id];
   const box = useRef<HTMLDivElement>(null);
@@ -193,7 +267,7 @@ export function WithSteps({
   return (
     <div
       className="cn-with"
-      data-steps={steps.open && hasSteps ? "open" : "shut"}
+      data-steps={shows ? "open" : "shut"}
       data-at-box={atBox ? "yes" : undefined}
     >
       <div className="cn-with-in">
@@ -205,22 +279,34 @@ export function WithSteps({
             {NEEDS_COMPUTER[id] && <li>{t("opening.computer")}</li>}
           </ul>
           {note}
-          {hasSteps && (
+          {asking && said !== null && (
+            <AskFirst guide={said} onAnswer={answered} take={askedAgain} />
+          )}
+          {hasSteps && !asking && (
             <button
               type="button"
               className={steps.open ? "ghost quiet cn-how" : first ? "next cn-how" : "ghost cn-how"}
               aria-expanded={steps.open}
               aria-controls={stepsId}
-              onClick={steps.toggle}
+              onClick={toggle}
             >
               {steps.open ? t("opening.hide") : t("opening.show")}
             </button>
           )}
           {hasSteps && (
-            <div id={stepsId} hidden={!steps.open}>
-              {steps.open && (
+            <div id={stepsId} hidden={!shows}>
+              {shows && (
                 <BoxBeside.Provider value={toBox}>
-                  <StepsView id={id} asked={steps.asked} written={written} />
+                  <StepsView
+                    id={id}
+                    asked={steps.asked}
+                    written={written}
+                    over={
+                      answer !== null && said?.ask !== undefined
+                        ? saidOver(said.ask.answers[answer].note)
+                        : null
+                    }
+                  />
                 </BoxBeside.Provider>
               )}
             </div>
@@ -324,11 +410,11 @@ export function FixNote({
   onStep: (step: FixStep) => void;
 }) {
   const { t } = useCn();
-  const step = point === null ? null : stepAt(id, point);
+  const { step, show } = useFixStep(id, point, onStep);
   if (step === null) return null;
   return (
     <p className="cn-fix">
-      <button type="button" className="prop-btn" onClick={() => onStep(step)}>
+      <button type="button" className="prop-btn" onClick={show}>
         {t("fix.show", { step: step.n })}
       </button>
     </p>

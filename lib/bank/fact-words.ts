@@ -20,9 +20,10 @@ import bank from "../../specs/question-bank-v1.json";
 import { trFor } from "../i18n/server-tr";
 import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD } from "../profile/margin";
 import { englishLabel, englishLabels } from "./english-labels";
-import { ownWordsIn } from "../core/enum-value";
+import { ALL_CODE, ownWordsIn } from "../core/enum-value";
 import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
+import { ofOwnThings } from "../intake/closed-lists";
 import { readTypedDate } from "../intake/typed-date";
 import type { BankWords } from "./words";
 
@@ -158,6 +159,7 @@ function picksOfText(inputs: readonly RawInput[], text: string): Pick[] | null {
   const known = new Set<string>();
   for (const input of inputs) {
     for (const code of VOCABULARIES[input.vocabulary_id ?? ""] ?? []) known.add(code);
+    if (ofOwnThings(input)) known.add(ALL_CODE);
     const listed = input.vocabulary_id ? englishLabels()[input.vocabulary_id] : undefined;
     for (const [code, words] of Object.entries(listed ?? {})) byWords.set(words, code);
     for (const [code, words] of Object.entries(input.option_labels ?? {})) {
@@ -202,6 +204,9 @@ const phraseOf = (code: string): string => {
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
 
+/** "All of them", as its tile says it (lib/intake/service optionsFor). */
+const allWords = (locale: AppLocale): string => trFor(locale, "intake.question")("allAlike");
+
 /**
  * The picks as the interview showed them: the question's label, then the label
  * spec's, then the code read as a phrase. Own words stay as they were typed.
@@ -213,9 +218,11 @@ function englishWords(input: RawInput, picks: readonly Pick[]): string | null {
     .map((p) =>
       "own" in p
         ? p.own
-        : (input.option_labels?.[p.code]?.en ??
-          englishLabel(vocabulary, p.code) ??
-          phraseOf(p.code)),
+        : p.code === ALL_CODE
+          ? allWords("en")
+          : (input.option_labels?.[p.code]?.en ??
+            englishLabel(vocabulary, p.code) ??
+            phraseOf(p.code)),
     )
     .join(", ");
 }
@@ -278,7 +285,12 @@ export function factWords(words: BankWords): FactWords {
     if (!vocabulary) return null;
     const out: string[] = [];
     for (const p of picks) {
-      const w = "own" in p ? p.own : words.option(vocabulary, p.code, "", questionId);
+      const w =
+        "own" in p
+          ? p.own
+          : p.code === ALL_CODE
+            ? allWords(words.locale)
+            : words.option(vocabulary, p.code, "", questionId);
       if (w === "") return null;
       out.push(w);
     }

@@ -202,10 +202,11 @@ export function pickValue(
 
 /**
  * Pure: whether the new value is written into the page. Only while it waits,
- * only when there is one, and never for the stop.
+ * only when there is one, and never for the stop or its release.
  */
 export function writesIn(view: ShowingView): boolean {
-  return stillWaits(view) && view.next !== null && view.subject !== "stop";
+  const stop = view.subject === "stop" || view.subject === "resume";
+  return stillWaits(view) && view.next !== null && !stop;
 }
 
 /* ── what is about to leave ── */

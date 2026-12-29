@@ -13,6 +13,28 @@
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import type { FieldStatus } from "../core/field-status";
 
+/** The longest answer in words a list keeps. */
+export const MAX_IN_WORDS = 2000;
+
+/**
+ * A list's answer in the person's own words (TASKS-TEDI 153), exactly as they
+ * were given; null when it has none. They stand with the rows, or without any:
+ * then the answer has no entity_ids, since an empty list there says "None".
+ */
+export function inWordsOf(value: unknown): string | null {
+  const words = (value as { in_words?: unknown } | null | undefined)?.in_words;
+  return typeof words === "string" && words.trim() !== "" ? words : null;
+}
+
+/** A list's answer as it is stored: the rows it names, the person's words, or both. */
+export const listAnswer = (
+  ids: readonly string[],
+  words: string | null,
+): { entity_ids?: string[]; in_words?: string } => ({
+  ...(ids.length > 0 || words === null ? { entity_ids: [...ids] } : {}),
+  ...(words === null ? {} : { in_words: words }),
+});
+
 /** What a reader knows of a fact: enough to read a list's answer. */
 export type ListAnswer = { status: string; value: unknown } | null | undefined;
 
@@ -45,15 +67,20 @@ export function rowsOfList(
   return [];
 }
 
-/** The ids a list's answer names; null when it has no answer (never asked, skipped, "I don't know"). */
+/**
+ * The ids a list's answer names; null when it has no answer (never asked,
+ * skipped, "I don't know"). An answer in words alone names none.
+ */
 export function idsNamed(answer: ListAnswer): string[] | null {
   if (!answer || !VALUE_BEARING_STATUSES.has(answer.status as FieldStatus)) return null;
   const ids = (answer.value as { entity_ids?: unknown } | null)?.entity_ids;
-  return Array.isArray(ids) ? ids.filter((x): x is string => typeof x === "string") : null;
+  if (Array.isArray(ids)) return ids.filter((x): x is string => typeof x === "string");
+  return inWordsOf(answer.value) === null ? null : [];
 }
 
 /** "None": the list was answered, and there is nothing on it. Not a gap (rule 5). */
-export const saidNone = (answer: ListAnswer): boolean => idsNamed(answer)?.length === 0;
+export const saidNone = (answer: ListAnswer): boolean =>
+  idsNamed(answer)?.length === 0 && inWordsOf(answer?.value) === null;
 
 /**
  * The rows that count: every one an answer names, and every one whose own

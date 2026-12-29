@@ -1,7 +1,7 @@
 {
-  "about": "Russian words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Russian words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "ru-RU",
-  "bank_version": "1.15.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "Как называется ваш бизнес?",
@@ -171,7 +171,8 @@
     },
     "1.4.1.3": {
       "prompt": "Кто поставляет вам товары или материалы, из которых вы их делаете?",
-      "help_text": "Компании или люди, у которых вы покупаете товары или материалы, каждый в отдельной строке; начните с тех, без кого работа встанет. Интернет, бухгалтера и арендодателя сюда не вносите. Если ни у кого не покупаете, выберите «Таких нет»."
+      "help_text": "Компании или люди, у которых вы покупаете товары или материалы; начните с тех, без кого работа встанет. Интернет, бухгалтера и арендодателя сюда не вносите. Если ни у кого не покупаете, выберите «Таких нет».",
+      "in_words": "Например: почти всё беру у «Норд Опт», а коробки делает типография по соседству."
     },
     "1.4.1.4": {
       "prompt": "Ваш бизнес сам изготавливает или дорабатывает какие-нибудь товары?",

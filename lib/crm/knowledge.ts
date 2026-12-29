@@ -20,6 +20,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbTx } from "../../db";
 import { knowledgeEntries, offers, proposals } from "../../db/schema";
+import { ownWordsIn } from "../core/enum-value";
 import type { Field } from "../core/field";
 import { addressIn } from "../presence/detect";
 import { repr } from "../profile/factsheet";
@@ -181,9 +182,11 @@ export async function knowledgeCandidates(profileId: string): Promise<KnowledgeC
 
   const out: KnowledgeCandidate[] = [];
   for (const t of FACT_TEMPLATES) {
-    const value = await current(profileId, t.key);
+    const field = await readCurrentField<unknown>(profileId, t.key);
+    const value = answered(field);
     if (value === null) continue;
-    const answer = t.answer(value, name);
+    // A choice in the owner's own words answers by itself: "it's free" is not who pays.
+    const answer = ownWordsIn(field?.value) ?? t.answer(value, name);
     if (answer === null) continue;
     out.push({ question: t.question(name), answer, source_keys: [t.key] });
   }

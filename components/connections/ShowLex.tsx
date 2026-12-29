@@ -18,7 +18,7 @@ import type { WalkId } from "./guide-data";
 import { bold, useCn } from "./useCn";
 
 /** The device the walk is shown for: the one chosen there, or what the browser says. */
-function deviceHere(): Device | null {
+export function deviceHere(): Device | null {
   try {
     const chosen = window.localStorage.getItem(DEVICE_KEY);
     if (isDevice(chosen)) return chosen;

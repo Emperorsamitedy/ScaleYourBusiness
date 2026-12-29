@@ -449,7 +449,7 @@ export const CHART_ANSWERS: Readonly<Record<FigureKey, string>> = {
 const EVERYWHERE: readonly string[] = [
   "The four places at the top of every screen are Home, Decisions, Insights and Grow. Customer list, Reviews, Abandoned carts, Business deals and Messages are under Grow, and All tools lists every Grow tool on one page. The business's own screens (Fact sheet, Connected platforms, Monthly statement, History, How Lex works, Partner console, Plan and billing, Settings) are in the left column on every screen. Decisions, Insights and Grow list all their own screens in a second column beside it, or in a row above the page on a smaller screen.",
   "Search, at the top (Ctrl K), finds any screen by name.",
-  "Stop everything, at the top right of every screen, halts at once whatever ScaleX is doing or about to do.",
+  "Stop everything, at the top right of every screen, asks once and then halts at once whatever ScaleX is doing or about to do. Start things up again, in the same place, is one press, for an owner. Both can also be typed to Lex.",
   "Lex only ever drafts: a change to a setting or a fact is a card you confirm, and anything that acts outside ScaleX is a proposal you approve.",
   "A number on any screen says where it came from: measured, stated by you, estimated, or worked out from other facts.",
 ];

@@ -46,7 +46,8 @@ export function lexShowsOnFrom(rows: readonly { module: string; enabled: boolean
 export type Leaves = "always" | "never" | "when_routed";
 
 /** The press's words (messages: lexShow.press.<verb>). */
-export type PressVerb = "change" | "stop" | "send" | "post" | "order" | "publish" | "prepare";
+export type PressVerb =
+  "change" | "stop" | "resume" | "send" | "post" | "order" | "publish" | "prepare";
 
 /** One part of what is about to leave, shown before the press. */
 export type ExactPart = "to" | "where" | "when" | "subject" | "text" | "amount";
@@ -57,6 +58,14 @@ export interface ShowRule {
   press: PressVerb | null;
   /** What must be on screen before the press is offered, when it leaves. */
   exact: readonly ExactPart[];
+  /**
+   * What words that plainly mean everything do (lib/assistant/intent
+   * meansEverything; TASKS-TEDI 150). "enough": anybody's, whatever "Lex acts
+   * on my word" says, because the typed words were the question's answer.
+   * "needed": without them it waits, because "resume the campaign" isn't
+   * everything.
+   */
+  plain?: "enough" | "needed";
 }
 
 const inside = (press: PressVerb | null = "change"): ShowRule => ({
@@ -68,8 +77,8 @@ const EMAIL: ShowRule = { leaves: "always", press: "send", exact: ["to", "subjec
 
 export const SHOW_RULES: Record<ShowSubject, ShowRule> = {
   /* changes (lib/assistant/catalogue.ts) */
-  stop: inside("stop"),
-  resume: inside(null),
+  stop: { ...inside("stop"), plain: "enough" },
+  resume: { ...inside("resume"), plain: "needed" },
   reply_time: inside(),
   support_notify: inside(),
   opening_hours: inside(),
@@ -160,17 +169,22 @@ export interface WaitInput {
   acts_on_word: boolean;
   /** "Show me before anything is sent"; null when it couldn't be read. */
   show_first: boolean | null;
+  /** The words plainly mean everything; only read by a rule that asks. */
+  plain?: boolean;
 }
 
 /**
  * Pure: whether it must wait for the press, or the words were enough.
  * Waits when Lex doesn't act on the word at all, when there is nothing the
  * word may carry out, when it is unknown, and when it leaves ScaleX unless
- * the owner turned the showing off.
+ * the owner turned the showing off. The stop and starting again also go by
+ * how plain the words are (ShowRule.plain).
  */
 export function mustWaitForPress(input: WaitInput): boolean {
-  if (input.subject === null || !input.acts_on_word) return true;
+  if (input.subject === null) return true;
   const rule = SHOW_RULES[input.subject];
+  if (rule.plain === "enough" && input.plain) return false;
+  if (!input.acts_on_word || (rule.plain === "needed" && !input.plain)) return true;
   if (rule.press === null) return true;
   return leavesScaleX(rule.leaves, input.routed) && input.show_first !== false;
 }

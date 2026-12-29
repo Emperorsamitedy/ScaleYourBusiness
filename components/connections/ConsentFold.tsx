@@ -3,8 +3,9 @@
 // What a permission allows (docs/DASHBOARD-OVERHAUL.md, L6; TASKS-TEDI 96).
 // While it is being granted: what ScaleX may do in one or two short lines, any
 // limit the platform sets, and that nothing happens without the person's
-// approval. The full wording the consent keeps on record (rule 13) is one
-// press away, then and at any other time, never removed.
+// approval (campaign email only sends, so its line speaks of sending alone:
+// `approvalFor`, TASKS-TEDI 148). The full wording the consent keeps on record
+// (rule 13) is one press away, then and at any other time, never removed.
 
 import type { ReactNode } from "react";
 import { Fold } from "../sheet/Fold";
@@ -48,7 +49,7 @@ export function ConsentFold({
             .map((key) => (
               <li key={key}>{tc(key)}</li>
             ))}
-          <li>{tc("approval")}</li>
+          <li>{tc(tc.has(`approvalFor.${of}`) ? `approvalFor.${of}` : "approval")}</li>
         </ul>
       )}
       <Fold summary={open ? tc("full") : t("allows")} className="cn-allows">

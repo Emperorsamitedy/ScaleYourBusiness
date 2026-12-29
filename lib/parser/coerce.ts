@@ -8,7 +8,7 @@
 // the database; only values that survive this layer do.
 
 import type { EnumValue } from "../core/enum-value";
-import { MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
+import { ALL_CODE, MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
 import { isoDate, isoPartialDate } from "../core/iso";
 import { takesOwnWords } from "../intake/closed-lists";
@@ -181,8 +181,16 @@ export function coerceParsedValue(
       if (!Array.isArray(wire) || wire.length === 0) {
         return fail("expected a non-empty code array", "unknown_option");
       }
+      // "All of them" where several can be picked is each of them, by its own id.
+      const each =
+        wire.includes(ALL_CODE) && vocabCodes.includes(ALL_CODE)
+          ? [
+              ...vocabCodes.filter((c) => c !== ALL_CODE),
+              ...(wire as unknown[]).filter((w) => typeof w !== "string"),
+            ]
+          : (wire as unknown[]);
       const values: EnumValue[] = [];
-      for (const item of wire) {
+      for (const item of each) {
         const one = coerceChoice(spec, item, vocabCodes);
         if (!one.ok) return one;
         values.push(one.value);

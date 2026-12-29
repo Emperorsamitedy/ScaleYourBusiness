@@ -384,6 +384,8 @@
       "next": "下一题",
       "yes": "是",
       "no": "否",
+      "all": "全部",
+      "allAlike": "全都一样",
       "unknown": "不确定",
       "lookUp": "让 Lex 去查",
       "emptyUnknown": "请回答此问题，或选择“不确定”继续。",
@@ -499,11 +501,20 @@
       "leaveEmpty": "不确定？请把这一格留空，它会继续作为缺少的内容列在这里。",
       "unreadSave": "有一行里的内容我没能读懂。请改正或清空，然后按“保存”。"
     },
+    "inWords": {
+      "title": "用您自己的话写",
+      "list": "或逐个列出",
+      "names": "您提到了这些名称。请勾选也要放进列表的名称。无论是否勾选，您的原话都会保留。"
+    },
     "own": {
       "placeholder": "或写下您自己的回答",
       "choose": "自己写回答",
       "keep": "保留我的原话",
-      "readPart": "根据您写的内容，我勾选了 {value}，您的原话也会保留。",
+      "offer": "您的意思是“{value}”吗？",
+      "offerPart": "您的意思也包括“{value}”吗？您的原话都会保留。",
+      "take": "选这个",
+      "takeOrChoose": "如果是这个意思，请按“{take}”，或在上面选择回答。",
+      "takeOrKeep": "接下来问什么取决于这个答案。请按“{take}”或“{keep}”。",
       "yesOrNo": "我看不出这是“是”还是“否”。请写其中一个，或在上面选择。",
       "notListed": "这个列表里没有找到它。请从中选择，或选“{leave}”。",
       "tooLong": "太长了。最多 {limit} 个字符。",
@@ -2198,23 +2209,28 @@
     "details": "完整详情"
   },
   "stop": {
-    "failed": "没有成功",
+    "notStopped": "没有停止任何操作：ScaleX 没有响应。请再按一次。",
+    "notStarted": "一切仍处于停止状态：ScaleX 没有响应。请再按一次。",
+    "signIn": "没有任何变化。请先登录，然后再按一次。",
+    "started": "一切已重新运行。已批准且到期的操作会在下一次计划运行时执行。",
     "stopping": "正在停止…",
     "stop": "全部停止",
-    "what": "立即停止所有正在执行的操作，无需登录。读取和提出建议会照常进行。",
+    "what": "只询问一次，随后立即停止所有正在执行的操作，无需登录。读取和提出建议会照常进行。",
+    "ask": "现在停止所有帖子、广告、邮件和其他改动吗？",
+    "yesStop": "是，停止",
+    "yesShort": "是",
     "stoppedAt": "已于 {when} 停止 · 不会执行任何操作",
     "stoppedShort": "已停止 · 不会执行任何操作",
+    "stoppedWord": "已停止",
     "starting": "正在启动…",
-    "yesStart": "是，重新启动",
-    "stay": "保持停止",
-    "startNote": "重新启动后，已批准的操作就可以执行。这需要您登录。",
+    "startNote": "不会立即执行任何操作。已批准且到期的操作会在下一次计划运行时执行。",
     "startUp": "重新启动",
+    "startShort": "启动",
     "flag": "已停止 · 不会执行任何操作",
     "title": "一切都已停止。",
     "titleSince": "一切都已停止，自 {when} 起。",
     "copy": "已批准的操作保持批准状态并等待。任何操作都不会执行、发布或改动您的网站，包括您停止时正在进行的操作。读取、计划和提出建议会照常进行。",
     "youSaid": "您说过：“{reason}”",
-    "yesExecute": "是，重新开始",
     "stopShort": "停止"
   },
   "history": {
@@ -2897,6 +2913,9 @@
     },
     "consent": {
       "approval": "未经您批准，不会发布、更改或发送任何内容。",
+      "approvalFor": {
+        "email": "未经您批准，不会发送任何内容。"
+      },
       "full": "全部详情",
       "may": {
         "meta_publish": {
@@ -3621,6 +3640,12 @@
       "refused": "这不是 Google 密钥文件。请选择创建密钥时下载的 .json 文件。"
     },
     "walk": {
+      "ask": {
+        "yes": "是",
+        "no": "否",
+        "unsure": "我不确定",
+        "change": "更改"
+      },
       "position": "第 {step} 步，共 {total} 步",
       "expect": "您应该看到",
       "back": "上一步",
@@ -3690,7 +3715,7 @@
       },
       "instagram": {
         "gives": "您批准的帖子会发布到 Instagram，无需您打开它。",
-        "ready": "您的 Instagram 登录信息，须为专业账户。"
+        "ready": "您的 Instagram 登录信息。"
       },
       "tiktok_publish": {
         "gives": "您批准的视频会发布到 TikTok，无需您上传。",
@@ -3729,7 +3754,7 @@
       },
       "instagram_service": {
         "gives": "您批准的帖子会发布到 Instagram，无需您打开它。",
-        "ready": "您的 Instagram 登录信息，须为专业账户。"
+        "ready": "您的 Instagram 登录信息。"
       },
       "facebook_service": {
         "gives": "您批准的帖子会发布到您的 Facebook 公共主页，无需您打开它。",
@@ -4226,7 +4251,22 @@
         }
       },
       "ig": {
+        "ask": {
+          "question": "您的 Instagram 账户是专业账户吗？",
+          "means": "即设为企业（Business）或创作者（Creator）的账户。",
+          "tells": "如果那里显示的是<b>企业工具和控制</b>（Business tools and controls）或<b>创作者工具和控制</b>（Creator tools and controls），请回答“是”。如果看到<b>切换为专业账户</b>（Switch to professional account），请回答“否”。",
+          "yes": "您的账户已经是专业账户。",
+          "no": "先把它改为专业账户。这是免费的，您可以随时改回来。"
+        },
         "account": {
+          "already": {
+            "when": "那里显示的是<b>企业工具和控制</b>（Business tools and controls）或<b>创作者工具和控制</b>（Creator tools and controls）。",
+            "do": "您的账户已经是专业账户。请继续登录。"
+          },
+          "none": {
+            "when": "您还没有 Instagram 账户。",
+            "do": "请先在 Instagram 应用或 instagram.com 上注册一个，然后回到这里继续。"
+          },
           "name": "打开账户类型",
           "expect": "浏览器中的 Instagram，已登录您店铺的账户。",
           "do": "依次按 <b>More</b>、<b>Settings</b>、<b>账户类型和工具</b>（Account type and tools）。",
@@ -4241,7 +4281,7 @@
         "switch": {
           "name": "改为专业账户",
           "expect": "一行关于专业账户的内容。ScaleX 只能在这类账户上发布。",
-          "do": "按<b>切换为专业账户</b>（Switch to professional account），选择<b>企业</b>（Business）。私密账户会变为公开。",
+          "do": "按<b>切换为专业账户</b>（Switch to professional account）。店铺或公司请选<b>企业</b>（Business），如果大家关注的是您个人，请选<b>创作者</b>（Creator）。私密账户会变为公开。",
           "already": {
             "when": "没有这一行，而是显示专业工具。",
             "do": "您的账户已经是专业账户。继续下一步。"
@@ -16577,6 +16617,7 @@
     "press": {
       "change": "进行此更改",
       "stop": "全部停止",
+      "resume": "重新启动",
       "send": "发送",
       "post": "发布",
       "order": "下单",

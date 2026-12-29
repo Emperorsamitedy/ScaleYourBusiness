@@ -165,8 +165,20 @@ describe("what waits for the press", () => {
   });
 
   it("a link row is never carried out by the word", () => {
-    expect(wait({ subject: "resume" })).toBe(true);
     expect(wait({ subject: "connection", show_first: false })).toBe(true);
+  });
+
+  // TASKS-TEDI 150 (the owner, 29 December 2026).
+  it("a plain stop never waits: the typed words were the question's answer", () => {
+    expect(wait({ subject: "stop", acts_on_word: false, plain: true })).toBe(false);
+    expect(wait({ subject: "stop", acts_on_word: false, plain: false })).toBe(true);
+    expect(wait({ subject: "goal", acts_on_word: false, plain: true })).toBe(true);
+  });
+
+  it("starting again goes by plain words from a person whose word counts, else one press", () => {
+    expect(wait({ subject: "resume", plain: true })).toBe(false);
+    expect(wait({ subject: "resume", plain: false })).toBe(true);
+    expect(wait({ subject: "resume", plain: true, acts_on_word: false })).toBe(true);
   });
 });
 

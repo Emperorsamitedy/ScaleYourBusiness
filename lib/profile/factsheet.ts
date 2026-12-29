@@ -26,8 +26,10 @@ import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
 import { firstAskedAt } from "./asked-at";
 import type { FoundCheck } from "../intake/types";
+import { plainWords } from "../intake/said-words";
 import { lexDoes } from "../intake/look-up/offered";
 import { NO_LOOK_UPS } from "../intake/look-up/standing";
+import { inWordsOf } from "./named-rows";
 import type { QuestionCounts } from "./open-questions";
 import { notSure, questionCounts, stillOpen } from "./open-questions";
 import { ensureSnapshot, readSnapshot } from "./snapshot";
@@ -77,6 +79,8 @@ export interface SupersededFact {
   /** When its successor replaced it. */
   superseded_at: string;
   note: string | null;
+  /** A list told in the person's own words: never shown to a reader of a shared report. */
+  in_words?: true;
 }
 
 /** field_key → its superseded records, newest first. */
@@ -192,6 +196,9 @@ export function repr(value: unknown): string | null {
     if (typeof o.label_raw === "string" && o.label_raw !== "") return o.label_raw;
     if (typeof o.code === "string") return o.code.replace(/_/g, " ");
     if (typeof o.value === "string") return o.value;
+    // A list told in the person's own words (TASKS-TEDI 153).
+    const said = inWordsOf(value);
+    if (said !== null) return said;
     // A list answered "None" (TASKS-TEDI 74).
     if (isEmptyList(value)) return "none";
     return JSON.stringify(value).slice(0, 120);
@@ -338,8 +345,14 @@ function named(value: unknown, names: EntityNames): unknown {
     value !== null &&
     Array.isArray((value as { entity_ids?: unknown }).entity_ids) &&
     !isEmptyList(value)
-  )
-    return named((value as { entity_ids: unknown[] }).entity_ids, names);
+  ) {
+    const rows = named((value as { entity_ids: unknown[] }).entity_ids, names);
+    const said = inWordsOf(value);
+    if (said === null) return rows;
+    const list = repr(rows);
+    // One supplier, written and ticked, is that one name and not two.
+    return list === null || plainWords(list) === plainWords(said) ? said : `${list} · ${said}`;
+  }
   return value;
 }
 
@@ -506,6 +519,7 @@ export function toSupersededFact(row: SupersededRowInput): SupersededFact | null
     recorded_at: isoOf(row.recorded_at),
     superseded_at: isoOf(row.superseded_at),
     note: noteWords(row.note),
+    ...(inWordsOf(row.value) === null ? {} : { in_words: true as const }),
   };
 }
 

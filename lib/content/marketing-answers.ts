@@ -8,7 +8,7 @@
 // figures. The video brief numbers these among its own facts (./brief); a post
 // and an email get them as the short numbered list below (./draft).
 
-import { ownWordsIn } from "../core/enum-value";
+import { ownWordsIn, saidAll } from "../core/enum-value";
 import { repr } from "../profile/factsheet";
 import { dynamicVocabularyOptions } from "../profile/dynamic-vocab";
 import { readCurrentField } from "../profile/field-store";
@@ -53,7 +53,8 @@ export async function channelNamed(profileId: string, value: unknown): Promise<s
   const own = ownWordsIn(value);
   if (own !== null) return own;
   const id = repr(value);
-  if (!id) return null;
+  // "All of them" names no one channel, and is said as it is.
+  if (!id || saidAll(value)) return id;
   const options = await dynamicVocabularyOptions(profileId, "__channels__");
   return options.find((o) => o.code === id)?.label ?? null;
 }

@@ -67,9 +67,11 @@ describe("the change catalogue", () => {
       expect(entry.note.length, entry.kind).toBeGreaterThan(10);
       expect(entry.cues.length, entry.kind).toBeGreaterThan(0);
     }
-    // The ones the brief names: connecting needs the owner's login; the stop is one click.
+    // The ones the brief names: connecting needs the owner's login; the stop and starting again are pressed here.
     expect(entryFor("connection").prepare).toBe("link");
     expect(entryFor("stop").prepare).toBe("direct");
+    expect(entryFor("resume").prepare).toBe("direct");
+    expect(entryFor("resume").signed_in).toBe(true);
     // TASKS-LEX LX-O5 (the owner, 2026-11-29): a rule is removed in chat, on a confirm.
     expect(entryFor("standing_rule_remove").prepare).toBe("direct");
     // Customer-facing words and anything published go through the queue (rule 12).

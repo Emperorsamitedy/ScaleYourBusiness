@@ -104,10 +104,27 @@ export interface DoneStep<W = ReactNode> {
   stuck?: readonly StepStuck<W>[];
 }
 
+export type Answer = "yes" | "no";
+
+/** A question asked before the first step: what is answered says which steps there are (ask.ts). */
+export interface GuideAsk<W = ReactNode> {
+  /** The answer is kept under it: guides that ask the same thing ask it once. */
+  id: string;
+  question: string;
+  /** What the question means, in one line. */
+  means: W;
+  /** How somebody who isn't sure finds out: what this step of the guide says to press, and what it tells. */
+  find: { step: string; tells: W };
+  /** One line over the steps, and the ids of the steps this answer has no need of. */
+  answers: Readonly<Record<Answer, { note: W; skips: readonly string[] }>>;
+}
+
 /** A whole connection, first screen to last. */
 export interface ConnectGuide<W = ReactNode> {
   /** The platform's id, as in setup-steps.ts: the reader's place is kept under it. */
   id: string;
+  ask?: GuideAsk<W>;
+  /** All of them: an answer may leave some out. */
   steps: readonly WalkStep<W>[];
   done: DoneStep<W>;
 }

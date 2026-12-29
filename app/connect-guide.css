@@ -25,6 +25,77 @@
   margin-bottom: 0;
 }
 
+/* ---------- the question before the first step (AskFirst.tsx) ---------- */
+.gq {
+  display: grid;
+  gap: 4px;
+  max-width: var(--measure);
+  margin-top: 20px;
+  color: var(--sheet-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.gq p {
+  margin: 0;
+}
+.gq-q {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+/* It takes the keyboard's place when a button goes, but it is nothing to press. */
+.gq-q:focus {
+  outline: none;
+}
+.gq-means,
+.gq-said {
+  color: var(--sheet-ink-2);
+}
+.gq-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+/* A thumb's height, as under the pictures. */
+.gq-acts > button {
+  min-height: 44px !important;
+}
+.gq-acts > button:not(.quiet) {
+  min-width: 92px;
+  background: var(--paper);
+}
+.gq-acts > .quiet {
+  padding-inline: 0;
+}
+.gq-find {
+  display: grid;
+  gap: 6px;
+  margin-top: 6px;
+}
+.gq-find a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+}
+.gq-said {
+  max-width: var(--measure);
+  margin: 0 0 14px;
+  scroll-margin-top: calc(var(--sx-top, 0px) + 20px);
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Within the line, with a thumb's room around it that moves nothing. */
+.gq-said > .ghost.quiet {
+  min-height: 44px;
+  margin-block: -12px;
+  padding-inline: 0;
+}
+
 /* ---------- the walk: one screen at a time ---------- */
 .gw {
   display: grid;

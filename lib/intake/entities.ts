@@ -28,6 +28,7 @@ import { presentAmount } from "../i18n/format";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "../parser/coerce";
 import { writeField } from "../profile/field-store";
+import { listAnswer } from "../profile/named-rows";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS } from "../bank/words";
@@ -281,6 +282,8 @@ export async function writeEntityRows(args: {
   currency: string;
   /** Rows already on the list, which stay ahead of these. */
   keep?: readonly string[];
+  /** The list in the person's own words, kept beside its rows or without any (TASKS-TEDI 153). */
+  words?: string | null;
   /** Where the rows were read from, for recon's confirmed rows (specs/recon-v1.md R1). */
   note?: string | null;
   /** The language the fields left out are named in; English without one. */
@@ -482,7 +485,7 @@ export async function writeEntityRows(args: {
     args.profileId,
     createField<unknown>({
       id: fieldId(args.question.writes_to),
-      value: { entity_ids: [...(args.keep ?? []), ...entityIds] },
+      value: listAnswer([...(args.keep ?? []), ...entityIds], args.words ?? null),
       status: "answered",
       confidence: 0.75,
       source: { kind: "owner_input" },

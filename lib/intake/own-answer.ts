@@ -3,14 +3,17 @@
 // here before it asks, and the server looks again before a model is.
 //
 //   · Words that are an option's own label, or a yes or no, are that option.
-//   · Anything else is read by lib/parser/read-option.
+//   · Anything else is read by lib/parser/read-option. An option read from
+//     them is offered, never pressed for the person: they take it, or Next
+//     keeps what they typed (TASKS-TEDI 152).
 //   · Words no option fits are the answer themselves, stored as "other" with
 //     their exact wording (data-model §3.4), where a choice can hold them
 //     (./closed-lists). Words that couldn't be read are kept on a second press.
 
 import type { EnumValue } from "../core/enum-value";
-import { MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "../core/enum-value";
+import { ALL_CODE, MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "../core/enum-value";
 import { OWN_UNKNOWN_CODES } from "./basis";
+import { saysAll } from "./own-things";
 import { plainWords, saysLookItUp, saysUnknown } from "./said-words";
 
 /** An option as it is shown: its code, and what it reads as. */
@@ -57,6 +60,8 @@ export function namedOptions(
   }
   const whole = labelled(words, options);
   if (whole !== null) return [whole];
+  // "All of them" is on every list of the person's own things, and on no other.
+  if (saysAll(words) && options.some((o) => o.code === ALL_CODE)) return [ALL_CODE];
   if (type !== "multi_select") return null;
   const parts = words.split(/[,;\n，；、]/).filter((p) => p.trim() !== "");
   if (parts.length < 2) return null;
@@ -103,6 +108,8 @@ export interface OwnState {
   ownWords: boolean;
   /** Whether the question can be handed to Lex to look up. */
   canLookUp: boolean;
+  /** Whether an option of this list decides what is asked next (./closed-lists). */
+  decidesNext: boolean;
 }
 
 /** What a press of Next does with them. */
@@ -116,8 +123,12 @@ export type OwnStep =
   | { do: "too_long" }
   /** Only the reader can say what they mean. */
   | { do: "read"; words: string }
-  /** An option was read: it is pressed, and waits for the next Next. */
-  | { do: "check" }
+  /** An option was read: it is offered beside the words, and nothing is saved yet. */
+  | { do: "offer" }
+  /** Next on an offer where the words themselves can't be the answer: say how to take it. */
+  | { do: "take_or_choose" }
+  /** Next on an offer that decides what is asked next: they say which it is, once. */
+  | { do: "take_or_keep" }
   /** They couldn't be read just now: say so. The next Next keeps them, or tries again. */
   | { do: "unread"; keeps: boolean }
   /** Neither an option nor an answer this choice can hold: say so, and keep the words in the field. */
@@ -139,6 +150,19 @@ function notKnown(s: OwnState): OwnStep {
   return option === null ? { do: "empty" } : { do: "send", codes: [option], words: null };
 }
 
+/** The "not sure" tile beside a list, as an offer's code. */
+export const UNSURE = "__unknown__";
+
+/**
+ * Pure: what "not sure" is here, to offer when the reader takes the words for it:
+ * the list's own option, or the tile beside it. Beside ticks there is none.
+ */
+export function unsureOffer(s: OwnState, label: string): Offered | null {
+  if (staying(s).length > 0) return null;
+  const option = s.offered.find((o) => OWN_UNKNOWN_CODES.has(o.code));
+  return option ?? (s.takesUnknown ? { code: UNSURE, label } : null);
+}
+
 /** Words this choice can't hold and no option says. */
 const notHeld = (s: OwnState): OwnStep => ({
   do: s.type === "boolean" ? "not_yes_or_no" : "not_listed",
@@ -147,8 +171,8 @@ const notHeld = (s: OwnState): OwnStep => ({
 /** Pure: what Next does with the words typed under a choice. */
 export function ownStep(
   s: OwnState,
-  /** What was read from them and shown; no codes when they couldn't be read. */
-  read: { words: string; codes: readonly string[]; whole: boolean } | null,
+  /** What was read from them and offered; no codes when they couldn't be read. */
+  read: { words: string; codes: readonly string[] } | null,
   /** The own words this answer already holds, when it is opened to change. */
   was = "",
 ): OwnStep {
@@ -161,16 +185,18 @@ export function ownStep(
   if (plain?.kind === "unknown") return notKnown(s);
   if (plain) return { do: "send", codes: [...new Set([...ticked, ...plain.codes])], words: null };
   if (read?.words === words) {
-    // Its option still pressed is the yes to the reading; taken off again, the words stand.
-    const stands = read.codes.filter((code) => s.picked.includes(code));
-    if (stands.length === 0) {
-      return s.ownWords ? { do: "send", codes: ticked, words } : notHeld(s);
+    // An offer is taken by its own button alone: Next saves what they typed. Where the
+    // option decides what is asked next, a Next out of habit would lose those questions.
+    if (s.ownWords) {
+      return s.decidesNext && read.codes.some((code) => !ticked.includes(code))
+        ? { do: "take_or_keep" }
+        : { do: "send", codes: ticked, words };
     }
-    return {
-      do: "send",
-      codes: s.type === "multi_select" ? ticked : stands,
-      words: read.whole ? null : words,
-    };
+    if (read.codes.length === 0) return notHeld(s);
+    // Ticked by hand since: the tick says it.
+    return read.codes.every((code) => ticked.includes(code))
+      ? { do: "send", codes: ticked, words: null }
+      : { do: "take_or_choose" };
   }
   if (words === was && s.ownWords) return { do: "send", codes: ticked, words };
   return { do: "read", words };
@@ -178,16 +204,17 @@ export function ownStep(
 
 /**
  * Pure: what is done with them once they were read. "nothing": they were read,
- * and no option says them. "unread": they weren't, with the reader down or a
- * limit reached; nothing is saved then without the person's say.
+ * and no option says them. "ticked": they say only what is ticked already.
+ * "unread": they weren't, with the reader down or a limit reached; nothing is
+ * saved then without the person's say.
  */
 export function afterReading(
   s: OwnState,
-  outcome: "options" | "unknown" | "nothing" | "unread",
+  outcome: "options" | "ticked" | "nothing" | "unread",
 ): OwnStep {
-  if (outcome === "unknown") return notKnown(s);
-  if (outcome === "options") return { do: "check" };
+  if (outcome === "options") return { do: "offer" };
   if (outcome === "unread") return { do: "unread", keeps: s.ownWords };
   if (s.ownWords) return { do: "send", codes: staying(s), words: tidyWords(s.text) };
+  if (outcome === "ticked") return { do: "send", codes: staying(s), words: null };
   return notHeld(s);
 }

@@ -28,7 +28,6 @@ export function trapTarget(count: number, index: number, shift: boolean): number
   return index === -1 || index === count - 1 ? 0 : null;
 }
 
-/** The stops inside `root` that can take focus right now. */
 /**
  * How far a box must move sideways to sit inside the window with `pad` to
  * spare: positive is rightwards. Nothing when it already fits; a box wider
@@ -40,9 +39,13 @@ export function nudgeInto(left: number, right: number, viewport: number, pad: nu
   return 0;
 }
 
+/**
+ * The stops Tab makes inside `root` right now. A link marked tabindex -1 is
+ * none, as in the search window's rows, which the arrows move through.
+ */
 export function stops(root: HTMLElement): HTMLElement[] {
   return Array.from(root.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-    (el) => el.getClientRects().length > 0,
+    (el) => el.tabIndex >= 0 && el.getClientRects().length > 0,
   );
 }
 

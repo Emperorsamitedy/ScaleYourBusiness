@@ -30,7 +30,7 @@ import {
   suppliers,
 } from "../../db/schema";
 import type { EnumValue } from "../core/enum-value";
-import { ownWordsIn } from "../core/enum-value";
+import { ALL_CODE, ownWordsIn } from "../core/enum-value";
 import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
@@ -52,8 +52,14 @@ import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
-import { readCurrentField, writeField } from "../profile/field-store";
-import { rowsComeOff, rowsOfList, rowsStillNamed } from "../profile/named-rows";
+import { readCurrentField, readFieldHistory, writeField } from "../profile/field-store";
+import {
+  MAX_IN_WORDS,
+  inWordsOf,
+  rowsComeOff,
+  rowsOfList,
+  rowsStillNamed,
+} from "../profile/named-rows";
 import type { CompetitorLookUpState } from "../research/pending";
 import {
   competitorLookUpStates,
@@ -126,7 +132,7 @@ import {
 } from "./basis";
 import { fillRowName, givenAnotherWay, namingFirst, recordedForFill } from "./fill-fields";
 import { unnamedLine, unnamedRow, type UnnamedRow } from "./unnamed-row";
-import { takesOwnWords } from "./closed-lists";
+import { decidesNext, takesOwnWords } from "./closed-lists";
 import { ownWordsAmong } from "./own-answer";
 import { PRESENCE_FIELDS } from "../presence/detect";
 import { canSuggest } from "./suggest";
@@ -456,7 +462,14 @@ export async function optionsFor(
   if (!spec.vocabulary_id) return [];
   // Dynamic vocabularies are the owner's own entities, not bank codes.
   if (isDynamicVocabulary(spec.vocabulary_id)) {
-    return dynamicVocabularyOptions(profileId, spec.vocabulary_id, words.locale);
+    const own = await dynamicVocabularyOptions(profileId, spec.vocabulary_id, words.locale);
+    if (own.length < 2) return own;
+    // "All of them" is an answer too (TASKS-TEDI 154); where several can be picked it is each of them.
+    const all = trFor(words.locale, "intake.question");
+    return [
+      ...own,
+      { code: ALL_CODE, label: all(spec.type === "multi_select" ? "all" : "allAlike") },
+    ];
   }
   const vocabularyId = spec.vocabulary_id;
   const codes = await vocabularyCodes(vocabularyId);
@@ -474,6 +487,36 @@ export async function optionsFor(
     ),
   }));
   return optionsOffered(all, spec.options);
+}
+
+/**
+ * What a list's answer said in words, when the person took that answer back
+ * to give it again, passing over the question since or not.
+ */
+async function wordsTakenBack(profileId: string, key: string): Promise<string | null> {
+  const past = (await readFieldHistory<unknown>(profileId, key)).reverse();
+  const last = past.findIndex(
+    ({ field }) => field.status !== "unasked" && field.status !== "skipped",
+  );
+  return last > 0 ? inWordsOf(past[last]!.field.value) : null;
+}
+
+/**
+ * A list's answer in words as it is kept: exactly as it was written, with no
+ * space around it. Null when there is none; refused where the list takes none.
+ */
+export function wordsForList(spec: InputSpec, raw: unknown): string | null {
+  if (typeof raw !== "string" || raw.trim() === "") return null;
+  if (!spec.in_words) {
+    throw new IntakeError("this list takes no answer in words", 422, "invalid");
+  }
+  const words = raw.trim();
+  if (words.length > MAX_IN_WORDS) {
+    throw new IntakeError(`at most ${MAX_IN_WORDS} characters`, 422, "words_too_long", {
+      limit: MAX_IN_WORDS,
+    });
+  }
+  return words;
 }
 
 export async function toIntakeQuestion(
@@ -515,10 +558,19 @@ export async function toIntakeQuestion(
   if (canLookUp(q)) base.can_look_up = true;
   if (q.writes_to === PRESENCE_FIELDS.social.field) base.finds_pages = true;
   if (spec.type === "date" && spec.precision === "day") base.date_precision = "day";
-  if (takesOwnWords(spec)) base.own_words = true;
+  if (takesOwnWords(spec)) {
+    base.own_words = true;
+    if (decidesNext(q.writes_to)) base.decides_next = true;
+  }
   if (spec.suggest === true && (await canSuggest(profileId))) base.can_suggest = true;
   if (spec.type === "entity_list" && spec.entity_schema) {
     if (spec.allow_none === true) base.allow_none = true;
+    if (spec.in_words) {
+      base.in_words = {
+        example: words.inWords(q.id, englishOf(spec.in_words)),
+        said: await wordsTakenBack(profileId, q.writes_to),
+      };
+    }
     base.entity_fields = fieldsAsAsked(
       await loadEntityFields(
         spec.entity_schema,
@@ -1799,10 +1851,13 @@ export async function submitEntities(
     since?: string | undefined;
     /** Ticked from a reading of the business's site (TASKS-TEDI 50), with or without typed rows. */
     products?: { read_id?: unknown; picks?: unknown } | undefined;
+    /** The list in the person's own words, with or without rows (TASKS-TEDI 153). */
+    words?: unknown;
   } = {},
 ): Promise<AnswerResponse> {
   const fromSite = opts.products;
-  if (!Array.isArray(rows) || rows.length < (fromSite ? 0 : 1) || rows.length > 20) {
+  const written = typeof opts.words === "string" && opts.words.trim() !== "";
+  if (!Array.isArray(rows) || rows.length < (fromSite || written ? 0 : 1) || rows.length > 20) {
     throw new IntakeError("between 1 and 20 rows required", 422, "rows_range", {
       min: 1,
       max: 20,
@@ -1827,6 +1882,7 @@ export async function submitEntities(
   if (spec.type !== "entity_list" || !spec.entity_schema) {
     throw new IntakeError("not an entity question", 422, "not_entity");
   }
+  const said = wordsForList(spec, opts.words);
   if (fromSite && spec.entity_schema !== "offer") {
     throw new IntakeError("only products are read from a site", 422, "not_entity");
   }
@@ -1845,6 +1901,7 @@ export async function submitEntities(
       fields,
       rows,
       currency,
+      words: said,
       note: opts.note ?? null,
       locale,
       ...(fromSite
@@ -1865,7 +1922,7 @@ export async function submitEntities(
     const chip: IntakeChip = {
       question_id: question.id,
       prompt: promptOf(question, words),
-      display: entityChipDisplay(result),
+      display: said !== null && result.entity_ids.length === 0 ? said : entityChipDisplay(result),
       provenance: `${question.id} · owner · stated`,
       dot: "solid",
       detail: result.detail,
@@ -1873,7 +1930,9 @@ export async function submitEntities(
     return {
       chip,
       left_out: result.left_out,
-      kept_list: SPINES.some(([spine]) => spine === question.writes_to),
+      // Words alone make no row, so that answer can be taken back whole.
+      kept_list:
+        result.entity_ids.length > 0 && SPINES.some(([spine]) => spine === question.writes_to),
       state: await getIntakeState(accountId, profileId, undefined, preferSection, locale, {
         since: opts.since,
         // A field left out of a row is a skip too: the interview moves on from it.

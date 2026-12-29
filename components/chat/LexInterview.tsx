@@ -64,12 +64,14 @@ import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 import { Speaker } from "./ChatTurn";
 import { OwnChoice } from "./OwnChoice";
+import { WrittenList } from "./WrittenList";
 import type { AnswerKind, Choice, Kept, RowSay, RowsDraft } from "./interview-model";
 import {
   ROWS_MAX,
   anotherRow,
   answerKind,
   askAgain,
+  begun,
   choicesOf,
   exchangeOf,
   fieldAnswered,
@@ -107,6 +109,7 @@ function Answerer({
   type,
   choices,
   ownWords,
+  decidesNext = false,
   leave,
   long,
   asks,
@@ -124,6 +127,8 @@ function Answerer({
   choices: readonly Choice[];
   /** Words no option says can be the answer themselves (TASKS-TEDI 100). */
   ownWords: boolean;
+  /** An option of this list decides what is asked next. */
+  decidesNext?: boolean;
   /** What leaving it unanswered is called here. */
   leave: string;
   /** A few lines rather than one (the bank's long_text). */
@@ -274,6 +279,7 @@ function Answerer({
       choices={choices}
       picked={picked}
       ownWords={ownWords}
+      decidesNext={decidesNext}
       asks={asks}
       label={label}
       leave={leave}
@@ -461,6 +467,8 @@ export function RowsAnswer({
   kept,
   onDraft,
   onRows,
+  onUnknown,
+  onNone,
 }: {
   question: IntakeQuestion;
   busy: boolean;
@@ -468,7 +476,17 @@ export function RowsAnswer({
   kept?: RowsDraft | undefined;
   onDraft: (draft: RowsDraft) => void;
   /** The finished rows as the endpoint takes them, and their names for the conversation. */
-  onRows: (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => void;
+  onRows: (
+    rows: Record<string, unknown>[],
+    said: string,
+    products?: PickedProducts,
+    /** The list in the person's own words (TASKS-TEDI 153). */
+    words?: string,
+  ) => void;
+  /** "Not sure", typed in place of the list. Left out where the question doesn't take it. */
+  onUnknown?: (() => void) | undefined;
+  /** "Nobody", typed in place of the list. Left out where the question has no "None". */
+  onNone?: (() => void) | undefined;
 }) {
   const { tr, locale } = useTr("chat");
   const { tr: it } = useTr("intake");
@@ -479,12 +497,17 @@ export function RowsAnswer({
   );
   const keepDraft = useRef(onDraft);
   keepDraft.current = onDraft;
+  const [written, setWritten] = useState(kept?.written ?? question.in_words?.said ?? "");
   useEffect(() => {
-    if (draft) keepDraft.current(draft);
-  }, [draft]);
+    if (draft) keepDraft.current(question.in_words ? { ...draft, written } : draft);
+  }, [draft, written, question.in_words]);
   /** Products found on the site, ticked and not added yet, and whether that was said. */
   const [siteTicked, setSiteTicked] = useState(0);
   const [waiting, setWaiting] = useState(false);
+  /** One by one, rather than in their own words, which comes first where the list takes them. */
+  const [listing, setListing] = useState(
+    () => !question.in_words || (kept !== undefined && begun(kept)),
+  );
 
   const say: RowSay = useMemo(
     () => ({
@@ -503,6 +526,21 @@ export function RowsAnswer({
     }),
     [it, locale],
   );
+
+  if (question.in_words && !listing) {
+    return (
+      <WrittenList
+        question={question}
+        text={written}
+        onText={setWritten}
+        busy={busy}
+        onSend={(words, rows) => onRows(rows, words, undefined, words)}
+        onUnknown={onUnknown}
+        onNone={onNone}
+        onList={() => setListing(true)}
+      />
+    );
+  }
 
   if (!plan || !draft) {
     // A table none of whose fields can be asked here: the form has it.
@@ -642,6 +680,19 @@ export function RowsAnswer({
         </div>
       )}
 
+      {question.in_words && !begun(draft) && (
+        <p className="lxi-row lxi-quiet">
+          <button
+            type="button"
+            className="lxi-link"
+            disabled={busy}
+            onClick={() => setListing(false)}
+          >
+            {it("inWords.title")}
+          </button>
+        </p>
+      )}
+
       {between && (
         <p className="lxi-row">
           {draft.rows.length < ROWS_MAX && (
@@ -671,7 +722,11 @@ export function RowsAnswer({
             onClick={() => {
               // Sent now, the ticked products above would be dropped without a word.
               if (siteTicked > 0) setWaiting(true);
-              else onRows(draft.rows, rowNames.join(", "));
+              else {
+                const words = question.in_words ? written.trim() : "";
+                const said = rowNames.join(", ");
+                onRows(draft.rows, words === "" ? said : `${said} · ${words}`, undefined, words);
+              }
             }}
           >
             {tr("interview.rowsDone")}
@@ -961,12 +1016,17 @@ export function LexInterview({
     );
   };
 
-  const answerRows = (rows: Record<string, unknown>[], said: string, products?: PickedProducts) => {
+  const answerRows = (
+    rows: Record<string, unknown>[],
+    said: string,
+    products?: PickedProducts,
+    words?: string,
+  ) => {
     if (!question) return;
     const q = question;
     void call<AnswerResponse>(
       "/api/intake",
-      json("PATCH", { question_id: q.id, rows, products }),
+      json("PATCH", { question_id: q.id, rows, products, words }),
       "error.record",
       (next) => {
         drafts.current.delete(q.id);
@@ -1226,6 +1286,16 @@ export function LexInterview({
               kept={drafts.current.get(question.id)}
               onDraft={(draft) => drafts.current.set(question.id, draft)}
               onRows={answerRows}
+              onUnknown={
+                question.allow_unknown
+                  ? () => answer({ kind: "unknown" }, it("question.unknown"))
+                  : undefined
+              }
+              onNone={
+                question.allow_none
+                  ? () => answer({ kind: "none" }, it("question.none"))
+                  : undefined
+              }
             />
           ) : kind === "file" ? (
             <FilesAnswer
@@ -1246,6 +1316,7 @@ export function LexInterview({
               kind={kind}
               type={question.input_type}
               ownWords={question.own_words === true}
+              decidesNext={question.decides_next === true}
               leave={it("question.skip")}
               choices={choices}
               long={question.input_type === "long_text"}

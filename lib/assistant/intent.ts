@@ -232,6 +232,63 @@ export function isQuestion(text: string): boolean {
   return QUESTION_START.test(stripPoliteness(text));
 }
 
+const EVERYTHING =
+  /\b(everything|it all|all of it|the lot|all work|things (?:back )?up again|emergency stop|the (?:stop|plug|brake))\b|\b(?:stop|pause|halt|freeze) all(?: now| please)?\W*$/i;
+/** "Don't stop", "I don't want you to stop"; not "it's not working stop everything". */
+const SAID_NOT_TO =
+  /\b(?:(?:do|does|did|should|would|must)n['’]?t|never|not)\s+(?:(?:i|we|you|me|just|ever|yet|please|want|need|have|like|to|dare|even|think|should|mean|say|said|tell|told|ask|asked)\s+){0,5}(?:stop|pause|halt|freeze|pull)\b/i;
+
+/** Pure: whether the words say NOT to stop: they never stop anything by themselves. */
+export function saysNotToStop(text: string): boolean {
+  return SAID_NOT_TO.test(text);
+}
+
+/** Only in part, or for another time. */
+const NOT_THAT = [
+  /\b(but|except|unless|until|if|when|before|after|later|tomorrow|tonight|next)\b/i,
+  /\b(on (?:mon|tues|wednes|thurs|fri|satur|sun)day|at \d|in (?:an?|\d+) )/i,
+];
+
+/**
+ * Whether a stop plainly means everything and means now (TASKS-TEDI 150).
+ * "Stop all my ads", "don't stop everything" and "stop everything tomorrow"
+ * don't: those keep the press.
+ */
+export function meansEverything(text: string): boolean {
+  return (
+    EVERYTHING.test(text) &&
+    !saysNotToStop(text) &&
+    !NOT_THAT.some((re) => re.test(text)) &&
+    !isQuestion(text) &&
+    !looksPasted(text)
+  );
+}
+
+/** The only words a plain "start everything again" is made of. */
+const START_WORDS = new Set(
+  (
+    "please ok okay hey hi lex you can could now go ahead and let's lets thanks " +
+    "start resume restart unpause turn switch lift release undo end cancel " +
+    "everything it all of things the lot work emergency stop back up on again running"
+  ).split(" "),
+);
+
+/**
+ * Whether starting again plainly means everything. Stricter than the stop,
+ * because starting is the direction that can cost something: one word more
+ * ("everything is fine, resume the campaign") and it keeps the press.
+ */
+export function meansStartAll(text: string): boolean {
+  const words: readonly string[] =
+    text
+      .toLowerCase()
+      .replace(/’/g, "'")
+      .match(/[^\s.,!?;:]+/g) ?? [];
+  // "Turn the stop back on" is the opposite.
+  const theStopItself = words.includes("stop") && /\b(?:turn|switch|start)\b/i.test(text);
+  return meansEverything(text) && !theStopItself && words.every((w) => START_WORDS.has(w));
+}
+
 /** The generic "change my X to Y" / "my X is actually Y", for a fact. */
 export function parseFactPhrase(text: string): { subject: string; value: string } | null {
   const t = stripPoliteness(text).replace(/[.!]+$/, "");

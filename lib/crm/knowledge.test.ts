@@ -134,6 +134,19 @@ describe("P4-05 — candidates from facts", () => {
     expect(offer?.source_keys).toEqual([`offers.${b.offer_id}.name`, `offers.${b.offer_id}.price`]);
   });
 
+  it("says a choice given in the owner's own words as they said it", async () => {
+    const b = await business();
+    const shipping = async (value: unknown) => {
+      await owner(b.profile_id, "fulfilment.shipping_paid_by", value);
+      return (await knowledgeCandidates(b.profile_id)).find((c) =>
+        c.source_keys.includes("fulfilment.shipping_paid_by"),
+      )?.answer;
+    };
+    const words = "It's free over 50 euros.";
+    expect(await shipping({ code: "other", label_raw: words })).toBe(words);
+    expect(await shipping({ code: "business_pays" })).toBe("Shipping is paid by business pays.");
+  });
+
   it('names the website when there is one, and says nothing for the owner\'s "none"', async () => {
     const b = await business();
     const website = async () =>

@@ -1,7 +1,7 @@
 {
-  "about": "Simplified Chinese words for question bank 1.15.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Simplified Chinese words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "zh-Hans",
-  "bank_version": "1.15.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "您的企业叫什么名字？",
@@ -171,7 +171,8 @@
     },
     "1.4.1.3": {
       "prompt": "您的产品或制作产品的材料由谁供应？",
-      "help_text": "指您买货或买材料的公司或个人，每家一行；先写缺了就做不下去的那几家。网络公司、会计、房东不用写在这里。如果不向任何人进货，就选“没有”。"
+      "help_text": "指您买货或买材料的公司或个人；先写缺了就做不下去的那几家。网络公司、会计、房东不用写在这里。如果不向任何人进货，就选“没有”。",
+      "in_words": "例如：大部分货从北方批发行进，盒子由附近的印刷厂做。"
     },
     "1.4.1.4": {
       "prompt": "企业是否自己制作或定制任何产品？",

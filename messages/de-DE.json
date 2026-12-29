@@ -384,6 +384,8 @@
       "next": "Weiter",
       "yes": "Ja",
       "no": "Nein",
+      "all": "Alle",
+      "allAlike": "Alle gleichermaßen",
       "unknown": "Nicht sicher",
       "lookUp": "Lex nachsehen lassen",
       "emptyUnknown": "Beantworten Sie die Frage, oder wählen Sie „Nicht sicher“, um weiterzugehen.",
@@ -499,11 +501,20 @@
       "leaveEmpty": "Nicht sicher? Lassen Sie das Feld leer. Es bleibt hier als fehlend stehen.",
       "unreadSave": "In einer Zeile konnte ich etwas nicht lesen. Korrigieren oder leeren Sie es und drücken Sie dann „Speichern“."
     },
+    "inWords": {
+      "title": "Schreiben Sie es in Ihren eigenen Worten",
+      "list": "Oder einzeln auflisten",
+      "names": "Diese Namen stehen in Ihrer Antwort. Kreuzen Sie an, was auch auf Ihre Liste soll. Ihre Worte bleiben in jedem Fall erhalten."
+    },
     "own": {
       "placeholder": "Oder eigene Antwort eingeben",
       "choose": "Eigene Antwort eingeben",
       "keep": "Meine Worte behalten",
-      "readPart": "Aus Ihrem Text habe ich {value} angekreuzt. Ihre eigenen Worte bleiben dabei.",
+      "offer": "Meinen Sie „{value}“?",
+      "offerPart": "Meinen Sie auch „{value}“? Ihre eigenen Worte bleiben in jedem Fall.",
+      "take": "Das wählen",
+      "takeOrChoose": "Drücken Sie „{take}“, wenn Sie das meinen, oder wählen Sie oben eine Antwort.",
+      "takeOrKeep": "Davon hängt ab, was ich als Nächstes frage. Drücken Sie „{take}“ oder „{keep}“.",
       "yesOrNo": "Ich konnte nicht erkennen, ob das Ja oder Nein heißt. Schreiben Sie eins von beiden, oder wählen Sie oben.",
       "notListed": "Das finde ich nicht auf dieser Liste. Wählen Sie etwas daraus oder „{leave}“.",
       "tooLong": "Das ist zu lang. Verwenden Sie höchstens {limit} Zeichen.",
@@ -2198,23 +2209,28 @@
     "details": "Alle Einzelheiten"
   },
   "stop": {
-    "failed": "das hat nicht funktioniert",
+    "notStopped": "Es wurde nichts gestoppt: ScaleX hat nicht geantwortet. Drücken Sie noch einmal.",
+    "notStarted": "Alles ist weiterhin gestoppt: ScaleX hat nicht geantwortet. Drücken Sie noch einmal.",
+    "signIn": "Es hat sich nichts geändert. Sie müssen angemeldet sein: Drücken Sie danach noch einmal.",
+    "started": "Es läuft wieder alles. Freigegebenes, das fällig ist, geht beim nächsten geplanten Lauf hinaus.",
     "stopping": "Wird gestoppt…",
     "stop": "Alles stoppen",
-    "what": "Stoppt sofort alles, was läuft, ohne Anmeldung. Lesen und Vorschlagen gehen weiter.",
+    "what": "Fragt einmal nach und stoppt dann sofort alles, was läuft, ohne Anmeldung. Lesen und Vorschlagen gehen weiter.",
+    "ask": "Jetzt alle Beiträge, Anzeigen, E-Mails und sonstigen Änderungen stoppen?",
+    "yesStop": "Ja, stoppen",
+    "yesShort": "Ja",
     "stoppedAt": "Gestoppt {when} · nichts läuft",
     "stoppedShort": "Gestoppt · nichts läuft",
+    "stoppedWord": "Gestoppt",
     "starting": "Wird gestartet…",
-    "yesStart": "Ja, wieder starten",
-    "stay": "Gestoppt lassen",
-    "startNote": "Ein Neustart lässt freigegebene Aktionen laufen. Dafür müssen Sie angemeldet sein.",
+    "startNote": "Es geht nichts sofort hinaus. Freigegebenes, das fällig ist, geht beim nächsten geplanten Lauf hinaus.",
     "startUp": "Alles wieder starten",
+    "startShort": "Starten",
     "flag": "gestoppt · nichts läuft",
     "title": "Alles ist gestoppt.",
     "titleSince": "Alles ist gestoppt, seit {when}.",
     "copy": "Freigegebene Aktionen bleiben freigegeben und warten. Nichts läuft, wird veröffentlicht oder ändert Ihre Website, auch nichts, was beim Stoppen gerade lief. Lesen, Planen und Vorschlagen gehen weiter.",
     "youSaid": "Sie haben gesagt: „{reason}“",
-    "yesExecute": "Ja, wieder starten",
     "stopShort": "Stopp"
   },
   "history": {
@@ -2897,6 +2913,9 @@
     },
     "consent": {
       "approval": "Ohne Ihre Freigabe wird nichts veröffentlicht, geändert oder gesendet.",
+      "approvalFor": {
+        "email": "Ohne Ihre Freigabe wird nichts gesendet."
+      },
       "full": "Alle Einzelheiten",
       "may": {
         "meta_publish": {
@@ -3621,6 +3640,12 @@
       "refused": "Das ist keine Schlüsseldatei von Google. Wählen Sie die .json-Datei, die beim Erstellen des Schlüssels heruntergeladen wurde."
     },
     "walk": {
+      "ask": {
+        "yes": "Ja",
+        "no": "Nein",
+        "unsure": "Ich bin nicht sicher",
+        "change": "Ändern"
+      },
       "position": "Schritt {step} von {total}",
       "expect": "Das sollten Sie sehen",
       "back": "Zurück",
@@ -3690,7 +3715,7 @@
       },
       "instagram": {
         "gives": "Beiträge, die Sie freigeben, erscheinen auf Instagram, ohne dass Sie es öffnen.",
-        "ready": "Ihren Instagram-Login für ein professionelles Konto."
+        "ready": "Ihren Instagram-Login."
       },
       "tiktok_publish": {
         "gives": "Videos, die Sie freigeben, erscheinen auf TikTok, ohne dass Sie sie hochladen.",
@@ -3729,7 +3754,7 @@
       },
       "instagram_service": {
         "gives": "Beiträge, die Sie freigeben, erscheinen auf Instagram, ohne dass Sie es öffnen.",
-        "ready": "Ihren Instagram-Login für ein professionelles Konto."
+        "ready": "Ihren Instagram-Login."
       },
       "facebook_service": {
         "gives": "Beiträge, die Sie freigeben, erscheinen auf Ihrer Facebook-Seite, ohne dass Sie sie öffnen.",
@@ -4226,7 +4251,22 @@
         }
       },
       "ig": {
+        "ask": {
+          "question": "Ist Ihr Instagram-Konto ein professionelles Konto?",
+          "means": "Das ist ein Konto, das auf Business oder Creator gestellt ist.",
+          "tells": "Steht dort stattdessen <b>Business-Tools und Steuerungen</b> (Business tools and controls) oder <b>Creator-Tools und Steuerungen</b> (Creator tools and controls), ist die Antwort Ja. Finden Sie <b>Zu professionellem Konto wechseln</b> (Switch to professional account), ist sie Nein.",
+          "yes": "Ihr Konto ist schon professionell.",
+          "no": "Zuerst machen Sie daraus ein professionelles Konto. Das ist kostenlos, und Sie können jederzeit zurückwechseln."
+        },
         "account": {
+          "already": {
+            "when": "Dort steht stattdessen <b>Business-Tools und Steuerungen</b> (Business tools and controls) oder <b>Creator-Tools und Steuerungen</b> (Creator tools and controls).",
+            "do": "Ihr Konto ist schon professionell. Machen Sie mit der Anmeldung weiter."
+          },
+          "none": {
+            "when": "Sie haben noch kein Instagram-Konto.",
+            "do": "Legen Sie zuerst eines an, in der Instagram-App oder auf instagram.com. Machen Sie dann hier weiter."
+          },
           "name": "Den Kontotyp öffnen",
           "expect": "Instagram in Ihrem Browser, angemeldet mit dem Konto Ihres Geschäfts.",
           "do": "Drücken Sie <b>More</b>, dann <b>Settings</b>, dann <b>Kontotyp und Tools</b> (Account type and tools).",
@@ -4241,7 +4281,7 @@
         "switch": {
           "name": "Zum professionellen Konto machen",
           "expect": "Eine Zeile über professionelle Konten. Nur dort kann ScaleX posten.",
-          "do": "Drücken Sie <b>Zu professionellem Konto wechseln</b> (Switch to professional account) und wählen Sie <b>Business</b>. Ein privates Konto wird öffentlich.",
+          "do": "Drücken Sie <b>Zu professionellem Konto wechseln</b> (Switch to professional account). Wählen Sie <b>Business</b> für ein Geschäft oder eine Firma, <b>Creator</b>, wenn man Ihnen als Person folgt. Ein privates Konto wird öffentlich.",
           "already": {
             "when": "Diese Zeile fehlt, dafür gibt es Tools für Profis.",
             "do": "Ihr Konto ist schon professionell. Gehen Sie zum nächsten Schritt."
@@ -16577,6 +16617,7 @@
     "press": {
       "change": "Änderung vornehmen",
       "stop": "Alles anhalten",
+      "resume": "Alles wieder starten",
       "send": "Senden",
       "post": "Posten",
       "order": "Bestellen",

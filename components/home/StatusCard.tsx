@@ -21,7 +21,7 @@ import { LexFace } from "../brand/LexFace";
 import type { LexState } from "../brand/LexFace";
 import { parseTs } from "../chat/chat-view";
 import { useRole } from "../auth/RoleContext";
-import { STOP_CHANGED } from "../execution/EmergencyStop";
+import { STOP_CHANGED } from "../execution/stop-model";
 import { useAppLocale } from "../sheet/useTr";
 import { agoText } from "./format";
 import type { ReadNowTally } from "./read-now";

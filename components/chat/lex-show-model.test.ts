@@ -346,6 +346,7 @@ describe("finding the place", () => {
     expect(writesIn(inside({ state: "done" }))).toBe(false);
     expect(writesIn(leaves())).toBe(false);
     expect(writesIn(inside({ subject: "stop", next: "Stopped" }))).toBe(false);
+    expect(writesIn(inside({ subject: "resume", next: "Running" }))).toBe(false);
   });
 
   /** Where each action's element is drawn (the spec's "Attributes to add"). */

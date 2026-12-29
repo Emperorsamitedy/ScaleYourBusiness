@@ -615,18 +615,36 @@ button.ix-tile:disabled {
 .ix-field {
   margin-bottom: 14px;
 }
-/* An answer of the person's own, under the tiles, and what was read from it. */
+/* A list told in the person's own words, above its rows (TASKS-TEDI 153). */
+.ix-in-words-name {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ix .ix-in-words .ix-link {
+  display: block;
+  min-height: 40px;
+  margin-top: 4px;
+  font-family: inherit;
+  font-size: 13px;
+}
+.ix-in-words + .ix-entities {
+  margin-top: 14px;
+}
+/* An answer of the person's own, under the tiles, and the tile that seems to say the same. */
 .ix-own {
   margin-bottom: 14px;
 }
-.ix-own .ix-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 14px;
+.ix-own .ix-offer {
   margin-top: 8px;
 }
-.ix-own .ix-link {
+.ix .ix-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+.ix .ix-offer .ix-link {
   min-height: 28px;
   font-family: inherit;
   font-size: 13px;

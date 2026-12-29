@@ -20,8 +20,10 @@ import {
 } from "../../db/schema";
 import { loadBank } from "../bank/loader";
 import { costLines } from "../cash/inputs";
+import { offerOf, ownOutcome, ownReadFrom } from "../../components/intake/understand";
 import { listChannels } from "../content/plan";
 import { withinRateLimit } from "../core/rate-limit";
+import { readable } from "../parser/read-option";
 import type { ReadTypedLlm } from "../parser/read-typed";
 import { loadKitFacts } from "../pages/kit-load";
 import { loadSiteFacts } from "../presence/load";
@@ -29,7 +31,7 @@ import { readCurrentField } from "../profile/field-store";
 import { buildFactSheet } from "../profile/factsheet";
 import { applicableQuestions } from "../resolver/applicability";
 import { changeAnswer, changeRows, openChange } from "./change";
-import { ownAnswer } from "./own-answer";
+import { afterReading, ownAnswer, ownStep, unsureOffer } from "./own-answer";
 import { bootstrapIntake, getIntakeState, submitAnswer, submitEntities } from "./service";
 import { READS_PER_HOUR, understandReply } from "./understand";
 
@@ -137,6 +139,17 @@ describe("own words as the answer", () => {
     expect(JSON.stringify(fact)).toContain("free, but only by bike");
     const sheet = JSON.stringify(await buildFactSheet(p));
     expect(sheet).toContain("free, but only by bike");
+  });
+
+  it("stay the answer when they read as an option nobody took (TASKS-TEDI 152)", async () => {
+    const said = "we cover it ourselves";
+    expect(await read(PAYER_Q, said, says([2]))).toMatchObject({ codes: ["business_pays"] });
+    await changeAnswer(a, p, PAYER, own(said));
+    const kept = { code: "other", label_raw: said };
+    expect(await readCurrentField(p, PAYER)).toMatchObject({ status: "answered", value: kept });
+    expect((await openChange(p, PAYER)).now).toMatchObject({ kind: "value", wire: kept });
+    expect(JSON.stringify(await buildFactSheet(p))).toContain(said);
+    await changeAnswer(a, p, PAYER, own("free, but only by bike"));
   });
 
   it("come back in the field when opened, and can become an option or 'not sure'", async () => {
@@ -248,6 +261,140 @@ describe("own words in a table's row", () => {
     );
     await submitEntities(a, p, question!.id, [{ type: ownAnswer("church fairs") }]);
     expect((await listChannels(p))[0]).toMatchObject({ type: "other", label: "church fairs" });
+  });
+});
+
+// The card's own steps (components/intake/QuestionCard recordOwn) with the
+// database behind them. The reader's reply is given: which options it names,
+// "?" for "does not know", none for "none fits".
+describe("typed, pressed on, saved and read back (TASKS-TEDI 152)", () => {
+  type Press = "next" | "take" | "keep";
+  /** What the last press did, when it saved nothing; otherwise "saved". */
+  async function typed(
+    field: string,
+    text: string,
+    reader: string[] | "?",
+    press: Press | null,
+    locale: "en" | "hu-HU",
+  ): Promise<string> {
+    const { question } = await openChange(p, field, locale);
+    const boolean = question.input_type === "boolean";
+    const offered = boolean
+      ? [
+          { code: "yes", label: "Yes" },
+          { code: "no", label: "No" },
+        ]
+      : question.options;
+    const state = {
+      ...{ type: question.input_type, text, offered, picked: [] as string[] },
+      ...{ takesUnknown: question.allow_unknown, ownWords: question.own_words === true },
+      ...{ canLookUp: false, decidesNext: question.decides_next === true },
+    };
+    const save = async (codes: string[], words: string | null) => {
+      if (codes[0] === "__unknown__") await changeAnswer(a, p, field, { kind: "unknown" });
+      else {
+        const kept = words === null ? [] : [ownAnswer(words)];
+        const all = [...codes, ...kept];
+        const one = boolean ? codes[0] === "yes" : all[0];
+        const wire = question.input_type === "multi_select" ? all : one;
+        await changeAnswer(a, p, field, { kind: "value", wire });
+      }
+      return "saved";
+    };
+    let step = ownStep(state, null);
+    if (step.do === "read") {
+      const numbers =
+        reader === "?"
+          ? []
+          : reader.map((c) => readable(offered).findIndex((o) => o.code === c) + 1);
+      expect(numbers).not.toContain(0);
+      const outcome = reader === "?" ? "does_not_know" : numbers.length ? "read" : "none_fits";
+      const out = await read(question.id, step.words, says(numbers, outcome), null, locale);
+      const unsure = unsureOffer(state, "Not sure");
+      const found = ownReadFrom(out, step.words, offered, [], locale, unsure);
+      step = afterReading(state, ownOutcome(out, found));
+      const offer = offerOf(found, []);
+      expect(offer !== null, text).toBe(press !== null);
+      if (offer && press === "take") return save(offer.codes, null);
+      if (offer && press === "keep") return save([], offer.words);
+      if (offer) step = ownStep(state, offer);
+    }
+    if (step.do === "unknown") return save(["__unknown__"], null);
+    return step.do === "send" ? save(step.codes, step.words) : step.do;
+  }
+  const stored = async (field: string) => {
+    const now = await readCurrentField(p, field);
+    return now?.status === "unknown" ? "unknown" : now?.value;
+  };
+  const words = (label_raw: string) => ({ code: "other", label_raw });
+
+  it.each<[string, string[] | "?", Press | null, "en" | "hu-HU", unknown]>([
+    ["Business pays.", [], null, "en", { code: "business_pays" }],
+    ["we cover it ourselves", ["business_pays"], "next", "en", words("we cover it ourselves")],
+    ["we cover the courier", ["business_pays"], "take", "en", { code: "business_pays" }],
+    ["customer pays, business pays", [], null, "en", words("customer pays, business pays")],
+    ["4.90", [], null, "en", words("4.90")],
+    ["I'd rather not say", [], null, "en", words("I'd rather not say")],
+    ["asdf qwer", [], null, "en", words("asdf qwer")],
+    ["not sure", [], null, "en", "unknown"],
+    ["ask my husband", "?", "next", "en", words("ask my husband")],
+    ["you'd have to ask him", "?", "take", "en", "unknown"],
+    ["mi álljuk", ["business_pays"], "keep", "hu-HU", words("mi álljuk")],
+    ["fele-fele", ["mixed"], "next", "hu-HU", words("fele-fele")],
+    [
+      "50 euró felett ingyen",
+      ["free_over_threshold"],
+      "take",
+      "hu-HU",
+      { code: "free_over_threshold" },
+    ],
+    ["ezt nem mondanám meg", [], null, "hu-HU", words("ezt nem mondanám meg")],
+    ["nem tudom", [], null, "hu-HU", "unknown"],
+  ])("who pays for shipping: %s", async (text, reader, press, locale, expected) => {
+    expect(await typed(PAYER, text, reader, press, locale)).toBe("saved");
+    expect(await stored(PAYER)).toEqual(expected);
+    const { now } = await openChange(p, PAYER, locale);
+    if (expected === "unknown") expect(now).toMatchObject({ kind: "unknown" });
+    else {
+      const own = (expected as { label_raw?: string }).label_raw;
+      expect(now).toMatchObject({ wire: own ? expected : (expected as { code: string }).code });
+    }
+  });
+
+  it("nothing in it, or no answer a yes/no can hold: what was there stays", async () => {
+    const before = await stored(PAYER);
+    expect(await typed(PAYER, "???", [], null, "en")).toBe("empty");
+    expect(await stored(PAYER)).toEqual(before);
+    const ships = "fulfilment.ships_products";
+    expect(await typed(ships, "csak ha kérik", ["no"], "next", "hu-HU")).toBe("take_or_choose");
+    expect(await typed(ships, "a kék", [], null, "hu-HU")).toBe("not_yes_or_no");
+    expect(await stored(ships)).toBe(true);
+    expect(await askedNow(PAYER_Q)).toBe(true);
+  });
+
+  it("an answer the next questions hang on is never lost to a Next out of habit", async () => {
+    const sells = "identity.sells";
+    const STOCK_Q = "1.4.1.2";
+    const before = await stored(sells);
+    expect(await typed(sells, "kézműves gyertyák", ["physical_products"], "next", "hu-HU")).toBe(
+      "take_or_keep",
+    );
+    expect(await stored(sells)).toEqual(before);
+    await typed(sells, "handmade candles", ["physical_products"], "keep", "en");
+    expect(await stored(sells)).toEqual([words("handmade candles")]);
+    expect(await askedNow(STOCK_Q)).toBe(false);
+    await typed(sells, "handmade candles", ["physical_products"], "take", "en");
+    expect(await stored(sells)).toEqual([{ code: "physical_products" }]);
+    expect(await askedNow(STOCK_Q)).toBe(true);
+
+    await submitAnswer(a, p, "11.1a", { kind: "value", wire: "sole_trader" });
+    expect(await askedNow("11.1b")).toBe(true);
+    const legal = "legal.entity_type";
+    expect(await typed(legal, "még nincs cégem", ["not_registered"], "next", "hu-HU")).toBe(
+      "take_or_keep",
+    );
+    await typed(legal, "még nincs cégem", ["not_registered"], "take", "hu-HU");
+    expect(await askedNow("11.1b")).toBe(false);
   });
 });
 

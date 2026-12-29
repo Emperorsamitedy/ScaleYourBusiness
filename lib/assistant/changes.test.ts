@@ -13,7 +13,7 @@
 
 import "dotenv/config";
 import { and, eq, inArray } from "drizzle-orm";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -37,10 +37,11 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { addGoal } from "../content/goals";
-import { haltState, resumeExecutions } from "../execution/engine";
+import { haltExecutions, haltState, resumeExecutions } from "../execution/engine";
 import type { ScheduleLlm } from "../hours/schedule";
 import { HOURS_KEY, SCHEDULE_KEY } from "../hours/schedule";
 import { loadBank } from "../bank/loader";
+import type * as Usage from "../billing/usage";
 import { bootstrapIntake } from "../intake/service";
 import { readFieldHistory, writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -48,6 +49,19 @@ import { BOUNDARIES_KEY } from "../proposals/hard-limits";
 import type { ChatSeams, IntentLlm } from "../chat/service";
 import { postMessage } from "../chat/service";
 import { confirmChange } from "./changes";
+
+/** The plan's AI allowance, used up only where a test says so. */
+const allowance = vi.hoisted(() => ({ used: false }));
+vi.mock("../billing/usage", async (original) => {
+  const real = await original<typeof Usage>();
+  return {
+    ...real,
+    assertWithinQuota: async (...args: Parameters<typeof real.assertWithinQuota>) => {
+      if (allowance.used) throw new real.QuotaError("llm_tokens");
+      return real.assertWithinQuota(...args);
+    },
+  };
+});
 
 const created: { account_id: string; profile_id: string }[] = [];
 
@@ -499,13 +513,52 @@ describe("settings and the stop", () => {
     expect(await changeLogEntries(s.profile_id)).toHaveLength(1);
   });
 
-  it("'pause everything' is one click — and not before it", async () => {
+  // TASKS-TEDI 150 (the owner, 29 December 2026): the typed words are the yes the button asks for.
+  it("'pause everything' stops at once, for anybody and with no switch asked", async () => {
     const s = await fresh();
-    const out = await postMessage(s.profile_id, s.account_id, "Pause everything", {
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Pause everything",
+      { intentLlm: noModel, lexActsOn: async () => false },
+      "viewer",
+    );
+    expect(out.change?.status).toBe("applied");
+    expect(out.change?.link).toBe("/proposals?focus=emergency-stop");
+    expect((await haltState(s.account_id)).halted).toBe(true);
+  });
+
+  it("'stop everything' stops with the AI allowance used up; a question is still refused", async () => {
+    const s = await fresh();
+    allowance.used = true;
+    try {
+      const ask = (text: string) =>
+        postMessage(s.profile_id, s.account_id, text, {
+          intentLlm: noModel,
+          lexActsOn: async () => false,
+        });
+      await expect(ask("How is this month going?")).rejects.toMatchObject({ status: 429 });
+      expect((await ask("Stop everything")).change?.status).toBe("applied");
+      expect((await haltState(s.account_id)).halted).toBe(true);
+    } finally {
+      allowance.used = false;
+    }
+  });
+
+  it("'don't stop everything' stops nothing, even when Lex acts on the word", async () => {
+    const s = await fresh();
+    const out = await say(s, "Don’t stop everything", "owner", crypto.randomUUID());
+    expect(out.change?.status).toBe("prepared");
+    expect((await haltState(s.account_id)).halted).toBe(false);
+  });
+
+  it("words that don't plainly mean everything wait for one press", async () => {
+    const s = await fresh();
+    const out = await postMessage(s.profile_id, s.account_id, "Stop all my ads", {
       intentLlm: noModel,
+      lexActsOn: async () => false,
     });
     expect(out.change?.status).toBe("prepared");
-    expect(out.change?.link).toBe("/proposals?focus=emergency-stop");
     expect((await haltState(s.account_id)).halted).toBe(false);
     await confirmChange({
       profileId: s.profile_id,
@@ -514,6 +567,59 @@ describe("settings and the stop", () => {
       signedIn: false,
     });
     expect((await haltState(s.account_id)).halted).toBe(true);
+  });
+
+  const say = (
+    s: { profile_id: string; account_id: string },
+    text: string,
+    role: "owner" | "manager",
+    userId: string,
+  ) =>
+    postMessage(
+      s.profile_id,
+      s.account_id,
+      text,
+      { intentLlm: noModel, lexActsOn: async () => true },
+      role,
+      "en",
+      null,
+      userId,
+    );
+
+  it("an owner's 'start everything again' starts it, and the log says who", async () => {
+    const s = await fresh();
+    const owner = crypto.randomUUID();
+    await haltExecutions({ accountId: s.account_id, reason: "test" });
+    const out = await say(s, "Start everything again", "owner", owner);
+    expect(out.change?.status).toBe("applied");
+    expect((await haltState(s.account_id)).halted).toBe(false);
+    const log = await db
+      .select()
+      .from(decisionLog)
+      .where(and(eq(decisionLog.profile_id, s.profile_id), eq(decisionLog.kind, "stop_release")));
+    expect(log.map((r) => r.user_id)).toEqual([owner]);
+  });
+
+  it("'resume the campaign' starts nothing by itself: one press, for an owner signed in", async () => {
+    const s = await fresh();
+    await haltExecutions({ accountId: s.account_id, reason: "test" });
+    const manager = await say(s, "Start everything again", "manager", crypto.randomUUID());
+    expect(manager.change).toBeNull();
+    const out = await say(s, "Resume the campaign", "owner", crypto.randomUUID());
+    expect(out.change?.status).toBe("prepared");
+    expect((await haltState(s.account_id)).halted).toBe(true);
+    const press = {
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      changeId: out.change?.id as string,
+    };
+    await expect(confirmChange({ ...press, signedIn: false })).rejects.toThrow(/signed in/);
+    // Stopped again since: that yes was for the earlier stop.
+    await resumeExecutions(s.account_id);
+    await haltExecutions({ accountId: s.account_id, reason: "again" });
+    expect((await confirmChange({ ...press, signedIn: true })).status).toBe("stale");
+    expect((await haltState(s.account_id)).halted).toBe(true);
+    await resumeExecutions(s.account_id);
   });
 
   it("connecting an account is link-only, quoting what is connected now", async () => {

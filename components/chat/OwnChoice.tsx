@@ -2,16 +2,16 @@
 
 // The field under a choice's buttons in the interview with Lex, for an answer
 // none of them says (TASKS-TEDI 100). It works as on the form
-// (components/intake/QuestionCard recordOwn): the words are matched or read as
-// one of the options, which is lit for the person to check, and the next press
-// sends it; what no option says is sent as they wrote it.
+// (components/intake/QuestionCard recordOwn): the words are matched or read, an
+// option that says the same is offered beside them and never lit for the person,
+// and the next press sends what they wrote (TASKS-TEDI 152).
 
 import { useEffect, useRef, useState } from "react";
 import { MAX_OWN_WORDS, tidyWords } from "../../lib/core/enum-value";
 import type { OwnStep } from "../../lib/intake/own-answer";
-import { afterReading, ownStep } from "../../lib/intake/own-answer";
+import { UNSURE, afterReading, ownStep, unsureOffer } from "../../lib/intake/own-answer";
 import type { OwnRead } from "../intake/understand";
-import { ownOutcome, ownReadFrom, understand, unreadWords } from "../intake/understand";
+import { offerOf, ownOutcome, ownReadFrom, understand, unreadWords } from "../intake/understand";
 import { useTr } from "../sheet/useTr";
 import type { Choice } from "./interview-model";
 import { withOwnWords } from "./interview-model";
@@ -21,6 +21,7 @@ export function OwnChoice({
   choices,
   picked,
   ownWords,
+  decidesNext,
   asks,
   label,
   leave,
@@ -33,10 +34,12 @@ export function OwnChoice({
 }: {
   type: "single_select" | "multi_select" | "boolean";
   choices: readonly Choice[];
-  /** The options lit now: several picked by the person, or the one just read. */
+  /** The options lit now, where several can be picked. */
   picked: readonly string[];
   /** Whether the words can be the answer when no option says them. */
   ownWords: boolean;
+  /** Whether an option of this list decides what is asked next. */
+  decidesNext: boolean;
   asks: { questionId: string; field: string | null };
   label: string;
   /** What the way past this question is called, for words that aren't on its list. */
@@ -84,9 +87,17 @@ export function OwnChoice({
     setReading(false);
     setHint(null);
     setText(next);
-    // What a reading lit goes with the words it was read from.
-    if (read) onPicked(picked.filter((id) => !read.added.includes(id)));
     setRead(null);
+  };
+
+  /** The offer taken: the same as pressing its option. */
+  const take = (offer: OwnRead): void => {
+    if (offer.codes[0] === UNSURE) return onUnknown?.();
+    // Words that say more than the options stay beside them.
+    setRead(offer.whole ? null : { ...offer, codes: [] });
+    if (offer.whole) setText("");
+    if (several) onPicked([...new Set([...picked, ...offer.codes])]);
+    else send(offer.codes, null);
   };
 
   const submit = async (): Promise<void> => {
@@ -94,7 +105,7 @@ export function OwnChoice({
     if (text.trim() === "" && several && picked.length > 0) return send(picked, null);
     const offered = choices.map((c) => ({ code: c.id, label: c.label }));
     const state = {
-      ...{ type, text, offered, picked, ownWords },
+      ...{ type, text, offered, picked, ownWords, decidesNext },
       takesUnknown: onUnknown !== null,
       canLookUp: onLookUp !== null,
     };
@@ -108,7 +119,11 @@ export function OwnChoice({
         setHint(it(step.keeps ? "own.unread" : "own.unreadAgain", { next }));
       } else if (step.do === "empty") setHint(onNothing());
       else if (step.do === "too_long") setHint(it("own.tooLong", { limit: MAX_OWN_WORDS }));
-      else if (step.do === "not_yes_or_no") setHint(it("own.yesOrNo"));
+      else if (step.do === "take_or_choose") {
+        setHint(it("own.takeOrChoose", { take: it("own.take") }));
+      } else if (step.do === "take_or_keep") {
+        setHint(it("own.takeOrKeep", { take: it("own.take"), keep: it("own.keep") }));
+      } else if (step.do === "not_yes_or_no") setHint(it("own.yesOrNo"));
       else if (step.do === "not_listed") setHint(it("own.notListed", { leave }));
     };
     const step = ownStep(state, read);
@@ -122,15 +137,13 @@ export function OwnChoice({
     if (now.current !== text) return;
     now.current = null;
     setReading(false);
-    const mine = several ? picked : [];
-    const found = ownReadFrom(out, words, offered, mine, locale);
-    if (found) {
-      setRead(found);
-      onPicked([...mine, ...found.added]);
-    }
+    const unsure = unsureOffer(state, it("question.unknown"));
+    const found = ownReadFrom(out, words, offered, several ? picked : [], locale, unsure);
+    if (found) setRead(found);
     act(afterReading(state, ownOutcome(out, found)));
   };
 
+  const offer = offerOf(read, several ? picked : []);
   const line = hint ?? (reading ? it("typed.reading") : null);
   return (
     <>
@@ -165,21 +178,20 @@ export function OwnChoice({
           {line}
         </p>
       )}
-      {read && read.codes.length > 0 && (
+      {offer && (
         <div className="lxi-row" role="status">
           <p className="lxi-meta">
-            {read.whole
-              ? it("typed.readBack", { said: read.words, value: read.value })
-              : it("own.readPart", { value: read.value })}
+            {it(offer.whole ? "own.offer" : "own.offerPart", { value: offer.value })}
           </p>
-          {ownWords && read.whole && (
+          <button type="button" className="lxi-link" disabled={busy} onClick={() => take(offer)}>
+            {it("own.take")}
+          </button>
+          {ownWords && (
             <button
               type="button"
               className="lxi-link"
               disabled={busy}
-              onClick={() =>
-                send(several ? picked.filter((id) => !read.added.includes(id)) : [], read.words)
-              }
+              onClick={() => send(several ? picked : [], offer.words)}
             >
               {it("own.keep")}
             </button>

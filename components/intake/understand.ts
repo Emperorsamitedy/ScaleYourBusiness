@@ -74,52 +74,61 @@ export async function suggestAnswer(questionId: string): Promise<string | null> 
 export interface OwnRead {
   /** The words it was read from, as they were sent. */
   words: string;
+  /** The options meant that aren't ticked yet: the offer. */
   codes: string[];
-  /** Those of them that weren't ticked before. */
-  added: string[];
-  /** The options' labels, as a list. */
+  /** Their labels, as a list. */
   value: string;
   /** False when the words say more than these options do. */
   whole: boolean;
 }
 
-/** Pure: a reading as options that are really offered, or null when it names none. */
+/** Pure: a reading as options that are on the list, or null when it names none. */
 export function ownReadFrom(
   reading: TypedReading,
   words: string,
   options: readonly Offered[],
   ticked: readonly string[],
   locale: AppLocale,
+  /** What to offer when they were read as "not sure" (lib/intake/own-answer unsureOffer). */
+  unsure: Offered | null = null,
 ): OwnRead | null {
+  if (reading.kind === "unknown" && unsure) {
+    return { words, codes: [unsure.code], value: unsure.label, whole: true };
+  }
   if (reading.kind !== "options") return null;
   const read = options.filter((o) => reading.codes.includes(o.code));
   if (read.length === 0) return null;
-  const codes = read.map((o) => o.code);
+  const open = read.filter((o) => !ticked.includes(o.code));
   return {
     words,
-    codes,
-    added: codes.filter((c) => !ticked.includes(c)),
+    codes: open.map((o) => o.code),
     value: new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(
-      read.map((o) => o.label),
+      open.map((o) => o.label),
     ),
     whole: reading.whole,
   };
 }
 
+/** Pure: the reading to offer: none once each of its options is ticked. */
+export const offerOf = (read: OwnRead | null, ticked: readonly string[]): OwnRead | null =>
+  read?.codes.some((c) => !ticked.includes(c)) ? read : null;
+
 /** Pure: how a reading of words under a choice came out, for lib/intake/own-answer afterReading. */
 export const ownOutcome = (
   reading: TypedReading,
   found: OwnRead | null,
-): "options" | "unknown" | "nothing" | "unread" =>
+): "options" | "ticked" | "nothing" | "unread" =>
   found
-    ? "options"
-    : reading.kind === "unknown" || reading.kind === "unread"
-      ? reading.kind
+    ? found.codes.length > 0
+      ? "options"
+      : "ticked"
+    : reading.kind === "unread"
+      ? "unread"
       : "nothing";
 
 /** Pure: words that couldn't be read, waiting for the press that keeps them. */
 export const unreadWords = (words: string): OwnRead => ({
-  ...{ words, codes: [], added: [], value: "", whole: false },
+  ...{ words, codes: [], value: "", whole: false },
 });
 
 /** Pure: a figure or a date on file as its box's own text, to change it (TASKS-TEDI 73). */
@@ -143,7 +152,7 @@ export function filledNow(
 }
 
 const KINDS: ReadonlySet<string> = new Set([
-  ...["amount", "number", "date", "options", "unknown", "not_clear", "unread"],
+  ...["amount", "number", "date", "options", "names", "unknown", "not_clear", "unread"],
 ]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();

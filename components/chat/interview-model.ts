@@ -298,12 +298,18 @@ export interface RowsDraft {
   detailed: boolean;
   /** Only the field being asked is asked, then the row is finished again. */
   once?: boolean;
+  /** What stands in the box for the person's own words, not sent yet (TASKS-TEDI 153). */
+  written?: string;
 }
 
 /** Pure: a table before anything is said: the first row's first field is asked. */
 export function startRows(plan: RowsPlan): RowsDraft {
   return { rows: [], current: {}, asking: plan.anchor.key, editing: null, detailed: false };
 }
+
+/** Pure: whether anything was said for the table yet. */
+export const begun = (draft: RowsDraft): boolean =>
+  draft.rows.length > 0 || Object.keys(draft.current ?? {}).length > 0;
 
 /**
  * Pure: the draft after the field being asked was answered or left without a

@@ -19,6 +19,7 @@
 import type {
   ConnectGuide,
   DoneStep,
+  GuideAsk,
   OpenPage,
   Place,
   StepStuck,
@@ -436,10 +437,12 @@ const TIKTOK_ADS = page("business-api.tiktok.com");
 const INSTAGRAM = page("www.instagram.com");
 const SQUARE = "developer.squareup.com";
 
-/** Only a professional account can be posted to: how to have one, before the sign-in. */
+/** Only a professional account can be posted to: how to have one, before the sign-in. Shown to who hasn't. */
 const professionalAccount: readonly Step[] = [
   step("account", "ig.account", INSTAGRAM, {
     open: OPEN.instagram,
+    // A professional account has its own tools where this line would be.
+    variants: [way("ig.account.already"), way("ig.account.none")],
     devices: {
       phone: {
         // There it is done in Instagram's own app.
@@ -458,6 +461,18 @@ const professionalAccount: readonly Step[] = [
     },
   }),
 ];
+/** Asked first (TASKS-TEDI 147): who has one already is shown no step of the switch. */
+const PROFESSIONAL: GuideAsk<string> = {
+  id: "instagram_professional",
+  question: key("ig.ask.question"),
+  means: key("ig.ask.means"),
+  // Where it is switched is the place that tells: Instagram names it by the kind of account.
+  find: { step: "account", tells: key("ig.ask.tells") },
+  answers: {
+    yes: { note: key("ig.ask.yes"), skips: professionalAccount.map((s) => s.id) },
+    no: { note: key("ig.ask.no"), skips: [] },
+  },
+};
 /** Instagram's page shows an account that isn't the shop's. */
 const ANOTHER_ACCOUNT: StepVariant<string> = {
   when: key("tiktok.permissions.other.when"),
@@ -607,6 +622,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
 
   instagram: {
     id: "instagram",
+    ask: PROFESSIONAL,
     steps: [
       ...professionalAccount,
       WORD_STEP,
@@ -629,6 +645,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
   // is invited first, and the page names the service.
   instagram_service: {
     id: "instagram_service",
+    ask: PROFESSIONAL,
     steps: [
       ...professionalAccount,
       WORD_STEP,

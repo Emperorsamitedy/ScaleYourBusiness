@@ -6,6 +6,8 @@
 import type { ProviderId } from "../../lib/connectors/scopes";
 import type { GuideData } from "./guide-data";
 import { GUIDE_DATA } from "./guide-data";
+import type { Answer } from "./guide";
+import { pathOf } from "./guide/ask";
 import { INSTAGRAM_STEPS, SETUP_STEPS } from "./setup-steps";
 
 /** Connected with a key pasted into ScaleX's own form. */
@@ -99,15 +101,17 @@ export function writtenSteps(id: ConnectId): readonly string[] | null {
 
 /**
  * Roughly how many steps: where there is a walk, as many as it counts itself,
- * the result included. Null when nothing can be counted.
+ * the result included, and only those the answer to its question leaves. Null
+ * when nothing can be counted.
  */
 export function stepCount(
   id: ConnectId,
   /** The steps written on the server, for the owner's own app. */
   written: number | null = null,
   data: GuideData = GUIDE_DATA,
+  answer: Answer | null = null,
 ): number | null {
   const walk = data[id];
-  if (walk !== undefined) return walk.steps.length + 1;
+  if (walk !== undefined) return pathOf(walk, answer).steps.length + 1;
   return writtenSteps(id)?.length ?? written;
 }

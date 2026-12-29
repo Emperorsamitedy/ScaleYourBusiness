@@ -388,13 +388,17 @@ Behind "Or: set up your own Meta app" on the same card. It is section 5 with the
 **Have ready:** the Instagram name and password, and the phone that gets its codes.
 The account must be **professional** (business or creator).
 
+ScaleX asks this first (TASKS-TEDI 147): "Yes" skips A1 to A5, "No" starts at A1, and who
+isn't sure is sent to A1: a professional account has **Business tools and controls** or **Creator
+tools and controls** there instead (Instagram's help, from search results on 2026-12-29).
+
 ### First, if the account is personal
 
 | # | Point | Where | What you should see | Press | Mark |
 | --- | --- | --- | --- | --- | --- |
 | A1 | account | Instagram app, your profile | The three lines top right | The lines > **Account type and tools** (under "For professionals") | Seen on the official page [47] |
 | A2 | account | same | **Switch to professional account**. If it isn't there and you see professional tools, the account is professional: go to the sign-in | Press it, choose what the business does, press it again | Seen on the official page [47] |
-| A3 | account | same | Creator or Business | **Business** > **Next** | Seen on the official page [47] |
+| A3 | account | same | Creator or Business | **Business** for a shop or company, **Creator** for a person people follow, then **Next** | Seen on the official page [47]; which suits whom: Instagram's help, from search results |
 | A4 | account | same | Contact details | **Next**, or **Don't use my contact info** | Seen on the official page [47] |
 | A5 | account | same | A question about Facebook | **Skip** is fine: ScaleX's sign-in needs no Page | Seen on the official page [47] |
 

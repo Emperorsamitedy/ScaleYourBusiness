@@ -11,6 +11,13 @@
 
 export const OTHER_CODE = "other";
 
+/**
+ * "All of them", said to a question that asks for one of the person's own
+ * things (data-model §3.4, TASKS-TEDI 154): an answer, and no single one is
+ * named. It is no record's id, so a reader looking for one finds none.
+ */
+export const ALL_CODE = "all_of_them";
+
 /** The most of a person's own words a choice keeps (TASKS-TEDI 100). */
 export const MAX_OWN_WORDS = 200;
 
@@ -88,3 +95,6 @@ export function enumCode(value: unknown): string | null {
   }
   return null;
 }
+
+/** Whether a stored choice says "all of them" (ALL_CODE). */
+export const saidAll = (value: unknown): boolean => enumCode(value) === ALL_CODE;

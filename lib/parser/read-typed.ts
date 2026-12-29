@@ -40,6 +40,8 @@ export type TypedReading =
    * ./read-option. Not whole: the words say more than these options do.
    */
   | { kind: "options"; codes: string[]; whole: boolean }
+  /** The names in an answer written for a list, read by ./read-names. */
+  | { kind: "names"; names: string[] }
   /** The person said they don't know. */
   | { kind: "unknown" }
   | { kind: "not_clear" }

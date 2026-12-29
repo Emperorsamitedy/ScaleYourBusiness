@@ -384,6 +384,8 @@
       "next": "Siguiente",
       "yes": "Sí",
       "no": "No",
+      "all": "Todos",
+      "allAlike": "Todos por igual",
       "unknown": "No lo tengo claro",
       "lookUp": "Que lo busque Lex",
       "emptyUnknown": "Responda a esta pregunta o elija «No lo tengo claro» para continuar.",
@@ -499,11 +501,20 @@
       "leaveEmpty": "¿No lo tiene claro? Deje esta casilla vacía. Seguirá en esta lista como dato que falta.",
       "unreadSave": "No he podido leer algo en una de las filas. Corríjalo o bórrelo y pulse «Guardar»."
     },
+    "inWords": {
+      "title": "Escríbalo a su manera",
+      "list": "O haga la lista uno por uno",
+      "names": "Ha mencionado estos nombres. Marque los que también quiera en su lista. Sus palabras se guardan en cualquier caso."
+    },
     "own": {
       "placeholder": "O escriba su propia respuesta",
       "choose": "Escribir mi propia respuesta",
       "keep": "Conservar mis palabras",
-      "readPart": "Por lo que ha escrito, he marcado {value}. Sus propias palabras también se guardan.",
+      "offer": "¿Quiere decir «{value}»?",
+      "offerPart": "¿También quiere decir «{value}»? Sus propias palabras se guardan en cualquier caso.",
+      "take": "Elegir esta respuesta",
+      "takeOrChoose": "Pulse «{take}» si es lo que quiere decir, o elija una respuesta arriba.",
+      "takeOrKeep": "De esto depende lo que le pregunte después. Pulse «{take}» o «{keep}».",
       "yesOrNo": "No sé si eso es un sí o un no. Escriba uno de los dos o elija arriba.",
       "notListed": "No encuentro eso en esta lista. Elija algo de ella o pulse «{leave}».",
       "tooLong": "Es demasiado largo. Use como máximo {limit} caracteres.",
@@ -1085,23 +1096,28 @@
     }
   },
   "stop": {
-    "failed": "eso no ha funcionado",
+    "notStopped": "No se ha detenido nada: ScaleX no ha respondido. Pulse otra vez.",
+    "notStarted": "Todo sigue detenido: ScaleX no ha respondido. Pulse otra vez.",
+    "signIn": "No ha cambiado nada. Inicie sesión y pulse otra vez.",
+    "started": "Todo vuelve a funcionar. Lo aprobado que ya toca sale en la próxima ejecución programada.",
     "stopping": "Deteniendo…",
     "stop": "Detenerlo todo",
-    "what": "Detiene al instante todo lo que se ejecuta, sin necesidad de iniciar sesión. La lectura y las sugerencias continúan.",
+    "what": "Pregunta una vez y luego detiene al instante todo lo que se ejecuta, sin necesidad de iniciar sesión. La lectura y las sugerencias continúan.",
+    "ask": "¿Detener ahora todas las publicaciones, anuncios, correos y demás cambios?",
+    "yesStop": "Sí, detener",
+    "yesShort": "Sí",
     "stoppedAt": "Detenido {when} · no se ejecuta nada",
     "stoppedShort": "Detenido · no se ejecuta nada",
+    "stoppedWord": "Detenido",
     "starting": "Reanudando…",
-    "yesStart": "Sí, reanudar",
-    "stay": "Seguir detenido",
-    "startNote": "Al reanudar, las acciones aprobadas pueden ejecutarse. Para ello necesita haber iniciado sesión.",
+    "startNote": "No sale nada de inmediato. Lo aprobado que ya toca sale en la próxima ejecución programada.",
     "startUp": "Volver a ponerlo todo en marcha",
+    "startShort": "Reanudar",
     "flag": "detenido · no se ejecutará nada",
     "title": "Todo está detenido.",
     "titleSince": "Todo está detenido desde {when}.",
     "copy": "Las acciones aprobadas siguen aprobadas y esperan. No se ejecuta nada, no se publica nada y no cambia nada en su sitio web, tampoco lo que estuviera en marcha cuando lo detuvo. La lectura, la planificación y las sugerencias continúan.",
     "youSaid": "Usted dijo: «{reason}»",
-    "yesExecute": "Sí, volver a empezar",
     "stopShort": "Detener"
   },
   "history": {
@@ -2897,6 +2913,9 @@
     },
     "consent": {
       "approval": "No se publica, cambia ni envía nada sin su aprobación.",
+      "approvalFor": {
+        "email": "No se envía nada sin su aprobación."
+      },
       "full": "Todos los detalles",
       "may": {
         "meta_publish": {
@@ -3621,6 +3640,12 @@
       "refused": "Eso no es un archivo de clave de Google. Elija el archivo .json que se descargó al crear la clave."
     },
     "walk": {
+      "ask": {
+        "yes": "Sí",
+        "no": "No",
+        "unsure": "No lo sé",
+        "change": "Cambiar"
+      },
       "position": "Paso {step} de {total}",
       "expect": "Debería ver",
       "back": "Atrás",
@@ -3690,7 +3715,7 @@
       },
       "instagram": {
         "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
-        "ready": "su acceso de Instagram, de una cuenta profesional."
+        "ready": "su acceso de Instagram."
       },
       "tiktok_publish": {
         "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos.",
@@ -3729,7 +3754,7 @@
       },
       "instagram_service": {
         "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
-        "ready": "su acceso de Instagram, de una cuenta profesional."
+        "ready": "su acceso de Instagram."
       },
       "facebook_service": {
         "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla.",
@@ -4226,7 +4251,22 @@
         }
       },
       "ig": {
+        "ask": {
+          "question": "¿Su cuenta de Instagram es una cuenta profesional?",
+          "means": "Es una cuenta configurada como Empresa (Business) o Creador (Creator).",
+          "tells": "Si en su lugar pone <b>Herramientas y controles para empresas</b> (Business tools and controls) o <b>Herramientas y controles para creadores</b> (Creator tools and controls), la respuesta es sí. Si encuentra <b>Cambiar a cuenta profesional</b> (Switch to professional account), es no.",
+          "yes": "Su cuenta ya es profesional.",
+          "no": "Primero la convierte en cuenta profesional. Es gratis y puede volver atrás cuando quiera."
+        },
         "account": {
+          "already": {
+            "when": "En su lugar pone <b>Herramientas y controles para empresas</b> (Business tools and controls) o <b>Herramientas y controles para creadores</b> (Creator tools and controls).",
+            "do": "Su cuenta ya es profesional. Siga con el inicio de sesión."
+          },
+          "none": {
+            "when": "Aún no tiene cuenta de Instagram.",
+            "do": "Cree una primero, en la aplicación de Instagram o en instagram.com. Después siga aquí."
+          },
           "name": "Abrir el tipo de cuenta",
           "expect": "Instagram en su navegador, con la sesión iniciada en la cuenta de su tienda.",
           "do": "Pulse <b>More</b>, luego <b>Settings</b> y después <b>Tipo de cuenta y herramientas</b> (Account type and tools).",
@@ -4241,7 +4281,7 @@
         "switch": {
           "name": "Convertirla en cuenta profesional",
           "expect": "Una línea sobre las cuentas profesionales. ScaleX solo puede publicar en estas.",
-          "do": "Pulse <b>Cambiar a cuenta profesional</b> (Switch to professional account) y elija <b>Empresa</b> (Business). Una cuenta privada pasa a ser pública.",
+          "do": "Pulse <b>Cambiar a cuenta profesional</b> (Switch to professional account). Elija <b>Empresa</b> (Business) para una tienda o una empresa, <b>Creador</b> (Creator) si la gente le sigue como persona. Una cuenta privada pasa a ser pública.",
           "already": {
             "when": "No hay esa línea, sino herramientas para profesionales.",
             "do": "Su cuenta ya es profesional. Siga con el paso siguiente."
@@ -16577,6 +16617,7 @@
     "press": {
       "change": "Hacer este cambio",
       "stop": "Detenerlo todo",
+      "resume": "Volver a ponerlo todo en marcha",
       "send": "Enviar",
       "post": "Publicar",
       "order": "Hacer el pedido",

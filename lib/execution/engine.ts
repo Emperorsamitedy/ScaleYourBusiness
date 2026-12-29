@@ -299,8 +299,10 @@ export async function resumeExecutions(
   accountId: string,
   /** I-52d: the signed-in person starting things again. */
   userId: string | null = null,
+  /** Join the caller's transaction (the chat's confirm). */
+  within: DbOrTx = db,
 ): Promise<void> {
-  await db.transaction(async (tx) => {
+  await within.transaction(async (tx) => {
     const released = await tx
       .delete(executionHalts)
       .where(eq(executionHalts.account_id, accountId))

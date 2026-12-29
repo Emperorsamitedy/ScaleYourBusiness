@@ -331,16 +331,35 @@ Asked in the channels on 28 and 29 December. Ticked when done:
 - [x] 145. Show clearly when a platform already has all the access it can have
       (`accessOf` in `components/connections/rows.ts`: "Nothing more to allow", or "Only reads, nothing to add",
       where the link to give more would stand; an optional permission that wasn't given is counted instead)
-- [ ] 146. The "Connected" movement: smoother, and growing from the middle
-- [ ] 147. The Instagram guide asks first whether they have a professional account; pictures say what to click; a video
-      can be stopped
-- [ ] 148. A campaign email says "Nothing is sent without your approval."
-- [ ] 149. No blue line at the top of the search window
-- [ ] 150. "Stop everything" asks once before stopping, and continuing takes one press
-- [ ] 151. Settings: "Modules" under "Weekly summary"
-- [ ] 152. The interview keeps a typed answer: the delivery cost question turned one into "business pays"
-- [ ] 153. The supplier question also takes one free answer
-- [ ] 154. "Which of your products do you most want to grow?" takes "all of them"
+- [x] 146. The "Connected" movement: smoother, and growing from the middle
+      (`app/connections.css`. The old one was rounded to the pixel grid: it stood still for a few frames, and at a phone's
+      or a 125% screen's sharpness one frame jumped. Measured frame by frame in Chrome, the jump is gone and the stops nearly so.
+      Not seen on a real laptop or phone yet)
+- [x] 147. The Instagram guide asks first whether they have a professional account; pictures say what to click; a video
+      can be stopped. "Yes" starts at the sign-in, "No" at the switch (free, can be undone, Business or Creator), "I'm not
+      sure" says where to look; the count and "Show me step" follow the answer, which is kept for the visit
+  - The guides hold no video or moving picture, so there was nothing to stop; tests now keep it so. Instagram's one real
+    picture has its ring on "Log in"; its other steps are said in words until pictures are taken
+- [x] 148. A campaign email says "Nothing is sent without your approval." Only campaign email says it, in all seven
+      languages; every platform that also posts or changes things keeps the longer sentence
+- [x] 149. No blue line at the top of the search window
+      (`app/ui.css`. While the field has the keyboard, its line and its glass are in ink. Tab
+      stays inside the window, `components/ui/overlay.ts`. Looked at at 1440 and 375)
+- [x] 150. "Stop everything" asks once before stopping, and continuing takes one press
+      (`components/execution/EmergencyStop.tsx`, `stop-model.ts`: the same button asks and answers, and says so when
+      nothing was stopped. "Stop everything" typed to Lex stops at once; "start everything again" works there too)
+- [x] 151. Settings: "Modules" under "Weekly summary". Two stacks side by side fill the page; on a narrow screen the
+      modules come last, after the weekly summary
+- [x] 152. The interview keeps a typed answer: the delivery cost question turned one into "business pays". On every
+      choice question, in the form, in a table's row and with Lex, a choice that seems to say the same is now only
+      offered ("Do you mean “Business pays”?"). Next saves what they typed, and that is what comes back.
+      Where the choice decides the next questions, Next first asks which of the two it is
+- [x] 153. The supplier question also takes one free answer: one box first ("Write it your own way"), the list one press
+      away, on the form and with Lex. The words are kept exactly as written; names in them are offered to tick, never
+      added by themselves. It is a setting of the question in the bank (`in_words`), on for suppliers only
+- [x] 154. "Which of your products do you most want to grow?" takes "all of them"
+      (a choice of its own, or typed in any of the seven languages, on every question about their own products or
+      channels. A typo or part of a name leads to that product; other words are kept as said. `lib/intake/own-things.ts`)
 - [ ] 155. Uploads in the interview: built (49), waits for the private file store in Vercel
 - [ ] 156. Suggest and make short animated story videos, like the reel they sent
 - [ ] 157. What ScaleX reached for other businesses on the landing page: waits for real results

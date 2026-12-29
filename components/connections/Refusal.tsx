@@ -7,8 +7,8 @@
 import type { ReactNode } from "react";
 import { Fold } from "../sheet/Fold";
 import type { FixPoint, FixStep } from "./fix";
-import { refusedAt, stepAt } from "./fix";
-import { StepsView, useSteps } from "./ConnectSteps";
+import { refusedAt } from "./fix";
+import { StepsView, useFixStep, useSteps } from "./ConnectSteps";
 import type { ConnectId, OwnAppId } from "./openings";
 import { permissionsIn, readCase, scopeFix, scopeRefusal } from "./refusal-cases";
 import { useCn, useSaid } from "./useCn";
@@ -69,10 +69,10 @@ function ToStep({
   onStep: (step: FixStep) => void;
 }) {
   const { t } = useCn();
-  const step = id === null || point === null ? null : stepAt(id, point);
+  const { step, show } = useFixStep(id, point, onStep);
   if (step === null) return null;
   return (
-    <button type="button" className="prop-btn" onClick={() => onStep(step)}>
+    <button type="button" className="prop-btn" onClick={show}>
       {t("fix.show", { step: step.n })}
     </button>
   );

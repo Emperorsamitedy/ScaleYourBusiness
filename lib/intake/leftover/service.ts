@@ -19,7 +19,7 @@ import { createHash } from "node:crypto";
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { num } from "../../../components/sheet/num";
 import { db } from "../../../db";
-import { ownWordsIn } from "../../core/enum-value";
+import { ownWordsIn, saidAll } from "../../core/enum-value";
 import {
   bankQuestions,
   bankVersions,
@@ -268,7 +268,8 @@ export function inWords(
     );
     if (labels.every((l): l is string => l !== undefined)) return labels.join(", ");
   }
-  const own = spec.vocabulary_id !== undefined && isDynamicVocabulary(spec.vocabulary_id);
+  const own =
+    spec.vocabulary_id !== undefined && isDynamicVocabulary(spec.vocabulary_id) && !saidAll(value);
   const text = (own ? null : factWords(words).value(key, value)) ?? displayValue(value, names);
   return text === null || text.trim() === "" || UUID.test(text) ? null : text;
 }

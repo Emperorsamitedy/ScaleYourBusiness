@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nudgeInto, trapTarget } from "./overlay";
+import { nudgeInto, stops, trapTarget } from "./overlay";
 
 // A menu hangs from its button and still has to sit inside the window (A4).
 describe("how far a menu moves to stay inside the window", () => {
@@ -43,5 +43,26 @@ describe("where Tab goes inside an overlay", () => {
   it("has nowhere to send it when the overlay holds no stop", () => {
     expect(trapTarget(0, -1, false)).toBeNull();
     expect(trapTarget(0, -1, true)).toBeNull();
+  });
+});
+
+// The search window's rows are links the arrows move through, never Tab: counted
+// as stops, they let Tab leave the window from its close button (TASKS-TEDI 149).
+describe("what Tab stops at inside an overlay", () => {
+  const el = (tabIndex: number, boxes = 1) => ({
+    tabIndex,
+    getClientRects: () => ({ length: boxes }),
+  });
+  const inside = (...els: ReturnType<typeof el>[]) =>
+    stops({ querySelectorAll: () => els } as unknown as HTMLElement);
+
+  it("counts what Tab can reach", () => {
+    expect(inside(el(0), el(0))).toHaveLength(2);
+  });
+
+  it("leaves out links taken out of the Tab order, and what isn't shown", () => {
+    const field = el(0);
+    const close = el(0);
+    expect(inside(field, close, el(-1), el(-1), el(0, 0))).toEqual([field, close]);
   });
 });

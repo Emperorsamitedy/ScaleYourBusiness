@@ -78,10 +78,11 @@ export const CHANGE_CATALOGUE: readonly CatalogueEntry[] = [
     role_action: "stop.press",
     cues: [
       /\b(pause|stop|halt|freeze)\b[^.?!]{0,24}\b(everything|all of it|it all|all work|the lot|all)\b/i,
-      /\bemergency stop\b/i,
+      // Not when it is being lifted: that is starting again.
+      /^(?!.*\b(?:lift|release|undo|end|cancel)\b).*\bemergency stop\b/is,
       /\bpull the (plug|brake)\b/i,
     ],
-    note: "Stopping is one click and takes effect at once; anything in flight is held.",
+    note: "Stopping takes effect at once; anything in flight is held.",
   },
   {
     kind: "resume",
@@ -90,16 +91,18 @@ export const CHANGE_CATALOGUE: readonly CatalogueEntry[] = [
     route: "/proposals",
     section: "emergency-stop",
     target: "execution_halts (the emergency stop)",
-    prepare: "link",
-    confirm: null,
+    // TASKS-TEDI 150 (the owner, 29 December 2026): one press, here too. It was a link
+    // to the stop itself while starting again was the direction that asked.
+    prepare: "direct",
+    confirm: "Start things up again",
     signed_in: true,
     role_action: "stop.resume",
     cues: [
       /\b(resume|unpause|un-pause|restart)\b/i,
       /\b(start|turn)\b[^.?!]{0,16}\b(back on|up again|again)\b/i,
-      /\b(lift|release|undo)\b[^.?!]{0,10}\bthe stop\b/i,
+      /\b(lift|release|undo|end|cancel)\b[^.?!]{0,10}\bthe (?:emergency )?stop\b/i,
     ],
-    note: "Restarting is the risky direction, so it happens on the stop itself, signed in, with its own confirm.",
+    note: "Starting again is one press for an owner, signed in; approved work that is due goes out at the next scheduled run.",
   },
   {
     kind: "reply_time",

@@ -384,6 +384,8 @@
       "next": "Tovább",
       "yes": "Igen",
       "no": "Nem",
+      "all": "Mindegyik",
+      "allAlike": "Mindegyik egyformán",
       "unknown": "Nem vagyok biztos benne",
       "lookUp": "Nézzen utána Lex",
       "emptyUnknown": "Válaszoljon, vagy a továbblépéshez válassza a „Nem vagyok biztos benne” lehetőséget.",
@@ -499,11 +501,20 @@
       "leaveEmpty": "Nem biztos benne? Hagyja üresen ezt a mezőt. Hiányzóként itt marad a listán.",
       "unreadSave": "Az egyik sorban van valami, amit nem tudtam elolvasni. Javítsa ki vagy törölje, majd nyomja meg a Mentés gombot."
     },
+    "inWords": {
+      "title": "Írja le a saját szavaival",
+      "list": "Vagy sorolja fel egyenként",
+      "names": "Ezeket említette. Jelölje be, amelyiket a listájára is felvenné. A saját szavai mindenképp megmaradnak."
+    },
     "own": {
       "placeholder": "Vagy írja be a saját válaszát",
       "choose": "Saját válasz beírása",
       "keep": "Maradjon, ahogy írtam",
-      "readPart": "Abból, amit írt, ezt jelöltem be: {value}. A saját szavai is megmaradnak.",
+      "offer": "Erre gondolt: „{value}”?",
+      "offerPart": "Erre is gondolt: „{value}”? A saját szavai mindenképp megmaradnak.",
+      "take": "Ezt választom",
+      "takeOrChoose": "Ha erre gondolt, nyomja meg ezt: „{take}”, vagy válasszon fent.",
+      "takeOrKeep": "Ettől függ, mit kérdezek ezután. Nyomja meg az egyiket: „{take}” vagy „{keep}”.",
       "yesOrNo": "Nem derült ki, hogy ez igen vagy nem. Írja be az egyiket, vagy válasszon fent.",
       "notListed": "Ezt nem találom a listán. Válasszon belőle, vagy nyomja meg ezt: „{leave}”.",
       "tooLong": "Ez túl hosszú. Legfeljebb {limit} karakter lehet.",
@@ -2198,23 +2209,28 @@
     "details": "Minden részlet"
   },
   "stop": {
-    "failed": "ez nem sikerült",
+    "notStopped": "Semmi sem állt le: a ScaleX nem válaszolt. Nyomja meg újra.",
+    "notStarted": "Továbbra is minden le van állítva: a ScaleX nem válaszolt. Nyomja meg újra.",
+    "signIn": "Semmi sem változott. Bejelentkezés után nyomja meg újra.",
+    "started": "Minden újra fut. Ami jóvá van hagyva és esedékes, a következő ütemezett futáskor megy ki.",
     "stopping": "Leállítás…",
     "stop": "Minden leállítása",
-    "what": "Azonnal leállít mindent, ami fut, bejelentkezés nélkül. Az olvasás és a javaslattétel folytatódik.",
+    "what": "Egyszer rákérdez, majd azonnal leállít mindent, ami fut, bejelentkezés nélkül. Az olvasás és a javaslattétel folytatódik.",
+    "ask": "Leállítsak most minden bejegyzést, hirdetést, e-mailt és egyéb változtatást?",
+    "yesStop": "Igen, leállítás",
+    "yesShort": "Igen",
     "stoppedAt": "Leállítva: {when} · semmi sem fut",
     "stoppedShort": "Leállítva · semmi sem fut",
+    "stoppedWord": "Leállítva",
     "starting": "Indítás…",
-    "yesStart": "Igen, újraindítás",
-    "stay": "Maradjon leállítva",
-    "startNote": "Az újraindítás után a jóváhagyott műveletek futhatnak. Ehhez bejelentkezés szükséges.",
+    "startNote": "Semmi sem megy ki azonnal. Ami jóvá van hagyva és esedékes, a következő ütemezett futáskor megy ki.",
     "startUp": "Újraindítás",
+    "startShort": "Indítás",
     "flag": "leállítva · semmi sem fog futni",
     "title": "Minden le van állítva.",
     "titleSince": "Minden le van állítva, {when} óta.",
     "copy": "A jóváhagyott műveletek jóváhagyva maradnak, és várnak. Semmi sem fut, semmi sem jelenik meg, és semmi sem változik a weboldalán, az sem, ami a leállításkor épp folyamatban volt. Az olvasás, a tervezés és a javaslattétel folytatódik.",
     "youSaid": "Ön ezt mondta: „{reason}”",
-    "yesExecute": "Igen, újraindítás",
     "stopShort": "Leállítás"
   },
   "history": {
@@ -2897,6 +2913,9 @@
     },
     "consent": {
       "approval": "Az Ön jóváhagyása nélkül semmi nem jelenik meg, nem változik és nem megy ki.",
+      "approvalFor": {
+        "email": "Az Ön jóváhagyása nélkül semmi nem megy ki."
+      },
       "full": "Minden részlet",
       "may": {
         "meta_publish": {
@@ -3621,6 +3640,12 @@
       "refused": "Ez nem Google-kulcsfájl. Válassza azt a .json fájlt, amely a kulcs létrehozásakor letöltődött."
     },
     "walk": {
+      "ask": {
+        "yes": "Igen",
+        "no": "Nem",
+        "unsure": "Nem tudom",
+        "change": "Módosítás"
+      },
       "position": "{step}. lépés, összesen {total}",
       "expect": "Ezt kell látnia",
       "back": "Vissza",
@@ -3690,7 +3715,7 @@
       },
       "instagram": {
         "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná.",
-        "ready": "az Instagram-belépése egy professzionális fiókhoz."
+        "ready": "az Instagram-belépése."
       },
       "tiktok_publish": {
         "gives": "Az Ön által jóváhagyott videók megjelennek a TikTokon anélkül, hogy feltöltené őket.",
@@ -3729,7 +3754,7 @@
       },
       "instagram_service": {
         "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná.",
-        "ready": "az Instagram-belépése egy professzionális fiókhoz."
+        "ready": "az Instagram-belépése."
       },
       "facebook_service": {
         "gives": "Az Ön által jóváhagyott bejegyzések megjelennek a Facebook-oldalán anélkül, hogy megnyitná.",
@@ -4226,7 +4251,22 @@
         }
       },
       "ig": {
+        "ask": {
+          "question": "Professzionális az Instagram-fiókja?",
+          "means": "Ez vállalkozói (Business) vagy tartalomkészítői (Creator) fiókot jelent.",
+          "tells": "Ha helyette ez áll ott: <b>Vállalkozói eszközök és vezérlők</b> (Business tools and controls) vagy <b>Tartalomkészítői eszközök és vezérlők</b> (Creator tools and controls), a válasz igen. Ha ezt találja: <b>Váltás professzionális fiókra</b> (Switch to professional account), a válasz nem.",
+          "yes": "A fiókja már professzionális.",
+          "no": "Előbb professzionális fiókká alakítja. Ez ingyenes, és bármikor visszaválthat."
+        },
         "account": {
+          "already": {
+            "when": "Helyette ez áll ott: <b>Vállalkozói eszközök és vezérlők</b> (Business tools and controls) vagy <b>Tartalomkészítői eszközök és vezérlők</b> (Creator tools and controls).",
+            "do": "A fiókja már professzionális. Folytassa a bejelentkezéssel."
+          },
+          "none": {
+            "when": "Még nincs Instagram-fiókja.",
+            "do": "Előbb hozzon létre egyet az Instagram alkalmazásban vagy az instagram.com oldalon. Utána folytassa itt."
+          },
           "name": "A fióktípus megnyitása",
           "expect": "Az Instagram a böngészőjében, a boltja fiókjába bejelentkezve.",
           "do": "Nyomja meg a <b>More</b>, majd a <b>Settings</b> gombot, végül ezt: <b>Fióktípus és eszközök</b> (Account type and tools).",
@@ -4241,7 +4281,7 @@
         "switch": {
           "name": "Professzionális fiókká alakítás",
           "expect": "Egy sor a professzionális fiókokról. A ScaleX csak ilyenbe tud közzétenni.",
-          "do": "Nyomja meg ezt: <b>Váltás professzionális fiókra</b> (Switch to professional account), és válassza ezt: <b>Vállalkozás</b> (Business). A privát fiók nyilvánossá válik.",
+          "do": "Nyomja meg ezt: <b>Váltás professzionális fiókra</b> (Switch to professional account). Boltnak vagy cégnek válassza ezt: <b>Vállalkozás</b> (Business), ha pedig Önt mint személyt követik, ezt: <b>Tartalomkészítő</b> (Creator). A privát fiók nyilvánossá válik.",
           "already": {
             "when": "Nincs ilyen sor, viszont vannak eszközök szakembereknek.",
             "do": "A fiókja már professzionális. Lépjen a következő lépésre."
@@ -16577,6 +16617,7 @@
     "press": {
       "change": "Módosítás elvégzése",
       "stop": "Minden leállítása",
+      "resume": "Újraindítás",
       "send": "Küldés",
       "post": "Közzététel",
       "order": "Megrendelés",

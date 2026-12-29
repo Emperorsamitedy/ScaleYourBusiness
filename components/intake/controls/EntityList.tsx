@@ -16,10 +16,12 @@ import { ownAnswer, plainly, saysAnything } from "@/lib/intake/own-answer";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion, StoredRow } from "@/lib/intake/types";
 import { Explain } from "../Explain";
-import type { Filled } from "../understand";
-import { filledFrom, ownReadFrom, understand } from "../understand";
+import { anchorOf } from "../in-words";
+import type { Filled, OwnRead } from "../understand";
+import { filledFrom, offerOf, ownReadFrom, understand } from "../understand";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
+import { OwnOffer } from "./OwnAnswer";
 import { ReadBack } from "./ReadBack";
 
 type Row = Record<string, unknown>;
@@ -409,8 +411,8 @@ function SubFieldBox({
 
 /**
  * A row's choice with a box for words no option says (TASKS-TEDI 100). They are
- * read when the person leaves the box, and the option they mean is picked for
- * them to check; words none of them means stay, and are the answer.
+ * read when the person leaves the box, and are the answer whatever was read: an
+ * option that says the same is offered under them (TASKS-TEDI 152).
  */
 function OwnWords({
   questionId,
@@ -433,8 +435,8 @@ function OwnWords({
   const own = ownCell(cells ? cells.find((c) => ownCell(c)) : value);
   const codes = cells?.filter((c) => !ownCell(c)) ?? [];
   const [reading, setReading] = useState(false);
-  /** What was read, while the choice still says it. */
-  const [read, setRead] = useState<{ said: string; value: string; cell: string } | null>(null);
+  /** The option the words were read as, while the box still holds them. */
+  const [offer, setOffer] = useState<OwnRead | null>(null);
   /** The words that couldn't be read just now. */
   const [unread, setUnread] = useState<string | null>(null);
   const asked = useRef<string | null>(null);
@@ -458,19 +460,23 @@ function OwnWords({
     asked.current = null;
     if (now.current !== cell) return;
     const found = ownReadFrom(out, words, field.options, codes, locale);
-    if (!found) {
-      // "Not sure" is kept as said, and recorded as not known; beside ticks it adds nothing.
-      if (out.kind === "unknown" && codes.length > 0) onChange(codes);
-      else set(words, true);
-      if (out.kind === "unread") setUnread(words);
-      return;
-    }
-    const next = cells
-      ? [...codes, ...found.added, ...(found.whole ? [] : [`${KEPT}${words}`])]
-      : found.codes[0]!;
-    setRead({ said: words, value: found.value, cell: JSON.stringify(next) });
-    onChange(next);
+    // An option by its own name is that option.
+    if (plain && found) return take(found);
+    // "Not sure" itself is kept as said, and recorded as not known; beside ticks it adds nothing.
+    if (plain && codes.length > 0) onChange(codes);
+    else set(words, true);
+    if (out.kind === "unread") setUnread(words);
+    setOffer(found);
   };
+  const take = (read: OwnRead): void => {
+    setOffer(null);
+    if (!cells) onChange(read.codes[0]!);
+    else {
+      const ticked = new Set([...codes, ...read.codes]);
+      onChange([...ticked, ...(read.whole ? [] : [`${KEPT}${read.words}`])]);
+    }
+  };
+  const offered = offerOf(offer, codes);
 
   return (
     <span className="ix-sub-own">
@@ -508,10 +514,8 @@ function OwnWords({
           {tr("own.unreadRow")}
         </p>
       )}
-      {read && read.cell === cell && (
-        <p className="ix-note" role="status">
-          {tr("typed.readBackRow", { said: read.said, value: read.value })}
-        </p>
+      {offered && own?.kept === true && own.words === offered.words && (
+        <OwnOffer read={offered} onTake={() => take(offered)} onKeep={() => setOffer(null)} />
       )}
     </span>
   );
@@ -616,9 +620,11 @@ export function EntityListControl({
   const { tr, locale } = useIntakeWords();
   const fields = question.entity_fields ?? [];
   const oneRow = start?.field != null;
-  const core = fields.filter((f) => f.priority === "core");
-  const rest = fields.filter((f) => f.priority !== "core");
-  const anchor = core[0] ?? fields[0];
+  const anchor = anchorOf(fields);
+  // Where no field is asked at once, the one that names the row is; the rest is its detail.
+  const asked = fields.filter((f) => f.priority === "core");
+  const core = asked.length > 0 || !anchor ? asked : [anchor];
+  const rest = fields.filter((f) => !core.includes(f));
 
   const [first] = useState<Cells[]>(() =>
     start && start.rows.length > 0 ? start.rows.map((r) => cellsOf(r, fields, locale)) : [{}],
@@ -652,9 +658,23 @@ export function EntityListControl({
       return typeof v === "string" ? v.trim() !== "" : v !== undefined;
     };
     const valid = nextRows.filter((r) => idOf(r) !== null || named(r));
-    // A row on file keeps the field that names it: emptied, the list isn't sent.
+    // A row on file keeps the field that names it: emptied, the list isn't sent, nor words without it.
     if (valid.some((r) => !named(r) && named(first.find((x) => idOf(x) === idOf(r)) ?? {}))) {
-      onRowsChange([], false);
+      onRowsChange([], true);
+      return;
+    }
+    // Something about a row nobody named: without its name it would be dropped, words or not.
+    const told = (r: Cells): boolean =>
+      fields.some((f) => {
+        const v = r[f.key];
+        return typeof v === "string"
+          ? v.trim() !== ""
+          : Array.isArray(v)
+            ? v.length > 0
+            : v != null;
+      });
+    if (valid.length === 0 && nextRows.some(told)) {
+      onRowsChange([], true);
       return;
     }
     let unread = false;

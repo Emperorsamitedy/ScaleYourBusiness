@@ -486,7 +486,10 @@ export function IntakeStage({
 
   /** Save the answer opened from the tape, and go on from the question underneath. */
   const saveChange = useCallback(
-    async (body: { action: AnswerAction } | { rows: Record<string, unknown>[] }): Promise<void> => {
+    async (
+      body:
+        { action: AnswerAction } | { rows: Record<string, unknown>[]; words?: string | undefined },
+    ): Promise<void> => {
       if (phase !== "answering" || changing === null) return;
       setServerError(null);
       setPhase("leaving");
@@ -586,7 +589,7 @@ export function IntakeStage({
   );
 
   const handleEntityRows = useCallback(
-    (rows: Record<string, unknown>[], products?: PickedProducts): void => {
+    (rows: Record<string, unknown>[], products?: PickedProducts, words?: string): void => {
       if (phase !== "answering" || !question) return;
       track({
         kind: "answer_recorded",
@@ -594,7 +597,7 @@ export function IntakeStage({
         ms_since_shown: shownAt.current ? Date.now() - shownAt.current : null,
         meta: { rows: rows.length + (products?.picks.length ?? 0) },
       });
-      void submit("PATCH", { question_id: question.id, rows, products });
+      void submit("PATCH", { question_id: question.id, rows, products, words });
     },
     [phase, question, submit, track],
   );
@@ -784,7 +787,7 @@ export function IntakeStage({
               now={changing.now}
               onKeep={leaveChange}
               onAnswer={(action) => void saveChange({ action })}
-              onEntityRows={(rows) => void saveChange({ rows })}
+              onEntityRows={(rows, _products, words) => void saveChange({ rows, words })}
               onBack={() => undefined}
               onClearError={clearServerError}
               onEdited={() => {

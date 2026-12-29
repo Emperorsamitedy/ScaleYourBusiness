@@ -27,7 +27,8 @@
 //     source "conversation" naming the owner's message, 0.70 (confirmed,
 //     conversation-channel §2.3); writeField logs profile_change (rule 7)
 //   reply time / ticket emails → the support settings service
-//   the stop → haltExecutions, the same call the stop button makes
+//   the stop, and starting again → haltExecutions and resumeExecutions, the
+//     same calls the stop button makes
 //   a knowledge answer / a calendar item → a PROPOSAL in the queue,
 //     never an action (rule 12); hard limits checked as for every source
 //
@@ -70,7 +71,12 @@ import {
 import { contentQueue } from "../content/produce";
 import { proposeCustomKnowledge, listKnowledge } from "../crm/knowledge";
 import { ensureSupportSettings, setNotifyOwner, setReplyHours } from "../crm/support-settings";
-import { haltExecutions, haltState, takeBackFromService } from "../execution/engine";
+import {
+  haltExecutions,
+  haltState,
+  resumeExecutions,
+  takeBackFromService,
+} from "../execution/engine";
 import type { OpenPeriod, OpeningSchedule, ScheduleLlm, Weekday } from "../hours/schedule";
 import {
   HOURS_KEY,
@@ -1154,7 +1160,7 @@ const stopHandler: Handler = {
     return {
       status: "applied",
       result_text:
-        "Stopped. Nothing I do runs until you start it again on the stop itself, signed in.",
+        "Stopped. Nothing I do runs until an owner starts it again: one press at the top of any screen, or by telling me.",
       result_ref: `execution_halts:${ctx.accountId}`,
     };
   },
@@ -1163,13 +1169,34 @@ const stopHandler: Handler = {
 const resumeHandler: Handler = {
   async prepare(ctx, _change, entry) {
     const state = await haltState(ctx.accountId);
-    return state.halted
-      ? linkOnly(
-          entry,
-          `Everything is stopped, since ${(state.halted_at ?? "").slice(0, 10)}.`,
-          "stopped",
-        )
-      : linkOnly(entry, "Nothing is stopped right now: everything is running.", "running");
+    if (!state.halted) return already(entry, "Everything is running already", "running");
+    return prepared(entry, {
+      nowLine: `Everything is stopped, since ${(state.halted_at ?? "").slice(0, 10)}.`,
+      summary:
+        "Start things up again: approved work that is due goes out at the next scheduled run",
+      current: "stopped",
+      proposed: "running",
+      payload: {},
+      // This stop, not a later one.
+      basis: state.halted_at,
+    });
+  },
+  async basisNow(ctx) {
+    const state = await haltState(ctx.accountId);
+    return {
+      basis: state.halted ? state.halted_at : "running",
+      now: state.halted ? "stopped" : "running",
+    };
+  },
+  async apply(ctx, row, tx) {
+    void row;
+    await resumeExecutions(ctx.accountId, ctx.userId ?? null, tx);
+    return {
+      status: "applied",
+      result_text:
+        "Everything runs again. Approved work that is due goes out at the next scheduled run.",
+      result_ref: `execution_halts:${ctx.accountId}`,
+    };
   },
 };
 

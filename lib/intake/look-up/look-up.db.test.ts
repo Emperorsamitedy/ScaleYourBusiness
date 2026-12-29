@@ -455,7 +455,9 @@ describe("not found", () => {
       "Which of your products or services has the best profit margin",
     );
     expect(back.question!.can_look_up).toBeUndefined();
-    expect(back.question!.options.map((o) => o.label)).toEqual(["Speckled Mug", "Bowl"]);
+    expect(back.question!.options.map((o) => o.label)).toEqual([
+      ...["Speckled Mug", "Bowl", "All of them equally"],
+    ]);
 
     await act("unknown");
     expect(await open()).toBe(0);

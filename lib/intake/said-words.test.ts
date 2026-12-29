@@ -1,7 +1,7 @@
 // TASKS-TEDI 41 and 44: a zero said in words, and "not sure" said in words.
 
 import { describe, expect, it } from "vitest";
-import { saysNotApplicable, saysUnknown, saysZero } from "./said-words";
+import { saysNobody, saysNotApplicable, saysUnknown, saysZero } from "./said-words";
 
 const ZEROS = [
   ...[
@@ -48,6 +48,26 @@ describe("a zero said in words", () => {
     }
     for (const said of ["free shipping over 50", "none of your business", "about ten", "no"]) {
       expect(saysZero(said), said).toBe(false);
+    }
+  });
+});
+
+describe("nobody, said for a list", () => {
+  it("is the list's 'None' in every language, with or without its 'yet'", () => {
+    for (const said of [
+      ...["Nobody", "no one yet", "None.", "Niemand", "noch keine", "Nadie", "Personne"],
+      ...["Senki", "még senki", "senkitől sem", "Ни у кого", "没有人"],
+    ]) {
+      expect(saysNobody(said), said).toBe(true);
+    }
+  });
+
+  it("is never a 'not sure', a refusal, or a sentence that says more", () => {
+    for (const said of [
+      ...[...UNKNOWNS, ...NOT_FOR_US, "", "free", "I don't want to say", "Nem szeretném elmondani"],
+      ...["nobody but Nord Wholesale", "Nobody Ltd", "senki más, csak a Nord"],
+    ]) {
+      expect(saysNobody(said), said).toBe(false);
     }
   });
 });

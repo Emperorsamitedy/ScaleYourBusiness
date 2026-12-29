@@ -50,6 +50,7 @@ Namespace `lexShow` in all seven files. The line itself comes from the server in
 | --- | --- | --- |
 | `press.change` | Make this change | inside changes, website, ads, shop, Google hours |
 | `press.stop` | Stop everything | the stop |
+| `press.resume` | Start things up again | starting again after a stop |
 | `press.send` | Send it | emails, an order's cancellation |
 | `press.post` | Post it | a post, a review reply |
 | `press.order` | Order it | a supplier order |
@@ -76,7 +77,8 @@ It leaves when someone outside can see it, or something outside changes. `leaves
 | Kind | Leaves | Press | Must be on screen first |
 | --- | --- | --- | --- |
 | `stop` | no | stop | |
-| `resume`, `connection` | no | none, only the page | |
+| `resume` | no | resume | |
+| `connection` | no | none, only the page | |
 | `reply_time`, `support_notify`, `opening_hours`, `size_band` | no | change | |
 | `standing_rule`, `standing_rule_remove`, `goal`, `fact_value` | no | change | |
 | `content_item` (a draft's title or day) | no | change | |
@@ -145,7 +147,7 @@ Only tabs and folds are pressed. Lex never presses a button that saves, approves
 
 ### Writing it in
 
-Only when the row waits and has a `next`. Not for the stop. Emails, posts and orders have no `next`: their draft is on the page already, and in the bar. A review reply has one: the page may hold another draft, or none, so the words that would be posted are written in under the review.
+Only when the row waits and has a `next`. Not for the stop or starting again. Emails, posts and orders have no `next`: their draft is on the page already, and in the bar. A review reply has one: the page may hold another draft, or none, so the words that would be posted are written in under the review.
 
 The new value is drawn through a portal into a `<span>` added at the end of the value's element, so the page's own content is never changed and a redraw of the page can't break it. The value's element is, in order: `data-lex-value` equal to the subject, any `data-lex-value` whose text says what is set now, `data-lex-value` with no value, the first `<td>` of a row, the element itself. It reads "Now 24 hours, New 12 hours". It goes away with "Not now", with the press, and on leaving the page.
 
@@ -193,7 +195,7 @@ If the server dies between 4 and 5, the row says `queued` and nothing was approv
 
 **Undo.** `POST /api/chat { action: "undo", change_id }`. Role `proposals.carry_out` and a session. A post uses `withdrawItem`, everything else `undoExecution`, both as their screens do. `can_undo` is `undoable(execution)`: it succeeded and kept its undo. So a website change, and a shop, ad or Google change whose provider can put it back. Never an email, an order or a payment.
 
-A changed fact, goal, setting or rule has no Undo: no code today puts an earlier value back. The bar says what it was before, and the owner can ask for it back. The stop is ended on its own banner, signed in, as today.
+A changed fact, goal, setting or rule has no Undo: no code today puts an earlier value back. The bar says what it was before, and the owner can ask for it back. The stop is ended by an owner, signed in: one press on the stop itself or on Lex's card, or plain words ("start everything again"). "Stop everything", typed, stops at once whatever "Lex acts on my word" says, and with the plan's AI allowance used up. "Don't stop everything" never stops anything by itself (TASKS-TEDI 150, 2026-12-29).
 
 **Reading.** `GET /api/chat` adds `showing`, one view for each row in the thread. `changes` keeps catalogue rows only. A `do.prepared_payment` row is left out for anyone without `payments.read`. `may_press` is worked out for this person, and checked again on the press.
 

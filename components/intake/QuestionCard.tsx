@@ -35,9 +35,9 @@
 // box to check: Next again records it (TASKS-TEDI 45, ./understand).
 //
 // Under the tiles of a choice stands a field for an answer in the person's
-// own words (TASKS-TEDI 100). On Next they are matched or read as one of the
-// tiles, which is pressed for them to check; what no tile says is recorded as
-// they wrote it (lib/intake/own-answer).
+// own words (TASKS-TEDI 100). On Next they are matched or read. A tile that says
+// the same is offered, never pressed for them; Next again, or no tile that
+// fits, records what they wrote (TASKS-TEDI 152, lib/intake/own-answer).
 //
 // Number keys 1–9 press tiles — never while the owner is typing in a
 // field. Validation is inline and specific, and clears on the next input
@@ -77,12 +77,15 @@ import { Explain } from "./Explain";
 import { clearPrefill, prefillFor } from "../../lib/intake/browser-prefill";
 import { OwnPages } from "../pages/OwnPages";
 import { FileUpload } from "./FileUpload";
+import { NamesOffer } from "./NamesOffer";
+import { anchorOf, namesIn, namesToOffer, rowNamed, wordsAre } from "./in-words";
 import type { PickedProducts } from "./SiteProducts";
 import { SiteProducts } from "./SiteProducts";
 import type { Filled, OwnRead } from "./understand";
 import {
   filledFrom,
   filledNow,
+  offerOf,
   ownOutcome,
   ownReadFrom,
   suggestAnswer,
@@ -91,7 +94,14 @@ import {
 } from "./understand";
 import { MAX_OWN_WORDS, tidyWords } from "../../lib/core/enum-value";
 import type { OwnStep } from "../../lib/intake/own-answer";
-import { afterReading, ownAnswer, ownStep, ownWordsAmong } from "../../lib/intake/own-answer";
+import {
+  UNSURE,
+  afterReading,
+  ownAnswer,
+  ownStep,
+  ownWordsAmong,
+  unsureOffer,
+} from "../../lib/intake/own-answer";
 import { partialDate } from "../../lib/i18n/format";
 import { WhereToLook } from "./WhereToLook";
 import { useIntakeWords } from "./words";
@@ -107,7 +117,8 @@ interface QuestionCardProps {
   leaving: boolean;
   serverError: string | null;
   onAnswer: (action: AnswerAction) => void;
-  onEntityRows: (rows: EntityRow[], products?: PickedProducts) => void;
+  /** words: the list in the person's own words, where it takes them (TASKS-TEDI 153). */
+  onEntityRows: (rows: EntityRow[], products?: PickedProducts, words?: string) => void;
   onBack: (questionId: string) => void;
   onClearError: () => void;
   /** An answer on file, opened to change (TASKS-TEDI 73): what it says now, in the card. */
@@ -201,7 +212,7 @@ export function QuestionCard({
           ? [said.wire === true ? "yes" : "no"]
           : now?.kind === "unknown"
             ? ["__unknown__"]
-            : start?.rows.length === 0
+            : start?.rows.length === 0 && start.words === null
               ? ["__none__"]
               : [];
   const [draft, setDraft] = useState<ControlChange>({
@@ -213,6 +224,16 @@ export function QuestionCard({
   const [entityValid, setEntityValid] = useState((start?.rows.length ?? 0) > 0);
   /** A row holds a figure that isn't settled: sending the list would drop it. */
   const [entityUnread, setEntityUnread] = useState(false);
+  /** The list told in their own words, which comes first; one row opened to change has no such box. */
+  const example = start?.field ? undefined : question.in_words?.example;
+  const [inWords, setInWords] = useState(start?.words ?? question.in_words?.said ?? "");
+  const [listOpen, setListOpen] = useState(
+    example === undefined || (start !== null && start.rows.length > 0),
+  );
+  /** The names read from those words, and the ones ticked onto the list. */
+  const [names, setNames] = useState<{ of: string; found: string[]; ticked: string[] } | null>(
+    null,
+  );
   /** Products found on the site, ticked and not added yet: Next would drop them. */
   const [siteTicked, setSiteTicked] = useState(0);
   /** A page found for them was said yes to: that is the answer, and the box stands aside. */
@@ -265,10 +286,12 @@ export function QuestionCard({
   }, [question.writes_to]);
   const labelId = `q-${question.id}`;
 
-  // A choice question starts on the first tile so the number keys work at once.
+  // A choice question starts on the first tile so the number keys work at once. An answer
+  // in own words doesn't: the ring around that tile would look like the answer.
+  const opensOwn = wasOwn !== "";
   useEffect(() => {
-    if (isChoice && !idle) firstRow.current?.focus({ preventScroll: true });
-  }, [isChoice, idle]);
+    if (isChoice && !idle && !opensOwn) firstRow.current?.focus({ preventScroll: true });
+  }, [isChoice, idle, opensOwn]);
 
   useEffect(
     () => () => {
@@ -360,12 +383,8 @@ export function QuestionCard({
     ownNow.current = null;
     setReading(false);
     setOwn(text);
-    // Ticks a reading made go with the words they were read from; one answer is one or the other.
-    if (several) {
-      if (ownRead) tick(picked.filter((c) => !ownRead.added.includes(c)));
-    } else {
-      setPicked(text.trim() === "" ? chosen : []);
-    }
+    // One answer is a tile or the words.
+    if (!several) setPicked(text.trim() === "" ? chosen : []);
     setOwnRead(null);
   };
 
@@ -380,6 +399,25 @@ export function QuestionCard({
     commit({ kind: "value", wire: several ? [...codes, ...kept] : kept[0] });
   };
 
+  const ticks = (): string[] =>
+    several ? picked.filter((c) => offered.some((o) => o.code === c)) : [];
+
+  /** The offer taken: its tile is pressed, as if they had pressed it. */
+  const takeOffer = (read: OwnRead): void => {
+    if (leaving || committing.current) return;
+    if (read.codes[0] === UNSURE) {
+      unknownRow?.onPress();
+      return;
+    }
+    onEdited?.();
+    touched();
+    setOwnRead(read.whole ? null : { ...read, codes: [] });
+    // Words that say more than the tiles stay beside them.
+    if (read.whole) setOwn("");
+    if (several) tick([...new Set([...ticks(), ...read.codes])]);
+    else sendOwn(read.codes, null);
+  };
+
   /** The words typed under the tiles: a tile's, "not sure", or an answer of their own. */
   const recordOwn = async (): Promise<void> => {
     if (leaving || reading || committing.current) return;
@@ -387,6 +425,7 @@ export function QuestionCard({
       ...{ type, text: own, offered, picked, takesUnknown: question.allow_unknown },
       ownWords: question.own_words === true,
       canLookUp: lookUpRow !== null,
+      decidesNext: question.decides_next === true,
     };
     const act = (step: OwnStep): void => {
       if (step.do === "send") sendOwn(step.codes, step.words);
@@ -399,6 +438,10 @@ export function QuestionCard({
       } else if (step.do === "empty") setLocalError(emptyMessage);
       else if (step.do === "too_long") {
         setLocalError(tr("own.tooLong", { limit: MAX_OWN_WORDS }));
+      } else if (step.do === "take_or_choose") {
+        setLocalError(tr("own.takeOrChoose", { take: tr("own.take") }));
+      } else if (step.do === "take_or_keep") {
+        setLocalError(tr("own.takeOrKeep", { take: tr("own.take"), keep: tr("own.keep") }));
       } else if (step.do === "not_yes_or_no") setLocalError(tr("own.yesOrNo"));
       else if (step.do === "not_listed") {
         setLocalError(tr("own.notListed", { leave: t(onKeep ? "keep" : "skip") }));
@@ -415,12 +458,9 @@ export function QuestionCard({
     // Typed on, answered otherwise or gone meanwhile: this reading is of nothing now.
     if (ownNow.current !== own) return;
     setReading(false);
-    const ticked = several ? picked.filter((c) => offered.some((o) => o.code === c)) : [];
-    const read = ownReadFrom(out, words, offered, ticked, locale);
-    if (read) {
-      setOwnRead(read);
-      tick([...ticked, ...read.added]);
-    }
+    const unsure = unsureOffer(state, t("unknown"));
+    const read = ownReadFrom(out, words, offered, ticks(), locale, unsure);
+    if (read) setOwnRead(read);
     act(afterReading(state, ownOutcome(out, read)));
   };
 
@@ -435,6 +475,54 @@ export function QuestionCard({
   };
   const kept = suggestion.text !== null && draft.wire === suggestion.text;
 
+  const typeInWords = (change: ControlChange): void => {
+    if (settled.current) onEdited?.();
+    touched();
+    ownNow.current = null;
+    setReading(false);
+    setInWords(typeof change.wire === "string" ? change.wire : "");
+    setNames(null);
+  };
+
+  /** The list as it goes: rows, words or both. New words are read for names once, to offer them. */
+  const recordList = async (): Promise<void> => {
+    const rows = entityRows ?? [];
+    const fields = question.entity_fields ?? [];
+    const key = anchorOf(fields)?.key ?? "";
+    const named = rows.map((r) =>
+      String(r[key] ?? start?.rows.find((s) => s.id === r.id)?.cells[key] ?? ""),
+    );
+    if (example === undefined || inWords === "") {
+      onEntityRows(rows, undefined, example === undefined ? undefined : "");
+      return;
+    }
+    const are = rows.length === 0 ? wordsAre(inWords, question) : "words";
+    if (are === "none") return commit({ kind: "none" });
+    if (are !== "words") {
+      if (are === "unknown" && question.allow_unknown) commit({ kind: "unknown" });
+      else setLocalError(emptyMessage);
+      return;
+    }
+    if (names?.of !== inWords && inWords !== start?.words) {
+      ownNow.current = inWords;
+      setReading(true);
+      const read = await namesIn(question.id, inWords);
+      // Typed on, answered otherwise or gone meanwhile.
+      if (ownNow.current !== inWords) return;
+      setReading(false);
+      const found = namesToOffer(read, fields, named);
+      if (found.length > 0) {
+        setNames({ of: inWords, found, ticked: [] });
+        return;
+      }
+    }
+    // A name typed into the list after it was ticked goes on it once.
+    const added = namesToOffer(names?.ticked ?? [], fields, named)
+      .map((n) => rowNamed(fields, n))
+      .filter((r) => r !== null);
+    onEntityRows([...rows, ...added], undefined, inWords);
+  };
+
   const record = (change: ControlChange): void => {
     if (leaving) return;
     if (isChoice && own.trim() !== "") {
@@ -442,8 +530,9 @@ export function QuestionCard({
       return;
     }
     if (type === "entity_list") {
-      if (!entityValid || !entityRows) {
-        setLocalError(t("entityEmpty"));
+      if (reading) return;
+      if ((!entityValid || !entityRows) && (inWords === "" || entityUnread)) {
+        setLocalError(listOpen ? t("entityEmpty") : emptyMessage);
         return;
       }
       if (entityUnread) {
@@ -454,7 +543,7 @@ export function QuestionCard({
         setLocalError(tr("site.waiting", { count: siteTicked }));
         return;
       }
-      onEntityRows(entityRows);
+      void recordList();
       return;
     }
     if (type === "file") {
@@ -552,14 +641,15 @@ export function QuestionCard({
           },
         }
       : null;
-  // "None" is an answer, not a gap; a table with a row begun is not empty.
+  const listBegun = entityValid || inWords !== "";
+  // "None" is an answer, not a gap; a table with a row begun, or told in words, is not empty.
   const noneRow: RowSpec | null = question.allow_none
     ? {
         id: "__none__",
         label: t("none"),
         pressed: picked.includes("__none__"),
         onPress: () => {
-          if (leaving || committing.current || entityValid) return;
+          if (leaving || committing.current || listBegun) return;
           touched();
           setPicked(["__none__"]);
           window.setTimeout(() => commit({ kind: "none" }), beat(CONFIRM_MS));
@@ -675,23 +765,53 @@ export function QuestionCard({
                 }}
               />
             )}
-            <EntityListControl
-              question={question}
-              start={
-                start
-                  ? { rows: start.rows, field: start.field, canRemove: start.can_remove }
-                  : undefined
-              }
-              onRowsChange={(next, unread) => {
-                onEdited?.();
-                setEntityRows(next);
-                setEntityUnread(unread);
-                setEntityValid(next.length > 0);
-                setLocalError(null);
-                onClearError();
-              }}
-              onRequestSubmit={() => record(draft)}
-            />
+            {example !== undefined && (
+              <div className="ix-in-words">
+                <p className="ix-in-words-name">{tr("inWords.title")}</p>
+                <LongTextControl
+                  question={question}
+                  placeholder={example}
+                  initial={inWords}
+                  onChange={typeInWords}
+                  onCommit={record}
+                />
+                {names !== null && (
+                  <NamesOffer
+                    names={names.found}
+                    ticked={names.ticked}
+                    disabled={leaving}
+                    onTick={(ticked) => setNames({ ...names, ticked })}
+                  />
+                )}
+                {!listOpen && (
+                  <button type="button" className="ix-link" onClick={() => setListOpen(true)}>
+                    {tr("inWords.list")}
+                  </button>
+                )}
+              </div>
+            )}
+            {listOpen && (
+              <EntityListControl
+                question={question}
+                start={
+                  start
+                    ? { rows: start.rows, field: start.field, canRemove: start.can_remove }
+                    : undefined
+                }
+                onRowsChange={(next, unread) => {
+                  onEdited?.();
+                  // Changed while the words are being read: they are read again on Next.
+                  ownNow.current = null;
+                  setReading(false);
+                  setEntityRows(next);
+                  setEntityUnread(unread);
+                  setEntityValid(next.length > 0);
+                  setLocalError(null);
+                  onClearError();
+                }}
+                onRequestSubmit={() => record(draft)}
+              />
+            )}
           </>
         );
       case "file":
@@ -712,7 +832,7 @@ export function QuestionCard({
     leaving ||
     reading ||
     (type === "entity_list"
-      ? !entityValid
+      ? !listBegun
       : type === "file"
         ? files.busy
         : !typedOwn &&
@@ -804,15 +924,13 @@ export function QuestionCard({
             onEnter={() => record(draft)}
             labelledBy={labelId}
             disabled={leaving}
-            read={ownRead && ownRead.codes.length > 0 ? ownRead : null}
-            saves={onKeep !== undefined}
+            read={offerOf(ownRead, ticks())}
+            onTake={() => ownRead && takeOffer(ownRead)}
             onKeepWords={
-              question.own_words && ownRead?.whole
+              question.own_words && ownRead
                 ? () => {
                     touched();
-                    const before = picked.filter((c) => !ownRead.added.includes(c));
-                    tick(several ? before : []);
-                    sendOwn(several ? before : [], ownRead.words);
+                    sendOwn(ticks(), ownRead.words);
                   }
                 : null
             }
@@ -829,7 +947,7 @@ export function QuestionCard({
                 row={row}
                 index={choiceRows.length + i}
                 keyed={keyed}
-                disabled={leaving || (row === noneRow && entityValid)}
+                disabled={leaving || (row === noneRow && listBegun)}
               />
             ))}
           </div>

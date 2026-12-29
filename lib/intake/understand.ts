@@ -10,7 +10,8 @@
 //
 // Words typed under a list of choices come the same way (TASKS-TEDI 100):
 // matched here against the options in the person's language and in English,
-// then read by lib/parser/read-option. There "not clear" is no dead end: the
+// then, for one of their own products or channels, by a typo or a part of its
+// name (./own-things); then read by lib/parser/read-option. There "not clear" is no dead end: the
 // words are kept as the answer, wherever a choice can hold them. "Unread" says
 // nothing about them, so the person is asked first.
 
@@ -21,11 +22,15 @@ import { withinRateLimit } from "../core/rate-limit";
 import { isoDate } from "../core/iso";
 import type { InputSpec } from "../interviewer/harness/answers";
 import type { ReadTypedLlm, TypedQuestion, TypedReading } from "../parser/read-typed";
+import { readNamesReply } from "../parser/read-names";
 import { readOptionReply } from "../parser/read-option";
 import { readTypedReply } from "../parser/read-typed";
+import { MAX_IN_WORDS } from "../profile/named-rows";
 import { applicableQuestions } from "../resolver/applicability";
 import { loadEntityFields, optionsOffered } from "./entities";
+import { ofOwnThings } from "./closed-lists";
 import { isChoice, namedOptions } from "./own-answer";
+import { thingsMeant } from "./own-things";
 import { saysNotApplicable, saysUnknown } from "./said-words";
 import { optionsFor, reportingCurrency } from "./service";
 import type { IntakeOption } from "./types";
@@ -123,10 +128,15 @@ export async function understandReply(args: {
   if (!question) return NOT_CLEAR;
   const { type } = question.spec;
   const choice = isChoice(type);
-  if (choice) {
+  // A list told in their own words (TASKS-TEDI 153): only the names in it are read.
+  const list = type === "entity_list" && question.spec.in_words !== undefined;
+  if (list) {
+    if (args.text.length > MAX_IN_WORDS) return NOT_CLEAR;
+  } else if (choice) {
     const named =
       namedOptions(type, args.text, question.options) ??
-      namedOptions(type, args.text, question.english);
+      namedOptions(type, args.text, question.english) ??
+      (ofOwnThings(question.spec) ? thingsMeant(type, args.text, question.options) : null);
     if (named) return { kind: "options", codes: named, whole: true };
   } else if (!["number", "money", "date"].includes(type) || saysNotApplicable(args.text)) {
     return NOT_CLEAR;
@@ -136,6 +146,15 @@ export async function understandReply(args: {
     !(await withinRateLimit("read-typed:all", READS_ALL_PER_DAY, 86_400_000))
   ) {
     return UNREAD;
+  }
+  if (list) {
+    return readNamesReply({
+      accountId: args.accountId,
+      prompt: question.prompt,
+      words: args.text,
+      locale: args.locale,
+      ...(args.llm ? { llm: args.llm } : {}),
+    });
   }
   if (choice) {
     return readOptionReply({

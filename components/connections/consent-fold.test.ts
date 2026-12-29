@@ -32,10 +32,17 @@ describe("a permission being granted", () => {
     for (const of of Object.keys(C.may) as ConsentId[]) {
       const html = drawn(of, true);
       expect(html).toContain(C.may[of as keyof typeof C.may].a);
-      expect(html).toContain(C.approval);
+      expect(html).toContain(of === "email" ? C.approvalFor.email : C.approval);
       expect(html).toContain("THE RECORDED LINES");
     }
     for (const id of OFFERED_EXECUTION) expect(C.may).toHaveProperty(id);
+  });
+
+  it("only campaign email, which does nothing but send, speaks of sending alone (148)", () => {
+    expect(Object.keys(C.approvalFor)).toEqual(["email"]);
+    expect(drawn("email", true)).not.toContain(C.approval);
+    expect(drawn("instagram", true)).not.toContain(C.approvalFor.email);
+    expect(drawn("google", true)).not.toContain(C.approvalFor.email);
   });
 
   it("a platform's limit is shown only where it applies", () => {
@@ -46,6 +53,7 @@ describe("a permission being granted", () => {
   it("at rest only the fold is drawn", () => {
     const html = drawn("instagram", false);
     expect(html).not.toContain(C.approval);
+    expect(drawn("email", false)).not.toContain(C.approvalFor.email);
     expect(html).toContain(en.connections.write.allows);
     expect(html).toContain("THE RECORDED LINES");
   });

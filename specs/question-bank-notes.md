@@ -16,7 +16,7 @@ Companion to `question-bank-v1.json`. Explains how the bank is structured, what 
 | Important | 116 |
 | Deep | 10 |
 
-Counts as of bank 1.15.0, as `lint_bank.py` prints them (1.15.0, TASKS-TEDI 139, added the platforms the business markets on, 8.1e1 and 8.1e2, with the vocabulary `marketing_platform`, see section 4d; 1.14.0, TASKS-TEDI 74, gave five lists a "None" answer and changed the words and choices of running costs and marketing, see section 4c; 1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
+Counts as of bank 1.16.0, as `lint_bank.py` prints them (1.16.0, TASKS-TEDI 153, lets the supplier list be answered in the person's own words, see section 4e; 1.15.0, TASKS-TEDI 139, added the platforms the business markets on, 8.1e1 and 8.1e2, with the vocabulary `marketing_platform`, see section 4d; 1.14.0, TASKS-TEDI 74, gave five lists a "None" answer and changed the words and choices of running costs and marketing, see section 4c; 1.13.0, TASKS-TEDI 40, gave every question the words behind its "i" and changed no question, condition or option, see section 4b; 1.12.0, TASKS-TEDI 36-39, added the four confirmations 4.1y, 9.1y, 9.1z and 1.4.1.5y with three vocabularies, `not_registered` to `vat_status`, `not_digital` to `digital_product_type`, conditions and wording, and made 1.4.4 important instead of core, see section 4a; 1.11.0, the data audit of 2026-12-20, added `share_of_sale`, a percentage fee, to the cost_item entity schema; an in-your-words question after each core "Other" (1.2a, 1.4a, 1.5.1a, 13.2a); and 1.5c, the day a recently launched business opened to customers, the bank's first date asked to the day (`"precision": "day"`): 166 questions; 1.10.0, the store team's note of 2026-12-13, added question 1.1c, the countries the business sells to; 1.7.0 added two fields to the competitor entity schema, `listing_url` and `price_pages`, and no question; 1.8.0, Phase 5 Session B, added 5.3e and 5.3f, the cash today and the buffer, for the 13-week cash forecast; 1.9.0, Phase 5 Session D, added the `deal_stage` vocabulary and question 6.1f, the owner's stated win rate). The first cut was 153 questions and 55 vocabularies; later additions are recorded in `data-model-v1.md` §5 next to the fields they write.
 
 MAIN.txt contains roughly 300 bullet points. The first cut of the bank was 153 questions because repeated per-item fields collapse into entity schemas: instead of nine questions per product, there is one `entity_list` question with an offer schema attached. An owner with five products answers one question that expands into five rows, rather than 45 separate prompts.
 
@@ -32,7 +32,7 @@ A lint script (`lint_bank.py`) checks for dangling condition references, `unlock
 
 **Entity schemas** cover offer, supplier, channel, competitor, staff_role, cost_item, customer_segment and goal. Each field carries its own priority so an entity row can be added with three fields and enriched later.
 
-**Two dynamic vocabularies** — `__offers__` and `__channels__` — resolve at runtime from what the owner has already entered. This is how "which one sells the most?" offers their actual product names instead of free text, which is what makes the answer usable as a foreign key rather than a string to match.
+**Two dynamic vocabularies** — `__offers__` and `__channels__` — resolve at runtime from what the owner has already entered. This is how "which one sells the most?" offers their actual product names instead of free text, which is what makes the answer usable as a foreign key rather than a string to match. "All of them" and the person's own words are answers there too, and hold no key (data model §3.4, TASKS-TEDI 154).
 
 **Priority tiers** drive sequencing. `core` gates the first diagnosis and the mode decision. `important` deepens it. `deep` is asked only when a module needs it or the owner volunteers time. Combined with `cost`, the interviewer front-loads cheap core questions so an owner reaches a usable profile before hitting anything that requires digging through records.
 
@@ -215,6 +215,18 @@ One question to the owner, asked in one of two ways, both writing `marketing.pla
 
 ---
 
+## 4e. A list in the person's own words (bank 1.16.0, TASKS-TEDI 153)
+
+`input.in_words` on a list question puts one box before its rows: "Write it your own way". Its text is the example shown in the empty box, translated like a help text. The rows stay, one press away. An owner facing ten small boxes per supplier writes nothing; a sentence is an answer.
+
+- The answer is kept as written, only trimmed at its ends, up to 2,000 characters: `{ "in_words": "..." }`, or beside the rows, `{ "entity_ids": [...], "in_words": "..." }`. Words alone carry no `entity_ids`, so they are never read as "None", and nothing counts rows that aren't there.
+- Words that are only "not sure" are recorded as unknown, and only "nobody" as "None" where the list has one, as if the button was pressed. "I don't want to say" is kept as said.
+- The words can hold a supplier's phone number or prices, so a shared report never shows them. Where they say more than one listed supplier does, "everything rests on a single supplier" isn't raised.
+- Names written in it are read by Haiku (`lib/parser/read-names.ts`) and offered to tick. Code keeps only a name the words really hold. None is ticked beforehand, and only a ticked one becomes a row. Without the model the words are saved all the same.
+- The linter refuses it off a list, without an example, and on a list whose rows are added up (a core money field): words would count as the answer while the sum stays unknown.
+
+**On for 1.4.1.3, suppliers, only.** Offers (3.1) and costs (5.1, 5.2) need the figures. Channels and tools (7.1, 9.2), competitors (12.1), goals (13.1) and customer groups (6.2) are read row by row by what follows them, so words alone would go unused there; and nobody has complained about them.
+
 ## 5. Deliberate additions beyond MAIN.txt
 
 Six questions were added in the first cut, 1.6a in bank 1.6.0, 5.3e and 5.3f in bank 1.8.0, 6.1f in bank 1.9.0, and 8.1e1 with 8.1e2 in bank 1.15.0. Each exists because a later module cannot function without it.
@@ -270,7 +282,7 @@ Three rules held throughout:
    source of structure; each language's words live in an overlay beside it,
    `question-bank-v1.<locale>.json` — es-ES, de-DE, fr-FR, hu-HU, ru-RU,
    zh-Hans. An overlay holds only words, keyed by the bank's own ids:
-   `questions.<id>.prompt`, `.help_text`, `.option_labels.<code>`;
+   `questions.<id>.prompt`, `.help_text`, `.in_words`, `.option_labels.<code>`;
    `entity_schemas.<name>.label`, `.fields.<key>`, `.field_help.<key>` (for a
    field whose English has a `help_text`); `vocabularies.<id>.<code>`
    (a code's English is its humanised code unless a question's

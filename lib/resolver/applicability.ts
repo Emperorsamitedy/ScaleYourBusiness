@@ -30,7 +30,7 @@ import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
 import { inForce, leftOutKeys } from "../intake/leftover/left-out";
 import { lookUpsOf } from "../intake/look-up/standing";
-import { rowsStillNamed, saidNone } from "../profile/named-rows";
+import { inWordsOf, rowsStillNamed, saidNone } from "../profile/named-rows";
 import type { ProfileSection } from "../profile/sections";
 
 export class ResolverError extends Error {
@@ -89,6 +89,8 @@ export async function buildConditionContext(profileId: string): Promise<Conditio
     const said = given?.status;
     const status = said === "unknown" || said === "skipped" ? said : "unasked";
     const kept = rowsStillNamed(key, rows, (k) => views.get(k));
+    // Told in words alone (TASKS-TEDI 153) it is answered as well, with no count of rows.
+    if (kept.length === 0 && inWordsOf(given?.value) !== null) continue;
     views.set(
       key,
       kept.length > 0 || saidNone(given)

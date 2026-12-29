@@ -576,6 +576,15 @@ describe("the walk's look", () => {
     expect(CSS).toContain(".gs-mark");
   });
 
+  it("nothing in the guides plays by itself, so there is nothing to stop", () => {
+    const plays = (code: string) =>
+      /<(video|audio|iframe|object)\b|autoPlay|setInterval/.test(code);
+    for (const file of ["Walk.tsx", "ShotPicture.tsx", "AskFirst.tsx", "Guide.tsx"]) {
+      expect(plays(readFileSync(new URL(file, import.meta.url), "utf8")), file).toBe(false);
+    }
+    expect(plays("<video autoPlay loop />")).toBe(true);
+  });
+
   it("the ring moves only where motion is wanted", () => {
     const at = CSS.indexOf("animation: gs-mark");
     const query = CSS.lastIndexOf("@media", at);

@@ -110,7 +110,9 @@ binding until the owner changes it here.
 
 - **D9 — resuming after a stop.** The stop records each capability's station
   before it set them to 1; resuming (a signed-in owner, as today) puts them
-  back. Proposals the stop cancelled stay cancelled.
+  back. Proposals the stop cancelled stay cancelled. (Since 2026-12-29 the
+  stop asks once and resuming is one press, the owner's decision, against the
+  build spec's "no confirmation dialogue": TASKS-PHASE3.md, P3-12's amendment.)
 - **D10 — "verified" euro.** A closed measurement adds to the business's
   verified-euro counter only when it was scored against a holdout and its
   grade is A or B. Totals are per currency, never converted (CLAUDE.md

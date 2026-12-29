@@ -73,6 +73,18 @@ const NOT_APPLICABLE = list(
   ...["не касается", "н/п", "н/д", "不适用", "不相关"],
 );
 
+/** Nobody, or none of them: what "None" says on a list that offers it (TASKS-TEDI 153). */
+const NOBODY = list(
+  ...["none", "nobody", "no one", "no-one", "noone", "nobody at all", "no one at all", "not any"],
+  ...["i have none", "i don't have any", "we have none", "we don't have any", "from nobody"],
+  ...["from no one", "niemand", "keine", "keiner", "keinen", "bei niemandem", "von niemandem"],
+  ...["ich habe keine", "wir haben keine", "nadie", "a nadie", "de nadie", "ninguno", "ninguna"],
+  ...["no tengo", "no tengo ninguno", "personne", "à personne", "de personne", "aucun", "aucune"],
+  ...["je n'en ai pas", "senki", "senki sem", "senkitől", "senkitől sem", "nincs", "nincsen"],
+  ...["nincsenek", "nincs ilyen", "nincs senki", "никто", "никого", "ни у кого", "таких нет"],
+  ...["нет", "никого нет", "没有", "没有人", "没人", "无", "一个都没有"],
+);
+
 /** The person asking Lex to find it out: the hand-over, not an answer (TASKS-TEDI 101). */
 const LOOK_IT_UP = list(
   ...[
@@ -152,6 +164,9 @@ export const saysZero = (raw: string): boolean => says(raw, ZERO);
 
 /** Pure: "not sure", "I don't know", "nem tudom": the person doesn't know. */
 export const saysUnknown = (raw: string): boolean => says(raw, UNKNOWN);
+
+/** Pure: "nobody", "none yet", "senkitől": there is nobody to put on the list. */
+export const saysNobody = (raw: string): boolean => says(raw, NOBODY);
 
 /** "Lex", "can you", "please": said around the asking, and changing nothing in it. */
 const ASKING =

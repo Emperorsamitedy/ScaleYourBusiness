@@ -4,8 +4,10 @@
 import type { ReactNode } from "react";
 import { looksLikeKey } from "./key-like";
 import type {
+  Answer,
   ConnectGuide,
   Device,
+  GuideAsk,
   GuideStep,
   OpenPage,
   Place,
@@ -191,8 +193,24 @@ export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
   };
 
   const { platform, form, button, name } = guide.done;
+  const { ask } = guide;
+  const answer = (a: GuideAsk<string>["answers"][Answer]) => ({
+    note: say.rich(a.note),
+    skips: a.skips,
+  });
   return {
     id: guide.id,
+    ...(ask === undefined
+      ? {}
+      : {
+          ask: {
+            id: ask.id,
+            question: say.text(ask.question),
+            means: say.rich(ask.means),
+            find: { step: ask.find.step, tells: say.rich(ask.find.tells) },
+            answers: { yes: answer(ask.answers.yes), no: answer(ask.answers.no) },
+          },
+        }),
     steps: guide.steps.map(step),
     done: {
       platform: named(platform),
@@ -207,7 +225,14 @@ export function sayGuide(guide: ConnectGuide<string>, say: Say): ConnectGuide {
 /* ── for the tests of every platform's guide ── */
 
 export type GuideFault =
-  "no_steps" | "id_twice" | "id_taken" | "no_place" | "not_an_address" | "key_in_words";
+  | "no_steps"
+  | "id_twice"
+  | "id_taken"
+  | "no_place"
+  | "not_an_address"
+  | "key_in_words"
+  | "no_such_step"
+  | "same_steps";
 
 const blank = (words: unknown) => typeof words === "string" && words.trim() === "";
 
@@ -235,6 +260,15 @@ export function guideFaults(guide: ConnectGuide<unknown>): string[] {
       const own = step.devices?.[d]?.place;
       if (own !== undefined) add(`${step.id} ${d}`, placeFault(own));
     }
+  }
+  if (guide.ask !== undefined) {
+    const { find, answers } = guide.ask;
+    for (const id of new Set([find.step, ...answers.yes.skips, ...answers.no.skips])) {
+      if (!seen.has(id)) add(`ask ${id}`, "no_such_step");
+    }
+    // A question that changes nothing isn't worth asking, and a step nobody is shown is lost.
+    const lost = answers.yes.skips.some((id) => answers.no.skips.includes(id));
+    if (lost || answers.yes.skips.length + answers.no.skips.length === 0) add("ask", "same_steps");
   }
   return faults;
 }

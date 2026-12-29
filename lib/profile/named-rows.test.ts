@@ -1,7 +1,7 @@
 // Which rows of a list still count: named by the answer, or not judged by one.
 
 import { describe, expect, it } from "vitest";
-import { idsNamed, rowsStillNamed, saidNone } from "./named-rows";
+import { idsNamed, inWordsOf, listAnswer, rowsStillNamed, saidNone } from "./named-rows";
 
 const answered = (...ids: string[]) => ({ status: "answered", value: { entity_ids: ids } });
 const rows = [
@@ -41,6 +41,32 @@ describe("rowsStillNamed", () => {
   it("judges only the lists whose rows come from their question", () => {
     expect(rowsStillNamed("competitors", [{ id: "a" }], () => answered("b"))).toHaveLength(1);
     expect(rowsStillNamed("suppliers", [{ id: "a" }], () => answered("b"))).toHaveLength(0);
+  });
+});
+
+describe("an answer in the person's own words", () => {
+  const said = "  Mostly one wholesaler.\nMy neighbour sews the bags. ";
+  const answer = (ids: string[], words: string | null) => ({
+    status: "answered",
+    value: listAnswer(ids, words),
+  });
+
+  it("is kept as it was written, with rows or without any", () => {
+    expect(inWordsOf(listAnswer([], said))).toBe(said);
+    expect(listAnswer(["a"], said)).toEqual({ entity_ids: ["a"], in_words: said });
+    expect(listAnswer(["a"], null)).toEqual({ entity_ids: ["a"] });
+    expect(inWordsOf(listAnswer(["a"], null))).toBeNull();
+    expect(inWordsOf({ in_words: "  " })).toBeNull();
+    expect(inWordsOf(null)).toBeNull();
+  });
+
+  it("is never read as None, and names no row that was taken off", () => {
+    expect(listAnswer([], said)).not.toHaveProperty("entity_ids");
+    expect(saidNone(answer([], said))).toBe(false);
+    expect(saidNone(answer([], null))).toBe(true);
+    expect(idsNamed(answer([], said))).toEqual([]);
+    expect(rowsStillNamed("suppliers", [{ id: "a" }], () => answer([], said))).toEqual([]);
+    expect(rowsStillNamed("suppliers", [{ id: "a" }], () => answer(["a"], said))).toHaveLength(1);
   });
 });
 

@@ -61,6 +61,7 @@ import {
   sourceDetail,
 } from "../profile/factsheet";
 import type { FactHistory, GapRow } from "../profile/factsheet";
+import { inWordsOf } from "../profile/named-rows";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { computeCompleteness } from "../scorer/completeness";
 import { reportGapFinding } from "../benchmarks/gap-read";
@@ -178,6 +179,8 @@ export interface ReportView {
       observed_at: string;
       source_detail: string | null;
       note: string | null;
+      /** A list told in the person's own words: never shown to a reader of a shared report. */
+      in_words?: true;
     }
   >;
   /**
@@ -271,6 +274,7 @@ async function factMap(snapshotId: string): Promise<ReportView["fact_map"]> {
       observed_at: f.observed_at,
       source_detail: sourceDetail(f.source),
       note: f.note ?? null,
+      ...(inWordsOf(f.value) === null ? {} : { in_words: true as const }),
     };
   }
   return out;

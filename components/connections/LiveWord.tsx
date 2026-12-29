@@ -1,8 +1,9 @@
 "use client";
 
 // Where a connection stands, in a word (TASKS-TEDI 118). The green one slowly
-// breathes: scale only, so nothing beside it moves; it rests while it is off
-// the screen, and for people who turned motion off (app/connections.css).
+// breathes from its middle: a transform only, so nothing beside it moves; it
+// rests while it is off the screen, and for people who turned motion off
+// (app/connections.css).
 
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";

@@ -16,6 +16,7 @@
 
 import { shiftDay } from "../anomaly/baseline";
 import { marketingGoals } from "../content/jobs";
+import { ALL_CODE, OTHER_CODE } from "../core/enum-value";
 import type { Money } from "../core/money";
 import { money, multiply, ratioOf, scaleMoney, subtract } from "../core/money";
 import { CHANCE_AT_MOST, callLines, stopBelow } from "./chance";
@@ -761,15 +762,29 @@ function missingFor(p: PlanInputs, body: Omit<MarketingPlanBody, "missing">): Mi
     );
   }
   if (!body.offer) {
+    // "All of them equally", or words that name none, are no answer to ask for again:
+    // how many of each sell a month is what tells them apart (data-model §3.4).
+    const uncounted =
+      p.best_seller_id === ALL_CODE || p.best_seller_id === OTHER_CODE
+        ? p.offers.find(
+            (o) => !o.volume && o.lifecycle !== "planned" && o.lifecycle !== "discontinued",
+          )
+        : undefined;
     out.push(
-      p.offers.length > 1
+      uncounted
         ? {
             part: "offer",
-            question_id: "3.2",
-            field_key: "offers.best_seller_id",
-            ...has(p.best_seller_id !== null),
+            question_id: "3.1",
+            field_key: `offers.${uncounted.id}.volume_period`,
           }
-        : { part: "offer", question_id: "3.1", field_key: "offers" },
+        : p.offers.length > 1
+          ? {
+              part: "offer",
+              question_id: "3.2",
+              field_key: "offers.best_seller_id",
+              ...has(p.best_seller_id !== null),
+            }
+          : { part: "offer", question_id: "3.1", field_key: "offers" },
     );
   }
   if (!body.channels) {

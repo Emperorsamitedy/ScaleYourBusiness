@@ -10,8 +10,11 @@
 // the four "gap" rules, whose whole point is a dangerous absence next to
 // a recorded presence.
 
+import { ownWordsIn, saidAll } from "../core/enum-value";
 import { perUnit, ratioBp, scaleMinor } from "../core/money";
 import { presentAmount } from "../i18n/format";
+import { plainWords } from "../intake/said-words";
+import { inWordsOf } from "../profile/named-rows";
 
 export const RULES_VERSION = "1.2.0";
 
@@ -242,6 +245,8 @@ export const RULES: readonly ValidationRule[] = [
     async evaluate(ctx) {
       const primary = await ctx.scalar("channels.primary_id");
       if (primary === null || primary === undefined) return null;
+      // "All of them", or words that are no channel of theirs, marked none.
+      if (saidAll(primary) || ownWordsIn(primary) !== null) return null;
       const channels = await ctx.entities("channels");
       for (const row of channels.values()) {
         if (asMoney(row["revenue_monthly"])) return null;
@@ -330,7 +335,12 @@ export const RULES: readonly ValidationRule[] = [
     async evaluate(ctx) {
       if ((await ctx.entityCount("suppliers")) !== 1) return null;
       const suppliers = await ctx.entities("suppliers");
+      // Their own words can name more suppliers than the one put on the list.
+      const words = inWordsOf(await ctx.scalar("suppliers"));
       for (const row of suppliers.values()) {
+        if (words !== null && plainWords(words) !== plainWords(String(row["name"] ?? ""))) {
+          return null;
+        }
         if (asBool(row["has_alternative"]) === true) return null;
       }
       return {

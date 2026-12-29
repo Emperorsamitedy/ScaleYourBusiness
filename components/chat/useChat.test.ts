@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from "vitest";
 import type { Turn } from "./chat-view";
-import { canRetry, failureLine, isFailure, withoutFailed } from "./useChat";
+import { canRetry, failureLine, isFailure, movedTheStop, withoutFailed } from "./useChat";
 
 const failed = "Something went wrong on my side. Say that again?";
 
@@ -29,6 +29,16 @@ const turn = (id: string, role: Turn["role"], text = "x"): Turn => ({
   text,
   at: "2026-11-20T08:00:00.000Z",
   intent: null,
+});
+
+describe("a stop made in the conversation", () => {
+  it("is told to the bar once it is made, and nothing else is", () => {
+    const link = "/proposals?focus=emergency-stop";
+    expect(movedTheStop({ status: "applied", link })).toBe(true);
+    expect(movedTheStop({ status: "prepared", link })).toBe(false);
+    expect(movedTheStop({ status: "applied", link: "/support?focus=sp-time" })).toBe(false);
+    expect(movedTheStop(null)).toBe(false);
+  });
 });
 
 describe("asking again", () => {

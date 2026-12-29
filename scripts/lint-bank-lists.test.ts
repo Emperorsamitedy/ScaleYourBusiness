@@ -13,8 +13,8 @@ import { pythonCommand } from "../lib/bank/loader";
 const dir = mkdtempSync(join(tmpdir(), "bank-lists-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
-/** One list of costs, asked with this input. */
-function lint(input: Record<string, unknown>): string {
+/** One list of costs, asked with this input; `extra`: more fields of its rows. */
+function lint(input: Record<string, unknown>, extra: unknown[] = []): string {
   const path = join(dir, "bank.json");
   const kind = { type: "single_select", vocabulary_id: "kind" };
   const bank = {
@@ -25,6 +25,7 @@ function lint(input: Record<string, unknown>): string {
         label: { en: "Cost" },
         fields: [
           { key: "kind", prompt: { en: "Kind" }, input: kind, priority: "core" },
+          ...extra,
           { key: "share", prompt: { en: "Share" }, input: { type: "number" }, priority: "deep" },
         ],
       },
@@ -63,7 +64,22 @@ describe("the lists of the bank", () => {
     expect(lint({ type: "long_text", allow_unknown: true, suggest: true })).toMatch(/^OK/);
   });
 
+  it("takes an answer in words only on a list whose rows are not added up", () => {
+    const money = (priority: string) => [
+      { key: "amount", prompt: { en: "Amount" }, input: { type: "money" }, priority },
+    ];
+    const in_words = { en: "For example: mostly one shop." };
+    expect(lint({ ...list, in_words })).toMatch(/^OK/);
+    expect(lint({ ...list, in_words }, money("important"))).toMatch(/^OK/);
+    expect(lint({ ...list, in_words }, money("core"))).toContain(
+      "in_words_on_a_list_that_is_added_up",
+    );
+  });
+
   it.each([
+    ["in_words_on_non_list", { type: "text", in_words: { en: "For example: one shop." } }],
+    ["in_words_without_an_example", { ...list, in_words: { en: " " } }],
+    ["in_words_without_an_example", { ...list, in_words: true }],
     ["allow_none_on_non_list", { ...select, allow_none: true }],
     ["allow_none_on_non_list", { ...list, allow_none: false }],
     ["options_not_in_vocabulary", { ...select, options: ["rent", "car"] }],

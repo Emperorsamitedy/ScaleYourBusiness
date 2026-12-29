@@ -58,6 +58,11 @@ export interface InputSpec {
   allow_unknown?: boolean;
   /** A list where having nothing is a real answer: "None" is offered (TASKS-TEDI 74). */
   allow_none?: boolean;
+  /**
+   * A list that also takes one answer in the person's own words, which comes
+   * first (TASKS-TEDI 153); its text is the example shown under the box.
+   */
+  in_words?: Readonly<Record<string, string>>;
   /** ScaleX can suggest an answer from what it knows (lib/intake/suggest). */
   suggest?: boolean;
   /** How this list asks a field of its rows, where it isn't as the schema has it. */
