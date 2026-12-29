@@ -180,9 +180,13 @@ export function seenText(f: SocialFinding, tr: Tr, locale: AppLocale): string | 
   return tr("social.seen", { seen: f.seen });
 }
 
+/** Pure: whether connecting it would let ScaleX look. Not when the posting service holds it already. */
+const canConnect = (p: Pick<SocialProfile, "platform" | "posting">): boolean =>
+  p.posting !== true && CONNECTABLE.has(p.platform);
+
 /** Pure: how a profile was looked at, or why it wasn't. */
 export function howText(
-  p: Pick<SocialProfile, "platform" | "how"> & { seen?: SocialProfile["seen"] },
+  p: Pick<SocialProfile, "platform" | "how" | "posting"> & { seen?: SocialProfile["seen"] },
   tr: Tr,
 ): string {
   if (p.seen?.not_found) return tr("how.notFound");
@@ -190,7 +194,7 @@ export function howText(
     return tr(p.platform === "tiktok" ? "how.connectionTikTok" : "how.connection");
   }
   if (p.how === "closed") {
-    return tr(CONNECTABLE.has(p.platform) ? "how.closedConnect" : "how.closed");
+    return tr(canConnect(p) ? "how.closedConnect" : "how.closed");
   }
   return tr(`how.${p.how}`);
 }
@@ -274,8 +278,10 @@ function Profiles({ view, busy, post, said, tr, locale }: PartProps) {
                 <li key={`${p.platform}-${p.url ?? "connected"}`}>
                   <p className="ou-source">
                     {p.url === null ? name : <Out href={p.url}>{name}</Out>}. {howText(p, tr)}{" "}
-                    {p.how === "closed" && CONNECTABLE.has(p.platform) && (
-                      <Link href="/connections">{tr("social.connect")}</Link>
+                    {p.how === "closed" && canConnect(p) && (
+                      <Link href={`/connections?focus=cn-src-${p.platform}`}>
+                        {tr("social.connect")}
+                      </Link>
                     )}
                   </p>
                 </li>

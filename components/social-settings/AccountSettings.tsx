@@ -24,6 +24,14 @@ import { useTr } from "../sheet/useTr";
 import { TabPanel, Tabs } from "../ui/Tabs";
 import "../../app/account-settings.css";
 
+/** Each account's row on Connected platforms; YouTube can't be connected. */
+const ROW: Readonly<Record<Exclude<SettingPlatform, "youtube">, string>> = {
+  instagram: "instagram",
+  facebook: "facebook",
+  tiktok: "tiktok",
+  google: "google_business_reviews",
+};
+
 /** Questions shown before "more". */
 const FEW = 4;
 
@@ -180,8 +188,10 @@ export function SettingsCard({ first }: { first: SettingsView }) {
             )}
             {account.read_at && <span>{tr("seen", { day: day(account.read_at) })}</span>}
             {unread > 0 && <span>{tr("unread", { count: unread })}</span>}
-            {!account.connected && account.platform !== "youtube" && (
-              <Link href="/connections">{tr("connect", { platform })}</Link>
+            {!account.connected && !account.posting && account.platform !== "youtube" && (
+              <Link href={`/connections?focus=cn-src-${ROW[account.platform]}`}>
+                {tr("connect", { platform })}
+              </Link>
             )}
           </p>
           {account.failed && <p className="as-bad">{tr("outcome.failed", { platform })}</p>}

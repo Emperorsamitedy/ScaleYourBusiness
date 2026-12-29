@@ -310,6 +310,38 @@ Listed to the owner on 28 December; none starts before they say which.
       changes" in its row, its own consent and typed word unchanged; old links open the right row; "From your
       answers" first, for 140). Looked at at 1440 and 375; not tried with a real account yet
 - [x] 143. The four figures at the top of the fact sheet are bold again (`app/factsheet.css`), as they were before 98
+- [ ] 144. Instagram and Facebook without a developer account (the owner, 28 December: "I need a way around this meta
+      stuff. It needs a developer stuff and I don't really have that right now. The test will be pointless if I didn't
+      see ScaleX run the Instagram and Facebook: create the videos, post them there, manage it."). A posting service
+      that says it already holds Meta's permissions, by an ordinary sign-in (`specs/posting-service-v1.md`)
+  - [x] The server side: one fenced client (`lib/posting-service/client.ts`), a sign-in and a permission per platform
+        (`lib/execution/posting-service-login.ts`), posting through the existing engine
+        (`lib/execution/providers/posting-service.ts`), the link, the daily figures, taking a Page's post down, and
+        disconnect. The business's own Meta or Instagram sign-in comes first
+  - [x] The screens: "Connect Instagram" and "Connect Facebook Page" in their own rows on "Connected platforms", the
+        consent asked before, "connected as @name" after, what to do when a sign-in stops, the guide's steps, and the
+        business's own sign-in under "Connect without Zernio" (`components/connections/PostingServiceSection.tsx`). A
+        post that waits for an account leads to its row. Looked at with made-up answers, 375 and 1440
+  - [x] The key `ZERNIO_API_KEY` in Vercel, and only marked test stores see any of it (`postingServiceOpenFor`) until
+        the privacy page names Zernio and `POSTING_SERVICE_OPEN_TO=everyone` is set
+  - [ ] A first real sign-in and post. Tested so far with a stand-in for the service, never the service itself
+
+Asked in the channels on 28 and 29 December. None is started:
+
+- [ ] 145. Show clearly when a platform already has all the access it can have
+- [ ] 146. The "Connected" movement: smoother, and growing from the middle
+- [ ] 147. The Instagram guide asks first whether they have a professional account; pictures say what to click; a video
+      can be stopped
+- [ ] 148. A campaign email says "Nothing is sent without your approval."
+- [ ] 149. No blue line at the top of the search window
+- [ ] 150. "Stop everything" asks once before stopping, and continuing takes one press
+- [ ] 151. Settings: "Modules" under "Weekly summary"
+- [ ] 152. The interview keeps a typed answer: the delivery cost question turned one into "business pays"
+- [ ] 153. The supplier question also takes one free answer
+- [ ] 154. "Which of your products do you most want to grow?" takes "all of them"
+- [ ] 155. Uploads in the interview: built (49), waits for the private file store in Vercel
+- [ ] 156. Suggest and make short animated story videos, like the reel they sent
+- [ ] 157. What ScaleX reached for other businesses on the landing page: waits for real results
 
 ## Waiting on them
 

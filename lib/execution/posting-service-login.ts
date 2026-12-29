@@ -1,0 +1,906 @@
+// Signing in to Instagram and a Facebook Page through the posting service —
+// TASKS-TEDI 144, rule 13.
+//
+// Permission to post is its own consent, one per platform, in the store every
+// other write consent is in (connectForExecution, the decision log). What is
+// different is who holds Meta's token: the service does. ScaleX keeps ids.
+//
+//   1. start: the owner types the word on ScaleX's screen. The business's own
+//      profile at the service is found or made, a sign-in is opened there for
+//      one platform, and one press is written to connect_attempts. The state
+//      that comes back names that press and is signed over the account, the
+//      business, the person and the word, so none of them can be swapped.
+//   2. callback: the press is spent the first time its state comes back,
+//      whatever the answer. Nothing in the address is believed about what was
+//      connected: the service is asked how the sign-in ended, and the account
+//      has to be in this business's own profile, opened for posting and
+//      figures and nothing else.
+//   3. disconnect: the consent ends here at once; the account is then removed
+//      at the service, and asked for again daily until it says so.
+//
+// Meta's window is opened by the service, so the app named in it is the
+// service's. The key, and who the team is there, never reach a screen or a log.
+
+import { createHash, createHmac, randomBytes } from "node:crypto";
+import { and, eq, inArray, isNull, like } from "drizzle-orm";
+import { db } from "../../db";
+import { businessProfiles, connectAttempts, connections, decisionLog } from "../../db/schema";
+import { derivedKey } from "../core/derived-key";
+import { logSafeError } from "../core/log-safe";
+import { secretMatches } from "../core/secret-compare";
+import type { PostingServiceEnv } from "../env";
+import {
+  appUrl,
+  postingServiceEnv,
+  postingServiceOpenToEveryone,
+  sessionDRealWritesOn,
+} from "../env";
+import { accountHasTestStore } from "../ladder/test-store";
+import type {
+  PostingServiceClient,
+  ServiceAccount,
+  ServiceConnection,
+  ServicePlatform,
+} from "../posting-service/client";
+import {
+  PORTFOLIO_AREA,
+  POSTING_SERVICE_AREAS,
+  PostingServiceError,
+  accountTrouble,
+  postingServiceClient,
+} from "../posting-service/client";
+import type { ExecutionConnectionRow, PublicExecutionConnection } from "./connections";
+import {
+  ExecutionConnectionError,
+  activeExecutionConnection,
+  connectForExecution,
+  disconnectExecution,
+  executionSecret,
+} from "./connections";
+import { CONSENT_WORD, consentWordMatches } from "./consent-word";
+import { proposeWaiting } from "./instagram-login";
+import { phraseHash } from "./meta-login";
+import { resumeAfterReconnect } from "./pause";
+import type { PostingServiceProviderId } from "./posting-service-route";
+import { SERVICE_PROVIDER } from "./posting-service-route";
+import type { PostingServiceCredential } from "./providers/posting-service";
+import { parsePostingServiceCredential } from "./providers/posting-service";
+import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
+
+export const POSTING_SERVICE_PATH = "/api/connections/posting-service";
+export const POSTING_SERVICE_START_PATH = `${POSTING_SERVICE_PATH}/start`;
+export const POSTING_SERVICE_CALLBACK_PATH = `${POSTING_SERVICE_PATH}/callback`;
+export const POSTING_SERVICE_NONCE_COOKIE = "scalex_posting_service_nonce";
+/** The name the state comes back under. The service adds its own beside it. */
+export const STATE_PARAM = "sx_state";
+/** Long enough to find a password and pick a Page, no longer. */
+export const POSTING_SERVICE_TTL_MS = 30 * 60 * 1000;
+
+export const SERVICE_PLATFORMS: readonly ServicePlatform[] = ["instagram", "facebook"];
+
+export function isServicePlatform(v: unknown): v is ServicePlatform {
+  return v === "instagram" || v === "facebook";
+}
+
+/** Why a sign-in came back without connecting: a closed set the address may carry. */
+export const POSTING_SERVICE_REASONS = [
+  /** Start from the button on Connected platforms. */
+  "start_here",
+  "signed_out",
+  "owner_only",
+  /** The word typed wasn't the one asked for. */
+  "word",
+  "already_connected",
+  /** The business's own Meta or Instagram sign-in already posts there. */
+  "own_sign_in",
+  /** Expired, used already, or another browser's. */
+  "start_again",
+  /** Begun by another account or another person. */
+  "foreign",
+  /** Closed before it was finished. */
+  "not_finished",
+  /** Facebook showed no Page this person can use. */
+  "no_pages",
+  /** Part of what posting needs was refused, or more was given than asked. */
+  "permissions",
+  /** The platform or the service didn't connect the account. */
+  "refused",
+  /** The service can't be reached, or can't take sign-ins now. */
+  "later",
+  "internal",
+] as const;
+export type PostingServiceReason = (typeof POSTING_SERVICE_REASONS)[number];
+
+export class PostingServiceLoginError extends ExecutionConnectionError {
+  readonly reason: PostingServiceReason;
+  constructor(reason: PostingServiceReason, status = 422) {
+    super(`posting service sign-in: ${reason}`, status);
+    this.name = "PostingServiceLoginError";
+    this.reason = reason;
+  }
+}
+
+function log(event: string, accountId: string | null, fields: Record<string, unknown> = {}): void {
+  console.log(JSON.stringify({ event, account_id: accountId, ...fields }));
+}
+
+function logFailure(event: string, accountId: string | null, error: unknown): void {
+  console.error(JSON.stringify({ event, account_id: accountId, ...logSafeError(error) }));
+}
+
+/* ── addresses and the cookie ──────────────────────────────────────── */
+
+export function postingServiceOrigin(env: PostingServiceEnv | null, requestOrigin: string): string {
+  return (env?.app_url ?? appUrl() ?? requestOrigin).replace(/\/+$/, "");
+}
+
+const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]", "::1"]);
+
+export function postingServiceCookieOptions(
+  origin: string,
+  maxAgeSeconds = POSTING_SERVICE_TTL_MS / 1000,
+) {
+  const host = new URL(origin).hostname;
+  return {
+    httpOnly: true,
+    sameSite: "lax" as const,
+    secure: !(LOCAL_HOSTS.has(host) || host.endsWith(".localhost")),
+    path: POSTING_SERVICE_PATH,
+    maxAge: maxAgeSeconds,
+  };
+}
+
+export type PostingServiceOutcome =
+  | {
+      kind: "connected";
+      platform: ServicePlatform;
+      connection: PublicExecutionConnection;
+      /** Waiting drafts that now have a publish proposal. */
+      proposed: number;
+    }
+  | { kind: "cancelled"; platform: ServicePlatform }
+  | { kind: "failed"; platform: ServicePlatform | null; reason: PostingServiceReason };
+
+/** /connections with how it ended, as closed codes: ?posting=…&platform=…&reason=… */
+export function postingServiceReturnUrl(
+  origin: string,
+  outcome:
+    | { kind: "connected" | "cancelled"; platform: ServicePlatform }
+    | { kind: "failed"; platform: ServicePlatform | null; reason: PostingServiceReason },
+): string {
+  const url = new URL("/connections", origin);
+  url.searchParams.set("posting", outcome.kind === "failed" ? "error" : outcome.kind);
+  if (outcome.platform !== null) url.searchParams.set("platform", outcome.platform);
+  if (outcome.kind === "failed") url.searchParams.set("reason", outcome.reason);
+  return url.toString();
+}
+
+/* ── one press ─────────────────────────────────────────────────────── */
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+type AttemptRow = typeof connectAttempts.$inferSelect;
+
+/** Who pressed, for which business, on which word. Signed into the state. */
+interface Press {
+  profile_id: string;
+  user_id: string;
+  word: string;
+}
+
+/** The sign-in's ids at the service, on the attempt's row. */
+interface Target {
+  connection_id: string;
+  profile_id: string;
+  portfolio: boolean;
+  /** The account a paused connection held, when this is a new sign-in for it. */
+  replaces: string | null;
+}
+
+const nonceHash = (nonce: string): string => createHash("sha256").update(nonce).digest("hex");
+
+function mac(row: Pick<AttemptRow, "id" | "account_id" | "provider" | "nonce_hash">, body: string) {
+  return createHmac("sha256", derivedKey("scalex-posting-service-state-v1"))
+    .update(JSON.stringify([row.id, row.account_id, row.provider, row.nonce_hash, body]))
+    .digest("base64url");
+}
+
+export function signPress(
+  row: Pick<AttemptRow, "id" | "account_id" | "provider" | "nonce_hash">,
+  press: Press,
+): string {
+  const body = Buffer.from(JSON.stringify(press)).toString("base64url");
+  return `${row.id}.${body}.${mac(row, body)}`;
+}
+
+function readTarget(value: string | null): Target | null {
+  if (value === null) return null;
+  try {
+    const t = JSON.parse(value) as Partial<Target>;
+    return typeof t.connection_id === "string" && typeof t.profile_id === "string"
+      ? {
+          connection_id: t.connection_id,
+          profile_id: t.profile_id,
+          portfolio: t.portfolio === true,
+          replaces: typeof t.replaces === "string" ? t.replaces : null,
+        }
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Take the press a state names, once. It is spent on the first return even
+ * when the account, the person or the browser is the wrong one: a state seen
+ * by someone else is burnt, not given back.
+ */
+async function claimPress(args: {
+  state: string | null;
+  accountId: string | null;
+  userId: string | null;
+  nonce: string | null | undefined;
+  now: Date;
+}): Promise<{ platform: ServicePlatform; press: Press; target: Target }> {
+  const [id, body, sig, ...rest] = (args.state ?? "").split(".");
+  if (!id || !body || !sig || rest.length > 0 || !UUID.test(id)) {
+    throw new PostingServiceLoginError("start_again", 400);
+  }
+  const taken = await db.transaction(async (tx) => {
+    const [row] = await tx
+      .select()
+      .from(connectAttempts)
+      .where(and(eq(connectAttempts.id, id), isNull(connectAttempts.used_at)))
+      .for("update");
+    if (!row || !secretMatches(sig, mac(row, body))) return null;
+    await tx
+      .update(connectAttempts)
+      .set({ used_at: args.now.toISOString() })
+      .where(eq(connectAttempts.id, row.id));
+    return row;
+  });
+  if (taken === null) throw new PostingServiceLoginError("start_again", 400);
+  const platform = SERVICE_PLATFORMS.find((p) => SERVICE_PROVIDER[p] === taken.provider);
+  if (platform === undefined) throw new PostingServiceLoginError("start_again", 400);
+  if (args.accountId === null) throw new PostingServiceLoginError("signed_out", 401);
+  const press = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as Press;
+  if (taken.account_id !== args.accountId || press.user_id !== args.userId) {
+    throw new PostingServiceLoginError("foreign", 403);
+  }
+  if (!args.nonce || !secretMatches(nonceHash(args.nonce), taken.nonce_hash)) {
+    throw new PostingServiceLoginError("start_again", 400);
+  }
+  if (Date.parse(taken.expires_at) <= args.now.getTime()) {
+    throw new PostingServiceLoginError("start_again", 400);
+  }
+  if (press.word !== phraseHash(CONSENT_WORD)) throw new PostingServiceLoginError("word");
+  const target = readTarget(taken.target);
+  if (target === null) throw new PostingServiceLoginError("start_again", 400);
+  return { platform, press, target };
+}
+
+/* ── the business's profile at the service ─────────────────────────── */
+
+/** ScaleX's account id is the profile's own id there: found again, never made twice. */
+export async function serviceProfileFor(
+  accountId: string,
+  client: PostingServiceClient = postingServiceClient,
+): Promise<string> {
+  const found = await client.profileFind(accountId);
+  if (found) return found.id;
+  try {
+    return (await client.profileCreate({ external_id: accountId, name: `scalex-${accountId}` })).id;
+  } catch (error) {
+    // Made by another press in the same moment: that one is this business's too.
+    if (!(error instanceof PostingServiceError) || !error.code?.startsWith("profile_")) throw error;
+    const again = await client.profileFind(accountId);
+    if (again) return again.id;
+    throw error;
+  }
+}
+
+/** Pure: a failure of the service, or of the sign-in, as a reason the screen has words for. */
+export function reasonFor(error: unknown): PostingServiceReason {
+  if (error instanceof PostingServiceLoginError) return error.reason;
+  if (error instanceof PostingServiceError) {
+    return error.kind === "refused" || error.kind === "not_found" ? "refused" : "later";
+  }
+  return "internal";
+}
+
+async function ownSignIn(accountId: string, platform: ServicePlatform): Promise<boolean> {
+  const { instagramLoginAssets, metaAssets } = await import("../content/publish");
+  const meta = await metaAssets(accountId).catch(() => null);
+  if (platform === "facebook") return meta !== null;
+  if (meta !== null && meta.ig_user_id !== null) return true;
+  return (await instagramLoginAssets(accountId).catch(() => null)) !== null;
+}
+
+function heldIds(row: ExecutionConnectionRow | null): PostingServiceCredential | null {
+  if (row === null) return null;
+  try {
+    return parsePostingServiceCredential(executionSecret(row));
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Whether this business may sign in through the service: the key is set, and it
+ * is one of the team's test stores or the service is open to everyone
+ * (POSTING_SERVICE_OPEN_TO). One that is connected already keeps its card, so
+ * it can always disconnect.
+ */
+export async function postingServiceOpenFor(accountId: string): Promise<boolean> {
+  if (postingServiceEnv() === null) return false;
+  return postingServiceOpenToEveryone() || (await accountHasTestStore(accountId));
+}
+
+/** Step 1, before any redirect. Returns the address to send the browser to and its cookie. */
+export async function startPostingServiceLogin(args: {
+  accountId: string;
+  profileId: string;
+  userId: string;
+  platform: ServicePlatform;
+  confirmation: unknown;
+  /** The Page is in a business portfolio at Meta: ask to see those Pages too. */
+  portfolio?: boolean;
+  origin: string;
+  client?: PostingServiceClient;
+  now?: Date;
+}): Promise<{ url: string; nonce: string }> {
+  const { accountId, platform } = args;
+  const provider = SERVICE_PROVIDER[platform];
+  const client = args.client ?? postingServiceClient;
+  const now = args.now ?? new Date();
+  if (!(await postingServiceOpenFor(accountId))) {
+    log("posting_service_start", accountId, { platform, outcome: "closed" });
+    throw new PostingServiceLoginError("refused", 403);
+  }
+  if (typeof args.confirmation !== "string" || !consentWordMatches(args.confirmation)) {
+    log("posting_service_start", accountId, { platform, outcome: "word" });
+    throw new PostingServiceLoginError("word");
+  }
+  const live = await activeExecutionConnection(accountId, provider);
+  if (live && live.status !== "paused")
+    throw new PostingServiceLoginError("already_connected", 409);
+  if (await ownSignIn(accountId, platform)) throw new PostingServiceLoginError("own_sign_in", 409);
+
+  const serviceProfile = await serviceProfileFor(accountId, client);
+  const nonce = randomBytes(24).toString("base64url");
+  // Only the last press counts.
+  await db
+    .delete(connectAttempts)
+    .where(and(eq(connectAttempts.account_id, accountId), eq(connectAttempts.provider, provider)));
+  const [row] = await db
+    .insert(connectAttempts)
+    .values({
+      account_id: accountId,
+      provider,
+      nonce_hash: nonceHash(nonce),
+      created_at: now.toISOString(),
+      expires_at: new Date(now.getTime() + POSTING_SERVICE_TTL_MS).toISOString(),
+    })
+    .returning();
+  if (!row) throw new PostingServiceLoginError("internal", 500);
+  const state = signPress(row, {
+    profile_id: args.profileId,
+    user_id: args.userId,
+    word: phraseHash(args.confirmation),
+  });
+  const back = new URL(POSTING_SERVICE_CALLBACK_PATH, args.origin);
+  back.searchParams.set(STATE_PARAM, state);
+
+  const portfolio = platform === "facebook" && args.portfolio === true;
+  const replaces = heldIds(live)?.account_id ?? null;
+  const begin = (reconnect: string | null) =>
+    client.connectionStart({
+      platform,
+      profile_id: serviceProfile,
+      redirect_url: back.toString(),
+      portfolio,
+      reconnect_account_id: reconnect,
+    });
+  let connection: ServiceConnection;
+  try {
+    try {
+      connection = await begin(replaces);
+    } catch (error) {
+      // The account it was is gone there: a new one is signed in instead.
+      if (replaces === null || !(error instanceof PostingServiceError)) throw error;
+      if (error.kind !== "not_found" && error.kind !== "refused") throw error;
+      connection = await begin(null);
+    }
+    const target: Target = {
+      connection_id: connection.id,
+      profile_id: serviceProfile,
+      portfolio,
+      replaces,
+    };
+    await db
+      .update(connectAttempts)
+      .set({ target: JSON.stringify(target) })
+      .where(eq(connectAttempts.id, row.id));
+  } catch (error) {
+    await db.delete(connectAttempts).where(eq(connectAttempts.id, row.id));
+    throw error;
+  }
+  // It can connect at once, with no window, when the account is still signed in there.
+  const url =
+    connection.sign_in_url ?? (connection.status === "connected" ? back.toString() : null);
+  if (url === null) {
+    await db.delete(connectAttempts).where(eq(connectAttempts.id, row.id));
+    throw new PostingServiceLoginError("later", 502);
+  }
+  log("posting_service_start", accountId, { platform, outcome: "redirected" });
+  return { url, nonce };
+}
+
+/* ── the return ────────────────────────────────────────────────────── */
+
+/** Pure: opened for posting and figures, and nothing else (the portfolio's Pages only when asked). */
+export function areasMatch(areas: readonly string[] | null, portfolio: boolean): boolean {
+  // Null = the service asked Meta for everything it can: more than was agreed.
+  if (areas === null) return false;
+  const allowed: readonly string[] = [
+    ...POSTING_SERVICE_AREAS,
+    ...(portfolio ? [PORTFOLIO_AREA] : []),
+  ];
+  return (
+    POSTING_SERVICE_AREAS.every((a) => areas.includes(a)) && areas.every((a) => allowed.includes(a))
+  );
+}
+
+/** The consent's own scope names, from the areas the sign-in was opened for. */
+function scopesOf(provider: PostingServiceProviderId): string[] {
+  const spec = EXECUTION_SCOPE_REGISTRY[provider];
+  return [...spec.write_scopes, ...spec.readback_scopes];
+}
+
+export function consentLines(platform: ServicePlatform): string[] {
+  return EXECUTION_SCOPE_REGISTRY[SERVICE_PROVIDER[platform]].consent.map((c) => c.why);
+}
+
+function consentHash(p: {
+  account_id: string;
+  connection_id: string;
+  provider: string;
+  cred: PostingServiceCredential;
+}): string {
+  return createHash("sha256")
+    .update(
+      JSON.stringify({
+        kind: "consent",
+        account_id: p.account_id,
+        connection_id: p.connection_id,
+        provider: p.provider,
+        granted_scopes: scopesOf(SERVICE_PROVIDER[p.cred.platform]).sort(),
+        consent_lines: consentLines(p.cred.platform),
+        typed_confirmation: CONSENT_WORD,
+        service: p.cred.service,
+        service_account_id: p.cred.account_id,
+        platform_user_id: p.cred.platform_user_id,
+        areas: [...p.cred.areas].sort(),
+      }),
+    )
+    .digest("hex");
+}
+
+export async function completePostingServiceLogin(args: {
+  accountId: string | null;
+  userId: string | null;
+  query: { state: string | null; error: string | null; missing_permissions: string | null };
+  nonceCookie: string | null | undefined;
+  client?: PostingServiceClient;
+  now?: Date;
+}): Promise<PostingServiceOutcome> {
+  const client = args.client ?? postingServiceClient;
+  const now = args.now ?? new Date();
+  let platform: ServicePlatform | null = null;
+  const done = (outcome: PostingServiceOutcome): PostingServiceOutcome => {
+    log("posting_service_callback", args.accountId, {
+      platform: outcome.platform,
+      outcome: outcome.kind,
+      ...(outcome.kind === "failed" ? { reason: outcome.reason } : {}),
+    });
+    return outcome;
+  };
+  try {
+    const claimed = await claimPress({
+      state: args.query.state,
+      accountId: args.accountId,
+      userId: args.userId,
+      nonce: args.nonceCookie,
+      now,
+    });
+    platform = claimed.platform;
+    const accountId = args.accountId as string;
+    // The address may say it was cancelled; only the service says it was connected.
+    const read = await client.connectionRead(claimed.target.connection_id);
+    if (read.status !== "connected") {
+      const code = read.error_code ?? args.query.error;
+      if (code === "oauth_denied") return done({ kind: "cancelled", platform });
+      if (code === "no_facebook_pages") throw new PostingServiceLoginError("no_pages");
+      if (read.status === "expired") throw new PostingServiceLoginError("start_again");
+      if (read.status === "failed") throw new PostingServiceLoginError("refused");
+      throw new PostingServiceLoginError("not_finished");
+    }
+    const { connection, proposed } = await consentToPostingService({
+      accountId,
+      profileId: claimed.press.profile_id,
+      userId: args.userId,
+      platform,
+      target: claimed.target,
+      read,
+      partly_refused: args.query.missing_permissions !== null,
+      client,
+    });
+    return done({ kind: "connected", platform, connection, proposed });
+  } catch (error) {
+    const reason = reasonFor(error);
+    if (reason === "internal" || reason === "later") {
+      logFailure("posting_service_callback_failed", args.accountId, error);
+    }
+    return done({ kind: "failed", platform, reason });
+  }
+}
+
+async function consentToPostingService(args: {
+  accountId: string;
+  profileId: string;
+  userId: string | null;
+  platform: ServicePlatform;
+  target: Target;
+  read: ServiceConnection;
+  partly_refused: boolean;
+  client: PostingServiceClient;
+}): Promise<{ connection: PublicExecutionConnection; proposed: number }> {
+  const { accountId, platform, target, client } = args;
+  const provider = SERVICE_PROVIDER[platform];
+  const [profile] = await db
+    .select({ id: businessProfiles.id })
+    .from(businessProfiles)
+    .where(
+      and(eq(businessProfiles.id, args.profileId), eq(businessProfiles.account_id, accountId)),
+    );
+  if (!profile) throw new PostingServiceLoginError("foreign", 403);
+
+  // In this business's own profile, and the one this sign-in ended with.
+  const accounts = (await client.accounts(target.profile_id, platform)).filter(
+    (a) => a.profile_id === target.profile_id && args.read.account_ids.includes(a.id),
+  );
+  try {
+    const account = accounts[0];
+    if (!account || accounts.length !== 1 || args.read.account_ids.length !== 1) {
+      throw new PostingServiceLoginError("refused");
+    }
+    if (args.partly_refused || !areasMatch(account.areas, target.portfolio)) {
+      throw new PostingServiceLoginError("permissions");
+    }
+    if (accountTrouble(account) !== null) throw new PostingServiceLoginError("refused");
+    const cred = credentialOf(account, platform, target.profile_id);
+    const before = await activeExecutionConnection(accountId, provider);
+    const connection = await connectForExecution({
+      accountId,
+      provider,
+      secret: JSON.stringify(cred),
+      // Proven above: the service names the account and what it was opened for.
+      verify: async () => ({ granted_scopes: scopesOf(provider) }),
+    });
+    try {
+      await db.insert(decisionLog).values({
+        profile_id: profile.id,
+        actor: "owner",
+        kind: "consent",
+        ref_id: connection.id,
+        payload_hash: consentHash({
+          account_id: accountId,
+          connection_id: connection.id,
+          provider,
+          cred,
+        }),
+        user_id: args.userId,
+      });
+    } catch (error) {
+      // No consent on record means no access.
+      await disconnectExecution(accountId, connection.id);
+      throw error;
+    }
+    log("execution_consent", accountId, { provider, connection_id: connection.id });
+    if (target.replaces !== null && target.replaces !== account.id) {
+      // On the retired row, so the daily job asks until the service confirms it.
+      if (before !== null) await noteRemoval(before.id, target.replaces);
+      await removeUnheld(accountId, [target.replaces], client);
+    }
+    try {
+      await resumeAfterReconnect({ accountId, provider, announce: true });
+    } catch (error) {
+      logFailure("consent_resume_failed", accountId, error);
+    }
+    return { connection, proposed: await proposeWaiting(profile.id, accountId, provider) };
+  } catch (error) {
+    // Refused after the platform said yes: nothing stays signed in at the service either.
+    await removeUnheld(
+      accountId,
+      accounts.map((a) => a.id),
+      client,
+    );
+    throw error;
+  }
+}
+
+function credentialOf(
+  a: ServiceAccount,
+  platform: ServicePlatform,
+  serviceProfile: string,
+): PostingServiceCredential {
+  return {
+    v: 1,
+    service: "zernio",
+    platform,
+    profile_id: serviceProfile,
+    account_id: a.id,
+    platform_user_id: a.platform_user_id,
+    username: a.username,
+    display_name: a.display_name,
+    profile_url: a.profile_url,
+    areas: a.areas ?? [],
+  };
+}
+
+/* ── taking an account off the service ─────────────────────────────── */
+
+/** The accounts at the service that live connections of this ScaleX account hold. */
+async function heldAccountIds(accountId: string): Promise<Set<string>> {
+  const out = new Set<string>();
+  for (const platform of SERVICE_PLATFORMS) {
+    const held = heldIds(await activeExecutionConnection(accountId, SERVICE_PROVIDER[platform]));
+    if (held) out.add(held.account_id);
+  }
+  return out;
+}
+
+async function removeUnheld(
+  accountId: string,
+  ids: readonly string[],
+  client: PostingServiceClient,
+): Promise<void> {
+  const held = await heldAccountIds(accountId);
+  for (const id of ids) {
+    if (held.has(id)) continue;
+    try {
+      // A key of its own each time: the same key again only answers with the earlier job.
+      await client.accountRemove(id, `remove-${id}-${Date.now().toString(36)}`);
+    } catch (error) {
+      logFailure("posting_service_remove_failed", accountId, error);
+    }
+  }
+}
+
+/** On the disconnected row's cursor until the service says the account is gone. */
+const REMOVE = "remove:";
+const REMOVE_POLLS = 4;
+
+async function noteRemoval(connectionId: string, serviceAccountId: string): Promise<void> {
+  await db
+    .update(connections)
+    .set({ cursor: `${REMOVE}${serviceAccountId}` })
+    .where(eq(connections.id, connectionId));
+}
+
+/** Ask the service to remove an account; true once it says it is gone. */
+async function removeAtService(
+  serviceAccountId: string,
+  key: string,
+  client: PostingServiceClient,
+  sleep: (ms: number) => Promise<void>,
+): Promise<boolean> {
+  let job = await client.accountRemove(serviceAccountId, key);
+  if (job === null) return true;
+  for (let read = 1; read <= REMOVE_POLLS; read += 1) {
+    if (job.status === "succeeded" || job.status === "failed") break;
+    await sleep(1000 * read);
+    job = await client.jobRead(job.id);
+  }
+  return job.status === "succeeded" && job.purged !== false;
+}
+
+/**
+ * Disconnect: posting ends here at once, whatever the service answers. Then
+ * the account is removed there; `removed` says whether that is confirmed, and
+ * the daily job asks again until it is. Posts already up stay up.
+ */
+export async function disconnectPostingService(args: {
+  accountId: string;
+  connectionId: string;
+  client?: PostingServiceClient;
+  sleep?: (ms: number) => Promise<void>;
+}): Promise<{
+  platform: ServicePlatform;
+  connection: PublicExecutionConnection;
+  removed: boolean;
+}> {
+  const client = args.client ?? postingServiceClient;
+  const sleep = args.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  for (const platform of SERVICE_PLATFORMS) {
+    const row = await activeExecutionConnection(args.accountId, SERVICE_PROVIDER[platform]);
+    if (!row || row.id !== args.connectionId) continue;
+    const held = heldIds(row);
+    // Written first: disconnecting wipes the ids, and what follows is network
+    // calls. A run cut off there still leaves the daily job what to remove.
+    if (held !== null) await noteRemoval(row.id, held.account_id);
+    const connection = await disconnectExecution(args.accountId, row.id);
+    // A post still waiting there would go out on a consent that has ended.
+    try {
+      const { takeBackOnDisconnect } = await import("../content/posting-service-publish");
+      const { createPostingServiceProvider } = await import("./providers/posting-service");
+      await takeBackOnDisconnect(
+        args.accountId,
+        SERVICE_PROVIDER[platform],
+        createPostingServiceProvider(platform, { client, sleep }),
+      );
+    } catch (error) {
+      logFailure("posting_service_take_back_failed", args.accountId, error);
+    }
+    let removed = held === null;
+    if (held !== null) {
+      try {
+        removed = await removeAtService(held.account_id, `remove-${row.id}`, client, sleep);
+      } catch (error) {
+        logFailure("posting_service_remove_failed", args.accountId, error);
+      }
+      if (removed) {
+        await db.update(connections).set({ cursor: null }).where(eq(connections.id, row.id));
+      }
+    }
+    log("execution_disconnected", args.accountId, {
+      provider: row.provider,
+      connection_id: row.id,
+      removed_at_service: removed,
+    });
+    return { platform, connection, removed };
+  }
+  throw new ExecutionConnectionError("connection not found", 404);
+}
+
+/** The daily job: ask again for every account whose removal the service hasn't confirmed. */
+export async function finishServiceRemovals(
+  opts: {
+    client?: PostingServiceClient;
+    sleep?: (ms: number) => Promise<void>;
+    accountIds?: readonly string[];
+    now?: Date;
+  } = {},
+): Promise<{ asked: number; removed: number }> {
+  const client = opts.client ?? postingServiceClient;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const day = (opts.now ?? new Date()).toISOString().slice(0, 10);
+  const conditions = [
+    inArray(connections.provider, Object.values(SERVICE_PROVIDER)),
+    eq(connections.purpose, "execute"),
+    eq(connections.status, "disconnected"),
+    like(connections.cursor, `${REMOVE}%`),
+  ];
+  if (opts.accountIds) conditions.push(inArray(connections.account_id, [...opts.accountIds]));
+  const rows = await db
+    .select({ id: connections.id, account_id: connections.account_id, cursor: connections.cursor })
+    .from(connections)
+    .where(and(...conditions));
+  let removed = 0;
+  for (const row of rows) {
+    const id = (row.cursor ?? "").slice(REMOVE.length);
+    try {
+      // Signed in again since: the account is in use, and its removal is off.
+      const inUse = (await heldAccountIds(row.account_id)).has(id);
+      if (!inUse && !(await removeAtService(id, `remove-${row.id}-${day}`, client, sleep))) {
+        continue;
+      }
+      if (!inUse) removed += 1;
+      await db.update(connections).set({ cursor: null }).where(eq(connections.id, row.id));
+    } catch (error) {
+      logFailure("posting_service_remove_failed", row.account_id, error);
+    }
+  }
+  return { asked: rows.length, removed };
+}
+
+/* ── what the screens read ─────────────────────────────────────────── */
+
+/** One platform's card. Codes and data only: the screen has the words. */
+export interface PostingCard {
+  platform: ServicePlatform;
+  /** The platform's own name, the same in every language. */
+  name: "Instagram" | "Facebook";
+  /**
+   * not_connected   nothing posts there yet
+   * connected       posts can go out, by `route`
+   * sign_in_again   the platform asked for a new sign-in; approved posts wait
+   */
+  state: "not_connected" | "connected" | "sign_in_again";
+  /**
+   * The connection a post takes. "own" is the business's own Meta or Instagram
+   * sign-in, which always comes first; "service" is this one. Null = neither.
+   */
+  route: "own" | "service" | null;
+  /** Whose account it is, as far as ScaleX was told. Null when nothing is connected. */
+  as: { name: string | null; handle: string | null; url: string | null } | null;
+  /** This route's connection, for disconnecting it. Null when it has none. */
+  connection_id: string | null;
+  connected_at: string | null;
+  /** Why it asks for a new sign-in, in English, or null. */
+  trouble: string | null;
+  /** What to do next. "none" also when the business's own sign-in posts there. */
+  next: "sign_in" | "sign_in_again" | "none";
+  /** Whether ScaleX can ask for a post made this way to be taken down. */
+  can_take_down: boolean;
+  /** The permission asked for, line by line, from the consent registry. */
+  consent: { scope: string; why: string }[];
+}
+
+export interface PostingServiceView {
+  cards: PostingCard[];
+  /** The word to type, in English; consentWord(locale) has it in the reader's language. */
+  confirm_word: string;
+  /** False = approved posts wait: posting for real is switched off on this server. */
+  real_posting_on: boolean;
+}
+
+/**
+ * What is connected, as whom, by which route, and what to do next. Null without the
+ * service's key, and for a business it isn't open to that has nothing connected there.
+ */
+export async function postingServiceView(accountId: string): Promise<PostingServiceView | null> {
+  if (postingServiceEnv() === null) return null;
+  if (!(await postingServiceOpenFor(accountId))) {
+    const held = await Promise.all(
+      SERVICE_PLATFORMS.map((p) => activeExecutionConnection(accountId, SERVICE_PROVIDER[p])),
+    );
+    if (held.every((row) => row === null)) return null;
+  }
+  const cards: PostingCard[] = [];
+  for (const platform of SERVICE_PLATFORMS) {
+    const provider = SERVICE_PROVIDER[platform];
+    const row = await activeExecutionConnection(accountId, provider);
+    const own = await ownSignIn(accountId, platform);
+    const held = heldIds(row);
+    const paused = row !== null && row.status !== "connected";
+    const state =
+      own || (row !== null && !paused) ? "connected" : paused ? "sign_in_again" : "not_connected";
+    cards.push({
+      platform,
+      name: platform === "instagram" ? "Instagram" : "Facebook",
+      state,
+      route: own ? "own" : row !== null && !paused ? "service" : null,
+      as:
+        held && !own
+          ? { name: held.display_name, handle: held.username, url: held.profile_url }
+          : own
+            ? await ownName(accountId, platform)
+            : null,
+      connection_id: row?.id ?? null,
+      connected_at: row?.created_at ?? null,
+      trouble: !own && paused ? row.last_error : null,
+      next: own || state === "connected" ? "none" : paused ? "sign_in_again" : "sign_in",
+      can_take_down: EXECUTION_SCOPE_REGISTRY[provider].operations.every((o) => o.reversible),
+      consent: EXECUTION_SCOPE_REGISTRY[provider].consent.map((c) => ({
+        scope: c.scope,
+        why: c.why,
+      })),
+    });
+  }
+  return { cards, confirm_word: CONSENT_WORD, real_posting_on: sessionDRealWritesOn() };
+}
+
+/** The own sign-in's handle, where its credential holds one (Instagram's does). */
+async function ownName(accountId: string, platform: ServicePlatform): Promise<PostingCard["as"]> {
+  const nobody = { name: null, handle: null, url: null };
+  if (platform !== "instagram") return nobody;
+  const { INSTAGRAM_PROVIDER, parseInstagramCredential } = await import("./providers/instagram");
+  const row = await activeExecutionConnection(accountId, INSTAGRAM_PROVIDER);
+  if (!row || row.status !== "connected") return nobody;
+  try {
+    return { ...nobody, handle: parseInstagramCredential(executionSecret(row)).username };
+  } catch {
+    return nobody;
+  }
+}

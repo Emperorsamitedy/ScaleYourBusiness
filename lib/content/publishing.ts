@@ -59,6 +59,13 @@ import type {
 } from "../execution/providers/meta";
 import type { MetaExecutionCredential } from "../execution/providers/meta";
 import { parseMetaExecutionCredential, publishOpFor } from "../execution/providers/meta";
+import type { PostingServiceProviderId } from "../execution/posting-service-route";
+import {
+  POSTING_SERVICE_ROUTE,
+  SERVICE_PROVIDER,
+  isPostingServiceProvider,
+} from "../execution/posting-service-route";
+import type { PostingServicePublishProvider } from "../execution/providers/posting-service";
 import { ProposalError, recordExecution } from "../proposals/service";
 import type { ProposalRow } from "../proposals/service";
 import type { MediaStore } from "./media";
@@ -74,7 +81,7 @@ const LABEL: Readonly<Record<PublishPlatform, string>> = {
 
 type ItemRow = typeof contentItems.$inferSelect;
 
-function toPublishItem(row: ItemRow): PublishItem {
+export function toPublishItem(row: ItemRow): PublishItem {
   return {
     id: row.id,
     profile_id: row.profile_id,
@@ -233,7 +240,12 @@ export async function instagramLoginCredential(
 
 /** The database behind the Meta publish executor. `store` is the media store (Blob by default). */
 export function dbPublishBackend(
-  opts: { store?: MediaStore; provider?: "meta_publish" | "instagram_publish" } = {},
+  opts: {
+    store?: MediaStore;
+    provider?: "meta_publish" | "instagram_publish";
+    /** TASKS-TEDI 144: the posting service keeps the render a day longer (releaseServiceMedia). */
+    keepMediaOnPublish?: boolean;
+  } = {},
 ): PublishBackend {
   const store = () => opts.store ?? vercelBlobStore();
   // 2026-12-15: Instagram's own sign-in shares this database side; only the connection differs.
@@ -314,17 +326,17 @@ export function dbPublishBackend(
           platform_post_id: post.platform_post_id,
         },
       });
-      await releaseMedia(item, store(), accountId);
+      if (!opts.keepMediaOnPublish) await releaseMedia(item, store(), accountId);
     },
 
-    async failed(itemId, sentence, opts = {}) {
+    async failed(itemId, sentence, how = {}) {
       const [row] = await db
         .update(contentItems)
         .set({ status: "failed", last_error: sentence })
         .where(eq(contentItems.id, itemId))
         .returning();
       // Review D #10: a render that will never go out leaves public storage.
-      if (row && !opts.keepMedia) {
+      if (row && !how.keepMedia) {
         await releaseMedia(toPublishItem(row), store(), await accountOfProfile(row.profile_id));
       }
     },
@@ -401,7 +413,10 @@ interface PublishDetail {
   item_id?: unknown;
   platform?: unknown;
   target?: unknown;
-  /** "instagram_login" when approved for Instagram's own sign-in (2026-12-15). */
+  /**
+   * "instagram_login" when approved for Instagram's own sign-in (2026-12-15),
+   * "posting_service" when approved for the posting service (TASKS-TEDI 144).
+   */
   route?: unknown;
 }
 
@@ -448,10 +463,13 @@ export async function publishPlan(
   return {
     plan: {
       // 2026-12-15: approved for Instagram's own sign-in, it goes out that way and no other.
+      // TASKS-TEDI 144: the same for the posting service, one provider per platform.
       provider:
-        d.platform === "instagram" && d.route === INSTAGRAM_LOGIN_ROUTE
-          ? "instagram_publish"
-          : "meta_publish",
+        d.route === POSTING_SERVICE_ROUTE
+          ? SERVICE_PROVIDER[d.platform]
+          : d.platform === "instagram" && d.route === INSTAGRAM_LOGIN_ROUTE
+            ? "instagram_publish"
+            : "meta_publish",
       op,
       params: { item_id: item.id, platform: d.platform, target: d.target ?? null },
     },
@@ -517,8 +535,16 @@ export async function reconcilePublishing(
     tiktokProvider?: Pick<MetaPublishProvider, "reconcile">;
     /** 2026-12-15: items sent through Instagram's own sign-in read back through it. */
     instagramProvider?: Pick<MetaPublishProvider, "reconcile">;
+    /** TASKS-TEDI 144: items sent through the posting service read back through it. */
+    serviceProviders?: Partial<
+      Record<PostingServiceProviderId, Pick<PostingServicePublishProvider, "reconcile">>
+    >;
     now?: () => Date;
     profileId?: string;
+    /** Only the posting service's items, of both platforms or one. */
+    service?: "all" | PostingServiceProviderId;
+    /** What isn't live yet is asked back even without a stop: the account is being disconnected. */
+    takeBack?: boolean;
   } = {},
 ): Promise<ReconcileSummary> {
   const now = opts.now ?? (() => new Date());
@@ -532,6 +558,10 @@ export async function reconcilePublishing(
     ),
   ];
   if (opts.profileId) conditions.push(eq(contentItems.profile_id, opts.profileId));
+  if (opts.service) {
+    const only = opts.service === "all" ? Object.values(SERVICE_PROVIDER) : [opts.service];
+    conditions.push(inArray(executions.provider, only));
+  }
   const rows = await db
     .select({ item: contentItems, execution: executions, account_id: businessProfiles.account_id })
     .from(contentItems)
@@ -548,10 +578,20 @@ export async function reconcilePublishing(
     opts.instagramProvider ??
     (await import("../execution/providers/meta")).instagramPublishExecutor;
 
+  const service = async (id: PostingServiceProviderId) => {
+    const given = opts.serviceProviders?.[id];
+    if (given) return given;
+    const m = await import("../execution/providers/posting-service");
+    return id === "instagram_service" ? m.instagramServiceExecutor : m.facebookServiceExecutor;
+  };
+
   for (const { item, execution, account_id } of rows) {
+    const viaService = isPostingServiceProvider(execution.provider) ? execution.provider : null;
     const sentAt = (item.publish_attempt as PublishAttempt | null)?.sent_at;
     if (sentAt && now().getTime() - Date.parse(sentAt) > RECONCILE_WINDOW_MS) continue;
-    if (await isHalted(account_id)) continue;
+    // A stopped account is left alone, except that a post waiting at the
+    // posting service is taken back there: it would go out by itself.
+    if (viaService === null && (await isHalted(account_id))) continue;
     const [proposal] = item.publish_proposal_id
       ? await db.select().from(proposals).where(eq(proposals.id, item.publish_proposal_id))
       : [];
@@ -561,14 +601,22 @@ export async function reconcilePublishing(
     let outcome: ReconcileOutcome;
     try {
       const provider =
-        item.platform === "tiktok"
-          ? await tiktok()
-          : execution.provider === "instagram_publish"
-            ? await instagram()
-            : await meta();
+        viaService !== null
+          ? await service(viaService)
+          : item.platform === "tiktok"
+            ? await tiktok()
+            : execution.provider === "instagram_publish"
+              ? await instagram()
+              : await meta();
       outcome = await provider.reconcile(
         { item_id: item.id, platform: d.platform, target: d.target },
-        { profile_id: item.profile_id, account_id },
+        {
+          profile_id: item.profile_id,
+          account_id,
+          ...(viaService !== null
+            ? { halted: async () => opts.takeBack === true || (await isHalted(account_id)) }
+            : {}),
+        },
       );
     } catch (error) {
       console.error(
@@ -625,6 +673,22 @@ async function settleExecution(
     }
     return;
   }
+  if (outcome.kind === "not_sent" && outcome.held_for) {
+    // It waits for a new sign-in: the due runner picks this run up after it.
+    await db
+      .update(executions)
+      .set({
+        status: "failed",
+        error: outcome.sentence,
+        held_for: outcome.held_for,
+        held_until: null,
+        finished_at: at.toISOString(),
+      })
+      .where(
+        and(eq(executions.id, execution.id), inArray(executions.status, ["failed", "running"])),
+      );
+    return;
+  }
   // Nothing new is known, or nothing was sent: a dead run is closed as failed, honestly.
   await db
     .update(executions)
@@ -641,7 +705,7 @@ export async function withdrawItem(args: {
   itemId: string;
   profileId: string;
   userId: string;
-  provider?: MetaPublishProvider;
+  provider?: MetaPublishProvider | PostingServicePublishProvider;
 }): Promise<ExecutionRow> {
   const [item] = await db
     .select()

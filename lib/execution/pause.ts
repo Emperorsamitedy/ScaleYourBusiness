@@ -54,12 +54,18 @@ import {
 } from "../../db/schema";
 import type { MetaFailure } from "./meta-errors";
 import { PAUSED_WORK_SENTENCE } from "./meta-errors";
+import { POSTING_SERVICE_ROUTE, isPostingServiceProvider } from "./posting-service-route";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
 export type PausableProvider = Extract<
   ExecutionProviderId,
-  "meta_publish" | "meta_ads" | "tiktok_publish" | "instagram_publish"
+  | "meta_publish"
+  | "meta_ads"
+  | "tiktok_publish"
+  | "instagram_publish"
+  | "instagram_service"
+  | "facebook_service"
 >;
 
 /** Review 2026-11-08: TikTok posting pauses and resumes the way Meta's publishing does. */
@@ -68,6 +74,8 @@ const PAUSABLE: readonly PausableProvider[] = [
   "meta_ads",
   "tiktok_publish",
   "instagram_publish",
+  "instagram_service",
+  "facebook_service",
 ];
 
 export function isPausableProvider(p: string): p is PausableProvider {
@@ -79,6 +87,8 @@ const PUBLISH_PLATFORMS: Readonly<Partial<Record<PausableProvider, readonly stri
   meta_publish: ["facebook", "instagram"],
   tiktok_publish: ["tiktok"],
   instagram_publish: ["instagram"],
+  instagram_service: ["instagram"],
+  facebook_service: ["facebook"],
 };
 
 /** What met the refusal: Meta's classified failure, or TikTok's sentence and code. */
@@ -89,6 +99,16 @@ export type PauseFailure = Pick<MetaFailure, "owner_sentence"> & {
 
 /** A publish proposal's platform, from its action. */
 const proposalPlatform = sql<string>`${proposals.action}->'detail'->>'platform'`;
+
+/**
+ * TASKS-TEDI 144: a post approved for the posting service waits for that
+ * connection and no other, and a post approved for the business's own Meta or
+ * Instagram sign-in never waits for the service.
+ */
+const viaService = (provider: PausableProvider) =>
+  isPostingServiceProvider(provider)
+    ? sql`${proposals.action}->'detail'->>'route' = ${POSTING_SERVICE_ROUTE}`
+    : sql`${proposals.action}->'detail'->>'route' IS DISTINCT FROM ${POSTING_SERVICE_ROUTE}`;
 
 type Executor = Pick<typeof db, "insert" | "select" | "update">;
 
@@ -126,7 +146,13 @@ async function holdItems(
   const ownPosts = x
     .select({ id: proposals.id })
     .from(proposals)
-    .where(and(inArray(proposals.profile_id, profiles), inArray(proposalPlatform, [...platforms])));
+    .where(
+      and(
+        inArray(proposals.profile_id, profiles),
+        inArray(proposalPlatform, [...platforms]),
+        viaService(provider),
+      ),
+    );
   const which = and(status, inArray(contentItems.publish_proposal_id, ownPosts));
   const rows = await x
     .update(contentItems)
@@ -307,6 +333,7 @@ export async function resumeAfterReconnect(
               inArray(proposals.profile_id, profiles),
               eq(proposals.status, "approved"),
               inArray(proposalPlatform, [...platforms]),
+              viaService(provider),
             ),
           );
         const rows = await db

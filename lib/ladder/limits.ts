@@ -24,7 +24,13 @@ import { rulesVerdict, standingRulesOf } from "./standing-rules";
 import { firstThreePending } from "../growth/library";
 
 /** Capabilities that publish generated content (§10.1 step 5). */
-const CONTENT_CAPABILITIES = new Set(["meta_publish", "tiktok_publish", "instagram_publish"]);
+const CONTENT_CAPABILITIES = new Set([
+  "meta_publish",
+  "tiktok_publish",
+  "instagram_publish",
+  "instagram_service",
+  "facebook_service",
+]);
 
 export type LimitsVerdict = CapsVerdict;
 

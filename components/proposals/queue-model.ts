@@ -863,9 +863,11 @@ export function originWord(ref: string | null | undefined, tr: Tr = EN()): strin
 export function shortReversibility(
   rev: ReversibilityLike | null | undefined,
   tr: Tr = EN(),
+  /** The proposal's own detail, as in reversibilityLabel. */
+  detail?: unknown,
 ): string {
   const level = rev?.level ?? null;
-  return level !== null && LEVELS.has(level)
+  return level !== null && LEVELS.has(level) && asDetail(detail)?.irreversible !== true
     ? tr("rev.short", { level })
     : tr("rev.shortIrreversible");
 }

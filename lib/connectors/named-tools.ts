@@ -13,7 +13,13 @@ import { and, eq, inArray, isNull, like, or, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { accountModules, channels, connections, fieldRecords } from "../../db/schema";
 import { enumCode } from "../core/enum-value";
-import { googleAdsEnv, instagramLoginEnv, tiktokAdsEnv, tiktokPostingEnv } from "../env";
+import {
+  googleAdsEnv,
+  instagramLoginEnv,
+  postingServiceEnv,
+  tiktokAdsEnv,
+  tiktokPostingEnv,
+} from "../env";
 import type { ExecutionProviderId } from "../execution/scopes";
 import { PRESENCE_FIELDS, namesPlatform } from "../presence/detect";
 import { saidInUse } from "./in-use";
@@ -85,18 +91,28 @@ export const PLATFORMS: Readonly<Record<NamedPlatform, PlatformRow>> = {
     offered: always,
     href: read("search_console"),
   },
-  // Instagram by its own sign-in where this server has the app, else by Meta's.
+  // Both by the posting service where this server has it. Without it, Instagram by its own
+  // sign-in where this server has the app, else by Meta's. The page itself goes to the card
+  // that stands in the row, when the business has a sign-in of its own (rows.ts standingCard).
   instagram: {
     name: "Instagram",
-    providers: ["instagram_publish", "meta_publish"],
+    providers: ["instagram_publish", "meta_publish", "instagram_service"],
     offered: always,
-    href: () => write(instagramLoginEnv() ? "cn-instagram-title" : "cn-write-title-social")(),
+    href: () =>
+      write(
+        postingServiceEnv()
+          ? "cn-posting-instagram-title"
+          : instagramLoginEnv()
+            ? "cn-instagram-title"
+            : "cn-write-title-social",
+      )(),
   },
   facebook: {
     name: "Facebook",
-    providers: ["meta_publish"],
+    providers: ["meta_publish", "facebook_service"],
     offered: always,
-    href: write("cn-write-title-social"),
+    href: () =>
+      write(postingServiceEnv() ? "cn-posting-facebook-title" : "cn-write-title-social")(),
   },
   tiktok: {
     name: "TikTok",

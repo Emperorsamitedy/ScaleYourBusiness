@@ -1,0 +1,445 @@
+"use client";
+
+// Instagram or a Facebook Page signed in through the posting service (Zernio),
+// in the platform's own row on /connections — TASKS-TEDI 144, rule 13.
+//
+// The same shape as Instagram's own sign-in beside it: what ScaleX may post
+// (the registry's consent lines), a typed word, then the platform's own page.
+// What is its own is one line before the button: who does the posting, since
+// that page names the service and not ScaleX. It comes back to this row with
+// whose account it is, or with what stopped it and the step that puts it right.
+
+import type { ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
+import type { PostingCard } from "../../lib/execution/posting-service-login";
+import { ChangeHead } from "./ChangeHead";
+import type { ConsentId } from "./ConsentFold";
+import { ConsentFold } from "./ConsentFold";
+import { ConsentRecord } from "./ConsentRecord";
+import { FixNote, WithSteps, useSteps } from "./ConnectSteps";
+import type { FixPoint, FixStep } from "./fix";
+import { nowKey } from "./openings";
+import type { PostingPlatform, PostingReturn } from "./posting";
+import {
+  POSTING_NAME,
+  POSTING_SERVICE_NAME,
+  SERVICE_ID,
+  postingLink,
+  postingReasonKey,
+  postingReasonPoint,
+  postingWho,
+  serviceStatus,
+} from "./posting";
+import { Refusal } from "./Refusal";
+import { bold, useCn, useSaid } from "./useCn";
+import { joinSentences } from "./words";
+
+/** The titles of the two: links lead to them (raise.ts). */
+const TITLE = {
+  instagram: "cn-posting-instagram-title",
+  facebook: "cn-posting-facebook-title",
+} as const satisfies Record<PostingPlatform, string>;
+
+const CONSENT = {
+  instagram: "instagram",
+  facebook: "facebook_service",
+} as const satisfies Record<PostingPlatform, ConsentId>;
+
+interface Said {
+  ok: boolean;
+  text: string;
+}
+
+/** Ending the service's sign-in: asked once, then done, and said in words. */
+function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
+  const { t } = useCn("connections.posting");
+  const { t: ti } = useCn("connections.instagram");
+  const said = useSaid();
+  const [asking, setAsking] = useState(false);
+  // The button that was pressed goes: the keyboard goes on from the one in its place.
+  const acted = useRef(false);
+  const keep = useCallback((el: HTMLButtonElement | null) => {
+    if (acted.current) el?.focus({ preventScroll: true });
+  }, []);
+  const ask = (on: boolean) => {
+    acted.current = true;
+    setAsking(on);
+  };
+  const [busy, setBusy] = useState(false);
+  const [outcome, setOutcome] = useState<Said | null>(null);
+  const platform = POSTING_NAME[card.platform];
+
+  const disconnect = async () => {
+    setBusy(true);
+    setOutcome(null);
+    try {
+      const res = await fetch("/api/connections/posting-service", {
+        method: "DELETE",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ id: card.connection_id }),
+      });
+      const payload = (await res.json().catch(() => null)) as {
+        error?: unknown;
+        removed?: unknown;
+      } | null;
+      if (!res.ok) {
+        const text =
+          typeof payload?.error === "string" ? said(payload.error) : ti("disconnectFailed");
+        setOutcome({ ok: false, text });
+        return;
+      }
+      setAsking(false);
+      // Ended here either way; the second says the service still has to confirm it.
+      const text = t(payload?.removed === false ? "disconnecting" : "disconnected", { platform });
+      setOutcome({ ok: true, text });
+      await onChanged();
+    } catch {
+      setOutcome({ ok: false, text: ti("unreachable") });
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const acts = (
+    <div className="cn-acts">
+      {asking ? (
+        <>
+          <span className="cn-note">{t("disconnectAsk", { platform })}</span>
+          <button type="button" className="ghost" disabled={busy} onClick={() => void disconnect()}>
+            {busy ? ti("disconnecting") : ti("yesDisconnect")}
+          </button>
+          <button type="button" className="ghost" ref={keep} onClick={() => ask(false)}>
+            {ti("keepIt")}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="ghost"
+          disabled={busy}
+          ref={keep}
+          onClick={() => ask(true)}
+        >
+          {ti("disconnect")}
+        </button>
+      )}
+    </div>
+  );
+  return { acts, outcome };
+}
+
+function Outcome({
+  said,
+  take = false,
+  children,
+}: {
+  said: Said;
+  /** It stands where the pressed button was: the keyboard goes on from here. */
+  take?: boolean;
+  children?: ReactNode;
+}) {
+  const place = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (take) place.current?.focus({ preventScroll: true });
+  }, [take]);
+  return said.ok ? (
+    <div ref={place} tabIndex={-1} aria-live="polite">
+      <p className="cn-notice">{said.text}</p>
+    </div>
+  ) : (
+    <div ref={place} tabIndex={-1} role="alert">
+      <p className="cn-error">{said.text}</p>
+      {children}
+    </div>
+  );
+}
+
+/**
+ * The service still holds a sign-in, but the business has its own there now and
+ * posts take that one: what is left is a permission that can be taken back.
+ */
+export function PostingLeftover({
+  card,
+  onChanged,
+}: {
+  card: PostingCard;
+  onChanged: () => Promise<void>;
+}) {
+  const { t } = useCn("connections.posting");
+  const { acts, outcome } = useDisconnect(card, onChanged);
+  if (card.connection_id === null && outcome === null) return null;
+  return (
+    <div className="cn-part">
+      {card.connection_id !== null && (
+        <>
+          <p className="cn-change-line">
+            {t("leftover", { platform: POSTING_NAME[card.platform] })}
+          </p>
+          {acts}
+        </>
+      )}
+      {outcome !== null && <Outcome said={outcome} take />}
+    </div>
+  );
+}
+
+export function PostingServiceSection({
+  card,
+  realPostingOn,
+  came,
+  onChanged,
+}: {
+  card: PostingCard;
+  /** False while approved posts wait: posting for real is switched off on this server. */
+  realPostingOn: boolean;
+  /** How this platform's sign-in just came back, when it did. */
+  came: PostingReturn | null;
+  onChanged: () => Promise<void>;
+}) {
+  const { t, locale } = useCn("connections.posting");
+  const { t: ti } = useCn("connections.instagram");
+  const { t: tw } = useCn("connections.write");
+  const { t: tc } = useCn();
+  const said = useSaid();
+  const steps = useSteps();
+  const { acts, outcome } = useDisconnect(card, onChanged);
+
+  const { platform } = card;
+  const id = SERVICE_ID[platform];
+  const name = POSTING_NAME[platform];
+  const who = postingWho(card);
+  const link = postingLink(card);
+  const status = serviceStatus(card);
+  const held =
+    status === null ? null : { status, created_at: card.connected_at ?? new Date().toISOString() };
+  const grantable = status !== "connected";
+
+  /** Said once, about the sign-in that just came back. */
+  const [back] = useState<(Said & { fix: FixPoint | null }) | null>(() => {
+    if (came === null) return null;
+    if (came.kind === "connected") {
+      const text = joinSentences(
+        [
+          who === null
+            ? t("connected", { platform: name })
+            : t("connectedAs", { platform: name, who }),
+          realPostingOn ? tc(nowKey(id)) : "",
+        ],
+        locale,
+      );
+      return { ok: true, text, fix: null };
+    }
+    if (came.kind === "cancelled") {
+      return { ok: true, text: t("cancelled", { platform: name }), fix: null };
+    }
+    return {
+      ok: false,
+      text: t(postingReasonKey(came.reason, platform), { platform: name }),
+      fix: postingReasonPoint(came.reason, platform),
+    };
+  });
+  // Stopped on the way: the form is there again, so trying once more is one press.
+  const [open, setOpen] = useState(came !== null && came.kind !== "connected");
+  const [typed, setTyped] = useState("");
+  const [leaving, setLeaving] = useState(false);
+
+  // Back from the platform's page by the browser's own button, the page can come up as it was left.
+  useEffect(() => {
+    const shown = () => setLeaving(false);
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, []);
+
+  const showStep = (step: FixStep) => {
+    setOpen(true);
+    steps.show(step);
+  };
+  const granting = grantable && open;
+  const lines = card.consent.map((c) => c.why);
+
+  const consent = (
+    <ConsentFold of={CONSENT[platform]} open={granting}>
+      <ul className="cn-consent">
+        {card.consent.map((c) => (
+          <li key={c.why}>
+            <span className="cn-consent-why">{said(c.why)}</span>
+            <span className="cn-scope">{c.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={lines} />
+    </ConsentFold>
+  );
+  const word = (
+    <label className="cn-field">
+      <span className="cn-field-label">
+        {ti.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+      </span>
+      <input
+        className="cn-input"
+        type="text"
+        name="confirmation"
+        autoComplete="off"
+        spellCheck={false}
+        value={typed}
+        onChange={(e) => setTyped(e.target.value)}
+        // Locked, not disabled: a disabled field is left out of the form it submits.
+        readOnly={leaving}
+      />
+    </label>
+  );
+  const instagram = platform === "instagram";
+  return (
+    <div className="cn-write cn-email-wrap">
+      <section className="cn-change" aria-labelledby={TITLE[platform]}>
+        <ChangeHead
+          card={id}
+          titleId={TITLE[platform]}
+          held={held}
+          none={ti("notGranted")}
+          locale={locale}
+        >
+          {grantable && (
+            <button
+              type="button"
+              className={held !== null && !open ? "prop-btn cn-lead" : "prop-btn"}
+              aria-expanded={open}
+              aria-controls={`cn-grant-posting-${platform}`}
+              onClick={() => setOpen(!open)}
+            >
+              {open ? ti("close") : held === null ? t(`connect.${platform}`) : tw("reconnect")}
+            </button>
+          )}
+        </ChangeHead>
+        <div className="cn-write-body">
+          <div className="cn-wp">
+            {back !== null && outcome === null && (
+              <Outcome said={back}>
+                {grantable && <FixNote id={id} point={back.fix} onStep={showStep} />}
+              </Outcome>
+            )}
+            {outcome !== null && <Outcome said={outcome} take />}
+            {!granting && consent}
+            {held !== null && (
+              <div className="cn-wp-detail">
+                <dl className="cn-facts">
+                  {who !== null && (
+                    <>
+                      <dt>{t("fact.as")}</dt>
+                      <dd>
+                        {link === null ? (
+                          who
+                        ) : (
+                          <a href={link} target="_blank" rel="noopener noreferrer">
+                            {who}
+                          </a>
+                        )}
+                      </dd>
+                    </>
+                  )}
+                  <dt>{t("fact.through")}</dt>
+                  <dd>{POSTING_SERVICE_NAME}</dd>
+                  <dt>{t("fact.down")}</dt>
+                  <dd>
+                    {t(card.can_take_down ? "fact.canDown" : "fact.noDown", { platform: name })}
+                  </dd>
+                </dl>
+                {status === "connected" && !realPostingOn && (
+                  <p className="cn-note">{t("waits")}</p>
+                )}
+                {card.trouble !== null && (
+                  <div className="cn-wrong">
+                    <Refusal
+                      id={id}
+                      platform={name}
+                      text={card.trouble}
+                      status={status ?? "paused"}
+                      // Signing in again is the button at the top.
+                      point={null}
+                      onStep={showStep}
+                    />
+                  </div>
+                )}
+                {acts}
+              </div>
+            )}
+            {granting && (
+              <div className="cn-wp-detail" id={`cn-grant-posting-${platform}`}>
+                <WithSteps id={id} steps={steps}>
+                  <p className="cn-change-line">{t(`who.${platform}`)}</p>
+                  {consent}
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/posting-service/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <input type="hidden" name="platform" value={platform} />
+                    {!instagram && (
+                      <label className="cn-check">
+                        <input type="checkbox" name="portfolio" value="yes" />
+                        <span>{t("portfolio")}</span>
+                      </label>
+                    )}
+                    {word}
+                    <button
+                      className="next"
+                      type="submit"
+                      disabled={leaving || !consentWordMatches(typed)}
+                    >
+                      {instagram
+                        ? ti(leaving ? "opening" : "signIn")
+                        : tw(leaving ? "facebook.opening" : "facebook.signInPick.page")}
+                    </button>
+                  </form>
+                </WithSteps>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/**
+ * The business's own sign-in for the same platform. While the service's stands
+ * in the row it is one press away; once it is the one in use it is simply
+ * there. Always the same element, so what it says stays when that changes.
+ */
+export function OwnWay({
+  platform,
+  aside,
+  open,
+  onToggle,
+  children,
+}: {
+  platform: PostingPlatform;
+  /** The service's sign-in stands above it. */
+  aside: boolean;
+  open: boolean;
+  onToggle: () => void;
+  children: ReactNode;
+}) {
+  const { t } = useCn("connections.posting");
+  const id = `cn-own-way-${platform}`;
+  return (
+    <div className={aside ? "cn-own-way" : undefined}>
+      {aside && (
+        <button
+          type="button"
+          className="ghost quiet"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={onToggle}
+        >
+          {t("otherWay")}
+        </button>
+      )}
+      <div id={id} hidden={aside && !open}>
+        {children}
+      </div>
+    </div>
+  );
+}

@@ -125,7 +125,7 @@ const HREF = {
   address: "/intake?ask=2.1.2.1",
   offer: "/intake?ask=3.2",
   profile: "/connections?guide=page",
-  // Only Meta's permission reads how a post did, Instagram's through the Page.
+  // Meta's permission and the posting service's read how a post did; the page opens the one in use.
   views: "/connections?focus=cn-write-title-social",
   visits: "/connections?tab=read&focus=cn-src-ga4",
   sales: "/connections?tab=read",

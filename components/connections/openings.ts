@@ -12,7 +12,13 @@ import { INSTAGRAM_STEPS, SETUP_STEPS } from "./setup-steps";
 export type ReadId = Exclude<ProviderId, "fixture">;
 /** Connected by signing in on the platform's own page. */
 export type SignInId =
-  "instagram" | "tiktok_publish" | "tiktok_ads" | "google_ads" | "google_business_reviews";
+  | "instagram"
+  | "instagram_service"
+  | "facebook_service"
+  | "tiktok_publish"
+  | "tiktok_ads"
+  | "google_ads"
+  | "google_business_reviews";
 /** Connected with the owner's own app, under write access. */
 export type OwnAppId = "own_app.meta_publish" | "own_app.meta_ads" | "own_app.shopify_write";
 export type ConnectId = ReadId | SignInId | OwnAppId;
@@ -27,6 +33,8 @@ export const NEEDS_COMPUTER: Readonly<Record<ConnectId, boolean>> = {
   search_console: true,
   meta_ads: true,
   instagram: false,
+  instagram_service: false,
+  facebook_service: false,
   tiktok_publish: false,
   tiktok_ads: false,
   google_ads: false,
@@ -46,6 +54,8 @@ export const SIGNS_IN: Readonly<Record<ConnectId, boolean>> = {
   search_console: false,
   meta_ads: false,
   instagram: true,
+  instagram_service: true,
+  facebook_service: true,
   tiktok_publish: true,
   tiktok_ads: true,
   google_ads: true,
@@ -73,6 +83,8 @@ export const nowKey = (id: ConnectId): string => `firstRead.now.${id.replace("."
  * from the email too, and Google asks which account.
  */
 export const SIGN_IN_STEPS: Readonly<Partial<Record<ConnectId, readonly string[]>>> = {
+  instagram_service: ["word", "sign_in", "allow"],
+  facebook_service: ["word", "sign_in", "allow"],
   tiktok_publish: ["word", "sign_in", "allow"],
   tiktok_ads: ["word", "sign_in", "allow", "code"],
   google_ads: ["word", "sign_in", "allow", "pick"],

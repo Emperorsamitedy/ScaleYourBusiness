@@ -12,6 +12,8 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import type { PostingCard } from "../../lib/execution/posting-service-login";
+import { serviceStands, serviceStatus } from "./posting";
 
 export interface GuideLine {
   why: string;
@@ -84,10 +86,8 @@ export function headline(
   const reading = held.filter(readsOnly);
   const writing = held.filter((c) => !readsOnly(c));
   const names = (cs: readonly WriteConnection[]) =>
-    labelList(
-      cs.map((c) => c.label),
-      locale,
-    );
+    // One platform can be held twice, by the business's own sign-in and the posting service's.
+    labelList([...new Set(cs.map((c) => c.label))], locale);
   if (writing.length > 0) parts.push(tr("headline.canWrite", { labels: names(writing) }));
   else if (reading.length === 0) parts.push(tr("headline.nothingWritten"));
   if (reading.length > 0) parts.push(tr("headline.readOnly", { labels: names(reading) }));
@@ -105,10 +105,10 @@ export interface SocialRow {
   /** The platform's own name, the same in every language. */
   label: string;
   /** The connection that holds it, or would: Meta's one covers a Page and its Instagram. */
-  via: "meta_publish" | "instagram" | "tiktok";
+  via: "meta_publish" | "instagram" | "tiktok" | "instagram_service" | "facebook_service";
   /** Null when it isn't connected. */
   status: CountedConnection["status"] | null;
-  /** Only Meta's connection reads how a post did (lib/content/insights.ts). */
+  /** Meta's connection and the posting service's read how a post did (lib/content/insights.ts). */
   reads: boolean;
   /** False when this app can't offer it yet: nothing to press. */
   available: boolean;
@@ -124,6 +124,8 @@ export function socialRows(held: {
   instagram: { configured: boolean; status: CountedConnection["status"] | null } | null;
   /** TikTok posting; null while it is unknown. */
   tiktok: { configured: boolean; status: CountedConnection["status"] | null } | null;
+  /** The posting service's two; null or absent where this server hasn't got it. */
+  service?: { instagram: PostingCard | null; facebook: PostingCard | null } | null;
 }): SocialRow[] {
   const on = (s: CountedConnection["status"] | null) => (s === "disconnected" ? null : s);
   const meta = on(held.meta);
@@ -132,6 +134,14 @@ export function socialRows(held: {
   const throughMeta =
     own === null &&
     ((meta !== null && held.metaHasInstagram) || held.instagram?.configured === false);
+  const service = (
+    card: PostingCard | null,
+    ownHeld: boolean,
+    via: "instagram_service" | "facebook_service",
+  ): Pick<SocialRow, "via" | "status" | "reads"> | null =>
+    card !== null && serviceStands(card, ownHeld)
+      ? { via, status: serviceStatus(card), reads: true }
+      : null;
   return [
     {
       id: "instagram",
@@ -140,6 +150,11 @@ export function socialRows(held: {
       status: throughMeta ? (held.metaHasInstagram ? meta : null) : own,
       reads: throughMeta,
       available: true,
+      ...service(
+        held.service?.instagram ?? null,
+        own !== null || (meta !== null && held.metaHasInstagram),
+        "instagram_service",
+      ),
     },
     {
       id: "facebook",
@@ -148,6 +163,7 @@ export function socialRows(held: {
       status: meta,
       reads: true,
       available: true,
+      ...service(held.service?.facebook ?? null, meta !== null, "facebook_service"),
     },
     {
       id: "tiktok",

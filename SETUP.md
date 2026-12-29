@@ -159,6 +159,11 @@ While it is empty, SYB sends nothing to NAV.
       may go out. With it empty, SYB proposes changes and does nothing else.
 - [ ] Meta (Facebook and Instagram ads and posts): `META_APP_ID`,
       `META_APP_SECRET`, `META_OAUTH_REDIRECT_URI`, `META_ACCESS_LEVEL`.
+- [ ] Instagram and Facebook without a Meta app: `ZERNIO_API_KEY`, the
+      team's key at zernio.com. People come back to
+      `<APP_URL>/api/connections/posting-service/callback`. Only marked test
+      stores see it until `POSTING_SERVICE_OPEN_TO=everyone`. The steps are in
+      `docs/DEPLOY.md`.
 - [ ] TikTok posting: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`,
       `TIKTOK_REDIRECT_URI`, `TIKTOK_AUDIT_STATUS`.
 - [ ] TikTok ads: `TIKTOK_ADS_APP_ID`, `TIKTOK_ADS_SECRET`,

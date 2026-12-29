@@ -21,8 +21,14 @@
 import { and, eq, inArray } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, contentItems } from "../../db/schema";
+import { postingServiceEnv } from "../env";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
+import { POSTING_SERVICE_ROUTE, SERVICE_PROVIDER } from "../execution/posting-service-route";
 import { parseMetaExecutionCredential } from "../execution/providers/meta";
+import {
+  parsePostingServiceCredential,
+  serviceTargetId,
+} from "../execution/providers/posting-service";
 import { parseTikTokCredential } from "../execution/providers/tiktok";
 import { INSTAGRAM_PROVIDER, parseInstagramCredential } from "../execution/providers/instagram";
 import { DEFAULT_POSTING_HOUR, postingClock } from "../market/buyers";
@@ -66,8 +72,20 @@ export const TIKTOK_PUBLISH_UNDO =
 export const INSTAGRAM_LOGIN_PUBLISH_UNDO =
   "Instagram doesn't let ScaleX delete a post made through Instagram's own sign-in, so ScaleX can't take it down: delete it in the Instagram app.";
 
+/**
+ * TASKS-TEDI 144: what the owner reads before approving a post that goes out
+ * through the posting service. Instagram has no delete that way ("hard"). A
+ * Page post can be asked down, and Facebook answers, so it is "moderate".
+ */
+export const SERVICE_PUBLISH_UNDO: Readonly<Record<"instagram" | "facebook", string>> = {
+  instagram:
+    "Instagram doesn't let a posting service delete a post, so ScaleX can't take it down: delete it in the Instagram app.",
+  facebook:
+    "ScaleX asks Facebook to take the post down and tells you whether it did. If it didn't, delete it on the Page.",
+};
+
 /** The route an Instagram publish proposal takes: Facebook Login (Meta) or Instagram's own sign-in. */
-export const INSTAGRAM_LOGIN_ROUTE = "instagram_login";
+export const INSTAGRAM_LOGIN_ROUTE = "instagram_login" as const;
 
 export type PublishPlatform = "facebook" | "instagram" | "tiktok";
 
@@ -93,6 +111,12 @@ export interface InstagramLoginAssets {
   ig_user_id: string;
 }
 
+/** The account and the Page signed in through the posting service, ids only (TASKS-TEDI 144). */
+export interface PostingServiceAssets {
+  instagram: string | null;
+  facebook: string | null;
+}
+
 /** Item kinds that are published as posts. Shot lists are filmed; emails are sent elsewhere. */
 const PUBLISHABLE_KINDS: ReadonlySet<string> = new Set(["post", "video"]);
 
@@ -116,12 +140,15 @@ export interface ReadinessItem {
   publish_proposal_id: string | null;
 }
 
+/** Which connection a post is approved for. None = the business's own Meta sign-in. */
+export type PublishRoute = typeof INSTAGRAM_LOGIN_ROUTE | typeof POSTING_SERVICE_ROUTE;
+
 export type Readiness =
-  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: "instagram_login" }
+  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: PublishRoute }
   | { ok: false; reason: string };
 
 type Check =
-  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: "instagram_login" }
+  | { ok: true; platform: PublishPlatform; target: PublishTarget; route?: PublishRoute }
   | { ok: false; block: PublishBlock };
 
 /** A refusal as its code and values (L-4c). */
@@ -137,6 +164,8 @@ type ReadinessArgs = {
   tiktok?: TikTokAssets | null;
   /** The Instagram account from Instagram's own sign-in, when there is one (2026-12-15). */
   instagramLogin?: InstagramLoginAssets | null;
+  /** What is signed in through the posting service, used only where neither of the two above is. */
+  service?: PostingServiceAssets | null;
   zone: string | null;
   zoneReason?: string;
 };
@@ -182,16 +211,31 @@ function check(args: ReadinessArgs): Check {
   const igLogin = args.instagramLogin ?? null;
   const viaInstagramLogin =
     platform === "instagram" && igLogin !== null && (assets === null || assets.ig_user_id === null);
-  if (assets === null && !viaInstagramLogin) return no("connect", { platform: spec.label });
+  // TASKS-TEDI 144: the posting service, only where the business has no sign-in of its own for it.
+  const own =
+    viaInstagramLogin ||
+    (assets !== null && (platform === "facebook" || assets.ig_user_id !== null));
+  const viaService = own ? null : (args.service?.[platform as "instagram" | "facebook"] ?? null);
+  if (assets === null && !viaInstagramLogin && viaService === null) {
+    return no("connect", { platform: spec.label });
+  }
   const id = viaInstagramLogin
     ? (igLogin as InstagramLoginAssets).ig_user_id
-    : spec.target === "page_id"
-      ? (assets as MetaAssets).page_id
-      : (assets as MetaAssets).ig_user_id;
+    : viaService !== null
+      ? viaService
+      : spec.target === "page_id"
+        ? (assets as MetaAssets).page_id
+        : (assets as MetaAssets).ig_user_id;
   if (id === null) return no("noInstagram");
   if (spec.needs_media && item.media_path === null)
     return no("needsMedia", { platform: spec.label });
-  if (platform === "instagram" && item.media_path !== null && /\.png$/i.test(item.media_path)) {
+  if (
+    platform === "instagram" &&
+    // The posting service takes a PNG for Instagram; Instagram's own API doesn't.
+    viaService === null &&
+    item.media_path !== null &&
+    /\.png$/i.test(item.media_path)
+  ) {
     return no("png");
   }
   if (item.scheduled_for === null) return no("noDate");
@@ -200,7 +244,8 @@ function check(args: ReadinessArgs): Check {
     ok: true,
     platform: platform as PublishPlatform,
     target: { [spec.target]: id },
-    ...(viaInstagramLogin ? { route: "instagram_login" as const } : {}),
+    ...(viaInstagramLogin ? { route: INSTAGRAM_LOGIN_ROUTE } : {}),
+    ...(viaService !== null ? { route: POSTING_SERVICE_ROUTE } : {}),
   };
 }
 
@@ -262,6 +307,20 @@ export async function instagramLoginAssets(
   return { ig_user_id: parseInstagramCredential(executionSecret(row)).ig_user_id };
 }
 
+/** What is signed in through the posting service, ids only, or null without its key (TASKS-TEDI 144). */
+export async function postingServiceAssets(
+  accountId: string,
+): Promise<PostingServiceAssets | null> {
+  if (postingServiceEnv() === null) return null;
+  const idOf = async (platform: "instagram" | "facebook"): Promise<string | null> => {
+    const row = await activeExecutionConnection(accountId, SERVICE_PROVIDER[platform]);
+    if (!row || row.status !== "connected") return null;
+    return serviceTargetId(parsePostingServiceCredential(executionSecret(row)));
+  };
+  const [instagram, facebook] = await Promise.all([idOf("instagram"), idOf("facebook")]);
+  return instagram === null && facebook === null ? null : { instagram, facebook };
+}
+
 /** The channel_platform value behind an item, from the planned slot's channel. */
 async function itemPlatform(profileId: string, provenance: unknown): Promise<string | null> {
   const channelId = (provenance as { item?: { channel_id?: unknown } } | null)?.item?.channel_id;
@@ -315,6 +374,7 @@ export async function proposePublishing(
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
   const instagramLogin = profile ? await instagramLoginAssets(profile.account_id) : null;
+  const service = profile ? await postingServiceAssets(profile.account_id) : null;
   const zone = clock.zone;
 
   let limitsChecked = false;
@@ -328,6 +388,7 @@ export async function proposePublishing(
       assets,
       tiktok,
       instagramLogin,
+      service,
       zone,
       ...(clock.zone === null ? { zoneReason: clock.reason ?? ZONE_UNKNOWN } : {}),
     });
@@ -356,7 +417,13 @@ export async function proposePublishing(
     const isTikTok = ready.platform === "tiktok";
     // 2026-12-15: Instagram's own sign-in has no delete — labelled like TikTok.
     const viaInstagramLogin = ready.route === "instagram_login";
-    const irreversible = isTikTok || viaInstagramLogin;
+    // TASKS-TEDI 144: through the posting service, said as it is before approval.
+    const viaService = ready.route === POSTING_SERVICE_ROUTE;
+    const serviceUndo = viaService
+      ? SERVICE_PUBLISH_UNDO[ready.platform as "instagram" | "facebook"]
+      : null;
+    const irreversible =
+      isTikTok || viaInstagramLogin || (viaService && ready.platform === "instagram");
     const hh = `${String(hour).padStart(2, "0")}:00`;
     const evidence = evidenceOf(item.provenance);
     const carried = (item.provenance as { link?: unknown } | null)?.link;
@@ -385,9 +452,18 @@ export async function proposePublishing(
           evidence,
           // M-7: every link in the post, exactly as it goes out, for the approval to show.
           ...(links.length > 0 ? { links } : {}),
-          ...(viaInstagramLogin ? { route: INSTAGRAM_LOGIN_ROUTE } : {}),
+          ...(ready.route ? { route: ready.route } : {}),
           // TikTok's AI-generated content label goes on generated clips (rule 17).
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),
+          // Read by the queue: the approval says irreversible, not "hard to undo".
+          ...(viaService && irreversible ? { irreversible: true } : {}),
+          // The posting service labels anything not known to be the business's own footage.
+          ...(viaService
+            ? {
+                is_aigc:
+                  item.media_path !== null && mediaOf(item.provenance)?.is_ai_generated !== false,
+              }
+            : {}),
         },
       },
       scenario: {
@@ -409,7 +485,7 @@ export async function proposePublishing(
           case: "downside",
           statement: isTikTok
             ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the TikTok app."
-            : viaInstagramLogin
+            : irreversible
               ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the Instagram app."
               : "It does nothing you can measure, and you can withdraw it at any time.",
           profit_delta_monthly: null,
@@ -428,9 +504,13 @@ export async function proposePublishing(
       reversibility: irreversible
         ? {
             level: "hard",
-            if_you_change_your_mind: isTikTok ? TIKTOK_PUBLISH_UNDO : INSTAGRAM_LOGIN_PUBLISH_UNDO,
+            if_you_change_your_mind: isTikTok
+              ? TIKTOK_PUBLISH_UNDO
+              : (serviceUndo ?? INSTAGRAM_LOGIN_PUBLISH_UNDO),
           }
-        : { level: "easy", if_you_change_your_mind: PUBLISH_UNDO },
+        : serviceUndo !== null
+          ? { level: "moderate", if_you_change_your_mind: serviceUndo }
+          : { level: "easy", if_you_change_your_mind: PUBLISH_UNDO },
       expires_at: new Date(expires).toISOString(),
       blocked_by_limit: blockedBy,
     });
@@ -472,6 +552,7 @@ export async function publishBlocks(
   const assets = profile ? await metaAssets(profile.account_id) : null;
   const tiktok = profile ? await tiktokAssets(profile.account_id) : null;
   const instagramLogin = profile ? await instagramLoginAssets(profile.account_id) : null;
+  const service = profile ? await postingServiceAssets(profile.account_id) : null;
   const tz = await postingClock(profileId);
   const notes: Record<string, PublishBlock> = {};
   for (const item of drafted) {
@@ -481,6 +562,7 @@ export async function publishBlocks(
       assets,
       tiktok,
       instagramLogin,
+      service,
       zone: tz.zone,
       ...(tz.zone === null ? { zoneReason: tz.reason ?? ZONE_UNKNOWN } : {}),
     });

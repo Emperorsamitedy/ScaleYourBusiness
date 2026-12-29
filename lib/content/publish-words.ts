@@ -42,9 +42,9 @@ export interface PublishBlock {
   values?: Record<string, string | number>;
 }
 
-/** The blocks Connections fixes: connecting Meta publishing, or TikTok posting, there. */
+/** The blocks Connections fixes: the platform's account is connected there. */
 export function opensConnections(block: PublishBlock): boolean {
-  return block.code === "connect" || block.code === "connectTikTok";
+  return block.code === "connect" || block.code === "connectTikTok" || block.code === "noInstagram";
 }
 
 const STATUSES = new Set(["drafted", "queued", "publishing", "published", "failed", "withdrawn"]);

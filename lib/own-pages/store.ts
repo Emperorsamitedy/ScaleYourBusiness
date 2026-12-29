@@ -17,6 +17,7 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { isOwnersAnswer } from "../core/source-ref";
+import { isPostingServiceProvider } from "../execution/posting-service-route";
 import { TOWN_RE } from "../ideas/towns";
 import { ownerConfidence } from "../intake/basis";
 import { PRESENCE_FIELDS } from "../presence/detect";
@@ -52,6 +53,8 @@ export class OwnPagesError extends Error {
 const CONNECTED: Readonly<Record<string, OwnPlatform>> = {
   meta_publish: "facebook",
   instagram_publish: "instagram",
+  instagram_service: "instagram",
+  facebook_service: "facebook",
   tiktok_publish: "tiktok",
   google_business_reviews: "google",
 };
@@ -67,6 +70,8 @@ export interface Known {
   pages: OwnPageRow[];
   /** Platforms a connection already holds. */
   connected: OwnPlatform[];
+  /** Of those, the ones only the posting service holds: it posts there and reads no account settings. */
+  posting_only: OwnPlatform[];
   look: LookRow | null;
 }
 
@@ -117,6 +122,13 @@ export async function readKnown(accountId: string, profileId: string): Promise<K
     said: words(social),
     pages,
     connected: held.flatMap((c) => CONNECTED[c.provider] ?? []),
+    posting_only: held.flatMap((c) => {
+      const p = CONNECTED[c.provider];
+      const own = held.some(
+        (o) => !isPostingServiceProvider(o.provider) && CONNECTED[o.provider] === p,
+      );
+      return p === undefined || own ? [] : [p];
+    }),
     look: looks[0] ?? null,
   };
 }

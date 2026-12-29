@@ -89,6 +89,7 @@ describe("launch readiness — the order and the counts", () => {
       "campaigns",
       "meta",
       "video",
+      "posting_service",
       "tiktok_posting",
       "google_ads",
       "tiktok_ads",
@@ -124,6 +125,7 @@ describe("launch readiness — the order and the counts", () => {
     const report = launchReadiness(GOOD, FACTS);
     for (const key of [
       "video",
+      "posting_service",
       "tiktok_posting",
       "google_ads",
       "tiktok_ads",
@@ -969,6 +971,15 @@ describe("payments", () => {
   });
 });
 
+describe("the posting service (TASKS-TEDI 144)", () => {
+  it("its key set is READY and says posts still wait for the switch; unset is OFF", () => {
+    const on = find({ ...GOOD, ZERNIO_API_KEY: "k" }, "ZERNIO_API_KEY");
+    expect(on.status).toBe("ready");
+    expect(on.says).toContain("SESSION_D_REAL_WRITES");
+    expect(status(GOOD, "ZERNIO_API_KEY")).toBe("off");
+  });
+});
+
 describe("optional", () => {
   it("each sign-in provider: all keys is READY, none is OFF, some is MISSING", () => {
     const name = "GOOGLE_CLIENT_ID + SECRET";
@@ -1075,6 +1086,7 @@ describe("no secret value appears anywhere in the readiness output", () => {
     "GOOGLE_ADS_CLIENT_ID",
     "GOOGLE_ADS_CLIENT_SECRET",
     "GOOGLE_ADS_DEVELOPER_TOKEN",
+    "ZERNIO_API_KEY",
     "TIKTOK_CLIENT_KEY",
     "TIKTOK_CLIENT_SECRET",
     "TIKTOK_ADS_APP_ID",

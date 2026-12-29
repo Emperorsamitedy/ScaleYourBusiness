@@ -459,14 +459,14 @@ A test account. `account` and `switch` need one that is still personal: once
 switched, those two pages are gone. On a phone they are in Instagram's own app and
 have their own pictures.
 
-- [ ] `instagram/account` → `public/connect-guide/instagram/account.webp`
+- [ ] `instagram/account`, `instagram_service/account` → `public/connect-guide/instagram/account.webp`
   - Open: instagram.com
   - On screen: the menu "More" open with "Settings" in it
   - Before the shot: press More
   - Cover: the account's name and picture, the photos
   - Marks: 1 More, 2 Settings
   - Creates something: no
-- [ ] `instagram/switch` → `public/connect-guide/instagram/switch.webp`
+- [ ] `instagram/switch`, `instagram_service/switch` → `public/connect-guide/instagram/switch.webp`
   - Open: instagram.com, Settings, Account type and tools
   - On screen: the line "Switch to professional account"
   - Before the shot: open Settings, then Account type and tools; don't press the line
@@ -494,6 +494,40 @@ have their own pictures.
   - Cover: the account's name and picture
   - Marks: 1 the button that agrees
   - Creates something: no; the button afterwards gives ScaleX's app access
+
+### Through the posting service
+
+ScaleX's button "Connect Instagram" or "Connect Facebook Page", where the server has the
+service's key (TASKS-TEDI 144). These windows name the service, not ScaleX.
+
+- [ ] `instagram_service/permissions` → `public/connect-guide/instagram_service/permissions.webp`
+  - Open: www.instagram.com, from ScaleX's button for Instagram
+  - On screen: the service's name, the account's name, what is asked, the button that agrees. **None of the three is confirmed: write them down**
+  - Before the shot: sign in; don't press the button
+  - Cover: the account's name and picture
+  - Marks: 1 the button that agrees
+  - Creates something: no; the button afterwards gives the posting service access
+- [ ] `facebook_service/go_on` → `public/connect-guide/facebook_service/go_on.webp`
+  - Open: www.facebook.com, after signing in
+  - On screen: "Social Media Connector" and your own name, the button that goes on
+  - Before the shot: sign in; don't press the button
+  - Cover: your name and picture
+  - Marks: 1 the button that goes on
+  - Creates something: no
+- [ ] `facebook_service/permissions` → `public/connect-guide/facebook_service/permissions.webp`
+  - Open: the next window
+  - On screen: the list with the test Page ticked, the button that goes on. **The order of the lists is not confirmed: write it down**
+  - Before the shot: tick the test Page; don't press the button
+  - Cover: your name, the Page's name
+  - Marks: 1 the Page, 2 the button that goes on
+  - Creates something: no; the button at the end gives the posting service access to the test Page
+- [ ] `facebook_service/account` → `public/connect-guide/facebook_service/account.webp`
+  - Open: the service's own page, after Facebook's last window. **Its address is not confirmed: write it down**
+  - On screen: the list of Pages, one chosen, the button that confirms
+  - Before the shot: agree on Facebook's page; don't press the button
+  - Cover: the Pages' names
+  - Marks: 1 the Page, 2 the button that confirms
+  - Creates something: yes, the permission given on Facebook's page
 
 ## 9. TikTok
 
@@ -597,7 +631,7 @@ Take them last, from a test business.
 **No picture is needed** for typing the word of consent: ScaleX's own form is shown
 itself. These are `google_ads/word`, `google_business_reviews/word`,
 `facebook.meta_publish/word`, `facebook.meta_ads/word`, `instagram/word`,
-`tiktok_publish/word` and `tiktok_ads/word`.
+`instagram_service/word`, `facebook_service/word`, `tiktok_publish/word` and `tiktok_ads/word`.
 
 **No picture can be right for everyone** at the bank: every bank's site is
 different, and a real one shows a real account. `bank_statement/start`,

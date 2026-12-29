@@ -42,6 +42,21 @@ export async function isTestStore(profileId: string, executor: DbOrTx = db): Pro
   return row?.since != null;
 }
 
+/** Whether this account holds one of the team's marked test stores. */
+export async function accountHasTestStore(
+  accountId: string,
+  executor: DbOrTx = db,
+): Promise<boolean> {
+  const [row] = await executor
+    .select({ id: businessProfiles.id })
+    .from(businessProfiles)
+    .where(
+      and(eq(businessProfiles.account_id, accountId), isNotNull(businessProfiles.test_store_since)),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
 export interface TestStoreRow {
   profile_id: string;
   account_id: string;

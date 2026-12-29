@@ -159,6 +159,28 @@ MISSING.
   yet and can be skipped. The public store above is never used for them.
 - Meta: `META_APP_ID`, `META_APP_SECRET` and `META_OAUTH_REDIRECT_URI`.
   Keep `META_ACCESS_LEVEL=standard` until App Review.
+- Instagram and Facebook through a posting service (TASKS-TEDI 144,
+  `specs/posting-service-v1.md`): `ZERNIO_API_KEY`, the team's one key at
+  Zernio. It needs no Meta app, no developer account and no Meta review: the
+  service says its own app already holds Meta's posting permissions. Set it in Vercel as Sensitive, for
+  Production. With it, an owner signs in to Instagram and to a Facebook Page
+  the ordinary way and ScaleX posts what they approve. Without it nothing
+  about this is shown to anyone. A business's own Meta or Instagram sign-in
+  always comes first. Steps:
+  1. Make the account at zernio.com and accept its terms; make a key in its
+     dashboard. If the form offers permissions, give it reading and writing.
+  2. Set `ZERNIO_API_KEY`, and check `APP_URL` is the public address: people
+     come back to `<APP_URL>/api/connections/posting-service/callback`. ScaleX
+     sends that address with each sign-in; Zernio's pages name no place to
+     register it.
+  3. The first two connected accounts are free (one Instagram and one Page).
+     Add a card there before a third is connected.
+  4. Only businesses marked as test stores on /ops see it. Once Zernio is
+     named in the privacy page and the list of subprocessors, set
+     `POSTING_SERVICE_OPEN_TO=everyone` to open it to every business.
+     Real posts also wait for `SESSION_D_REAL_WRITES=on` and
+     `BLOB_READ_WRITE_TOKEN`, like Meta's. The daily job reads the figures and
+     finishes any removal the service hadn't confirmed.
 - Niche research: `META_AD_LIBRARY_TOKEN`.
 - TikTok posting: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` and
   `TIKTOK_REDIRECT_URI`; keep `TIKTOK_AUDIT_STATUS=unaudited` until TikTok's

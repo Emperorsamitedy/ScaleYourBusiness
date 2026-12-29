@@ -24,6 +24,8 @@ import {
 } from "../../../../lib/execution/connections";
 import { consentToExecution } from "../../../../lib/execution/consent";
 import { earlierConsents } from "../../../../lib/execution/earlier-consent";
+import { disconnectPostingService } from "../../../../lib/execution/posting-service-login";
+import { isPostingServiceProvider } from "../../../../lib/execution/posting-service-route";
 import { metaExecution } from "../../../../lib/execution/providers/meta";
 import { shopifyWriteVerifier } from "../../../../lib/execution/providers/shopify";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
@@ -174,7 +176,17 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
     if (typeof body?.id !== "string") {
       return NextResponse.json({ error: "id is required" }, { status: 422 });
     }
-    const connection = await disconnectExecution(session.account_id, body.id);
+    const id = body.id;
+    const held = (await listExecutionConnections(session.account_id)).find((c) => c.id === id);
+    // The posting service holds the account too: it is taken off there as well (TASKS-TEDI 144).
+    if (held && held.status !== "disconnected" && isPostingServiceProvider(held.provider)) {
+      const { connection } = await disconnectPostingService({
+        accountId: session.account_id,
+        connectionId: id,
+      });
+      return NextResponse.json(connection);
+    }
+    const connection = await disconnectExecution(session.account_id, id);
     console.log(
       JSON.stringify({
         event: "execution_disconnected",

@@ -257,6 +257,18 @@ export function learnedWords(
 }
 
 /**
+ * Pure: an Instagram post the posting service sent has no delete (TASKS-TEDI
+ * 144), as its approval said: the screen says where it is taken down instead
+ * of offering Withdraw.
+ */
+export function noWithdraw(item: {
+  platform: string | null;
+  publish_attempt?: { service_post_id?: string } | null;
+}): boolean {
+  return item.platform === "instagram" && Boolean(item.publish_attempt?.service_post_id);
+}
+
+/**
  * P3-21e: the one line under an item that says where it stands on its way
  * out — published where, waiting why, or that publishing is switched off
  * (the Session D real-write gate). Null when the row's state word is enough.

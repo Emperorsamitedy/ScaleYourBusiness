@@ -206,6 +206,11 @@ describe("what a connection stands for on the list", () => {
     ).toEqual(["facebook", "instagram", "stripe"]);
   });
 
+  it("is Instagram's or Facebook's own row through the posting service too (TASKS-TEDI 144)", () => {
+    expect(rows(["instagram_service", "execute"])).toEqual(["instagram"]);
+    expect(rows(["facebook_service", "execute"])).toEqual(["facebook"]);
+  });
+
   it("is not a permission to change a shop, or a test source", () => {
     expect(rows(["shopify_write", "execute"], ["meta_ads", "execute"])).toEqual([]);
     expect(rows(["fixture", "measure"], ["constructor", "execute"])).toEqual([]);

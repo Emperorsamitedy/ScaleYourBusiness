@@ -76,7 +76,7 @@ import {
   proposals,
   watchActivity,
 } from "../../db/schema";
-import { sessionDRealWritesOn } from "../env";
+import { postingServiceEnv, sessionDRealWritesOn } from "../env";
 import { businessCountryIso, check as complianceCheck } from "../compliance/gate";
 import { releaseUnpublishedMedia } from "../content/media";
 import { authorize, resumeAll, stopAll } from "../ladder/ladder";
@@ -265,6 +265,30 @@ export async function haltExecutions(args: {
       JSON.stringify({
         event: "stop_media_release_failed",
         account_id: args.accountId,
+        ...logSafeError(error),
+      }),
+    );
+  }
+  await takeBackFromService(args.accountId);
+}
+
+/**
+ * TASKS-TEDI 144: a post handed to the posting service and not live yet would
+ * go out by itself, so the stop asks for it back. Best effort, after the stop
+ * is committed: the stop itself never waits on the service being well. A stop
+ * pressed in the chat joins that chat's transaction, so its caller asks once
+ * that has committed; the due run asks again in any case.
+ */
+export async function takeBackFromService(accountId: string): Promise<void> {
+  if (postingServiceEnv() === null) return;
+  try {
+    const { takeBackOnStop } = await import("../content/posting-service-publish");
+    await takeBackOnStop(accountId);
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "stop_take_back_failed",
+        account_id: accountId,
         ...logSafeError(error),
       }),
     );

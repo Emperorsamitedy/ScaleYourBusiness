@@ -4,6 +4,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import en from "../../messages/en.json";
 import { NO_READ_SIDE, RAISES } from "../../lib/execution/raises";
+import { SERVICE_ID } from "./posting";
+import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS, canAsk, isWriteCard, returnCard } from "./raise";
 import { cardDrawn, openForm, showCard } from "./show-card";
 
@@ -29,8 +31,11 @@ describe("the permission cards", () => {
   });
 
   it("no two stand in one row, so each platform has its own", () => {
-    const rows = WRITE_CARD_IDS.map((id) => WRITE_CARDS[id].row);
+    // But for the posting service's two: one of them or the own sign-in stands there (rows.ts).
+    const service = new Set<string>(Object.values(SERVICE_ID));
+    const rows = WRITE_CARD_IDS.filter((id) => !service.has(id)).map((id) => WRITE_CARDS[id].row);
     expect(new Set(rows).size).toBe(rows.length);
+    for (const id of service) expect(rows).toContain(WRITE_CARDS[id as WriteCardId].row);
     // Read with a key of its own: exactly those an account being read can be raised to in its own row.
     expect(WRITE_CARD_IDS.filter((id) => WRITE_CARDS[id].reads === "apart")).toEqual([
       "meta_ads",
@@ -51,7 +56,10 @@ describe("the permission cards", () => {
         expect(drawn).toContain("WRITE_CARDS[provider].title");
       } else expect(drawn, id).toContain(`"${title}"`);
       if (grant === id) expect(drawn).toContain("aria-controls={`cn-grant-${p.id}`}");
-      else expect(drawn, id).toContain(`aria-controls="cn-grant-${grant}"`);
+      else if (id === SERVICE_ID.instagram || id === SERVICE_ID.facebook) {
+        expect(drawn).toContain("aria-controls={`cn-grant-posting-${platform}`}");
+        expect(grant).toBe(`posting-${WRITE_CARDS[id].row}`);
+      } else expect(drawn, id).toContain(`aria-controls="cn-grant-${grant}"`);
     }
   });
 });
@@ -139,10 +147,20 @@ describe("the card a sign-in comes back for", () => {
     expect(returnCard("?tiktokads=error")).toBe("tiktok_ads");
     expect(returnCard("?google=pick")).toBe("google_business_reviews");
     expect(returnCard("?gads=pick")).toBe("google_ads");
+    expect(returnCard("?posting=connected&platform=instagram")).toBe("instagram_service");
+    expect(returnCard("?posting=error&platform=facebook&reason=no_pages")).toBe("facebook_service");
   });
 
   it("is none for a source being read, the set-up guide or a plain address", () => {
-    for (const s of ["", "?tab=write", "?focus=cn-src-shopify", "?guide=page", "?reason=scope"]) {
+    // Nor for the posting service's when it doesn't say which platform it was.
+    for (const s of [
+      "?posting=error&reason=signed_out",
+      "",
+      "?tab=write",
+      "?focus=cn-src-shopify",
+      "?guide=page",
+      "?reason=scope",
+    ]) {
       expect(returnCard(s), s).toBeNull();
     }
   });

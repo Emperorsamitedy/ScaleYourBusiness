@@ -327,6 +327,8 @@ export interface SocialProfile {
   url: string | null;
   from: ProfileFrom[];
   how: SeenHow;
+  /** Connected for posting only (the posting service), so connecting it would show nothing more. */
+  posting?: true;
   at: string;
   seen: ProfileSeen;
 }

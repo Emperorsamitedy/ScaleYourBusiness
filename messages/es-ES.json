@@ -2547,7 +2547,9 @@
         "shopify_write": "Bajar precios, cambiar textos de páginas y crear packs que usted apruebe",
         "google_business_reviews": "Leer sus reseñas. Publicar las respuestas y el horario que usted apruebe",
         "google_ads": "Leer sus campañas. Pausarlas y cambiar presupuestos si usted lo aprueba",
-        "email_campaign": "Enviar los correos de campañas que usted apruebe"
+        "email_campaign": "Enviar los correos de campañas que usted apruebe",
+        "instagram_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
+        "facebook_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación"
       },
       "may": {
         "meta_ads": "Puede crear y pausar anuncios y cambiar presupuestos, siempre con su aprobación",
@@ -2558,7 +2560,9 @@
         "shopify_write": "Puede bajar precios, cambiar textos de páginas y crear packs, siempre con su aprobación",
         "google_business_reviews": "Lee sus reseñas. Puede publicar respuestas y el horario, siempre con su aprobación",
         "google_ads": "Lee sus campañas. Puede pausarlas y cambiar presupuestos, siempre con su aprobación",
-        "email_campaign": "Puede enviar correos de campañas, siempre con su aprobación"
+        "email_campaign": "Puede enviar correos de campañas, siempre con su aprobación",
+        "instagram_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
+        "facebook_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación"
       }
     },
     "need": {
@@ -2925,6 +2929,9 @@
         "email": {
           "a": "ScaleX puede enviar correos, con el nombre de su negocio, a los clientes que aceptaron recibirlos.",
           "b": "Un correo enviado no se puede recuperar."
+        },
+        "facebook_service": {
+          "a": "ScaleX puede publicar en su página de Facebook y pedir a Facebook que retire esas publicaciones."
         }
       },
       "limit": {
@@ -2934,7 +2941,8 @@
         "tiktok_posting": "Por ahora, TikTok exige que su cuenta sea privada, y solo usted ve las publicaciones.",
         "tiktok_ads": "ScaleX nunca toca la facturación ni los métodos de pago.",
         "google_ads": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
-        "google": "El permiso de Google abarca más. ScaleX solo usa esta parte."
+        "google": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
+        "facebook_service": "Debe ser una página, no su perfil personal."
       }
     },
     "write": {
@@ -3714,6 +3722,14 @@
         "allow": "Permita todo lo que {platform} le pregunte. Después volverá aquí.",
         "code": "{platform} le envía un código por correo. Abra antes esa bandeja: ScaleX espera diez minutos.",
         "pick": "Si hay varias opciones, elija la que ScaleX debe leer."
+      },
+      "instagram_service": {
+        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
+        "ready": "su acceso de Instagram, de una cuenta profesional."
+      },
+      "facebook_service": {
+        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla.",
+        "ready": "un acceso de Facebook con control total de su página."
       }
     },
     "keyKind": {
@@ -3770,7 +3786,9 @@
         "google_ads": "Su gasto y sus resultados se leen en el plazo de un día y, después, una vez al día.",
         "google_business_reviews": "Sus reseñas se leen en el plazo de un día y, después, una vez al día.",
         "own_app_meta_ads": "A partir de ahora, los cambios en los anuncios que usted aprueba se hacen por usted.",
-        "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted."
+        "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted.",
+        "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas."
       }
     },
     "guides": {
@@ -4884,6 +4902,42 @@
         "access": "Gestión de accesos (Access Management)",
         "property": "Detalles de la propiedad (Property details)",
         "settings": "Ajustes (Settings)"
+      },
+      "posting": {
+        "late": {
+          "do": "Pasó más tiempo del que permite el inicio de sesión, o cambió la ventana. Pulse otra vez el botón en ScaleX y siga en la misma ventana, que no sea privada."
+        },
+        "ig": {
+          "asked": {
+            "says": "Instagram le pide que cambie a una cuenta profesional.",
+            "do": "Hágalo allí y continúe. Si se queda en Instagram, vuelva a ScaleX y pulse otra vez el botón."
+          },
+          "permissions": {
+            "expect": "El nombre del servicio de publicación, el de su cuenta y lo que pide: publicar y leer los resultados."
+          }
+        },
+        "fb": {
+          "sign_in": {
+            "then": "El nombre Social Media Connector y el suyo."
+          },
+          "go_on": {
+            "expect": "El nombre Social Media Connector y el suyo. Si aparece el de otra persona, cierre antes la sesión en Facebook."
+          },
+          "permissions": {
+            "expect": "Listas de lo que el servicio de publicación puede usar y hacer. En una están sus páginas.",
+            "do": "Marque la página de su tienda. Deje todo lo demás activado y siga hasta el final.",
+            "then": "La página del servicio de publicación, con sus páginas de Facebook.",
+            "portfolio": {
+              "when": "Su página pertenece a un portfolio comercial de Meta.",
+              "do": "Vuelva a ScaleX, marque la línea que lo dice encima del botón e inicie sesión otra vez."
+            }
+          },
+          "account": {
+            "name": "Elegir la página",
+            "expect": "La página del servicio de publicación, con las páginas que marcó.",
+            "do": "Elija la página de su tienda y confírmela."
+          }
+        }
       }
     },
     "card": {
@@ -5038,6 +5092,56 @@
         "too_many": "Lex no puede mirar más imágenes hoy. Inténtelo de nuevo mañana.",
         "not_allowed": "Solo un propietario puede hacer esto. Inicie sesión como propietario e inténtelo de nuevo.",
         "unavailable": "Lex no ha podido mirar ahora mismo. Inténtelo de nuevo en un minuto."
+      }
+    },
+    "posting": {
+      "connect": {
+        "instagram": "Conectar Instagram",
+        "facebook": "Conectar página de Facebook"
+      },
+      "who": {
+        "instagram": "Inicia sesión en la página de Instagram. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
+        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector."
+      },
+      "connectedAs": "{platform} está conectado como {who}.",
+      "connected": "{platform} está conectado.",
+      "waits": "Las publicaciones aprobadas esperan hasta que se active la publicación en ScaleX.",
+      "cancelled": "Ha cancelado en la página de {platform}. No se ha conectado nada.",
+      "fact": {
+        "as": "conectado como",
+        "through": "se publica a través de",
+        "down": "retirar una publicación",
+        "canDown": "ScaleX se lo pide a {platform}",
+        "noDown": "solo en la app de {platform}"
+      },
+      "disconnectAsk": "ScaleX deja de publicar en {platform}. Las publicaciones que ya están allí se quedan.",
+      "disconnected": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
+      "disconnecting": "Desconectado. ScaleX ya no publica en {platform}. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así.",
+      "portfolio": "Mi página pertenece a un portfolio comercial de Meta",
+      "otherWay": "Conectar sin Zernio",
+      "leftover": "Zernio aún tiene una sesión de {platform}. Ahora se publica con la sesión propia que usted inició.",
+      "reason": {
+        "start_here": "Empiece con el botón de la fila de Instagram o de Facebook. No se ha enviado nada.",
+        "signed_out": "Se había cerrado su sesión en ScaleX. No se ha conectado nada. Pulse el botón para empezar de nuevo.",
+        "owner_only": "Solo un propietario puede dar o retirar este permiso. No se ha enviado nada.",
+        "word": "La palabra no coincide. Escríbala como se muestra y pulse otra vez el botón.",
+        "already_connected": "{platform} ya está conectado. Para usar otra cuenta, desconecte antes esta.",
+        "own_sign_in": "Ya se publica en {platform} con la sesión propia que usted inició. No hay nada más que hacer.",
+        "start_again": "Ese inicio de sesión caducó o ya se usó. Empiece de nuevo y siga en la misma ventana.",
+        "foreign": "Ese inicio de sesión lo empezó otra persona o es de otro negocio. Empiece de nuevo desde aquí.",
+        "not_finished": {
+          "instagram": "El inicio de sesión se detuvo antes del final. Si Instagram le pidió una cuenta profesional, cambie antes la suya y empiece de nuevo.",
+          "facebook": "El inicio de sesión se detuvo antes del final. Empiece de nuevo y elija su página de Facebook en el último paso."
+        },
+        "no_pages": "Facebook no ha mostrado ninguna página que usted pueda usar. Si la suya pertenece a un portfolio comercial de Meta, márquelo abajo y empiece de nuevo. ¿Aún no tiene página? La guía de esta fila le dice qué escribir.",
+        "permissions": "Algo que ScaleX necesita estaba desactivado. Empiece de nuevo y déjelo todo activado.",
+        "refused": {
+          "instagram": "Instagram no ha conectado esta cuenta. Debe ser profesional: compruebe la suya y empiece de nuevo.",
+          "facebook": "Facebook no ha conectado la página. Debe iniciar sesión alguien con control total sobre ella. Después, empiece de nuevo."
+        },
+        "later": "Zernio no admite inicios de sesión en este momento. No se ha conectado nada. Inténtelo de nuevo en unos minutos.",
+        "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada.",
+        "generic": "El inicio de sesión no terminó. No se ha conectado nada."
       }
     }
   },
@@ -7623,7 +7727,8 @@
       "yes": "Sí, retirarlo",
       "keep": "Conservarlo",
       "button": "Retirar",
-      "done": "Retirado de {platform}."
+      "done": "Retirado de {platform}.",
+      "noDelete": "Instagram no deja que ScaleX borre una publicación hecha de esta forma. Para quitarla, bórrela en la app de Instagram."
     },
     "action": {
       "decide": "Decidir en la cola",
@@ -12228,7 +12333,9 @@
       "email_campaign": "Correo de campañas",
       "google_business_reviews": "Perfil de Empresa de Google",
       "tiktok_publish": "Publicación en TikTok",
-      "instagram_publish": "Publicación en Instagram (con sesión iniciada en Instagram)"
+      "instagram_publish": "Publicación en Instagram (con sesión iniciada en Instagram)",
+      "instagram_service": "Publicación en Instagram (mediante un servicio de publicación)",
+      "facebook_service": "Publicación en Facebook (mediante un servicio de publicación)"
     },
     "part": {
       "extra": "se ha concedido {scopes}, que el consentimiento no menciona (un permiso de más es un rechazo, no un extra)",
@@ -12411,7 +12518,8 @@
         "tiktokAuth": "TikTok ya no acepta el inicio de sesión de ScaleX. Vuelva a conectar TikTok en Plataformas conectadas.",
         "tiktokScope": "TikTok dice que la cuenta ya no permite que ScaleX publique. Vuelva a conectar TikTok en Plataformas conectadas.",
         "tiktokGrant": "El inicio de sesión de TikTok ya no coincide con lo que usted aceptó, así que ScaleX ha dejado de usarlo. Vuelva a conectar TikTok en Plataformas conectadas.",
-        "instagramLapsed": "El inicio de sesión de Instagram ha caducado o se ha retirado, así que no se ha publicado nada. Inicie sesión de nuevo con Instagram en Plataformas conectadas."
+        "instagramLapsed": "El inicio de sesión de Instagram ha caducado o se ha retirado, así que no se ha publicado nada. Inicie sesión de nuevo con Instagram en Plataformas conectadas.",
+        "serviceSignInEnded": "{platform} pide que inicie sesión de nuevo, y hasta entonces no se publica nada allí. Vuelva a iniciar sesión en Plataformas conectadas."
       },
       "consent": {
         "metaPage": "ScaleX puede publicar en la página que usted elija y borrar esas publicaciones cuando retire alguna.",
@@ -12421,6 +12529,9 @@
         "tiktokNoDelete": "TikTok no permite que las aplicaciones borren publicaciones, así que ScaleX no puede retirarlas: para quitar una, bórrela en la aplicación de TikTok.",
         "instagramPost": "ScaleX puede publicar entradas y Reels en la cuenta de Instagram con la que inicie sesión, siempre tras su aprobación.",
         "instagramNoDelete": "Instagram no permite que ScaleX borre una publicación hecha de este modo, así que no puede retirarla: para quitarla, bórrela en la aplicación de Instagram.",
+        "serviceInstagram": "ScaleX puede publicar imágenes y vídeos en la cuenta de Instagram con la que inicie sesión, siempre tras su aprobación. Salen a través de Zernio, un servicio de publicación que trabaja con Instagram.",
+        "serviceFacebook": "ScaleX puede publicar entradas, imágenes y vídeos en la página de Facebook que usted elija, siempre tras su aprobación. Salen a través de Zernio, un servicio de publicación que trabaja con Facebook.",
+        "serviceFacebookDown": "ScaleX puede pedir a Facebook que retire una publicación que haya hecho ScaleX, y nada de lo que hayan publicado otros.",
         "metaAds": "ScaleX puede pausar o reanudar campañas, cambiar su presupuesto diario y crear en pausa nuevas campañas, conjuntos de anuncios, creativos y anuncios a partir de publicaciones aprobadas por usted. ScaleX nunca tocará la facturación ni los métodos de pago.",
         "tiktokAdsRead": "ScaleX lee una vez al día el gasto diario de cada campaña y las compras en el sitio web que TikTok le atribuye.",
         "tiktokAdsChange": "ScaleX puede pausar o reanudar una campaña o cambiar su presupuesto diario, siempre tras su aprobación. TikTok concede esto junto con la lectura, por lo que ScaleX lo guarda como un consentimiento aparte que usted puede revocar.",
@@ -12512,8 +12623,8 @@
         "email": "ScaleX todavía no envía correos electrónicos",
         "kind": "este tipo de elemento ({kind}) no se publica",
         "channel": "ScaleX no puede publicar en {channel}: solo en una página de Facebook, una cuenta de Instagram o una cuenta de TikTok que usted conecte",
-        "connect": "conecte la publicación de Meta en Plataformas conectadas para publicar esto en {platform}",
-        "noInstagram": "la conexión de Meta no tiene una cuenta de Instagram: vuelva a conectarla con su identificador para publicar allí",
+        "connect": "conecte {platform} en Plataformas conectadas para publicar esto allí",
+        "noInstagram": "la conexión de Meta no tiene una cuenta de Instagram: conecte Instagram en Plataformas conectadas para publicar allí",
         "needsMedia": "{platform} necesita una imagen o un vídeo, y este elemento aún no tiene ninguno",
         "png": "Instagram solo admite imágenes JPEG, y la imagen de este elemento es PNG",
         "noDate": "no tiene fecha de publicación",
@@ -12878,6 +12989,8 @@
       "meta_publish": "Publicaciones en Facebook e Instagram",
       "tiktok_publish": "Publicaciones en TikTok",
       "instagram_publish": "Publicaciones en Instagram (con inicio de sesión de Instagram)",
+      "instagram_service": "Publicaciones en Instagram (mediante un servicio de publicación)",
+      "facebook_service": "Publicaciones en Facebook (mediante un servicio de publicación)",
       "meta_ads": "Anuncios en Facebook e Instagram",
       "tiktok_ads": "Anuncios de TikTok",
       "google_ads": "Google Ads",

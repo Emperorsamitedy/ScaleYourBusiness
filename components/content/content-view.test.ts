@@ -22,6 +22,7 @@ import {
   performanceBars,
   performanceLine,
   pieceHref,
+  noWithdraw,
   publishLine,
   stateWord,
   tileMedia,
@@ -128,6 +129,14 @@ describe("P3-21d/e — the publishing queue's words", () => {
     expect(publishLine({ ...queued, last_error: "Meta says this Page has used 80%" }, true)).toBe(
       "Meta says this Page has used 80%",
     );
+  });
+
+  it("Withdraw isn't offered where Instagram has no delete, and is everywhere else", () => {
+    const sent = { service_post_id: "post_1" };
+    expect(noWithdraw({ platform: "instagram", publish_attempt: sent })).toBe(true);
+    expect(noWithdraw({ platform: "facebook", publish_attempt: sent })).toBe(false);
+    expect(noWithdraw({ platform: "instagram", publish_attempt: {} })).toBe(false);
+    expect(noWithdraw({ platform: "instagram", publish_attempt: null })).toBe(false);
   });
 
   it("published and withdrawn items name the platform; drafts need no line", () => {

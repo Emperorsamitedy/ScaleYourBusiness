@@ -182,6 +182,13 @@ const signedIn = (platform: string, ...stuck: StepStuck<string>[]): DoneStep<str
   stuck: [...stuck, trouble("common.late")],
 });
 
+/** The same through the posting service, whose sign-in stays open longer. */
+const throughService = (platform: string): DoneStep<string> => ({
+  platform,
+  do: key("common.done.do"),
+  stuck: [trouble("common.late", "posting.late")],
+});
+
 /* ── Google Cloud, for Analytics and Search Console ── */
 
 const CLOUD = "console.cloud.google.com";
@@ -429,6 +436,34 @@ const TIKTOK_ADS = page("business-api.tiktok.com");
 const INSTAGRAM = page("www.instagram.com");
 const SQUARE = "developer.squareup.com";
 
+/** Only a professional account can be posted to: how to have one, before the sign-in. */
+const professionalAccount: readonly Step[] = [
+  step("account", "ig.account", INSTAGRAM, {
+    open: OPEN.instagram,
+    devices: {
+      phone: {
+        // There it is done in Instagram's own app.
+        open: null,
+        expect: key("ig.account.phone.expect"),
+        do: key("ig.account.phone.do"),
+        place: { where: key("ig.account.phone.where"), then: key("ig.account.then") },
+      },
+    },
+  }),
+  step("switch", "ig.switch", INSTAGRAM, {
+    variants: [way("ig.switch.already"), way("ig.switch.facebook")],
+    // The step before opened Instagram's own app there.
+    devices: {
+      phone: { place: { where: key("ig.switch.where"), then: key("ig.switch.then") } },
+    },
+  }),
+];
+/** Instagram's page shows an account that isn't the shop's. */
+const ANOTHER_ACCOUNT: StepVariant<string> = {
+  when: key("tiktok.permissions.other.when"),
+  do: key("ig.permissions.other.do"),
+};
+
 export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
   stripe: {
     id: "stripe",
@@ -573,25 +608,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
   instagram: {
     id: "instagram",
     steps: [
-      step("account", "ig.account", INSTAGRAM, {
-        open: OPEN.instagram,
-        devices: {
-          phone: {
-            // There it is done in Instagram's own app.
-            open: null,
-            expect: key("ig.account.phone.expect"),
-            do: key("ig.account.phone.do"),
-            place: { where: key("ig.account.phone.where"), then: key("ig.account.then") },
-          },
-        },
-      }),
-      step("switch", "ig.switch", INSTAGRAM, {
-        variants: [way("ig.switch.already"), way("ig.switch.facebook")],
-        // The step before opened Instagram's own app there.
-        devices: {
-          phone: { place: { where: key("ig.switch.where"), then: key("ig.switch.then") } },
-        },
-      }),
+      ...professionalAccount,
       WORD_STEP,
       step("sign_in", "ig.sign_in", INSTAGRAM, {
         where: "common.login.where",
@@ -601,13 +618,61 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
       step("permissions", "ig.permissions", INSTAGRAM, {
         ...AGREE,
         do: "tiktok.permissions.do",
-        variants: [
-          { when: key("tiktok.permissions.other.when"), do: key("ig.permissions.other.do") },
-        ],
+        variants: [ANOTHER_ACCOUNT],
         stuck: [trouble("ig.permissions.invite"), trouble("tiktok.permissions.missing")],
       }),
     ],
     done: signedIn("say:instagram.label"),
+  },
+
+  // The same account through the posting service: its app is approved, so nobody
+  // is invited first, and the page names the service.
+  instagram_service: {
+    id: "instagram_service",
+    steps: [
+      ...professionalAccount,
+      WORD_STEP,
+      step("sign_in", "ig.sign_in", INSTAGRAM, {
+        where: "common.login.where",
+        then: "common.allow.then",
+        devices: inTheApp(),
+        stuck: [trouble("posting.ig.asked")],
+      }),
+      step("permissions", "posting.ig.permissions", INSTAGRAM, {
+        ...AGREE,
+        name: "ig.permissions.name",
+        do: "tiktok.permissions.do",
+        variants: [ANOTHER_ACCOUNT],
+        stuck: [trouble("tiktok.permissions.missing")],
+      }),
+    ],
+    done: throughService("Instagram"),
+  },
+
+  facebook_service: {
+    id: "facebook_service",
+    steps: [
+      WORD_STEP,
+      step("sign_in", "fb.sign_in", FACEBOOK, {
+        where: "common.login.where",
+        then: "posting.fb.sign_in.then",
+        devices: inTheApp(),
+      }),
+      step("go_on", "fb.go_on", FACEBOOK, {
+        expect: "posting.fb.go_on.expect",
+        where: AGREE.where,
+        variants: [way("fb.go_on.again")],
+      }),
+      step("permissions", "posting.fb.permissions", FACEBOOK, {
+        name: "fb.pick.name",
+        where: "fb.pick.page.where",
+        variants: [way("fb.pick.page.missing"), way("posting.fb.permissions.portfolio")],
+        stuck: [trouble("tiktok.permissions.missing")],
+      }),
+      // The service's own list of Pages. Nobody has confirmed its address.
+      step("account", "posting.fb.account", NO_ADDRESS, AGREE),
+    ],
+    done: throughService("Facebook"),
   },
 
   tiktok_publish: {

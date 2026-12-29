@@ -1,0 +1,361 @@
+# The posting service (Zernio) — what ScaleX relies on (v1)
+
+Read 2026-12-28 from Zernio's documentation (docs.zernio.com), its OpenAPI file
+and its own company pages, for posting to Instagram and Facebook without a Meta
+app of ScaleX's own (owner, 2026-12-28: "I need a way around this meta stuff.
+It needs a developer stuff and I don't really have that right now."). A
+business connects its Instagram professional account and its Facebook Page
+through Zernio's app by ordinary sign-in on Meta's own screen. ScaleX's existing
+engine then publishes approved posts there and reads back the link and the
+figures.
+
+Each fact is `verified: true` when the page named beside it says it, and
+`verified: false` when the pages are silent or the thing can only be seen in
+use. True means "documented", not "seen working": no account was made and no
+call was sent. For every `false` row the code handles both cases.
+
+This route sits **beside** ScaleX's own Meta sign-ins (`meta_publish` and
+`instagram_publish`), never in place of them. A business that has one of those
+keeps it, and it is preferred. The approval, the emergency stop,
+`SESSION_D_REAL_WRITES`, watching mode, the Trust Ladder, ComplianceGate and the
+Proof Ledger all come before the first call below.
+
+The team holds one key, `ZERNIO_API_KEY`, in the environment. Meta's tokens stay
+with Zernio and never reach ScaleX. One client module makes every request from
+a fixed list, and a test fails when another is added. Tests run against fakes,
+never the network.
+
+## Pages read
+
+- Overview, errors, limits: `/v2`, `/v2/errors`, `/guides/error-handling`, `/guides/v2-limits`, `/guides/rate-limits`, `/guides/idempotency`
+- Many customers under one key: `/multi-tenant`, `/multi-tenant/own-apps`, `/multi-tenant/analytics`, `/guides/profiles`
+- Connecting: `/guides/connecting-accounts`, `/v2/connections/*`, `/v2/accounts/*`
+- Publishing: `/guides/media-uploads`, `/guides/post-lifecycle`, `/v2/posts/*`, `/v2/jobs/get-job`, `/platforms/instagram/*`, `/platforms/facebook/*`
+- Figures: `/v2/metrics/get-post-metrics`, `/platforms/instagram/analytics`, `/platforms/facebook/analytics`
+- Webhooks, prices, privacy: `/webhooks`, `/pricing/*`, `/security/zero-content-retention`
+- OpenAPI file, version `2.20261228.143354`: https://zernio.com/openapi-v2.yaml
+- Company pages: https://zernio.com/instagram/app-review, `/tos`, `/dpa`, `/subprocessors`, `/privacy-policy`, and https://trust.zernio.com
+
+## The calls ScaleX needs, and no others
+
+Everything is under `https://api.zernio.com/v2`.
+
+| # | Call | What for |
+| --- | --- | --- |
+| 1 | `POST /profiles` | one profile per business |
+| 2 | `GET /profiles?externalId=` | find that profile again |
+| 3 | `POST /connections` | the sign-in link |
+| 4 | `GET /connections/{connectionId}` | how the sign-in ended, and the Pages to choose from |
+| 5 | `POST /connections/{connectionId}/complete` | the chosen Facebook Page. Not built: Zernio's own Page picker asks, and takes one (`hostedSelection`, `singleSelection`) |
+| 6 | `GET /accounts?profileId=&platform=` | the business's accounts and whether they need signing in again |
+| 7 | `POST /posts` | publish an approved post now |
+| 8 | `GET /posts/{postId}` | state, link, error |
+| 9 | `GET /posts?externalId=` | "did this one already go out?" before any later retry |
+| 10 | `GET /metrics/posts?postId=` | figures of ScaleX's own posts |
+| 11 | `DELETE /accounts/{accountId}` | disconnect |
+| 12 | `POST /posts/{postId}/platform-deletions` | take down a post ScaleX published, Facebook only |
+| 13 | `DELETE /posts/{postId}` | stop a post ScaleX sent that is not live yet |
+| 14 | `GET /jobs/{jobId}` | how 11 and 12 ended |
+
+Left out on purpose: messages, comments, ads, reviews, webhooks, editing a live
+post, Zernio's own retry call, and media upload (not needed while the media has
+a public link). Call 5 is dropped: Zernio's own Page picker is used, below.
+Calls 12 and 13 take only post ids ScaleX itself stored.
+
+## Access and errors
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Base URL `https://api.zernio.com/v2`, header `Authorization: Bearer <key>`, JSON bodies | https://docs.zernio.com/v2 | true |
+| v1 is the older version and is supported until 7 March 2027. ScaleX uses v2 only | https://docs.zernio.com/llms.txt | true |
+| An unknown field is refused with 400 `unknown_field`, so a body holds only documented fields | https://docs.zernio.com/guides/error-handling | true |
+| Every error is `{"error":{code,type,message,param,issues,details,requestId,retryable,docUrl}}`. Decide on `code` and `type`, never on `message` | https://docs.zernio.com/guides/error-handling | true |
+| Lists answer `{"data":[…],"pagination":{nextCursor,hasMore}}` | https://docs.zernio.com/v2 | true |
+| 401 `invalid_credentials` = the key is wrong or revoked. 403 `insufficient_permissions` = the key may not use that area (`details.requiredGroup`) | https://docs.zernio.com/guides/error-handling | true |
+| 402 `payment_required` = billing refused it: a card is needed for a third account (`details.paymentReason` `free_tier_exceeded`) or the workspace is paused. A paused workspace stops every business at once | https://docs.zernio.com/pricing/payment-method-required | true |
+| `platform_api_error` can come with any status: it is Meta's own answer passed on. Its 404 does not mean Zernio has no such post, and its 401 is not about the key | https://docs.zernio.com/v2/posts/delete-post | true |
+| 402 also comes as `invalid_resource_state` (`details.paymentReason`), `account_deletion_scheduled` and `usage_limit_reached`. 412 `account_scope_missing` means the sign-in did not give what posting needs. 403 `account_not_enabled_for_posting` and `creator_account_read_only` are accounts it holds without posting to them | https://docs.zernio.com/v2/posts/create-post | true |
+| 429 `rate_limited`, with `Retry-After` in seconds on Zernio's own limits | https://docs.zernio.com/guides/v2-limits | true |
+| 60 requests a minute while the workspace has 0 to 2 accounts, 600 with 3 to 1,000, shared by all keys. With the test's two accounts the budget is 60 | https://docs.zernio.com/guides/v2-limits | true |
+| A key can be limited by turning areas off (`disabledResourceGroups`). Such a key starts `zrk_`, others `sk_`. ScaleX's calls need `accounts`, `publishing` and `analytics`; the rest can be off (`messages`, `engagement`, `ads`, `money`, `billing`, `contacts`, `webhooks`, `telephony`, `commerce`, `calendar`, `files`, `creator_campaigns`) | https://docs.zernio.com/multi-tenant#scoped-api-keys | true |
+| The key is shown once, when it is made, and has no end date unless one is set | https://docs.zernio.com/v2/api-keys/create-api-key | true |
+| Whether the dashboard's own key form offers those areas | — | false. The API call that makes a key does. If the form does not, the team can use an ordinary key; ScaleX's fixed list still holds |
+| One full key reaches every profile in the workspace, and `POST /posts` accepts any account the workspace holds. ScaleX must check the account belongs to this business's profile before each call | https://docs.zernio.com/multi-tenant | true |
+| A test mode for Instagram or Facebook | — | false. None is documented (the sandboxes are for WhatsApp and iMessage). `POST /posts/validations` checks a post without making one; it is not on ScaleX's list |
+
+## A profile for each business
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `POST /profiles`, header `Idempotency-Key` required, body `name` (required), `externalId` (ours). Answer 201 `{id,name,externalId,isDefault,createdAt,…}` | https://docs.zernio.com/v2/profiles/create-profile | true |
+| `name` must be unique in the team: 409 `profile_name_conflict`. Send ScaleX's own business id as the name, or as part of it, never the business name alone | https://docs.zernio.com/v2/profiles/create-profile | true |
+| A repeated `externalId` is 409 `profile_external_id_conflict` with `details.existingProfileId`: use that profile | https://docs.zernio.com/v2/profiles/create-profile | true |
+| `GET /profiles?externalId=<ours>` finds it | https://docs.zernio.com/v2/profiles/list-profiles | true |
+| Profiles are not charged for; connected accounts are | https://docs.zernio.com/guides/profiles | true |
+| `contentRetention: "none"` on a profile clears post text about 10 minutes after a post finishes. Default is `standard` | https://docs.zernio.com/security/zero-content-retention | true |
+
+## The sign-in link
+
+`POST /connections`, for Instagram:
+
+```json
+{
+  "platform": "instagram",
+  "profileId": "<profile id>",
+  "redirectUrl": "https://<scalex>/<return path>?<our signed state>",
+  "scopes": ["posting", "analytics"]
+}
+```
+
+For a Facebook Page the same with `"platform": "facebook"`. The answer is 201:
+`{id, platform, profileId, status, accountIds, options, error, userProfile, createdAt, expiresAt, authUrl}`.
+Send the person to `authUrl`.
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Request and answer as above. `authUrl` is only in this first answer | https://docs.zernio.com/v2/connections/create-connection | true |
+| `redirectUrl` is an absolute address, at most 2,000 characters. Without it the person ends on a Zernio page | https://docs.zernio.com/v2/connections/create-connection | true |
+| Whether the return address must be registered with Zernio first | — | false. No page says it must |
+| This call takes no `Idempotency-Key` (`x-idempotency: none`). A repeat makes another connection | https://zernio.com/openapi-v2.yaml | true |
+| `scopes` limits what is asked for. `posting` and `analytics` are what ScaleX needs. Leave `scopes` out and Zernio asks for everything, messages and ads included, so ScaleX always sends it | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
+| `posting` alone cannot read figures | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
+| `status` is `awaiting_authorization`, `awaiting_selection`, `connected`, `failed` or `expired` | https://docs.zernio.com/v2/connections/get-connection | true |
+| It can answer `connected` at once with no `authUrl` (an account turned off earlier and turned on again). The code handles both | https://docs.zernio.com/v2/connections/create-connection | true |
+| The sign-in stays open 3 hours. With Zernio's welcome screen the link lasts 30 minutes | https://docs.zernio.com/guides/connecting-accounts | true |
+| Signing in again to an existing account: the same call with `reconnectAccountId` | https://docs.zernio.com/guides/connecting-accounts#reconnect-an-account | true |
+| `account_mismatch` is the error when a different account signs in than the one expected (`expectedPlatformUserId`, `expectedUsername`) | https://docs.zernio.com/v2/connections/create-connection | true |
+
+### How our own signed state survives
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Query parameters already on `redirectUrl` come back untouched, unless they share a name with one of Zernio's. Zernio signs its own `state` with Meta separately | https://docs.zernio.com/guides/connecting-accounts | true |
+| Names to avoid: `connectionId`, `connected`, `profileId`, `accountId`, `username`, `request_id`, `stage`, `missing_permissions`, `accountNotice`, `billingNotice`, `mailboxNotice`, `connection_status`, `completionToken`, `error`, `error_message`, `error_reason`, `error_description`, `is_user_fixable`, `platform`, `platform_error`, `platform_error_reason`, `platform_error_description`, `reason` | https://docs.zernio.com/guides/connecting-accounts | true (all but `error_description`, kept off to be safe). ScaleX's own name should carry a prefix, such as `sx_state` |
+| Our parameter is not checked or signed by Zernio. ScaleX signs it, ties it to the business, the person's session and the `connectionId` it stored, and uses it once | — | ScaleX's rule, not a fact about the service |
+
+### What comes back
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Success: `connectionId`, `connected`, `profileId`, `accountId`, `username` | https://docs.zernio.com/guides/connecting-accounts | true |
+| A Page to choose: `connectionId`, `connection_status=awaiting_selection`, `completionToken` | https://docs.zernio.com/guides/connecting-accounts | true |
+| Refused or failed: `connectionId`, `error`, `platform`, never `connected`. A refusal by the person is `error=oauth_denied` | https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
+| Part of the permissions refused: `missing_permissions` on a success | https://docs.zernio.com/guides/connecting-accounts | true |
+| The address bar can be edited, so ScaleX reads `GET /connections/{connectionId}` and believes that: `status`, `accountIds`, `error` | https://docs.zernio.com/v2/connections/get-connection | true |
+| Some Instagram endings never return to ScaleX: a personal account whose owner stops at "switch to professional" stays on Instagram's page. ScaleX keeps the connect button there for a new try | https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
+
+### Choosing the Facebook Page
+
+| Fact | source | verified |
+| --- | --- | --- |
+| A Facebook connection always has a choosing step. Instagram has none | https://docs.zernio.com/guides/connecting-accounts#platforms-requiring-secondary-selection | true |
+| **ScaleX's own list:** `GET /connections/{id}` gives `options`, each `{id,name,kind:"page",detail,pictureUrl,metadata}`. Then `POST /connections/{id}/complete` with `{"optionIds":["<page id>"],"completionToken":"<from the return address>"}` answers `{id,status:"connected",accountIds,error}` | https://docs.zernio.com/v2/connections/complete-connection | true |
+| Up to 25 Pages may be sent. ScaleX sends one; each Page is charged as an account | https://docs.zernio.com/v2/connections/complete-connection | true |
+| A wrong `completionToken` is a 400, but leaving it out is not checked. ScaleX refuses a return without it, completes only from the session that began, and shows the Pages only after the return | https://docs.zernio.com/v2/connections/complete-connection | true |
+| **Zernio's own list:** `hostedSelection: true` with `singleSelection: true` shows Zernio's page and returns with `connected` and `accountId`. Call 5 is then not needed | https://docs.zernio.com/guides/connecting-accounts#standard-vs-headless-mode | true |
+| `no_facebook_pages` when there is none to use, with `error_reason` `pages_permission_declined`, `no_pages_granted` or `granted_pages_not_listed` | https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
+| Pages held in a Meta business portfolio are left out unless `portfolio` (or `ads`) is in `scopes`. `portfolio` asks for one more permission, `business_management`. ScaleX asks without it first and offers it when the Page is missing | https://docs.zernio.com/platforms/facebook#oauth-scopes | true |
+
+### What the person sees
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Meta's window names Zernio's app, not ScaleX. ScaleX says so before the button | https://docs.zernio.com/guides/connecting-accounts#platforms-requiring-secondary-selection | true |
+| On Facebook the app is called "Social Media Connector" | https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
+| The name shown on Instagram's window | — | false. The pages only say "Zernio's app". ScaleX's text says the window names the posting service, and gives no name for Instagram until someone has seen it |
+| A welcome page with ScaleX's name can come first (`welcome`, `brandName`, `logoUrl`, `primaryColor`). It does not change Meta's window | https://docs.zernio.com/multi-tenant#white-label | true |
+| The exact permissions Meta lists for `posting` and `analytics` | — | false. The docs name areas, not Meta's permission names. ScaleX says "post for you and read figures" |
+
+## Who may connect
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Instagram: a Business or Creator account. A personal one is asked to switch during sign-in | https://docs.zernio.com/platforms/instagram | true |
+| With Instagram's own sign-in (the default, `loginMethod: "instagram_login"`) no Facebook Page is needed | https://docs.zernio.com/platforms/instagram | true |
+| Facebook: a Page, not a personal profile. The person must be an admin or editor of it; the help for a missing Page asks for full control, so ScaleX asks for full control | https://docs.zernio.com/platforms/facebook, https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
+| Zernio says its Meta apps already hold the publishing permissions, so its customers skip Meta's review | https://zernio.com/instagram/app-review | true (Zernio says it) |
+| Meta's own confirmation of that | — | false. No Meta page was found or read that names this app. The first real sign-in by an account with no tie to Zernio settles it |
+
+## The business's accounts
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `GET /accounts?profileId=<id>&platform=instagram,facebook`. Each row has `id`, `platform`, `profileId`, `platformUserId`, `username`, `displayName`, `profileUrl`, `status`, `isActive`, `isEnabled`, `needsReconnection`, `platformStatus`, `tokenExpiresAt`, `requestedScopeAreas` | https://docs.zernio.com/v2/accounts/list-accounts | true |
+| `needsReconnection: true` is the sign to ask for a new sign-in; the account may still read `connected`. `status` is `connected`, `disconnected` or `parked` | https://docs.zernio.com/v2/accounts/list-accounts | true |
+| Zernio renews Meta's tokens itself. A past `tokenExpiresAt` alone means nothing | https://docs.zernio.com/webhooks/accounts/account-disconnected | true |
+
+## Media
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Media is handed over by address: `mediaItems: [{"type":"image" or "video","url":"https://…","altText":"…"}]`. The address must be public https, return the file itself with the right content type, and need no sign-in | https://docs.zernio.com/guides/media-uploads | true |
+| Whether Zernio copies the file when the post is made, or Meta fetches it later | — | false. Not stated for ordinary links, and Meta's fetch errors suggest later. ScaleX keeps the link open for at least 24 hours after publishing starts |
+| Uploading is possible instead: `POST /media/uploads` `{filename,contentType,size}` gives `uploadUrl` and `url` for an hour, then a `PUT`, then `POST /media/uploads/{id}/complete`; up to 5 GB. Not on ScaleX's list | https://docs.zernio.com/v2/media/create-media-upload | true |
+| **Instagram:** words up to 2,200 characters, and always at least one image or video | https://docs.zernio.com/platforms/instagram/media | true |
+| Instagram image: JPEG or PNG, 8 MB, ratio between 9:16 and 1.91:1 | https://docs.zernio.com/platforms/instagram/media | true |
+| Instagram carousel: 2 to 20 items, images and videos mixed, all shown in the first one's ratio | https://docs.zernio.com/platforms/instagram/media | true |
+| Instagram Reel: MP4 or MOV, H.264, 3 seconds to 15 minutes, 300 MB, 9:16 | https://docs.zernio.com/platforms/instagram/media | true |
+| **Facebook:** words up to 63,206 characters, and words alone are allowed | https://docs.zernio.com/platforms/facebook/media | true |
+| Facebook photos: up to 20 in one post, 10 MB each, JPEG, PNG, GIF, BMP or TIFF; not mixed with a video | https://docs.zernio.com/platforms/facebook/media | true |
+| Facebook video: one, MP4 or MOV, 4 GB, 240 minutes. A Reel is 3 to 90 seconds, 9:16 | https://docs.zernio.com/platforms/facebook/media | true |
+
+## Publishing now
+
+`POST /posts`, with `Idempotency-Key`:
+
+```json
+{
+  "content": "<the approved words>",
+  "mediaItems": [{ "type": "image", "url": "https://…", "altText": "…" }],
+  "platforms": [
+    {
+      "platform": "instagram",
+      "accountId": "<account id>",
+      "platformOptions": { "isAiGenerated": true }
+    }
+  ],
+  "publishNow": true,
+  "externalId": "<ScaleX's id for this action>"
+}
+```
+
+| Post | What differs |
+| --- | --- |
+| Instagram image | one image |
+| Instagram carousel | 2 to 20 items in order |
+| Instagram Reel | one video. A single video is always a Reel. Cover: `platformOptions.thumbnailUrl` or `thumbOffset` (milliseconds) |
+| Facebook words | `content` only, no `mediaItems` |
+| Facebook photo or photos | one or more images |
+| Facebook video | one video |
+| Facebook Reel | one video and `platformOptions.contentType: "reel"` (`title` optional) |
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Request as above, for each kind of post | https://docs.zernio.com/v2/posts/create-post | true |
+| The answer to `publishNow` is **202**, not a finished post: the post with `id`, a `platforms` entry `status: "pending"`, `platformPostUrl: null`, and a `Location` header for the job. Published is only what `GET /posts/{id}` says later | https://docs.zernio.com/v2/posts/create-post | true |
+| Without `publishNow` or a time, it is saved as a draft and never goes out. ScaleX always sends `publishNow: true` | https://docs.zernio.com/v2/posts/create-post | true |
+| One post, one account. ScaleX sends Instagram and Facebook as two posts, since each has its own approval and result | — | ScaleX's rule |
+| The answer may carry `warnings`, for example that only the first of several videos goes out on Facebook. ScaleX never sends a body that would drop something approved | https://docs.zernio.com/platforms/facebook/posts | true |
+| `platformOptions.draft: true` on Facebook makes an unpublished draft that still reads `published`. ScaleX never sends it | https://docs.zernio.com/platforms/facebook/posts | true |
+| Refusals before anything is sent: 409 `duplicate_content`, 409 `account_reconnect_required`, 409 `account_parked`, 403 `account_read_only`, 422 `account_restricted`, 402 `payment_required`, 429 `rate_limited` | https://docs.zernio.com/v2/posts/create-post | true |
+| Daily caps per account: Instagram 100, Facebook 250, and 30 Reels in 24 hours per Page. Over one is a 429 | https://docs.zernio.com/guides/rate-limits | true |
+| Over 25 posts an hour for one account, the post is **held and goes out by itself later**, not refused. ScaleX's own pace must stay under it | https://docs.zernio.com/guides/rate-limits | true |
+
+### The AI label
+
+| Fact | source | verified |
+| --- | --- | --- |
+| The field is `platformOptions.isAiGenerated: true`, the same on both platforms | https://docs.zernio.com/platforms/instagram/fields, https://docs.zernio.com/platforms/facebook/posts | true |
+| Instagram: feed posts, Reels and carousels, one label for a whole carousel, set only when the post is made. It is for images and video, not for words | https://docs.zernio.com/platforms/instagram/fields | true |
+| Facebook: words, photos, carousels, videos and Reels | https://docs.zernio.com/platforms/facebook/posts | true |
+| Facebook puts the label on words, photos and carousels by an edit just after publishing. If Meta refuses that edit, the post stays up **without** the label | https://docs.zernio.com/platforms/facebook/posts | true |
+| Whether ScaleX is told when that happens | — | false. No field is documented. ScaleX records "label asked for", not "label shown", and shows the owner the link to check it |
+
+## Not posting twice
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `Idempotency-Key` is required on `POST /posts`, `POST /profiles`, `DELETE /accounts/{id}` and `POST /posts/{id}/platform-deletions`; up to 255 characters | https://docs.zernio.com/guides/idempotency | true |
+| Same key and same body: the first answer again, with `Idempotent-Replayed: true`, and no second post | https://docs.zernio.com/guides/idempotency | true |
+| Same key and another body: 422 `idempotency_key_reused`. First one still running: 409 `idempotency_conflict` with `Retry-After` | https://docs.zernio.com/guides/idempotency | true |
+| After a timeout on our side: repeat with the same key and the same body | https://docs.zernio.com/guides/idempotency | true |
+| **A key is kept 24 hours from first use, and belongs to the API key that sent it.** After that, or after the team changes the API key, the same request is a new post | https://docs.zernio.com/guides/idempotency | true |
+| So before any retry after that, look it up: `GET /posts?externalId=<ours>`, exact match | https://docs.zernio.com/v2/posts/list-posts | true |
+| Whether Zernio refuses a second post with the same `externalId` | — | false. Not stated, so ScaleX treats it as a label, not a lock |
+| Apart from the key, the same words and media to the same account within 24 hours are refused: 409 `duplicate_content`, with `details.existingPostId`. Failed and stopped ones don't count | https://docs.zernio.com/guides/idempotency | true |
+
+ScaleX stores the key and the exact body before the first call. An unclear
+answer is never followed by a fresh key.
+
+## State, link and errors
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `GET /posts/{postId}`: the post is `draft`, `pending_approval`, `scheduled`, `publishing`, `published`, `partial`, `failed` or `cancelled` | https://docs.zernio.com/guides/post-lifecycle | true |
+| Each `platforms` entry has `status` (`pending`, `processing`, `uploading`, `published`, `failed`, `cancelled`), `platformPostId`, `platformPostUrl` (the link), `publishedAt`, `error` | https://docs.zernio.com/v2/posts/get-post | true |
+| `error` is `{message,category,source}`. Categories: `auth_expired`, `user_content`, `user_abuse`, `platform_rate_limit`, `quota_exhausted`, `account_issue`, `platform_rejected`, `platform_error`, `system_error`, `unknown`. Meta's own code is in `platformError` | https://docs.zernio.com/v2/posts/get-post | true |
+| **Instagram can go live hours later.** After a passing Meta error Zernio sends it again by itself 30 minutes, 2 hours and 6 hours after each failure, at most 3 times (`publishRetries` counts them) | https://docs.zernio.com/v2/posts/get-post | true |
+| What `status` reads between those tries | — | false. ScaleX does not call an Instagram post failed for good, and does not send it again, while `publishRetries` shows tries running |
+| **A waiting post can go out late.** An account that lost its sign-in, or is parked, holds the post (`hold.reason` `account_inactive` or `account_parked`), and it goes out when the account is back, unless its time is 7 days past. ScaleX removes a held post (call 13) instead of leaving it to go out days after the approval | https://docs.zernio.com/v2/posts/get-post, https://docs.zernio.com/multi-tenant | true |
+| `DELETE /posts/{postId}` stops what is not live yet, in any state but `published` (400 `invalid_resource_state`). One already being sent may still go out. ScaleX uses it when the emergency stop is pressed, or the approval ends, while a post waits | https://docs.zernio.com/v2/posts/delete-post | true |
+| Deleting stops only the entries still `pending`. One that is `processing` or `uploading` goes on, and Zernio's record of it is gone, link included. ScaleX reads the post once more right before it deletes, and leaves one that has moved on. A post that starts in the moment between that read and the delete can still go out | https://docs.zernio.com/guides/post-lifecycle | true |
+| `removedFromPlatformAt` on an entry says the post is gone from the platform, up to a few hours late. `status` stays `published` | https://docs.zernio.com/v2/posts/get-post | true |
+| How long publishing usually takes | — | false. Not stated. ScaleX shows "being published" until the state changes |
+| Zernio asks for webhooks over repeated reading. ScaleX reads on its own schedule, within the 60 a minute, and needs no public endpoint for this | https://docs.zernio.com/webhooks | true |
+
+## Figures
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `GET /metrics/posts?postId=<up to 100 ids, comma separated>`. Row: `postId`, `accountId`, `platform`, `platformPostId`, `platformPostUrl`, `publishedAt`, `lastSyncedAt`, `syncStatus`, `syncError`, `metrics` | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+| The same call can also list posts made outside Zernio. ScaleX always names its own post ids | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+| Ids it doesn't know come in `meta.missingIds` | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+| `null` in `metrics` means not reported, never zero | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+| `syncStatus` is `synced`, `pending` or `unavailable`. On `unavailable` any number shown is the last one read; its date is `lastSyncedAt`, which ScaleX stores as the time of the figure | https://docs.zernio.com/multi-tenant/analytics | true |
+| Instagram: impressions, reach, likes, comments, shares, saves, views; for Reels also average watch time (milliseconds) and skip rate | https://docs.zernio.com/platforms/instagram/analytics | true |
+| Facebook: impressions, reach, likes, comments, shares, clicks, views; for Reels also replays, average and total watch time | https://docs.zernio.com/platforms/facebook/analytics | true |
+| Numbers are stored ones. A read queues a fresh sync when the last is over 90 minutes old | https://docs.zernio.com/multi-tenant/analytics | true |
+| How soon after publishing the first figures come | — | false. Not stated. ScaleX says "no figures yet" |
+| Figures need the `analytics` permission, and are included in usage-based plans at no extra charge | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+
+## Disconnecting
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `DELETE /accounts/{accountId}`, `Idempotency-Key` required. Answer 202 with a job; the result has `gracePeriodEndsAt`, one hour on | https://docs.zernio.com/v2/accounts/delete-account | true |
+| **During that hour a waiting post is kept,** and goes out if the same account signs in again. `?purge=true` skips the hour. ScaleX stops its waiting posts first (call 13), then disconnects with `purge=true` | https://docs.zernio.com/v2/accounts/delete-account | true |
+| Zernio's copy of the tokens is deleted, and so are the account's figures. Posts already on Instagram or Facebook stay | https://docs.zernio.com/multi-tenant | true |
+| Meta still lists the app until the person removes it in their own Meta settings. ScaleX says so after disconnecting | https://docs.zernio.com/multi-tenant | true |
+| Once the account is removed, posts still waiting for it are cancelled. One already being sent can still go out | https://docs.zernio.com/v2/accounts/delete-account | true |
+
+ScaleX saves the figures it has before disconnecting. Its own consent is
+withdrawn first, so nothing goes out even if the call has to be repeated.
+
+## Taking a post down
+
+| Fact | source | verified |
+| --- | --- | --- |
+| **Instagram: not possible.** The call answers 400; Zernio says Instagram does not let apps delete posts. The proposal says before approval that ScaleX can't take it down and the owner deletes it in the Instagram app | https://docs.zernio.com/v2/posts/create-post-platform-deletion | true (as a fact about Zernio; ScaleX's Facebook sign-in route can) |
+| **Facebook: possible.** `POST /posts/{postId}/platform-deletions` with `{"platform":"facebook","accountId":"…"}`, `Idempotency-Key` required. Answer 202 with a job, and the entry becomes `cancelled` | https://docs.zernio.com/v2/posts/create-post-platform-deletion | true |
+| That it covers Facebook Reels as well as feed posts | — | false. The page excludes only Instagram, TikTok and Snapchat and does not name Reels. A Reel's proposal says ScaleX will ask for its removal and report the answer |
+| Zernio keeps its own record of finished posts and their media, with no end date | https://docs.zernio.com/v2/accounts/delete-account | true |
+| `GET /jobs/{jobId}`: `status` `queued`, `running`, `succeeded` or `failed`, with `errors` | https://docs.zernio.com/v2/jobs/get-job | true |
+
+## Costs
+
+| Fact | source | verified |
+| --- | --- | --- |
+| The first 2 connected accounts are free, with no card. One business with an Instagram account and a Page is exactly 2 | https://docs.zernio.com/pricing/social | true |
+| Then per account and month: 6 US dollars for the 3rd to 10th, 3 for the 11th to 100th, 1 from the 101st. Counted by the day; VAT is added | https://docs.zernio.com/pricing/social | true |
+| Posts are not charged for | https://docs.zernio.com/pricing/social | true |
+| A card is needed before the third account: 402 `payment_required` | https://docs.zernio.com/pricing/payment-method-required | true |
+| An example: 5 businesses with both accounts is 10 accounts, 8 of them paid: 48 dollars a month before VAT | — | worked out from the rows above |
+
+## The company and the data
+
+| Fact | source | verified |
+| --- | --- | --- |
+| Run by ZERNIO SOFTWARE SL, Spain | https://zernio.com/dpa | true |
+| Its data agreement applies by itself from the day the terms are accepted. When ScaleX's customer is the controller, Zernio is ScaleX's subprocessor, so ScaleX's own list and privacy page must name it | https://zernio.com/dpa | true (the second half follows from it) |
+| The main database is in London, media storage in Western Europe, operating logs in the United States | https://zernio.com/subprocessors | true |
+| SOC 2 Type II report on request | https://trust.zernio.com | true (Zernio says it; the report was not read) |
+| Meta tokens are encrypted when stored | — | false. Zernio's privacy policy speaks of encrypting sensitive data and names other platforms' tokens, not Meta's |
+| Zernio may suspend an account at once, without notice, for any reason | https://zernio.com/tos | true. ScaleX then says posting is paused and why, and the business's own Meta sign-in, if it has one, still works |
+
+## Not documented, in one place
+
+1. Meta's own confirmation that Zernio's app is approved. Zernio says so; Meta was not found saying it.
+2. The app name on Instagram's sign-in window, and the exact permissions listed there.
+3. Whether the return address must be registered first.
+4. Whether a public media link is copied at once or fetched later.
+5. Whether anyone is told when Facebook refuses the AI label.
+6. What an Instagram post's state reads between Zernio's automatic tries.
+7. Usual time to publish, and time to the first figures.
+8. Whether a second post with the same `externalId` is refused.
+9. Whether taking down covers a Facebook Reel.
+10. A test mode for Instagram and Facebook: none found.
+11. Whether Meta's tokens are encrypted when stored.
+12. Whether the dashboard's key form can limit a key to the three areas ScaleX needs.
+
+Numbers 1, 2 and 3 are settled by the first real sign-in, 4 to 7 by the first
+real post, each after its own recorded approval.

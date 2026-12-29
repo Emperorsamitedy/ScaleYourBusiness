@@ -122,6 +122,28 @@ describe("which accounts are checked", () => {
   });
 });
 
+describe("an account the posting service holds (TASKS-TEDI 144)", () => {
+  it("is there to answer for, with nothing to connect and nothing to read", async () => {
+    const who = await business("instagram_service", "facebook_service");
+    const list = await settingsAccounts(who, NOW);
+    expect(list.map((a) => [a.platform, a.connected, a.posting])).toEqual([
+      ["instagram", false, true],
+      ["facebook", false, true],
+    ]);
+    // "Done" is the owner's word: no platform is asked.
+    const ig = platform({ instagram: {} });
+    expect(await doneSetting(who, "ig_public", { reader: ig.reader, now: NOW })).toBe("right");
+    expect(ig.asked).toEqual([]);
+  });
+
+  it("is read as before where the business has its own sign-in too", async () => {
+    const who = await business("instagram_publish", "instagram_service");
+    const [ig] = await settingsAccounts(who, NOW);
+    expect(ig).toMatchObject({ platform: "instagram", connected: true });
+    expect(ig?.posting).toBeUndefined();
+  });
+});
+
 describe("checking and answering", () => {
   it("keeps what was read as a fact, and what was said as another, each superseded and kept", async () => {
     const who = await business("tiktok_publish");

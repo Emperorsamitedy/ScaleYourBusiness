@@ -138,6 +138,7 @@ import { holdQueuedForPausedConnection, isPausableProvider, resumeAfterReconnect
 import type { ExecutionProvider } from "./providers/fixture";
 import { executionProvider } from "./providers/index";
 import type { MetaPublishProvider } from "./providers/meta";
+import type { PostingServicePublishProvider } from "./providers/posting-service";
 import type { TikTokPublishProvider } from "./providers/tiktok";
 import type { ExecutionProviderId } from "./scopes";
 import { isExecutionProviderId } from "./scopes";
@@ -236,6 +237,8 @@ export interface DueRunOptions {
     meta_publish?: MetaPublishProvider;
     tiktok_publish?: TikTokPublishProvider;
     instagram_publish?: MetaPublishProvider;
+    instagram_service?: PostingServicePublishProvider;
+    facebook_service?: PostingServicePublishProvider;
   } & Partial<Record<ExecutionProviderId, ExecutionProvider>>;
 }
 
@@ -278,6 +281,14 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     ...(opts.providers?.instagram_publish
       ? { instagramProvider: opts.providers.instagram_publish }
       : {}),
+    serviceProviders: {
+      ...(opts.providers?.instagram_service
+        ? { instagram_service: opts.providers.instagram_service }
+        : {}),
+      ...(opts.providers?.facebook_service
+        ? { facebook_service: opts.providers.facebook_service }
+        : {}),
+    },
   });
 
   const conditions = [
@@ -348,6 +359,8 @@ const PAUSED_DETAIL = {
   meta_ads: "The Meta ad connection is paused",
   tiktok_publish: "The TikTok posting connection is paused",
   instagram_publish: "The Instagram sign-in is paused",
+  instagram_service: "Instagram through the posting service is paused",
+  facebook_service: "Facebook through the posting service is paused",
 } as const;
 
 async function accountOf(profileId: string): Promise<string> {

@@ -432,6 +432,32 @@ export function instagramLoginEnv(source: EnvSource = process.env): InstagramLog
   };
 }
 
+/** The posting service (Zernio, TASKS-TEDI 144), as the environment holds it. */
+export interface PostingServiceEnv {
+  /** The team's one key. Server only: never logged, never in an answer. */
+  api_key: string;
+  app_url: string | null;
+}
+
+/**
+ * TASKS-TEDI 144: Instagram and Facebook through a posting service (Zernio),
+ * only when ZERNIO_API_KEY is set. Null otherwise: nothing
+ * of it is offered, listed or read anywhere (specs/posting-service-v1.md).
+ */
+export function postingServiceEnv(source: EnvSource = process.env): PostingServiceEnv | null {
+  const api_key = source.ZERNIO_API_KEY?.trim() ?? "";
+  return api_key === "" ? null : { api_key, app_url: appUrl(source) };
+}
+
+/**
+ * Who may sign in through the posting service. Only the team's marked test
+ * stores, until ScaleX's privacy page and list of processors name the
+ * service; then POSTING_SERVICE_OPEN_TO=everyone. Anything else reads as closed.
+ */
+export function postingServiceOpenToEveryone(source: EnvSource = process.env): boolean {
+  return source.POSTING_SERVICE_OPEN_TO?.trim().toLowerCase() === "everyone";
+}
+
 export type TikTokAuditStatus = "unaudited" | "audited";
 
 /**

@@ -24,6 +24,7 @@ const base: ListRow = {
   card: "instagram_publish",
   changes: false,
   through: null,
+  connect: null,
 };
 
 function draw(
@@ -63,6 +64,15 @@ describe("a platform's row", () => {
     expect(html.match(/<button/g)).toHaveLength(1);
     expect(html).toContain(C.panel.connect);
     expect(html).not.toContain(C.need.no);
+  });
+
+  it("says what is connected where that is a sign-in anyone can do, and only until it is", () => {
+    const words = { connect: C.posting.connect.facebook, id: "facebook", label: "Facebook" };
+    const html = draw(words);
+    expect(html).toContain(">Connect Facebook Page</button>");
+    expect(draw(words, { open: true })).toContain(C.panel.close);
+    expect(draw({ ...words, held: true })).toContain(C.panel.settings);
+    expect(draw({ ...words, held: true })).not.toContain(C.posting.connect.facebook);
   });
 
   it("one of the owner's own can be called not needed until it is connected", () => {

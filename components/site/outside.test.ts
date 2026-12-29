@@ -75,6 +75,9 @@ describe("the page's sentences", () => {
     const tr = await localeTr("en", "outside");
     expect(howText({ platform: "instagram", how: "closed" }, tr)).toContain("connected");
     expect(howText({ platform: "linkedin", how: "closed" }, tr)).not.toContain("connected");
+    // The posting service holds it already and shows no profile (TASKS-TEDI 144).
+    const held = { platform: "instagram", how: "closed", posting: true } as const;
+    expect(howText(held, tr)).not.toContain("connected");
   });
 
   it("names an EU act in the reader's language and a national law as it is called", async () => {

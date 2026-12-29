@@ -1373,10 +1373,17 @@ export const connectAttempts = pgTable(
     account_id: uuid("account_id")
       .notNull()
       .references(() => accounts.id, { onDelete: "cascade" }),
-    /** A ProviderId with a one-button way: "square", "stripe", "shopify", "woocommerce". */
+    /**
+     * A ProviderId with a one-button way: "square", "stripe", "shopify",
+     * "woocommerce"; or "instagram_service"/"facebook_service", the sign-ins
+     * through the posting service (TASKS-TEDI 144).
+     */
     provider: text("provider").notNull(),
     nonce_hash: text("nonce_hash").notNull(),
-    /** The shop's address the sign-in is for (Shopify, WooCommerce); null elsewhere. */
+    /**
+     * The shop's address the sign-in is for (Shopify, WooCommerce); for the
+     * posting service the sign-in's own ids there, no secret. Null elsewhere.
+     */
     target: text("target"),
     /** AES-256-GCM (lib/connectors/secrets.ts), WooCommerce only, until the row is claimed. */
     encrypted_handoff: text("encrypted_handoff"),

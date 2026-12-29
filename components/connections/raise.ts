@@ -3,6 +3,7 @@
 // permission belongs to which account is lib/execution/raises.ts's.
 
 import type { ExecutionProviderId } from "../../lib/execution/scopes";
+import { SERVICE_ID, readPostingReturn } from "./posting";
 
 /** The write consents this screen asks for; the rest are approved one by one, elsewhere. */
 export type WriteCardId = Extract<
@@ -10,6 +11,8 @@ export type WriteCardId = Extract<
   | "meta_ads"
   | "meta_publish"
   | "instagram_publish"
+  | "instagram_service"
+  | "facebook_service"
   | "tiktok_publish"
   | "tiktok_ads"
   | "shopify_write"
@@ -55,6 +58,22 @@ export const WRITE_CARDS: Readonly<Record<WriteCardId, WriteCard>> = {
     name: "Instagram",
     row: "instagram",
     reads: "none",
+  },
+  // The same two platforms through the posting service, while the business has
+  // no sign-in of its own there: one card stands in the row (posting.ts).
+  instagram_service: {
+    title: "cn-posting-instagram-title",
+    grant: "posting-instagram",
+    name: "Instagram",
+    row: "instagram",
+    reads: "together",
+  },
+  facebook_service: {
+    title: "cn-posting-facebook-title",
+    grant: "posting-facebook",
+    name: "Facebook",
+    row: "facebook",
+    reads: "together",
   },
   tiktok_publish: {
     title: "cn-tiktok-title",
@@ -141,6 +160,8 @@ const RETURNS: Readonly<Record<string, WriteCardId>> = {
 export function returnCard(search: string): WriteCardId | null {
   const q = new URLSearchParams(search);
   if (q.has("meta")) return metaReturnCard(q.get("provider"));
+  const posting = readPostingReturn(search);
+  if (posting !== null) return posting.platform === null ? null : SERVICE_ID[posting.platform];
   const back = Object.keys(RETURNS).find((key) => q.has(key));
   return back === undefined ? null : (RETURNS[back] ?? null);
 }

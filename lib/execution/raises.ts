@@ -22,6 +22,10 @@ export const RAISES = {
 export const NO_READ_SIDE = {
   fixture: "proven in tests, never offered",
   fixture_site: "proven in tests, never offered",
+  instagram_service:
+    "Instagram is connected by this consent itself; the service gives reading and posting together",
+  facebook_service:
+    "the Page is connected by this consent itself; the service gives reading and posting together",
   tiktok_publish: "TikTok is connected by this consent itself; nothing reads it before",
   tiktok_ads: "TikTok gives reading and changing together, so the one consent is all of it",
   google_business_reviews:

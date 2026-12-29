@@ -40,6 +40,8 @@ import {
   parseWhatsAppTemplates,
   phoneRecordingKeepDays,
   sessionDRealWritesOn,
+  postingServiceEnv,
+  postingServiceOpenToEveryone,
   tiktokAdsMissing,
   tiktokAuditStatus,
   tiktokPostingEnv,
@@ -195,6 +197,10 @@ const LINKS = {
   tiktokDevelopers: {
     label: "TikTok for Developers → Manage apps → the ScaleX app",
     href: "https://developers.tiktok.com/",
+  },
+  postingService: {
+    label: "Zernio",
+    href: "https://zernio.com/",
   },
   tiktokBusiness: {
     label: "TikTok API for Business → My Apps → the app",
@@ -1833,6 +1839,34 @@ function tiktokPostingGroup(env: ReadinessEnv): ReadinessGroup {
   };
 }
 
+/** TASKS-TEDI 144: Instagram and a Page without a Meta app of the business's or ScaleX's own. */
+function postingServiceGroup(env: ReadinessEnv): ReadinessGroup {
+  const name = "ZERNIO_API_KEY";
+  // postingServiceEnv is what the card, the engine and the daily job ask.
+  const key =
+    postingServiceEnv(env) !== null
+      ? item(
+          name,
+          "ready",
+          postingServiceOpenToEveryone(env)
+            ? "It is set and open to every business, so anyone can sign in to Instagram and a Facebook Page through the posting service. Real posts still wait for SESSION_D_REAL_WRITES."
+            : "It is set, for marked test stores only: they can sign in to Instagram and a Facebook Page through the posting service. Set POSTING_SERVICE_OPEN_TO=everyone once the privacy page names the service. Real posts still wait for SESSION_D_REAL_WRITES. The first sign-in shows whether the service takes the key.",
+          LINKS.postingService,
+        )
+      : item(
+          name,
+          "off",
+          "It isn't set, so nothing about the posting service is shown to anyone. Make a key in the service's dashboard to post to Instagram and Facebook without Meta's own review.",
+          LINKS.postingService,
+        );
+  return {
+    key: "posting_service",
+    step: "Posting service · TEDI 144",
+    title: "Instagram and Facebook through a posting service",
+    items: [key],
+  };
+}
+
 function tiktokAdsGroup(env: ReadinessEnv): ReadinessGroup {
   const missing = tiktokAdsMissing(env);
   const chosen = missing.length < 3;
@@ -2110,6 +2144,7 @@ export function launchReadiness(env: ReadinessEnv, facts: ReadinessFacts): Readi
     campaignGroup(env, facts),
     metaGroup(env),
     videoGroup(env),
+    postingServiceGroup(env),
     tiktokPostingGroup(env),
     googleAdsGroup(env),
     tiktokAdsGroup(env),

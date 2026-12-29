@@ -337,6 +337,10 @@ describe("the design's derived lines — only from the action's own data", () =>
     expect(shortReversibility({ level: "easy" })).toBe("easy to undo");
     expect(shortReversibility(null)).toBe("irreversible");
     expect(shortReversibility({ level: "whenever" })).toBe("irreversible");
+    // What says so itself is irreversible in the list too, as it is in the sheet.
+    expect(shortReversibility({ level: "hard" }, undefined, { irreversible: true })).toBe(
+      "irreversible",
+    );
   });
 });
 

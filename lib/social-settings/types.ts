@@ -28,7 +28,10 @@ export interface SettingsAccount {
   platform: SettingPlatform;
   handle: string | null;
   url: string | null;
+  /** ScaleX can read its settings through the connection. */
   connected: boolean;
+  /** Connected for posting only (the posting service): its settings are the owner's to answer. */
+  posting?: boolean;
   /** When ScaleX last read it through the connection. */
   read_at: string | null;
   /** The last read gave nothing back. */

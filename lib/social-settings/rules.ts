@@ -204,6 +204,8 @@ export interface AccountGiven {
   handle: string | null;
   url: string | null;
   connected: boolean;
+  /** Connected for posting only: nothing of it can be read, and there is nothing to connect. */
+  posting?: boolean;
   seen: SeenAccount | null;
   failed: boolean;
 }

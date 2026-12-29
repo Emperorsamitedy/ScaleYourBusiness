@@ -6,6 +6,8 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { ledgerEntries, measurementPlans, ownerNotices, promotionRequests } from "../../db/schema";
+import { postingServiceEnv, postingServiceOpenToEveryone } from "../env";
+import { isPostingServiceProvider } from "../execution/posting-service-route";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import type { Caps } from "./caps";
 import { capsOf } from "./caps";
@@ -15,6 +17,7 @@ import type { Eligibility } from "./promotion";
 import { eligibility } from "./promotion";
 import type { StandingRule } from "./standing-rules";
 import { dueForRenewal, standingRulesOf } from "./standing-rules";
+import { isTestStore } from "./test-store";
 
 export interface LadderRow {
   capability: string;
@@ -69,7 +72,13 @@ export async function ladderOverview(
   const ceiling = await stationCeiling(profileId);
   const rows: LadderRow[] = [];
   // The in-repo fixtures exist for tests; an owner never sees them.
-  for (const capability of CAPABILITIES.filter((c) => !c.startsWith("fixture"))) {
+  // Where the posting service isn't open its two ways to post don't exist (TASKS-TEDI 144).
+  const service =
+    postingServiceEnv() !== null &&
+    (postingServiceOpenToEveryone() || (await isTestStore(profileId)));
+  for (const capability of CAPABILITIES.filter(
+    (c) => !c.startsWith("fixture") && (service || !isPostingServiceProvider(c)),
+  )) {
     const station = await stationOf(profileId, capability, db, now);
     const mine = [...standing.values()].filter((e) => e.provider === capability);
     const real = mine.filter((e) => !e.shadow);

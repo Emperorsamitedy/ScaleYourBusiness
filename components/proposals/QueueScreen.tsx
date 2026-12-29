@@ -1559,7 +1559,7 @@ export function QueueScreen() {
                               range: rangeWords(range, locale),
                             })} · `
                           : ""}
-                        {shortReversibility(p.reversibility, tr)}
+                        {shortReversibility(p.reversibility, tr, p.action.detail)}
                       </span>
                       {valueTop !== undefined && range && (
                         <ValueBar

@@ -2547,7 +2547,9 @@
         "shopify_write": "Lower prices, change page text and make bundles you approve",
         "google_business_reviews": "Read your reviews. Post the replies and opening hours you approve",
         "google_ads": "Read your campaigns. Pause them and change budgets, as you approve",
-        "email_campaign": "Send the campaign emails you approve"
+        "email_campaign": "Send the campaign emails you approve",
+        "instagram_service": "Post what you approve. Read how each post did",
+        "facebook_service": "Post what you approve. Read how each post did"
       },
       "may": {
         "meta_ads": "May create and pause ads and change budgets, with your yes each time",
@@ -2558,7 +2560,9 @@
         "shopify_write": "May lower prices, change page text and make bundles, with your yes each time",
         "google_business_reviews": "Reads your reviews. May post replies and opening hours, with your yes each time",
         "google_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
-        "email_campaign": "May send campaign emails, with your yes each time"
+        "email_campaign": "May send campaign emails, with your yes each time",
+        "instagram_service": "May post, with your yes each time. Reads how each post did",
+        "facebook_service": "May post, with your yes each time. Reads how each post did"
       }
     },
     "need": {
@@ -2925,6 +2929,9 @@
         "email": {
           "a": "ScaleX may email customers who agreed to hear from you, under your business name.",
           "b": "A sent email can't be recalled."
+        },
+        "facebook_service": {
+          "a": "ScaleX may post to your Facebook Page, and ask Facebook to take those posts down."
         }
       },
       "limit": {
@@ -2934,7 +2941,8 @@
         "tiktok_posting": "For now, TikTok needs your account set to private, and only you can see the posts.",
         "tiktok_ads": "ScaleX never touches billing or payment methods.",
         "google_ads": "Google's permission covers more than this. ScaleX uses only this part.",
-        "google": "Google's permission covers more than this. ScaleX uses only this part."
+        "google": "Google's permission covers more than this. ScaleX uses only this part.",
+        "facebook_service": "It must be a Page, not your personal profile."
       }
     },
     "write": {
@@ -3714,6 +3722,14 @@
         "allow": "Allow everything {platform} asks about. You then come back here.",
         "code": "{platform} emails you a code. Open that inbox first: ScaleX waits ten minutes.",
         "pick": "If there are several to choose from, pick the one ScaleX should read."
+      },
+      "instagram_service": {
+        "gives": "Posts you approve go out on Instagram without you opening it.",
+        "ready": "your Instagram login, for a professional account."
+      },
+      "facebook_service": {
+        "gives": "Posts you approve go out on your Facebook Page without you opening it.",
+        "ready": "a Facebook login with full control of your Page."
       }
     },
     "keyKind": {
@@ -3770,7 +3786,9 @@
         "google_ads": "Your spend and results are read within a day, then once a day.",
         "google_business_reviews": "Your reviews are read within a day, then once a day.",
         "own_app_meta_ads": "From now on, the ad changes you approve are made for you.",
-        "own_app_shopify_write": "From now on, the shop changes you approve are made for you."
+        "own_app_shopify_write": "From now on, the shop changes you approve are made for you.",
+        "instagram_service": "From now on, posts you approve go out by themselves.",
+        "facebook_service": "From now on, posts you approve go out by themselves."
       }
     },
     "guides": {
@@ -4884,6 +4902,42 @@
         "access": "Access Management",
         "property": "Property details",
         "settings": "Settings"
+      },
+      "posting": {
+        "late": {
+          "do": "More time passed than the sign-in allows, or the window changed. Press the button in ScaleX again and stay in the same window, not a private one."
+        },
+        "ig": {
+          "asked": {
+            "says": "Instagram asks you to switch to a professional account.",
+            "do": "Do it there and go on. If you end up on Instagram, come back to ScaleX and press the button again."
+          },
+          "permissions": {
+            "expect": "The posting service’s name, your account’s name, and what it asks for: posting and reading results."
+          }
+        },
+        "fb": {
+          "sign_in": {
+            "then": "The name Social Media Connector and your own name."
+          },
+          "go_on": {
+            "expect": "The name Social Media Connector and your own name. If it is someone else’s name, sign out of Facebook first."
+          },
+          "permissions": {
+            "expect": "Lists of what the posting service may use and do. Your Pages are in one of them.",
+            "do": "Tick your shop’s Page. Leave everything else on and go on to the end.",
+            "then": "The posting service’s page, with your Pages.",
+            "portfolio": {
+              "when": "Your Page belongs to a business portfolio at Meta.",
+              "do": "Go back to ScaleX, tick the line about it above the button, and sign in again."
+            }
+          },
+          "account": {
+            "name": "Choose the Page",
+            "expect": "The posting service’s page, with the Pages you ticked.",
+            "do": "Choose your shop’s Page and confirm it."
+          }
+        }
       }
     },
     "card": {
@@ -5038,6 +5092,56 @@
         "too_many": "Lex has looked at as many pictures as it can today. Try again tomorrow.",
         "not_allowed": "Only an owner can do this. Sign in as one and try again.",
         "unavailable": "Lex couldn’t look just now. Try again in a minute."
+      }
+    },
+    "posting": {
+      "connect": {
+        "instagram": "Connect Instagram",
+        "facebook": "Connect Facebook Page"
+      },
+      "who": {
+        "instagram": "You sign in on Instagram's own page. ScaleX posts through Zernio, a posting service that works with Instagram, so that page names the service.",
+        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector."
+      },
+      "connectedAs": "{platform} is connected as {who}.",
+      "connected": "{platform} is connected.",
+      "waits": "Approved posts wait until posting is switched on in ScaleX.",
+      "cancelled": "You stopped on {platform}'s page. Nothing was connected.",
+      "fact": {
+        "as": "connected as",
+        "through": "posts go through",
+        "down": "taking a post down",
+        "canDown": "ScaleX asks {platform} to do it",
+        "noDown": "only in the {platform} app"
+      },
+      "disconnectAsk": "ScaleX stops posting to {platform}. Posts already there stay.",
+      "disconnected": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
+      "disconnecting": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is.",
+      "portfolio": "My Page belongs to a business portfolio at Meta",
+      "otherWay": "Connect without Zernio",
+      "leftover": "Zernio still has a sign-in for {platform}. Posts now go through your own sign-in.",
+      "reason": {
+        "start_here": "Start with the button in the row of Instagram or Facebook. Nothing was sent.",
+        "signed_out": "You were signed out of ScaleX. Nothing was connected. Press the button to start again.",
+        "owner_only": "Only an owner can give or take back this permission. Nothing was sent.",
+        "word": "The word didn't match. Type it as shown, then press the button again.",
+        "already_connected": "{platform} is connected already. To use another account, disconnect this one first.",
+        "own_sign_in": "Your own sign-in already posts to {platform}. There is nothing more to do.",
+        "start_again": "That sign-in ran out or was used already. Start again and stay in the same window.",
+        "foreign": "That sign-in was started by another person or for another business. Start again from here.",
+        "not_finished": {
+          "instagram": "The sign-in stopped before the end. If Instagram asked for a professional account, switch yours first, then start again.",
+          "facebook": "The sign-in stopped before the end. Start again and choose your Page on the last page."
+        },
+        "no_pages": "Facebook showed no Page you can use. If yours belongs to a business portfolio at Meta, tick that below and start again. No Page yet? The set-up guide in this row has what to type.",
+        "permissions": "Something ScaleX needs was switched off. Start again and leave everything on.",
+        "refused": {
+          "instagram": "Instagram didn't connect this account. It must be a professional one: check yours, then start again.",
+          "facebook": "Facebook didn't connect the Page. Sign in as someone with full control of it, then start again."
+        },
+        "later": "Zernio can't take the sign-in right now. Nothing was connected. Try again in a few minutes.",
+        "internal": "Something went wrong on our side. Nothing was connected.",
+        "generic": "The sign-in didn't finish. Nothing was connected."
       }
     }
   },
@@ -7623,7 +7727,8 @@
       "yes": "Yes, withdraw it",
       "keep": "Keep it",
       "button": "Withdraw",
-      "done": "Withdrawn from {platform}."
+      "done": "Withdrawn from {platform}.",
+      "noDelete": "Instagram doesn't let ScaleX delete a post made this way. To take it down, delete it in the Instagram app."
     },
     "action": {
       "decide": "Decide in the queue",
@@ -11990,7 +12095,9 @@
       "email_campaign": "Campaign email",
       "google_business_reviews": "Google Business Profile",
       "tiktok_publish": "TikTok posting",
-      "instagram_publish": "Instagram posting (signed in with Instagram)"
+      "instagram_publish": "Instagram posting (signed in with Instagram)",
+      "instagram_service": "Instagram posting (through a posting service)",
+      "facebook_service": "Facebook posting (through a posting service)"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -12173,7 +12280,8 @@
         "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connected platforms.",
         "tiktokScope": "TikTok says the account no longer allows ScaleX to post. Reconnect TikTok on Connected platforms.",
         "tiktokGrant": "TikTok''s sign-in no longer matches what you agreed to, so ScaleX stopped using it. Reconnect TikTok on Connected platforms.",
-        "instagramLapsed": "Instagram''s sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connected platforms."
+        "instagramLapsed": "Instagram''s sign-in expired or was withdrawn, so nothing was posted. Sign in with Instagram again on Connected platforms.",
+        "serviceSignInEnded": "{platform} asks for a new sign-in, and nothing is posted there until then. Sign in again on Connected platforms."
       },
       "consent": {
         "metaPage": "ScaleX may publish posts to the Page you choose, and delete them again when you withdraw one.",
@@ -12183,6 +12291,9 @@
         "tiktokNoDelete": "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
         "instagramPost": "ScaleX may publish posts and Reels to the Instagram account you sign in with, each one only after you approve it.",
         "instagramNoDelete": "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+        "serviceInstagram": "ScaleX may publish pictures and videos to the Instagram account you sign in with, each one only after you approve it. They go out through Zernio, a posting service that works with Instagram.",
+        "serviceFacebook": "ScaleX may publish posts, pictures and videos to the Facebook Page you choose, each one only after you approve it. They go out through Zernio, a posting service that works with Facebook.",
+        "serviceFacebookDown": "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
         "metaAds": "ScaleX may pause, resume or change the daily budget of campaigns, and create new campaigns, ad sets, creatives and ads paused, from posts you approve. ScaleX will never touch billing or payment methods.",
         "tiktokAdsRead": "ScaleX reads each campaign's daily spend and the website purchases TikTok attributes to it, once a day.",
         "tiktokAdsChange": "ScaleX may pause, resume or change the daily budget of a campaign, each time only after you approve it. TikTok gives this together with reading, so ScaleX holds it as a separate consent you can revoke.",
@@ -12512,8 +12623,8 @@
         "email": "emails aren't sent through ScaleX yet",
         "kind": "a {kind} isn't published",
         "channel": "ScaleX can't publish to {channel}: only to a Facebook Page, an Instagram account or a TikTok account you connect",
-        "connect": "connect Meta publishing on Connected platforms to publish this to {platform}",
-        "noInstagram": "the Meta connection has no Instagram account: reconnect with its id to publish there",
+        "connect": "connect {platform} on Connected platforms to publish this there",
+        "noInstagram": "the Meta connection has no Instagram account: connect Instagram on Connected platforms to publish there",
         "needsMedia": "{platform} needs an image or a video, and this item has none yet",
         "png": "Instagram takes JPEG images only, and this item's image is a PNG",
         "noDate": "it has no date to go out on",
@@ -12878,6 +12989,8 @@
       "meta_publish": "Facebook and Instagram posts",
       "tiktok_publish": "TikTok posts",
       "instagram_publish": "Instagram posts (signed in with Instagram)",
+      "instagram_service": "Instagram posts (through a posting service)",
+      "facebook_service": "Facebook posts (through a posting service)",
       "meta_ads": "Facebook and Instagram ads",
       "tiktok_ads": "TikTok ads",
       "google_ads": "Google Ads",

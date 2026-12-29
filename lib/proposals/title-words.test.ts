@@ -498,6 +498,7 @@ describe("the catalogue's English is what the code writes", () => {
       "lib/assistant/proposal.ts", // passes on what it is given
       "lib/proposals/service.ts", // passes on what it is given
       "lib/content/readback-fixture.ts", // test data
+      "lib/content/posting-service-fixture.ts", // test data
     ];
     const lib = join(process.cwd(), "lib");
     const writers = readdirSync(lib, { recursive: true, encoding: "utf8" })

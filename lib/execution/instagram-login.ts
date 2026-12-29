@@ -53,6 +53,7 @@ import {
   credentialFromGrant,
   parseInstagramCredential,
 } from "./providers/instagram";
+import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
 export const INSTAGRAM_PHRASE = CONSENT_WORD;
@@ -543,11 +544,19 @@ export async function consentToInstagramPosting(args: {
       }),
     );
   }
-  return { connection, consent_hash, proposed: await proposeWaiting(profile.id, args.accountId) };
+  return {
+    connection,
+    consent_hash,
+    proposed: await proposeWaiting(profile.id, args.accountId, INSTAGRAM_PROVIDER),
+  };
 }
 
 /** After the consent: offer every waiting draft for publishing. Logged, never thrown. */
-async function proposeWaiting(profileId: string, accountId: string): Promise<number> {
+export async function proposeWaiting(
+  profileId: string,
+  accountId: string,
+  provider: ExecutionProviderId,
+): Promise<number> {
   try {
     const waiting = await db
       .select({ id: contentItems.id })
@@ -571,7 +580,7 @@ async function proposeWaiting(profileId: string, accountId: string): Promise<num
       JSON.stringify({
         event: "consent_publish_proposals_failed",
         account_id: accountId,
-        provider: INSTAGRAM_PROVIDER,
+        provider,
         ...logSafeError(error),
       }),
     );

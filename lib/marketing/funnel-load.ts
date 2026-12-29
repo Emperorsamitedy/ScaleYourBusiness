@@ -203,7 +203,13 @@ async function loadViews(
           eq(connections.account_id, accountId),
           eq(connections.purpose, "execute"),
           eq(connections.status, "connected"),
-          inArray(connections.provider, ["meta_publish", "instagram_publish", "tiktok_publish"]),
+          inArray(connections.provider, [
+            "meta_publish",
+            "instagram_publish",
+            "tiktok_publish",
+            "instagram_service",
+            "facebook_service",
+          ]),
         ),
       )
       .limit(1);
@@ -237,11 +243,13 @@ async function loadViews(
         eq(connections.account_id, accountId),
         eq(connections.purpose, "execute"),
         eq(connections.status, "connected"),
-        inArray(connections.provider, Object.values(POST_READER)),
+        inArray(connections.provider, Object.values(POST_READER).flat()),
       ),
     );
   return posts.some((p) =>
-    readers.some((c) => p.platform !== null && c.provider === POST_READER[p.platform]),
+    readers.some(
+      (c) => p.platform !== null && (POST_READER[p.platform] ?? []).includes(c.provider),
+    ),
   )
     ? "soon"
     : "not_read";

@@ -6,6 +6,10 @@ import { describe, expect, it } from "vitest";
 import type { WantedPlatform } from "../../lib/connectors/wanted";
 import { PLATFORMS, NAMED_PLATFORMS } from "../../lib/connectors/named-tools";
 import type { Raise } from "../../lib/execution/raises";
+import type { PostingCard } from "../../lib/execution/posting-service-login";
+import type { PostingPlatform } from "./posting";
+import { SERVICE_ID } from "./posting";
+import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS } from "./raise";
 import type { ListInput, ListRow } from "./rows";
 import {
@@ -17,6 +21,7 @@ import {
   listRows,
   pageParts,
   showsChanges,
+  standingCard,
 } from "./rows";
 import type { Connection, ProviderOption } from "./types";
 import type { CnTr } from "./words";
@@ -69,6 +74,7 @@ const list = (over: Partial<ListInput> = {}): ListRow[] =>
       gads: { ...off, last_read: null },
       ttads: { ...off, last_read: null },
       email: { connection: null },
+      posting: [],
       shown: new Set(),
       wanted: [],
       ...over,
@@ -90,6 +96,92 @@ const want = (id: string, state: WantedPlatform["state"]): WantedPlatform => ({
 });
 const ids = (rows: readonly { id: string }[]) => rows.map((r) => r.id);
 
+const isService = (id: string) => (Object.values(SERVICE_ID) as string[]).includes(id);
+const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): PostingCard => ({
+  platform,
+  name: platform === "instagram" ? "Instagram" : "Facebook",
+  state: "not_connected",
+  route: null,
+  as: null,
+  connection_id: null,
+  connected_at: null,
+  trouble: null,
+  next: "sign_in",
+  can_take_down: platform === "facebook",
+  consent: [],
+  ...over,
+});
+const on: Partial<PostingCard> = { state: "connected", route: "service", connection_id: "s1" };
+
+describe("Instagram and a Facebook Page through the posting service (TASKS-TEDI 144)", () => {
+  const both = [card("instagram"), card("facebook")];
+
+  it("each row has its own words on its button while nothing is connected there", () => {
+    const rows = list({ posting: both });
+    expect(row(rows, "instagram")).toMatchObject({
+      card: "instagram_service",
+      connect: "posting.connect.instagram",
+      held: false,
+      through: null,
+    });
+    expect(row(rows, "facebook")).toMatchObject({
+      card: "facebook_service",
+      connect: "posting.connect.facebook",
+      held: false,
+    });
+    // Without the service nothing of it is there.
+    expect(row(list(), "instagram")).toMatchObject({ card: "instagram_publish", connect: null });
+  });
+
+  it("the business's own sign-in comes first, also one that waits to be put right", () => {
+    const meta = { provider: "meta_publish", status: "connected" } as const;
+    const own = list({
+      posting: [card("instagram", { route: "own" }), card("facebook", { route: "own" })],
+      writes: [meta],
+      metaHasInstagram: true,
+    });
+    expect(row(own, "facebook")).toMatchObject({ card: "meta_publish", connect: null });
+    expect(row(own, "instagram").through).toBe("facebook");
+    const paused = list({ posting: both, writes: [{ ...meta, status: "paused" }] });
+    expect(row(paused, "facebook")).toMatchObject({ card: "meta_publish", broken: true });
+    // The Page's own sign-in without its Instagram: Instagram connects by itself.
+    const page = list({ posting: both, writes: [meta] });
+    expect(row(page, "instagram").card).toBe("instagram_service");
+  });
+
+  it("connected through the service it is connected, and asks for a new sign-in when it must", () => {
+    const rows = list({
+      posting: [
+        card("instagram", on),
+        card("facebook", { ...on, state: "sign_in_again", route: null }),
+      ],
+    });
+    expect(row(rows, "instagram")).toMatchObject({ held: true, broken: false });
+    expect(row(rows, "facebook")).toMatchObject({ held: true, broken: true });
+    expect(row(rows, "facebook").card).toBe("facebook_service");
+  });
+
+  it("an address naming either way in opens the one that stands", () => {
+    const none = { instagram: false, facebook: false };
+    const at = (id: WriteCardId, ownHeld = none, posting: PostingCard[] = both) =>
+      standingCard(id, { posting, ownHeld });
+    expect(at("meta_publish")).toBe("facebook_service");
+    expect(at("instagram_publish")).toBe("instagram_service");
+    expect(at("facebook_service", { ...none, facebook: true })).toBe("meta_publish");
+    expect(at("instagram_service", none, [])).toBe("instagram_publish");
+    expect(at("shopify_write")).toBe("shopify_write");
+  });
+
+  it("its return lands in its own row", () => {
+    expect(landing("?posting=error&platform=facebook&reason=no_pages")).toEqual({
+      row: "facebook",
+      card: "facebook_service",
+      form: false,
+      bring: "card",
+    });
+  });
+});
+
 describe("one row for each platform", () => {
   it("lists none twice, whatever is connected and named", () => {
     const rows = list({
@@ -108,7 +200,11 @@ describe("one row for each platform", () => {
 
   it("every permission stands in the row of its own platform", () => {
     const rows = list();
-    for (const id of WRITE_CARD_IDS) expect(row(rows, WRITE_CARDS[id].row).card, id).toBe(id);
+    const through = list({ posting: [card("instagram"), card("facebook")] });
+    for (const id of WRITE_CARD_IDS) {
+      const at = isService(id) ? through : rows;
+      expect(row(at, WRITE_CARDS[id].row).card, id).toBe(id);
+    }
     expect(row(rows, "stripe").card).toBeNull();
   });
 

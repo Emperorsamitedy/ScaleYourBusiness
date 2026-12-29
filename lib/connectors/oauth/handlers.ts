@@ -61,7 +61,7 @@ const failed = (
  * the platforms move a person on between addresses of theirs. The link is for
  * a browser that doesn't leave by itself.
  */
-function leaveFor(url: string): NextResponse {
+export function leaveFor(url: string): NextResponse {
   const to = escapeHtml(url);
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="0;url=${to}"><title>ScaleX</title></head><body><a href="${to}">${escapeHtml(new URL(url).host)}</a></body></html>`;
   return new NextResponse(html, {

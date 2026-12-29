@@ -70,7 +70,7 @@ import {
 import { contentQueue } from "../content/produce";
 import { proposeCustomKnowledge, listKnowledge } from "../crm/knowledge";
 import { ensureSupportSettings, setNotifyOwner, setReplyHours } from "../crm/support-settings";
-import { haltExecutions, haltState } from "../execution/engine";
+import { haltExecutions, haltState, takeBackFromService } from "../execution/engine";
 import type { OpenPeriod, OpeningSchedule, ScheduleLlm, Weekday } from "../hours/schedule";
 import {
   HOURS_KEY,
@@ -1751,6 +1751,10 @@ export async function confirmChange(args: {
   if (outcome === null) {
     const [now] = await db.select().from(assistantChanges).where(eq(assistantChanges.id, row.id));
     return now as AssistantChangeRow;
+  }
+  // The stop has committed: what still waits at the posting service is asked back (TASKS-TEDI 144).
+  if (row.kind === "stop" && outcome.row.status === "applied") {
+    await takeBackFromService(args.accountId);
   }
   // Validation reads committed rows, so it runs after the commit (P0-81).
   for (const key of outcome.validate) await runFieldValidation(args.profileId, key);

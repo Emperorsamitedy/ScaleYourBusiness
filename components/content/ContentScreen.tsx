@@ -90,6 +90,7 @@ import {
   performanceBars,
   performanceLine,
   platformWord,
+  noWithdraw,
   publishLine,
   stateWord,
   tileMedia,
@@ -154,6 +155,8 @@ interface ContentItem {
   platform_url: string | null;
   published_at: string | null;
   publish_proposal_id: string | null;
+  /** Its id at the posting service, when it went out that way. */
+  publish_attempt?: { service_post_id?: string } | null;
   last_error: string | null;
   /** P3-24b: set when the item waits for a paused connection to be reconnected. */
   paused_connection_id?: string | null;
@@ -191,6 +194,7 @@ type State =
       evidenceWords: Record<string, string>;
       /** L-4c: the items whose note Connections fixes — a flag from the server, not a word match. */
       publishConnect: readonly string[];
+      connectAt: Readonly<Record<string, string>>;
       /** The Session D real-write gate: false until the two-week test completes. */
       realWrites: boolean;
       /** YYYY-MM-DD the watch ends, while it runs: nothing is proposed before then (rule 15). */
@@ -409,6 +413,7 @@ export function ContentScreen() {
       publish_notes?: Record<string, string>;
       evidence_words?: Record<string, string>;
       publish_connect?: string[];
+      connect_at?: Record<string, string>;
       real_writes?: boolean;
       watching_until?: string | null;
       performance?: Record<string, PerformanceLike>;
@@ -444,6 +449,7 @@ export function ContentScreen() {
       publishNotes: content.publish_notes ?? {},
       evidenceWords: content.evidence_words ?? {},
       publishConnect: content.publish_connect ?? [],
+      connectAt: content.connect_at ?? {},
       realWrites: content.real_writes === true,
       watchingUntil: content.watching_until ?? null,
       performance: content.performance ?? {},
@@ -1231,8 +1237,12 @@ export function ContentScreen() {
                 {open.status === "published" && open.platform === "tiktok" && (
                   <p className="ct-why">{tr("tiktok.noDelete")}</p>
                 )}
+                {open.status === "published" && noWithdraw(open) && (
+                  <p className="ct-why">{tr("withdraw.noDelete")}</p>
+                )}
                 {open.status === "published" &&
                   open.platform !== "tiktok" &&
+                  !noWithdraw(open) &&
                   (s.confirmWithdraw === open.id ? (
                     <>
                       <button
@@ -1374,12 +1384,18 @@ export function ContentScreen() {
                   </Link>
                 )}
                 {open.status === "failed" && open.paused_connection_id && (
-                  <Link className="prop-btn" href="/connections">
+                  <Link
+                    className="prop-btn"
+                    href={s.connectAt[open.platform ?? ""] ?? "/connections"}
+                  >
                     {tr("action.reconnect")} <span aria-hidden="true">→</span>
                   </Link>
                 )}
                 {s.publishConnect.includes(open.id) && (
-                  <Link className="prop-btn" href="/connections">
+                  <Link
+                    className="prop-btn"
+                    href={s.connectAt[open.platform ?? ""] ?? "/connections"}
+                  >
                     {tr("action.connections")} <span aria-hidden="true">→</span>
                   </Link>
                 )}

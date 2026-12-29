@@ -413,6 +413,10 @@
   margin: 0;
   overflow-wrap: anywhere;
 }
+.cn-facts dd a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
 .cn-scope {
   font-family: var(--f-fig);
   font-size: 13px;
@@ -508,6 +512,21 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 6px;
+}
+/* One line to tick, beside its box. */
+.cn-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-size: 14px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.cn-check input {
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 .cn-field-label {
   font-family: var(--f-mono);
@@ -662,7 +681,16 @@
   font-size: 14px;
   line-height: 1.5;
 }
-.cn-part > .cn-change-line + .prop-btn {
+.cn-part > .cn-change-line + :is(.prop-btn, .cn-acts) {
+  margin-top: 12px;
+}
+/* The other way to connect the same platform: closed until asked for. */
+.cn-own-way > .ghost {
+  min-height: 44px;
+  margin-top: 6px;
+  padding-inline: 0;
+}
+.cn-own-way > div > :is(.cn-write, .cn-change) {
   margin-top: 12px;
 }
 /* With nothing else in the row, its own button closes it: one is enough. */
@@ -890,6 +918,15 @@
   }
 }
 @media (max-width: 479px) {
+  /* A long name on a button goes on two lines: the words beside it keep their room. */
+  .cn-act .prop-btn,
+  .cn-write-head .prop-btn {
+    max-width: 150px;
+    height: auto;
+    padding-block: 6px;
+    white-space: normal;
+    line-height: 1.3;
+  }
   .cn-map-pick {
     flex-direction: column;
   }

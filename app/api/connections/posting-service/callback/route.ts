@@ -1,0 +1,60 @@
+// GET /api/connections/posting-service/callback — the sign-in, step 2 (TASKS-TEDI 144).
+//
+// The posting service sends the owner back here. The cookie is cleared and
+// the state spent whatever happens. What was connected is asked of the
+// service, never read from this address; then the consent is written.
+
+import { cookies } from "next/headers";
+import { type NextRequest, NextResponse } from "next/server";
+import { resolveAccess } from "../../../../../lib/auth/access";
+import { requireRole } from "../../../../../lib/auth/roles";
+import { postingServiceEnv } from "../../../../../lib/env";
+import {
+  POSTING_SERVICE_NONCE_COOKIE,
+  STATE_PARAM,
+  completePostingServiceLogin,
+  postingServiceCookieOptions,
+  postingServiceOrigin,
+  postingServiceReturnUrl,
+} from "../../../../../lib/execution/posting-service-login";
+
+/** The consent offers every waiting draft for publishing before it answers. */
+export const maxDuration = 60;
+
+export async function GET(request: NextRequest): Promise<NextResponse> {
+  const env = postingServiceEnv();
+  if (env === null) return NextResponse.json({ error: "not found" }, { status: 404 });
+  const origin = postingServiceOrigin(env, new URL(request.url).origin);
+  const go = (to: string): NextResponse => {
+    const response = NextResponse.redirect(to, 303);
+    response.cookies.set(POSTING_SERVICE_NONCE_COOKIE, "", postingServiceCookieOptions(origin, 0));
+    return response;
+  };
+  const q = request.nextUrl.searchParams;
+  const store = await cookies();
+  const session = (await resolveAccess())?.session ?? null;
+  // Write access is the owner's own consent (rule 13).
+  if (session && requireRole(session, "write_access.manage")) {
+    return go(
+      postingServiceReturnUrl(origin, { kind: "failed", platform: null, reason: "owner_only" }),
+    );
+  }
+  const outcome = await completePostingServiceLogin({
+    accountId: session?.account_id ?? null,
+    userId: session?.user_id ?? null,
+    query: {
+      state: q.get(STATE_PARAM),
+      error: q.get("error"),
+      missing_permissions: q.get("missing_permissions"),
+    },
+    nonceCookie: store.get(POSTING_SERVICE_NONCE_COOKIE)?.value ?? null,
+  });
+  return go(
+    postingServiceReturnUrl(
+      origin,
+      outcome.kind === "failed"
+        ? { kind: "failed", platform: outcome.platform, reason: outcome.reason }
+        : { kind: outcome.kind, platform: outcome.platform },
+    ),
+  );
+}

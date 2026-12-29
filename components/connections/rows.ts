@@ -9,6 +9,8 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import { needsFixing } from "./fix";
 import type { CountedConnection, SocialRow } from "./patch";
 import { canConnect, joinSentences, lastRead, listParts, socialRows } from "./patch";
+import type { PostingCard } from "../../lib/execution/posting-service-login";
+import { SERVICE_ID, serviceStands } from "./posting";
 import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS, returnCard } from "./raise";
 import type { Connection, ProviderOption } from "./types";
@@ -38,6 +40,8 @@ export interface ListRow {
   changes: boolean;
   /** The row that holds its connection, where that isn't its own: Instagram, through the Page. */
   through: "facebook" | null;
+  /** Its button's own words, where "Connect" doesn't say it all; null elsewhere. */
+  connect: string | null;
 }
 
 type Status = CountedConnection["status"];
@@ -62,6 +66,8 @@ export interface ListInput {
   gads: (SignIn & { last_read: string | null }) | null;
   ttads: (SignIn & { last_read: string | null }) | null;
   email: { connection: { status: Status } | null } | null;
+  /** Instagram and the Facebook Page through the posting service; empty where it isn't set up. */
+  posting: readonly PostingCard[];
   /** Cards asked for by the address: their row is there, set up or not. */
   shown: ReadonlySet<WriteCardId>;
   /** The platforms the owner's answers name. */
@@ -73,6 +79,14 @@ const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
   meta_publish: "meta_publish",
   instagram: "instagram_publish",
   tiktok: "tiktok_publish",
+  instagram_service: "instagram_service",
+  facebook_service: "facebook_service",
+};
+
+/** The business's own sign-in in each of the two rows. */
+export const OWN_CARD: Readonly<Record<PostingCard["platform"], WriteCardId>> = {
+  instagram: "instagram_publish",
+  facebook: "meta_publish",
 };
 
 /** The permission in the row of a platform a key reads; null where there is none. */
@@ -111,6 +125,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       card: apart !== null && i.drawn.has(apart) ? apart : null,
       changes: change !== null && !changeBroken,
       through: null,
+      connect: null,
     };
   };
   const signIn = (
@@ -136,6 +151,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
         card,
         changes: false,
         through: null,
+        connect: null,
       },
     ];
   };
@@ -153,10 +169,15 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       i.tiktok === null
         ? null
         : { configured: i.tiktok.configured, status: i.tiktok.connection?.status ?? null },
+    service: {
+      instagram: i.posting.find((p) => p.platform === "instagram") ?? null,
+      facebook: i.posting.find((p) => p.platform === "facebook") ?? null,
+    },
   }).map((s): ListRow => {
     const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
     const card = SOCIAL_CARD[s.via];
     const through = s.id === "instagram" && s.via === "meta_publish" ? "facebook" : null;
+    const service = i.posting.find((p) => SERVICE_ID[p.platform] === s.via);
     return {
       id: s.id,
       label: s.label,
@@ -174,6 +195,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       card: through === null && i.drawn.has(card) ? card : null,
       changes: false,
       through,
+      connect: service === undefined ? null : t(`posting.connect.${service.platform}`),
     };
   });
   const rows: ListRow[] = [
@@ -205,6 +227,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
             card: "email_campaign" as const,
             changes: false,
             through: null,
+            connect: null,
           },
         ]),
   ];
@@ -225,6 +248,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       card: null,
       changes: false,
       through: null,
+      connect: null,
     });
   }
   return rows;
@@ -340,6 +364,27 @@ export function landing(search: string): Landing | null {
     return { row: null, card: null, form: false, bring: "files" };
   }
   return null;
+}
+
+/**
+ * Pure: the card that stands in that one's row now. An address may name
+ * Instagram's own sign-in where the posting service's stands, or the other way
+ * round once the business has its own: it is the platform that was meant. A
+ * return from a sign-in is that sign-in's own, and stays with it.
+ */
+export function standingCard(
+  card: WriteCardId,
+  i: {
+    posting: readonly PostingCard[];
+    /** The own sign-ins held, working or not. */
+    ownHeld: Readonly<Record<PostingCard["platform"], boolean>>;
+  },
+): WriteCardId {
+  const { row } = WRITE_CARDS[card];
+  if (row !== "instagram" && row !== "facebook") return card;
+  const service = i.posting.find((p) => p.platform === row) ?? null;
+  if (serviceStands(service, i.ownHeld[row])) return SERVICE_ID[row];
+  return card === SERVICE_ID[row] ? OWN_CARD[row] : card;
 }
 
 /**

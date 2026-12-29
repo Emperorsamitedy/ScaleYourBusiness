@@ -303,7 +303,10 @@ async function contentInputs(
     .from(connections)
     .where(eq(connections.account_id, accountId));
   const publishConnected = conns.some(
-    (c) => c.provider === "meta_publish" && c.purpose === "execute" && c.status === "connected",
+    (c) =>
+      ["meta_publish", "instagram_service", "facebook_service"].includes(c.provider) &&
+      c.purpose === "execute" &&
+      c.status === "connected",
   );
   const ga4 = conns.filter((c) => c.provider === "ga4");
 

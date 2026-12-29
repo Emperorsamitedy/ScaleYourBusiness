@@ -1108,7 +1108,8 @@ export class PublishError extends Error {
 
 export type ReconcileOutcome =
   | { kind: "found"; post: PublishedPost }
-  | { kind: "not_sent"; sentence: string }
+  /** `held_for`: nothing went out, and the run goes ahead again once the cause clears. */
+  | { kind: "not_sent"; sentence: string; held_for?: "reconnect" }
   | { kind: "uncertain"; sentence: string };
 
 /** Instagram's API publishing limit, per account per 24 hours (docs-verified). */

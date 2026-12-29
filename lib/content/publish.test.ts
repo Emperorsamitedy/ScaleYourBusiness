@@ -95,7 +95,7 @@ describe("P3-21a — which drafts qualify, and why the rest don't", () => {
     );
     expect(reason(ready({ platform: null }))).toMatch(/can't publish to facebook/);
     expect(reason(ready({ assets: null }))).toBe(
-      "connect Meta publishing on Connected platforms to publish this to Facebook",
+      "connect Facebook on Connected platforms to publish this there",
     );
     expect(reason(ready({ item: { ...DRAFT, kind: "shot_list" } }))).toMatch(/for filming/);
     expect(reason(ready({ item: { ...DRAFT, kind: "email" } }))).toMatch(/emails aren't sent/);
@@ -248,7 +248,7 @@ describe("P3-21a — proposePublishing", () => {
       {
         item_id: ig.id,
         reason:
-          "the Meta connection has no Instagram account: reconnect with its id to publish there",
+          "the Meta connection has no Instagram account: connect Instagram on Connected platforms to publish there",
       },
     ]);
 
@@ -332,9 +332,7 @@ describe("P3-21a — proposePublishing", () => {
       .from(contentItems)
       .where(inArray(contentItems.id, [fb.id, past.id]));
     const notes = await publishNotes(b.profile_id, items);
-    expect(notes[fb.id]).toBe(
-      "connect Meta publishing on Connected platforms to publish this to Facebook",
-    );
+    expect(notes[fb.id]).toBe("connect Facebook on Connected platforms to publish this there");
   });
 
   it("consenting to Meta publishing offers the drafts that were waiting for it", async () => {

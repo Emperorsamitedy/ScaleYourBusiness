@@ -307,6 +307,9 @@ async function look(
     held.how = "connection";
     held.seen = c.seen;
   }
+  for (const platform of read.posting ?? []) {
+    for (const p of profiles) if (p.platform === platform && p.how === "closed") p.posting = true;
+  }
   for (const platform of read.failed) {
     for (const p of profiles) if (p.platform === platform) p.how = "failed";
   }

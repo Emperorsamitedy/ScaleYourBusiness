@@ -2547,7 +2547,9 @@
         "shopify_write": "降低价格、更改页面文字、创建组合商品，仅限您批准的内容",
         "google_business_reviews": "读取您的评价。发布您批准的回复和营业时间",
         "google_ads": "读取您的营销活动。经您批准后暂停活动、更改预算",
-        "email_campaign": "发送您批准的营销活动邮件"
+        "email_campaign": "发送您批准的营销活动邮件",
+        "instagram_service": "发布您批准的内容。读取每个帖子的结果",
+        "facebook_service": "发布您批准的内容。读取每个帖子的结果"
       },
       "may": {
         "meta_ads": "可以创建和暂停广告、更改预算，每次都须经您批准",
@@ -2558,7 +2560,9 @@
         "shopify_write": "可以降低价格、更改页面文字、创建组合商品，每次都须经您批准",
         "google_business_reviews": "读取您的评价。可以发布回复和营业时间，每次都须经您批准",
         "google_ads": "读取您的营销活动。可以暂停活动、更改预算，每次都须经您批准",
-        "email_campaign": "可以发送营销活动邮件，每次都须经您批准"
+        "email_campaign": "可以发送营销活动邮件，每次都须经您批准",
+        "instagram_service": "可以发布，每次都须经您批准。读取每个帖子的结果",
+        "facebook_service": "可以发布，每次都须经您批准。读取每个帖子的结果"
       }
     },
     "need": {
@@ -2925,6 +2929,9 @@
         "email": {
           "a": "ScaleX 可以用您的企业名称，给同意接收消息的客户发送邮件。",
           "b": "已发送的邮件无法撤回。"
+        },
+        "facebook_service": {
+          "a": "ScaleX 可以在您的 Facebook 公共主页发布帖子，并请 Facebook 撤下这些帖子。"
         }
       },
       "limit": {
@@ -2934,7 +2941,8 @@
         "tiktok_posting": "目前 TikTok 要求您的账户设为私密，只有您能看到帖子。",
         "tiktok_ads": "ScaleX 绝不触碰账单或付款方式。",
         "google_ads": "Google 的权限范围更大。ScaleX 只使用这一部分。",
-        "google": "Google 的权限范围更大。ScaleX 只使用这一部分。"
+        "google": "Google 的权限范围更大。ScaleX 只使用这一部分。",
+        "facebook_service": "必须是公共主页，而不是您的个人主页。"
       }
     },
     "write": {
@@ -3714,6 +3722,14 @@
         "allow": "允许 {platform} 询问的所有内容，之后您会回到这里。",
         "code": "{platform} 会用邮件发送验证码。请先打开该邮箱：ScaleX 会等十分钟。",
         "pick": "如果有多个可选，请选择 ScaleX 应读取的那一个。"
+      },
+      "instagram_service": {
+        "gives": "您批准的帖子会发布到 Instagram，无需您打开它。",
+        "ready": "您的 Instagram 登录信息，须为专业账户。"
+      },
+      "facebook_service": {
+        "gives": "您批准的帖子会发布到您的 Facebook 公共主页，无需您打开它。",
+        "ready": "对您的公共主页拥有完全控制权的 Facebook 登录信息。"
       }
     },
     "keyKind": {
@@ -3770,7 +3786,9 @@
         "google_ads": "您的支出和成效将在一天内读取，之后每天读取一次。",
         "google_business_reviews": "您的评价将在一天内读取，之后每天读取一次。",
         "own_app_meta_ads": "从现在起，您批准的广告更改会自动为您完成。",
-        "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。"
+        "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。",
+        "instagram_service": "从现在起，您批准的帖子会自动发布。",
+        "facebook_service": "从现在起，您批准的帖子会自动发布。"
       }
     },
     "guides": {
@@ -4884,6 +4902,42 @@
         "access": "访问权限管理（Access Management）",
         "property": "媒体资源详情（Property details）",
         "settings": "设置（Settings）"
+      },
+      "posting": {
+        "late": {
+          "do": "超过了登录允许的时间，或换了窗口。请再按一次 ScaleX 中的按钮，并留在同一个窗口中，不要使用无痕窗口。"
+        },
+        "ig": {
+          "asked": {
+            "says": "Instagram 要求您切换到专业账户。",
+            "do": "在那里切换，然后继续。如果停留在 Instagram，请回到 ScaleX，再按一次按钮。"
+          },
+          "permissions": {
+            "expect": "发布服务的名称、您账户的名称，以及它请求的内容：发布和读取结果。"
+          }
+        },
+        "fb": {
+          "sign_in": {
+            "then": "Social Media Connector 这个名称和您自己的名字。"
+          },
+          "go_on": {
+            "expect": "Social Media Connector 这个名称和您自己的名字。如果是别人的名字，请先退出 Facebook。"
+          },
+          "permissions": {
+            "expect": "发布服务可以使用和执行的内容列表。其中一个列表里有您的公共主页。",
+            "do": "勾选您店铺的公共主页。其他全部保持开启，一直进行到最后。",
+            "then": "发布服务的页面，上面有您的公共主页。",
+            "portfolio": {
+              "when": "您的公共主页属于 Meta 的业务资产组合。",
+              "do": "回到 ScaleX，勾选按钮上方关于它的那一行，然后重新登录。"
+            }
+          },
+          "account": {
+            "name": "选择公共主页",
+            "expect": "发布服务的页面，上面有您勾选的公共主页。",
+            "do": "选择您店铺的公共主页并确认。"
+          }
+        }
       }
     },
     "card": {
@@ -5038,6 +5092,56 @@
         "too_many": "Lex 今天不能再查看更多图片，请明天再试。",
         "not_allowed": "只有所有者可以执行此操作。请以所有者身份登录后重试。",
         "unavailable": "Lex 暂时无法查看，请一分钟后再试。"
+      }
+    },
+    "posting": {
+      "connect": {
+        "instagram": "连接 Instagram",
+        "facebook": "连接 Facebook 公共主页"
+      },
+      "who": {
+        "instagram": "您在 Instagram 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Instagram 的发布服务，因此那个页面上显示的是该服务的名称。",
+        "facebook": "您在 Facebook 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Facebook 的发布服务，在那个页面上名为 Social Media Connector。"
+      },
+      "connectedAs": "{platform} 已连接，账户为 {who}。",
+      "connected": "{platform} 已连接。",
+      "waits": "在 ScaleX 开启发布之前，已批准的帖子会等待。",
+      "cancelled": "您在 {platform} 的页面上取消了。没有连接任何内容。",
+      "fact": {
+        "as": "已连接的账户",
+        "through": "发布途径",
+        "down": "撤下帖子",
+        "canDown": "由 ScaleX 向 {platform} 提出",
+        "noDown": "只能在 {platform} 应用中进行"
+      },
+      "disconnectAsk": "ScaleX 将停止向 {platform} 发布。已经发布的帖子会保留。",
+      "disconnected": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
+      "disconnecting": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。",
+      "portfolio": "我的公共主页属于 Meta 的业务资产组合",
+      "otherWay": "不通过 Zernio 连接",
+      "leftover": "Zernio 那边还保留着 {platform} 的登录。帖子现在通过您自己的登录发布。",
+      "reason": {
+        "start_here": "请从 Instagram 或 Facebook 那一行的按钮开始。没有发送任何内容。",
+        "signed_out": "您已退出 ScaleX。没有连接任何内容。请按按钮重新开始。",
+        "owner_only": "只有所有者可以授予或收回此权限。没有发送任何内容。",
+        "word": "输入的词不一致。请按显示的样子输入，然后再按一次按钮。",
+        "already_connected": "{platform} 已经连接。如要使用其他账户，请先断开这个。",
+        "own_sign_in": "您自己的登录已经在向 {platform} 发布。无需再做什么。",
+        "start_again": "这次登录已过期或已使用过。请重新开始，并留在同一个窗口中。",
+        "foreign": "这次登录是由其他人发起的，或属于另一家企业。请从这里重新开始。",
+        "not_finished": {
+          "instagram": "登录在完成之前停止了。如果 Instagram 要求专业账户，请先切换您的账户，然后重新开始。",
+          "facebook": "登录在完成之前停止了。请重新开始，并在最后一页选择您的公共主页。"
+        },
+        "no_pages": "Facebook 没有显示您可以使用的公共主页。如果您的主页属于 Meta 的业务资产组合，请在下方勾选，然后重新开始。还没有公共主页？这一行中的设置指南会告诉您填写什么。",
+        "permissions": "ScaleX 需要的某项被关闭了。请重新开始，并保持全部开启。",
+        "refused": {
+          "instagram": "Instagram 没有连接这个账户。必须是专业账户：请检查您的账户，然后重新开始。",
+          "facebook": "Facebook 没有连接这个公共主页。请由拥有完全控制权的人登录，然后重新开始。"
+        },
+        "later": "Zernio 目前无法接受登录。没有连接任何内容。请几分钟后再试。",
+        "internal": "我们这边出了问题。没有连接任何内容。",
+        "generic": "登录没有完成。没有连接任何内容。"
       }
     }
   },
@@ -7623,7 +7727,8 @@
       "yes": "是的，撤回",
       "keep": "保留",
       "button": "撤回",
-      "done": "已从 {platform} 撤回。"
+      "done": "已从 {platform} 撤回。",
+      "noDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子。如需撤下，请在 Instagram 应用中删除。"
     },
     "action": {
       "decide": "在队列中决定",
@@ -12228,7 +12333,9 @@
       "email_campaign": "营销活动邮件",
       "google_business_reviews": "Google 商家资料",
       "tiktok_publish": "TikTok 发布",
-      "instagram_publish": "Instagram 发布（已用 Instagram 登录）"
+      "instagram_publish": "Instagram 发布（已用 Instagram 登录）",
+      "instagram_service": "Instagram 发布（通过发布服务）",
+      "facebook_service": "Facebook 发布（通过发布服务）"
     },
     "part": {
       "extra": "授予了同意中未列出的 {scopes}（多一项权限就是拒绝，而不是额外收获）",
@@ -12411,7 +12518,8 @@
         "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“已连接的平台”中重新连接 TikTok。",
         "tiktokScope": "TikTok 表示该账户不再允许 ScaleX 发布。请在“已连接的平台”中重新连接 TikTok。",
         "tiktokGrant": "TikTok 的登录不再符合您同意的内容，因此 ScaleX 已停止使用它。请在“已连接的平台”中重新连接 TikTok。",
-        "instagramLapsed": "Instagram 的登录已过期或被撤回，因此没有发布任何内容。请在“已连接的平台”中重新用 Instagram 登录。"
+        "instagramLapsed": "Instagram 的登录已过期或被撤回，因此没有发布任何内容。请在“已连接的平台”中重新用 Instagram 登录。",
+        "serviceSignInEnded": "{platform} 要求重新登录，在此之前不会在那里发布任何内容。请在“已连接的平台”中重新登录。"
       },
       "consent": {
         "metaPage": "ScaleX 可以在您选择的公共主页上发布帖子，并在您撤回时将其删除。",
@@ -12421,6 +12529,9 @@
         "tiktokNoDelete": "TikTok 不允许应用删除帖子，所以 ScaleX 无法将其下线：如需移除，请在 TikTok 应用中删除。",
         "instagramPost": "ScaleX 可以在您登录的 Instagram 账户上发布帖子和 Reels，每一条都须先经您批准。",
         "instagramNoDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子，所以 ScaleX 无法将其下线：如需移除，请在 Instagram 应用中删除。",
+        "serviceInstagram": "ScaleX 可以在您登录的 Instagram 账户上发布图片和视频，每一条都须先经您批准。内容通过 Zernio 发出，这是一项支持 Instagram 的发布服务。",
+        "serviceFacebook": "ScaleX 可以在您选择的 Facebook 公共主页上发布帖子、图片和视频，每一条都须先经您批准。内容通过 Zernio 发出，这是一项支持 Facebook 的发布服务。",
+        "serviceFacebookDown": "ScaleX 可以请 Facebook 将 ScaleX 发布的帖子下线，不会动其他人发布的任何内容。",
         "metaAds": "ScaleX 可以暂停、恢复营销活动或更改其每日预算，并可用您批准的帖子以暂停状态创建新的营销活动、广告组、创意和广告。ScaleX 绝不会触碰账单或付款方式。",
         "tiktokAdsRead": "ScaleX 每天读取一次每个营销活动的每日花费，以及 TikTok 归因于它的网站购买。",
         "tiktokAdsChange": "ScaleX 可以暂停、恢复营销活动或更改其每日预算，每次都须先经您批准。TikTok 将此权限与读取权限一并授予，因此 ScaleX 将其作为单独的同意保存，您可以随时撤销。",
@@ -12512,8 +12623,8 @@
         "email": "ScaleX 目前还不发送邮件",
         "kind": "此类内容（{kind}）不会发布",
         "channel": "ScaleX 无法发布到 {channel}，只能发布到您连接的 Facebook 主页、Instagram 账户或 TikTok 账户",
-        "connect": "请在“已连接的平台”中开通 Meta 发布，才能将此内容发布到 {platform}",
-        "noInstagram": "此 Meta 连接没有 Instagram 账户，请带上其 ID 重新连接后再在那里发布",
+        "connect": "请在“已连接的平台”中连接 {platform}，才能将此内容发布到那里",
+        "noInstagram": "此 Meta 连接没有 Instagram 账户，请在“已连接的平台”中连接 Instagram 后再在那里发布",
         "needsMedia": "{platform} 需要一张图片或一段视频，而此内容还没有",
         "png": "Instagram 只接受 JPEG 图片，而此内容的图片是 PNG",
         "noDate": "没有发布日期",
@@ -12878,6 +12989,8 @@
       "meta_publish": "Facebook 和 Instagram 帖子",
       "tiktok_publish": "TikTok 帖子",
       "instagram_publish": "Instagram 帖子（使用 Instagram 登录）",
+      "instagram_service": "Instagram 帖子（通过发布服务）",
+      "facebook_service": "Facebook 帖子（通过发布服务）",
       "meta_ads": "Facebook 和 Instagram 广告",
       "tiktok_ads": "TikTok 广告",
       "google_ads": "Google Ads",

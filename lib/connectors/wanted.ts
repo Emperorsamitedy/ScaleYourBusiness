@@ -107,6 +107,8 @@ const SIGN_IN_ROW: Readonly<Record<string, WantedId>> = {
   tiktok_ads: "tiktok_ads",
   tiktok_publish: "tiktok",
   instagram_publish: "instagram",
+  instagram_service: "instagram",
+  facebook_service: "facebook",
   meta_publish: "facebook",
 };
 

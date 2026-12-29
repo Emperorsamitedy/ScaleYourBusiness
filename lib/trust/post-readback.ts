@@ -159,11 +159,11 @@ const METRIC_FIGURE: Readonly<Record<string, keyof PostFigures>> = {
   "content.shares.daily": "shares",
 };
 
-/** The publishing connection that reads each platform's posts back. */
-export const POST_READER: Readonly<Record<string, string>> = {
-  facebook: "meta_publish",
-  instagram: "meta_publish",
-  tiktok: "tiktok_publish",
+/** The publishing connections that read each platform's posts back (the service's since TASKS-TEDI 144). */
+export const POST_READER: Readonly<Record<string, readonly string[]>> = {
+  facebook: ["meta_publish", "facebook_service"],
+  instagram: ["meta_publish", "instagram_service"],
+  tiktok: ["tiktok_publish"],
 };
 
 /** Every measured snapshot of these posts, from the account's own publishing connection(s). */
@@ -180,7 +180,7 @@ export async function loadPostSnapshots(
     .where(
       and(
         eq(connections.account_id, accountId),
-        eq(connections.provider, POST_READER[platform]!),
+        inArray(connections.provider, [...(POST_READER[platform] ?? [])]),
         eq(connections.purpose, "execute"),
       ),
     );

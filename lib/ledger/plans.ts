@@ -91,6 +91,9 @@ export const PROVIDER_CAPABILITY: Readonly<Record<string, PlanCapability>> = {
   meta_publish: "meta_post",
   // 2026-12-15: an Instagram post through Instagram's own sign-in is a Meta post, measured the same.
   instagram_publish: "meta_post",
+  // TASKS-TEDI 144: the same post on the same platform, sent by the posting service.
+  instagram_service: "meta_post",
+  facebook_service: "meta_post",
   email_campaign: "email_campaign",
   purchase_order: "purchase_order",
   followup_email: "deal_followup",

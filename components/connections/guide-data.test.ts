@@ -54,7 +54,7 @@ function keysOf(guide: Walk): string[] {
 const NO_ADDRESS = new Set(["word", "account", "file", "currency"]);
 const UNSAID = new Set(["tiktok_ads/start", "tiktok_ads/sign_in"]);
 const elsewhere = (id: string, step: string) =>
-  id !== "instagram"
+  id !== "instagram" && id !== "instagram_service"
     ? NO_ADDRESS.has(step) || id === "bank_statement" || UNSAID.has(`${id}/${step}`)
     : step === "word";
 

@@ -557,6 +557,8 @@ export interface SyncRunSummary {
    * tiktok-publish.ts). Present only when a TikTok posting connection exists.
    */
   tiktok_readback?: ReadbackRunSummary | null;
+  /** TASKS-TEDI 144: posts sent through the posting service. Present only where one is connected. */
+  service_readback?: ReadbackRunSummary | null;
 }
 
 export interface SyncRunOptions {
@@ -639,6 +641,18 @@ export async function runConnectorSync(
   } catch (error) {
     console.error(
       JSON.stringify({ event: "tiktok_post_readback_run_failed", message: errorText(error) }),
+    );
+  }
+  // TASKS-TEDI 144: Instagram and Pages posted to through the posting service, the same way.
+  try {
+    const { runPostingServiceDaily } = await import("../content/posting-service-readback");
+    const service = await runPostingServiceDaily(now, {
+      ...(opts.accountIds ? { accountIds: opts.accountIds } : {}),
+    });
+    if (service.connections > 0) summary.service_readback = service;
+  } catch (error) {
+    console.error(
+      JSON.stringify({ event: "service_post_readback_run_failed", message: errorText(error) }),
     );
   }
   return summary;

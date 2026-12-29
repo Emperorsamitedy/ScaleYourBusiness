@@ -46,6 +46,7 @@ import { generationView, isGenerationProposal } from "../../../lib/content/gener
 import { mediaTargetRefusal, supersededByFootage } from "../../../lib/content/media-item";
 import { isPublishProposal, publishBlocks } from "../../../lib/content/publish";
 import { CONTENT_WORDS, blockWords, opensConnections } from "../../../lib/content/publish-words";
+import { PLATFORMS } from "../../../lib/connectors/named-tools";
 import { evidenceWords } from "../../../lib/content/source-words";
 import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
@@ -155,6 +156,12 @@ export async function GET(): Promise<NextResponse> {
           publish_connect: blocks.filter(([, b]) => opensConnections(b)).map(([id]) => id),
         };
       })()),
+      // Each platform's own card on Connections: a post that waits for one leads to it.
+      connect_at: {
+        instagram: PLATFORMS.instagram.href(),
+        facebook: PLATFORMS.facebook.href(),
+        tiktok: PLATFORMS.tiktok.href(),
+      },
       // What each item was written from, named in the reader's language.
       evidence_words: evidenceWords(items, await loadFactWords(locale), trFor(locale, "studio")),
       // The Session D real-write gate (lib/env.ts): off until the two-week test completes.

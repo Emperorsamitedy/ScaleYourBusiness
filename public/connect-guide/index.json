@@ -887,5 +887,41 @@
         }
       ]
     }
+  },
+  "instagram_service": {
+    "sign_in": {
+      "src": "/connect-guide/instagram/sign_in.webp",
+      "w": 1280,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0813,
+          "y": 0.61,
+          "w": 0.8375,
+          "h": 0.115,
+          "n": 1
+        }
+      ]
+    }
+  },
+  "facebook_service": {
+    "sign_in": {
+      "src": "/connect-guide/facebook.meta_publish/sign_in.webp",
+      "w": 1280,
+      "h": 800,
+      "density": 2,
+      "taken": "2026-12-28",
+      "marks": [
+        {
+          "x": 0.0813,
+          "y": 0.7225,
+          "w": 0.8375,
+          "h": 0.1125,
+          "n": 1
+        }
+      ]
+    }
   }
 }

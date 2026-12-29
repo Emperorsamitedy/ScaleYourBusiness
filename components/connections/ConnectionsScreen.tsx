@@ -40,6 +40,16 @@ import type { TikTokView } from "./TikTokAdsSection";
 import { TikTokAdsSection } from "./TikTokAdsSection";
 import type { InstagramLoginView } from "./InstagramLoginSection";
 import { InstagramLoginSection } from "./InstagramLoginSection";
+import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingServiceSection";
+import type { PostingPlatform, PostingReturn } from "./posting";
+import {
+  POSTING_NAME,
+  SERVICE_ID,
+  clearPostingReturn,
+  postingReasonKey,
+  readPostingReturn,
+} from "./posting";
+import type { PostingCard, PostingServiceView } from "../../lib/execution/posting-service-login";
 import type { TikTokPostingView } from "./TikTokPostingSection";
 import { TikTokPostingSection } from "./TikTokPostingSection";
 import type { GoogleAdsView } from "./GoogleAdsSection";
@@ -69,6 +79,7 @@ import { WRITE_CARDS, canAsk, isWriteCard } from "./raise";
 import { Permissions, Refusal, RefusalSteps } from "./Refusal";
 import type { Landing, ListRow } from "./rows";
 import {
+  OWN_CARD,
   PAGE_PARTS,
   couldGive,
   landing,
@@ -77,6 +88,7 @@ import {
   listRows,
   pageParts,
   showsChanges,
+  standingCard,
 } from "./rows";
 import { SETUP_STEPS } from "./setup-steps";
 import { cardDrawn, openForm, showCard } from "./show-card";
@@ -876,6 +888,10 @@ export function ConnectionsScreen() {
   const [exec, setExec] = useState<ExecView | null>(null);
   /** Permissions asked for by name, or that just changed: in sight, whatever is connected. */
   const [shown, setShown] = useState<ReadonlySet<WriteCardId>>(new Set());
+  /** The own sign-ins shown beside the posting service's: asked for, or just come back from. */
+  const [ownWay, setOwnWay] = useState<ReadonlySet<WriteCardId>>(new Set());
+  /** How the posting service's sign-in came back, when it just did. */
+  const [posted, setPosted] = useState<PostingReturn | null>(null);
   /** Where the person is taken, once it is drawn. */
   const [goTo, setGoTo] = useState<Landing | null>(null);
   // The address is read after the first paint, so the server's and the
@@ -884,10 +900,12 @@ export function ConnectionsScreen() {
   // its own sign-in result from the address.
   useEffect(() => {
     const land = landing(window.location.search);
+    setPosted(readPostingReturn(window.location.search));
     // Back from Google's sign-in: its card opens, and says how it went.
     setOpen(googleDataCardIn(window.location.search) ?? land?.row ?? null);
     if (land === null) return;
     if (land.card !== null) setShown(new Set([land.card]));
+    if (land.card !== null && !land.form) setOwnWay(new Set([land.card]));
     setGoTo(land);
   }, []);
   // TASKS-TEDI 140: the platforms the owner's answers name.
@@ -900,6 +918,9 @@ export function ConnectionsScreen() {
   const [tiktok, setTiktok] = useState<TikTokPostingView | null>(null);
   // 2026-12-15: Instagram posting through Instagram's own sign-in, its own consent.
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
+  // TASKS-TEDI 144: both platforms through the posting service; null where this server hasn't got it.
+  const [posting, setPosting] = useState<PostingServiceView | null>(null);
+  const [postingDone, setPostingDone] = useState(false);
   // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
   const [page, setPage] = useState<{ page: boolean; instagram: boolean } | null>(null);
   // P2-20 / P3-22: Google Ads, its own consent — reads spend, changes only what's approved.
@@ -924,19 +945,51 @@ export function ConnectionsScreen() {
   /** The one of Google's two that didn't connect in the last sign-in. */
   const [googleFailed, setGoogleFailed] = useState<GoogleDataFailed | null>(null);
 
-  const ready = state === "ready" && execDone && wanted !== null;
+  const service = (id: string) => posting?.cards.find((p) => p.platform === id) ?? null;
+  // The set-up guide's read counts the service's Instagram too; this is the Page's own.
+  const pageHasInstagram = page?.instagram === true && service("instagram")?.route !== "service";
+  const ready = state === "ready" && execDone && postingDone && wanted !== null;
+  useEffect(() => {
+    if (ready && posted !== null) clearPostingReturn();
+  }, [ready, posted]);
   useEffect(() => {
     // Once it is on the page: each permission's own data comes in its own time.
     if (goTo === null || !ready) return;
-    if (goTo.card !== null && !cardDrawn(goTo.card)) return;
+    const holds = (id: WriteCardId) =>
+      exec?.connections.some((c) => c.provider === id && c.status !== "disconnected") === true;
+    // A form asked for is the one that stands in the row now, whichever way in the address names.
+    const card =
+      goTo.card === null || !goTo.form
+        ? goTo.card
+        : standingCard(goTo.card, {
+            posting: posting?.cards ?? [],
+            ownHeld: {
+              instagram: holds("instagram_publish") || (holds("meta_publish") && pageHasInstagram),
+              facebook: holds("meta_publish"),
+            },
+          });
+    if (card !== null && !cardDrawn(card)) return;
     setGoTo(null);
-    if (goTo.card !== null) {
-      if (goTo.bring === "card") showCard({ card: goTo.card, open: goTo.form });
-      else if (goTo.form) openForm(goTo.card);
+    if (card !== null) {
+      if (goTo.bring === "card" || card !== goTo.card) showCard({ card, open: goTo.form });
+      else if (goTo.form) openForm(card);
     }
     if (goTo.bring === "row" && goTo.row !== null) bringIntoSight(`cn-src-${goTo.row}`);
     if (goTo.bring === "files") bringIntoSight("cn-files");
-  }, [goTo, ready, open, exec, instagram, tiktok, google, gads, ttads, email]);
+  }, [
+    goTo,
+    ready,
+    open,
+    exec,
+    posting,
+    pageHasInstagram,
+    instagram,
+    tiktok,
+    google,
+    gads,
+    ttads,
+    email,
+  ]);
 
   const loadExec = useCallback(async () => {
     try {
@@ -973,6 +1026,17 @@ export function ConnectionsScreen() {
       setInstagram(res.ok ? ((await res.json()) as InstagramLoginView) : null);
     } catch {
       setInstagram(null);
+    }
+  }, []);
+
+  const loadPosting = useCallback(async () => {
+    try {
+      const res = await fetch("/api/connections/posting-service");
+      setPosting(res.ok ? ((await res.json()) as PostingServiceView) : null);
+    } catch {
+      setPosting(null);
+    } finally {
+      setPostingDone(true);
     }
   }, []);
 
@@ -1029,9 +1093,20 @@ export function ConnectionsScreen() {
     void loadGoogle();
     void loadTiktok();
     void loadInstagram();
+    void loadPosting();
     void loadGads();
     void loadTtads();
-  }, [load, loadExec, loadEmail, loadGoogle, loadTiktok, loadInstagram, loadGads, loadTtads]);
+  }, [
+    load,
+    loadExec,
+    loadEmail,
+    loadGoogle,
+    loadTiktok,
+    loadInstagram,
+    loadPosting,
+    loadGads,
+    loadTtads,
+  ]);
 
   /** Again after Meta's publishing changed: whether its Page has Instagram with it. */
   const loadPage = useCallback(async () => {
@@ -1047,6 +1122,7 @@ export function ConnectionsScreen() {
   /** A permission was given or taken back: read it again, and stay with its card where it now stands. */
   const changed = async (card: WriteCardId, ...reload: (() => Promise<void>)[]) => {
     setShown((k) => new Set(k).add(card));
+    setOwnWay((k) => new Set(k).add(card));
     await Promise.all([loadExec(), loadWanted(), ...reload.map((f) => f())]);
     setGoTo({ row: null, card, form: false, bring: "card" });
   };
@@ -1061,6 +1137,8 @@ export function ConnectionsScreen() {
       canAsk(id, {
         signIns: {
           instagram_publish: instagram,
+          instagram_service: posting === null ? null : { configured: true },
+          facebook_service: posting === null ? null : { configured: true },
           tiktok_publish: tiktok,
           tiktok_ads: ttads,
           google_business_reviews: google,
@@ -1206,9 +1284,7 @@ export function ConnectionsScreen() {
             ? (WRITE_CARDS[c.provider].name ?? t(`write.label.${c.provider}`))
             : c.label;
           const names =
-            c.provider === "meta_publish" && page?.instagram === true
-              ? [known, "Instagram"]
-              : [known];
+            c.provider === "meta_publish" && pageHasInstagram ? [known, "Instagram"] : [known];
           return names.map((label) => ({ ...c, label }));
         });
 
@@ -1217,9 +1293,21 @@ export function ConnectionsScreen() {
       <ExecutionSection
         view={exec}
         provider={id}
-        onChanged={() => (id === "meta_publish" ? changed(id, loadPage) : changed(id))}
+        onChanged={() => (id === "meta_publish" ? changed(id, loadPage, loadPosting) : changed(id))}
       />
     ) : null;
+  // TASKS-TEDI 144: the ordinary sign-in, through the posting service.
+  const serviceCard = (platform: PostingPlatform): ReactNode => {
+    const card = service(platform);
+    return card === null || posting === null ? null : (
+      <PostingServiceSection
+        card={card}
+        realPostingOn={posting.real_posting_on}
+        came={posted?.platform === platform ? posted : null}
+        onChanged={() => changed(SERVICE_ID[platform], loadPosting, loadPage)}
+      />
+    );
+  };
   const cards: Readonly<Record<WriteCardId, ReactNode>> = {
     meta_ads: execCard("meta_ads"),
     meta_publish: execCard("meta_publish"),
@@ -1227,9 +1315,11 @@ export function ConnectionsScreen() {
     instagram_publish: instagram !== null && (
       <InstagramLoginSection
         view={instagram}
-        onChanged={() => changed("instagram_publish", loadInstagram)}
+        onChanged={() => changed("instagram_publish", loadInstagram, loadPosting)}
       />
     ),
+    instagram_service: serviceCard("instagram"),
+    facebook_service: serviceCard("facebook"),
     // 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit.
     tiktok_publish: tiktok !== null && (
       <TikTokPostingSection view={tiktok} onChanged={() => changed("tiktok_publish", loadTiktok)} />
@@ -1276,7 +1366,8 @@ export function ConnectionsScreen() {
       live,
       writes: [...writeStatus].map(([provider, status]) => ({ provider, status })),
       drawn: new Set((Object.keys(cards) as WriteCardId[]).filter((id) => Boolean(cards[id]))),
-      metaHasInstagram: page?.instagram === true,
+      metaHasInstagram: pageHasInstagram,
+      posting: posting?.cards ?? [],
       instagram,
       tiktok,
       google: google === null ? null : { ...google, last_read: google.last_read?.at ?? null },
@@ -1290,6 +1381,15 @@ export function ConnectionsScreen() {
     locale,
     now,
   );
+  // How that sign-in ended, where it has no card to be said in.
+  const unplaced =
+    posted !== null &&
+    posted.kind === "error" &&
+    !rows.some((r) => posted.platform !== null && r.card === SERVICE_ID[posted.platform])
+      ? t(`posting.${postingReasonKey(posted.reason, posted.platform)}`, {
+          platform: posted.platform === null ? "" : POSTING_NAME[posted.platform],
+        })
+      : null;
   const title = headline(rows, writes, t, locale);
   const parts = pageParts(rows, view.first ?? [], named);
   const lead = leadRow(parts);
@@ -1339,7 +1439,42 @@ export function ConnectionsScreen() {
     const { row, card } = land;
     if (row !== null) openRow(row);
     if (card !== null) setShown((k) => new Set(k).add(card));
+    if (card !== null && !land.form) setOwnWay((k) => new Set(k).add(card));
     setGoTo(land);
+  };
+
+  /**
+   * Instagram's and Facebook's own rows hold two ways in: the posting service's
+   * sign-in, and the business's own. The one in use, or the easier one while
+   * there is none, stands first.
+   */
+  const waysIn = (platform: PostingPlatform, standing: WriteCardId): ReactNode => {
+    const own = OWN_CARD[platform];
+    const aside = standing === SERVICE_ID[platform];
+    // Instagram's own sign-in only where ScaleX's app for it is set up.
+    const offered =
+      !aside || platform === "facebook" || instagram?.configured === true || instagram?.connection;
+    return (
+      <>
+        {aside && cards[standing]}
+        {cards[own] && offered ? (
+          <OwnWay
+            platform={platform}
+            aside={aside}
+            open={ownWay.has(own)}
+            onToggle={() =>
+              setOwnWay((k) => {
+                const next = new Set(k);
+                if (!next.delete(own)) next.add(own);
+                return next;
+              })
+            }
+          >
+            {cards[own]}
+          </OwnWay>
+        ) : null}
+      </>
+    );
   };
 
   /** What opens under a row: the key that reads it, and its permission to change things. */
@@ -1434,9 +1569,20 @@ export function ConnectionsScreen() {
               </p>
             )}
             <fieldset className="role-lock" disabled={consentWhy !== null}>
-              {cards[r.card]}
+              {r.id === "instagram" || r.id === "facebook" ? waysIn(r.id, r.card) : cards[r.card]}
             </fieldset>
           </div>
+        )}
+        {service(r.id)?.route === "own" && (
+          // The service still holds a sign-in the business no longer posts through.
+          <fieldset className="role-lock" disabled={consentWhy !== null}>
+            <PostingLeftover
+              card={service(r.id) as PostingCard}
+              onChanged={async () => {
+                await Promise.all([loadExec(), loadWanted(), loadPosting(), loadPage()]);
+              }}
+            />
+          </fieldset>
         )}
         {/* Guided page set-up: for an owner with no Page yet. It reads and copies only, so it
             sits outside the lock that keeps a manager from granting write access. */}
@@ -1474,7 +1620,8 @@ export function ConnectionsScreen() {
         <Fragment key={r.id}>
           <PlatformRow
             row={r}
-            lead={r === lead && connectWhy === null}
+            // What is open has the filled button; there is one on the page.
+            lead={r === lead && connectWhy === null && (open === null || isOpen)}
             open={isOpen}
             need={needOf(r.id)}
             give={couldGive(r, more)}
@@ -1505,6 +1652,11 @@ export function ConnectionsScreen() {
       {notice !== null && (
         <p className="cn-banner" aria-live="polite">
           {notice}
+        </p>
+      )}
+      {unplaced !== null && (
+        <p className="cn-banner" role="alert">
+          {unplaced}
         </p>
       )}
       {progress !== null && progress.from === "top" && <ReadProgress progress={progress} />}

@@ -1,0 +1,267 @@
+// Connecting Instagram and a Facebook Page through the posting service, as
+// people see it (TASKS-TEDI 144): the button, what is asked before, whose
+// account it is, and what is said when a sign-in stops.
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { NextIntlClientProvider } from "next-intl";
+import { describe, expect, it } from "vitest";
+import en from "../../messages/en.json";
+import { POSTING_SERVICE_REASONS } from "../../lib/execution/posting-service-login";
+import type { PostingCard } from "../../lib/execution/posting-service-login";
+import { EXECUTION_SCOPE_REGISTRY } from "../../lib/execution/scopes";
+import { stepAt } from "./fix";
+import { GUIDE_DATA } from "./guide-data";
+import type { PostingPlatform, PostingReturn } from "./posting";
+import {
+  SERVICE_ID,
+  postingLink,
+  postingReasonKey,
+  postingReasonPoint,
+  postingWho,
+  readPostingReturn,
+} from "./posting";
+import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingServiceSection";
+
+const C = en.connections;
+const P = C.posting;
+const PLATFORMS: readonly PostingPlatform[] = ["instagram", "facebook"];
+const onChanged = async () => undefined;
+
+const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): PostingCard => ({
+  platform,
+  name: platform === "instagram" ? "Instagram" : "Facebook",
+  state: "not_connected",
+  route: null,
+  as: null,
+  connection_id: null,
+  connected_at: null,
+  trouble: null,
+  next: "sign_in",
+  can_take_down: platform === "facebook",
+  consent: EXECUTION_SCOPE_REGISTRY[SERVICE_ID[platform]].consent.map((c) => ({
+    scope: c.scope,
+    why: c.why,
+  })),
+  ...over,
+});
+const held = (platform: PostingPlatform, over: Partial<PostingCard> = {}): PostingCard =>
+  card(platform, {
+    state: "connected",
+    route: "service",
+    connection_id: "s1",
+    connected_at: "2026-12-20T10:00:00Z",
+    as:
+      platform === "instagram"
+        ? {
+            name: "Fernhill Candles",
+            handle: "fernhill",
+            url: "https://www.instagram.com/fernhill",
+          }
+        : { name: "Fernhill Candles", handle: null, url: null },
+    next: "none",
+    ...over,
+  });
+
+const wrap = (child: ReturnType<typeof createElement>): string =>
+  renderToStaticMarkup(
+    createElement(
+      NextIntlClientProvider,
+      { locale: "en", messages: en, timeZone: "UTC" } as never,
+      child,
+    ),
+  ).replace(/&#x27;/g, "'");
+const draw = (of: PostingCard, came: PostingReturn | null = null, realPostingOn = true): string =>
+  wrap(createElement(PostingServiceSection, { card: of, realPostingOn, came, onChanged }));
+const back = (over: Partial<PostingReturn>): PostingReturn => ({
+  kind: "error",
+  platform: "instagram",
+  reason: null,
+  ...over,
+});
+
+describe("before it is connected", () => {
+  it("one button, named for the platform, and nothing filled until the form is open", () => {
+    for (const p of PLATFORMS) {
+      const html = draw(card(p));
+      expect(html).toContain(`>${P.connect[p]}</button>`);
+      expect(html).toContain(`aria-controls="cn-grant-posting-${p}"`);
+      expect(html).not.toContain('class="next"');
+      expect(html).not.toContain("<form");
+    }
+  });
+
+  it("the form says who posts, what is allowed, and asks for the word before it leaves", () => {
+    for (const p of PLATFORMS) {
+      // A sign-in stopped on the way opens it again.
+      const html = draw(card(p), back({ kind: "cancelled", platform: p }));
+      expect(html).toContain(P.who[p]);
+      expect(P.who[p]).toContain("Zernio");
+      expect(html).toContain(C.consent.approval);
+      expect(html).toContain('action="/api/connections/posting-service/start"');
+      expect(html).toContain('method="post"');
+      expect(html).toContain(`name="platform" value="${p}"`);
+      expect(html).toContain('name="confirmation"');
+      // One filled button on the page, and not before the word is typed.
+      expect(html.match(/class="next"/g)).toHaveLength(1);
+      expect(html).toMatch(/class="next" type="submit" disabled=""/);
+      for (const line of card(p).consent) expect(html).toContain(line.why);
+      // Only a Page can sit in a portfolio, and the box starts empty: it asks for more.
+      expect(html.includes('name="portfolio"')).toBe(p === "facebook");
+      expect(html).not.toContain("checked");
+    }
+  });
+
+  it("never names a key, an app or a developer", () => {
+    for (const p of PLATFORMS) {
+      expect(draw(card(p), back({ kind: "cancelled", platform: p }))).not.toMatch(
+        /API|developer|token|ZERNIO_/,
+      );
+    }
+  });
+});
+
+describe("whose account it is", () => {
+  it("is @name on Instagram and the Page's name on Facebook", () => {
+    expect(postingWho(held("instagram"))).toBe("@fernhill");
+    expect(
+      postingWho(held("instagram", { as: { name: null, handle: "@fernhill", url: null } })),
+    ).toBe("@fernhill");
+    expect(postingWho(held("facebook"))).toBe("Fernhill Candles");
+    expect(postingWho(card("facebook"))).toBeNull();
+  });
+
+  it("opens only an https address", () => {
+    expect(postingLink(held("instagram"))).toBe("https://www.instagram.com/fernhill");
+    const odd = { name: null, handle: null, url: "javascript:alert(1)" };
+    expect(postingLink({ as: odd })).toBeNull();
+  });
+
+  it("is said when the person comes back, and what happens from now on", () => {
+    const came = back({ kind: "connected" });
+    const html = draw(held("instagram"), came);
+    expect(html).toContain("Instagram is connected as @fernhill.");
+    expect(html).toContain(C.firstRead.now.instagram_service);
+    expect(html).not.toContain(P.waits);
+    // Switched off on this server, it says that posts wait, not that they go out.
+    const off = draw(held("instagram"), came, false);
+    expect(off).toContain(P.waits);
+    expect(off).not.toContain(C.firstRead.now.instagram_service);
+  });
+
+  it("stays in the row with how a post is taken down, and a way to disconnect", () => {
+    const ig = draw(held("instagram"));
+    expect(ig).toContain("only in the Instagram app");
+    expect(ig).toContain(C.instagram.disconnect);
+    expect(ig).not.toContain("<form");
+    expect(draw(held("facebook"))).toContain("ScaleX asks Facebook to do it");
+  });
+});
+
+describe("when it isn't connected", () => {
+  it("every reason the server has, has words, with the platform or without it", () => {
+    const said = (key: string): unknown =>
+      key.split(".").reduce<unknown>((n, k) => (n as Record<string, unknown>)[k], P);
+    for (const reason of POSTING_SERVICE_REASONS) {
+      for (const p of [...PLATFORMS, null]) {
+        const text = said(postingReasonKey(reason, p));
+        expect(typeof text, `${reason} ${p}`).toBe("string");
+        // Nothing to name: the words may not ask for a name.
+        if (p === null) expect(text, reason).not.toContain("{");
+      }
+      for (const p of PLATFORMS) expect(postingReasonKey(reason, p)).not.toBe("reason.generic");
+    }
+    expect(postingReasonKey("made up", "instagram")).toBe("reason.generic");
+  });
+
+  it("the step that puts it right is one the guide has", () => {
+    for (const reason of POSTING_SERVICE_REASONS) {
+      for (const p of PLATFORMS) {
+        const point = postingReasonPoint(reason, p);
+        if (point !== null) expect(stepAt(SERVICE_ID[p], point), `${reason} ${p}`).not.toBeNull();
+      }
+    }
+  });
+
+  it("a personal Instagram account is led to where it becomes a professional one", () => {
+    const html = draw(card("instagram"), back({ reason: "not_finished" }));
+    expect(html).toContain(P.reason.not_finished.instagram);
+    expect(html).toContain("Show me step 1");
+    expect(GUIDE_DATA.instagram_service.steps[0]?.id).toBe("account");
+    // The form is there again, so the next try is one press.
+    expect(html).toContain("<form");
+  });
+
+  it("no Page says what to tick, with the box below it", () => {
+    const html = draw(card("facebook"), back({ platform: "facebook", reason: "no_pages" }));
+    expect(html.indexOf(P.reason.no_pages)).toBeGreaterThan(-1);
+    expect(html.indexOf(P.reason.no_pages)).toBeLessThan(html.indexOf(P.portfolio));
+  });
+
+  it("a connection that needs a new sign-in says so, keeps its account and has its button", () => {
+    const html = draw(
+      held("instagram", {
+        state: "sign_in_again",
+        route: null,
+        trouble:
+          "Instagram asks for a new sign-in, and nothing is posted there until then. Sign in again on Connected platforms.",
+      }),
+    );
+    expect(html).toContain("Instagram asks for a new sign-in");
+    expect(html).toContain(C.write.reconnect);
+    expect(html).toContain("@fernhill");
+  });
+
+  it("the address is read once by its own codes, never by its text", () => {
+    expect(readPostingReturn("?posting=connected&platform=facebook")).toEqual({
+      kind: "connected",
+      platform: "facebook",
+      reason: null,
+    });
+    expect(readPostingReturn("?posting=error&platform=x&reason=later")).toMatchObject({
+      platform: null,
+      reason: "later",
+    });
+    expect(readPostingReturn("?posting=hello")).toBeNull();
+    expect(readPostingReturn("?instagram=connected")).toBeNull();
+  });
+});
+
+describe("the guide through it", () => {
+  it("sends nobody to an invitation, and says the name the page shows", () => {
+    const steps = JSON.stringify([GUIDE_DATA.instagram_service, GUIDE_DATA.facebook_service]);
+    expect(steps).not.toContain("guides.ig.permissions.invite");
+    expect(steps).not.toContain("guides.fb.go_on.off");
+    expect(C.guides.posting.fb.go_on.expect).toContain("Social Media Connector");
+  });
+});
+
+describe("the business's own sign-in beside it", () => {
+  const way = (aside: boolean, open: boolean) =>
+    wrap(
+      createElement(OwnWay, {
+        platform: "facebook",
+        aside,
+        open,
+        onToggle: () => undefined,
+        children: "OWN",
+      }),
+    );
+
+  it("is one press away while the service's stands, and simply there once it is in use", () => {
+    expect(way(true, false)).toContain(P.otherWay);
+    expect(way(true, false)).toContain('aria-expanded="false"');
+    expect(way(true, false)).toContain('hidden=""');
+    expect(way(true, true)).not.toContain("hidden");
+    expect(way(false, false)).not.toContain("<button");
+    expect(way(false, false)).not.toContain("hidden");
+  });
+
+  it("a sign-in the service still holds can be ended there", () => {
+    const left = (of: PostingCard) => wrap(createElement(PostingLeftover, { card: of, onChanged }));
+    const html = left(held("facebook", { route: "own" }));
+    expect(html).toContain("Zernio still has a sign-in for Facebook.");
+    expect(html).toContain(C.instagram.disconnect);
+    expect(left(card("facebook", { route: "own" }))).toBe("");
+  });
+});

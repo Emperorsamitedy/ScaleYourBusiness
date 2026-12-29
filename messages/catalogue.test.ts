@@ -547,6 +547,19 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
     reason:
       "“business hours”: working hours (Geschäftszeiten, horario laboral), not the business itself",
   },
+  // TASKS-TEDI 144
+  "connections.guides.posting.fb.permissions.portfolio.when": {
+    terms: ["business"],
+    reason: "“business portfolio”: Meta's product name, as Meta names it in each language",
+  },
+  "connections.posting.portfolio": {
+    terms: ["business"],
+    reason: "“business portfolio”: Meta's product name, as Meta names it in each language",
+  },
+  "connections.posting.reason.no_pages": {
+    terms: ["business"],
+    reason: "“business portfolio”: Meta's product name, as Meta names it in each language",
+  },
   // L-4a
   "authWords.error.unverified": {
     terms: ["report"],

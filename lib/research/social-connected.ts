@@ -15,6 +15,7 @@
 // posting connections' own code, which may renew a token that is due.
 
 import { META_GRAPH_ORIGIN } from "../connectors/providers/meta-ads";
+import { postingServiceAssets } from "../content/publish";
 import { dbPublishBackend } from "../content/publishing";
 import { freshTikTokCredential } from "../content/tiktok-publish";
 import { INSTAGRAM_GRAPH_ORIGIN, META_EXEC_API_VERSION } from "../execution/providers/meta";
@@ -190,6 +191,8 @@ export interface ConnectedRead {
   tiktok: ProfileSeen | null;
   /** Connected, but the platform gave nothing back this time. */
   failed: SocialPlatform[];
+  /** Connected through the posting service, which posts and shows no profile. */
+  posting?: SocialPlatform[];
 }
 
 export type ConnectedReader = (accountId: string, now: Date) => Promise<ConnectedRead>;
@@ -245,6 +248,10 @@ export const liveConnectedReader: ConnectedReader = async (accountId, now) => {
         ),
       );
     }
+  }
+  const service = await postingServiceAssets(accountId).catch(() => null);
+  if (service) {
+    out.posting = (["instagram", "facebook"] as const).filter((p) => service[p] !== null);
   }
   const tiktok = await freshTikTokCredential(accountId, tiktokExecution.calls.fresh, now).catch(
     () => null,

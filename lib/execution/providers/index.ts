@@ -25,6 +25,7 @@ import { followUpExecutor } from "./followup-email";
 import { tiktokAdsExecutor } from "./tiktok-ads";
 import { shopifyWriteExecutor } from "./shopify";
 import { tiktokPublishExecutor } from "./tiktok";
+import { facebookServiceExecutor, instagramServiceExecutor } from "./posting-service";
 import { presenceSiteExecutor } from "./presence-site";
 
 const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
@@ -35,6 +36,9 @@ const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   tiktok_publish: tiktokPublishExecutor,
   // 2026-12-15, the owner: Instagram posting through Instagram's own sign-in (irreversible).
   instagram_publish: instagramPublishExecutor,
+  // TASKS-TEDI 144 (2026-12-28): Instagram and a Facebook Page through a posting service that says it holds Meta's permissions.
+  instagram_service: instagramServiceExecutor,
+  facebook_service: facebookServiceExecutor,
   meta_ads: metaAdsExecutor,
   email_campaign: emailCampaignExecutor,
   // I-45a: read-only use of a write-capable consent — refuses every op.

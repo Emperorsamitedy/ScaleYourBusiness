@@ -9,7 +9,7 @@ import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { channels, offers, presenceSites } from "../../db/schema";
 import { loadFactWords } from "../bank/words";
-import { metaAssets, tiktokAssets } from "../content/publish";
+import { metaAssets, postingServiceAssets, tiktokAssets } from "../content/publish";
 import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
@@ -42,7 +42,7 @@ export async function loadPresenceFacts(
   accountId: string,
   profileId: string,
 ): Promise<PresenceFacts> {
-  const [type, website, platforms, social, spine, meta, tiktok] = await Promise.all([
+  const [type, website, platforms, social, spine, meta, tiktok, service] = await Promise.all([
     fact(profileId, PRESENCE_FIELDS.type.field),
     fact(profileId, PRESENCE_FIELDS.website.field),
     fact(profileId, PRESENCE_FIELDS.platforms.field),
@@ -51,6 +51,7 @@ export async function loadPresenceFacts(
     // A connection that cannot be read is "not connected" here; Connections says what is wrong with it.
     metaAssets(accountId).catch(() => null),
     tiktokAssets(accountId).catch(() => null),
+    postingServiceAssets(accountId).catch(() => null),
   ]);
   const [hosted] = await db
     .select({ id: presenceSites.id })
@@ -72,8 +73,9 @@ export async function loadPresenceFacts(
     social,
     channels: channelList,
     connected: {
-      facebook: meta !== null,
-      instagram: meta !== null && meta.ig_user_id !== null,
+      facebook: meta !== null || (service?.facebook ?? null) !== null,
+      instagram:
+        (meta !== null && meta.ig_user_id !== null) || (service?.instagram ?? null) !== null,
       tiktok: tiktok !== null,
     },
     hosted: hosted !== undefined,

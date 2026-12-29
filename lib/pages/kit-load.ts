@@ -12,7 +12,7 @@
 
 import { loadFactWords } from "../bank/words";
 import { listChannels } from "../content/plan";
-import { metaAssets } from "../content/publish";
+import { metaAssets, postingServiceAssets } from "../content/publish";
 import { contentWatchUntil } from "../content/watch";
 import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { AppLocale } from "../i18n/locales";
@@ -102,11 +102,12 @@ export async function loadPageSetup(
   profileId: string,
   locale: AppLocale,
 ): Promise<PageSetupView> {
-  const [facts, assets, channelList, watchingUntil] = await Promise.all([
+  const [facts, assets, service, channelList, watchingUntil] = await Promise.all([
     loadPlaceFacts(profileId, locale),
     // A connection that cannot be read (a credential from another key) is "not connected" here:
     // the guide still shows, and Connections says what is wrong with the connection itself.
     metaAssets(accountId).catch(() => null),
+    postingServiceAssets(accountId).catch(() => null),
     listChannels(profileId),
     contentWatchUntil(profileId),
   ]);
@@ -115,7 +116,11 @@ export async function loadPageSetup(
     google: googleKit(facts),
     x: xKit(facts),
     tiktok: tiktokKit(facts),
-    connected: { page: assets !== null, instagram: assets !== null && assets.ig_user_id !== null },
+    connected: {
+      page: assets !== null || (service?.facebook ?? null) !== null,
+      instagram:
+        (assets !== null && assets.ig_user_id !== null) || (service?.instagram ?? null) !== null,
+    },
     first_posts: {
       channels: channelList.filter((c) => c.platform === "facebook" || c.platform === "instagram")
         .length,

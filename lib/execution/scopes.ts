@@ -233,6 +233,75 @@ export const EXECUTION_SCOPE_REGISTRY = {
     ],
   },
   /**
+   * TASKS-TEDI 144, the owner 2026-12-28 ("I need a way around this meta
+   * stuff"): Instagram and a Facebook Page through a posting service that
+   * says it holds Meta's permissions (Zernio, specs/posting-service-v1.md). One consent each,
+   * one account or Page each. The scope names are ScaleX's own: the service
+   * asks Meta for what its areas "posting" and "analytics" need, and the
+   * sign-in is refused when the account was opened with any other area.
+   * Instagram has no delete through it; Facebook has one, for posts ScaleX made.
+   */
+  instagram_service: {
+    label: "Instagram posting (through a posting service)",
+    write_scopes: ["posting_service.publish_instagram"],
+    readback_scopes: ["posting_service.read_instagram_figures"],
+    operations: [
+      {
+        op: "publish_ig_media",
+        description:
+          "Publish an approved picture or video to the Instagram account you signed in with, through the posting service.",
+        reversible: false,
+      },
+    ],
+    consent: [
+      {
+        scope: "posting_service.publish_instagram",
+        grant: "posting_service.publish_instagram",
+        why: "ScaleX may publish pictures and videos to the Instagram account you sign in with, each one only after you approve it. They go out through Zernio, a posting service that works with Instagram.",
+      },
+      {
+        scope: "posting_service.publish_instagram",
+        grant: "posting_service.publish_instagram",
+        why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
+      },
+    ],
+  },
+  facebook_service: {
+    label: "Facebook posting (through a posting service)",
+    write_scopes: ["posting_service.publish_facebook"],
+    readback_scopes: ["posting_service.read_facebook_figures"],
+    operations: [
+      {
+        op: "publish_page_post",
+        description: "Publish an approved post to the Facebook Page, through the posting service.",
+        reversible: true,
+      },
+      {
+        op: "publish_page_photo",
+        description:
+          "Publish an approved picture to the Facebook Page, through the posting service.",
+        reversible: true,
+      },
+      {
+        op: "publish_page_video",
+        description: "Publish an approved video to the Facebook Page, through the posting service.",
+        reversible: true,
+      },
+    ],
+    consent: [
+      {
+        scope: "posting_service.publish_facebook",
+        grant: "posting_service.publish_facebook",
+        why: "ScaleX may publish posts, pictures and videos to the Facebook Page you choose, each one only after you approve it. They go out through Zernio, a posting service that works with Facebook.",
+      },
+      {
+        scope: "posting_service.publish_facebook",
+        grant: "posting_service.publish_facebook",
+        why: "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
+      },
+    ],
+  },
+  /**
    * Meta ad management (P3-20f). Creating anything is irreversible: Meta's
    * DELETED and ARCHIVED states are both permanent, so a campaign, ad set,
    * creative or ad once created cannot be un-created (P3-54 adds the last

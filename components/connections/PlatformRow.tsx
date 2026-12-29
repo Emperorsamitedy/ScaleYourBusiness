@@ -99,8 +99,10 @@ export function PlatformRow({
                 ? t("panel.fix")
                 : row.held
                   ? t("panel.settings")
-                  : t("panel.connect")}
-            <span className="sr-only"> {row.label}</span>
+                  : (row.connect ?? t("panel.connect"))}
+            {(row.connect === null || row.held || open) && (
+              <span className="sr-only"> {row.label}</span>
+            )}
           </button>
         )}
       </td>

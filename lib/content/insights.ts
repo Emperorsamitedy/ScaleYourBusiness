@@ -38,7 +38,7 @@
 // Structured logs carry the account id; no token is ever logged or stored
 // outside the encrypted secret.
 
-import { and, eq, gte, inArray, isNotNull } from "drizzle-orm";
+import { and, eq, gte, inArray, isNotNull, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, connections, connectorSyncs, contentItems } from "../../db/schema";
 import { logSafeError } from "../core/log-safe";
@@ -146,6 +146,8 @@ async function postsToRead(accountId: string, now: Date) {
         eq(contentItems.status, "published"),
         inArray(contentItems.platform, ["facebook", "instagram"]),
         isNotNull(contentItems.platform_post_id),
+        // A post the posting service sent is read there (TASKS-TEDI 144), never twice.
+        sql`${contentItems.publish_attempt}->>'service_post_id' IS NULL`,
         gte(contentItems.published_at, since),
       ),
     )

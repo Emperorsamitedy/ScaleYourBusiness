@@ -16,6 +16,7 @@ export type ConsentId =
   | "meta_ads"
   | "shopify_write"
   | "instagram"
+  | "facebook_service"
   | "tiktok_posting"
   | "tiktok_ads"
   | "google_ads"

@@ -13,6 +13,7 @@ import { clearedSentence, tightReasons, tightWeek } from "../cash/warnings";
 import { changeSentence } from "../competitors/changes";
 import { INSTAGRAM_SIGN_IN_LAPSED } from "../content/publishing";
 import { classifyTikTokError } from "../execution/providers/tiktok";
+import { serviceSignInEnded } from "../execution/providers/posting-service";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { dayList } from "../hours/findings";
 import { WEEKDAYS } from "../hours/schedule";
@@ -247,6 +248,14 @@ describe("a connection that paused itself, or is back", () => {
     expect(hu("connection_paused", `${ig} paused itself. ${INSTAGRAM_SIGN_IN_LAPSED}`)).toBe(
       "Instagram-közzététel (Instagram-bejelentkezéssel): automatikusan szünetel. Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon.",
     );
+    // TASKS-TEDI 144: through the posting service, the same in every language.
+    const service = EXECUTION_SCOPE_REGISTRY.facebook_service.label;
+    for (const l of OTHERS) {
+      const line = `${service} paused itself. ${serviceSignInEnded("facebook")}`;
+      expect(lineIn({ kind: "connection_paused", detail: line }, l), l).not.toMatch(
+        /posting service|sign-in|Connected platforms/,
+      );
+    }
   });
   it("back again, in every language", () => {
     for (const what of [

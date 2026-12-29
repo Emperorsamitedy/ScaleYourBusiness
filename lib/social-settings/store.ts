@@ -88,14 +88,31 @@ async function load({ accountId, profileId }: Who): Promise<Loaded> {
     value<SettingsTold>(profileId, TOLD_KEY),
   ]);
   const accounts = new Map<SettingPlatform, AccountGiven>();
+  // The posting service posts there but shows no settings: those are the owner's to answer.
+  const posting = (p: SettingPlatform) => p !== "youtube" && known.posting_only.includes(p);
+  const read = (p: SettingPlatform) =>
+    p !== "youtube" && known.connected.includes(p) && !posting(p);
   const live = (p: SettingPlatform) =>
-    (p !== "youtube" && known.connected.includes(p)) ||
+    read(p) ||
     // Meta's one sign-in holds the Instagram account beside the Page.
     (p === "instagram" &&
-      known.connected.includes("facebook") &&
+      read("facebook") &&
       (seen?.accounts.some((a) => a.platform === "instagram") ?? false));
   for (const p of ["instagram", "facebook", "tiktok", "google"] as const) {
-    if (!live(p)) continue;
+    if (!live(p)) {
+      if (posting(p)) {
+        accounts.set(p, {
+          platform: p,
+          handle: null,
+          url: null,
+          connected: false,
+          posting: true,
+          seen: null,
+          failed: false,
+        });
+      }
+      continue;
+    }
     const s = seen?.accounts.find((a) => a.platform === p) ?? null;
     accounts.set(p, {
       platform: p,

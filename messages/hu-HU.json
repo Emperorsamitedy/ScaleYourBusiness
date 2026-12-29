@@ -2547,7 +2547,9 @@
         "shopify_write": "Árak csökkentése, oldalak szövegének módosítása és csomagok létrehozása, ha Ön jóváhagyja",
         "google_business_reviews": "Értékelések olvasása. Válaszok és nyitvatartás közzététele, ha Ön jóváhagyja",
         "google_ads": "Kampányok olvasása. Szüneteltetés és keretmódosítás, ha Ön jóváhagyja",
-        "email_campaign": "Az Ön által jóváhagyott kampány-e-mailek küldése"
+        "email_campaign": "Az Ön által jóváhagyott kampány-e-mailek küldése",
+        "instagram_service": "Közzététel, ha Ön jóváhagyja. Az egyes bejegyzések eredményének beolvasása",
+        "facebook_service": "Közzététel, ha Ön jóváhagyja. Az egyes bejegyzések eredményének beolvasása"
       },
       "may": {
         "meta_ads": "Hirdetést hozhat létre, szüneteltethet, és keretet módosíthat, mindig az Ön jóváhagyásával",
@@ -2558,7 +2560,9 @@
         "shopify_write": "Árat csökkenthet, oldalszöveget módosíthat, csomagot hozhat létre, mindig az Ön jóváhagyásával",
         "google_business_reviews": "Olvassa az értékeléseit. Választ és nyitvatartást tehet közzé, mindig az Ön jóváhagyásával",
         "google_ads": "Olvassa a kampányait. Szüneteltetheti őket, és keretet módosíthat, mindig az Ön jóváhagyásával",
-        "email_campaign": "Kampány-e-mailt küldhet, mindig az Ön jóváhagyásával"
+        "email_campaign": "Kampány-e-mailt küldhet, mindig az Ön jóváhagyásával",
+        "instagram_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa az egyes bejegyzések eredményét",
+        "facebook_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa az egyes bejegyzések eredményét"
       }
     },
     "need": {
@@ -2925,6 +2929,9 @@
         "email": {
           "a": "A ScaleX e-mailt küldhet a vállalkozása nevében azoknak az ügyfeleknek, akik ehhez hozzájárultak.",
           "b": "Az elküldött e-mail nem hívható vissza."
+        },
+        "facebook_service": {
+          "a": "A ScaleX bejegyzéseket tehet közzé a Facebook-oldalán, és kérheti a Facebooktól ezek levételét."
         }
       },
       "limit": {
@@ -2934,7 +2941,8 @@
         "tiktok_posting": "Egyelőre a TikTok-fiókjának privátnak kell lennie, és a bejegyzéseket csak Ön látja.",
         "tiktok_ads": "A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
         "google_ads": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja.",
-        "google": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja."
+        "google": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja.",
+        "facebook_service": "Oldalnak kell lennie, nem a személyes profiljának."
       }
     },
     "write": {
@@ -3714,6 +3722,14 @@
         "allow": "Engedélyezzen mindent, amire a {platform} rákérdez. Ezután visszakerül ide.",
         "code": "A {platform} kódot küld e-mailben. Előbb nyissa meg azt a postafiókot: a ScaleX tíz percet vár.",
         "pick": "Ha több közül lehet választani, válassza ki azt, amelyiket a ScaleX olvassa."
+      },
+      "instagram_service": {
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná.",
+        "ready": "az Instagram-belépése egy professzionális fiókhoz."
+      },
+      "facebook_service": {
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek a Facebook-oldalán anélkül, hogy megnyitná.",
+        "ready": "olyan Facebook-belépés, amely teljes körűen kezeli az oldalát."
       }
     },
     "keyKind": {
@@ -3770,7 +3786,9 @@
         "google_ads": "A költéseit és eredményeit egy napon belül beolvassuk, utána naponta egyszer.",
         "google_business_reviews": "Az értékeléseit egy napon belül beolvassuk, utána naponta egyszer.",
         "own_app_meta_ads": "Mostantól az Ön által jóváhagyott hirdetésmódosításokat elvégezzük.",
-        "own_app_shopify_write": "Mostantól az Ön által jóváhagyott webshop-módosításokat elvégezzük."
+        "own_app_shopify_write": "Mostantól az Ön által jóváhagyott webshop-módosításokat elvégezzük.",
+        "instagram_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek.",
+        "facebook_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek."
       }
     },
     "guides": {
@@ -4884,6 +4902,42 @@
         "access": "Hozzáférés-kezelés (Access Management)",
         "property": "Property details",
         "settings": "Beállítások (Settings)"
+      },
+      "posting": {
+        "late": {
+          "do": "Több idő telt el, mint amennyit a bejelentkezés enged, vagy másik ablakba került. Nyomja meg újra a gombot a ScaleX-ben, és maradjon ugyanabban az ablakban, ne privátban."
+        },
+        "ig": {
+          "asked": {
+            "says": "Az Instagram arra kéri, hogy váltson professzionális fiókra.",
+            "do": "Tegye meg ott, és lépjen tovább. Ha az Instagramon marad, térjen vissza a ScaleX-be, és nyomja meg újra a gombot."
+          },
+          "permissions": {
+            "expect": "A közzétételi szolgáltatás neve, a fiókja neve, és amit kér: közzététel és az eredmények olvasása."
+          }
+        },
+        "fb": {
+          "sign_in": {
+            "then": "A Social Media Connector név és az Ön neve."
+          },
+          "go_on": {
+            "expect": "A Social Media Connector név és az Ön neve. Ha másé látható, előbb jelentkezzen ki a Facebookból."
+          },
+          "permissions": {
+            "expect": "Listák arról, mit használhat és mit tehet a közzétételi szolgáltatás. Az egyikben az oldalai vannak.",
+            "do": "Jelölje be a boltja oldalát. Minden mást hagyjon bekapcsolva, és menjen végig.",
+            "then": "A közzétételi szolgáltatás lapja, az oldalaival.",
+            "portfolio": {
+              "when": "Az oldala egy üzleti portfólióhoz tartozik a Metánál.",
+              "do": "Térjen vissza a ScaleX-be, jelölje be az erről szóló sort a gomb fölött, és kezdje újra a bejelentkezést."
+            }
+          },
+          "account": {
+            "name": "Az oldal kiválasztása",
+            "expect": "A közzétételi szolgáltatás lapja, a bejelölt oldalaival.",
+            "do": "Válassza ki a boltja oldalát, és erősítse meg."
+          }
+        }
       }
     },
     "card": {
@@ -5038,6 +5092,56 @@
         "too_many": "Lex ma már nem tud több képet megnézni. Próbálja újra holnap.",
         "not_allowed": "Ezt csak tulajdonos teheti meg. Tulajdonosként való bejelentkezés után próbálja újra.",
         "unavailable": "Lex most nem tudta megnézni a képet. Próbálja újra egy perc múlva."
+      }
+    },
+    "posting": {
+      "connect": {
+        "instagram": "Instagram összekapcsolása",
+        "facebook": "Facebook-oldal összekapcsolása"
+      },
+      "who": {
+        "instagram": "A bejelentkezés az Instagram saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé: ez az Instagrammal együttműködő közzétételi szolgáltatás, ezért azon az oldalon a szolgáltatás neve áll.",
+        "facebook": "A bejelentkezés a Facebook saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé: ez a Facebookkal együttműködő közzétételi szolgáltatás. Azon az oldalon Social Media Connector néven szerepel."
+      },
+      "connectedAs": "{platform}: összekapcsolva mint {who}.",
+      "connected": "{platform}: összekapcsolva.",
+      "waits": "A jóváhagyott bejegyzések várnak, amíg a ScaleX-ben be nem kapcsolják a közzétételt.",
+      "cancelled": "{platform}: a saját oldalán megszakította a bejelentkezést. Semmi sem lett összekapcsolva.",
+      "fact": {
+        "as": "összekapcsolva mint",
+        "through": "a közzététel útja",
+        "down": "bejegyzés levétele",
+        "canDown": "a ScaleX kéri a levételét ({platform})",
+        "noDown": "csak a platform alkalmazásában ({platform})"
+      },
+      "disconnectAsk": "A ScaleX nem tesz közzé többet itt: {platform}. A már kint lévő bejegyzések maradnak.",
+      "disconnected": "Leválasztva. A ScaleX nem tesz közzé többet itt: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül.",
+      "disconnecting": "Leválasztva. A ScaleX nem tesz közzé többet itt: {platform}. A Zernio még nem erősítette meg, hogy nála is törölte a fiókot. A ScaleX naponta újra megkérdezi, amíg meg nem történik.",
+      "portfolio": "Az oldalam egy üzleti portfólióhoz tartozik a Metánál",
+      "otherWay": "Összekapcsolás a Zernio nélkül",
+      "leftover": "A Zerniónál még megvan ez a bejelentkezés: {platform}. A bejegyzések már az Ön saját bejelentkezésén keresztül mennek ki.",
+      "reason": {
+        "start_here": "Kezdje az Instagram vagy a Facebook sorában lévő gombbal. Semmi sem lett elküldve.",
+        "signed_out": "Közben kijelentkezett a ScaleX-ből. Semmi sem lett összekapcsolva. A gombbal újrakezdheti.",
+        "owner_only": "Ezt az engedélyt csak tulajdonos adhatja meg vagy vonhatja vissza. Semmi sem lett elküldve.",
+        "word": "A szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd nyomja meg újra a gombot.",
+        "already_connected": "{platform}: már össze van kapcsolva. Másik fiók használatához előbb válassza le ezt.",
+        "own_sign_in": "{platform}: a saját bejelentkezésén keresztül már megy a közzététel. Nincs több teendő.",
+        "start_again": "Ez a bejelentkezés lejárt, vagy már felhasználták. Kezdje újra, és maradjon ugyanabban az ablakban.",
+        "foreign": "Ezt a bejelentkezést más indította, vagy másik vállalkozáshoz tartozik. Kezdje újra innen.",
+        "not_finished": {
+          "instagram": "A bejelentkezés a vége előtt megállt. Ha az Instagram professzionális fiókot kért, előbb váltson át, majd kezdje újra.",
+          "facebook": "A bejelentkezés a vége előtt megállt. Kezdje újra, és az utolsó lapon válassza ki az oldalát."
+        },
+        "no_pages": "A Facebook nem mutatott használható oldalt. Ha az Öné egy üzleti portfólióhoz tartozik a Metánál, jelölje be ezt lent, és kezdje újra. Még nincs oldala? Az ebben a sorban lévő útmutató megmondja, mit írjon be.",
+        "permissions": "Valami ki volt kapcsolva, amire a ScaleX-nek szüksége van. Kezdje újra, és hagyjon mindent bekapcsolva.",
+        "refused": {
+          "instagram": "Az Instagram nem kapcsolta össze ezt a fiókot. Professzionális fióknak kell lennie: nézze meg a sajátját, majd kezdje újra.",
+          "facebook": "A Facebook nem kapcsolta össze az oldalt. A bejelentkezéshez olyan személy kell, akinek teljes hozzáférése van hozzá. Utána kezdje újra."
+        },
+        "later": "A Zernio most nem fogad bejelentkezést. Semmi sem lett összekapcsolva. Próbálja újra néhány perc múlva.",
+        "internal": "Nálunk történt hiba. Semmi sem lett összekapcsolva.",
+        "generic": "A bejelentkezés nem fejeződött be. Semmi sem lett összekapcsolva."
       }
     }
   },
@@ -7623,7 +7727,8 @@
       "yes": "Igen, visszavonom",
       "keep": "Maradjon",
       "button": "Visszavonás",
-      "done": "Visszavonva innen: {platform}."
+      "done": "Visszavonva innen: {platform}.",
+      "noDelete": "Az Instagram nem engedi, hogy a ScaleX töröljön egy így közzétett bejegyzést. Az eltávolításhoz törölje az Instagram alkalmazásban."
     },
     "action": {
       "decide": "Döntés a várólistán",
@@ -12228,7 +12333,9 @@
       "email_campaign": "Kampány-e-mail",
       "google_business_reviews": "Google Cégprofil",
       "tiktok_publish": "TikTok-közzététel",
-      "instagram_publish": "Instagram-közzététel (Instagram-bejelentkezéssel)"
+      "instagram_publish": "Instagram-közzététel (Instagram-bejelentkezéssel)",
+      "instagram_service": "Instagram-közzététel (közzétételi szolgáltatáson keresztül)",
+      "facebook_service": "Facebook-közzététel (közzétételi szolgáltatáson keresztül)"
     },
     "part": {
       "extra": "olyan engedélyt is megadtak, amelyet a hozzájárulás nem nevez meg: {scopes} (egy engedéllyel több elutasítást jelent, nem bónuszt)",
@@ -12411,7 +12518,8 @@
         "tiktokAuth": "A TikTok már nem fogadja el a ScaleX bejelentkezését. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
         "tiktokScope": "A TikTok szerint a fiók már nem engedi, hogy a ScaleX közzétegyen. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
         "tiktokGrant": "A TikTok-bejelentkezés már nem egyezik azzal, amit Ön jóváhagyott, ezért a ScaleX nem használja tovább. Kapcsolja össze újra a TikTokot az Összekapcsolt platformok oldalon.",
-        "instagramLapsed": "Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon."
+        "instagramLapsed": "Az Instagram-bejelentkezés lejárt vagy visszavonták, ezért semmi sem lett közzétéve. Jelentkezzen be újra az Instagrammal az Összekapcsolt platformok oldalon.",
+        "serviceSignInEnded": "{platform}: új bejelentkezés szükséges, addig ott semmi sem jelenik meg. Jelentkezzen be újra az Összekapcsolt platformok oldalon."
       },
       "consent": {
         "metaPage": "A ScaleX bejegyzéseket tehet közzé az Ön által kiválasztott oldalon, és törölheti őket, ha visszavon egyet.",
@@ -12421,6 +12529,9 @@
         "tiktokNoDelete": "A TikTok nem engedi, hogy alkalmazások bejegyzést töröljenek, ezért a ScaleX nem tudja levenni őket: ha el szeretne távolítani egyet, törölje a TikTok alkalmazásban.",
         "instagramPost": "A ScaleX bejegyzéseket és Reels-videókat tehet közzé abban az Instagram-fiókban, amellyel bejelentkezik, mindegyiket csak az Ön jóváhagyása után.",
         "instagramNoDelete": "Az Instagram nem engedi, hogy a ScaleX törölje az így közzétett bejegyzést, ezért nem tudja levenni: ha el szeretné távolítani, törölje az Instagram alkalmazásban.",
+        "serviceInstagram": "A ScaleX képeket és videókat tehet közzé abban az Instagram-fiókban, amellyel bejelentkezik, mindegyiket csak az Ön jóváhagyása után. A közzététel a Zernio nevű, az Instagrammal együttműködő közzétételi szolgáltatáson keresztül történik.",
+        "serviceFacebook": "A ScaleX bejegyzéseket, képeket és videókat tehet közzé az Ön által kiválasztott Facebook-oldalon, mindegyiket csak az Ön jóváhagyása után. A közzététel a Zernio nevű, a Facebookkal együttműködő közzétételi szolgáltatáson keresztül történik.",
+        "serviceFacebookDown": "A ScaleX kérheti a Facebooktól egy általa közzétett bejegyzés levételét, de más bejegyzéseihez nem nyúl.",
         "metaAds": "A ScaleX szüneteltetheti vagy folytathatja a kampányokat, módosíthatja a napi keretüket, és az Ön által jóváhagyott bejegyzésekből szüneteltetett állapotban új kampányokat, hirdetéssorozatokat, kreatívokat és hirdetéseket hozhat létre. A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
         "tiktokAdsRead": "A ScaleX naponta egyszer beolvassa az egyes kampányok napi költését és a TikTok által hozzájuk rendelt vásárlásokat a weboldalán.",
         "tiktokAdsChange": "A ScaleX szüneteltethet vagy folytathat egy kampányt, vagy módosíthatja a napi keretét, minden alkalommal csak az Ön jóváhagyása után. A TikTok ezt az olvasással együtt adja meg, ezért a ScaleX külön hozzájárulásként kezeli, amelyet Ön visszavonhat.",
@@ -12512,8 +12623,8 @@
         "email": "e-maileket a ScaleX még nem küld",
         "kind": "ez az elemtípus nem kerül közzétételre: {kind}",
         "channel": "a ScaleX nem tud közzétenni ide: {channel}. Csak az Ön által összekapcsolt Facebook-oldalra, Instagram-fiókba vagy TikTok-fiókba",
-        "connect": "kapcsolja össze a Meta-közzétételt az Összekapcsolt platformok oldalon, hogy ezt itt tehesse közzé: {platform}",
-        "noInstagram": "a Meta-összekapcsoláshoz nem tartozik Instagram-fiók: kapcsolja össze újra az azonosítójával, hogy ott is közzétehessen",
+        "connect": "kapcsolja össze az Összekapcsolt platformok oldalon, hogy ezt itt tehesse közzé: {platform}",
+        "noInstagram": "a Meta-összekapcsoláshoz nem tartozik Instagram-fiók: kapcsolja össze az Instagramot az Összekapcsolt platformok oldalon, hogy ott is közzétehessen",
         "needsMedia": "képre vagy videóra van szükség ehhez: {platform}, és ennek az elemnek még nincs",
         "png": "az Instagram csak JPEG-képet fogad el, ennek az elemnek a képe pedig PNG",
         "noDate": "nincs megjelenési dátuma",
@@ -12878,6 +12989,8 @@
       "meta_publish": "Facebook- és Instagram-bejegyzések",
       "tiktok_publish": "TikTok-bejegyzések",
       "instagram_publish": "Instagram-bejegyzések (Instagram-bejelentkezéssel)",
+      "instagram_service": "Instagram-bejegyzések (közzétételi szolgáltatáson keresztül)",
+      "facebook_service": "Facebook-bejegyzések (közzétételi szolgáltatáson keresztül)",
       "meta_ads": "Facebook- és Instagram-hirdetések",
       "tiktok_ads": "TikTok-hirdetések",
       "google_ads": "Google Ads",
