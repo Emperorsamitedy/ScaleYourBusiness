@@ -81,11 +81,13 @@ import type { Landing, ListRow } from "./rows";
 import {
   OWN_CARD,
   PAGE_PARTS,
+  accessOf,
   couldGive,
   landing,
   landingLater,
   leadRow,
   listRows,
+  optionalLeft,
   pageParts,
   showsChanges,
   standingCard,
@@ -109,7 +111,7 @@ import { notOnSale } from "../../lib/connectors/item-status";
 import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stream";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
-import type { CnTr } from "./words";
+import type { CnTr, GuideEntry } from "./words";
 import { guideLine, joinSentences, moment, percent, storedDay } from "./words";
 import { Retry } from "../sheet/Retry";
 
@@ -366,11 +368,19 @@ function MappingPanel({ connection }: { connection: Connection }) {
 
 /* ── connecting ── */
 
-function GuideList({ provider }: { provider: ProviderOption }) {
+function GuideList({
+  provider,
+  only = provider.guide,
+}: {
+  provider: ProviderOption;
+  /** Some of its lines. */
+  only?: readonly GuideEntry[];
+}) {
   const { t } = useCn();
   return (
     <ul className="cn-list">
       {provider.guide.map((g, i) => {
+        if (!only.includes(g)) return null;
         const line = guideLine(t, provider.id, i, g);
         return (
           <li key={`${g.scope}:${i}`}>
@@ -512,6 +522,8 @@ function SourceSettings({
   const { t, locale } = useCn();
   const [matching, setMatching] = useState(false);
   const point = c.last_error === null ? null : refusedAt(c.last_error);
+  // Shopify's one is explained with its carts, below.
+  const left = provider === null || c.provider === "shopify" ? [] : optionalLeft(provider, c);
 
   return (
     <div className="cn-detail">
@@ -537,6 +549,12 @@ function SourceSettings({
         <p>{t("settings.readOnly")}</p>
         <Permissions title={null} scopes={c.granted_scopes} />
         <p>{checkedLine(c, t)}</p>
+        {provider !== null && left.length > 0 && (
+          <>
+            <p>{t("change.optionalHow")}</p>
+            <GuideList provider={provider} only={left} />
+          </>
+        )}
         {c.provider === "shopify" && (
           <p>
             {joinSentences(
@@ -1625,6 +1643,11 @@ export function ConnectionsScreen() {
             open={isOpen}
             need={needOf(r.id)}
             give={couldGive(r, more)}
+            access={accessOf(r, {
+              may: role.access !== null && connectWhy === null && consentWhy === null,
+              writes: exec === null ? null : held,
+              more,
+            })}
             onPress={() => press(r)}
             onGive={() => {
               openRow(r.id);

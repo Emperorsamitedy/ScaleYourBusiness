@@ -4,7 +4,8 @@
 // consents (rule 13); this only says which stand in the same row.
 
 import type { WantedPlatform } from "../../lib/connectors/wanted";
-import type { Raise } from "../../lib/execution/raises";
+import { isOptionalGrant } from "../../lib/connectors/scopes";
+import type { HeldConnection, Raise } from "../../lib/execution/raises";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { needsFixing } from "./fix";
 import type { CountedConnection, SocialRow } from "./patch";
@@ -14,7 +15,7 @@ import { SERVICE_ID, serviceStands } from "./posting";
 import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS, returnCard } from "./raise";
 import type { Connection, ProviderOption } from "./types";
-import type { CnTr } from "./words";
+import type { CnTr, GuideEntry } from "./words";
 import { givesText, sentence } from "./words";
 
 /** One platform of the list, whichever way it is connected. */
@@ -327,6 +328,72 @@ export function couldGive(
   const how = more.find((r) => r.write === row.card)?.how ?? null;
   if (how === "renew") return "renew";
   return how === "allow" && row.source !== null ? "allow" : null;
+}
+
+/** Pure: what ScaleX asks a platform to let it read that this connection wasn't given: its optional parts. */
+export function optionalLeft(
+  provider: Pick<ProviderOption, "guide">,
+  connection: Pick<Connection, "granted_scopes">,
+): GuideEntry[] {
+  return provider.guide.filter(
+    (g) => isOptionalGrant(g) && !connection.granted_scopes.includes(g.scope),
+  );
+}
+
+/** How much access a row has, where nothing in it is left to press. */
+export type Access =
+  /** All ScaleX asks for: with changes, or only reading where that is all there is. */
+  | { kind: "all" | "reads" }
+  /** It works, without this many optional permissions to read. */
+  | { kind: "part"; left: number };
+
+/**
+ * Pure: how much access a connected, working row has (TASKS-TEDI 145). Null
+ * wherever that isn't certain, or something can still be given in the row
+ * (couldGive): then it says nothing of it.
+ */
+export function accessOf(
+  row: Pick<
+    ListRow,
+    "id" | "held" | "broken" | "available" | "unread" | "source" | "card" | "through"
+  >,
+  i: {
+    /** Whether this person may connect and give permissions; false while that isn't known. */
+    may: boolean;
+    /** The permissions to change things held; null when they couldn't be read. */
+    writes: readonly HeldConnection[] | null;
+    more: readonly Raise[];
+  },
+): Access | null {
+  if (!i.may || i.writes === null) return null;
+  if (!row.held || row.broken || !row.available || row.unread) return null;
+  // By the platform, not by the card drawn: a card that couldn't be read isn't drawn.
+  const permission =
+    row.through !== null ? "meta_publish" : row.source === null ? row.card : cardApart(row.id);
+  if (permission !== null) {
+    const held = i.writes.find((w) => w.provider === permission && w.status !== "disconnected");
+    // `false` only: null is an earlier consent that couldn't be checked.
+    if (held?.status !== "connected" || held.earlier_consent !== false) return null;
+    if (i.more.some((r) => r.write === permission)) return null;
+    // The Page's permission also takes an Instagram post down; the other two ways in can't.
+    if (permission === "instagram_publish" || permission === "instagram_service") return null;
+    // An ad runs as the Page, which only Meta's own permission gives (lib/ads/adcreate.ts).
+    const ads =
+      i.writes.some((w) => w.provider === "meta_ads" && w.status !== "disconnected") ||
+      i.more.some((r) => r.write === "meta_publish");
+    if (permission === "facebook_service" && ads) return null;
+  }
+  if (row.source === null) return permission === null ? null : { kind: "all" };
+  const { provider, connection } = row.source;
+  if (provider === null || connection?.status !== "connected") return null;
+  // Given, and kept back by Shopify until the owner allows customer data there too.
+  if (connection.customer_data_withheld === true) return null;
+  // One it can't do without is missing: that is no optional part.
+  const held = connection.granted_scopes;
+  if (provider.guide.some((g) => !isOptionalGrant(g) && !held.includes(g.scope))) return null;
+  const left = optionalLeft(provider, connection).length;
+  if (left > 0) return { kind: "part", left };
+  return { kind: permission === null ? "reads" : "all" };
 }
 
 /** What an address is about, and what to bring into sight for it. */

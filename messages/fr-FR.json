@@ -2536,6 +2536,10 @@
       "rest": "Autoriser le reste",
       "also": "peut aussi modifier, avec votre accord",
       "only": "peut modifier, ne lit pas encore",
+      "nothingMore": "Rien de plus à autoriser",
+      "readsNothingMore": "Lit seulement, rien à ajouter",
+      "optionalLeft": "{count, plural, one {# autorisation facultative pas encore accordée} many {# autorisations facultatives pas encore accordées} other {# autorisations facultatives pas encore accordées}}",
+      "optionalHow": "Pas encore accordé. Pour l’accorder, déconnectez puis reconnectez :",
       "through": "Instagram se connecte avec votre Page Facebook.",
       "openFacebook": "Ouvrir Facebook",
       "does": {

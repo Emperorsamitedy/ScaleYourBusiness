@@ -2536,6 +2536,10 @@
       "rest": "Den Rest erlauben",
       "also": "darf auch ändern, mit Ihrer Freigabe",
       "only": "darf ändern, liest noch nicht",
+      "nothingMore": "Nichts weiter zu erlauben",
+      "readsNothingMore": "Liest nur, mehr geht nicht",
+      "optionalLeft": "{count, plural, one {# optionale Erlaubnis} other {# optionale Erlaubnisse}} noch nicht erteilt",
+      "optionalHow": "Noch nicht erteilt. Um sie zu erteilen, trennen Sie die Verbindung und verbinden Sie erneut:",
       "through": "Instagram ist zusammen mit Ihrer Facebook-Seite verbunden.",
       "openFacebook": "Facebook öffnen",
       "does": {

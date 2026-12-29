@@ -5,7 +5,9 @@
 import { describe, expect, it } from "vitest";
 import type { WantedPlatform } from "../../lib/connectors/wanted";
 import { PLATFORMS, NAMED_PLATFORMS } from "../../lib/connectors/named-tools";
-import type { Raise } from "../../lib/execution/raises";
+import { SCOPE_GUIDE, isProviderId } from "../../lib/connectors/scopes";
+import type { HeldConnection, Raise } from "../../lib/execution/raises";
+import { raises } from "../../lib/execution/raises";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
 import type { PostingPlatform } from "./posting";
 import { SERVICE_ID } from "./posting";
@@ -14,6 +16,7 @@ import { WRITE_CARDS, WRITE_CARD_IDS } from "./raise";
 import type { ListInput, ListRow } from "./rows";
 import {
   PAGE_PARTS,
+  accessOf,
   couldGive,
   landing,
   landingLater,
@@ -290,6 +293,176 @@ describe("reading and changing stay two permissions in one row (rule 13)", () =>
     expect(couldGive(row(rows, "facebook"), more)).toBeNull();
     expect(couldGive(row(rows, "stripe"), more)).toBeNull();
     expect(couldGive(row(rows, "shopify"), [])).toBeNull();
+  });
+});
+
+describe("how much access a row has (TASKS-TEDI 145)", () => {
+  const offered = (id: string): ProviderOption => ({
+    ...provider(id),
+    guide: isProviderId(id) ? [...SCOPE_GUIDE[id]] : [],
+  });
+  /** A key with everything its guide asks for, but for the scopes left out. */
+  const full = (id: string, without: string[] = [], over: Partial<Connection> = {}) =>
+    read(id, {
+      granted_scopes: offered(id)
+        .guide.map((g) => g.scope)
+        .filter((s) => !without.includes(s)),
+      ...over,
+    });
+  const write = (id: string, over: Partial<HeldConnection> = {}): HeldConnection => ({
+    provider: id,
+    status: "connected",
+    earlier_consent: false,
+    ...over,
+  });
+  /** A row's access the way the screen asks for it: the list, and what can still be given. */
+  const access = (
+    id: string,
+    i: {
+      live?: Connection[];
+      writes?: HeldConnection[] | null;
+      may?: boolean;
+      canAsk?: boolean;
+      over?: Partial<ListInput>;
+    } = {},
+  ) => {
+    const { live = [], writes = [], may = true, canAsk = true, over = {} } = i;
+    const rows = list({
+      providers: Object.keys(SCOPE_GUIDE).map(offered),
+      live,
+      writes: writes ?? [],
+      ...over,
+    });
+    const more = raises({ reads: live, writes, offered: () => canAsk });
+    return accessOf(row(rows, id), { may, writes, more });
+  };
+  const signedIn = { configured: true, connection: { status: "connected", last_error: null } };
+  const shop = { live: [full("shopify")], writes: [write("shopify_write")] };
+
+  it("a platform that is only ever read is at its highest once it is read, and said as reading", () => {
+    for (const id of ["stripe", "woocommerce", "ga4", "search_console", "square"]) {
+      expect(access(id, { live: [full(id)] }), id).toEqual({ kind: "reads" });
+    }
+  });
+
+  it("read and allowed to make changes, it has all it can have", () => {
+    expect(access("shopify", shop)).toEqual({ kind: "all" });
+    const ads = { live: [full("meta_ads")], writes: [write("meta_ads")] };
+    expect(access("meta_ads", ads)).toEqual({ kind: "all" });
+  });
+
+  it("one permission for everything is all of it", () => {
+    const google = { google: { ...signedIn, last_read: null } } as Partial<ListInput>;
+    const writes = [write("google_business_reviews")];
+    expect(access("google_business_reviews", { writes, over: google })).toEqual({ kind: "all" });
+    const gads = { gads: { ...signedIn, last_read: null } } as Partial<ListInput>;
+    expect(access("google_ads", { writes: [write("google_ads")], over: gads })).toEqual({
+      kind: "all",
+    });
+    const ttads = { ttads: { ...signedIn, last_read: null } } as Partial<ListInput>;
+    expect(access("tiktok_ads", { writes: [write("tiktok_ads")], over: ttads })).toEqual({
+      kind: "all",
+    });
+    const tiktok = { tiktok: { ...signedIn, audited: true } } as Partial<ListInput>;
+    expect(access("tiktok", { writes: [write("tiktok_publish")], over: tiktok })).toEqual({
+      kind: "all",
+    });
+    const email = { email: { connection: { status: "connected" } } } as Partial<ListInput>;
+    expect(access("email_campaign", { writes: [write("email_campaign")], over: email })).toEqual({
+      kind: "all",
+    });
+  });
+
+  it("Facebook, and Instagram through its Page, have all; Instagram's other two ways in give less", () => {
+    const page = { writes: [write("meta_publish")], over: { metaHasInstagram: true } };
+    expect(access("facebook", page)).toEqual({ kind: "all" });
+    expect(access("instagram", page)).toEqual({ kind: "all" });
+    const service = {
+      writes: [write("instagram_service"), write("facebook_service")],
+      over: { posting: [card("instagram", on), card("facebook", on)] },
+    };
+    expect(access("facebook", service)).toEqual({ kind: "all" });
+    // The Page's permission can also take an Instagram post down.
+    expect(access("instagram", service)).toBeNull();
+    const own = { instagram: signedIn } as Partial<ListInput>;
+    expect(access("instagram", { writes: [write("instagram_publish")], over: own })).toBeNull();
+  });
+
+  it("Facebook through the posting service isn't all where Meta Ads is used: an ad needs the Page's own permission", () => {
+    const over = { posting: [card("facebook", on)] };
+    const page = write("facebook_service");
+    expect(access("facebook", { writes: [page], live: [full("meta_ads")], over })).toBeNull();
+    expect(access("facebook", { writes: [page, write("meta_ads")], over })).toBeNull();
+    expect(access("facebook", { writes: [page], live: [full("stripe")], over })).toEqual({
+      kind: "all",
+    });
+  });
+
+  it("says nothing while Shopify keeps customer data back from a permission that was given", () => {
+    const kept = [full("shopify", [], { customer_data_withheld: true })];
+    expect(access("shopify", { ...shop, live: kept })).toBeNull();
+  });
+
+  it("never calls a permission optional that the platform can't be read without", () => {
+    expect(access("square", { live: [full("square", ["PAYMENTS_READ"])] })).toBeNull();
+    const both = full("square", ["PAYMENTS_READ", "ORDERS_READ"]);
+    expect(access("square", { live: [both] })).toBeNull();
+  });
+
+  it("an optional part that wasn't given is counted, never called all", () => {
+    const carts = [full("shopify", ["read_customers"])];
+    expect(access("shopify", { ...shop, live: carts })).toEqual({ kind: "part", left: 1 });
+    const square = full("square", ["APPOINTMENTS_READ", "APPOINTMENTS_ALL_READ", "ORDERS_READ"]);
+    expect(access("square", { live: [square] })).toEqual({ kind: "part", left: 3 });
+  });
+
+  it("says nothing while the permission to make changes can still be given: the link does", () => {
+    expect(access("shopify", { live: [full("shopify")] })).toBeNull();
+    // Not given, and this server can't ask for it now: still not all of it.
+    expect(access("shopify", { live: [full("shopify")], canAsk: false })).toBeNull();
+  });
+
+  it("says nothing of a row that is broken, paused, not connected or couldn't be read", () => {
+    for (const status of ["paused", "failed"] as const) {
+      expect(access("stripe", { live: [full("stripe", [], { status })] }), status).toBeNull();
+    }
+    expect(
+      access("shopify", { ...shop, writes: [write("shopify_write", { status: "paused" })] }),
+    ).toBeNull();
+    expect(access("stripe")).toBeNull();
+    const drawn = new Set(WRITE_CARD_IDS.filter((c) => c !== "meta_publish"));
+    const page = { writes: [write("meta_publish")], over: { drawn } };
+    expect(access("facebook", page)).toBeNull();
+  });
+
+  it("says nothing while what can be given isn't known, also where the permission's card isn't drawn", () => {
+    expect(access("stripe", { live: [full("stripe")], writes: null })).toBeNull();
+    expect(access("shopify", { ...shop, writes: null })).toBeNull();
+    const drawn = new Set(WRITE_CARD_IDS.filter((c) => c !== "shopify_write"));
+    expect(access("shopify", { live: [full("shopify")], over: { drawn } })).toBeNull();
+  });
+
+  it("says nothing to someone who can't connect or give permissions, or while that isn't known", () => {
+    expect(access("shopify", { ...shop, may: false })).toBeNull();
+    expect(access("stripe", { live: [full("stripe")], may: false })).toBeNull();
+  });
+
+  it("says nothing when only the permission to change is held and nothing reads", () => {
+    expect(access("shopify", { ...shop, live: [] })).toBeNull();
+  });
+
+  it("says nothing of a permission given for less, or one that couldn't be compared", () => {
+    const google = { google: { ...signedIn, last_read: null } } as Partial<ListInput>;
+    for (const earlier_consent of [true, null]) {
+      const writes = [write("google_business_reviews", { earlier_consent })];
+      for (const canAsk of [true, false]) {
+        expect(access("google_business_reviews", { writes, canAsk, over: google })).toBeNull();
+      }
+    }
+  });
+
+  it("says nothing of a source no longer offered: what it could have isn't known", () => {
+    expect(access("stripe", { live: [full("stripe")], over: { providers: [] } })).toBeNull();
   });
 });
 

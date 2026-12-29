@@ -34,7 +34,13 @@ import { money } from "../core/money";
 import type { MetricKey, Observation, ObservationDimensions, Provider } from "./provider";
 import { MONEY_METRICS, ProviderError } from "./provider";
 import type { ProviderId } from "./scopes";
-import { SCOPE_GUIDE, SCOPE_REGISTRY, ScopeViolationError, verifyGrantedScopes } from "./scopes";
+import {
+  SCOPE_GUIDE,
+  SCOPE_REGISTRY,
+  ScopeViolationError,
+  isOptionalGrant,
+  verifyGrantedScopes,
+} from "./scopes";
 
 // ── The contract ─────────────────────────────────────────────────────────
 
@@ -192,7 +198,7 @@ export const CONNECTOR_COSTS: Readonly<Record<ProviderId, CostModel>> = Object.f
 
 /** The registry's scopes a provider can't work without: those the guide doesn't call optional. */
 export function scopesNeeded(provider: ProviderId): string[] {
-  return SCOPE_GUIDE[provider].filter((g) => !/\(optional/i.test(g.grant)).map((g) => g.scope);
+  return SCOPE_GUIDE[provider].filter((g) => !isOptionalGrant(g)).map((g) => g.scope);
 }
 
 // ── Normalising ───────────────────────────────────────────────────────────

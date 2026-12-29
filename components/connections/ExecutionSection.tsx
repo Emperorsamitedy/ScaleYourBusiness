@@ -93,7 +93,7 @@ export interface ExecConnection {
   /** Why it paused itself, in the owner's words (P3-24b) — the classified Meta refusal. */
   last_error?: string | null;
   /** Given before the consent covered all it does now (lib/execution/earlier-consent). */
-  earlier_consent?: boolean;
+  earlier_consent?: boolean | null;
   /** P3-22d, meta_ads: the access tier Meta last reported, verbatim, and in words. */
   access_tier?: string | null;
   access_tier_seen_at?: string | null;

@@ -41,7 +41,7 @@ export interface WriteConnection extends CountedConnection {
   label: string;
   provider?: string;
   /** Given before the consent covered all it does now. */
-  earlier_consent?: boolean;
+  earlier_consent?: boolean | null;
 }
 
 /**

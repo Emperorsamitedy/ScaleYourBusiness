@@ -19,7 +19,7 @@ import { money } from "../core/money";
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import type { Observation, ObservationDimensions } from "./provider";
 import { LABEL_DIMENSIONS, MONEY_METRICS, ProviderError, isMetricKey } from "./provider";
-import { shopifyExtraScopes } from "./providers/shopify";
+import { SHOPIFY_CUSTOMERS_SCOPE, shopifyExtraScopes } from "./providers/shopify";
 import { getProvider } from "./registry";
 import { isGoogleDataProvider, refreshTokenIn } from "./oauth-google/grant";
 import { releaseGrant } from "./oauth-google/revoke";
@@ -51,13 +51,30 @@ export interface PublicConnection {
   /** Always "measure" here (P3-20b): execute rows have their own module and type. */
   purpose: "measure";
   status: ConnectionStatus;
+  /** As proven when it was connected; Shopify's read_customers as the last cart read found it. */
   granted_scopes: string[];
+  /** Shopify: read_customers is given, and customer data still waits for a yes of its own there. */
+  customer_data_withheld: boolean;
   cursor: string | null;
   last_sync_at: string | null;
   failure_count: number;
   last_error: string | null;
   created_at: string;
   disconnected_at: string | null;
+}
+
+/**
+ * Pure: the scopes a connection holds now. A Shopify app can be given
+ * read_customers, or lose it, without being connected again: every sync asks
+ * the token itself and keeps the answer (cart_read), so that comes first.
+ */
+export function scopesNow(
+  row: Pick<ConnectionRow, "provider" | "granted_scopes" | "cart_read">,
+): string[] {
+  const shopper = row.cart_read?.shopper ?? null;
+  if (row.provider !== "shopify" || shopper === null) return row.granted_scopes;
+  const rest = row.granted_scopes.filter((s) => s !== SHOPIFY_CUSTOMERS_SCOPE);
+  return shopper === "not_granted" ? rest : [...rest, SHOPIFY_CUSTOMERS_SCOPE].sort();
 }
 
 export function toPublicConnection(row: ConnectionRow): PublicConnection {
@@ -71,7 +88,8 @@ export function toPublicConnection(row: ConnectionRow): PublicConnection {
     scope_verification: provider?.scopeVerification ?? "probed",
     purpose: "measure",
     status: row.status,
-    granted_scopes: row.granted_scopes,
+    granted_scopes: scopesNow(row),
+    customer_data_withheld: row.provider === "shopify" && row.cart_read?.shopper === "refused",
     cursor: row.cursor,
     last_sync_at: row.last_sync_at,
     failure_count: row.failure_count,

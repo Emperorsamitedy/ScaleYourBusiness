@@ -85,7 +85,7 @@ export async function GET(): Promise<NextResponse> {
   if (!session) return unauthorised();
   try {
     const held = await listExecutionConnections(session.account_id);
-    const earlier = await earlierConsents(session.account_id, held);
+    const { earlier, unchecked } = await earlierConsents(session.account_id, held);
     // P3-20j: Facebook Login is offered only when SYB's Meta app keys are set.
     const facebookLogin = metaLoginEnv() !== null;
     return NextResponse.json({
@@ -102,8 +102,8 @@ export async function GET(): Promise<NextResponse> {
       ads_access_note: ADS_ACCESS_TIER_NOTE,
       connections: held.map((c) => ({
         ...c,
-        // Working, but agreed under earlier wording: the screen offers the consent again.
-        earlier_consent: c.status === "connected" && earlier.has(c.provider),
+        // Working, but agreed under earlier wording: the screen offers the consent again. Null: not known.
+        earlier_consent: unchecked.has(c.provider) ? null : earlier.has(c.provider),
         access_tier_words: c.provider === "meta_ads" ? accessTierWords(c.access_tier) : null,
       })),
       providers: OFFERED_EXECUTION.map((id) => {

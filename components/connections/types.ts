@@ -32,6 +32,8 @@ export interface Connection {
   status: "connected" | "paused" | "failed" | "disconnected";
   scope_verification: Verification;
   granted_scopes: string[];
+  /** Shopify: read_customers is given, and customer data still waits for a yes of its own there. */
+  customer_data_withheld?: boolean;
   cursor: string | null;
   last_sync_at: string | null;
   failure_count: number;

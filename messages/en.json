@@ -2536,6 +2536,10 @@
       "rest": "Allow the rest",
       "also": "may make changes, with your yes",
       "only": "may make changes, isn't reading yet",
+      "nothingMore": "Nothing more to allow",
+      "readsNothingMore": "Only reads, nothing to add",
+      "optionalLeft": "{count, plural, one {# optional permission} other {# optional permissions}} not allowed yet",
+      "optionalHow": "Not allowed yet. To allow more, disconnect and connect again:",
       "through": "Instagram is connected together with your Facebook Page.",
       "openFacebook": "Open Facebook",
       "does": {

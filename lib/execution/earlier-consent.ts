@@ -18,19 +18,21 @@ const CHECKS: Partial<Record<ExecutionProviderId, Current>> = {
   google_business_reviews: googleWriteConsentCurrent,
 };
 
-/** The working permissions whose consent doesn't cover today's lines. One that couldn't be checked is left out. */
+/** The working permissions whose consent doesn't cover today's lines, and those that couldn't be checked. */
 export async function earlierConsents(
   accountId: string,
   held: readonly HeldConnection[],
   checks: Partial<Record<string, Current>> = CHECKS,
-): Promise<ReadonlySet<string>> {
-  const out = new Set<string>();
+): Promise<{ earlier: ReadonlySet<string>; unchecked: ReadonlySet<string> }> {
+  const earlier = new Set<string>();
+  const unchecked = new Set<string>();
   for (const { provider, status } of held) {
     const current = checks[provider];
     if (status !== "connected" || current === undefined) continue;
     try {
-      if (!(await current(accountId))) out.add(provider);
+      if (!(await current(accountId))) earlier.add(provider);
     } catch (error) {
+      unchecked.add(provider);
       console.error(
         JSON.stringify({
           event: "earlier_consent_check_failed",
@@ -41,5 +43,5 @@ export async function earlierConsents(
       );
     }
   }
-  return out;
+  return { earlier, unchecked };
 }

@@ -47,6 +47,7 @@ function draw(
             open: false,
             need: null,
             give: null,
+            access: null,
             onPress: () => undefined,
             onGive: () => undefined,
             onNeed: () => undefined,
@@ -109,6 +110,29 @@ describe("a platform's row", () => {
     expect(given).toContain(C.change.only);
     expect(given).not.toContain(C.change.title);
     expect(draw(shop, { give: "renew" })).toContain(C.change.rest);
+  });
+
+  it("says how much access it has where the link to give more would stand (TASKS-TEDI 145)", () => {
+    const shop: Partial<ListRow> = { id: "shopify", label: "Shopify", held: true };
+    const name = (html: string) => html.slice(0, html.indexOf("</th>"));
+    const all = name(draw(shop, { access: { kind: "all" } }));
+    // The mark is for the eye; the words say it all.
+    expect(all).toContain(`<span aria-hidden="true">✓ </span>${C.change.nothingMore}`);
+    expect(all).not.toContain("<button");
+    const reads = name(draw(shop, { access: { kind: "reads" } }));
+    expect(reads).toContain(C.change.readsNothingMore);
+    const part = (left: number) => name(draw(shop, { access: { kind: "part", left } }));
+    expect(part(1)).toContain("1 optional permission not allowed yet");
+    expect(part(3)).toContain("3 optional permissions not allowed yet");
+    expect(part(1)).not.toContain("✓");
+    // Opened, it still says so; with something to give, the link stands there alone.
+    expect(name(draw(shop, { access: { kind: "all" }, open: true }))).toContain(
+      C.change.nothingMore,
+    );
+    const link = name(draw(shop, { give: "allow", access: { kind: "all" } }));
+    expect(link).toContain(C.change.title);
+    expect(link).not.toContain(C.change.nothingMore);
+    expect(draw(shop)).not.toContain("cn-access");
   });
 
   it("one to put right says so, and its button does", () => {

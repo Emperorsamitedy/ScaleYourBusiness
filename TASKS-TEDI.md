@@ -326,9 +326,11 @@ Listed to the owner on 28 December; none starts before they say which.
         the privacy page names Zernio and `POSTING_SERVICE_OPEN_TO=everyone` is set
   - [ ] A first real sign-in and post. Tested so far with a stand-in for the service, never the service itself
 
-Asked in the channels on 28 and 29 December. None is started:
+Asked in the channels on 28 and 29 December. Ticked when done:
 
-- [ ] 145. Show clearly when a platform already has all the access it can have
+- [x] 145. Show clearly when a platform already has all the access it can have
+      (`accessOf` in `components/connections/rows.ts`: "Nothing more to allow", or "Only reads, nothing to add",
+      where the link to give more would stand; an optional permission that wasn't given is counted instead)
 - [ ] 146. The "Connected" movement: smoother, and growing from the middle
 - [ ] 147. The Instagram guide asks first whether they have a professional account; pictures say what to click; a video
       can be stopped

@@ -2536,6 +2536,10 @@
       "rest": "允许其余部分",
       "also": "经您批准可以更改",
       "only": "可以更改，尚未读取",
+      "nothingMore": "已允许全部所需权限",
+      "readsNothingMore": "只读取，无需更多权限",
+      "optionalLeft": "{count, plural, other {# 项可选权限尚未允许}}",
+      "optionalHow": "尚未允许。如需允许，请断开连接后重新连接：",
       "through": "Instagram 与您的 Facebook 公共主页一起连接。",
       "openFacebook": "打开 Facebook",
       "does": {

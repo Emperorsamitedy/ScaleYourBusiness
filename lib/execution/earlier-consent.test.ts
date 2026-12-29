@@ -13,7 +13,7 @@ describe("permissions given under earlier wording", () => {
     tiktok_publish: async () => Promise.reject(new Error("unread")),
   };
   const of = async (provider: string, status: "connected" | "paused" = "connected") => [
-    ...(await earlierConsents("acc", [{ provider, status }], checks)),
+    ...(await earlierConsents("acc", [{ provider, status }], checks)).earlier,
   ];
 
   it("names a working one whose consent isn't today's, and no other", async () => {
@@ -25,9 +25,12 @@ describe("permissions given under earlier wording", () => {
     expect(await of("meta_ads", "paused")).toEqual([]);
   });
 
-  it("leaves out one that couldn't be checked, and says so in the log", async () => {
+  it("names one that couldn't be checked as that, and says so in the log", async () => {
     const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
-    expect(await of("tiktok_publish")).toEqual([]);
+    const held = [{ provider: "tiktok_publish", status: "connected" as const }];
+    const { earlier, unchecked } = await earlierConsents("acc", held, checks);
+    expect([...earlier]).toEqual([]);
+    expect([...unchecked]).toEqual(["tiktok_publish"]);
     expect(String(log.mock.calls[0]?.[0])).toContain("earlier_consent_check_failed");
   });
 });

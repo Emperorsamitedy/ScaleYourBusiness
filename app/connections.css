@@ -98,6 +98,16 @@
   line-height: 1.4;
   color: var(--sheet-ink-2);
 }
+/* How much access it has, where the link to give more would stand (.cn-quiet). */
+.cn-access {
+  display: block;
+  text-wrap: balance;
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--sheet-ink-2);
+}
 .cn-table td.cn-last {
   width: 34%;
   padding: 12px 20px;

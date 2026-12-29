@@ -40,8 +40,8 @@ export const NO_READ_SIDE = {
 export interface HeldConnection {
   provider: string;
   status: "connected" | "paused" | "failed" | "disconnected";
-  /** Working, but given before the consent covered all it does now (./earlier-consent). */
-  earlier_consent?: boolean;
+  /** Working, but given before the consent covered all it does now (./earlier-consent); null when that couldn't be checked. */
+  earlier_consent?: boolean | null;
 }
 
 export interface Raise {

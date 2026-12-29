@@ -2536,6 +2536,10 @@
       "rest": "Permitir el resto",
       "also": "puede hacer cambios, con su aprobación",
       "only": "puede hacer cambios, aún no lee",
+      "nothingMore": "Nada más por permitir",
+      "readsNothingMore": "Solo lee, nada que añadir",
+      "optionalLeft": "{count, plural, one {# permiso opcional aún no concedido} many {# permisos opcionales aún no concedidos} other {# permisos opcionales aún no concedidos}}",
+      "optionalHow": "Aún no concedido. Para concederlo, desconecte y vuelva a conectar:",
       "through": "Instagram se conecta junto con su página de Facebook.",
       "openFacebook": "Abrir Facebook",
       "does": {

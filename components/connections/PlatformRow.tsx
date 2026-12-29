@@ -3,7 +3,7 @@
 // One platform's row on /connections: its name and what it gives, where it
 // stands, and its one button. What opens under it is ConnectionsScreen's.
 
-import type { ListRow } from "./rows";
+import type { Access, ListRow } from "./rows";
 import { LiveWord } from "./LiveWord";
 import { useCn } from "./useCn";
 
@@ -36,6 +36,7 @@ export function PlatformRow({
   open,
   need,
   give,
+  access,
   onPress,
   onGive,
   onNeed,
@@ -47,6 +48,8 @@ export function PlatformRow({
   need: Need;
   /** What it could still be given, now it is connected; null when nothing. */
   give: "allow" | "renew" | null;
+  /** How much access it has, said where that link would stand; null when it isn't known. */
+  access: Access | null;
   onPress: () => void;
   onGive: () => void;
   /** Null where this person can't say so. */
@@ -73,6 +76,18 @@ export function PlatformRow({
           !row.broken &&
           !open &&
           quiet(t(give === "renew" ? "change.rest" : "change.title"), onGive)}
+        {give === null && access !== null && (
+          <span className="cn-access">
+            {access.kind === "part" ? (
+              t("change.optionalLeft", { count: access.left })
+            ) : (
+              <>
+                <span aria-hidden="true">✓ </span>
+                {t(access.kind === "all" ? "change.nothingMore" : "change.readsNothingMore")}
+              </>
+            )}
+          </span>
+        )}
       </th>
       <td className="cn-last">
         <Standing row={row} />

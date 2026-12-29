@@ -134,6 +134,10 @@ export interface ScopeGuideEntry {
   only_in_guide?: true;
 }
 
+/** Pure: a scope its platform is read without; the guide's own line says so. */
+export const isOptionalGrant = (g: Pick<ScopeGuideEntry, "grant">): boolean =>
+  /\(optional/i.test(g.grant);
+
 /**
  * Scopes a credential may carry that the guide never asks for. Shopify gives
  * read_all_orders only to an app that applied for it, so it isn't in the list

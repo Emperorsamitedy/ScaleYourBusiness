@@ -337,6 +337,7 @@ describe("toPublicConnection", () => {
       "account_id",
       "created_at",
       "cursor",
+      "customer_data_withheld",
       "disconnected_at",
       "failure_count",
       "granted_scopes",
@@ -349,6 +350,25 @@ describe("toPublicConnection", () => {
       "scope_verification",
       "status",
     ]);
+  });
+
+  it("says what a Shopify app may read now, as its last cart read found it (TASKS-TEDI 145)", () => {
+    const at = (granted_scopes: string[], shopper: "read" | "not_granted" | "refused" | null) => {
+      const cart_read = { ok_at: null, failed_at: null, too_many: false, shopper };
+      const row = { provider: "shopify", granted_scopes, cart_read };
+      const said = toPublicConnection(row as unknown as typeof connections.$inferSelect);
+      return [said.granted_scopes, said.customer_data_withheld];
+    };
+    const two = ["read_orders", "read_products"];
+    const three = ["read_customers", ...two];
+    // Allowed in Shopify after it was connected here, or taken back there.
+    expect(at(two, "read")).toEqual([three, false]);
+    expect(at(three, "not_granted")).toEqual([two, false]);
+    // Allowed, and Shopify still keeps customer data back.
+    expect(at(three, "refused")).toEqual([three, true]);
+    // No cart read yet: as it was proven when it was connected.
+    expect(at(two, null)).toEqual([two, false]);
+    expect(at(three, null)).toEqual([three, false]);
   });
 });
 

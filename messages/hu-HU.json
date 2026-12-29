@@ -2536,6 +2536,10 @@
       "rest": "A többi engedélyezése",
       "also": "módosíthat is, az Ön jóváhagyásával",
       "only": "módosíthat, de még nem olvas",
+      "nothingMore": "Minden engedély megadva",
+      "readsNothingMore": "Csak olvas, több nem kell",
+      "optionalLeft": "{count, plural, one {# nem kötelező engedély} other {# nem kötelező engedély}} még nincs megadva",
+      "optionalHow": "Még nincs megadva. A megadásához válassza le, majd kapcsolja össze újra:",
       "through": "Az Instagram a Facebook-oldalával együtt kapcsolódik.",
       "openFacebook": "Facebook megnyitása",
       "does": {
