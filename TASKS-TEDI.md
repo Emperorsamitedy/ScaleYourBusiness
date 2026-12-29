@@ -363,6 +363,9 @@ Asked in the channels on 28 and 29 December. Ticked when done:
 - [ ] 155. Uploads in the interview: built (49), waits for the private file store in Vercel
 - [ ] 156. Suggest and make short animated story videos, like the reel they sent
 - [ ] 157. What ScaleX reached for other businesses on the landing page: waits for real results
+- [ ] 158. The connection guides show the platform's real screens, or nothing in their place (the owner, 29 December: a
+      box of text there "looks like AI slop"). The box is gone from every guide: a step with no picture is one short
+      instruction and its buttons. Still to take, from a signed-in account: Instagram's own screens
 
 ## Waiting on them
 

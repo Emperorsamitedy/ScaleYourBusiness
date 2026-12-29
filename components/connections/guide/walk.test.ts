@@ -1,5 +1,5 @@
 // The walk (TASKS-MARKETING G-4, G-5; TASKS-TEDI 141): one screen at a time, a
-// real picture or words that say which page and where on it, never a drawing;
+// real picture, or the instruction alone and never a frame in its place;
 // the device's own version, the place kept in the browser, the result at the
 // end, and a guide's faults named.
 
@@ -15,7 +15,7 @@ import { looksLikeKey } from "./key-like";
 import { BoxBeside } from "./box";
 import type { ShotIndex } from "./shots";
 import { NARROW, WIDE } from "./shots";
-import { WalkView } from "./Walk";
+import { WalkView, readyNow } from "./Walk";
 import { PLACE_KEPT_MS, differsByDevice, doneIn, placeIn, versionOf, withPlace } from "./steps";
 
 const CSS = readFileSync(new URL("../../../app/connect-guide.css", import.meta.url), "utf8");
@@ -79,16 +79,27 @@ describe("one screen at a time", () => {
     const html = view(0);
     expect(html).toContain("Step 1 of 3");
     expect(html).toContain("Press Create key.");
-    expect(slide(html)).toContain("A page called API keys.");
-    expect(slide(html)).not.toContain("An empty box called Name.");
+    expect(html).toContain("A page called API keys.");
+    expect(html).not.toContain("An empty box called Name.");
+    expect(html).not.toContain("Press Ctrl and V.");
   });
 
-  it("the screens beside it are ready but can't be reached, and no other is there", () => {
-    const long = { ...GUIDE, steps: [OPEN, PASTE_STEP, { ...OPEN, id: "again" }] };
-    const html = view(0, null, long);
+  it("the pictures beside it are ready but can't be reached, and no other is there", () => {
+    const again = { ...OPEN, id: "again" };
+    const picture = { src: "/x.webp", w: 1440, h: 900, taken: "2026-12-28", marks: [] };
+    const html = inEnglish(
+      createElement(WalkView, {
+        guide: { ...GUIDE, steps: [OPEN, PASTE_STEP, again] },
+        at: 0,
+        device: null,
+        onGo: () => {},
+        onDevice: () => {},
+        shots: { example: { open: picture, paste: picture, again: picture } },
+      }),
+    );
     expect(count(html, 'class="gv-slide"')).toBe(4);
     expect(count(html, 'inert=""')).toBe(3);
-    expect(count(html, "<dl")).toBe(2);
+    expect(count(html, "<img")).toBe(2);
   });
 
   it("Back only after the first step, Done only before the last", () => {
@@ -142,50 +153,45 @@ describe("one screen at a time", () => {
 });
 
 describe("a step with no picture", () => {
-  it("says which page it is, by its address and its top, and what it shows", () => {
-    const html = slide(view(0));
-    expect(html).toContain("<dt>Am I on the right page?</dt>");
-    expect(html).toContain(
-      'The address starts with <strong class="gk-address">dashboard.example.com/apikeys</strong>',
-    );
-    expect(html).toContain("At the top it says <strong>API keys</strong>");
-  });
+  const fold = (html: string): string => html.slice(html.indexOf("<details"));
 
-  it("says where on it to look, and what comes after", () => {
-    const html = slide(view(0));
-    expect(html).toContain("<dt>Where is it?</dt>");
-    expect(html).toContain("At the top right.");
-    expect(html).toContain("A short form.");
-    expect(html.indexOf("Where is it?")).toBeGreaterThan(html.indexOf("A page called API keys."));
-  });
-
-  it("leaves out what isn't known, and guesses nothing", () => {
-    const html = slide(view(1));
-    expect(html).toContain("The first box.");
-    expect(html).not.toContain("At the top it says");
-    expect(html).not.toContain("After that:");
-    const nowhere = { ...PASTE_STEP, place: { where: "The newest file." } };
-    const file = slide(view(0, null, { ...GUIDE, steps: [nowhere] }));
-    expect(file).not.toContain("The address starts with");
-    expect(file).toContain("Am I on the right page?");
-  });
-
-  it("shows no picture and draws none", () => {
+  it("is its instruction alone: no picture, no frame, no words set out like a page", () => {
     for (const at of [0, 1, 2]) {
-      expect(view(at)).not.toContain("<img");
-      expect(view(at)).not.toMatch(/Drawing|class="g[cv]-(?!slide)|role="img"/);
-      // The only pictures of code are the small signs on buttons.
-      expect(slide(view(at))).not.toContain("<svg");
+      const html = view(at);
+      expect(html).toContain('data-plain="yes"');
+      expect(slide(html)).not.toContain("<p");
+      expect(html).not.toContain("<img");
+      expect(html).not.toMatch(/<dl|<dt|class="g[ck]|role="img"/);
     }
+    expect(CSS).toMatch(/\.gw:is\(\[data-box\], \[data-plain\]\) \.gv \{\s*display: none;/);
     for (const gone of ["GuideClip.tsx", "scene.ts", "../guide-scenes.ts"]) {
       expect(existsSync(new URL(gone, import.meta.url)), gone).toBe(false);
     }
     expect(existsSync(new URL("ShotPicture.tsx", import.meta.url))).toBe(true);
   });
 
-  it("isn't said twice: the page's line is in the step, not behind the fold too", () => {
+  it("tells the page, and where on it to look, behind the fold", () => {
+    const html = fold(view(0));
+    for (const words of [
+      "You should see",
+      "A page called API keys.",
+      'The address starts with <strong class="gw-address">dashboard.example.com/apikeys</strong>',
+      "At the top it says <strong>API keys</strong>",
+      "At the top right.",
+      "After that: A short form.",
+    ]) {
+      expect(html).toContain(words);
+    }
     expect(count(view(0), "A page called API keys.")).toBe(1);
-    expect(view(0)).not.toContain("You should see");
+  });
+
+  it("leaves out what isn't known, and guesses nothing", () => {
+    const html = view(1);
+    expect(html).toContain("The first box.");
+    expect(html).not.toContain("At the top it says");
+    expect(html).not.toContain("After that:");
+    const nowhere = { ...PASTE_STEP, place: { where: "The newest file." } };
+    expect(view(0, null, { ...GUIDE, steps: [nowhere] })).not.toContain("The address starts with");
   });
 });
 
@@ -217,12 +223,18 @@ describe("a real picture", () => {
     expect(html).toContain('loading="lazy"');
     expect(count(html, 'class="gs-mark"')).toBe(1);
     expect(html).toContain("--x:50%;--y:25%;--r:40%;--b:70%");
-    expect(html).not.toContain("Am I on the right page?");
+    expect(real({ example: { open: shot } })).not.toContain("data-plain");
     // One place to press needs no number.
     expect(html).not.toContain("gs-n");
     // It opens large, and says so.
     expect(html).toContain('aria-haspopup="dialog"');
     expect(html).toContain("See it larger");
+  });
+
+  it("is asked for before it is reached, so its frame is never empty", () => {
+    const pictures = [{ loading: "lazy" }, { loading: "lazy" }];
+    readyNow({ querySelectorAll: () => pictures } as unknown as ParentNode);
+    expect(pictures.map((p) => p.loading)).toEqual(["eager", "eager"]);
   });
 
   it("with several places to press, each has its number", () => {
@@ -237,7 +249,7 @@ describe("a real picture", () => {
       expect(fold).toContain(words);
     }
     expect(fold).toContain("dashboard.example.com/apikeys");
-    expect(slide(real({}))).toContain("Am I on the right page?");
+    expect(real({})).toContain('data-plain="yes"');
   });
 
   it("with words of its own for it, those name it", () => {
@@ -303,7 +315,7 @@ describe("ScaleX's own box beside the walk", () => {
   it("a sign-in ends on the platform's page, so its end is told", () => {
     const html = beside(2, { ...GUIDE, done: { platform: "Example" } });
     expect(html).not.toContain("data-box");
-    expect(slide(html)).toContain("Example stands as connected in ScaleX.");
+    expect(html).toContain("Example stands as connected in ScaleX.");
   });
 });
 
@@ -311,7 +323,6 @@ describe("the result", () => {
   it("says how it stands once it is done, and what is left to press", () => {
     const html = view(2);
     expect(html).toContain("Step 3 of 3");
-    expect(slide(html)).toContain("Example stands as connected in ScaleX.");
     expect(count(html, "Example stands as connected in ScaleX.")).toBe(1);
     expect(html).toContain("<strong>Connect Example</strong>");
   });
@@ -357,7 +368,7 @@ describe("the device", () => {
     const own: WalkStep = { ...OPEN, devices: { phone: { place } } };
     expect(versionOf(own, "phone").place).toBe(place);
     expect(versionOf(own, "mac").place).toBe(KEYS_PAGE);
-    const html = slide(view(0, "phone", { ...GUIDE, steps: [own] }));
+    const html = view(0, "phone", { ...GUIDE, steps: [own] });
     expect(html).toContain("The three lines at the top right.");
     expect(html).not.toContain("dashboard.example.com");
   });
@@ -560,19 +571,8 @@ describe("the walk's look", () => {
     expect(NARROW.ratio).toBe(1);
   });
 
-  it("a step in words fills the same frame, and grows only while it is read", () => {
-    // As shares of the frame's width: 10/16 of it, and all of it on a phone.
-    expect(rule(".gk")).toContain("min-height: 62.5cqw;");
-    const phone = CSS.slice(
-      CSS.indexOf("@container (max-width: 559.98px)", CSS.indexOf("\n.gk {")),
-    );
-    expect(phone).toMatch(/\.gk \{[^}]*min-height: 100cqw;/);
-    expect(rule(".gv-slide[data-words]:not([inert])")).toContain("aspect-ratio: auto;");
-    expect(rule(".gv")).toContain("align-items: flex-start;");
-  });
-
   it("nothing of the drawings is left in it", () => {
-    expect(CSS).not.toMatch(/\.gc\b|gc-|gv-drawn|gv-tag|infinite/);
+    expect(CSS).not.toMatch(/\.g[ck]\b|gc-|gv-drawn|gv-tag|infinite/);
     expect(CSS).toContain(".gs-mark");
   });
 

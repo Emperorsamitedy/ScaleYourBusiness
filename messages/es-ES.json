@@ -3671,8 +3671,6 @@
       "stepDone": "Paso {step}, hecho: {name}",
       "finish": "Termine en ScaleX",
       "finishDo": "Rellene esto y pulse <b>{button}</b>.",
-      "right": "¿Estoy en la página correcta?",
-      "where": "¿Dónde está?",
       "starts": "La dirección empieza por",
       "top": "Arriba pone",
       "then": "Después:"

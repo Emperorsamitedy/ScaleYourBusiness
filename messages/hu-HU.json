@@ -3671,8 +3671,6 @@
       "stepDone": "{step}. lépés, kész: {name}",
       "finish": "Befejezés a ScaleX-ben",
       "finishDo": "Töltse ki, majd nyomja meg ezt: <b>{button}</b>.",
-      "right": "Jó oldalon vagyok?",
-      "where": "Hol van?",
       "starts": "A cím így kezdődik",
       "top": "Felül ez áll",
       "then": "Utána:"

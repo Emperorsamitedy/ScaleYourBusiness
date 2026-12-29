@@ -3671,8 +3671,6 @@
       "stepDone": "第 {step} 步，已完成：{name}",
       "finish": "在 ScaleX 中完成",
       "finishDo": "在这里填写，然后点按 <b>{button}</b>。",
-      "right": "我在正确的页面上吗？",
-      "where": "在哪里？",
       "starts": "网址开头是",
       "top": "顶部写着",
       "then": "之后："

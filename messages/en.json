@@ -3671,8 +3671,6 @@
       "stepDone": "Step {step}, done: {name}",
       "finish": "Finish in ScaleX",
       "finishDo": "Fill this in, then press <b>{button}</b>.",
-      "right": "Am I on the right page?",
-      "where": "Where is it?",
       "starts": "The address starts with",
       "top": "At the top it says",
       "then": "After that:"

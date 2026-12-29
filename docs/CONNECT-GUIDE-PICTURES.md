@@ -4,7 +4,7 @@ The guides show a real screenshot or none (TASKS-TEDI 141). This is every step
 that has none yet, platform by platform, in the order one would take them.
 The ones that exist are in `public/connect-guide/index.json` and stay. A step
 shows its picture by itself as soon as the file and its entry are there; until
-then it says in words which page it is and where to look.
+then it is its instruction alone, with nothing in the picture's place (task 158).
 
 A line names the connection and the step, like `stripe/start`, as in `components/connections/guide-data.ts`. More
 than one on a line: the same screen, one file for all of them (`also` in the

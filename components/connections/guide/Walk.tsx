@@ -3,10 +3,11 @@
 // A connection walked one screen at a time (TASKS-MARKETING G-4, G-5; tasks 115
 // and 141): the steps side by side in a strip that is swiped, stepped through
 // with "Done" and "Back" or the arrow keys, or jumped along by the numbers above
-// it. Each shows the platform's own page from a real screenshot (shots.ts).
-// Where there is none yet nothing is drawn in its place: the step says how to
-// tell that this is the page, and where on it to look. Under it, one short
-// instruction. The other ways a page can look are behind "Mine looks different".
+// it. Each shows the platform's own page from a real screenshot (shots.ts), and
+// under it one short instruction. Where there is no screenshot nothing stands in
+// its place, no frame and no words set out like a page (TASKS-TEDI 158): the
+// step is its instruction. How to tell the page, and the other ways it can look,
+// are behind "Mine looks different".
 //
 // The walk ends in ScaleX's own box where one stands beside it (box.ts).
 //
@@ -93,6 +94,11 @@ const STILL_MS = 120;
 /** The arrows stay with what takes them itself. */
 const OWN_ARROWS = "input, select, textarea, [contenteditable]";
 
+/** Asks for the strip's pictures now, not when they come into view. */
+export function readyNow(strip: ParentNode): void {
+  for (const picture of strip.querySelectorAll("img")) picture.loading = "eager";
+}
+
 export function WalkView({
   guide,
   at,
@@ -132,6 +138,13 @@ export function WalkView({
   /** The end is ScaleX's box itself where it stands beside the walk. */
   const endsInBox = toBox !== null && form;
   const inBox = toBox !== null && (step === undefined ? form : step.here === true);
+  const shotAt = (i: number) => {
+    const of = guide.steps[i];
+    return of === undefined ? null : shotFor(guide.id, of, device, shots);
+  };
+  /** No picture to show: the strip is away, and the instruction stands alone. */
+  const plain = !inBox && shotAt(at) === null;
+  const away = inBox || plain;
   const names = [
     ...guide.steps.map((s) => s.name),
     end.name ?? t(endsInBox ? "walk.finish" : "walk.doneName"),
@@ -139,24 +152,32 @@ export function WalkView({
 
   /* ── the strip follows the step, and the step the strip ── */
 
-  const lay = useRef({ at: -1, inBox: false });
+  const lay = useRef({ at: -1, away: true });
   const slider = useRef<Slider | null>(null);
   const pressed = useRef(false);
   // Before the paint, so a walk taken up again opens at its place.
   useLayoutEffect(() => {
     const was = lay.current;
-    lay.current = { at, inBox };
+    lay.current = { at, away };
     const list = numbers.current;
     const current = list?.children[at];
     if (list && current instanceof HTMLElement) {
       list.scrollLeft = current.offsetLeft + current.offsetWidth / 2 - list.clientWidth / 2;
     }
     const el = strip.current;
-    if (!el || inBox) return;
-    const near = was.at >= 0 && !was.inBox && Math.abs(was.at - at) === 1;
+    if (!el || away) return;
+    const near = was.at >= 0 && !was.away && Math.abs(was.at - at) === 1;
     slider.current ??= sliderOf(el);
     slider.current.to(at * el.clientWidth, near);
-  }, [at, inBox]);
+  }, [at, away]);
+
+  // The pictures beside this step are fetched before they are reached, while the
+  // strip is away too: a frame is never shown empty. A walk that is folded away
+  // fetches none.
+  useEffect(() => {
+    const el = strip.current;
+    if (el?.parentElement?.getClientRects().length) readyNow(el);
+  }, [at, device]);
 
   const onSwiped = useRef<(to: number) => void>(() => undefined);
   useEffect(() => {
@@ -237,23 +258,11 @@ export function WalkView({
         : t("walk.doneSignIn", { platform: end.platform }));
   }
 
-  const shotAt = (i: number) => {
-    const of = guide.steps[i];
-    return of === undefined ? null : shotFor(guide.id, of, device, shots);
-  };
   const screen = (i: number): ReactNode => {
     const of = guide.steps[i];
-    // The end: how it stands once it is done.
-    if (of === undefined) {
-      return (
-        <div className="gk">
-          <p>{end.expect ?? t("walk.doneExpect", { platform: end.platform })}</p>
-        </div>
-      );
-    }
-    const version = versionOf(of, device);
     const shot = shotAt(i);
-    if (shot === null) return <InWords place={version.place} expect={version.expect} />;
+    if (of === undefined || shot === null) return null;
+    const version = versionOf(of, device);
     const { top } = version.place;
     const named = top === undefined ? of.name : `${top}: ${of.name}`;
     return (
@@ -269,12 +278,15 @@ export function WalkView({
   // Until the page is open, opening it is the thing to do.
   const openFirst = open !== null && !opened.has(id) && !done.has(id);
   const other = shown ?? end;
-  /** Without a picture the step has said already what its page shows; a box says it itself. */
-  const inWords = !inBox && shotAt(at) === null;
 
   return (
     <div className="gd">
-      <div className="gw" data-box={inBox ? "yes" : undefined} onKeyDown={onKeyDown}>
+      <div
+        className="gw"
+        data-box={inBox ? "yes" : undefined}
+        data-plain={plain ? "yes" : undefined}
+        onKeyDown={onKeyDown}
+      >
         <nav className="gw-steps" aria-label={t("walk.all")}>
           <ol ref={numbers}>
             {names.map((name, i) => {
@@ -300,12 +312,7 @@ export function WalkView({
         <div ref={strip} className="gv">
           {names.map((_, i) =>
             i === last && endsInBox ? null : (
-              <div
-                key={i}
-                className="gv-slide"
-                data-words={shotAt(i) === null ? "yes" : undefined}
-                inert={i !== at}
-              >
+              <div key={i} className="gv-slide" inert={i !== at}>
                 {Math.abs(i - at) <= 1 ? screen(i) : null}
               </div>
             ),
@@ -355,8 +362,8 @@ export function WalkView({
         <div className="gw-foot">
           <Different
             key={id}
-            expect={inWords ? null : expect}
-            place={inWords || inBox ? undefined : shown?.place}
+            expect={expect}
+            place={inBox ? undefined : shown?.place}
             variants={other.variants ?? []}
             stuck={other.stuck ?? []}
           />
@@ -391,7 +398,7 @@ function PageSigns({ place }: { place: Place }) {
     <>
       {place.address === undefined ? null : (
         <p>
-          {t("walk.starts")} <strong className="gk-address">{place.address}</strong>
+          {t("walk.starts")} <strong className="gw-address">{place.address}</strong>
         </p>
       )}
       {place.top === undefined ? null : (
@@ -400,33 +407,6 @@ function PageSigns({ place }: { place: Place }) {
         </p>
       )}
     </>
-  );
-}
-
-/** A step with no picture yet: whether this is the page, and where on it to look. */
-function InWords({ place, expect }: { place: Place; expect: ReactNode }) {
-  const { t } = useCn();
-  return (
-    <dl className="gk">
-      <div>
-        <dt>{t("walk.right")}</dt>
-        <dd>
-          <PageSigns place={place} />
-          <p>{expect}</p>
-        </dd>
-      </div>
-      <div>
-        <dt>{t("walk.where")}</dt>
-        <dd>
-          <p>{place.where}</p>
-          {place.then === undefined ? null : (
-            <p>
-              <span className="gk-then">{t("walk.then")}</span> {place.then}
-            </p>
-          )}
-        </dd>
-      </div>
-    </dl>
   );
 }
 
@@ -441,13 +421,12 @@ function Different({
   stuck,
 }: {
   expect: ReactNode;
-  /** The page, in words for whoever can't make out the picture. */
+  /** The page, in words: for whoever can't make out the picture, or has none. */
   place: Place | undefined;
   variants: readonly StepVariant[];
   stuck: readonly StepStuck[];
 }) {
   const { t } = useCn();
-  if (expect === null && variants.length + stuck.length === 0) return null;
   const ways: { sign: ReactNode; do: ReactNode }[] = [
     ...variants.map((v) => ({ sign: v.when, do: v.do })),
     ...stuck.map((s) => ({ sign: s.says, do: s.do })),
@@ -456,18 +435,21 @@ function Different({
     <details className="gw-other">
       <summary>{t("walk.different")}</summary>
       <ul>
-        {expect === null ? null : (
-          <li>
-            <p className="gw-sign">{t("walk.expect")}</p>
-            <p>{expect}</p>
-            {place === undefined ? null : (
-              <>
-                <PageSigns place={place} />
-                <p>{place.where}</p>
-              </>
-            )}
-          </li>
-        )}
+        <li>
+          <p className="gw-sign">{t("walk.expect")}</p>
+          <p>{expect}</p>
+          {place === undefined ? null : (
+            <>
+              <PageSigns place={place} />
+              <p>{place.where}</p>
+              {place.then === undefined ? null : (
+                <p>
+                  {t("walk.then")} {place.then}
+                </p>
+              )}
+            </>
+          )}
+        </li>
         {ways.map((way, i) => (
           <li key={i}>
             <p className="gw-sign">{way.sign}</p>

@@ -195,47 +195,23 @@
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
-/* At the box the box stands in the picture's place. */
-.gw[data-box] .gv {
+/* At the box the box stands in the picture's place; with no picture, nothing does. */
+.gw:is([data-box], [data-plain]) .gv {
   display: none;
 }
-/* Words that need more room than the frame take it, and only while they are read. */
-.gv-slide[data-words]:not([inert]) {
-  aspect-ratio: auto;
+/* The instruction alone: it is what is read, so it is set to be. */
+.gw[data-plain] .gw-under {
+  padding-block: 10px 4px;
 }
-
-/* ---------- a step told in words ---------- */
-.gk {
-  display: grid;
-  align-content: center;
-  gap: 28px;
-  min-height: 62.5cqw;
-  margin: 0;
-  padding: 32px 48px;
-  font-size: 17px;
-  line-height: 1.5;
-}
-.gk > div + div {
-  padding-top: 28px;
-  border-top: 1px solid var(--rule-soft);
-}
-.gk dt {
-  margin-bottom: 8px;
-  font-size: 20px;
-  font-weight: 650;
-  line-height: 1.3;
-}
-.gk dd {
-  display: grid;
+.gw[data-plain] .gw-say {
   gap: 6px;
-  max-width: var(--measure);
-  margin: 0;
 }
-.gk-address {
+.gw[data-plain] .gw-do {
+  font-size: 20px;
+  line-height: 1.4;
+}
+.gw-address {
   overflow-wrap: anywhere;
-}
-.gk-then {
-  color: var(--sheet-ink-2);
 }
 
 /* ---------- a real picture and its ring ---------- */
@@ -524,18 +500,8 @@
     left: calc(var(--nl) * 100cqw);
     width: calc(var(--nw) * 100cqw);
   }
-  .gk {
-    gap: 18px;
-    min-height: 100cqw;
-    padding: 18px 16px;
-    font-size: 15px;
-  }
-  .gk > div + div {
-    padding-top: 18px;
-  }
-  .gk dt {
-    margin-bottom: 6px;
-    font-size: 17px;
+  .gw[data-plain] .gw-do {
+    font-size: 18px;
   }
   /* Room for two lines, so the buttons keep their place under most steps. */
   .gw-say {
