@@ -37,8 +37,10 @@ the structure is kept, never anyone's wording.
    that builds word by word.
 6. **Transformation beats description.** Before turning into after (blueprint
    into house, dirt into tower, knot into order) is shown, not told.
-7. **The ending asks for one action**: comment a word, tap the link, DM a
-   word. Never a silent brand card.
+7. **The ending asks for one action**: tap the link, send a message, or
+   answer a real question. Never a silent brand card, and never a plea for
+   comments ("comment YES"): Meta shows posts that beg for them to fewer
+   people (`specs/marketing-knowledge-v1.json`).
 
 ## What this changes for ScaleX's own ads
 

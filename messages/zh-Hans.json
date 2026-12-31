@@ -8089,6 +8089,10 @@
       "get_noticed": "曝光",
       "build_trust": "信任",
       "ask_for_the_sale": "成交"
+    },
+    "moving": {
+      "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
+      "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
     }
   },
   "customers": {
@@ -8400,6 +8404,7 @@
       "post": "您的帖子",
       "competitor": "竞争对手",
       "ad": "同行广告",
+      "market": "您的市场动态",
       "trend": "趋势",
       "cited": "{source}（{numbers}）"
     },
@@ -8433,7 +8438,7 @@
       "yourCountry": "您所在的国家",
       "notReadCopy": "我会在 Meta 公开的广告资料库中，查找与您类似的企业投放得最久的广告。",
       "lastTry": "上一次尝试（{day}）：{reason}。",
-      "ranked": "按投放时长排序，而非效果 · {day}",
+      "ranked": "按投放时长排序，而非效果 · {days, plural, =0 {今天} other {# 天前}}读取，{day}",
       "searched": "搜索了 {terms}，覆盖 {country} 的广告。通过 {requests, plural, other {# 次请求}}从 Meta 公开的广告资料库读取了 {ads, plural, other {# 条广告}}。开场、优惠和行动号召是自动提取的，没有找到时留空。",
       "quotedTerm": "“{term}”",
       "competitorsOnly": "仅您的竞争对手",
@@ -8478,7 +8483,8 @@
       "write": "写视频创意",
       "used": "本月的创意已用完。下个月会有新的。",
       "attempts": "{count, plural, other {# 次尝试}}",
-      "sources": "来源（{count, plural, other {#}}）",
+      "sources": "创作依据（{count, plural, other {#}}）",
+      "rules": "参考了来自研究和平台的 {count, plural, other {# 条}}营销规则。",
       "who": "面向谁",
       "offer": "优惠",
       "script": "脚本 · 约 {seconds} 秒",
@@ -8528,7 +8534,7 @@
       "audio": {
         "show": "查看 Instagram 上的热门",
         "loading": "正在读取…",
-        "lede": "Instagram 上当前的热门音乐，已获广告授权的曲目排在前面。只有这些曲目可以保留在您加推的视频中。",
+        "lede": "Instagram 上当前的热门音乐，已获广告授权的曲目排在前面。只有这些曲目可以保留在您加推的视频中。此列表并非针对您的国家或行业。",
         "cleared": "已获广告授权",
         "notCleared": "未获广告授权",
         "unknown": "广告授权未知",
@@ -8538,6 +8544,57 @@
         "notConnected": "要查看此列表，请先连接用于发布的 Instagram。",
         "refused": "Instagram 没有回应：{why}"
       }
+    },
+    "moving": {
+      "title": "当前动向",
+      "read": "读取于 {day}",
+      "look": "立即查看",
+      "again": "再次查看",
+      "looking": "正在查找…",
+      "minute": "大约需要一分钟。",
+      "againFrom": "{when} 起可以再次查看。",
+      "use": "使用这个",
+      "undated": "无日期",
+      "firstSeen": "首次出现于 {day}",
+      "kind": {
+        "format": "形式",
+        "topic": "话题",
+        "hook": "开头",
+        "moment": "时机"
+      },
+      "scope": {
+        "trade": "您的行业",
+        "general": "短视频整体"
+      },
+      "direction": {
+        "rising": "上升中",
+        "fading": "降温中",
+        "seen": "已出现，走向未知"
+      },
+      "note": {
+        "first": "看看其他网站目前在报道哪些视频形式、话题和开头。",
+        "nothing": "上次查找没有找到依据足够充分的内容。",
+        "general": "这次没有与您行业相关的内容。以下是关于短视频整体的内容。",
+        "found": "其他网站报道的内容，每条都附有链接。"
+      },
+      "notice": {
+        "today": "今天已经读取过。明天可以再次查看。",
+        "running": "查找正在进行中。请一分钟后重新打开此页面。",
+        "tries": "这是今天的最后一次尝试。请明天再查看。",
+        "budget": "今天的查找次数已用完。请明天再查看。",
+        "error": "上次查找没有成功。请按按钮重试。"
+      },
+      "missing": {
+        "trade": "请先在<a>您的资料</a>中填写您的企业类型。",
+        "country": "请先在<a>您的资料</a>中填写您销售到哪些国家。"
+      },
+      "own": "您在 {platform} 上表现最好的帖子类型：{format}。",
+      "format": {
+        "reel": "视频",
+        "photo": "照片",
+        "text": "文字帖子"
+      },
+      "tiktok": "想自己看看，请打开 <a>TikTok Creative Center</a>。"
     },
     "patterns": {
       "problem": "问题",
@@ -8606,7 +8663,9 @@
       "prices": "价格：{text}",
       "strong": "优势：{text}",
       "weak": "弱点：{text}",
-      "rated": "评分 {rating}/{best}{count, plural, =0 {} other {（# 条评价）}}"
+      "rated": "评分 {rating}/{best}{count, plural, =0 {} other {（# 条评价）}}",
+      "dated": "{day}：{text}",
+      "market": "{state, select, rising {正在升温} fading {正在降温} other {已看到}}，{day}：{text}"
     }
   },
   "site": {

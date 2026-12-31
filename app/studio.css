@@ -156,6 +156,58 @@ form.st-brief-form > button.act {
   text-decoration-thickness: 2px;
 }
 
+/* what is moving now (TASKS-TEDI 160) */
+.st-moves-head {
+  margin: 18px 0 0;
+}
+.st-moves {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.st-moves li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.st-moves li > p {
+  grid-column: 1;
+  margin: 0;
+  max-width: var(--measure);
+  overflow-wrap: anywhere;
+}
+.st-move-name {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.st-moves li > .st-move {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* Where it was read: each site keeps its date beside it. */
+.st-move-from {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  padding-top: 5px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--sheet-ink-2);
+}
+.st-move-site {
+  white-space: nowrap;
+}
+.st-moves li > .st-link {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--sheet-ink);
+}
+
 /* the brief */
 .st-claims {
   margin: 0 0 16px;
@@ -315,8 +367,21 @@ form.st-brief-form > button.act {
 
 @media (max-width: 719px) {
   /* To a thumb: the press reaches above and below the words, the line stays. */
-  .st-src a {
+  .st-src a,
+  .st-moves li > .st-link {
     padding-block: 12px;
+  }
+  .st-moves li > .st-link {
+    margin-block: -12px;
+  }
+  .st-moves li {
+    column-gap: 14px;
+  }
+  .st-move-from {
+    row-gap: 4px;
+  }
+  .st-move-from a {
+    padding-block: 5px;
   }
   .st-terms,
   .st-brief-form {

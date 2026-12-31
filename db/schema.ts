@@ -3537,6 +3537,42 @@ export const nicheAdReads = pgTable(
   ],
 );
 
+/**
+ * TASKS-TEDI 160: one look at what is moving in short video, for a trade, a
+ * country and a language (specs/market-read-v1.md). A dated cache of what
+ * public pages report, shared by every business with the same three: nothing
+ * about any business is in it, so it names no account and no profile. Not a
+ * Field<T>, for the same reason as niche_ad_reads.
+ */
+export const marketReads = pgTable(
+  "market_reads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** A business_type code. */
+    trade: text("trade").notNull(),
+    /** ISO 3166 alpha-2, where the buyers are. */
+    country: text("country").notNull(),
+    /** The app language its lines are written in. */
+    language: text("language").notNull(),
+    /** "reading": under way; "read": done, maybe with nothing found; "failed": `reason` says how. */
+    status: text("status").notNull().default("reading"),
+    reason: text("reason"),
+    read_at: timestamp("read_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    /** Web searches it used, against its cap. */
+    searches: integer("searches").notNull().default(0),
+    /** MarketItem[] (lib/research/market-rules.ts), each with its pages. */
+    items: jsonb("items").$type<Record<string, unknown>[]>().notNull().default([]),
+    /** How many the checks left out, by reason: nothing disappears in silence. */
+    left_out: jsonb("left_out").$type<Record<string, number>>().notNull().default({}),
+  },
+  (t) => [
+    index("market_reads_newest").on(t.trade, t.country, t.language, t.read_at),
+    check("market_reads_status", sql`${t.status} IN ('reading', 'read', 'failed')`),
+    check("market_reads_reason", sql`(${t.status} = 'failed') = (${t.reason} IS NOT NULL)`),
+    check("market_reads_country", sql`${t.country} ~ '^[A-Z]{2}$'`),
+  ],
+);
+
 // P3-51: the creative brief, one per campaign, with its provenance. The
 // brief is what Sonnet wrote AFTER the deterministic checks passed (every
 // claim cites a source it was given; nothing shares five words in a row

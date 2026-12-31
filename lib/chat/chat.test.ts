@@ -470,6 +470,26 @@ describe("TASKS-TEDI 109: the longer version", () => {
   });
 });
 
+describe("TASKS-TEDI 160: a question about marketing", () => {
+  it("comes with a few sourced rules; any other question goes out as it was asked", async () => {
+    const s = await fresh();
+    const asked: { system: string; user: string }[] = [];
+    const answerLlm: AnswerLlm = async ({ system, user }) => {
+      asked.push({ system, user });
+      return { text: "Short.", calls: [] };
+    };
+    const seams = { intentLlm: intentAs("ask"), answerLlm };
+    await postMessage(s.profile_id, s.account_id, "What's my margin?", seams);
+    await postMessage(s.profile_id, s.account_id, "How do I get more reviews?", seams);
+    expect(asked[0]!.user).toBe("What's my margin?");
+    expect(asked[1]!.user).toMatch(/^MARKETING RULES[^]+\n\nHow do I get more reviews\?$/);
+    expect(asked[1]!.user).toContain("[American Marketing Association, 2018]");
+    expect(asked[1]!.user.match(/^- /gm)!.length).toBeLessThanOrEqual(8);
+    // Rule 8: the cached part is the same whatever is asked.
+    expect(asked[1]!.system).toBe(asked[0]!.system);
+  });
+});
+
 describe("TASKS-LEX: Lex starts actions through the modules' own proposals", () => {
   const counting = () => {
     const calls: string[] = [];

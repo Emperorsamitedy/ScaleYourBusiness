@@ -366,6 +366,10 @@ Asked in the channels on 28 and 29 December. Ticked when done:
 - [ ] 158. The connection guides show the platform's real screens, or nothing in their place (the owner, 29 December: a
       box of text there "looks like AI slop"). The box is gone from every guide: a step with no picture is one short
       instruction and its buttons. Still to take, from a signed-in account: Instagram's own screens
+- [x] 160. What's moving now: formats, topics, openings and moments other websites report in short video, for the trade
+      and the countries they sell to, each with its page and date (`lib/research/market.ts`, `specs/market-read-v1.md`).
+      On Studio under the trend form, "Use this" fills it; one line on Content when something is rising; every Monday
+      for businesses that make content. Two sites within a week make "rising"; nothing is promised
 
 Asked in the channels from 29 to 31 December. The connections come first (#dev-team, 31 December):
 
@@ -381,7 +385,16 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
   - Instagram and the Facebook Page through the posting service: an unused sign-in there is removed; posts that wait
     are put back when the way they go out changes; an ad runs as the Page once one post has gone out on it
   - Tested with stand-ins for every platform. Not yet with a real account
-- [ ] 160. The marketing side knows what is going on in the market, and much more about marketing
+- [x] 160. The marketing side knows what is going on in the market, and much more about marketing
+  - "What's moving now" on Studio (`lib/research/market.ts`, `specs/market-read-v1.md`): what rises and what fades in
+    the business's trade and country, each with its sources and date. Read every Monday or on a press, at most €1 a
+    day in all. It never reads TikTok, Instagram or Facebook by machine
+  - Marketing knowledge (`specs/marketing-knowledge-v1.json`, `lib/marketing/knowledge.ts`): over 100 rules from
+    studies, the platforms and practitioners, each with its source. The ones that fit go into a video brief, a post,
+    a campaign email and Lex's marketing answers
+  - A brief also gets today's date, the busy days ahead, what competitors changed and what is moving; what fades is
+    kept out
+  - Not yet seen: a real market read, and a brief written with it by the real model
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## Waiting on them

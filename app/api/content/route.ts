@@ -32,6 +32,7 @@ import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
 import { postsContext } from "../../../lib/content/context";
+import { marketSummary } from "../../../lib/research/market";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
   CAPTION_MAX,
@@ -150,6 +151,18 @@ export async function GET(): Promise<NextResponse> {
       film: await filmSheets(profileId, items),
       // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
       context: items.length === 0 ? await postsContext(access.account_id, profileId) : null,
+      // TASKS-TEDI 160: how many video ideas are rising, from this week's read; null says nothing.
+      // One optional line: a read that fails must not take the posts with it.
+      moving: await marketSummary(profileId).catch((error: unknown) => {
+        console.error(
+          JSON.stringify({
+            event: "market_summary_failed",
+            account_id: access.account_id,
+            ...logSafeError(error),
+          }),
+        );
+        return null;
+      }),
       media: {
         upload_mode: mode,
         limits: {

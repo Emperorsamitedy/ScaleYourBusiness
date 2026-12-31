@@ -58,7 +58,11 @@ import {
   llmCalls,
   proposals,
 } from "../../db/schema";
-import { loadCompetitors } from "../competitors/service";
+import { loadCompetitors, recentChanges } from "../competitors/service";
+import { logSafeError } from "../core/log-safe";
+import { rulesBlock } from "../marketing/knowledge";
+import type { MarketingRule } from "../marketing/knowledge";
+import { rulesFor } from "../marketing/knowledge-load";
 import { addressIn } from "../presence/detect";
 import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
@@ -90,6 +94,15 @@ import {
   isVideoPattern,
 } from "./hooks";
 import { unsupportedClaims } from "./claims";
+import { PIECE_JOBS } from "./jobs";
+import {
+  type MarketSource,
+  liveMarket,
+  marketLine,
+  marketParts,
+  marketToShow,
+} from "./market-source";
+import { comingUp, daysBetween } from "./moments";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
 import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
@@ -171,7 +184,8 @@ export const BRIEF_DISCLOSURE = "Brief prepared with AI assistance.";
 
 /* ── the sources ── */
 
-export type SourceKind = "fact" | "finding" | "voice" | "post" | "competitor" | "ad" | "trend";
+export type SourceKind =
+  "fact" | "finding" | "voice" | "post" | "competitor" | "ad" | "market" | "trend";
 
 const PREFIX: Readonly<Record<SourceKind, string>> = {
   fact: "F",
@@ -180,6 +194,7 @@ const PREFIX: Readonly<Record<SourceKind, string>> = {
   post: "P",
   competitor: "C",
   ad: "A",
+  market: "M",
   trend: "T",
 };
 
@@ -190,9 +205,11 @@ export interface BriefSource {
   /** The id the model cites: F1, D2, A3… */
   id: string;
   kind: SourceKind;
-  /** What it points at: a field key, "finding:<report>#<n>", "utterance:<id>", "post:<item>", "competitor:<id>", "ad:<library id>". */
+  /** What it points at: a field key, "finding:<report>#<n>", "utterance:<id>", "post:<item>", "competitor:<id>", "change:<activity>", "ad:<library id>", "market:<id>". */
   ref: string;
   text: string;
+  /** A change on a competitor's page, in its stored parts, so the screen says it in the reader's language. */
+  change?: { on: string; detail: string; meta: Record<string, unknown> };
 }
 
 /** Before the value, so a long one that is cut short keeps it. */
@@ -247,6 +264,9 @@ const MAX_VOICE = 4;
 const MAX_POSTS = 3;
 const MAX_COMPETITORS = 5;
 const MAX_ADS = 8;
+/** A competitor's page changes: the latest few, and none older than this. */
+const MAX_CHANGES = 4;
+const CHANGE_DAYS = 60;
 const MAX_SOURCE_CHARS = 320;
 /** The latest briefs whose hooks a new one may not repeat, and the refusals it is told. */
 const MAX_EARLIER_BRIEFS = 3;
@@ -271,6 +291,21 @@ export const statedIn = (sources: readonly BriefSource[], cited: ReadonlySet<str
     )
     .map((s) => s.text);
 
+/** A market item that is on its way out: no part of a brief builds on it. */
+export const isFading = (s: BriefSource | undefined) =>
+  s?.kind === "market" && marketParts(s.text)?.state === "fading";
+
+/** Words that are another's: an ad's, or a market item's (then with the thing's name). */
+export interface Borrowed {
+  ref: string;
+  text: string;
+  name?: string;
+}
+
+/** Pure: why a phrase that isn't the owner's is refused, and where it is from. */
+export const borrowedWords = (phrase: string, ref: string, id: string): string =>
+  `repeats "${phrase}" from ${ref.startsWith("market:") ? "a line about the market" : "another business's ad"} (${id}): say it in the owner's own words`;
+
 export interface BriefCampaign {
   /** The owner's name for the campaign; the goal's statement when absent. */
   label?: string | null;
@@ -280,7 +315,7 @@ export interface BriefCampaign {
 export interface GatheredSources {
   sources: BriefSource[];
   /** Other businesses' wording, for the copy check. */
-  borrowed: { ref: string; text: string }[];
+  borrowed: Borrowed[];
   /** The owner's 13.5 boundaries, verbatim. */
   boundaries: string[];
   campaign: string;
@@ -302,6 +337,14 @@ export interface GatheredSources {
   refused: { hook: string; why: string }[];
   /** "Your style" (lib/style): the owner's confirmed taste; null when they gave none. */
   style?: OwnerStyle | null;
+  /** The day the brief is written. */
+  today?: string;
+  /** What is coming up (./moments): helps choose the moment, and is never a source. */
+  coming?: string[];
+  /** The day the niche's ads were read. */
+  niche_read_on?: string | null;
+  /** What is known to work that fits this business (lib/marketing/knowledge): guidance, never a source. */
+  rules?: MarketingRule[];
 }
 
 /** What a brief is told when the business's videos have taught nothing yet, or a trend's brief can't use it. */
@@ -376,8 +419,10 @@ async function refusedVideos(profileId: string): Promise<GatheredSources["refuse
 export async function gatherBriefSources(
   profileId: string,
   campaign: BriefCampaign,
-  opts: { limitLlm?: LimitLlm; now?: Date } = {},
+  opts: { limitLlm?: LimitLlm; now?: Date; market?: MarketSource } = {},
 ): Promise<GatheredSources> {
+  const now = opts.now ?? new Date();
+  const today = now.toISOString().slice(0, 10);
   const sources: BriefSource[] = [];
   const counters: Record<SourceKind, number> = {
     fact: 0,
@@ -386,11 +431,28 @@ export async function gatherBriefSources(
     post: 0,
     competitor: 0,
     ad: 0,
+    market: 0,
     trend: 0,
   };
-  const add = (kind: SourceKind, ref: string, text: string) => {
+  const add = (kind: SourceKind, ref: string, text: string, more: Partial<BriefSource> = {}) => {
     counters[kind] += 1;
-    sources.push({ id: `${PREFIX[kind]}${counters[kind]}`, kind, ref, text: clip(text) });
+    sources.push({ id: `${PREFIX[kind]}${counters[kind]}`, kind, ref, text: clip(text), ...more });
+  };
+  // What only helps choose: a read of it that fails costs it, never the brief.
+  const orNone = async <T>(what: string, read: () => Promise<T[]>): Promise<T[]> => {
+    try {
+      return await read();
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          event: "brief_extra_unread",
+          what,
+          profile_id: profileId,
+          ...logSafeError(error),
+        }),
+      );
+      return [];
+    }
   };
 
   // The campaign, and its goal when it has one.
@@ -549,10 +611,24 @@ export async function gatherBriefSources(
     );
   }
 
+  // What lately changed on those competitors' pages, dated.
+  const listedIds = new Set<unknown>(listed.map((c) => c.id));
+  const changes = (await recentChanges(profileId)).filter((r) => {
+    const age = daysBetween(new Date(Date.parse(r.at)).toISOString(), today);
+    const about = (r.meta as { competitor_id?: unknown } | null)?.competitor_id;
+    return listedIds.has(about) && age >= 0 && age <= CHANGE_DAYS;
+  });
+  for (const r of changes.slice(0, MAX_CHANGES)) {
+    const on = new Date(Date.parse(r.at)).toISOString().slice(0, 10);
+    add("competitor", `change:${r.id}`, `Seen ${on}: ${r.detail}`, {
+      change: { on, detail: r.detail, meta: (r.meta ?? {}) as Record<string, unknown> },
+    });
+  }
+
   // The niche's longest-running ads (P3-50): never their full bodies, only
   // what the analysis extracted. The full bodies feed the copy check.
   const read = await latestNicheRead(profileId);
-  const borrowed: { ref: string; text: string }[] = [];
+  const borrowed: Borrowed[] = [];
   if (read) {
     const ads = adsOf(read);
     for (const ad of ads) {
@@ -575,8 +651,20 @@ export async function gatherBriefSources(
     }
   }
 
+  // What moves in the market: it can shape an idea, and its words are not the owner's.
+  const market = marketToShow(
+    await orNone("market", () => (opts.market ?? liveMarket)(profileId, now)),
+  );
+  for (const m of market) {
+    add("market", `market:${m.id}`, marketLine(m));
+    borrowed.push({ ref: `market:${m.id}`, text: `${m.name}. ${m.how}`, name: m.name });
+  }
+
   const coverage = adLibraryCoverage(country);
   const sellTo = await sellToCountries(profileId);
+  // D108: the countries the business sells to (1.1c), else the one it operates in.
+  const countries =
+    sellTo.codes.length > 0 ? sellTo.codes : coverage.country ? [coverage.country] : [];
   return {
     sources,
     borrowed,
@@ -584,8 +672,7 @@ export async function gatherBriefSources(
     campaign: label,
     goal_id: goal?.goal_id ?? null,
     niche_read_id: read?.id ?? null,
-    // D108: the countries the business sells to (1.1c), else the one it operates in.
-    countries: sellTo.codes.length > 0 ? sellTo.codes : coverage.country ? [coverage.country] : [],
+    countries,
     lessons,
     carry_on: carryOn,
     can_do: customerActions((key) => current.get(key)),
@@ -600,6 +687,13 @@ export async function gatherBriefSources(
     ),
     refused: await refusedVideos(profileId),
     style: await ownerStyle(profileId),
+    today,
+    coming: await orNone("coming", () => comingUp(profileId, countries, now)),
+    niche_read_on: read ? new Date(Date.parse(read.read_at)).toISOString().slice(0, 10) : null,
+    rules: await rulesFor(profileId, {
+      uses: ["idea", "hook", "script"],
+      facts: { goals: PIECE_JOBS },
+    }),
   };
 }
 
@@ -626,6 +720,7 @@ Hard rules:
 - The offer is the business's OWN offer, resting on at least one F source. Never a competitor's offer.
 - The audience rests on at least one F, D or P source: the business's own facts, findings or posts.
 - Learn from the niche's ads (A sources): their formats, how their hooks open, how long they have run. NEVER reuse their wording: do not repeat four or more words in a row from any source about another business. Write in the owner's own register (V sources).
+- M sources say what is moving in the market now. Let a rising one shape an idea; never build on a fading one. No claim, figure or wording ever comes from them.
 - Respect every boundary absolutely.
 - Each hook is one line of at most 15 words, and opens the Reel.
 - Each hook names its opening pattern, one of these, and no two hooks in the brief use the same one:
@@ -642,17 +737,34 @@ Reply with ONLY this JSON, nothing around it:
 
 const STYLE_FIELD_ASK = `Add one more field at the top of the JSON: "style", an array naming which of those lines the hooks really follow, from: ${STYLE_LINES.join(", ")}.`;
 
+/** Pure: how old the niche read is, so an old one weighs less; nothing when either day isn't known. */
+function nicheAge(g: Pick<GatheredSources, "today" | "niche_read_on">): string {
+  if (!g.today || !g.niche_read_on) return "";
+  const days = Math.max(0, daysBetween(g.niche_read_on, g.today));
+  return ` Read on ${g.niche_read_on}, ${days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`}.`;
+}
+
 /** The user turn: the campaign, the boundaries and every source, by id. */
 export function renderBriefPrompt(
   g: Pick<GatheredSources, "sources" | "boundaries" | "campaign"> &
     Partial<
       Pick<
         GatheredSources,
-        "lessons" | "carry_on" | "can_do" | "product" | "earlier" | "refused" | "style"
+        | "lessons"
+        | "carry_on"
+        | "can_do"
+        | "product"
+        | "earlier"
+        | "refused"
+        | "style"
+        | "today"
+        | "coming"
+        | "niche_read_on"
+        | "rules"
       >
     >,
 ): string {
-  const lines = [`CAMPAIGN: ${g.campaign}`, ""];
+  const lines = [`CAMPAIGN: ${g.campaign}`, ...(g.today ? [`TODAY: ${g.today}`] : []), ""];
   const names = (ids: readonly HookPatternId[]) => ids.join(", ");
   if (
     g.lessons &&
@@ -684,6 +796,15 @@ export function renderBriefPrompt(
   if (g.can_do && g.can_do.length > 0) {
     lines.push(`WHAT A CUSTOMER CAN DO: ${g.can_do.join("; ")}. The ask is one of these.`, "");
   }
+  if (g.coming && g.coming.length > 0) {
+    lines.push(
+      "COMING UP (helps you choose the moment; not a source, and never a deadline, an offer or opening hours):",
+      ...g.coming.map((c) => `- ${c}`),
+      "",
+    );
+  }
+  const known = rulesBlock(g.rules ?? []);
+  if (known) lines.push(known, "");
   // After the rules (the system prompt) and the boundaries above, and it says so itself.
   if (hasTaste(g.style)) {
     lines.push(renderStyle(g.style), STYLE_FIELD_ASK, "");
@@ -707,7 +828,9 @@ export function renderBriefPrompt(
     voice: "V — THE OWNER'S OWN VOICE",
     post: "P — WHAT THE OWNER'S OWN POSTS AND VIDEOS SHOWED (each line says which way)",
     competitor: "C — COMPETITORS THE OWNER LISTED (other businesses: never copy their words)",
-    ad: "A — THE NICHE'S LONGEST-RUNNING ADS (other businesses: learn from them, never copy their words). The Ad Library gives no results figures; running time and versions are the only signal.",
+    ad: `A — THE NICHE'S LONGEST-RUNNING ADS (other businesses: learn from them, never copy their words). The Ad Library gives no results figures; running time and versions are the only signal.${nicheAge(g)}`,
+    market:
+      "M — WHAT IS MOVING IN THE MARKET (shapes an idea, never a claim: prefer Rising, leave Fading alone, never copy the words)",
     trend:
       "T — THE TREND THE TEAM PICKED (a format to recreate with the business's own or AI footage; never a specific creator's video, face or words)",
   };
@@ -923,6 +1046,8 @@ export interface BriefContent {
   variants?: TrendVariant[];
   /** What the hooks did with the owner's confirmed taste; absent when there was none. */
   style?: StyleFollowed;
+  /** Which marketing rules guided it, by id (specs/marketing-knowledge-v1.json); absent when none did. */
+  rules?: string[];
 }
 
 /** Pure: the answer's JSON, from the first { to the last }. Null when there is none. */
@@ -1009,14 +1134,13 @@ export function checkBrief(
       const s = byId.get(id);
       if (!s) reasons.push(`${where} cites ${id}, which is not a source`);
       else out.push({ id: s.id, kind: s.kind, ref: s.ref });
+      if (isFading(s)) reasons.push(`${where} builds on ${id}, which is fading: find another idea`);
     }
     return out;
   };
   const copied = (text: string, where: string) => {
     for (const b of findBorrowings(text, borrowed)) {
-      reasons.push(
-        `${where} repeats "${b.phrase}" from another business's ad (${nameOf(b.ref)}): say it in the owner's own words`,
-      );
+      reasons.push(`${where} ${borrowedWords(b.phrase, b.ref, nameOf(b.ref))}`);
     }
   };
 
@@ -1308,6 +1432,8 @@ export interface WriteBriefArgs {
   llm?: BriefLlm;
   usage?: BriefUsage;
   limitLlm?: LimitLlm;
+  /** What moves in the market (./market-source); the live read when left out. */
+  market?: MarketSource;
   now?: Date;
   /** L-5: the language of the owner asking for it; English when omitted. */
   locale?: AppLocale;
@@ -1343,6 +1469,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
   const gathered = await gatherBriefSources(args.profileId, args.campaign, {
     now,
     ...(args.limitLlm ? { limitLlm: args.limitLlm } : {}),
+    ...(args.market ? { market: args.market } : {}),
   });
   if (!gathered.sources.some((s) => s.kind === "fact")) {
     throw new BriefError(
@@ -1443,7 +1570,12 @@ export async function writeCheckedBrief(args: {
             campaign: args.campaign ?? gathered.campaign,
             goal_id: gathered.goal_id,
             niche_read_id: gathered.niche_read_id,
-            brief: checked.brief as unknown as Record<string, unknown>,
+            brief: {
+              ...checked.brief,
+              ...(gathered.rules && gathered.rules.length > 0
+                ? { rules: gathered.rules.map((r) => r.id) }
+                : {}),
+            } as unknown as Record<string, unknown>,
             sources: gathered.sources as unknown as Record<string, unknown>[],
             model: answer.model,
             attempts: attempt,
@@ -1521,6 +1653,8 @@ export interface BriefRead {
   disclosure: string;
   /** What it did with the owner's confirmed taste; null when there was none. */
   style: StyleFollowed | null;
+  /** How many marketing rules guided it. */
+  rules: number;
 }
 
 export function briefReadOf(row: BriefRow): BriefRead {
@@ -1558,6 +1692,7 @@ export function briefReadOf(row: BriefRow): BriefRead {
     }),
     disclosure: BRIEF_DISCLOSURE,
     style: b.style ?? null,
+    rules: b.rules?.length ?? 0,
   };
 }
 

@@ -1,8 +1,8 @@
 // Niche research — P3-50's service: the best businesses' ads, for one
 // business, read from Meta's Ad Library and kept as a cache.
 //
-// What it reads FROM. The owner's own facts: the country (1.1b), what kind
-// of business it is (1.2), its strongest offers, and the competitors they
+// What it reads FROM. The owner's own facts: the country it sells to (1.1c,
+// else the one it operates in, 1.1b), what kind of business it is (1.2), its strongest offers, and the competitors they
 // listed (feature 35). Search terms are derived from those — or are the
 // owner's own, typed on the studio screen, which then stick for the next
 // read. Branching on the business type is a lookup in a table, not code.
@@ -25,6 +25,7 @@ import { fieldRecords, nicheAdReads, offers } from "../../db/schema";
 import { loadCompetitors } from "../competitors/service";
 import { logSafeError } from "../core/log-safe";
 import { metaAdLibraryToken } from "../env";
+import { sellToCountries } from "../market/buyers";
 import type { AdLibraryFetch, Coverage, LibraryAd } from "./ad-library";
 import {
   AD_LIBRARY_CAPS,
@@ -236,7 +237,13 @@ export async function planNicheRead(
       ),
     );
   const byKey = new Map(facts.map((f) => [f.key, f]));
-  const coverage = adLibraryCoverage(textOf(byKey.get("legal.country")));
+  // The ads its buyers see: the first country it sells to that the Library covers.
+  const { codes } = await sellToCountries(profileId);
+  const coverage = adLibraryCoverage(
+    codes.find((c) => adLibraryCoverage(c).covered) ??
+      codes[0] ??
+      textOf(byKey.get("legal.country")),
+  );
 
   let chosen: string[];
   let from: NichePlan["terms_from"] = "profile";
@@ -548,6 +555,12 @@ export async function latestNicheRead(profileId: string): Promise<NicheReadRow |
   return latestRow(profileId, "read");
 }
 
+/** Pure: how many days ago a read was made, by the date shown beside it (UTC): last night is 1. */
+export function nicheReadAge(read: Pick<NicheReadRow, "read_at">, now: Date): number {
+  const day = (ms: number) => Math.floor(ms / 86_400_000);
+  return Math.max(0, day(now.getTime()) - day(msOf(read.read_at)));
+}
+
 /** The honesty the screen prints beside the ads, every time. */
 export const NICHE_CAVEATS = [
   "Meta's Ad Library shows no results for ordinary business ads: no spend, no reach, no sales. I rank by how long an ad has run and how many versions its business keeps live. Advertisers rarely keep paying for an ad that doesn't work, but it is a proxy, not a measurement.",
@@ -566,6 +579,8 @@ export interface NicheView {
   last_read: {
     id: string;
     read_at: string;
+    /** Days since the date it was read (nicheReadAge). */
+    age_days: number;
     country: string | null;
     terms: string[];
     ads_read: number;
@@ -606,6 +621,7 @@ export async function nicheView(profileId: string, now = new Date()): Promise<Ni
       ? {
           id: read.id,
           read_at: isoOf(read.read_at),
+          age_days: nicheReadAge(read, now),
           country: read.country,
           terms: read.terms,
           ads_read: adsOf(read).length,

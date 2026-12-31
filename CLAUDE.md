@@ -35,6 +35,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | `specs/idea-v1.json`                             | The idea check's questions, currencies and test library (D93)          |
 | `specs/local-counts-v1.json`                     | OpenStreetMap counts by kind for each country's largest cities (D98)   |
 | `specs/review-notifications-v1.json`             | Review notification email formats per platform (all unverified)        |
+| `specs/marketing-knowledge-v1.json`              | Short marketing rules with their sources; guide, never a claim (160)   |
 | `specs/tiktok-ads-api-v1.md`                     | TikTok Marketing API facts SYB relies on, each verified true/false     |
 | `specs/google-ads-api-v1.md`                     | Google Ads API facts, each marked verified true/false (P2-20)          |
 | `specs/google-business-api-v1.md`                | Google Business Profile reads and the three writes, each `verified`    |
@@ -51,6 +52,7 @@ An AI business operating system for small businesses. It interviews an owner, bu
 | `specs/social-profiles-v1.md`                    | What a public social profile shows and what is read, each fact checked |
 | `specs/ad-restrictions-v1.json`                  | The advertising rules by country and trade, each with its source       |
 | `specs/ad-restrictions-v1.md`                    | How those rules are found and shown; the person's own word stays       |
+| `specs/market-read-v1.md`                        | What is moving in short video: sources, rules, costs, each checked     |
 | `specs/recon-v1.md`                              | Reading a trading business's own pages into answers it confirms        |
 | `specs/chart-screens-v1.md`                      | The charts: what each says, when it is drawn, its sources              |
 | `specs/evidence-marketing-v1.md`                 | What makes small-business marketing work, held against ScaleX          |

@@ -8089,6 +8089,10 @@
       "get_noticed": "elérés",
       "build_trust": "bizalom",
       "ask_for_the_sale": "eladás"
+    },
+    "moving": {
+      "trade": "{count, plural, one {# videóötlet van emelkedőben a szakmájában ezen a héten} other {# videóötlet van emelkedőben a szakmájában ezen a héten}}",
+      "general": "{count, plural, one {# videóötlet van emelkedőben a rövid videók között ezen a héten} other {# videóötlet van emelkedőben a rövid videók között ezen a héten}}"
     }
   },
   "customers": {
@@ -8400,6 +8404,7 @@
       "post": "Az Ön bejegyzése",
       "competitor": "Versenytárs",
       "ad": "Hirdetés a szakmájából",
+      "market": "Az Ön piacán láttuk",
       "trend": "Trend",
       "cited": "{source} ({numbers})"
     },
@@ -8433,7 +8438,7 @@
       "yourCountry": "az Ön országa",
       "notReadCopy": "A Meta nyilvános Hirdetéstárában megnézem, hogy az Önéhez hasonló vállalkozások mely hirdetéseket futtatják a leghosszabb ideje.",
       "lastTry": "Utolsó próbálkozás, {day}: {reason}.",
-      "ranked": "Futási idő szerint, nem eredmény szerint · {day}",
+      "ranked": "Futási idő szerint, nem eredmény szerint · olvasva: {days, plural, =0 {ma} one {# napja} other {# napja}}, {day}",
       "searched": "Keresés erre: {terms}, az ide eljutott hirdetések: {country}. {ads, plural, one {# hirdetés} other {# hirdetés}} beolvasva {requests, plural, one {# kérésben} other {# kérésben}} a Meta nyilvános Hirdetéstárából. A nyitómondatokat, ajánlatokat és felhívásokat a rendszer automatikusan emeli ki. Ha nem talál ilyet, a helyük üresen marad.",
       "quotedTerm": "„{term}”",
       "competitorsOnly": "csak az Ön versenytársai",
@@ -8478,7 +8483,8 @@
       "write": "Videóötletek írása",
       "used": "Az e havi ötletek elfogytak. A jövő hónapban újakat kérhet.",
       "attempts": "{count, plural, one {# próbálkozás} other {# próbálkozás}}",
-      "sources": "Források ({count, plural, one {#} other {#}})",
+      "sources": "Mire épül ({count, plural, one {#} other {#}})",
+      "rules": "{count, plural, one {# marketingszabály} other {# marketingszabály}} segítette, tanulmányokból és a platformoktól.",
       "who": "Kinek szól",
       "offer": "Az ajánlat",
       "script": "Forgatókönyv · kb. {seconds} mp",
@@ -8528,7 +8534,7 @@
       "audio": {
         "show": "Felkapott zenék az Instagramon",
         "loading": "Olvasás…",
-        "lede": "Az Instagramon most felkapott zenék, elöl a hirdetéshez engedélyezettek. Csak ezek maradhatnak egy hirdetett videóban.",
+        "lede": "Az Instagramon most felkapott zenék, elöl a hirdetéshez engedélyezettek. Csak ezek maradhatnak egy hirdetett videóban. A lista nem az Ön országára vagy szakmájára szól.",
         "cleared": "Hirdetéshez engedélyezett",
         "notCleared": "Hirdetéshez nem engedélyezett",
         "unknown": "Hirdetéshez: nem tudni",
@@ -8538,6 +8544,57 @@
         "notConnected": "A lista megtekintéséhez előbb kapcsolja össze az Instagramot a közzétételhez.",
         "refused": "Az Instagram nem válaszolt: {why}"
       }
+    },
+    "moving": {
+      "title": "Mi mozog most",
+      "read": "Olvasva: {day}",
+      "look": "Megnézem most",
+      "again": "Újranézés",
+      "looking": "Keresés…",
+      "minute": "Ez körülbelül egy percig tart.",
+      "againFrom": "Ekkortól nézheti meg újra: {when}.",
+      "use": "Ezt használom",
+      "undated": "dátum nélkül",
+      "firstSeen": "először látva: {day}",
+      "kind": {
+        "format": "Formátum",
+        "topic": "Téma",
+        "hook": "Kezdés",
+        "moment": "Alkalom"
+      },
+      "scope": {
+        "trade": "az Ön szakmája",
+        "general": "rövid videók általában"
+      },
+      "direction": {
+        "rising": "Emelkedőben",
+        "fading": "Lecsengőben",
+        "seen": "Megjelent, az iránya nem ismert"
+      },
+      "note": {
+        "first": "Nézze meg, milyen videóformátumokról, témákról és kezdésekről írnak most más weboldalak.",
+        "nothing": "A legutóbbi keresés nem talált semmit, ami elég megalapozott lenne.",
+        "general": "Az Ön szakmájáról most nem volt semmi. Ezek általában a rövid videókról szólnak.",
+        "found": "Amiről más weboldalak írnak, mindegyikhez linkkel."
+      },
+      "notice": {
+        "today": "Ma már megnéztük. Holnap újra megnézheti.",
+        "running": "Már folyik egy keresés. Nyissa meg újra az oldalt egy perc múlva.",
+        "tries": "Ez volt a mai utolsó próba. Holnap nézze meg újra.",
+        "budget": "A mai keresések elfogytak. Holnap nézze meg újra.",
+        "error": "A legutóbbi keresés nem sikerült. Nyomja meg a gombot, és próbálja újra."
+      },
+      "missing": {
+        "trade": "Előbb adja meg <a>a profiljában</a>, milyen vállalkozása van.",
+        "country": "Előbb adja meg <a>a profiljában</a>, mely országokba ad el."
+      },
+      "own": "A saját {platform}-bejegyzései közül ezek teljesítettek a legjobban: {format}.",
+      "format": {
+        "reel": "videók",
+        "photo": "fotók",
+        "text": "szöveges bejegyzések"
+      },
+      "tiktok": "Ha maga is körülnézne, nyissa meg a <a>TikTok Creative Centert</a>."
     },
     "patterns": {
       "problem": "Probléma",
@@ -8606,7 +8663,9 @@
       "prices": "árak: {text}",
       "strong": "erőssége: {text}",
       "weak": "gyengéje: {text}",
-      "rated": "értékelése {rating}/{best}{count, plural, =0 {} one { (# vélemény)} other { (# vélemény)}}"
+      "rated": "értékelése {rating}/{best}{count, plural, =0 {} one { (# vélemény)} other { (# vélemény)}}",
+      "dated": "{day}: {text}",
+      "market": "{state, select, rising {Felfutóban} fading {Lecsengőben} other {Láttuk}}, {day}: {text}"
     }
   },
   "site": {

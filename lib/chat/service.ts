@@ -103,6 +103,7 @@ import { sessionDRealWritesOn } from "../env";
 import { logSafeError } from "../core/log-safe";
 import type { ProposalRow } from "../proposals/service";
 import { trFor } from "../i18n/server-tr";
+import { rulesForQuestion } from "../marketing/ask";
 
 export const INTENT_MODEL = "claude-haiku-5-5";
 // The answer model is SONNET_MODEL (lib/llm/models.ts), unset = claude-sonnet-5.
@@ -144,8 +145,9 @@ export type AnswerLlm = (args: {
 
 const ANSWER_SYSTEM = `You are ScaleX, a small business's own agent, answering in first person, plainly (ux-spec §10). The owner knows you as Lex.
 
-Two kinds of question reach you, and each has its one source:
+These kinds of question reach you, and each has its one source:
 - About the business (its numbers, its customers, what to do next): answer ONLY from the business context below. Every number you cite exists there. If the answer isn't in it, say what's missing and name the question that would make it answerable. Never drift into generic business advice.
+- About marketing, when MARKETING RULES come before the question and the owner wants advice: pick the one or two that fit, say what each means for this business using a fact from the context, and name where the rule is from in a few words. Never list the rules, never say one without that fact, and never promise a result or give a study's figure as theirs. If the context has no fact to apply a rule to, say which one is missing.
 - About ScaleX itself (where something is, what a screen is for, how to do something, how to answer the interview): answer ONLY from the guide to ScaleX. Give the shortest answer that works: one or two sentences, or at most four short numbered steps, one per line. Name a screen exactly as the guide names it, and cite its path once in square brackets, like [/connections]: the app turns that into a button, so never write a web address. If the guide doesn't cover it, say so plainly; never invent a screen, a button or a setting.
 - A chart: when one of the guide's charts shows the answer to a question about the business, cite that one chart's path in square brackets at the end, like [/charts/cash]: the app draws it under your words. One chart at most, only from the guide's list, and none when no chart shows the answer. The figures in your words still come only from the business context.
 
@@ -636,9 +638,14 @@ export async function postMessage(
     assistantNameOf(profileId),
     assistantMannerOf(profileId),
   ]);
+  const marketing = await rulesForQuestion(profileId, whole ?? trimmed);
   const { text: written, calls: answerCalls } = await answerLlm({
     system: `${ANSWER_SYSTEM}${calledLine(name)}${mannerLine(manner)}\n\n${context}\n\n${reach}`,
-    user: whole === null ? askedFrom(trimmed, at) : `${askedFrom(whole, at)}\n\n${LONGER_LINE}`,
+    // TASKS-TEDI 160: before the question, and only with one about marketing.
+    user: [
+      ...(marketing ? [marketing] : []),
+      whole === null ? askedFrom(trimmed, at) : `${askedFrom(whole, at)}\n\n${LONGER_LINE}`,
+    ].join("\n\n"),
     accountId,
     language: ownerLanguageLine(locale),
     guide: guideText(),

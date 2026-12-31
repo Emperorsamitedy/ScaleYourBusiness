@@ -28,11 +28,12 @@ import { withDisclosure } from "./disclosure";
 import type { DraftLessons } from "./lessons";
 import { lessonsForChannel } from "./lessons-load";
 import { businessLanguage } from "../llm/language-of";
+import { emailRules, postRules } from "../marketing/knowledge-load";
 import { readMarketingAnswers } from "./marketing-answers";
 import type { PublishRun } from "./publish";
 import { isPublishProposal, proposePublishing } from "./publish";
 import type { PlannedItem } from "./plan";
-import { ContentError } from "./plan";
+import { ContentError, listChannels } from "./plan";
 import type { Shot } from "./shotlist";
 import { renderShotList } from "./shotlist";
 import { slotIsOpen } from "./slot";
@@ -139,6 +140,9 @@ export async function produceFromProposal(
     ? await readMarketingAnswers(proposal.profile_id)
     : [];
   const style = await ownerStyle(proposal.profile_id);
+  const platforms = (action.detail?.items ?? []).some((i) => i.format === "post")
+    ? new Map((await listChannels(proposal.profile_id)).map((c) => [c.channel_id, c.platform]))
+    : new Map<string, string | null>();
   for (const item of action.detail?.items ?? []) {
     if (item.format === "short_video") {
       // The slot exists; the footage does not. What the queue holds is
@@ -172,6 +176,10 @@ export async function produceFromProposal(
       openings: openings[kind],
       answers,
       style,
+      rules:
+        kind === "email"
+          ? await emailRules(proposal.profile_id, item.job)
+          : await postRules(proposal.profile_id, platforms.get(item.channel_id) ?? null, item.job),
       ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
     });
     openings[kind].push(openingLine(draft.body));

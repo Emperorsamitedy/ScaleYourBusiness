@@ -119,6 +119,49 @@ describe("what a brief was written from", () => {
     );
   });
 
+  it("TEDI 160: reads a market line and a competitor's change in the reader's language", () => {
+    expect(read("Rising, read 2026-12-28: Short kitchen films")).toBe(
+      "On the rise, 28 Dec 2026: Short kitchen films",
+    );
+    // As it is really stored: ScaleX's English around it isn't shown.
+    for (const around of [
+      "reported rising by 2 sites in the business's own trade, first seen 2026-12-26, newest page 2026-12-28",
+      "seen, direction not known in Ireland, its pages undated",
+      "over a week old in short video generally, newest page 2026-12-10",
+      "reported fading in short video generally",
+    ]) {
+      expect(
+        read(`Rising, read 2026-12-28: format "Ein Take", ${around}: Alles: ohne Schnitt`),
+      ).toBe("On the rise, 28 Dec 2026: Ein Take: Alles: ohne Schnitt");
+    }
+    expect(read("Fading, read 2026-12-28: Lip-sync clips", "hu-HU")).toMatch(
+      /^Lecsengőben, 2026\. dec\. 28\.: Lip-sync clips$/,
+    );
+    const [said] = sourcesIn(
+      [
+        {
+          id: "C2",
+          text: "Seen 2026-12-18: Kiln Co. stopped showing a jug.",
+          change: {
+            on: "2026-12-18",
+            detail: "Kiln Co. stopped showing a jug.",
+            meta: {
+              flag: "GONE",
+              facts: { who: "Kiln Co.", name: "Jug", before: null, after: null },
+            },
+          },
+        },
+      ],
+      fw,
+      trFor("de-DE", "studio"),
+      "de-DE",
+    );
+    expect(said).not.toHaveProperty("change");
+    expect(said!.text).toMatch(/^18\. Dez\. 2026: /);
+    expect(said!.text).toContain("Kiln Co.");
+    expect(said!.text).not.toContain("stopped showing");
+  });
+
   it("leaves a finding and the owner's sentence as they are", () => {
     expect(read("Breakage is the leak: one in 25", "hu-HU")).toBe(
       "Breakage is the leak: one in 25",

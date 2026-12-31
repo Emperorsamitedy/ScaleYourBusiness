@@ -44,6 +44,7 @@ Everything merged since the 17 October audit, in one list. The older list below 
    - 0076 `decision_kind` gains `stop` and `stop_release`: the emergency stop and its release on the append-only log, with the person (I-52d)
    - 0077 `forecast_checks`: the kind check admits `pipeline_close`, the pipeline's "likely won by" range graded by the deals marked won (I-54b)
    - 0078 languages and currency (L-1, TASKS-LANGUAGES.md): `users.language` (nullable, checked against the seven languages), `business_profiles.language` (default `en`, checked), `accounts.reporting_currency_chosen_at` (nullable: once set, the intake's country never replaces the currency), and `login_tokens.language` / `login_tokens.currency` (nullable: the sign-up screen's choices carried by the link). Additive only; existing rows read as English and an unchosen currency
+   - 0146 `market_reads`, what public pages report as moving in short video, by trade, country and language; no business, account or person in it, and no page's text, only its address, title and date (TASKS-TEDI 160, 2026-12-31)
 
    0055's unique index fails to build if two stock proposals already share a `stock:` ref. Stock proposals only exist since PR #25, so check before migrating if any were made.
 

@@ -8089,6 +8089,10 @@
       "get_noticed": "reach",
       "build_trust": "trust",
       "ask_for_the_sale": "sale"
+    },
+    "moving": {
+      "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
+      "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
     }
   },
   "customers": {
@@ -8400,6 +8404,7 @@
       "post": "Your post",
       "competitor": "Competitor",
       "ad": "Ad from your trade",
+      "market": "Seen in your market",
       "trend": "Trend",
       "cited": "{source} ({numbers})"
     },
@@ -8433,7 +8438,7 @@
       "yourCountry": "your country",
       "notReadCopy": "I look in Meta’s public Ad Library for the ads that businesses like yours have run the longest.",
       "lastTry": "Last try, {day}: {reason}.",
-      "ranked": "By running time, not results · {day}",
+      "ranked": "By running time, not results · read {days, plural, =0 {today} one {# day ago} other {# days ago}}, {day}",
       "searched": "Searched for {terms}, ads that reached {country}. {ads, plural, one {# ad} other {# ads}} read in {requests, plural, one {# request} other {# requests}} from Meta’s public Ad Library. Openings, offers and calls to action are picked out automatically, and left blank when none was found.",
       "quotedTerm": "“{term}”",
       "competitorsOnly": "your competitors only",
@@ -8478,7 +8483,8 @@
       "write": "Write video ideas",
       "used": "This month’s ideas are used. New ones open next month.",
       "attempts": "{count, plural, one {# attempt} other {# attempts}}",
-      "sources": "Sources ({count, plural, one {#} other {#}})",
+      "sources": "What it’s based on ({count, plural, one {#} other {#}})",
+      "rules": "Guided by {count, plural, one {# marketing rule} other {# marketing rules}} from studies and the platforms.",
       "who": "Who it’s for",
       "offer": "The offer",
       "script": "Script · about {seconds} s",
@@ -8528,7 +8534,7 @@
       "audio": {
         "show": "See what’s trending on Instagram",
         "loading": "Reading…",
-        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost.",
+        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost. The list is not specific to your country or trade.",
         "cleared": "Cleared for ads",
         "notCleared": "Not cleared for ads",
         "unknown": "Ads not known",
@@ -8538,6 +8544,57 @@
         "notConnected": "To see this list, connect Instagram for publishing first.",
         "refused": "Instagram didn’t answer: {why}"
       }
+    },
+    "moving": {
+      "title": "What’s moving now",
+      "read": "Read {day}",
+      "look": "Look now",
+      "again": "Look again",
+      "looking": "Looking…",
+      "minute": "This takes about a minute.",
+      "againFrom": "You can look again from {when}.",
+      "use": "Use this",
+      "undated": "no date",
+      "firstSeen": "first seen {day}",
+      "kind": {
+        "format": "Format",
+        "topic": "Topic",
+        "hook": "Opening",
+        "moment": "Moment"
+      },
+      "scope": {
+        "trade": "your trade",
+        "general": "short videos in general"
+      },
+      "direction": {
+        "rising": "Rising",
+        "fading": "Fading",
+        "seen": "Seen, direction not known"
+      },
+      "note": {
+        "first": "See which video formats, topics and openings other websites write about right now.",
+        "nothing": "The last look found nothing solid enough to show.",
+        "general": "Nothing for your trade this time. These are about short videos more widely.",
+        "found": "What other websites write about, with a link to each."
+      },
+      "notice": {
+        "today": "Already read today. You can look again tomorrow.",
+        "running": "A look is already under way. Open this page again in a minute.",
+        "tries": "That was today’s last try. Look again tomorrow.",
+        "budget": "Today’s looks are used up. Look again tomorrow.",
+        "error": "The last look didn’t work. Press the button to try again."
+      },
+      "missing": {
+        "trade": "Say what kind of business you have in <a>your profile</a> first.",
+        "country": "Say which countries you sell to in <a>your profile</a> first."
+      },
+      "own": "Best among your own posts on {platform}: {format}.",
+      "format": {
+        "reel": "videos",
+        "photo": "photos",
+        "text": "text posts"
+      },
+      "tiktok": "To look for yourself, open <a>TikTok Creative Center</a>."
     },
     "patterns": {
       "problem": "Problem",
@@ -8606,7 +8663,9 @@
       "prices": "prices {text}",
       "strong": "strong at {text}",
       "weak": "weak at {text}",
-      "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}"
+      "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}",
+      "dated": "{day}: {text}",
+      "market": "{state, select, rising {On the rise} fading {Fading} other {Seen}}, {day}: {text}"
     }
   },
   "site": {

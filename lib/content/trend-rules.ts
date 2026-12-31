@@ -26,3 +26,7 @@ export const TREND_RULES = {
 /** The sounds a trend-bridge video may use: none of them a trending song a brand can't use. */
 export const TREND_SOUNDS = ["business_library", "original_audio", "voice_only"] as const;
 export type TrendSound = (typeof TREND_SOUNDS)[number];
+
+/** No link and no @handle in a trend's words: its format is described, never a creator's video. */
+export const LINK = /\bhttps?:\/\/|\bwww\.|\.(com|net|org|io|tv|app|ly)\b/i;
+export const HANDLE = /(^|[^\w.])@[\w.]{2,}/;

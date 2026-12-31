@@ -35,7 +35,13 @@ import type { BriefLlm, BriefSource, BriefSpend, TrendMeta } from "./brief";
 import { getBrief } from "./brief";
 import { borrowedIndex } from "./overlap";
 import { videoAngle } from "./plan";
-import { checkTrendBrief, checkTrendInput, trendSource, writeTrendBrief } from "./trend";
+import {
+  checkTrendBrief,
+  othersWords,
+  checkTrendInput,
+  trendSource,
+  writeTrendBrief,
+} from "./trend";
 import { TREND_RULES } from "./trend-rules";
 
 const NOW = new Date("2026-12-01T10:00:00Z");
@@ -170,6 +176,42 @@ describe("D102 — the trend-bridge answer, checked in code", () => {
     expect(reasons(answer([variant("whip_pan"), variant("stitch")]))[0]).toMatch(
       /^variant 2 names no transition/,
     );
+  });
+
+  it("TEDI 160: refuses a variant that builds on what is fading in the market", () => {
+    const raw = answer([
+      { ...variant("whip_pan"), cites: ["T1", "F1", "M1"] },
+      variant("object_match"),
+    ]);
+    const on = (state: string): BriefSource[] => [
+      ...SOURCES,
+      { id: "M1", kind: "market", ref: "market:x", text: `${state}, read 2026-12-28: salad clips` },
+    ];
+    expect(checkTrendBrief(raw, on("Rising"), NONE, ["IE"], TREND).ok).toBe(true);
+    expect(checkTrendBrief(raw, on("Fading"), NONE, ["IE"], TREND)).toEqual({
+      ok: false,
+      reasons: ["variant 1 builds on M1, which is fading: find another idea"],
+    });
+  });
+
+  it("TEDI 160: may use the words of the market item it was asked to make, and of no other", () => {
+    const how = "Hands pour the coffee over ice in slow motion";
+    const borrowed = [
+      { ref: "market:r:0", text: `Slow pour. ${how}`, name: "Slow pour" },
+      {
+        ref: "market:r:1",
+        text: "Slow pour in the dark. Hands pour the coffee over the shelf at closing time",
+        name: "Slow pour in the dark",
+      },
+      { ref: "ad:1", text: `${how} and stop` },
+    ];
+    const left = (name: string, format: string) =>
+      othersWords(borrowed, { name, format }).map((b) => b.ref);
+    expect(left("Slow pour", how)).toEqual(["market:r:1", "ad:1"]);
+    // Renamed by the person, or described in their own words: still that one.
+    expect(left("My pour", how)).toEqual(["market:r:1", "ad:1"]);
+    expect(left("Slow pour", "Somebody makes an iced coffee")).toEqual(["market:r:1", "ad:1"]);
+    expect(left("Desk reset", "A messy desk is cleared")).toHaveLength(3);
   });
 
   it("refuses a turn too early, and a bridge that doesn't rest on the product's facts", () => {

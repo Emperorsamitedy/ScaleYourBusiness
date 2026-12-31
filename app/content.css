@@ -17,6 +17,16 @@
   --mut: var(--desk-ink-2);
 }
 
+/* What is rising in short videos, one line that leads to /studio (TASKS-TEDI 160). */
+.ct-moving {
+  margin: 0 0 14px;
+  font-size: 14px;
+}
+.ct-moving a {
+  color: var(--desk-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .ct-screen .ct-notice {
   margin: 0 0 14px;
   padding: 10px 14px;

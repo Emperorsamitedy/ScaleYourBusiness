@@ -21,6 +21,8 @@ import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { sonnetAnswerShape, sonnetModel } from "../llm/models";
+import type { MarketingRule } from "../marketing/knowledge";
+import { rulesBlock } from "../marketing/knowledge";
 import type { PlannedItem } from "./plan";
 import type { VoiceCard } from "./voice";
 import { renderVoiceCard } from "./voice";
@@ -154,6 +156,8 @@ export interface DraftResult {
     answers?: { id: string; key: string }[];
     /** "Your style": what the draft did with the owner's confirmed taste; absent when there is none. */
     style?: StyleFollowed;
+    /** Which marketing rules guided the draft, by id; absent when none did. */
+    rules?: string[];
   };
 }
 
@@ -187,11 +191,15 @@ export async function draftItem(args: {
   answers?: readonly MarketingAnswer[];
   /** "Your style" (lib/style): the owner's confirmed taste. Below every rule here, above our defaults. */
   style?: OwnerStyle | null;
+  /** What is known to work that fits this piece (lib/marketing/knowledge); absent or empty, nothing is said. */
+  rules?: readonly MarketingRule[];
   llm?: DraftLlm;
 }): Promise<DraftResult> {
   const llm = args.llm ?? liveDraftLlm;
   const lessons = args.lessons ?? null;
   const answers = args.answers ?? [];
+  const rules = args.rules ?? [];
+  const known = rulesBlock(rules);
   const style = hasTaste(args.style) ? args.style : null;
   const brief =
     `Format: ${args.item.format}. Channel: ${JSON.stringify(args.item.channel_label)}. ` +
@@ -204,6 +212,7 @@ export async function draftItem(args: {
       SYSTEM_BASE,
       ...(args.kind === "post" ? [POST_RULES] : []),
       renderVoiceCard(args.card),
+      ...(known ? [known] : []),
       ...(answers.length > 0 ? [renderAnswers(answers)] : []),
       ...(lessons ? [renderLessons(lessons)] : []),
       ...(args.openings && args.openings.length > 0 ? [openingsPart(args.openings)] : []),
@@ -235,6 +244,7 @@ export async function draftItem(args: {
       ...(lessons ? { lessons: lessonsRecord(lessons) } : {}),
       ...(answers.length > 0 ? { answers: answers.map(({ id, key }) => ({ id, key })) } : {}),
       ...(followed ? { style: followed } : {}),
+      ...(rules.length > 0 ? { rules: rules.map((r) => r.id) } : {}),
     },
   };
 }

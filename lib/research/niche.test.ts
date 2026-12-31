@@ -149,6 +149,26 @@ describe("P3-50 — the pure pieces", () => {
 });
 
 describe("P3-50 — the read", () => {
+  it("reads where the business sells, not where it is registered, and says how old the read is", async () => {
+    const b = await business("Hungary");
+    await owner(b.profile_id, "customers.countries", "United States, Ireland");
+    const fake = fakeAdLibrary({ ads: niche() });
+    await readNicheAds({
+      profileId: b.profile_id,
+      accountId: b.account_id,
+      token: FAKE_AD_LIBRARY_TOKEN,
+      fetch: fake.fetch,
+      now: NOW,
+    });
+    // The Library covers no US ads: the first country it does cover is read.
+    const view = await nicheView(b.profile_id, new Date(NOW.getTime() + 3.5 * 86_400_000));
+    expect(view.last_read).toMatchObject({ country: "IE", age_days: 3 });
+    expect((await nicheView(b.profile_id, NOW)).last_read?.age_days).toBe(0);
+    // Read last night: a day ago by the date beside it, though not 24 hours.
+    const nextMorning = new Date("2026-10-27T06:00:00Z");
+    expect((await nicheView(b.profile_id, nextMorning)).last_read?.age_days).toBe(1);
+  });
+
   it("without a token, says what is missing and asks nothing", async () => {
     const b = await business();
     const fake = fakeAdLibrary({ ads: niche() });

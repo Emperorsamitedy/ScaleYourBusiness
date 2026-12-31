@@ -8089,6 +8089,10 @@
       "get_noticed": "alcance",
       "build_trust": "confianza",
       "ask_for_the_sale": "venta"
+    },
+    "moving": {
+      "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
+      "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
     }
   },
   "customers": {
@@ -8400,6 +8404,7 @@
       "post": "Su publicación",
       "competitor": "Competidor",
       "ad": "Anuncio de su sector",
+      "market": "Visto en su mercado",
       "trend": "Tendencia",
       "cited": "{source} ({numbers})"
     },
@@ -8433,7 +8438,7 @@
       "yourCountry": "su país",
       "notReadCopy": "Busco en la Biblioteca de anuncios pública de Meta los anuncios que negocios como el suyo mantienen desde hace más tiempo.",
       "lastTry": "Último intento, {day}: {reason}.",
-      "ranked": "Por tiempo en circulación, no por resultados · {day}",
+      "ranked": "Por tiempo en circulación, no por resultados · leído {days, plural, =0 {hoy} one {hace # día} many {hace # de días} other {hace # días}}, {day}",
       "searched": "Búsqueda de {terms}, anuncios que llegaron a {country}. {ads, plural, one {# anuncio leído} many {# anuncios leídos} other {# anuncios leídos}} en {requests, plural, one {# solicitud} many {# solicitudes} other {# solicitudes}} en la Biblioteca de anuncios pública de Meta. Los inicios, las ofertas y las llamadas a la acción se extraen automáticamente y quedan en blanco si no se encuentra ninguno.",
       "quotedTerm": "«{term}»",
       "competitorsOnly": "solo sus competidores",
@@ -8478,7 +8483,8 @@
       "write": "Escribir ideas de vídeo",
       "used": "Las ideas de este mes ya están usadas. Las nuevas se abren el mes que viene.",
       "attempts": "{count, plural, one {# intento} many {# intentos} other {# intentos}}",
-      "sources": "Fuentes ({count, plural, one {#} many {#} other {#}})",
+      "sources": "En qué se basa ({count, plural, one {#} many {#} other {#}})",
+      "rules": "Con {count, plural, one {# regla de marketing} many {# reglas de marketing} other {# reglas de marketing}} de estudios y de las plataformas.",
       "who": "Para quién es",
       "offer": "La oferta",
       "script": "Guion · unos {seconds} s",
@@ -8528,7 +8534,7 @@
       "audio": {
         "show": "Ver qué es tendencia en Instagram",
         "loading": "Leyendo…",
-        "lede": "La música que es tendencia ahora en Instagram, primero las pistas autorizadas para anuncios. Solo esas pueden quedarse en un vídeo que promocione.",
+        "lede": "La música que es tendencia ahora en Instagram, primero las pistas autorizadas para anuncios. Solo esas pueden quedarse en un vídeo que promocione. La lista no es específica de su país ni de su sector.",
         "cleared": "Autorizada para anuncios",
         "notCleared": "No autorizada para anuncios",
         "unknown": "Anuncios: no se sabe",
@@ -8538,6 +8544,57 @@
         "notConnected": "Para ver esta lista, conecte primero Instagram para publicar.",
         "refused": "Instagram no respondió: {why}"
       }
+    },
+    "moving": {
+      "title": "Qué se mueve ahora",
+      "read": "Leído el {day}",
+      "look": "Mirar ahora",
+      "again": "Volver a mirar",
+      "looking": "Buscando…",
+      "minute": "Tarda alrededor de un minuto.",
+      "againFrom": "Puede volver a mirar a partir de: {when}.",
+      "use": "Usar esto",
+      "undated": "sin fecha",
+      "firstSeen": "visto por primera vez el {day}",
+      "kind": {
+        "format": "Formato",
+        "topic": "Tema",
+        "hook": "Apertura",
+        "moment": "Momento"
+      },
+      "scope": {
+        "trade": "su sector",
+        "general": "vídeos cortos en general"
+      },
+      "direction": {
+        "rising": "En alza",
+        "fading": "En declive",
+        "seen": "Visto, dirección desconocida"
+      },
+      "note": {
+        "first": "Vea de qué formatos, temas y aperturas de vídeo hablan ahora otros sitios web.",
+        "nothing": "La última búsqueda no encontró nada con suficiente respaldo.",
+        "general": "Esta vez no hay nada de su sector. Esto trata de los vídeos cortos en general.",
+        "found": "Lo que cuentan otros sitios web, con un enlace a cada uno."
+      },
+      "notice": {
+        "today": "Ya se ha leído hoy. Puede volver a mirar mañana.",
+        "running": "Ya hay una búsqueda en marcha. Abra esta página otra vez en un minuto.",
+        "tries": "Era el último intento de hoy. Vuelva a mirar mañana.",
+        "budget": "Las búsquedas de hoy se han agotado. Vuelva a mirar mañana.",
+        "error": "La última búsqueda no funcionó. Pulse el botón para volver a intentarlo."
+      },
+      "missing": {
+        "trade": "Indique primero en <a>su perfil</a> qué tipo de negocio tiene.",
+        "country": "Indique primero en <a>su perfil</a> a qué países vende."
+      },
+      "own": "Lo mejor entre sus propias publicaciones en {platform}: {format}.",
+      "format": {
+        "reel": "vídeos",
+        "photo": "fotos",
+        "text": "publicaciones de texto"
+      },
+      "tiktok": "Para mirar por su cuenta, abra <a>TikTok Creative Center</a>."
     },
     "patterns": {
       "problem": "Problema",
@@ -8606,7 +8663,9 @@
       "prices": "precios: {text}",
       "strong": "punto fuerte: {text}",
       "weak": "punto débil: {text}",
-      "rated": "valoración {rating}/{best}{count, plural, =0 {} one { (# reseña)} many { (# reseñas)} other { (# reseñas)}}"
+      "rated": "valoración {rating}/{best}{count, plural, =0 {} one { (# reseña)} many { (# reseñas)} other { (# reseñas)}}",
+      "dated": "{day}: {text}",
+      "market": "{state, select, rising {En auge} fading {Pierde fuerza} other {Visto}}, {day}: {text}"
     }
   },
   "site": {

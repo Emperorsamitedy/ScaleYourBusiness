@@ -196,6 +196,9 @@ describe("P4-16 — draftCampaign", () => {
     });
     expect(fresh).toBe(true);
     expect(llm.system).toContain("Emberworks"); // the voice card knows the name (identity.legal_name)
+    // TEDI 160: what is known to work guides it, and which rules is kept.
+    expect(llm.system).toContain("WHAT IS KNOWN TO WORK");
+    expect((draft.provenance as { rules: string[] }).rules).toContain("email-one-kind");
     expect(draft).toMatchObject({ kind: "email", proposal_id: c.proposal_id, scheduled_for: null });
     expect(draft.body).toContain("Written with AI assistance.");
     expect(draft.body).toContain(`Unsubscribe: ${UNSUBSCRIBE_SLOT}`);

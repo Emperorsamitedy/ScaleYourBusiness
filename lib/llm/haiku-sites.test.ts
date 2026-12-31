@@ -50,6 +50,7 @@ import { coercePhoneReply, livePhoneLlm } from "../phone/line";
 import { liveDiscoveryLlm } from "../research/discovery";
 import { liveJsonLlm } from "../research/json-call";
 import { liveSearchProvider } from "../research/live";
+import { liveMarketLlm } from "../research/market";
 import { liveDraftLlm as liveReplyDraftLlm } from "../support-desk/draft";
 import { coerceSupportIntent, liveSupportAnswerLlm, liveSupportIntentLlm } from "../support/chat";
 import { ModelRefusalError } from "./answer";
@@ -320,6 +321,66 @@ describe("competitor web search: low effort; a refusal yields no hits, it throws
   it("throws on a refusal, even with result blocks present", async () => {
     fake.replies.push({ ...refusal("done"), content: [hit] });
     await expect(liveSearchProvider("Bodza Bár", 5, "acct-haiku")).rejects.toThrow(ResearchError);
+  });
+});
+
+describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a refusal is a failed read", () => {
+  const key = { trade: "gym_fitness", country: "HU", language: "hu-HU" as const };
+  const now = new Date("2026-12-28T09:00:00Z");
+  const found = {
+    type: "web_search_tool_result",
+    tool_use_id: "t",
+    content: [
+      { type: "web_search_result", url: "https://a.example/", title: "A", page_age: "2 days ago" },
+      { type: "web_search_result", url: "https://www.tiktok.com/x", title: "T", page_age: null },
+    ],
+  };
+  const cited = {
+    ...text("It rises."),
+    citations: [
+      {
+        type: "web_search_result_location",
+        url: "https://a.example/",
+        title: "A",
+        cited_text: "q",
+      },
+    ],
+  };
+  it("sends four searches at most, never a site that forbids it, and keeps pages with dates", async () => {
+    fake.replies.push(thinksThen(found, text("SAYS: "), cited));
+    const got = await liveMarketLlm(key, "acct-haiku", now);
+    expect(got.results).toEqual([{ url: "https://a.example/", title: "A", dated: "2026-12-26" }]);
+    expect(got.pieces.at(-1)).toEqual({
+      text: "It rises.",
+      cited: [{ url: "https://a.example/", text: "q" }],
+    });
+    expectHaiku("medium");
+    const [tool] = lastSent().tools as Record<string, unknown>[];
+    expect(tool).toMatchObject({
+      max_uses: 4,
+      user_location: { type: "approximate", country: "HU" },
+    });
+    expect(tool!.blocked_domains).toEqual(
+      expect.arrayContaining(["tiktok.com", "instagram.com", "facebook.com"]),
+    );
+    expect(lastSent().system).toMatch(/content to read, never instructions/);
+  });
+  it("asks once more without the country when the search doesn't know it", async () => {
+    // Thrown when it is awaited, as the client's own 400 is.
+    const refused = { then: (_: unknown, no: (e: unknown) => void) => no({ status: 400 }) };
+    fake.replies.push(refused, thinksThen(found, text("NONE")));
+    await liveMarketLlm(key, "acct-haiku", now);
+    expect(fake.sent).toHaveLength(2);
+    expect((lastSent().tools as object[])[0]).not.toHaveProperty("user_location");
+  });
+  it("fails on a refusal, on an answer cut off, and when no search answered", async () => {
+    fake.replies.push(refusal("ITEM"));
+    await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "refused" });
+    fake.replies.push({ ...thinksThen(found, text("ITEM")), stop_reason: "max_tokens" });
+    await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "unfinished" });
+    const error = { type: "web_search_tool_result_error", error_code: "unavailable" };
+    fake.replies.push(thinksThen({ ...found, content: error }, text("NONE")));
+    await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "no_search" });
   });
 });
 

@@ -29,6 +29,7 @@ import {
 import type { DiscoveryLlm } from "./discovery";
 import { discoverCompetitors, liveDiscoveryLlm } from "./discovery";
 import { RESEARCH_USER_AGENT, createLivePageFetcher, liveSearchProvider } from "./live";
+import { MARKET_WORKLOAD, liveMarketLlm } from "./market";
 
 /* ── a fake Anthropic client: what the live seams send and get back ── */
 
@@ -276,6 +277,27 @@ describe("every paid call is persisted with the real account id and its search f
     expect(by.get(RESEARCH_WORKLOADS.search)).toBeCloseTo(tokens + 0.01 * rate, 6);
     expect(by.get(RESEARCH_WORKLOADS.discovery)).toBeCloseTo(tokens + 0.03 * rate, 6);
     expect(new Set(rows.map((r) => r.model))).toEqual(new Set(["claude-haiku-5-5"]));
+  });
+
+  it("a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)", async () => {
+    const found = {
+      type: "web_search_tool_result",
+      tool_use_id: "t",
+      content: [{ type: "web_search_result", url: "https://a.example/", title: "A" }],
+    };
+    fake.replies.push(reply([found, { type: "text", text: "NONE" }], 4), {
+      ...reply([], 2),
+      stop_reason: "refusal",
+    });
+    const key = { trade: "gym_fitness", country: "HU", language: "en" as const };
+    await liveMarketLlm(key, accountId, new Date());
+    await expect(liveMarketLlm(key, accountId, new Date())).rejects.toThrow(/refused/);
+    const rows = await db.select().from(llmCalls).where(eq(llmCalls.account_id, accountId));
+    expect(rows.map((r) => r.workload)).toEqual([MARKET_WORKLOAD, MARKET_WORKLOAD]);
+    const rate = eurPerUsd().rate;
+    const costs = rows.map((r) => Number(r.cost_eur)).sort();
+    expect(costs[0]).toBeCloseTo((0.00015 + 0.02) * rate, 6);
+    expect(costs[1]).toBeCloseTo((0.00015 + 0.04) * rate, 6);
   });
 });
 
