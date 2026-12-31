@@ -15,6 +15,7 @@ import {
   fieldRecords,
   llmCalls,
   marketReads,
+  offers,
   rateLimits,
 } from "../../db/schema";
 import { confidence } from "../core/confidence";
@@ -33,6 +34,7 @@ import {
   marketForBrief,
   marketKeys,
   marketSummary,
+  marketUser,
   marketView,
   readMarket,
   readMarketFor,
@@ -51,6 +53,8 @@ async function business(args: {
   operates?: string;
   sellsTo?: string;
   kind?: "operating" | "idea";
+  /** Products by name. */
+  sells?: string[];
 }) {
   const [account] = await db.insert(accounts).values({ reporting_currency: "EUR" }).returning();
   accountIds.push(account!.id);
@@ -59,7 +63,14 @@ async function business(args: {
     .values({ account_id: account!.id, schema_version: "1.0.0", kind: args.kind ?? "operating" })
     .returning();
   profileIds.push(profile!.id);
+  const products = args.sells
+    ? await db
+        .insert(offers)
+        .values(args.sells.map(() => ({ profile_id: profile!.id, kind: "physical" as const })))
+        .returning({ id: offers.id })
+    : [];
   const facts = {
+    ...Object.fromEntries(products.map((o, i) => [`offers.${o.id}.name`, args.sells![i]])),
     "identity.business_type": args.trade,
     "legal.country": args.operates,
     "customers.countries": args.sellsTo,
@@ -123,6 +134,7 @@ afterAll(async () => {
   if (profileIds.length > 0) {
     await db.delete(creativeBriefs).where(inArray(creativeBriefs.profile_id, profileIds));
     await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, profileIds));
+    await db.delete(offers).where(inArray(offers.profile_id, profileIds));
     await db.delete(businessProfiles).where(inArray(businessProfiles.id, profileIds));
     await db.delete(accounts).where(inArray(accounts.id, accountIds));
   }
@@ -140,6 +152,20 @@ describe("what is read for a business", () => {
       { trade: "gym_fitness", country: "IE", language: "en" },
       { trade: "gym_fitness", country: "AT", language: "en" },
     ]);
+  });
+  it("goes by what a shop sells, as an aisle and never as a product's name", async () => {
+    const b = await business({
+      trade: "ecommerce_store",
+      operates: "Ireland",
+      sells: ["Cat-Eye: Motion Sensor Light Bar", "Wall lamp", "Gift card"],
+    });
+    const { keys } = await marketKeys(b.profile_id);
+    expect(keys).toEqual([{ trade: "ecommerce_store:home", country: "IE", language: "en" }]);
+    const asked = marketUser(keys[0]!, new Date("2027-01-03T09:00:00Z"));
+    expect(asked).toContain("Kind of business: online shop that sells home decor and lighting");
+    // Nobody has listed January's trends on the 3rd.
+    expect(asked).toContain("Month to search for: December 2026");
+    expect(asked).not.toMatch(/cat-eye/i);
   });
   it("asks for the answer that is missing, and reads nothing without it", async () => {
     const llm = model();
@@ -174,9 +200,9 @@ describe("one read for everybody it serves", () => {
     }
   });
 
-  it("looks again once a day, and keeps an empty answer as an answer", async () => {
+  it("looks again once a day after a look that found something", async () => {
     const b = await business({ trade: "gym_fitness", operates: "Denmark" });
-    const llm = model(() => NONE);
+    const llm = model();
     const args = { profileId: b.profile_id, accountId: b.account_id, again: true, llm };
     expect(await readMarketFor({ ...args, now: NOW })).toMatchObject([{ status: "read" }]);
     expect(await readMarketFor({ ...args, now: later(0.5) })).toEqual([
@@ -184,10 +210,51 @@ describe("one read for everybody it serves", () => {
     ]);
     expect(llm).toHaveBeenCalledTimes(1);
     const view = await marketView(b.profile_id, later(0.5));
-    expect(view).toMatchObject({ items: [], failed: false, missing: null });
-    expect(view.read_at).toBe(NOW.toISOString());
     expect(view.again_from).toBe(later(1).toISOString());
     expect(await readMarketFor({ ...args, now: later(1.1) })).toMatchObject([{ status: "read" }]);
+  });
+
+  it("can be asked again at once when nothing was found, three times a day, and by nobody else", async () => {
+    const b = await business({ trade: "gym_fitness", operates: "Poland" });
+    const llm = model(() => NONE);
+    const args = { profileId: b.profile_id, accountId: b.account_id, llm };
+    expect(await readMarketFor({ ...args, now: NOW })).toMatchObject([
+      { status: "read", fresh: true },
+    ]);
+    const view = await marketView(b.profile_id, later(0.1));
+    expect(view).toMatchObject({ items: [], failed: false, missing: null, again_from: null });
+    expect(view.read_at).toBe(NOW.toISOString());
+    // An answer all the same: opening the page or the Monday job doesn't pay for it again.
+    expect(await readMarketFor({ ...args, now: later(0.1) })).toMatchObject([{ fresh: false }]);
+    for (let i = 1; i < MARKET_CAPS.max_tries_per_day; i++) {
+      expect(
+        await readMarketFor({ ...args, again: true, now: later(0.1 * (i + 1)) }),
+      ).toMatchObject([{ status: "read", fresh: true }]);
+    }
+    expect(await readMarketFor({ ...args, again: true, now: later(0.5) })).toEqual([
+      { status: "wait", why: "tries" },
+    ]);
+    expect(llm).toHaveBeenCalledTimes(MARKET_CAPS.max_tries_per_day);
+  });
+
+  it("keeps showing what the last look found when a newer one finds nothing", async () => {
+    const b = await business({ trade: "gym_fitness", operates: "Switzerland" });
+    const args = { profileId: b.profile_id, accountId: b.account_id, again: true };
+    await readMarketFor({ ...args, now: NOW, llm: model() });
+    await readMarketFor({ ...args, now: later(2), llm: model(() => NONE) });
+    const view = await marketView(b.profile_id, later(2));
+    expect(view.items.map((i) => i.name)).toEqual(["Coach POV"]);
+    expect(view.read_at).toBe(NOW.toISOString());
+    // Not past its two weeks.
+    expect((await marketView(b.profile_id, later(14.5))).items).toEqual([]);
+  });
+
+  it("counts the item an answer stopped in", async () => {
+    const key = { trade: "gym_fitness", country: "CZ", language: "en" as const };
+    const b = await business({ trade: "gym_fitness", operates: "Czechia" });
+    const llm = model((now) => ({ ...rising(now), cut: true }));
+    const out = await readMarket({ key, accountId: b.account_id, now: NOW, llm });
+    expect(out).toMatchObject({ status: "read", row: { left_out: { cut_off: 1 } } });
   });
 
   it("keeps a failure with its reason, tries three times a day, and shows the read that stands", async () => {

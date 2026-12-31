@@ -12,10 +12,13 @@ import {
   directionIn,
   directionOf,
   isBlocked,
+  marketTrade,
   nameStands,
   pageDay,
   readClaims,
   siteOf,
+  tradeOf,
+  withoutLastItem,
 } from "./market-rules";
 
 const NOW = new Date("2026-12-28T09:00:00Z");
@@ -105,6 +108,58 @@ describe("reading the answer", () => {
     expect(claims.map((c) => c.cited.map((x) => x.text))).toEqual([["one"], ["two"]]);
     expect(readClaims([{ text: "NONE", cited: [] }])).toEqual([]);
   });
+  it("reads an item however its heading is written, or with none", () => {
+    const names = (text: string) => readClaims([{ text, cited: [] }]).map((c) => c.name);
+    expect(
+      names(
+        "**ITEM 1**\n\n- **KIND:** format\n- **NAME:** One\n\n**ITEM 2**\n**KIND**: hook\n**NAME**: Two",
+      ),
+    ).toEqual(["One", "Two"]);
+    expect(names("### 1.\nKIND: format\nNAME: One\n\n### 2.\nKIND: hook\nNAME: Two")).toEqual([
+      "One",
+      "Two",
+    ]);
+  });
+  it("cuts the item an answer stopped in, wherever it stopped", () => {
+    const whole = "ITEM\nKIND: format\nNAME: One\n";
+    for (const rest of ["ITEM", "ITEM\nKI", "ITEM\nKIND: hook\nNAME: Tw"]) {
+      expect(withoutLastItem([{ text: whole }, { text: rest }])).toEqual([{ text: whole }]);
+      expect(withoutLastItem([{ text: rest }])).toBeNull();
+    }
+  });
+});
+
+describe("what a shop is read as", () => {
+  const read = (code: string, ...sells: string[]) => marketTrade(code, sells);
+  it("is a shop for the aisle most of its products are in", () => {
+    expect(read("ecommerce_store", "Motion Sensor Light Strip", "Wall Lamp", "Mug")).toBe(
+      "ecommerce_store:home",
+    );
+    expect(read("ecommerce_store", "Compression storage cube set", "Desk organiser")).toBe(
+      "ecommerce_store:storage",
+    );
+    expect(read("retail_shop", "Női ruha", "Bőr cipő")).toBe("retail_shop:fashion");
+    expect(read("ecommerce_store", "Kissen und Vorhänge", "LED-Leuchte")).toBe(
+      "ecommerce_store:home",
+    );
+    expect(read("ecommerce_store", "Свитер", "Садовые растения")).toBe("ecommerce_store:garden");
+  });
+  it("stays the kind of business when the products don't say, or the kind already does", () => {
+    expect(read("ecommerce_store")).toBe("ecommerce_store");
+    expect(read("ecommerce_store", "Model X-200")).toBe("ecommerce_store");
+    expect(read("restaurant", "Honey cake", "Coffee")).toBe("restaurant");
+    expect(read("never_heard_of")).toBe("other");
+  });
+  it("is searched by what it sells, and a page about either is about its trade", () => {
+    const { search, words } = tradeOf("ecommerce_store:home");
+    expect(search).toBe("online shop that sells home decor and lighting");
+    expect(words.test("Three clips every lighting brand can film")).toBe(true);
+    expect(words.test("What works for an online store")).toBe(true);
+    expect(words.test("A dance with no hands")).toBe(false);
+    expect(tradeOf("ecommerce_store").search).toBe("online shop");
+    // An aisle an older or newer version wrote is read as the kind alone.
+    expect(tradeOf("ecommerce_store:gone").search).toBe("online shop");
+  });
 });
 
 describe("what is kept", () => {
@@ -169,6 +224,10 @@ describe("what is kept", () => {
     const out = checkClaims([claim(), claim({ name: "coach pov" }), claim({ cited: [] })], ctx);
     expect(out.items).toHaveLength(1);
     expect(out.left_out).toEqual({ twice: 1, no_text: 1 });
+    expect(out.dropped).toEqual([
+      { name: "coach pov", why: "twice" },
+      { name: "Coach POV", why: "no_text" },
+    ]);
   });
 });
 

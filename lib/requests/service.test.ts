@@ -115,7 +115,8 @@ describe("the list", () => {
     for (let i = 0; i < REQUEST_RULES.shown; i += 1) await ask(a, `later ${i}`);
     expect((await requestsOf(a))[0]!.id).toBe(id);
     await decideRequest({ accountId: a, id, accept: false });
-    expect((await requestsOf(a)).some((r) => r.id === id)).toBe(false);
+    // What they said stands where they said it, not gone with the press.
+    expect((await requestsOf(a))[0]).toMatchObject({ id, accepted: false });
   });
 });
 
