@@ -7,15 +7,16 @@
 //                                              once; `removed` says whether the service
 //                                              has confirmed it no longer holds the account.
 //
-// Granting goes through ./start (the typed word) and ./callback. Without
-// ZERNIO_API_KEY all of it answers 404: there is nothing to show or say.
+// Granting goes through ./start (the typed word) and ./callback, and both are
+// absent without ZERNIO_API_KEY. A connection that is held can always be seen
+// and disconnected here, key or not: the removal at the service then waits for
+// the daily job. With nothing held and no key, GET answers 404.
 
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
 import { appOriginOf, isSameOriginPost } from "../../../../lib/auth/same-origin";
 import { logSafeError } from "../../../../lib/core/log-safe";
-import { postingServiceEnv } from "../../../../lib/env";
 import { ExecutionConnectionError } from "../../../../lib/execution/connections";
 import {
   disconnectPostingService,
@@ -39,7 +40,6 @@ function onError(error: unknown, accountId: string): NextResponse {
 }
 
 export async function GET(): Promise<NextResponse> {
-  if (postingServiceEnv() === null) return absent();
   const session = (await resolveAccess())?.session ?? null;
   if (!session) {
     return NextResponse.json({ error: "sign in to manage connections" }, { status: 401 });
@@ -53,7 +53,6 @@ export async function GET(): Promise<NextResponse> {
 }
 
 export async function DELETE(request: NextRequest): Promise<NextResponse> {
-  if (postingServiceEnv() === null) return absent();
   if (!isSameOriginPost(request.headers, appOriginOf(request.url))) {
     return NextResponse.json({ error: "cross-origin request refused" }, { status: 403 });
   }

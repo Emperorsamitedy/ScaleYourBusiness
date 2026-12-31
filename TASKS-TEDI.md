@@ -329,8 +329,8 @@ Listed to the owner on 28 December; none starts before they say which.
 Asked in the channels on 28 and 29 December. Ticked when done:
 
 - [x] 145. Show clearly when a platform already has all the access it can have
-      (`accessOf` in `components/connections/rows.ts`: "Nothing more to allow", or "Only reads, nothing to add",
-      where the link to give more would stand; an optional permission that wasn't given is counted instead)
+      (`accessOf` in `components/connections/rows.ts`: "Highest access given" where the link "Give more access" would
+      stand; the link is there while anything can still be given. Since 159 there is one such line and one such link)
 - [x] 146. The "Connected" movement: smoother, and growing from the middle
       (`app/connections.css`. The old one was rounded to the pixel grid: it stood still for a few frames, and at a phone's
       or a 125% screen's sharpness one frame jumped. Measured frame by frame in Chrome, the jump is gone and the stops nearly so.
@@ -366,6 +366,23 @@ Asked in the channels on 28 and 29 December. Ticked when done:
 - [ ] 158. The connection guides show the platform's real screens, or nothing in their place (the owner, 29 December: a
       box of text there "looks like AI slop"). The box is gone from every guide: a step with no picture is one short
       instruction and its buttons. Still to take, from a signed-in account: Instagram's own screens
+
+Asked in the channels from 29 to 31 December. The connections come first (#dev-team, 31 December):
+
+- [x] 159. Connections, finished: the same words and the same icon everywhere, and every problem found in a full check
+      of all platforms put right
+  - One line of access: "Highest access given" with one check mark, or the link "Give more access"
+  - One answer on where a platform stands (`lib/connectors/standing.ts`), used by Connected platforms, the menu, the
+    bell, Home, Getting started and Lex. "Needs fixing" is decided in one place (`lib/connectors/needs-fixing.ts`)
+  - Shops: Shopify counts as connected only after one real read of orders; a source that stopped has "Try again";
+    a permission given at the platform is seen by the next "Read now"
+  - Google Ads, TikTok Ads, Google Business Profile and Instagram sign in again in the row; the first read starts
+    by itself; "Not available yet" where ScaleX itself still waits for a platform's approval
+  - Instagram and the Facebook Page through the posting service: an unused sign-in there is removed; posts that wait
+    are put back when the way they go out changes; an ad runs as the Page once one post has gone out on it
+  - Tested with stand-ins for every platform. Not yet with a real account
+- [ ] 160. The marketing side knows what is going on in the market, and much more about marketing
+- [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## Waiting on them
 

@@ -18,6 +18,7 @@
 import type { Connector, ConnectorHealth, NormalisedEvent } from "../contract";
 import { normalise } from "../contract";
 import type { Observation } from "../provider";
+import { NAV_CONNECTOR, NAV_LABEL } from "./id";
 import type { Direction, DigestItem, NavCredentials, NavSoftware } from "./protocol";
 import {
   NAV_ENDPOINTS,
@@ -29,8 +30,7 @@ import {
   readTaxpayer,
 } from "./protocol";
 
-export const NAV_CONNECTOR = "nav_online_szamla";
-export const NAV_LABEL = "NAV Online Számla";
+export { NAV_CONNECTOR, NAV_LABEL };
 
 /** A month at a time (NAV's maximum range is unverified), and a hard page cap per pull. */
 export const NAV_MAX_PAGES_PER_PULL = 200;

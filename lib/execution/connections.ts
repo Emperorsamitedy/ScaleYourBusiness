@@ -14,7 +14,7 @@
 // scopes, encrypt, store. A credential that fails either check never
 // touches the database. Nothing here returns a row with the secret on it.
 
-import { and, count, eq, ne } from "drizzle-orm";
+import { and, eq, inArray, ne } from "drizzle-orm";
 import { db } from "../../db";
 import { connections } from "../../db/schema";
 import { decryptSecret, encryptSecret } from "../connectors/secrets";
@@ -96,6 +96,14 @@ export async function activeExecutionConnection(
   return row ?? null;
 }
 
+/** Statuses a new sign-in may replace: the platform refused the old one, or its reads stopped. */
+const STOPPED = ["paused", "failed"] as const;
+
+/** Whether nothing working stands in the way of a new sign-in: no connection, or one that stopped. */
+export function canSignInAgain(row: Pick<ExecutionConnectionRow, "status"> | null): boolean {
+  return row === null || (STOPPED as readonly string[]).includes(row.status);
+}
+
 /** The credential at rest, decrypted for a provider call. Never logged, never returned. */
 export function executionSecret(row: ExecutionConnectionRow): string {
   if (row.purpose !== "execute") {
@@ -128,10 +136,10 @@ export async function connectForExecution(
   if (args.secret.trim() === "") {
     throw new ExecutionConnectionError("a credential is required", 400);
   }
-  // P3-24b: a PAUSED connection is the one exception — reconnecting is how
-  // the owner un-pauses it. Anything else live must be disconnected first.
+  // P3-24b: a connection that STOPPED (paused or failed) is the one exception:
+  // reconnecting is how the owner puts it right. A working one must be disconnected first.
   const existing = await activeExecutionConnection(args.accountId, provider);
-  if (existing && existing.status !== "paused") {
+  if (existing && !canSignInAgain(existing)) {
     throw new ExecutionConnectionError(
       `${EXECUTION_SCOPE_REGISTRY[provider].label} is already connected for execution: disconnect it first`,
       409,
@@ -141,7 +149,7 @@ export async function connectForExecution(
   const proof = await args.verify(args.secret);
   verifyExecutionScopes(provider, proof.granted_scopes);
 
-  // A reconnect retires the paused row (secret wiped, row kept for every
+  // A reconnect retires the stopped row (secret wiped, row kept for every
   // execution and readback row that cites it) and stores the new credential
   // as a fresh row, in one transaction: there is never a moment with two
   // live rows, or none. The work the pause held resumes from the journal
@@ -155,7 +163,7 @@ export async function connectForExecution(
           encrypted_secret: null,
           disconnected_at: new Date().toISOString(),
         })
-        .where(and(eq(connections.id, existing.id), eq(connections.status, "paused")))
+        .where(and(eq(connections.id, existing.id), inArray(connections.status, [...STOPPED])))
         .returning({ id: connections.id });
       if (retired.length !== 1) {
         throw new ExecutionConnectionError(
@@ -184,7 +192,7 @@ export async function connectForExecution(
       account_id: args.accountId,
       provider,
       connection_id: row.id,
-      ...(existing ? { replaced_paused: existing.id } : {}),
+      ...(existing ? { replaced: existing.id, replaced_status: existing.status } : {}),
     }),
   );
   return toPublicExecutionConnection(row);
@@ -228,23 +236,4 @@ export async function listExecutionConnections(
     .where(and(eq(connections.account_id, accountId), eq(connections.purpose, "execute")))
     .orderBy(connections.created_at);
   return rows.map(toPublicExecutionConnection);
-}
-
-/**
- * P3-24b: write connections on the account that paused themselves because
- * Meta refused their sign-in — the needs-you flag beside Connections in the
- * menu (/api/nav), until the owner reconnects.
- */
-export async function countPausedExecutionConnections(accountId: string): Promise<number> {
-  const [row] = await db
-    .select({ n: count() })
-    .from(connections)
-    .where(
-      and(
-        eq(connections.account_id, accountId),
-        eq(connections.purpose, "execute"),
-        eq(connections.status, "paused"),
-      ),
-    );
-  return Number(row?.n ?? 0);
 }

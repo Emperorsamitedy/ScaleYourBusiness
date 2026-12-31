@@ -22,10 +22,6 @@ export const L3D_GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: 
     terms: ["customer"],
     reason: "the Shopify scope code read_customers, not a word to translate",
   },
-  "connections.settings.cartsCustomers": {
-    terms: ["customer"],
-    reason: "only the Shopify scope code read_customers names customers here",
-  },
   "connections.guide.ga4.s0.why": {
     terms: ["viewer"],
     reason: "Google Analytics' own Viewer role, not SYB's viewer role",

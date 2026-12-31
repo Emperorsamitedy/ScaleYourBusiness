@@ -1,6 +1,7 @@
 // The platforms the owner named in the answers and where each stands
 // (TASKS-TEDI 140), for the lists that say so.
-//   GET                      { platforms, connected, total, done }
+//   GET                      { platforms, connected, total, done, whatsapp }: the last one is
+//                            whether the weekly summary can go out on WhatsApp here
 //   POST { id, needed }      "I don't need this one" (needed: false), or it taken
 //                            back; answers with the list as it now is
 // Nothing is connected or disconnected here.
@@ -11,10 +12,15 @@ import { requireRole } from "../../../../lib/auth/roles";
 import { appOriginOf, isSameOriginPost } from "../../../../lib/auth/same-origin";
 import { isWantedId, wantedDone } from "../../../../lib/connectors/wanted";
 import { readWanted, setNeeded } from "../../../../lib/connectors/wanted-read";
+import { appUrl, whatsappEnv } from "../../../../lib/env";
 
 async function listed(accountId: string, profileId: string): Promise<NextResponse> {
   const platforms = await readWanted(accountId, profileId);
-  return NextResponse.json({ platforms, ...wantedDone(platforms) });
+  return NextResponse.json({
+    platforms,
+    ...wantedDone(platforms),
+    whatsapp: whatsappEnv() !== null && appUrl() !== null,
+  });
 }
 
 export async function GET(): Promise<NextResponse> {

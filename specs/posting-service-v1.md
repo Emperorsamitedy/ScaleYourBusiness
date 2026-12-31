@@ -121,9 +121,12 @@ Send the person to `authUrl`.
 | `posting` alone cannot read figures | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
 | `status` is `awaiting_authorization`, `awaiting_selection`, `connected`, `failed` or `expired` | https://docs.zernio.com/v2/connections/get-connection | true |
 | It can answer `connected` at once with no `authUrl` (an account turned off earlier and turned on again). The code handles both | https://docs.zernio.com/v2/connections/create-connection | true |
-| The sign-in stays open 3 hours. With Zernio's welcome screen the link lasts 30 minutes | https://docs.zernio.com/guides/connecting-accounts | true |
+| The sign-in stays open 3 hours. With Zernio's welcome screen the link lasts 30 minutes. ScaleX's own attempt ends after 30 minutes, so an account can arrive at Zernio that nothing here holds: see "Accounts left behind" | https://docs.zernio.com/guides/connecting-accounts | true |
 | Signing in again to an existing account: the same call with `reconnectAccountId` | https://docs.zernio.com/guides/connecting-accounts#reconnect-an-account | true |
-| `account_mismatch` is the error when a different account signs in than the one expected (`expectedPlatformUserId`, `expectedUsername`) | https://docs.zernio.com/v2/connections/create-connection | true |
+| `account_mismatch` is the error when a different account signs in than the one named with `expectedPlatformUserId` or `expectedUsername`. ScaleX sends neither | https://docs.zernio.com/v2/connections/create-connection | true |
+| Signing in again on Instagram with another account fails with `reconnect_account_mismatch`. ScaleX answers both codes with "that is a different account" | https://docs.zernio.com/guides/connecting-accounts | true |
+| For Facebook no error is described when another Page is chosen. ScaleX takes the new Page and asks for the posts approved for the old one to be approved again | https://docs.zernio.com/guides/connecting-accounts | false (that Zernio never refuses it) |
+| A sign-in can also be refused at the end for the bill: `error=payment_required`. That is ScaleX's to put right, and the owner is told so | https://docs.zernio.com/guides/connecting-accounts | true |
 
 ### How our own signed state survives
 
@@ -181,6 +184,8 @@ Send the person to `authUrl`.
 | Fact | source | verified |
 | --- | --- | --- |
 | `GET /accounts?profileId=<id>&platform=instagram,facebook`. Each row has `id`, `platform`, `profileId`, `platformUserId`, `username`, `displayName`, `profileUrl`, `status`, `isActive`, `isEnabled`, `needsReconnection`, `platformStatus`, `tokenExpiresAt`, `requestedScopeAreas` | https://docs.zernio.com/v2/accounts/list-accounts | true |
+| What `platformUserId` holds: no page describes it, so ScaleX never uses it as Meta's own id | https://docs.zernio.com/v2/accounts/list-accounts | false |
+| A Facebook post's id is `pageId_postId`, so a Page's number at Meta is known from any post that went out on it. An ad for a business without Meta's own sign-in takes its Page from the newest such post, sends no Instagram account, and Meta's own check decides before anything is created | https://zernio.com/openapi-v2.yaml | true |
 | `needsReconnection: true` is the sign to ask for a new sign-in; the account may still read `connected`. `status` is `connected`, `disconnected` or `parked` | https://docs.zernio.com/v2/accounts/list-accounts | true |
 | Zernio renews Meta's tokens itself. A past `tokenExpiresAt` alone means nothing | https://docs.zernio.com/webhooks/accounts/account-disconnected | true |
 
@@ -294,7 +299,8 @@ answer is never followed by a fresh key.
 | `syncStatus` is `synced`, `pending` or `unavailable`. On `unavailable` any number shown is the last one read; its date is `lastSyncedAt`, which ScaleX stores as the time of the figure | https://docs.zernio.com/multi-tenant/analytics | true |
 | Instagram: impressions, reach, likes, comments, shares, saves, views; for Reels also average watch time (milliseconds) and skip rate | https://docs.zernio.com/platforms/instagram/analytics | true |
 | Facebook: impressions, reach, likes, comments, shares, clicks, views; for Reels also replays, average and total watch time | https://docs.zernio.com/platforms/facebook/analytics | true |
-| Numbers are stored ones. A read queues a fresh sync when the last is over 90 minutes old | https://docs.zernio.com/multi-tenant/analytics | true |
+| Numbers are stored ones. A read queues a fresh sync when the last is over 90 minutes old, and Zernio also syncs in cycles of its own. How often is not stated | https://docs.zernio.com/multi-tenant/analytics | true |
+| `platformPostId` can be null in a row. ScaleX then files the first figures under Zernio's own post id, and reads both ids as one post afterwards | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
 | How soon after publishing the first figures come | — | false. Not stated. ScaleX says "no figures yet" |
 | Figures need the `analytics` permission, and are included in usage-based plans at no extra charge | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
 
@@ -310,6 +316,31 @@ answer is never followed by a fresh key.
 
 ScaleX saves the figures it has before disconnecting. Its own consent is
 withdrawn first, so nothing goes out even if the call has to be repeated.
+
+A connection that is held can be disconnected without the key too: posting ends
+here at once, and the daily job removes the account when the key is back.
+
+### Accounts left behind
+
+A sign-in that ends badly here (too late, another browser, signed out, not an
+owner) can still have ended well at Zernio, and that account counts towards the
+bill. On a failed return ScaleX removes the account that sign-in made. The daily
+job then looks once more at every business that opened a sign-in, more than three
+hours after the last one, and removes each account in that business's own profile
+that no connection here holds, paused ones included. It never looks at a profile
+ScaleX has no sign-in for, and removes nothing when a stored connection can't be
+read.
+
+### When the business connects its own sign-in
+
+Its own Meta or Instagram sign-in always comes first. A post approved for the
+service names the service, so it is never sent another way: when the service's
+sign-in is disconnected or stops working, such a post becomes a draft again, is
+proposed on the new way, and the watch log says how many need approving again.
+A post that is being sent is never touched.
+
+A Page post sent through the service can be asked down only while that sign-in is
+held. Once it is disconnected, Withdraw says to delete the post on the Page.
 
 ## Taking a post down
 
@@ -328,7 +359,7 @@ withdrawn first, so nothing goes out even if the call has to be repeated.
 | The first 2 connected accounts are free, with no card. One business with an Instagram account and a Page is exactly 2 | https://docs.zernio.com/pricing/social | true |
 | Then per account and month: 6 US dollars for the 3rd to 10th, 3 for the 11th to 100th, 1 from the 101st. Counted by the day; VAT is added | https://docs.zernio.com/pricing/social | true |
 | Posts are not charged for | https://docs.zernio.com/pricing/social | true |
-| A card is needed before the third account: 402 `payment_required` | https://docs.zernio.com/pricing/payment-method-required | true |
+| A card is needed before the third account: 402 `payment_required`. The owner is told that ScaleX has to fix it and has been told; /ops shows the refusal until a sign-in works again | https://docs.zernio.com/pricing/payment-method-required | true |
 | An example: 5 businesses with both accounts is 10 accounts, 8 of them paid: 48 dollars a month before VAT | — | worked out from the rows above |
 
 ## The company and the data

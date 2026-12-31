@@ -76,8 +76,8 @@ export async function GET(): Promise<NextResponse> {
     // A warning's email: on unless the owner turned it off.
     warnings: owner !== null && warningEmailOn(warningPref(owner.prefs)),
     whatsapp: {
-      // The setting names only, never a value: the screen says what's needed.
-      missing: [...whatsappMissing(), ...(appUrl() === null ? ["APP_URL"] : [])],
+      // Yes or no only: what is missing is /ops' to say.
+      can_send: whatsappMissing().length === 0 && appUrl() !== null,
       opted_in: optin !== null,
       number: optin ? maskNumber(optin.phone_number) : null,
       opted_in_at: optin?.opted_in_at ?? null,

@@ -1,6 +1,6 @@
 // The database half of launch readiness (lib/ops/readiness.ts): what ran,
-// what is seeded, and what binds a later choice. Read-only, three small
-// queries, each allowed to fail on its own — a database that can't answer
+// what is seeded, when the posting run last ended, and what binds a later
+// choice. Read-only, a few small queries, each allowed to fail on its own — a database that can't answer
 // one question still answers the others, and the item says CHECK.
 //
 // "Bundled with the app" means imported: the migration journal and the
@@ -12,7 +12,9 @@
 import { eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { countryComplianceMatrix, priceBook, usageQuotas } from "../../db/schema";
+import { EXECUTE_DUE_MARK, readMark } from "../core/marks";
 import { navGuideMissing } from "../connectors/nav/guide";
+import { teamTroubles } from "../posting-service/team";
 import journal from "../../db/migrations/meta/_journal.json";
 import bank from "../../specs/question-bank-v1.json";
 import type { ReadinessFacts } from "./readiness";
@@ -78,14 +80,19 @@ async function seededBank(): Promise<ReadinessFacts["bank"]> {
  * the first-campaign queue are passed in: /ops has already read them for
  * its own sections.
  */
-export async function readReadinessFacts(known: {
-  law_review: ReadinessFacts["law_review"];
-  first_campaigns_waiting: number | null;
-}): Promise<ReadinessFacts> {
-  const [migrations, bankRow, hungary] = await Promise.all([
+export async function readReadinessFacts(
+  known: {
+    law_review: ReadinessFacts["law_review"];
+    first_campaigns_waiting: number | null;
+  },
+  now: Date = new Date(),
+): Promise<ReadinessFacts> {
+  const [migrations, bankRow, hungary, posting_run, posting_trouble] = await Promise.all([
     appliedMigrations(),
     seededBank(),
     hungaryFacts().catch(() => null),
+    postingRun(now).catch(() => null),
+    postingTrouble(now).catch(() => null),
   ]);
   return {
     migrations,
@@ -95,7 +102,24 @@ export async function readReadinessFacts(known: {
     law_review: known.law_review,
     first_campaigns_waiting: known.first_campaigns_waiting,
     hungary,
+    posting_run,
+    posting_trouble,
   };
+}
+
+const since = (at: Date, now: Date, ms: number) =>
+  Math.max(0, Math.floor((now.getTime() - at.getTime()) / ms));
+
+async function postingRun(now: Date): Promise<NonNullable<ReadinessFacts["posting_run"]>> {
+  const at = await readMark(EXECUTE_DUE_MARK);
+  return { minutes_ago: at === null ? null : since(at, now, 60_000) };
+}
+
+async function postingTrouble(now: Date): Promise<NonNullable<ReadinessFacts["posting_trouble"]>> {
+  return (await teamTroubles()).map(({ trouble, at }) => ({
+    trouble,
+    days_ago: since(at, now, 86_400_000),
+  }));
 }
 
 /** The multi-market spec's Hungary gates, read from the database and the guide's folder. */

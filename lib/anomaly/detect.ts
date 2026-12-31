@@ -1,6 +1,6 @@
 // Nightly anomaly detection on a connection's measured series — P2-22..25.
 //
-// Runs at the end of every sync (the daily cron, or "Sync now"). For each
+// Runs at the end of every sync (the daily cron, or "Read now"). For each
 // business-wide series the connection measures, revenue per currency,
 // orders, sessions, ad spend, it asks the baseline whether the latest days
 // are a run beyond the usual variation. The outcomes:

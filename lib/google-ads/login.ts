@@ -33,6 +33,7 @@ import type { PublicExecutionConnection } from "../execution/connections";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   expectedExecutionScopes,
   verifyExecutionScopes,
 } from "../execution/connections";
@@ -337,7 +338,7 @@ export async function describeAccessible(
 
 /* ── the steps ─────────────────────────────────────────────────────── */
 
-/** Step 1, before any redirect: configured, the phrase typed, nothing live already. */
+/** Step 1, before any redirect: configured, the phrase typed, nothing working already. */
 export async function startGoogleAdsLogin(args: {
   accountId: string;
   profileId: string;
@@ -355,10 +356,11 @@ export async function startGoogleAdsLogin(args: {
       422,
     );
   }
-  if (await activeExecutionConnection(args.accountId, GOOGLE_ADS_PROVIDER)) {
+  // One that stopped is signed in again in place: it is replaced once the new one is proven.
+  if (!canSignInAgain(await activeExecutionConnection(args.accountId, GOOGLE_ADS_PROVIDER))) {
     throw new GoogleAdsLoginError(
       "already_connected",
-      "Google Ads is already connected. Revoke it first.",
+      "Google Ads is already connected. Disconnect it first.",
       409,
     );
   }

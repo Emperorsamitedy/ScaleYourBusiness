@@ -66,6 +66,7 @@ export type PausableProvider = Extract<
   | "instagram_publish"
   | "instagram_service"
   | "facebook_service"
+  | "shopify_write"
 >;
 
 /** Review 2026-11-08: TikTok posting pauses and resumes the way Meta's publishing does. */
@@ -76,6 +77,8 @@ const PAUSABLE: readonly PausableProvider[] = [
   "instagram_publish",
   "instagram_service",
   "facebook_service",
+  // The store-changes app: uninstalled, or its secret changed (lib/shop/writes.ts).
+  "shopify_write",
 ];
 
 export function isPausableProvider(p: string): p is PausableProvider {
@@ -173,7 +176,7 @@ export interface PauseArgs {
   /** The item whose own publish Meta refused — already `failed`, nothing sent. */
   itemId?: string | null;
   /** What met the refusal, for the log line. */
-  source: "publish" | "ad_change" | "readback";
+  source: "publish" | "ad_change" | "readback" | "shop_change";
 }
 
 export interface PauseOutcome {
@@ -266,6 +269,20 @@ export async function holdQueuedForPausedConnection(
   return holdItems(db, accountId, connectionId, null, provider);
 }
 
+/** Pure: the watch-log line of a reconnect. With nothing waiting it says only that. */
+export function resumedLine(
+  label: string,
+  what: "post" | "ad change" | "shop change",
+  count: number,
+): string {
+  if (count === 0) return `${label} is reconnected.`;
+  const going =
+    what === "post"
+      ? plural(count, "post is back in the queue and goes", "posts are back in the queue and go")
+      : plural(count, `${what} goes`, `${what}s go`);
+  return `${label} is reconnected. ${going} out on the next run, through every check again.`;
+}
+
 export interface ResumeOutcome {
   account_id: string;
   provider: PausableProvider;
@@ -353,16 +370,17 @@ export async function resumeAfterReconnect(
     }
     if (items === 0 && runs.length === 0) continue;
     const label = EXECUTION_SCOPE_REGISTRY[provider].label;
-    const what = platforms
-      ? `${plural(items, "post is", "posts are")} back in the queue and go`
-      : `${plural(runs.length, "ad change goes", "ad changes go")}`;
     const profiles = await profilesOf(db, account_id);
     if (profiles.length > 0 && (items > 0 || scope.announce === true)) {
       await db.insert(watchActivity).values(
         profiles.map((profile_id) => ({
           profile_id,
           kind: "connection_resumed",
-          detail: `${label} is reconnected. ${what} out on the next run, through every check again.`,
+          detail: resumedLine(
+            label,
+            platforms ? "post" : provider === "shopify_write" ? "shop change" : "ad change",
+            platforms ? items : runs.length,
+          ),
           meta: { provider, items, runs: runs.length },
         })),
       );

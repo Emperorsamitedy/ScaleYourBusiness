@@ -51,7 +51,12 @@ import {
   startGoogleLogin,
 } from "./login";
 import { phraseHash } from "../execution/meta-login";
-import { GOOGLE_AUTH_LOST, GOOGLE_READ_LIMITS, runGoogleReviewReads } from "./read";
+import {
+  GOOGLE_AUTH_LOST,
+  GOOGLE_NOT_MANAGED,
+  GOOGLE_READ_LIMITS,
+  runGoogleReviewReads,
+} from "./read";
 
 const ENV = {
   client_id: "test-client.apps.googleusercontent.com",
@@ -492,6 +497,9 @@ describe("I-45a — the daily read", () => {
       .from(reviewSettings)
       .where(eq(reviewSettings.profile_id, s.profile_id));
     expect(settings?.google_read_outcome).toBe("ok");
+    // When a read last worked is on the connection.
+    const [row] = await storedFor(s.account_id);
+    expect(row?.last_sync_at).not.toBeNull();
   });
 
   it("the same review by email first, then from Google, is listed once — and the other way round", async () => {
@@ -602,6 +610,22 @@ describe("I-45a — the daily read", () => {
       .from(reviewSettings)
       .where(eq(reviewSettings.profile_id, broken.profile_id));
     expect(bs?.google_read_outcome).toBe("permission");
+    // Said on the connection, which stays; no read worked, so none is dated.
+    const [unread] = await storedFor(broken.account_id);
+    expect(unread).toMatchObject({
+      status: "connected",
+      last_error: GOOGLE_NOT_MANAGED,
+      last_sync_at: null,
+    });
+    // Google being busy asks nothing of the owner.
+    await runGoogleReviewReads({
+      env: CLIENT,
+      accountIds: [broken.account_id],
+      fetchImpl: fakeGoogle({ reviewsStatus: 429 }).fetch,
+      now: NOW,
+    });
+    const [busy] = await storedFor(broken.account_id);
+    expect(busy).toMatchObject({ status: "connected", last_error: null, last_sync_at: null });
 
     // Revoked at Google: the connection is marked failed with a fixed sentence, and skipped after.
     const revoked = await runGoogleReviewReads({
@@ -621,6 +645,18 @@ describe("I-45a — the daily read", () => {
     });
     expect(afterwards.filed).toBe(0);
     expect(await reviewsOf(broken.profile_id)).toEqual([]);
+
+    // Signed in to again in place: the one that stopped is replaced, its secret wiped.
+    await startGoogleLogin({
+      accountId: broken.account_id,
+      profileId: broken.profile_id,
+      confirmation: GOOGLE_REVIEWS_PHRASE,
+      config: CONFIG,
+    });
+    await connected(broken);
+    const both = await storedFor(broken.account_id);
+    expect(both.map((r) => r.status).sort()).toEqual(["connected", "disconnected"]);
+    expect(both.find((r) => r.status === "disconnected")?.encrypted_secret).toBeNull();
   });
 
   it("without the Google setup, the read does nothing and sends nothing", async () => {

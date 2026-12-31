@@ -24,6 +24,7 @@ import { bootstrapIntake } from "../intake/service";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   connectForExecution,
   disconnectExecution,
   executionSecret,
@@ -158,6 +159,45 @@ describe("P3-20b — connectForExecution", () => {
       }),
     ).rejects.toMatchObject({ status: 409 });
   });
+
+  it.each(["paused", "failed"] as const)(
+    "one that %s is connected again in place: its old secret is wiped; a refused try leaves it as it was",
+    async (status) => {
+      const s = await fresh();
+      const old = await connectForExecution({
+        accountId: s.account_id,
+        provider: "fixture",
+        secret: "old",
+        verify: answering(["write_fixture_state"]),
+      });
+      await db.update(connections).set({ status }).where(eq(connections.id, old.id));
+      expect(canSignInAgain(await activeExecutionConnection(s.account_id, "fixture"))).toBe(true);
+      await expect(
+        connectForExecution({
+          accountId: s.account_id,
+          provider: "fixture",
+          secret: "bad",
+          verify: answering([]),
+        }),
+      ).rejects.toThrow(/missing/);
+      const [kept] = await db.select().from(connections).where(eq(connections.id, old.id));
+      expect(kept?.status).toBe(status);
+      expect(decryptSecret(kept!.encrypted_secret!)).toBe("old");
+
+      const next = await connectForExecution({
+        accountId: s.account_id,
+        provider: "fixture",
+        secret: "new",
+        verify: answering(["write_fixture_state"]),
+      });
+      const [gone] = await db.select().from(connections).where(eq(connections.id, old.id));
+      expect(gone).toMatchObject({ status: "disconnected", encrypted_secret: null });
+      const now = await activeExecutionConnection(s.account_id, "fixture");
+      expect(now?.id).toBe(next.id);
+      expect(canSignInAgain(now)).toBe(false);
+      expect(canSignInAgain(null)).toBe(true);
+    },
+  );
 
   it("disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found", async () => {
     const s = await fresh();

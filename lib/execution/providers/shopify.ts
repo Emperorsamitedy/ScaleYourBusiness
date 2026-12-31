@@ -211,12 +211,35 @@ const BUNDLE_POLLS = 10;
 /** A refusal or failure in the owner's words. `retryable` tells the engine's loop. */
 export class ShopifyChangeError extends Error {
   readonly retryable: boolean;
+  /** The engine's hold (fixture.ts heldFor): this run waits for the reconnect instead of ending. */
+  held_for: "reconnect" | null = null;
+  /** Shopify turned the app itself away: the connection's reason for pausing. */
+  turned_away: string | null = null;
   constructor(message: string, retryable = false) {
     super(message);
     this.name = "ShopifyChangeError";
     this.retryable = retryable;
   }
 }
+
+/**
+ * Shopify no longer takes the store-changes app: uninstalled, or its secret
+ * changed. The connection pauses with this sentence and what was approved
+ * waits. A missing permission is not this: that one is put right in the app.
+ */
+function turnedAway(sentence: string): ShopifyChangeError {
+  const error = new ShopifyChangeError(sentence);
+  error.held_for = "reconnect";
+  error.turned_away = sentence;
+  return error;
+}
+
+export const APP_NOT_ACCEPTED =
+  "Shopify didn't accept ScaleX's store-changes app. Check the app is installed on the store, then reconnect it on Connected platforms. Nothing was changed.";
+export const APP_STOPPED =
+  "Shopify stopped accepting ScaleX's store-changes app. Reconnect it on Connected platforms; nothing was changed.";
+export const APP_LACKS_PERMISSION =
+  "Shopify refused: the store-changes app is missing a permission this change needs. Nothing was changed.";
 
 export const STOPPED_BEFORE_SHOPIFY =
   "The emergency stop came on before the change was sent to Shopify. Nothing was changed.";
@@ -358,9 +381,14 @@ class ShopifyClient {
         continue;
       }
       if (res.status !== 200) {
-        throw new ShopifyChangeError(
-          "Shopify didn't accept ScaleX's store-changes app. Check the app is installed on the store, then reconnect it on Connected platforms. Nothing was changed.",
-        );
+        // Still busy after every try is Shopify's trouble, not the app's.
+        if (res.status === 429 || res.status >= 500) {
+          throw new ShopifyChangeError(
+            `Shopify answered ${res.status}. Nothing was changed.`,
+            true,
+          );
+        }
+        throw turnedAway(APP_NOT_ACCEPTED);
       }
       const body = (await res.json().catch(() => null)) as {
         access_token?: unknown;
@@ -432,11 +460,8 @@ class ShopifyClient {
         fresh = true; // the 24-hour token lapsed: exchange again, nothing was done
         continue;
       }
-      if (res.status === 401 || res.status === 403) {
-        throw new ShopifyChangeError(
-          "Shopify stopped accepting ScaleX's store-changes app. Reconnect it on Connected platforms; nothing was changed.",
-        );
-      }
+      if (res.status === 401) throw turnedAway(APP_STOPPED);
+      if (res.status === 403) throw new ShopifyChangeError(APP_LACKS_PERMISSION);
       if ((res.status === 429 || res.status >= 500) && attempt < MAX_ATTEMPTS) {
         if (res.status === 429 || repeatable) {
           await this.sleep(1000 * attempt);
@@ -467,9 +492,7 @@ class ShopifyClient {
         );
       }
       if (errors.some((e) => e?.extensions?.code === "ACCESS_DENIED")) {
-        throw new ShopifyChangeError(
-          "Shopify refused: the store-changes app is missing a permission this change needs. Nothing was changed.",
-        );
+        throw new ShopifyChangeError(APP_LACKS_PERMISSION);
       }
       if (errors.length > 0) {
         const message = errors
@@ -502,6 +525,8 @@ export interface ShopifyWriteBackend {
   capturedUndo(executionId: string): Promise<unknown>;
   /** One watch-log line for the owner. */
   changed(profileId: string, detail: string, meta: Record<string, unknown>): Promise<void>;
+  /** Shopify turned the app away: pause the connection with this reason (lib/execution/pause.ts). */
+  paused(accountId: string, reason: string): Promise<void>;
 }
 
 /* ── what the ops read ── */
@@ -771,6 +796,17 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
     if ("refused" in c) throw new ShopifyChangeError(c.refused);
     return c;
   };
+  /** The work, and the connection paused when Shopify turned the app away in it. */
+  const orPause = async <T>(accountId: string, work: () => Promise<T>): Promise<T> => {
+    try {
+      return await work();
+    } catch (error) {
+      if (error instanceof ShopifyChangeError && error.turned_away !== null) {
+        await (await backend()).paused(accountId, error.turned_away);
+      }
+      throw error;
+    }
+  };
   const shopOf = async (cred: ShopifyCredential) => {
     const data = await client.call(cred, "shop", {});
     const s = data.shop as {
@@ -881,7 +917,7 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
       );
   };
 
-  return {
+  const provider: ExecutionProvider = {
     id: "shopify_write",
     external: true,
 
@@ -926,6 +962,9 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
         };
       } catch (error) {
         if (error instanceof ShopifyChangeError) {
+          if (error.turned_away !== null) {
+            await (await backend()).paused(ctx.account_id, error.turned_away);
+          }
           return { code: error.retryable ? "deferred" : "refused", message: error.message };
         }
         throw error;
@@ -1020,20 +1059,28 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
         if ("refused" in priced) throw new ShopifyChangeError(priced.refused);
         await halted(ctx);
         if (ctx.execution_id) bundleSent.add(ctx.execution_id);
-        const created = await client.call(cred, "bundle_create", {
-          input: {
-            title: p.title,
-            components: [a!, b!].map((c) => ({
-              productId: c.id,
-              quantity: 1,
-              optionSelections: c.options.map((o) => ({
-                componentOptionId: o.id,
-                name: o.name,
-                values: o.values,
+        const created = await client
+          .call(cred, "bundle_create", {
+            input: {
+              title: p.title,
+              components: [a!, b!].map((c) => ({
+                productId: c.id,
+                quantity: 1,
+                optionSelections: c.options.map((o) => ({
+                  componentOptionId: o.id,
+                  name: o.name,
+                  values: o.values,
+                })),
               })),
-            })),
-          },
-        });
+            },
+          })
+          .catch((error: unknown) => {
+            // Turned away at the door is an answer: no bundle was made, so it may go once reconnected.
+            if (error instanceof ShopifyChangeError && error.held_for && ctx.execution_id) {
+              bundleSent.delete(ctx.execution_id);
+            }
+            throw error;
+          });
         const payload = created.productBundleCreate as {
           productBundleOperation?: { id?: unknown } | null;
           userErrors?: unknown;
@@ -1052,7 +1099,17 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
         let productId: string | null = null;
         for (let poll = 1; poll <= BUNDLE_POLLS && productId === null; poll += 1) {
           await sleep(Math.min(1000 * poll, 5000));
-          const data = await client.call(cred, "bundle_operation", { id: operationId });
+          const data = await client
+            .call(cred, "bundle_operation", { id: operationId })
+            .catch((error: unknown) => {
+              if (!(error instanceof ShopifyChangeError) || error.turned_away === null) throw error;
+              // The bundle may be there already: the connection pauses, and this run is never run again.
+              const lost = new ShopifyChangeError(
+                "Shopify stopped accepting ScaleX's store-changes app while it was making the bundle. Check Products in Shopify; ScaleX won't create it again.",
+              );
+              lost.turned_away = error.turned_away;
+              throw lost;
+            });
           const operation = data.productOperation as {
             status?: unknown;
             product?: { id?: unknown } | null;
@@ -1085,10 +1142,19 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
           await setStatus(cred, productId, p.status);
         } catch (error) {
           // A bundle at the wrong price must not stay on sale: archive it, and say so.
-          await setStatus(cred, productId, "ARCHIVED").catch(() => undefined);
-          throw new ShopifyChangeError(
-            `Shopify made the bundle but ScaleX couldn't set its full price, so it was archived again (${error instanceof Error ? error.message : "unknown"}).`,
+          const archived = await setStatus(cred, productId, "ARCHIVED").then(
+            () => true,
+            () => false,
           );
+          const why = error instanceof Error ? error.message : "unknown";
+          const failed = new ShopifyChangeError(
+            archived
+              ? `Shopify made the bundle but ScaleX couldn't set its full price, so it was archived again (${why}).`
+              : "Shopify made the bundle, but ScaleX couldn't set its price or archive it. Open Products in Shopify and archive it yourself; ScaleX won't create it again.",
+          );
+          // Paused for it, but never run again: the bundle exists.
+          if (error instanceof ShopifyChangeError) failed.turned_away = error.turned_away;
+          throw failed;
         }
         await (
           await backend()
@@ -1246,6 +1312,14 @@ export function createShopifyWriteExecutor(options: ShopifyWriteOptions = {}): E
 
       throw new ShopifyChangeError(`Shopify store changes have no "${op}" to undo.`);
     },
+  };
+  return {
+    ...provider,
+    captureUndo: (op, params, ctx) =>
+      orPause(ctx.account_id, () => provider.captureUndo(op, params, ctx)),
+    execute: (op, params, ctx) => orPause(ctx.account_id, () => provider.execute(op, params, ctx)),
+    undo: (op, undoPayload, ctx) =>
+      orPause(ctx.account_id, () => provider.undo(op, undoPayload, ctx)),
   };
 }
 

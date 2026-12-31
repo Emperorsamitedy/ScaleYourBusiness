@@ -855,9 +855,23 @@ export function StockScreen() {
   const stuckDays = num(th?.stuck_no_sale_days ?? 60, 0, locale);
   const slowDays = num(th?.slow_cover_days ?? 180, 0, locale);
   const cover = view.cover && view.cover.items.length > 0 ? view.cover : null;
+  const problems = (view.sources ?? []).flatMap((s) =>
+    s.problem
+      ? [
+          tr(`readProblem.${s.problem === "too_many" ? "tooMany" : "unfinished"}`, {
+            label: s.label,
+          }),
+        ]
+      : [],
+  );
 
   return (
     <Frame title={plainTitle(view, words, sentences)}>
+      {problems.map((line) => (
+        <p key={line} className="st-wait">
+          {line}
+        </p>
+      ))}
       {cover && (
         <OrderCard
           view={view}
@@ -884,11 +898,13 @@ export function StockScreen() {
           className="st-card"
           title={sources.length === 0 ? tr("nothingRead") : tr("slow.nothingSlow")}
         >
-          <p className="st-copy">
-            {sources.length === 0
-              ? tr("slow.connect")
-              : tr("slow.allSelling", { stuckDays, slowDays })}{" "}
-          </p>
+          {(sources.length > 0 || problems.length === 0) && (
+            <p className="st-copy">
+              {sources.length === 0
+                ? tr("slow.connect")
+                : tr("slow.allSelling", { stuckDays, slowDays })}{" "}
+            </p>
+          )}
           {sources.length === 0 && (
             <Link className="act solid st-empty-go" href="/connections">
               {tr("slow.connections")}

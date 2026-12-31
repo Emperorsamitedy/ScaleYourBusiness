@@ -511,7 +511,15 @@ export async function postMessage(
       return { owner: ownerRow, reply, intent, proposal_id: null, change: null, showing: [] };
     }
     if (answered !== null) await supersede(answered);
-    const outcome = await handleChange(profileId, accountId, trimmed, ownerRow, change, seams);
+    const outcome = await handleChange(
+      profileId,
+      accountId,
+      trimmed,
+      ownerRow,
+      change,
+      seams,
+      locale,
+    );
     // TASKS-LEX LX-O1: a change the owner asked for in their own words is
     // made on those words when it was read without doubt — a direct row,
     // drafted (not a question back) — and the reply says what was written.
@@ -666,9 +674,10 @@ async function handleChange(
   ownerRow: ChatTurn,
   change: DetectedChange,
   seams: ChatSeams,
+  locale: AppLocale,
 ): Promise<{ reply: ChatTurn; change: AssistantChangeRow }> {
   const prepared = await prepareChange(
-    { profileId, accountId, ownerUtteranceId: ownerRow.id, ownerText: text },
+    { profileId, accountId, ownerUtteranceId: ownerRow.id, ownerText: text, locale },
     change,
     seams,
   );

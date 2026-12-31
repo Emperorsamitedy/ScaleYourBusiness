@@ -16,16 +16,19 @@ import { and, eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as callback from "../../app/api/connections/posting-service/callback/route";
-import * as base from "../../app/api/connections/posting-service/route";
 import * as start from "../../app/api/connections/posting-service/start/route";
 import { db } from "../../db";
 import {
   businessProfiles,
   connectAttempts,
   connections,
+  connectorSyncs,
   contentItems,
   decisionLog,
+  proposals,
+  watchActivity,
 } from "../../db/schema";
+import { askedAgainLine } from "../content/posting-service-publish";
 import {
   cleanUpServiceBusinesses,
   itemRow,
@@ -34,6 +37,7 @@ import {
 } from "../content/posting-service-fixture";
 import type { ServiceBusiness } from "../content/posting-service-fixture";
 import { FAKE_KEY, fakePostingService } from "../posting-service/fake";
+import { teamTroubleOver, teamTroubles } from "../posting-service/team";
 import type { FakePostingService } from "../posting-service/fake";
 import type { ServicePlatform } from "../posting-service/client";
 import {
@@ -48,10 +52,12 @@ import {
   areasMatch,
   completePostingServiceLogin,
   disconnectPostingService,
+  SIGN_IN_OPEN_MS,
   finishServiceRemovals,
   postingServiceCookieOptions,
   postingServiceReturnUrl,
   postingServiceView,
+  removeLeftovers,
   startPostingServiceLogin,
 } from "./posting-service-login";
 
@@ -101,7 +107,13 @@ const stateSent = (): string => {
 const comeBack = (
   b: Pick<ServiceBusiness, "account_id" | "user_id">,
   nonce: string | null,
-  over: { state?: string | null; error?: string; missing?: string; now?: Date } = {},
+  over: {
+    state?: string | null;
+    error?: string;
+    missing?: string;
+    now?: Date;
+    mayGrant?: boolean;
+  } = {},
 ) =>
   completePostingServiceLogin({
     accountId: b.account_id,
@@ -114,6 +126,7 @@ const comeBack = (
     nonceCookie: nonce,
     client: service.client,
     ...(over.now ? { now: over.now } : {}),
+    ...(over.mayGrant === undefined ? {} : { mayGrant: over.mayGrant }),
   });
 
 const live = async (accountId: string) =>
@@ -326,6 +339,130 @@ describe("the return", () => {
   });
 });
 
+describe("a sign-in that connected nothing here", () => {
+  it("too late, or by someone who may not: the account is off the service again", async () => {
+    const b = await serviceBusiness(service);
+    const late = await press(b, "instagram");
+    service.finishSignIn();
+    const now = new Date(Date.now() + POSTING_SERVICE_TTL_MS + 1000);
+    expect(await comeBack(b, late.nonce, { now })).toMatchObject({ reason: "start_again" });
+    expect(service.accounts).toHaveLength(0);
+
+    const { nonce } = await press(b, "instagram");
+    service.finishSignIn();
+    const state = stateSent();
+    expect(await comeBack(b, nonce, { state, mayGrant: false })).toMatchObject({
+      reason: "owner_only",
+    });
+    expect(service.accounts).toHaveLength(0);
+    // The press is spent: the owner starts their own.
+    expect(await comeBack(b, nonce, { state })).toMatchObject({ reason: "start_again" });
+    expect(await live(b.account_id)).toHaveLength(0);
+  });
+
+  it("the account that was connected already stays, whatever the new sign-in did", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id, account } = b.connected.instagram!;
+    await db
+      .update(connections)
+      .set({ status: "paused", last_error: "asks for a new sign-in" })
+      .where(eq(connections.id, connection_id));
+    await press(b, "instagram");
+    service.finishSignIn();
+    expect(await comeBack(b, "another-browser")).toMatchObject({ reason: "start_again" });
+    expect(service.accounts.map((a) => a.id)).toContain(account.id);
+  });
+
+  it("a sign-in with another account says so, on Instagram and by either code", async () => {
+    const b = await serviceBusiness(service);
+    for (const code of ["reconnect_account_mismatch", "account_mismatch"]) {
+      const { nonce } = await press(b, "instagram");
+      service.endSignIn("failed", code);
+      expect(await comeBack(b, nonce)).toMatchObject({ reason: "other_account" });
+    }
+    const { nonce } = await press(b, "instagram");
+    service.endSignIn("failed", "something_else");
+    expect(await comeBack(b, nonce)).toMatchObject({ reason: "refused" });
+  });
+});
+
+describe("refused for ScaleX's own side", () => {
+  it("before or after the sign-in it says so, the team is told, and a sign-in that works clears it", async () => {
+    await teamTroubleOver();
+    const b = await serviceBusiness(service);
+    service.state.down = { status: 402, code: "payment_required" };
+    await expect(press(b, "instagram")).rejects.toMatchObject({ kind: "team" });
+    expect((await teamTroubles()).map((t) => t.trouble)).toEqual(["billing"]);
+    service.state.down = null;
+    await teamTroubleOver();
+
+    const second = await press(b, "instagram");
+    service.endSignIn("failed", "payment_required");
+    expect(await comeBack(b, second.nonce)).toMatchObject({ reason: "team" });
+    expect((await teamTroubles()).map((t) => t.trouble)).toEqual(["billing"]);
+
+    const third = await press(b, "instagram");
+    service.finishSignIn();
+    expect((await comeBack(b, third.nonce)).kind).toBe("connected");
+    expect(await teamTroubles()).toEqual([]);
+  });
+
+  it("a service that is only down is nobody's to fix: no mark", async () => {
+    await teamTroubleOver();
+    const b = await serviceBusiness(service);
+    const { nonce } = await press(b, "instagram");
+    service.state.down = { status: 503, code: null };
+    expect(await comeBack(b, nonce)).toMatchObject({ reason: "later" });
+    expect(await teamTroubles()).toEqual([]);
+  });
+});
+
+describe("the daily look for accounts left behind", () => {
+  const look = (b: ServiceBusiness, hours: number) =>
+    removeLeftovers({
+      client: service.client,
+      sleep: noSleep,
+      accountIds: [b.account_id],
+      now: new Date(Date.now() + hours * 3_600_000),
+    });
+
+  it("removes one nobody came back for, once the sign-in can't end any more", async () => {
+    const b = await serviceBusiness(service);
+    await press(b, "instagram");
+    const left = service.finishSignIn();
+    // Still inside the window: it may yet come back.
+    expect(await look(b, 1)).toEqual({ looked: 0, removed: 0 });
+    expect(service.accounts.map((a) => a.id)).toEqual([left.id]);
+    expect(await look(b, 4)).toEqual({ looked: 1, removed: 1 });
+    expect(service.accounts).toHaveLength(0);
+    // Clean, so it isn't looked at again until the next sign-in.
+    expect(await look(b, 5)).toEqual({ looked: 0, removed: 0 });
+    expect(SIGN_IN_OPEN_MS).toBe(3 * 3_600_000);
+  });
+
+  it("keeps the one in use, and one that waits for a new sign-in", async () => {
+    const b = await serviceBusiness(service);
+    const { nonce } = await press(b, "instagram");
+    const kept = service.finishSignIn();
+    expect((await comeBack(b, nonce)).kind).toBe("connected");
+    expect(await look(b, 4)).toEqual({ looked: 1, removed: 0 });
+    await db
+      .update(connections)
+      .set({ status: "paused", last_error: "asks for a new sign-in" })
+      .where(eq(connections.account_id, b.account_id));
+    await press(b, "instagram");
+    expect(await look(b, 4)).toEqual({ looked: 1, removed: 0 });
+    expect(service.accounts.map((a) => a.id)).toEqual([kept.id]);
+  });
+
+  it("never looks at a business that opened no sign-in", async () => {
+    const b = await serviceBusiness(service);
+    const theirs = service.account({ platform: "instagram", profileId: `prof-${b.account_id}` });
+    expect(await look(b, 24)).toEqual({ looked: 0, removed: 0 });
+    expect(service.accounts.map((a) => a.id)).toEqual([theirs.id]);
+  });
+});
+
 describe("signing in again", () => {
   it("a paused connection comes back with its posts, and they go out once", async () => {
     const b = await serviceBusiness(service);
@@ -396,6 +533,60 @@ describe("disconnect", () => {
     expect(row?.status).toBe("disconnected");
     // The Page is its own permission and stays.
     expect((await live(b.account_id)).map((c) => c.provider)).toEqual(["facebook_service"]);
+  });
+
+  it("beside the business's own sign-in: what waited for this one is asked again on the new way", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const waiting = await b.approved("instagram");
+    await connectForExecution({
+      accountId: b.account_id,
+      provider: "meta_publish",
+      secret: JSON.stringify({
+        access_token: "t",
+        page_id: "100000000000009",
+        ig_user_id: "17841400000000009",
+      }),
+      verify: async () => ({ granted_scopes: expectedExecutionScopes("meta_publish") }),
+    });
+    const card = (await postingServiceView(b.account_id))!.cards[0]!;
+    expect(card).toMatchObject({ route: "own", leftover: { waiting: 1, can_come_down: 0 } });
+    const out = await disconnectPostingService({
+      accountId: b.account_id,
+      connectionId: b.connected.instagram!.connection_id,
+      client: service.client,
+      sleep: noSleep,
+    });
+    expect(out.asked_again).toBe(1);
+    const row = await itemRow(waiting.item_id);
+    // A draft again, with a new proposal that goes the business's own way, not yet approved.
+    expect(row.status).toBe("drafted");
+    expect(row.publish_proposal_id).not.toBe(waiting.proposal_id);
+    const [asked] = await db
+      .select()
+      .from(proposals)
+      .where(eq(proposals.id, row.publish_proposal_id!));
+    expect(asked).toMatchObject({ status: "pending" });
+    expect((asked!.action as { detail: object }).detail).not.toHaveProperty("route");
+    const [old] = await db.select().from(proposals).where(eq(proposals.id, waiting.proposal_id));
+    expect(old!.status).toBe("expired");
+    const lines = await db
+      .select({ detail: watchActivity.detail })
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, b.profile_id));
+    expect(lines.map((l) => l.detail)).toContain(askedAgainLine("instagram", 1));
+  });
+
+  it("with no other sign-in, what waited stays approved and is not asked again", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const waiting = await b.approved("instagram");
+    const out = await disconnectPostingService({
+      accountId: b.account_id,
+      connectionId: b.connected.instagram!.connection_id,
+      client: service.client,
+      sleep: noSleep,
+    });
+    expect(out.asked_again).toBe(0);
+    expect((await itemRow(waiting.item_id)).status).toBe("queued");
   });
 
   it("the service not answering doesn't keep the permission: the daily job asks again", async () => {
@@ -521,6 +712,38 @@ describe("what the screens read", () => {
     expect(JSON.stringify(view)).not.toMatch(new RegExp(`${FAKE_KEY}|prof-|acc_`));
   });
 
+  it("when its figures were last read, and whether the last read failed, never why", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id } = b.connected.instagram!;
+    const said = async () => {
+      const view = await postingServiceView(b.account_id);
+      const ig = view?.cards.find((c) => c.platform === "instagram");
+      expect(JSON.stringify(view)).not.toContain("secret reason");
+      return [ig?.last_read == null ? null : Date.parse(ig.last_read), ig?.last_read_failed];
+    };
+    const ran = (started_at: string, ok: boolean, kind = "readback") =>
+      db.insert(connectorSyncs).values({
+        connection_id,
+        account_id: b.account_id,
+        started_at,
+        kind,
+        duration_ms: 1,
+        pages: 0,
+        observations_upserted: 0,
+        ok,
+        error: ok ? null : "secret reason",
+      });
+    expect(await said()).toEqual([null, false]);
+    await ran("2026-12-27T06:00:00Z", true);
+    const good = Date.parse("2026-12-27T06:00:00Z");
+    expect(await said()).toEqual([good, false]);
+    // A newer one that failed keeps the time of the one that worked.
+    await ran("2026-12-28T06:00:00Z", false);
+    expect(await said()).toEqual([good, true]);
+    await ran("2026-12-29T06:00:00Z", true);
+    expect(await said()).toEqual([Date.parse("2026-12-29T06:00:00Z"), false]);
+  });
+
   it("the business's own sign-in is named as the route, and nothing is asked", async () => {
     const b = await serviceBusiness(service);
     await connectForExecution({
@@ -563,14 +786,23 @@ describe("what the screens read", () => {
     });
   });
 
-  it("without the key there is nothing: no read model, and every route is absent", async () => {
+  it("without the key only what is held has a card, to disconnect it, and nobody can sign in", async () => {
     const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const none = await serviceBusiness(service);
     put("ZERNIO_API_KEY", undefined);
-    expect(await postingServiceView(b.account_id)).toBeNull();
+    expect(await postingServiceView(none.account_id)).toBeNull();
+    const view = await postingServiceView(b.account_id);
+    expect(view!.cards).toHaveLength(1);
+    expect(view!.cards[0]).toMatchObject({
+      platform: "instagram",
+      state: "not_working",
+      route: null,
+      trouble: null,
+      next: "none",
+      connection_id: b.connected.instagram!.connection_id,
+    });
     const at = (path: string, method = "GET") =>
       new NextRequest(`${ORIGIN}/api/connections/posting-service${path}`, { method });
-    expect((await base.GET()).status).toBe(404);
-    expect((await base.DELETE(at("", "DELETE"))).status).toBe(404);
     expect((await start.GET(at("/start"))).status).toBe(404);
     expect((await start.POST(at("/start", "POST"))).status).toBe(404);
     expect((await callback.GET(at("/callback"))).status).toBe(404);

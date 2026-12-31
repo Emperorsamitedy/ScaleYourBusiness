@@ -4,11 +4,13 @@
 
 import { and, eq, inArray, isNull, like, or, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { accountModules, channels, connections, fieldRecords } from "../../db/schema";
-import { googleAdsEnv, googleBusinessEnv, tiktokAdsEnv, tiktokPostingEnv } from "../env";
+import { accountModules, channels, fieldRecords } from "../../db/schema";
+import { googleAdsOpen, googleBusinessEnv, tiktokAdsEnv, tiktokPostingEnv } from "../env";
 import { oneButtonOffer } from "./oauth/config";
+import type { PlatformStanding } from "./standing";
+import { readStandings } from "./standing-read";
 import type { WantedId, WantedPlatform } from "./wanted";
-import { connectedRows, isWantedId, wantedPlatforms } from "./wanted";
+import { isWantedId, wantedPlatforms } from "./wanted";
 import { WANTED_FIELDS, stillUsed, wantedIn } from "./wanted-names";
 
 /**
@@ -33,21 +35,19 @@ export function openPlatforms(): ReadonlySet<WantedId> {
   if (oneButtonOffer("square") !== null) open.add("square");
   if (tiktokPostingEnv() !== null) open.add("tiktok");
   if (tiktokAdsEnv() !== null) open.add("tiktok_ads");
-  if (googleAdsEnv() !== null) open.add("google_ads");
+  if (googleAdsOpen()) open.add("google_ads");
   if (googleBusinessEnv() !== null) open.add("google_business_reviews");
   return open;
 }
 
-/** Whether the Facebook Page that is connected has its Instagram account with it. */
-async function pageHasInstagram(accountId: string): Promise<boolean> {
-  const { metaAssets } = await import("../content/publish");
-  const assets = await metaAssets(accountId).catch(() => null);
-  return assets !== null && assets.ig_user_id !== null;
-}
-
 /** The platforms this business named, each once, and where each stands. */
-export async function readWanted(accountId: string, profileId: string): Promise<WantedPlatform[]> {
-  const [answers, spine, held, off] = await Promise.all([
+export async function readWanted(
+  accountId: string,
+  profileId: string,
+  /** Where every platform stands, when the caller has read it already. */
+  standing: PlatformStanding[] | Promise<PlatformStanding[]> = readStandings(accountId),
+): Promise<WantedPlatform[]> {
+  const [answers, spine, rows, off] = await Promise.all([
     db
       .select({ field: fieldRecords.field_key, value: fieldRecords.value })
       .from(fieldRecords)
@@ -70,31 +70,22 @@ export async function readWanted(accountId: string, profileId: string): Promise<
         ),
       ),
     db.select({ id: channels.id }).from(channels).where(eq(channels.profile_id, profileId)),
-    db
-      .select({ provider: connections.provider, purpose: connections.purpose })
-      .from(connections)
-      .where(and(eq(connections.account_id, accountId), eq(connections.status, "connected"))),
+    standing,
     notNeeded(accountId),
   ]);
   // A channel taken off the list keeps its history; it is no longer in use.
   const live = new Set(spine.map((c) => `channels.${c.id}.platform`));
-  const input = {
+  const at = (state: PlatformStanding["state"]) =>
+    new Set(rows.filter((r) => r.state === state).map((r) => r.id));
+  return wantedPlatforms({
     named: stillUsed(answers)
       .filter((a) => !a.field.startsWith("channels.") || live.has(a.field))
       .flatMap((a) => wantedIn(a.field, a.value)),
-    connected: connectedRows(held),
+    connected: at("connected"),
+    broken: at("needs_fixing"),
     open: openPlatforms(),
     notNeeded: off,
-  };
-  const list = wantedPlatforms(input);
-  if (
-    input.connected.has("facebook") &&
-    list.some((p) => p.id === "instagram" && p.state !== "connected") &&
-    (await pageHasInstagram(accountId))
-  ) {
-    return wantedPlatforms({ ...input, connected: input.connected.add("instagram") });
-  }
-  return list;
+  });
 }
 
 /** Those the owner said they don't need. */

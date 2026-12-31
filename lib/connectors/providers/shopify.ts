@@ -49,7 +49,18 @@
 // InventoryItem "Requires read_inventory access scope or read_products
 // access scope", so no scope was added. A product with no tracked variant
 // is counted, not guessed; a stocked variant without a unit cost makes the
-// product's cash tied up unknown, never a partial sum.
+// product's cash tied up unknown, never a partial sum. The read is all or
+// nothing (the stock screens judge only the latest snapshot, so half a shop
+// would make the other half vanish), and it takes as many products a page as
+// Shopify's query cost allows: Shopify's page on limits (read 2026-12-31)
+// caps one query at 1,000 points and gives the bucket's level and refill
+// rate with every answer, so a page that costs too much is asked for again
+// smaller, and an empty bucket is waited for instead of failing the read.
+//
+// ORDERS, PROVEN. A token can hold read_orders and still be refused every
+// order: they are protected customer data, asked for in the app's own
+// settings. So connecting reads one order (or none, in a new shop) before it
+// says the shop is connected.
 //
 // BASKETS (idea 48). Each page also hands back, per counted order, the set
 // of product ids its lines still hold, so bundles can be mined. They come
@@ -110,9 +121,10 @@ import type {
   PullPage,
   StockRead,
 } from "../provider";
-import { ProviderError, TooManyCartsError } from "../provider";
+import { ProviderError, TooManyCartsError, TooManyProductsError } from "../provider";
 import { AccessEndedError } from "../oauth/errors";
 import { heldAccess } from "../oauth/held";
+import { SCOPE_REGISTRY } from "../scopes";
 
 /** Pinned to the latest stable version (supported for at least 12 months). */
 export const SHOPIFY_API_VERSION = "2026-07";
@@ -126,17 +138,22 @@ export const SHOPIFY_FULL_HISTORY_DAYS = 365;
 export const SHOPIFY_DEFAULT_HISTORY_DAYS = 60;
 export const SHOPIFY_WINDOW_DAYS = 30;
 export const SHOPIFY_REREAD_DAYS = 30;
-/** Orders per page × line items per order stays under the 1,000-point query cost cap. */
+/** Orders per page × line items per order: the largest first, and smaller when Shopify says it costs too much. */
 export const SHOPIFY_ORDERS_PAGE = 50;
 export const SHOPIFY_LINE_ITEMS_PAGE = 15;
 export const SHOPIFY_MAX_PAGES_PER_WINDOW = 100;
 export const SHOPIFY_MAX_LINE_ITEM_PAGES = 20;
 export const SHOPIFY_MAX_PRODUCT_PAGES = 40;
 export const SHOPIFY_MAX_ATTEMPTS = 3;
-/** Products per stock page × variants per product stays under the 1,000-point query cost cap. */
-export const SHOPIFY_STOCK_PAGE = 10;
+/** Products per stock page: the largest first, and smaller when Shopify says it costs too much. */
+export const SHOPIFY_STOCK_PAGE = 50;
 export const SHOPIFY_STOCK_VARIANTS = 50;
-export const SHOPIFY_MAX_STOCK_PAGES = 200;
+/** 20,000 products at the full page; fewer in a shop whose pages have to be smaller. */
+export const SHOPIFY_MAX_STOCK_PAGES = 400;
+/** The page sizes tried in turn when a query costs too much. */
+const SMALLER_PAGES = [20, 10, 5, 2] as const;
+/** The longest wait for Shopify's bucket to refill between two tries. */
+export const SHOPIFY_MAX_THROTTLE_WAIT_MS = 20_000;
 /** Carts per page × lines per cart stays under the 1,000-point query cost cap. */
 export const SHOPIFY_CARTS_PAGE = 50;
 export const SHOPIFY_CART_LINES = 15;
@@ -553,16 +570,47 @@ async function tokenRefusal(response: ShopifyResponse): Promise<string> {
   return CREDENTIALS_REFUSED;
 }
 
-/** Pure: the refusal for an app that holds scopes beyond the registry's reads. */
-export function shopifyExtraScopes(scopes: readonly string[]): string {
+/**
+ * Pure: the refusal for an app that holds scopes beyond the registry's reads:
+ * while it is being connected, or later on a connection that stands.
+ */
+export function shopifyExtraScopes(scopes: readonly string[], standing = false): string {
   const extra = scopes.join(", ");
-  return `shopify: the app may do more than ScaleX allows. In its Versions, remove ${extra} from Scopes, choose Release, then connect again`;
+  return standing
+    ? `shopify: the app may do more than ScaleX allows. In its Versions, remove ${extra} from Scopes, choose Release, then press Read now`
+    : `shopify: the app may do more than ScaleX allows. In its Versions, remove ${extra} from Scopes, choose Release, then connect again`;
 }
+
+/** One query cost more than Shopify runs at once: the same one, with a smaller page, is within it. */
+class QueryTooBigError extends ProviderError {}
+
+/** Pure: how long until the bucket holds what this query costs, from the figures Shopify sends with the refusal. */
+export function throttleWaitMs(extensions: unknown): number | null {
+  const cost = (
+    extensions as {
+      cost?: {
+        requestedQueryCost?: unknown;
+        throttleStatus?: { currentlyAvailable?: unknown; restoreRate?: unknown };
+      };
+    } | null
+  )?.cost;
+  const asked = cost?.requestedQueryCost;
+  const left = cost?.throttleStatus?.currentlyAvailable;
+  const rate = cost?.throttleStatus?.restoreRate;
+  if (typeof asked !== "number" || typeof left !== "number" || typeof rate !== "number") {
+    return null;
+  }
+  if (rate <= 0) return null;
+  const ms = Math.ceil((Math.max(0, asked - left) / rate) * 1000);
+  return Math.min(ms, SHOPIFY_MAX_THROTTLE_WAIT_MS);
+}
+
+const tokenKey = (cred: ShopifyCredential) => `${cred.shop}|${cred.client_id}`;
 
 /** A 24-hour token from the client credentials grant, cached until shortly before it expires. */
 async function accessToken(ctx: Context, cred: ShopifyCredential, fresh = false): Promise<Token> {
   if (cred.held) return { value: cred.held.token, scopes: cred.held.scopes, expiresAt: Infinity };
-  const cacheKey = `${cred.shop}|${cred.client_id}`;
+  const cacheKey = tokenKey(cred);
   const cached = ctx.tokens.get(cacheKey);
   if (!fresh && cached && cached.expiresAt - 60_000 > Date.now()) return cached;
 
@@ -673,11 +721,12 @@ async function graphql(
     const body = (await response.json().catch(() => null)) as {
       data?: unknown;
       errors?: { message?: unknown; extensions?: { code?: unknown } }[];
+      extensions?: unknown;
     } | null;
     const errors = Array.isArray(body?.errors) ? body.errors : [];
     if (errors.some((e) => e?.extensions?.code === "THROTTLED")) {
       if (attempt < SHOPIFY_MAX_ATTEMPTS) {
-        await ctx.sleep(backoffMs(attempt));
+        await ctx.sleep(Math.max(backoffMs(attempt), throttleWaitMs(body?.extensions) ?? 0));
         continue;
       }
       throw new ProviderError(`shopify: still throttled after ${attempt} attempts`);
@@ -686,6 +735,9 @@ async function graphql(
       const message = errors
         .map((e) => (typeof e?.message === "string" ? e.message : "unknown error"))
         .join("; ");
+      if (errors.some((e) => e?.extensions?.code === "MAX_COST_EXCEEDED")) {
+        throw new QueryTooBigError(`shopify: ${message}`);
+      }
       if (ordersProtected(message)) throw new ProviderError(ORDERS_PROTECTED);
       // A scope taken off after connecting. Customer data keeps its own handling (customerDataRefused).
       if (/required access/i.test(message) && !/customer/i.test(message)) {
@@ -698,6 +750,26 @@ async function graphql(
     }
     return body.data as Record<string, unknown>;
   }
+}
+
+/**
+ * A paged query at the largest page Shopify will run: one that costs too much
+ * is sent again smaller, and what follows stays at that size.
+ */
+function fittingPages(ctx: Context, cred: ShopifyCredential, name: ShopifyQueryName, size: number) {
+  const smaller = SMALLER_PAGES.filter((n) => n < size);
+  let first = size;
+  return async (variables: Record<string, unknown>): Promise<Record<string, unknown>> => {
+    for (;;) {
+      try {
+        return await graphql(ctx, cred, name, { ...variables, first });
+      } catch (error) {
+        const next = smaller.shift();
+        if (!(error instanceof QueryTooBigError) || next === undefined) throw error;
+        first = next;
+      }
+    }
+  };
 }
 
 /* ── parsing ── */
@@ -816,6 +888,18 @@ async function remainingLines(
   return out;
 }
 
+/** One order of the last 60 days, asked for and thrown away: only whether Shopify lets the app read them. */
+async function proveOrders(ctx: Context, cred: ShopifyCredential): Promise<void> {
+  const since = addDays(new Date(), -SHOPIFY_DEFAULT_HISTORY_DAYS);
+  const data = await graphql(ctx, cred, "orders", {
+    first: 1,
+    lineItems: 1,
+    after: null,
+    search: `created_at:>='${isoSeconds(since)}'`,
+  });
+  parseConnection(data["orders"], "orders");
+}
+
 /** Audit S3: the day the shop was created, read beside the orders; null when not given. */
 export function shopOpenedAt(shop: unknown): Date | null {
   if (shop === null || typeof shop !== "object") return null;
@@ -834,10 +918,10 @@ async function fetchOrders(
 ): Promise<ShopifyOrder[] | "too_many"> {
   const search = `created_at:>='${isoSeconds(start)}' created_at:<'${isoSeconds(addDays(end, 1))}'`;
   const out: ShopifyOrder[] = [];
+  const next = fittingPages(ctx, cred, "orders", SHOPIFY_ORDERS_PAGE);
   let after: string | null = null;
   for (let page = 0; page < SHOPIFY_MAX_PAGES_PER_WINDOW; page += 1) {
-    const data = await graphql(ctx, cred, "orders", {
-      first: SHOPIFY_ORDERS_PAGE,
+    const data = await next({
       lineItems: SHOPIFY_LINE_ITEMS_PAGE,
       after,
       search,
@@ -1380,7 +1464,24 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
           `shopify: the app needs ${missing.join(", ")}. In its Versions, add it under Scopes, choose Release, accept the change in Shopify, then connect again`,
         );
       }
+      // An app that may do more than read is refused by the caller (rule 9): nothing is read with it.
+      const allowed: readonly string[] = SCOPE_REGISTRY.shopify;
+      if (granted.some((s) => !allowed.includes(s))) return { granted_scopes: granted };
+      try {
+        await proveOrders(ctx, cred);
+      } catch (error) {
+        // A sign-in can't be handed in twice, so it is kept, with what it still waits for.
+        if (cred.held && error instanceof ProviderError && error.message === ORDERS_PROTECTED) {
+          return { granted_scopes: granted, waiting: error.message };
+        }
+        throw error;
+      }
       return { granted_scopes: granted };
+    },
+
+    async scopesHeld(secret) {
+      // A new token, not the day-old one: its scopes are what the app may do now.
+      return (await accessToken(ctx, parseShopifyCredential(secret), true)).scopes;
     },
 
     async pull(secret, cursor, now): Promise<PullPage> {
@@ -1461,13 +1562,10 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
     async readStock(secret, now): Promise<StockRead> {
       const cred = parseShopifyCredential(secret);
       const products: ShopifyStockProduct[] = [];
+      const next = fittingPages(ctx, cred, "stock", SHOPIFY_STOCK_PAGE);
       let after: string | null = null;
       for (let page = 0; page < SHOPIFY_MAX_STOCK_PAGES; page += 1) {
-        const data = await graphql(ctx, cred, "stock", {
-          first: SHOPIFY_STOCK_PAGE,
-          variants: SHOPIFY_STOCK_VARIANTS,
-          after,
-        });
+        const data = await next({ variants: SHOPIFY_STOCK_VARIANTS, after });
         const shop = data["shop"] as { currencyCode?: unknown } | null;
         if (typeof shop?.currencyCode !== "string") {
           throw new ProviderError("shopify: the shop's currency is missing");
@@ -1479,7 +1577,7 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
         }
         after = listed.endCursor;
       }
-      throw new ProviderError("shopify: more products than one stock read reads");
+      throw new TooManyProductsError("shopify: more products than one stock read reads");
     },
 
     async readAbandonedCheckouts(secret, now, days): Promise<CartRead> {
@@ -1551,6 +1649,11 @@ export function createShopifyProvider(options: ShopifyProviderOptions = {}): Pro
         }
       }
       return { kind: "read", states };
+    },
+
+    forget(secret) {
+      const cred = parseShopifyCredential(secret);
+      if (!cred.held) ctx.tokens.delete(tokenKey(cred));
     },
   };
 }

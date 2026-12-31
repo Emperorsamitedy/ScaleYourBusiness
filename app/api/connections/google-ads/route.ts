@@ -1,10 +1,12 @@
 // The Google Ads consent API — P2-20 / P3-22, rule 13.
 //
 //   GET     /api/connections/google-ads   the consent card: what Google's permission can do,
-//                                         what SYB does with it, whether it's set up (and what's
-//                                         missing), Google's access level, the connection, the
-//                                         ad account and how the last read went, and — while a
-//                                         sign-in waits for its pick — the ad accounts to pick
+//                                         what SYB does with it, whether it's set up (what's
+//                                         missing is /ops' to say), Google's access level, the
+//                                         connection, the ad account and how the last read went,
+//                                         and — while a sign-in waits for its pick — the ad
+//                                         accounts to pick, or a reason code where Google's list
+//                                         didn't come
 //   DELETE  /api/connections/google-ads   { id }: revoke (the access is deleted here at once)
 //                                         { pending: true }: forget a sign-in waiting for its pick
 //
@@ -17,10 +19,11 @@ import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
 import { logSafeError } from "../../../../lib/core/log-safe";
-import { googleAdsEnv, googleAdsMissing } from "../../../../lib/env";
+import { googleAdsEnv } from "../../../../lib/env";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   executionSecret,
   toPublicExecutionConnection,
 } from "../../../../lib/execution/connections";
@@ -39,7 +42,9 @@ import {
   googleAdsFlowOrigin,
   googleAdsLoginConfig,
   listPendingAdAccounts,
+  reasonForGoogleAdsFailure,
 } from "../../../../lib/google-ads/login";
+import type { GoogleAdsReason } from "../../../../lib/google-ads/reasons";
 
 function onError(error: unknown, accountId: string): NextResponse {
   if (error instanceof ExecutionConnectionError) {
@@ -78,8 +83,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     }
     // A sign-in waiting for its pick: the ad accounts, re-read from Google.
     let pick: { id: string; name: string; currency: string; manager: boolean }[] | null = null;
+    let pick_error: GoogleAdsReason | null = null;
     const pending = (await cookies()).get(GADS_PENDING_COOKIE)?.value ?? null;
-    if (row === null && pending) {
+    if (canSignInAgain(row) && pending) {
       try {
         pick = (
           await listPendingAdAccounts({
@@ -94,16 +100,19 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
           currency: c.currency,
           manager: c.manager,
         }));
-      } catch {
-        pick = null;
+        // Nothing to pick from is a list that didn't come, not an empty choice.
+        if (pick.length === 0) {
+          pick = null;
+          pick_error = "google_busy";
+        }
+      } catch (error) {
+        pick_error = reasonForGoogleAdsFailure(error);
       }
     }
     const spec = EXECUTION_SCOPE_REGISTRY[GOOGLE_ADS_PROVIDER];
     return NextResponse.json({
       label: spec.label,
       configured: config !== null,
-      // Exactly which keys are missing, by name: the card says them.
-      missing: googleAdsMissing(),
       access_level: env?.access_level ?? null,
       // Verbatim from the registry: the screen can't promise what it doesn't declare.
       consent: googleAdsConsentLines(),
@@ -113,6 +122,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       account,
       last_read: row?.last_sync_at ? { at: row.last_sync_at, error: row.last_error } : null,
       pick,
+      pick_error,
     });
   } catch (error) {
     return onError(error, session.account_id);

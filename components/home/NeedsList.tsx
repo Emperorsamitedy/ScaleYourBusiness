@@ -2,7 +2,7 @@
 
 // Home's "Needs you" (docs/DASHBOARD-OVERHAUL.md C4, C8): the waiting
 // decisions, each answered in place or opened for a full read; then, as
-// quiet rows, what else wants the owner (a connection that paused itself,
+// quiet rows, what else wants the owner (a connection that needs fixing,
 // support tickets left open), each a link: what the bell counts too
 // (nav/attention.ts). A tight week is the money picture's headline, not said again here. When nothing waits it
 // says so, and offers the next steps worked out from what Home already
@@ -26,7 +26,7 @@ export function NeedsList<P extends Waiting>({
   ranked,
   total,
   signedIn,
-  paused,
+  fixing,
   support,
   plan,
   steps,
@@ -40,8 +40,8 @@ export function NeedsList<P extends Waiting>({
   /** How many wait in all; null when unknown. */
   total: number | null;
   signedIn: boolean | null;
-  /** Write connections that paused themselves. */
-  paused: number;
+  /** Connected platforms that need fixing. */
+  fixing: number;
   /** Support tickets waiting for a person. */
   support: number;
   /** The marketing plan waits for a yes, or for its test to be read. */
@@ -55,7 +55,7 @@ export function NeedsList<P extends Waiting>({
 }) {
   const t = useTranslations("home");
   const nav = useTranslations("nav");
-  const quiet = ranked.length === 0 && paused === 0 && support === 0 && plan === 0;
+  const quiet = ranked.length === 0 && fixing === 0 && support === 0 && plan === 0;
   return (
     <>
       {ranked.length > 0 && (
@@ -73,11 +73,11 @@ export function NeedsList<P extends Waiting>({
           ))}
         </div>
       )}
-      {(paused > 0 || support > 0 || plan > 0) && (
+      {(fixing > 0 || support > 0 || plan > 0) && (
         <ul className="home-attn">
-          {paused > 0 && (
+          {fixing > 0 && (
             <li>
-              <p>{t("needs.paused", { count: paused })}</p>
+              <p>{t("needs.fixing", { count: fixing })}</p>
               <Link className="home-btn" href="/connections">
                 {nav("item.connections")}
               </Link>

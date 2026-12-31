@@ -58,6 +58,10 @@ import { mediaOf } from "./media-item";
 import { ContentError } from "./plan";
 import { releaseMedia } from "./publishing";
 
+/** The connection stopped, whichever way: the words its row on /connections uses. */
+const TIKTOK_NEEDS_FIXING =
+  "The TikTok connection needs fixing. Reconnect it on Connected platforms; nothing was sent.";
+
 type ItemRow = typeof contentItems.$inferSelect;
 
 function toItem(row: ItemRow): TikTokPublishItem {
@@ -97,7 +101,7 @@ async function liveRow(
   }
   if (row.status !== "connected") {
     return {
-      refused: `The TikTok connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
+      refused: TIKTOK_NEEDS_FIXING,
     };
   }
   return { id: row.id, credential: parseTikTokCredential(executionSecret(row)) };
@@ -185,7 +189,7 @@ export async function freshTikTokCredential(
     }
     if (row.status !== "connected") {
       return {
-        refused: `The TikTok connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
+        refused: TIKTOK_NEEDS_FIXING,
       };
     }
     const stored = parseTikTokCredential(executionSecret(row));

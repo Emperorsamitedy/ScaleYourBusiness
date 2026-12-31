@@ -17,7 +17,7 @@ import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
-import { heldAt, reasonAt } from "./fix";
+import { canSignIn, heldAt, reasonAt } from "./fix";
 import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { Refusal } from "./Refusal";
@@ -121,7 +121,7 @@ export function InstagramLoginSection({
 
   const c = view.connection;
   // Paused: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
-  const grantable = c === null || c.status === "paused";
+  const grantable = canSignIn(c);
   const signInAgain = c !== null && heldAt(c.status, c.last_error) === "sign_in";
   const confirmed = consentWordMatches(typed);
   const who = view.account?.username ? `@${view.account.username}` : null;
@@ -161,6 +161,7 @@ export function InstagramLoginSection({
       {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
       {/* The trade, stated before anything is granted: no Page needed, no delete. */}
       <p className="cn-note">{t("trade")}</p>
+      <p className="cn-note">{t("noResults")}</p>
       <ul className="cn-consent">
         {view.consent.map((line) => (
           <li key={line}>

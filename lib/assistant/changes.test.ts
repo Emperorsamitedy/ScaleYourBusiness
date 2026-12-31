@@ -19,6 +19,7 @@ import {
   accounts,
   assistantChanges,
   businessProfiles,
+  connections,
   decisionLog,
   executions,
   fieldRecords,
@@ -628,9 +629,48 @@ describe("settings and the stop", () => {
       intentLlm: noModel,
     });
     expect(out.change?.status).toBe("link_only");
-    expect(out.change?.current_text).toBe("not connected");
+    expect(out.change?.current_text).toBe("Not connected");
     expect(out.change?.link).toBe("/connections?focus=cn-src-stripe");
     expect(out.reply.text).toContain("your own login");
+  });
+
+  it("says where each platform stands as the page does, and only calls a working one connected", async () => {
+    const s = await fresh();
+    const ask = async (text: string, locale: "en" | "de-DE" = "en") =>
+      (await postMessage(s.profile_id, s.account_id, text, { intentLlm: noModel }, "owner", locale))
+        .change;
+    await db.insert(connections).values([
+      { account_id: s.account_id, provider: "stripe", status: "connected" },
+      { account_id: s.account_id, provider: "square", status: "failed" },
+      {
+        account_id: s.account_id,
+        provider: "google_ads",
+        purpose: "execute",
+        status: "connected",
+      },
+      {
+        account_id: s.account_id,
+        provider: "shopify_write",
+        purpose: "execute",
+        status: "connected",
+      },
+    ]);
+    expect((await ask("Connect Stripe"))?.summary).toBe("Stripe is connected.");
+    expect((await ask("Connect Square"))?.summary).toBe("Square needs fixing.");
+    // Google Ads is its own row, not Google's reviews or analytics.
+    expect(await ask("Connect Google Ads")).toMatchObject({
+      summary: "Google Ads is connected.",
+      link: "/connections?focus=cn-src-google_ads",
+    });
+    expect((await ask("Connect Shopify"))?.current_text).toBe("Not reading yet");
+    const all = (await ask("Connect my account"))?.summary;
+    expect(all).toContain("Connected: Stripe, Google Ads.");
+    expect(all).toContain("Needs fixing: Square.");
+    expect(all).toContain("Not reading yet: Shopify.");
+    expect((await ask("Connect Square", "de-DE"))?.summary).toBe(
+      "Bei Square ist etwas zu beheben.",
+    );
+    await db.delete(connections).where(eq(connections.account_id, s.account_id));
   });
 });
 

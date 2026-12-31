@@ -23,7 +23,7 @@ describe("the order", () => {
   });
 
   it("holds every platform once, whatever the business", () => {
-    const all = [...NAMED_PLATFORMS, "google_business_reviews"].sort();
+    const all = [...NAMED_PLATFORMS].sort();
     for (const type of [...Object.keys(KIND_OF), null, "not_a_type"])
       expect([...connectOrder(type, [])].sort(), String(type)).toEqual(all);
   });

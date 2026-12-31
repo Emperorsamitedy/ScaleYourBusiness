@@ -9,7 +9,6 @@ import {
   WANTED_IDS,
   WANTED_NAMES,
   connectStepDone,
-  connectedRows,
   isWantedId,
   wantedDone,
   wantedPlatforms,
@@ -134,12 +133,83 @@ describe("what an answer names", () => {
   });
 });
 
+describe("what a sentence says is used", () => {
+  const among = (field: string, said: string) => ids(field, said).sort();
+
+  it("leaves out what the answer says is not used, no longer used or not used yet", () => {
+    const social = (said: string) => among("marketing.social_accounts", said);
+    const tools = (said: string) => among("tooling.tools", said);
+    for (const [said, used] of [
+      ["We don't have Instagram, only Facebook", ["facebook"]],
+      ["Nincs Instagramunk, csak Facebook", ["facebook"]],
+      ["nincs instagramunk csak facebook", ["facebook"]],
+      ["none, no tiktok", []],
+      ["We don't have Instagram, Facebook or TikTok", []],
+      ["Sem Instagram, sem Facebook", []],
+      ["Se Instagram, se TikTok", []],
+      ["Facebook van, Instagram nincs", ["facebook"]],
+      ["Instagram nincs, Facebook van", ["facebook"]],
+      ["Instagram: nincs. Facebook: Fernhill Kerámia", ["facebook"]],
+      ["TikTok nélkül, Facebook és Instagram: @fernhill", ["instagram", "facebook"]],
+      ["Volt Instagramunk, de már csak a Facebook él", ["facebook"]],
+      ["Kein Instagram, nur Facebook", ["facebook"]],
+      ["Wir haben Facebook, aber kein TikTok", ["facebook"]],
+      ["No tenemos página de Facebook, solo Instagram", ["instagram"]],
+      ["Nous n’avons pas Instagram, seulement Facebook", ["facebook"]],
+      ["Инстаграма нет, только Фейсбук", ["facebook"]],
+      ["没有Instagram，只有Facebook", ["facebook"]],
+      ["Not on TikTok yet, planning it for spring", []],
+    ] as const) {
+      expect(social(said), said).toEqual([...used].sort());
+    }
+    for (const [said, used] of [
+      ["We left Shopify last year", []],
+      ["We moved from Shopify to our own site. Stripe for payments", ["stripe"]],
+      ["Shopify and Stripe, we stopped using both", []],
+      ["Tavaly otthagytuk a Shopifyt, most Stripe", []],
+      ["Már nem használunk Shopifyt", []],
+      ["Wir nutzen Shopify nicht mehr", []],
+    ] as const) {
+      expect(tools(said), said).toEqual([...used].sort());
+    }
+  });
+
+  it("still counts a name beside a denial of something else", () => {
+    const social = (said: string) => among("marketing.social_accounts", said);
+    for (const [said, used] of [
+      ["Csak Facebook, más nincs", ["facebook"]],
+      ["Just Facebook, nothing else", ["facebook"]],
+      ["Nem csak Facebook, hanem Instagram is", ["instagram", "facebook"]],
+      ["Not only Facebook but Instagram too", ["instagram", "facebook"]],
+      ["instagram.com/no-waste-shop, facebook @not.a.bakery", ["instagram", "facebook"]],
+      ["No website, Instagram @fernhill", ["instagram"]],
+      ["Nuestra página de Facebook se llama Fernhill", ["facebook"]],
+      ["Van Facebook oldalunk és Instagramunk", ["instagram", "facebook"]],
+      ["Есть инстаграм и фейсбук", ["instagram", "facebook"]],
+      ["我们有Instagram和Facebook", ["instagram", "facebook"]],
+    ] as const) {
+      expect(social(said), said).toEqual([...used].sort());
+    }
+    expect(among("tooling.tools", "Shopify-t és a Stripe-ot használjuk")).toEqual([
+      "shopify",
+      "stripe",
+    ]);
+  });
+});
+
 describe("where each stands", () => {
   const by = (why: NamedBy["why"], ...named: WantedId[]): NamedBy[] =>
     named.map((id) => ({ id, why }));
   const set = (...s: WantedId[]): ReadonlySet<string> => new Set(s);
   const list = (i: Partial<Parameters<typeof wantedPlatforms>[0]>) =>
-    wantedPlatforms({ named: [], connected: set(), open: set(), notNeeded: set(), ...i });
+    wantedPlatforms({
+      named: [],
+      connected: set(),
+      broken: set(),
+      open: set(),
+      notNeeded: set(),
+      ...i,
+    });
 
   it("lists each one named once, the marketing answer's reason first", () => {
     const got = list({
@@ -156,6 +226,12 @@ describe("where each stands", () => {
     const i = { named: by("sells", "shopify"), open: set("shopify"), notNeeded: set("shopify") };
     expect(list(i)[0]?.state).toBe("not_needed");
     expect(list({ ...i, connected: set("shopify") })[0]?.state).toBe("connected");
+  });
+
+  it("says one that stopped needs fixing, whatever was said about needing it", () => {
+    const i = { named: by("sells", "shopify"), notNeeded: set("shopify") };
+    expect(list({ ...i, broken: set("shopify") })[0]?.state).toBe("needs_fixing");
+    expect(list({ ...i, open: set("shopify") })[0]?.state).toBe("not_needed");
   });
 
   it("has its own name for every id", () => {
@@ -182,6 +258,15 @@ describe("whether it is done", () => {
     });
   });
 
+  it("waits for one that needs fixing", () => {
+    expect(wantedDone([p("connected"), p("needs_fixing")])).toEqual({
+      connected: 1,
+      total: 2,
+      done: false,
+    });
+    expect(connectStepDone([p("needs_fixing")], 1)).toBe(false);
+  });
+
   it("is not done by nothing being there to do, unless the owner said so", () => {
     expect(wantedDone([]).done).toBe(false);
     expect(wantedDone([p("not_yet")]).done).toBe(false);
@@ -193,26 +278,5 @@ describe("whether it is done", () => {
     expect(connectStepDone([], 0)).toBe(false);
     expect(connectStepDone([p("not_yet")], 1)).toBe(true);
     expect(connectStepDone([p("to_connect")], 3)).toBe(false);
-  });
-});
-
-describe("what a connection stands for on the list", () => {
-  const rows = (...held: [string, string][]) =>
-    [...connectedRows(held.map(([provider, purpose]) => ({ provider, purpose })))].sort();
-
-  it("is its own row for what is read, and the platform's for a sign-in", () => {
-    expect(
-      rows(["stripe", "measure"], ["instagram_publish", "execute"], ["meta_publish", "execute"]),
-    ).toEqual(["facebook", "instagram", "stripe"]);
-  });
-
-  it("is Instagram's or Facebook's own row through the posting service too (TASKS-TEDI 144)", () => {
-    expect(rows(["instagram_service", "execute"])).toEqual(["instagram"]);
-    expect(rows(["facebook_service", "execute"])).toEqual(["facebook"]);
-  });
-
-  it("is not a permission to change a shop, or a test source", () => {
-    expect(rows(["shopify_write", "execute"], ["meta_ads", "execute"])).toEqual([]);
-    expect(rows(["fixture", "measure"], ["constructor", "execute"])).toEqual([]);
   });
 });

@@ -21,10 +21,11 @@ import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
-import { heldAt, reasonAt } from "./fix";
+import { canSignIn, heldAt, reasonAt } from "./fix";
 import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
-import { RefusalSteps } from "./Refusal";
+import { Refusal } from "./Refusal";
+import { PickFailed, SignInRead } from "./SignInRead";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences, storedDay } from "./words";
 
@@ -47,8 +48,11 @@ export interface GoogleView {
     created_at: string;
   } | null;
   location_title: string | null;
-  last_read: { at: string; words: string | null } | null;
+  /** The last try and how it went, and when a read last worked. */
+  last_read: { at: string; words: string | null; worked_at: string | null } | null;
   pick: { id: string; title: string }[] | null;
+  /** Why the list to pick from didn't come: a code of lib/google-business/reasons. */
+  pick_error: string | null;
 }
 
 /** What Google's redirect back to /connections says, read once from the URL. */
@@ -93,6 +97,7 @@ export function GoogleBusinessSection({
   const { t, locale } = useCn("connections.google");
   const { t: tg } = useCn("reviews.google");
   const { t: tr } = useCn("reviewsWords");
+  const { t: tw } = useCn("connections.write");
   const { t: tc } = useCn();
   const said = useSaid();
   const steps = useSteps();
@@ -121,7 +126,7 @@ export function GoogleBusinessSection({
     if (back.kind === "connected") {
       setNotice(connectedNow());
     } else if (back.kind === "pick") {
-      setNotice(t("signedInPick"));
+      if (view.pick !== null) setNotice(t("signedInPick"));
     } else if (back.kind === "cancelled") {
       setNotice(t("youCancelled"));
     } else {
@@ -132,11 +137,19 @@ export function GoogleBusinessSection({
   }, []);
 
   const c = view.connection;
+  // One that stopped is signed in to again in place; the button at the top is the way.
+  const grantable = canSignIn(c);
+  const signInAgain = c !== null && heldAt(c.status, c.last_error) === "sign_in" && grantable;
   /** How the last read went, in the reader's language: the server says it in English. */
   const readWords = (words: string | null) => {
     const outcome = Object.entries(GOOGLE_READ_OUTCOMES).find(([, said]) => said === words)?.[0];
     return outcome === undefined ? words : tr(`googleRead.${outcome}`);
   };
+  /** Why the last try didn't work, where that isn't said below already. */
+  const lastTry =
+    view.last_read === null || c?.last_error || view.last_read.words === GOOGLE_READ_OUTCOMES.ok
+      ? null
+      : readWords(view.last_read.words);
   const confirmed = consentWordMatches(typed);
 
   const finish = async () => {
@@ -190,11 +203,18 @@ export function GoogleBusinessSection({
     }
   };
 
-  const granting = c === null && view.pick === null && view.configured && open;
-  if (c === null && !view.configured) return <NotAvailable titleId={TITLE} label={t("label")} />;
+  const granting = grantable && view.pick === null && view.configured && open;
+  if (c === null && !view.configured)
+    return (
+      <NotAvailable
+        titleId={TITLE}
+        label={t("label")}
+        meanwhile={tc("panel.meanwhile.google_business_reviews")}
+      />
+    );
 
   const consent = (
-    <ConsentFold of="google" open={c === null && open}>
+    <ConsentFold of="google" open={grantable && open}>
       <p className="cn-note">{t("nothingWritten")}</p>
       {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
       <p className="cn-note">{tg("whatItCanDo")}</p>
@@ -207,7 +227,7 @@ export function GoogleBusinessSection({
         ))}
       </ul>
       <ConsentRecord lines={view.consent} />
-      {c === null && <p className="cn-note">{t("googleScreen")}</p>}
+      {grantable && <p className="cn-note">{t("googleScreen")}</p>}
     </ConsentFold>
   );
   return (
@@ -221,15 +241,15 @@ export function GoogleBusinessSection({
           earlier={earlier ? t("earlier") : null}
           locale={locale}
         >
-          {c === null && view.pick === null && view.configured && (
+          {grantable && view.pick === null && view.configured && (
             <button
               type="button"
-              className="prop-btn"
+              className={signInAgain && !open ? "prop-btn cn-lead" : "prop-btn"}
               aria-expanded={open}
               aria-controls="cn-grant-google"
               onClick={() => setOpen(!open)}
             >
-              {open ? t("close") : t("connect")}
+              {open ? t("close") : c === null ? t("connect") : tw("reconnect")}
             </button>
           )}
         </ChangeHead>
@@ -247,26 +267,34 @@ export function GoogleBusinessSection({
                   )}
                   <dt>{t("fact.lastRead")}</dt>
                   <dd>
-                    {view.last_read
-                      ? [storedDay(view.last_read.at, locale), readWords(view.last_read.words)]
-                          .filter((p) => p !== null)
-                          .join(" · ")
-                      : t("fact.notYet")}
+                    {[
+                      view.last_read?.worked_at
+                        ? storedDay(view.last_read.worked_at, locale)
+                        : t("fact.notYet"),
+                      lastTry,
+                    ]
+                      .filter((p) => p !== null)
+                      .join(" · ")}
                   </dd>
                 </dl>
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <RefusalSteps
+                    <Refusal
                       id="google_business_reviews"
                       platform="Google"
                       text={c.last_error}
                       status={c.status}
-                      point={heldAt(c.status, c.last_error)}
-                      written={<SignInSteps id="google_business_reviews" platform="Google" />}
+                      // Signing in again is the button at the top.
+                      point={signInAgain ? null : heldAt(c.status, c.last_error)}
+                      onStep={showStep}
                     />
                   </div>
                 )}
-                <div className="cn-acts">
+                <SignInRead
+                  provider="google_business_reviews"
+                  quiet={c.status !== "connected" || confirmRevoke}
+                  onRead={onChanged}
+                >
                   {confirmRevoke ? (
                     <>
                       <span className="cn-note">{t("revokeAsk")}</span>
@@ -296,10 +324,18 @@ export function GoogleBusinessSection({
                       {t("revoke")}
                     </button>
                   )}
-                </div>
+                </SignInRead>
               </div>
             )}
-            {c === null && view.pick !== null && (
+            {grantable && view.pick_error !== null && (
+              <PickFailed
+                why={t(
+                  isGoogleReason(view.pick_error) ? `reason.${view.pick_error}` : "reason.generic",
+                )}
+                again={view.pick_error === "start_again" ? null : onChanged}
+              />
+            )}
+            {grantable && view.pick !== null && (
               <div className="cn-wp-detail">
                 <p className="cn-sub">{t("pickTitle")}</p>
                 <ul className="cn-list">
@@ -379,7 +415,7 @@ export function GoogleBusinessSection({
             {error !== null && (
               <div role="alert">
                 <p className="cn-error">{error}</p>
-                {c === null && (
+                {grantable && (
                   <FixNote id="google_business_reviews" point={fix} onStep={showStep} />
                 )}
               </div>

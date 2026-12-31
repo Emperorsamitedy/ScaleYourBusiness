@@ -16,9 +16,11 @@
 // writes each sentence.
 
 import type { AppLocale } from "../../lib/i18n/locales";
+import { dayAgain } from "../../lib/i18n/stored";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import en from "../../messages/en.json";
+import { joinSentences } from "./patch";
 
 /** The namespace of every server-built sentence on /connections. */
 export const CONNECTIONS_WORDS = "connectionsWords";
@@ -116,8 +118,29 @@ export function parseServer(
   written: string,
 ): { key: string; values: Record<string, string | number> } | null {
   const tr = english();
-  // The page was called Connections until 2026-12-25, and rows stored then say so.
-  const stored = written.replace(/\bon Connections\b/g, "on Connected platforms");
+  // The page was called Connections until 2026-12-25, and rows stored then say so;
+  // Google's refusal said "Revoke it and connect again" until 2026-12-31, and a
+  // paused or failed sign-in was named by that state until then too.
+  const stored = written
+    .replace(/\bon Connections\b/g, "on Connected platforms")
+    .replace(/The TikTok connection is (?:paused|failed)\./, "The TikTok connection needs fixing.")
+    .replace(/The Instagram sign-in is (?:paused|failed)\./, "Instagram's sign-in needs fixing.")
+    .replace(
+      /The Meta publishing connection is (?:paused|failed)\./,
+      "Meta publishing needs fixing.",
+    )
+    .replace(
+      "It may have been revoked: reconnect TikTok on Connected platforms.",
+      "Connect TikTok Ads again on Connected platforms.",
+    )
+    .replace(
+      "Reconnect TikTok and allow the listed permissions.",
+      "Disconnect TikTok Ads, then connect it again and allow everything listed.",
+    )
+    .replace(
+      "ScaleX's access. Revoke it and connect again to",
+      "ScaleX's access. Connect it again to",
+    );
   for (const shape of allShapes()) {
     const m = shape.re.exec(stored);
     if (!m) continue;
@@ -135,10 +158,16 @@ export function parseServer(
 }
 
 /** One value said again: a nested sentence of SYB's, a label or brand it knows; null when it can't be. */
-function sayValue(name: string, value: string | number, tr: Tr): string | number | null {
+function sayValue(
+  name: string,
+  value: string | number,
+  tr: Tr,
+  locale: AppLocale,
+): string | number | null {
   if (typeof value === "number") return value;
   const en = english();
   if (name === "provider") return PROVIDER_BRANDS[value] ?? value;
+  if (name === "day") return dayAgain(value, locale);
   if (name === "label") {
     const hit = englishAt("label").find(([, text]) => text === value);
     return hit ? tr(hit[0]) : value;
@@ -174,6 +203,21 @@ export function serverKey(text: string): string | null {
 }
 
 /**
+ * What went wrong and what became of it are often two sentences ("TikTok
+ * flagged the caption. Nothing was published."): the last one is one of
+ * said.tail's, and the rest is said on its own. Null unless both are ScaleX's.
+ */
+function inTwo(text: string, tr: Tr, locale: AppLocale): string | null {
+  for (const [key, last] of englishAt("said.tail")) {
+    if (!text.endsWith(` ${last}`)) continue;
+    const first = text.slice(0, -last.length - 1);
+    const said = sayServer(first, tr, locale);
+    if (said !== first) return joinSentences([said, tr(key)], locale);
+  }
+  return null;
+}
+
+/**
  * A server sentence in the reader's language: said again from the
  * catalogue when it is one of SYB's own, and shown as it came when it is
  * not. English is as it came, unless it is asked for `again`: the brand in
@@ -184,10 +228,10 @@ export function sayServer(text: string, tr: Tr, locale: AppLocale, again = false
   const named = NAMED.exec(text);
   // A stored class name ("ProviderError: …") is not part of SYB's sentence: read past it first.
   const parsed = (named ? parseServer(named[2] as string) : null) ?? parseServer(text);
-  if (!parsed) return text;
+  if (!parsed) return inTwo(text, tr, locale) ?? text;
   const values: Record<string, string | number> = {};
   for (const [name, value] of Object.entries(parsed.values)) {
-    const said = sayValue(name, value, tr);
+    const said = sayValue(name, value, tr, locale);
     if (said === null) return text;
     values[name] = said;
   }

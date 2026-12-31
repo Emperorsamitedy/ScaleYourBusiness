@@ -12,7 +12,9 @@ import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { requireRole } from "../../../../../lib/auth/roles";
+import { scheduleFirstRead } from "../../../../../lib/connectors/sign-in-reads";
 import { googleBusinessEnv } from "../../../../../lib/env";
+import { GOOGLE_PROVIDER } from "../../../../../lib/google-business/consent";
 import {
   GOOGLE_NONCE_COOKIE,
   GOOGLE_PENDING_COOKIE,
@@ -22,6 +24,9 @@ import {
   googleLoginConfig,
   googleReturnUrl,
 } from "../../../../../lib/google-business/login";
+
+/** The first read runs on after the answer. */
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const requestOrigin = new URL(request.url).origin;
@@ -58,6 +63,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   response.cookies.set(GOOGLE_NONCE_COOKIE, "", googleCookieOptions(origin, 0));
   if (outcome.kind === "pick") {
     response.cookies.set(GOOGLE_PENDING_COOKIE, outcome.pending, googleCookieOptions(origin));
+  }
+  if (outcome.kind === "connected") {
+    scheduleFirstRead(outcome.connection.account_id, GOOGLE_PROVIDER);
   }
   return response;
 }

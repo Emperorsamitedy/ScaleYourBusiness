@@ -46,6 +46,7 @@ import { pinnedLookup, vetAddresses } from "../../site/fetch";
 import { basketOf } from "../baskets";
 import { addDays, advanceCursor, dayString, oneNewDay, planWindow } from "../days";
 import { DecimalError, decimalToMinor } from "../decimal";
+import { isForbiddenHost, shopAddress } from "../oauth/shop-address";
 import type {
   BasketWindow,
   ExternalProduct,
@@ -55,7 +56,9 @@ import type {
   PullPage,
   StockRead,
 } from "../provider";
-import { ProviderError } from "../provider";
+import { PassingError, ProviderError, TooManyProductsError } from "../provider";
+
+export { isForbiddenHost };
 
 /** Every path this module may call, keyed by the registry capability it proves. */
 export const WOO_READ_ENDPOINTS = {
@@ -105,17 +108,6 @@ export interface WooCredential {
   consumer_secret: string;
 }
 
-/** True for a hostname this server must never call. */
-export function isForbiddenHost(host: string): boolean {
-  const h = host.toLowerCase();
-  if (h === "localhost" || h.endsWith(".localhost")) return true;
-  if (h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".lan")) return true;
-  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) return true; // IPv4 literal
-  if (h.includes(":") || h.startsWith("[")) return true; // IPv6 literal
-  if (!h.includes(".")) return true; // single-label intranet names
-  return false;
-}
-
 export function parseWooCredential(secret: string): WooCredential {
   let raw: unknown;
   try {
@@ -163,6 +155,53 @@ export function parseWooCredential(secret: string): WooCredential {
   };
 }
 
+const NO_API =
+  "woocommerce: the WooCommerce REST API wasn't found at this address. Check the store address";
+/** A maintenance page, a security check or plain permalinks: the shop's own page, not its answer. */
+const WEB_PAGE =
+  "woocommerce: the store answered with a web page, not with orders. Check the address and that the site is open. In WordPress, under Settings, then Permalinks, choose anything but Plain";
+
+/** The API may be under another address: connecting tries the next one. */
+const mayBeElsewhere = (error: unknown): boolean =>
+  error instanceof ProviderError && (error.message === NO_API || error.message === WEB_PAGE);
+
+/**
+ * Pure: what was pasted, with the store's address made whole, in the order to
+ * try. An address that can't be a public website stays as typed, so the owner
+ * hears what is wrong with it.
+ */
+function wholeSecrets(secret: string): string[] {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(secret);
+  } catch {
+    return [secret];
+  }
+  if (typeof raw !== "object" || raw === null) return [secret];
+  const typed = (raw as Record<string, unknown>)["site_url"];
+  const asTyped = shopAddress(typed, true);
+  if (asTyped === null) return [secret];
+  const without = shopAddress(typed) ?? asTyped;
+  return [...new Set([asTyped, without])].map((site_url) => JSON.stringify({ ...raw, site_url }));
+}
+
+/**
+ * Where a store sends ScaleX instead: its public address, with the folder
+ * WordPress lives in when there is one, or null when that says nothing.
+ */
+function sentTo(location: string | null, from: string): string | null {
+  if (location === null) return null;
+  try {
+    const to = new URL(location, from);
+    if (to.protocol !== "https:" || to.origin === new URL(from).origin) return null;
+    if (isForbiddenHost(to.hostname)) return null;
+    const api = to.pathname.indexOf("/wp-json");
+    return `${to.origin}${api > 0 ? to.pathname.slice(0, api) : ""}`;
+  } catch {
+    return null;
+  }
+}
+
 interface Context {
   fetch: WooFetch;
   sleep: (ms: number) => Promise<void>;
@@ -195,7 +234,9 @@ async function wooGet(
         method: "GET",
         headers: { authorization: `Basic ${auth}`, accept: "application/json" },
       });
-    } catch {
+    } catch (error) {
+      // An address ScaleX won't call is an answer: asking again changes nothing.
+      if (error instanceof ProviderError) throw error;
       if (attempt >= WOO_MAX_ATTEMPTS) {
         throw new ProviderError(`woocommerce: network failure after ${attempt} attempts`);
       }
@@ -206,9 +247,20 @@ async function wooGet(
     if (response.status === 200) {
       const pages = Number(response.header("x-wp-totalpages"));
       return {
-        body: await response.json(),
+        body: await response.json().catch(() => {
+          throw new PassingError(WEB_PAGE);
+        }),
         totalPages: Number.isSafeInteger(pages) && pages >= 0 ? pages : null,
       };
+    }
+    // Never followed: the request carries the store's key, and only this address was checked.
+    if (response.status >= 300 && response.status < 400) {
+      const to = sentTo(response.header("location"), url);
+      throw to === null
+        ? new PassingError(WEB_PAGE)
+        : new ProviderError(
+            `woocommerce: the store sends ScaleX on to ${to}. Enter that as the store address`,
+          );
     }
     const body = (await response.json().catch(() => null)) as { message?: unknown } | null;
     const message = typeof body?.message === "string" ? body.message : null;
@@ -223,9 +275,7 @@ async function wooGet(
       );
     }
     if (response.status === 404) {
-      throw new ProviderError(
-        "woocommerce: the WooCommerce REST API wasn't found at this address. Check the store address",
-      );
+      throw new ProviderError(NO_API);
     }
     if ((response.status === 429 || response.status >= 500) && attempt < WOO_MAX_ATTEMPTS) {
       await ctx.sleep(backoffMs(attempt));
@@ -545,7 +595,11 @@ export const wooLiveFetch: WooFetch = async (url, init) => {
   let vetted: VettedAddress[];
   try {
     vetted = await vetAddresses(new URL(url));
-  } catch {
+  } catch (error) {
+    // The name server didn't answer: that passes, so it is asked again.
+    const why = (error as { cause?: { code?: unknown } | null }).cause?.code;
+    if (typeof why === "string" && why !== "ENOTFOUND")
+      throw new Error("name lookup failed", { cause: error });
     throw new ProviderError("woocommerce: that store address doesn't resolve to a public server");
   }
   const agent = new Agent({ connect: { lookup: pinnedLookup(vetted) } });
@@ -554,7 +608,7 @@ export const wooLiveFetch: WooFetch = async (url, init) => {
       dispatcher: agent,
       method: init.method,
       headers: init.headers,
-      redirect: "error",
+      redirect: "manual",
       signal: AbortSignal.timeout(WOO_FETCH_TIMEOUT_MS),
     });
     // Read the body before the pinned agent closes; the caller parses it.
@@ -584,15 +638,23 @@ export function createWooCommerceProvider(options: WooProviderOptions = {}): Pro
     scopeVerification: "probed",
 
     async connect(secret) {
-      const cred = parseWooCredential(secret);
-      // Prove each read we need. per_page=1: a credential check, not a sync.
-      for (const path of READ_PATHS) {
-        const { body } = await wooGet(ctx, cred, path, { per_page: "1" });
-        if (!Array.isArray(body)) {
-          throw new ProviderError("woocommerce: unexpected response shape");
+      const forms = wholeSecrets(secret);
+      for (const [i, form] of forms.entries()) {
+        const cred = parseWooCredential(form);
+        try {
+          // Prove each read we need. per_page=1: a credential check, not a sync.
+          for (const path of READ_PATHS) {
+            const { body } = await wooGet(ctx, cred, path, { per_page: "1" });
+            if (!Array.isArray(body)) {
+              throw new ProviderError("woocommerce: unexpected response shape");
+            }
+          }
+          return { granted_scopes: Object.keys(WOO_READ_ENDPOINTS), secret: form };
+        } catch (error) {
+          if (i === forms.length - 1 || !mayBeElsewhere(error)) throw error;
         }
       }
-      return { granted_scopes: Object.keys(WOO_READ_ENDPOINTS) };
+      throw new ProviderError(NO_API);
     },
 
     async pull(secret, cursor, now): Promise<PullPage> {
@@ -706,7 +768,7 @@ export function createWooCommerceProvider(options: WooProviderOptions = {}): Pro
           return aggregateWooStock(products, hint.currency, dayString(now), now.toISOString());
         }
       }
-      throw new ProviderError("woocommerce: more products than one stock read reads");
+      throw new TooManyProductsError("woocommerce: more products than one stock read reads");
     },
   };
 }

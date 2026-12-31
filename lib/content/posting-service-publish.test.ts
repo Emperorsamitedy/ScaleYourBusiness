@@ -21,13 +21,19 @@ import {
   contentItems,
   executions,
   metricObservations,
+  proposals,
   watchActivity,
 } from "../../db/schema";
-import { connectForExecution, expectedExecutionScopes } from "../execution/connections";
+import {
+  connectForExecution,
+  disconnectExecution,
+  expectedExecutionScopes,
+} from "../execution/connections";
 import { executeProposal, haltExecutions, resumeExecutions } from "../execution/engine";
-import { serviceSignInEnded } from "../execution/providers/posting-service";
+import { SERVICE_TEAM, serviceSignInEnded } from "../execution/providers/posting-service";
 import { FAKE_KEY, fakePostingService } from "../posting-service/fake";
 import type { FakePostingService } from "../posting-service/fake";
+import { teamTroubleOver, teamTroubles } from "../posting-service/team";
 import { postObservations } from "./insights";
 import {
   LABEL,
@@ -37,14 +43,21 @@ import {
   noSleep,
   serviceBusiness,
 } from "./posting-service-fixture";
-import { releaseServiceMedia } from "./posting-service-publish";
+import {
+  askedAgainLine,
+  dbPostingServiceBackend,
+  leftoverPostsOf,
+  putBackForApproval,
+  releaseServiceMedia,
+  withdrawable,
+} from "./posting-service-publish";
 import {
   runPostingServiceDaily,
   runServicePostReadback,
   serviceFigures,
 } from "./posting-service-readback";
 import { SERVICE_PUBLISH_UNDO, postingServiceAssets, publishReadiness } from "./publish";
-import { withdrawItem } from "./publishing";
+import { INSTAGRAM_NO_UNDO, PAGE_SIGN_IN_GONE, withdrawItem } from "./publishing";
 
 let service: FakePostingService = fakePostingService();
 const before = { gate: process.env.SESSION_D_REAL_WRITES, key: process.env.ZERNIO_API_KEY };
@@ -69,6 +82,7 @@ afterAll(async () => {
   vi.unstubAllGlobals();
   put("SESSION_D_REAL_WRITES", before.gate);
   put("ZERNIO_API_KEY", before.key);
+  await teamTroubleOver();
   await cleanUpServiceBusinesses();
 });
 
@@ -461,7 +475,10 @@ describe("refused", () => {
     await b.run();
     const row = await itemRow(item_id);
     expect(row.status).toBe("queued");
+    expect(row.last_error).toBe(SERVICE_TEAM);
     expect(row.last_error).not.toMatch(/pay|bill|key|plan/i);
+    // It says ScaleX has been told, so the team's page has it.
+    expect((await teamTroubles()).map((t) => t.trouble)).toEqual(["billing"]);
     expect((await runOf(proposal_id)).held_for).toBe("remaining");
   });
 });
@@ -488,6 +505,122 @@ describe("taking a post down", () => {
       platform: "facebook",
       accountId: b.connected.facebook!.account.id,
     });
+  });
+
+  it("after its sign-in was disconnected: it says to delete it on the Page, and nobody is asked", async () => {
+    const b = await serviceBusiness(service, { connect: ["facebook"] });
+    const { item_id } = await b.approved("facebook");
+    await b.run();
+    await disconnectExecution(b.account_id, b.connected.facebook!.connection_id);
+    await expect(
+      withdrawItem({
+        itemId: item_id,
+        profileId: b.profile_id,
+        userId: b.user_id,
+        provider: b.provider("facebook"),
+      }),
+    ).rejects.toThrow(PAGE_SIGN_IN_GONE);
+    expect(service.sent("POST", /platform-deletions/)).toHaveLength(0);
+    expect((await itemRow(item_id)).status).toBe("published");
+  });
+});
+
+describe("where nothing can be taken down", () => {
+  it("Instagram's says where to delete it, and nobody is asked", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram", "facebook"] });
+    const ig = await b.approved("instagram");
+    const fb = await b.approved("facebook");
+    await b.run();
+    const calls = service.calls.length;
+    await expect(
+      withdrawItem({
+        itemId: ig.item_id,
+        profileId: b.profile_id,
+        userId: b.user_id,
+        provider: b.provider("instagram"),
+      }),
+    ).rejects.toThrow(INSTAGRAM_NO_UNDO);
+    expect(service.calls).toHaveLength(calls);
+    expect((await itemRow(ig.item_id)).status).toBe("published");
+    // What the screen offers Withdraw for: the Page's post only.
+    expect(await withdrawable(b.profile_id)).toEqual(new Set([fb.item_id]));
+  });
+});
+
+describe("approved for a sign-in posts no longer take", () => {
+  it("is a draft again, its approval ended, and the log says so", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { item_id, proposal_id } = await b.approved("instagram");
+    const offered = await b.draft("instagram");
+    const open = (await b.propose(offered.id)).created[0]!;
+    expect(await leftoverPostsOf(b.account_id, "instagram")).toEqual({
+      waiting: 1,
+      can_come_down: 0,
+    });
+    // Only what the owner had approved is counted; the one never decided goes without a word.
+    expect(await putBackForApproval({ accountId: b.account_id, platform: "instagram" })).toBe(1);
+    for (const id of [item_id, offered.id]) {
+      expect(await itemRow(id)).toMatchObject({
+        status: "drafted",
+        publish_proposal_id: null,
+        publish_approved_sha256: null,
+        paused_connection_id: null,
+      });
+    }
+    for (const id of [proposal_id, open.id]) {
+      const [row] = await db.select().from(proposals).where(eq(proposals.id, id));
+      expect(row!.status).toBe("expired");
+    }
+    const [line] = await db
+      .select()
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, b.profile_id));
+    expect(line).toMatchObject({
+      kind: "publish_asked_again",
+      detail: askedAgainLine("instagram", 1),
+    });
+    await b.run();
+    expect(creates()).toHaveLength(0);
+  });
+
+  it("another platform's, the same account's, and one that may be live are left alone", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram", "facebook"] });
+    const fb = await b.approved("facebook");
+    const ig = await b.approved("instagram");
+    const put = (keep?: string) =>
+      putBackForApproval({
+        accountId: b.account_id,
+        platform: "instagram",
+        ...(keep === undefined ? {} : { keep }),
+      });
+    expect(await put(b.connected.instagram!.account.platformUserId)).toBe(0);
+    await db
+      .update(contentItems)
+      .set({ status: "publishing" })
+      .where(eq(contentItems.id, ig.item_id));
+    expect(await put()).toBe(0);
+    expect((await itemRow(ig.item_id)).status).toBe("publishing");
+    expect((await itemRow(fb.item_id)).status).toBe("queued");
+  });
+
+  it("a run that had read it as approved can't send it once it is put back", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const gone = await b.approved("instagram");
+    const claim = (id: string) =>
+      dbPostingServiceBackend({ store: b.store }).claim(id, null, "instagram", {
+        started_at: new Date().toISOString(),
+        caption_sha256: "x",
+      });
+    await putBackForApproval({ accountId: b.account_id, platform: "instagram" });
+    expect(await claim(gone.item_id)).toBe(false);
+    expect((await itemRow(gone.item_id)).status).toBe("drafted");
+    const stands = await b.approved("instagram");
+    expect(await claim(stands.item_id)).toBe(true);
+  });
+
+  it("its line has one form for one post and one for more", () => {
+    expect(askedAgainLine("facebook", 1)).toMatch(/^1 post for Facebook needs approving again/);
+    expect(askedAgainLine("facebook", 4)).toMatch(/^4 posts for Facebook need approving again/);
   });
 });
 

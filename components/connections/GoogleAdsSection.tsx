@@ -24,17 +24,17 @@ import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
-import { heldAt, reasonAt } from "./fix";
+import { canSignIn, heldAt, reasonAt } from "./fix";
 import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
-import { RefusalSteps } from "./Refusal";
+import { Refusal } from "./Refusal";
+import { PickFailed, SignInRead } from "./SignInRead";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences, storedDay } from "./words";
 
 export interface GoogleAdsView {
   label: string;
   configured: boolean;
-  missing: string[];
   access_level: "test" | "explorer" | "basic" | "standard" | null;
   consent: string[];
   scope: string;
@@ -49,6 +49,8 @@ export interface GoogleAdsView {
   account: { name: string; customer_id: string; currency: string } | null;
   last_read: { at: string; error: string | null } | null;
   pick: { id: string; name: string; currency: string; manager: boolean }[] | null;
+  /** Why the list to pick from didn't come: a code of lib/google-ads/reasons. */
+  pick_error: string | null;
 }
 
 function readReturn(): { kind: string; reason: string | null } | null {
@@ -91,6 +93,7 @@ export function GoogleAdsSection({
 }) {
   const { t, locale } = useCn("connections.googleAds");
   const { t: tg } = useCn("connections.google");
+  const { t: tw } = useCn("connections.write");
   const { t: tc } = useCn();
   const said = useSaid();
   const steps = useSteps();
@@ -116,8 +119,9 @@ export function GoogleAdsSection({
     if (back === null) return;
     clearReturn();
     if (back.kind === "connected") setNotice(connectedNow());
-    else if (back.kind === "pick") setNotice(t("signedInPick"));
-    else if (back.kind === "cancelled") {
+    else if (back.kind === "pick") {
+      if (view.pick !== null) setNotice(t("signedInPick"));
+    } else if (back.kind === "cancelled") {
       setNotice(tg("youCancelled"));
     } else {
       // A code from the closed set, never text from the URL.
@@ -127,6 +131,9 @@ export function GoogleAdsSection({
   }, []);
 
   const c = view.connection;
+  // One that stopped is signed in to again in place; the button at the top is the way.
+  const grantable = canSignIn(c);
+  const signInAgain = c !== null && heldAt(c.status, c.last_error) === "sign_in" && grantable;
   const confirmed = consentWordMatches(typed);
   /** Google lets ScaleX into real ad accounts; not stated counts as not yet. */
   const realAccounts = view.access_level !== null && view.access_level !== "test";
@@ -179,11 +186,18 @@ export function GoogleAdsSection({
     }
   };
 
-  const granting = c === null && view.pick === null && view.configured && open;
-  if (c === null && !view.configured) return <NotAvailable titleId={TITLE} label={view.label} />;
+  const granting = grantable && view.pick === null && view.configured && open;
+  if (c === null && !view.configured)
+    return (
+      <NotAvailable
+        titleId={TITLE}
+        label={view.label}
+        meanwhile={tc("panel.meanwhile.google_ads")}
+      />
+    );
 
   const consent = (
-    <ConsentFold of="google_ads" open={c === null && open}>
+    <ConsentFold of="google_ads" open={grantable && open}>
       <p className="cn-note">{t("nothingWritten")}</p>
       {c !== null && <p className="cn-note">{t("revokeNote")}</p>}
       <p className="cn-note">{t("whatItCanDo")}</p>
@@ -196,7 +210,7 @@ export function GoogleAdsSection({
         ))}
       </ul>
       <ConsentRecord lines={view.consent} />
-      {c === null && <p className="cn-note">{tg("googleScreen")}</p>}
+      {grantable && <p className="cn-note">{tg("googleScreen")}</p>}
     </ConsentFold>
   );
   return (
@@ -209,15 +223,15 @@ export function GoogleAdsSection({
           none={tg("notGranted")}
           locale={locale}
         >
-          {c === null && view.pick === null && view.configured && (
+          {grantable && view.pick === null && view.configured && (
             <button
               type="button"
-              className="prop-btn"
+              className={signInAgain && !open ? "prop-btn cn-lead" : "prop-btn"}
               aria-expanded={open}
               aria-controls="cn-grant-gads"
               onClick={() => setOpen(!open)}
             >
-              {open ? tg("close") : tg("connect")}
+              {open ? tg("close") : c === null ? tg("connect") : tw("reconnect")}
             </button>
           )}
         </ChangeHead>
@@ -243,17 +257,22 @@ export function GoogleAdsSection({
                 </dl>
                 {c.last_error && (
                   <div className="cn-wrong">
-                    <RefusalSteps
+                    <Refusal
                       id="google_ads"
                       platform="Google Ads"
                       text={c.last_error}
                       status={c.status}
-                      point={heldAt(c.status, c.last_error)}
-                      written={<SignInSteps id="google_ads" platform="Google" />}
+                      // Signing in again is the button at the top.
+                      point={signInAgain ? null : heldAt(c.status, c.last_error)}
+                      onStep={showStep}
                     />
                   </div>
                 )}
-                <div className="cn-acts">
+                <SignInRead
+                  provider="google_ads"
+                  quiet={c.status !== "connected" || confirmRevoke}
+                  onRead={onChanged}
+                >
                   {confirmRevoke ? (
                     <>
                       <span className="cn-note">{t("revokeAsk")}</span>
@@ -283,10 +302,20 @@ export function GoogleAdsSection({
                       {tg("revoke")}
                     </button>
                   )}
-                </div>
+                </SignInRead>
               </div>
             )}
-            {c === null && view.pick !== null && (
+            {grantable && view.pick_error !== null && (
+              <PickFailed
+                why={t(
+                  isGoogleAdsReason(view.pick_error)
+                    ? `reason.${view.pick_error}`
+                    : "reason.generic",
+                )}
+                again={view.pick_error === "start_again" ? null : onChanged}
+              />
+            )}
+            {grantable && view.pick !== null && (
               <div className="cn-wp-detail">
                 <p className="cn-sub">{t("pickTitle")}</p>
                 <ul className="cn-list">
@@ -368,7 +397,7 @@ export function GoogleAdsSection({
             {error !== null && (
               <div role="alert">
                 <p className="cn-error">{error}</p>
-                {c === null && <FixNote id="google_ads" point={fix} onStep={showStep} />}
+                {grantable && <FixNote id="google_ads" point={fix} onStep={showStep} />}
               </div>
             )}
             {notice !== null && (

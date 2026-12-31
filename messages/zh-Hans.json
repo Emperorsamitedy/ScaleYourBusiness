@@ -97,7 +97,7 @@
       "charts": "图表"
     },
     "count": {
-      "paused": "{count} 个已暂停",
+      "fixing": "{count} 个待修复",
       "questions": "还有 {count, plural, other {# 个问题}}未回答"
     },
     "role": {
@@ -121,7 +121,7 @@
       "name": "通知",
       "count": "{count, plural, =0 {通知。没有需要您处理的事项} other {通知。有 # 项需要您处理}}",
       "decisions": "{count, plural, other {# 项决定待处理}}",
-      "paused": "{count, plural, other {# 个连接已暂停}}",
+      "fixing": "{count, plural, other {# 个连接需要修复}}",
       "support": "{count, plural, other {# 张客户支持工单待处理}}",
       "empty": "没有需要您处理的事项。",
       "reading": "正在读取…",
@@ -418,7 +418,7 @@
       "removeFailed": "文件没有删除。请重试。",
       "off": "这里暂时还不能添加文件。请跳过这个问题，以后仍可回答。",
       "signIn": "文件保存在您的账户中。请先跳过，等您的企业保存到账户后再添加。",
-      "statement": "这看起来是银行对账单。ScaleX 可以在<a>连接</a>中读取。",
+      "statement": "这看起来是银行对账单。ScaleX 可以在<a>已连接的平台</a>中读取。",
       "stock": "这看起来是库存清单。ScaleX 可以在<a>库存</a>中读取。",
       "again": "重试",
       "why": {
@@ -752,7 +752,7 @@
       "on": "日期",
       "close": "关闭",
       "sheet": "打开事实表",
-      "connections": "打开连接"
+      "connections": "打开“已连接的平台”"
     }
   },
   "voice": {
@@ -1664,7 +1664,7 @@
       "thinRule": "天数太少，无法判断：最近 {of} 天中 Lex 只有不到 {min} 天的数据，还不知道什么是正常水平。",
       "driftRule": "上升或下降：连续 {days} 天或更久超出正常范围。Lex 会记下来，但观察期间不做任何改动。",
       "connect": "连接您的收款、收银机、网店、分析工具或广告，Lex 每天都会读取其中整个企业的数字。<a>已连接的平台</a>",
-      "noDaily": "还没有每日数字，会在下一次同步时到来。",
+      "noDaily": "还没有每日数字，会在下一次读取时到来。",
       "col": {
         "from": "读取自",
         "days": "已读取天数",
@@ -2360,28 +2360,33 @@
     },
     "status": {
       "connected": "已连接",
-      "paused": "已暂停",
-      "failed": "失败",
-      "disconnected": "已断开"
+      "notConnected": "未连接",
+      "needsFixing": "需要修复",
+      "unavailable": "尚不可用",
+      "readFailed": "上次读取失败",
+      "notRead": "尚未读取",
+      "notReading": "还没有开始读取",
+      "highest": "已授予最高权限",
+      "more": "授予更多权限"
     },
     "banner": {
       "see": "您可以看到连接了什么。",
       "seeAndRead": "您可以看到连接了什么，并且现在就可以重新读取其中任何一项。",
-      "readAgainGroup": "立即重新读取",
+      "readAgainGroup": "立即读取",
       "readingOne": "正在读取 {label}…",
-      "readAgain": "立即重新读取 {label}"
+      "readAgain": "立即读取 {label}"
     },
     "sync": {
-      "didntRun": "同步没有运行。",
-      "locked": "{label} 已有一次同步正在运行。",
+      "didntRun": "没有读取任何内容。",
+      "locked": "{label} 已经在读取中。",
       "reading": "正在读取 {label}。{count, plural, =0 {还没有数据。} other {目前已读取 # 个每日数字。}}",
       "working": "{label} 已读取。正在计算有哪些变化。",
-      "done": "{label} 已同步。{count, plural, other {已读取 # 个每日数字。}}",
-      "failed": "{label} 没有同步成功。{reason}",
+      "done": "{label} 已读取。{count, plural, other {已读取 # 个每日数字。}}",
+      "failed": "{label} 没有读取成功。{reason}",
       "noReason": "没有给出原因。"
     },
     "pageSetup": {
-      "label": "授予写入权限之前",
+      "label": "还没有公共主页？",
       "title": {
         "todo": "还没有 Facebook 公共主页或 Instagram 专业账户？",
         "done": "您的公共主页已连接",
@@ -2402,8 +2407,8 @@
         "open": "打开 Instagram 的官方指南"
       },
       "step3": {
-        "title": "回到这里，授予 ScaleX 写入权限",
-        "lede": "使用本页面上的发布卡片。之后 ScaleX 会读取 Meta 向它显示了哪些公共主页，以及您的公共主页是否关联了 Instagram 账户。它永远看不到您的密码。"
+        "title": "回到这里，在同一行中连接它",
+        "lede": "之后 ScaleX 会读取 Meta 向它显示了哪些公共主页，以及您的公共主页是否关联了 Instagram 账户。它永远看不到您的密码。"
       },
       "newTab": "（在新标签页中打开）",
       "row": {
@@ -2544,18 +2549,20 @@
       "yoursCount": "已连接 {connected, number} / {total, number}",
       "yoursDone": "全部已连接",
       "unread": "暂时无法检查这个平台。请稍后再试。",
-      "files": "您自己的文件"
+      "files": "您自己的文件",
+      "testOnly": "目前只能连接 Google 的测试广告账户",
+      "meanwhile": {
+        "google_business_reviews": "在此之前，请转发 Google 的评价邮件，或在“评价”中粘贴评价",
+        "google_ads": "在此之前，ScaleX 使用您回答中的广告花费",
+        "tiktok_ads": "在此之前，ScaleX 使用您回答中的广告花费"
+      },
+      "whatsapp": "在 WhatsApp 上接收每周摘要"
     },
     "change": {
       "title": "允许 ScaleX 进行更改",
       "titleBoth": "允许 ScaleX 读取和更改",
-      "rest": "允许其余部分",
       "also": "经您批准可以更改",
-      "only": "可以更改，尚未读取",
-      "nothingMore": "已允许全部所需权限",
-      "readsNothingMore": "只读取，无需更多权限",
-      "optionalLeft": "{count, plural, other {# 项可选权限尚未允许}}",
-      "optionalHow": "尚未允许。如需允许，请断开连接后重新连接：",
+      "optionalHow": "如需授予更多权限，请断开连接后重新连接，并加上这一项：",
       "through": "Instagram 与您的 Facebook 公共主页一起连接。",
       "openFacebook": "打开 Facebook",
       "does": {
@@ -2599,15 +2606,14 @@
       "checked": "已核查",
       "checkedReported": "{label} 报告的权限正是这些，我也逐一核查过：这里的任何权限都无法更改您这边的任何内容。",
       "checkedProbed": "这些读取已经过测试，可以正常使用。{label} 无法告诉任何应用这个密钥还允许做什么。",
-      "lastSync": "上次同步",
+      "lastSync": "上次读取",
       "never": "从未",
       "history": "历史",
       "carts": "购物车",
-      "cartsRead": "在同一个 read_orders 权限下，我还会读取未完成的结账及其中的商品。",
-      "cartsCustomers": "有了 read_customers，我还会读取每个购物车的购物者邮箱及其邮件营销设置。购物车只保留一份经过哈希处理、无法还原的副本。Shopify 标记为已订阅的购物者会连同邮箱成为联系人，您可以删除他们。",
-      "cartsNoCustomers": "Shopify 只会把谁留下了购物车告诉有权读取您客户的应用。添加可选的 read_customers，我就会把购物车与您的联系人匹配；没有它，就不会匹配任何购物车。",
-      "syncing": "正在同步…",
-      "syncNow": "立即同步",
+      "cartsRead": "我会读取未完成的结账及其中的商品。",
+      "cartsCustomers": "我还会读取每个购物车的购物者邮箱及其邮件营销设置。购物车只保留一份经过哈希处理、无法还原的副本。Shopify 标记为已订阅的购物者会连同邮箱成为联系人，您可以删除他们。",
+      "syncing": "正在读取…",
+      "syncNow": "立即读取",
       "hideMatching": "隐藏匹配",
       "matchProducts": "匹配产品",
       "matchChannels": "匹配渠道",
@@ -2616,11 +2622,30 @@
       "keepIt": "保留",
       "disconnect": "断开连接",
       "disconnected": "{label} 已断开。ScaleX 的访问权限已删除。已读取的数字会保留。",
-      "disconnectFailed": "断开未成功。"
+      "disconnectFailed": "断开未成功。",
+      "tryAgain": "重试",
+      "stockRead": "上次读取库存",
+      "stockTooMany": "商品数量超过 ScaleX 一次能读取的上限。",
+      "stockUnfinished": "上次读取未完成。ScaleX 会自动重试。",
+      "disconnectedNav": "NAV 已断开，ScaleX 的访问权限已删除。请在 Online Számla 中也删除该技术用户。",
+      "whoLeft": {
+        "title": "谁留下了购物车",
+        "version": "在 Shopify 的 Dev Dashboard 中打开您的应用，再依次打开 <b>Versions</b> 和 <b>Create version</b>。添加 <b>read_customers</b>，让它能看到您的客户，然后按 <b>Release</b>。",
+        "accept": "在您店铺的后台打开一次该应用，并接受更改。",
+        "email": "在该应用的 <b>Settings</b> 中，按受保护数据旁的 <b>Manage</b>。选择 <b>Email</b>，再按 <b>Request access</b>。",
+        "read": "在这里按<b>立即读取</b>。",
+        "withheld": "Shopify 尚未允许读取购物者的邮箱。在您应用的 <b>Settings</b> 中，按受保护数据旁的 <b>Manage</b>，并选择 <b>Email</b>。然后在这里按<b>立即读取</b>。",
+        "oneButton": "用这种登录方式，Shopify 不会告知谁留下了购物车。如需加上，请断开连接，再用您自己应用的密钥连接。"
+      },
+      "there": {
+        "shopify": "请在 Shopify 中也卸载 ScaleX 用来读取的应用。如果您另有一个用于更改的应用，请保留它。",
+        "stripe": "请在 Stripe 中也删除您为 ScaleX 创建的密钥。",
+        "woocommerce": "请在 WooCommerce 中也删除您为 ScaleX 创建的密钥。"
+      }
     },
     "history": {
-      "notSynced": "尚未同步。第一次同步会读取最近 {days, plural, other {# 天}}的数据。",
-      "never": "从未同步。",
+      "notSynced": "尚未读取。第一次读取包含最近 {days, plural, other {# 天}}的数据。",
+      "never": "从未读取。",
       "upToDate": "已更新至 {day}，涵盖最近 {days, plural, other {# 天}}。",
       "readThrough": "已读取至 {day}，占最近 {days, plural, other {# 天}}的 {share}。"
     },
@@ -2845,7 +2870,8 @@
       },
       "stripe": {
         "key": {
-          "label": "受限密钥"
+          "label": "受限密钥",
+          "placeholder": "rk_live_…"
         }
       },
       "shopify": {
@@ -2976,18 +3002,11 @@
         "google_business_reviews": "Google 商家资料",
         "shopify_write": "Shopify 店铺修改"
       },
-      "status": {
-        "connected": "已连接",
-        "paused": "已暂停",
-        "failed": "失败",
-        "disconnected": "已断开"
-      },
       "notGranted": "尚未允许",
       "grant": "允许",
       "allows": "这会允许什么",
       "close": "关闭",
       "reconnect": "重新连接",
-      "disconnect": "断开连接",
       "disconnecting": "正在断开…",
       "cancel": "取消",
       "checking": "正在核查…",
@@ -3191,26 +3210,23 @@
         "note": "Meta 按层级限制 ScaleX 每小时可以对这个广告账户进行的调用次数。这足够一家企业使用，但不足以服务大量客户。每当 Meta 报告已用掉限额的 {share}，ScaleX 就会等到下一次运行。更高的限额需要通过 Meta 的审核；一旦在 {days, plural, other {# 天}}内累计 {calls, plural, other {# 次成功调用}}，ScaleX 就会提出申请。"
       },
       "onRecord": "存档的英文原文",
-      "earlier": "这项权限的范围比现在的小。要允许其余部分，请断开连接后重新授予。"
+      "earlier": "这项权限的范围比现在的小。要允许其余部分，请断开连接后重新授予。",
+      "pausedDefaultShop": "Shopify 已不再接受这个连接。重新连接后，ScaleX 会从中断的地方继续。",
+      "stops": {
+        "meta_publish": "ScaleX 不再向您的公共主页及其 Instagram 发布，也不再为它制作新广告。已有的帖子会保留。",
+        "meta_ads": "ScaleX 不再更改您的广告。正在投放的广告会继续投放。",
+        "shopify_write": "ScaleX 不再更改您的店铺。已做的更改会保留。"
+      }
     },
     "email": {
       "aria": "营销活动邮件",
       "label": "营销活动邮件",
-      "status": {
-        "connected": "已连接",
-        "paused": "已暂停",
-        "failed": "失败",
-        "disconnected": "已断开"
-      },
-      "notGranted": "未授予",
-      "grant": "允许",
+      "grant": "连接",
       "close": "关闭",
-      "disconnect": "断开连接",
-      "disconnecting": "正在断开…",
       "unreachable": "我无法连接服务器。请重试。",
       "connectFailed": "连接未成功。",
       "disconnectFailed": "断开未成功。",
-      "granted": "营销活动邮件已授予，您的同意已记录在案。",
+      "granted": "营销活动邮件已连接，您的同意已记录在案。",
       "disconnected": "营销活动邮件已断开。不会再发送任何邮件。",
       "fact": {
         "sentAs": "发件人",
@@ -3228,17 +3244,17 @@
       "repliesTo": "回复发送至（一个您会查看的地址）",
       "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
       "recording": "正在记录…",
-      "allow": "允许营销活动邮件",
+      "allow": "连接营销活动邮件",
       "nothingSent": "授予会记录您的同意。在您批准一个营销活动以及邮件本身之前，不会发送任何内容，而且每位收件人都会在发送那一刻再次核查。",
       "how": {
         "body": "您不需要为此向 ScaleX 提供任何密码或密钥。每个营销活动只发送给明确同意接收您消息的客户，每一位都会在发送那一刻再次核查；每封邮件都附有自己的退订链接，一经点击立即生效，且永久有效。"
       },
-      "realSendsOff": "{label} 已关闭，直到为期两周的无人值守测试完成为止。没有发送任何内容；此项仍保持已批准状态。开启后，它会在第一次运行时发出。",
+      "realSendsOff": "{label} 目前已关闭。没有发送任何内容；此项仍保持已批准状态。开启后，它会在第一次运行时发出。",
       "sharedSender": "目前，营销活动邮件和 ScaleX 自己的登录邮件从同一个发件地址发出。如果某个营销活动招致大量垃圾邮件投诉，登录邮件也可能被延缓。",
       "senderBelow": "您在下方填写的名称和地址"
     },
     "google": {
-      "label": "Google 商家资料评价",
+      "label": "Google 商家资料",
       "status": {
         "connected": "已连接",
         "paused": "已暂停",
@@ -3252,22 +3268,22 @@
       "keepIt": "保留",
       "unreachable": "我无法连接服务器。请重试。",
       "connectFailed": "连接未成功。",
-      "revokeFailed": "撤销未成功。",
+      "revokeFailed": "断开未成功。",
       "connected": "Google 商家资料已连接，您的同意已记录在案。",
       "signedInPick": "已使用 Google 登录。请选择 ScaleX 应读取的地点。",
       "youCancelled": "您在 Google 的页面上取消了。没有连接任何内容。",
       "nothingConnected": "没有连接任何内容。",
-      "revoked": "已撤销。ScaleX 对 Google 的访问权限已删除，读取已停止。",
+      "revoked": "已断开。ScaleX 对 Google 的访问权限已删除，读取已停止。",
       "fact": {
         "location": "地点",
         "lastRead": "上次读取",
-        "notYet": "尚未读取：ScaleX 每天读取一次"
+        "notYet": "尚未读取"
       },
       "revokeAsk": "ScaleX 将停止读取您的 Google 评价。",
-      "revoking": "正在撤销…",
-      "yesRevoke": "是的，撤销",
-      "revoke": "撤销",
-      "revokeNote": "撤销会立即删除 ScaleX 在这里的访问权限，ScaleX 也会停止读取。已读取的评价会保留在“评价”中，直到您移除它们或保留满一年。如需同时在 Google 那边移除 ScaleX，请打开您 Google 账户的“安全性”页面，然后打开其中的第三方连接。",
+      "revoking": "正在断开…",
+      "yesRevoke": "是的，断开",
+      "revoke": "断开连接",
+      "revokeNote": "断开连接会立即删除 ScaleX 在这里的访问权限，ScaleX 也会停止读取。已读取的评价会保留在“评价”中，直到您移除它们或保留满一年。如需同时在 Google 那边移除 ScaleX，请打开您 Google 账户的“安全性”页面，然后打开其中的第三方连接。",
       "pickTitle": "选择 ScaleX 读取的地点",
       "recording": "正在记录…",
       "readLocation": "读取这个地点的评价",
@@ -3282,7 +3298,7 @@
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 Google 发送任何内容。",
         "unavailable": "从 Google 读取评价尚未设置。",
         "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
-        "already_connected": "Google 商家资料已经连接。请先撤销它，再连接另一个。",
+        "already_connected": "Google 商家资料已经连接。请先断开它，再连接另一个。",
         "start_again": "这次 Google 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 Google 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "google_error": "Google 登录没有完成。没有连接任何内容。",
@@ -3296,7 +3312,7 @@
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "Google 登录没有完成。没有连接任何内容。"
       },
-      "earlier": "这项权限仅限读取。要同时允许回复和修改营业时间，请先撤销，再重新连接。"
+      "earlier": "这项权限仅限读取。要同时允许回复和修改营业时间，请先断开，再重新连接。"
     },
     "import": {
       "unreachable": "我无法连接服务器。请重试。",
@@ -3335,7 +3351,7 @@
       "label": "导入预约 · 只读取一次，不回写任何内容",
       "title": "您的预约，来自任何预约系统",
       "lastImport": "上次导入 {day} · {platform}",
-      "lede": "Fresha、Mindbody、Booksy、SimplyBook.me、Timely 以及大多数其他系统都无法连接，但它们都能导出您的预约。请把预约导出为 CSV，并把文件交给我。我会读取日期、发生了什么、服务项目、员工和价格。我为每位客人保留一个单向编码，以便知道谁再次光顾。我从不保留他们的姓名、邮箱或电话号码。如果您使用 Square Appointments，请改为在上方连接 Square，并授予它的两项预约权限。",
+      "lede": "Fresha、Mindbody、Booksy、SimplyBook.me、Timely 以及大多数其他系统都无法连接，但它们都能导出您的预约。请把预约导出为 CSV，并把文件交给我。我会读取日期、发生了什么、服务项目、员工和价格。我为每位客人保留一个单向编码，以便知道谁再次光顾。我从不保留他们的姓名、邮箱或电话号码。",
       "measuresSub": "{source} · {from} 至 {to}",
       "source": {
         "import": "您的预约导出文件",
@@ -3409,7 +3425,8 @@
       },
       "unknownStatuses": "我不认识的状态：{list}。我不会猜测它们的含义。",
       "unknownStatus": "“{word}”（{count}）",
-      "listSep": "、"
+      "listSep": "、",
+      "square": "Square Appointments 可以直接连接：<a>前往 Square</a>。"
     },
     "tiktok": {
       "label": "发布到 TikTok",
@@ -3420,16 +3437,15 @@
         "disconnected": "已断开"
       },
       "notGranted": "未连接",
-      "notSetUpYet": "尚不可用",
       "connect": "连接",
       "close": "关闭",
       "keepIt": "保留",
       "unreachable": "我无法连接到服务器。请重试。",
-      "revokeFailed": "撤销没有成功。",
+      "revokeFailed": "断开未成功。",
       "connected": "发布到 TikTok 已连接，您的同意已记录在案。",
       "youCancelled": "您在 TikTok 的页面上取消了。没有连接任何内容。",
-      "revoked": "已撤销。ScaleX 对 TikTok 的访问权限已在这里删除，并已请求 TikTok 也将其撤销。",
-      "revokedHereOnly": "已在这里撤销。TikTok 没有确认它也撤销了 ScaleX 的访问权限，请在 TikTok 应用中查看。",
+      "revoked": "已断开。ScaleX 对 TikTok 的访问权限已在这里删除，并已请求 TikTok 也将其移除。",
+      "revokedHereOnly": "已在这里断开。TikTok 没有确认它也移除了 ScaleX 的访问权限，请在 TikTok 应用中查看。",
       "fact": {
         "account": "TikTok 账户",
         "whoSees": "谁能看到帖子",
@@ -3442,10 +3458,10 @@
         "privateAccount": "此外，除非 TikTok 账户本身设为私密，否则 TikTok 会拦截 ScaleX 的每条帖子。如需在审核前测试，请连接一个备用账户，而不是店铺自己的账户，让店铺账户保持公开。"
       },
       "revokeAsk": "ScaleX 将停止向 TikTok 发布。已经发布的帖子会保留。",
-      "revoking": "正在撤销…",
-      "yesRevoke": "是的，撤销",
-      "revoke": "撤销",
-      "revokeNote": "撤销会立即在这里删除 ScaleX 的访问权限，并请求 TikTok 也将其撤销。已经在 TikTok 上的帖子会保留。如需在 TikTok 一侧查看，请打开“设置和隐私”，然后“安全与权限”，再到“应用和服务权限”。",
+      "revoking": "正在断开…",
+      "yesRevoke": "是的，断开",
+      "revoke": "断开连接",
+      "revokeNote": "断开连接会立即在这里删除 ScaleX 的访问权限，并请求 TikTok 也将其移除。已经在 TikTok 上的帖子会保留。如需在 TikTok 一侧查看，请打开“设置和隐私”，然后“安全与权限”，再到“应用和服务权限”。",
       "tiktokScreen": "随后 TikTok 会显示它自己的页面，询问发布视频、您的基本资料和您的公开视频。请允许，然后回到这里。",
       "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
       "opening": "正在打开 TikTok…",
@@ -3457,7 +3473,7 @@
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "发布到 TikTok 尚未设置。",
         "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
-        "already_connected": "发布到 TikTok 已经连接。请先撤销它，再连接另一个账户。",
+        "already_connected": "发布到 TikTok 已经连接。请先断开它，再连接另一个账户。",
         "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "tiktok_error": "TikTok 登录没有完成。没有连接任何内容。",
@@ -3466,21 +3482,22 @@
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "TikTok 登录没有完成。没有连接任何内容。"
       },
-      "readback": "为了查看您公开帖子的表现，同一次登录还会读取："
+      "readback": "为了查看您公开帖子的表现，同一次登录还会读取：",
+      "postsForNow": "在 TikTok 审核完 ScaleX 之前，您批准的视频只会发布到设为私密的账户，而且只有您能看到。"
     },
     "tiktokAds": {
-      "label": "TikTok 广告管理",
-      "connected": "TikTok 已连接，您的同意已记录在案。",
+      "label": "TikTok Ads",
+      "connected": "TikTok Ads 已连接，您的同意已记录在案。",
       "youCancelled": "您在 TikTok 的页面上取消了。没有连接任何内容。",
-      "revoked": "已撤销。ScaleX 对 TikTok 的访问权限已在此删除，读取和更改都已停止。",
+      "revoked": "已断开。ScaleX 对 TikTok 的访问权限已在此删除，读取和更改都已停止。",
       "whyOne": "TikTok 只给一个应用一份权限清单，所以读取您的营销活动和更改它们是绑在一起的。ScaleX 把两者作为这一项同意来持有：每天读取一次，只有在您批准提案后才更改营销活动。",
       "fact": {
         "adAccounts": "广告账户",
         "lastRead": "上次读取",
-        "notYet": "尚未读取：ScaleX 每天读取一次"
+        "notYet": "尚未读取"
       },
       "revokeAsk": "ScaleX 将停止读取您的 TikTok 营销活动，也无法再更改它们。",
-      "revokeNote": "撤销会立即删除 ScaleX 在此处的访问权限。已读取的数据会保留。若要在 TikTok 一侧也移除 ScaleX，请将 ScaleX 的应用从您 TikTok 广告账户的已授权应用中移除。",
+      "revokeNote": "断开连接会立即删除 ScaleX 在此处的访问权限。已读取的数据会保留。若要在 TikTok 一侧也移除 ScaleX，请将 ScaleX 的应用从您 TikTok 广告账户的已授权应用中移除。",
       "tiktokScreen": "TikTok 随后会显示 ScaleX 的应用及这些权限，并通过电子邮件向您发送验证码，以确认是您本人。请允许，然后回到这里。",
       "typeToConfirm": "如需确认，请输入 <b>{phrase}</b>",
       "opening": "正在打开 TikTok…",
@@ -3497,17 +3514,17 @@
       "close": "关闭",
       "keepIt": "保留",
       "unreachable": "我无法连接服务器。请重试。",
-      "revokeFailed": "撤销未成功。",
-      "revoking": "正在撤销…",
-      "yesRevoke": "是的，撤销",
-      "revoke": "撤销",
+      "revokeFailed": "断开未成功。",
+      "revoking": "正在断开…",
+      "yesRevoke": "是的，断开",
+      "revoke": "断开连接",
       "reason": {
         "start_here": "请从 ScaleX 的“已连接的平台”页面，用那里的按钮开始 TikTok 登录。没有向 TikTok 发送任何内容。",
         "signed_out": "请先登录 ScaleX，然后再次连接 TikTok。",
         "owner_only": "只有所有者才能授予或收回这项权限。没有向 TikTok 发送任何内容。",
         "unavailable": "TikTok Ads 尚未设置。",
         "phrase": "确认词不匹配。请按显示的内容输入，然后重新开始。",
-        "already_connected": "TikTok 已经连接。请先撤销，再重新连接。",
+        "already_connected": "TikTok Ads 已经连接。请先断开，再重新连接。",
         "start_again": "这次 TikTok 登录已过期或已被使用。请从“已连接的平台”重新开始。",
         "foreign": "这次 TikTok 登录是从另一个 ScaleX 账户发起的。请以该账户登录 ScaleX，或重新开始。",
         "tiktok_error": "TikTok 登录未完成。没有连接任何内容。",
@@ -3519,11 +3536,16 @@
         "tiktok_refused": "TikTok 拒绝了这次登录。没有连接任何内容。",
         "internal": "我们这边出了问题。没有连接任何内容。",
         "generic": "TikTok 登录未完成。没有连接任何内容。"
-      }
+      },
+      "signedInPick": "已用 TikTok 登录。请选择 ScaleX 要读取的广告账户。",
+      "pickTitle": "选择这家企业的广告账户",
+      "pickMost": "最多 {max} 个。",
+      "connectPicked": "连接所选账户",
+      "onlyThese": "ScaleX 只读取这些账户。"
     },
     "googleAds": {
       "label": "Google Ads",
-      "whatItCanDo": "Google 的权限也能更改您的营销活动、预算和广告。ScaleX 每天用它读取一次您的花费和效果，只有通过您批准的提案才会更改任何内容。您可以随时撤销。",
+      "whatItCanDo": "Google 的权限也能更改您的营销活动、预算和广告。ScaleX 每天用它读取一次您的花费和效果，只有通过您批准的提案才会更改任何内容。您可以随时断开。",
       "accessLevel": {
         "test": "仅限测试账户。Google 尚未批准 ScaleX 使用真实广告账户，因此在批准之前，真实账户会被拒绝。"
       },
@@ -3531,10 +3553,10 @@
         "account": "广告账户"
       },
       "revokeAsk": "ScaleX 将停止读取您的 Google Ads，也无法在那里更改任何内容。",
-      "revokeNote": "撤销会立即删除 ScaleX 在这里的访问权限。已读取的花费保留在您的数字中。若要在 Google 那边也移除 ScaleX，请打开您的 Google 账户的“安全性”页面，然后进入第三方连接。",
+      "revokeNote": "断开连接会立即删除 ScaleX 在这里的访问权限。已读取的花费保留在您的数字中。若要在 Google 那边也移除 ScaleX，请打开您的 Google 账户的“安全性”页面，然后进入第三方连接。",
       "connected": "Google Ads 已连接，您的同意已记录在案。",
       "signedInPick": "已用 Google 登录。请选择 ScaleX 应读取的广告账户。",
-      "revoked": "已撤销。ScaleX 对 Google Ads 的访问已删除：不会读取或更改任何内容。",
+      "revoked": "已断开。ScaleX 对 Google Ads 的访问已删除：不会读取或更改任何内容。",
       "pickTitle": "选择广告账户",
       "managerNote": "经理账户：ScaleX 连接的是广告账户本身",
       "connectAccount": "连接这个广告账户",
@@ -3542,7 +3564,7 @@
       "nothingWritten": "连接会记录您的同意，ScaleX 每天读取一次您的花费。在您批准提案之前，Google Ads 上什么都不会改变。",
       "reason": {
         "unavailable": "Google Ads 尚未设置。",
-        "already_connected": "Google Ads 已连接。请先撤销，才能连接另一个账户。",
+        "already_connected": "Google Ads 已连接。请先断开，再连接另一个账户。",
         "scope": "Google 没有恰好授予 ScaleX 请求的那一项权限。请在 Google 的页面上允许 Google Ads 权限，然后重试。",
         "no_accounts": "Google 没有为该 Google 账户向 ScaleX 显示任何 Google Ads 账户。请用有权访问您广告的账户登录，然后重试。",
         "managers_only": "该 Google 账户只能访问经理账户。ScaleX 连接的是广告账户本身：请让您的 Google 账户能够访问它，然后重试。",
@@ -3586,7 +3608,7 @@
         "undo": "撤下帖子",
         "noUndo": "只能在 Instagram 应用中进行"
       },
-      "trade": "使用 Instagram 登录不需要 Facebook 主页，但 Instagram 不允许 ScaleX 删除这样发布的帖子。通过 Facebook，ScaleX 可以再撤下帖子。",
+      "trade": "使用 Instagram 登录不需要 Facebook 主页，但 Instagram 不允许 ScaleX 删除这样发布的帖子。通过您自己在 Meta 的 Facebook 登录，ScaleX 可以再撤下帖子。",
       "disconnectAsk": "ScaleX 将停止通过这种方式向 Instagram 发布。已经发布的帖子会保留。",
       "disconnecting": "正在断开…",
       "yesDisconnect": "是的，断开",
@@ -3617,7 +3639,8 @@
         "s2": "选择<b>切换为专业账户</b>，然后选择<b>企业</b>。私密账户会变为公开。",
         "s3": "在 ScaleX 的 Meta 应用处于测试阶段时，ScaleX 团队会先把您的账户添加为 Instagram 测试人员。请在 Instagram 的设置中接受邀请。",
         "s4": "选择<b>使用 Instagram 登录并允许发布</b>，然后在 Instagram 自己的页面上登录并允许发布。ScaleX 永远看不到密码。"
-      }
+      },
+      "noResults": "ScaleX 不会读取以这种方式发布的帖子的效果。"
     },
     "group": {
       "connected": "已连接"
@@ -3761,7 +3784,7 @@
     },
     "keyKind": {
       "right": "密钥类型正确。",
-      "test": "这个密钥来自 Stripe 的沙盒，只能显示测试销售。",
+      "test": "这个密钥来自 Stripe 的沙盒，那里的付款是虚构的。请在正式账户中创建一个。",
       "back": "返回第 {step} 步",
       "is": {
         "stripe_full": "这是 Stripe 的完全访问密钥，可以动用资金。ScaleX 不接受它。",
@@ -3790,7 +3813,6 @@
       }
     },
     "fix": {
-      "needs": "需要修复",
       "step": "第 {step} 步可以解决这个问题。",
       "show": "查看第 {step} 步",
       "newKey": "断开并输入新密钥"
@@ -3809,9 +3831,9 @@
         "instagram": "从现在起，您批准的帖子会自动发布。",
         "own_app_meta_publish": "从现在起，您批准的帖子会自动发布。",
         "tiktok_publish": "从现在起，您批准的视频会自动发布。",
-        "tiktok_ads": "您的支出和成效将在一天内读取，之后每天读取一次。",
-        "google_ads": "您的支出和成效将在一天内读取，之后每天读取一次。",
-        "google_business_reviews": "您的评价将在一天内读取，之后每天读取一次。",
+        "tiktok_ads": "正在读取您的支出和成效，之后每天读取一次。",
+        "google_ads": "正在读取您的支出和成效，之后每天读取一次。",
+        "google_business_reviews": "正在读取您的评价，之后每天读取一次。",
         "own_app_meta_ads": "从现在起，您批准的广告更改会自动为您完成。",
         "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。",
         "instagram_service": "从现在起，您批准的帖子会自动发布。",
@@ -4412,7 +4434,7 @@
         "balance": {
           "name": "只允许读取一项",
           "expect": "一个很长的列表，每行都是 <b>None</b>，上方有搜索框。",
-          "do": "搜索 balance，把 balance transactions 那一行设为 <b>Read</b>。其余不动。",
+          "do": "搜索 balance，把 <b>Balance</b> 那一行设为 <b>Read</b>。其余不动。",
           "missing": {
             "says": "ScaleX 之后提示缺少读取权限。",
             "do": "在 Stripe 的列表中点密钥旁的三个点，再按 <b>Edit key</b>，把这一行设为 <b>Read</b>。密钥保持不变。"
@@ -4531,8 +4553,8 @@
             "do": "说明您已经有了。继续下一步。"
           },
           "refused": {
-            "says": "ScaleX 已连接，但读不到订单：Shopify 表示应用未获准读取。",
-            "do": "现在完成这一步，然后在 ScaleX 中按<b>立即同步</b>。"
+            "says": "ScaleX 提示应用尚未获准读取订单。",
+            "do": "现在完成这一步，然后在 ScaleX 中再按一次<b>连接 Shopify</b>。如果 Shopify 已连接，请按<b>立即读取</b>。"
           },
           "where": "<b>Select</b> 在 <b>Customer data</b> 旁边。<b>Request access</b> 在右上角。",
           "then": "立即获得，无需等待。"
@@ -4583,7 +4605,7 @@
         },
         "done": {
           "refused": {
-            "do": "回到<b>申请访问订单</b>这一步并完成它，然后在 ScaleX 中按<b>立即同步</b>。"
+            "do": "回到<b>申请访问订单</b>这一步并完成它，然后再按一次<b>连接 Shopify</b>。"
           }
         }
       },
@@ -5011,7 +5033,7 @@
       },
       "read": {
         "waiting": "{platform} 没有回应。ScaleX 会自动重试。",
-        "stopped": "{platform} 不再回应，读取已停止。请重新连接。",
+        "stopped": "{platform} 不再回应，读取已停止。请按“重试”。",
         "retry": "{platform} 没有回应。请过一分钟再按一次按钮。",
         "lacks": "{platform}：缺少一项读取权限。请添加后重试。",
         "over": "{platform}：权限超出了读取范围。请移除多余的权限后重试。",
@@ -5035,7 +5057,16 @@
         "instagram_basic": "查看您的 Instagram 账户",
         "instagram_content_publish": "在 Instagram 发帖",
         "instagram_manage_contents": "删除 Instagram 帖子",
-        "instagram_manage_insights": "读取 Instagram 数据"
+        "instagram_manage_insights": "读取 Instagram 数据",
+        "read_balance_transactions": "读取付款和退款",
+        "all_orders": "读取较早的订单",
+        "analytics_readonly": "读取您网站的访问情况",
+        "webmasters_readonly": "读取人们如何在 Google 上找到您",
+        "PAYMENTS_READ": "读取付款",
+        "MERCHANT_PROFILE_READ": "读取您的门店列表",
+        "APPOINTMENTS_READ": "读取预约",
+        "APPOINTMENTS_ALL_READ": "读取所有员工的预约",
+        "ORDERS_READ": "读取订单"
       }
     },
     "googleData": {
@@ -5114,7 +5145,8 @@
         "busy": "{label} 没有响应。请过几分钟再点击按钮。",
         "refused": "{label} 未接受登录。请再次点击按钮。",
         "unfinished": "在 {label} 没有完成。没有连接任何内容。请再次点击按钮。",
-        "internal": "未能连接。请再次点击按钮。"
+        "internal": "未能连接。请再次点击按钮。",
+        "sandbox": "那是 Stripe 的沙盒，那里的付款是虚构的。请在 Stripe 中切换到正式账户，然后再按一次按钮。"
       }
     },
     "showLex": {
@@ -5157,8 +5189,14 @@
         "noDown": "只能在 {platform} 应用中进行"
       },
       "disconnectAsk": "ScaleX 将停止向 {platform} 发布。已经发布的帖子会保留。",
-      "disconnected": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
-      "disconnecting": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。",
+      "disconnected": {
+        "instagram": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
+        "facebook": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。"
+      },
+      "disconnecting": {
+        "instagram": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
+        "facebook": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。"
+      },
       "portfolio": "我的公共主页属于 Meta 的业务资产组合",
       "otherWay": "不通过 Zernio 连接",
       "leftover": "Zernio 那边还保留着 {platform} 的登录。帖子现在通过您自己的登录发布。",
@@ -5183,8 +5221,24 @@
         },
         "later": "Zernio 目前无法接受登录。没有连接任何内容。请几分钟后再试。",
         "internal": "我们这边出了问题。没有连接任何内容。",
-        "generic": "登录没有完成。没有连接任何内容。"
-      }
+        "generic": "登录没有完成。没有连接任何内容。",
+        "team": "这需要 ScaleX 在自己这边修复。我们已收到通知。",
+        "other_account": {
+          "named": "这是另一个 {platform} 账户。请以 {who} 登录。如要更换账户，请先断开。",
+          "plain": "这是另一个 {platform} 账户。请用之前的账户登录。如要更换账户，请先断开。"
+        }
+      },
+      "notWorking": "目前无法发布到 {platform}。这需要 ScaleX 在自己这边修复。",
+      "leftoverWaiting": "还有 {count} 篇已批准的帖子在等待这个登录。如果断开，ScaleX 会请您重新批准。",
+      "leftoverDown": "您的公共主页上有 {count} 篇帖子是通过 Zernio 发出的。断开后，只能在 Facebook 上删除它们。",
+      "askedAgain": "{count} 篇帖子需要重新批准。"
+    },
+    "signInRead": {
+      "reading": "正在读取。第一次需要几分钟。",
+      "done": "刚刚已读取。",
+      "failed": "这次读取没有成功。请按按钮重试。",
+      "still": "仍在读取。请过几分钟再来看看。",
+      "again": "重试"
     }
   },
   "landing": {
@@ -5784,7 +5838,7 @@
         "shopper": {
           "title": "让 Lex 看到是谁留下了购物车",
           "body": "店铺连接尚未共享购物者的信息。",
-          "go": "打开连接"
+          "go": "打开“已连接的平台”"
         },
         "consent": {
           "title": "在结账时征求同意",
@@ -6809,7 +6863,7 @@
       "connected": "ScaleX 每天读取一次您的评价，并把新评价添加到这里。您也转发过的评价只列出一次。",
       "lastRead": "上次读取于 {day}。",
       "before": "开始使用之前",
-      "whatItCanDo": "Google 的这项权限也可以回复您的评价，以及编辑您的 Google 商家资料。ScaleX 用它读取您的评价，只有在您批准了那项具体更改之后，才会发布回复或修改您的营业时间。您可以随时撤销。",
+      "whatItCanDo": "Google 的这项权限也可以回复您的评价，以及编辑您的 Google 商家资料。ScaleX 用它读取您的评价，只有在您批准了那项具体更改之后，才会发布回复或修改您的营业时间。您可以随时断开。",
       "notSetUp": "尚未设置。Google 只有在审核通过后才允许应用读取商家资料中的评价，而 ScaleX 尚未获得审核通过。在此之前，请转发 Google 的评价邮件或粘贴评价。",
       "needs": {
         "approval": "ScaleX 获得 Google 审核通过，可以使用商家资料 API（这是 Google 自己对 ScaleX 的审查）。",
@@ -7275,7 +7329,7 @@
       },
       "why": {
         "email_not_set_up": "ScaleX 的发信域名尚未设置好邮件。",
-        "real_writes_off": "在两周无人值守测试完成之前，真实发送处于关闭状态。"
+        "real_writes_off": "真实发送目前处于关闭状态。"
       },
       "notSentAfter": "请下载后自行发送。",
       "heldAfter": "它不会被标记为已完成：发送开启后会自动发出。在此期间，您可以下载后自行发送，然后标记为已手动发送。",
@@ -7363,6 +7417,10 @@
       "loses": "亏 {amount}",
       "others": "同样的办法最多能从{name}释放 {amount}。",
       "yourself": "价格和组合由您自己修改。Lex 从不这样做。"
+    },
+    "readProblem": {
+      "tooMany": "{label} 的商品数量超过 ScaleX 一次能读取的上限，因此这里的库存不是最新的。",
+      "unfinished": "上次读取 {label} 的库存未完成。ScaleX 会自动重试。"
     }
   },
   "chat": {
@@ -7372,6 +7430,22 @@
     },
     "yourBusiness": "您的企业",
     "loading": "正在打开对话…",
+    "connection": {
+      "connected": "{name} 已连接。",
+      "connectedRead": "{name} 已连接。上次读取：{date}。",
+      "needsFixing": "{name} 需要修复。",
+      "notRead": "{name}：我可以更改，但还不能读取。",
+      "notConnected": "{name} 未连接。",
+      "unavailable": "{name} 尚不可用。",
+      "none": "还没有连接任何平台。",
+      "all": "已连接：{names}。",
+      "allFixing": "需要修复：{names}。",
+      "allNotRead": "还没有开始读取：{names}。",
+      "howConnect": "连接需要您自己登录，所以这一步由您来做。只需一分钟。",
+      "howFix": "打开它所在的行，然后按“修复”。",
+      "howChange": "打开它所在的行即可更改或断开。",
+      "howAll": "在“已连接的平台”页面可以连接或断开。"
+    },
     "signedOut": {
       "title": "您尚未登录",
       "copy": "登录后即可向 Lex 提问。回答来自您自己的数据。",
@@ -7439,7 +7513,7 @@
       "carriedOwner": "批准只会记录您的决定；执行仍由您来做。",
       "carriedMixed": "批准后，其中一部分由 ScaleX 执行，其余仍由您来做；每一条都会写明。",
       "emailStep": "邮件本身仍在{screen}上等您点头，您可以在那里逐字查看内容。",
-      "realWritesOff": "在为期两周的无人值守测试结束前，对外部账户的更改保持关闭，所以已批准的会等到那时。",
+      "realWritesOff": "对外部账户的更改目前已关闭。已批准的会等到重新开启。",
       "stopHint": "如果这不是您的意思，请在“等待您处理”中按下紧急停止，任何操作都不会执行。",
       "held": "{count, plural, other {另有 # 条被您的常设规则拦下，不会执行。}}",
       "nothing": "{screen}目前没有新的提议；它的页面会说明原因。",
@@ -7645,7 +7719,7 @@
     },
     "publish": {
       "approvedOn": "已批准，会在发布时间发出。",
-      "approvedOff": "已批准，正在等待开启发布功能。在此之前不会向 Meta 发送任何内容。",
+      "approvedOff": "已批准，正在等待开启发布功能。在此之前不会发布任何内容。",
       "goingOut": "正在发布到 {platform}。",
       "live": "已在 {platform} 上线。",
       "withdrawn": "已撤回：已从 {platform} 删除。它的记录仍保留在这里。",
@@ -7770,7 +7844,8 @@
       "keep": "保留",
       "button": "撤回",
       "done": "已从 {platform} 撤回。",
-      "noDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子。如需撤下，请在 Instagram 应用中删除。"
+      "noDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子。如需撤下，请在 Instagram 应用中删除。",
+      "confirmAsk": "要撤回吗？ScaleX 会请求 {platform} 撤下这篇帖子。记录仍保留在这里；帖子无法恢复。"
     },
     "action": {
       "decide": "在队列中决定",
@@ -7778,8 +7853,8 @@
       "connections": "已连接的平台"
     },
     "fine": {
-      "on": "每篇帖子只有在队列中单独得到同意后，才会按时发出。紧急停止可以叫停它，“撤回”会删除它。",
-      "off": "发布已关闭。已批准的帖子及其日期会保留在这里，不会向 Meta 发送任何内容。"
+      "on": "每篇帖子只有在队列中单独得到同意后，才会按时发出。紧急停止可以叫停它。有些帖子之后可以撤回，每次批准时都会说明。",
+      "off": "发布已关闭。已批准的帖子及其日期会保留在这里。开启之前不会发布任何内容。"
     },
     "goals": {
       "title": "您的帖子要达到什么目的",
@@ -9175,8 +9250,6 @@
       "titleOn": "正在接听 {number} 的来电",
       "what": "线路会先说明自己是ScaleX的自动助理。它只使用您批准的回答，从不预订、承诺或办理退款。遇到不知道的问题时，它会记下留言或把来电转接给您。来电者会在任何内容被转写之前听到通话将被转写的提示，并且不会保存任何录音。",
       "whatRecorded": "线路会先说明自己是ScaleX的自动助理。它只使用您批准的回答，从不预订、承诺或办理退款。遇到不知道的问题时，它会记下留言或把来电转接给您。来电者会在任何内容被录音或转写之前听到通话将被录音和转写的提示。",
-      "needsKeys": "要接听来电，ScaleX需要一个Twilio账户和一个Twilio号码。请在服务器上添加以下设置，然后回到这里：",
-      "setUp": "请在Twilio中，把这个号码的“A call comes in”网络钩子设为第一个地址，把通话状态通知设为第二个地址，两者都使用HTTP POST。",
       "turnOn": "在 {number} 上接听来电",
       "turnOff": "停止接听",
       "handoverLabel": "把要求找人的来电者转接到",
@@ -9211,12 +9284,12 @@
         "explain": "开启录音后，来电者会在保存任何声音之前被告知通话正在录音。每段录音保存{days, plural, other {#天}}，之后永久删除；删除一通来电或一个联系人时，其录音也会一并删除。只有所有者可以收听录音。",
         "stopsOnTransfer": "通话转接给您之前，录音会先停止，因此接听的人绝不会被录音。",
         "changed": "最近一次切换：{when}。",
-        "needsSetup": "此服务器暂时还无法开启录音，需要以下设置：",
         "turnOn": "为通话录音",
         "turnOff": "停止为通话录音",
         "listen": "通话录音",
         "kept": "已录音 · 保存至{date}",
-        "notKept": "已录音 · 录音暂不可用"
+        "notKept": "已录音 · 录音暂不可用",
+        "notYet": "暂不支持通话录音。"
       },
       "notice": {
         "on": "电话线路正在接听来电。",
@@ -9237,7 +9310,7 @@
         "signIn": "请先登录再修改电话线路。",
         "action": "电话线路无法做这件事。"
       },
-      "notSetUp": "尚未设置。"
+      "notSetUp": "暂不可用。ScaleX 暂时还不能在这里为您接听来电。"
     },
     "viz": {
       "byStanding": "工单按状态",
@@ -9790,7 +9863,9 @@
       "lapsedChange": "我没有做这项更改：您在 {day} 批准了它，而其依据的数字现在已超过 {max} 天。没有更改任何内容；需要用最新数字重新提出。",
       "summaryEmail": "本周摘要已通过邮件发送给您。",
       "summaryWhatsapp": "本周摘要已通过 WhatsApp 发送给您。",
-      "summaryBoth": "本周摘要已通过邮件和 WhatsApp 发送给您。"
+      "summaryBoth": "本周摘要已通过邮件和 WhatsApp 发送给您。",
+      "askedAgainOne": "{platform} 的 {count} 篇帖子需要重新批准：批准时所用的登录已不再使用。",
+      "askedAgain": "{platform} 的 {count} 篇帖子需要重新批准：批准时所用的登录已不再使用。"
     },
     "found": {
       "none": "上面没有价格",
@@ -9820,7 +9895,11 @@
       "resumedChange": "{label}已重新连接。{count} 项广告更改将在下一轮执行，并再次通过所有检查。",
       "pausedPosts": "{label}已自动暂停。{why}{count} 篇帖子正在等待重新连接。",
       "resumedPosts": "{label}已重新连接。{count} 篇帖子已回到队列，将在下一轮发出，并再次通过所有检查。",
-      "resumedChanges": "{label}已重新连接。{count} 项广告更改将在下一轮执行，并再次通过所有检查。"
+      "resumedChanges": "{label}已重新连接。{count} 项广告更改将在下一轮执行，并再次通过所有检查。",
+      "resumedShopChange": "{label}已重新连接。{count} 项店铺更改将在下一轮执行，并再次通过所有检查。",
+      "resumedShopChanges": "{label}已重新连接。{count} 项店铺更改将在下一轮执行，并再次通过所有检查。",
+      "resumed": "{label}已重新连接。",
+      "resumedOnePost": "{label}已重新连接。{count} 篇帖子已回到队列，将在下一轮发出，并再次通过所有检查。"
     }
   },
   "queueWords": {
@@ -10789,7 +10868,7 @@
     "noEmailWhy": {
       "read": "该结账没有客户邮箱：可能是草稿订单，或由某个应用创建的订单。",
       "notGranted": "Shopify 只会向有权读取您客户的应用透露是谁留下了购物车。请在 Shopify 的 Dev Dashboard 中为该应用添加 read_customers，发布它，然后重新连接。",
-      "refused": "该应用已有 read_customers，但 Shopify 仍然隐去了客户信息。请在该应用的 Dev Dashboard 中允许访问客户数据（邮箱）并发布它，下次同步就会对应上购物车。",
+      "refused": "该应用已有 read_customers，但 Shopify 仍然隐去了客户信息。请在该应用的 Dev Dashboard 中允许访问客户数据（邮箱）并发布它，下次读取就会对应上购物车。",
       "unknown": "Shopify 只会向有权读取您客户的应用（read_customers）透露是谁留下了购物车。"
     },
     "checkout": {
@@ -11552,7 +11631,7 @@
   "reviewsWords": {
     "googleRead": {
       "ok": "读取正常。",
-      "auth": "Google 已不再接受 ScaleX 的访问，所以评价没有被读取。请在这里撤销访问，然后重新连接。",
+      "auth": "Google 已不再接受 ScaleX 的访问，所以评价没有被读取。请在“已连接的平台”中重新连接。",
       "permission": "Google 表示 ScaleX 不再被允许读取您企业的这个商家资料。请确认您的 Google 账户仍在管理它。",
       "quota": "Google 要求 ScaleX 放慢速度。ScaleX 会在下一次每日读取时重试。",
       "unavailable": "Google 没有响应。ScaleX 会在下一次每日读取时重试。",
@@ -12219,7 +12298,7 @@
       "no_mode_decision": "关于我如何与您的企业合作，还没有做出决定，所以什么都不会发送。",
       "watching": "我在观察您的企业，而不是改变它，所以在观察期结束前什么都不会发送。",
       "labelled_undoable": "这个营销活动被批准为可以撤销的操作，但已发送的邮件无法撤回。请在队列中拒绝它，然后重新提议。",
-      "not_connected": "营销活动邮件尚未连接。请先在“已连接的平台”页面授权。",
+      "not_connected": "营销活动邮件尚未连接。请先在“已连接的平台”页面连接。",
       "outbound_off": "您自己关于客户同意的回答是“不同意”，所以在您的数据显示不同之前，营销邮件保持关闭。",
       "email_not_set_up": "邮件尚未设置：缺少 ScaleX 的发送密钥或其公开网址，退订链接无处可指。",
       "no_draft": "这个营销活动还没有起草邮件。",
@@ -12229,7 +12308,7 @@
       "law_review_missing": "还没有人对照现行法律审核过邮件法规则，所以任何营销活动都不会发送。",
       "law_review_stale": "邮件法规则在上次审核（{date}）之后有变，那次审核已不再覆盖它们，在重新审核之前任何营销活动都不会发送。",
       "first_campaign_unreviewed": "这是您的第一个营销活动，所以 ScaleX 的工作人员会在发送前阅读它。营销活动共用 ScaleX 的发件地址，这样能让它对所有人都保持可信。审核记录下来后就会发送。",
-      "real_sends_off": "{label}已关闭，直到为期两周的无人值守测试完成。什么都没有发送；仍保持已批准状态。开启后的第一次运行就会发送。",
+      "real_sends_off": "{label}目前已关闭。什么都没有发送；仍保持已批准状态。开启后的第一次运行就会发送。",
       "real_sends_label": "营销活动邮件",
       "list_lapsed": "此名单已超过一周，因此不再发送。仍需联系的客户在今天的名单上。",
       "ladder_off": "Lex 目前对营销活动邮件只观察。请先在“Lex 可以做什么”中提升。"
@@ -12438,8 +12517,10 @@
         "unreadable": "无法读取已保存的 Google 访问权限",
         "noSuchBusiness": "此账户中没有这家企业",
         "neverWrites": "ScaleX 从不写入 Google 商家资料：此权限仅用于读取评价。",
-        "authLost": "Google 不再接受 ScaleX 的访问权限。请撤销后重新连接，以便继续读取评价。",
-        "didntFinish": "Google 未完成：{reason}"
+        "authLost": "Google 不再接受 ScaleX 的访问权限。请重新连接，以便继续读取评价。",
+        "didntFinish": "Google 未完成：{reason}",
+        "accessEnded": "Google 不再接受 ScaleX 的访问权限。",
+        "notManaged": "Google 没有让 ScaleX 读取您的评价。请确认您的 Google 账户仍在管理这家企业。"
       },
       "metaCred": {
         "oneLine": "{provider}：请把访问令牌粘贴在同一行中",
@@ -12490,7 +12571,7 @@
         "busy": "{provider}：尝试 {attempts, plural, other {# 次}}后仍受速率限制或不可用",
         "stripeFullAccess": "这是一个拥有完全访问权限的密钥，可以转移资金。请改为在 Stripe 中另建一个具有自定义权限的密钥",
         "stripePublishable": "这是一个可发布密钥，无法读取付款。请改为在 Stripe 中创建一个具有自定义权限的密钥",
-        "stripeNotRestricted": "这看起来不像具有自定义权限的 Stripe 密钥。这类密钥以 rk_test_ 或 rk_live_ 开头",
+        "stripeNotRestricted": "这看起来不像具有自定义权限的 Stripe 密钥。这类密钥以 rk_live_ 开头",
         "stripeRejected": "{provider}：该密钥未被接受。它可能输错了、已被撤销或已过期",
         "keyMissing": "{provider}：该密钥缺少一项读取权限",
         "stripeMissingSaid": "{provider}：该密钥缺少一项读取权限。Stripe 的说明：{message}",
@@ -12554,7 +12635,11 @@
         "accessEnded": "{provider}：您给予 ScaleX 的许可已结束。请重新连接并登录",
         "renewalUnavailable": "{provider}：ScaleX 暂时无法续期访问权限",
         "gaSignedInCantRead": "{provider}：您登录时使用的 Google 账户已无法读取媒体资源 {property}",
-        "scSignedInCantRead": "{provider}：您登录时使用的 Google 账户已无法读取 {site}"
+        "scSignedInCantRead": "{provider}：您登录时使用的 Google 账户已无法读取 {site}",
+        "stripeSandbox": "{provider}：这个密钥来自沙盒，那里的付款是虚构的。请在 Stripe 中切换到正式账户，并在那里创建密钥",
+        "shopifyExtraNow": "{provider}：该应用的权限超出了 ScaleX 允许的范围。请在 Versions 的 Scopes 中移除 {extra}，选择 Release，然后按“立即读取”",
+        "wooWebPage": "{provider}：网店返回的是网页，而不是订单。请检查地址，并确认网站已开放。在 WordPress 的 Settings 下的 Permalinks 中，选择 Plain 以外的选项",
+        "wooMoved": "{provider}：网店把 ScaleX 转到了 {address}。请将它填为网店地址"
       },
       "posting": {
         "tiktokAuth": "TikTok 不再接受 ScaleX 的登录。请在“已连接的平台”中重新连接 TikTok。",
@@ -12589,6 +12674,161 @@
         "shopItems": "ScaleX 可以创建您批准的组合，并为您批准的商品降价，最多降一半，且绝不低于成本。两者都可以在 ScaleX 中撤销。",
         "shopPages": "在您批准具体更改后，ScaleX 可以更改您店铺某个页面的文字，并在之后检查页面是否仍能正常加载。",
         "shopNever": "ScaleX 绝不会触碰结账、付款、订单、客户、配送、税费或折扣，也绝不会删除任何内容。"
+      },
+      "tiktokAds": {
+        "auth": "TikTok 没有接受 ScaleX 的访问权限。请在“已连接的平台”中重新连接 TikTok Ads。",
+        "permission": "TikTok 表示 ScaleX 的权限不足以访问这个广告账户。请先断开 TikTok Ads，再重新连接，并允许列出的所有权限。"
+      },
+      "emailNotReady": "ScaleX 暂不支持营销活动邮件。没有任何更改。",
+      "shop": {
+        "notAccepted": "Shopify 未接受 ScaleX 的店铺修改应用。请确认该应用已安装在店铺中，然后在“已连接的平台”重新连接。没有更改任何内容。",
+        "stopped": "Shopify 已不再接受 ScaleX 的店铺修改应用。请在“已连接的平台”重新连接。没有更改任何内容。"
+      },
+      "bank": {
+        "tooLarge": "文件太大，无法一次导入：请拆分",
+        "currency": "请填写账户的货币（三个字母）",
+        "rows": "文件需要有标题行和至少一行数据",
+        "tooManyRows": "一次最多导入 {max} 行：请拆分文件",
+        "noDate": "没有找到日期列：标题行需要有日期（date、booking date）",
+        "noBalance": "没有找到余额列：对账单需要每一行之后的余额（balance）。只有金额无法知道账户里有多少钱。",
+        "bothOrders": "文件中的日期有的先写日，有的先写月",
+        "decimalAmbiguous": "像 {amount} 这样的金额可能是一千二百，也可能是一点二：请说明千位分隔符是点还是逗号",
+        "decimalBoth": "文件中的金额有两种写法（{comma} 和 {dot}），所以无法读取",
+        "decimalContradicts": "您说明了千位分隔符，但文件中有些金额只能按另一种方式读取",
+        "dates": "像 {sample} 这样的日期有两种读法：请说明先写日还是先写月",
+        "nothingRead": "文件中没有可读取的行：没有导入任何内容",
+        "notInOrder": "各行没有按日期排列，无法判断每天的期末余额：请按日期排序后再导出",
+        "disagree": "那一天的各行余额不一致，文件也没有说明哪一行最后：没有导入任何内容",
+        "throughDay": "对账单的最后一天必须是日期，例如 {sample}",
+        "rowsAfter": "对账单中有晚于您所填最后一天的行",
+        "future": "对账单不能晚于今天",
+        "tooManyDays": "一次最多导入 {max} 天：请拆分对账单",
+        "notRecorded": "无法保存这次导入",
+        "noProfile": "这个账户还没有企业资料",
+        "needed": "需要文件及其货币",
+        "signIn": "导入前请先登录",
+        "mySide": "我这边出了问题"
+      },
+      "tail": {
+        "sent": "没有发送任何内容。",
+        "sentTikTok": "没有向 TikTok 发送任何内容。",
+        "published": "没有发布任何内容。",
+        "created": "没有创建任何内容。",
+        "again": "需要重新批准。",
+        "sentAgain": "没有发送任何内容；需要重新批准。",
+        "createdAgain": "没有创建任何内容；需要重新批准。",
+        "sentNext": "没有发送任何内容；将在下一轮发出。",
+        "next": "将在下一轮发出。",
+        "onlyMe": "请在“内容”中选择“仅自己”，然后重新批准。",
+        "onPage": "请在公共主页上删除它。"
+      },
+      "post": {
+        "stopped": "这一轮在发送之前就停止了。",
+        "stoppedMeta": "这一轮在向 Meta 发送之前就停止了。",
+        "stopOn": "紧急停止在发出之前就启动了。没有发布任何内容；您恢复后就会发出。",
+        "stopChange": "紧急停止在发送这项更改之前就启动了。没有更改任何内容；您恢复后会继续。",
+        "mayPage": "我可能已经发布了它：请查看公共主页。Meta 没有确认，我不会再发一次。",
+        "mayInstagram": "我可能已经发布了它：请查看 Instagram 账户。Meta 没有确认，我不会再发一次。",
+        "mayPageService": "我可能已经发布了它：请查看公共主页。发布服务没有确认，我不会再发一次。",
+        "mayInstagramService": "我可能已经发布了它：请查看 Instagram 账户。发布服务没有确认，我不会再发一次。",
+        "mayTikTok": "我可能已经发布了它：请查看 TikTok。TikTok 没有确认，我不会再发一次。",
+        "stillGoing": "{platform} 仍在处理这篇帖子。ScaleX 会在下一轮再次查看，不会重复发布。",
+        "stillTikTok": "TikTok 仍在处理这篇帖子。我会在下一轮再次查看，不会再发一次。",
+        "busy": "发布服务目前不接受帖子。没有发送任何内容；将在之后的一轮发出。",
+        "team": "这篇帖子正在等待。ScaleX 需要先在自己这边修复一个问题。我们已收到通知，修好后就会发出。",
+        "takenBack": "因为您按下了停止或断开了 {platform}，ScaleX 在发出之前收回了它。它不在 {platform} 上。如要发布，请重新安排。",
+        "takenBackShort": "它在发出之前就被收回了，不在 {platform} 上。",
+        "neverReached": "帖子没有到达发布服务。",
+        "otherAccount": "您批准时用的 {platform} 账户与现在连接的账户不同。",
+        "restricted": "{platform} 限制了这个账户，不接受任何应用发来的帖子。请打开 {platform} 查看原因，然后重新安排。",
+        "duplicate": "同样的文字已经在 {platform} 上，或正在发往那里，所以没有发送。请修改文字，然后重新批准。",
+        "notTaken": "{platform} 的发布服务没有接受现在这样的帖子。没有发送任何内容。请更换图片、视频或文字，然后重新批准。",
+        "failedContent": "{platform} 没有接受现在的图片、视频或文字。帖子没有发布。请修改后重新批准。",
+        "failedRules": "{platform} 根据自己的规则拒绝了这篇帖子。帖子没有发布。",
+        "failedRejected": "{platform} 拒绝了这篇帖子。帖子没有发布。请更换图片、视频或文字，然后重新批准。",
+        "failedAccount": "{platform} 表示需要先处理账户的问题。帖子没有发布。请打开 {platform} 查看要求，然后重新安排。",
+        "failedLimit": "{platform} 暂时不再接受这个账户的帖子。帖子没有发布。请安排到另一天。",
+        "failedNoAnswer": "{platform} 没有及时答复发布服务。帖子没有发布。请重新安排。",
+        "notConnected": "{platform} 没有连接。请在“已连接的平台”中登录；没有发送任何内容。",
+        "waitsSignIn": "{platform} 需要重新登录。请在“已连接的平台”中重新登录；没有发送任何内容。",
+        "linkBeside": "这篇帖子的链接不在文字里，用这种方式也不能单独发送。没有发送任何内容。请把链接放进文字，然后重新批准。",
+        "needsMedia": "Instagram 需要图片或视频，而这篇帖子没有。",
+        "needsVideo": "TikTok 需要视频，而这篇帖子没有。",
+        "captionLong": "{platform} 的说明文字最多 {max} 个字符，这一篇超过了。",
+        "postLong": "{platform} 的帖子最多 {max} 个字符，这一篇超过了。",
+        "fileKind": "{platform} 不接受这种文件。",
+        "fileType": "Instagram 不接受这种文件。",
+        "png": "Instagram 只接受 JPEG 图片，而这张是 PNG。",
+        "howMany": "Instagram 接受一到十张图片或视频。",
+        "notAsApproved": "将要发出的内容与您批准的不同：说明文字、图片或视频在批准后有改动。",
+        "notAsApprovedTikTok": "将要发出的内容与您批准的不同：说明文字、视频或 TikTok 设置在批准后有改动。",
+        "container": "Instagram 没有创建这篇帖子。",
+        "process": "Instagram 无法处理图片或视频（{state}）。",
+        "processSlow": "ScaleX 停止等待时，Instagram 仍在处理图片或视频。",
+        "reelOpen": "Facebook 没有开始上传这段 Reels。",
+        "reelTake": "Facebook 没有接受上传的 Reels。",
+        "pageToken": "ScaleX 无法访问公共主页 {page}。请在“已连接的平台”中重新连接 Meta 发布。",
+        "usedPage": "Meta 表示这个公共主页目前已用掉限额的 {percent}%。",
+        "usedAccount": "Meta 表示这个账户目前已用掉限额的 {percent}%。",
+        "perDay": "这个账户已用完 Instagram 每天 {max} 篇的应用发布限额。",
+        "metaNoAnswer": "Meta 一直没有响应，因此没有发布任何内容。",
+        "metaSlow": "Meta 一再要求 ScaleX 放慢速度，因此没有发布任何内容。",
+        "ourSide": "在发送之前，ScaleX 这边出了问题。",
+        "pausedPost": "我无法发布：连接已过期。请重新连接，我会从中断的地方继续。",
+        "pausedAd": "我无法更改广告：连接已过期。请重新连接，我会从中断的地方继续。",
+        "instagramNotSignedIn": "Instagram 没有登录。请在“已连接的平台”中用 Instagram 登录；没有发送任何内容。",
+        "metaNotConnected": "Meta 发布没有连接。请在“已连接的平台”中连接；没有发送任何内容。",
+        "tiktokNotConnected": "TikTok 发布没有连接。请在“已连接的平台”中连接；没有发送任何内容。",
+        "noDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子：请在 Instagram 应用中删除。",
+        "cantTakeDown": "ScaleX 无法从 Instagram 撤下这篇帖子。请在 Instagram 应用中删除。",
+        "pageSignInGone": "ScaleX 无法再撤下这篇帖子：发出它时所用的登录已断开。请在公共主页上删除它。",
+        "noDeleteTikTok": "TikTok 不允许应用删除帖子，因此 ScaleX 无法撤下它。如果不想保留，请在 TikTok 应用中删除。",
+        "noId": "ScaleX 在发布服务中找不到这篇帖子。",
+        "goneAtService": "发布服务那边已经没有这篇帖子。",
+        "notDown": "Facebook 没有撤下这篇帖子。",
+        "downUnknown": "Facebook 还没有说明帖子是否已撤下。请再按一次“撤回”查看。",
+        "downNoAnswer": "发布服务没有响应，所以帖子还在。请再按一次“撤回”，或在公共主页上删除。",
+        "checkPage": "Meta 没有确认删除：请查看公共主页。",
+        "checkInstagram": "Meta 没有确认删除：请查看 Instagram 账户。",
+        "late": "我没有发布它：原定日期是 {day}。如果仍然合适，请重新提出。",
+        "noSettings": "请先在“内容”中选择谁可以在 TikTok 上看到它。",
+        "tiktokSlow": "TikTok 要求 ScaleX 放慢速度。",
+        "tiktokDay": "这个账户今天的 TikTok 发帖限额已用完。",
+        "tiktokDayReached": "这个账户已达到 TikTok 每日发帖限额。",
+        "tiktokApp": "ScaleX 今天可代为发布的 TikTok 账户数已达上限。",
+        "tiktokBanned": "TikTok 表示这个账户目前不能发帖。",
+        "tiktokPrivate": "在 TikTok 审核 ScaleX 的应用之前，只允许以私密方式发布（只有您能看到）。",
+        "tiktokPrivacy": "TikTok 不再为这个账户提供您选择的可见范围。请在“内容”中重新选择。",
+        "tiktokInvalid": "TikTok 拒绝了这样发送的请求。",
+        "tiktokNoAnswer": "TikTok 没有正常响应。",
+        "tiktokRefused": "TikTok 拒绝了（{reason}）。",
+        "tiktokFormat": "TikTok 无法读取视频格式。",
+        "tiktokLength": "视频长度超出 TikTok 对这个账户允许的范围。",
+        "tiktokFrames": "TikTok 不接受这段视频的帧率。",
+        "tiktokSize": "TikTok 不接受这段视频的画面尺寸。",
+        "tiktokInternal": "TikTok 自己出了问题。",
+        "tiktokFetch": "TikTok 无法获取视频。",
+        "cancelled": "帖子已取消。",
+        "tiktokTaken": "TikTok 账户在发布过程中取消了 ScaleX 的访问权限。",
+        "tiktokCaption": "TikTok 标记了说明文字。",
+        "tiktokFlagged": "TikTok 标记了这篇帖子。",
+        "tiktokFailed": "TikTok 表示失败了。",
+        "tiktokFailedWhy": "TikTok 表示失败了（{reason}）。",
+        "tiktokStart": "ScaleX 开始发帖时，TikTok 没有响应。",
+        "tiktokPlace": "TikTok 没有说明把视频上传到哪里。",
+        "tiktokUploads": "TikTok 一再拒绝上传。",
+        "tiktokUpload": "TikTok 拒绝了上传（状态 {status}）。",
+        "noTikTokVideo": "这篇帖子没有 TikTok 可以接受的视频。",
+        "videoUnread": "ScaleX 无法从自己的存储中读取视频，或者视频超过了 ScaleX 上传到 TikTok 的大小。",
+        "videoEmpty": "视频是空的。",
+        "adNeedsPage": "广告以您的 Facebook 公共主页的名义投放，而目前没有连接任何主页。请先在“已连接的平台”中连接 Facebook。",
+        "adPageNeedsFixing": "广告以您的 Facebook 公共主页的名义投放，而这个连接需要修复。请先在“已连接的平台”中修复 Facebook。",
+        "adOwnSignIn": "投放广告前，您的 Facebook 主页上需要先有一篇帖子。请用 ScaleX 发布一篇，或在“已连接的平台”中不通过 Zernio 连接 Facebook。",
+        "adPageRefused": "Meta 不允许这条广告以您的 Facebook 公共主页的名义投放。没有创建任何内容。请在“已连接的平台”中打开 Facebook，按“不通过 Zernio 连接”并登录，然后重新制作广告。",
+        "adOtherPage": "Facebook 现在连接的公共主页或 Instagram 账户与您批准这条广告时的不同。",
+        "instagramNeedsFixing": "Instagram 的登录需要修复。请在“已连接的平台”中重新登录；没有发送任何内容。",
+        "metaNeedsFixing": "Meta 发布需要修复。请在“已连接的平台”中重新连接；没有发送任何内容。",
+        "tiktokIs": "TikTok 连接需要修复。请在“已连接的平台”中重新连接；没有发送任何内容。"
       }
     },
     "bookings": {
@@ -14148,9 +14388,10 @@
       "window": "{minutes} 分钟",
       "windowGroup": "时间范围",
       "notConnected": "连接 Google Analytics，即可在这里看到访客。",
-      "paused": "Google Analytics 已暂停",
+      "paused": "Google Analytics 需要修复",
       "unavailable": "Google Analytics 暂时没有响应，半分钟后再试。",
       "connect": "连接",
+      "fix": "修复",
       "summary": "现在网站上有 {now}；{time} 时为 {base}。",
       "caption": "网站在线人数（按分钟）",
       "colTime": "时间",
@@ -14185,7 +14426,7 @@
     },
     "needs": {
       "empty": "没有需要您处理的事项。",
-      "paused": "{count, plural, other {# 个连接已暂停。}}",
+      "fixing": "{count, plural, other {# 个连接需要修复。}}",
       "all": "{count, plural, other {查看全部 # 项决定}}"
     },
     "feed": {
@@ -14977,12 +15218,7 @@
       "connect": "更改已连接的内容",
       "mode": "更改 Lex 的工作方式"
     },
-    "steps": "设置步骤",
-    "wanted": {
-      "connected": "已连接",
-      "to_connect": "未连接",
-      "not_yet": "ScaleX 暂时还不能连接这个平台"
-    }
+    "steps": "设置步骤"
   },
   "warningStop": {
     "meta": "提醒邮件 · ScaleX",

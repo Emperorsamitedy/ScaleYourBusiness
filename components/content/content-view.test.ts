@@ -26,6 +26,7 @@ import {
   publishLine,
   stateWord,
   tileMedia,
+  withdrawAsk,
 } from "./content-view";
 
 describe("one piece's own address", () => {
@@ -123,7 +124,7 @@ describe("P3-21d/e — the publishing queue's words", () => {
   it("an approved item says plainly when publishing is switched off, and what happens when it's on", () => {
     const queued = { ...item({ status: "queued" }), platform: null };
     expect(publishLine(queued, false)).toMatch(
-      /^Approved, and waiting for publishing to be switched on\. Nothing is sent to Meta/,
+      /^Approved, and waiting for publishing to be switched on\. Nothing is posted/,
     );
     expect(publishLine(queued, true)).toMatch(/goes out at its posting time/);
     expect(publishLine({ ...queued, last_error: "Meta says this Page has used 80%" }, true)).toBe(
@@ -137,6 +138,19 @@ describe("P3-21d/e — the publishing queue's words", () => {
     expect(noWithdraw({ platform: "facebook", publish_attempt: sent })).toBe(false);
     expect(noWithdraw({ platform: "instagram", publish_attempt: {} })).toBe(false);
     expect(noWithdraw({ platform: "instagram", publish_attempt: null })).toBe(false);
+    // Through Instagram's own sign-in: only the server knows its run kept no undo.
+    expect(noWithdraw({ platform: "instagram", can_withdraw: false })).toBe(true);
+    expect(noWithdraw({ platform: "instagram", can_withdraw: true })).toBe(false);
+    expect(noWithdraw({ platform: "facebook", can_withdraw: false })).toBe(false);
+  });
+
+  it("a Page's post sent through the service is asked down, not deleted by ScaleX", () => {
+    const sent = { service_post_id: "post_1" };
+    expect(withdrawAsk({ platform: "facebook", publish_attempt: sent })).toBe(
+      "withdraw.confirmAsk",
+    );
+    expect(withdrawAsk({ platform: "facebook", publish_attempt: null })).toBe("withdraw.confirm");
+    expect(withdrawAsk({ platform: "instagram", publish_attempt: null })).toBe("withdraw.confirm");
   });
 
   it("published and withdrawn items name the platform; drafts need no line", () => {
@@ -235,6 +249,15 @@ describe("P3-54 — the ad line under an item", () => {
       tone: "drift",
       text: "I may have created the ad set",
     });
+  });
+  it("refused before anything was made: says why, and it can be proposed again; otherwise not", () => {
+    const failed = (again: boolean) =>
+      adLine(
+        { ...none, build: { id: "b", status: "failed", last_error: "Meta said no", again } },
+        true,
+      );
+    expect(failed(true)).toMatchObject({ text: "Meta said no", action: "run_ad" });
+    expect(failed(false)).toMatchObject({ text: "Meta said no", action: null });
   });
 });
 

@@ -39,6 +39,7 @@ import type { PublicExecutionConnection } from "../execution/connections";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   expectedExecutionScopes,
   verifyExecutionScopes,
 } from "../execution/connections";
@@ -314,7 +315,7 @@ export function reasonForGoogleFailure(error: unknown): GoogleReason {
 
 /* ── the steps ─────────────────────────────────────────────────────── */
 
-/** Step 1, before any redirect: configured, the phrase typed, nothing live already. */
+/** Step 1, before any redirect: configured, the phrase typed, nothing working already. */
 export async function startGoogleLogin(args: {
   accountId: string;
   profileId: string;
@@ -334,10 +335,11 @@ export async function startGoogleLogin(args: {
       422,
     );
   }
-  if (await activeExecutionConnection(args.accountId, GOOGLE_PROVIDER)) {
+  // One that stopped is signed in again in place: it is replaced once the new one is proven.
+  if (!canSignInAgain(await activeExecutionConnection(args.accountId, GOOGLE_PROVIDER))) {
     throw new GoogleLoginError(
       "already_connected",
-      "Google Business Profile is already connected. Revoke it first.",
+      "Google Business Profile is already connected. Disconnect it first.",
       409,
     );
   }

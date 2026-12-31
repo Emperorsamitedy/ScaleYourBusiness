@@ -20,6 +20,8 @@ const base: ListRow = {
   available: true,
   unread: false,
   at: null,
+  read: null,
+  reading: true,
   source: null,
   card: "instagram_publish",
   changes: false,
@@ -92,54 +94,80 @@ describe("a platform's row", () => {
 
   it("one that can't be connected, or couldn't be checked, has nothing to connect with", () => {
     const not = draw({ available: false });
-    expect(not).toContain(C.tiktok.notSetUpYet);
+    expect(not).toContain(C.status.unavailable);
     expect(not).not.toContain("<button");
     const unread = draw({ unread: true });
     expect(unread).toContain(C.panel.unread);
-    expect(unread).not.toContain(C.tiktok.notSetUpYet);
+    expect(unread).not.toContain(C.status.unavailable);
     expect(unread).not.toContain("<button");
   });
 
-  it("offers changes only as something to give, and says it once it is given", () => {
+  it("says in grey that one of the owner's own isn't connected, and on no other row", () => {
+    expect(draw({}, { need: "own" })).toContain(C.status.notConnected);
+    expect(draw({})).not.toContain(C.status.notConnected);
+    expect(draw({}, { need: "not_needed" })).not.toContain(C.status.notConnected);
+    expect(draw({ held: true }, { need: "own" })).not.toContain(C.status.notConnected);
+  });
+
+  it("beside Connected: when it was read, that the last read failed, or that none has run", () => {
+    const on: Partial<ListRow> = { held: true, at: "14:00" };
+    const read = C.panel.readAt.replace("{at}", "14:00");
+    expect(draw(on)).toContain(read);
+    const failed = draw({ ...on, read: "failed" });
+    expect(failed).toContain(C.status.connected);
+    expect(failed).toContain(C.status.readFailed);
+    expect(failed).not.toContain(read);
+    expect(draw({ held: true, read: "never" })).toContain(C.status.notRead);
+    const plain = draw({ held: true });
+    for (const said of [C.status.readFailed, C.status.notRead]) expect(plain).not.toContain(said);
+  });
+
+  it("with only the permission to change, it isn't called connected, and is offered to be", () => {
+    const shop: Partial<ListRow> = { id: "shopify", label: "Shopify", held: true, changes: true };
+    const html = draw({ ...shop, reading: false });
+    expect(html).toContain(C.status.notReading);
+    expect(html).toContain(C.change.also);
+    expect(html).toContain(`>${C.panel.connect}<span class="sr-only"> Shopify</span></button>`);
+    expect(html).not.toContain("cn-live");
+    const both = draw(shop);
+    expect(both).toContain("cn-live");
+    expect(both).toContain(`>${C.panel.settings}<span class="sr-only"> Shopify</span></button>`);
+  });
+
+  it("offers more access in one way, whatever is left to give", () => {
     const shop: Partial<ListRow> = { id: "shopify", label: "Shopify", held: true };
-    const could = draw(shop, { give: "allow" });
-    expect(could).toContain(C.change.title);
-    expect(could).not.toContain(C.change.also);
-    const given = draw({ ...shop, changes: true });
-    // Held with no reading connection: said as what it is.
-    expect(given).toContain(C.change.only);
-    expect(given).not.toContain(C.change.title);
-    expect(draw(shop, { give: "renew" })).toContain(C.change.rest);
+    for (const give of ["allow", "renew"] as const) {
+      const html = draw(shop, { give });
+      expect(html).toContain(C.status.more);
+      // Opened, the way to give it stands under the row.
+      expect(draw(shop, { give, open: true })).not.toContain(C.status.more);
+    }
+    expect(draw(shop, { access: "part" })).toContain(C.status.more);
+    expect(draw(shop)).not.toContain(C.status.more);
   });
 
   it("says how much access it has where the link to give more would stand (TASKS-TEDI 145)", () => {
     const shop: Partial<ListRow> = { id: "shopify", label: "Shopify", held: true };
     const name = (html: string) => html.slice(0, html.indexOf("</th>"));
-    const all = name(draw(shop, { access: { kind: "all" } }));
+    const all = name(draw(shop, { access: "all" }));
     // The mark is for the eye; the words say it all.
-    expect(all).toContain(`<span aria-hidden="true">✓ </span>${C.change.nothingMore}`);
+    expect(all).toMatch(/<svg[^>]*aria-hidden="true"/);
+    expect(all).toContain(C.status.highest);
     expect(all).not.toContain("<button");
-    const reads = name(draw(shop, { access: { kind: "reads" } }));
-    expect(reads).toContain(C.change.readsNothingMore);
-    const part = (left: number) => name(draw(shop, { access: { kind: "part", left } }));
-    expect(part(1)).toContain("1 optional permission not allowed yet");
-    expect(part(3)).toContain("3 optional permissions not allowed yet");
-    expect(part(1)).not.toContain("✓");
+    const part = name(draw(shop, { access: "part" }));
+    expect(part).not.toContain(C.status.highest);
+    expect(part).not.toContain("<svg");
     // Opened, it still says so; with something to give, the link stands there alone.
-    expect(name(draw(shop, { access: { kind: "all" }, open: true }))).toContain(
-      C.change.nothingMore,
-    );
-    const link = name(draw(shop, { give: "allow", access: { kind: "all" } }));
-    expect(link).toContain(C.change.title);
-    expect(link).not.toContain(C.change.nothingMore);
+    expect(name(draw(shop, { access: "all", open: true }))).toContain(C.status.highest);
+    expect(name(draw(shop, { give: "allow", access: "all" }))).not.toContain(C.status.highest);
     expect(draw(shop)).not.toContain("cn-access");
   });
 
   it("one to put right says so, and its button does", () => {
     const html = draw({ held: true, broken: true }, { give: "allow" });
-    expect(html).toContain(C.fix.needs);
+    expect(html).toContain(C.status.needsFixing);
     expect(html).toContain(C.panel.fix);
-    expect(html).not.toContain(C.change.title);
+    expect(html).not.toContain(C.status.more);
   });
 });
 

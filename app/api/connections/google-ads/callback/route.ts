@@ -11,7 +11,9 @@ import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { requireRole } from "../../../../../lib/auth/roles";
+import { scheduleFirstRead } from "../../../../../lib/connectors/sign-in-reads";
 import { googleAdsEnv } from "../../../../../lib/env";
+import { GOOGLE_ADS_PROVIDER } from "../../../../../lib/google-ads/consent";
 import {
   GADS_NONCE_COOKIE,
   GADS_PENDING_COOKIE,
@@ -21,6 +23,9 @@ import {
   googleAdsLoginConfig,
   googleAdsReturnUrl,
 } from "../../../../../lib/google-ads/login";
+
+/** The first read runs on after the answer. */
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const requestOrigin = new URL(request.url).origin;
@@ -56,6 +61,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   response.cookies.set(GADS_NONCE_COOKIE, "", googleAdsCookieOptions(origin, 0));
   if (outcome.kind === "pick") {
     response.cookies.set(GADS_PENDING_COOKIE, outcome.pending, googleAdsCookieOptions(origin));
+  }
+  if (outcome.kind === "connected") {
+    scheduleFirstRead(outcome.connection.account_id, GOOGLE_ADS_PROVIDER);
   }
   return response;
 }

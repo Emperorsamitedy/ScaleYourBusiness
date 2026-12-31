@@ -103,12 +103,12 @@ export const MAX_ATTEMPTS = 3;
  * (review 2026-10-23, Session D #1): it goes out only while still timely.
  */
 export function realWritesOffSentence(label: string, staleNote?: string): string {
-  return `${label} is switched off until the two-week unattended test completes. Nothing was sent; this stays approved. ${staleNote ?? "It goes out on the first run after it is switched on."}`;
+  return `${label} is switched off for now. Nothing was sent; this stays approved. ${staleNote ?? "It goes out on the first run after it is switched on."}`;
 }
 
 /** Guard 6a on an undo that would raise spend (review 2026-10-23, Session D #4). */
 export function undoRaisesSpendOffSentence(label: string): string {
-  return `${label} is switched off until the two-week unattended test completes, and this undo would raise spend again, so I won't make it. Nothing was changed. An undo that lowers spend still works.`;
+  return `${label} is switched off for now, and this undo would raise spend again, so I won't make it. Nothing was changed. An undo that lowers spend still works.`;
 }
 
 /**

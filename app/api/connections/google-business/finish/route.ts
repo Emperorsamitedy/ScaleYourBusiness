@@ -10,10 +10,12 @@ import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { requireRole } from "../../../../../lib/auth/roles";
+import { scheduleFirstRead } from "../../../../../lib/connectors/sign-in-reads";
 import { logSafeError } from "../../../../../lib/core/log-safe";
 import { googleBusinessEnv } from "../../../../../lib/env";
 import { ExecutionConnectionError } from "../../../../../lib/execution/connections";
 import { GbpRequestError } from "../../../../../lib/google-business/client";
+import { GOOGLE_PROVIDER } from "../../../../../lib/google-business/consent";
 import {
   GOOGLE_PENDING_COOKIE,
   finishGoogleLogin,
@@ -21,6 +23,9 @@ import {
   googleFlowOrigin,
   googleLoginConfig,
 } from "../../../../../lib/google-business/login";
+
+/** The first read runs on after the answer. */
+export const maxDuration = 300;
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
   const access = await resolveAccess();
@@ -48,6 +53,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       pendingCookie: store.get(GOOGLE_PENDING_COOKIE)?.value ?? null,
       config,
     });
+    scheduleFirstRead(session.account_id, GOOGLE_PROVIDER);
     return forget(NextResponse.json(connection, { status: 201 }));
   } catch (error) {
     if (error instanceof ExecutionConnectionError) {

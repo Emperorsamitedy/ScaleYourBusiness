@@ -4,30 +4,9 @@
 // ours. Only read access is asked for, and only a key marked read is kept; the
 // shop deletes the key itself when ours refuses it.
 
-import { isForbiddenHost } from "../providers/woocommerce";
 import type { OneButtonConfig } from "./config";
 
-/** The shop's address as it was typed, made whole; null when it can't be a public website. */
-export function shopAddress(typed: unknown): string | null {
-  if (typeof typed !== "string" || typed.length > 300) return null;
-  const text = typed.trim();
-  if (text === "" || /\s/.test(text)) return null;
-  // A shop's address is typed without its beginning; http is asked for over https.
-  const whole = /^[a-z][a-z0-9+.-]*:\/\//i.test(text)
-    ? text.replace(/^http:\/\//i, "https://")
-    : `https://${text}`;
-  let url: URL;
-  try {
-    url = new URL(whole);
-  } catch {
-    return null;
-  }
-  if (url.protocol !== "https:" || url.username !== "" || url.password !== "") return null;
-  if (isForbiddenHost(url.hostname)) return null;
-  // The WordPress address, not a page of its admin or shop that was copied.
-  const path = url.pathname.replace(/\/(wp-admin|wp-login\.php|shop)(\/.*)?$/i, "");
-  return `${url.origin}${path.replace(/\/+$/, "")}`;
-}
+export { shopAddress } from "./shop-address";
 
 export function wooAuthorizeUrl(config: OneButtonConfig, state: string, site: string): string {
   const url = new URL(`${site}/wc-auth/v1/authorize`);

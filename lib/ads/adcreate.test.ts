@@ -7,6 +7,7 @@
 import { describe, expect, it } from "vitest";
 import type { CampaignRaw, MarginRaw } from "../simulate/model";
 import { adReadiness, adScenario } from "./ad-run";
+import { pageOfPostId } from "./adcreate";
 import { NO_CEILING_FOR_NEW_SPEND, newSpendGuard } from "./guard";
 import {
   AD_AGE,
@@ -57,6 +58,16 @@ describe("P3-54 — which items can be run as an ad", () => {
     expect(adReadiness({ ...ok, media_path: "https://blob.test/r/a.gif" })).toMatchObject({
       ok: false,
     });
+  });
+});
+
+describe("which Page the posting service posts to", () => {
+  it("is read from a Page post's own id, and from nothing else", () => {
+    expect(pageOfPostId("100000000000001_122100000000001")).toBe("100000000000001");
+    // An Instagram id, the service's own id, a link and no id at all name no Page.
+    for (const id of ["17900000000000900", "post_abc", "live-post_1", "123_", "a_1", "", null]) {
+      expect(pageOfPostId(id), String(id)).toBeNull();
+    }
   });
 });
 

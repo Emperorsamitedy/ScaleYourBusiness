@@ -94,6 +94,7 @@ import {
   publishLine,
   stateWord,
   tileMedia,
+  withdrawAsk,
   CALL_CONTINUES,
   CALL_TONE,
   WINNER_MIN_BASELINE,
@@ -155,6 +156,8 @@ interface ContentItem {
   platform_url: string | null;
   published_at: string | null;
   publish_proposal_id: string | null;
+  /** Whether its run kept an undo; false = the screen says where it is taken down. */
+  can_withdraw?: boolean;
   /** Its id at the posting service, when it went out that way. */
   publish_attempt?: { service_post_id?: string } | null;
   last_error: string | null;
@@ -1218,7 +1221,7 @@ export function ContentScreen() {
               })()}
               {open.status === "published" && s.confirmWithdraw === open.id && (
                 <p className="ct-why">
-                  {tr("withdraw.confirm", { platform: platformWord(open.platform, tr) })}
+                  {tr(withdrawAsk(open), { platform: platformWord(open.platform, tr) })}
                 </p>
               )}
               <div className="ct-actions">

@@ -114,6 +114,10 @@ export interface ReadinessFacts {
   bundled_bank_version: string;
   law_review: { state: "missing" | "stale" | "current"; words: string } | null;
   first_campaigns_waiting: number | null;
+  /** The run that sends approved posts and changes: whole minutes since it last ended, null inside = never seen. */
+  posting_run?: { minutes_ago: number | null } | null;
+  /** What the posting service last refused for ScaleX's own side, newest first (lib/posting-service/team.ts). */
+  posting_trouble?: { trouble: "billing" | "key"; days_ago: number }[] | null;
   /** The multi-market spec's Hungary gates; absent when the database couldn't say. */
   hungary?: {
     /** NAV guide screenshots still missing, by file name. */
@@ -198,6 +202,7 @@ const LINKS = {
     label: "TikTok for Developers → Manage apps → the ScaleX app",
     href: "https://developers.tiktok.com/",
   },
+  githubActions: { label: "GitHub → Actions → Execute due", href: "https://github.com/" },
   postingService: {
     label: "Zernio",
     href: "https://zernio.com/",
@@ -1840,7 +1845,7 @@ function tiktokPostingGroup(env: ReadinessEnv): ReadinessGroup {
 }
 
 /** TASKS-TEDI 144: Instagram and a Page without a Meta app of the business's or ScaleX's own. */
-function postingServiceGroup(env: ReadinessEnv): ReadinessGroup {
+function postingServiceGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup {
   const name = "ZERNIO_API_KEY";
   // postingServiceEnv is what the card, the engine and the daily job ask.
   const key =
@@ -1863,8 +1868,47 @@ function postingServiceGroup(env: ReadinessEnv): ReadinessGroup {
     key: "posting_service",
     step: "Posting service · TEDI 144",
     title: "Instagram and Facebook through a posting service",
-    items: [key],
+    items: [
+      key,
+      ...(facts.posting_trouble ?? []).map(({ trouble, days_ago }) => {
+        const when =
+          days_ago === 0 ? "today" : days_ago === 1 ? "yesterday" : `${days_ago} days ago`;
+        return item(
+          trouble === "billing" ? "Zernio: its bill" : "Zernio: its key",
+          "missing",
+          trouble === "billing"
+            ? `Zernio refused ${when} because of the plan or the bill. The owner was told that we know. Two accounts are free there; add a payment card before a third. This line goes once a sign-in works again.`
+            : `Zernio refused ScaleX's key ${when}. The owner was told that we know. Check the key in Zernio and in ZERNIO_API_KEY. This line goes once a sign-in works again.`,
+          LINKS.postingService,
+        );
+      }),
+    ],
   };
+}
+
+/** Longer than this without a run: the hourly schedule isn't running (TASKS-TEDI 159). */
+export const POSTING_RUN_LATE_MINUTES = 3 * 60;
+
+/** Pure: whether approved posts really go out at their hour, by when the run last ended. */
+function postingRunItem(facts: ReadinessFacts): ReadinessItem {
+  const name = "hourly posting run";
+  const link = LINKS.githubActions;
+  const fix =
+    "Until it runs, an approved post can go out up to a day late. Check the Execute due workflow on GitHub, and that SYB_APP_URL and CRON_SECRET are set in the repository's secrets.";
+  if (facts.posting_run == null) {
+    return item(name, "check", "I couldn't read when it last ran.", link);
+  }
+  const { minutes_ago } = facts.posting_run;
+  if (minutes_ago === null) return item(name, "missing", `It hasn't run yet. ${fix}`, link);
+  const ago =
+    minutes_ago < 60
+      ? `${minutes_ago} ${minutes_ago === 1 ? "minute" : "minutes"} ago`
+      : minutes_ago < 48 * 60
+        ? `${Math.floor(minutes_ago / 60)} ${minutes_ago < 120 ? "hour" : "hours"} ago`
+        : `${Math.floor(minutes_ago / 1440)} days ago`;
+  return minutes_ago > POSTING_RUN_LATE_MINUTES
+    ? item(name, "missing", `It last ran ${ago}, and it should run every hour. ${fix}`, link)
+    : item(name, "ready", `It last ran ${ago}. Approved posts go out at their hour.`, link);
 }
 
 function tiktokAdsGroup(env: ReadinessEnv): ReadinessGroup {
@@ -2019,7 +2063,7 @@ function oneButtonGroup(env: ReadinessEnv): ReadinessGroup {
   };
 }
 
-function writesGroup(env: ReadinessEnv): ReadinessGroup {
+function writesGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup {
   const on = sessionDRealWritesOn(env);
   const raw = env.SESSION_D_REAL_WRITES?.trim() ?? "";
   const gate = on
@@ -2076,6 +2120,7 @@ function writesGroup(env: ReadinessEnv): ReadinessGroup {
     title: "Real writes: the one switch",
     items: [
       gate,
+      postingRunItem(facts),
       orders,
       item(
         "two-week unattended clock",
@@ -2144,12 +2189,12 @@ export function launchReadiness(env: ReadinessEnv, facts: ReadinessFacts): Readi
     campaignGroup(env, facts),
     metaGroup(env),
     videoGroup(env),
-    postingServiceGroup(env),
+    postingServiceGroup(env, facts),
     tiktokPostingGroup(env),
     googleAdsGroup(env),
     tiktokAdsGroup(env),
     oneButtonGroup(env),
-    writesGroup(env),
+    writesGroup(env, facts),
     paymentsGroup(env),
     phoneGroup(env),
     recordingGroup(env),

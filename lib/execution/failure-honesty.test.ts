@@ -42,6 +42,8 @@ import {
   watchActivity,
 } from "../../db/schema";
 import { metaError } from "../connectors/providers/meta-fake";
+import { countStandings } from "../connectors/standing";
+import { readStandings } from "../connectors/standing-read";
 import { dbAdsBackend } from "../ads/executing";
 import { syncPostInsights } from "../content/insights";
 import { memoryMediaStore } from "../content/media";
@@ -58,7 +60,6 @@ import {
 import { approveProposal, createProposal } from "../proposals/service";
 import {
   connectForExecution,
-  countPausedExecutionConnections,
   expectedExecutionScopes,
   listExecutionConnections,
 } from "./connections";
@@ -94,6 +95,10 @@ const LABEL = "Written with AI assistance.";
 const BODY = `The soup is back.\n\n${LABEL}`;
 const noSleep = async () => undefined;
 const PAST = new Date(Date.now() - 3_600_000).toISOString();
+
+/** What the menu and Connected platforms count as needing fixing. */
+const toFix = async (accountId: string) =>
+  countStandings(await readStandings(accountId)).needs_fixing;
 
 /* ── no real network, anywhere in this file ── */
 
@@ -562,7 +567,7 @@ describe("P3-24b — an expired token pauses the publishing connection", () => {
       "Meta publishing (Facebook Page and Instagram) paused itself. I couldn't reach Meta: the connection's sign-in expired. Reconnect it on Connected platforms and I'll pick up where I left off. 2 posts are waiting for the reconnect.",
     );
     // The needs-you count beside Connections.
-    expect(await countPausedExecutionConnections(b.account_id)).toBe(1);
+    expect(await toFix(b.account_id)).toBe(1);
   });
 
   it("a refusal that isn't about the sign-in fails the one item and leaves the connection connected", async () => {
@@ -579,7 +584,7 @@ describe("P3-24b — an expired token pauses the publishing connection", () => {
     await run(b);
     const [conn] = await liveConnection(b.account_id, "meta_publish");
     expect(conn?.status).toBe("connected");
-    expect(await countPausedExecutionConnections(b.account_id)).toBe(0);
+    expect(await toFix(b.account_id)).toBe(0);
     const failed = [await itemRow(item_id), await itemRow(other.item_id)].filter(
       (i) => i.status === "failed",
     );
@@ -654,7 +659,7 @@ describe("P3-24b — an expired token pauses the publishing connection", () => {
     const all = await listExecutionConnections(b.account_id);
     expect(all.find((c) => c.id === paused.id)?.status).toBe("disconnected");
     expect((await liveConnection(b.account_id, "meta_publish"))[0]?.status).toBe("connected");
-    expect(await countPausedExecutionConnections(b.account_id)).toBe(0);
+    expect(await toFix(b.account_id)).toBe(0);
     for (const { item_id } of [held, queued]) {
       const item = await itemRow(item_id);
       expect(item.status).toBe("queued");

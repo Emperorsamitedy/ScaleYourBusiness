@@ -9,8 +9,8 @@
 //
 // L-3d: the sheet's words are the "connections.bank" catalogue (the form's
 // shared words "connections.import"); money and dates in the reader's
-// writing, in the statement's own currency. The server's refusals stay
-// English until L-4.
+// writing, in the statement's own currency. The server refuses in English,
+// and its sentences are said again from "connectionsWords.said.bank".
 
 import { Fold } from "../sheet/Fold";
 import { useCallback, useEffect, useState } from "react";
@@ -21,8 +21,9 @@ import type { Tr } from "../../lib/i18n/tr";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { ShowMeHow } from "./ConnectSteps";
 import { FilePick } from "./FilePick";
-import { useCn } from "./useCn";
-import { IMPORT_SAMPLES, calendarDay, dateOrderExample, joinSentences } from "./words";
+import { readFileText } from "./read-file";
+import { useCn, useSaid } from "./useCn";
+import { IMPORT_SAMPLES, calendarDay, dateOrderExample, joinSentences, sentence } from "./words";
 
 interface Outcome {
   from: string;
@@ -33,11 +34,15 @@ interface Outcome {
   latest: { day: string; amount_minor: number; currency: string };
 }
 
-function errorText(payload: unknown, fallback: string): string {
+/** The server's refusal, in the reader's words when it is one of ScaleX's own. */
+function errorText(
+  payload: unknown,
+  fallback: string,
+  said: (text: string) => string,
+  locale: AppLocale,
+): string {
   const e = (payload as { error?: unknown } | null)?.error;
-  return typeof e === "string" && e !== ""
-    ? `${e.charAt(0).toUpperCase()}${e.slice(1)}.`
-    : fallback;
+  return typeof e === "string" && e !== "" ? sentence(said(e), locale) : fallback;
 }
 
 /** Pure: what was left out of an import, in words; null when nothing was. */
@@ -68,6 +73,7 @@ export function outcomeWords(o: Outcome, tr: Tr, locale: AppLocale): string {
 export function BankStatementSection() {
   const { t, locale } = useCn("connections.bank");
   const { t: ti } = useCn("connections.import");
+  const said = useSaid();
   const [view, setView] = useState<BankStatementView | null>(null);
   const [csv, setCsv] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
@@ -96,6 +102,7 @@ export function BankStatementSection() {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setOutcome(null);
     try {
       const res = await fetch("/api/bank-statement", {
         method: "POST",
@@ -110,7 +117,7 @@ export function BankStatementSection() {
       });
       const payload = (await res.json().catch(() => null)) as Outcome | null;
       if (!res.ok || payload === null) {
-        setError(errorText(payload, t("failed")));
+        setError(errorText(payload, t("failed"), said, locale));
         return;
       }
       setOutcome(payload);
@@ -160,7 +167,7 @@ export function BankStatementSection() {
               name={fileName}
               onPick={(file) => {
                 setFileName(file.name);
-                void file.text().then(setCsv);
+                void readFileText(file, locale).then(setCsv);
               }}
             />
           </label>

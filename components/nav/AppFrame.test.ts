@@ -50,6 +50,7 @@ const COUNTS: NavCounts = {
   facts: 381,
   open_questions: 7,
   connections: 0,
+  reading: 0,
   needs_reconnect: 0,
   support_open: 0,
   plan_waiting: 0,
@@ -259,9 +260,9 @@ describe("app navigation", () => {
   });
 
   // P3-24b: the needs-you flag is a count beside an item, in words, no icon.
-  it("says how many write connections paused themselves beside Connections, else the connected count", () => {
-    expect(connectionsCount({ connections: 3, needs_reconnect: 1 })).toBe("1 paused");
-    expect(connectionsCount({ connections: 3, needs_reconnect: 2 })).toBe("2 paused");
+  it("says how many connections need fixing beside Connections, else the connected count", () => {
+    expect(connectionsCount({ connections: 3, needs_reconnect: 1 })).toBe("1 to fix");
+    expect(connectionsCount({ connections: 3, needs_reconnect: 2 })).toBe("2 to fix");
     expect(connectionsCount({ connections: 3, needs_reconnect: 0 })).toBe("3");
     expect(connectionsCount({ connections: 0, needs_reconnect: 0 })).toBeNull();
     const item = GROUPS.flatMap((g) => g.items).find((i) => i.href === "/connections");
@@ -303,6 +304,7 @@ describe("app navigation", () => {
       facts: 0,
       open_questions: 0,
       connections: 0,
+      reading: 0,
       needs_reconnect: 0,
       support_open: 0,
       plan_waiting: 0,
@@ -334,6 +336,7 @@ describe("app navigation", () => {
       facts: 0,
       open_questions: 0,
       connections: 1,
+      reading: 0,
       needs_reconnect: 0,
       support_open: 0,
       plan_waiting: 0,
@@ -375,6 +378,7 @@ describe("several businesses and the team", () => {
     facts: 0,
     open_questions: 0,
     connections: 0,
+    reading: 0,
     needs_reconnect: 0,
     support_open: 0,
     plan_waiting: 0,
@@ -453,7 +457,7 @@ describe("waitsForSetUp: the journey (ux-spec §7.0)", () => {
 });
 
 describe("the two columns as drawn", () => {
-  const words = { paused: (n: number) => `${n} paused`, open: (n: number) => `${n} open` };
+  const words = { fixing: (n: number) => `${n} to fix`, open: (n: number) => `${n} open` };
   const html = (node: ReturnType<typeof createElement>) =>
     renderToStaticMarkup(
       createElement(

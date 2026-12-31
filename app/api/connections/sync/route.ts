@@ -1,9 +1,14 @@
-// POST /api/connections/sync  { id } — "Sync now" on the connections screen.
+// POST /api/connections/sync  { id } — "Read now" on the connections screen.
 //
 // The same runner the daily cron uses (P2-06), for one connection the
 // signed-in account owns. Its advisory lock means a click during the cron
 // run stands down instead of interleaving, and its page cap bounds how
 // long one request can take: a year of Stripe history is 13 pulls.
+//
+// "Try again" is the same request on a source that stopped: it starts again
+// with the key it has. A read asked for here never counts toward the failures
+// that stop a source. NAV is read by its own reader (lib/connectors/nav), so
+// a press for it goes there.
 //
 // A read's progress, live (2026-11-20): a caller that asks for
 // `Accept: application/x-ndjson` gets one JSON line per page as it lands
@@ -16,19 +21,25 @@
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { currentSession } from "../../../../lib/auth/service";
-import { ConnectorError, ownedConnection } from "../../../../lib/connectors/service";
-import type { SyncOutcome } from "../../../../lib/connectors/sync";
+import { NAV_CONNECTOR } from "../../../../lib/connectors/nav/id";
+import type { ConnectionRow } from "../../../../lib/connectors/service";
+import { ConnectorError, ownedConnection, resumeForRead } from "../../../../lib/connectors/service";
+import type { SyncOutcome, SyncProgress } from "../../../../lib/connectors/sync";
 import { syncConnection } from "../../../../lib/connectors/sync";
 import type { SyncLine } from "../../../../lib/connectors/sync-stream";
 import { SYNC_STREAM_TYPE } from "../../../../lib/connectors/sync-stream";
 import { requireRole } from "../../../../lib/auth/roles";
+import { requestLocaleOrEnglish } from "../../../../lib/i18n/request-tr";
 
-export const maxDuration = 60;
+/** A large shop's first read takes minutes, not seconds. */
+export const maxDuration = 300;
 
 const AUTH_COOKIE = "syb_session";
 
 /** What a finished read says, to the plain caller and as the stream's last line. */
-function summary(outcome: SyncOutcome) {
+type Summary = Pick<SyncOutcome, "ok" | "skipped" | "kind" | "pages" | "observations" | "error">;
+
+function summary(outcome: Summary): Summary {
   return {
     ok: outcome.ok,
     skipped: outcome.skipped,
@@ -39,8 +50,38 @@ function summary(outcome: SyncOutcome) {
   };
 }
 
+/** One read of this source, started again first if it had stopped. */
+async function read(
+  row: ConnectionRow,
+  locale: string,
+  onProgress?: (progress: SyncProgress) => void,
+): Promise<Summary> {
+  await resumeForRead(row);
+  if (row.provider !== NAV_CONNECTOR) {
+    return summary(
+      await syncConnection(row.id, new Date(), { asked: true, ...(onProgress && { onProgress }) }),
+    );
+  }
+  const { NavServiceError, syncNav } = await import("../../../../lib/connectors/nav/service");
+  try {
+    const got = await syncNav(row.id, {}, { asked: true });
+    const failed = "failed" in got;
+    return {
+      ok: !failed,
+      skipped: null,
+      kind: row.last_sync_at === null ? "backfill" : "incremental",
+      pages: failed ? 0 : 1,
+      observations: failed ? 0 : got.observations,
+      error: failed ? (locale === "hu-HU" ? got.message_hu : got.message_en) : null,
+    };
+  } catch (error) {
+    if (error instanceof NavServiceError) throw new ConnectorError(error.message, error.status);
+    throw error;
+  }
+}
+
 /** The read as lines: each page as it lands, then the summary. */
-function streamSync(id: string, accountId: string): NextResponse {
+function streamSync(row: ConnectionRow, accountId: string, locale: string): NextResponse {
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -53,19 +94,22 @@ function streamSync(id: string, accountId: string): NextResponse {
         }
       };
       try {
-        const outcome = await syncConnection(id, new Date(), {
-          onProgress: (progress) => line({ type: "progress", ...progress }),
+        line({
+          type: "done",
+          ...(await read(row, locale, (progress) => line({ type: "progress", ...progress }))),
         });
-        line({ type: "done", ...summary(outcome) });
       } catch (error) {
-        console.error(
-          JSON.stringify({
-            event: "connection_sync_error",
-            account_id: accountId,
-            name: error instanceof Error ? error.name : "unknown",
-          }),
-        );
-        line({ type: "failed", error: "something went wrong on our side" });
+        const ours = error instanceof ConnectorError;
+        if (!ours) {
+          console.error(
+            JSON.stringify({
+              event: "connection_sync_error",
+              account_id: accountId,
+              name: error instanceof Error ? error.name : "unknown",
+            }),
+          );
+        }
+        line({ type: "failed", error: ours ? error.message : "something went wrong on our side" });
       }
       try {
         controller.close();
@@ -98,11 +142,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     if (typeof body?.id !== "string") {
       return NextResponse.json({ error: "id is required" }, { status: 422 });
     }
-    await ownedConnection(session.account_id, body.id);
+    const row = await ownedConnection(session.account_id, body.id);
+    const locale = await requestLocaleOrEnglish();
     if ((request.headers.get("accept") ?? "").includes(SYNC_STREAM_TYPE)) {
-      return streamSync(body.id, session.account_id);
+      return streamSync(row, session.account_id, locale);
     }
-    return NextResponse.json(summary(await syncConnection(body.id)));
+    return NextResponse.json(await read(row, locale));
   } catch (error) {
     if (error instanceof ConnectorError) {
       return NextResponse.json({ error: error.message }, { status: error.status });

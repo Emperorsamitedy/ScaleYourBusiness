@@ -35,7 +35,7 @@ import { createSign } from "node:crypto";
 import { addDays, advanceCursor, dayString, planWindow } from "../days";
 import { HourlyBuckets, utcOfZonedHour } from "../hourly";
 import type { ExternalProduct, Observation, Provider, PullPage } from "../provider";
-import { ProviderError } from "../provider";
+import { ProviderError, READ_TIMEOUT_MS } from "../provider";
 import type { GoogleGrant } from "../oauth-google/grant";
 import { grantIn, renewalError, renewalForm, withoutSibling } from "../oauth-google/grant";
 
@@ -541,12 +541,14 @@ function toDayRows(rows: readonly ReportRow[]): Ga4DayRow[] {
 
 /* ── the provider ── */
 
-const defaultFetch: Ga4Fetch = async (url, init) => {
+/** The live fetch every Google Analytics read goes through. Exported for its tests. */
+export const ga4LiveFetch: Ga4Fetch = async (url, init) => {
   const response = await fetch(url, {
     method: init.method,
     headers: init.headers,
     ...(init.body !== undefined ? { body: init.body } : {}),
     cache: "no-store",
+    signal: AbortSignal.timeout(READ_TIMEOUT_MS),
   });
   return { status: response.status, json: () => response.json() as Promise<unknown> };
 };
@@ -588,7 +590,7 @@ export function activeByMinute(
  */
 export function createGa4Live(options: Ga4ProviderOptions = {}) {
   const ctx: Context = {
-    fetch: options.fetch ?? defaultFetch,
+    fetch: options.fetch ?? ga4LiveFetch,
     sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
     clock: options.clock ?? (() => Date.now()),
     tokens: new Map(),
@@ -640,7 +642,7 @@ export function createGa4Live(options: Ga4ProviderOptions = {}) {
 
 export function createGa4Provider(options: Ga4ProviderOptions = {}): Provider {
   const ctx: Context = {
-    fetch: options.fetch ?? defaultFetch,
+    fetch: options.fetch ?? ga4LiveFetch,
     sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
     clock: options.clock ?? (() => Date.now()),
     tokens: new Map(),

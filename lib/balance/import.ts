@@ -84,6 +84,7 @@ export const BALANCE_COLUMNS = {
     "buchungsdatum",
     "fecha",
     "dateoperation",
+    "dateopération",
     "dátum",
     "könyvelésdátuma",
   ],
@@ -259,7 +260,7 @@ export function statementBalances(
   }
   const currency = options.currency?.trim().toUpperCase() ?? "";
   if (!isIsoCurrency(currency)) {
-    throw new BalanceImportError("say which currency the account is in (three letters, e.g. EUR)");
+    throw new BalanceImportError("say which currency the account is in (three letters)");
   }
   const text = fromHeader(csv.charCodeAt(0) === 0xfeff ? csv.slice(1) : csv);
   const rows = parseDelimited(text).filter((r) => r.some((c) => c.trim() !== ""));
@@ -322,7 +323,7 @@ export function statementBalances(
   }
   if (ambiguousDates > 0 && read.length === 0) {
     throw new BalanceImportError(
-      "dates like 03/04/2026 could be 3 April or 4 March: say whether the day or the month comes first",
+      "dates like 03/04/2026 can be read two ways: say whether the day or the month comes first",
     );
   }
   if (read.length === 0) {

@@ -270,13 +270,15 @@ describe("the walks' words", () => {
       "guides.bank.currency.expect": "bank.currency",
       "guides.bank.done.do": "bank.submit",
       "guides.shopify.request.refused.do": "settings.syncNow",
-      "guides.shopify.done.refused.do": "settings.syncNow",
     };
     for (const l of LOCALES) {
       const said = (k: string) => (FLAT.get(l)?.get(k) ?? "").replace(/'/g, "’");
       for (const [words, button] of Object.entries(BUTTONS)) {
         expect(said(words), `${l} ${words}`).toContain(`<b>${said(button)}</b>`);
       }
+      // Until the orders are read once there is no connection, so no Read now either.
+      const connect = said("connect.button").replace("{label}", "Shopify");
+      expect(said("guides.shopify.done.refused.do"), l).toContain(`<b>${connect}</b>`);
     }
   });
 });

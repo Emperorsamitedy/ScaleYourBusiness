@@ -137,7 +137,7 @@ the address bar. The store's own domain (www.their-shop.com) is refused.
 | there's no store at this address / enter the store address that ends in .myshopify.com | The shop's own domain was entered, or the name is mistyped | Take it from **Settings**, **Domains** | `address` |
 | the app needs … In its Versions, add it under Scopes | A scope is missing, or it was added but not released, or released but not accepted by the store | Add it, **Release** twice, then open the app in the Shopify admin and accept the change. Then connect again | `permissions` |
 | the app may do more than ScaleX allows | A scope beyond reading was added | Take it out of **Scopes**, **Release**, open the app once in the admin | `permissions` |
-| **No sentence today.** Shopify's answer: the app "is not approved to access the Order object" (Shopify's wording, the object varies) | Screens 8 and 9 were skipped | **Settings**, **Access requests**, **Manage**, **Request access**. Then **Sync now** in ScaleX | *`customer_data`* |
+| **No sentence today.** Shopify's answer: the app "is not approved to access the Order object" (Shopify's wording, the object varies) | Screens 8 and 9 were skipped | **Settings**, **Access requests**, **Manage**, **Request access**. Then **Read now** in ScaleX | *`customer_data`* |
 
 Also met, on Shopify's side:
 

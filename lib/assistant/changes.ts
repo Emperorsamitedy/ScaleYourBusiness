@@ -46,12 +46,17 @@ import {
   accounts,
   assistantChanges,
   businessProfiles,
-  connections,
   decisionLog,
   fieldRecords,
   proposals,
   utterances,
 } from "../../db/schema";
+import { joinSentences } from "../../components/connections/patch";
+import type { RowState } from "../connectors/standing";
+import { EMAIL_ROW } from "../connectors/standing";
+import { readStandings } from "../connectors/standing-read";
+import { WANTED_NAMES, isWantedId } from "../connectors/wanted";
+import { openPlatforms } from "../connectors/wanted-read";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import type { Field } from "../core/field";
@@ -87,6 +92,10 @@ import {
   liveScheduleLlm,
 } from "../hours/schedule";
 import { TIMEZONE_KEY } from "../hours/timezone";
+import { dayMonthYear } from "../i18n/format";
+import type { AppLocale } from "../i18n/locales";
+import { oneStopTr } from "../i18n/punctuation";
+import { localeTr } from "../i18n/request-tr";
 import { saysZero } from "../intake/said-words";
 import { readTypedDate, todayInZone } from "../intake/typed-date";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -141,6 +150,8 @@ interface Ctx {
   userId?: string | null;
   ownerUtteranceId: string;
   ownerText: string;
+  /** The asker's language; English when a caller doesn't say. */
+  locale?: AppLocale;
   seams: ChangeSeams;
 }
 
@@ -1202,42 +1213,99 @@ const resumeHandler: Handler = {
 
 /* ── connections ── */
 
-const PROVIDER_LABEL: Record<string, string> = {
-  stripe: "Stripe",
-  shopify: "Shopify",
-  square: "Square",
-  woocommerce: "WooCommerce",
-  ga4: "Google Analytics",
-  search_console: "Google Search Console",
-  meta_ads: "Meta",
-};
-
+/**
+ * Answered from the one list of platforms (lib/connectors/standing), in the
+ * page's own names and words. Only what is working is said to be connected.
+ */
 const connectionHandler: Handler = {
   async prepare(ctx, change, entry) {
-    const provider = change.params.provider ?? null;
-    const rows = await db
-      .select({
-        provider: connections.provider,
-        status: connections.status,
-        last_sync_at: connections.last_sync_at,
-      })
-      .from(connections)
-      .where(and(eq(connections.account_id, ctx.accountId), isNull(connections.disconnected_at)));
-    if (provider === null) {
-      const live = rows.map((r) => PROVIDER_LABEL[r.provider] ?? r.provider);
-      const now = live.length === 0 ? "nothing connected" : live.join(", ");
-      return linkOnly(
-        entry,
-        live.length === 0 ? "Nothing is connected yet." : `Connected now: ${now}.`,
-        now,
+    const locale = ctx.locale ?? "en";
+    const [rows, words, cn] = await Promise.all([
+      readStandings(ctx.accountId),
+      localeTr(locale, "chat"),
+      localeTr(locale, "connections"),
+    ]);
+    const tr = oneStopTr(words);
+    const nameOf = (r: { id: string; label: string }) =>
+      r.id === EMAIL_ROW ? cn("write.label.email_campaign") : r.label;
+    const answer = (
+      lead: string,
+      how: string,
+      current: string | null,
+      slot?: string,
+    ): Prepared => ({
+      status: "link_only",
+      reply: joinSentences([lead, tr(`connection.${how}`)], locale),
+      summary: lead,
+      current,
+      link: deepLink(entry, slot),
+    });
+
+    const which = change.params.provider ?? null;
+    const row = rows.find((r) => r.id === which);
+    if (row !== undefined) {
+      const name = nameOf(row);
+      switch (row.state) {
+        case "connected": {
+          const read = row.last_read;
+          const lead =
+            read === null
+              ? tr("connection.connected", { name })
+              : tr("connection.connectedRead", {
+                  name,
+                  date: dayMonthYear(read.slice(0, 10), locale),
+                });
+          return answer(lead, "howChange", cn("status.connected"), row.id);
+        }
+        case "needs_fixing":
+          return answer(
+            tr("connection.needsFixing", { name }),
+            "howFix",
+            cn("status.needsFixing"),
+            row.id,
+          );
+        case "not_reading":
+          return answer(
+            tr("connection.notRead", { name }),
+            "howConnect",
+            cn("status.notReading"),
+            row.id,
+          );
+        case "not_connected":
+          if (row.id === EMAIL_ROW || (isWantedId(row.id) && openPlatforms().has(row.id))) {
+            return answer(
+              tr("connection.notConnected", { name }),
+              "howConnect",
+              cn("status.notConnected"),
+              row.id,
+            );
+          }
+      }
+    }
+    // Named, and nothing ScaleX can connect today.
+    if (isWantedId(which)) {
+      return answer(
+        tr("connection.unavailable", { name: WANTED_NAMES[which] }),
+        "howAll",
+        cn("status.unavailable"),
       );
     }
-    const label = PROVIDER_LABEL[provider] ?? provider;
-    const row = rows.find((r) => r.provider === provider);
-    const now = row
-      ? `${row.status}${row.last_sync_at ? `, last read ${row.last_sync_at.slice(0, 10)}` : ""}`
-      : "not connected";
-    return linkOnly(entry, `${label} is ${now}.`, now, provider);
+    const named = (state: RowState) =>
+      rows
+        .filter((r) => r.state === state)
+        .map(nameOf)
+        .join(locale === "zh-Hans" ? "、" : ", ");
+    const [on, fix, unread] = [named("connected"), named("needs_fixing"), named("not_reading")];
+    const said = [
+      on === "" ? "" : tr("connection.all", { names: on }),
+      fix === "" ? "" : tr("connection.allFixing", { names: fix }),
+      unread === "" ? "" : tr("connection.allNotRead", { names: unread }),
+    ].filter((s) => s !== "");
+    return answer(
+      said.length === 0 ? tr("connection.none") : joinSentences(said, locale),
+      "howAll",
+      on === "" ? null : on,
+    );
   },
 };
 
@@ -1564,7 +1632,13 @@ const HANDLERS: Record<ChangeKind, Handler> = {
 
 /** Draft one change — reads only. More than one change named is a question, never a chain. */
 export async function prepareChange(
-  args: { profileId: string; accountId: string; ownerUtteranceId: string; ownerText: string },
+  args: {
+    profileId: string;
+    accountId: string;
+    ownerUtteranceId: string;
+    ownerText: string;
+    locale?: AppLocale;
+  },
   change: DetectedChange,
   seams: ChangeSeams = {},
 ): Promise<Prepared> {

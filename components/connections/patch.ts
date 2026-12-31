@@ -60,20 +60,21 @@ export function joinSentences(parts: readonly string[], locale: AppLocale = "en"
 
 /** A label list: "A and B" in English, as the screen always said; the language's own list elsewhere. */
 export function labelList(labels: readonly string[], locale: AppLocale = "en"): string {
-  if (locale === "en") return labels.join(" and ");
+  if (locale === "en" && labels.length < 3) return labels.join(" and ");
   return new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(labels);
 }
 
 /** The screen's one line: how much is connected, and what may be changed. */
 export function headline(
   /** The rows of the list: each platform once, whichever way it is connected. */
-  rows: readonly { held: boolean; broken: boolean }[],
+  rows: readonly { held: boolean; broken: boolean; reading?: boolean }[],
   /** null when the write side couldn't be read — then the line doesn't guess. */
   writes: readonly WriteConnection[] | null,
   tr: Tr = englishTr("connections"),
   locale: AppLocale = "en",
 ): string {
-  const connected = rows.filter((r) => r.held && !r.broken).length;
+  // One with only its permission to change things isn't connected yet: nothing of it is read.
+  const connected = rows.filter((r) => r.held && !r.broken && r.reading !== false).length;
   const broken = rows.filter((r) => r.broken).length;
   const parts: string[] = [
     connected > 0 ? tr("headline.connected", { count: connected }) : "",

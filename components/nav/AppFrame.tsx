@@ -152,21 +152,21 @@ export interface Group {
 
 const n = (v: number) => (v > 0 ? String(v) : null);
 
-/** A count said in words — "1 paused" — in English unless a translator is given. */
-export type CountWords = (kind: "paused", count: number) => string;
-const ENGLISH_COUNT: CountWords = (kind, count) => `${count} ${kind}`;
+/** A count said in words — "1 to fix" — in English unless a translator is given. */
+export type CountWords = (kind: "fixing", count: number) => string;
+const ENGLISH_COUNT: CountWords = (_kind, count) => `${count} to fix`;
 
 /**
- * P3-24b: a write connection that paused itself needs the owner, so the
- * count beside Connections says so ("1 paused") until it is reconnected;
- * otherwise it is the connected count, as before.
+ * P3-24b: a connection that needs fixing needs the owner, so the count beside
+ * Connections says so ("1 to fix", for there is no room for more) until it is
+ * put right; otherwise it is the connected count, as before.
  */
 export function connectionsCount(
   c: Pick<NavCounts, "connections" | "needs_reconnect">,
   words: CountWords = ENGLISH_COUNT,
 ) {
-  const paused = c.needs_reconnect ?? 0;
-  return paused > 0 ? words("paused", paused) : n(c.connections);
+  const fixing = c.needs_reconnect ?? 0;
+  return fixing > 0 ? words("fixing", fixing) : n(c.connections);
 }
 
 /**

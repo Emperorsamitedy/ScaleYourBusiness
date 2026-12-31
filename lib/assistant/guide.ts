@@ -306,7 +306,7 @@ export const GUIDE: readonly GuideScreen[] = [
     what: "One list: each platform once, with everything about it in its own row (connecting it, its settings, letting ScaleX make changes there). The ones your answers name come first. Your own files (bookings, a bank statement) are further down.",
     how: [
       "To connect a platform: Connected platforms, then Connect beside its name, and follow the steps. Reading never changes anything there.",
-      "To let ScaleX post or change something: Connected platforms, open that platform's row, then Let ScaleX make changes, and give that one permission. It is separate from reading, and every change still needs your yes.",
+      "To let ScaleX post or change something: Connected platforms, press Give more access in that platform's row (or Connect, if it isn't connected yet), and give that one permission. It is separate from reading, and every change still needs your yes.",
       "To import bookings or a bank statement: Connected platforms, Your own files, under the list.",
       `ScaleX looks for the business's own Instagram, Facebook, TikTok, YouTube, LinkedIn and Google Business pages by itself and shows what it found for a yes. When the owner asks about that, answer in one sentence and cite [${OWN_PAGES_PATH}]: the card is drawn under your reply. Never name a page as theirs yourself.`,
       "No Facebook Page or professional Instagram account yet: Connected platforms, then Connect beside Facebook, See the set-up guide. ScaleX cannot create one for you (no app may), so it gives you what to type from your fact sheet and you make it on Facebook and Instagram yourself. It never asks for your password there, and the guide is free.",

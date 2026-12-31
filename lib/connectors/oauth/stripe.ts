@@ -61,11 +61,14 @@ export async function stripeExchange(
   config: OneButtonConfig,
   code: string,
   now: Date,
+  /** A sandbox's payments are made up, so only development takes one. */
+  sandbox = process.env.NODE_ENV !== "production",
 ): Promise<HeldAccess> {
   const answer = await ask(config, { grant_type: "authorization_code", code }, 1);
   if (answer.kind === "no_answer") throw new OneButtonError("busy");
   if (answer.status !== 200) throw new OneButtonError("refused");
   if (answer.body["scope"] !== STRIPE_APP_SCOPE) throw new OneButtonError("too_much");
+  if (answer.body["livemode"] === false && !sandbox) throw new OneButtonError("sandbox");
   const held = heldFrom(answer.body, now);
   if (held === null) throw new OneButtonError("refused");
   return held;

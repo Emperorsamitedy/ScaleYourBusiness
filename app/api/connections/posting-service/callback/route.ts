@@ -33,12 +33,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   const q = request.nextUrl.searchParams;
   const store = await cookies();
   const session = (await resolveAccess())?.session ?? null;
-  // Write access is the owner's own consent (rule 13).
-  if (session && requireRole(session, "write_access.manage")) {
-    return go(
-      postingServiceReturnUrl(origin, { kind: "failed", platform: null, reason: "owner_only" }),
-    );
-  }
   const outcome = await completePostingServiceLogin({
     accountId: session?.account_id ?? null,
     userId: session?.user_id ?? null,
@@ -47,6 +41,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       error: q.get("error"),
       missing_permissions: q.get("missing_permissions"),
     },
+    // Write access is the owner's own consent (rule 13). Anyone else's return
+    // still spends the press, and what they signed in is taken off the service.
+    mayGrant: session === null || requireRole(session, "write_access.manage") === null,
     nonceCookie: store.get(POSTING_SERVICE_NONCE_COOKIE)?.value ?? null,
   });
   return go(

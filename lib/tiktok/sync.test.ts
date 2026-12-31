@@ -29,7 +29,11 @@ import { SCOPE_REGISTRY } from "../connectors/scopes";
 import { runConnectorSync, syncConnection } from "../connectors/sync";
 import { addDays, utcMidnight } from "../connectors/days";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
-import { connectForExecution, expectedExecutionScopes } from "../execution/connections";
+import {
+  connectForExecution,
+  disconnectExecution,
+  expectedExecutionScopes,
+} from "../execution/connections";
 import { bootstrapIntake } from "../intake/service";
 import { fakeTikTok } from "./fake";
 import type { TikTokLoginConfig } from "./login";
@@ -37,12 +41,16 @@ import {
   TIKTOK_PHRASE,
   buildTikTokAuthorizeUrl,
   completeTikTokCallback,
+  finishTikTokLogin,
+  listPendingAdvertisers,
   signTikTokState,
   startTikTokLogin,
   verifyTikTokState,
 } from "./login";
 import { phraseHash } from "../execution/meta-login";
 import { createTikTokAdsReadSource } from "./read";
+import { TikTokRequestError, parseTikTokCredential } from "./api";
+import { decryptSecret } from "../connectors/secrets";
 
 const ADV = "7000000000001";
 const noSleep = async () => undefined;
@@ -206,12 +214,44 @@ describe("TikTok Ads — the daily read through the one consent", () => {
     const [row] = await db.select().from(connections).where(eq(connections.id, conn.id));
     expect(row?.last_error).toMatch(/TikTok didn't accept/);
     expect(row?.failure_count).toBe(1);
+    // TikTok refused the access itself: it needs fixing at once, not after days of tries.
+    expect(row?.status).toBe("failed");
     expect(
       await db
         .select()
         .from(metricObservations)
         .where(eq(metricObservations.connection_id, conn.id)),
     ).toEqual([]);
+  });
+
+  it("one disconnected while it is being read stays disconnected, and that page isn't kept", async () => {
+    for (const fails of [false, true]) {
+      const s = await business();
+      const conn = await connectForExecution({
+        accountId: s.account_id,
+        provider: "tiktok_ads",
+        secret: "anything",
+        verify: async () => ({ granted_scopes: expectedExecutionScopes("tiktok_ads") }),
+      });
+      const pull = vi.fn(async () => {
+        await disconnectExecution(s.account_id, conn.id);
+        if (fails) throw new TikTokRequestError("auth", 40105, null, "refused");
+        return { observations: [], cursor: "2026-12-01", done: false };
+      });
+      const restore = overrideExecuteReadSourceForTests("tiktok_ads", {
+        id: "tiktok_ads",
+        label: "TikTok Ads",
+        pull,
+      });
+      try {
+        expect(await syncConnection(conn.id)).toMatchObject({ ok: false });
+      } finally {
+        restore();
+      }
+      expect(pull).toHaveBeenCalledTimes(1);
+      const [row] = await db.select().from(connections).where(eq(connections.id, conn.id));
+      expect(row).toMatchObject({ status: "disconnected", encrypted_secret: null, cursor: null });
+    }
   });
 });
 
@@ -286,8 +326,12 @@ describe("TikTok Ads — the sign-in", () => {
     ).rejects.toMatchObject({ reason: "unavailable" });
   });
 
-  async function startAndReturn(scope: number[]) {
-    const s = await business();
+  async function startAndReturn(
+    scope: number[],
+    advertisers: Record<string, string> = { [ADV]: "EUR" },
+    on?: { account_id: string; profile_id: string },
+  ) {
+    const s = on ?? (await business());
     const started = await startTikTokLogin({
       accountId: s.account_id,
       profileId: s.profile_id,
@@ -295,7 +339,10 @@ describe("TikTok Ads — the sign-in", () => {
       config,
     });
     const state = new URL(started.authorize_url).searchParams.get("state");
-    const tt = fakeTikTok({ exchange: { auth_code: "code-1", advertiser_ids: [ADV], scope } });
+    const tt = fakeTikTok({
+      advertisers,
+      exchange: { auth_code: "code-1", advertiser_ids: Object.keys(advertisers), scope },
+    });
     const outcome = await completeTikTokCallback({
       accountId: s.account_id,
       userId: null,
@@ -327,6 +374,62 @@ describe("TikTok Ads — the sign-in", () => {
     const exchange = tt.calls.find((c) => c.url.pathname.endsWith("/oauth2/access_token/"))!;
     expect(exchange.method).toBe("POST");
     expect(exchange.url.toString()).not.toContain("app-secret");
+  });
+
+  const stored = async (accountId: string) =>
+    db.select().from(connections).where(eq(connections.account_id, accountId));
+
+  it("with several ad accounts nothing connects until the owner picks, and only the picked are read", async () => {
+    const OTHER = "7000000000002";
+    const THIRD = "7000000000003";
+    const { s, outcome, tt } = await startAndReturn([100, 200, 201, 44], {
+      [ADV]: "EUR",
+      [OTHER]: "USD",
+      [THIRD]: "HUF",
+    });
+    expect(outcome).toMatchObject({ kind: "pick", count: 3 });
+    expect(await stored(s.account_id)).toEqual([]);
+    const pendingCookie = outcome.kind === "pick" ? outcome.pending : "";
+    expect(pendingCookie).not.toContain("tt-fake-long-term-token");
+    const ctx = { fetch: tt.fetch, sleep: noSleep };
+    const args = { accountId: s.account_id, profileId: s.profile_id, pendingCookie, ctx };
+    expect((await listPendingAdvertisers(args)).map((a) => a.id)).toEqual([ADV, OTHER, THIRD]);
+
+    // One TikTok never gave, none, or another business: refused, and nothing is stored.
+    const pick = (advertiserIds: unknown, over = {}) =>
+      finishTikTokLogin({ ...args, userId: null, advertiserIds, ...over });
+    await expect(pick([ADV, "7000000000099"])).rejects.toMatchObject({ reason: "start_again" });
+    await expect(pick([])).rejects.toMatchObject({ reason: "start_again" });
+    const other = await business();
+    await expect(
+      pick([ADV], { accountId: other.account_id, profileId: other.profile_id }),
+    ).rejects.toMatchObject({ reason: "foreign" });
+    expect(await stored(s.account_id)).toEqual([]);
+
+    expect((await pick([ADV, THIRD])).provider).toBe("tiktok_ads");
+    const [row] = await stored(s.account_id);
+    const credential = parseTikTokCredential(decryptSecret(row!.encrypted_secret!));
+    expect(credential.advertiser_ids).toEqual([ADV, THIRD]);
+    expect(credential.names).toEqual({
+      [ADV]: `Ad account ${ADV}`,
+      [THIRD]: `Ad account ${THIRD}`,
+    });
+  });
+
+  it("one that stopped is signed in to again in place; a working one is not", async () => {
+    const { s } = await startAndReturn([100, 200, 201, 44]);
+    await expect(startAndReturn([100, 200, 201, 44], undefined, s)).rejects.toMatchObject({
+      reason: "already_connected",
+    });
+    await db
+      .update(connections)
+      .set({ status: "failed" })
+      .where(eq(connections.account_id, s.account_id));
+    const again = await startAndReturn([100, 200, 201, 44], undefined, s);
+    expect(again.outcome.kind).toBe("connected");
+    const rows = await stored(s.account_id);
+    expect(rows.map((r) => r.status).sort()).toEqual(["connected", "disconnected"]);
+    expect(rows.find((r) => r.status === "disconnected")?.encrypted_secret).toBeNull();
   });
 
   it("refuses a grant with a first-level permission (it includes everything), and stores nothing", async () => {

@@ -24,6 +24,7 @@ import {
 } from "../../../../lib/execution/connections";
 import { consentToExecution } from "../../../../lib/execution/consent";
 import { earlierConsents } from "../../../../lib/execution/earlier-consent";
+import { lastReadbacks } from "../../../../lib/execution/last-readbacks";
 import { disconnectPostingService } from "../../../../lib/execution/posting-service-login";
 import { isPostingServiceProvider } from "../../../../lib/execution/posting-service-route";
 import { metaExecution } from "../../../../lib/execution/providers/meta";
@@ -86,6 +87,10 @@ export async function GET(): Promise<NextResponse> {
   try {
     const held = await listExecutionConnections(session.account_id);
     const { earlier, unchecked } = await earlierConsents(session.account_id, held);
+    // Meta's own Page connection reads how its posts did; its row says when it last could.
+    const reads = await lastReadbacks(
+      held.filter((c) => c.provider === "meta_publish").map((c) => c.id),
+    );
     // P3-20j: Facebook Login is offered only when SYB's Meta app keys are set.
     const facebookLogin = metaLoginEnv() !== null;
     return NextResponse.json({
@@ -102,6 +107,7 @@ export async function GET(): Promise<NextResponse> {
       ads_access_note: ADS_ACCESS_TIER_NOTE,
       connections: held.map((c) => ({
         ...c,
+        ...reads.get(c.id),
         // Working, but agreed under earlier wording: the screen offers the consent again. Null: not known.
         earlier_consent: unchecked.has(c.provider) ? null : earlier.has(c.provider),
         access_tier_words: c.provider === "meta_ads" ? accessTierWords(c.access_tier) : null,

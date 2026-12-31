@@ -55,6 +55,7 @@ import {
   completeGoogleAdsCallback,
   finishGoogleAdsLogin,
   googleAdsLoginConfig,
+  listPendingAdAccounts,
   signGoogleAdsState,
   startGoogleAdsLogin,
 } from "./login";
@@ -254,6 +255,31 @@ describe("P2-20 — the consent", () => {
     expect(after?.encrypted_secret).toBeNull();
   });
 
+  it("one that stopped is signed in to again in place; a working one is not", async () => {
+    const s = await business();
+    expect((await signIn(s, fakeGoogleAds())).kind).toBe("connected");
+    const start = () =>
+      startGoogleAdsLogin({
+        accountId: s.account_id,
+        profileId: s.profile_id,
+        confirmation: GOOGLE_ADS_PHRASE,
+        config: CONFIG,
+      });
+    await expect(start()).rejects.toMatchObject({ reason: "already_connected" });
+    await db
+      .update(connections)
+      .set({ status: "failed" })
+      .where(eq(connections.account_id, s.account_id));
+    expect((await start()).authorize_url).toContain("accounts.google.com");
+    expect((await signIn(s, fakeGoogleAds())).kind).toBe("connected");
+    const rows = await db
+      .select()
+      .from(connections)
+      .where(eq(connections.account_id, s.account_id));
+    expect(rows.map((r) => r.status).sort()).toEqual(["connected", "disconnected"]);
+    expect(rows.find((r) => r.status === "disconnected")?.encrypted_secret).toBeNull();
+  });
+
   it("refuses a grant with more than adwords, no refresh token, or only manager accounts — nothing stored", async () => {
     const s = await business();
     const more = await signIn(s, fakeGoogleAds({ scope: `${GOOGLE_ADS_SCOPE} openid email` }));
@@ -330,6 +356,14 @@ describe("P2-20 — the consent", () => {
         fetchImpl: fake.fetch,
       }),
     ).rejects.toMatchObject({ reason: "start_again" });
+    const listed = await listPendingAdAccounts({
+      accountId: s.account_id,
+      profileId: s.profile_id,
+      pendingCookie: pending,
+      config: CONFIG,
+      fetchImpl: fake.fetch,
+    });
+    expect(listed.map((c) => c.customer_id)).toContain("1111111111");
     const connection = await finishGoogleAdsLogin({
       accountId: s.account_id,
       profileId: s.profile_id,

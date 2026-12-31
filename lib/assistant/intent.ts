@@ -50,7 +50,7 @@ export interface ChangeParams {
   band?: SizeBand;
   /** Notify on (true) or off (false). */
   on?: boolean;
-  /** A connector provider id. */
+  /** The id of a platform's row on /connections (lib/connectors/standing). */
   provider?: string;
   /** The fact, goal, question or post named, in the owner's words. */
   subject?: string;
@@ -174,14 +174,22 @@ export function parseBand(text: string): SizeBand | undefined {
   return undefined;
 }
 
+/** Each platform's own row. An ads account and a business profile come before the plain name inside them. */
 const PROVIDERS: readonly [RegExp, string][] = [
+  [/\bgoogle ads\b/i, "google_ads"],
+  [/\btik\s?tok ads\b/i, "tiktok_ads"],
+  [/\b(meta|facebook|fb|instagram|insta) ads\b/i, "meta_ads"],
+  [/\bgoogle (my business|business|reviews?)\b/i, "google_business_reviews"],
   [/\bstripe\b/i, "stripe"],
   [/\bshopify\b/i, "shopify"],
   [/\bsquare\b/i, "square"],
   [/\bwoo\s?commerce\b/i, "woocommerce"],
   [/\b(google analytics|ga4|analytics)\b/i, "ga4"],
   [/\bsearch console\b/i, "search_console"],
-  [/\b(meta|facebook|instagram)\b/i, "meta_ads"],
+  [/\b(instagram|insta)\b/i, "instagram"],
+  [/\b(facebook|fb)\b/i, "facebook"],
+  [/\btik\s?tok\b/i, "tiktok"],
+  [/\bmeta\b/i, "meta_ads"],
 ];
 
 export function parseProvider(text: string): string | undefined {
@@ -464,7 +472,7 @@ Fill only what the owner actually said; leave every other field "" (strings), 0 
   · reply_hours — a reply time in whole hours; -1 when they want no reply time
   · band — solo, small, medium or large
   · on — "on" or "off" for ticket emails
-  · provider — stripe, shopify, square, woocommerce, ga4, search_console or meta_ads
+  · provider — stripe, shopify, square, woocommerce, ga4, search_console, instagram, facebook, tiktok, google_business_reviews, meta_ads, google_ads or tiktok_ads
   · subject — the fact, goal, customer question or post they name, in their words
   · value — the new value, goal wording, answer or rule, in their words
 

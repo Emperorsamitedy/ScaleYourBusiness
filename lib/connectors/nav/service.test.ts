@@ -26,6 +26,7 @@ import {
   NAV_SERVICE_WORDS,
   NavServiceError,
   connectNav,
+  navStanding,
   navSoftwareFromEnv,
   revokeNav,
   syncNav,
@@ -167,7 +168,11 @@ describe("§E.3 / §E.6 — sync, and degrading without blanking", () => {
     const { connection_id } = await connectNav(accountId, CREDS, deps(nav()));
     await syncNav(connection_id, deps(nav()));
     const r = await syncNav(connection_id, deps(nav({ reject: true })));
-    expect(r).toEqual({ failed: true, message_hu: NAV_SERVICE_WORDS.degraded.hu });
+    expect(r).toEqual({
+      failed: true,
+      message_hu: NAV_SERVICE_WORDS.degraded.hu,
+      message_en: NAV_SERVICE_WORDS.degraded.en,
+    });
     const [row] = await db.select().from(connections).where(eq(connections.id, connection_id));
     expect(row).toMatchObject({ status: "failed", last_error: NAV_SERVICE_WORDS.degraded.hu });
     expect(row!.last_error).not.toMatch(/\b[45]\d\d\b|ERROR|funcCode/);
@@ -179,6 +184,50 @@ describe("§E.3 / §E.6 — sync, and degrading without blanking", () => {
       .from(metricObservations)
       .where(eq(metricObservations.connection_id, connection_id));
     expect(kept).toHaveLength(2);
+  });
+});
+
+describe("a NAV connection that stopped, or is disconnected while it is read", () => {
+  it("takes a new technical user in its place, and says it stopped until then", async () => {
+    const accountId = await account();
+    const first = await connectNav(accountId, CREDS, deps(nav()));
+    expect(await navStanding(accountId)).toMatchObject({ stopped: false });
+    await syncNav(first.connection_id, deps(nav({ reject: true })));
+    expect(await navStanding(accountId)).toMatchObject({
+      stopped: true,
+      error_hu: NAV_SERVICE_WORDS.degraded.hu,
+    });
+    // Details NAV rejects change nothing.
+    await expect(connectNav(accountId, CREDS, deps(nav({ reject: true })))).rejects.toThrow();
+    expect(await navStanding(accountId)).toMatchObject({ stopped: true });
+    const second = await connectNav(accountId, CREDS, deps(nav()));
+    expect(await navStanding(accountId)).toMatchObject({ stopped: false, error_hu: null });
+    const rows = await db.select().from(connections).where(eq(connections.account_id, accountId));
+    expect(rows.find((r) => r.id === first.connection_id)).toMatchObject({
+      status: "disconnected",
+      encrypted_secret: null,
+    });
+    expect(rows.filter((r) => r.status === "connected").map((r) => r.id)).toEqual([
+      second.connection_id,
+    ]);
+  });
+
+  it("stays disconnected when the read it was in ends, well or badly", async () => {
+    for (const reject of [true, false]) {
+      const accountId = await account();
+      const { connection_id } = await connectNav(accountId, CREDS, deps(nav()));
+      const answer = nav({ reject });
+      await syncNav(
+        connection_id,
+        deps(async (url, xml) => {
+          await revokeNav(accountId);
+          return answer(url, xml);
+        }),
+      );
+      const [row] = await db.select().from(connections).where(eq(connections.id, connection_id));
+      expect(row, String(reject)).toMatchObject({ status: "disconnected", encrypted_secret: null });
+      expect(await navStanding(accountId)).toBeNull();
+    }
   });
 });
 

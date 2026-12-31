@@ -55,6 +55,8 @@ export interface StockSource {
   /** The latest snapshot's day, or null when none has landed yet. */
   as_of: string | null;
   items: number;
+  /** Why the last read of the shop's stock gave no newer count; null when it did. */
+  problem: "too_many" | "unfinished" | null;
 }
 
 export interface StockView {
@@ -116,7 +118,12 @@ export async function loadStock(
 ): Promise<StockView> {
   const today = now.toISOString().slice(0, 10);
   const rows = await db
-    .select({ id: connections.id, provider: connections.provider, purpose: connections.purpose })
+    .select({
+      id: connections.id,
+      provider: connections.provider,
+      purpose: connections.purpose,
+      cart_read: connections.cart_read,
+    })
     .from(connections)
     .where(
       and(
@@ -144,6 +151,9 @@ export async function loadStock(
         : isProviderId(c.provider)
           ? getProvider(c.provider).label
           : c.provider;
+    const read = c.cart_read?.stock ?? null;
+    const problem =
+      read === null || read.failed_at === null ? null : read.too_many ? "too_many" : "unfinished";
     const snapshots = await db
       .select({ period_date: metricObservations.period_date })
       .from(metricObservations)
@@ -159,7 +169,14 @@ export async function loadStock(
         .sort()
         .at(-1) ?? null;
     if (asOf === null) {
-      sources.push({ connection_id: c.id, provider: c.provider, label, as_of: null, items: 0 });
+      sources.push({
+        connection_id: c.id,
+        provider: c.provider,
+        label,
+        as_of: null,
+        items: 0,
+        problem,
+      });
       continue;
     }
     const snap = await db
@@ -295,7 +312,14 @@ export async function loadStock(
               },
       });
     }
-    sources.push({ connection_id: c.id, provider: c.provider, label, as_of: asOf, items: count });
+    sources.push({
+      connection_id: c.id,
+      provider: c.provider,
+      label,
+      as_of: asOf,
+      items: count,
+      problem,
+    });
   }
 
   const judged: RankedItem[] = items.map((item) => ({

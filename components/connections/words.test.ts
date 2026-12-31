@@ -114,7 +114,10 @@ describe("the scope guide, said from the catalogue", () => {
       for (const f of CREDENTIAL_FIELDS[id]) {
         const key = `field.${id}.${f.name}`;
         expect(en(`${key}.label`), key).toBe(f.label);
-        if (en.has(`${key}.placeholder`)) expect(en(`${key}.placeholder`), key).toBe(f.placeholder);
+        // Stripe's says a live key: the registry's is a sandbox one, which an owner can't connect.
+        if (key === "field.stripe.key") expect(en(`${key}.placeholder`)).toBe("rk_live_…");
+        else if (en.has(`${key}.placeholder`))
+          expect(en(`${key}.placeholder`), key).toBe(f.placeholder);
       }
     }
   });

@@ -76,7 +76,7 @@ const list = (over: Partial<ListInput> = {}): ListRow[] =>
       google: { ...off, last_read: null },
       gads: { ...off, last_read: null },
       ttads: { ...off, last_read: null },
-      email: { connection: null },
+      email: { configured: true, connection: null },
       posting: [],
       shown: new Set(),
       wanted: [],
@@ -115,6 +115,44 @@ const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): Posti
   ...over,
 });
 const on: Partial<PostingCard> = { state: "connected", route: "service", connection_id: "s1" };
+
+describe("what the server can't connect (TASKS-TEDI 159)", () => {
+  const none = { configured: false, connection: null };
+
+  it("campaign email offers Connect only where the server can send it, or it is held", () => {
+    expect(row(list(), "email_campaign").available).toBe(true);
+    const cannot = list({ email: { configured: false, connection: null } });
+    expect(row(cannot, "email_campaign").available).toBe(false);
+    const held = list({ email: { configured: false, connection: { status: "connected" } } });
+    expect(row(held, "email_campaign")).toMatchObject({ available: true, held: true });
+  });
+
+  it("one an answer names says what it gives and what to do until then; one that only failed to load doesn't", () => {
+    const wanted = [want("google_business_reviews", "not_yet")];
+    const google = { ...none, last_read: null };
+    expect(row(list({ google, wanted }), "google_business_reviews").gives).toContain(
+      "panel.meanwhile.google_business_reviews",
+    );
+    const unread = list({ google: null, wanted: [want("google_business_reviews", "to_connect")] });
+    expect(row(unread, "google_business_reviews")).toMatchObject({ gives: "", unread: true });
+  });
+
+  it("Google Ads says so while only Google's test accounts can be connected", () => {
+    const at = (access_level: string) =>
+      row(list({ gads: { ...off, last_read: null, access_level } }), "google_ads").gives;
+    expect(at("test")).toContain("panel.testOnly");
+    expect(at("basic")).not.toContain("panel.testOnly");
+  });
+
+  it("WhatsApp leads to the weekly summary only where it can be sent, and is never one to connect", () => {
+    const wanted = [want("whatsapp", "not_yet")];
+    expect(row(list({ wanted, whatsapp: true }), "whatsapp")).toMatchObject({
+      available: false,
+      instead: { href: "/watch" },
+    });
+    expect(row(list({ wanted }), "whatsapp").instead).toBeUndefined();
+  });
+});
 
 describe("Instagram and a Facebook Page through the posting service (TASKS-TEDI 144)", () => {
   const both = [card("instagram"), card("facebook")];
@@ -296,6 +334,73 @@ describe("reading and changing stay two permissions in one row (rule 13)", () =>
   });
 });
 
+describe("what a row says of its last read (TASKS-TEDI 159)", () => {
+  const READ = "2026-12-28T09:00:00Z";
+  const of = (over: Partial<Connection>) => {
+    const { read: said, reading } = row(list({ live: [read("stripe", over)] }), "stripe");
+    return [said, reading];
+  };
+
+  it("a key's: failed, none yet, or nothing where it went well or is to be put right", () => {
+    expect(of({ last_sync_at: READ })).toEqual([null, true]);
+    expect(of({})).toEqual(["never", true]);
+    expect(of({ last_sync_at: READ, last_error: "No answer." })[0]).toBe("failed");
+    expect(of({ status: "paused", last_error: "No answer." })[0]).toBeNull();
+    expect(row(list(), "stripe")).toMatchObject({ read: null, reading: true });
+  });
+
+  it("a sign-in's, by the connection or by the read itself", () => {
+    const google = (over: object) =>
+      row(
+        list({
+          google: {
+            configured: true,
+            connection: { status: "connected", last_error: null },
+            last_read: READ,
+            ...over,
+          },
+        }),
+        "google_business_reviews",
+      ).read;
+    expect(google({})).toBeNull();
+    expect(google({ read_failed: true })).toBe("failed");
+    expect(google({ last_read: null })).toBe("never");
+    expect(google({ connection: null, last_read: null })).toBeNull();
+  });
+
+  it("a Page's through the posting service or its own; Instagram's own sign-in says nothing of it", () => {
+    const service = (over: Partial<PostingCard>) =>
+      row(list({ posting: [card("facebook", { ...on, ...over })] }), "facebook");
+    expect(service({ last_read: READ })).toMatchObject({ read: null });
+    expect(service({ last_read: READ }).at).not.toBeNull();
+    expect(service({ last_read: READ, last_read_failed: true }).read).toBe("failed");
+    expect(service({}).read).toBe("never");
+    const own = (metaRead: NonNullable<ListInput["metaRead"]>) =>
+      row(
+        list({ writes: [{ provider: "meta_publish", status: "connected" }], metaRead }),
+        "facebook",
+      ).read;
+    expect(own({ last_read: READ, last_read_failed: false })).toBeNull();
+    expect(own({ last_read: null, last_read_failed: false })).toBe("never");
+    const ig = { configured: true, connection: { status: "connected", last_error: null } } as const;
+    const alone = list({
+      instagram: ig,
+      writes: [{ provider: "instagram_publish", status: "connected" }],
+    });
+    expect(row(alone, "instagram")).toMatchObject({ held: true, read: null, at: null });
+  });
+
+  it("only the permission to change is held: nothing is read", () => {
+    const rows = list({ writes: [{ provider: "shopify_write", status: "connected" }] });
+    expect(row(rows, "shopify")).toMatchObject({ held: true, reading: false, read: null });
+    const both = list({
+      live: [read("shopify", { last_sync_at: READ })],
+      writes: [{ provider: "shopify_write", status: "connected" }],
+    });
+    expect(row(both, "shopify").reading).toBe(true);
+  });
+});
+
 describe("how much access a row has (TASKS-TEDI 145)", () => {
   const offered = (id: string): ProviderOption => ({
     ...provider(id),
@@ -339,68 +444,64 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
   const signedIn = { configured: true, connection: { status: "connected", last_error: null } };
   const shop = { live: [full("shopify")], writes: [write("shopify_write")] };
 
-  it("a platform that is only ever read is at its highest once it is read, and said as reading", () => {
+  it("a platform that is only ever read is at its highest once it is read", () => {
     for (const id of ["stripe", "woocommerce", "ga4", "search_console", "square"]) {
-      expect(access(id, { live: [full(id)] }), id).toEqual({ kind: "reads" });
+      expect(access(id, { live: [full(id)] }), id).toEqual("all");
     }
   });
 
   it("read and allowed to make changes, it has all it can have", () => {
-    expect(access("shopify", shop)).toEqual({ kind: "all" });
+    expect(access("shopify", shop)).toEqual("all");
     const ads = { live: [full("meta_ads")], writes: [write("meta_ads")] };
-    expect(access("meta_ads", ads)).toEqual({ kind: "all" });
+    expect(access("meta_ads", ads)).toEqual("all");
   });
 
   it("one permission for everything is all of it", () => {
     const google = { google: { ...signedIn, last_read: null } } as Partial<ListInput>;
     const writes = [write("google_business_reviews")];
-    expect(access("google_business_reviews", { writes, over: google })).toEqual({ kind: "all" });
+    expect(access("google_business_reviews", { writes, over: google })).toEqual("all");
     const gads = { gads: { ...signedIn, last_read: null } } as Partial<ListInput>;
-    expect(access("google_ads", { writes: [write("google_ads")], over: gads })).toEqual({
-      kind: "all",
-    });
+    expect(access("google_ads", { writes: [write("google_ads")], over: gads })).toEqual("all");
     const ttads = { ttads: { ...signedIn, last_read: null } } as Partial<ListInput>;
-    expect(access("tiktok_ads", { writes: [write("tiktok_ads")], over: ttads })).toEqual({
-      kind: "all",
-    });
+    expect(access("tiktok_ads", { writes: [write("tiktok_ads")], over: ttads })).toEqual("all");
     const tiktok = { tiktok: { ...signedIn, audited: true } } as Partial<ListInput>;
-    expect(access("tiktok", { writes: [write("tiktok_publish")], over: tiktok })).toEqual({
-      kind: "all",
-    });
-    const email = { email: { connection: { status: "connected" } } } as Partial<ListInput>;
-    expect(access("email_campaign", { writes: [write("email_campaign")], over: email })).toEqual({
-      kind: "all",
-    });
+    expect(access("tiktok", { writes: [write("tiktok_publish")], over: tiktok })).toEqual("all");
+    const email = {
+      email: { configured: true, connection: { status: "connected" } },
+    } as Partial<ListInput>;
+    expect(access("email_campaign", { writes: [write("email_campaign")], over: email })).toEqual(
+      "all",
+    );
   });
 
-  it("Facebook, and Instagram through its Page, have all; Instagram's other two ways in give less", () => {
+  it("Facebook and Instagram have all, whichever way they were connected", () => {
     const page = { writes: [write("meta_publish")], over: { metaHasInstagram: true } };
-    expect(access("facebook", page)).toEqual({ kind: "all" });
-    expect(access("instagram", page)).toEqual({ kind: "all" });
+    expect(access("facebook", page)).toEqual("all");
+    expect(access("instagram", page)).toEqual("all");
     const service = {
       writes: [write("instagram_service"), write("facebook_service")],
       over: { posting: [card("instagram", on), card("facebook", on)] },
     };
-    expect(access("facebook", service)).toEqual({ kind: "all" });
-    // The Page's permission can also take an Instagram post down.
-    expect(access("instagram", service)).toBeNull();
+    expect(access("facebook", service)).toEqual("all");
+    // Each sign-in has all it can have; the opened row says posts come down in the app.
+    expect(access("instagram", service)).toBe("all");
     const own = { instagram: signedIn } as Partial<ListInput>;
-    expect(access("instagram", { writes: [write("instagram_publish")], over: own })).toBeNull();
+    expect(access("instagram", { writes: [write("instagram_publish")], over: own })).toBe("all");
+    // …but not one that was given for less.
+    const less = [write("instagram_publish", { earlier_consent: true })];
+    expect(access("instagram", { writes: less, over: own })).toBeNull();
   });
 
-  it("Facebook through the posting service isn't all where Meta Ads is used: an ad needs the Page's own permission", () => {
+  it("Facebook through the posting service is all, also where Meta Ads is used: an ad runs as that Page", () => {
     const over = { posting: [card("facebook", on)] };
     const page = write("facebook_service");
-    expect(access("facebook", { writes: [page], live: [full("meta_ads")], over })).toBeNull();
-    expect(access("facebook", { writes: [page, write("meta_ads")], over })).toBeNull();
-    expect(access("facebook", { writes: [page], live: [full("stripe")], over })).toEqual({
-      kind: "all",
-    });
+    expect(access("facebook", { writes: [page, write("meta_ads")], over })).toEqual("all");
+    expect(access("facebook", { writes: [page], live: [full("stripe")], over })).toEqual("all");
   });
 
-  it("says nothing while Shopify keeps customer data back from a permission that was given", () => {
+  it("a permission that was given and Shopify keeps back is still to be allowed there", () => {
     const kept = [full("shopify", [], { customer_data_withheld: true })];
-    expect(access("shopify", { ...shop, live: kept })).toBeNull();
+    expect(access("shopify", { ...shop, live: kept })).toBe("part");
   });
 
   it("never calls a permission optional that the platform can't be read without", () => {
@@ -409,11 +510,13 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
     expect(access("square", { live: [both] })).toBeNull();
   });
 
-  it("an optional part that wasn't given is counted, never called all", () => {
+  it("an optional part that wasn't given is never called all; what one button never asks for isn't missing", () => {
     const carts = [full("shopify", ["read_customers"])];
-    expect(access("shopify", { ...shop, live: carts })).toEqual({ kind: "part", left: 1 });
+    expect(access("shopify", { ...shop, live: carts })).toEqual("part");
+    const button = [full("shopify", ["read_customers"], { one_button: true })];
+    expect(access("shopify", { ...shop, live: button })).toBe("all");
     const square = full("square", ["APPOINTMENTS_READ", "APPOINTMENTS_ALL_READ", "ORDERS_READ"]);
-    expect(access("square", { live: [square] })).toEqual({ kind: "part", left: 3 });
+    expect(access("square", { live: [square] })).toEqual("part");
   });
 
   it("says nothing while the permission to make changes can still be given: the link does", () => {

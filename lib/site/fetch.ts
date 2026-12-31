@@ -203,8 +203,11 @@ export async function vetAddresses(url: URL): Promise<VettedAddress[]> {
     try {
       const results = await lookup(host, { all: true });
       for (const r of results) addresses.push({ address: r.address, family: r.family as 4 | 6 });
-    } catch {
-      throw new SiteFetchError(`"${host}" doesn't resolve. Is the address right?`);
+    } catch (cause) {
+      // The reason is kept: a name server that didn't answer isn't a wrong address.
+      throw Object.assign(new SiteFetchError(`"${host}" doesn't resolve. Is the address right?`), {
+        cause,
+      });
     }
   }
   if (addresses.length === 0) {

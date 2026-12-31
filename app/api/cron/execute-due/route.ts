@@ -7,6 +7,7 @@
 
 import { bearerMatches } from "../../../../lib/core/secret-compare";
 import { logSafeError } from "../../../../lib/core/log-safe";
+import { EXECUTE_DUE_MARK, setMark } from "../../../../lib/core/marks";
 import { type NextRequest, NextResponse } from "next/server";
 import { runDueExecutions } from "../../../../lib/execution/due";
 
@@ -23,6 +24,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   }
   try {
     const { outcomes, ...summary } = await runDueExecutions();
+    // For /ops: when this last really ran to its end. The run itself is done, so it stands without it.
+    await setMark(EXECUTE_DUE_MARK).catch((error) => {
+      console.error(JSON.stringify({ event: "execute_due_mark_failed", ...logSafeError(error) }));
+    });
     return NextResponse.json({ ...summary, outcomes: outcomes.length });
   } catch (error) {
     console.error(JSON.stringify({ event: "execute_due_run_failed", ...logSafeError(error) }));

@@ -1541,6 +1541,18 @@ export interface CartReadState {
    * subscribed, left as recorded, as of the last read that had shoppers.
    */
   consent_differs?: number | null;
+  /** Feature 34: the same run's stock read, kept beside the carts' (absent until one was tried). */
+  stock?: StockReadState | null;
+}
+
+/** A store's stock reads: when one last landed, and whether the last try did not. */
+export interface StockReadState {
+  /** The last read that landed in full; null when none has. */
+  ok_at: string | null;
+  /** The last read that didn't, when it came after the last good one. Set as a read starts, so one cut short shows. */
+  failed_at: string | null;
+  /** The shop has more products than one read takes. */
+  too_many: boolean;
 }
 
 /** One line of a cart: the product, how many, at what unit price (the cart's currency). */

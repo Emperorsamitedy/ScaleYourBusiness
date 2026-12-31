@@ -5,7 +5,7 @@ import { NEXT_HREF, knowsNothing, nextSteps } from "./next-steps";
 const base: NextInput = {
   pending: 0,
   open: 0,
-  connections: 3,
+  reading: 3,
   live: "live",
   buffer: true,
   goals: 2,
@@ -17,7 +17,7 @@ describe("Home's next steps", () => {
     const gaps: NextInput = {
       pending: 2,
       open: 9,
-      connections: 0,
+      reading: 0,
       live: null,
       buffer: false,
       goals: 0,
@@ -32,7 +32,7 @@ describe("Home's next steps", () => {
   });
 
   it("asks for a first connection before analytics, and for analytics only once something is connected", () => {
-    expect(nextSteps({ ...base, connections: 0, live: "not_connected" })).toEqual(["connect"]);
+    expect(nextSteps({ ...base, reading: 0, live: "not_connected" })).toEqual(["connect"]);
     expect(nextSteps({ ...base, live: "not_connected" })).toEqual(["analytics"]);
     expect(nextSteps({ ...base, live: "paused" })).toEqual([]); // paused is the owner's own choice
   });
@@ -42,7 +42,7 @@ describe("Home's next steps", () => {
       nextSteps({
         pending: 0,
         open: null,
-        connections: null,
+        reading: null,
         live: null,
         buffer: null,
         goals: null,
@@ -54,7 +54,7 @@ describe("Home's next steps", () => {
 
   // TASKS-TEDI item 63: with ten or more open, the questions come before connecting anything.
   it("puts many open questions first and holds connecting back until few are left", () => {
-    const unconnected: NextInput = { ...base, connections: 0, goals: 0 };
+    const unconnected: NextInput = { ...base, reading: 0, goals: 0 };
     expect(nextSteps({ ...unconnected, open: 10 })).toEqual(["questions", "goal"]);
     expect(nextSteps({ ...unconnected, open: 9 })).toEqual(["connect", "goal"]);
     expect(nextSteps({ ...unconnected, open: null })).toEqual(["connect", "goal"]);
@@ -75,7 +75,7 @@ describe("Home's next steps", () => {
     const all: NextInput = {
       pending: 0,
       open: 0,
-      connections: 0,
+      reading: 0,
       live: null,
       buffer: false,
       goals: 0,

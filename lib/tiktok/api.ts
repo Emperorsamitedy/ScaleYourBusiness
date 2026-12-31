@@ -166,9 +166,9 @@ export function tiktokFailureSentence(
 ): string {
   switch (kind) {
     case "auth":
-      return "TikTok didn't accept ScaleX's access. It may have been revoked: reconnect TikTok on Connected platforms.";
+      return "TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.";
     case "permission":
-      return "TikTok says ScaleX's access can't do that on this ad account. Reconnect TikTok and allow the listed permissions.";
+      return "TikTok says ScaleX's access can't do that on this ad account. Disconnect TikTok Ads, then connect it again and allow everything listed.";
     case "rate_limit":
       return "TikTok kept asking ScaleX to slow down. Nothing was changed. I'll try again.";
     case "unavailable":
@@ -359,8 +359,10 @@ export function defaultTikTokContext(overrides: Partial<TikTokContext> = {}): Ti
 export interface TikTokCredential {
   v: 1;
   access_token: string;
-  /** The ad accounts the token reaches, as TikTok listed them at the exchange. */
+  /** The ad accounts ScaleX reads: the ones the owner picked of those TikTok listed. */
   advertiser_ids: string[];
+  /** Their names as TikTok gave them, for the card; none on a connection made before 2026-12-31. */
+  names?: Record<string, string>;
   /** TikTok's own scope ids, as the exchange reported them. */
   scope_ids: number[];
 }
@@ -386,10 +388,19 @@ export function parseTikTokCredential(secret: string): TikTokCredential {
   ) {
     throw new TikTokFenceError("the stored TikTok access couldn't be read");
   }
+  const advertiser_ids = [...new Set(ids as string[])].sort();
+  const said = (c["names"] ?? {}) as Record<string, unknown>;
+  const names = Object.fromEntries(
+    advertiser_ids.flatMap((id) => {
+      const name = said[id];
+      return typeof name === "string" && name !== "" ? [[id, name.slice(0, 200)]] : [];
+    }),
+  );
   return {
     v: 1,
     access_token: token,
-    advertiser_ids: [...new Set(ids as string[])].sort(),
+    advertiser_ids,
     scope_ids: scopes as number[],
+    ...(Object.keys(names).length > 0 ? { names } : {}),
   };
 }

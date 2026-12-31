@@ -29,6 +29,7 @@ import {
   GbpRequestError,
   allowedEndpoint,
   gbpRequest,
+  refreshAccess,
   listReviewsPage,
   readListing,
   readReview,
@@ -267,6 +268,16 @@ describe("I-45a — gbpRequest refuses before it sends", () => {
       const f = fakeGoogle({ reviewsStatus: status });
       await expect(gbpRequest("reviews", REVIEWS, {}, f.fetch)).rejects.toMatchObject({ kind });
       expect(f.requests).toHaveLength(1);
+    }
+    // At the token endpoint, a withdrawn grant is the owner's; a refused client is ScaleX's own.
+    for (const [status, error, kind] of [
+      [400, "invalid_grant", "auth"],
+      [401, "invalid_client", "refused"],
+    ] as const) {
+      const answer = async () => new Response(JSON.stringify({ error }), { status });
+      await expect(
+        refreshAccess({ client_id: "c", client_secret: "s" }, "r", answer),
+      ).rejects.toMatchObject({ kind });
     }
     // 429 and 5xx are tried twice, then reported.
     const busy = fakeGoogle({ reviewsStatus: 503 });

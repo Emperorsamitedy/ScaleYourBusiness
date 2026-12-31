@@ -43,7 +43,7 @@ describe("where an order stands", () => {
 
   it("why it wasn't sent, as sentences", () => {
     expect(notSentWords(["email_not_set_up", "real_writes_off"])).toBe(
-      "Email isn't set up on ScaleX's sending domain yet. Real sending is switched off until the two-week unattended test completes.",
+      "Email isn't set up on ScaleX's sending domain yet. Real sending is switched off for now.",
     );
     expect(notSentWords([])).toBe("");
   });
@@ -53,7 +53,9 @@ describe("where an order stands", () => {
     expect(orderState({ ...base, status: "executed", sent: false }, de).word).toBe(
       "bereit, nicht gesendet",
     );
-    expect(notSentWords(["real_writes_off"], de)).toMatch(/^Der echte Versand ist ausgeschaltet/);
+    expect(notSentWords(["real_writes_off"], de)).toMatch(
+      /^Der echte Versand ist vorerst ausgeschaltet/,
+    );
   });
 
   it("held while sending is off: 'held', why, and that it goes out on its own - never 'done'", () => {

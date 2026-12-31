@@ -32,7 +32,7 @@
 import { createSign } from "node:crypto";
 import { addDays, advanceCursor, dayString, planWindow } from "../days";
 import type { Observation, Provider, PullPage } from "../provider";
-import { ProviderError } from "../provider";
+import { ProviderError, READ_TIMEOUT_MS } from "../provider";
 import type { GoogleGrant } from "../oauth-google/grant";
 import { grantIn, renewalError, renewalForm, withoutSibling } from "../oauth-google/grant";
 
@@ -365,19 +365,21 @@ export function aggregateQueries(rows: readonly ScRow[], observedAt: string): Ob
   return out;
 }
 
-const defaultFetch: ScFetch = async (url, init) => {
+/** The live fetch every Search Console read goes through. Exported for its tests. */
+export const searchConsoleLiveFetch: ScFetch = async (url, init) => {
   const response = await fetch(url, {
     method: init.method,
     headers: init.headers,
     ...(init.body !== undefined ? { body: init.body } : {}),
     cache: "no-store",
+    signal: AbortSignal.timeout(READ_TIMEOUT_MS),
   });
   return { status: response.status, json: () => response.json() as Promise<unknown> };
 };
 
 export function createSearchConsoleProvider(options: ScProviderOptions = {}): Provider {
   const ctx: Context = {
-    fetch: options.fetch ?? defaultFetch,
+    fetch: options.fetch ?? searchConsoleLiveFetch,
     sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
     clock: options.clock ?? (() => Date.now()),
     tokens: new Map(),

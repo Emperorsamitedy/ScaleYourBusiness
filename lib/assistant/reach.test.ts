@@ -6,6 +6,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import type { PlatformStanding } from "../connectors/standing";
 import {
   REACH,
   REACH_ITEM_CAP,
@@ -199,21 +200,29 @@ describe("the ladder, connections and posts", () => {
       "- Meta ads: station 4 (acts within its caps, reports after), ceiling 4; ledger 6 closed, 5 gains, 1 losses",
     ]);
   });
-  it("connections carry status only", () => {
+  it("connections say where each stands, and nothing about one that isn't connected", () => {
+    const one = (label: string, over: Partial<PlatformStanding>): PlatformStanding => ({
+      id: label,
+      label,
+      state: "connected",
+      reads: true,
+      acts: false,
+      last_read: null,
+      ...over,
+    });
     expect(formatConnections([])).toEqual(["Nothing is connected."]);
+    expect(formatConnections([one("Square", { state: "not_connected" })])).toEqual([
+      "Nothing is connected.",
+    ]);
     expect(
       formatConnections([
-        {
-          label: "Stripe",
-          purpose: "measure",
-          status: "active",
-          last_sync_at: "2026-11-28T03:00:00Z",
-        },
-        { label: "Meta", purpose: "execute", status: "paused" },
+        one("Stripe", { last_read: "2026-11-28T03:00:00Z" }),
+        one("Facebook", { state: "needs_fixing", acts: true }),
+        one("Square", { state: "not_connected" }),
       ]),
     ).toEqual([
-      "- Stripe (read only): active, last read 2026-11-28",
-      "- Meta (may act, on approval): paused",
+      "- Stripe (read only): connected, last read 2026-11-28",
+      "- Facebook (may act, on approval): needs fixing: the owner opens its row on Connected platforms and presses Fix",
     ]);
   });
   it("posts: counts, then what is coming, soonest first; past and published ones left out", () => {

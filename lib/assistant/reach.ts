@@ -22,6 +22,7 @@
 import { and, eq, inArray } from "drizzle-orm";
 import type { Role, RoleAction } from "../auth/role-actions";
 import { roleAllows } from "../auth/role-actions";
+import type { PlatformStanding, RowState } from "../connectors/standing";
 import { formatMoney } from "../core/currency-table";
 import type { Money } from "../core/money";
 
@@ -108,20 +109,23 @@ export function formatLedger(c: {
   ];
 }
 
-export interface ConnectionLine {
-  label: string;
-  purpose: "measure" | "execute";
-  status: string;
-  last_sync_at?: string | null;
-}
+const STANDS: Readonly<Record<Exclude<RowState, "not_connected">, string>> = {
+  connected: "connected",
+  needs_fixing: "needs fixing: the owner opens its row on Connected platforms and presses Fix",
+  not_reading: "not read yet: only the permission to make changes is given",
+};
 
-export function formatConnections(rows: readonly ConnectionLine[]): string[] {
-  if (rows.length === 0) return ["Nothing is connected."];
-  return rows.map(
-    (r) =>
-      `- ${r.label} (${r.purpose === "execute" ? "may act, on approval" : "read only"}): ${r.status}` +
-      (r.last_sync_at ? `, last read ${day(r.last_sync_at)}` : ""),
+/** The platforms as /connections counts them (lib/connectors/standing). */
+export function formatConnections(rows: readonly PlatformStanding[]): string[] {
+  const lines = rows.flatMap((r) =>
+    r.state === "not_connected"
+      ? []
+      : [
+          `- ${r.label} (${r.acts ? "may act, on approval" : "read only"}): ${STANDS[r.state]}` +
+            (r.last_read ? `, last read ${day(r.last_read)}` : ""),
+        ],
   );
+  return lines.length === 0 ? ["Nothing is connected."] : lines;
 }
 
 export interface PostLine {
@@ -406,25 +410,8 @@ export const REACH: readonly ReachEntry[] = [
     screen: "Connected platforms",
     read_action: null,
     load: async ({ accountId }) => {
-      const { listConnections } = await import("../connectors/service");
-      const { listExecutionConnections } = await import("../execution/connections");
-      const [measure, execute] = await Promise.all([
-        listConnections(accountId),
-        listExecutionConnections(accountId),
-      ]);
-      return formatConnections([
-        ...measure.map((c) => ({
-          label: c.label,
-          purpose: "measure" as const,
-          status: String(c.status),
-          last_sync_at: c.last_sync_at,
-        })),
-        ...execute.map((c) => ({
-          label: c.label,
-          purpose: "execute" as const,
-          status: String(c.status),
-        })),
-      ]);
+      const { readStandings } = await import("../connectors/standing-read");
+      return formatConnections(await readStandings(accountId));
     },
   },
   {

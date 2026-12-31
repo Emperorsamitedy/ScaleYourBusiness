@@ -8,7 +8,7 @@ import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../../db";
-import { accountModules, fieldRecords, intakeEvents, users } from "../../../db/schema";
+import { accountModules, connections, fieldRecords, intakeEvents, users } from "../../../db/schema";
 import { AUTH_COOKIE, INTAKE_COOKIE, signProfileCookie } from "../../../lib/auth/access";
 import type { Role } from "../../../lib/auth/roles";
 import { openSession } from "../../../lib/auth/service";
@@ -98,6 +98,34 @@ describe("the bell's open questions", () => {
     expect(after.open_questions).toBe(before.open_questions); // shown is not answered
     expect(after.open_first![0]).toEqual({ ...last, asked_at: SHOWN });
     expect(after.open_first!.slice(1).every((q) => q.asked_at === null)).toBe(true);
+  });
+});
+
+describe("the count beside Connected platforms", () => {
+  it("is the page's own: each platform once, no file brought in, what stopped said apart", async () => {
+    signInAs("owner");
+    expect(await read()).toMatchObject({ connections: 0, reading: 0, needs_reconnect: 0 });
+    const held = (provider: string, over: Partial<typeof connections.$inferInsert> = {}) => ({
+      account_id: accountId,
+      provider,
+      status: "connected" as const,
+      ...over,
+    });
+    await db
+      .insert(connections)
+      .values([
+        held("shopify"),
+        held("shopify_write", { purpose: "execute" }),
+        held("tiktok_publish", { purpose: "execute" }),
+        held("google_ads", { purpose: "execute" }),
+        held("bookings_import", { purpose: "import" }),
+        held("square", { status: "failed" }),
+        held("ga4", { status: "paused" }),
+        held("woocommerce", { status: "disconnected" }),
+      ]);
+    // Shopify, TikTok and Google Ads; TikTok only posts, so two of them read.
+    expect(await read()).toMatchObject({ connections: 3, reading: 2, needs_reconnect: 2 });
+    await db.delete(connections).where(eq(connections.account_id, accountId));
   });
 });
 

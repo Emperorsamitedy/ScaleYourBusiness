@@ -113,6 +113,7 @@ describe("connecting is done when every platform named that can be connected is"
     expect(done(1, shop, platform("instagram", "to_connect"), etsy)).toBe(false);
     expect(done(2, shop, platform("instagram", "connected"), etsy)).toBe(true);
     expect(done(1, shop, platform("instagram", "not_needed"), etsy)).toBe(true);
+    expect(done(1, shop, platform("instagram", "needs_fixing"), etsy)).toBe(false);
   });
 
   it("holds nobody: with none named, or none that can be connected, one connection is enough", () => {

@@ -30,7 +30,12 @@ import {
   FIXTURE_PAGE_DAYS,
   FIXTURE_SECRET,
 } from "./providers/fixture";
-import { connect, countStoppedReads, disconnect, pauseConnection } from "./service";
+import { AccessEndedError } from "./oauth/errors";
+import { PassingError } from "./provider";
+import { getProvider, overrideProviderForTests } from "./registry";
+import { connect, disconnect, pauseConnection, resumeForRead } from "./service";
+import { countStandings } from "./standing";
+import { readStandings } from "./standing-read";
 import type { SyncProgress } from "./sync";
 import { MAX_CONSECUTIVE_FAILURES, runConnectorSync, syncConnection } from "./sync";
 
@@ -48,6 +53,10 @@ async function scenario(secret = FIXTURE_SECRET) {
   const conn = await connect(s.account_id, "fixture", secret);
   return { ...s, connection_id: conn.id };
 }
+
+/** What the menu and Connected platforms count as needing fixing. */
+const toFix = async (accountId: string) =>
+  countStandings(await readStandings(accountId)).needs_fixing;
 
 const countObservations = async (connectionId: string) =>
   (
@@ -192,21 +201,87 @@ describe("P2-06 — failure discipline", () => {
     expect((await connectionRow(s.connection_id))?.status).toBe("failed");
   });
 
-  it("a source that stopped by itself is counted as needing the owner; one they paused is not", async () => {
+  it("a source that stopped is counted as needing fixing, by itself or paused, for its own business only", async () => {
     const stopped = await scenario(FIXTURE_FAILING_SECRET);
-    expect(await countStoppedReads(stopped.account_id)).toBe(0); // reading, so far
+    expect(await toFix(stopped.account_id)).toBe(0); // reading, so far
     for (let attempt = 1; attempt <= MAX_CONSECUTIVE_FAILURES; attempt++) {
       await syncConnection(stopped.connection_id, NOW);
     }
-    expect(await countStoppedReads(stopped.account_id)).toBe(1);
+    expect(await toFix(stopped.account_id)).toBe(1);
 
-    // The owner's own pause is a choice, not something that needs them.
+    // Paused, it reads nothing either, and its row says so.
     const chosen = await scenario();
     await pauseConnection(chosen.connection_id);
-    expect(await countStoppedReads(chosen.account_id)).toBe(0);
+    expect(await toFix(chosen.account_id)).toBe(1);
     // And one business's stopped source is never counted for another.
     const other = await scenario();
-    expect(await countStoppedReads(other.account_id)).toBe(0);
+    expect(await toFix(other.account_id)).toBe(0);
+  });
+
+  it("a read the owner asked for never stops the source: the failure is kept, not counted", async () => {
+    const s = await scenario(FIXTURE_FAILING_SECRET);
+    for (let attempt = 1; attempt <= MAX_CONSECUTIVE_FAILURES + 1; attempt++) {
+      expect((await syncConnection(s.connection_id, NOW, { asked: true })).ok).toBe(false);
+    }
+    const row = await connectionRow(s.connection_id);
+    expect(row).toMatchObject({ status: "connected", failure_count: 0 });
+    expect(row?.last_error).toContain("deliberate");
+  });
+
+  it("trouble that passes by itself is kept and not counted, every night it lasts", async () => {
+    const s = await scenario();
+    const restore = overrideProviderForTests("fixture", {
+      ...getProvider("fixture"),
+      pull: async () => {
+        throw new PassingError("fixture: a maintenance page");
+      },
+    });
+    try {
+      for (let night = 1; night <= MAX_CONSECUTIVE_FAILURES + 1; night++) {
+        await syncConnection(s.connection_id, NOW);
+      }
+    } finally {
+      restore();
+    }
+    expect(await connectionRow(s.connection_id)).toMatchObject({
+      status: "connected",
+      failure_count: 0,
+      last_error: "ProviderError: fixture: a maintenance page",
+    });
+  });
+
+  it("a permission that ended stops it at once, and pressing again doesn't start it", async () => {
+    const s = await scenario();
+    const restore = overrideProviderForTests("fixture", {
+      ...getProvider("fixture"),
+      pull: async () => {
+        throw new AccessEndedError("fixture");
+      },
+    });
+    try {
+      await syncConnection(s.connection_id, NOW, { asked: true });
+    } finally {
+      restore();
+    }
+    const ended = (await connectionRow(s.connection_id))!;
+    expect(ended.status).toBe("failed");
+    await resumeForRead(ended);
+    expect((await connectionRow(s.connection_id))?.status).toBe("failed");
+  });
+
+  it("a source that stopped reads again with the key it has, when the owner presses for it", async () => {
+    const s = await scenario();
+    await db
+      .update(connections)
+      .set({ status: "failed", failure_count: 5, last_error: "ProviderError: fixture: down" })
+      .where(eq(connections.id, s.connection_id));
+    await resumeForRead((await connectionRow(s.connection_id))!);
+    expect((await syncConnection(s.connection_id, NOW, { asked: true })).ok).toBe(true);
+    expect(await connectionRow(s.connection_id)).toMatchObject({
+      status: "connected",
+      failure_count: 0,
+      last_error: null,
+    });
   });
 
   it("a failure never stores the credential in the error text", async () => {
@@ -263,6 +338,23 @@ describe("P2-06 — the per-connection lock", () => {
     await syncConnection(s.connection_id, NOW);
     // If the lock leaked, this second call would report "locked".
     expect((await syncConnection(s.connection_id, NOW)).skipped).toBeNull();
+  });
+});
+
+describe("a read a person asked for", () => {
+  it("uses nothing kept from before; the daily one keeps what it has", async () => {
+    const s = await scenario();
+    const provider = getProvider("fixture");
+    const forgotten: string[] = [];
+    provider.forget = (secret) => void forgotten.push(secret);
+    try {
+      await syncConnection(s.connection_id, NOW);
+      expect(forgotten).toEqual([]);
+      expect((await syncConnection(s.connection_id, NOW, { asked: true })).ok).toBe(true);
+      expect(forgotten).toEqual([FIXTURE_SECRET]);
+    } finally {
+      delete provider.forget;
+    }
   });
 });
 

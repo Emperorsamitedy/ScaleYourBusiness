@@ -3,22 +3,30 @@
 // TikTok sends the advertiser back here with `auth_code` and `state`. The
 // nonce cookie is cleared whatever happens (single use). The state must
 // verify against that nonce and the account now signed in; the code is
-// exchanged server-side; the scopes must be exactly the registry's; then the
-// consent row is written and the connection stored, encrypted.
+// exchanged server-side; the scopes must be exactly the registry's. One ad
+// account: the consent row is written, the connection stored, encrypted, and
+// its first read starts. Several: the grant waits, encrypted, for the owner's
+// pick (./finish).
 
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { requireRole } from "../../../../../lib/auth/roles";
 import { tiktokAdsEnv } from "../../../../../lib/env";
+import { scheduleFirstRead } from "../../../../../lib/connectors/sign-in-reads";
 import {
   TIKTOK_NONCE_COOKIE,
+  TIKTOK_PENDING_COOKIE,
+  TIKTOK_PROVIDER,
   completeTikTokCallback,
   tiktokCookieOptions,
   tiktokFlowOrigin,
   tiktokLoginConfig,
   tiktokReturnUrl,
 } from "../../../../../lib/tiktok/login";
+
+/** The first read runs on after the answer. */
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const requestOrigin = new URL(request.url).origin;
@@ -58,5 +66,11 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     303,
   );
   response.cookies.set(TIKTOK_NONCE_COOKIE, "", tiktokCookieOptions(origin, 0));
+  if (outcome.kind === "pick") {
+    response.cookies.set(TIKTOK_PENDING_COOKIE, outcome.pending, tiktokCookieOptions(origin));
+  }
+  if (outcome.kind === "connected") {
+    scheduleFirstRead(outcome.connection.account_id, TIKTOK_PROVIDER);
+  }
   return response;
 }

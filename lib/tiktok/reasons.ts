@@ -13,7 +13,7 @@ export const TIKTOK_REASONS = {
   owner_only: "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
   unavailable: "TikTok Ads isn't set up yet.",
   phrase: "The confirmation word didn't match. Type it as shown, then start again.",
-  already_connected: "TikTok is already connected. Revoke it first to connect again.",
+  already_connected: "TikTok Ads is already connected. Disconnect it first to connect again.",
   start_again:
     "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
   foreign:

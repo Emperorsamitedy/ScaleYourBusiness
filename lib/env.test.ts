@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
   env,
   googleAdsMissing,
+  googleAdsOpen,
   googleDataEnv,
   higgsfieldEnv,
   mediaProviderSetting,
@@ -17,6 +18,15 @@ const saved = { ...process.env };
 
 afterEach(() => {
   process.env = { ...saved };
+});
+
+describe("whether an owner's Google Ads account can be connected (TASKS-TEDI 159)", () => {
+  const client = { GOOGLE_ADS_CLIENT_ID: "g", GOOGLE_ADS_CLIENT_SECRET: "s" };
+  it("only past Google's test level", () => {
+    expect(googleAdsOpen({ ...client, GOOGLE_ADS_ACCESS_LEVEL: "basic" })).toBe(true);
+    expect(googleAdsOpen({ ...client, GOOGLE_ADS_ACCESS_LEVEL: "test" })).toBe(false);
+    expect(googleAdsOpen({})).toBe(false);
+  });
 });
 
 describe("Google's one button for Analytics and Search Console (task 120)", () => {

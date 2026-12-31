@@ -8,7 +8,8 @@
 // an optional translator, English by default from messages/en.json, so
 // English says exactly what it always said; figures in the reader's
 // locale. A server sentence (last_error, a performance's arithmetic) and a
-// draft's own words are passed through as they are.
+// draft's own words are passed through as they are: GET /api/content already
+// says last_error in the reader's language.
 
 import { format } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -257,15 +258,28 @@ export function learnedWords(
 }
 
 /**
- * Pure: an Instagram post the posting service sent has no delete (TASKS-TEDI
- * 144), as its approval said: the screen says where it is taken down instead
- * of offering Withdraw.
+ * Pure: an Instagram post that went out through the posting service or through
+ * Instagram's own sign-in has no delete, as its approval said: the screen says
+ * where it is taken down instead of offering Withdraw. The server knows by the
+ * run's kept undo; without its word, a post the service sent is one of them.
  */
 export function noWithdraw(item: {
   platform: string | null;
+  can_withdraw?: boolean;
   publish_attempt?: { service_post_id?: string } | null;
 }): boolean {
-  return item.platform === "instagram" && Boolean(item.publish_attempt?.service_post_id);
+  if (item.platform !== "instagram") return false;
+  return item.can_withdraw === false || Boolean(item.publish_attempt?.service_post_id);
+}
+
+/** Pure: a Page post the service sent isn't deleted by ScaleX: Facebook is asked, and may refuse. */
+export function withdrawAsk(item: {
+  platform: string | null;
+  publish_attempt?: { service_post_id?: string } | null;
+}): "withdraw.confirm" | "withdraw.confirmAsk" {
+  return item.platform === "facebook" && item.publish_attempt?.service_post_id
+    ? "withdraw.confirmAsk"
+    : "withdraw.confirm";
 }
 
 /**
@@ -525,7 +539,8 @@ export function calendarStrip(items: readonly QueueItem[], today: string): Calen
 export interface AdStateLike {
   reason: string | null;
   proposal: { id: string; status: string } | null;
-  build: { id: string; status: string; last_error: string | null } | null;
+  /** `again`: refused before anything was made, so it can be proposed again. */
+  build: { id: string; status: string; last_error: string | null; again?: boolean } | null;
   go_live: { id: string; status: string } | null;
 }
 
@@ -600,7 +615,7 @@ export function adLine(
       word: build.status === "uncertain" ? tr("ad.word.unconfirmed") : tr("ad.word.failed"),
       tone: build.status === "uncertain" ? "drift" : "alarm",
       text: build.last_error ?? tr("ad.text.buildStopped"),
-      action: null,
+      action: build.status === "failed" && build.again === true ? "run_ad" : null,
     };
   }
   if (proposal && !DECIDED_ELSEWHERE.has(proposal.status)) {

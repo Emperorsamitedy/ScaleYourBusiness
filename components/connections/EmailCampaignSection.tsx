@@ -9,7 +9,7 @@
 // The consent lines are the registry's, verbatim, with the sender filled
 // in as the owner types it — by the same function the consent hash uses —
 // so what is shown is exactly what is recorded. A typed word, not a
-// click, grants it; disconnect is one click.
+// click, grants it; disconnecting asks once first.
 //
 // L-3d: the section's words are the "connections.email" catalogue. The word to
 // type is consent-word.ts's; the consent lines are said in the reader's language, with
@@ -19,12 +19,16 @@ import { useState } from "react";
 import { emailConsentLines, senderIdentity } from "../../lib/execution/email-sender";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import { ConsentFold } from "./ConsentFold";
+import { DisconnectAct } from "./DisconnectAct";
 import { ConsentRecord } from "./ConsentRecord";
+import { NotAvailable } from "./ConnectSteps";
 import { ChangeHead } from "./ChangeHead";
 import { bold, useCn, useSaid } from "./useCn";
 
 export interface EmailView {
   label: string;
+  /** This server can send campaign email. */
+  configured: boolean;
   consent: string[] | null;
   consent_template: string[];
   operations: { op: string; description: string; reversible: boolean }[];
@@ -64,6 +68,7 @@ export function EmailCampaignSection({
   onChanged: () => Promise<void>;
 }) {
   const { t, locale } = useCn("connections.email");
+  const { t: ts } = useCn("connections.status");
   const said = useSaid();
   const [open, setOpen] = useState(false);
   const [name, setName] = useState(view.suggested_sender);
@@ -122,10 +127,19 @@ export function EmailCampaignSection({
     }
   };
 
+  if (c === null && !view.configured)
+    return <NotAvailable titleId="cn-email-title" label={t("label")} />;
+
   return (
     <div className="cn-write cn-email-wrap" aria-label={t("aria")}>
       <section className="cn-change" aria-labelledby="cn-email-title">
-        <ChangeHead card="email_campaign" titleId="cn-email-title" held={c} locale={locale}>
+        <ChangeHead
+          card="email_campaign"
+          titleId="cn-email-title"
+          held={c}
+          none={ts("notConnected")}
+          locale={locale}
+        >
           {c === null && (
             <button
               type="button"
@@ -142,7 +156,6 @@ export function EmailCampaignSection({
           <div className="cn-wp">
             <ConsentFold of="email" open={c === null && open}>
               <p className="cn-note">{t("nothingSent")}</p>
-              {c !== null && <p className="cn-note">{t("disconnectNote")}</p>}
               <ul className="cn-consent">
                 {lines.map((line) => (
                   <li key={line}>
@@ -183,14 +196,11 @@ export function EmailCampaignSection({
                   <dd>{c.reply_to}</dd>
                 </dl>
                 <div className="cn-acts">
-                  <button
-                    type="button"
-                    className="ghost"
-                    disabled={busy}
-                    onClick={() => void disconnect()}
-                  >
-                    {busy ? t("disconnecting") : t("disconnect")}
-                  </button>
+                  <DisconnectAct
+                    stops={t("disconnectNote")}
+                    busy={busy}
+                    onDisconnect={() => void disconnect()}
+                  />
                 </div>
               </div>
             )}

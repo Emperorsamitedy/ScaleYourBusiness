@@ -19,6 +19,7 @@
 // drafts, so it demands the same signed-in user who could have
 // approved the plan — production is the paid half of an approval.
 
+import { CONNECTIONS_WORDS, sayServer } from "../../../components/connections/server-words";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { matchingSession, resolveAccess } from "../../../lib/auth/access";
 import { and, eq, inArray } from "drizzle-orm";
@@ -53,6 +54,7 @@ import { requestTr } from "../../../lib/i18n/request-tr";
 import { trFor } from "../../../lib/i18n/server-tr";
 import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
+import { withdrawable } from "../../../lib/content/posting-service-publish";
 import { tiktokItemStates } from "../../../lib/content/tiktok-publish";
 import { proposeShotList } from "../../../lib/content/shotlist";
 import { contentWatchUntil } from "../../../lib/content/watch";
@@ -72,18 +74,26 @@ import {
 import { ensureTimezone } from "../../../lib/hours/timezone";
 import type { RoleAction } from "../../../lib/auth/roles";
 
-function onError(error: unknown): NextResponse {
+type Say = (text: string) => string;
+
+/** A sentence the server wrote about a post, in the reader's language; one it doesn't know stays as it is. */
+async function serverSay(): Promise<Say> {
+  const { tr, locale } = await requestTr(CONNECTIONS_WORDS);
+  return (text) => sayServer(text, tr, locale);
+}
+
+function onError(error: unknown, say: Say = (text) => text): NextResponse {
   if (
     error instanceof ContentError ||
     error instanceof ProposalError ||
     error instanceof ExecutionRefused ||
     error instanceof ExecutionConnectionError
   ) {
-    return NextResponse.json({ error: error.message }, { status: error.status });
+    return NextResponse.json({ error: say(error.message) }, { status: error.status });
   }
   // The owner's sentence from the publish path (meta-errors / P3-24a), never Meta's raw text.
   if (error instanceof PublishError) {
-    return NextResponse.json({ error: error.message }, { status: 409 });
+    return NextResponse.json({ error: say(error.message) }, { status: 409 });
   }
   if (error instanceof PostingClockError) {
     return NextResponse.json({ error: error.message }, { status: error.status });
@@ -105,6 +115,7 @@ export async function GET(): Promise<NextResponse> {
   try {
     // L-4c: the server's own sentences in the reader's language.
     const { tr, locale } = await requestTr(CONTENT_WORDS);
+    const say = await serverSay();
     const [items, producible] = await Promise.all([
       contentQueue(profileId),
       db
@@ -125,8 +136,16 @@ export async function GET(): Promise<NextResponse> {
     for (const i of items) {
       if (i.status === "queued" && (await supersededByFootage(i))) superseded.push(i.id);
     }
+    const canWithdraw = await withdrawable(profileId);
+    const ads = await adItemStates(profileId, items);
     return NextResponse.json({
-      items,
+      // Why a post failed or waits is stored in English and said in the reader's language here.
+      items: items.map((i) => ({
+        ...i,
+        last_error: i.last_error === null ? null : say(i.last_error),
+        // False = its run kept no undo, so Withdraw isn't offered (a published post only).
+        can_withdraw: canWithdraw.has(i.id),
+      })),
       // D110: per drafted shot list, what to film and what the cutting room starts with.
       film: await filmSheets(profileId, items),
       // 2026-11-30: before any post exists, what Lex would plan them around (lib/content/context).
@@ -207,7 +226,14 @@ export async function GET(): Promise<NextResponse> {
           ]),
       ),
       // P3-54: per item, whether it can run as an ad and where its ad stands.
-      ads: await adItemStates(profileId, items),
+      ads: Object.fromEntries(
+        Object.entries(ads).map(([id, ad]) => [
+          id,
+          ad.build?.last_error
+            ? { ...ad, build: { ...ad.build, last_error: say(ad.build.last_error) } }
+            : ad,
+        ]),
+      ),
       // 2026-11-08: items headed for TikTok — the settings chosen, and whether they may change.
       tiktok: await tiktokItemStates(profileId, items),
       // A publish proposal publishes one finished item; it never produces.
@@ -244,6 +270,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const profileId = access?.profile_id ?? null;
   if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   const { tr } = await requestTr(CONTENT_WORDS);
+  const say = await serverSay();
   try {
     const body = (await request.json()) as {
       action?: unknown;
@@ -317,7 +344,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           : {}),
         ...(Number.isInteger(body.run_days) ? { run_days: body.run_days as number } : {}),
       });
-      if ("skipped" in out) return NextResponse.json({ error: out.skipped }, { status: 409 });
+      if ("skipped" in out) return NextResponse.json({ error: say(out.skipped) }, { status: 409 });
       return NextResponse.json({ proposal_id: out.created.id, status: out.created.status });
     }
     if (body.action === "posting_clock") {
@@ -335,7 +362,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
     return NextResponse.json({ error: tr("error.action") }, { status: 422 });
   } catch (error) {
-    return onError(error);
+    return onError(error, say);
   }
 }
 

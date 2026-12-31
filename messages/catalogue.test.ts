@@ -237,7 +237,7 @@ describe("English stays what the screens said before (byte for byte)", () => {
       expect(t(`nav.role.${role}`)).toBe(roleLine({ role, signed_in: true, businesses: [] }));
       expect(t(`common.roles.${role}`)).toBe(ROLE_WORD[role]);
     }
-    expect(t("nav.count.paused", { count: 2 })).toBe(
+    expect(t("nav.count.fixing", { count: 2 })).toBe(
       connectionsCount({ connections: 3, needs_reconnect: 2 }),
     );
     // The sign-in link's lifetime keeps its no-break space, as the JSX had it.
@@ -251,8 +251,8 @@ describe("English stays what the screens said before (byte for byte)", () => {
       key: string,
       values?: Record<string, unknown>,
     ) => string;
-    const words = (kind: "paused", count: number) => de(`nav.count.${kind}`, { count });
-    expect(connectionsCount({ connections: 3, needs_reconnect: 1 }, words)).toBe("1 pausiert");
+    const words = (kind: "fixing", count: number) => de(`nav.count.${kind}`, { count });
+    expect(connectionsCount({ connections: 3, needs_reconnect: 1 }, words)).toBe("1 zu beheben");
   });
 
   it("holds L-3a's English to the code's own words", () => {
@@ -576,6 +576,14 @@ const GLOSSARY_EXCEPTIONS: Record<string, { terms: string[]; reason: string }> =
   "econWords.why.roasCurrency": {
     terms: ["report"],
     reason: "“the profile reports in EUR”: the verb (its reporting currency), not the report",
+  },
+  "connectionsWords.said.bank.currency": {
+    terms: ["account"],
+    reason: "the bank account, not one people sign in to",
+  },
+  "connectionsWords.said.bank.noBalance": {
+    terms: ["account"],
+    reason: "the bank account, not one people sign in to",
   },
   "watchWords.module.team": {
     terms: ["team"],

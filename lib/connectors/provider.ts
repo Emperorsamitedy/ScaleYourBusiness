@@ -325,8 +325,21 @@ export interface Provider {
    * Prove the secret works and report which scopes it carries. The caller
    * verifies those against the registry before storing anything. For a
    * "probed" provider, these are the reads that were proven to work.
+   *
+   * `waiting` is a sentence about a yes the platform still wants before it
+   * lets the figures be read (Shopify's orders). Only one-button access, which
+   * can't be typed in again, comes back with it; a pasted key is refused.
+   *
+   * `secret` is the credential to keep instead, when what was pasted was made
+   * whole first (a store address typed without its beginning).
    */
-  connect(secret: string): Promise<{ granted_scopes: string[] }>;
+  connect(secret: string): Promise<{ granted_scopes: string[]; waiting?: string; secret?: string }>;
+  /**
+   * What the credential may do right now, where the platform lets it change
+   * after connecting (Shopify). The sync asks once per run and stops when it
+   * is more than reading.
+   */
+  scopesHeld?(secret: string): Promise<string[]>;
   /**
    * Pull one page of observations after `cursor` (null = start of a
    * backfill), never beyond `now`. Must be safe to call again with the
@@ -368,6 +381,11 @@ export interface Provider {
    * cart ages out of the read. An address with no customer is left out.
    */
   readMarketingStates?(secret: string, emails: readonly string[]): Promise<MarketingStatesRead>;
+  /**
+   * Drops the access kept in memory for this secret, so the next call asks the
+   * platform again and sees a permission given since. Reads and sends nothing.
+   */
+  forget?(secret: string): void;
 }
 
 /** One abandoned checkout as the platform reports it. Amounts already in minor units. */
@@ -440,12 +458,25 @@ export interface StockRead {
   cost_unknown: number;
 }
 
+/** No read waits longer than this for a platform to answer: a stalled one must not hold up the rest. */
+export const READ_TIMEOUT_MS = 20_000;
+
 export class ProviderError extends Error {
   constructor(message: string) {
     super(message);
     this.name = "ProviderError";
   }
 }
+
+/**
+ * Trouble that passes by itself, such as a shop's maintenance page. It is
+ * stored and shown like any other, but never counted toward stopping the
+ * nightly read (lib/connectors/sync.ts).
+ */
+export class PassingError extends ProviderError {}
+
+/** A shop with more products than one stock read takes: never a part of its stock (feature 34). */
+export class TooManyProductsError extends ProviderError {}
 
 /**
  * Review 2026-10-30: a store holding more abandoned checkouts than one read

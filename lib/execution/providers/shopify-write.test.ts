@@ -12,6 +12,8 @@ import "dotenv/config";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { refusedAt } from "../../../components/connections/fix";
+import { parseServer } from "../../../components/connections/server-words";
 import { capabilityOf } from "../../ledger/plans";
 import { MAX_STATION } from "../../ladder/promotion";
 import { MARKDOWN_SHARE_BP, SET_UP_YOURSELF, bundleTitle, shopPlanFor } from "../../shop/writes";
@@ -80,19 +82,25 @@ function product(
   };
 }
 
-function setup(opts: Parameters<typeof fakeShopify>[0] = {}) {
+type Answer = (url: string, body: string) => { status: number; json(): Promise<unknown> } | null;
+
+function setup(opts: Parameters<typeof fakeShopify>[0] = {}, answer: Answer = () => null) {
   const fake = fakeShopify(opts);
   const undo = new Map<string, unknown>();
   const lines: string[] = [];
+  const pauses: string[] = [];
   const backend: ShopifyWriteBackend = {
     credential: async () => CRED,
     capturedUndo: async (id) => undo.get(id) ?? null,
     changed: async (_p, detail) => {
       lines.push(detail);
     },
+    paused: async (_a, reason) => {
+      pauses.push(reason);
+    },
   };
   const provider = createShopifyWriteExecutor({
-    fetch: fake.fetch,
+    fetch: async (url, init) => answer(url, init.body) ?? fake.fetch(url, init),
     sleep: async () => undefined,
     backend: async () => backend,
   });
@@ -124,7 +132,7 @@ function setup(opts: Parameters<typeof fakeShopify>[0] = {}) {
   };
   const undoOf = (op: string, captured: unknown, result: unknown) =>
     provider.undo(op, captured, { profile_id: "p", account_id: "a", result });
-  return { fake, provider, run, undoOf, lines, undo };
+  return { fake, provider, run, undoOf, lines, undo, pauses };
 }
 
 const mutationsSent = (fake: ReturnType<typeof fakeShopify>) =>
@@ -388,6 +396,108 @@ describe("D6 — create_bundle", () => {
       t.provider.execute("create_bundle", params, { ...ctx, attempt: 2 }),
     ).rejects.toThrow(/may have created this bundle/);
     expect(t.fake.requests.filter((r) => r.document === "bundle_create")).toHaveLength(1);
+  });
+});
+
+describe("Shopify turns the store-changes app away", () => {
+  const params = { title: "Mug + Saucer", product_ids: [A, B], status: "ACTIVE" };
+  const goods = { products: [product(A, "Mug", ["24.00"]), product(B, "Saucer", ["12.50"])] };
+  const no = (status: number) => ({ status, json: async () => ({}) });
+  const ctx = { profile_id: "p", account_id: "a", execution_id: "t1", attempt: 1 };
+  /** Everything up to the named document is answered; from it on, this status. */
+  const from = (document: keyof typeof SHOPIFY_WRITE_DOCUMENTS, status: number): Answer => {
+    let begun = false;
+    return (url, body) => {
+      if (url.endsWith("/access_token")) return null;
+      const { query } = JSON.parse(body) as { query: string };
+      begun ||= query === SHOPIFY_WRITE_DOCUMENTS[document];
+      return begun ? no(status) : null;
+    };
+  };
+  const failure = async (t: ReturnType<typeof setup>) => {
+    t.undo.set("t1", await t.provider.captureUndo("create_bundle", params, ctx));
+    return (await t.provider.execute("create_bundle", params, ctx).catch((e: unknown) => e)) as {
+      message: string;
+      held_for: string | null;
+    };
+  };
+
+  it("uninstalled, or its secret changed: the connection pauses before anything is sent", async () => {
+    const t = setup(goods, (url) => (url.endsWith("/access_token") ? no(400) : null));
+    const refusal = await t.provider.preflight!("create_bundle", params, ctx);
+    expect(refusal?.message).toMatch(/didn't accept ScaleX's store-changes app/);
+    expect(t.pauses).toEqual([refusal?.message]);
+    // The connection's card can say it in every language.
+    expect(parseServer(t.pauses[0]!)?.key).toBe("said.shop.notAccepted");
+    expect(refusedAt(t.pauses[0]!)).toBe("install");
+  });
+
+  it("Shopify being down is not that", async () => {
+    const t = setup(goods, (url) => (url.endsWith("/access_token") ? no(503) : null));
+    await t.provider.preflight!("create_bundle", params, ctx);
+    expect(t.pauses).toEqual([]);
+  });
+
+  it("at the change itself: it pauses, and the approved change waits for the reconnect", async () => {
+    const t = setup(goods, from("bundle_create", 401));
+    expect((await failure(t)).held_for).toBe("reconnect");
+    expect(parseServer(t.pauses[0]!)?.key).toBe("said.shop.stopped");
+    // Refused at the door, so no bundle was made: after the reconnect it may be sent.
+    await expect(t.provider.execute("create_bundle", params, ctx)).rejects.toThrow(
+      /stopped accepting/,
+    );
+  });
+
+  it("a missing permission is not a sign-in: nothing pauses and nothing is held", async () => {
+    const t = setup(goods, from("bundle_create", 403));
+    const e = await failure(t);
+    expect(e.message).toMatch(/missing a permission/);
+    expect(e.held_for).toBeNull();
+    expect(t.pauses).toEqual([]);
+  });
+
+  it("once the bundle is on its way it pauses, but is never sent a second time", async () => {
+    const t = setup({ ...goods, bundlePolls: 9 }, from("bundle_operation", 401));
+    const e = await failure(t);
+    expect(e.held_for).toBeNull();
+    expect(e.message).toMatch(/Check Products in Shopify/);
+    expect(t.pauses).toHaveLength(1);
+    await expect(t.provider.execute("create_bundle", params, ctx)).rejects.toThrow(
+      /may have created this bundle/,
+    );
+  });
+});
+
+describe("a bundle that was made and couldn't be priced", () => {
+  const goods = { products: [product(A, "Mug", ["24.00"]), product(B, "Saucer", ["12.50"])] };
+  const params = { title: "Mug + Saucer", product_ids: [A, B], status: "ACTIVE" };
+  const ctx = { profile_id: "p", account_id: "a", execution_id: "p1", attempt: 1 };
+  const failure = async (refused: readonly (keyof typeof SHOPIFY_WRITE_DOCUMENTS)[]) => {
+    const t = setup(goods, (url, body) => {
+      if (url.endsWith("/access_token")) return null;
+      const { query } = JSON.parse(body) as { query: string };
+      return refused.some((d) => query === SHOPIFY_WRITE_DOCUMENTS[d])
+        ? { status: 401, json: async () => ({}) }
+        : null;
+    });
+    t.undo.set("p1", await t.provider.captureUndo("create_bundle", params, ctx));
+    const e = await t.provider.execute("create_bundle", params, ctx).catch((x: unknown) => x);
+    const made = [...t.fake.products.values()].find((p) => p.id !== A && p.id !== B);
+    return { e: e as Error & { held_for: string | null }, t, status: made?.status };
+  };
+
+  it("is said to be archived only when it was", async () => {
+    const put = await failure(["variants_update"]);
+    expect(put.status).toBe("ARCHIVED");
+    expect(put.e.message).toMatch(/so it was archived again/);
+
+    const left = await failure(["variants_update", "product_status"]);
+    expect(left.status).not.toBe("ARCHIVED");
+    expect(left.e.message).toMatch(/archive it yourself/);
+    for (const { e, t } of [put, left]) {
+      expect(e.held_for).toBeNull();
+      expect(t.pauses).toHaveLength(1);
+    }
   });
 });
 

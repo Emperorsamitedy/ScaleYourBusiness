@@ -343,6 +343,30 @@ describe("campaigns", () => {
   });
 });
 
+describe("the hourly posting run (TASKS-TEDI 159)", () => {
+  const run = (minutes_ago: number | null) => ({ ...FACTS, posting_run: { minutes_ago } });
+  const name = "hourly posting run";
+
+  it("within three hours is READY; past that, or never, is MISSING and says what to check", () => {
+    expect(find(GOOD, name, run(12))).toMatchObject({
+      status: "ready",
+      says: "It last ran 12 minutes ago. Approved posts go out at their hour.",
+    });
+    expect(status(GOOD, name, run(180))).toBe("ready");
+    const late = find(GOOD, name, run(181));
+    expect(late.status).toBe("missing");
+    expect(late.says).toContain("It last ran 3 hours ago");
+    expect(late.says).toContain("CRON_SECRET");
+    expect(find(GOOD, name, run(3 * 1440)).says).toContain("3 days ago");
+    expect(find(GOOD, name, run(null)).says).toContain("It hasn't run yet.");
+  });
+
+  it("unread is CHECK, never ready", () => {
+    expect(status(GOOD, name)).toBe("check");
+    expect(status(GOOD, name, { ...FACTS, posting_run: null })).toBe("check");
+  });
+});
+
 describe("real writes", () => {
   it("the real-write gate: off is OFF and worded as the expected state; exactly on is CHECK", () => {
     const off = find(GOOD, "SESSION_D_REAL_WRITES");
@@ -977,6 +1001,21 @@ describe("the posting service (TASKS-TEDI 144)", () => {
     expect(on.status).toBe("ready");
     expect(on.says).toContain("SESSION_D_REAL_WRITES");
     expect(status(GOOD, "ZERNIO_API_KEY")).toBe("off");
+  });
+
+  it("what it refused for ScaleX's own side is there until a sign-in works, and nothing otherwise", () => {
+    const facts: ReadinessFacts = {
+      ...FACTS,
+      posting_trouble: [
+        { trouble: "billing", days_ago: 0 },
+        { trouble: "key", days_ago: 3 },
+      ],
+    };
+    const bill = find(GOOD, "Zernio: its bill", facts);
+    expect(bill.status).toBe("missing");
+    expect(bill.says).toMatch(/refused today.*payment card/);
+    expect(find(GOOD, "Zernio: its key", facts).says).toContain("3 days ago");
+    expect(() => find(GOOD, "Zernio: its bill")).toThrow();
   });
 });
 

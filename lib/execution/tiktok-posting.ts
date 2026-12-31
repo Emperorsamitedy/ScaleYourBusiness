@@ -36,6 +36,7 @@ import type { PublicExecutionConnection } from "./connections";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   connectForExecution,
   disconnectExecution,
   executionSecret,
@@ -311,8 +312,8 @@ export async function startTikTokLogin(args: {
     );
   }
   const live = await activeExecutionConnection(args.accountId, TIKTOK_PROVIDER);
-  // A paused connection is reconnected through this same door (connectForExecution).
-  if (live && live.status !== "paused") {
+  // A stopped connection is reconnected through this same door (connectForExecution).
+  if (!canSignInAgain(live)) {
     throw new TikTokLoginError(
       "already_connected",
       "TikTok posting is already connected. Disconnect it first.",

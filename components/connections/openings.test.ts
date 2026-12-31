@@ -15,6 +15,7 @@ import { TIKTOK_REASONS } from "../../lib/tiktok/reasons";
 import type { FixPoint } from "./fix";
 import {
   POINTS,
+  canTryAgain,
   heldAt,
   needsFixing,
   needsNewKey,
@@ -159,10 +160,20 @@ describe("the step that puts it right", () => {
   });
 
   it("asks for a new key only where the old one can't work", () => {
-    expect(needsNewKey("paused", null)).toBe(true);
-    expect(needsNewKey("connected", "make_key")).toBe(true);
-    expect(needsNewKey("connected", "start")).toBe(true);
-    // The platform's side is put right there; the key stays.
-    expect(needsNewKey("connected", "permissions")).toBe(false);
+    expect(needsNewKey("make_key")).toBe(true);
+    expect(needsNewKey("start")).toBe(true);
+    // The platform's side is put right there; the key stays. So it does where a read only failed.
+    expect(needsNewKey("permissions")).toBe(false);
+    expect(needsNewKey(null)).toBe(false);
+  });
+
+  it("a source that stopped can read again with its key, unless the permission ended", () => {
+    expect(canTryAgain("failed", null)).toBe(true);
+    expect(canTryAgain("paused", "permissions")).toBe(true);
+    expect(canTryAgain("connected", null)).toBe(false);
+    const ended =
+      "AccessEndedError: shopify: the permission you gave ScaleX has ended. Connect it again and sign in";
+    expect(canTryAgain("failed", refusedAt(ended))).toBe(false);
+    expect(needsNewKey(refusedAt(ended))).toBe(true);
   });
 });

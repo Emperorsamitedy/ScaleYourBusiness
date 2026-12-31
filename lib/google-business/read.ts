@@ -15,12 +15,15 @@
 // logged and recorded on its settings (a closed code the screens put in
 // words), and the next business is read. Google refusing the access itself
 // (a revoked grant) marks the connection failed, so the owner is told to
-// connect again. Only GET reads and the token refresh, through ./client.ts's
-// fence. Log lines carry the account id and counts, never a reviewer, words
-// or token.
+// connect again; Google refusing this one profile is said on the connection,
+// which stays, since the owner's Google account may manage it again. One read
+// at a time per connection: the beat and a "read now" share a lock. Only GET
+// reads and the token refresh, through ./client.ts's fence. Log lines carry the
+// account id and counts, never a reviewer, words or token.
 
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "../../db";
+import { withAdvisoryLock } from "../../db/advisory-lock";
 import { businessProfiles, connections, reviewSettings } from "../../db/schema";
 import { logSafeError } from "../core/log-safe";
 import type { GoogleBusinessEnv } from "../env";
@@ -47,7 +50,11 @@ const DAY_MS = 86_400_000;
 
 /** The fixed sentence stored on a connection Google stopped accepting. */
 export const GOOGLE_AUTH_LOST =
-  "Google no longer accepts ScaleX's access. Revoke it and connect again to keep reading reviews.";
+  "Google no longer accepts ScaleX's access. Connect it again to keep reading reviews.";
+
+/** The fixed sentence for a profile Google won't let ScaleX read: only an account that manages it can. */
+export const GOOGLE_NOT_MANAGED =
+  "Google didn't let ScaleX read your reviews. Check that your Google account still manages this business.";
 
 export interface BusinessRead {
   outcome: GoogleReadOutcome;
@@ -155,7 +162,7 @@ async function record(row: ConnectionRow, outcome: GoogleReadOutcome, now: Date)
   if (outcome === "ok") {
     await db
       .update(connections)
-      .set({ failure_count: 0, last_error: null })
+      .set({ last_sync_at: now.toISOString(), failure_count: 0, last_error: null })
       .where(eq(connections.id, row.id));
   } else if (outcome === "auth") {
     await db
@@ -169,7 +176,11 @@ async function record(row: ConnectionRow, outcome: GoogleReadOutcome, now: Date)
   } else {
     await db
       .update(connections)
-      .set({ failure_count: row.failure_count + 1 })
+      .set({
+        failure_count: row.failure_count + 1,
+        // An outage or a slow-down is tried again by itself and asks nothing of the owner.
+        last_error: outcome === "permission" ? GOOGLE_NOT_MANAGED : null,
+      })
       .where(eq(connections.id, row.id));
   }
 }
@@ -220,8 +231,7 @@ export async function runGoogleReviewReads(
     )
     .orderBy(asc(connections.created_at))
     .limit(GOOGLE_READ_LIMITS.businesses_per_run);
-  for (const row of rows) {
-    run.businesses += 1;
+  const readOne = async (row: ConnectionRow): Promise<void> => {
     let outcome: GoogleReadOutcome = "ok";
     let counts: Omit<BusinessRead, "outcome"> | null = null;
     try {
@@ -264,6 +274,15 @@ export async function runGoogleReviewReads(
         outcome,
         ...(counts ?? {}),
       }),
+    );
+  };
+  for (const row of rows) {
+    run.businesses += 1;
+    // Being read already: that run records it.
+    await withAdvisoryLock(
+      `google_reviews_read:${row.id}`,
+      () => readOne(row),
+      () => Promise.resolve(),
     );
   }
   return run;

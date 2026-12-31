@@ -12,8 +12,10 @@ import {
   oneButtonReturn,
   readOneButtonReturn,
 } from "./platforms";
+import { overrideTokenFetchForTests } from "./http";
 import { SHOPIFY_ONE_BUTTON_SCOPES } from "./shopify";
 import { squareAuthorizeUrl } from "./square";
+import { stripeExchange } from "./stripe";
 import { readWooKeys, shopAddress } from "./woocommerce";
 
 const FULL = {
@@ -80,6 +82,31 @@ describe("what is offered", () => {
   });
 });
 
+describe("Stripe's sandbox, where payments are made up", () => {
+  const exchange = async (livemode: boolean, sandbox: boolean) => {
+    const restore = overrideTokenFetchForTests(async () => ({
+      status: 200,
+      json: async () => ({
+        access_token: "a",
+        refresh_token: "r",
+        scope: "stripe_apps",
+        livemode,
+      }),
+    }));
+    try {
+      return await stripeExchange(oneButtonConfig("stripe", FULL)!, "code", new Date(), sandbox);
+    } finally {
+      restore();
+    }
+  };
+
+  it("is refused where the app is live, and taken in development", async () => {
+    await expect(exchange(false, false)).rejects.toMatchObject({ reason: "sandbox" });
+    expect((await exchange(false, true)).access_token).toBe("a");
+    expect((await exchange(true, false)).access_token).toBe("a");
+  });
+});
+
 describe("the way back", () => {
   it("carries a platform and a code, and reads back the same", () => {
     for (const platform of ONE_BUTTON_PLATFORMS) {
@@ -115,6 +142,11 @@ describe("a shop's address as people type it", () => {
     ["https://my-shop.com/wp-admin/admin.php?page=x", "https://my-shop.com"],
     ["https://my-shop.com/en/shop/", "https://my-shop.com/en"],
   ])("%s", (typed, address) => expect(shopAddress(typed)).toBe(address));
+
+  it("keeps /shop where that is asked for, and still no page of the admin's", () => {
+    expect(shopAddress("my-shop.com/shop/", true)).toBe("https://my-shop.com/shop");
+    expect(shopAddress("my-shop.com/wp-admin", true)).toBe("https://my-shop.com");
+  });
 
   it.each([
     "",

@@ -16,7 +16,7 @@ export const GOOGLE_REASONS = {
   unavailable: "Reading reviews from Google isn't set up yet.",
   phrase: "The confirmation word didn't match. Type it as shown, then start again.",
   already_connected:
-    "Google Business Profile is already connected. Revoke it first to connect another.",
+    "Google Business Profile is already connected. Disconnect it first to connect another.",
   start_again:
     "That Google sign-in expired or was already used. Start again from Connected platforms.",
   foreign:
@@ -53,7 +53,7 @@ export function googleReasonMessage(reason: string | null | undefined): string {
 /** What the read beat last reported, in the owner's words (review_settings.google_read_outcome). */
 export const GOOGLE_READ_OUTCOMES = {
   ok: "Read without trouble.",
-  auth: "Google no longer accepts ScaleX's access, so reviews aren't being read. Revoke it here and connect again.",
+  auth: "Google no longer accepts ScaleX's access, so reviews aren't being read. Connect it again on Connected platforms.",
   permission:
     "Google says ScaleX isn't allowed to read this Business Profile any more. Check that your Google account still manages it.",
   quota: "Google asked ScaleX to slow down. ScaleX tries again on its next daily read.",

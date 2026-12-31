@@ -92,6 +92,7 @@ const BY_KEY: Readonly<Record<string, ReadCase>> = {
   shopifyNeeds: "lacks",
   metaNeedsAdsRead: "lacks",
   shopifyExtra: "over",
+  shopifyExtraNow: "over",
   gaNotReadOnly: "over",
   scNotReadOnly: "over",
   gaCantRead: "closed",

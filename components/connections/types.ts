@@ -34,8 +34,12 @@ export interface Connection {
   granted_scopes: string[];
   /** Shopify: read_customers is given, and customer data still waits for a yes of its own there. */
   customer_data_withheld?: boolean;
+  /** Made with one button, through ScaleX's own app: it can't be given more than that button asks. */
+  one_button?: boolean;
   cursor: string | null;
   last_sync_at: string | null;
+  /** Stores: how the last stock read went; null where none was tried. */
+  stock_read?: { ok_at: string | null; failed_at: string | null; too_many: boolean } | null;
   failure_count: number;
   last_error: string | null;
   created_at: string;

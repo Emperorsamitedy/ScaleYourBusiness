@@ -192,6 +192,19 @@ export function effectRange(
 const LEVELS = new Set(["easy", "moderate", "hard"]);
 
 /**
+ * Pure: the proposal's own detail says ScaleX can't take back what approving
+ * sends. A post for TikTok or through Instagram's own sign-in that was
+ * proposed before the flag was written is known by where it goes.
+ */
+function cantBeUndone(detail: unknown): boolean {
+  const d = asDetail(detail);
+  if (d === null) return false;
+  if (d.irreversible === true) return true;
+  const post = typeof d.item_id === "string" && typeof d.publish_at === "string";
+  return post && (d.platform === "tiktok" || d.route === "instagram_login");
+}
+
+/**
  * REVERSIBLE with its level word, or IRREVERSIBLE. A missing or
  * unrecognised reversibility is IRREVERSIBLE: no declared undo is
  * treated as permanent (db/schema.ts — null undo = irreversible,
@@ -213,7 +226,7 @@ export function reversibilityLabel(
 } {
   const level = rev?.level ?? null;
   const note = rev?.if_you_change_your_mind?.trim() ?? "";
-  const declared = asDetail(detail)?.irreversible === true;
+  const declared = cantBeUndone(detail);
   if (level !== null && LEVELS.has(level) && !declared) {
     return {
       reversible: true,
@@ -867,7 +880,7 @@ export function shortReversibility(
   detail?: unknown,
 ): string {
   const level = rev?.level ?? null;
-  return level !== null && LEVELS.has(level) && asDetail(detail)?.irreversible !== true
+  return level !== null && LEVELS.has(level) && !cantBeUndone(detail)
     ? tr("rev.short", { level })
     : tr("rev.shortIrreversible");
 }

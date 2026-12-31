@@ -16,7 +16,7 @@ import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, NotAvailable, SignInSteps, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
-import { heldAt, reasonAt } from "./fix";
+import { canSignIn, heldAt, reasonAt } from "./fix";
 import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { Refusal } from "./Refusal";
@@ -94,7 +94,12 @@ export function TikTokPostingSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const connectedNow = () => joinSentences([t("connected"), tc(nowKey("tiktok_publish"))], locale);
+  // Until TikTok has checked ScaleX, a video doesn't go out to the public.
+  const connectedNow = () =>
+    joinSentences(
+      [t("connected"), view.audited ? tc(nowKey("tiktok_publish")) : t("postsForNow")],
+      locale,
+    );
   const showStep = (step: FixStep) => {
     setOpen(true);
     steps.show(step);
@@ -117,8 +122,8 @@ export function TikTokPostingSection({
   }, []);
 
   const c = view.connection;
-  // Paused: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
-  const grantable = c === null || c.status === "paused";
+  // Stopped: the platform refused its sign-in, and the same consent is asked for again (P3-24b).
+  const grantable = canSignIn(c);
   const signInAgain = c !== null && heldAt(c.status, c.last_error) === "sign_in";
   const confirmed = consentWordMatches(typed);
   const who =

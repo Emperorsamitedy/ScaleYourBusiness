@@ -147,6 +147,13 @@ describe("P2-15 — suggesting matches, without a model", () => {
     expect(normaliseTitle("Szörp  0.5L — Bodza!")).toBe("szorp 0 5l bodza");
   });
 
+  it("keeps the letters of every alphabet, so names in them match and differ", () => {
+    expect(titleSimilarity("Крем для рук", "крем для рук!")).toBe(1);
+    expect(titleSimilarity("手工蜡烛", "手工蜡烛")).toBe(1);
+    // The number alone is not the product.
+    expect(titleSimilarity("Крем 50 мл", "Гель 50 мл")).toBeLessThan(1);
+  });
+
   it("treats spacing-only differences as the same name", () => {
     expect(titleSimilarity("Reed diffuser 200ml", "Reed Diffuser (200 ml)")).toBe(1);
     expect(

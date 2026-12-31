@@ -3,7 +3,7 @@
 // Lex's status card (docs/DASHBOARD-OVERHAUL.md C2): the side column's
 // first sheet. One line that is always true (everything stopped; watching,
 // day N of M; or working with approvals) and "Read now", which reads every
-// connected account again through the connections screen's own "Sync now"
+// connected account again through the connections screen's own "Read now"
 // (POST /api/connections/sync) and says what it read. Cobalt shows only
 // while a read is genuinely out. The emergency stop is not here: it lives
 // in the strip above, in the same place on every screen, and this card

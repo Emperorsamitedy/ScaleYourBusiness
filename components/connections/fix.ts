@@ -1,7 +1,9 @@
 // The step that puts a refused connection right (TASKS-MARKETING G-4). A
 // refusal is read by its key in the server's own sentences (server-words.ts),
 // a sign-in's by its reason code, a pasted key by key-kind.ts; each comes to a
-// place in the connection, and the place to a numbered step. Pure.
+// place in the connection, and the place to a numbered step. Pure. Which
+// refusal is mended where, and whether one waits for the owner, is
+// lib/connectors/needs-fixing.ts: the menu and the lists ask it too.
 
 import type { GuideData } from "./guide-data";
 import { GUIDE_DATA } from "./guide-data";
@@ -9,21 +11,11 @@ import type { Answer } from "./guide";
 import { answerWith, pathOf } from "./guide/ask";
 import type { ConnectId } from "./openings";
 import { writtenSteps } from "./openings";
-import { serverKey } from "./server-words";
+import type { FixPoint } from "../../lib/connectors/needs-fixing";
+import { refusedAt } from "../../lib/connectors/needs-fixing";
 
-/** A place in a connection. In a walk (guide-data.ts) it is the id of the step that shows it. */
-export type FixPoint =
-  | "start"
-  | "make_key"
-  | "permissions"
-  | "customer_data"
-  | "copy_key"
-  | "reader"
-  | "install"
-  | "number"
-  | "address"
-  | "account"
-  | "sign_in";
+export type { FixPoint } from "../../lib/connectors/needs-fixing";
+export { needsFixing, refusedAt, refusedKeys } from "../../lib/connectors/needs-fixing";
 
 /** The places a refusal can send the owner to, and the written step each one is. */
 export const POINTS: Readonly<Record<ConnectId, Readonly<Partial<Record<FixPoint, string>>>>> = {
@@ -104,74 +96,6 @@ export function stepAt(
   return at < 0 ? null : { id: written, n: at + 1 };
 }
 
-/** The place each of the server's refusals is put right at (connectionsWords.said). */
-const REFUSED_AT: Readonly<Record<string, FixPoint>> = {
-  // Another key is made from the page where Stripe's button stands.
-  "source.stripeFullAccess": "start",
-  // The right one may stand below it in the same list.
-  "source.stripePublishable": "copy_key",
-  "source.stripeNotRestricted": "copy_key",
-  // Stripe shows a live key once, so one refused later is made again.
-  "source.stripeRejected": "start",
-  "source.stripeMissingSaid": "permissions",
-  "source.keyMissing": "permissions",
-  "source.wooMissingSaid": "permissions",
-  "source.wooRejected": "copy_key",
-  "source.wooKeyPrefix": "copy_key",
-  "source.wooFullAddress": "address",
-  "source.wooHttps": "address",
-  "source.wooUserinfo": "address",
-  "source.wooPublic": "address",
-  "source.wooNoApi": "address",
-  "source.wooNoResolve": "address",
-  "source.tokenNeeded": "copy_key",
-  "source.squareNotToken": "copy_key",
-  "source.squareRejected": "copy_key",
-  "source.shopifyBothNeeded": "copy_key",
-  "source.shopifyRejected": "copy_key",
-  "source.shopifyUnknownApp": "copy_key",
-  "source.shopifyAddress": "address",
-  "source.shopifyNoStore": "address",
-  "source.shopifyNotInstalled": "install",
-  "source.shopifyStopped": "install",
-  "source.shopifyOtherOrg": "start",
-  "source.shopifyMissing": "permissions",
-  // Orders wait for a yes of their own, beside the permissions.
-  "source.shopifyProtected": "customer_data",
-  "source.shopifyNeeds": "permissions",
-  "source.shopifyExtra": "permissions",
-  "source.gaPropertyId": "number",
-  "source.gaCantRead": "reader",
-  "source.scCantRead": "reader",
-  "source.scProperty": "address",
-  "source.pasteKey": "copy_key",
-  "source.notKey": "copy_key",
-  "source.privateKey": "copy_key",
-  "source.googleRejected": "copy_key",
-  "source.metaAccountId": "number",
-  "source.metaPasteToken": "copy_key",
-  // A system user's token ends when Meta said it would: a new one is generated.
-  "source.metaRejected": "make_key",
-  "source.metaCantRead": "reader",
-  "source.metaNeedsAdsRead": "permissions",
-  "metaCred.oneLine": "copy_key",
-  "metaCred.pageToken": "copy_key",
-  "metaCred.numberPage": "number",
-  "metaCred.numberIg": "number",
-  "metaCred.numberAd": "number",
-  "metaCred.publishPage": "number",
-  "metaCred.adsAccount": "number",
-  "metaCred.noPageToken": "reader",
-  "google.authLost": "sign_in",
-  "meta.auth": "copy_key",
-};
-
-/** Where a refusal the server said, or a stored last error, is put right; null when no step does. */
-export function refusedAt(said: string): FixPoint | null {
-  const key = serverKey(said);
-  return key === null ? null : (REFUSED_AT[key] ?? null);
-}
-
 /** Sign-in reasons no step of the owner's can put right. */
 const NOT_THEIRS: ReadonlySet<string> = new Set([
   "owner_only",
@@ -193,35 +117,43 @@ export function reasonAt(code: string | null): FixPoint | null {
   return code === "scope" ? "permissions" : "sign_in";
 }
 
-/** The same for a sign-in that stood: one that paused was refused by its platform, and is signed in again. */
+/** Whether a sign-in can be made here now: there is none, or the one there stopped (lib/execution/connections canSignInAgain). */
+export function canSignIn(held: { status: string } | null): boolean {
+  return held === null || held.status === "paused" || held.status === "failed";
+}
+
+/**
+ * The same for a sign-in that stood (never for a key): one that paused was
+ * refused by its platform, one that failed is never read again by itself, and
+ * both are signed in again.
+ */
 export function heldAt(status: string, lastError: string | null): FixPoint | null {
   return (
-    (lastError === null ? null : refusedAt(lastError)) ?? (status === "paused" ? "sign_in" : null)
+    (lastError === null ? null : refusedAt(lastError)) ??
+    (status === "paused" || status === "failed" ? "sign_in" : null)
   );
 }
 
-/** Whether a connection waits for the owner: it stopped, or was refused for something a step puts right. */
-export function needsFixing(status: string, lastError: string | null): boolean {
-  if (status === "failed" || status === "paused") return true;
-  return status === "connected" && lastError !== null && refusedAt(lastError) !== null;
-}
-
-/** The places where what was typed into ScaleX has to change; elsewhere the platform's side does. */
+/** The places where what ScaleX holds has to change; elsewhere the platform's side does. */
 const IN_THE_FORM: readonly (FixPoint | null)[] = [
   "start",
   "make_key",
   "copy_key",
   "number",
   "address",
+  "sign_in",
 ];
 
-/**
- * Whether only another key mends it. One that stopped is never read again on
- * its own (lib/connectors/sync.ts), so it is always connected anew.
- */
-export function needsNewKey(status: string, point: FixPoint | null): boolean {
-  return status === "failed" || status === "paused" || IN_THE_FORM.includes(point);
+/** Whether another key, or signing in again, mends it. */
+export function needsNewKey(point: FixPoint | null): boolean {
+  return IN_THE_FORM.includes(point);
 }
 
-/** The refusals with a step, for the test that holds them to the server's sentences. */
-export const refusedKeys = (): readonly string[] => Object.keys(REFUSED_AT);
+/**
+ * Whether a source that stopped can read again with the key it has
+ * (/api/connections/sync). Not once the permission itself ended: then only
+ * signing in again helps.
+ */
+export function canTryAgain(status: string, point: FixPoint | null): boolean {
+  return (status === "failed" || status === "paused") && point !== "sign_in";
+}

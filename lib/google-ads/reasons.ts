@@ -14,7 +14,8 @@ export const GOOGLE_ADS_REASONS = {
   owner_only: "Only an owner can grant or take back this permission. Nothing was sent to Google.",
   unavailable: "Google Ads isn't set up yet.",
   phrase: "The confirmation word didn't match. Type it as shown, then start again.",
-  already_connected: "Google Ads is already connected. Revoke it first to connect another account.",
+  already_connected:
+    "Google Ads is already connected. Disconnect it first to connect another account.",
   start_again:
     "That Google sign-in expired or was already used. Start again from Connected platforms.",
   foreign:

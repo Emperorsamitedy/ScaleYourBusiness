@@ -172,6 +172,28 @@ describe("when it isn't connected", () => {
       for (const p of PLATFORMS) expect(postingReasonKey(reason, p)).not.toBe("reason.generic");
     }
     expect(postingReasonKey("made up", "instagram")).toBe("reason.generic");
+    // The account that was connected is named when there is one to name.
+    expect(postingReasonKey("other_account", "instagram", "@fernhill")).toBe(
+      "reason.other_account.named",
+    );
+    expect(postingReasonKey("other_account", null, "@fernhill")).toBe("reason.generic");
+  });
+
+  it("another account than before: it says which one to sign in as", () => {
+    const again = held("instagram", { state: "sign_in_again", next: "sign_in" });
+    const html = draw(again, back({ reason: "other_account" }));
+    expect(html).toContain("That is a different Instagram account. Sign in as @fernhill.");
+    const none = draw(card("instagram"), back({ reason: "other_account" }));
+    expect(none).toContain("Sign in with the one you used before.");
+  });
+
+  it("ScaleX's own side: it says so, and gives nothing to press for it", () => {
+    const html = draw(card("instagram"), back({ reason: "team" }));
+    expect(html).toContain(P.reason.team);
+    const out = draw(held("instagram", { state: "not_working", route: null }));
+    expect(out).toContain("Posting to Instagram isn't working right now.");
+    expect(out).not.toContain("<form");
+    expect(out).toContain(C.instagram.disconnect);
   });
 
   it("the step that puts it right is one the guide has", () => {
@@ -236,6 +258,15 @@ describe("the guide through it", () => {
   });
 });
 
+describe("once it is disconnected", () => {
+  it("each platform has its own words, whichever way it ended", () => {
+    for (const how of ["disconnected", "disconnecting"] as const) {
+      expect(new Set(PLATFORMS.map((p) => P[how][p])).size, how).toBe(2);
+      for (const p of PLATFORMS) expect(P[how][p], `${how} ${p}`).not.toBe("");
+    }
+  });
+});
+
 describe("the business's own sign-in beside it", () => {
   const way = (aside: boolean, open: boolean) =>
     wrap(
@@ -263,5 +294,12 @@ describe("the business's own sign-in beside it", () => {
     expect(html).toContain("Zernio still has a sign-in for Facebook.");
     expect(html).toContain(C.instagram.disconnect);
     expect(left(card("facebook", { route: "own" }))).toBe("");
+    // What ends with it is said before the button, and only when there is some.
+    expect(html).not.toContain("approved post");
+    const some = left(
+      held("facebook", { route: "own", leftover: { waiting: 1, can_come_down: 2 } }),
+    );
+    expect(some).toContain("1 approved post still waits for this sign-in.");
+    expect(some).toContain("2 posts on your Page were sent through Zernio.");
   });
 });

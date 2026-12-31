@@ -47,7 +47,7 @@ export interface JourneyFacts {
   open_questions: number | null;
   /** A diagnosis report exists. */
   has_report: boolean;
-  /** Connections that are connected now. */
+  /** Platforms connected and working now, one that only posts too; never a file brought in. */
   connections: number;
   /** The platforms the answers name, each with where it stands; empty when they name none. */
   wanted: readonly WantedPlatform[];

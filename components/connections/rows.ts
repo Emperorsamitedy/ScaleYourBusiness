@@ -33,6 +33,10 @@ export interface ListRow {
   unread: boolean;
   /** When it was last read, as the row prints it; null when it isn't, or never was. */
   at: string | null;
+  /** It works, but its last read failed or none has run yet; null where neither is so, or nothing reads. */
+  read: "failed" | "never" | null;
+  /** False where only its permission to change things is held, so nothing of it is read yet. */
+  reading: boolean;
   /** The key that reads it, and its form. */
   source: { provider: ProviderOption | null; connection: Connection | null } | null;
   /** Its permission to change things: the card drawn in its row. */
@@ -43,6 +47,8 @@ export interface ListRow {
   through: "facebook" | null;
   /** Its button's own words, where "Connect" doesn't say it all; null elsewhere. */
   connect: string | null;
+  /** What ScaleX can do there without connecting it, and where; absent elsewhere. */
+  instead?: { words: string; href: string };
 }
 
 type Status = CountedConnection["status"];
@@ -50,6 +56,11 @@ interface SignIn {
   configured: boolean;
   connection: { status: Status; last_error: string | null } | null;
 }
+type ReadingSignIn = SignIn & {
+  last_read: string | null;
+  /** The last read said it failed, where the connection's own last error doesn't. */
+  read_failed?: boolean;
+};
 
 export interface ListInput {
   providers: readonly ProviderOption[];
@@ -61,18 +72,22 @@ export interface ListInput {
   drawn: ReadonlySet<WriteCardId>;
   /** Meta's connection has the Page's Instagram account with it. */
   metaHasInstagram: boolean;
+  /** When that connection last read how the posts did; null while there is none. */
+  metaRead?: { last_read?: string | null; last_read_failed?: boolean } | null;
   instagram: SignIn | null;
   tiktok: (SignIn & { audited: boolean }) | null;
-  google: (SignIn & { last_read: string | null }) | null;
-  gads: (SignIn & { last_read: string | null }) | null;
-  ttads: (SignIn & { last_read: string | null }) | null;
-  email: { connection: { status: Status } | null } | null;
+  google: ReadingSignIn | null;
+  gads: (ReadingSignIn & { access_level?: string | null }) | null;
+  ttads: ReadingSignIn | null;
+  email: { configured: boolean; connection: { status: Status } | null } | null;
   /** Instagram and the Facebook Page through the posting service; empty where it isn't set up. */
   posting: readonly PostingCard[];
   /** Cards asked for by the address: their row is there, set up or not. */
   shown: ReadonlySet<WriteCardId>;
   /** The platforms the owner's answers name. */
   wanted: readonly WantedPlatform[];
+  /** The weekly summary can go out on WhatsApp here. */
+  whatsapp?: boolean;
 }
 
 /** The permission card behind each social connection. */
@@ -94,6 +109,10 @@ export const OWN_CARD: Readonly<Record<PostingCard["platform"], WriteCardId>> = 
 const cardApart = (id: string): WriteCardId | null =>
   WRITE_CARD_IDS.find((c) => WRITE_CARDS[c].row === id && WRITE_CARDS[c].reads === "apart") ?? null;
 
+/** Pure: what a row says of its last read; nothing where the row itself is to be put right. */
+const readState = (works: boolean, failed: boolean, at: string | null): ListRow["read"] =>
+  !works ? null : failed ? "failed" : at === null ? "never" : null;
+
 /** Pure: every platform once. */
 export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number): ListRow[] {
   const at = (read: string | null) => (read === null ? null : lastRead(read, now, locale));
@@ -106,6 +125,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
     const apart = cardApart(id);
     const change = i.writes.find((w) => w.provider === apart)?.status ?? null;
     const changeBroken = change !== null && needsFixing(change, null);
+    const readBroken = connection !== null && needsFixing(connection.status, connection.last_error);
     return {
       id,
       label,
@@ -115,13 +135,17 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
           ? ""
           : givesText(t, id, provider.guide, locale),
       held: connection !== null || change !== null,
-      broken:
-        changeBroken ||
-        (connection !== null && needsFixing(connection.status, connection.last_error)),
+      broken: changeBroken || readBroken,
       available:
         connection !== null || change !== null || canConnect(id, provider?.one_button != null),
       unread: false,
       at: at(connection?.last_sync_at ?? null),
+      read: readState(
+        connection !== null && !readBroken,
+        connection?.last_error != null,
+        connection?.last_sync_at ?? null,
+      ),
+      reading: connection !== null || change === null,
       source: { provider, connection },
       card: apart !== null && i.drawn.has(apart) ? apart : null,
       changes: change !== null && !changeBroken,
@@ -133,7 +157,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
     card: "google_business_reviews" | "google_ads" | "tiktok_ads",
     /** The platform's own name, the same in every language. */
     label: string,
-    view: (SignIn & { last_read: string | null }) | null,
+    view: ReadingSignIn | null,
   ): ListRow[] => {
     if (view === null) return [];
     const on = view.connection;
@@ -142,12 +166,25 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       {
         id: card,
         label,
-        gives: t(`panel.gives.${card}`),
+        // Google refuses every real ad account until it has approved ScaleX.
+        gives:
+          card === "google_ads" && on === null && i.gads?.access_level === "test"
+            ? joinSentences(
+                [sentence(t(`panel.gives.${card}`), locale), t("panel.testOnly")],
+                locale,
+              )
+            : t(`panel.gives.${card}`),
         held: on !== null,
         broken: on !== null && needsFixing(on.status, on.last_error),
         available: view.configured || on !== null,
         unread: false,
         at: at(view.last_read),
+        read: readState(
+          on !== null && !needsFixing(on.status, on.last_error),
+          on?.last_error != null || view.read_failed === true,
+          view.last_read,
+        ),
+        reading: true,
         source: null,
         card,
         changes: false,
@@ -179,6 +216,8 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
     const card = SOCIAL_CARD[s.via];
     const through = s.id === "instagram" && s.via === "meta_publish" ? "facebook" : null;
     const service = i.posting.find((p) => SERVICE_ID[p.platform] === s.via);
+    // Whose reading of the posts' figures is told here: the posting service's and the Page's own.
+    const figures = service ?? (s.via === "meta_publish" ? i.metaRead : null) ?? null;
     return {
       id: s.id,
       label: s.label,
@@ -191,7 +230,13 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       broken: s.status !== null && needsFixing(s.status, null),
       available: s.available,
       unread: s.available && !i.drawn.has(card),
-      at: null,
+      at: at(figures?.last_read ?? null),
+      read: readState(
+        figures !== null && s.status === "connected",
+        figures?.last_read_failed === true,
+        figures?.last_read ?? null,
+      ),
+      reading: true,
       source: null,
       card: through === null && i.drawn.has(card) ? card : null,
       changes: false,
@@ -221,9 +266,11 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
             gives: t("panel.gives.email_campaign"),
             held: i.email.connection !== null,
             broken: i.email.connection !== null && needsFixing(i.email.connection.status, null),
-            available: true,
+            available: i.email.configured || i.email.connection !== null,
             unread: false,
             at: null,
+            read: null,
+            reading: true,
             source: null,
             card: "email_campaign" as const,
             changes: false,
@@ -235,21 +282,34 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
   // Named in an answer, with no row above: ScaleX can't connect it, or it couldn't be read.
   for (const w of i.wanted) {
     if (rows.some((r) => r.id === w.id)) continue;
-    const known = w.state === "connected" || w.state === "to_connect";
+    const known = w.state !== "not_yet" && w.state !== "not_needed";
     rows.push({
       id: w.id,
       label: w.label,
-      gives: "",
+      // One this server can't connect yet: what it will give, and what to do until then.
+      gives:
+        !known && t.has(`panel.meanwhile.${w.id}`)
+          ? joinSentences(
+              [sentence(t(`panel.gives.${w.id}`), locale), t(`panel.meanwhile.${w.id}`)],
+              locale,
+            )
+          : "",
       held: false,
       broken: false,
       available: known,
       unread: known,
       at: null,
+      read: null,
+      reading: true,
       source: null,
       card: null,
       changes: false,
       through: null,
       connect: null,
+      // Not a connection to their WhatsApp: a message to the owner, set up on Watching.
+      ...(w.id === "whatsapp" && i.whatsapp === true
+        ? { instead: { words: t("panel.whatsapp"), href: "/watch" } }
+        : {}),
     });
   }
   return rows;
@@ -330,22 +390,23 @@ export function couldGive(
   return how === "allow" && row.source !== null ? "allow" : null;
 }
 
-/** Pure: what ScaleX asks a platform to let it read that this connection wasn't given: its optional parts. */
+/**
+ * Pure: what ScaleX asks a platform to let it read that this connection wasn't
+ * given: its optional parts. Shopify's one button never asks who left a cart,
+ * so there it isn't missing.
+ */
 export function optionalLeft(
   provider: Pick<ProviderOption, "guide">,
-  connection: Pick<Connection, "granted_scopes">,
+  connection: Pick<Connection, "granted_scopes" | "provider" | "one_button">,
 ): GuideEntry[] {
+  if (connection.provider === "shopify" && connection.one_button === true) return [];
   return provider.guide.filter(
     (g) => isOptionalGrant(g) && !connection.granted_scopes.includes(g.scope),
   );
 }
 
-/** How much access a row has, where nothing in it is left to press. */
-export type Access =
-  /** All ScaleX asks for: with changes, or only reading where that is all there is. */
-  | { kind: "all" | "reads" }
-  /** It works, without this many optional permissions to read. */
-  | { kind: "part"; left: number };
+/** How much access a row has: all this way of connecting can give, or some of it still left to give. */
+export type Access = "all" | "part";
 
 /**
  * Pure: how much access a connected, working row has (TASKS-TEDI 145). Null
@@ -375,25 +436,16 @@ export function accessOf(
     // `false` only: null is an earlier consent that couldn't be checked.
     if (held?.status !== "connected" || held.earlier_consent !== false) return null;
     if (i.more.some((r) => r.write === permission)) return null;
-    // The Page's permission also takes an Instagram post down; the other two ways in can't.
-    if (permission === "instagram_publish" || permission === "instagram_service") return null;
-    // An ad runs as the Page, which only Meta's own permission gives (lib/ads/adcreate.ts).
-    const ads =
-      i.writes.some((w) => w.provider === "meta_ads" && w.status !== "disconnected") ||
-      i.more.some((r) => r.write === "meta_publish");
-    if (permission === "facebook_service" && ads) return null;
   }
-  if (row.source === null) return permission === null ? null : { kind: "all" };
+  if (row.source === null) return permission === null ? null : "all";
   const { provider, connection } = row.source;
   if (provider === null || connection?.status !== "connected") return null;
   // Given, and kept back by Shopify until the owner allows customer data there too.
-  if (connection.customer_data_withheld === true) return null;
+  if (connection.customer_data_withheld === true) return "part";
   // One it can't do without is missing: that is no optional part.
   const held = connection.granted_scopes;
   if (provider.guide.some((g) => !isOptionalGrant(g) && !held.includes(g.scope))) return null;
-  const left = optionalLeft(provider, connection).length;
-  if (left > 0) return { kind: "part", left };
-  return { kind: permission === null ? "reads" : "all" };
+  return optionalLeft(provider, connection).length > 0 ? "part" : "all";
 }
 
 /** What an address is about, and what to bring into sight for it. */
