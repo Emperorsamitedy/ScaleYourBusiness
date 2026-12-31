@@ -3548,7 +3548,7 @@ export const marketReads = pgTable(
   "market_reads",
   {
     id: uuid("id").primaryKey().defaultRandom(),
-    /** A business_type code. */
+    /** A business_type code; for a shop, with its aisle: "ecommerce_store:home". */
     trade: text("trade").notNull(),
     /** ISO 3166 alpha-2, where the buyers are. */
     country: text("country").notNull(),

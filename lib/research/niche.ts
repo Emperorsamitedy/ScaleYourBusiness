@@ -221,6 +221,37 @@ async function latestRow(profileId: string, status?: "read" | "failed") {
 
 export type NicheReadRow = typeof nicheAdReads.$inferSelect;
 
+/** What the business sells, by name, the best seller first. */
+export async function offerNames(profileId: string): Promise<string[]> {
+  const [rows, facts] = await Promise.all([
+    db.select({ id: offers.id }).from(offers).where(eq(offers.profile_id, profileId)),
+    db
+      .select({
+        key: fieldRecords.field_key,
+        value: fieldRecords.value,
+        status: fieldRecords.status,
+      })
+      .from(fieldRecords)
+      .where(
+        and(
+          eq(fieldRecords.profile_id, profileId),
+          isNull(fieldRecords.superseded_at),
+          like(fieldRecords.field_key, "offers.%"),
+        ),
+      ),
+  ]);
+  const of = new Map(facts.map((f) => [f.key, f]));
+  return rows
+    .map((o) => {
+      const name = textOf(of.get(`offers.${o.id}.name`));
+      const volume = of.get(`offers.${o.id}.volume_period`)?.value;
+      return { name, volume: typeof volume === "number" ? volume : -1 };
+    })
+    .filter((o): o is { name: string; volume: number } => o.name !== null)
+    .sort((a, b) => b.volume - a.volume)
+    .map((o) => o.name);
+}
+
 /** What a read for this profile would ask, from its own facts (and the owner's last terms). */
 export async function planNicheRead(
   profileId: string,
@@ -257,36 +288,9 @@ export async function planNicheRead(
       chosen = lastTerms.slice(0, NICHE_CAPS.max_terms);
       from = "owner";
     } else {
-      const offerRows = await db
-        .select({ id: offers.id })
-        .from(offers)
-        .where(eq(offers.profile_id, profileId));
-      const offerFacts = await db
-        .select({
-          key: fieldRecords.field_key,
-          value: fieldRecords.value,
-          status: fieldRecords.status,
-        })
-        .from(fieldRecords)
-        .where(
-          and(
-            eq(fieldRecords.profile_id, profileId),
-            isNull(fieldRecords.superseded_at),
-            like(fieldRecords.field_key, "offers.%"),
-          ),
-        );
-      const of = new Map(offerFacts.map((f) => [f.key, f]));
-      const named = offerRows
-        .map((o) => {
-          const name = textOf(of.get(`offers.${o.id}.name`));
-          const volume = of.get(`offers.${o.id}.volume_period`)?.value;
-          return { name, volume: typeof volume === "number" ? volume : -1 };
-        })
-        .filter((o): o is { name: string; volume: number } => o.name !== null)
-        .sort((a, b) => b.volume - a.volume);
       chosen = derivedTerms(
         textOf(byKey.get("identity.business_type")),
-        named.map((o) => o.name),
+        await offerNames(profileId),
       );
     }
   }

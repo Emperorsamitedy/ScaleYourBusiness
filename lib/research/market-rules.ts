@@ -9,6 +9,7 @@
 import { borrowedIndex, findBorrowings, overlapWords } from "../content/overlap";
 import { HANDLE, LINK, TREND_RULES } from "../content/trend-rules";
 import { LOCALES } from "../i18n/locales";
+import { AISLES, aisleOf } from "./market-aisles";
 
 export const MARKET_KINDS = ["format", "topic", "hook", "moment"] as const;
 export type MarketKind = (typeof MARKET_KINDS)[number];
@@ -275,10 +276,12 @@ export function isBlocked(raw: string): boolean {
 
 /* ── what the model wrote ── */
 
-const FIELD = /^[ \t*-]*(KIND|NAME|WHERE|SCOPE|SEEN|HOW)\**[ \t]*:\**[ \t]*(.*)$/;
+const FIELD = /^[^\p{L}]*(KIND|NAME|WHERE|SCOPE|SEEN|HOW)\**[ \t]*:\**[ \t]*(.*)$/u;
 
-const itemStarts = (whole: string): number[] =>
-  [...whole.matchAll(/^[ \t#*]*ITEM\b.*$/gm)].map((m) => m.index);
+/** An item starts at the word ITEM, or at its KIND line when that word is missing or written another way. */
+const ITEM_START =
+  /^[^\p{L}\n]*(?:ITEM\b[^\n]*(?:\s*\n[^\p{L}\n]*KIND[*_ \t]*:)?|KIND[*_ \t]*:)/gmu;
+const itemStarts = (whole: string): number[] => [...whole.matchAll(ITEM_START)].map((m) => m.index);
 
 /**
  * Pure: the answer's items, each with the quotes the search attached to its
@@ -339,6 +342,34 @@ export function nameStands(name: string, text: string): boolean {
     return plain.some((p) => p.startsWith(stem));
   }).length;
   return found >= Math.ceil((telling.length * 2) / 3);
+}
+
+/** Kinds of business that say nothing a video could be about: what they sell does. */
+const SELLS_ANYTHING: ReadonlySet<string> = new Set([
+  "retail_shop",
+  "ecommerce_store",
+  "wholesale",
+  "manufacturing",
+]);
+
+/** Pure: what is read for a business: its kind, and for a shop the aisle its products are in. */
+export function marketTrade(code: string, sells: readonly string[]): string {
+  // A kind of business the list doesn't hold is read as a small business.
+  const kind = code in MARKET_TRADES ? code : "other";
+  const aisle = SELLS_ANYTHING.has(kind) ? aisleOf(sells) : null;
+  return aisle === null ? kind : `${kind}:${aisle}`;
+}
+
+/** Pure: what is searched for, and the words that show a page speaks of it. */
+export function tradeOf(trade: string): { search: string; words: RegExp } {
+  const [kind = "", aisle = ""] = trade.split(":");
+  const base = MARKET_TRADES[kind] ?? MARKET_TRADES["other"]!;
+  const sold = (AISLES as Readonly<Record<string, { search: string; words: RegExp }>>)[aisle];
+  if (!sold) return base;
+  return {
+    search: `${base.search} that sells ${sold.search}`,
+    words: new RegExp(`${base.words.source}|${sold.words.source}`, "iu"),
+  };
 }
 
 /** Pure: an answer that stopped midway, less the item it stopped in; null when no item is whole. */
@@ -562,7 +593,7 @@ export function checkClaim(
 
   let scope = MARKET_SCOPES.find((s) => s === claim.scope) ?? "general";
   // How near it is, is read off the page as well: what doesn't name the trade is general.
-  if (scope === "trade" && !MARKET_TRADES[ctx.trade]?.words.test(all)) scope = "general";
+  if (scope === "trade" && !tradeOf(ctx.trade).words.test(all)) scope = "general";
   const urls = standing.map((s) => s.url);
   if (scope === "country" && !aboutCountry(ctx.country, all, urls)) scope = "general";
 
@@ -591,18 +622,24 @@ export function checkClaim(
 export function checkClaims(
   claims: readonly MarketClaim[],
   ctx: Parameters<typeof checkClaim>[1],
-): { items: MarketItem[]; left_out: Record<string, number> } {
+): {
+  items: MarketItem[];
+  left_out: Record<string, number>;
+  dropped: { name: string; why: string }[];
+} {
   const items: MarketItem[] = [];
   const left_out: Record<string, number> = {};
+  const dropped: { name: string; why: string }[] = [];
   for (const claim of claims) {
     const out = checkClaim(claim, ctx);
     const twice = out.ok && items.some((i) => sameThing(i.name, out.item.name));
     if (!out.ok || twice || items.length >= MARKET_RULES.max_items) {
       const why = out.ok ? (twice ? "twice" : "too_many") : out.why;
       left_out[why] = (left_out[why] ?? 0) + 1;
+      dropped.push({ name: claim.name.slice(0, 80), why });
     } else items.push(out.item);
   }
-  return { items, left_out };
+  return { items, left_out, dropped };
 }
 
 /** Pure: whether two names are the same thing. */

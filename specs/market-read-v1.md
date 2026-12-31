@@ -9,8 +9,12 @@ It finds what other websites **report**. It doesn't measure views, and it can't 
 
 ## Where it looks
 
-One Haiku call with the web search tool, at most four searches: the trade in the country's language, the trade in
-English, the country, short video generally this week.
+One Haiku call with the web search tool, at most four searches: ideas for the trade in the country's language, the same
+in English, the month's lists of TikTok trends, the month's lists of Reels trends. The month is the one a week ago was
+in: in a month's first days nobody has listed it yet.
+
+Few public pages say something new about a trade in a given week, so pages up to three months old and undated guides
+count too. The first version asked for this week's pages only, and on 31 December 2026 it found nothing for an online shop.
 
 | Source                                                        | Used | Why                                                                                                                      | Verified                                |
 | ------------------------------------------------------------- | ---- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
@@ -59,7 +63,8 @@ Every item is one of: format, topic, hook (an opening), moment. The model points
    told the newest page's date.
 7. At most 8 items a read. How many were left out, and why, is stored (`left_out`).
 
-An empty list is an answer, and the screen says so.
+An empty list is an answer, and the screen says so. What an earlier look found stays on the screen until it is 14 days
+old. The server's log says which names were left out and why, and how an answer that held no item was written.
 
 ## Which way it goes
 
@@ -75,15 +80,16 @@ only when it names the thing.
 
 ## Who it serves, and what it costs
 
-- Key: business type, the country buyers are in (the first two sell-to countries), the owner's language. No owner's words
+- Key: business type (for a shop, a wholesaler or a manufacturer also the aisle most of its products are in, one of the
+  thirteen in `lib/research/market-aisles.ts`, because "online shop" says nothing a video could be about), the country buyers are in (the first two sell-to countries), the owner's language. No owner's words
   reach the row or the search. No account, business or person is in the row, and no page's text: only its address, title
   and date.
-- One read serves everyone with the same key for 7 days. "Look again" works once a day; three tries a day, failures
-  counted, and six reads a day for one account, the ones without an answer counted.
+- One read serves everyone with the same key for 7 days. "Look again" works once a day, or at once after a look that found
+  nothing; three tries a day, failures and empty looks counted, and six reads a day for one account, the ones without an answer counted.
 - Its own workload, `market_read`, outside competitor research: at most EUR 1 in 24 hours across every business. Reads
   under way are counted before they end, and one that died or got no answer counts as a whole one
-  ($0.16 each); one the service refused with a status counts as nothing.
-- Estimate: four searches ($0.04) and the tokens, about $0.05 a read. Not yet measured on real reads.
+  ($0.18 each); one the service refused with a status counts as nothing.
+- Measured on two real reads (31 December 2026): EUR 0.11 and EUR 0.15, 32 and 50 seconds.
 - `/api/cron/market-read`, Mondays 07:20 UTC, for operating businesses that made a brief or a post in the last 30 days, the
   longest without a try first.
 
