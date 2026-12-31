@@ -1,0 +1,46 @@
+24f7428651d8b7fe048f5bf7b31d160eedc4d341
+FAILED 8
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 9
+ok build
+ok lint
+ok types
+=== 8
+486:{"event":"connector_sync","account_id":"43f826b7-58bc-46b2-8a31-4c6793dc4c02","connection_id":"20e87bab-4d42-4446-880d-a2fcce95d7ef","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+492:{"event":"connector_sync","account_id":"43f826b7-58bc-46b2-8a31-4c6793dc4c02","connection_id":"20e87bab-4d42-4446-880d-a2fcce95d7ef","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+498:{"event":"connector_sync","account_id":"43f826b7-58bc-46b2-8a31-4c6793dc4c02","connection_id":"20e87bab-4d42-4446-880d-a2fcce95d7ef","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+504:{"event":"connector_sync","account_id":"43f826b7-58bc-46b2-8a31-4c6793dc4c02","connection_id":"20e87bab-4d42-4446-880d-a2fcce95d7ef","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+510:{"event":"connector_sync","account_id":"43f826b7-58bc-46b2-8a31-4c6793dc4c02","connection_id":"20e87bab-4d42-4446-880d-a2fcce95d7ef","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":122,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+516:{"event":"connector_sync","account_id":"d7856fd5-e88d-4410-863d-94abe14759c4","connection_id":"c1e81cdb-cbec-4334-9d68-7924476ac0f9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+522:{"event":"connector_sync","account_id":"d7856fd5-e88d-4410-863d-94abe14759c4","connection_id":"c1e81cdb-cbec-4334-9d68-7924476ac0f9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+528:{"event":"connector_sync","account_id":"d7856fd5-e88d-4410-863d-94abe14759c4","connection_id":"c1e81cdb-cbec-4334-9d68-7924476ac0f9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+534:{"event":"connector_sync","account_id":"d7856fd5-e88d-4410-863d-94abe14759c4","connection_id":"c1e81cdb-cbec-4334-9d68-7924476ac0f9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+540:{"event":"connector_sync","account_id":"d7856fd5-e88d-4410-863d-94abe14759c4","connection_id":"c1e81cdb-cbec-4334-9d68-7924476ac0f9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":97,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+546:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":6,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+552:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+558:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+564:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+570:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+576:{"event":"connector_sync","account_id":"c8f9be85-764e-450a-861b-28744f7d0935","connection_id":"16473140-6284-407a-99f0-897aefdfd576","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+582:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+588:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+594:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+600:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+606:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+612:{"event":"connector_sync","account_id":"1a5e564f-52d0-4272-a795-21d86667b2e8","connection_id":"ca8207b2-d877-46a6-a902-ff40adc6a0b8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+618:{"event":"connector_sync","account_id":"33b2bb7f-96e7-49c4-9072-7317f9631672","connection_id":"7d09d1aa-0b9c-4783-9a52-996dfb575c38","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":89,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+630:{"event":"connector_sync","account_id":"020e5e24-b7ac-43b2-bc0d-a85fe2ea4c3f","connection_id":"098f4489-588a-43cc-a610-e575fbf3442b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+642:{"event":"connector_sync","account_id":"ade88ef3-5536-4fc5-b5a6-a0f9fa4d7af1","connection_id":"b79b6e7e-c0bb-4306-9c28-51c25373920f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+648:{"event":"connector_sync","account_id":"ade88ef3-5536-4fc5-b5a6-a0f9fa4d7af1","connection_id":"b79b6e7e-c0bb-4306-9c28-51c25373920f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+915: FAIL  lib/research/market.test.ts > the weekly job > leaves out the one tried last when there is no time for all, a failed try included
+916:AssertionError: expected [ { status: 'read', …(2) } ] to deeply equal [ { status: 'failed', …(1) } ]
+953: Test Files  1 failed | 80 passed (81)
+954:      Tests  1 failed | 964 passed (965)
+959:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/research/market.test.ts,title=lib/research/market.test.ts > the weekly job > leaves out the one tried last when there is no time for all%2C a failed try included,line=471,column=38::AssertionError: expected [ { status: 'read', …(2) } ] to deeply equal [ { status: 'failed', …(1) } ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A  
