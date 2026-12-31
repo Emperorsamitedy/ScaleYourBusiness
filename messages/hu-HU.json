@@ -8581,6 +8581,7 @@
       "note": {
         "first": "Nézze meg, milyen videóformátumokról, témákról és kezdésekről írnak most más weboldalak.",
         "nothing": "A legutóbbi keresés nem talált semmit, ami elég megalapozott lenne.",
+        "older": "A legutóbbi keresés nem talált újat. Ezek az azt megelőző keresésből valók.",
         "general": "Az Ön szakmájáról most nem volt semmi. Ezek általában a rövid videókról szólnak.",
         "found": "Amiről más weboldalak írnak, mindegyikhez linkkel."
       },

@@ -114,12 +114,13 @@ export function movingGroups(
     .filter((g) => g.items.length > 0);
 }
 
-/** The one sentence over the list: nothing looked for, nothing found, nothing for the trade, or what it is. */
+/** The one sentence over the list: nothing looked for, nothing found, nothing new, nothing for the trade, or what it is. */
 export function movingNote(
-  m: Pick<MarketMovingView, "read_at" | "items">,
-): "first" | "nothing" | "general" | "found" {
+  m: Pick<MarketMovingView, "read_at" | "items" | "nothing_new">,
+): "first" | "nothing" | "older" | "general" | "found" {
   if (m.read_at === null) return "first";
   if (m.items.length === 0) return "nothing";
+  if (m.nothing_new) return "older";
   return m.items.some((i) => i.scope === "trade") ? "found" : "general";
 }
 

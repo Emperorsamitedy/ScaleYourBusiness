@@ -8581,6 +8581,7 @@
       "note": {
         "first": "Vea de qué formatos, temas y aperturas de vídeo hablan ahora otros sitios web.",
         "nothing": "La última búsqueda no encontró nada con suficiente respaldo.",
+        "older": "La última búsqueda no encontró nada nuevo. Esto es de la búsqueda anterior.",
         "general": "Esta vez no hay nada de su sector. Esto trata de los vídeos cortos en general.",
         "found": "Lo que cuentan otros sitios web, con un enlace a cada uno."
       },

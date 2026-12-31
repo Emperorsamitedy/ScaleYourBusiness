@@ -129,7 +129,10 @@ export function MissingSomething({ owner }: { owner: boolean }) {
   };
   const decide = async (id: string, accept: boolean) => {
     decided.current = id;
-    setNotice(await post({ id, accept }));
+    const failed = await post({ id, accept });
+    // Nothing to go to: a later read must not move the keyboard.
+    if (failed !== null) decided.current = null;
+    setNotice(failed);
   };
 
   return (
