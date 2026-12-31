@@ -24,6 +24,7 @@ import {
   fewerAt,
   firstDay,
   PRICE_STEP,
+  sharedKind,
 } from "./first-day";
 import type { BusinessSaid, FirstDayBusiness } from "./first-day.fixtures";
 import {
@@ -189,6 +190,38 @@ describe("1. this business", () => {
     expect(you.line).toMatchObject({
       key: "you.line.full",
       values: { offers: { list: ["Haircut", "Blow-dry", "Full colour"] } },
+    });
+  });
+
+  it("says what a shop's product titles share, never the titles pasted together", () => {
+    const lights = [
+      "Cat-Eye: Motion Sensor Light Bar",
+      "Ribbon: Motion Sensor Light Strip",
+      "Cube: Motion Sensor Wall Light",
+      "Mini: Motion Sensor Light",
+      "Pair: Motion Sensor Cabinet Lights",
+      "Gallery: Gold Picture Light",
+    ];
+    expect(sharedKind(lights)).toBe("motion sensor lights");
+    expect(sharedKind(["LED Desk Lamps", "Tall LED Desk Lamp"])).toBe("LED desk lamps");
+    const shop = (names: readonly string[], drop: string[] = []) => {
+      const i = salonFacts({}, drop);
+      const offers = names.map((name, n) => ({ ...i.plan.offers[0]!, id: `o${n}`, name }));
+      return of(run({ ...i, plan: { ...i.plan, offers } }), "you").line;
+    };
+    expect(shop(lights)).toMatchObject({
+      key: "you.line.full",
+      values: { offers: { list: ["motion sensor lights"] } },
+    });
+    // Fails: titles with nothing in common are not pasted together either.
+    const unlike = ["Aura: Desk Fan", "Nest: Rolling Storage Tray for Kitchens"];
+    expect(sharedKind(unlike)).toBeNull();
+    expect(shop(unlike).key).toBe("you.line.said");
+    // With no description either, the names are all there is.
+    expect(shop(unlike, ["identity.description"]).key).toBe("you.line.full");
+    // Short names a person would say stay a list.
+    expect(shop(["Haircut", "Beard trim"])).toMatchObject({
+      values: { offers: { list: ["Haircut", "Beard trim"] } },
     });
   });
 

@@ -1050,7 +1050,11 @@ export function ReportBody({
                     </summary>
                     <div className="rq-find-body">
                       <p className="rq-prose">{f.detail}</p>
-                      {f.evidence.length > 0 && <Evidence keys={f.evidence} map={map} />}
+                      {f.evidence.length > 0 && (
+                        <Fold label={t("findings.facts")} className="rq-proof rq-find-facts">
+                          <Evidence keys={f.evidence} map={map} />
+                        </Fold>
+                      )}
                     </div>
                   </details>
                 </li>
@@ -1520,12 +1524,14 @@ export function ReportScreen() {
                 <button className="rp-act" onClick={() => void generate(backFromStripe())}>
                   {t("state.readNow")}
                 </button>
-                <Link className="rp-act" href="/intake?again=start">
-                  {/* The name and number this has on the interview's closing card. */}
-                  {answer && answer.count > 0
-                    ? intake("done.answer", { count: answer.count, kind: answer.kind })
-                    : t("state.answerMore")}
-                </Link>
+                {!open?.settled && (
+                  <Link className="rp-act" href="/intake?again=start">
+                    {/* The name and number this has on the interview's closing card. */}
+                    {answer && answer.count > 0
+                      ? intake("done.answer", { count: answer.count, kind: answer.kind })
+                      : t("state.answerMore")}
+                  </Link>
+                )}
               </div>
             </>
           )}

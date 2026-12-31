@@ -237,8 +237,48 @@ const SAID_MAX = 100;
 const WHO = ["b2c", "b2b", "both"];
 const WHERE = ["local", "national", "international", "mixed"];
 
-/** The offers as the owner named them: what sells most first, as many as one line holds. */
-function offersSaid(p: PlanInputs): { names: string[]; keys: string[] } {
+/** A shop's title for one product ("Pair: Motion Sensor Cabinet Lights"), not what a person calls it. */
+const isTitle = (name: string): boolean =>
+  [...tidyWords(name)].length > OFFER_MAX || /[:|]|\s[-–—]\s/.test(name);
+
+/** The words of a name, as compared: "Lights" and "light" are one. */
+const wordsIn = (name: string): string[] =>
+  tidyWords(name)
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter(Boolean);
+const stem = (word: string): string => word.toLowerCase().replace(/(?<=\p{L}{3})(?<!s)s$/u, "");
+
+/**
+ * Pure: what most of these names call the thing sold, in the plural one of
+ * them uses: "motion sensor lights" of "Cube: Motion Sensor Wall Light" and
+ * "Pair: Motion Sensor Cabinet Lights". Null when they share less than two
+ * words, or none says it in the plural.
+ */
+export function sharedKind(names: readonly string[]): string | null {
+  if (names.length < 2) return null;
+  const lists = names.map(wordsIn);
+  const holds = (list: readonly string[], s: string) => list.some((w) => stem(w) === s);
+  const most = (s: string) => lists.filter((l) => holds(l, s)).length > names.length / 2;
+  // In the order of the first name that has them all.
+  const shared = [...new Set(lists.flat().map(stem))].filter((s) => most(s) && !/^\d+$/.test(s));
+  const whole = lists.find((l) => shared.every((s) => holds(l, s)));
+  if (shared.length < 2 || whole === undefined) return null;
+  const kept = whole.filter((w) => shared.includes(stem(w)));
+  const last = kept.at(-1)!;
+  const plural = lists.flat().find((w) => stem(w) === stem(last) && w.toLowerCase() !== stem(last));
+  if (plural === undefined) return null;
+  // "LED" stays as it is; a title's capitals go.
+  const plain = (w: string) => (w === w.toUpperCase() && w.length > 1 ? w : w.toLowerCase());
+  return clip([...kept.slice(0, -1), plural].map(plain).join(" "), OFFER_MAX * 2);
+}
+
+/**
+ * What is sold, as one line can say it: the offers as the owner named them,
+ * what sells most first. A shop's product titles are never pasted together:
+ * then what they share is said, or nothing (`names` empty: the owner's own
+ * description stands instead).
+ */
+function offersSaid(p: PlanInputs, described: boolean): { names: string[]; keys: string[] } {
   const sold = p.offers
     .filter((o) => o.lifecycle !== "discontinued")
     .map((o, i) => ({ o, i }))
@@ -249,6 +289,11 @@ function offersSaid(p: PlanInputs): { names: string[]; keys: string[] } {
         a.i - b.i,
     )
     .map(({ o }) => o);
+  if (sold.slice(0, OFFERS_SAID).some((o) => isTitle(o.name))) {
+    const kind = sharedKind(sold.map((o) => o.name));
+    if (kind !== null) return { names: [kind], keys: sold.map((o) => `offers.${o.id}.name`) };
+    if (described) return { names: [], keys: [] };
+  }
   const names: string[] = [];
   const keys: string[] = [];
   for (const o of sold.slice(0, OFFERS_SAID)) {
@@ -263,8 +308,8 @@ function offersSaid(p: PlanInputs): { names: string[]; keys: string[] } {
 function you(i: FirstDayInputs): FirstDayItem {
   const { view } = i;
   const name = wordsOf(view, "identity.legal_name");
-  const offers = offersSaid(i.plan);
   const described = wordsOf(view, "identity.description");
+  const offers = offersSaid(i.plan, described !== null);
   if (name === null) return asking("you", "name", ask(view, "1.1", "identity.legal_name"));
   if (offers.names.length === 0 && described === null)
     return asking("you", "does", ask(view, "1.3", "identity.description"), {

@@ -517,7 +517,9 @@ export function breakEven(
   // With no cost, C = 0 is the cautious end for a rise (and the least a cut must win).
   const C = cost?.amount_minor ?? 0;
   const share = Math.abs(Pn - P) / (Pn - C);
-  const t_ = V === null ? null : V * share;
+  const exact = V === null ? null : V * share;
+  // Less than one sale is no count anybody can lose or win: then the share says it.
+  const t_ = exact === null || exact < 1 ? null : exact;
   const shareArgs = {
     high: price(Math.max(P, Pn), cur, L),
     low: price(Math.min(P, Pn), cur, L),
@@ -582,7 +584,7 @@ export function breakEven(
   const n = t_ === null ? null : Math.floor(t_ + 1e-9);
   const room = item.capacity ? Math.max(0, item.capacity.slots - item.capacity.taken) : null;
   const roomWords =
-    room !== null && t_ !== null && t_ >= room
+    room !== null && exact !== null && exact >= room
       ? t("be.noRoom", { room: num(room, 0, L), days })
       : null;
   const winWords =

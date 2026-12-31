@@ -305,6 +305,12 @@ export interface LeftOpen {
   details: { skipped: number; unknown: number };
   /** Of the questions passed over, those that ask for a file: someone can have none. */
   files: number;
+  /**
+   * Every one of them is a "Not sure" the person has come back to and left as
+   * it is: nothing is offered to go through again. The fact sheet still takes
+   * an answer to any.
+   */
+  settled: boolean;
 }
 
 export interface IntakeState {

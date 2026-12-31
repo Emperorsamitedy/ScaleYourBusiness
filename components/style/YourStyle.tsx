@@ -433,24 +433,21 @@ export function StyleCard({ first, start }: { first: StyleView; start?: StyleSte
     );
   }
 
-  return (
-    <SheetCard
-      id="style"
-      title={tr("title")}
-      className="ys"
-      meta={
-        <button
-          type="button"
-          className={now ? "prop-btn quiet" : "prop-btn"}
-          onClick={() => {
-            setForm(formOf(now));
-            go("write");
-          }}
-        >
-          {tr(now ? "rest.change" : "rest.start")}
-        </button>
-      }
+  // With nothing on file it stands under the line that says what it is for; else beside the title.
+  const describe = (
+    <button
+      type="button"
+      className={now ? "prop-btn quiet" : "prop-btn"}
+      onClick={() => {
+        setForm(formOf(now));
+        go("write");
+      }}
     >
+      {tr(now ? "rest.change" : "rest.start")}
+    </button>
+  );
+  return (
+    <SheetCard id="style" title={tr("title")} className="ys" meta={now ? describe : undefined}>
       <div ref={top} tabIndex={-1} className="ys-in">
         {now ? (
           <>
@@ -494,7 +491,10 @@ export function StyleCard({ first, start }: { first: StyleView; start?: StyleSte
             )}
           </>
         ) : (
-          <p className="ys-lead">{tr("rest.none")}</p>
+          <div className="ys-start">
+            <p className="ys-lead">{tr("rest.none")}</p>
+            {describe}
+          </div>
         )}
         {problem}
       </div>

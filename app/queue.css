@@ -301,15 +301,6 @@
   line-height: 1.5;
   color: var(--desk-ink-2);
 }
-.q-pick {
-  position: absolute;
-  top: 20px;
-  right: 18px;
-  width: 18px;
-  height: 18px;
-  margin: 0;
-  accent-color: var(--desk-ink);
-}
 .q-item-stamped {
   padding: 14px 14px 14px 16px;
 }
@@ -1098,18 +1089,6 @@
 }
 .q-mlines {
   margin: 0;
-}
-.q-picked {
-  padding: 17px 20px;
-}
-.q-picked > div + div {
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--rule);
-}
-.q-picked-title {
-  margin: 0 0 4px;
-  font-size: 15px;
 }
 .q-mline {
   display: flex;

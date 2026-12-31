@@ -319,7 +319,9 @@ describe("P5-13 / rule 25 — the owner's own figures, and the report", () => {
     expect(measured.every((f) => f.kind === "measured" && f.evidence[0] === SITE_AUDIT_KEY)).toBe(
       true,
     );
-    expect(measured[0]?.detail).toMatch(/a month at stake/);
+    // One problem is one finding: every slow page measurement is said once, with its money.
+    const slow = measured.filter((f) => /a month at stake/.test(f.detail));
+    expect(slow).toHaveLength(1);
     // Another business's fact can't pull this audit in.
     const other = await bootstrapIntake();
     created.push(other);

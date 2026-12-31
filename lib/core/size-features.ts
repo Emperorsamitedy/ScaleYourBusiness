@@ -147,7 +147,7 @@ export const SIZE_FEATURES = {
   },
   "nav.customers": {
     bands: EVERY,
-    reason: "Lapsed customers are lost revenue whoever serves them.",
+    reason: "Customers who stop buying are lost revenue whoever serves them.",
   },
   "nav.reviews": {
     bands: EVERY,

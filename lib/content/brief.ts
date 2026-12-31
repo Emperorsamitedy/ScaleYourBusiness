@@ -93,7 +93,7 @@ import { unsupportedClaims } from "./claims";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
 import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
-import type { Shot } from "./shotlist";
+import { type Shot, waitingShotList } from "./shotlist";
 import { type OpenSlot, openSlot } from "./slot";
 import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
@@ -1665,16 +1665,24 @@ export async function proposeShotListFromBrief(
     : null;
   const videoChannel = slot ?? videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
+  const shots = hook.shots.map((s, i) => ({ ...s, order: i + 1 }));
+  const summary = `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`;
+  const waiting = await waitingShotList(
+    profileId,
+    summary,
+    { brief_id: brief.id, hook_index: hookIndex, slot_item_id: slot?.open?.id ?? null },
+    now,
+  );
+  if (waiting) return waiting;
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, "content_publishing");
-  const shots = hook.shots.map((s, i) => ({ ...s, order: i + 1 }));
 
   return createProposal({
     profile_id: profileId,
     module: "content",
     action: {
       kind: "content_publishing",
-      summary: `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`,
+      summary,
       detail: {
         shots,
         channel_label: channelLabel,

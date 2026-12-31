@@ -282,7 +282,7 @@ describe("P4-13/14 — segments and the win-back proposal", () => {
     expect(detail.in_segment).toBe(3);
     expect(JSON.stringify(winback.action)).not.toContain("@example.com"); // ids only, never PII
     expect((winback.action as { summary: string }).summary).toBe(
-      "Win back 2 lapsed customers who said yes to email",
+      "Win back 2 customers who stopped buying and said yes to email",
     );
     // The best case is what these two bought before (2 + 1), and nothing about finding new customers.
     expect((winback.scenario as { upside_case: { statement: string } }).upside_case.statement).toBe(

@@ -148,23 +148,6 @@ export function headline(c: Catalog, x: SimInputs, tr: Tr = ENGLISH_SIM().tr): s
   return tr("headSome", { priced: n, total: results.length });
 }
 
-/** Pure: the first picks — two options that can be priced, of different kinds where possible. */
-export function defaultPicks(c: Catalog, x: SimInputs): SimOption[] {
-  const all = allOptions(c);
-  const results = all.map((o) => simulateOption(o, x));
-  const ok = all.filter((_, i) => priced(results[i]!));
-  const picks: SimOption[] = [];
-  for (const o of ok) {
-    if (picks.length === 2) break;
-    if (picks.every((p) => p.kind !== o.kind)) picks.push(o);
-  }
-  for (const o of [...ok, ...all]) {
-    if (picks.length === SIM.min_options) break;
-    if (!picks.some((p) => optionKey(p) === optionKey(o))) picks.push(o);
-  }
-  return picks;
-}
-
 /* ── what a plan still needs from the owner (TASKS-TEDI 70) ── */
 
 export type PlanGapKey = "margin" | "revenue" | "orders" | "customers" | "channel";

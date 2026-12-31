@@ -59,10 +59,10 @@ describe("English is what lib/crm always said", () => {
     expect(EN("gate.real_sends_off", { label })).toBe(realWritesOffSentence(label));
   });
 
-  it("writes a campaign's summary as the old templates did, agreeing at one", () => {
+  it("writes a campaign's summary, agreeing at one", () => {
     const old = {
       winback: (n: number) =>
-        `Win back ${n} lapsed customer${n === 1 ? "" : "s"} who said yes to email`,
+        `Win back ${n} customer${n === 1 ? "" : "s"} who stopped buying and said yes to email`,
       vip: (n: number) => `Thank your ${n} best customer${n === 1 ? "" : "s"}`,
       cart: (n: number) =>
         `Remind ${n} shopper${n === 1 ? "" : "s"} who left a cart this week and said yes to email`,
@@ -253,7 +253,10 @@ describe("in the reader's language", () => {
 
   it("says a stored campaign's summary and label again only when ScaleX's English is exactly it", () => {
     const detail = { segment: "lapsed", contact_ids: ["a", "b", "c"] };
-    const stored = { summary: campaignSummary("winback", 3), label: "Lapsed customers" };
+    const stored = {
+      summary: campaignSummary("winback", 3),
+      label: "Customers who stopped buying",
+    };
     const local = campaignWords(stored, detail, de, "de-DE");
     expect(local.summary).not.toBe(stored.summary);
     expect(local.label).toBe(de("segment.label.lapsed"));
@@ -264,6 +267,22 @@ describe("in the reader's language", () => {
       stored.summary,
     );
     expect(campaignWords(stored, detail, EN, "en")).toEqual(stored);
+  });
+
+  it("says how a win-back was worded once in today's words, in every language", () => {
+    const detail = { segment: "lapsed", contact_ids: ["a", "b", "c"] };
+    const once = {
+      summary: "Win back 3 lapsed customers who said yes to email",
+      label: "Lapsed customers",
+    };
+    expect(campaignWords(once, detail, EN, "en")).toEqual({
+      summary: "Win back 3 customers who stopped buying and said yes to email",
+      label: "Customers who stopped buying",
+    });
+    expect(campaignWords(once, detail, de, "de-DE")).toEqual({
+      summary: campaignSummary("winback", 3, de, "de-DE"),
+      label: de("segment.label.lapsed"),
+    });
   });
 
   it("says the measured line in Chinese, the readback's period too", () => {

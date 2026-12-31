@@ -56,7 +56,7 @@ describe("the English is the catalogue's, and the code's", () => {
     const tr = englishTr(SIM_WORDS);
     const r = simulateOption(EMAIL, full());
     expect(r.title).toBe(tr("model.email.title", { segment: "lapsed" }));
-    expect(r.title).toBe("Win-back email to lapsed customers");
+    expect(r.title).toBe("Win-back email to customers who stopped buying");
     expect(r.inputs.find((i) => i.key === "margin")!.label).toBe(tr("model.label.margin"));
     expect(r.inputs.find((i) => i.key === "margin")!.label_inline).toBe("your margin");
     expect(simulateOption(RAISE, full()).title).toBe('Raise "Campaign 120000001" by 20%');

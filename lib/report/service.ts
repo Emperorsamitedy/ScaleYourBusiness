@@ -66,6 +66,7 @@ import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { computeCompleteness } from "../scorer/completeness";
 import { reportGapFinding } from "../benchmarks/gap-read";
 import { SITE_AUDIT_KEY } from "../site/audit/findings";
+import { withSiteFindings } from "../site/audit/plain";
 import { siteFindingsForReport } from "../site/audit/service";
 import { recordFunnelEvent } from "../intake/telemetry";
 import { applicableQuestions } from "../resolver/applicability";
@@ -433,11 +434,16 @@ export async function generateReport(args: {
   // P5-13: the site audit's measured findings ride beside the model's —
   // from the audit the snapshot's presence.site_audit fact names, each
   // citing that fact (P1-24), marked measured, severest first with the rest.
+  // What the diagnosis already says of the website isn't said a second time.
   const view = await readSnapshot(snapshot.id);
   let findings = diagnosis.findings;
   try {
-    const measured = await siteFindingsForReport(view.facts.get(SITE_AUDIT_KEY), args.profileId);
-    if (measured.length > 0) findings = sortFindings([...measured, ...diagnosis.findings]);
+    const measured = await siteFindingsForReport(
+      view.facts.get(SITE_AUDIT_KEY),
+      args.profileId,
+      locale,
+    );
+    findings = sortFindings(withSiteFindings(measured, diagnosis.findings));
   } catch (error) {
     console.error(
       JSON.stringify({

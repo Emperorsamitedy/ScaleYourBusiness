@@ -17,7 +17,7 @@
 // It is a DRAFT for the owner to act on. There is no executor for module
 // "benchmarks", so an approval is recorded (rule 12) and left for the
 // owner: no price, cost, listing or checkout is written (rule 18), and
-// nothing reaches any outside service. It points at What-if pricing
+// nothing reaches any outside service. It points at Price simulations
 // (I-43), which works out a price change's break-even from the owner's own
 // figures, and the costs list.
 
@@ -115,7 +115,7 @@ export async function proposeMarginReview(
       kind: MARGIN_REVIEW_KIND,
       summary: `Review your prices and costs: your operating margin is ${points(gap)} under similar businesses'`,
       detail: {
-        what: `Go through your prices and your largest costs, one by one, against what they earn. Try any price change in What-if pricing first (${WHAT_IF_PRICING}): it works out the break-even from your own price, cost and volume.`,
+        what: `Go through your prices and your largest costs, one by one, against what they earn. Try any price change in Price simulations first (${WHAT_IF_PRICING}): it works out the break-even from your own price, cost and volume.`,
         gap: {
           line: gap.line,
           own_pct: gap.own_pct,

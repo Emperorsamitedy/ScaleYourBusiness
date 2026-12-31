@@ -13,7 +13,6 @@ import {
   allOptions,
   basisWords,
   cellView,
-  defaultPicks,
   headline,
   planGaps,
   shareSteps,
@@ -128,14 +127,6 @@ describe("the picker", () => {
     for (const o of allOptions(catalogOf(full()))) picks = togglePick(picks, o);
     expect(picks).toHaveLength(SIM.max_options);
     expect(togglePick(picks, picks[0]!)).toHaveLength(SIM.max_options - 1);
-  });
-
-  it("starts on two priced options of different kinds", () => {
-    const picks = defaultPicks(catalogOf(full()), full());
-    expect(picks).toHaveLength(2);
-    expect(new Set(picks.map((p) => p.kind)).size).toBe(2);
-    // Nothing priced: still two options, so the gaps show side by side.
-    expect(defaultPicks(catalogOf(bare()), bare())).toHaveLength(2);
   });
 
   it("the headline counts what can really be priced", () => {

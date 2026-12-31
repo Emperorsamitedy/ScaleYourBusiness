@@ -54,7 +54,6 @@ import {
   adsDays,
   basisWords,
   cellView,
-  defaultPicks,
   flagWord,
   headline,
   sharePct,
@@ -720,7 +719,6 @@ export function SimulateScreen() {
         if (!res.ok) return setLoad({ phase: "error" });
         const data = (await res.json()) as Payload;
         setLoad({ phase: "ready", ...data });
-        setPicks(defaultPicks(data.catalog, data.inputs).map(pickIdOf));
       } catch {
         setLoad({ phase: "error" });
       }

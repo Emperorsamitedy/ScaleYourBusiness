@@ -160,7 +160,9 @@ describe("P4-17 - the readback as the owner reads it", () => {
     expect(by["marked as spam"]).toMatchObject({ count: "0 people", rate: "0.0%" });
     expect(by.replied).toMatchObject({ count: "not counted" });
     expect(by["bought again since"]).toMatchObject({ count: "4 of 10 measured", rate: "40.0%" });
-    expect(by["lapsed customers not emailed, bought again"]).toMatchObject({ rate: "10.0%" });
+    expect(by["customers who had stopped buying, not emailed, bought again"]).toMatchObject({
+      rate: "10.0%",
+    });
     expect(by.difference).toMatchObject({ count: "+30.0 points" });
   });
 

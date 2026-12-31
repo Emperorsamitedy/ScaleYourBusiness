@@ -369,6 +369,7 @@
       "keep": "Hinterlassen Sie eine E-Mail-Adresse, und ich gebe Ihnen einen Link zurück zu diesem Profil. Kein Passwort, kein Konto.",
       "home": "Zur Startseite",
       "answer": "{kind, select, skipped {{count, plural, one {Die übersprungene Frage beantworten} other {Die # übersprungenen Fragen beantworten}}} unsure {{count, plural, one {Die Frage beantworten, bei der Sie nicht sicher waren} other {Die # Fragen beantworten, bei denen Sie nicht sicher waren}}} skippedUnsure {{count, plural, one {Die Frage beantworten, die Sie übersprungen haben oder bei der Sie nicht sicher waren} other {Die # Fragen beantworten, die Sie übersprungen haben oder bei denen Sie nicht sicher waren}}} open {{count, plural, one {Die offene Frage beantworten} other {Die # offenen Fragen beantworten}}} other {{count, plural, one {Die Frage beantworten, die offen ist oder bei der Sie nicht sicher waren} other {Die # Fragen beantworten, die offen sind oder bei denen Sie nicht sicher waren}}}}",
+      "nextOne": "Nächste Frage",
       "kept": "Alles, was Sie beantwortet haben, ist in Ihrem Konto gespeichert. Auf dem Faktenblatt können Sie alles ändern."
     },
     "question": {
@@ -962,7 +963,8 @@
       "title": "{count, plural, one {# Befund} other {# Befunde}}",
       "measured": "gemessen",
       "measuredTitle": "Auf Ihrer Website gemessen, nicht beurteilt",
-      "summary": "Zusammenfassung"
+      "summary": "Zusammenfassung",
+      "facts": "Woher das kommt"
     },
     "recs": {
       "none": "Noch keine Empfehlung: Die Zahlen stützen keine",
@@ -1922,13 +1924,11 @@
     },
     "reason": {
       "why": "Warum nicht?",
-      "whyAll": "Warum nicht, für alle {count}? Ein Tippen genügt",
       "label": "Ihr Grund, in Ihren Worten",
       "placeholder": "Oder sagen Sie es in einem Satz. Ich lerne daraus.",
       "need": "Wählen Sie zuerst einen Grund. Er wird mit Ihrer Entscheidung gespeichert.",
       "foot": "Wenn Sie ablehnen, läuft nichts und nichts ändert sich. Ich erfasse es mit Ihrem Grund.",
       "record": "Ablehnung erfassen",
-      "recordAll": "Ablehnung für {count} erfassen",
       "first": "Wählen oder schreiben Sie zuerst einen Grund."
     },
     "chip": {
@@ -2031,30 +2031,17 @@
       "tomorrow": "frühestens morgen",
       "nextWeek": "frühestens nächste Woche"
     },
-    "bulk": {
-      "label": "Mehrere gemeinsam entscheiden",
-      "selected": "{count, plural, one {# ausgewählt} other {# ausgewählt}}",
-      "tick": "Haken Sie Vorschläge in der Liste an",
-      "run": "{count, plural, one {Bei Freigabe wird er ausgeführt} other {Bei Freigabe werden alle # ausgeführt}}",
-      "choose": "Zeitpunkt wählen",
-      "noTime": "ohne festen Zeitpunkt: ein geplanter Beitrag behält seine Zeit",
-      "need": "Wählen Sie zuerst, wann sie ausgeführt werden.",
-      "approve": "{count} freigeben",
-      "decline": "{count} ablehnen"
-    },
     "side": {
       "label": "Vorschläge",
       "needs": "Braucht eine Entscheidung · {count}",
       "keys": "J / K zum Wechseln",
-      "select": "Auswählen: {title}",
       "perMonth": "{range} pro Monat",
       "today": "Heute entschieden",
       "youAsked": "Sie haben gebeten: „{words}“",
       "youSaid": "Sie haben gesagt: „{words}“",
       "earlier": "Früher · {count}",
       "expired": "Nicht freigegeben. Die Zeit lief ohne Entscheidung ab, also wurde nichts ausgeführt. Das zählt nicht als Nein.",
-      "runs": "Wird frühestens {day} ausgeführt.",
-      "oneAtATime": "Zurück zur Einzelansicht"
+      "runs": "Wird frühestens {day} ausgeführt."
     },
     "history": {
       "approved": "Freigegeben",
@@ -5232,7 +5219,7 @@
       },
       "p05": {
         "name": "Kundenbindung",
-        "markers": "Wiederkauf · Zeit dazwischen · abgewandert · Wert"
+        "markers": "Wiederkauf · Zeit dazwischen · kaufen nicht mehr · Wert"
       },
       "p06": {
         "name": "E-Mail & SMS",
@@ -6856,7 +6843,7 @@
     "tabs": {
       "aria": "Simulator",
       "campaigns": "Kampagnen",
-      "pricing": "Preise durchspielen"
+      "pricing": "Preissimulationen"
     },
     "start": {
       "heading": "So erstellen und testen Sie einen Plan",
@@ -6986,7 +6973,7 @@
     },
     "pricing": {
       "loading": "Ihre Preise werden gelesen…",
-      "failed": "„Preise durchspielen“ konnte nicht geladen werden.",
+      "failed": "Die Preissimulationen konnten nicht geladen werden.",
       "empty": {
         "title": "In Ihrem Profil ist noch nichts mit einem Preis erfasst.",
         "body": "<ask>Nennen Sie, was Sie verkaufen, mit Preis</ask>, oder importieren Sie Ihre Buchungen unter <conn>Verbundene Plattformen</conn>, dann füllt sich diese Seite."
@@ -7782,7 +7769,7 @@
       "off": "Das Veröffentlichen ist aus. Freigegebene Beiträge warten hier mit ihrem Datum, an Meta wird nichts gesendet."
     },
     "goals": {
-      "title": "Wofür Ihre Beiträge da sind",
+      "title": "Ziele Ihrer Beiträge",
       "empty": "Fügen Sie ein Ziel hinzu oder nehmen Sie die Anregung von Lex.",
       "horizon": "{months, plural, one {# Monat} other {# Monate}}",
       "target": "Zielwert {value}",
@@ -8031,16 +8018,16 @@
     "headline": {
       "none": "Noch keine Kunden importiert",
       "count": "{total, plural, one {# Kunde} other {# Kunden}}",
-      "quietNone": "keiner ist still geworden",
-      "quietAll": "alle sind still geworden",
-      "quiet": "{lapsed, plural, one {# ist still geworden} other {# sind still geworden}}",
+      "quietNone": "alle kaufen noch",
+      "quietAll": "keiner kauft mehr",
+      "quiet": "{lapsed, plural, one {# kauft nicht mehr} other {# kaufen nicht mehr}}",
       "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "aktiv",
       "new": "neu",
-      "lapsing": "nachlassend",
-      "lapsed": "still geworden",
+      "lapsing": "ohne Kauf in letzter Zeit",
+      "lapsed": "kauft nicht mehr",
       "unknown": "ohne Verlauf"
     },
     "noEmail": "keine E-Mail",
@@ -8225,7 +8212,7 @@
           "spam": "als Spam markiert",
           "replied": "geantwortet",
           "boughtAgain": "seitdem erneut gekauft",
-          "comparison": "{group, select, vip {beste Kunden ohne E-Mail, erneut gekauft} other {still gewordene Kunden ohne E-Mail, erneut gekauft}}",
+          "comparison": "{group, select, vip {beste Kunden ohne E-Mail, erneut gekauft} other {Kunden, die nicht mehr kauften, ohne E-Mail, erneut gekauft}}",
           "difference": "Differenz"
         }
       },
@@ -8768,25 +8755,29 @@
         "details": "Details",
         "pagesDetails": "Geprüfte Seiten",
         "title": {
-          "lcp_slow": "{page} ist {device} langsam: {value}, bis sie erscheint",
+          "lcp_slow": "{page} ist {device} langsam: machen Sie sie schneller",
           "cls_unstable": "{page} springt beim Laden {device} hin und her",
-          "inp_slow": "{page} reagiert {device} langsam auf ein Tippen: {value}",
+          "inp_slow": "{page} reagiert {device} langsam auf ein Tippen",
           "tbt_slow": "{page} friert beim Laden {device} kurz ein",
-          "page_heavy": "{page} ist schwer: {value} zum Laden",
-          "tap_targets": "{value} Schaltflächen oder Links sind auf {page} zu klein zum Tippen",
-          "contrast": "{value} Textstellen sind auf {page} schwer zu lesen",
+          "slow_page": "{page} ist langsam: machen Sie sie schneller",
+          "slow_site": "Ihre Website ist langsam: machen Sie sie schneller",
+          "page_heavy": "{page} ist zu schwer: machen Sie sie schneller",
+          "tap_targets": "{count, plural, one {# Schaltfläche oder Link ist auf {page} zu klein zum Tippen} other {# Schaltflächen oder Links sind auf {page} zu klein zum Tippen}}",
+          "contrast": "{count, plural, one {# Textstelle ist auf {page} schwer zu lesen} other {# Textstellen sind auf {page} schwer zu lesen}}",
           "path_long": "Die Kasse ist {value} von Ihrer Startseite entfernt",
           "path_missing": "Lex hat von Ihrer Startseite keinen Weg zum Kauf gefunden",
           "price_hidden": "Preise sind auf dem ersten Bildschirm von {page} nicht zu sehen",
           "form_long": "Das Formular auf {page} fragt {value} Dinge ab",
-          "broken_link": "Ein Link auf {page} führt zu einer fehlenden Seite"
+          "broken_link": "Ein Link auf {page} führt zu einer fehlenden Seite",
+          "broken_links": "{count, plural, one {# Link auf Ihrer Website führt zu einer fehlenden Seite} other {# Links auf Ihrer Website führen zu fehlenden Seiten}}"
         },
         "why": {
           "lcp_slow": "Besucher warten, und manche gehen, bevor sie erscheint.",
           "cls_unstable": "Schaltflächen verrutschen unter dem Daumen, und Besucher tippen daneben.",
           "inp_slow": "Wenn ein Tippen lange braucht, tippen Besucher erneut oder geben auf.",
           "tbt_slow": "Solange sie eingefroren ist, reagiert die Seite auf kein Tippen.",
-          "page_heavy": "Vor allem Bilder und Skripte. Mit mobilen Daten ist das eine lange Wartezeit.",
+          "slow": "Besucher warten, und manche gehen, bevor die Seite erscheint.",
+          "page_heavy": "Wegen großer Bilder und Extras öffnet sie sich auf dem Handy langsam.",
           "tap_targets": "Ein Daumen, der den falschen Link trifft, ist ein Besucher, der aufgibt.",
           "contrast": "Ihre Farbe ist dem Hintergrund zu ähnlich.",
           "path_long": "Jeder zusätzliche Klick auf dem Weg zum Kauf kostet Käufer.",
@@ -8795,7 +8786,11 @@
           "form_long": "Jede zusätzliche Frage lässt manche das Formular abbrechen.",
           "broken_link": "Wer darauf klickt, landet in einer Sackgasse."
         },
-        "some": "{count, plural, one {# Sache zu beheben, die teuerste zuerst} other {# Sachen zu beheben, die teuersten zuerst}}"
+        "some": "{count, plural, one {# Sache zu beheben, die teuerste zuerst} other {# Sachen zu beheben, die teuersten zuerst}}",
+        "where": {
+          "pages": "Wo: {list}.",
+          "links": "{count, plural, one {Der Link führt zu {list}.} other {Die Links führen zu {list}.}}"
+        }
       }
     },
     "title": "Ihre Website, wie ein Kunde sie sieht",
@@ -10587,9 +10582,9 @@
         "titleMissing": "Eine Preisänderung",
         "effect": "{change} bei {name}",
         "change": "Gewinn {low} bis {high} pro Woche ab dieser Woche, je nachdem, wie Käufer auf den neuen Preis reagieren.",
-        "assumption": "Sie gilt ab dieser Woche, und die Kunden reagieren so, wie „Preise durchspielen“ es schätzt ({source}).",
-        "whyCurrency": "„Preise durchspielen“ rechnet in {pricing}, Ihre liquiden Mittel sind in {cash}; ich rechne nicht um.",
-        "whyNothing": "„Preise durchspielen“ braucht eines Ihrer Angebote mit Preis, Kosten der Erbringung und der Menge, die Sie pro Monat verkaufen.",
+        "assumption": "Sie gilt ab dieser Woche, und die Kunden reagieren so, wie die Preissimulation es schätzt ({source}).",
+        "whyCurrency": "Die Preissimulation rechnet in {pricing}, Ihre liquiden Mittel sind in {cash}; ich rechne nicht um.",
+        "whyNothing": "Die Preissimulation braucht eines Ihrer Angebote mit Preis, Kosten der Erbringung und der Menge, die Sie pro Monat verkaufen.",
         "need": "Preis, Kosten und monatlicher Absatz eines Angebots"
       }
     },
@@ -10936,7 +10931,7 @@
         "needs": "einen verbundenen Shop oder eine Kasse, oder Ihren monatlichen Umsatz und Ihre Bestellzahl"
       },
       "email": {
-        "title": "{segment, select, lapsed {Rückgewinnungs-E-Mail an abgewanderte Kunden} other {Dankes-E-Mail an Ihre besten Kunden}}",
+        "title": "{segment, select, lapsed {Rückgewinnungs-E-Mail an Kunden, die nicht mehr kaufen} other {Dankes-E-Mail an Ihre besten Kunden}}",
         "recipientsSource": "{count, plural, one {# Kunde} other {# Kunden}} im Segment aus Ihrer Kundenliste; {emailable} haben Ja zu E-Mails gesagt und sich nicht abgemeldet",
         "noList": "noch keine Kundenliste",
         "listNeeds": "Ihre Kundenliste, importiert unter „Kunden“",
@@ -10955,7 +10950,7 @@
         "worstFormula": "niemand kauft erneut: nichts rein, nichts ausgegeben",
         "worstWords": "Niemand kauft erneut: {zero} rein, {zero} ausgegeben.",
         "harmWords": "Bei der Quote Ihrer schlechtesten früheren Kampagne ({rate}) würden sich etwa {count, plural, one {# Person} other {# Personen}} abmelden, sofort und dauerhaft respektiert.",
-        "what": "{segment, select, lapsed {Eine E-Mail in Ihrem Ton an die {emailable} abgewanderten Kunden, die Ja zu E-Mails gesagt haben.} other {Eine E-Mail in Ihrem Ton an die {emailable} besten Kunden, die Ja zu E-Mails gesagt haben.}}",
+        "what": "{segment, select, lapsed {Eine E-Mail in Ihrem Ton an die {emailable} Kunden, die nicht mehr kaufen und Ja zu E-Mails gesagt haben.} other {Eine E-Mail in Ihrem Ton an die {emailable} besten Kunden, die Ja zu E-Mails gesagt haben.}}",
         "whatNoList": "Eine E-Mail an ein Segment Ihrer Kunden, sobald Ihre Kundenliste vorliegt.",
         "assumption": "{kind, select, winback {Dieser Versand wirkt wie Ihre früheren Rückgewinnungs-E-Mails.} other {Dieser Versand wirkt wie Ihre früheren Dankes-E-Mails.}}",
         "assumptionSource": "meine Hochrechnung: die nächste Kampagne wird erst gemessen, wenn sie versendet ist",
@@ -12135,8 +12130,8 @@
     "sentence": "{text}.",
     "segment": {
       "label": {
-        "lapsed": "Still gewordene Kunden",
-        "lapsing": "Nachlassende Kunden",
+        "lapsed": "Kunden, die nicht mehr kaufen",
+        "lapsing": "Kunden ohne Kauf in letzter Zeit",
         "new": "Neue Kunden",
         "vip": "Beste Kunden",
         "abandoned_cart": "Personen mit zurückgelassenem Warenkorb",
@@ -12147,8 +12142,8 @@
       },
       "all": "alle Segmente",
       "evidence": {
-        "lapsed": "still geworden = letzter Kauf (oder letzte Aktivität) mehr als {days} Tage vor {date}",
-        "lapsing": "nachlassend = letzter Kauf vor {from} bis {to} Tagen",
+        "lapsed": "kauft nicht mehr = letzter Kauf (oder letzte Aktivität) mehr als {days} Tage vor {date}",
+        "lapsing": "ohne Kauf in letzter Zeit = letzter Kauf vor {from} bis {to} Tagen",
         "new": "neu = erstmals gesehen innerhalb von {days} Tagen, höchstens eine Bestellung",
         "vip": "VIP = {orders}+ Bestellungen oder {floor}",
         "vipFew": "weniger als {min} Kontakte haben einen Ausgabenwert, daher zählt nur die Bestellanzahl",
@@ -12171,7 +12166,8 @@
     "campaign": {
       "fallback": "Kampagne",
       "summary": {
-        "winback": "{count, plural, one {{n} still gewordenen Kunden zurückgewinnen, der E-Mails zugestimmt hat} other {{n} still gewordene Kunden zurückgewinnen, die E-Mails zugestimmt haben}}",
+        "winback": "{count, plural, one {{n} Kunden zurückgewinnen, der nicht mehr kauft und E-Mails zugestimmt hat} other {{n} Kunden zurückgewinnen, die nicht mehr kaufen und E-Mails zugestimmt haben}}",
+        "winbackEarlier": "{count, plural, one {{n} Kunden zurückgewinnen, der nicht mehr kauft und E-Mails zugestimmt hat} other {{n} Kunden zurückgewinnen, die nicht mehr kaufen und E-Mails zugestimmt haben}}",
         "vip": "{count, plural, one {Ihrem {n} besten Kunden danken} other {Ihren {n} besten Kunden danken}}",
         "cart": "{count, plural, one {{n} Person erinnern, die diese Woche einen Warenkorb zurückgelassen und E-Mails zugestimmt hat} other {{n} Personen erinnern, die diese Woche einen Warenkorb zurückgelassen und E-Mails zugestimmt haben}}"
       },
@@ -12252,7 +12248,7 @@
       "canEver": "Überhaupt messbar: nur {recipients} ({erased} gelöscht); das Urteil braucht {min}",
       "compared": "{bought}, gegenüber {returned} von {measured} {group}, die ich nicht anschreiben konnte ({rate}): {lift} Punkte (hat geholfen ab {helped}, hat geschadet ab {backfired})",
       "group": {
-        "winback": "still gewordenen Kunden",
+        "winback": "nicht mehr kaufenden Kunden",
         "vip": "besten Kunden"
       },
       "notRandom": "nicht zufällig: Die Vergleichsgruppe hat E-Mails nie zugestimmt, sie unterscheidet sich also in mehr als der E-Mail",

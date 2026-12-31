@@ -76,8 +76,8 @@ export type CampaignSummaryKind = "winback" | "vip" | "cart";
 
 /**
  * A campaign's one-line summary — L-4c: from the "customersWords" catalogue,
- * English by default (what a proposal stores: "Win back 3 lapsed customers
- * who said yes to email"), another language when the screen says it again.
+ * English by default (what a proposal stores: "Win back 3 customers who
+ * stopped buying and said yes to email"), another language when the screen says it again.
  */
 export function campaignSummary(
   kind: CampaignSummaryKind,
@@ -87,6 +87,10 @@ export function campaignSummary(
 ): string {
   return tr(`campaign.summary.${kind}`, { count: n, n: fig(n, locale) });
 }
+
+/** The same line for a win-back as it was worded once: a stored proposal may still say it so. */
+export const earlierWinbackSummary = (n: number): string =>
+  customersEnglish()("campaign.summary.winbackEarlier", { count: n, n: fig(n, "en") });
 
 /**
  * The best case for a win-back, from this business's own records alone: the

@@ -1194,8 +1194,9 @@ export function LexInterview({
                     className={look}
                     disabled={busy}
                     onClick={revisit}
+                    title={it("done.answer", { count: closing.count, kind: closing.kind })}
                   >
-                    {it("done.answer", { count: closing.count, kind: closing.kind })}
+                    {it("done.nextOne")}
                   </button>
                 );
               }

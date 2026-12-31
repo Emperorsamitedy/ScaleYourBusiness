@@ -18,16 +18,19 @@
 // site's.
 //
 // 2026-11-23, the owner: pages a client "can't understand easily". Said
-// plainly: each finding is a card, most costly first, titled from its own
-// code and figures in the reader's words ("Your home page is slow on phones:
-// 4.3 s to appear"), with why it matters, the money at stake where a figure
+// plainly: each thing to fix is a card, most urgent first, titled in the
+// reader's words with no size or time in it ("Your home page is heavy: make
+// it faster"), what one fix puts right on one card (lib/site/audit/plain.ts,
+// 2026-12-31), with why it matters, the money at stake where a figure
 // exists, and the stored technical wording kept under "Details". The pages
 // Google loaded and what the audit left alone fold under "Details" too, and
 // the note on what isn't built (a fact about ScaleX, not the site) is gone.
 
+import { Fragment } from "react";
 import type { SiteAuditView } from "../../lib/site/audit/view";
 import { NEVER_LINES } from "../../lib/site/audit/view";
 import type { SiteFinding } from "../../lib/site/audit/findings";
+import { ownerFindings, plainTitle, plainWhere, plainWhy } from "../../lib/site/audit/plain";
 import { Fold } from "../sheet/Fold";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
@@ -49,13 +52,6 @@ const PRIORITY: Record<SiteFinding["severity"], "first" | "worth" | "small"> = {
   medium: "worth",
   low: "small",
 };
-const ORDER: Record<SiteFinding["severity"], number> = { critical: 0, high: 1, medium: 2, low: 3 };
-
-/** Pure: findings most costly first: by priority, then the money at stake. */
-export function rankFindings(findings: readonly SiteFinding[]): SiteFinding[] {
-  const stake = (f: SiteFinding) => (f.euro.computed ? f.euro.high_minor : -1);
-  return [...findings].sort((a, b) => ORDER[a.severity] - ORDER[b.severity] || stake(b) - stake(a));
-}
 
 /** The check itself is held by SiteScreen: this sheet goes away whenever another tab is opened. */
 export function SiteAuditSheet({
@@ -89,13 +85,10 @@ export function SiteAuditSheet({
 
   const ps = audit.pagespeed;
   const measured = audit.pages.filter((p) => p.mobile || p.desktop);
+  const fixes = ownerFindings(audit.findings);
   return (
     <SheetCard
-      title={
-        audit.findings.length === 0
-          ? tr("plain.none")
-          : tr("plain.some", { count: audit.findings.length })
-      }
+      title={fixes.length === 0 ? tr("plain.none") : tr("plain.some", { count: fixes.length })}
       foot={
         <Fold>
           <p>{tr("footFix")}</p>
@@ -117,46 +110,45 @@ export function SiteAuditSheet({
         <p className="st-note">{tr("plain.again", { day: dayWord(ps.next_from, locale) })}</p>
       )}
 
-      {audit.findings.length > 0 && (
+      {fixes.length > 0 && (
         <ol className="st-fixes">
-          {rankFindings(audit.findings).map((f) => {
-            const prio = PRIORITY[f.severity];
-            const path = pagePath(f.page_url, t);
-            const page = path === t("homePage") ? tr("plain.home") : tr("plain.page", { path });
-            const title = tr(`plain.title.${f.code}`, {
-              page,
-              value: measuredValue(f, t, locale),
-              device:
-                f.evidence.strategy === "desktop" ? tr("plain.onComputer") : tr("plain.onPhone"),
-            });
+          {fixes.map((fix) => {
+            const prio = PRIORITY[fix.severity];
+            const where = plainWhere(fix, t, locale);
+            const cost = fix.parts.map((f) => f.euro).find((e) => e.computed);
             return (
-              <li key={f.id} className="st-fix">
+              <li key={fix.key} className="st-fix">
                 <span className={`st-prio ${prio}`}>{tr(`plain.prio.${prio}`)}</span>
                 <div className="st-fix-body">
-                  <h3>{title.charAt(0).toUpperCase() + title.slice(1)}</h3>
-                  <p>{tr(`plain.why.${f.code}`)}</p>
-                  {f.euro.computed && (
+                  <h3>{plainTitle(fix, t)}</h3>
+                  <p>{plainWhy(fix, t)}</p>
+                  {cost && (
                     <p className="st-cost">
-                      <b>{tr("plain.cost", { range: euroLine(f.euro, t, locale) })}</b>
+                      <b>{tr("plain.cost", { range: euroLine(cost, t, locale) })}</b>
                     </p>
                   )}
                   <Fold summary={tr("plain.details")} className="st-fix-more">
-                    <p>
-                      {f.title.en}. {f.detail.en}
-                    </p>
-                    <p className="src">
-                      {measuredValue(f, t, locale)} · {tr(`basis.${f.evidence.basis}`)}
-                      {f.evidence.strategy ? ` · ${tr(`strategy.${f.evidence.strategy}`)}` : ""}
-                      {" · "}
-                      {f.threshold}
-                    </p>
-                    {f.euro.computed && (
-                      <p className="src">
-                        {f.euro.formula}.{" "}
-                        {f.euro.window.charAt(0).toUpperCase() + f.euro.window.slice(1)}.{" "}
-                        {f.euro.assumed.join(" ")}
-                      </p>
-                    )}
+                    {where !== null && <p>{where}</p>}
+                    {fix.parts.map((f) => (
+                      <Fragment key={f.id}>
+                        <p>
+                          {f.title.en}. {f.detail.en}
+                        </p>
+                        <p className="src">
+                          {measuredValue(f, t, locale)} · {tr(`basis.${f.evidence.basis}`)}
+                          {f.evidence.strategy ? ` · ${tr(`strategy.${f.evidence.strategy}`)}` : ""}
+                          {" · "}
+                          {f.threshold}
+                        </p>
+                        {f.euro.computed && (
+                          <p className="src">
+                            {f.euro.formula}.{" "}
+                            {f.euro.window.charAt(0).toUpperCase() + f.euro.window.slice(1)}.{" "}
+                            {f.euro.assumed.join(" ")}
+                          </p>
+                        )}
+                      </Fragment>
+                    ))}
                   </Fold>
                 </div>
               </li>

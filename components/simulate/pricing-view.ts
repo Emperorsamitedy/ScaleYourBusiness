@@ -145,7 +145,7 @@ export function breakEvenView(
     }
     case "win": {
       const n = be.units === null ? null : wonCount(be.units);
-      const full = be.room !== null && be.units !== null && be.units >= be.room;
+      const full = be.room !== null && (be.units ?? 0) >= be.room;
       return {
         figure:
           n === null

@@ -158,6 +158,30 @@ describe("a finished interview with details left out of its lists", () => {
     expect(state.readout!.details).toEqual({ skipped: 1, unknown: 1 });
   });
 
+  it("stops offering them once each was come back to and is still not sure", async () => {
+    const s = await finished();
+    const unsure = async (fields: readonly string[]) => {
+      for (const f of fields) {
+        await submitAnswer(s.account_id, s.profile_id, s.fields[f]!, { kind: "unknown" });
+      }
+      return (await read(s)).readout!;
+    };
+    // The first "not sure" for two of them: they may still be thought about.
+    const once = await unsure(["kind", "cost_to_deliver"]);
+    expect([once.details.unknown, once.settled]).toEqual([3, false]);
+    expect(closingOf(once).acts[0]).toBe("questions");
+    const again = await unsure(["kind", "cost_to_deliver", "volume_period"]);
+    expect([again.details.unknown, again.settled]).toEqual([3, true]);
+    expect(closingOf(again).acts).not.toContain("questions");
+    expect((await leftOpenOf(s.account_id, s.profile_id)).settled).toBe(true);
+    // Fails: one of them skipped again is open again.
+    await submitAnswer(s.account_id, s.profile_id, s.fields.kind!, {
+      kind: "value",
+      wire: "service",
+    });
+    expect((await read(s)).readout!.settled).toBe(true);
+  });
+
   it("is the same count on the report's button, by the same name", async () => {
     const s = await finished(["1.3"]);
     const { readout } = await read(s);

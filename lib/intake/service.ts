@@ -120,7 +120,13 @@ import {
   isHeld,
 } from "./look-up/standing";
 import { canLookUp, lexDoes } from "./look-up/offered";
-import { handToLex, noteNotSure, notePassedOver, timesNotSureOf } from "./look-up/store";
+import {
+  allLeftNotSure,
+  handToLex,
+  noteNotSure,
+  notePassedOver,
+  timesNotSureOf,
+} from "./look-up/store";
 import {
   GAP_CONFIDENCE,
   OWN_UNKNOWN_CODES,
@@ -883,13 +889,18 @@ async function openRowFields(
 }
 
 /** What going back through the interview asks, counted: each kind of gap apart (rule 5). */
-function countLeft(view: RecordsView, left: readonly OpenItem[]): LeftOpen {
+async function countLeft(
+  profileId: string,
+  view: RecordsView,
+  left: readonly OpenItem[],
+): Promise<LeftOpen> {
   const out: LeftOpen = {
     skipped: 0,
     unknown: 0,
     not_asked: 0,
     details: { skipped: 0, unknown: 0 },
     files: 0,
+    settled: false,
   };
   for (const item of left) {
     const gap = gapOf(view, keyOf(item));
@@ -899,6 +910,14 @@ function countLeft(view: RecordsView, left: readonly OpenItem[]): LeftOpen {
       out[gap] += 1;
       if ((item.question.input as InputSpec).type === "file") out.files += 1;
     }
+  }
+  // Only "not sure" is left, with nothing Lex found or asks again: was each come back to?
+  const theirs = (item: OpenItem) => {
+    const standing = item.row === null ? view.look_ups?.get(item.question.writes_to) : undefined;
+    return gapOf(view, keyOf(item)) === "unknown" && standing !== "found" && standing !== "back";
+  };
+  if (left.length > 0 && left.every(theirs)) {
+    out.settled = await allLeftNotSure(profileId, left.map(keyOf));
   }
   return out;
 }
@@ -912,7 +931,7 @@ export async function leftOpenOf(accountId: string, profileId: string): Promise<
     measuredMetricsFor(accountId),
   ]);
   const view = withLookUps(records, ctx.look_ups ?? NO_LOOK_UPS);
-  return countLeft(view, [
+  return countLeft(profileId, view, [
     ...leftOpen(applicable, view, measured).map((question) => ({ question, row: null })),
     ...(await openRowFields(profileId, applicable, view)),
   ]);
@@ -1153,7 +1172,7 @@ export async function getIntakeState(
       again: null,
       readout: {
         answered: applicable.filter((q) => !mayAnswer(view, q)).length,
-        ...countLeft(view, left),
+        ...(await countLeft(profileId, view, left)),
         completeness: score.overall,
         interview_done: journey.steps.some((s) => s.step === "interview" && s.done),
         core_open: progress.core_total - progress.core_done,

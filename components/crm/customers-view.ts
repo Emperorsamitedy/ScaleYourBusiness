@@ -26,8 +26,8 @@ export interface ContactLite {
 export const LIFECYCLE_WORD: Record<Lifecycle, { word: string; tone: "ok" | "drift" | "low" }> = {
   active: { word: "active", tone: "ok" },
   new: { word: "new", tone: "low" },
-  lapsing: { word: "lapsing", tone: "drift" },
-  lapsed: { word: "gone quiet", tone: "drift" },
+  lapsing: { word: "not seen lately", tone: "drift" },
+  lapsed: { word: "stopped buying", tone: "drift" },
   unknown: { word: "no history", tone: "low" },
 };
 
@@ -54,7 +54,7 @@ export function lifecycleWord(l: Lifecycle, tr: Tr = EN()): string {
   return tr(`lifecycle.${l}`);
 }
 
-/** "3,884 customers, 412 have gone quiet" — counts grouped the reader's way. */
+/** "3,884 customers, 412 have stopped buying" — counts grouped the reader's way. */
 export function customersHeadline(total: number, lapsed: number, tr: Tr = EN()): string {
   if (total === 0) return tr("headline.none");
   const first = tr("headline.count", { total });

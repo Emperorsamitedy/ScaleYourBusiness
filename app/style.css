@@ -216,6 +216,11 @@
   overflow-wrap: anywhere;
 }
 
+.ys .ys-start {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
 .ys .ys-acts {
   display: flex;
   flex-wrap: wrap;

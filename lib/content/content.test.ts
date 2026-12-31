@@ -534,6 +534,17 @@ describe("P3-17 — the shot list proposal", () => {
     }
     expect((proposal.action as { summary: string }).summary).toContain("Ember Candle");
   });
+
+  it("asked for again, the one still waiting is shown, not a copy beside it", async () => {
+    const s = await business();
+    const first = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
+    const again = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
+    expect(again.id).toBe(first.id);
+    // Run out of time: a new one may be asked for.
+    const later = new Date(Date.now() + 15 * 86_400_000);
+    const next = await proposeShotList(s.profile_id, { limitLlm: limitsLlm, now: later });
+    expect(next.id).not.toBe(first.id);
+  });
 });
 
 describe("Session C — production from an approved plan", () => {

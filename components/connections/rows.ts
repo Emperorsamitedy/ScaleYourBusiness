@@ -258,13 +258,15 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
 export type PagePart = "yours" | "connected" | "start" | "more";
 export const PAGE_PARTS: readonly PagePart[] = ["yours", "connected", "start", "more"];
 
-type Placed = Pick<ListRow, "id" | "held" | "broken" | "available">;
+/** `source` is null where the sign-in itself may change things, so it counts as more access. */
+type Placed = Pick<ListRow, "id" | "held" | "broken" | "available" | "changes" | "source">;
 
 /**
  * Pure: where each row stands, once. The owner's own platforms come first:
- * what must be put right, what is left to connect, what is connected, and
- * what ScaleX can't connect yet. "Best to connect first" is there only when
- * none of their own is left to connect.
+ * what must be put right, what is connected, what is left to connect, and
+ * what ScaleX can't connect yet. Of what is connected, what ScaleX may also
+ * change stands before what it only reads. "Best to connect first" is there
+ * only when none of their own is left to connect.
  */
 export function pageParts<T extends Placed>(
   rows: readonly T[],
@@ -279,26 +281,28 @@ export function pageParts<T extends Placed>(
   );
   const left = own.filter((r) => !r.held && r.available);
   const yours = [
-    ...own.filter((r) => r.broken),
+    ...byAccess(own.filter((r) => r.held)),
     ...left,
-    ...own.filter((r) => r.held && !r.broken),
     ...own.filter((r) => !r.held && !r.available),
   ];
+  const connected = byAccess(rest.connected);
   return left.length > 0
-    ? { yours, connected: rest.connected, start: [], more: [...rest.start, ...rest.more] }
-    : { yours, ...rest };
+    ? { yours, connected, start: [], more: [...rest.start, ...rest.more] }
+    : { yours, ...rest, connected };
 }
 
-/** Pure: the one row whose button is filled: what to do next. */
-export function leadRow<T extends Placed & Pick<ListRow, "unread">>(
-  parts: Record<PagePart, readonly T[]>,
-): T | null {
-  const all = PAGE_PARTS.flatMap((p) => parts[p]);
-  return (
-    all.find((r) => r.broken) ??
-    [...parts.yours, ...parts.start].find((r) => !r.held && r.available && !r.unread) ??
-    null
-  );
+/** Pure: connected rows: what must be put right, then those with more access first. */
+function byAccess<T extends Placed>(rows: readonly T[]): T[] {
+  const rank = (r: T) => (r.broken ? 0 : r.changes || r.source === null ? 1 : 2);
+  return [...rows].sort((a, b) => rank(a) - rank(b));
+}
+
+/**
+ * Pure: the one row whose button is filled: what stopped and must be put
+ * right. Every other button looks the same, so none seems already pressed.
+ */
+export function leadRow<T extends Placed>(parts: Record<PagePart, readonly T[]>): T | null {
+  return PAGE_PARTS.flatMap((p) => parts[p]).find((r) => r.broken) ?? null;
 }
 
 /**

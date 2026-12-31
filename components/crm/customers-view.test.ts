@@ -10,14 +10,14 @@ import {
 } from "./customers-view";
 
 describe("customersHeadline", () => {
-  it("counts customers and the ones gone quiet, with comma thousands", () => {
-    expect(customersHeadline(3884, 412)).toBe("3,884 customers, 412 have gone quiet");
-    expect(customersHeadline(1, 1)).toBe("1 customer, 1 has gone quiet");
+  it("counts customers and the ones who stopped buying, with comma thousands", () => {
+    expect(customersHeadline(3884, 412)).toBe("3,884 customers, 412 have stopped buying");
+    expect(customersHeadline(1, 1)).toBe("1 customer, 1 has stopped buying");
   });
 
   it("says so plainly when there is no one, or no one quiet", () => {
     expect(customersHeadline(0, 0)).toBe("No customers imported yet");
-    expect(customersHeadline(8, 0)).toBe("8 customers, none have gone quiet");
+    expect(customersHeadline(8, 0)).toBe("8 customers, none have stopped buying");
   });
 });
 

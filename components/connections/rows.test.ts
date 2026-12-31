@@ -469,7 +469,7 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
 describe("the owner's own platforms first (TASKS-TEDI 140)", () => {
   const first = ["stripe", "google_business_reviews", "instagram", "shopify", "ga4"];
 
-  it("what to put right, what to connect, what is connected, what can't be yet; then the rest", () => {
+  it("what to put right, what is connected, what to connect, what can't be yet; then the rest", () => {
     const wanted = [
       want("etsy", "not_yet"),
       want("shopify", "connected"),
@@ -479,7 +479,7 @@ describe("the owner's own platforms first (TASKS-TEDI 140)", () => {
     const live = [read("shopify"), read("ga4", { status: "paused" }), read("stripe")];
     const rows = list({ live, wanted });
     const parts = pageParts(rows, first, wanted);
-    expect(ids(parts.yours)).toEqual(["ga4", "instagram", "shopify", "etsy"]);
+    expect(ids(parts.yours)).toEqual(["ga4", "shopify", "instagram", "etsy"]);
     expect(ids(parts.connected)).toEqual(["stripe"]);
     // One of their own is still to be connected: nothing else is recommended over it.
     expect(parts.start).toEqual([]);
@@ -493,7 +493,22 @@ describe("the owner's own platforms first (TASKS-TEDI 140)", () => {
     const parts = pageParts(list({ live: [read("shopify")], wanted }), first, wanted);
     expect(ids(parts.yours)).toEqual(["shopify"]);
     expect(ids(parts.start)).toEqual(["stripe", "google_business_reviews", "instagram"]);
-    expect(leadRow(parts)?.id).toBe("stripe");
+    // Nothing stopped: every "Connect" looks the same, none as if it were already pressed.
+    expect(leadRow(parts)).toBeNull();
+  });
+
+  it("of what is connected, what ScaleX may also change stands before what it only reads", () => {
+    const live = [read("stripe"), read("shopify")];
+    const writes = [{ provider: "shopify_write", status: "connected" as const }];
+    const wanted = [want("stripe", "connected"), want("shopify", "connected")];
+    expect(ids(pageParts(list({ live, writes, wanted }), first, wanted).yours)).toEqual([
+      "shopify",
+      "stripe",
+    ]);
+    expect(ids(pageParts(list({ live, writes }), first, []).connected)).toEqual([
+      "shopify",
+      "stripe",
+    ]);
   });
 
   it("one the owner doesn't need is with the rest, still there to take back", () => {
@@ -503,12 +518,10 @@ describe("the owner's own platforms first (TASKS-TEDI 140)", () => {
     expect(ids(parts.more)).toContain("etsy");
   });
 
-  it("with nothing named it is the plain list, and what couldn't be read is never what to do next", () => {
+  it("with nothing named it is the plain list", () => {
     const parts = pageParts(list(), first, []);
     expect(parts.yours).toEqual([]);
     expect(parts.start).toHaveLength(3);
-    const unread = { id: "a", held: false, broken: false, available: true, unread: true };
-    expect(leadRow({ yours: [unread], connected: [], start: [], more: [] })).toBeNull();
   });
 });
 

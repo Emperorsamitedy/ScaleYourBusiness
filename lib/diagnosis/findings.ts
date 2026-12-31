@@ -167,6 +167,8 @@ Rules that are checked by code after you answer, so violating them wastes the en
 - evidence: every finding lists the field keys it rests on, copied EXACTLY from the facts given. A finding with no evidence, or citing a key not in the list, is discarded.
 - Only claim what the evidence supports. A gap (status unknown/never asked) can itself be a finding — "you don't know your unit cost" is a legitimate, evidenced finding citing that field.
 - Never invent numbers. Reference the profile's own figures.
+- One problem is one finding: what a single fix puts right belongs together, and nothing is said twice.
+- Titles and details are in everyday words, for someone who runs a barber shop or a gym: no technical terms or units (MB, ms, HTML, server, conversion rate), and never a field key.
 - severity reflects money at stake relative to this business's revenue, not drama.
 - confidence reflects the weakest evidence you cite, not your prose.
 - summary: exactly three sentences, plain language, no jargon, addressed to the owner as "you". The single most expensive problem first.

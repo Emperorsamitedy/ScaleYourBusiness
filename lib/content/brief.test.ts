@@ -1044,6 +1044,9 @@ describe("P3-51 — reading a brief, and making it", () => {
     // Failing case: no video channel on the profile, so the list names none.
     const bare = await proposeShotListFromBrief(s.profile_id, row.id, 0, { limitLlm: noLimits });
     expect((bare.action as { detail: { channel_id: unknown } }).detail.channel_id).toBeNull();
+    // Pressed twice, it is the one waiting; another hook is another list.
+    const again = await proposeShotListFromBrief(s.profile_id, row.id, 0, { limitLlm: noLimits });
+    expect(again.id).toBe(bare.id);
 
     // YouTube is a video channel ScaleX can't publish to; Instagram is one it can, so it wins.
     const made: string[] = [];

@@ -369,6 +369,7 @@
       "keep": "Adjon meg egy e-mail-címet, és adok egy linket, amellyel visszatérhet ehhez a profilhoz. Nincs jelszó, nincs fiók.",
       "home": "Tovább a Kezdőlapra",
       "answer": "{kind, select, skipped {{count, plural, one {A kihagyott kérdés megválaszolása} other {# kihagyott kérdés megválaszolása}}} unsure {{count, plural, one {# kérdés megválaszolása, amelyben nem volt biztos} other {# kérdés megválaszolása, amelyben nem volt biztos}}} skippedUnsure {{count, plural, one {# kérdés megválaszolása, amelyet kihagyott, vagy amelyben nem volt biztos} other {# kérdés megválaszolása, amelyet kihagyott, vagy amelyben nem volt biztos}}} open {{count, plural, one {A nyitott kérdés megválaszolása} other {# nyitott kérdés megválaszolása}}} other {{count, plural, one {# kérdés megválaszolása, amely nyitott, vagy amelyben nem volt biztos} other {# kérdés megválaszolása, amely nyitott, vagy amelyben nem volt biztos}}}}",
+      "nextOne": "Következő kérdés",
       "kept": "Minden válasza megmarad a fiókjában. A ténylapon bármelyiket módosíthatja."
     },
     "question": {
@@ -962,7 +963,8 @@
       "title": "{count, plural, one {# megállapítás} other {# megállapítás}}",
       "measured": "mért",
       "measuredTitle": "Az Ön oldalán mérve, nem megítélve",
-      "summary": "Összefoglaló"
+      "summary": "Összefoglaló",
+      "facts": "Miből derült ki"
     },
     "recs": {
       "none": "Még nincs ajánlás: a számok egyet sem támasztanak alá",
@@ -1922,13 +1924,11 @@
     },
     "reason": {
       "why": "Miért nem?",
-      "whyAll": "Miért nem ({count} javaslat)? Egy koppintás elég",
       "label": "Az Ön indoka, saját szavaival",
       "placeholder": "Vagy mondja el egy mondatban. Tanulok belőle.",
       "need": "Előbb válasszon indokot. A döntésével együtt megőrizzük.",
       "foot": "Ha elutasítja, semmi sem fut és semmi sem változik. Rögzítem az indokával együtt.",
       "record": "Az elutasítás rögzítése",
-      "recordAll": "Az elutasítás rögzítése ({count})",
       "first": "Előbb válasszon vagy írjon egy indokot."
     },
     "chip": {
@@ -2031,30 +2031,17 @@
       "tomorrow": "legkorábban holnap",
       "nextWeek": "legkorábban jövő héten"
     },
-    "bulk": {
-      "label": "Több döntés egyszerre",
-      "selected": "{count, plural, one {# kiválasztva} other {# kiválasztva}}",
-      "tick": "Jelölje be a javaslatokat a listában",
-      "run": "{count, plural, one {Jóváhagyás esetén lefut} other {Jóváhagyás esetén mind a # lefut}}",
-      "choose": "Válassza ki, mikor",
-      "noTime": "meghatározott időpont nélkül: egy tervezett bejegyzés megtartja az időpontját",
-      "need": "Előbb válassza ki, mikor fussanak.",
-      "approve": "Jóváhagyás ({count})",
-      "decline": "Elutasítás ({count})"
-    },
     "side": {
       "label": "Javaslatok",
       "needs": "Döntésre vár · {count}",
       "keys": "J / K a lépkedéshez",
-      "select": "Kiválasztás: {title}",
       "perMonth": "havi {range}",
       "today": "Ma eldöntve",
       "youAsked": "Ön ezt kérte: „{words}”",
       "youSaid": "Ön ezt mondta: „{words}”",
       "earlier": "Korábbiak · {count}",
       "expired": "Nincs jóváhagyva. Döntés nélkül lejárt az ideje, ezért semmi sem futott. Ez nem számít elutasításnak.",
-      "runs": "Legkorábban ekkor fut: {day}.",
-      "oneAtATime": "Vissza az egyenkénti döntéshez"
+      "runs": "Legkorábban ekkor fut: {day}."
     },
     "history": {
       "approved": "Jóváhagyva",
@@ -6856,7 +6843,7 @@
     "tabs": {
       "aria": "Szimulátor",
       "campaigns": "Kampányok",
-      "pricing": "Árazás: mi lenne, ha…"
+      "pricing": "Árszimulációk"
     },
     "start": {
       "heading": "Így készíthet és próbálhat ki egy tervet",
@@ -6986,7 +6973,7 @@
     },
     "pricing": {
       "loading": "Az árai beolvasása…",
-      "failed": "Az árazási forgatókönyvek nem töltődtek be.",
+      "failed": "Az árszimulációk nem töltődtek be.",
       "empty": {
         "title": "A profilján még semmi sincs beárazva.",
         "body": "<ask>Sorolja fel, mit értékesít, az árával együtt</ask>, vagy importálja a foglalásait az <conn>Összekapcsolt platformok</conn> oldalon, és ez kitöltődik."
@@ -7782,7 +7769,7 @@
       "off": "A közzététel ki van kapcsolva. A jóváhagyott bejegyzések itt várnak a dátumukkal, a Meta felé semmi sem megy."
     },
     "goals": {
-      "title": "Mire valók a bejegyzései",
+      "title": "A bejegyzések céljai",
       "empty": "Adjon meg egy célt, vagy fogadja el Lex ötletét.",
       "horizon": "{months, plural, one {# hónap} other {# hónap}}",
       "target": "célérték: {value}",
@@ -8031,16 +8018,16 @@
     "headline": {
       "none": "Még nincsenek importált ügyfelek",
       "count": "{total, plural, one {# ügyfél} other {# ügyfél}}",
-      "quietNone": "egyikük sem csendesedett el",
-      "quietAll": "mindegyikük elcsendesedett",
-      "quiet": "{lapsed, plural, one {# elcsendesedett} other {# elcsendesedett}}",
+      "quietNone": "még mindegyikük vásárol",
+      "quietAll": "már egyikük sem vásárol",
+      "quiet": "{lapsed, plural, one {# már régóta nem vásárol} other {# már régóta nem vásárol}}",
       "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "aktív",
       "new": "új",
-      "lapsing": "ritkuló",
-      "lapsed": "elcsendesedett",
+      "lapsing": "mostanában nem vásárolt",
+      "lapsed": "régóta nem vásárol",
       "unknown": "nincs előzmény"
     },
     "noEmail": "nincs e-mail",
@@ -8225,7 +8212,7 @@
           "spam": "spamnek jelölte",
           "replied": "válaszolt",
           "boughtAgain": "azóta újra vásárolt",
-          "comparison": "{group, select, vip {e-mailt nem kapott legjobb ügyfelek, újra vásároltak} other {e-mailt nem kapott elcsendesedett ügyfelek, újra vásároltak}}",
+          "comparison": "{group, select, vip {e-mailt nem kapott legjobb ügyfelek, újra vásároltak} other {e-mailt nem kapott, régóta nem vásárló ügyfelek, újra vásároltak}}",
           "difference": "különbség"
         }
       },
@@ -8768,25 +8755,29 @@
         "details": "Részletek",
         "pagesDetails": "Ellenőrzött oldalak",
         "title": {
-          "lcp_slow": "{page} lassú {device}: {value} a megjelenés",
+          "lcp_slow": "{page} lassú {device}: tegye gyorsabbá",
           "cls_unstable": "{page} ugrál betöltés közben {device}",
-          "inp_slow": "{page} lassan reagál egy koppintásra {device}: {value}",
+          "inp_slow": "{page} lassan reagál egy koppintásra {device}",
           "tbt_slow": "{page} betöltés közben rövid időre lefagy {device}",
-          "page_heavy": "{page} nehéz: {value} betölteni",
-          "tap_targets": "{value} gomb vagy link túl kicsi a koppintáshoz itt: {page}",
-          "contrast": "{value} szöveg nehezen olvasható itt: {page}",
+          "slow_page": "{page} lassú: tegye gyorsabbá",
+          "slow_site": "A weboldala lassú: tegye gyorsabbá",
+          "page_heavy": "{page} túl nehéz: tegye gyorsabbá",
+          "tap_targets": "{count, plural, one {# gomb vagy link túl kicsi a koppintáshoz itt: {page}} other {# gomb vagy link túl kicsi a koppintáshoz itt: {page}}}",
+          "contrast": "{count, plural, one {# szöveg nehezen olvasható itt: {page}} other {# szöveg nehezen olvasható itt: {page}}}",
           "path_long": "A fizetés {value} távolságra van a nyitóoldaltól",
           "path_missing": "Lex nem találta meg a vásárlás útját a nyitóoldalról",
           "price_hidden": "Az árak nem látszanak ennek az első képernyőjén: {page}",
           "form_long": "A(z) {page} űrlapja {value} adatot kér",
-          "broken_link": "Egy link itt: {page} hiányzó oldalra visz"
+          "broken_link": "Egy link itt: {page} hiányzó oldalra visz",
+          "broken_links": "{count, plural, one {# link a weboldalán hiányzó oldalra visz} other {# link a weboldalán hiányzó oldalra visz}}"
         },
         "why": {
           "lcp_slow": "A látogatók várnak, és néhányan elmennek, mielőtt megjelenne.",
           "cls_unstable": "A gombok elmozdulnak a látogató ujja alatt, így rossz helyre koppint.",
           "inp_slow": "Ha egy koppintásra sokáig nincs válasz, a látogató újra koppint vagy feladja.",
           "tbt_slow": "Amíg lefagy, az oldal nem reagál a koppintásra.",
-          "page_heavy": "Főleg képek és szkriptek. Mobilneten ez hosszú várakozás.",
+          "slow": "A látogatók várnak, és néhányan elmennek, mielőtt az oldal megjelenne.",
+          "page_heavy": "A nagy képek és a kiegészítők miatt telefonon lassan nyílik meg.",
           "tap_targets": "Ha az ujj rossz linkre üt, a látogató feladja.",
           "contrast": "A színük túl közel van a háttéréhez.",
           "path_long": "Minden plusz kattintás a vásárlásig vevőket veszít.",
@@ -8795,7 +8786,11 @@
           "form_long": "Minden plusz kérdés miatt néhányan feladják az űrlapot.",
           "broken_link": "Aki rákattint, zsákutcába jut."
         },
-        "some": "{count, plural, one {# javítanivaló, a legdrágább elöl} other {# javítanivaló, a legdrágábbak elöl}}"
+        "some": "{count, plural, one {# javítanivaló, a legdrágább elöl} other {# javítanivaló, a legdrágábbak elöl}}",
+        "where": {
+          "pages": "Hol: {list}.",
+          "links": "{count, plural, one {A link ide visz: {list}.} other {A linkek ide visznek: {list}.}}"
+        }
       }
     },
     "title": "A weboldala, ahogy egy ügyfél látja",
@@ -10587,9 +10582,9 @@
         "titleMissing": "Árváltozás",
         "effect": "{name}: {change}",
         "change": "Nyereség: heti {low} és {high} között ettől a héttől, attól függően, hogyan fogadják a vevők az új árat.",
-        "assumption": "Ezen a héten indul, és az ügyfelek úgy reagálnak, ahogy az árazási forgatókönyvek becslik ({source}).",
-        "whyCurrency": "Az árazási forgatókönyvek {pricing} pénznemben számolnak, a pénzkészlete viszont {cash} pénznemben van; nem váltok át.",
-        "whyNothing": "Az árazási forgatókönyvekhez egy olyan ajánlatára van szükség, amelynek ára, teljesítési költsége és havi eladott mennyisége is meg van adva.",
+        "assumption": "Ezen a héten indul, és az ügyfelek úgy reagálnak, ahogy az árszimuláció becsli ({source}).",
+        "whyCurrency": "Az árszimuláció {pricing} pénznemben számol, a pénzkészlete viszont {cash} pénznemben van; nem váltok át.",
+        "whyNothing": "Az árszimulációhoz egy olyan ajánlatára van szükség, amelynek ára, teljesítési költsége és havi eladott mennyisége is meg van adva.",
         "need": "egy ajánlat ára, költsége és havi eladásai"
       }
     },
@@ -12135,8 +12130,8 @@
     "sentence": "{text}.",
     "segment": {
       "label": {
-        "lapsed": "Elcsendesedett ügyfelek",
-        "lapsing": "Ritkuló ügyfelek",
+        "lapsed": "Régóta nem vásárló ügyfelek",
+        "lapsing": "Mostanában nem vásárló ügyfelek",
         "new": "Új ügyfelek",
         "vip": "Legjobb ügyfelek",
         "abandoned_cart": "Kosarat otthagyó vásárlók",
@@ -12147,8 +12142,8 @@
       },
       "all": "minden szegmens",
       "evidence": {
-        "lapsed": "elcsendesedett = az utolsó vásárlás (vagy aktivitás) több mint {days} nappal korábbi ennél a napnál: {date}",
-        "lapsing": "ritkuló = az utolsó vásárlás óta eltelt napok száma {from} és {to} között",
+        "lapsed": "régóta nem vásárol = az utolsó vásárlás (vagy aktivitás) több mint {days} nappal korábbi ennél a napnál: {date}",
+        "lapsing": "mostanában nem vásárolt = az utolsó vásárlás óta eltelt napok száma {from} és {to} között",
         "new": "új = először az elmúlt {days} napban jelent meg, legfeljebb egy rendeléssel",
         "vip": "VIP = legalább {orders} rendelés, vagy {floor}",
         "vipFew": "kevesebb mint {min} kapcsolattartónál van költési adat, ezért csak a rendelések száma számít",
@@ -12171,7 +12166,8 @@
     "campaign": {
       "fallback": "kampány",
       "summary": {
-        "winback": "{count, plural, one {{n} elcsendesedett ügyfél visszacsábítása, aki igent mondott az e-mailre} other {{n} elcsendesedett ügyfél visszacsábítása, akik igent mondtak az e-mailre}}",
+        "winback": "{count, plural, one {{n} régóta nem vásárló ügyfél visszacsábítása, aki igent mondott az e-mailre} other {{n} régóta nem vásárló ügyfél visszacsábítása, akik igent mondtak az e-mailre}}",
+        "winbackEarlier": "{count, plural, one {{n} régóta nem vásárló ügyfél visszacsábítása, aki igent mondott az e-mailre} other {{n} régóta nem vásárló ügyfél visszacsábítása, akik igent mondtak az e-mailre}}",
         "vip": "{count, plural, one {Köszönetmondás: {n} legjobb ügyfél} other {Köszönetmondás: {n} legjobb ügyfél}}",
         "cart": "{count, plural, one {Emlékeztető {n} vásárlónak, aki ezen a héten kosarat hagyott ott és igent mondott az e-mailre} other {Emlékeztető {n} vásárlónak, akik ezen a héten kosarat hagytak ott és igent mondtak az e-mailre}}"
       },
@@ -12252,7 +12248,7 @@
       "canEver": "legfeljebb ennyi mérhető valaha: {recipients} (törölve: {erased}); az ítélethez ennyi kell: {min}",
       "compared": "{bought}, szemben ezzel: {returned} / {measured} ({group}, akiknek nem írhattam, {rate}); {lift} pont (segített-küszöb: {helped}, visszaütés-küszöb: {backfired})",
       "group": {
-        "winback": "elcsendesedett ügyfelek",
+        "winback": "régóta nem vásárló ügyfelek",
         "vip": "legjobb ügyfelek"
       },
       "notRandom": "nem véletlenszerű: az összehasonlító csoport soha nem mondott igent az e-mailre, így nem csak az e-mailben különböznek",

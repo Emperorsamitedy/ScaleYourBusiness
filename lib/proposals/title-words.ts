@@ -45,6 +45,7 @@ const UNNAMED_SUPPLIER = englishStock().tr("lead.yourSupplier");
 const campaigns = sayer("customersWords", [
   "campaign.fallback",
   "campaign.summary.winback",
+  "campaign.summary.winbackEarlier",
   "campaign.summary.vip",
   "campaign.summary.cart",
 ]);
@@ -316,7 +317,16 @@ export function titleIn(
   const stored = typeof action?.summary === "string" ? action.summary.trim() : "";
   if (stored === "") return null;
   const detail = record(action?.detail);
-  const summary = wholeTitle(stored, detail);
+  const whole = wholeTitle(stored, detail);
+  // How a win-back was worded once: said in today's words, in English too.
+  const once = campaigns.parse(whole);
+  const summary =
+    once?.key === "campaign.summary.winbackEarlier"
+      ? words("en", "customersWords")("campaign.summary.winback", {
+          count: Number(once.values.n),
+          n: String(once.values.n),
+        })
+      : whole;
   // A platform is stored by its code ("cut for instagram"): said by its name.
   if (locale === "en") {
     return summary.replace(/(, cut for )([a-z][a-z_ ]*)$/, (_, cut: string, channel: string) =>

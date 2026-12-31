@@ -23,7 +23,6 @@ import {
   rate,
   siteFindings,
   speedEuro,
-  toDiagnosisFindings,
   vitalSeverity,
 } from "./findings";
 import {
@@ -34,6 +33,7 @@ import {
   pageLinks,
   showsPrice,
 } from "./links";
+import { toDiagnosisFindings } from "./plain";
 import {
   PAGESPEED_CAPS,
   PageSpeedError,
@@ -553,8 +553,11 @@ describe("P5-13 / rule 25 — the € figure", () => {
       expect(f.kind).toBe("measured");
       expect(["critical", "high", "medium"]).toContain(f.severity);
     }
-    const speed = report.find((f) => /main content takes/.test(f.title));
-    expect(speed?.detail).toMatch(/about 72 EUR to 288 EUR a month at stake/);
-    expect(report.find((f) => /broken/.test(f.title))?.detail).toMatch(/not computed/);
+    const speed = report.find((f) => /is slow on a phone: make it faster$/.test(f.title));
+    expect(speed?.detail).toMatch(/About 72 EUR to 288 EUR a month at stake/);
+    // Without a figure of its own it says nothing about money, rather than why not.
+    const broken = report.find((f) => /goes to a missing page$/.test(f.title));
+    expect(broken?.detail).toMatch(/The link leads to /);
+    expect(broken?.detail).not.toMatch(/computed|Threshold/);
   });
 });
