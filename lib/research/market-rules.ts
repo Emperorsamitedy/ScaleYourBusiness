@@ -277,6 +277,9 @@ export function isBlocked(raw: string): boolean {
 
 const FIELD = /^[ \t*-]*(KIND|NAME|WHERE|SCOPE|SEEN|HOW)\**[ \t]*:\**[ \t]*(.*)$/;
 
+const itemStarts = (whole: string): number[] =>
+  [...whole.matchAll(/^[ \t#*]*ITEM\b.*$/gm)].map((m) => m.index);
+
 /**
  * Pure: the answer's items, each with the quotes the search attached to its
  * own lines. The answer comes in pieces of text, a quoted piece carrying its
@@ -286,7 +289,7 @@ export function readClaims(
   pieces: readonly { text: string; cited: readonly MarketCitation[] }[],
 ): MarketClaim[] {
   const whole = pieces.map((p) => p.text).join("");
-  const starts = [...whole.matchAll(/^[ \t#*]*ITEM\b.*$/gm)].map((m) => m.index);
+  const starts = itemStarts(whole);
   return starts.map((start, i) => {
     const end = starts[i + 1] ?? whole.length;
     const fields: Record<string, string> = {};
@@ -336,6 +339,20 @@ export function nameStands(name: string, text: string): boolean {
     return plain.some((p) => p.startsWith(stem));
   }).length;
   return found >= Math.ceil((telling.length * 2) / 3);
+}
+
+/** Pure: an answer that stopped midway, less the item it stopped in; null when no item is whole. */
+export function withoutLastItem<P extends { text: string }>(pieces: readonly P[]): P[] | null {
+  const starts = itemStarts(pieces.map((p) => p.text).join(""));
+  if (starts.length < 2) return null;
+  let left = starts.at(-1)!;
+  const kept: P[] = [];
+  for (const p of pieces) {
+    if (left <= 0) break;
+    kept.push(p.text.length > left ? { ...p, text: p.text.slice(0, left) } : p);
+    left -= p.text.length;
+  }
+  return kept;
 }
 
 /** What turns a direction round when it stands just before it ("isn't rising", "nem terjed"). */

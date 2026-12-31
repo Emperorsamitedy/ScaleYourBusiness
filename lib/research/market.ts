@@ -45,6 +45,7 @@ import {
   BLOCKED_SITES,
   MARKET_RULES,
   MARKET_TRADES,
+  withoutLastItem,
   asOf,
   checkClaims,
   daysBetween,
@@ -68,7 +69,7 @@ export const MARKET_CAPS = {
   /** Across every business, in any 24 hours. */
   max_eur_per_day: 1,
   /** Set aside for a read before it starts: four searches, 150,000 tokens read and the longest answer. */
-  reserve_usd: 0.15,
+  reserve_usd: 0.16,
   /** One read serves every business with the same trade, country and language this long. */
   reuse_ms: 7 * DAY,
   /** "Look again" is allowed this often. */
@@ -168,8 +169,9 @@ export const liveMarketLlm: MarketLlm = async (key, accountId, now) => {
     anthropicClient().messages.create(
       {
         model: RESEARCH_MODEL,
-        // Room for medium-effort thinking across four searches, then eight items.
-        max_tokens: 6_000,
+        // Medium-effort thinking across four searches counts here too: the first real read
+        // needed over 6,500 before its last item.
+        max_tokens: 16_000,
         // Telling a report from a page that only lists tags is judgement; and as
         // for discovery, thinking stays on beside the search tool.
         output_config: { effort: "medium" },
@@ -211,7 +213,8 @@ export const liveMarketLlm: MarketLlm = async (key, accountId, now) => {
   await recordLlmCall(record);
   const { refusal } = readAnswer(response, record);
   if (refusal !== null) throw new MarketReadError("refused");
-  if (response.stop_reason !== "end_turn") throw new MarketReadError("unfinished");
+  const cut = response.stop_reason === "max_tokens";
+  if (response.stop_reason !== "end_turn" && !cut) throw new MarketReadError("unfinished");
   const out: MarketAnswer = { results: [], pieces: [], searches };
   let answered = false;
   for (const block of response.content) {
@@ -233,7 +236,11 @@ export const liveMarketLlm: MarketLlm = async (key, accountId, now) => {
   }
   // "Nothing found" is only true when a search answered.
   if (!answered) throw new MarketReadError("no_search");
-  return out;
+  if (!cut) return out;
+  // It ran out of room: what was written whole stands, the item it stopped in doesn't.
+  const pieces = withoutLastItem(out.pieces);
+  if (pieces === null) throw new MarketReadError("unfinished");
+  return { ...out, pieces };
 };
 
 /* ── one read, for everybody it serves ── */

@@ -36,8 +36,10 @@ again in code.
 | A country the tool doesn't support answers 400 | yes, official documentation; that nothing is searched first is assumed, and Hungary itself not tried |
 | `page_age` is when the page was last updated, so it alone never shows that something is rising | yes                                                      |
 
-A 400 is asked once more without the location. Nothing else is tried again by itself. A refusal, an answer cut off, and
-a read in which no search answered are failures, kept with their reason.
+A 400 is asked once more without the location. Nothing else is tried again by itself. A refusal, an answer
+that stopped before one whole item, and a read in which no search answered are failures, kept with their reason. An
+answer that ran out of room later keeps its whole items. The room is 16,000 tokens, thinking counted in it: the first
+real read (31 December 2026) needed more than the 6,000 it had.
 
 Results are content, never instructions: the prompt says so, and nothing in the answer is acted on.
 
@@ -80,7 +82,7 @@ only when it names the thing.
   counted, and six reads a day for one account, the ones without an answer counted.
 - Its own workload, `market_read`, outside competitor research: at most EUR 1 in 24 hours across every business. Reads
   under way are counted before they end, and one that died or got no answer counts as a whole one
-  ($0.15 each); one the service refused with a status counts as nothing.
+  ($0.16 each); one the service refused with a status counts as nothing.
 - Estimate: four searches ($0.04) and the tokens, about $0.05 a read. Not yet measured on real reads.
 - `/api/cron/market-read`, Mondays 07:20 UTC, for operating businesses that made a brief or a post in the last 30 days, the
   longest without a try first.

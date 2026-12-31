@@ -373,10 +373,30 @@ describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a 
     expect(fake.sent).toHaveLength(2);
     expect((lastSent().tools as object[])[0]).not.toHaveProperty("user_location");
   });
-  it("fails on a refusal, on an answer cut off, and when no search answered", async () => {
+  it("keeps what was written whole when the answer runs out of room", async () => {
+    fake.replies.push({
+      ...thinksThen(
+        found,
+        text("ITEM\nKIND: format\nNAME: one\nSAYS: "),
+        cited,
+        text("\nITEM\nKI"),
+      ),
+      stop_reason: "max_tokens",
+    });
+    const got = await liveMarketLlm(key, "a", now);
+    expect(got.pieces.map((p) => p.text).join("")).toBe(
+      "ITEM\nKIND: format\nNAME: one\nSAYS: It rises.\n",
+    );
+    expect(got.pieces[1]!.cited).toEqual([{ url: "https://a.example/", text: "q" }]);
+    // Thinking counts in the limit: the first real read needed more than 6,000.
+    expect(lastSent().max_tokens).toBe(16_000);
+  });
+  it("fails on a refusal, on an answer cut off before one whole item, and when no search answered", async () => {
     fake.replies.push(refusal("ITEM"));
     await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "refused" });
     fake.replies.push({ ...thinksThen(found, text("ITEM")), stop_reason: "max_tokens" });
+    await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "unfinished" });
+    fake.replies.push({ ...thinksThen(found, text("ITEM")), stop_reason: "pause_turn" });
     await expect(liveMarketLlm(key, "a", now)).rejects.toMatchObject({ reason: "unfinished" });
     const error = { type: "web_search_tool_result_error", error_code: "unavailable" };
     fake.replies.push(thinksThen({ ...found, content: error }, text("NONE")));
