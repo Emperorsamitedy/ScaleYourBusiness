@@ -31,7 +31,15 @@ export interface LedgerWords {
 const LW = (): LedgerWords => ({ tr: englishTr("ledgerWords"), locale: "en" });
 
 export type LedgerKind =
-  "proposed" | "withheld" | "approved" | "declined" | "expired" | "ran" | "measured" | "superseded";
+  | "proposed"
+  | "withheld"
+  | "approved"
+  | "declined"
+  | "expired"
+  | "ran"
+  | "measured"
+  | "superseded"
+  | "report";
 
 /** The tabs, in the order the screen shows them. */
 export const LEDGER_FILTERS = ["everything", "decisions", "ran", "measured", "facts"] as const;
@@ -99,6 +107,10 @@ export interface LedgerRow {
   quote?: string | null;
   waiting?: boolean;
   runsAt?: number | null;
+  /** Where the line itself opens (a report). */
+  href?: string;
+  /** How far a report still being written is. */
+  percent?: number | null;
 }
 
 /** Postgres prints "2026-10-17 15:20:35.26+00"; make it ISO before parsing. */
@@ -412,6 +424,32 @@ export function factRow(f: LedgerFact, w: LedgerWords = LW()): LedgerRow {
     actor: actor ? tr(`actor.${actor}`) : f.by.replace(/_/g, " "),
     note: tr("note.kept"),
     tone: null,
+  };
+}
+
+/** A report as the record lists it (lib/report/runs): written, or still being written. */
+export interface LedgerReport {
+  id: string;
+  at: string;
+  version: number;
+  percent: number | null;
+}
+
+export function reportRow(r: LedgerReport, w: LedgerWords = LW()): LedgerRow {
+  const { tr } = w;
+  return {
+    key: `report:${r.id}`,
+    kind: "report",
+    at: parseTs(r.at),
+    timed: true,
+    title: r.version > 1 ? tr("report.version", { version: r.version }) : tr("report.first"),
+    ref: tr("ref.report", { id: r.id.slice(0, 8) }),
+    detail: null,
+    actor: tr("actor.syb"),
+    note: r.percent === null ? tr("note.done") : tr("note.writing", { percent: r.percent }),
+    tone: null,
+    href: "/report",
+    percent: r.percent,
   };
 }
 

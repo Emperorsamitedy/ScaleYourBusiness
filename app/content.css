@@ -554,6 +554,17 @@ main.ct-screen a.ct-pick:hover {
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
+.ct-screen .ct-goal-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  margin-left: auto;
+}
+.ct-screen .ct-goal-list .ct-form {
+  flex: 1 1 100%;
+  margin-top: 0;
+}
 .ct-screen .ct-suggest {
   display: flex;
   flex-direction: column;

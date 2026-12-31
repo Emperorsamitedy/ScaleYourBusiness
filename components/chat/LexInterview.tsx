@@ -55,6 +55,7 @@ import { SiteProducts } from "../intake/SiteProducts";
 import { FindChoice } from "../intake/controls/Find";
 import { filledFrom, suggestAnswer, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
+import { choiceWords } from "../intake/reconcile-words";
 import { INTAKE_ERROR_CODES } from "../intake/words";
 import { partialDate } from "../../lib/i18n/format";
 import type { CellGap } from "../../lib/intake/basis";
@@ -815,10 +816,10 @@ function Reconcile({
       <p className="lxi-meta">{finding.message}</p>
       <p className="lxi-row">
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("confirm")}>
-          {it("reconcile.confirm")}
+          {it(`reconcile.${choiceWords(finding.rule_id).confirm}`)}
         </button>
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("fix")}>
-          {it("reconcile.fix")}
+          {it(`reconcile.${choiceWords(finding.rule_id).fix}`)}
         </button>
       </p>
     </div>

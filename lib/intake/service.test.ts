@@ -734,6 +734,51 @@ describe("P0-82..84 — reconcile panel service", () => {
     expect((row[0]?.resolution as { method: string }).method).toBe("owner_corrected");
   });
 
+  // Levi's list of 30 December, point 6.
+  it("a product that costs 0: entering what it costs asks that one field again, and nothing else", async () => {
+    const [lamp] = await db
+      .insert(offers)
+      .values({ profile_id: profileId, kind: "physical" })
+      .returning();
+    const key = `offers.${lamp!.id}.cost_to_deliver`;
+    const at = isoDateTime(new Date().toISOString());
+    for (const [field, value] of [
+      ["offers", { entity_ids: [lamp!.id] }],
+      [`offers.${lamp!.id}.name`, "Cube lamp"],
+      [`offers.${lamp!.id}.price`, { amount_minor: 2990, currency: "EUR" }],
+      [key, { amount_minor: 0, currency: "EUR" }],
+    ] as const) {
+      await writeField(
+        profileId,
+        createField<unknown>({
+          id: fieldId(field),
+          value,
+          status: "answered",
+          confidence: 0.75,
+          source: { kind: "owner_input" },
+          observed_at: at,
+          recorded_at: at,
+        }),
+      );
+    }
+    const finding = (await getIntakeState(accountId, profileId)).findings.find(
+      (f) => f.rule_id === "product_costs_nothing",
+    );
+    expect(finding).toMatchObject({ kind: "implausible", question_ids: ["3.1"] });
+    expect(finding!.message).toContain("Cube lamp");
+
+    const res = await reconcileFinding(accountId, profileId, finding!.id, "fix");
+    expect(res.reopened).toEqual([key]);
+    expect(res.state.question?.id).toBe(key);
+    const rows = await db
+      .select({ key: fieldRecords.field_key, status: fieldRecords.status })
+      .from(fieldRecords)
+      .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
+    const statusOf = (k: string) => rows.find((r) => r.key === k)?.status;
+    expect(statusOf(key)).toBe("unasked");
+    expect(statusOf(`offers.${lamp!.id}.price`)).toBe("answered");
+  });
+
   it("refuses to reconcile a finding that is not open (P0-84 guard)", async () => {
     await expect(
       reconcileFinding(accountId, profileId, crypto.randomUUID(), "confirm"),

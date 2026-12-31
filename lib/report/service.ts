@@ -82,6 +82,9 @@ import { diffReports } from "../diagnosis/diff";
 import { registerLeaks } from "../diagnosis/leaks";
 import type { PricedGap } from "../diagnosis/priced-gaps";
 import { priceGaps } from "../diagnosis/priced-gaps";
+import { runValidationForWrite } from "../validation/engine";
+import type { ReportStep, RunningReport } from "./run-progress";
+import { finishRun, moveRun, runningReport, startRun } from "./runs";
 
 /** A finding's key across versions: its area and its title, normalised. */
 function findingKey(f: { area?: string; title: string; severity: string }): DiffableFinding {
@@ -139,6 +142,16 @@ export class ReportError extends Error {
     super(message);
     this.name = "ReportError";
     this.status = status;
+  }
+}
+
+/** A report is being written for this business already: the caller shows that one. */
+export class ReportBeingWritten extends ReportError {
+  readonly running: RunningReport | null;
+  constructor(running: RunningReport | null) {
+    super("your report is being written already", 409);
+    this.name = "ReportBeingWritten";
+    this.running = running;
   }
 }
 
@@ -401,6 +414,10 @@ export async function generateReport(args: {
   if (existing && existing.snapshot_id === snapshot.id) {
     return { report: await viewOf(existing), fresh: false };
   }
+  // Asked for again while it is being written (the page was left and opened
+  // again): never a second one beside it, and nothing counted against the day.
+  const going = await runningReport(args.profileId);
+  if (going) throw new ReportBeingWritten(going);
   // The multi-market spec §B.4: a plan's AI allowance is a hard cap.
   try {
     await assertWithinQuota(args.accountId, args.profileId, "llm_tokens");
@@ -424,7 +441,44 @@ export async function generateReport(args: {
     );
   }
 
+  const runId = await startRun(args.profileId);
+  if (runId === null) throw new ReportBeingWritten(await runningReport(args.profileId));
+  try {
+    const report = await writeReport({
+      ...args,
+      locale,
+      snapshotId: snapshot.id,
+      existing: existing ?? null,
+      onStep: (step) => moveRun(runId, step),
+    });
+    await finishRun(runId, "done", report.id);
+    return { report, fresh: true };
+  } catch (error) {
+    // The run's own row must never hide why it failed.
+    await finishRun(runId, "failed").catch(() => undefined);
+    throw error;
+  }
+}
+
+/** The report itself, step by step: each step is said as it begins. */
+async function writeReport(args: {
+  accountId: string;
+  profileId: string;
+  findingsLlm?: DiagnosisLlm;
+  recommendationsLlm?: RecommendationsLlm;
+  locale: AppLocale;
+  snapshotId: string;
+  /** The report before this one. */
+  existing: typeof diagnosisReports.$inferSelect | null;
+  onStep: (step: ReportStep) => Promise<void>;
+}): Promise<ReportView> {
+  const { locale, existing } = args;
+  // A product said to cost nothing is asked about again (lib/validation/rules),
+  // also when it was answered before that question existed.
+  await runValidationForWrite(args.profileId, "offers.", ["product_costs_nothing"]);
+
   // The expensive part — findings, then recommendations addressing them.
+  await args.onStep("findings");
   const diagnosis = await runDiagnosis({
     accountId: args.accountId,
     profileId: args.profileId,
@@ -435,7 +489,7 @@ export async function generateReport(args: {
   // from the audit the snapshot's presence.site_audit fact names, each
   // citing that fact (P1-24), marked measured, severest first with the rest.
   // What the diagnosis already says of the website isn't said a second time.
-  const view = await readSnapshot(snapshot.id);
+  const view = await readSnapshot(args.snapshotId);
   let findings = diagnosis.findings;
   try {
     const measured = await siteFindingsForReport(
@@ -472,6 +526,7 @@ export async function generateReport(args: {
     );
   }
 
+  await args.onStep("recommendations");
   const recs = await runRecommendations({
     accountId: args.accountId,
     profileId: args.profileId,
@@ -480,6 +535,7 @@ export async function generateReport(args: {
     ...(args.recommendationsLlm ? { llm: args.recommendationsLlm } : {}),
   });
 
+  await args.onStep("writing");
   // The deterministic parts — economics and gaps, from the same snapshot.
   const [acct] = await db
     .select({ currency: accounts.reporting_currency })
@@ -489,7 +545,7 @@ export async function generateReport(args: {
   // Rule 11: where a connector superseded the owner's figure, carry both.
   const economics: EconomicsResult = {
     ...computeEconomics(view, acct?.currency ?? "EUR"),
-    stated_vs_measured: await statedVsMeasured(snapshot.id),
+    stated_vs_measured: await statedVsMeasured(args.snapshotId),
   };
 
   const completeness = await computeCompleteness(args.profileId);
@@ -576,7 +632,7 @@ export async function generateReport(args: {
     .insert(diagnosisReports)
     .values({
       profile_id: args.profileId,
-      snapshot_id: snapshot.id,
+      snapshot_id: args.snapshotId,
       summary: diagnosis.summary,
       completeness: String(diagnosis.completeness),
       cost_eur: String(diagnosis.cost_eur + recs.cost_eur),
@@ -622,7 +678,7 @@ export async function generateReport(args: {
   );
 
   await recordFunnelEvent(args.profileId, "funnel_report_delivered");
-  return { report: await viewOf(row), fresh: true };
+  return viewOf(row);
 }
 
 /**

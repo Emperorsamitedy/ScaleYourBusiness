@@ -126,13 +126,6 @@ function useRead<T>(url: string): T | null {
   return data;
 }
 
-function pickIdOf(o: SimOption): PickId {
-  if (o.kind === "email") return `email:${o.segment}`;
-  if (o.kind === "content") return "content";
-  if (o.change === "new") return "ads:new";
-  return `ads:${o.campaign_ref}:${o.change}`;
-}
-
 function resolve(
   id: PickId,
   shares: Record<string, number>,

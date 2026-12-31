@@ -57,7 +57,7 @@ export async function waitingShotList(
         eq(proposals.profile_id, profileId),
         eq(proposals.module, "content"),
         eq(proposals.status, "pending"),
-        gt(proposals.expires_at, now),
+        gt(proposals.expires_at, now.toISOString()),
       ),
     )
     .orderBy(asc(proposals.created_at));

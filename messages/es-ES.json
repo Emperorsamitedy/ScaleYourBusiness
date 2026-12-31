@@ -121,10 +121,13 @@
       "name": "Notificaciones",
       "count": "{count, plural, =0 {Notificaciones. Nada le necesita} one {Notificaciones. # asunto le necesita} many {Notificaciones. # asuntos le necesitan} other {Notificaciones. # asuntos le necesitan}}",
       "decisions": "{count, plural, one {# decisión pendiente} many {# decisiones pendientes} other {# decisiones pendientes}}",
+      "allDecisions": "{count, plural, one {Ver la decisión pendiente} many {Ver las # decisiones pendientes} other {Ver las # decisiones pendientes}}",
       "paused": "{count, plural, one {# conexión en pausa} many {# conexiones en pausa} other {# conexiones en pausa}}",
       "support": "{count, plural, one {# ticket de soporte abierto} many {# tickets de soporte abiertos} other {# tickets de soporte abiertos}}",
       "empty": "Nada le necesita.",
       "reading": "Leyendo…",
+      "reportRunning": "Se está escribiendo su informe: {percent} %",
+      "reportReady": "Su informe está listo",
       "open": "{count, plural, one {# pregunta abierta} many {# preguntas abiertas} other {# preguntas abiertas}}",
       "toConnect": "{count, plural, one {# cuenta por conectar} many {# cuentas por conectar} other {# cuentas por conectar}}",
       "asked": "Preguntada por primera vez: {date}",
@@ -621,7 +624,9 @@
       "gap": "Falta una respuesta",
       "stale": "Una respuesta puede estar desactualizada",
       "confirm": "Confirmar ambas",
-      "fix": "Cambiar una"
+      "fix": "Cambiar una",
+      "confirmOne": "De verdad no cuesta nada",
+      "fixOne": "Indicar lo que cuesta"
     },
     "tape": {
       "label": "Datos registrados, lo más reciente primero",
@@ -1189,7 +1194,9 @@
         "measured": "Lex midió",
         "superseded": "Cifra actualizada desde sus conexiones",
         "supersededYou": "Usted cambió una cifra",
-        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}"
+        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}",
+        "report": "Informe escrito",
+        "reportWriting": "Informe en curso"
       },
       "more": "y {count, plural, one {# más} many {# más} other {# más}}",
       "kept": "Las cifras anteriores se conservan.",
@@ -1410,15 +1417,23 @@
       "error": "Algo ha fallado al cargar el informe. No se pierde nada de lo que me ha contado.",
       "openingCheckout": "Abriendo el pago: el informe se paga antes de redactarlo",
       "confirming": "Esperando a que Stripe confirme su pago",
-      "reading": "Leyendo su perfil: la solicitud está en curso",
-      "readingLede": "Suele tardar alrededor de un minuto.",
+      "readingLede": "Suele tardar unos minutos. Puede salir de esta página: el informe se sigue escribiendo y la campana muestra cuánto lleva.",
       "readNow": "Leer mi perfil ahora",
       "answerMore": "Responder más antes",
       "payFailed": "no se ha podido iniciar el pago",
       "payUnreachable": "No he podido conectar con el servidor y no se ha cobrado nada; inténtelo de nuevo.",
       "notConfirmed": "Stripe aún no ha confirmado su pago. Actualice esta página dentro de un minuto: no se le volverá a cobrar, y el informe empieza en cuanto se confirme.",
       "generationFailed": "la generación ha fallado",
-      "unreachable": "No he podido conectar con el servidor; sus respuestas están a salvo. Inténtelo de nuevo."
+      "stopped": "El informe se detuvo antes de terminarse. No se ha perdido nada de lo que me contó. Inícielo de nuevo, por favor.",
+      "unreachable": "No he podido conectar con el servidor; sus respuestas están a salvo. Inténtelo de nuevo.",
+      "step": {
+        "reading": "Leyendo lo que me contó",
+        "findings": "Buscando lo que más importa",
+        "recommendations": "Pensando qué hacer al respecto",
+        "writing": "Reuniéndolo todo"
+      },
+      "percent": "{percent} %",
+      "again": "Su próximo informe"
     },
     "share": {
       "label": "Compartir este informe",
@@ -7775,7 +7790,14 @@
       "target": "meta: {value}",
       "inputLabel": "Un objetivo con sus propias palabras",
       "placeholder": "p. ej. veinte pedidos más al mes para junio",
-      "add": "Añadir objetivo"
+      "add": "Añadir objetivo",
+      "change": "Cambiar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "remove": "Quitar",
+      "removeAsk": "¿Quitar este objetivo?",
+      "removeYes": "Sí, quitar",
+      "keep": "Conservarlo"
     },
     "propose": {
       "watching": "Lex observa el negocio hasta el {day}. Después se puede planificar.",
@@ -9674,6 +9696,7 @@
   },
   "validationWords": {
     "margin_mismatch": "Me dijo que su margen bruto ronda el {stated} %. Los precios y costes de sus ofertas dan aproximadamente un {computed} %.",
+    "product_costs_nothing": "Me dijo que {which, select, several {{product} y otros productos no le cuestan} unnamed {un producto no le cuesta} other {{product} no le cuesta}} nada. Entonces cada venta cuenta como ganancia pura. Si paga por cada unidad, dígame cuánto.",
     "revenue_vs_offers": "Me dijo que sus ingresos rondan los {stated} al mes. Los precios de sus ofertas multiplicados por sus volúmenes suman aproximadamente {sum}.",
     "costs_exceed_revenue": "Sus costes mensuales suman aproximadamente {total}, más que los {revenue} de ingresos que entran, y eso con los ingresos marcados como en crecimiento.",
     "inventory_without_supplier": "Sus productos tienen existencias en almacén, pero todavía no tengo registrado ningún proveedor.",
@@ -10052,6 +10075,7 @@
       "lapsed": "caducado · nunca se ejecutó",
       "runs": "se ejecuta {clock}",
       "done": "hecho",
+      "writing": "{percent} %",
       "kept": "conservado en el registro",
       "delta": "{delta} % · {verdict}"
     },
@@ -10076,7 +10100,8 @@
       "notKnown": "desconocido"
     },
     "ref": {
-      "fact": "dato {id}"
+      "fact": "dato {id}",
+      "report": "informe {id}"
     },
     "rate": {
       "some": "{approved} aprobadas de {concluded} concluidas ({declined} rechazadas, {lapsed} caducadas; {withheld} retenidas por sus límites, no contadas) = {rate} %",
@@ -10089,6 +10114,10 @@
       "tooEarly": "{days, plural, one {# día medido} many {# días medidos} other {# días medidos}} desde el {day}: el veredicto necesita {need}",
       "revenue": "los ingresos diarios promediaron {after} en {afterDays, plural, one {el # día medido} many {los # días medidos} other {los # días medidos}} después del {day}, frente a {before} en {beforeDays, plural, one {el # día anterior} many {los # días anteriores} other {los # días anteriores}}: {delta} % (umbrales: ayudó a partir de +{helped} %, contraproducente a partir de {backfired} %)",
       "notOnRecord": "el elemento publicado no está en el registro: no hay nada que medir"
+    },
+    "report": {
+      "first": "Su primer informe",
+      "version": "Su informe, versión {version}"
     }
   },
   "emails": {
@@ -14425,6 +14454,10 @@
           "currency": {
             "title": "¿Cuánto le deja una venta?",
             "line": "Dé sus precios en la moneda en que paga sus facturas y lo calculo."
+          },
+          "zeroCost": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Me dijo que {offer} no le cuesta nada. Diga cuánto paga por unidad y lo calculo."
           }
         }
       },

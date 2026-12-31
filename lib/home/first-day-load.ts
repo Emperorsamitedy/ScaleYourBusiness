@@ -22,6 +22,7 @@ import { requestLocale } from "../i18n/server";
 import { currentPlan } from "../marketing/plan-service";
 import { planInputs } from "../marketing/plan-inputs";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
+import { confirmedKeys } from "../validation/engine";
 import type { FirstDay, FirstDayReport } from "./first-day";
 import { firstDay } from "./first-day";
 
@@ -79,7 +80,7 @@ export async function loadFirstDay(
   // One after the other: both read the current snapshot, taken once.
   const plan = await planInputs(profileId, now);
   const view = await readSnapshot((await ensureSnapshot(profileId)).id);
-  const [found, decision, running, named, held, reader] = await Promise.all([
+  const [found, decision, running, named, held, reader, costsNothing] = await Promise.all([
     report(profileId),
     firstDecision(profileId, now),
     currentPlan(profileId, now),
@@ -97,6 +98,7 @@ export async function loadFirstDay(
       )
       .limit(1),
     locale ?? requestLocale(),
+    confirmedKeys(profileId, "product_costs_nothing"),
   ]);
   return firstDay({
     locale: reader,
@@ -115,5 +117,6 @@ export async function loadFirstDay(
     decision,
     named,
     measuring: held.length > 0,
+    costs_nothing: costsNothing,
   });
 }

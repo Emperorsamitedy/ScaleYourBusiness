@@ -425,6 +425,21 @@ describe("3. what a sale leaves", () => {
     expect(free.sale!.leaves).toEqual(eur(45));
   });
 
+  it("a thing that costs 0 is asked about, never shown as pure profit, until they say it is right", () => {
+    const lamp = { ...cut, name: "Cube lamp", kind: "physical" as const, cost: eur(0) };
+    const said = { offers: [lamp], costs: [rent] };
+    const key = `offers.${rowId(1)}.cost_to_deliver`;
+    const s = saleOf(said);
+    expect(s).toMatchObject({
+      status: "ask",
+      title: { key: "sale.ask.zeroCost.title" },
+      sale: null,
+    });
+    expect(s.next.href).toContain(key);
+    const right = { ...only({ "identity.legal_name": "M" }, said), costs_nothing: new Set([key]) };
+    expect(of(run(right), "sale").sale!.leaves).toEqual(eur(45));
+  });
+
   it("a missing price is asked for", () => {
     const s = saleOf({ offers: [{ ...cut, price: null }] });
     expect(s.next.href).toContain(`offers.${rowId(1)}.price`);

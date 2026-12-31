@@ -431,6 +431,7 @@
   background: var(--sheet-ink);
 }
 .hi-k-measured .hi-dot,
+.hi-k-report .hi-dot,
 .hi-k-ran .hi-dot {
   background: var(--ok);
 }

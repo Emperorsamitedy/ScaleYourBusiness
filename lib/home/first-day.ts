@@ -165,6 +165,8 @@ export interface FirstDayInputs {
   named: readonly { platform: string; name: string; href: string }[];
   /** A connection or a file already brings in sales or bookings. */
   measuring: boolean;
+  /** The costs of 0 they were asked about and said are right, by their keys (lib/validation). */
+  costs_nothing: ReadonlySet<string>;
 }
 
 /* ── small helpers ── */
@@ -520,6 +522,21 @@ function sale(i: FirstDayInputs, e: EconomicsResult): FirstDayItem {
     return foreign
       ? asking("sale", "currency", ask(view, "3.1", `offers.${foreign.offer_id}.price`))
       : (byMargin(i, e) ?? askForSale(i, e));
+  }
+
+  // A thing they sell put down as costing 0: a sale would read as pure profit.
+  const costKey = (o: OfferEconomics) => `offers.${o.offer_id}.cost_to_deliver`;
+  const zero = average.over.find(
+    (o) =>
+      o.kind === "physical" &&
+      o.cost_to_deliver?.amount_minor === 0 &&
+      o.price.amount_minor > 0 &&
+      !i.costs_nothing.has(costKey(o)),
+  );
+  if (zero) {
+    return asking("sale", "zeroCost", ask(view, "3.1", costKey(zero)), {
+      offer: clip(zero.name, 26),
+    });
   }
 
   const { price, leaves } = average;

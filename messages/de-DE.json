@@ -121,10 +121,13 @@
       "name": "Benachrichtigungen",
       "count": "{count, plural, =0 {Benachrichtigungen. Nichts braucht Sie} one {Benachrichtigungen. # Sache braucht Sie} other {Benachrichtigungen. # Sachen brauchen Sie}}",
       "decisions": "{count, plural, one {# Entscheidung wartet} other {# Entscheidungen warten}}",
+      "allDecisions": "{count, plural, one {Die offene Entscheidung ansehen} other {Alle # offenen Entscheidungen ansehen}}",
       "paused": "{count, plural, one {# Verbindung pausiert} other {# Verbindungen pausiert}}",
       "support": "{count, plural, one {# Support-Ticket offen} other {# Support-Tickets offen}}",
       "empty": "Nichts braucht Sie.",
       "reading": "Wird gelesen…",
+      "reportRunning": "Ihr Bericht wird geschrieben: {percent} %",
+      "reportReady": "Ihr Bericht ist fertig",
       "open": "{count, plural, one {# offene Frage} other {# offene Fragen}}",
       "toConnect": "{count, plural, one {# Konto zu verbinden} other {# Konten zu verbinden}}",
       "asked": "Zuerst gefragt: {date}",
@@ -621,7 +624,9 @@
       "gap": "Eine Antwort fehlt",
       "stale": "Eine Antwort ist möglicherweise veraltet",
       "confirm": "Beide bestätigen",
-      "fix": "Eine ändern"
+      "fix": "Eine ändern",
+      "confirmOne": "Es kostet wirklich nichts",
+      "fixOne": "Kosten eingeben"
     },
     "tape": {
       "label": "Erfasste Fakten, neueste zuerst",
@@ -998,15 +1003,23 @@
       "error": "Beim Laden des Berichts ist etwas schiefgelaufen. Nichts von dem, was Sie mir gesagt haben, ist verloren.",
       "openingCheckout": "Die Bezahlseite wird geöffnet: der Bericht wird bezahlt, bevor er geschrieben wird",
       "confirming": "Warten auf die Bestätigung Ihrer Zahlung durch Stripe",
-      "reading": "Ihr Profil wird gelesen: die Anfrage läuft",
-      "readingLede": "Das dauert meist etwa eine Minute.",
+      "readingLede": "Das dauert meist ein paar Minuten. Sie können diese Seite verlassen: Der Bericht wird weitergeschrieben, und die Glocke zeigt, wie weit er ist.",
       "readNow": "Mein Profil jetzt lesen",
       "answerMore": "Erst mehr beantworten",
       "payFailed": "die Zahlung konnte nicht gestartet werden",
       "payUnreachable": "Ich konnte den Server nicht erreichen. Nichts wurde abgebucht; versuchen Sie es erneut.",
       "notConfirmed": "Stripe hat Ihre Zahlung noch nicht bestätigt. Laden Sie diese Seite in einer Minute neu: Es wird nichts doppelt abgebucht, und der Bericht beginnt, sobald die Zahlung bestätigt ist.",
       "generationFailed": "die Erstellung ist fehlgeschlagen",
-      "unreachable": "Ich konnte den Server nicht erreichen. Ihre Antworten sind sicher; versuchen Sie es erneut."
+      "stopped": "Der Bericht wurde abgebrochen, bevor er fertig war. Nichts von dem, was Sie mir gesagt haben, ist verloren. Bitte starten Sie ihn noch einmal.",
+      "unreachable": "Ich konnte den Server nicht erreichen. Ihre Antworten sind sicher; versuchen Sie es erneut.",
+      "step": {
+        "reading": "Ich lese, was Sie mir gesagt haben",
+        "findings": "Ich suche, was am wichtigsten ist",
+        "recommendations": "Ich überlege, was zu tun ist",
+        "writing": "Ich stelle alles zusammen"
+      },
+      "percent": "{percent} %",
+      "again": "Ihr nächster Bericht"
     },
     "share": {
       "label": "Diesen Bericht teilen",
@@ -2288,7 +2301,9 @@
         "measured": "Lex hat gemessen",
         "superseded": "Zahl aus Ihren Verbindungen aktualisiert",
         "supersededYou": "Sie haben eine Zahl geändert",
-        "supersededMany": "{count, plural, one {# Zahl aktualisiert} other {# Zahlen aktualisiert}}"
+        "supersededMany": "{count, plural, one {# Zahl aktualisiert} other {# Zahlen aktualisiert}}",
+        "report": "Bericht geschrieben",
+        "reportWriting": "Bericht wird geschrieben"
       },
       "more": "und {count, plural, one {# weitere} other {# weitere}}",
       "kept": "Die alten Zahlen bleiben erhalten.",
@@ -7775,7 +7790,14 @@
       "target": "Zielwert {value}",
       "inputLabel": "Ein Ziel in Ihren eigenen Worten",
       "placeholder": "z. B. zwanzig Bestellungen mehr im Monat bis Juni",
-      "add": "Ziel hinzufügen"
+      "add": "Ziel hinzufügen",
+      "change": "Ändern",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "remove": "Entfernen",
+      "removeAsk": "Dieses Ziel entfernen?",
+      "removeYes": "Ja, entfernen",
+      "keep": "Behalten"
     },
     "propose": {
       "watching": "Lex beobachtet das Unternehmen bis {day}. Danach kann geplant werden.",
@@ -9674,6 +9696,7 @@
   },
   "validationWords": {
     "margin_mismatch": "Sie haben mir gesagt, Ihre Bruttomarge liege bei etwa {stated} %. Aus Ihren Angebotspreisen und Kosten ergeben sich etwa {computed} %.",
+    "product_costs_nothing": "Sie haben mir gesagt, dass {which, select, several {{product} und andere Produkte Sie nichts kosten} unnamed {ein Produkt Sie nichts kostet} other {{product} Sie nichts kostet}}. Dann zählt jeder Verkauf als reiner Gewinn. Wenn Sie für jedes Stück etwas zahlen, sagen Sie mir bitte, wie viel.",
     "revenue_vs_offers": "Sie haben mir gesagt, der Umsatz liege bei etwa {stated} im Monat. Die Preise Ihrer Angebote mal die Mengen ergeben zusammen etwa {sum}.",
     "costs_exceed_revenue": "Ihre monatlichen Kosten summieren sich auf etwa {total}, mehr als die {revenue}, die hereinkommen, obwohl der Umsatz als wachsend markiert ist.",
     "inventory_without_supplier": "Ihre Produkte haben Lagerbestand, aber ich habe noch keinen Lieferanten erfasst.",
@@ -10052,6 +10075,7 @@
       "lapsed": "abgelaufen · nie ausgeführt",
       "runs": "wird um {clock} ausgeführt",
       "done": "erledigt",
+      "writing": "{percent} %",
       "kept": "in der Akte behalten",
       "delta": "{delta} % · {verdict}"
     },
@@ -10076,7 +10100,8 @@
       "notKnown": "nicht bekannt"
     },
     "ref": {
-      "fact": "Fakt {id}"
+      "fact": "Fakt {id}",
+      "report": "Bericht {id}"
     },
     "rate": {
       "some": "{approved} freigegeben von {concluded} abgeschlossenen ({declined} abgelehnt, {lapsed} abgelaufen; {withheld} durch Ihre Grenzen zurückgehalten, nicht gezählt) = {rate} %",
@@ -10089,6 +10114,10 @@
       "tooEarly": "{days, plural, one {# gemessener Tag} other {# gemessene Tage}} seit {day}: das Urteil braucht {need, plural, one {# Tag} other {# Tage}}",
       "revenue": "der Tagesumsatz lag im Schnitt bei {after} über {afterDays, plural, one {den # gemessenen Tag} other {die # gemessenen Tage}} nach {day}, gegenüber {before} über {beforeDays, plural, one {den # Tag} other {die # Tage}} davor: {delta} % (Schwellen: geholfen ab +{helped} %, geschadet ab {backfired} %)",
       "notOnRecord": "der veröffentlichte Beitrag ist nicht in der Akte: nichts zu messen"
+    },
+    "report": {
+      "first": "Ihr erster Bericht",
+      "version": "Ihr Bericht, Version {version}"
     }
   },
   "emails": {
@@ -14425,6 +14454,10 @@
           "currency": {
             "title": "Was bleibt Ihnen von einem Verkauf?",
             "line": "Nennen Sie Ihre Preise in der Währung Ihrer Rechnungen, dann rechne ich es aus."
+          },
+          "zeroCost": {
+            "title": "Was bleibt Ihnen von einem Verkauf?",
+            "line": "Sie haben gesagt, dass {offer} Sie nichts kostet. Sagen Sie, was Sie für ein Stück zahlen, dann rechne ich es aus."
           }
         }
       },

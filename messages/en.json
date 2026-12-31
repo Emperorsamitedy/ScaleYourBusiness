@@ -121,10 +121,13 @@
       "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Nothing needs you} one {Notifications. # thing needs you} other {Notifications. # things need you}}",
       "decisions": "{count, plural, one {# decision waiting} other {# decisions waiting}}",
+      "allDecisions": "{count, plural, one {See the decision waiting} other {See all # decisions waiting}}",
       "paused": "{count, plural, one {# connection paused} other {# connections paused}}",
       "support": "{count, plural, one {# support ticket open} other {# support tickets open}}",
       "empty": "Nothing needs you.",
       "reading": "Reading…",
+      "reportRunning": "Your report is being written: {percent}%",
+      "reportReady": "Your report is ready",
       "open": "{count, plural, one {# open question} other {# open questions}}",
       "toConnect": "{count, plural, one {# account to connect} other {# accounts to connect}}",
       "asked": "First asked {date}",
@@ -621,7 +624,9 @@
       "gap": "An answer is missing",
       "stale": "An answer may be out of date",
       "confirm": "Confirm both",
-      "fix": "Change one"
+      "fix": "Change one",
+      "confirmOne": "It really costs nothing",
+      "fixOne": "Enter what it costs"
     },
     "tape": {
       "label": "Facts on file, newest first",
@@ -998,15 +1003,23 @@
       "error": "Something went wrong loading the report. Nothing you told me is lost.",
       "openingCheckout": "Opening checkout: the report is paid for before it is written",
       "confirming": "Waiting for Stripe to confirm your payment",
-      "reading": "Reading your profile: the request is running",
-      "readingLede": "This usually takes about a minute.",
+      "readingLede": "This usually takes a few minutes. You can leave this page: the report goes on being written, and the bell shows how far it is.",
       "readNow": "Read my profile now",
       "answerMore": "Answer more first",
       "payFailed": "payment could not be started",
       "payUnreachable": "I couldn't reach the server. Nothing was charged; try again.",
       "notConfirmed": "Stripe hasn't confirmed your payment yet. Refresh this page in a minute: you won't be charged again, and the report starts once it's confirmed.",
       "generationFailed": "generation failed",
-      "unreachable": "I couldn't reach the server. Your answers are safe; try again."
+      "stopped": "The report stopped before it was finished. Nothing you told me is lost. Please start it again.",
+      "unreachable": "I couldn't reach the server. Your answers are safe; try again.",
+      "step": {
+        "reading": "Reading what you told me",
+        "findings": "Finding what matters most",
+        "recommendations": "Working out what to do about it",
+        "writing": "Putting it all together"
+      },
+      "percent": "{percent}%",
+      "again": "Your next report"
     },
     "share": {
       "label": "Share this report",
@@ -2288,7 +2301,9 @@
         "measured": "Lex measured",
         "superseded": "Figure updated from your connections",
         "supersededYou": "You changed a figure",
-        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}"
+        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}",
+        "report": "Report written",
+        "reportWriting": "Report being written"
       },
       "more": "and {count, plural, one {# more} other {# more}}",
       "kept": "The old figures are kept.",
@@ -7775,7 +7790,14 @@
       "target": "target {value}",
       "inputLabel": "A goal in your own words",
       "placeholder": "e.g. twenty more orders a month by June",
-      "add": "Add goal"
+      "add": "Add goal",
+      "change": "Change",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeAsk": "Remove this goal?",
+      "removeYes": "Yes, remove",
+      "keep": "Keep it"
     },
     "propose": {
       "watching": "Lex is watching the business until {day}. Plans can start after that.",
@@ -9674,6 +9696,7 @@
   },
   "validationWords": {
     "margin_mismatch": "You told me your gross margin is about {stated}%. Your offer prices and costs work out to about {computed}%.",
+    "product_costs_nothing": "You told me {which, select, several {{product} and other products cost} unnamed {a product costs} other {{product} costs}} you nothing. Then every sale counts as pure profit. If you pay for each one, tell me how much.",
     "revenue_vs_offers": "You told me revenue is about {stated} a month. Your offers' prices times volumes add up to about {sum}.",
     "costs_exceed_revenue": "Your monthly costs add up to about {total}, more than the {revenue} coming in, while revenue is marked as growing.",
     "inventory_without_supplier": "Your products hold inventory, but I have no supplier recorded yet.",
@@ -10052,6 +10075,7 @@
       "lapsed": "lapsed · never ran",
       "runs": "runs {clock}",
       "done": "done",
+      "writing": "{percent}%",
       "kept": "kept in record",
       "delta": "{delta}% · {verdict}"
     },
@@ -10076,7 +10100,8 @@
       "notKnown": "not known"
     },
     "ref": {
-      "fact": "fact {id}"
+      "fact": "fact {id}",
+      "report": "report {id}"
     },
     "rate": {
       "some": "{approved} approved of {concluded} concluded ({declined} declined, {lapsed} lapsed; {withheld} withheld by your limits, not counted) = {rate}%",
@@ -10089,6 +10114,10 @@
       "tooEarly": "{days} measured day(s) since {day}: the verdict needs {need}",
       "revenue": "daily revenue averaged {after} over the {afterDays} measured day(s) after {day}, against {before} over the {beforeDays} before: {delta}% (thresholds: helped at +{helped}%, backfired at {backfired}%)",
       "notOnRecord": "the published item is not on record: nothing to measure"
+    },
+    "report": {
+      "first": "Your first report",
+      "version": "Your report, version {version}"
     }
   },
   "emails": {
@@ -14425,6 +14454,10 @@
           "currency": {
             "title": "What does one sale leave you?",
             "line": "Give your prices in the currency you pay your bills in and I work it out."
+          },
+          "zeroCost": {
+            "title": "What does one sale leave you?",
+            "line": "You told me {offer} costs you nothing. Say what you pay for one and I work it out."
           }
         }
       },

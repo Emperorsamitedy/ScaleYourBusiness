@@ -4,14 +4,13 @@
 // as every other owner screen. A count that cannot be known is absent,
 // never a guess — the menu prints nothing beside that item.
 
-import { and, count, eq, inArray, isNull } from "drizzle-orm";
+import { and, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "../../../db";
 import {
   connections,
   diagnosisReports,
   fieldRecords,
-  goals,
   proposals,
   supportTickets,
 } from "../../../db/schema";
@@ -39,6 +38,10 @@ import { roleOf } from "../../../lib/auth/roles";
 import { loadBankWords } from "../../../lib/bank/words";
 import { type ConnectReminder, connectReminders } from "../../../lib/connectors/named-tools";
 import { requestLocale } from "../../../lib/i18n/server";
+import { liveGoals } from "../../../lib/content/goals";
+import { titleIn } from "../../../lib/proposals/title-words";
+import type { RunningReport } from "../../../lib/report/run-progress";
+import { runningReport } from "../../../lib/report/runs";
 import { planWaiting } from "../../../lib/marketing/plan-service";
 import { summarySentLately } from "../../../lib/summary/sent";
 
@@ -68,6 +71,13 @@ export interface NavCounts {
   business_type: string | null;
   watch: { day: number; of: number } | null;
   pending: number;
+  /**
+   * The first few of those decisions for the bell, each by its own sentence
+   * in the reader's language, in the queue's order: the newest first.
+   */
+  pending_first?: { id: string; title: string }[];
+  /** The report being written right now, and how far it is; null when none is. */
+  report_running?: RunningReport | null;
   /** Pending proposals per module, for Content / Website / Support. */
   by_module: Record<string, number>;
   goals: number;
@@ -159,6 +169,25 @@ async function firstOpen(
   ).slice(0, OPEN_FIRST);
 }
 
+/** Decisions the bell names one by one; the queue holds the rest. */
+const PENDING_FIRST = 5;
+
+async function firstPending(profileId: string): Promise<{ id: string; title: string }[]> {
+  const [rows, locale] = await Promise.all([
+    db
+      .select({ id: proposals.id, action: proposals.action })
+      .from(proposals)
+      .where(and(eq(proposals.profile_id, profileId), eq(proposals.status, "pending")))
+      .orderBy(desc(proposals.created_at))
+      .limit(PENDING_FIRST),
+    requestLocale(),
+  ]);
+  return rows.flatMap((r) => {
+    const title = titleIn(r.action as { summary?: unknown } | null, locale);
+    return title === null ? [] : [{ id: r.id, title }];
+  });
+}
+
 const NAME_KEY = "identity.legal_name";
 const TYPE_KEY = "identity.business_type";
 
@@ -195,13 +224,15 @@ export async function GET(): Promise<NextResponse> {
       carts,
       summarySent,
       planWaits,
+      pendingFirst,
+      reportRunning,
     ] = await Promise.all([
       db
         .select({ module: proposals.module, n: count() })
         .from(proposals)
         .where(and(eq(proposals.profile_id, profileId), eq(proposals.status, "pending")))
         .groupBy(proposals.module),
-      db.select({ n: count() }).from(goals).where(eq(goals.profile_id, profileId)),
+      liveGoals(profileId),
       current,
       Promise.all([conditions, current, measuredMetricsFor(access.account_id)]).then(
         async ([ctx, held, measured]) => {
@@ -256,6 +287,8 @@ export async function GET(): Promise<NextResponse> {
       cartsApply(access.account_id),
       access.session !== null ? summarySentLately(profileId) : null,
       planWaiting(profileId),
+      firstPending(profileId),
+      runningReport(profileId),
     ]);
     const memberships = access.session ? await membershipsFor(access.session.email) : [];
     const firstReport = await db
@@ -284,8 +317,10 @@ export async function GET(): Promise<NextResponse> {
       business_type: enumCode(idRows.find((r) => r.key === TYPE_KEY)?.value),
       watch,
       pending,
+      pending_first: pendingFirst,
+      report_running: reportRunning,
       by_module,
-      goals: Number(goalRows[0]?.n ?? 0),
+      goals: goalRows.length,
       facts: statuses.size,
       open_questions: open?.count ?? null,
       open_first: open?.first ?? [],

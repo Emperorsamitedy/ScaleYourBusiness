@@ -151,7 +151,11 @@ describe("a link is broken only for a person", () => {
 
 describe("in the report", () => {
   const fmt = (m: number, c: string) => `${m / 100} ${c}`;
-  const own = (title: string, evidence: string[], severity: DiagnosisFinding["severity"]) => ({
+  const own = (
+    title: string,
+    evidence: string[],
+    severity: DiagnosisFinding["severity"],
+  ): DiagnosisFinding => ({
     area: "operations",
     title,
     detail: "",

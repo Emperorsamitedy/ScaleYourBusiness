@@ -121,10 +121,13 @@
       "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Rien ne vous attend} one {Notifications. # point vous attend} many {Notifications. # points vous attendent} other {Notifications. # points vous attendent}}",
       "decisions": "{count, plural, one {# décision en attente} many {# décisions en attente} other {# décisions en attente}}",
+      "allDecisions": "{count, plural, one {Voir la décision en attente} many {Voir les # décisions en attente} other {Voir les # décisions en attente}}",
       "paused": "{count, plural, one {# connexion en pause} many {# connexions en pause} other {# connexions en pause}}",
       "support": "{count, plural, one {# ticket d’assistance ouvert} many {# tickets d’assistance ouverts} other {# tickets d’assistance ouverts}}",
       "empty": "Rien ne vous attend.",
       "reading": "Lecture…",
+      "reportRunning": "Votre rapport est en cours d’écriture : {percent} %",
+      "reportReady": "Votre rapport est prêt",
       "open": "{count, plural, one {# question ouverte} many {# questions ouvertes} other {# questions ouvertes}}",
       "toConnect": "{count, plural, one {# compte à connecter} many {# comptes à connecter} other {# comptes à connecter}}",
       "asked": "Posée pour la première fois : {date}",
@@ -621,7 +624,9 @@
       "gap": "Une réponse manque",
       "stale": "Une réponse est peut-être périmée",
       "confirm": "Confirmer les deux",
-      "fix": "En modifier une"
+      "fix": "En modifier une",
+      "confirmOne": "Cela ne coûte vraiment rien",
+      "fixOne": "Indiquer ce que cela coûte"
     },
     "tape": {
       "label": "Faits au dossier, plus récents d’abord",
@@ -998,15 +1003,23 @@
       "error": "Une erreur s’est produite au chargement du rapport. Rien de ce que vous m’avez dit n’est perdu.",
       "openingCheckout": "Ouverture du paiement : le rapport est payé avant d’être rédigé",
       "confirming": "En attente de la confirmation de votre paiement par Stripe",
-      "reading": "Lecture de votre profil : la demande est en cours",
-      "readingLede": "Cela prend généralement une minute environ.",
+      "readingLede": "Cela prend généralement quelques minutes. Vous pouvez quitter cette page : le rapport continue de s’écrire et la cloche montre où il en est.",
       "readNow": "Lire mon profil maintenant",
       "answerMore": "D’abord répondre à d’autres questions",
       "payFailed": "le paiement n’a pas pu être lancé",
       "payUnreachable": "Je n’ai pas pu joindre le serveur. Rien n’a été débité ; réessayez.",
       "notConfirmed": "Stripe n’a pas encore confirmé votre paiement. Actualisez cette page dans une minute : aucun second débit ne sera effectué, et le rapport démarre dès la confirmation.",
       "generationFailed": "la génération a échoué",
-      "unreachable": "Je n’ai pas pu joindre le serveur. Vos réponses sont en sécurité ; réessayez."
+      "stopped": "Le rapport s’est arrêté avant d’être terminé. Rien de ce que vous m’avez dit n’est perdu. Veuillez le relancer.",
+      "unreachable": "Je n’ai pas pu joindre le serveur. Vos réponses sont en sécurité ; réessayez.",
+      "step": {
+        "reading": "Je lis ce que vous m’avez dit",
+        "findings": "Je cherche ce qui compte le plus",
+        "recommendations": "Je réfléchis à ce qu’il faut faire",
+        "writing": "Je rassemble le tout"
+      },
+      "percent": "{percent} %",
+      "again": "Votre prochain rapport"
     },
     "share": {
       "label": "Partager ce rapport",
@@ -2288,7 +2301,9 @@
         "measured": "Lex a mesuré",
         "superseded": "Chiffre mis à jour depuis vos connexions",
         "supersededYou": "Vous avez modifié un chiffre",
-        "supersededMany": "{count, plural, one {# chiffre mis à jour} many {# chiffres mis à jour} other {# chiffres mis à jour}}"
+        "supersededMany": "{count, plural, one {# chiffre mis à jour} many {# chiffres mis à jour} other {# chiffres mis à jour}}",
+        "report": "Rapport rédigé",
+        "reportWriting": "Rapport en cours d’écriture"
       },
       "more": "et {count, plural, one {# autre} many {# autres} other {# autres}}",
       "kept": "Les anciens chiffres sont conservés.",
@@ -7775,7 +7790,14 @@
       "target": "cible {value}",
       "inputLabel": "Un objectif dans vos propres mots",
       "placeholder": "p. ex. vingt commandes de plus par mois d’ici juin",
-      "add": "Ajouter l’objectif"
+      "add": "Ajouter l’objectif",
+      "change": "Modifier",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "remove": "Retirer",
+      "removeAsk": "Retirer cet objectif ?",
+      "removeYes": "Oui, retirer",
+      "keep": "Le garder"
     },
     "propose": {
       "watching": "Lex observe l’entreprise jusqu’au {day}. La planification commence ensuite.",
@@ -9674,6 +9696,7 @@
   },
   "validationWords": {
     "margin_mismatch": "Vous m’avez dit que votre marge brute est d’environ {stated} %. Les prix et les coûts de vos offres donnent environ {computed} %.",
+    "product_costs_nothing": "Vous m’avez dit que {which, select, several {{product} et d’autres produits ne vous coûtent} unnamed {un produit ne vous coûte} other {{product} ne vous coûte}} rien. Chaque vente compte alors comme du pur bénéfice. Si vous payez chaque pièce, dites-moi combien.",
     "revenue_vs_offers": "Vous m’avez dit que votre chiffre d’affaires est d’environ {stated} par mois. Les prix de vos offres multipliés par leurs volumes donnent environ {sum}.",
     "costs_exceed_revenue": "Vos coûts mensuels s’élèvent à environ {total}, soit plus que les {revenue} qui rentrent, alors que le chiffre d’affaires est indiqué comme en croissance.",
     "inventory_without_supplier": "Vos produits ont un stock, mais je n’ai encore aucun fournisseur enregistré.",
@@ -10052,6 +10075,7 @@
       "lapsed": "expirée · jamais exécutée",
       "runs": "s’exécute à {clock}",
       "done": "terminée",
+      "writing": "{percent} %",
       "kept": "conservée au registre",
       "delta": "{delta} % · {verdict}"
     },
@@ -10076,7 +10100,8 @@
       "notKnown": "inconnu"
     },
     "ref": {
-      "fact": "fait {id}"
+      "fact": "fait {id}",
+      "report": "rapport {id}"
     },
     "rate": {
       "some": "{approved} validées sur {concluded} conclues ({declined} refusées, {lapsed} expirées ; {withheld} retenues par vos limites, non comptées) = {rate} %",
@@ -10089,6 +10114,10 @@
       "tooEarly": "{days, plural, one {# jour mesuré} many {# jours mesurés} other {# jours mesurés}} depuis le {day} : le verdict en demande {need, plural, one {#} many {#} other {#}}",
       "revenue": "le chiffre d’affaires quotidien a été en moyenne de {after} sur {afterDays, plural, one {le # jour mesuré} many {les # jours mesurés} other {les # jours mesurés}} après le {day}, contre {before} sur {beforeDays, plural, one {le # jour} many {les # jours} other {les # jours}} d’avant : {delta} % (seuils : utile à +{helped} %, contre-productive à {backfired} %)",
       "notOnRecord": "l’élément publié n’est pas enregistré : rien à mesurer"
+    },
+    "report": {
+      "first": "Votre premier rapport",
+      "version": "Votre rapport, version {version}"
     }
   },
   "emails": {
@@ -14425,6 +14454,10 @@
           "currency": {
             "title": "Que vous laisse une vente ?",
             "line": "Donnez vos prix dans la devise de vos factures et je le calcule."
+          },
+          "zeroCost": {
+            "title": "Que vous laisse une vente ?",
+            "line": "Vous m’avez dit que {offer} ne vous coûte rien. Dites ce que vous payez pour une pièce et je le calcule."
           }
         }
       },

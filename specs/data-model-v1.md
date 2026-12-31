@@ -860,6 +860,7 @@ Rules are declarative and versioned. A representative starting set:
 | Rule | Kind | Trigger |
 |---|---|---|
 | `margin_mismatch` | contradiction | stated margin differs from computed margin by more than 10 percentage points; the computed one is the share of the takings kept when every costed offer's sales are known, else the plain average |
+| `product_costs_nothing` | implausible | a thing that is sold (an offer of kind "physical") for a price costs exactly 0: every sale would read as pure profit. A service may cost nothing. Correcting it asks that product's cost again and nothing else; a 0 the owner says is right is not asked about again, a new product's is |
 | `revenue_vs_offers` | contradiction | sum of per-offer revenue differs from stated total by more than 20% |
 | `costs_exceed_revenue` | implausible | fixed + variable costs exceed stated revenue while trend is "growing" |
 | `inventory_without_supplier` | gap | physical offer holds inventory but no supplier recorded |

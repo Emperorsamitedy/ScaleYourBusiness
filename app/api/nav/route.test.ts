@@ -8,12 +8,13 @@ import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../../db";
-import { accountModules, fieldRecords, intakeEvents, users } from "../../../db/schema";
+import { accountModules, fieldRecords, intakeEvents, proposals, users } from "../../../db/schema";
 import { AUTH_COOKIE, INTAKE_COOKIE, signProfileCookie } from "../../../lib/auth/access";
 import type { Role } from "../../../lib/auth/roles";
 import { openSession } from "../../../lib/auth/service";
 import { loadBank } from "../../../lib/bank/loader";
 import { bootstrapIntake } from "../../../lib/intake/service";
+import { finishRun, startRun } from "../../../lib/report/runs";
 import type { NavCounts } from "./route";
 
 const jar = vi.hoisted(() => new Map<string, string>());
@@ -98,6 +99,34 @@ describe("the bell's open questions", () => {
     expect(after.open_questions).toBe(before.open_questions); // shown is not answered
     expect(after.open_first![0]).toEqual({ ...last, asked_at: SHOWN });
     expect(after.open_first!.slice(1).every((q) => q.asked_at === null)).toBe(true);
+  });
+});
+
+// Levi's list of 30 December, points 1 and 14.
+describe("the decisions and the report being written", () => {
+  it("names the newest decisions by their own sentence, and says how far the report is", async () => {
+    signInAs("owner");
+    expect(await read()).toMatchObject({ pending: 0, pending_first: [], report_running: null });
+    for (let n = 1; n <= 6; n++) {
+      await db.insert(proposals).values({
+        profile_id: profileId,
+        module: "content",
+        action: { summary: `Decision ${n}` },
+        scenario: {},
+        reversibility: {},
+        created_at: `2026-12-0${n}T10:00:00.000Z`,
+        expires_at: "2027-12-01T10:00:00.000Z",
+      });
+    }
+    const run = await startRun(profileId);
+    const nav = await read();
+    expect(nav.pending).toBe(6);
+    expect(nav.pending_first!.map((p) => p.title)).toEqual(
+      [6, 5, 4, 3, 2].map((n) => `Decision ${n}`),
+    );
+    expect(nav.report_running).toMatchObject({ id: run, step: "reading" });
+    await finishRun(run!, "failed");
+    expect((await read()).report_running).toBeNull();
   });
 });
 

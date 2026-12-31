@@ -14,7 +14,7 @@
 
 import { logSafeError } from "../core/log-safe";
 import { isOwnersAnswer } from "../core/source-ref";
-import { and, eq, inArray, isNull, like, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, like, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { costItems, fieldRecords, offers, suppliers, validationFindings } from "../../db/schema";
 import { listKeysOf, rowsStillNamed } from "../profile/named-rows";
@@ -142,8 +142,36 @@ function contextFor(profileId: string): RuleContext {
         .where(eq(table.profile_id, profileId));
       return (await stillNamed(spine, rows)).length;
     },
+    async products() {
+      const rows = await db
+        .select({ id: offers.id })
+        .from(offers)
+        .where(and(eq(offers.profile_id, profileId), eq(offers.kind, "physical")))
+        .orderBy(offers.created_at, offers.id);
+      return (await stillNamed("offers", rows)).map((r) => r.id);
+    },
+    saidRight: (ruleId) => confirmedKeys(profileId, ruleId),
     now: () => new Date(),
   };
+}
+
+/** The answers the owner was asked about by this rule and said are right, by their keys. */
+export async function confirmedKeys(profileId: string, ruleId: string): Promise<Set<string>> {
+  const rows = await db
+    .select({ keys: validationFindings.field_keys, resolution: validationFindings.resolution })
+    .from(validationFindings)
+    .where(
+      and(
+        eq(validationFindings.profile_id, profileId),
+        eq(validationFindings.rule_id, ruleId),
+        isNotNull(validationFindings.resolution),
+      ),
+    );
+  return new Set(
+    rows
+      .filter((r) => (r.resolution as FindingResolution | null)?.method === "owner_confirmed")
+      .flatMap((r) => r.keys as string[]),
+  );
 }
 
 /**
@@ -151,8 +179,15 @@ function contextFor(profileId: string): RuleContext {
  * the open-findings table with the result. Failures are contained — a
  * validation bug must never turn into a failed profile write.
  */
-export async function runValidationForWrite(profileId: string, fieldKey: string): Promise<void> {
-  const triggered = RULES.filter((r) => r.triggers.some((t) => fieldKey.startsWith(t)));
+export async function runValidationForWrite(
+  profileId: string,
+  fieldKey: string,
+  /** Only these rules, for a caller that isn't a write (the report, as it starts). */
+  only?: readonly string[],
+): Promise<void> {
+  const triggered = RULES.filter(
+    (r) => r.triggers.some((t) => fieldKey.startsWith(t)) && (!only || only.includes(r.id)),
+  );
   if (triggered.length === 0) return;
   const ctx = contextFor(profileId);
   for (const rule of triggered) {

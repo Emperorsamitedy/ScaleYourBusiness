@@ -45,6 +45,8 @@ export function needAt(
 export interface BellList {
   /** What waits for the owner's yes or answer, always first. */
   needs: AttentionItem[];
+  /** The first few decisions, each by its own sentence: the row "N decisions" when there are none. */
+  decisions: NonNullable<NavCounts["pending_first"]>;
   /** The questions still open: how many, and the first few by name. */
   open: number;
   questions: NonNullable<NavCounts["open_first"]>;
@@ -65,7 +67,12 @@ export interface BellList {
 export function bellList(
   counts:
     | (Parameters<typeof attentionItems>[0] &
-        Partial<Pick<NavCounts, "open_questions" | "open_first" | "to_connect" | "summary_sent">>)
+        Partial<
+          Pick<
+            NavCounts,
+            "pending_first" | "open_questions" | "open_first" | "to_connect" | "summary_sent"
+          >
+        >)
     | null,
   seen: string | null = null,
 ): BellList {
@@ -76,6 +83,7 @@ export function bellList(
   const waiting = attentionCount(needs);
   return {
     needs,
+    decisions: needs.some((i) => i.key === "decisions") ? (counts?.pending_first ?? []) : [],
     open,
     questions: open > 0 ? (counts?.open_first ?? []) : [],
     connect,

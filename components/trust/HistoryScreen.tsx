@@ -38,8 +38,19 @@ import { splitSummary } from "../proposals/card-model";
 import { keyWords } from "../report/figures";
 import type { TrackView } from "../../lib/forecasts/view";
 import type { FactChange } from "../../lib/trust/fact-change-view";
+import type { ReportLine } from "../../lib/report/runs";
+import { RunBar } from "../report/RunBar";
+import { useReportRun } from "../report/useReportRun";
 import type { LedgerFilter, LedgerItem, LedgerOutcome, LedgerProposal, LedgerRow } from "./ledger";
-import { byDay, factRow, filterRows, groupRows, proposalRows, rateArithmetic } from "./ledger";
+import {
+  byDay,
+  factRow,
+  filterRows,
+  groupRows,
+  proposalRows,
+  rateArithmetic,
+  reportRow,
+} from "./ledger";
 import { TrackRecord } from "./TrackRecord";
 import { Figures } from "../graphs/Figures";
 import "../../app/history.css";
@@ -111,9 +122,12 @@ const clock = (at: number, locale: AppLocale) =>
 export function HistoryScreen({
   facts,
   track = null,
+  reports = [],
 }: {
   facts: FactChange[] | null;
   track?: TrackView | null;
+  /** Every report of the business, the one being written on top (lib/report/runs). */
+  reports?: ReportLine[];
 }) {
   const t = useTranslations("history");
   const locale = useAppLocale();
@@ -126,6 +140,16 @@ export function HistoryScreen({
   const [state, setState] = useState<State>({ phase: "loading" });
   const [filter, setFilter] = useState<LedgerFilter>("everything");
   const [shown, setShown] = useState(PAGE);
+  // The one being written goes on while the page is open.
+  const writing = reports.find((r) => r.percent !== null) ?? null;
+  const run = useReportRun(
+    writing && {
+      id: writing.id,
+      started_at: writing.at,
+      step: "reading",
+      percent: writing.percent ?? 0,
+    },
+  );
 
   const load = useCallback(async () => {
     try {
@@ -148,8 +172,13 @@ export function HistoryScreen({
     const rows = state.history.flatMap((e) => proposalRows(e.proposal, e.outcome, state.now, lw));
     for (const f of facts ?? [])
       rows.push(factRow({ ...f, label: f.label ?? keyWords(f.key, false) }, lw));
+    for (const r of reports) {
+      if (r.percent === null) rows.push(reportRow(r, lw));
+      else if (run !== null)
+        rows.push(reportRow({ ...r, percent: run === "done" ? null : run.percent }, lw));
+    }
     return rows;
-  }, [state, facts, lw]);
+  }, [state, facts, reports, run, lw]);
 
   if (state.phase === "loading") {
     return (
@@ -232,6 +261,7 @@ export function HistoryScreen({
       if (item.rows.length > 1) return p("kind.supersededMany", { count: item.rows.length });
       return first.actor === lw.tr("actor.you") ? p("kind.supersededYou") : p("kind.superseded");
     }
+    if (item.kind === "report" && typeof first.percent === "number") return p("kind.reportWriting");
     if (item.kind === "ran")
       return first.actor === lw.tr("actor.you") ? p("kind.ranYou") : p("kind.ran");
     return p(`kind.${item.kind}`);
@@ -259,6 +289,7 @@ export function HistoryScreen({
       return { text: p(`verdict.${first.verdict}`), cls: first.tone ?? "low" };
     }
     if (first.waiting) return { text: p("waiting"), cls: "ink" };
+    if (typeof first.percent === "number") return { text: first.note, cls: "ink" };
     if (first.runsAt) return { text: first.note, cls: "ink" };
     return null;
   };
@@ -323,10 +354,11 @@ export function HistoryScreen({
                           <p className="hi-who">{whoOf(item)}</p>
                           {(item.kind !== "superseded" || more === 0) && (
                             <p className="hi-what">
-                              {what}
+                              {first.href ? <Link href={first.href}>{what}</Link> : what}
                               {more > 0 && <> {p("more", { count: more })}</>}
                             </p>
                           )}
+                          {typeof first.percent === "number" && <RunBar percent={first.percent} />}
                           {sub && <p className="hi-sub">{sub}</p>}
                           {(item.kind === "measured" || more > 0 || rest !== null) && (
                             <details className="fold hi-more">

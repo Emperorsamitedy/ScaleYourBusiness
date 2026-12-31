@@ -6733,3 +6733,42 @@ export const customerMessages = pgTable(
     ),
   ],
 );
+
+/**
+ * Each run that writes a report (Levi's list of 30 December, point 1): the
+ * step it is on, so any screen can say how far it is, and how it ended. One
+ * unfinished run per business, so a second can't start beside it.
+ */
+export const reportRuns = pgTable(
+  "report_runs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    started_at: timestamp("started_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    step: text("step").notNull().default("reading"),
+    /** When it came to that step. */
+    step_at: timestamp("step_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    finished_at: timestamp("finished_at", { withTimezone: true, mode: "string" }),
+    outcome: text("outcome").$type<"done" | "failed" | "stopped">(),
+    /** The report it wrote; null unless it is done. */
+    report_id: uuid("report_id").references(() => diagnosisReports.id, { onDelete: "cascade" }),
+  },
+  (t) => [
+    uniqueIndex("report_runs_open")
+      .on(t.profile_id)
+      .where(sql`${t.finished_at} IS NULL`),
+    check(
+      "report_runs_step",
+      sql`${t.step} IN ('reading', 'findings', 'recommendations', 'writing')`,
+    ),
+    check("report_runs_outcome", sql`${t.outcome} IN ('done', 'failed', 'stopped')`),
+    check(
+      "report_runs_ended",
+      sql`(${t.finished_at} IS NULL) = (${t.outcome} IS NULL) AND (${t.report_id} IS NULL OR ${t.outcome} = 'done')`,
+    ),
+  ],
+);

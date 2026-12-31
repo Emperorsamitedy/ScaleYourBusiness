@@ -720,6 +720,8 @@ function findingQuestionIds(fieldKeys: string[], applicable: ApplicableQuestion[
   for (const key of fieldKeys) {
     for (const q of applicable) {
       if (q.writes_to === key || q.writes_to.startsWith(`${key}.`)) ids.add(q.id);
+      // One field of a saved row belongs to the list it stands in.
+      else if (ENTITY_KEY.test(key) && q.writes_to === key.split(".")[0]) ids.add(q.id);
     }
   }
   return [...ids].sort(naturalIdCompare);
@@ -1381,6 +1383,25 @@ export async function reconcileFinding(
       }),
     );
     reopened.push(q.id);
+  }
+  // One field of a saved row: that field alone is asked again, by its own key.
+  for (const key of finding.field_keys as string[]) {
+    if (!ENTITY_KEY.test(key) || view.byKey.get(key)?.status !== "answered") continue;
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      profileId,
+      createField<unknown>({
+        id: fieldId(key),
+        value: null,
+        status: "unasked",
+        confidence: GAP_CONFIDENCE,
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+        note: `reconcile: ${finding.rule_id}`,
+      }),
+    );
+    reopened.push(key);
   }
   return {
     reopened,

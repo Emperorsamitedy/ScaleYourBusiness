@@ -121,10 +121,13 @@
       "name": "Értesítések",
       "count": "{count, plural, =0 {Értesítések. Semmi sem vár Önre} one {Értesítések. # dolog vár Önre} other {Értesítések. # dolog vár Önre}}",
       "decisions": "{count, plural, one {# döntés vár} other {# döntés vár}}",
+      "allDecisions": "{count, plural, one {A várakozó döntés megnyitása} other {Mind a # várakozó döntés megnyitása}}",
       "paused": "{count, plural, one {# összekapcsolt fiók szünetel} other {# összekapcsolt fiók szünetel}}",
       "support": "{count, plural, one {# nyitott támogatási jegy} other {# nyitott támogatási jegy}}",
       "empty": "Semmi sem vár Önre.",
       "reading": "Olvasom…",
+      "reportRunning": "Készül a jelentése: {percent}%",
+      "reportReady": "Elkészült a jelentése",
       "open": "{count, plural, one {# nyitott kérdés} other {# nyitott kérdés}}",
       "toConnect": "{count, plural, one {# összekapcsolható fiók} other {# összekapcsolható fiók}}",
       "asked": "Először feltéve: {date}",
@@ -621,7 +624,9 @@
       "gap": "Egy válasz hiányzik",
       "stale": "Egy válasz elavult lehet",
       "confirm": "Mindkettő helyes",
-      "fix": "Az egyik módosítása"
+      "fix": "Az egyik módosítása",
+      "confirmOne": "Tényleg nem kerül semmibe",
+      "fixOne": "Megadom, mennyibe kerül"
     },
     "tape": {
       "label": "Rögzített tények, legújabb elöl",
@@ -998,15 +1003,23 @@
       "error": "Hiba történt a jelentés betöltésekor. Semmi sem veszett el abból, amit elmondott.",
       "openingCheckout": "A fizetés megnyitása: a jelentést a megírása előtt kell kifizetni",
       "confirming": "Várakozás arra, hogy a Stripe megerősítse a fizetését",
-      "reading": "A profil olvasása: a kérés folyamatban van",
-      "readingLede": "Ez általában körülbelül egy percig tart.",
+      "readingLede": "Ez általában néhány percig tart. Nyugodtan elhagyhatja ezt az oldalt: a jelentés közben tovább készül, a harang pedig mutatja, hol tart.",
       "readNow": "Kérem a profilom elemzését most",
       "answerMore": "Előbb válaszolok még",
       "payFailed": "a fizetést nem sikerült elindítani",
       "payUnreachable": "Nem értem el a szervert. Semmit sem terheltünk; próbálja újra.",
       "notConfirmed": "A Stripe még nem erősítette meg a fizetését. Egy perc múlva frissítse ezt az oldalt: nem terheljük újra, és a jelentés a megerősítés után elkészül.",
       "generationFailed": "az elkészítés nem sikerült",
-      "unreachable": "Nem értem el a szervert. A válaszai biztonságban vannak; próbálja újra."
+      "stopped": "A jelentés félbeszakadt, mielőtt elkészült volna. Semmi sem veszett el abból, amit elmondott. Kérem, indítsa el újra.",
+      "unreachable": "Nem értem el a szervert. A válaszai biztonságban vannak; próbálja újra.",
+      "step": {
+        "reading": "Elolvasom, amit elmondott",
+        "findings": "Megkeresem, mi a legfontosabb",
+        "recommendations": "Kidolgozom, mit érdemes tenni",
+        "writing": "Összeállítom az egészet"
+      },
+      "percent": "{percent}%",
+      "again": "A következő jelentése"
     },
     "share": {
       "label": "A jelentés megosztása",
@@ -2288,7 +2301,9 @@
         "measured": "Lex megmérte",
         "superseded": "Szám frissítve az összekapcsolt fiókjaiból",
         "supersededYou": "Ön módosított egy számot",
-        "supersededMany": "{count, plural, one {# szám frissítve} other {# szám frissítve}}"
+        "supersededMany": "{count, plural, one {# szám frissítve} other {# szám frissítve}}",
+        "report": "Elkészült egy jelentés",
+        "reportWriting": "Készül egy jelentés"
       },
       "more": "és még {count, plural, one {#} other {#}}",
       "kept": "A régi számok megmaradnak.",
@@ -7775,7 +7790,14 @@
       "target": "célérték: {value}",
       "inputLabel": "Egy cél, saját szavaival",
       "placeholder": "pl. havi hússzal több rendelés júniusig",
-      "add": "Cél hozzáadása"
+      "add": "Cél hozzáadása",
+      "change": "Módosítás",
+      "save": "Mentés",
+      "cancel": "Mégse",
+      "remove": "Törlés",
+      "removeAsk": "Törli ezt a célt?",
+      "removeYes": "Igen, törlöm",
+      "keep": "Megtartom"
     },
     "propose": {
       "watching": "Lex eddig figyeli a vállalkozást: {day}. Utána indulhat a tervezés.",
@@ -9674,6 +9696,7 @@
   },
   "validationWords": {
     "margin_mismatch": "Azt mondta, a bruttó árrése körülbelül {stated}%. Az ajánlatai árai és költségei alapján ez körülbelül {computed}%.",
+    "product_costs_nothing": "Azt mondta, hogy {which, select, several {ezek nem kerülnek Önnek semmibe: {product} és más termékek} unnamed {az egyik termék nem kerül Önnek semmibe} other {ez nem kerül Önnek semmibe: {product}}}. Így minden eladás tiszta haszonnak számít. Ha fizet értük, írja meg, darabja mennyibe kerül.",
     "revenue_vs_offers": "Azt mondta, az árbevétele havonta körülbelül {stated}. Az ajánlatai árai a mennyiségekkel szorozva összesen körülbelül ennyit adnak ki: {sum}.",
     "costs_exceed_revenue": "A havi költségei összesen körülbelül {total}, ami több, mint a befolyó {revenue}, miközben az árbevétel növekvőként van megjelölve.",
     "inventory_without_supplier": "A termékeihez készlet tartozik, de még nincs rögzítve beszállító.",
@@ -10052,6 +10075,7 @@
       "lapsed": "lejárt · nem futott le",
       "runs": "fut: {clock}",
       "done": "kész",
+      "writing": "{percent}%",
       "kept": "a nyilvántartásban megőrizve",
       "delta": "{delta}% · {verdict}"
     },
@@ -10076,7 +10100,8 @@
       "notKnown": "nem ismert"
     },
     "ref": {
-      "fact": "tény: {id}"
+      "fact": "tény: {id}",
+      "report": "jelentés: {id}"
     },
     "rate": {
       "some": "Lezárva: {concluded}, ebből jóváhagyva: {approved} (elutasítva: {declined}, lejárt: {lapsed}; a korlátai miatt visszatartva, nem számolva: {withheld}) = {rate}%",
@@ -10089,6 +10114,10 @@
       "tooEarly": "{days, plural, one {# mért nap} other {# mért nap}} {day} óta: az ítélethez {need, plural, one {# nap} other {# nap}} kell",
       "revenue": "{day} után {afterDays} mért napon át a napi árbevétel átlagosan {after} volt, szemben az előtte lévő {beforeDays} nap {before} értékével: {delta}% (küszöbök: segített +{helped}%-nál, visszafelé sült el {backfired}%-nál)",
       "notOnRecord": "a közzétett elem nincs a nyilvántartásban: nincs mit mérni"
+    },
+    "report": {
+      "first": "Az első jelentése",
+      "version": "A jelentése, {version}. változat"
     }
   },
   "emails": {
@@ -14425,6 +14454,10 @@
           "currency": {
             "title": "Mennyi marad egy eladásból?",
             "line": "Adja meg az árait abban a pénznemben, amelyben a számláit fizeti, és kiszámolom."
+          },
+          "zeroCost": {
+            "title": "Mennyi marad egy eladásból?",
+            "line": "Azt mondta, hogy ez nem kerül Önnek semmibe: {offer}. Írja meg, mennyit fizet darabjáért, és kiszámolom."
           }
         }
       },

@@ -36,7 +36,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EmergencyStop } from "../execution/EmergencyStop";
-import { cardTitle } from "../home/DecisionCard";
 import { moneyText } from "../sheet/num";
 import { RangeBar } from "../sheet/RangeBar";
 import { useTr } from "../sheet/useTr";
@@ -551,7 +550,7 @@ export function QueueScreen() {
         changesFor(p.id);
       } else if (k === "d") {
         e.preventDefault();
-        declineFor(p.id, [p.id]);
+        declineFor(p.id);
       }
     };
   });
@@ -1165,7 +1164,7 @@ export function QueueScreen() {
               type="button"
               className="q-btn"
               disabled={busy || !mayDecide}
-              onClick={() => declineFor(p.id, [p.id])}
+              onClick={() => declineFor(p.id)}
             >
               {t("decide.decline")}
             </button>
@@ -1361,7 +1360,7 @@ export function QueueScreen() {
               disabled={busy || !mayDecide}
               aria-keyshortcuts="D"
               aria-expanded={panels[p.id] === "decline"}
-              onClick={() => declineFor(p.id, [p.id])}
+              onClick={() => declineFor(p.id)}
             >
               <span>{t("decide.decline")}</span>
               <kbd aria-hidden="true">D</kbd>

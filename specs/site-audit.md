@@ -84,6 +84,12 @@ What changed against the schema above, deliberately:
 
 Stored in `site_audits` (migration 0064), one row per run, with the PageSpeed calls it made. The weekly per-site cap counts those calls.
 
+### Said for an owner (2026-12-31, the testers' list of 30 December)
+
+- **A link that answers a robot with a refusal is not broken.** A link counts as broken when nothing answers at its address, or the answer is an error such as 404 or 500. 401, 403, 405, 406, 407, 429 and 999 only say that the page doesn't open for a program: a sign-in page does that, and opens for a person (`REFUSES_PROGRAMS`, `lib/site/audit/links.ts`).
+- **One finding for one problem.** The heavy page, the slow page and the page that stands still are one finding, said once with what to do. A broken link stands first. What the diagnosis already says of the website isn't said again beside it (`withSiteFindings`).
+- **No units an owner doesn't use.** Megabytes and milliseconds stay in the measurements; a finding says what a visitor notices and what to do (`lib/site/audit/plain.ts`).
+
 ---
 
 ## 3. Tier 2 — Evidence
