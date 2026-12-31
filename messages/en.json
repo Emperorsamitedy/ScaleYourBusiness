@@ -8581,6 +8581,7 @@
       "note": {
         "first": "See which video formats, topics and openings other websites write about right now.",
         "nothing": "The last look found nothing solid enough to show.",
+        "older": "The last look found nothing new. These are from the look before it.",
         "general": "Nothing for your trade this time. These are about short videos more widely.",
         "found": "What other websites write about, with a link to each."
       },

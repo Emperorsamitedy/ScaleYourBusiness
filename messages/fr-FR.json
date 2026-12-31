@@ -8581,6 +8581,7 @@
       "note": {
         "first": "Voyez de quels formats, sujets et ouvertures de vidéo parlent d’autres sites web en ce moment.",
         "nothing": "La dernière recherche n’a rien trouvé d’assez solide.",
+        "older": "La dernière recherche n’a rien trouvé de nouveau. Ceci vient de la recherche précédente.",
         "general": "Rien pour votre secteur cette fois. Il s’agit ici des vidéos courtes en général.",
         "found": "Ce que rapportent d’autres sites web, avec un lien vers chacun."
       },

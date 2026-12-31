@@ -50,10 +50,14 @@ describe("what is moving now (TASKS-TEDI 160)", () => {
 
   it("says when nothing was looked for, nothing was found, and nothing was for the trade", () => {
     const read_at = "2026-12-28T07:20:00Z";
-    expect(movingNote({ read_at: null, items: [] })).toBe("first");
-    expect(movingNote({ read_at, items: [] })).toBe("nothing");
-    expect(movingNote({ read_at, items: [item("1", "seen", "general")] })).toBe("general");
-    expect(movingNote({ read_at, items: [item("1", "seen", "trade")] })).toBe("found");
+    const old = { nothing_new: false };
+    expect(movingNote({ ...old, read_at: null, items: [] })).toBe("first");
+    expect(movingNote({ ...old, read_at, items: [] })).toBe("nothing");
+    expect(movingNote({ ...old, read_at, items: [item("1", "seen", "general")] })).toBe("general");
+    expect(movingNote({ ...old, read_at, items: [item("1", "seen", "trade")] })).toBe("found");
+    expect(movingNote({ nothing_new: true, read_at, items: [item("1", "seen", "trade")] })).toBe(
+      "older",
+    );
     expect(countryWord("HU")).toBe("Hungary");
   });
 

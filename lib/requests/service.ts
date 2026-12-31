@@ -82,10 +82,11 @@ export async function requestsOf(accountId: string): Promise<FeatureRequest[]> {
     .select()
     .from(featureRequests)
     .where(eq(featureRequests.account_id, accountId))
-    // A price that waits for a yes is never pushed off the list by newer requests.
+    // A price that waits for a yes is never pushed off the list by newer requests, and
+    // what was just answered or decided on stays in sight.
     .orderBy(
       sql`(${featureRequests.price_minor} IS NOT NULL AND ${featureRequests.decided_at} IS NULL) DESC`,
-      desc(featureRequests.created_at),
+      sql`coalesce(${featureRequests.decided_at}, ${featureRequests.answered_at}, ${featureRequests.created_at}) DESC`,
     )
     .limit(REQUEST_RULES.shown);
   return rows.map(asRequest);
