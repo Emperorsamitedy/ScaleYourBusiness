@@ -592,6 +592,15 @@
   min-width: 0;
 }
 /* The assistant's name: one field and its button on one line. */
+/* "ScaleX as an app": a line, then the button or the two presses. */
+.wt-install {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.wt-install + * {
+  margin-top: 10px;
+}
 /* The pages Settings opens: plain ruled lines on one sheet, the whole line a link. */
 .wt-pages {
   margin: 0;

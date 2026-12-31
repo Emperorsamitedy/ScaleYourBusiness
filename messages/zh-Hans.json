@@ -1835,6 +1835,13 @@
     "goals": {
       "title": "您的目标",
       "from": "{date} 起评估"
+    },
+    "install": {
+      "title": "将 ScaleX 作为应用使用",
+      "line": "从自己的图标打开，没有地址栏。",
+      "button": "安装",
+      "iphone": "在 Safari 中点按“共享”，再点按“添加到主屏幕”。",
+      "android": "打开浏览器菜单，将 ScaleX 添加到主屏幕。"
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex 负责起草，由您批准。",
     "waiting": "{count, plural, other {# 项等待您处理}}",
     "unanswered": "{count, plural, other {# 条等待回复}}",
+    "missing": {
+      "title": "还缺什么功能？",
+      "line": "告诉我们您需要什么。答复会显示在这里；如需另外收费，会一并给出价格。",
+      "label": "您希望 ScaleX 做什么？",
+      "send": "发送",
+      "sent": "已发送。答复会显示在这里。",
+      "full": "您之前的请求还在等待答复，请在答复后再发送这一条。",
+      "failed": "没有发送成功，请再试一次。",
+      "looking": "等待我们答复",
+      "once": "{price}，一次性",
+      "month": "每月 {price}",
+      "yes": "好，请开发",
+      "no": "不用了，谢谢",
+      "ownerOnly": "需由企业所有者同意。",
+      "agreed": "已同意，尚未收取任何费用。",
+      "declined": "已谢绝",
+      "unread": "无法读取您之前的请求。"
+    },
     "tools": {
       "plan": {
         "line": "未来四周先面向谁、用什么、在哪里、花多少。",

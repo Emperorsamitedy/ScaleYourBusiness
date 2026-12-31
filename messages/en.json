@@ -1835,6 +1835,13 @@
     "goals": {
       "title": "Your goals",
       "from": "Judged from {date}"
+    },
+    "install": {
+      "title": "ScaleX as an app",
+      "line": "It opens from its own icon, without an address bar.",
+      "button": "Install",
+      "iphone": "In Safari, tap Share, then “Add to Home Screen”.",
+      "android": "Open your browser's menu and add ScaleX to the home screen."
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex drafts the work. You approve it.",
     "waiting": "{count, plural, one {# waiting for you} other {# waiting for you}}",
     "unanswered": "{count, plural, one {# waiting for an answer} other {# waiting for an answer}}",
+    "missing": {
+      "title": "Missing something?",
+      "line": "Say what you need. The answer comes here, with a price if it costs extra.",
+      "label": "What should ScaleX do?",
+      "send": "Send",
+      "sent": "Sent. The answer will be here.",
+      "full": "Your earlier requests still wait for an answer. Send this one after that.",
+      "failed": "That didn't go through. Try again.",
+      "looking": "Waiting for our answer",
+      "once": "{price} once",
+      "month": "{price} a month",
+      "yes": "Yes, build it",
+      "no": "No, thanks",
+      "ownerOnly": "An owner of the business can say yes.",
+      "agreed": "Agreed. Nothing has been charged.",
+      "declined": "Turned down",
+      "unread": "What you asked for before couldn't be read."
+    },
     "tools": {
       "plan": {
         "line": "Who first, with what, where and for how much, for the next four weeks.",

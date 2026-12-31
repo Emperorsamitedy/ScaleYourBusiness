@@ -1835,6 +1835,13 @@
     "goals": {
       "title": "Az Ön céljai",
       "from": "Értékelés kezdete: {date}"
+    },
+    "install": {
+      "title": "A ScaleX alkalmazásként",
+      "line": "Saját ikonról nyílik meg, címsor nélkül.",
+      "button": "Telepítés",
+      "iphone": "A Safariban koppintson a „Megosztás” gombra, majd a „Főképernyőhöz adás” lehetőségre.",
+      "android": "Nyissa meg a böngésző menüjét, és adja hozzá a ScaleXet a kezdőképernyőhöz."
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex előkészíti, Ön jóváhagyja.",
     "waiting": "{count, plural, one {# vár Önre} other {# vár Önre}}",
     "unanswered": "{count, plural, one {# választ vár} other {# választ vár}}",
+    "missing": {
+      "title": "Hiányzik valami?",
+      "line": "Írja le, mire van szüksége. A válasz itt jelenik meg, árral együtt, ha külön költséggel jár.",
+      "label": "Mit csináljon a ScaleX?",
+      "send": "Küldés",
+      "sent": "Elküldve. A válasz itt jelenik meg.",
+      "full": "A korábbi kérései még válaszra várnak. Ezt utánuk küldje el.",
+      "failed": "Nem sikerült elküldeni. Próbálja újra.",
+      "looking": "A válaszunkra vár",
+      "once": "{price} egyszeri díj",
+      "month": "{price} havonta",
+      "yes": "Igen, készüljön el",
+      "no": "Köszönöm, nem",
+      "ownerOnly": "A vállalkozás egyik tulajdonosa fogadhatja el.",
+      "agreed": "Elfogadva. Nem terheltünk semmit.",
+      "declined": "Elutasítva",
+      "unread": "A korábbi kéréseit nem sikerült betölteni."
+    },
     "tools": {
       "plan": {
         "line": "Kik először, mivel, hol és mennyiért, a következő négy hétre.",

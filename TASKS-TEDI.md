@@ -284,8 +284,11 @@ Listed to the owner on 28 December; none starts before they say which.
 - [x] 134. An animation when the language changes (`components/locale/words-fade.ts`; the landing page and every page with
       the switch)
 - [x] 135. Landing page: what happens if a business is too big
-- [ ] 136. A phone app in the app stores
-- [ ] 137. A button to ask for a custom feature and its price
+- [ ] 136. A phone app in the app stores: not started. ScaleX can be put on the home screen today, and Settings now
+      says how ("ScaleX as an app", `components/watch/InstallCard.tsx`)
+- [x] 137. A button to ask for a custom feature and its price ("Missing something?" at the foot of Grow;
+      the team answers on /ops with a price, an owner says yes or no there, and a yes charges nothing;
+      `lib/requests/service.ts`)
 - [ ] 138. A short list of the features on hold
 
 ## New from #tedi, 28 December 2026, 17:06 to 17:13
@@ -366,10 +369,6 @@ Asked in the channels on 28 and 29 December. Ticked when done:
 - [ ] 158. The connection guides show the platform's real screens, or nothing in their place (the owner, 29 December: a
       box of text there "looks like AI slop"). The box is gone from every guide: a step with no picture is one short
       instruction and its buttons. Still to take, from a signed-in account: Instagram's own screens
-- [x] 160. What's moving now: formats, topics, openings and moments other websites report in short video, for the trade
-      and the countries they sell to, each with its page and date (`lib/research/market.ts`, `specs/market-read-v1.md`).
-      On Studio under the trend form, "Use this" fills it; one line on Content when something is rising; every Monday
-      for businesses that make content. Two sites within a week make "rising"; nothing is promised
 
 Asked in the channels from 29 to 31 December. The connections come first (#dev-team, 31 December):
 

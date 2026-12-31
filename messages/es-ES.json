@@ -1959,6 +1959,13 @@
     "goals": {
       "title": "Sus objetivos",
       "from": "Se evalúa desde el {date}"
+    },
+    "install": {
+      "title": "ScaleX como aplicación",
+      "line": "Se abre desde su propio icono, sin barra de direcciones.",
+      "button": "Instalar",
+      "iphone": "En Safari, toque «Compartir» y luego «Añadir a pantalla de inicio».",
+      "android": "Abra el menú de su navegador y añada ScaleX a la pantalla de inicio."
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex prepara el trabajo. Usted da la aprobación.",
     "waiting": "{count, plural, one {# esperando su decisión} many {# esperando su decisión} other {# esperando su decisión}}",
     "unanswered": "{count, plural, one {# esperando respuesta} many {# esperando respuesta} other {# esperando respuesta}}",
+    "missing": {
+      "title": "¿Echa algo en falta?",
+      "line": "Diga qué necesita. La respuesta aparecerá aquí, con un precio si tiene coste adicional.",
+      "label": "¿Qué debería hacer ScaleX?",
+      "send": "Enviar",
+      "sent": "Enviado. La respuesta aparecerá aquí.",
+      "full": "Sus peticiones anteriores siguen esperando respuesta. Envíe esta después.",
+      "failed": "No se ha enviado. Inténtelo de nuevo.",
+      "looking": "A la espera de nuestra respuesta",
+      "once": "{price} una sola vez",
+      "month": "{price} al mes",
+      "yes": "Sí, adelante",
+      "no": "No, gracias",
+      "ownerOnly": "Un propietario del negocio puede aceptarlo.",
+      "agreed": "Aceptado. No se ha cobrado nada.",
+      "declined": "Rechazado",
+      "unread": "No se han podido cargar sus peticiones anteriores."
+    },
     "tools": {
       "plan": {
         "line": "A quién primero, con qué, dónde y por cuánto, para las próximas cuatro semanas.",

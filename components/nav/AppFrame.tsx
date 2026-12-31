@@ -102,6 +102,8 @@ import { PlaceIcon, ScreenIcon } from "./nav-icons";
 import { useBarFit } from "./useBarFit";
 import { usePutAway } from "./usePutAway";
 import { useStepAside } from "./useStepAside";
+// Keeps the browser's offer to install ScaleX until Settings asks for it.
+import "../watch/install";
 import "../../app/shell.css";
 
 // Fetched when a decision is first opened in place from Lex or the

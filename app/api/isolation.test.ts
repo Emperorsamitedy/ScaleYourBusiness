@@ -83,6 +83,7 @@ export const PUBLIC: Record<string, string> = {
   "ops/campaign-review/route.ts": "operator panel, OPS_KEY",
   "ops/law-review/route.ts": "operator panel, OPS_KEY",
   "ops/test-store/route.ts": "operator panel, OPS_KEY",
+  "ops/feature-request/route.ts": "operator panel, OPS_KEY",
   "ops/compliance-matrix/route.ts": "operator panel, OPS_KEY (the v1 spec §9.2's country matrix)",
   "phone/voice/route.ts": "Twilio voice webhook, X-Twilio-Signature (P6-02)",
   "phone/recording/route.ts": "Twilio recording status callback, X-Twilio-Signature (P6-08)",

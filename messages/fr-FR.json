@@ -1835,6 +1835,13 @@
     "goals": {
       "title": "Vos objectifs",
       "from": "Évalué à partir du {date}"
+    },
+    "install": {
+      "title": "ScaleX en application",
+      "line": "S’ouvre depuis sa propre icône, sans barre d’adresse.",
+      "button": "Installer",
+      "iphone": "Dans Safari, touchez « Partager », puis « Sur l’écran d’accueil ».",
+      "android": "Ouvrez le menu de votre navigateur et ajoutez ScaleX à l’écran d’accueil."
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex prépare le travail. Vous le validez.",
     "waiting": "{count, plural, one {# vous attend} many {# vous attendent} other {# vous attendent}}",
     "unanswered": "{count, plural, one {# attend une réponse} many {# attendent une réponse} other {# attendent une réponse}}",
+    "missing": {
+      "title": "Il vous manque quelque chose ?",
+      "line": "Dites ce dont vous avez besoin. La réponse apparaîtra ici, avec un prix si c’est en supplément.",
+      "label": "Que devrait faire ScaleX ?",
+      "send": "Envoyer",
+      "sent": "Envoyé. La réponse apparaîtra ici.",
+      "full": "Vos demandes précédentes attendent encore une réponse. Envoyez celle-ci ensuite.",
+      "failed": "L’envoi n’a pas abouti. Réessayez.",
+      "looking": "En attente de notre réponse",
+      "once": "{price} une seule fois",
+      "month": "{price} par mois",
+      "yes": "Oui, allez-y",
+      "no": "Non, merci",
+      "ownerOnly": "Un propriétaire de l’entreprise peut accepter.",
+      "agreed": "Accepté. Rien n’a été débité.",
+      "declined": "Refusé",
+      "unread": "Vos demandes précédentes n’ont pas pu être chargées."
+    },
     "tools": {
       "plan": {
         "line": "Qui d’abord, avec quoi, où et pour combien, pour les quatre prochaines semaines.",

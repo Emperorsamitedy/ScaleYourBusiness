@@ -6781,3 +6781,49 @@ export const customerMessages = pgTable(
     ),
   ],
 );
+
+/**
+ * "Missing something?" (TASKS-TEDI 137): what somebody at a business wishes
+ * ScaleX did, in their words, the team's answer with its price, and the
+ * owner's yes or no. Saying yes charges nothing.
+ */
+export const featureRequests = pgTable(
+  "feature_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id, { onDelete: "cascade" }),
+    /** Who asked; kept without them once they leave the team. */
+    asked_by: uuid("asked_by").references(() => users.id, { onDelete: "set null" }),
+    words: text("words").notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    answer: text("answer"),
+    /** Integer minor units with its currency (rule 1); null: an answer with no price. */
+    price_minor: bigint("price_minor", { mode: "number" }),
+    price_currency: text("price_currency"),
+    /** Whether the price is asked once or every month. */
+    price_every: text("price_every"),
+    answered_by: text("answered_by"),
+    answered_at: timestamp("answered_at", { withTimezone: true, mode: "string" }),
+    accepted: boolean("accepted"),
+    decided_at: timestamp("decided_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("feature_requests_account").on(t.account_id, t.created_at),
+    check("feature_requests_words", sql`length(trim(${t.words})) BETWEEN 1 AND 1000`),
+    check(
+      "feature_requests_price",
+      sql`(${t.price_minor} IS NULL AND ${t.price_currency} IS NULL AND ${t.price_every} IS NULL)
+        OR (${t.price_minor} >= 0 AND ${t.price_currency} IS NOT NULL AND ${t.price_every} IN ('once', 'month'))`,
+    ),
+    check("feature_requests_answer", sql`(${t.answer} IS NULL) = (${t.answered_at} IS NULL)`),
+    check(
+      "feature_requests_decision",
+      sql`(${t.accepted} IS NULL) = (${t.decided_at} IS NULL)
+        AND (${t.accepted} IS NULL OR ${t.price_minor} IS NOT NULL)`,
+    ),
+  ],
+);

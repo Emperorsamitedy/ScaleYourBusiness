@@ -17,6 +17,7 @@ import { itemKey, visibleGroups } from "../nav/AppFrame";
 import { ScreenIcon } from "../nav/nav-icons";
 import { PageHead } from "../sheet/PageHead";
 import { Skeleton } from "../ui/Skeleton";
+import { MissingSomething } from "./MissingSomething";
 import { GROW_TOOLS, TOOL_HREF, toolStatus } from "./grow-tools";
 import type { GrowTool } from "./grow-tools";
 import "../../app/grow.css";
@@ -76,6 +77,7 @@ export function GrowScreen() {
           })}
         </ul>
       )}
+      {counts?.access.signed_in && <MissingSomething owner={counts.access.role === "owner"} />}
     </main>
   );
 }

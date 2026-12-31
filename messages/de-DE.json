@@ -1835,6 +1835,13 @@
     "goals": {
       "title": "Ihre Ziele",
       "from": "Bewertet ab {date}"
+    },
+    "install": {
+      "title": "ScaleX als App",
+      "line": "Öffnet sich über ein eigenes Symbol, ohne Adressleiste.",
+      "button": "Installieren",
+      "iphone": "Tippen Sie in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+      "android": "Öffnen Sie das Menü Ihres Browsers und fügen Sie ScaleX zum Startbildschirm hinzu."
     }
   },
   "signals": {
@@ -15135,6 +15142,24 @@
     "lede": "Lex bereitet vor, die Freigabe geben Sie.",
     "waiting": "{count, plural, one {# wartet auf Sie} other {# warten auf Sie}}",
     "unanswered": "{count, plural, one {# wartet auf Antwort} other {# warten auf Antwort}}",
+    "missing": {
+      "title": "Fehlt etwas?",
+      "line": "Sagen Sie, was Sie brauchen. Die Antwort steht dann hier, mit Preis, falls es extra kostet.",
+      "label": "Was soll ScaleX tun?",
+      "send": "Senden",
+      "sent": "Gesendet. Die Antwort steht dann hier.",
+      "full": "Ihre früheren Wünsche warten noch auf eine Antwort. Senden Sie diesen danach.",
+      "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+      "looking": "Wartet auf unsere Antwort",
+      "once": "{price} einmalig",
+      "month": "{price} im Monat",
+      "yes": "Ja, bitte bauen",
+      "no": "Nein, danke",
+      "ownerOnly": "Ein Inhaber des Unternehmens kann zusagen.",
+      "agreed": "Zugesagt. Es wurde nichts berechnet.",
+      "declined": "Abgelehnt",
+      "unread": "Ihre früheren Wünsche konnten nicht geladen werden."
+    },
     "tools": {
       "plan": {
         "line": "Wer zuerst, womit, wo und für wie viel, für die nächsten vier Wochen.",
