@@ -324,7 +324,7 @@ describe("competitor web search: low effort; a refusal yields no hits, it throws
   });
 });
 
-describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a refusal is a failed read", () => {
+describe("what is moving now (TASKS-TEDI 160): low effort with web search; a refusal is a failed read", () => {
   const key = { trade: "gym_fitness", country: "HU", language: "hu-HU" as const };
   const now = new Date("2026-12-28T09:00:00Z");
   const found = {
@@ -354,7 +354,7 @@ describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a 
       text: "It rises.",
       cited: [{ url: "https://a.example/", text: "q" }],
     });
-    expectHaiku("medium");
+    expectHaiku("low");
     const [tool] = lastSent().tools as Record<string, unknown>[];
     expect(tool).toMatchObject({
       max_uses: 4,
