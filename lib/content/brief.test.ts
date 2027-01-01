@@ -62,6 +62,7 @@ import {
 import {
   BRIEF_CAPS,
   BRIEF_TIME,
+  briefSchema,
   BriefError,
   briefCapRefusal,
   briefReadOf,
@@ -71,6 +72,7 @@ import {
   getBrief,
   gatherBriefSources,
   proposeShotListFromBrief,
+  reasonForLog,
   renderBriefPrompt,
   statedIn,
   writeBrief,
@@ -353,6 +355,76 @@ describe("D110 — a real idea, and hooks that differ", () => {
     expect(reasonsOf(checkBrief(words, market("rising"), index, []))).toEqual([
       `the caption of hook 1 repeats "${line}" from a line about the market (M1): say it in the owner's own words`,
     ]);
+  });
+
+  it("TEDI 160: what is moving is used, or turned down with a reason", () => {
+    const moving = (word: string): BriefSource[] => [
+      ...SOURCES,
+      { id: "M1", kind: "market", ref: "market:x", text: `${word}, read 2026-12-28: a format` },
+    ];
+    const said = (source: string, hook: number, why = "") => ({
+      ...valid(),
+      market: { source, hook, why },
+    });
+    const check = (raw: object, sources: BriefSource[]) => checkBrief(raw, sources, BORROWED, []);
+    for (const raw of [said("none", 0), said("M1", 0), said("M1", 9), said("M7", 1), said("", 1)]) {
+      expect(reasonsOf(check(raw, moving("Seen")))).toEqual([
+        '"market" names no hook that takes its form from what is moving now (M1): build one on the M source that suits the business and give its number, or say why none does',
+      ]);
+    }
+    // Turned down in a few words, in any language: that is an answer.
+    for (const why of ["its holiday is over", "Nothing suits.", "不合适"])
+      expect(check(said("none", 0, why), moving("Seen")).ok).toBe(true);
+    // The hook it names rests on it, so the owner sees where the idea is from.
+    const out = check(said("M1", 2), moving("Rising"));
+    expect(out.ok && out.brief.hooks.map((h) => h.cites.some((c) => c.id === "M1"))).toEqual([
+      false,
+      true,
+      false,
+    ]);
+    // Nothing to use: none was read, or all of it fades.
+    expect(check(said("none", 0), [...SOURCES]).ok).toBe(true);
+    expect(check(said("none", 0), moving("Fading")).ok).toBe(true);
+  });
+
+  it("holds the answer to a shape with every field the check reads", () => {
+    const shape = JSON.stringify(briefSchema(false));
+    for (const k of ["ideas", "market", "audience", "offer", "opening", "payoff_at", "seconds"])
+      expect(shape).toContain(`"${k}"`);
+    expect(shape).not.toContain('"style"');
+    expect(briefSchema(true)).toMatchObject({ required: expect.arrayContaining(["style"]) });
+    // Every object is closed and names all its fields: the API refuses one that isn't.
+    const walk = (v: unknown): void => {
+      if (typeof v !== "object" || v === null) return;
+      const o = v as Record<string, unknown>;
+      if (o["type"] === "object") {
+        expect(o["additionalProperties"]).toBe(false);
+        expect(o["required"]).toEqual(Object.keys(o["properties"] as object));
+      }
+      Object.values(o).forEach(walk);
+    };
+    walk(briefSchema(true));
+    // Only what may be built on can be named.
+    expect(briefSchema(false, ["M1", "M2"])).toMatchObject({
+      properties: { market: { properties: { source: { enum: ["M1", "M2", "none"] } } } },
+    });
+  });
+
+  it("logs the kind of a fault, never the words it quotes", () => {
+    for (const [reason, kept] of [
+      [
+        'hook 1 says "Anna", a word the owner never wants',
+        'hook 1 says "…", a word the owner never wants',
+      ],
+      [
+        'hook 2 has the same idea as "Say "hi" to Anna", already written',
+        'hook 2 has the same idea as "…", already written',
+      ],
+      ["hook 1 cites Anna's shop, which is not a source", "hook 1 cites …, which is not a source"],
+      ["the script of hook 1 is 12 words", "the script of hook 1 is 12 words"],
+    ] as const) {
+      expect(reasonForLog(reason)).toBe(kept);
+    }
   });
 
   it("checks the idea and the caption: there, short, and in the owner's own words", () => {

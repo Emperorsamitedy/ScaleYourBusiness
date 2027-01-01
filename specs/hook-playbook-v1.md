@@ -72,7 +72,12 @@ What the owner liked in the reels was a real idea, not a template with a hook
 bolted on. So a brief is written in this order, and checked for it:
 
 - **Six rough ideas first.** The model jots down six one-line ideas in English
-  before it writes anything. They are never checked or stored.
+  before it writes anything, in six places or moments, each ending with its
+  joke or tension and the feeling it leaves. Hooks that are kept share neither.
+  They are never checked or stored.
+- **Not the scene every shop films.** At most one hook shows somebody
+  struggling without the product and then relieved. The turn of each story
+  comes from what the facts say of this product, place, person or way of working.
 - **Then four hooks from the best of them.** Each carries its `idea` in one
   sentence of at most 40 words: an ordinary moment, then the one thing in it
   that makes a stranger think "wait, what?". A slogan, a benefit and "me before
@@ -84,6 +89,17 @@ bolted on. So a brief is written in this order, and checked for it:
   fails too, unless it is close to a video that travelled well. The one hook that
   continues a named video may stay close to an earlier variant of it, so a winner
   can be continued more than once.
+- **Nothing invented in a picture either.** How the product is put up, what sets
+  it off, how far it works and what comes with it is shown only when a fact says
+  so; the owner's own work may be shown being done. No script poses as a
+  customer, unless a fact quotes one. The model is told; no code checks it.
+- **What is moving is used.** When the market read found something that suits the
+  business and the day, one hook takes its form and cites it. The answer says
+  which hook, or why nothing suits; one that names no real hook and gives no
+  reason is refused. When the named hook is left out for another fault, the brief
+  stands without it, and the log says so (`uses_market`).
+- **The answer is held to a JSON shape**, so none is lost to a stray quote mark.
+  If the API won't take the shape, the ideas are asked for without it.
 - **No invented figures.** A percentage, an amount of money or a count of what is
   left, in the hook, script, caption, on-screen line or closing action, is in a
   source that hook cites, or the hook is dropped (`lib/content/claims.ts`, in all
