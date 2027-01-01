@@ -98,6 +98,10 @@ bolted on. So a brief is written in this order, and checked for it:
   which hook, or why nothing suits; one that names no real hook and gives no
   reason is refused. When the named hook is left out for another fault, the brief
   stands without it, and the log says so (`uses_market`).
+- **Written by Claude Sonnet 5.6** since 1 January 2027, whatever `SONNET_MODEL`
+  says. On these instructions Sonnet 5 gave a real shop three ideas, one of them
+  packing orders it doesn't have; Sonnet 5.6 gave four in each of twelve tries,
+  on the facts of three businesses. Both cost the same per token.
 - **The answer is held to a JSON shape**, so none is lost to a stray quote mark.
   If the API won't take the shape, the ideas are asked for without it.
 - **No invented figures.** A percentage, an amount of money or a count of what is

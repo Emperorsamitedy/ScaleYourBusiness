@@ -10,6 +10,9 @@
 //   SONNET_MODEL     claude-sonnet-5 (default) | claude-sonnet-5-5
 //   DIAGNOSIS_MODEL  claude-opus-4-8 (default) | claude-opus-5-5
 //
+// One site doesn't follow SONNET_MODEL: video ideas always run on Claude
+// Sonnet 5.6 (WRITER below), compared on real facts on 1 January 2027.
+//
 // A value outside those throws at the call: a typo must never quietly run
 // a model nobody chose (or silently fall back to one).
 //
@@ -28,11 +31,14 @@ import type Anthropic from "@anthropic-ai/sdk";
 
 export const SONNET_5 = "claude-sonnet-5";
 export const SONNET_5_5 = "claude-sonnet-5-5";
+export const SONNET_5_6 = "claude-sonnet-5-6";
 export const OPUS_4_8 = "claude-opus-4-8";
 export const OPUS_5_5 = "claude-opus-5-5";
 
 export const SONNET_MODELS = [SONNET_5, SONNET_5_5] as const;
 export type SonnetModel = (typeof SONNET_MODELS)[number];
+/** What an answer site may run on: the switch's two, and the writer's own. */
+export type AnswerModel = SonnetModel | typeof SONNET_5_6;
 export const DIAGNOSIS_MODELS = [OPUS_4_8, OPUS_5_5] as const;
 export type DiagnosisModel = (typeof DIAGNOSIS_MODELS)[number];
 
@@ -115,11 +121,19 @@ export const SONNET_ANSWER: Readonly<
   review_reply: { effort: "low", max_tokens: 1_600 },
 };
 
+/**
+ * The one site with a model of its own. The same instructions and facts gave
+ * clearly better video ideas on Sonnet 5.6 than on Sonnet 5, at the same price
+ * per token ($2/$10), and it takes everything this site sends: an effort, a
+ * JSON shape, no thinking setting, no sampling (specs/hook-playbook-v1.md).
+ */
+const WRITER: Partial<Record<SonnetAnswerSite, AnswerModel>> = { creative_brief: SONNET_5_6 };
+
 /** One Sonnet answer site's model, max_tokens and the effort to merge into output_config. */
 export function sonnetAnswerShape(
   site: SonnetAnswerSite,
-  model: SonnetModel = sonnetModel(),
-): { model: SonnetModel; max_tokens: number; effort: { effort: Effort } } {
+  model: AnswerModel = WRITER[site] ?? sonnetModel(),
+): { model: AnswerModel; max_tokens: number; effort: { effort: Effort } } {
   const { effort, max_tokens } = SONNET_ANSWER[site];
   return { model, max_tokens, effort: { effort } };
 }

@@ -111,7 +111,8 @@ npm run db:seed
   `deterministic` the interview walks the bank in order and asks the
   model nothing.
 - Leave `SONNET_MODEL` and `DIAGNOSIS_MODEL` empty until the
-  recalibration run (M-2).
+  recalibration run (M-2). Video ideas don't follow `SONNET_MODEL`: they
+  always run on Claude Sonnet 5.6 (`lib/llm/models.ts`).
 
 **Sign-in and email**
 

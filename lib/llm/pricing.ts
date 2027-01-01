@@ -2,8 +2,8 @@
 // counts and cost per call from the first day, tagged by workload.
 //
 // Prices are USD per million tokens, checked against the pricing page on
-// 2026-08-21. Sonnet 5 carries introductory pricing ($2/$10) through
-// 2026-08-31; it reverts to $3/$15 after — update then. Cache multipliers
+// 2026-08-21. Sonnet 5's $2/$10 began as an introductory price and is now
+// its standard one (pricing page, 2027-01-01). Cache multipliers
 // are per model: writes 1.25× input (5-minute TTL), reads 0.1× (Opus 5.5:
 // 0.05×). No call here uses the 1-hour TTL (2× writes), so it isn't
 // modelled.
@@ -16,7 +16,9 @@
 // The 5.5 Sonnet and Opus (M-2, behind SONNET_MODEL / DIAGNOSIS_MODEL,
 // off by default), from the model migration notes of 2026-10:
 //   · Sonnet 5.5 — $2/$10, the same as Sonnet 5; 5-minute cache writes
-//     $2.50 (1.25×), cache reads $0.20 (0.1×).
+//     $2.50 (1.25×), cache reads $0.10 (0.05×; pricing page, 2027-01-01).
+//   · Sonnet 5.6 — every price the same as Sonnet 5.5 (pricing page,
+//     2027-01-01). Video ideas run on it.
 //   · Opus 5.5 — $4/$20; 5-minute cache writes $5 (1.25×), cache reads
 //     $0.20, which is 0.05× input — deeper than every other model here.
 
@@ -55,7 +57,13 @@ export const PRICING: Readonly<Record<string, ModelPricing>> = {
     input_usd_per_mtok: 2,
     output_usd_per_mtok: 10,
     cache_write_multiplier: 1.25,
-    cache_read_multiplier: 0.1,
+    cache_read_multiplier: 0.05,
+  },
+  "claude-sonnet-5-6": {
+    input_usd_per_mtok: 2,
+    output_usd_per_mtok: 10,
+    cache_write_multiplier: 1.25,
+    cache_read_multiplier: 0.05,
   },
   "claude-haiku-5-5": {
     input_usd_per_mtok: 0.1,

@@ -164,13 +164,13 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: the default models and whole r
     fake.replies.push(thinksThen(text("{}")));
     await liveBriefLlm(args);
     expect(lastSent()).toStrictEqual({
-      model: "claude-sonnet-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 12_000,
       output_config: { effort: "low" },
       system: "s",
       messages: [{ role: "user", content: "u" }],
     });
-    expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5", workload: "creative_brief" });
+    expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5-6", workload: "creative_brief" });
     // Held to a shape when one is given.
     fake.replies.push(thinksThen(text("{}")));
     await liveBriefLlm({ ...args, schema: { type: "object" } });
@@ -280,22 +280,28 @@ describe("SONNET_MODEL=claude-sonnet-5-5", () => {
     { name: "content draft", run: () => liveContentDraftLlm(args), workload: "content" },
     { name: "support answer", run: () => liveSupportAnswerLlm(args), workload: "support" },
     { name: "support reply draft", run: () => liveReplyDraftLlm(args), workload: "support_draft" },
-    { name: "creative brief", run: () => liveBriefLlm(args), workload: "creative_brief" },
+    {
+      name: "creative brief",
+      run: () => liveBriefLlm(args),
+      workload: "creative_brief",
+      model: "claude-sonnet-5-6", // its own, whatever the switch says
+    },
     { name: "review reply", run: () => liveReviewReplyLlm(args), workload: "review_reply" },
   ];
 
   for (const site of answerSites) {
-    it(`${site.name}: the 5.5 model, an explicit effort, and the answer behind thinking`, async () => {
+    it(`${site.name}: its model, an explicit effort, and the answer behind thinking`, async () => {
+      const model = site.model ?? "claude-sonnet-5-5";
       fake.replies.push(thinksThen(text("the answer")));
       const got = await site.run();
       const params = lastSent();
-      expect(params.model).toBe("claude-sonnet-5-5");
+      expect(params.model).toBe(model);
       expect(params).not.toHaveProperty("thinking"); // adaptive, the API default
       expect((params.output_config as { effort?: string }).effort).toBe("low");
       expect(params.max_tokens as number).toBeGreaterThanOrEqual(1_200);
       expectClean(params);
       expect(got.text).toBe("the answer");
-      expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5-5", workload: site.workload });
+      expect(fake.logged.at(-1)).toEqual({ model, workload: site.workload });
     });
   }
 
