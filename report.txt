@@ -1,0 +1,37 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+list-375 /connections h4055 fits 
+list-1280 /connections h2333 fits 
+ig-1280-1first: Let ScaleX read and make changes Post what you approve. Read how each post did Not connected Is your Instagram 
+ig-375-1first: Let ScaleX read and make changes Post what you approve. Read how each post did Not connected Is your Instagram 
+ig-1280-2no: pressed / on now: Step 1 of 6 Open the account type 
+ig-375-2no: pressed / on now: Step 1 of 6 Open the account type 
+igyes-1280-1yes: pressed / on now: INPUT 
+igyes-375-1yes: pressed / on now: INPUT 
+igyes-1280-2word: button on Sign in with Instagram and allow posting 
+igyes-375-2word: button on Sign in with Instagram and allow posting 
+igns-375-1notsure: pressed / on now: ScaleFernhill CeramicsHomeDecisions3InsightsGrowSearchCtrlKE 
+igns-1280-1notsure: pressed / on now: ScaleFernhill CeramicsHomeDecisions3InsightsGrowSearchCtrlKE 
+fb-1280-1first: Let ScaleX read and make changes Post what you approve. Read how each post did Not connected Have ready: a Fac 
+fb-375-1first: Let ScaleX read and make changes Post what you approve. Read how each post did Not connected Have ready: a Fac 
+fb-1280-2word: button on Sign in with Facebook and pick the Page 
+fb-375-2word: button on Sign in with Facebook and pick the Page 
+tt-375-1first: Let ScaleX read and make changes Post the videos you approve. Read how each one did Not connected Have ready:  
+tt-1280-1first: Let ScaleX read and make changes Post the videos you approve. Read how each one did Not connected Have ready:  
+tt-375-2word: button on Sign in with TikTok and allow posting 
+tt-1280-2word: button on Sign in with TikTok and allow posting 
+ttcancel-1280 /connections h2969 fits 
+ttcancel-375 /connections h4801 fits 
+ttperm-1280 /connections h2979 fits 
+ttperm-375 /connections h4819 fits 
+fbnopage-1280 /connections h3086 fits 
+fbnopage-375 /connections h4985 fits 
+igteam-1280 /connections h2945 fits 
+igteam-375 /connections h4756 fits 
+privacy-375 /privacy h1071 fits 
+privacy-1280 /privacy h900 fits 
+tthu-1280 /connections h3015 fits 
+tthu-375 /connections h5088 fits 
+ttde-1280 /connections h3031 fits 
+ttde-375 /connections h4981 fits 
