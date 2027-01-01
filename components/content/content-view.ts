@@ -34,6 +34,10 @@ export interface QueueItem {
   published_at: string | null;
   /** The owner's sentence: why it failed, why it's waiting, or that Meta didn't confirm it. */
   last_error?: string | null;
+  /** TASKS-TEDI 182: why an approved post won't go out as things stand, or what it was. The server's words. */
+  held?: string | null;
+  /** It was only a practice run: nothing was sent, and nothing went wrong. */
+  practised?: boolean;
 }
 
 /** The open piece's heading: where a link to one piece lands. */
@@ -155,6 +159,7 @@ export function stateWord(
   word: string;
   tone: Tone;
 } {
+  if (item.practised === true) return { word: tr("state.practised"), tone: "low" };
   switch (item.status) {
     case "drafted":
       return item.publish_proposal_id !== null
@@ -288,24 +293,45 @@ export function withdrawAsk(item: {
  * (the Session D real-write gate). Null when the row's state word is enough.
  */
 export function publishLine(
-  item: QueueItem & { platform: string | null },
+  item: QueueItem & {
+    platform: string | null;
+    platform_url?: string | null;
+    publish_attempt?: { service_post_id?: string } | null;
+  },
   realWrites: boolean,
   tr: Tr = EN(),
 ): string | null {
   const platform = platformWord(item.platform, tr);
+  if (item.practised === true) return item.held ?? null;
   switch (item.status) {
     case "queued":
+      if (item.held) return item.held;
       if (item.last_error) return item.last_error;
       return realWrites ? tr("publish.approvedOn") : tr("publish.approvedOff");
     case "publishing":
       return item.last_error ?? tr("publish.goingOut", { platform });
     case "published":
-      return tr("publish.live", { platform });
+      return onlyTaken(item) ? tr("publish.taken") : tr("publish.live", { platform });
     case "withdrawn":
       return tr("publish.withdrawn", { platform });
     default:
       return null;
   }
+}
+
+/** Sent to TikTok through the service, and there is no public link yet: taken, not seen to be live. */
+export function onlyTaken(item: {
+  status: ContentStatus;
+  platform: string | null;
+  platform_url?: string | null;
+  publish_attempt?: { service_post_id?: string } | null;
+}): boolean {
+  return (
+    item.status === "published" &&
+    item.platform === "tiktok" &&
+    Boolean(item.publish_attempt?.service_post_id) &&
+    !item.platform_url
+  );
 }
 
 /** P3-23b: what /content needs of a published item's measured outcome (lib/trust/post-readback). */

@@ -102,23 +102,24 @@ const FACTS = {
 
 describe("a profile the posting service holds (TASKS-TEDI 144)", () => {
   it("isn't said to need connecting: it is connected, for posting", async () => {
-    const s = await business({
-      "marketing.social_accounts": "Instagram @bodza, Facebook bodza.fb",
-    });
-    const check = await runSocialCheck({
-      accountId: s.account_id,
-      profileId: s.profile_id,
-      fetcher: web({}).fetcher,
-      connected: connected({ posting: ["instagram"] }),
-      llm: noModel,
-      now: () => NOW,
-    });
-    expect(check.profiles.find((p) => p.platform === "instagram")).toMatchObject({
-      how: "closed",
-      posting: true,
-    });
-    for (const p of check.profiles.filter((o) => o.platform !== "instagram")) {
-      expect(p.posting).toBeUndefined();
+    for (const posting of [["instagram"], ["instagram", "tiktok"]] as const) {
+      // A business of its own each time: a look made a moment ago is given again.
+      const s = await business({
+        "marketing.social_accounts": "Instagram @bodza, TikTok @bodza",
+      });
+      const check = await runSocialCheck({
+        accountId: s.account_id,
+        profileId: s.profile_id,
+        fetcher: web({}).fetcher,
+        connected: connected({ posting: [...posting] }),
+        llm: noModel,
+        now: () => NOW,
+      });
+      expect(check.profiles.map((p) => p.platform).sort()).toEqual(["instagram", "tiktok"]);
+      for (const p of check.profiles) {
+        const held = (posting as readonly string[]).includes(p.platform);
+        expect(p.posting, p.platform).toBe(held ? true : undefined);
+      }
     }
   });
 });
