@@ -468,6 +468,28 @@ describe("when it doesn't go through", () => {
     expect(w.sent).toEqual([]);
   });
 
+  it("a held post is given its reason, never a time; one that isn't held gets its time", async () => {
+    const at = { status: "approved", execute_not_before: "2026-12-30T08:00:00.000Z" } as const;
+    for (const plan of [true, false]) {
+      const w = world();
+      const { row } = await shown(w, "publish_post");
+      Object.assign(w.rows[0]!, { status: "queued" });
+      w.facts.set(row.id, {
+        proposal: proposalOf({ module: "content", ...at }),
+        execution: null,
+        email_approved: false,
+        ...(plan ? { hold: { reason: "plan", until: null } as const } : {}),
+      });
+      const before = process.env.SESSION_D_REAL_WRITES;
+      process.env.SESSION_D_REAL_WRITES = "on";
+      const [view] = await viewsOf(w.rows, OWNER, w.seams);
+      if (before === undefined) delete process.env.SESSION_D_REAL_WRITES;
+      else process.env.SESSION_D_REAL_WRITES = before;
+      if (plan) expect(view!.said).toMatch(/^Approved\. On your plan ScaleX only practises/);
+      else expect(view!.said).toMatch(/It goes out .*30 December/);
+    }
+  });
+
   it("an error after the yes was recorded is never read as nothing done", async () => {
     const w = world();
     const { row, view } = await shown(w);

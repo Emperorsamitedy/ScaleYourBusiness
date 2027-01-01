@@ -1,0 +1,15 @@
+lib/posting-service
+lib/execution
+lib/content
+lib/proposals
+lib/assistant
+lib/chat
+lib/research
+lib/i18n
+lib/partners
+lib/ladder
+components
+app/api/connections
+app/api/content
+app/api/proposals
+app/privacy

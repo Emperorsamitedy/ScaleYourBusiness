@@ -103,23 +103,24 @@ const FACTS = {
 describe("a profile the posting service holds (TASKS-TEDI 144)", () => {
   it("isn't said to need connecting: it is connected, for posting", async () => {
     const s = await business({
-      "marketing.social_accounts": "Instagram @bodza, Facebook bodza.fb",
+      "marketing.social_accounts": "Instagram @bodza, Facebook bodza.fb, TikTok @bodza",
     });
     const check = await runSocialCheck({
       accountId: s.account_id,
       profileId: s.profile_id,
       fetcher: web({}).fetcher,
-      connected: connected({ posting: ["instagram"] }),
+      connected: connected({ posting: ["instagram", "tiktok"] }),
       llm: noModel,
       now: () => NOW,
     });
-    expect(check.profiles.find((p) => p.platform === "instagram")).toMatchObject({
-      how: "closed",
-      posting: true,
-    });
-    for (const p of check.profiles.filter((o) => o.platform !== "instagram")) {
-      expect(p.posting).toBeUndefined();
+    for (const p of check.profiles) {
+      expect(p.posting, p.platform).toBe(p.platform === "facebook" ? undefined : true);
     }
+    expect(check.profiles.map((p) => p.platform).sort()).toEqual([
+      "facebook",
+      "instagram",
+      "tiktok",
+    ]);
   });
 });
 

@@ -1,8 +1,8 @@
-// Instagram and Facebook through the posting service — TASKS-TEDI 144.
+// Instagram, Facebook and TikTok through the posting service — TASKS-TEDI 144.
 //
-// Two providers over one client (lib/posting-service/client.ts), one per
-// consent: instagram_service and facebook_service. The engine stands in front
-// of both exactly as it stands in front of Meta's own route: the recorded
+// Three providers over one client (lib/posting-service/client.ts), one per
+// consent: instagram_service, facebook_service and tiktok_service. The engine stands in front
+// of each exactly as it stands in front of Meta's own route: the recorded
 // approval, the stop, SESSION_D_REAL_WRITES, watching mode, the ladder,
 // ComplianceGate and the ledger have all passed before a call below is made.
 //
@@ -43,17 +43,12 @@ import {
   postingServiceClient,
 } from "../../posting-service/client";
 import { PAUSED_WORK_SENTENCE } from "../meta-errors";
+import type { PostingServiceProviderId } from "../posting-service-route";
 import { POSTING_SERVICE_ROUTE, SERVICE_PROVIDER } from "../posting-service-route";
 import { stalePublish } from "../stale";
 import { ExecutionConnectionError } from "../verify";
 import type { ExecutionContext, ExecutionProvider, HeldFor, PreflightRefusal } from "./fixture";
-import type {
-  PublishAttempt,
-  PublishItem,
-  PublishOp,
-  PublishedPost,
-  ReconcileOutcome,
-} from "./meta";
+import type { PublishAttempt, PublishItem, PublishedPost, ReconcileOutcome } from "./meta";
 import {
   IG_CAPTION_MAX,
   NOT_AS_APPROVED,
@@ -66,6 +61,16 @@ import {
   publishCaption,
   publishOpFor,
 } from "./meta";
+
+import type { TikTokPostSettings } from "./tiktok";
+import {
+  TIKTOK_MAY_HAVE_POSTED,
+  TIKTOK_NOT_AS_APPROVED,
+  TIKTOK_NO_SETTINGS,
+  TIKTOK_NO_UNDO,
+  TIKTOK_TITLE_MAX,
+  approvedTikTokHash,
+} from "./tiktok";
 
 /** Facebook's limit for a post's words, as the service documents it. */
 export const FB_CAPTION_MAX = 63_206;
@@ -84,19 +89,32 @@ export const SERVICE_WAIT_MS = 60 * 60_000;
 const NAME: Readonly<Record<ServicePlatform, string>> = {
   instagram: "Instagram",
   facebook: "Facebook",
+  tiktok: "TikTok",
 };
-const WHERE: Readonly<Record<ServicePlatform, string>> = {
+const WHERE: Readonly<Record<Exclude<ServicePlatform, "tiktok">, string>> = {
   instagram: "the Instagram account",
   facebook: "the Page",
 };
+/** Where an approval keeps the account or Page it was given for. */
+export const SERVICE_TARGET_KEY: Readonly<
+  Record<ServicePlatform, "ig_user_id" | "page_id" | "open_id">
+> = { instagram: "ig_user_id", facebook: "page_id", tiktok: "open_id" };
 
 const NOTHING_SENT = "Nothing was sent.";
 export const SERVICE_NEVER_SENT =
   "The run stopped before anything was sent. Nothing was published.";
 export const serviceMayHavePosted = (p: ServicePlatform): string =>
-  `I may have posted this: check ${WHERE[p]}. The posting service didn't confirm it, and I won't post it again.`;
+  p === "tiktok"
+    ? TIKTOK_MAY_HAVE_POSTED
+    : `I may have posted this: check ${WHERE[p]}. The posting service didn't confirm it, and I won't post it again.`;
 export const serviceStillGoing = (p: ServicePlatform): string =>
   `${NAME[p]} is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.`;
+/** TikTok's room for the day is used up: the service holds the post and sends it by itself. */
+export const TIKTOK_DAY_FULL =
+  "TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.";
+/** The settings say fewer people than this route can do: never widened behind the approval. */
+export const TIKTOK_PUBLIC_ONLY =
+  "TikTok posts made this way can be seen by everyone, and this one was set to fewer people. Nothing was sent. Choose again on Content, then approve it.";
 export const serviceSignInEnded = (p: ServicePlatform): string =>
   `${NAME[p]} asks for a new sign-in, and nothing is posted there until then. Sign in again on Connected platforms.`;
 export const SERVICE_BUSY =
@@ -167,7 +185,7 @@ export function parsePostingServiceCredential(secret: string): PostingServiceCre
   if (
     v["v"] !== 1 ||
     v["service"] !== "zernio" ||
-    (platform !== "instagram" && platform !== "facebook") ||
+    (platform !== "instagram" && platform !== "facebook" && platform !== "tiktok") ||
     profile_id === null ||
     account_id === null
   ) {
@@ -211,6 +229,8 @@ export interface ServicePublishItem extends PublishItem {
   publish_attempt: ServicePublishAttempt | null;
   /** The picture or video is made with AI, or ScaleX doesn't know that it isn't. */
   media_is_ai: boolean;
+  /** What was approved for a TikTok post beside its words and video. Null elsewhere. */
+  tiktok_settings?: TikTokPostSettings | null;
 }
 
 export interface ServiceBackend {
@@ -261,7 +281,7 @@ export class ServiceHold extends Error {
 export type ServiceReading =
   | { kind: "live"; platform_post_id: string | null; url: string | null }
   /** `stoppable`: not handed to the platform yet, so taking it back is certain. */
-  | { kind: "going"; stoppable: boolean }
+  | { kind: "going"; stoppable: boolean; day_full?: true }
   | { kind: "held" }
   | { kind: "failed"; category: string | null; sign_in: boolean }
   | { kind: "cancelled" };
@@ -279,10 +299,23 @@ export function readService(
   const leg = legOf(post, args.account_id);
   const status = leg?.status ?? post.status;
   if (status === "published") {
-    return { kind: "live", platform_post_id: leg?.platform_post_id ?? null, url: leg?.url ?? null };
+    // No link until TikTok has confirmed it: the daily read looks again.
+    return {
+      kind: "live",
+      platform_post_id: leg?.platform_post_id ?? null,
+      url: leg?.unconfirmed ? null : (leg?.url ?? null),
+    };
   }
   if (status === "cancelled") return { kind: "cancelled" };
   if (leg?.hold) return { kind: "held" };
+  // TikTok's room is used up for now: waiting, not failed, and it can still be taken back.
+  if (leg?.deferral && status !== "failed") {
+    return {
+      kind: "going",
+      stoppable: true,
+      ...(leg.deferral === "tiktok_daily_cap" ? { day_full: true as const } : {}),
+    };
+  }
   if (status === "failed") {
     const category = leg?.error_category ?? null;
     // Instagram only: a failure in passing is tried again by the service itself.
@@ -342,7 +375,7 @@ export function createPostingServiceProvider(
     const { dbPostingServiceBackend } = await import("../../content/posting-service-publish");
     return dbPostingServiceBackend();
   };
-  const targetKey = platform === "facebook" ? "page_id" : "ig_user_id";
+  const targetKey = SERVICE_TARGET_KEY[platform];
 
   function log(ctx: ExecutionContext, itemId: string, phase: string, outcome: string): void {
     console.log(
@@ -392,8 +425,17 @@ export function createPostingServiceProvider(
     return accounts.find((a) => a.id === cred.account_id) ?? null;
   }
 
-  function expectOp(op: string, item: ServicePublishItem): PublishOp {
-    const want = publishOpFor(platform, item.media_path);
+  const isVideo = (item: ServicePublishItem): boolean =>
+    item.media_path !== null && mediaKindOf(item.media_path) === "video";
+
+  /** Pure: the one op this item can go out as here, or null. */
+  function opFor(item: ServicePublishItem): string | null {
+    if (platform === "tiktok") return isVideo(item) ? "publish_tiktok_video" : null;
+    return publishOpFor(platform, item.media_path);
+  }
+
+  function expectOp(op: string, item: ServicePublishItem): string {
+    const want = opFor(item);
     if (want === null || want !== op) {
       throw new PublishError(
         `This item can't go out as "${op}" on ${NAME[platform]}. ${NOTHING_SENT}`,
@@ -402,9 +444,29 @@ export function createPostingServiceProvider(
     return want;
   }
 
+  /** Pure: what goes out is what was approved, TikTok's settings included. */
+  function asApproved(item: ServicePublishItem): boolean {
+    const now_would_go =
+      platform === "tiktok"
+        ? approvedTikTokHash({ ...item, tiktok_settings: item.tiktok_settings ?? null })
+        : approvedPublishHash(item);
+    return item.publish_approved_sha256 !== null && item.publish_approved_sha256 === now_would_go;
+  }
+  const notAsApproved = platform === "tiktok" ? TIKTOK_NOT_AS_APPROVED : NOT_AS_APPROVED;
+
   /** Pure: why this item doesn't fit the platform through this route, or null. */
   function misfit(item: ServicePublishItem): string | null {
     const caption = publishCaption(item);
+    if (platform === "tiktok") {
+      if (!isVideo(item)) return `TikTok needs a video, and this item has none. ${NOTHING_SENT}`;
+      if (caption.length > TIKTOK_TITLE_MAX) {
+        return `TikTok captions stop at ${TIKTOK_TITLE_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
+      }
+      const settings = item.tiktok_settings ?? null;
+      if (settings === null) return TIKTOK_NO_SETTINGS;
+      if (settings.privacy_level !== "PUBLIC_TO_EVERYONE") return TIKTOK_PUBLIC_ONLY;
+      return null;
+    }
     if (platform === "instagram") {
       if (item.media_path === null) {
         return `Instagram needs a picture or a video, and this item has none. ${NOTHING_SENT}`;
@@ -520,7 +582,7 @@ export function createPostingServiceProvider(
           ? notSent(serviceTakenBack(platform))
           : uncertain(serviceMayHavePosted(platform));
       }
-      return uncertain(serviceStillGoing(platform));
+      return uncertain(reading.day_full ? TIKTOK_DAY_FULL : serviceStillGoing(platform));
     }
     // Held for the account, or refused by the platform: it is taken off the
     // service first, so nothing goes out later behind the owner's back.
@@ -593,12 +655,7 @@ export function createPostingServiceProvider(
       };
       try {
         expectOp(op, item);
-        if (
-          item.publish_approved_sha256 === null ||
-          item.publish_approved_sha256 !== approvedPublishHash(item)
-        ) {
-          return refuse({ code: "refused", message: NOT_AS_APPROVED });
-        }
+        if (!asApproved(item)) return refuse({ code: "refused", message: notAsApproved });
         const bad = misfit(item);
         if (bad !== null) return refuse({ code: "refused", message: bad });
         const cred = await liveCredential(b, ctx.account_id, p.target_id);
@@ -639,8 +696,8 @@ export function createPostingServiceProvider(
     },
 
     async captureUndo(_op, params, ctx) {
-      // Instagram has no delete through the service: labelled so before approval.
-      if (platform === "instagram") return null;
+      // Instagram and TikTok have no delete through the service: labelled so before approval.
+      if (platform !== "facebook") return null;
       const p = publishParams(params);
       const item = await (await loadBackend()).item(p.item_id, ctx.profile_id);
       if (!item) throw new PublishError("the item to publish is gone: nothing was sent");
@@ -665,12 +722,7 @@ export function createPostingServiceProvider(
         throw new PublishError(`it is ${item.status}, so it isn't published: nothing was sent`);
       }
       expectOp(op, item);
-      if (
-        item.publish_approved_sha256 === null ||
-        item.publish_approved_sha256 !== approvedPublishHash(item)
-      ) {
-        throw new PublishError(NOT_AS_APPROVED);
-      }
+      if (!asApproved(item)) throw new PublishError(notAsApproved);
       const bad = misfit(item);
       if (bad !== null) throw new PublishError(bad);
       const cred = await liveCredential(b, ctx.account_id, p.target_id);
@@ -683,6 +735,16 @@ export function createPostingServiceProvider(
         caption: publishCaption(item),
         media: mediaFor(item),
         media_is_ai: item.media_path !== null && item.media_is_ai,
+        ...(platform === "tiktok" && item.tiktok_settings
+          ? {
+              tiktok: {
+                allow_comment: item.tiktok_settings.allow_comment,
+                allow_duet: item.tiktok_settings.allow_duet,
+                allow_stitch: item.tiktok_settings.allow_stitch,
+                brand_organic: item.tiktok_settings.brand_organic,
+              },
+            }
+          : {}),
         external_id: key,
       };
       const attempt: ServicePublishAttempt = {
@@ -768,7 +830,8 @@ export function createPostingServiceProvider(
           sent_at: attempt.sent_at,
           now: now(),
         });
-        if (reading.kind !== "going") break;
+        // Waiting for tomorrow's room: reading it again in this run tells nothing new.
+        if (reading.kind !== "going" || reading.day_full) break;
         if (reading.stoppable && ctx.halted && (await ctx.halted())) break;
         await sleep(backoffMs(read));
         try {
@@ -781,6 +844,7 @@ export function createPostingServiceProvider(
     },
 
     async undo(_op, undoPayload, ctx) {
+      if (platform === "tiktok") throw new PublishError(TIKTOK_NO_UNDO);
       if (platform === "instagram") {
         throw new PublishError(
           "Instagram doesn't let ScaleX delete a post made this way: delete it in the Instagram app.",
@@ -885,3 +949,12 @@ export function createPostingServiceProvider(
 
 export const instagramServiceExecutor = createPostingServiceProvider("instagram");
 export const facebookServiceExecutor = createPostingServiceProvider("facebook");
+export const tiktokServiceExecutor = createPostingServiceProvider("tiktok");
+
+export const SERVICE_EXECUTORS: Readonly<
+  Record<PostingServiceProviderId, PostingServicePublishProvider>
+> = {
+  instagram_service: instagramServiceExecutor,
+  facebook_service: facebookServiceExecutor,
+  tiktok_service: tiktokServiceExecutor,
+};

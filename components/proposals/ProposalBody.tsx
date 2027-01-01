@@ -22,7 +22,7 @@ import { useTr } from "../sheet/useTr";
 import type { CardLimit, CardProposal } from "./card-model";
 import { cardState, gainLine, limitLines, splitSummary, undoLine, worstCase } from "./card-model";
 import { ChangeList } from "./ChangeList";
-import type { ReasonChip } from "./queue-model";
+import type { PostOutlook, ReasonChip } from "./queue-model";
 import {
   REASON_CHIPS,
   activeChip,
@@ -34,6 +34,8 @@ import {
   dayWord,
   effectSpan,
 } from "./queue-model";
+import type { TikTokSeen } from "../../lib/content/tiktok-card";
+import { TikTokSeenLines, seenBody } from "./TikTokSeen";
 import "../../app/queue.css";
 
 /** What GET /api/proposals/<id> returns for the card. */
@@ -55,6 +57,10 @@ export interface CardData {
   signed_in: boolean;
   /** Idea 52: why this role can't decide here, or null when it may. */
   decide_why?: string | null;
+  /** TASKS-TEDI 182: why this post won't go out once approved, or null. */
+  outlook?: PostOutlook | null;
+  /** What a yes to this TikTok post covers, or null. */
+  tiktok?: TikTokSeen | null;
 }
 
 export type Answer = "approve" | "reject";
@@ -103,6 +109,12 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
         <section className="q-msec">
           <h2 className="q-mlabel">{t("m.changes")}</h2>
           <ChangeList lines={lines} />
+        </section>
+      )}
+
+      {data.tiktok && (
+        <section className="q-msec">
+          <TikTokSeenLines seen={data.tiktok} />
         </section>
       )}
 
@@ -200,6 +212,9 @@ export function ProposalAnswers({
           ids: [p.id],
           decision,
           ...(decision === "reject" ? { reason: reason.trim() } : {}),
+          ...(decision === "approve" && data.tiktok
+            ? seenBody([p.id], { [p.id]: data.tiktok })
+            : {}),
         }),
       });
       const j = (await res.json().catch(() => ({}))) as {
@@ -325,7 +340,14 @@ export function ProposalAnswers({
       )}
       {!declining && (
         <p className="q-approve-note">
-          {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
+          {approvalNote({
+            runAt,
+            outlook: data.outlook,
+            sending: p.action.detail?.sending,
+            tr,
+            locale,
+            qw,
+          })}
           {halted && ` ${t("decide.halted")}`}
         </p>
       )}
