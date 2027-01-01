@@ -1,0 +1,26 @@
+2b7e75fde21af54646ce26aefb815b61ad54f3f2
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  3 failed | 11 passed (14)
+      Tests  3 failed | 176 passed (179)
+=== tests
+118: ❯ lib/content/brief.test.ts (43 tests | 1 failed) 3199ms
+174: ❯ lib/intake/again.test.ts (11 tests | 1 failed) 6894ms
+194: ❯ lib/intake/next-question-cache.test.ts (5 tests | 1 failed) 4841ms
+207: FAIL  lib/content/brief.test.ts > D110 — a real idea, and hooks that differ > TEDI 160: what the owner picked is built on, or nothing is kept
+208:TypeError: Cannot convert undefined or null to object
+209: ❯ hasTaste lib/style/rules.ts:211:13
+216: ❯ heldToStyle lib/content/brief.ts:1555:23
+217: ❯ lib/content/brief.test.ts:421:12
+221: FAIL  lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list, says so in the log, and doesn't call again for it
+222:AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+223: ❯ lib/intake/again.test.ts:124:30
+233: FAIL  lib/intake/next-question-cache.test.ts > reading the intake state does not re-run the interviewer > keeps the pick while a question opened by its link is on the screen
+234:AssertionError: expected '1.1b' to be '5.3f' // Object.is equality
+239: ❯ lib/intake/next-question-cache.test.ts:70:35
+256:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/style/rules.ts,title=lib/content/brief.test.ts > D110 — a real idea%2C and hooks that differ > TEDI 160%3A what the owner picked is built on%2C or nothing is kept,line=211,column=13::TypeError: Cannot convert undefined or nul
+258:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/again.test.ts,title=lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list%2C says so in the log%2C and doesn't call again for it,line=124,column=30::AssertionError: expec
+260:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/next-question-cache.test.ts,title=lib/intake/next-question-cache.test.ts > reading the intake state does not re-run the interviewer > keeps the pick while a question opened by its link is on the screen,line=70,column=3
