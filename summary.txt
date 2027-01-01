@@ -1,0 +1,53 @@
+9108563564d6b17586309c47f6ea95b9ec333662
+FAILED 10
+FAILED 8
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 9
+ok build
+ok lint
+ok types
+=== 10
+249:KeyError: 'id'
+361: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+362:AssertionError: expected [ …(2) ] to deeply equal []
+384: Test Files  1 failed | 84 passed (85)
+385:      Tests  1 failed | 1035 passed (1036)
+390:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ …(2) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "ru-RU outlookWords.hold.
+=== 8
+530:{"event":"connector_sync","account_id":"e1f38643-df42-4cc3-8413-95803f42b312","connection_id":"71328e77-e665-4101-8000-db9d38059830","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+536:{"event":"connector_sync","account_id":"e1f38643-df42-4cc3-8413-95803f42b312","connection_id":"71328e77-e665-4101-8000-db9d38059830","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+542:{"event":"connector_sync","account_id":"e1f38643-df42-4cc3-8413-95803f42b312","connection_id":"71328e77-e665-4101-8000-db9d38059830","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+548:{"event":"connector_sync","account_id":"e1f38643-df42-4cc3-8413-95803f42b312","connection_id":"71328e77-e665-4101-8000-db9d38059830","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+554:{"event":"connector_sync","account_id":"e1f38643-df42-4cc3-8413-95803f42b312","connection_id":"71328e77-e665-4101-8000-db9d38059830","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":104,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+560:{"event":"connector_sync","account_id":"00f32f08-4a1c-4043-a5f2-645a211123d8","connection_id":"8218d447-fd2f-439a-8fb0-43e4ebcee03c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+566:{"event":"connector_sync","account_id":"00f32f08-4a1c-4043-a5f2-645a211123d8","connection_id":"8218d447-fd2f-439a-8fb0-43e4ebcee03c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+572:{"event":"connector_sync","account_id":"00f32f08-4a1c-4043-a5f2-645a211123d8","connection_id":"8218d447-fd2f-439a-8fb0-43e4ebcee03c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+578:{"event":"connector_sync","account_id":"00f32f08-4a1c-4043-a5f2-645a211123d8","connection_id":"8218d447-fd2f-439a-8fb0-43e4ebcee03c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+584:{"event":"connector_sync","account_id":"00f32f08-4a1c-4043-a5f2-645a211123d8","connection_id":"8218d447-fd2f-439a-8fb0-43e4ebcee03c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":91,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+590:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+596:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+602:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+608:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+614:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+620:{"event":"connector_sync","account_id":"99cc6071-ef43-415b-b795-1b02783ad9ff","connection_id":"b305cf14-1c06-4a79-b957-199cc0ce3ea1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+626:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+632:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+638:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+644:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+650:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+656:{"event":"connector_sync","account_id":"8b1178aa-dbf6-4088-85fe-7dbdab6d0dbe","connection_id":"acc02eb9-07fb-4bb8-8816-08b12fb717a8","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+662:{"event":"connector_sync","account_id":"c8271bc0-0ab2-4356-b5bb-8fd0a7bb3277","connection_id":"8e4511a1-7103-468f-94e0-6fa429cff752","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":92,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+674:{"event":"connector_sync","account_id":"4345f07d-3537-4c18-888a-dbe08fa520c4","connection_id":"88b71f0b-fe79-4742-93b5-c451e7397b54","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+686:{"event":"connector_sync","account_id":"e4425f1c-1d18-430b-b871-42b42aba12a4","connection_id":"7b473d3d-5478-478c-a1ba-d47d7bcd360f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+692:{"event":"connector_sync","account_id":"e4425f1c-1d18-430b-b871-42b42aba12a4","connection_id":"7b473d3d-5478-478c-a1ba-d47d7bcd360f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+952: FAIL  scripts/lint-bank-overlays.test.ts > the real bank > lints clean with all six overlays, as CI runs it
+953:AssertionError: expected 'OK - specs/question-bank-v1.json\n   …' to contain '937 strings to translate'
+976: Test Files  1 failed | 84 passed (85)
+977:      Tests  1 failed | 1031 passed (1032)
+982:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/lint-bank-overlays.test.ts,title=scripts/lint-bank-overlays.test.ts > the real bank > lints clean with all six overlays%2C as CI runs it,line=536,column=17::AssertionError: expected 'OK - specs/question-bank-v1.json\n   …' to contain '937 strings to translate'%0A%0A- Expected%0A+ Received%0A%0A- 937 strings to translate
