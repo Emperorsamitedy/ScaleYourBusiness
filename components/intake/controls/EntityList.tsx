@@ -11,14 +11,14 @@ import { readFormFigure, typedDecimal } from "@/lib/intake/amount-input";
 import { estimatedCell, gapCell, readCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
-import { MAX_OWN_WORDS, ownWordsIn, tidyWords } from "@/lib/core/enum-value";
+import { MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "@/lib/core/enum-value";
 import { ownAnswer, plainly, saysAnything } from "@/lib/intake/own-answer";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion, StoredRow } from "@/lib/intake/types";
 import { Explain } from "../Explain";
 import { anchorOf } from "../in-words";
 import type { Filled, OwnRead } from "../understand";
-import { filledFrom, offerOf, ownReadFrom, understand } from "../understand";
+import { filledFrom, offerOf, ownReadFrom, understand, withNearest } from "../understand";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
 import { OwnOffer } from "./OwnAnswer";
@@ -278,7 +278,10 @@ function SubFieldBox({
           className="ix-input ix-select"
           aria-label={field.prompt}
           value={ownCell(value) ? TYPED : typeof value === "string" ? value : ""}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) =>
+            // "Other" is said in words: it opens their box.
+            onChange(field.own_words && e.target.value === OTHER_CODE ? TYPED : e.target.value)
+          }
         >
           <option value="">{tr("entity.choose", { prompt: field.prompt })}</option>
           {field.options.map((o) => (
@@ -315,9 +318,14 @@ function SubFieldBox({
                 type="button"
                 className="ix-chip"
                 aria-pressed={on}
-                onClick={() =>
-                  onChange(on ? selected.filter((c) => c !== o.code) : [...selected, o.code])
-                }
+                onClick={() => {
+                  if (on) return onChange(selected.filter((c) => c !== o.code));
+                  if (!field.own_words || o.code !== OTHER_CODE) {
+                    return onChange([...selected, o.code]);
+                  }
+                  // "Other" is said in words: it opens their box.
+                  if (!selected.some((c) => ownCell(c))) onChange([...selected, TYPED]);
+                }}
               >
                 {o.label}
               </button>
@@ -688,7 +696,7 @@ export function EntityListControl({
         if (had) {
           const cell = storedCell(f, r, had, locale);
           if (cell === null) unread = true;
-          else if (cell !== undefined) out[f.key] = cell;
+          else if (cell !== undefined) out[f.key] = withNearest(question.id, f.key, cell);
           continue;
         }
         if (isFigure(f)) {
@@ -699,7 +707,7 @@ export function EntityListControl({
         }
         const wire = wireOf(f, raw);
         if (wire === null) unread = true;
-        else if (wire !== undefined) out[f.key] = wire;
+        else if (wire !== undefined) out[f.key] = withNearest(question.id, f.key, wire);
       }
       return out;
     });

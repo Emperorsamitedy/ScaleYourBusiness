@@ -516,6 +516,14 @@
       "names": "您提到了这些名称。请勾选也要放进列表的名称。无论是否勾选，您的原话都会保留。"
     },
     "own": {
+      "nearest": "列表中最接近的：{value}",
+      "nearestYours": "您的原话：{words}。",
+      "nearestYes": "没错",
+      "nearestChange": "更改",
+      "nearestChangeLabel": "更改最接近的选项",
+      "nearestNo": "不太对",
+      "nearestPick": "哪一项最接近“{words}”？",
+      "nearestNone": "已记下。您的原话保持不变。",
       "placeholder": "或写下您自己的回答",
       "choose": "自己写回答",
       "keep": "保留我的原话",

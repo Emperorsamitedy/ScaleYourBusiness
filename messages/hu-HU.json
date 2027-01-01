@@ -516,6 +516,14 @@
       "names": "Ezeket említette. Jelölje be, amelyiket a listájára is felvenné. A saját szavai mindenképp megmaradnak."
     },
     "own": {
+      "nearest": "A listán ehhez áll legközelebb: {value}",
+      "nearestYours": "Az Ön szavai: {words}.",
+      "nearestYes": "Így van",
+      "nearestChange": "Módosítás",
+      "nearestChangeLabel": "A legközelebbi módosítása",
+      "nearestNo": "Nem egészen",
+      "nearestPick": "Mi áll legközelebb ehhez: „{words}”?",
+      "nearestNone": "Rendben. A saját szavai változatlanok maradnak.",
       "placeholder": "Vagy írja be a saját válaszát",
       "choose": "Saját válasz beírása",
       "keep": "Maradjon, ahogy írtam",

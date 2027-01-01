@@ -16,6 +16,7 @@
 // The model call is injectable, so every rule here is tested offline.
 
 import { isoPartialDate } from "../core/iso";
+import type { Nearness } from "../core/own-words";
 import { logSafeError } from "../core/log-safe";
 import { saysNotApplicable } from "../intake/said-words";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -30,6 +31,12 @@ export const MAX_ATTEMPTS = 2;
 /** Longer than this is a story, not a figure or a date. */
 export const MAX_REPLY_CHARS = 200;
 
+/** What words are nearest to on the question's list, without being it (data-model §3.4). */
+export interface NearestRead {
+  codes: string[];
+  near: Nearness;
+}
+
 export type TypedReading =
   | { kind: "amount"; decimal: string; currency: string | null; estimate: boolean }
   | { kind: "number"; decimal: string; estimate: boolean }
@@ -37,14 +44,16 @@ export type TypedReading =
   | { kind: "date"; date: string; estimate: boolean }
   /**
    * The options meant, by code ("yes" and "no" for a yes or no), read by
-   * ./read-option. Not whole: the words say more than these options do.
+   * ./read-option. Not whole: the words say more than these options do, and
+   * `nearest` is what the rest of them is near to.
    */
-  | { kind: "options"; codes: string[]; whole: boolean }
+  | { kind: "options"; codes: string[]; whole: boolean; nearest?: NearestRead }
   /** The names in an answer written for a list, read by ./read-names. */
   | { kind: "names"; names: string[] }
   /** The person said they don't know. */
   | { kind: "unknown" }
-  | { kind: "not_clear" }
+  /** No option says it; `nearest`, where one is near all the same. */
+  | { kind: "not_clear"; nearest?: NearestRead }
   /** Nobody read it: the model is down or a limit is reached. It says nothing about the words. */
   | { kind: "unread" };
 

@@ -48,6 +48,7 @@ import type { AppLocale } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { ownWordsIn } from "../core/enum-value";
 import { takesOwnWords } from "./closed-lists";
+import { nearestSent, settleBeside } from "./nearest";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
@@ -431,6 +432,17 @@ export async function writeEntityRows(args: {
               .join("; ") || null,
         }),
       );
+      const field = byKey.get(key);
+      if (field) {
+        await settleBeside({
+          profileId: args.profileId,
+          key: `${prefix}.${entityId}.${key}`,
+          spec: field.input,
+          offered: field.options.map((o) => o.code),
+          value: saysUnknown ? null : value,
+          sent: nearestSent(readCell(row[key]).wire),
+        });
+      }
       if (saysUnknown) continue;
       if (COST_KEYS.has(key)) rowHasCost = true;
       if (NAME_KEYS.includes(key) && labelParts.length === 0) {

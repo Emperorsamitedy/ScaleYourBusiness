@@ -516,6 +516,14 @@
       "names": "Diese Namen stehen in Ihrer Antwort. Kreuzen Sie an, was auch auf Ihre Liste soll. Ihre Worte bleiben in jedem Fall erhalten."
     },
     "own": {
+      "nearest": "Am nächsten auf der Liste: {value}",
+      "nearestYours": "Ihre Worte: {words}.",
+      "nearestYes": "Stimmt",
+      "nearestChange": "Ändern",
+      "nearestChangeLabel": "Ändern, was am nächsten kommt",
+      "nearestNo": "Nicht ganz",
+      "nearestPick": "Was kommt „{words}“ am nächsten?",
+      "nearestNone": "Notiert. Ihre eigenen Worte bleiben, wie sie sind.",
       "placeholder": "Oder eigene Antwort eingeben",
       "choose": "Eigene Antwort eingeben",
       "keep": "Meine Worte behalten",

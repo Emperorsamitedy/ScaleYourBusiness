@@ -28,6 +28,7 @@
 // `kind: "benchmark"`, citing the margin's own fact keys. Neither prompt's
 // text changes: the recommendations model reads it in its FINDINGS list.
 
+import { besideWhich } from "../core/own-words";
 import { logSafeError } from "../core/log-safe";
 import { createHash } from "node:crypto";
 import { and, desc, eq, gt, isNull } from "drizzle-orm";
@@ -266,7 +267,11 @@ async function factsChangedSince(profileId: string, snapshotId: string): Promise
         gt(fieldRecords.recorded_at, snap.taken_at),
       ),
     );
-  return changedSince(rows, snap.taken_at);
+  // What stands beside an answer moves with it, and is no change of its own (data-model §3.4).
+  return changedSince(
+    rows.filter((r) => besideWhich(r.field_key) === null),
+    snap.taken_at,
+  );
 }
 
 export interface PriorReport {

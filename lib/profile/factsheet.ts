@@ -14,6 +14,9 @@ import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm"
 import { db } from "../../db";
 import { businessProfiles, fieldRecords } from "../../db/schema";
 import { ownWordsIn } from "../core/enum-value";
+import { answerWithWords, besideWhich, standsBeside } from "../core/own-words";
+import type { NearestShown } from "../intake/nearest-view";
+import { nearestShown } from "../intake/nearest-view";
 import { PRIORITY_WEIGHTS, computeCompleteness } from "../scorer/completeness";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
@@ -62,6 +65,8 @@ export interface FactRow {
   note: string | null;
   /** Its question was left out (data-model §6.4): the gap stays recorded and is not one to fill. */
   left_out?: true;
+  /** What the owner's own words are closest to on the list, shown under them (data-model §3.4). */
+  nearest?: NearestShown;
 }
 
 /**
@@ -508,7 +513,8 @@ const isoOf = (t: string): string => {
 
 /** Pure: a stored row as a history line. Null for a row that is still current. */
 export function toSupersededFact(row: SupersededRowInput): SupersededFact | null {
-  if (row.superseded_at === null) return null;
+  // What stands beside an answer changes with it, and is no fact of its own (data-model §3.4).
+  if (row.superseded_at === null || besideWhich(row.field_key) !== null) return null;
   return {
     key: row.field_key,
     value: datesInWords(displayValue(row.value)),
@@ -707,7 +713,16 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
 
   const names = entityNamesOf(facts);
   for (const [key, field] of facts) {
-    const row = toRow(key, field, labels, names);
+    // Kept beside an answer in the owner's own words: shown with it, never as a fact of its own.
+    if (standsBeside(key, (k) => facts.has(k))) continue;
+    const answer = field.value === null ? field : { ...field, value: answerWithWords(key, facts) };
+    const row = toRow(key, answer, labels, names);
+    const near = nearestShown(
+      key,
+      facts,
+      (code) => labelledValue(key, { code }, labels, names) ?? code,
+    );
+    if (near) row.nearest = near;
     if (ctx.left_out?.has(key)) row.left_out = true;
     provenance.set(row.source_kind, (provenance.get(row.source_kind) ?? 0) + 1);
 

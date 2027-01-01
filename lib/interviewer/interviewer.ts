@@ -12,6 +12,7 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { fieldRecords } from "../../db/schema";
+import { standsBeside } from "../core/own-words";
 import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
@@ -167,7 +168,10 @@ async function loadProfileState(profileId: string): Promise<ProfileState> {
   const responded = new Set<string>();
   const summary: { field_key: string; repr: string }[] = [];
   const unknownOrSkipped: string[] = [];
+  const recorded = new Set(records.map((r) => r.field_key));
   for (const r of records) {
+    // Kept beside an answer in their own words: no fact of its own (data-model §3.4).
+    if (standsBeside(r.field_key, (key) => recorded.has(key))) continue;
     if (r.status === "answered" || r.status === "inferred") {
       responded.add(r.field_key);
       summary.push({ field_key: r.field_key, repr: repr(r.value) });

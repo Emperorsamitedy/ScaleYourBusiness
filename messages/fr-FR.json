@@ -516,6 +516,14 @@
       "names": "Vous avez cité ces noms. Cochez ceux que vous voulez aussi dans votre liste. Vos mots sont gardés dans tous les cas."
     },
     "own": {
+      "nearest": "Le plus proche dans la liste : {value}",
+      "nearestYours": "Vos mots : {words}.",
+      "nearestYes": "C’est ça",
+      "nearestChange": "Changer",
+      "nearestChangeLabel": "Changer ce qui s’en rapproche le plus",
+      "nearestNo": "Pas tout à fait",
+      "nearestPick": "Qu’est-ce qui se rapproche le plus de « {words} » ?",
+      "nearestNone": "C’est noté. Vos propres mots restent tels quels.",
       "placeholder": "Ou écrivez votre propre réponse",
       "choose": "Écrire ma propre réponse",
       "keep": "Garder mes mots",

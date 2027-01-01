@@ -8,8 +8,10 @@ import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import type { ChangeCard, EntityField, IntakeQuestion } from "@/lib/intake/types";
+import type { NearestShown } from "@/lib/intake/nearest-view";
 import { SubField } from "./controls/EntityList";
 import { OwnOffer } from "./controls/OwnAnswer";
+import { NearestLine } from "./Nearest";
 import { QuestionCard } from "./QuestionCard";
 
 const OWN = en.intake.own.placeholder;
@@ -94,6 +96,34 @@ describe("a tile that seems to say the same (TASKS-TEDI 152)", () => {
   it("has no way to keep the words where only an option can be the answer", () => {
     expect(offer(true, null)).toContain(`>${en.intake.own.take}</button>`);
     expect(offer(true, null)).not.toContain(en.intake.own.keep);
+  });
+});
+
+describe("what own words are closest to (data-model §3.4)", () => {
+  const near = (basis: NearestShown["basis"], over: object = {}) =>
+    wrap(
+      createElement(NearestLine, {
+        nearest: {
+          ...{ key: "identity.business_type", words: "mobile dog grooming", codes: ["salon"] },
+          ...{ text: "Salon and beauty", basis },
+        },
+        ...over,
+      }),
+    );
+  const { nearestYes, nearestChange, nearestNo } = en.intake.own;
+  it("is named as that, with a yes, a change and a no", () => {
+    const out = near("nearest");
+    expect(out).toContain("Closest on the list: Salon and beauty");
+    for (const way of [nearestYes, nearestChange, nearestNo]) {
+      expect(out, way).toContain(`>${way}</button>`);
+    }
+    expect(out).not.toContain("mobile dog grooming");
+    expect(near("nearest", { showWords: true })).toContain("Your words: mobile dog grooming.");
+  });
+  it("asks for no yes once it was given, and for nothing where it is only read", () => {
+    expect(near("confirmed")).not.toContain(nearestYes);
+    expect(near("confirmed")).toContain(`>${nearestNo}</button>`);
+    expect(near("nearest", { readOnly: true })).not.toContain("<button");
   });
 });
 

@@ -47,6 +47,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FoundAnswer, decideFoundAnswer } from "../intake/FoundAnswer";
 import { LeftoverPanel, useLeftover } from "../intake/LeftoverPanel";
+import { NearestLine } from "../intake/Nearest";
 import { useBusinessNoun } from "../nav/useBusinessNoun";
 import { Fold } from "../sheet/Fold";
 import { ChartsPanel } from "../charts/ChartsPanel";
@@ -299,6 +300,7 @@ function SectionTable({
   withLex,
   unnamed,
   onNameIt,
+  onChanged,
 }: {
   s: DisplaySection;
   history: NonNullable<FactSheet["history"]>;
@@ -310,6 +312,8 @@ function SectionTable({
   unnamed: ReadonlyMap<string, UnnamedRow>;
   /** A press on "Name it": a search or filter hides the boxes it leads to. */
   onNameIt: (entity: string) => void;
+  /** They said what an answer in their own words is closest to. */
+  onChanged: () => Promise<void>;
 }) {
   const t = useTranslations("factsheet");
   const lookUp = useTranslations("lookUp");
@@ -391,6 +395,14 @@ function SectionTable({
                     <span className="marked">{v.text}</span>
                   ) : (
                     v.text
+                  )}
+                  {d.fact.nearest && (
+                    <NearestLine
+                      key={`${d.fact.nearest.text}:${d.fact.nearest.basis}`}
+                      look="sheet"
+                      nearest={d.fact.nearest}
+                      onSaid={() => void onChanged()}
+                    />
                   )}
                   {lex && (
                     <>
@@ -1494,6 +1506,7 @@ export function FactSheetScreen() {
                       withLex={withLex}
                       unnamed={unnamed}
                       onNameIt={nameIt}
+                      onChanged={answered}
                     />
                     {s.section === "competitors" && <CompetitorFinder onChanged={answered} />}
                   </section>

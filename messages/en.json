@@ -516,6 +516,14 @@
       "names": "You named these. Tick any you also want on your list. Your own words are kept either way."
     },
     "own": {
+      "nearest": "Closest on the list: {value}",
+      "nearestYours": "Your words: {words}.",
+      "nearestYes": "That’s right",
+      "nearestChange": "Change",
+      "nearestChangeLabel": "Change what it’s closest to",
+      "nearestNo": "Not quite",
+      "nearestPick": "Which is closest to “{words}”?",
+      "nearestNone": "Noted. Your own words stay as they are.",
       "placeholder": "Or type your own answer",
       "choose": "Type your own answer",
       "keep": "Keep my words",

@@ -12,6 +12,8 @@ import type { AppLocale } from "@/lib/i18n/locales";
 import { intlTag } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
 import type { Offered } from "@/lib/intake/own-answer";
+import { nearestIn } from "@/lib/intake/own-answer";
+import { ownWordsIn } from "@/lib/core/enum-value";
 import type { TypedReading } from "@/lib/parser/read-typed";
 
 /** What goes back into the box, and the words that say what was read. */
@@ -156,6 +158,22 @@ const KINDS: ReadonlySet<string> = new Set([
 ]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();
+const readingKey = (questionId: string, field: string | null, text: string): string =>
+  JSON.stringify([questionId, field, text]);
+
+/**
+ * An answer about to be sent, with what its own words were read as nearest to
+ * beside them (data-model §3.4). Words nobody read here go as they are.
+ */
+export function withNearest(questionId: string, field: string | null, wire: unknown): unknown {
+  if (Array.isArray(wire)) {
+    return (wire as unknown[]).map((w) => withNearest(questionId, field, w));
+  }
+  const words = ownWordsIn(wire);
+  const reading = words === null ? undefined : read.get(readingKey(questionId, field, words));
+  const nearest = reading ? nearestIn(reading) : null;
+  return nearest ? { ...(wire as object), nearest } : wire;
+}
 
 /** Read what was typed for a question, or for one field of its rows. A failure is "unread", and is asked again. */
 export async function understand(
@@ -167,7 +185,7 @@ export async function understand(
 ): Promise<TypedReading> {
   if (saysUnknown(text)) return { kind: "unknown" };
   if (!choice && saysNotApplicable(text)) return { kind: "not_clear" };
-  const key = JSON.stringify([questionId, field, text]);
+  const key = readingKey(questionId, field, text);
   const known = read.get(key);
   if (known) return known;
   try {

@@ -22,6 +22,7 @@ import { loadBank } from "../bank/loader";
 import { costLines } from "../cash/inputs";
 import { offerOf, ownOutcome, ownReadFrom } from "../../components/intake/understand";
 import { listChannels } from "../content/plan";
+import { MAX_OWN_WORDS } from "../core/enum-value";
 import { withinRateLimit } from "../core/rate-limit";
 import { readable } from "../parser/read-option";
 import type { ReadTypedLlm } from "../parser/read-typed";
@@ -32,7 +33,7 @@ import { buildFactSheet } from "../profile/factsheet";
 import { applicableQuestions } from "../resolver/applicability";
 import { changeAnswer, changeRows, openChange } from "./change";
 import { afterReading, ownAnswer, ownStep, unsureOffer } from "./own-answer";
-import { bootstrapIntake, getIntakeState, submitAnswer, submitEntities } from "./service";
+import { bootstrapIntake, submitAnswer, submitEntities } from "./service";
 import { READS_PER_HOUR, understandReply } from "./understand";
 
 let a: string;
@@ -172,7 +173,7 @@ describe("own words as the answer", () => {
     ).rejects.toMatchObject({ status: 422 });
   });
 
-  it("stand beside the ticks, count as other to the conditions, and answer the question that asks for them", async () => {
+  it("stand beside the ticks, count as other to the conditions, and are asked for no second time", async () => {
     expect(await askedNow("1.4a")).toBe(false);
     await changeAnswer(a, p, "identity.sells", {
       kind: "value",
@@ -182,27 +183,39 @@ describe("own words as the answer", () => {
       { code: "physical_products" },
       { code: "other", label_raw: "bike tours" },
     ]);
-    expect(await askedNow("1.4a")).toBe(true);
+    // The words are the answer: nothing is written beside them, and nothing asks for them again.
+    expect(await askedNow("1.4a")).toBe(false);
     expect(await askedNow(PAYER_Q)).toBe(true);
-    expect(await readCurrentField(p, "identity.sells_other")).toMatchObject({
-      status: "answered",
-      value: "bike tours",
-    });
-    expect((await getIntakeState(a, p)).question?.id).not.toBe("1.4a");
+    expect(await readCurrentField(p, "identity.sells_other")).toBeNull();
   });
 
-  it("leave a better answer to that question alone, until the words themselves change", async () => {
-    const other = async () => (await readCurrentField(p, "identity.sells_other"))?.value;
-    const sells = (words: string, ...codes: string[]) =>
-      changeAnswer(a, p, "identity.sells", { kind: "value", wire: [...codes, ownAnswer(words)] });
-    await changeAnswer(a, p, "identity.sells_other", {
+  it("with \u201cOther\u201d ticked beside them are the words alone", async () => {
+    await changeAnswer(a, p, "identity.sells", {
       kind: "value",
-      wire: "guided bike tours in Buda",
+      wire: ["physical_products", "other", ownAnswer("boat tours")],
     });
-    await sells("bike tours", "physical_products", "services");
-    expect(await other()).toBe("guided bike tours in Buda");
-    await sells("boat tours", "physical_products");
-    expect(await other()).toBe("boat tours");
+    expect((await readCurrentField(p, "identity.sells"))?.value).toEqual([
+      { code: "physical_products" },
+      { code: "other", label_raw: "boat tours" },
+    ]);
+  });
+
+  it("given to the question that asks after a bare \u201cOther\u201d, answer the choice itself", async () => {
+    await changeAnswer(a, p, "identity.sells", {
+      kind: "value",
+      wire: ["physical_products", "other"],
+    });
+    expect(await askedNow("1.4a")).toBe(true);
+    await expect(
+      submitAnswer(a, p, "1.4a", { kind: "value", wire: "w".repeat(MAX_OWN_WORDS + 1) }),
+    ).rejects.toMatchObject({ code: "words_too_long" });
+    await submitAnswer(a, p, "1.4a", { kind: "value", wire: "guided bike tours" });
+    expect((await readCurrentField(p, "identity.sells"))?.value).toEqual([
+      { code: "physical_products" },
+      { code: "other", label_raw: "guided bike tours" },
+    ]);
+    expect(await readCurrentField(p, "identity.sells_other")).toBeNull();
+    expect(await askedNow("1.4a")).toBe(false);
   });
 
   it("are refused where the next questions hang on the answer", async () => {
@@ -218,7 +231,7 @@ describe("a kind of business in the owner's words", () => {
     await submitAnswer(a, p, "1.2", own("bike café"));
     expect((await loadKitFacts(p, "hu-HU")).business_type).toBe("bike café");
     expect(JSON.stringify(await loadSiteFacts(p, "en"))).toContain("bike café");
-    expect((await readCurrentField(p, "identity.business_type_other"))?.value).toBe("bike café");
+    expect(await readCurrentField(p, "identity.business_type_other")).toBeNull();
   });
 });
 

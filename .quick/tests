@@ -1,0 +1,17 @@
+lib/core
+lib/conditions
+lib/resolver
+lib/bank
+lib/intake
+lib/parser
+lib/scorer
+lib/chat
+lib/assistant
+lib/interviewer
+lib/profile
+lib/trust
+lib/report
+lib/research
+app/api
+components
+scripts

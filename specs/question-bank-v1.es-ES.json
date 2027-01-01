@@ -1,7 +1,7 @@
 {
-  "about": "Spanish (Spain) words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Spanish (Spain) words for question bank 1.17.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "es-ES",
-  "bank_version": "1.16.0",
+  "bank_version": "1.17.0",
   "questions": {
     "1.1": {
       "prompt": "¿Cómo se llama el negocio?",

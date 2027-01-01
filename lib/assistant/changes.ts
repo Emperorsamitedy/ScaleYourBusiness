@@ -105,6 +105,8 @@ import { coerceParsedValue } from "../parser/coerce";
 import { isDynamicVocabulary } from "../profile/dynamic-vocab";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
+import { settleBesideKey, wordsHome } from "../intake/nearest";
+import type { NearestRead } from "../parser/read-typed";
 import { buildFactSheet, repr } from "../profile/factsheet";
 import { readCurrentField, runFieldValidation, writeField } from "../profile/field-store";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../profile/size-band";
@@ -243,10 +245,13 @@ async function currentRecord(
 /** The one fact write: superseding, conversation-sourced, naming the owner's message. */
 async function writeConversationFact(
   ctx: Ctx,
-  key: string,
-  value: unknown,
+  named: string,
+  said: unknown,
   tx: DbTx,
-): Promise<string> {
+  /** What own words were read as nearest to, when the draft has it (lib/intake/nearest). */
+  nearest: NearestRead | null,
+): Promise<{ id: string; key: string }> {
+  const { key, value } = await wordsHome(ctx.profileId, named, said, tx);
   const at = isoDateTime(new Date().toISOString());
   const recordId = await writeField(
     ctx.profileId,
@@ -262,6 +267,7 @@ async function writeConversationFact(
     }),
     { tx },
   );
+  await settleBesideKey({ profileId: ctx.profileId, key, value, sent: nearest, tx });
   // The owner's message now wrote something: say so on it (§2.2).
   await tx
     .update(utterances)
@@ -270,7 +276,7 @@ async function writeConversationFact(
       extracted_fields: sql`${utterances.extracted_fields} || ${JSON.stringify([key])}::jsonb`,
     })
     .where(eq(utterances.id, ctx.ownerUtteranceId));
-  return recordId;
+  return { id: recordId, key };
 }
 
 function factBasis(rec: { id: string } | null): string {
@@ -456,13 +462,14 @@ async function factBasisNow(ctx: Ctx, row: AssistantChangeRow) {
 
 function applyFact(words: string) {
   return async (ctx: Ctx, row: AssistantChangeRow, tx: DbTx): Promise<Applied> => {
-    const key = String(row.payload.key ?? "");
-    if (key === "") throw new ChangeError("the drafted change names no fact", 500);
-    const recordId = await writeConversationFact(ctx, key, row.payload.value, tx);
+    const named = String(row.payload.key ?? "");
+    if (named === "") throw new ChangeError("the drafted change names no fact", 500);
+    const nearest = (row.payload.nearest as NearestRead | undefined) ?? null;
+    const { id, key } = await writeConversationFact(ctx, named, row.payload.value, tx, nearest);
     return {
       status: "applied",
       result_text: words,
-      result_ref: `field_record:${recordId}`,
+      result_ref: `field_record:${id}`,
       validate: [key],
     };
   };

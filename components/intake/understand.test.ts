@@ -17,7 +17,15 @@ import {
   storedCell,
   wireOf,
 } from "./controls/EntityList";
-import { filledFrom, filledNow, offerOf, ownOutcome, ownReadFrom, understand } from "./understand";
+import {
+  filledFrom,
+  filledNow,
+  offerOf,
+  ownOutcome,
+  ownReadFrom,
+  understand,
+  withNearest,
+} from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
 afterEach(() => vi.unstubAllGlobals());
@@ -206,6 +214,32 @@ describe("words typed under a choice (TASKS-TEDI 100)", () => {
     expect(await understand("q9", null, "n/a", true)).toMatchObject({ kind: "options" });
     expect(await understand("q9", null, "not sure", true)).toEqual({ kind: "unknown" });
     expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("own words on their way out (data-model §3.4)", () => {
+  const own = (words: string) => ({ code: "other", label_raw: words });
+  it("take what they were read as nearest to with them, for that question alone", async () => {
+    const nearest = { codes: ["salon"], near: "same_kind" };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({ kind: "not_clear", nearest })),
+    );
+    await understand("near1", null, "dog grooming", true);
+    const sent = { ...own("dog grooming"), nearest };
+    expect(withNearest("near1", null, own("dog grooming"))).toEqual(sent);
+    expect(withNearest("near1", null, ["retail", own("dog grooming")])).toEqual(["retail", sent]);
+    expect(withNearest("near2", null, own("dog grooming"))).toEqual(own("dog grooming"));
+  });
+  it("go as they are when nobody read them, or nothing was near", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Response.json({ kind: "not_clear" })),
+    );
+    await understand("near1", null, "whoever loses at cards", true);
+    for (const wire of [own("whoever loses at cards"), own("never read"), "salon", null, true]) {
+      expect(withNearest("near1", null, wire)).toEqual(wire);
+    }
   });
 });
 

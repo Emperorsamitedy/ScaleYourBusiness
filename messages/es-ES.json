@@ -516,6 +516,14 @@
       "names": "Ha mencionado estos nombres. Marque los que también quiera en su lista. Sus palabras se guardan en cualquier caso."
     },
     "own": {
+      "nearest": "Lo más parecido de la lista: {value}",
+      "nearestYours": "Sus palabras: {words}.",
+      "nearestYes": "Eso es",
+      "nearestChange": "Cambiar",
+      "nearestChangeLabel": "Cambiar lo más parecido",
+      "nearestNo": "No del todo",
+      "nearestPick": "¿Qué se parece más a «{words}»?",
+      "nearestNone": "Anotado. Sus propias palabras se quedan como están.",
       "placeholder": "O escriba su propia respuesta",
       "choose": "Escribir mi propia respuesta",
       "keep": "Conservar mis palabras",

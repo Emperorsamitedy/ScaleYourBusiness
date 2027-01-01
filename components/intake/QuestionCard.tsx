@@ -91,8 +91,9 @@ import {
   suggestAnswer,
   understand,
   unreadWords,
+  withNearest,
 } from "./understand";
-import { MAX_OWN_WORDS, tidyWords } from "../../lib/core/enum-value";
+import { MAX_OWN_WORDS, OTHER_CODE, tidyWords } from "../../lib/core/enum-value";
 import type { OwnStep } from "../../lib/intake/own-answer";
 import {
   UNSURE,
@@ -274,6 +275,7 @@ export function QuestionCard({
   const typedNow = useRef<string | null>(null);
   const committing = useRef(false);
   const firstRow = useRef<HTMLButtonElement>(null);
+  const ownBox = useRef<HTMLInputElement>(null);
   const t = useTranslations("intake.question");
   const fig = (chunks: ReactNode) => <span className="fig">{chunks}</span>;
 
@@ -395,8 +397,14 @@ export function QuestionCard({
       return;
     }
     const kept = words === null ? [] : [ownAnswer(words)];
-    if (several) tick(codes);
-    commit({ kind: "value", wire: several ? [...codes, ...kept] : kept[0] });
+    // "Other" said in words is the words alone.
+    const beside = words === null ? codes : codes.filter((c) => c !== OTHER_CODE);
+    if (several) tick(beside);
+    const wire = several ? [...beside, ...kept] : kept[0];
+    commit({
+      kind: "value",
+      wire: withNearest(bankId(question), question.row_field?.field ?? null, wire),
+    });
   };
 
   const ticks = (): string[] =>
@@ -577,14 +585,22 @@ export function QuestionCard({
     window.setTimeout(() => commit({ kind: "value", wire }), beat(CONFIRM_MS));
   };
 
+  /** "Other" means "in my own words": its tile leads to their box, and records nothing by itself. */
+  const isOther = (code: string): boolean => code === OTHER_CODE && question.own_words === true;
+  const toOwnBox = (): void => {
+    if (leaving || committing.current) return;
+    touched();
+    ownBox.current?.focus();
+  };
+
   const choiceRows: RowSpec[] = (() => {
     switch (type) {
       case "single_select":
         return question.options.map((o) => ({
           id: o.code,
           label: o.label,
-          pressed: picked.includes(o.code),
-          onPress: () => choose(o.code, o.code),
+          pressed: picked.includes(o.code) || (isOther(o.code) && own.trim() !== ""),
+          onPress: () => (isOther(o.code) ? toOwnBox() : choose(o.code, o.code)),
         }));
       case "boolean":
         return [
@@ -605,8 +621,9 @@ export function QuestionCard({
         return question.options.map((o) => ({
           id: o.code,
           label: o.label,
-          pressed: picked.includes(o.code),
+          pressed: picked.includes(o.code) || (isOther(o.code) && own.trim() !== ""),
           onPress: () => {
+            if (isOther(o.code) && !picked.includes(o.code)) return toOwnBox();
             onEdited?.();
             touched();
             // Ticked while the words are being read: they are read again on Next.
@@ -925,6 +942,7 @@ export function QuestionCard({
             labelledBy={labelId}
             disabled={leaving}
             read={offerOf(ownRead, ticks())}
+            boxRef={ownBox}
             onTake={() => ownRead && takeOffer(ownRead)}
             onKeepWords={
               question.own_words && ownRead
