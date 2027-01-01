@@ -36,6 +36,7 @@ const BASIS_KEY: Readonly<Record<BasisHow, string>> = {
   hosted: "basis.hosted",
   sales_channel: "basis.salesChannel",
   platforms_answer: "basis.platforms",
+  own_words: "basis.ownWords",
   website_answer: "basis.websiteAnswer",
   website_answer_no_address: "basis.noAddress",
   website_answer_is_social: "basis.isSocial",

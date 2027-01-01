@@ -159,11 +159,18 @@ describe("splitSummary", () => {
 });
 
 describe("limitLines", () => {
+  const carrying = (...manual_limits: string[]) => ({
+    action: { kind: "discount_or_promotion", summary: "s", detail: { manual_limits } },
+  });
+
   it("names what it was checked against, and what it couldn't check", () => {
-    const lines = limitLines([
-      { quote: "never discount", enforcement: "auto" },
-      { quote: "nothing that embarrasses the brand", enforcement: "manual" },
-    ]);
+    const lines = limitLines(
+      [
+        { quote: "never discount", enforcement: "auto" },
+        { quote: "nothing that embarrasses the brand", enforcement: "manual" },
+      ],
+      carrying("nothing that embarrasses the brand"),
+    );
     expect(lines).toEqual([
       "Doesn't go against “never discount”",
       "I can't check “nothing that embarrasses the brand”: weigh that yourself",
@@ -172,15 +179,43 @@ describe("limitLines", () => {
 
   it("names several limits in one line", () => {
     expect(
-      limitLines([
-        { quote: "never discount", enforcement: "auto" },
-        { quote: "no cold email", enforcement: "auto" },
-      ]),
+      limitLines(
+        [
+          { quote: "never discount", enforcement: "auto" },
+          { quote: "no cold email", enforcement: "auto" },
+        ],
+        carrying(),
+      ),
     ).toEqual(["Doesn't go against “never discount” and “no cold email”"]);
   });
 
+  it("never calls a limit met that this proposal only carries for the owner to weigh", () => {
+    const most = "Never discount more than 20%";
+    expect(
+      limitLines(
+        [
+          { quote: most, enforcement: "auto" },
+          { quote: "no cold email", enforcement: "auto" },
+        ],
+        carrying(most),
+      ),
+    ).toEqual([
+      "Doesn't go against “no cold email”",
+      `I can't check “${most}”: weigh that yourself`,
+    ]);
+    // Carried from an answer that has changed since: it is still what this one was made under.
+    expect(limitLines(null, carrying(most))).toEqual([
+      `I can't check “${most}”: weigh that yourself`,
+    ]);
+  });
+
+  it("never calls the limit met that holds it back", () => {
+    const held = { ...carrying(), blocked_by_limit: "13.5: never discount" };
+    expect(limitLines([{ quote: "never discount", enforcement: "auto" }], held)).toEqual([]);
+  });
+
   it("says plainly when there was nothing to check against", () => {
-    expect(limitLines(null)[0]).toMatch(/None set/);
-    expect(limitLines([])[0]).toMatch(/nothing to check/);
+    expect(limitLines(null, carrying())[0]).toMatch(/None set/);
+    expect(limitLines([], carrying())[0]).toMatch(/nothing to check/);
   });
 });

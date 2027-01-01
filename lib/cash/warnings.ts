@@ -100,7 +100,10 @@ export function tightReasons(f: CashReady, k: number): TightReason[] {
       amount_minor: d.amount_minor,
     });
   }
-  const monthly = week.due.filter((x) => !x.debt && x.cadence !== "quarterly");
+  // What goes out every week is no lump of this one.
+  const monthly = week.due.filter(
+    (x) => !x.debt && x.cadence !== "quarterly" && x.cadence !== "weekly",
+  );
   if (monthly.length > 0) reasons.push({ kind: "monthly", amount_minor: total(monthly) });
   const debt = week.due.filter((x) => x.debt);
   if (debt.length > 0) {
