@@ -1,0 +1,159 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/brief.test.ts > P3-51 — the model sees only what it is given > numbers every source, fences them as content, and never hands over a whole ad
+{"event":"niche_read","account_id":"8126e8e8-daf7-4ad8-b5b0-ee7097ecda67","profile_id":"e0191b9f-8ca9-40a0-8655-0e5c7b84418c","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > sees the day, what is coming, competitors' changes, the market and the rules that fit
+{"event":"niche_read","account_id":"c733b8e3-f3c6-42c1-8add-b2ac75dabde9","profile_id":"b05880e7-bca3-4579-ad0e-a0ee8cd51c6a","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > is written all the same when the market can't be read, and keeps which rules guided it
+{"event":"niche_read","account_id":"e024b247-5924-4d7d-8684-765337ea392d","profile_id":"b3558d53-8d00-41dd-b9c5-e06cdd590ad7","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > is written all the same when the market can't be read, and keeps which rules guided it
+{"event":"creative_brief_written","account_id":"e024b247-5924-4d7d-8684-765337ea392d","profile_id":"b3558d53-8d00-41dd-b9c5-e06cdd590ad7","attempts":1,"hooks_dropped":0,"uses_market":false,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+{"event":"niche_read","account_id":"27287cab-ba3e-41f4-b87b-fdcc1342f6b2","profile_id":"4821c03b-6054-47ff-bd4e-cda76af6c43c","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+{"event":"creative_brief_written","account_id":"27287cab-ba3e-41f4-b87b-fdcc1342f6b2","profile_id":"4821c03b-6054-47ff-bd4e-cda76af6c43c","attempts":1,"hooks_dropped":0,"uses_market":true,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+{"event":"niche_read","account_id":"dc10ff2a-b617-472f-bbea-66c80d640e9e","profile_id":"0c26ec10-9b43-4cfd-a286-f9e47d19ad9c","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+{"event":"creative_brief_refused","account_id":"dc10ff2a-b617-472f-bbea-66c80d640e9e","profile_id":"0c26ec10-9b43-4cfd-a286-f9e47d19ad9c","attempt":1,"reasons":2,"why":["no hook that holds up takes its form from M1, which the owner picked: build two on it, cite it in both, and name the stronger one in \"…\"","the caption of hook 1 repeats \"…\" from a line about the market (M1): say it in the owner's own words"]}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+{"event":"creative_brief_written","account_id":"dc10ff2a-b617-472f-bbea-66c80d640e9e","profile_id":"0c26ec10-9b43-4cfd-a286-f9e47d19ad9c","attempts":2,"hooks_dropped":0,"uses_market":true,"cost_eur":0.04}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"niche_read","account_id":"f729d019-b052-4541-8af5-27090f661143","profile_id":"82ee7caf-1834-4abe-8777-51353618e230","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"creative_brief_refused","account_id":"f729d019-b052-4541-8af5-27090f661143","profile_id":"82ee7caf-1834-4abe-8777-51353618e230","attempt":1,"reasons":3,"why":["the script of hook 1 repeats \"…\" from another business's ad (A1): say it in the owner's own words","the script of hook 2 repeats \"…\" from another business's ad (A1): say it in the owner's own words","the script of hook 3 repeats \"…\" from another business's ad (A1): say it in the owner's own words"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"creative_brief_written","account_id":"f729d019-b052-4541-8af5-27090f661143","profile_id":"82ee7caf-1834-4abe-8777-51353618e230","attempts":2,"hooks_dropped":0,"uses_market":false,"cost_eur":0.04}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"niche_read","account_id":"57e044b6-4f01-4482-b20d-6dbd95842bf4","profile_id":"90713d72-8c99-4128-8099-911328b59424","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_written","account_id":"57e044b6-4f01-4482-b20d-6dbd95842bf4","profile_id":"90713d72-8c99-4128-8099-911328b59424","attempts":1,"hooks_dropped":1,"why":["the caption of hook 2 is missing"],"uses_market":false,"cost_eur":0.02}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_refused","account_id":"57e044b6-4f01-4482-b20d-6dbd95842bf4","profile_id":"90713d72-8c99-4128-8099-911328b59424","attempt":1,"reasons":4,"why":["hook 1 has the same idea as \"…\", already written: find a new idea","the caption of hook 2 is missing","hook 3 has the same idea as \"…\", already written: find a new idea","hook 4 has the same idea as \"…\", already written: find a new idea"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_written","account_id":"57e044b6-4f01-4482-b20d-6dbd95842bf4","profile_id":"90713d72-8c99-4128-8099-911328b59424","attempts":2,"hooks_dropped":0,"uses_market":false,"cost_eur":0.04}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"niche_read","account_id":"09344e4e-2c84-4505-8f48-5ba7e4c071ec","profile_id":"63a054f0-547c-4606-a8d5-48e3c16bc164","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"creative_brief_written","account_id":"09344e4e-2c84-4505-8f48-5ba7e4c071ec","profile_id":"63a054f0-547c-4606-a8d5-48e3c16bc164","attempts":1,"hooks_dropped":0,"uses_market":false,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"niche_read","account_id":"25e95130-3c1a-4095-be94-f464209dab03","profile_id":"ff238499-3d9d-4943-8a0b-6348c0a5be15","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > M-4: numbers the marketing answers, proof first and the rest as background
+{"event":"niche_read","account_id":"f85a22c4-e78b-4bfb-96d5-4466772c5403","profile_id":"4de627fe-38c6-4371-936a-0d61bf627aac","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: puts the best seller first and marks an estimate as one
+{"event":"niche_read","account_id":"bc1acb42-13a7-46fa-bbec-8009b1fe7ea3","profile_id":"ba73339b-3c97-4adf-8f9f-63a60618cf38","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"niche_read","account_id":"09636a05-47df-4fff-8d93-caff346552e7","profile_id":"30338263-d64a-4362-9107-8f9e66436af1","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"creative_brief_refused","account_id":"09636a05-47df-4fff-8d93-caff346552e7","profile_id":"30338263-d64a-4362-9107-8f9e66436af1","attempt":1,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"creative_brief_written","account_id":"09636a05-47df-4fff-8d93-caff346552e7","profile_id":"30338263-d64a-4362-9107-8f9e66436af1","attempts":2,"hooks_dropped":0,"uses_market":false,"cost_eur":0.08}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"niche_read","account_id":"f92e0847-cdbc-447c-a7f6-1ef3e94dcdf4","profile_id":"96e0af3b-aea6-4643-ad14-9e9d95f7773c","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"creative_brief_refused","account_id":"f92e0847-cdbc-447c-a7f6-1ef3e94dcdf4","profile_id":"96e0af3b-aea6-4643-ad14-9e9d95f7773c","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"creative_brief_refused","account_id":"f92e0847-cdbc-447c-a7f6-1ef3e94dcdf4","profile_id":"96e0af3b-aea6-4643-ad14-9e9d95f7773c","attempt":2,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"niche_read","account_id":"030da5c4-bb39-48a5-b1e0-86ff48111df5","profile_id":"0de67fb3-80ad-49b7-8354-0386680db623","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"030da5c4-bb39-48a5-b1e0-86ff48111df5","profile_id":"0de67fb3-80ad-49b7-8354-0386680db623","attempt":1,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"030da5c4-bb39-48a5-b1e0-86ff48111df5","profile_id":"0de67fb3-80ad-49b7-8354-0386680db623","attempt":2,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"030da5c4-bb39-48a5-b1e0-86ff48111df5","profile_id":"0de67fb3-80ad-49b7-8354-0386680db623","attempt":3,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"niche_read","account_id":"6eb12866-5a42-4750-b2f4-f3488c2f4e79","profile_id":"6fe16459-ff42-42fc-b457-45d8618a7108","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"6eb12866-5a42-4750-b2f4-f3488c2f4e79","profile_id":"6fe16459-ff42-42fc-b457-45d8618a7108","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"6eb12866-5a42-4750-b2f4-f3488c2f4e79","profile_id":"6fe16459-ff42-42fc-b457-45d8618a7108","attempt":2,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"6eb12866-5a42-4750-b2f4-f3488c2f4e79","profile_id":"6fe16459-ff42-42fc-b457-45d8618a7108","attempt":3,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > makes no call at the monthly cap, and stops mid-brief when the cap arrives
+{"event":"niche_read","account_id":"73e0b253-4ac4-47ff-afed-e324b1eaba0d","profile_id":"2973cfba-f214-4c69-967a-418f5c6759e3","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > makes no call at the monthly cap, and stops mid-brief when the cap arrives
+{"event":"creative_brief_refused","account_id":"73e0b253-4ac4-47ff-afed-e324b1eaba0d","profile_id":"2973cfba-f214-4c69-967a-418f5c6759e3","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > getBrief returns the typed shape for the owning account only
+{"event":"niche_read","account_id":"932beb64-b64b-49dc-a8a4-419f387a751b","profile_id":"4c9046dd-2176-433a-8c89-326450304267","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > getBrief returns the typed shape for the owning account only
+{"event":"creative_brief_written","account_id":"932beb64-b64b-49dc-a8a4-419f387a751b","profile_id":"4c9046dd-2176-433a-8c89-326450304267","attempts":1,"hooks_dropped":0,"uses_market":false,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > 'make this' is a shot-list proposal that produces through the existing path, script included
+{"event":"niche_read","account_id":"e39b0308-6911-40b5-bdfa-3087ffe2e0d4","profile_id":"c7746835-9dfb-4ae0-a162-51a49d88d975","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > 'make this' is a shot-list proposal that produces through the existing path, script included
+{"event":"creative_brief_written","account_id":"e39b0308-6911-40b5-bdfa-3087ffe2e0d4","profile_id":"c7746835-9dfb-4ae0-a162-51a49d88d975","attempts":1,"hooks_dropped":0,"uses_market":false,"cost_eur":0.02}
+
+ ✓ lib/content/brief.test.ts (43 tests) 3678ms
+     ✓ builds on what the owner pressed Use this on, and says so when it is gone  311ms
+     ✓ D110: fills the calendar slot it was made for, once, and only this business's own empty one  539ms
+     ✓ makes no call at the monthly cap, and stops mid-brief when the cap arrives  354ms
+stderr | lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list, says so in the log, and doesn't call again for it
+{"event":"interviewer_unavailable","account_id":"1c7ba051-3005-4ac5-be00-bbb2b3fad9cb","error_name":"Error","error_message":"Request timed out."}
+
+ ✓ lib/intake/again.test.ts (12 tests) 9471ms
+     ✓ counts answers, skips and "I don't know"s apart, and asks none of them by itself  350ms
+     ✓ asks every one once, never returns to the card between them, and ends, across a reload  4131ms
+     ✓ skipping past an "I don't know" again leaves it one: the profile loses nothing (rule 5)  2123ms
+     ✓ the route starts it, hands back the moment, and carries it from answer to answer  324ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"ef5c3903-3fe9-44eb-bd78-d6037cc0a0e7","profile_id":"47b8d7bb-197f-47b4-a1a8-55155c41a4b7","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 307ms
+ ✓ components/studio/studio-view.test.ts (19 tests) 71ms
+ ✓ lib/interviewer/language-cache.test.ts (10 tests) 2001ms
+ ✓ lib/interviewer/harness/answers.test.ts (6 tests) 1382ms
+ ✓ lib/intake/next-question-cache.test.ts (5 tests) 7096ms
+     ✓ doesn't consult it before the first answer: there is nothing to follow from, and anyone can open one  1360ms
+     ✓ keeps the pick while a question opened by its link is on the screen  1485ms
+     ✓ consults the interviewer once, then serves repeat reads from the stored pick  1188ms
+     ✓ re-picks exactly once after an answer, because the stored pick is no longer a candidate  1820ms
+     ✓ never consults the interviewer in deterministic mode  1137ms
+ ✓ lib/interviewer/prompt.test.ts (5 tests) 1201ms
+ ✓ lib/interviewer/select.test.ts (6 tests) 4ms
+
+ Test Files  9 passed (9)
+      Tests  123 passed (123)
+   Start at  12:00:39
+   Duration  41.88s (transform 5.79s, setup 0ms, import 15.21s, tests 25.21s, environment 2ms)
+
