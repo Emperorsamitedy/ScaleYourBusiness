@@ -149,4 +149,19 @@ describe("§C — a micro_sole subscribes to Watch only", () => {
       }),
     ).rejects.toThrow(/Watch/);
   });
+
+  it("says why as a code, so the plans page can say it in the owner's language", async () => {
+    const lock = (profileId: string) =>
+      lockSubscription({ profileId, tier: "act", billingCountry: "HU", vatCountry: "HU" });
+    const small = await business("not_registered", 3);
+    await expect(lock(small.profile_id)).rejects.toMatchObject({
+      status: 409,
+      reason: "watch_only",
+    });
+    const large = await business("corporation", 60);
+    await expect(lock(large.profile_id)).rejects.toMatchObject({
+      status: 409,
+      reason: "too_large",
+    });
+  });
 });

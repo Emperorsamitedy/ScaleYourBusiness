@@ -80,7 +80,11 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
   } catch (error) {
     if (error instanceof PaymentError || error instanceof PriceBookError) {
-      return NextResponse.json({ error: error.message }, { status: error.status });
+      // `reason` is a code: the page says it in the reader's own language.
+      return NextResponse.json(
+        { error: error.message, ...(error.reason ? { reason: error.reason } : {}) },
+        { status: error.status },
+      );
     }
     console.error(
       JSON.stringify({

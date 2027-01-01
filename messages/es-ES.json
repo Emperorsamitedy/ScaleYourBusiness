@@ -14223,11 +14223,17 @@
     },
     "guarantee": "Si los resultados demostrados no llegan a tres veces su cuota en un trimestre, el siguiente es gratis y se abona automáticamente. Con menos de ocho mediciones terminadas, la garantía pasa al trimestre siguiente.",
     "credit": "Su precio se descuenta de su primera factura.",
+    "creditFirst": "Los {amount} que pagó por el diagnóstico se descuentan del primer pago. No se puede añadir además un código de descuento.",
     "choose": "Elegir {tier}",
     "signIn": "Iniciar sesión",
     "notArmed": "Los pagos aún no están activados: no se ha cobrado nada.",
     "failed": "No se ha iniciado. Inténtelo de nuevo en un momento.",
-    "free": "Probar la revisión gratuita"
+    "free": "Probar la revisión gratuita",
+    "refused": {
+      "watchOnly": "Este plan es solo para sociedades. Los autónomos y los negocios sin registrar pueden elegir {tier}.",
+      "tooLarge": "ScaleX todavía no está hecho para un negocio de este tamaño.",
+      "hasPlan": "Ya tiene un plan. Lo encontrará en «{page}»."
+    }
   },
   "billing": {
     "meta": {

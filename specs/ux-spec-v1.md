@@ -579,6 +579,8 @@ Decluttered 2026-11-09 on the owner's instruction: the panel's legend, the state
 
 **Paying, and the discount code (2026-12-25).** With no report yet, the screen has two actions: "Read my profile now" and going back through the open questions first (named as on the interview's closing card, §4). When the report has to be paid for, one line above them says a discount code can be entered on the next page, which is Stripe's own (its promotion codes; ScaleX keeps none). The line also stands above "Pay" where several businesses are paid for together. It is not shown when payments are switched off, or when the report is already paid for or free. A code that takes everything off opens the report like a payment, and is recorded as 0. Back from Stripe the screen waits for the confirmation and writes the report; it never opens a second checkout, and the address keeps its mark until then, so a refresh waits again.
 
+The plans page (`/pricing`) says the same line under its intro since 2027-01-01 (D111), to somebody signed in who can start a plan. Where a paid diagnosis is still to come off the first payment, it says that instead, and that a code can't be added: Stripe takes one discount per payment. A plan the business can't have says why under its button (only companies can have more than Watch, the business is too large, or it already has a plan), never "try again".
+
 Structure, top to bottom:
 
 **A plain-language summary** — three sentences, no jargon, stating the single most important thing found.

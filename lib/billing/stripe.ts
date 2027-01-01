@@ -33,14 +33,17 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 import { and, asc, desc, eq, gt, inArray, ne } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, payments } from "../../db/schema";
+import type { PlanRefusal } from "./price-book";
 import { resolvePrice } from "./price-book";
 
 export class PaymentError extends Error {
   readonly status: number;
-  constructor(message: string, status = 400) {
+  readonly reason: PlanRefusal | null;
+  constructor(message: string, status = 400, reason: PlanRefusal | null = null) {
     super(message);
     this.name = "PaymentError";
     this.status = status;
+    this.reason = reason;
   }
 }
 

@@ -14223,11 +14223,17 @@
     },
     "guarantee": "Bringen die belegten Ergebnisse in einem Quartal weniger als das Dreifache Ihrer Gebühr, ist das nächste Quartal kostenlos; die Gutschrift erfolgt automatisch. Bei weniger als acht abgeschlossenen Messungen geht die Garantie ins nächste Quartal über.",
     "credit": "Der Preis wird von Ihrer ersten Rechnung abgezogen.",
+    "creditFirst": "Die {amount} für Ihre Diagnose ziehen wir von der ersten Zahlung ab. Ein Rabattcode lässt sich nicht zusätzlich einlösen.",
     "choose": "{tier} wählen",
     "signIn": "Anmelden",
     "notArmed": "Zahlungen sind noch nicht aktiv, es wurde nichts berechnet.",
     "failed": "Das ließ sich nicht starten. Versuchen Sie es gleich noch einmal.",
-    "free": "Kostenlosen Check machen"
+    "free": "Kostenlosen Check machen",
+    "refused": {
+      "watchOnly": "Diesen Plan gibt es nur für Gesellschaften wie eine GmbH. Einzelunternehmen und nicht angemeldete Unternehmen können {tier} wählen.",
+      "tooLarge": "ScaleX ist noch nicht für ein Unternehmen dieser Größe gemacht.",
+      "hasPlan": "Sie haben schon einen Plan. Sie finden ihn unter „{page}“."
+    }
   },
   "billing": {
     "meta": {

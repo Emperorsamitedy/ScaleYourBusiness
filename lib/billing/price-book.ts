@@ -29,12 +29,17 @@ export type PriceRow = typeof priceBook.$inferSelect;
 export type Tier = PriceRow["tier"];
 export type Subscription = typeof subscriptions.$inferSelect;
 
+/** Why this business can't start that plan: a code, so the page says it in the reader's own words. */
+export type PlanRefusal = "watch_only" | "too_large" | "has_plan";
+
 export class PriceBookError extends Error {
   readonly status: number;
-  constructor(message: string, status = 409) {
+  readonly reason: PlanRefusal | null;
+  constructor(message: string, status = 409, reason: PlanRefusal | null = null) {
     super(message);
     this.name = "PriceBookError";
     this.status = status;
+    this.reason = reason;
   }
 }
 
@@ -103,6 +108,7 @@ export async function lockSubscription(args: {
         ? "a sole trader's plan is Watch"
         : "this business is beyond what ScaleX serves in v1: it joins the waitlist",
       409,
+      segment === "micro_sole" ? "watch_only" : "too_large",
     );
   }
   const day = (args.now ?? new Date()).toISOString().slice(0, 10);

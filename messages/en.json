@@ -14223,11 +14223,17 @@
     },
     "guarantee": "If proven results come to less than three times your fee in a quarter, the next quarter is free, credited automatically. With fewer than eight finished measurements, the guarantee moves to the next quarter.",
     "credit": "Its price comes off your first invoice.",
+    "creditFirst": "The {amount} you paid for your diagnosis comes off the first payment. A discount code can't be added on top.",
     "choose": "Choose {tier}",
     "signIn": "Sign in",
     "notArmed": "Payments aren't on yet, so nothing was charged.",
     "failed": "That didn't start. Try again in a moment.",
-    "free": "Try the free check"
+    "free": "Try the free check",
+    "refused": {
+      "watchOnly": "This plan is for companies only. Sole traders and unregistered businesses can choose {tier}.",
+      "tooLarge": "ScaleX isn't made for a business this large yet.",
+      "hasPlan": "You already have a plan. You'll find it under {page}."
+    }
   },
   "billing": {
     "meta": {

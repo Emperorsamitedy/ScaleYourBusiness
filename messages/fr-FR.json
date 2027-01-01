@@ -14223,11 +14223,17 @@
     },
     "guarantee": "Si les résultats prouvés n’atteignent pas trois fois votre abonnement sur un trimestre, le suivant est gratuit, crédité automatiquement. Avec moins de huit mesures terminées, la garantie passe au trimestre suivant.",
     "credit": "Son prix est déduit de votre première facture.",
+    "creditFirst": "Les {amount} payés pour votre diagnostic sont déduits du premier paiement. Un code de réduction ne peut pas s’y ajouter.",
     "choose": "Choisir {tier}",
     "signIn": "Se connecter",
     "notArmed": "Les paiements ne sont pas encore activés : rien n’a été facturé.",
     "failed": "Cela n’a pas démarré. Réessayez dans un instant.",
-    "free": "Essayer le bilan gratuit"
+    "free": "Essayer le bilan gratuit",
+    "refused": {
+      "watchOnly": "Cette formule est réservée aux sociétés. Les entreprises individuelles et non immatriculées peuvent choisir {tier}.",
+      "tooLarge": "ScaleX n’est pas encore fait pour une entreprise de cette taille.",
+      "hasPlan": "Vous avez déjà une formule. Vous la trouverez sous « {page} »."
+    }
   },
   "billing": {
     "meta": {

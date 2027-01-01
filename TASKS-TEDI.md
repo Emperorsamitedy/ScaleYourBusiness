@@ -443,6 +443,10 @@ What was wrong, the words and the layout first. Ticked when done:
       `lib/simulate/first.ts`; no advice where the gain is under 2 % or a cost is missing)
 - [x] 180. On a phone the stop no longer sits against the edge of the screen, and the business's name stays beside it
       (seen while drawing the screens, 2027-01-01; `components/nav/useBarFit.ts`)
+- [x] 181. The discount code on a plan too, not only on the report (2027-01-01; `lib/billing/subscribe.ts`, D111).
+      Three things in its way went with it: the plan's payment page named its ways to pay, which Stripe refuses since
+      September 2026; the paid diagnosis never came off the first month ("eur" against "EUR"); and a plan only
+      companies can have said "try again" instead of why. Not tried on the real Stripe yet: one of them has to press it
 
 ## Waiting on them
 

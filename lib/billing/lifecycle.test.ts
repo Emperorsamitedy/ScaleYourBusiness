@@ -29,6 +29,7 @@ import {
   cancelSubscription,
   deferDiagnosisCredits,
   downgradeToWatch,
+  firstPaymentOffer,
   handleBillingEvent,
   runDormantCheck,
   startSubscription,
@@ -191,8 +192,6 @@ describe("§8.1 / §8.6 — the €49 is a credit line on the first invoice, not
       mode: "subscription",
       "line_items[0][price_data][unit_amount]": "14900",
       "line_items[0][price_data][recurring][interval]": "month",
-      "payment_method_types[0]": "card",
-      "payment_method_types[1]": "sepa_debit", // §8.5: SEPA alongside cards, for euro
       "discounts[0][coupon]": coupon && "coupon_1",
     });
     // Deferred until the first invoice is paid…
@@ -215,6 +214,23 @@ describe("§8.1 / §8.6 — the €49 is a credit line on the first invoice, not
     expect(credit).toMatchObject({ status: "applied", applied_invoice_id: "in_1" });
   });
 
+  it("the report's payment says eur and the price book EUR: one currency, so the credit comes off", async () => {
+    const s = await business();
+    await paidDiagnosis(s, 4_900, "eur"); // as the report's checkout stores it (lib/billing/stripe.ts)
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toEqual({
+      kind: "credit",
+      amount_minor: 4_900,
+      currency: "EUR",
+    });
+    const sub = await subscribe(s, "act");
+    expect(sub.credit_minor).toBe(4_900);
+    const [credit] = await db
+      .select()
+      .from(diagnosisCredits)
+      .where(eq(diagnosisCredits.profile_id, s.profile_id));
+    expect(credit).toMatchObject({ status: "deferred", subscription_id: sub.subscription_id });
+  });
+
   it("a credit in another currency is never converted: it waits for a person", async () => {
     const s = await business();
     await paidDiagnosis(s, 1_150_000, "HUF");
@@ -226,6 +242,105 @@ describe("§8.1 / §8.6 — the €49 is a credit line on the first invoice, not
       .from(diagnosisCredits)
       .where(eq(diagnosisCredits.profile_id, s.profile_id));
     expect(credit?.status).toBe("needs_review");
+  });
+});
+
+// 2027-01-01, D111: the report has had Stripe's code field since 2026-12-25.
+describe("a discount code on a plan, one discount a payment", () => {
+  const checkoutOf = (stripe: ReturnType<typeof stubStripe>) =>
+    stripe.calls.find((c) => c.path === "checkout/sessions")!.params;
+
+  it("with nothing to credit, Stripe's page takes a code, and no card when nothing is left to pay", async () => {
+    const s = await business();
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toEqual({ kind: "code" });
+    const checkout = checkoutOf((await subscribe(s, "watch")).stripe);
+    expect(checkout).toMatchObject({
+      allow_promotion_codes: "true",
+      payment_method_collection: "if_required",
+    });
+    expect(Object.keys(checkout).filter((k) => k.startsWith("discounts"))).toEqual([]);
+  });
+
+  it("fails: a waiting credit leaves no room for a code, and the card is always asked for", async () => {
+    const s = await business();
+    await paidDiagnosis(s); // €49, all of Watch's first month
+    const checkout = checkoutOf((await subscribe(s, "watch")).stripe);
+    expect(checkout["discounts[0][coupon]"]).toBe("coupon_1");
+    expect(checkout).not.toHaveProperty("allow_promotion_codes");
+    expect(checkout).not.toHaveProperty("payment_method_collection");
+  });
+
+  it("a credit in another currency doesn't come off, so the code field stays", async () => {
+    const s = await business();
+    await paidDiagnosis(s, 1_150_000, "HUF");
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toEqual({ kind: "code" });
+    expect(checkoutOf((await subscribe(s, "watch")).stripe)).toHaveProperty(
+      "allow_promotion_codes",
+    );
+  });
+
+  it("names no way to pay: Stripe refuses a checkout that does, since 2026-09-30", async () => {
+    for (const paid of [false, true]) {
+      const s = await business();
+      if (paid) await paidDiagnosis(s);
+      const keys = Object.keys(checkoutOf((await subscribe(s, "act")).stripe));
+      expect(keys.filter((k) => k.startsWith("payment_method_types"))).toEqual([]);
+    }
+  });
+
+  it("a plan made free by a 100% code runs, credits nothing, and asks for a card at the next payment", async () => {
+    const s = await business();
+    const sub = await subscribe(s, "watch");
+    expect(
+      await handleBillingEvent(
+        event("invoice.paid", {
+          id: "in_free",
+          amount_paid: 0,
+          billing_reason: "subscription_create",
+          parent: { subscription_details: { subscription: sub.stripeSub } },
+        }),
+      ),
+    ).toBe("paid");
+    const [row] = await db
+      .select()
+      .from(subscriptions)
+      .where(eq(subscriptions.id, sub.subscription_id));
+    expect(row).toMatchObject({ status: "active", price_amount_minor: 4_900 });
+    expect(
+      await db.select().from(diagnosisCredits).where(eq(diagnosisCredits.profile_id, s.profile_id)),
+    ).toEqual([]);
+    expect(
+      await handleBillingEvent(
+        event("invoice.payment_failed", {
+          attempt_count: 1,
+          parent: { subscription_details: { subscription: sub.stripeSub } },
+        }),
+      ),
+    ).toBe("dunning");
+  });
+
+  it("says neither where no plan can start: payments off, or one already running", async () => {
+    const s = await business();
+    await paidDiagnosis(s);
+    process.env.STRIPE_SECRET_KEY = "";
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toBeNull();
+    process.env.STRIPE_SECRET_KEY = "sk_test_stub";
+    // Stripe's page opened and left: nothing is running, so it still counts.
+    const start = () =>
+      startSubscription({
+        profileId: s.profile_id,
+        tier: "watch",
+        interval: "month",
+        billingCountry: "PT",
+        vatCountry: "PT",
+        appUrl: "https://app.test",
+        stripe: stubStripe().call,
+      });
+    await start();
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toMatchObject({ kind: "credit" });
+    await subscribe(s, "watch");
+    expect(await firstPaymentOffer(s.profile_id, "EUR")).toBeNull();
+    await expect(start()).rejects.toMatchObject({ status: 409, reason: "has_plan" });
   });
 });
 
