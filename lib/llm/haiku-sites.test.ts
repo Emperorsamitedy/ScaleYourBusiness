@@ -324,7 +324,7 @@ describe("competitor web search: low effort; a refusal yields no hits, it throws
   });
 });
 
-describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a refusal is a failed read", () => {
+describe("what is moving now (TASKS-TEDI 160): low effort with web search; a refusal is a failed read", () => {
   const key = { trade: "gym_fitness", country: "HU", language: "hu-HU" as const };
   const now = new Date("2026-12-28T09:00:00Z");
   const found = {
@@ -354,7 +354,7 @@ describe("what is moving now (TASKS-TEDI 160): MEDIUM effort with web search; a 
       text: "It rises.",
       cited: [{ url: "https://a.example/", text: "q" }],
     });
-    expectHaiku("medium");
+    expectHaiku("low");
     const [tool] = lastSent().tools as Record<string, unknown>[];
     expect(tool).toMatchObject({
       max_uses: 4,
@@ -438,12 +438,12 @@ describe("customer support intent: low effort; a refusal hands over to a person"
     fake.replies.push(refusal('{"intent":"social"}'));
     await expect(liveSupportIntentLlm(args)).rejects.toBeInstanceOf(ModelRefusalError);
   });
-  it("leaves the Sonnet answer as it was: no effort sent, a refusal is just no answer", async () => {
+  it("the Sonnet answer says its effort too, and a refusal is just no answer", async () => {
     fake.replies.push(refusal('{"answer":"x","grounded":true,"used":[]}'));
     const got = await liveSupportAnswerLlm(args);
     expect(got.text).toBe("");
     expect(lastSent().model).toBe("claude-sonnet-5");
-    expect(lastSent().output_config).not.toHaveProperty("effort");
+    expect(lastSent().output_config).toHaveProperty("effort", "low");
   });
 });
 
