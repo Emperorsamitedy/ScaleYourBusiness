@@ -30,7 +30,8 @@
     "benchmarks:fetch": "tsx scripts/fetch-benchmarks.ts",
     "demography:fetch": "tsx scripts/fetch-demography.ts",
     "local:fetch": "tsx scripts/fetch-local.ts",
-    "vapid:generate": "tsx scripts/vapid-generate.ts"
+    "vapid:generate": "tsx scripts/vapid-generate.ts",
+    "words:pages": "tsx scripts/page-words.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

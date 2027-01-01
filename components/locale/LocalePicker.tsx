@@ -16,6 +16,8 @@ import { useRouter } from "next/navigation";
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { useTakeUp } from "../forms/useTakeUp";
+import type { Shown } from "../forms/useTakeUp";
 import type { CurrencyOption, LanguageOption, PickerData } from "../../lib/i18n/picker";
 
 /** Why a save didn't happen, in a word the screen turns into its own sentence. */
@@ -89,6 +91,7 @@ export function LanguageChoice({
           <input
             type="radio"
             name={name}
+            data-take="language"
             value={l.code}
             checked={value === l.code}
             onChange={() => onChange(l.code)}
@@ -119,6 +122,7 @@ export function CurrencyChoice({
     <select
       id={id}
       className="au-input lp-select"
+      data-take="currency"
       required
       value={value ?? ""}
       disabled={disabled}
@@ -136,6 +140,17 @@ export function CurrencyChoice({
   );
 }
 
+/** Pure: the two choices as the form shows them, where they are ones it offers. */
+export function firstStepShown(
+  shown: Shown,
+  data: Pick<PickerData, "languages" | "currencies">,
+): { language: AppLocale | null; currency: string | null } {
+  return {
+    language: data.languages.find((l) => l.code === shown.language)?.code ?? null,
+    currency: data.currencies.find((c) => c.code === shown.currency)?.code ?? null,
+  };
+}
+
 /** The first step: language, then currency, then on. */
 export function FirstStep({ data }: { data: PickerData }) {
   const t = useTranslations();
@@ -145,6 +160,12 @@ export function FirstStep({ data }: { data: PickerData }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const currencyId = useId();
+  // Chosen before the page worked: taken up as it stands.
+  const form = useTakeUp<HTMLFormElement>((shown) => {
+    const was = firstStepShown(shown, data);
+    if (was.language) setLanguage(was.language);
+    if (was.currency) setCurrency(was.currency);
+  });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -167,7 +188,7 @@ export function FirstStep({ data }: { data: PickerData }) {
   };
 
   return (
-    <form className="ax-form lp-first" onSubmit={(e) => void submit(e)}>
+    <form ref={form} className="ax-form lp-first" onSubmit={(e) => void submit(e)}>
       <LanguageChoice
         languages={data.languages}
         value={language}

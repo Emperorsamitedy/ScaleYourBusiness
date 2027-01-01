@@ -650,10 +650,28 @@ button.ix-tile:disabled {
   font-size: 13px;
 }
 
-/* Option tiles: ink-ruled, sharing their rules, wrapping by --cols. */
+/* Option tiles: ink-ruled, sharing their rules, wrapping by --cols: that many
+   in a row at most, and fewer where the longest word (--tile-word) and the
+   tile's own sides would not fit, so a word is never cut in two. */
 .ix-opts {
+  --most: var(--cols, 4);
+  --between: 0px;
+  --tile-sides: 60px;
   display: grid;
-  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      min(
+        100%,
+        max(
+          var(--tile-word, 0em) + var(--tile-sides),
+          (100% - (var(--most) - 1) * var(--between)) / var(--most) - 0.1px
+        )
+      ),
+      1fr
+    )
+  );
+  font-size: 16px; /* what --tile-word's ems are of: the label's own size */
   border-top: 1px solid var(--sheet-ink);
   border-left: 1px solid var(--sheet-ink);
   margin-bottom: 14px;
@@ -694,7 +712,7 @@ button.ix-tile:disabled {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 .ix-opt-help {
   font-size: 12px;
@@ -1513,7 +1531,7 @@ button.ix-tile:disabled {
     max-width: none;
   }
   .ix-opts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --most: 2;
   }
   .ix-q-last,
   .ix-q-last.solo {
@@ -1744,6 +1762,7 @@ button.ix-tile:disabled {
 
 /* choices: separate rounded tiles, the picked one filled */
 .ix-opts {
+  --between: 8px;
   gap: 8px;
   border: 0;
 }
@@ -1925,6 +1944,9 @@ button.ix-tile:disabled {
 .ix-opt.keyless {
   padding-right: 16px;
 }
+.ix-opts.keyless {
+  --tile-sides: 34px;
+}
 /* a finger has no number keys to press */
 @media (hover: none), (max-width: 640px) {
   .ix-key {
@@ -1932,6 +1954,9 @@ button.ix-tile:disabled {
   }
   .ix-opt {
     padding-right: 16px;
+  }
+  .ix-opts {
+    --tile-sides: 34px;
   }
 }
 
