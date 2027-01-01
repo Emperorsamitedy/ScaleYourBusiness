@@ -3,6 +3,12 @@
   "version": "0.15.0",
   "private": true,
   "description": "AI business operating system for small businesses — Phase 0: data layer, question engine, interviewer, intake UI",
+  "imports": {
+    "#english": {
+      "browser": "./lib/i18n/english/none.json",
+      "default": "./messages/en.json"
+    }
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
@@ -10,7 +16,7 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/check-client-words.mjs",
     "start": "next start",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -30,7 +36,8 @@
     "benchmarks:fetch": "tsx scripts/fetch-benchmarks.ts",
     "demography:fetch": "tsx scripts/fetch-demography.ts",
     "local:fetch": "tsx scripts/fetch-local.ts",
-    "vapid:generate": "tsx scripts/vapid-generate.ts"
+    "vapid:generate": "tsx scripts/vapid-generate.ts",
+    "words:pages": "tsx scripts/page-words.ts"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

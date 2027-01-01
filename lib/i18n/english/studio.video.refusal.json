@@ -1,0 +1,14 @@
+{
+  "studio": {
+    "video": {
+      "refusal": {
+        "footage": "it has your own footage: real footage always comes first",
+        "clips": "you've uploaded clips for it: cut those instead",
+        "media": "its video already has media",
+        "watching": "I'm still watching the business until {day}, and propose nothing before then",
+        "storage": "Finished and paid for; it waits for media storage to be set up here",
+        "label": "Finished at Higgsfield and paid for; it waits for a server with FFmpeg to label it as AI-generated before it is kept"
+      }
+    }
+  }
+}
