@@ -1,0 +1,103 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/ops/readiness.test.ts (84 tests) 5134ms
+     ✓ the callback paths are the features' own  4934ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"6f1b5fe1-37bd-4052-b7be-4f56e6e650a3","profile_id":"4bfc8fcd-7034-4734-a06d-f12b65e8cf71","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"a6d2077d-2f09-40e6-803d-901d67ebd4ad","profile_id":"53697f37-fbdd-42ca-944a-aec9e2621561","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"bb2720f6-674b-4b45-9633-9628f0b909aa","profile_id":"57c286dd-9e4c-4ed9-afd4-b309640bcba5","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"ca1ce3c8-2453-49ee-ba3e-f4a08f51fc87","profile_id":"8437dfee-9419-456d-968f-a72bf65f2d9c","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"ca1ce3c8-2453-49ee-ba3e-f4a08f51fc87","profile_id":"8437dfee-9419-456d-968f-a72bf65f2d9c","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"6124c180-c195-4a2a-94e2-1e3d750770cc","profile_id":"79bcfe3b-371a-4d12-aef5-bffd126103e4","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"3d4ac76e-90eb-4d71-b85b-1fc37bfb34ef","profile_id":"f23e67ab-c109-4dde-8d60-2e6954a8bf7b","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"3d4ac76e-90eb-4d71-b85b-1fc37bfb34ef","profile_id":"f23e67ab-c109-4dde-8d60-2e6954a8bf7b","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"f5f8b6a3-b705-4860-b3d3-986b2f3bd705","profile_id":"7bc3c382-7a29-4259-b986-4eabdf20d528","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 593ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"ea955f60-dbe1-4db4-a965-50cdab837a36","platform":"instagram","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"b6b810a6-79ba-4357-ac0c-66212f693139","platform":"facebook","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"46ce78e5-92ea-453e-ae29-6045b6da41b7","platform":"instagram","outcome":"redirected"}
+
+ ❯ app/api/connections/posting-service/new-business.test.ts (8 tests | 2 failed) 360ms
+     ✓ open to everyone: the sign-in for instagram opens 87ms
+     ✓ open to everyone: the sign-in for facebook opens 27ms
+     × open to everyone: the sign-in for tiktok opens 16ms
+     ✓ test stores only: instagram isn't there, and nothing is asked 11ms
+     ✓ test stores only: facebook isn't there, and nothing is asked 10ms
+     × test stores only: tiktok isn't there, and nothing is asked 10ms
+     ✓ the stop holds posting, not connecting 16ms
+     ✓ opening it to everyone leaves the first month as it is: nothing acts there yet 29ms
+ ✓ lib/ladder/overview.test.ts (2 tests) 554ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+AssertionError: expected 303 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 303
+
+ ❯ app/api/connections/posting-service/new-business.test.ts:112:25
+    110|     await newPerson();
+    111|     const gone = await press(platform);
+    112|     expect(gone.status).toBe(200);
+       |                         ^
+    113|     expect(await gone.text()).toContain("https://zernio.com/connect/");
+    114|     expect(service.sent("POST", "/connections").at(-1)!.body).toMatchO…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > test stores only: tiktok isn't there, and nothing is asked
+AssertionError: expected 303 to be 404 // Object.is equality
+
+- Expected
++ Received
+
+- 404
++ 303
+
+ ❯ app/api/connections/posting-service/new-business.test.ts:120:44
+    118|     put("POSTING_SERVICE_OPEN_TO", undefined);
+    119|     await newPerson();
+    120|     expect((await press(platform)).status).toBe(404);
+       |                                            ^
+    121|     expect(service.calls).toHaveLength(0);
+    122|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 101 passed (103)
+   Start at  15:00:55
+   Duration  12.35s (transform 5.13s, setup 0ms, import 5.05s, tests 6.64s, environment 0ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/connections/posting-service/new-business.test.ts,title=app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone%3A the sign-in for tiktok opens,line=112,column=25::AssertionError: expected 303 to be 200 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 200%0A+ 303%0A%0A ❯ app/api/connections/posting-service/new-business.test.ts:112:25%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/connections/posting-service/new-business.test.ts,title=app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > test stores only%3A tiktok isn't there%2C and nothing is asked,line=120,column=44::AssertionError: expected 303 to be 404 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 404%0A+ 303%0A%0A ❯ app/api/connections/posting-service/new-business.test.ts:120:44%0A%0A

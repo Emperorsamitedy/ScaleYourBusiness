@@ -1,0 +1,67 @@
+a4706a963351ce0c8033de12920fc6a56cabc071
+FAILED format
+FAILED lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 101 passed (103)
+=== format
+2:[warn] components/connections/ConnectSteps.tsx
+3:[warn] lib/connectors/standing.ts
+4:[warn] lib/execution/due.ts
+5:[warn] lib/execution/posting-service-route.ts
+6:[warn] Code style issues found in 4 files. Run Prettier with --write to fix.
+=== lint
+3:  61:25  error  '_gone' is assigned a value but never used  @typescript-eslint/no-unused-vars
+=== tests
+43: ❯ app/api/connections/posting-service/new-business.test.ts (8 tests | 2 failed) 360ms
+56: FAIL  app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+57:AssertionError: expected 303 to be 200 // Object.is equality
+59:- Expected
+60:+ Received
+62:- 200
+63:+ 303
+65: ❯ app/api/connections/posting-service/new-business.test.ts:112:25
+75: FAIL  app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > test stores only: tiktok isn't there, and nothing is asked
+76:AssertionError: expected 303 to be 404 // Object.is equality
+78:- Expected
+79:+ Received
+81:- 404
+82:+ 303
+84: ❯ app/api/connections/posting-service/new-business.test.ts:120:44
+101:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/connections/posting-service/new-business.test.ts,title=app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone%3A the sign-in for tiktok opens,line=112,column=2
+103:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/connections/posting-service/new-business.test.ts,title=app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > test stores only%3A tiktok isn't there%2C and nothing is asked,lin
+=== types
+5:app/privacy/page.test.ts(20,7): error TS2322: Type 'string' is not assignable to type '"en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"'.
+6:app/privacy/page.tsx(26,45): error TS2345: Argument of type '"postingHead"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { owner:
+7:app/privacy/page.tsx(27,17): error TS2345: Argument of type '"postingWho"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { owner: 
+8:app/privacy/page.tsx(28,17): error TS2345: Argument of type '"postingWhat"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { owner:
+9:app/privacy/page.tsx(29,17): error TS2345: Argument of type '"postingWhere"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { owner
+10:app/privacy/page.tsx(30,17): error TS2345: Argument of type '"postingEnd"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { owner:
+11:app/privacy/page.tsx(33,18): error TS2345: Argument of type '"postingPolicy"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { own
+12:app/privacy/page.tsx(38,18): error TS2345: Argument of type '"postingHelpers"' is not assignable to parameter of type 'NamespacedMessageKeys<{ common: { continue: string; save: string; saving: string; saved: string; businessUnnamed: string; unreachable: string; somethingWrong: string; roles: { ow
+13:components/connections/posting.test.ts(87,34): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ instagram: string; facebook: string; }'.
+15:components/connections/posting.test.ts(98,30): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ instagram: string; facebook: string; }'.
+17:components/connections/posting.test.ts(99,14): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ instagram: string; facebook: string; }'.
+19:components/connections/posting.test.ts(264,43): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ instagram: string; facebook: string; } | { instagram: string; facebook: string; }'.
+21:components/connections/posting.test.ts(265,41): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ instagram: string; facebook: string; } | { instagram: string; facebook: string; }'.
+23:components/connections/rows.test.ts(208,35): error TS2741: Property 'tiktok' is missing in type '{ instagram: boolean; facebook: boolean; }' but required in type 'Readonly<Record<ServicePlatform, boolean>>'.
+24:lib/content/posting-service-fixture.ts(158,39): error TS2322: Type 'ServicePlatform' is not assignable to type '"instagram" | "facebook"'.
+26:lib/content/posting-service-publish.test.ts(125,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'PostingServiceAssets'.
+27:lib/content/posting-service-publish.test.ts(159,20): error TS2741: Property 'tiktok' is missing in type '{ instagram: null; facebook: string; }' but required in type 'PostingServiceAssets'.
+28:lib/content/posting-service-publish.ts(77,23): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ readonly instagram: "Instagram"; readonly facebook: "Facebook"; }'.
+30:lib/content/posting-service-publish.ts(82,23): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ readonly instagram: "Instagram"; readonly facebook: "Facebook"; }'.
+32:lib/content/posting-service-publish.ts(89,39): error TS2345: Argument of type 'ServicePlatform' is not assignable to parameter of type 'PublishPlatform'.
+34:lib/content/posting-service-publish.ts(97,68): error TS2345: Argument of type 'ServicePlatform' is not assignable to parameter of type 'PublishPlatform'.
+36:lib/content/posting-service-publish.ts(268,21): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ readonly instagram: "Instagram"; readonly facebook: "Facebook"; }'.
+38:lib/content/posting-service-publish.ts(269,29): error TS7053: Element implicitly has an 'any' type because expression of type 'ServicePlatform' can't be used to index type '{ readonly instagram: "Instagram"; readonly facebook: "Facebook"; }'.
+40:lib/content/posting-service-readback.ts(69,7): error TS2322: Type 'ServicePlatform' is not assignable to type 'PublishPlatform'.
+42:lib/content/publish.ts(322,59): error TS2741: Property 'tiktok' is missing in type '{ instagram: string | null; facebook: string | null; }' but required in type 'PostingServiceAssets'.
+43:lib/execution/providers/index.ts(31,3): error TS2305: Module '"./posting-service"' has no exported member 'tiktokServiceExecutor'.
+44:lib/execution/providers/posting-service.ts(84,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'Readonly<Record<ServicePlatform, string>>'.
+45:lib/execution/providers/posting-service.ts(88,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'Readonly<Record<ServicePlatform, string>>'.
+46:lib/execution/providers/posting-service.ts(396,31): error TS2345: Argument of type 'ServicePlatform' is not assignable to parameter of type 'PublishPlatform'.
+48:lib/execution/providers/posting-service.ts(497,9): error TS2322: Type 'ServicePlatform' is not assignable to type 'PublishPlatform'.
+50:lib/execution/providers/posting-service.ts(657,11): error TS2322: Type 'ServicePlatform' is not assignable to type 'PublishPlatform'.
+52:lib/execution/providers/posting-service.ts(863,11): error TS2322: Type '(params: Record<string, unknown>, ctx: ExecutionContext) => Promise<{ kind: "uncertain"; sentence: string; } | { kind: "not_sent"; sentence: string; } | { kind: "found"; post: { ...; }; sentence?: never; held_for?: never; } |

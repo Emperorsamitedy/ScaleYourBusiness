@@ -1,0 +1,6 @@
+Checking formatting...
+[warn] components/connections/ConnectSteps.tsx
+[warn] lib/connectors/standing.ts
+[warn] lib/execution/due.ts
+[warn] lib/execution/posting-service-route.ts
+[warn] Code style issues found in 4 files. Run Prettier with --write to fix.
