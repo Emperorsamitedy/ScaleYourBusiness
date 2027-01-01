@@ -436,7 +436,8 @@ What was wrong, the words and the layout first. Ticked when done:
       and report; the next question is picked from the answers where `INTERVIEWER_MODE=llm` is set)
 - [x] 176. The website check shows a picture of the buttons it means (2027-01-01: cut out of Google's own answer,
       `lib/site/audit/pictures.ts`; not seen on a live answer yet)
-- [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
+- [ ] 177. The website check opens the cart and the checkout: NOT YET (Samuel, 2027-01-01: "dont build the cart part
+      yet"). Rule 30 says the check never acts like a buyer, so it waits for a yes
 - [x] 178. The bell as a small History, and in History what needs them one by one (2027-01-01: `lib/trust/latest.ts`,
       `components/trust/NeedsNow.tsx`)
 - [x] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit (2027-01-01:
