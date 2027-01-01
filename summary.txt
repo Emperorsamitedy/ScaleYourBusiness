@@ -1,0 +1,12 @@
+540ad21a68cbc00c15484b8771ae431032386063
+FAILED format
+ok lint
+ok migrate
+ok tests
+ok types
+ Test Files  6 passed (6)
+      Tests  143 passed (143)
+=== format
+2:[warn] zz-check.ts
+3:[warn] zz-render.ts
+4:[warn] Code style issues found in 2 files. Run Prettier with --write to fix.

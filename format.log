@@ -1,0 +1,4 @@
+Checking formatting...
+[warn] zz-check.ts
+[warn] zz-render.ts
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.

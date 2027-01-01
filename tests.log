@@ -1,0 +1,135 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/brief.test.ts > P3-51 — the model sees only what it is given > numbers every source, fences them as content, and never hands over a whole ad
+{"event":"niche_read","account_id":"9defc354-3328-4df1-b316-fd188f3d22e3","profile_id":"0b28fe05-b757-49b3-ac80-e47e316c42ed","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > sees the day, what is coming, competitors' changes, the market and the rules that fit
+{"event":"niche_read","account_id":"2167b842-abce-429e-8832-07c45aff27b8","profile_id":"a278c660-7ef0-4153-930e-034fc9262c55","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > is written all the same when the market can't be read, and keeps which rules guided it
+{"event":"niche_read","account_id":"e8678b2a-de75-48af-9e1e-74fdac9679a0","profile_id":"0ba46fd1-a3c6-4675-ab00-83eca21a144d","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > is written all the same when the market can't be read, and keeps which rules guided it
+{"event":"creative_brief_written","account_id":"e8678b2a-de75-48af-9e1e-74fdac9679a0","profile_id":"0ba46fd1-a3c6-4675-ab00-83eca21a144d","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"niche_read","account_id":"f022563b-347e-4688-b8a7-751a8dff6e49","profile_id":"07ab58b8-fdf4-4fa2-abb4-ec528abf1a55","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"creative_brief_refused","account_id":"f022563b-347e-4688-b8a7-751a8dff6e49","profile_id":"07ab58b8-fdf4-4fa2-abb4-ec528abf1a55","attempt":1,"reasons":3,"why":["the script of hook 1 repeats \"every mug starts as a lump of clay on our wheel by the sea\" from another business's ad (A1): say it in the owner's own words","the script of hook 2 repeats \"every mug starts as a lump of clay on our wheel by the sea\" from another business's ad (A1): say it in the owner's own words","the script of hook 3 repeats \"every mug starts as a lump of clay on our wheel by the sea\" from another business's ad (A1): say it in the owner's own words"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > refuses a copying attempt, tells the next one why, and stores the brief that passes
+{"event":"creative_brief_written","account_id":"f022563b-347e-4688-b8a7-751a8dff6e49","profile_id":"07ab58b8-fdf4-4fa2-abb4-ec528abf1a55","attempts":2,"hooks_dropped":0,"cost_eur":0.04}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"niche_read","account_id":"94534b1d-7737-4cff-9b18-96de2633c41b","profile_id":"2f45f85d-dcf2-448a-b356-3b7964185421","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_written","account_id":"94534b1d-7737-4cff-9b18-96de2633c41b","profile_id":"2f45f85d-dcf2-448a-b356-3b7964185421","attempts":1,"hooks_dropped":1,"cost_eur":0.02}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_refused","account_id":"94534b1d-7737-4cff-9b18-96de2633c41b","profile_id":"2f45f85d-dcf2-448a-b356-3b7964185421","attempt":1,"reasons":4,"why":["hook 1 has the same idea as \"There is a thumbprint in this mug, and it isn't yours\", already written: find a new idea","the caption of hook 2 is missing","hook 3 has the same idea as \"Tonight's recipe serves one, for years\", already written: find a new idea","hook 4 has the same idea as \"Stop giving people perfect presents\", already written: find a new idea"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: three good hooks of four are a brief in one call, and the next one can't repeat them
+{"event":"creative_brief_written","account_id":"94534b1d-7737-4cff-9b18-96de2633c41b","profile_id":"2f45f85d-dcf2-448a-b356-3b7964185421","attempts":2,"hooks_dropped":0,"cost_eur":0.04}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"niche_read","account_id":"f25bed45-8f26-4910-8316-0c036f3343d5","profile_id":"946097e3-7455-4b9e-ba8f-4e4814801607","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"creative_brief_written","account_id":"f25bed45-8f26-4910-8316-0c036f3343d5","profile_id":"946097e3-7455-4b9e-ba8f-4e4814801607","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: fills the calendar slot it was made for, once, and only this business's own empty one
+{"event":"niche_read","account_id":"6b18d148-513c-4cb6-8a94-c5818d291d1b","profile_id":"7d17b936-b74e-4564-b636-12ef6caa8378","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > M-4: numbers the marketing answers, proof first and the rest as background
+{"event":"niche_read","account_id":"d682662e-848e-4b1b-bc69-3efff3cac566","profile_id":"fa556e0f-ed96-4082-a3d4-2b6ff8cb985a","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: puts the best seller first and marks an estimate as one
+{"event":"niche_read","account_id":"d8a00d36-7e18-4737-b777-b425b7496f06","profile_id":"e433f8c0-1450-4391-a8f4-1e66e752e171","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"niche_read","account_id":"2a29189a-d331-44ed-8aec-d1c44e224443","profile_id":"0b342f49-a457-424a-887a-f733a12deed8","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"creative_brief_refused","account_id":"2a29189a-d331-44ed-8aec-d1c44e224443","profile_id":"0b342f49-a457-424a-887a-f733a12deed8","attempt":1,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: tells a cut-off answer apart from one that wasn't JSON
+{"event":"creative_brief_written","account_id":"2a29189a-d331-44ed-8aec-d1c44e224443","profile_id":"0b342f49-a457-424a-887a-f733a12deed8","attempts":2,"hooks_dropped":0,"cost_eur":0.08}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"niche_read","account_id":"a82b8af1-9747-4125-ba69-9a37a70104b6","profile_id":"2e44ee70-7fa4-4a5a-b4ec-ebe59a16a217","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"creative_brief_refused","account_id":"a82b8af1-9747-4125-ba69-9a37a70104b6","profile_id":"2e44ee70-7fa4-4a5a-b4ec-ebe59a16a217","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > D110: gives each attempt the time that is left, and starts none without enough
+{"event":"creative_brief_refused","account_id":"a82b8af1-9747-4125-ba69-9a37a70104b6","profile_id":"2e44ee70-7fa4-4a5a-b4ec-ebe59a16a217","attempt":2,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"niche_read","account_id":"cc2612ab-e5ac-4ae6-bb4e-24d6248e5ab0","profile_id":"b42e8582-d8a6-4719-b190-8f4af31c412d","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"cc2612ab-e5ac-4ae6-bb4e-24d6248e5ab0","profile_id":"b42e8582-d8a6-4719-b190-8f4af31c412d","attempt":1,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"cc2612ab-e5ac-4ae6-bb4e-24d6248e5ab0","profile_id":"b42e8582-d8a6-4719-b190-8f4af31c412d","attempt":2,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > tells the owner plainly when every answer ran out of room
+{"event":"creative_brief_refused","account_id":"cc2612ab-e5ac-4ae6-bb4e-24d6248e5ab0","profile_id":"b42e8582-d8a6-4719-b190-8f4af31c412d","attempt":3,"reasons":1,"why":["the answer was cut off before the end: write shorter shots and reasons"],"cut_off":true}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"niche_read","account_id":"2a6e1278-7a97-4970-b021-b5ce81a7d350","profile_id":"61231761-71d3-45c7-a3fe-c4e07cbfb9fa","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"2a6e1278-7a97-4970-b021-b5ce81a7d350","profile_id":"61231761-71d3-45c7-a3fe-c4e07cbfb9fa","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"2a6e1278-7a97-4970-b021-b5ce81a7d350","profile_id":"61231761-71d3-45c7-a3fe-c4e07cbfb9fa","attempt":2,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > keeps nothing after max_attempts refused attempts
+{"event":"creative_brief_refused","account_id":"2a6e1278-7a97-4970-b021-b5ce81a7d350","profile_id":"61231761-71d3-45c7-a3fe-c4e07cbfb9fa","attempt":3,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > makes no call at the monthly cap, and stops mid-brief when the cap arrives
+{"event":"niche_read","account_id":"b7b8f985-cbd5-4cbe-880c-7115e5a37f89","profile_id":"99eb1281-d0bd-4483-b400-665ab818be25","requests":5,"ads":7}
+
+stderr | lib/content/brief.test.ts > P3-51 — writing, refusing, capping > makes no call at the monthly cap, and stops mid-brief when the cap arrives
+{"event":"creative_brief_refused","account_id":"b7b8f985-cbd5-4cbe-880c-7115e5a37f89","profile_id":"99eb1281-d0bd-4483-b400-665ab818be25","attempt":1,"reasons":1,"why":["the answer was not the JSON asked for"]}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > getBrief returns the typed shape for the owning account only
+{"event":"niche_read","account_id":"0dc04aa4-1c73-4323-9491-580f017ba306","profile_id":"416fb887-3f41-460c-9e43-e08237bc5bbe","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > getBrief returns the typed shape for the owning account only
+{"event":"creative_brief_written","account_id":"0dc04aa4-1c73-4323-9491-580f017ba306","profile_id":"416fb887-3f41-460c-9e43-e08237bc5bbe","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > 'make this' is a shot-list proposal that produces through the existing path, script included
+{"event":"niche_read","account_id":"86de1e9d-646a-49d5-bc9e-61cc232a4971","profile_id":"9e5af1e5-44f5-47e9-a5c7-160de9deb35b","requests":5,"ads":7}
+
+stdout | lib/content/brief.test.ts > P3-51 — reading a brief, and making it > 'make this' is a shot-list proposal that produces through the existing path, script included
+{"event":"creative_brief_written","account_id":"86de1e9d-646a-49d5-bc9e-61cc232a4971","profile_id":"9e5af1e5-44f5-47e9-a5c7-160de9deb35b","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/brief.test.ts (40 tests) 3141ms
+     ✓ D110: fills the calendar slot it was made for, once, and only this business's own empty one  561ms
+ ✓ lib/llm/sonnet-opus-sites.test.ts (31 tests) 6421ms
+     ✓ claude-sonnet-5: reads the pick behind thinking and logs the model used  1268ms
+     ✓ claude-sonnet-5-5: reads the pick behind thinking and logs the model used  1246ms
+     ✓ a refusal is an InterviewerError, never parsed  1208ms
+     ✓ an explicit model argument wins over the env (the recalibration harness)  1033ms
+stderr | lib/style/style.test.ts > on file > reads the words, tells what it could not open, and stops at the day's limit
+{"event":"style_read_failed","account_id":"2ef71a40-9584-4ddf-b79f-4911f5f77543","error_name":"Error","error_message":"down"}
+
+ ✓ lib/style/style.test.ts (20 tests) 451ms
+ ✓ lib/content/winners.test.ts (19 tests) 1128ms
+     ✓ judges each published video at 48 hours, finds the pattern it opened with, and says what won  938ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"ce99ece9-0c07-4f80-ab62-6f8623c2fdf8","profile_id":"582c55ef-9761-434a-ba22-31756747227a","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 682ms
+ ✓ lib/llm/language.test.ts (16 tests) 200ms
+
+ Test Files  6 passed (6)
+      Tests  143 passed (143)
+   Start at  06:04:54
+   Duration  24.32s (transform 4.13s, setup 0ms, import 11.37s, tests 12.02s, environment 1ms)
+
