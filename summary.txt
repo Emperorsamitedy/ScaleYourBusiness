@@ -1,0 +1,41 @@
+60c2c33f653aa4ccd56194d378c04327b41ec40e
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  2 failed | 294 passed (296)
+      Tests  2 failed | 3664 passed | 31 skipped (3697)
+=== tests
+1428:{"event":"post_readback","account_id":"897f295c-d419-4738-b54d-39b4304fa18c","connection_id":"b1f285f2-bb67-46a1-abc9-4c5b48f5c6f3","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":9,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expir
+4981: ❯ lib/assistant/showing.test.ts (78 tests | 1 failed) 133ms
+5477:{"event":"post_readback","account_id":"8e9a95e8-e65c-4b3f-9b1f-cc22a075b3bf","connection_id":"df0ba11d-7fc4-4734-b16c-9b1f22e2d63d","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":12,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+5485:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5499:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5513:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5529:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5543:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5559:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5573:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5587:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5601:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5617:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5631:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5645:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5661:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5678: ❯ lib/research/social-check.test.ts (18 tests | 1 failed) 616ms
+6125:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+6206:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+6379: FAIL  lib/assistant/showing.test.ts > when it doesn't go through > a held post is given its reason, never a time; one that isn't held gets its time
+6380:AssertionError: expected 'It has your yes. It goes out Wednesda…' to match /It goes out .*30 December/
+6382:- Expected:
+6385:+ Received:
+6388: ❯ lib/assistant/showing.test.ts:489:31
+6398: FAIL  lib/research/social-check.test.ts > a profile the posting service holds (TASKS-TEDI 144) > isn't said to need connecting: it is connected, for posting
+6399:AssertionError: expected [ 'instagram', 'tiktok' ] to deeply equal [ 'facebook', 'instagram', 'tiktok' ]
+6401:- Expected
+6402:+ Received
+6405:-   "facebook",
+6410: ❯ lib/research/social-check.test.ts:119:58
+6427:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/showing.test.ts,title=lib/assistant/showing.test.ts > when it doesn't go through > a held post is given its reason%2C never a time; one that isn't held gets its time,line=489,column=31::AssertionError: expected 'It
+6429:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/research/social-check.test.ts,title=lib/research/social-check.test.ts > a profile the posting service holds (TASKS-TEDI 144) > isn't said to need connecting%3A it is connected%2C for posting,line=119,column=58::AssertionErro
