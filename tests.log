@@ -1,0 +1,292 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > connects with exactly the consent's scopes: encrypted at rest, a consent row with its hash
+{"event":"execution_connected","account_id":"3e4ef355-ca6e-4708-b25a-dd72ddda0f77","provider":"tiktok_publish","connection_id":"acb80509-4ed9-40ad-82ad-92a135459721"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > connects with exactly the consent's scopes: encrypted at rest, a consent row with its hash
+{"event":"execution_consent","account_id":"3e4ef355-ca6e-4708-b25a-dd72ddda0f77","provider":"tiktok_publish","connection_id":"acb80509-4ed9-40ad-82ad-92a135459721"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > connects with exactly the consent's scopes: encrypted at rest, a consent row with its hash
+{"event":"tiktok_login_callback","account_id":"3e4ef355-ca6e-4708-b25a-dd72ddda0f77","outcome":"connected","connection_id":"acb80509-4ed9-40ad-82ad-92a135459721"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > connects with exactly the consent's scopes: encrypted at rest, a consent row with its hash
+{"event":"execution_disconnected","account_id":"3e4ef355-ca6e-4708-b25a-dd72ddda0f77","provider":"tiktok_publish","connection_id":"acb80509-4ed9-40ad-82ad-92a135459721","revoked_on_tiktok":true}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > one scope too many is refused by name, and nothing is stored
+{"event":"tiktok_login_callback","account_id":"8b0dcaff-ab5a-41f7-9381-ca4203be3ba0","outcome":"failed","reason":"scope"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > a state from another nonce, or a cancel, connects nothing
+{"event":"tiktok_login_callback","account_id":"40c47bd6-9995-488f-812a-79cd2344da1c","outcome":"failed","reason":"start_again"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the consent (rule 13) > a state from another nonce, or a cancel, connects nothing
+{"event":"tiktok_login_callback","account_id":"40c47bd6-9995-488f-812a-79cd2344da1c","outcome":"cancelled"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the proposal and the owner's choice > one proposal per TikTok video, labelled irreversible before approval, with TikTok's AI label
+{"event":"execution_connected","account_id":"ab084c9a-f37f-436e-88f2-d53cc212b962","provider":"tiktok_publish","connection_id":"390245b6-830f-47f0-ad56-c32138c43b6c"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the proposal and the owner's choice > approval waits for 'who can see it'; unaudited, only 'Only me' can be chosen; locked once approved
+{"event":"execution_connected","account_id":"b697495d-a5fa-424f-96d4-3b47d143cc04","provider":"tiktok_publish","connection_id":"16ab6211-5b31-4005-bbbb-3043f85e1260"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"execution_connected","account_id":"9b6fe9eb-ad55-4411-9e74-698e057d28dc","provider":"tiktok_publish","connection_id":"be01b7df-0cb8-4c66-9f3a-587cefdce933"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"content_media_released","account_id":"9b6fe9eb-ad55-4411-9e74-698e057d28dc","item_id":"2669c439-4142-4717-bfde-3a14a9619acc","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"content_publish","platform":"tiktok","account_id":"9b6fe9eb-ad55-4411-9e74-698e057d28dc","item_id":"2669c439-4142-4717-bfde-3a14a9619acc","execution_id":"aca7e63d-83c5-44e1-a8a3-dd604ca5c150","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"execution_attempt","account_id":"9b6fe9eb-ad55-4411-9e74-698e057d28dc","execution_id":"aca7e63d-83c5-44e1-a8a3-dd604ca5c150","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"execute_due","account_id":"9b6fe9eb-ad55-4411-9e74-698e057d28dc","profile_id":"40255476-572c-44b2-9403-6d609ba4a0d9","proposal_id":"7d5ececf-075f-48b8-9ca9-857b83bc4720","module":"content","result":"executed","detail":"tiktok_publish.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > publishes once with the gate on; a second run is a no-op; Withdraw says it comes down in the app
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the real-write gate off, it is refused by name: nothing sent, the item untouched
+{"event":"execution_connected","account_id":"d74db681-0592-4105-b6e7-2ec3c920f69e","provider":"tiktok_publish","connection_id":"c4e6620a-26ba-43d1-a8b2-f41c9a18e957"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the real-write gate off, it is refused by name: nothing sent, the item untouched
+{"event":"execution_refused","account_id":"d74db681-0592-4105-b6e7-2ec3c920f69e","proposal_id":"e6ad2eb3-9513-49c8-a182-ae5352027a5e","provider":"tiktok_publish","op":"publish_tiktok_video","code":"real_writes_off"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the real-write gate off, it is refused by name: nothing sent, the item untouched
+{"event":"execute_due","account_id":"d74db681-0592-4105-b6e7-2ec3c920f69e","profile_id":"f8c8a2d5-5749-4c66-87c2-287511b5ea24","proposal_id":"e6ad2eb3-9513-49c8-a182-ae5352027a5e","module":"content","result":"refused","detail":"real_writes_off: TikTok posting is switched off for now. Nothing was sent; this stays approved. Once it's switched on, it goes out on the next run if that is within 30 hours of its time; later than that it isn't posted late: I'll tell you, and it can be proposed again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"execution_connected","account_id":"37c66330-2203-48d5-a609-235d0c413087","provider":"tiktok_publish","connection_id":"83c8aab4-1441-447e-b198-1410267defb8"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"execute_due","account_id":"37c66330-2203-48d5-a609-235d0c413087","profile_id":"4022ab12-8123-4872-8a2f-a9d9d1fea84f","proposal_id":"22523e86-8389-4499-8ff5-fb53dd2742d2","module":"content","result":"halted","detail":"the emergency stop is on"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":1,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"content_media_released","account_id":"37c66330-2203-48d5-a609-235d0c413087","item_id":"abe56ef0-4128-4788-b2ef-08588e7bb0db","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"content_publish","platform":"tiktok","account_id":"37c66330-2203-48d5-a609-235d0c413087","item_id":"abe56ef0-4128-4788-b2ef-08588e7bb0db","execution_id":"7f1db7d2-bd8b-488d-8539-f20f09b0763d","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"execution_attempt","account_id":"37c66330-2203-48d5-a609-235d0c413087","execution_id":"7f1db7d2-bd8b-488d-8539-f20f09b0763d","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > with the emergency stop on, nothing goes out; after resume, it does
+{"event":"execute_due","account_id":"37c66330-2203-48d5-a609-235d0c413087","profile_id":"4022ab12-8123-4872-8a2f-a9d9d1fea84f","proposal_id":"22523e86-8389-4499-8ff5-fb53dd2742d2","module":"content","result":"executed","detail":"tiktok_publish.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"execution_connected","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","provider":"tiktok_publish","connection_id":"d66771fc-b3dd-450e-a0ba-a2ea89b8fbe3"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"content_publish","platform":"tiktok","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","item_id":"7b6ff73f-34d9-4229-b69a-6489004c48fa","execution_id":"097542e0-0613-47d5-8113-8e31427795c1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"no_answer"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"execution_attempt","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","execution_id":"097542e0-0613-47d5-8113-8e31427795c1","attempt":1,"ok":false,"error":"I may have posted this: check TikTok. TikTok didn't confirm it, and I won't post it again.","usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"content_publish","platform":"tiktok","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","item_id":"7b6ff73f-34d9-4229-b69a-6489004c48fa","phase":"reconcile","outcome":"found"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"content_media_released","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","item_id":"7b6ff73f-34d9-4229-b69a-6489004c48fa","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"execution_attempt","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","execution_id":"097542e0-0613-47d5-8113-8e31427795c1","attempt":2,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > a lost answer on the last chunk is read back in the same run, never sent again
+{"event":"execute_due","account_id":"dad226e1-d04a-4837-8a9b-fd071b476eab","profile_id":"c6776037-0172-41da-85a5-b0437a0034c9","proposal_id":"7bec60e1-b209-42a7-af1d-126e5b8d978b","module":"content","result":"executed","detail":"tiktok_publish.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execution_connected","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","provider":"tiktok_publish","connection_id":"ff974326-0a51-430f-a4b7-bad6e6d77504"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_publish","platform":"tiktok","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","execution_id":"a283f970-30dd-4ee7-944d-76182b7e6d99","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"processing"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execution_attempt","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","execution_id":"a283f970-30dd-4ee7-944d-76182b7e6d99","attempt":1,"ok":false,"error":"TikTok is still processing this post. I'll check again on the next run, and I won't post it again.","usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_publish","platform":"tiktok","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","phase":"reconcile","outcome":"uncertain"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execution_attempt","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","execution_id":"a283f970-30dd-4ee7-944d-76182b7e6d99","attempt":2,"ok":false,"error":"TikTok is still processing this post. I'll check again on the next run, and I won't post it again.","usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_publish","platform":"tiktok","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","phase":"reconcile","outcome":"uncertain"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execution_attempt","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","execution_id":"a283f970-30dd-4ee7-944d-76182b7e6d99","attempt":3,"ok":false,"error":"TikTok is still processing this post. I'll check again on the next run, and I won't post it again.","usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execute_due","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","profile_id":"81dfe264-d5eb-4729-866b-ce2cc72b4671","proposal_id":"9c55f23c-64d0-4c43-859f-d51ff09fd597","module":"content","result":"failed","detail":"TikTok is still processing this post. I'll check again on the next run, and I won't post it again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_publish","platform":"tiktok","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","phase":"reconcile","outcome":"found"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_media_released","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"content_reconciled","account_id":"ebd92601-086e-4330-acf2-5499831b75f3","item_id":"ef88739b-0d9c-4311-adfc-5032311096ab","execution_id":"a283f970-30dd-4ee7-944d-76182b7e6d99","outcome":"found"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — through the engine (approval, the gate, the stop, at most once) > still processing at the end of the run: 'unconfirmed', and the next sweep settles it by reading back
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":1,"published":1,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — readback of public posts > a published post with a public id gets its counts; a private one writes nothing
+{"event":"execution_connected","account_id":"685096e9-675c-4b0d-8587-28dc496eef9e","provider":"tiktok_publish","connection_id":"1ba86e8d-8590-4964-9bab-e6b4ba2de206"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — readback of public posts > a published post with a public id gets its counts; a private one writes nothing
+{"event":"post_readback","provider":"tiktok_publish","account_id":"685096e9-675c-4b0d-8587-28dc496eef9e","connection_id":"1ba86e8d-8590-4964-9bab-e6b4ba2de206","ok":true,"posts":1,"observations":2,"duration_ms":9,"error":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_connected","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","connection_id":"b02cf9ae-a86f-4838-ae8d-ce0641044109"}
+
+stderr | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"tiktok_refused","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","request":"creator_info","http_status":401,"code":"access_token_invalid","kind":"auth"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_connection_paused","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","connection_id":"b02cf9ae-a86f-4838-ae8d-ce0641044109","source":"publish","transitioned":true,"items_held":1,"code":null,"subcode":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"content_publish","platform":"tiktok","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","item_id":"5b68aa70-b6b2-4b0b-a721-bb2cfeb3e157","execution_id":"90092df5-99fd-4ffd-8e6e-9924423a74fe","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"paused"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_attempt","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","execution_id":"90092df5-99fd-4ffd-8e6e-9924423a74fe","attempt":1,"ok":false,"error":"I couldn't post: the connection expired. Reconnect and I'll pick up where I left off.","usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execute_due","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","profile_id":"fa84129d-69a1-4917-84bb-1d81f53a5d5b","proposal_id":"ac84db39-8c63-446f-b5f7-d1077b1f0a99","module":"content","result":"failed","detail":"I couldn't post: the connection expired. Reconnect and I'll pick up where I left off."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execute_due","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","profile_id":"fa84129d-69a1-4917-84bb-1d81f53a5d5b","proposal_id":"ac84db39-8c63-446f-b5f7-d1077b1f0a99","module":"content","result":"paused","detail":"The TikTok posting connection is paused. TikTok no longer accepts ScaleX's sign-in. Reconnect TikTok on Connected platforms. Nothing was sent."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":1,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_connected","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","connection_id":"5ecc0cf0-177b-432e-8277-7a30853e5878","replaced":"b02cf9ae-a86f-4838-ae8d-ce0641044109","replaced_status":"paused"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_consent","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","connection_id":"5ecc0cf0-177b-432e-8277-7a30853e5878"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_connection_resumed","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","items":1,"runs":1}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_connection_resumed","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","provider":"tiktok_publish","items":0,"runs":1}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"content_media_released","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","item_id":"5b68aa70-b6b2-4b0b-a721-bb2cfeb3e157","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"content_publish","platform":"tiktok","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","item_id":"5b68aa70-b6b2-4b0b-a721-bb2cfeb3e157","execution_id":"90092df5-99fd-4ffd-8e6e-9924423a74fe","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execution_attempt","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","execution_id":"90092df5-99fd-4ffd-8e6e-9924423a74fe","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a sign-in refused mid-run holds the post (not failed for good) and the run; the reconnect sends it once
+{"event":"execute_due","account_id":"e7b904ad-5165-4fd0-a17a-01ec80410a3b","profile_id":"fa84129d-69a1-4917-84bb-1d81f53a5d5b","proposal_id":"ac84db39-8c63-446f-b5f7-d1077b1f0a99","module":"content","result":"executed","detail":"tiktok_publish.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":1,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_connected","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","provider":"tiktok_publish","connection_id":"7c28f0dc-e4d1-487c-8ac4-c991cb841669"}
+
+stderr | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"tiktok_refused","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","request":"creator_info","http_status":401,"code":"access_token_invalid","kind":"auth"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_connection_paused","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","provider":"tiktok_publish","connection_id":"7c28f0dc-e4d1-487c-8ac4-c991cb841669","source":"publish","transitioned":true,"items_held":1,"code":null,"subcode":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"content_publish","platform":"tiktok","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","item_id":"6a3504a2-6d47-4566-87b1-eb4ca61cc6c9","phase":"preflight","outcome":"refused"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execute_due","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","profile_id":"d699db19-028b-454a-83c8-ce4fb7e46c1b","proposal_id":"cd3596af-7329-452d-8890-4253168d1802","module":"content","result":"refused","detail":"preflight_refused: TikTok no longer accepts ScaleX's sign-in. Reconnect TikTok on Connected platforms. Nothing was sent to TikTok."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_connected","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","provider":"tiktok_publish","connection_id":"cfaf62e7-3252-4f70-8c68-1eff4e2cbaac","replaced":"7c28f0dc-e4d1-487c-8ac4-c991cb841669","replaced_status":"paused"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_consent","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","provider":"tiktok_publish","connection_id":"cfaf62e7-3252-4f70-8c68-1eff4e2cbaac"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_connection_resumed","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","provider":"tiktok_publish","items":1,"runs":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"content_media_released","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","item_id":"6a3504a2-6d47-4566-87b1-eb4ca61cc6c9","store":"memory"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"content_publish","platform":"tiktok","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","item_id":"6a3504a2-6d47-4566-87b1-eb4ca61cc6c9","execution_id":"e4265b17-b801-420c-9e71-85a66e526745","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execution_attempt","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","execution_id":"e4265b17-b801-420c-9e71-85a66e526745","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > a refusal at the pre-flight holds every queued TikTok post the same way
+{"event":"execute_due","account_id":"7fc2c509-2182-43c2-858f-73f500b51cc7","profile_id":"d699db19-028b-454a-83c8-ce4fb7e46c1b","proposal_id":"cd3596af-7329-452d-8890-4253168d1802","module":"content","result":"executed","detail":"tiktok_publish.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > an expired Meta sign-in never holds a TikTok post, nor TikTok's a Meta one
+{"event":"execution_connected","account_id":"5b0c47da-f369-48ca-92e9-67d415a75999","provider":"tiktok_publish","connection_id":"8a9f5403-39c3-415f-9274-581432f785da"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > an expired Meta sign-in never holds a TikTok post, nor TikTok's a Meta one
+{"event":"execution_connected","account_id":"5b0c47da-f369-48ca-92e9-67d415a75999","provider":"meta_publish","connection_id":"319d7c26-c43d-46c7-b059-1fe327bc56af"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > an expired Meta sign-in never holds a TikTok post, nor TikTok's a Meta one
+{"event":"execution_connection_paused","account_id":"5b0c47da-f369-48ca-92e9-67d415a75999","provider":"meta_publish","connection_id":"319d7c26-c43d-46c7-b059-1fe327bc56af","source":"publish","transitioned":true,"items_held":0,"code":190,"subcode":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — a paused connection holds queued posts for the reconnect, like Meta's > an expired Meta sign-in never holds a TikTok post, nor TikTok's a Meta one
+{"event":"execution_connection_paused","account_id":"5b0c47da-f369-48ca-92e9-67d415a75999","provider":"tiktok_publish","connection_id":"8a9f5403-39c3-415f-9274-581432f785da","source":"publish","transitioned":true,"items_held":1,"code":null,"subcode":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the rotating refresh token > two readers at once refresh once; neither pauses a connection that is fine
+{"event":"execution_connected","account_id":"4b0b4dd5-c736-45e9-8f57-d9b74280c1b2","provider":"tiktok_publish","connection_id":"0ade75bf-ecdb-4f7b-944d-d61d4b1e1678"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the rotating refresh token > a refresh whose grant changed scopes pauses at once with its own sentence
+{"event":"execution_connected","account_id":"93de25f4-d6fa-4356-8fc2-8851c65a5dd5","provider":"tiktok_publish","connection_id":"25c52ad0-8be2-40a6-ab62-4a6d0f980ae8"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the rotating refresh token > a refresh whose grant changed scopes pauses at once with its own sentence
+{"event":"execution_connection_paused","account_id":"93de25f4-d6fa-4356-8fc2-8851c65a5dd5","provider":"tiktok_publish","connection_id":"25c52ad0-8be2-40a6-ab62-4a6d0f980ae8","source":"publish","transitioned":true,"items_held":0,"code":null,"subcode":null}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the rotating refresh token > disconnecting after the access token expired refreshes first, so TikTok's grant is revoked
+{"event":"execution_connected","account_id":"e7d86745-cdfb-403e-8537-8dc07178010e","provider":"tiktok_publish","connection_id":"65062bb4-4d7c-40a5-b213-6f92bf5a51cf"}
+
+stdout | lib/content/tiktok-publish.test.ts > TikTok — the rotating refresh token > disconnecting after the access token expired refreshes first, so TikTok's grant is revoked
+{"event":"execution_disconnected","account_id":"e7d86745-cdfb-403e-8537-8dc07178010e","provider":"tiktok_publish","connection_id":"65062bb4-4d7c-40a5-b213-6f92bf5a51cf","revoked_on_tiktok":true}
+
+ ✓ lib/content/tiktok-publish.test.ts (19 tests) 3179ms
+     ✓ with the emergency stop on, nothing goes out; after resume, it does  350ms
+     ✓ two readers at once refresh once; neither pauses a connection that is fine  360ms
+     ✓ disconnecting after the access token expired refreshes first, so TikTok's grant is revoked  347ms
+stderr | lib/assistant/showing.test.ts > when it doesn't go through > an error after the yes was recorded is never read as nothing done
+{"event":"lex_press_failed","account_id":"acc","change_id":"row-1","error_name":"Error","error_message":"the connection dropped"}
+
+ ✓ lib/assistant/showing.test.ts (78 tests) 186ms
+ ✓ lib/assistant/changes.test.ts (22 tests) 4280ms
+ ✓ lib/chat/show-first.test.ts (63 tests) 374ms
+ ✓ lib/assistant/intent.test.ts (18 tests) 35ms
+ ✓ lib/assistant/show.test.ts (29 tests) 57ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 93ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 26ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 339ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 21ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 31ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 513ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 553ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 429ms
+ ✓ lib/assistant/name.test.ts (30 tests) 416ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 25541ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 71ms
+ ✓ lib/assistant/on-word.test.ts (9 tests) 122ms
+ ✓ lib/assistant/wire.test.ts (5 tests) 13ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 11ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 297ms
+ ✓ app/api/words/route.test.ts (3 tests) 174ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 5ms
+
+ Test Files  23 passed (23)
+      Tests  508 passed (508)
+   Start at  18:35:02
+   Duration  85.55s (transform 7.73s, setup 0ms, import 44.70s, tests 36.77s, environment 3ms)
+
