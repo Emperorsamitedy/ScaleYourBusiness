@@ -106,8 +106,9 @@
 // way as the rest.
 //
 // Scheduling precision is the hosting decision recorded in
-// TASKS-PHASE3.md: Vercel Hobby runs this once a day with ±59 minutes
-// of slack; Pro runs it every minute. The runner is the same either way.
+// TASKS-PHASE3.md: Vercel Hobby takes each entry once a day with ±59 minutes
+// of slack, so vercel.json has one for every hour of the day; Pro could run
+// it every minute. The runner is the same either way.
 
 import { logSafeError } from "../core/log-safe";
 import { and, eq, isNotNull, isNull, lte, or } from "drizzle-orm";
@@ -247,6 +248,39 @@ function errorText(error: unknown): string {
   return logSafeError(error).error_message;
 }
 
+/** What makes an approval due. Asked for the list, and again right before each one runs. */
+function dueNow(at: string) {
+  return and(
+    eq(proposals.status, "approved"),
+    isNotNull(proposals.execute_not_before),
+    lte(proposals.execute_not_before, at),
+    // Never run before — or failed only because it was held (P3-24b/c).
+    or(
+      isNull(executions.id),
+      and(
+        eq(executions.status, "failed"),
+        isNotNull(executions.held_for),
+        // A hold that named a wait is left alone until then (review 2026-10-23, #16).
+        or(isNull(executions.held_until), lte(executions.held_until, at)),
+      ),
+    ),
+  );
+}
+
+/**
+ * Is it still due? The list is read once and a long campaign can take a while,
+ * so another run may have taken this one meanwhile. One that it left failed
+ * must not be tried again from our older list: it may have gone through.
+ */
+async function stillDue(proposalId: string, at: string): Promise<boolean> {
+  const rows = await db
+    .select({ id: proposals.id })
+    .from(proposals)
+    .leftJoin(executions, eq(executions.proposal_id, proposals.id))
+    .where(and(eq(proposals.id, proposalId), dueNow(at)));
+  return rows.length > 0;
+}
+
 /** The cron's body: sweep expiry, then run everything that is due. Never throws for one proposal. */
 export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRunSummary> {
   const now = opts.now ?? (() => new Date());
@@ -293,21 +327,7 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     },
   });
 
-  const conditions = [
-    eq(proposals.status, "approved"),
-    isNotNull(proposals.execute_not_before),
-    lte(proposals.execute_not_before, now().toISOString()),
-    // Never run before — or failed only because it was held (P3-24b/c).
-    or(
-      isNull(executions.id),
-      and(
-        eq(executions.status, "failed"),
-        isNotNull(executions.held_for),
-        // A hold that named a wait is left alone until then (review 2026-10-23, #16).
-        or(isNull(executions.held_until), lte(executions.held_until, now().toISOString())),
-      ),
-    ),
-  ];
+  const conditions = [dueNow(now().toISOString())];
   if (opts.profileId) conditions.push(eq(proposals.profile_id, opts.profileId));
 
   const rows = await db
@@ -320,6 +340,7 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
   summary.due = rows.length;
 
   for (const { proposal, account_id } of rows) {
+    if (!(await stillDue(proposal.id, now().toISOString()))) continue;
     const outcome = await runOne(proposal, account_id, opts);
     summary.outcomes.push(outcome);
     summary[outcome.result] += 1;

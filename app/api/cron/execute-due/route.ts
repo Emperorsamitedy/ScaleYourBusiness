@@ -3,7 +3,7 @@
 // Same shape as connector-sync: Vercel cron calls this with
 // `Authorization: Bearer ${CRON_SECRET}`; nothing else may run it. The
 // schedule's precision is the hosting decision recorded in
-// TASKS-PHASE3.md (Hobby: once a day, ±59 min; Pro: per minute).
+// TASKS-PHASE3.md (Hobby: one entry for each hour, ±59 min; Pro: per minute).
 
 import { bearerMatches } from "../../../../lib/core/secret-compare";
 import { logSafeError } from "../../../../lib/core/log-safe";

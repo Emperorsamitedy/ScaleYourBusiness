@@ -26,6 +26,7 @@ import type { ProposalRow } from "../proposals/service";
 import { PREBOUND_ALLOWED, preboundPlan, runDueExecutions } from "./due";
 import { haltExecutions, resumeExecutions } from "./engine";
 import {
+  fixtureExecutor,
   fixtureExecuteCalls,
   fixtureFailNextAttempts,
   fixtureRead,
@@ -289,6 +290,46 @@ describe("P3-20e — the due runner", () => {
     expect(fixtureExecuteCalls()).toBe(calls);
     const [still] = await db.select().from(proposals).where(eq(proposals.id, p.id));
     expect(still?.status).toBe("approved");
+  });
+
+  it("two runs at once: what the other run tried and failed is not tried again from an older list", async () => {
+    const s = await fresh();
+    await scheduled(s, {
+      key: "long",
+      value: 1,
+      executeNotBefore: new Date(Date.now() - 7_200_000).toISOString(),
+    });
+    const second = await scheduled(s, { key: "second", value: 2 });
+
+    // While the first action is still busy, another run starts, and the second action fails there.
+    const others: Awaited<ReturnType<typeof run>>[] = [];
+    const busy: typeof fixtureExecutor = {
+      ...fixtureExecutor,
+      async execute(op, params, ctx) {
+        if (others.length === 0) {
+          others.push({} as never);
+          fixtureFailNextAttempts(3);
+          others[0] = await run(s.profile_id);
+        }
+        return fixtureExecutor.execute(op, params, ctx);
+      },
+    };
+    const outer = await runDueExecutions({
+      profileId: s.profile_id,
+      sleep: noSleep,
+      providers: { fixture: busy },
+    });
+
+    expect(others[0]!.outcomes.map((o) => [o.proposal_id, o.result])).toEqual([
+      [second.id, "failed"],
+    ]);
+    expect(outer.due).toBe(2);
+    expect(outer.executed).toBe(1);
+    expect(outer.failed).toBe(0);
+    expect(fixtureRead(s.profile_id, "long")).toBe(1);
+    expect(fixtureRead(s.profile_id, "second")).toBeUndefined();
+    const [exec] = await db.select().from(executions).where(eq(executions.proposal_id, second.id));
+    expect(exec?.attempts).toBe(3);
   });
 
   it("an approval nothing knows how to run is left approved and said so — the runner never guesses", async () => {
