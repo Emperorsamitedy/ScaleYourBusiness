@@ -8,6 +8,8 @@ import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
 import { displaySourceKind } from "../connectors/measured";
 import { enumCode, ownWordsIn } from "../core/enum-value";
+import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
+import { howOften, sameAsListed } from "../economics/how-often";
 import type { Field } from "../core/field";
 import type { Answer, CostLine, CountFact, MoneyFact, OfferLine } from "./model";
 import { cashEnglish } from "./words";
@@ -116,9 +118,16 @@ export function costLines(
     const fact = (k: string) => facts.get(`costs.${item.id}.${k}`);
     const label = fact("label")?.value;
     const named = typeof label === "string" && label.trim() !== "";
-    const category = codesOf(fact("category"))?.[0] ?? null;
     const ownCategory = ownWordsIn(fact("category")?.value);
+    // Own words the owner has placed on the list count as that kind; what ScaleX
+    // only finds nearest is carried beside it, to be asked about (data-model §3.4).
+    const kind = ownCategory === null ? null : kindFor(`costs.${item.id}.category`, facts);
+    const placed = isOwnersKind(kind) ? kind.code : null;
+    const category = placed ?? codesOf(fact("category"))?.[0] ?? null;
     const cadence = fact("cadence");
+    const answered = cadence && VALUE_BEARING.has(cadence.status) ? cadence.value : null;
+    const often = howOften(answered);
+    const own = ownWordsIn(answered) !== null;
     return {
       key: `costs.${item.id}`,
       label: named
@@ -128,16 +137,38 @@ export function costLines(
           : category
             ? category.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase())
             : cashEnglish().tr("tight.unnamedCost"),
-      ...(named ? {} : { unnamed: true as const }),
+      // Their own words for its kind are its name, in every language.
+      ...(named || ownCategory !== null ? {} : { unnamed: true as const }),
       category,
+      ...(ownCategory === null ? {} : { category_words: ownCategory }),
+      ...(kind !== null && placed === null ? { category_near: kind.code } : {}),
       list: variableIds.has(item.id) ? "variable" : item.bucket,
       amount: moneyFactOf(fact("amount")),
-      // How often it is due, in words of the owner's own, puts no day on it: the
-      // cost is named as one with no frequency, never left out in silence.
-      cadence: ownWordsIn(cadence?.value) ? null : (codesOf(cadence)?.[0] ?? null),
+      // Words that mean exactly an option of the list ("once a year") are that
+      // option. Any other reading, or why there is none, goes with the cost.
+      cadence: own
+        ? often.is === "dated"
+          ? sameAsListed(often.interval)
+          : null
+        : (codesOf(cadence)?.[0] ?? null),
+      ...(own ? { often } : {}),
       share_pct: shareOf(fact("share_of_sale")),
     };
   });
+}
+
+/**
+ * Pure: whether an offer is still sold, and the words that leave it open. Only
+ * "discontinued", picked or where the owner placed their own words, takes it
+ * out; words nobody placed keep it in, and the screens say so.
+ */
+export function stillSold(facts: Facts, id: string): { sold: boolean; words: string | null } {
+  const key = `offers.${id}.lifecycle`;
+  const words = wordsFor(key, facts);
+  const kind = words === null ? null : kindFor(key, facts);
+  const placed = isOwnersKind(kind) ? kind.code : null;
+  const code = placed ?? codesOf(facts.get(key))?.[0] ?? null;
+  return { sold: code !== "discontinued", words: placed === null ? words : null };
 }
 
 /** Pure: the offers that aren't discontinued, with price, cost to deliver and units a month. */
@@ -145,7 +176,8 @@ export function offerLines(facts: Facts, ids: readonly string[]): OfferLine[] {
   const out: OfferLine[] = [];
   for (const id of ids) {
     const fact = (k: string) => facts.get(`offers.${id}.${k}`);
-    if (codesOf(fact("lifecycle"))?.[0] === "discontinued") continue;
+    const { sold, words } = stillSold(facts, id);
+    if (!sold) continue;
     const name = fact("name")?.value;
     out.push({
       key: `offers.${id}`,
@@ -153,6 +185,7 @@ export function offerLines(facts: Facts, ids: readonly string[]): OfferLine[] {
       price: moneyFactOf(fact("price")),
       cost: moneyFactOf(fact("cost_to_deliver")),
       volume_month: countFactOf(fact("volume_period")),
+      ...(words === null ? {} : { sold_words: words }),
     });
   }
   return out;

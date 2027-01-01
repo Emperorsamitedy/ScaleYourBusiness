@@ -164,11 +164,11 @@ export function buildBookingsChart(
 export const ADS_JUDGED_DAYS = 14;
 
 export interface AdRow extends CampaignWindow {
-  /** The return it breaks even at; null when its margin isn't known, or no return pays. */
+  /** The return it breaks even at; null when its margin or a cost of its sales isn't known, or no return pays. */
   even: number | null;
   /** What was kept of its sales less what it cost; null when not known, or when two margins disagree on which side it is. */
   earned_minor: number | null;
-  call: AdCall | "early" | "unknown";
+  call: AdCall | "early" | "unknown" | "uncounted";
 }
 
 export interface AdsChartModel {
@@ -190,17 +190,25 @@ export function adRow(c: CampaignWindow): AdRow {
   // Two margins on record: a loss is counted at the kinder one and a profit at
   // the careful one, so neither is ever said too big.
   const best = margin === null ? null : earnedMinor(c, margin.high_bp);
-  const careful = margin === null ? null : earnedMinor(c, margin.low_bp);
+  // A cost of each sale isn't counted: a loss is at least that, and a profit can't be told.
+  const careful =
+    margin === null || margin.uncounted !== undefined ? null : earnedMinor(c, margin.low_bp);
   const call = adCall(c, margin);
+  const uncounted = margin?.uncounted !== undefined && call !== "pause";
   return {
     ...c,
+    // With a cost missing the true line is further on: none is drawn, except past an ad that loses anyway.
     even:
-      margin === null ? null : breakEvenReturn(call === "pause" ? margin.high_bp : margin.low_bp),
+      margin === null || uncounted
+        ? null
+        : breakEvenReturn(call === "pause" ? margin.high_bp : margin.low_bp),
     earned_minor:
-      best === null || careful === null ? null : best < 0 ? best : careful >= 0 ? careful : null,
+      best === null ? null : best < 0 ? best : careful !== null && careful >= 0 ? careful : null,
     call:
-      margin === null && call !== "pause"
-        ? "unknown"
+      call !== "pause" && (margin === null || uncounted)
+        ? margin === null
+          ? "unknown"
+          : "uncounted"
         : c.measured_days < ADS_JUDGED_DAYS
           ? "early"
           : call,

@@ -23,6 +23,7 @@
 
 import type { Role } from "../auth/role-actions";
 import { roleAllows } from "../auth/role-actions";
+import type { Tr } from "../i18n/tr";
 import { LEX_SHOWS_MODULE, lexShowsOnFrom } from "./show";
 
 /** The account_modules row that switches it (missing row = the default). */
@@ -90,9 +91,33 @@ export interface ApprovedOnWord {
 }
 
 /**
+ * Pure: the owner's own rules this proposal carries that code can't check
+ * (13.5, lib/proposals/hard-limits), in their words. They have to be read
+ * before the yes.
+ */
+export function rulesToWeigh(action: unknown): string[] {
+  const rules = (action as { detail?: { manual_limits?: unknown } } | null)?.detail?.manual_limits;
+  return Array.isArray(rules)
+    ? rules.filter((r): r is string => typeof r === "string" && r.trim() !== "")
+    : [];
+}
+
+/** Pure: those rules of all these actions, quoted once each; null when there are none. */
+export function rulesLine(actions: readonly unknown[], tr: Tr): string | null {
+  const rules = [...new Set(actions.flatMap(rulesToWeigh))];
+  return rules.length === 0
+    ? null
+    : tr("lex.yourRules", {
+        count: rules.length,
+        rules: rules.map((r) => `“${r.replace(/[“”]/g, "")}”`).join(", "),
+      });
+}
+
+/**
  * Approve each proposal on the owner's word, then record that it was. A
  * proposal that can't be approved (already decided, expired, blocked by a
- * standing rule) is left as it is and not listed.
+ * standing rule) is left as it is and not listed; so is one with a rule of
+ * theirs that only they can weigh, unless they have been shown it.
  */
 export async function approveOnWord(args: {
   profileId: string;
@@ -100,6 +125,8 @@ export async function approveOnWord(args: {
   utteranceId: string;
   role: Role;
   proposals: readonly { id: string; module: string; action: unknown }[];
+  /** They pressed the button under it, or what they approve here still waits for that press. */
+  shown?: boolean;
   /** Told why one couldn't be approved, for a press that has to say so. */
   onRefused?: (proposalId: string, error: unknown) => void;
 }): Promise<ApprovedOnWord[]> {
@@ -108,6 +135,7 @@ export async function approveOnWord(args: {
   const { promptApprovals } = await import("../../db/schema");
   const out: ApprovedOnWord[] = [];
   for (const p of approvableOnWord(args.proposals, args.role)) {
+    if (!args.shown && rulesToWeigh(p.action).length > 0) continue;
     try {
       await approveProposal({ proposalId: p.id, userId: args.userId, profileId: args.profileId });
     } catch (error) {

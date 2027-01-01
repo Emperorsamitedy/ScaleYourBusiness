@@ -3,6 +3,7 @@
 // that it is a planning aid (rule 26). Amounts in whole units, as the screen
 // says them: an estimate has no cents.
 
+import { shortDate } from "../charts/model";
 import { minorUnitExponent, roundMinorTo } from "../core/money";
 import type { Money } from "../core/money";
 import { dateCell, gapCell, moneyCell, textCell } from "../download/cells";
@@ -82,8 +83,15 @@ export function cashDoc(args: {
               { key: "amount", label: tr("money.amount"), ...right },
             ],
             rows: bills.map((d) => [
-              dateCell(d.on),
-              textCell(d.set_aside ? plain("twelfth", { item: d.label }) : d.label),
+              // A cost counted week by week has no day of its own: its week is said.
+              d.cadence === "weekly"
+                ? textCell(cash("view.weekOf", { day: shortDate(d.on, locale) }))
+                : dateCell(d.on),
+              textCell(
+                d.set_aside
+                  ? plain(d.cadence === "annual" ? "twelfth" : "part", { item: d.label })
+                  : d.label,
+              ),
               amount(d.amount_minor),
             ]),
           },

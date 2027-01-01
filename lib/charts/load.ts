@@ -23,7 +23,9 @@ import { getProvider } from "../connectors/registry";
 import { EXECUTE_READ_PROVIDERS, executeReadSource } from "../connectors/execute-reads";
 import { isProviderId } from "../connectors/scopes";
 import { businessNoun } from "../core/business-noun";
+import { answerWithWords } from "../core/own-words";
 import { isConfirmed, isOwnersAnswer } from "../core/source-ref";
+import { readOwnersChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import { loadStock, stockApplies } from "../stock/load";
 import { STOCK_IMPORT_PROVIDER } from "../stock/import";
@@ -44,7 +46,7 @@ import type {
   VolumeSeriesInput,
 } from "./model";
 import { HISTORY_DAYS, MIN_DRAWN_DAYS, buildMarketModel } from "./model";
-import { CHART_ARCHETYPES, archetypeFor } from "./profiles";
+import { chartFor } from "./profiles";
 import type { BookingsChartModel, AdsChartModel } from "./small";
 import { buildAdsChart, buildBookingsChart } from "./small";
 import type { SlowItemKey, SnapshotRow, StockHistoryModel } from "./stock-history";
@@ -185,12 +187,8 @@ export async function loadMarketInputs(
   const yesterday = shiftDay(today, -1);
   const from = shiftDay(yesterday, -(HISTORY_DAYS + 28 + 7));
 
-  const type = await readCurrentField<unknown>(profileId, TYPE_KEY);
-  const sells = await readCurrentField<unknown>(profileId, SELLS_KEY);
-  const typeValue = isOwnersAnswer(type) ? type.value : null;
-  const sellsValue = isOwnersAnswer(sells) ? sells.value : null;
-  const archetype = archetypeFor(typeValue, sellsValue);
-  const row = CHART_ARCHETYPES[archetype];
+  const choices = await readOwnersChoices(profileId, [TYPE_KEY, SELLS_KEY]);
+  const { archetype, row } = chartFor(choices);
 
   const connRows = await db
     .select({
@@ -434,8 +432,9 @@ export async function loadMarketInputs(
 
   return {
     today,
-    noun: businessNoun(typeValue),
+    noun: businessNoun(answerWithWords(TYPE_KEY, choices)),
     archetype,
+    row,
     price,
     volume,
     bookings,

@@ -28,6 +28,9 @@
 //     the screen falls back to, whose note the finding carries;
 //   · every money input is in the revenue's currency: an offer, cost or pay
 //     line in another currency (which the margin leaves out) means no gap;
+//   · the group is the business's own: picked, or the one the owner said their
+//     words are nearest to, and then the finding says so. A group ScaleX only
+//     read from their words is no finding;
 //   · every input is measured, stated, estimated by the owner, or worked
 //     out from those: an ASSUMED input means no gap.
 //
@@ -73,6 +76,8 @@ export interface LargeGap {
   severity: Extract<Severity, "high" | "medium">;
   confidence: number;
   group: string;
+  /** What they wrote for the kind of business, when the group is the one they said is nearest to it. */
+  kind_words: string | null;
   country: string;
   cell: CellUsed;
   source: { dataset: string; updated: string; retrieved: string; doi: string };
@@ -101,10 +106,13 @@ function oneCurrency(x: BenchInputs): boolean {
  */
 export function largeGap(result: BenchResult, x: BenchInputs): LargeGap | null {
   if (result.status !== "ready") return null;
+  if (result.head.nearest && !result.head.nearest.confirmed) return null;
   const line = result.lines.find(
     (l): l is ComparedLine => l.key === "operating_margin" && l.status === "compared",
   );
   if (!line || line.reading !== "below") return null;
+  // A cost that may be counted twice, or be a loan, would make the margin too low.
+  if (line.unsure) return null;
   const { cell } = line;
   if (cell.geo !== result.head.geo || cell.geo === EU_AGGREGATE) return null;
   if (cell.nace !== result.head.nace) return null;
@@ -125,6 +133,7 @@ export function largeGap(result: BenchResult, x: BenchInputs): LargeGap | null {
     severity: points >= LARGE_GAP.high_points ? "high" : "medium",
     confidence,
     group: result.head.group,
+    kind_words: result.head.nearest?.words ?? null,
     country: result.head.country,
     cell,
     source: {
@@ -155,6 +164,9 @@ export function gapBasis(g: LargeGap): string {
   return [
     `Yours works out at ${pct(g.own_pct)}: ${g.formula}.`,
     `Eurostat's figure for ${g.cell.words} is ${pct(g.bench_pct)}${flag}.`,
+    ...(g.kind_words === null
+      ? []
+      : [`That group is nearest to what you wrote: "${g.kind_words}".`]),
     ...(g.cell.fallback ? [g.cell.fallback.trim()] : []),
     g.gap_note,
     CAVEAT,
