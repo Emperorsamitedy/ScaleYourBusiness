@@ -85,18 +85,20 @@ export type SonnetAnswerSite =
   "chat" | "content" | "support_answer" | "support_draft" | "creative_brief" | "review_reply";
 
 /**
- * What a Sonnet answer site sends on Sonnet 5.5 — today's Sonnet 5 requests
- * send no thinking field and no effort, and keep doing so.
+ * What a Sonnet answer site sends, on either Sonnet.
  *
- * Effort "low": Sonnet 5.5's levels are recalibrated, so carrying the
- * implicit "high" over would be a guess; the migration guide's starting
- * point for chat, content generation and support answers is "low", where
- * the model skips thinking on most simple requests. Thinking still counts
- * toward max_tokens, so each cap gets room for it (today's caps were sized
- * for answers alone: 400 / 900 / 400 / 700). The support caps stay inside
+ * Both think before they answer unless told not to, and thinking counts
+ * toward max_tokens. Until 1 January 2027 Sonnet 5 was sent no effort (so
+ * "high") and caps sized for the answer alone: a real brief thought its
+ * whole 6,000 away three times and nothing was written. So the effort is
+ * always said, and each cap has room for both. A cap costs nothing unused.
+ *
+ * Effort "low": the migration guide's starting point for chat, content
+ * generation and support answers, where the model skips thinking on most
+ * simple requests. The support caps stay inside
  * SUPPORT_MESSAGE_RESERVE_EUR: 1,200 output tokens at $10/MTok is ~€0.011.
  */
-export const SONNET_5_5_ANSWER: Readonly<
+export const SONNET_ANSWER: Readonly<
   Record<SonnetAnswerSite, { effort: Effort; max_tokens: number }>
 > = {
   chat: { effort: "low", max_tokens: 1_200 },
@@ -104,26 +106,21 @@ export const SONNET_5_5_ANSWER: Readonly<
   support_answer: { effort: "low", max_tokens: 1_200 },
   support_draft: { effort: "low", max_tokens: 1_600 },
   // P3-51: one JSON brief of three to five hooks, each with an idea, an
-  // opening, a script, a caption and shots — today's cap is 6,000 for the
-  // answer (D110); thinking gets room on top.
-  creative_brief: { effort: "low", max_tokens: 8_000 },
-  // Idea 45: one short public reply to a review — today's cap is 600.
+  // opening, a script, a caption and shots: up to 6,000 for the answer
+  // (D110), and as much again to think. At about 95 tokens a second two
+  // whole ones still fit in BRIEF_TIME.
+  creative_brief: { effort: "low", max_tokens: 12_000 },
+  // Idea 45: one short public reply to a review.
   review_reply: { effort: "low", max_tokens: 1_600 },
 };
 
-/**
- * One Sonnet answer site's model, max_tokens and the effort to merge into
- * output_config. On Sonnet 5 the effort is absent and max_tokens is
- * today's, so the request is exactly what it was.
- */
+/** One Sonnet answer site's model, max_tokens and the effort to merge into output_config. */
 export function sonnetAnswerShape(
   site: SonnetAnswerSite,
-  todayMaxTokens: number,
   model: SonnetModel = sonnetModel(),
-): { model: SonnetModel; max_tokens: number; effort: { effort: Effort } | Record<string, never> } {
-  if (model !== SONNET_5_5) return { model, max_tokens: todayMaxTokens, effort: {} };
-  const shape = SONNET_5_5_ANSWER[site];
-  return { model, max_tokens: shape.max_tokens, effort: { effort: shape.effort } };
+): { model: SonnetModel; max_tokens: number; effort: { effort: Effort } } {
+  const { effort, max_tokens } = SONNET_ANSWER[site];
+  return { model, max_tokens, effort: { effort } };
 }
 
 /* ── Opus request shapes ── */

@@ -113,14 +113,13 @@ async function liveDraft(
   accountId: string,
 ): Promise<{ text: string }> {
   const started = Date.now();
-  // Sonnet 5: exactly today's request. Sonnet 5.5: an explicit effort and
-  // room for thinking (lib/llm/models.ts says why).
-  const shape = sonnetAnswerShape("content", 900);
+  // An explicit effort and room for thinking (lib/llm/models.ts says why).
+  const shape = sonnetAnswerShape("content");
   const response = await anthropicClient().messages.create({
     model: shape.model,
     max_tokens: shape.max_tokens,
     system,
-    ...(shape.effort.effort ? { output_config: shape.effort } : {}),
+    output_config: shape.effort,
     messages: [{ role: "user", content: user }],
   });
   const record = buildCallRecord({

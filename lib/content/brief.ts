@@ -872,7 +872,7 @@ export const TOO_SLOW =
  */
 export const liveBriefLlm: BriefLlm = async ({ system, user, accountId, timeout_ms }) => {
   const started = Date.now();
-  const shape = sonnetAnswerShape("creative_brief", 6_000);
+  const shape = sonnetAnswerShape("creative_brief");
   const limit = timeout_ms ?? BRIEF_TIME.total_ms;
   const signal = AbortSignal.timeout(limit);
   const response = await anthropicClient()
@@ -881,7 +881,7 @@ export const liveBriefLlm: BriefLlm = async ({ system, user, accountId, timeout_
         model: shape.model,
         max_tokens: shape.max_tokens,
         system,
-        ...(shape.effort.effort ? { output_config: shape.effort } : {}),
+        output_config: shape.effort,
         messages: [{ role: "user", content: user }],
       },
       { signal, timeout: limit + 10_000, maxRetries: 1 },
@@ -1499,6 +1499,8 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
   });
 }
 
+const TOO_LONG =
+  "The video ideas came out too long this time, so none was kept. Try again in a minute.";
 const CUT_OFF = "the answer was cut off before the end: write shorter shots and reasons";
 
 /**
@@ -1559,6 +1561,7 @@ export async function writeCheckedBrief(args: {
               profile_id: args.profileId,
               attempt,
               reasons: checked.reasons.length,
+              ...(answer.cut_off ? { cut_off: true } : {}),
             }),
           );
           continue;
@@ -1596,6 +1599,8 @@ export async function writeCheckedBrief(args: {
         );
         return row!;
       }
+      // That reason is a line for the model, not for the owner.
+      if (rejections.at(-1)?.[0] === CUT_OFF) throw new BriefError(TOO_LONG, 502);
       throw new BriefError(
         `I couldn't write a brief that passed every check in ${BRIEF_CAPS.max_attempts} attempts, so none was kept. Last time: ${(rejections.at(-1) ?? []).slice(0, 2).join("; ")}`,
         502,

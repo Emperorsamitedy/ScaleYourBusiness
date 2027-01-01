@@ -95,8 +95,9 @@ export const liveDiscoveryLlm: DiscoveryLlm = async ({ system, user, accountId }
   const started = Date.now();
   const response = await anthropicClient().messages.create({
     model: RESEARCH_MODEL,
-    // Room for medium-effort thinking across up to three searches, then the JSON.
-    max_tokens: 4_000,
+    // Room for medium-effort thinking across up to three searches, then the JSON: the market
+    // read, its like, used 6,500 and more on real runs.
+    max_tokens: 12_000,
     // Medium, not low: choosing which businesses really compete is
     // judgement, and at low effort the model is likelier to skip a search.
     // JSON is asked for in the prompt, not output_config, so thinking stays

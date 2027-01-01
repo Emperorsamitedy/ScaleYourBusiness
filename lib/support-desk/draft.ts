@@ -73,15 +73,14 @@ const DRAFT_SCHEMA = {
 
 export const liveDraftLlm: DraftLlm = async ({ system, user, accountId }) => {
   const started = Date.now();
-  // Sonnet 5: exactly today's request. Sonnet 5.5: an explicit effort and
-  // room for thinking (lib/llm/models.ts says why).
-  const shape = supportSonnetShape("support_draft", 700);
+  // An explicit effort and room for thinking (lib/llm/models.ts says why).
+  const shape = supportSonnetShape("support_draft");
   const format = { type: "json_schema" as const, schema: DRAFT_SCHEMA };
   const response = await anthropicClient().messages.create({
     model: shape.model,
     max_tokens: shape.max_tokens,
     system,
-    output_config: shape.effort ? { effort: shape.effort, format } : { format },
+    output_config: { effort: shape.effort, format },
     messages: [{ role: "user", content: user }],
   });
   const record = buildCallRecord({
