@@ -164,9 +164,6 @@ interface ContentItem {
   last_error: string | null;
   /** P3-24b: set when the item waits for a paused connection to be reconnected. */
   paused_connection_id?: string | null;
-  /** TASKS-TEDI 182: why it won't go out as things stand, or that it was a practice run. */
-  held?: string | null;
-  practised?: boolean;
 }
 
 /** HW-5: the winner rule's call on one published video (lib/content/winners). */
@@ -213,7 +210,7 @@ type State =
       /** D108: where the buyers are and the clock posts are planned on. */
       market: MarketView | null;
       /** TASKS-TEDI 160: video ideas rising this week; null when there is nothing to say. */
-      moving: { rising: number; where: "trade" | "general" } | null;
+      moving: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
       /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
       adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
@@ -428,7 +425,7 @@ export function ContentScreen() {
       performance?: Record<string, PerformanceLike>;
       video_calls?: Record<string, VideoCallLike>;
       market?: MarketView | null;
-      moving?: { rising: number; where: "trade" | "general" } | null;
+      moving?: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -1161,7 +1158,7 @@ export function ContentScreen() {
                   }}
                 />
               )}
-              {open.status === "failed" && open.last_error && !open.practised && (
+              {open.status === "failed" && open.last_error && (
                 <p className="ct-why">
                   <span className="word alarm">{tr("state.failed")}</span> {open.last_error}
                 </p>

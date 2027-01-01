@@ -8,7 +8,6 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Logo } from "../brand/Mark";
-import { useTakeUp } from "../forms/useTakeUp";
 
 interface Proposal {
   question_id: string;
@@ -70,11 +69,6 @@ export function ReconScreen({ website = "" }: { website?: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [ticked, setTicked] = useState<Set<string>>(new Set());
   const [done, setDone] = useState<Confirmed | null>(null);
-
-  // Typed before the page worked.
-  const form = useTakeUp<HTMLFormElement>((shown) =>
-    setLinks((all) => all.map((l, i) => shown[String(i)] || l)),
-  );
 
   const read = async () => {
     setBusy("read");
@@ -159,7 +153,6 @@ export function ReconScreen({ website = "" }: { website?: string }) {
 
       {done === null && (
         <form
-          ref={form}
           className="rc-links rc-card"
           onSubmit={(e) => {
             e.preventDefault();
@@ -172,7 +165,6 @@ export function ReconScreen({ website = "" }: { website?: string }) {
                 {i === 0 ? t("website") : t("other")}
                 <input
                   id={`rc-link-${i}`}
-                  data-take={i}
                   type="text"
                   inputMode="url"
                   autoComplete={i === 0 ? "url" : "off"}

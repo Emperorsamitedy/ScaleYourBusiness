@@ -495,7 +495,11 @@
       "estimate": "这是估计值",
       "estimated": "已标记为估计值",
       "which": "您指的是哪一个？",
-      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。"
+      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。",
+      "range": "这是一个范围。哪一个数字最接近？",
+      "other_period": "这是另一个时间段的数字。按这里问的时间段是多少？",
+      "condition": "这要看情况。大多数时候是多少？",
+      "unread": "现在读不了文字。请输入数字。"
     },
     "typed": {
       "reading": "正在读取您的回答…",
@@ -516,6 +520,16 @@
       "names": "您提到了这些名称。请勾选也要放进列表的名称。无论是否勾选，您的原话都会保留。"
     },
     "own": {
+      "nearest": "列表中最接近的：{value}",
+      "nearestYours": "您的原话：{words}。",
+      "nearestYes": "没错",
+      "nearestChange": "更改",
+      "nearestChangeLabel": "更改最接近的选项",
+      "nearestNo": "不太对",
+      "nearestPick": "哪一项最接近“{words}”？",
+      "nearestOpen": "列表中最接近的：未选择",
+      "nearestChoose": "选择",
+      "nearestNone": "已记下。您的原话保持不变。",
       "placeholder": "或写下您自己的回答",
       "choose": "自己写回答",
       "keep": "保留我的原话",
@@ -826,7 +840,8 @@
       "print": "打印 / PDF"
     },
     "fact": {
-      "notInSnapshot": "不在此快照中"
+      "notInSnapshot": "不在此快照中",
+      "withheld": "所有者自己的话，未共享"
     },
     "panel": {
       "prior": "上一份报告：{date}",
@@ -1395,11 +1410,14 @@
         "lost": "您的广告花费比收益多{amount}{losing, plural, =0 {} other {，{total}个中有#个在亏钱}}",
         "losing": "广告：{losing, plural, other {{total}个中有#个在亏钱}}",
         "unknown": "广告是否划算取决于您的利润率",
+        "uncounted": "广告是否划算取决于一项我还无法计入的成本",
         "even": "您的广告没有一个在亏钱",
         "answer": "把利润率告诉 Lex",
+        "answerCost": "把这项成本告诉 Lex",
         "next": "先在纸上试一个改动",
         "source": "{platform}，{from}至{to}，销售按平台的统计。",
         "breaksEven": "达到{back}回本",
+        "breaksEvenFrom": "至少达到{back}才回本",
         "spentBack": "花费{spent}，带回{back}",
         "rowLost": "亏损{amount}",
         "rowEarned": "赚得{amount}",
@@ -1408,7 +1426,8 @@
           "more": "可以多投",
           "leave": "保持不变",
           "early": "现在下结论还太早",
-          "unknown": "需要您的利润率"
+          "unknown": "需要您的利润率",
+          "uncounted": "缺少一项销售成本"
         },
         "axis": "每花{spent}带来的销售"
       }
@@ -1988,13 +2007,6 @@
       "title": "提案 · ScaleX",
       "one": "一项提案 · ScaleX"
     },
-    "tiktok": {
-      "settings": "所有人都能看到。评论：{comments, select, on {开} other {关}}。合拍：{duets, select, on {开} other {关}}。拼接：{stitches, select, on {开} other {关}}。",
-      "brand": "TikTok 会将其标记为推广您自己的企业。",
-      "change": "更改",
-      "open": "查看视频和文字",
-      "changed": "这条 TikTok 帖子已有改动。没有批准任何内容。请重新打开，查看它现在的样子。"
-    },
     "module": "{module, select, marketing {营销} sales {销售} support {客户支持} operations {运营} finance {财务} team {团队} diagnosis {报告} conversation {来自对话} site {网站} crm {客户} content {帖子} ads {广告} alert_review {目标} benchmarks {同类企业} bundles {组合} hours {营业时间} payments {付款} pipeline {企业交易} presence {网站和主页} reviews {评价} stock {库存} lex_acts {Lex} other {{module}}}",
     "loading": "正在读取队列…",
     "notRecorded": "该决定未被记录",
@@ -2180,7 +2192,6 @@
       "noTime": "批准会以您的名字记录您的同意。由于没有设定时间，我不会自行执行它。"
     },
     "lapsed": "您批准了这一项，但它在执行之前已失效。没有执行任何操作。",
-    "practised": "这只是一次演练：我检查了它，没有发送任何内容。",
     "card": {
       "when": "{day} {clock}",
       "earlier": "更早",
@@ -2672,8 +2683,7 @@
         "google_ads": "读取您的营销活动。经您批准后暂停活动、更改预算",
         "email_campaign": "发送您批准的营销活动邮件",
         "instagram_service": "发布您批准的内容。读取每个帖子的结果",
-        "facebook_service": "发布您批准的内容。读取每个帖子的结果",
-        "tiktok_service": "发布您批准的视频。读取每个视频的结果"
+        "facebook_service": "发布您批准的内容。读取每个帖子的结果"
       },
       "may": {
         "meta_ads": "可以创建和暂停广告、更改预算，每次都须经您批准",
@@ -2686,8 +2696,7 @@
         "google_ads": "读取您的营销活动。可以暂停活动、更改预算，每次都须经您批准",
         "email_campaign": "可以发送营销活动邮件，每次都须经您批准",
         "instagram_service": "可以发布，每次都须经您批准。读取每个帖子的结果",
-        "facebook_service": "可以发布，每次都须经您批准。读取每个帖子的结果",
-        "tiktok_service": "可以发布视频，每次都须经您批准。读取每个视频的结果"
+        "facebook_service": "可以发布，每次都须经您批准。读取每个帖子的结果"
       }
     },
     "need": {
@@ -3079,10 +3088,6 @@
         },
         "facebook_service": {
           "a": "ScaleX 可以在您的 Facebook 公共主页发布帖子，并请 Facebook 撤下这些帖子。"
-        },
-        "tiktok_service": {
-          "a": "ScaleX 可以在您的 TikTok 账户发布您批准的视频。所有人都能看到。",
-          "b": "ScaleX 无法删除这些帖子。只有您能在 TikTok 应用中删除。"
         }
       },
       "limit": {
@@ -3882,10 +3887,6 @@
       "facebook_service": {
         "gives": "您批准的帖子会发布到您的 Facebook 公共主页，无需您打开它。",
         "ready": "对您的公共主页拥有完全控制权的 Facebook 登录信息。"
-      },
-      "tiktok_service": {
-        "gives": "您批准的视频会发布到 TikTok，无需您上传。",
-        "ready": "用来发布视频的 TikTok 登录信息。"
       }
     },
     "keyKind": {
@@ -3943,8 +3944,7 @@
         "own_app_meta_ads": "从现在起，您批准的广告更改会自动为您完成。",
         "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。",
         "instagram_service": "从现在起，您批准的帖子会自动发布。",
-        "facebook_service": "从现在起，您批准的帖子会自动发布。",
-        "tiktok_service": "从现在起，您批准的视频会自动发布。"
+        "facebook_service": "从现在起，您批准的帖子会自动发布。"
       }
     },
     "guides": {
@@ -5108,11 +5108,6 @@
             "expect": "发布服务的页面，上面有您勾选的公共主页。",
             "do": "选择您店铺的公共主页并确认。"
           }
-        },
-        "tt": {
-          "permissions": {
-            "expect": "发布服务的名称、您账户的名称和头像，以及它请求的内容。"
-          }
         }
       }
     },
@@ -5283,16 +5278,15 @@
     "posting": {
       "connect": {
         "instagram": "连接 Instagram",
-        "facebook": "连接 Facebook 公共主页",
-        "tiktok": "连接 TikTok"
+        "facebook": "连接 Facebook 公共主页"
       },
       "who": {
         "instagram": "您在 Instagram 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Instagram 的发布服务，因此那个页面上显示的是该服务的名称。",
-        "facebook": "您在 Facebook 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Facebook 的发布服务，在那个页面上名为 Social Media Connector。",
-        "tiktok": "您在 TikTok 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 TikTok 的发布服务，因此那个页面上显示的是该服务的名称。"
+        "facebook": "您在 Facebook 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Facebook 的发布服务，在那个页面上名为 Social Media Connector。"
       },
       "connectedAs": "{platform} 已连接，账户为 {who}。",
       "connected": "{platform} 已连接。",
+      "waits": "在 ScaleX 开启发布之前，已批准的帖子会等待。",
       "cancelled": "您在 {platform} 的页面上取消了。没有连接任何内容。",
       "fact": {
         "as": "已连接的账户",
@@ -5304,21 +5298,17 @@
       "disconnectAsk": "ScaleX 将停止向 {platform} 发布。已经发布的帖子会保留。",
       "disconnected": {
         "instagram": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
-        "facebook": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。",
-        "tiktok": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。"
+        "facebook": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。"
       },
       "disconnecting": {
         "instagram": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
-        "facebook": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。",
-        "tiktok": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。"
+        "facebook": "已断开。ScaleX 不再向 {platform} 发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。"
       },
-      "portfolio": "我的公共主页属于 Meta 的业务资产组合。不确定？留空即可。",
+      "portfolio": "我的公共主页属于 Meta 的业务资产组合",
       "otherWay": "不通过 Zernio 连接",
-      "missing": "在上面的框中输入 <b>{word}</b>，此按钮即可使用。",
-      "makePage": "在 Facebook 上创建公共主页",
       "leftover": "Zernio 那边还保留着 {platform} 的登录。帖子现在通过您自己的登录发布。",
       "reason": {
-        "start_here": "请从该平台那一行的连接按钮开始。没有发送任何内容。",
+        "start_here": "请从 Instagram 或 Facebook 那一行的按钮开始。没有发送任何内容。",
         "signed_out": "您已退出 ScaleX。没有连接任何内容。请按按钮重新开始。",
         "owner_only": "只有所有者可以授予或收回此权限。没有发送任何内容。",
         "word": "输入的词不一致。请按显示的样子输入，然后再按一次按钮。",
@@ -5328,21 +5318,18 @@
         "foreign": "这次登录是由其他人发起的，或属于另一家企业。请从这里重新开始。",
         "not_finished": {
           "instagram": "登录在完成之前停止了。如果 Instagram 要求专业账户，请先切换您的账户，然后重新开始。",
-          "facebook": "登录在完成之前停止了。请重新开始，并在最后一页选择您的公共主页。",
-          "tiktok": "登录在完成之前停止了。请重新开始，一直操作到返回 ScaleX 为止。"
+          "facebook": "登录在完成之前停止了。请重新开始，并在最后一页选择您的公共主页。"
         },
-        "no_pages": "Facebook 没有显示您可以使用的公共主页。还没有公共主页？请在 facebook.com/pages/create 创建一个，然后重新登录。如果您的主页属于 Meta 的业务资产组合，请在下方勾选。",
+        "no_pages": "Facebook 没有显示您可以使用的公共主页。如果您的主页属于 Meta 的业务资产组合，请在下方勾选，然后重新开始。还没有公共主页？这一行中的设置指南会告诉您填写什么。",
         "permissions": "ScaleX 需要的某项被关闭了。请重新开始，并保持全部开启。",
         "refused": {
           "instagram": "Instagram 没有连接这个账户。必须是专业账户：请检查您的账户，然后重新开始。",
-          "facebook": "Facebook 没有连接这个公共主页。请由拥有完全控制权的人登录，然后重新开始。",
-          "tiktok": "TikTok 没有连接这个账户。请重新开始，并用发布视频的账户登录。"
+          "facebook": "Facebook 没有连接这个公共主页。请由拥有完全控制权的人登录，然后重新开始。"
         },
-        "later": "目前无法登录。没有连接任何内容。请几分钟后再试。",
-        "internal": "我们这边出了问题。没有连接任何内容。请重试。",
-        "generic": "登录没有完成。没有连接任何内容。请重试。",
-        "not_open": "这种登录方式尚未对您的企业开放。没有连接任何内容。请使用该平台那一行的另一种登录方式。",
-        "team": "没有连接任何内容。这需要 ScaleX 在自己这边修复，我们已收到通知。请稍后再试。",
+        "later": "Zernio 目前无法接受登录。没有连接任何内容。请几分钟后再试。",
+        "internal": "我们这边出了问题。没有连接任何内容。",
+        "generic": "登录没有完成。没有连接任何内容。",
+        "team": "这需要 ScaleX 在自己这边修复。我们已收到通知。",
         "other_account": {
           "named": "这是另一个 {platform} 账户。请以 {who} 登录。如要更换账户，请先断开。",
           "plain": "这是另一个 {platform} 账户。请用之前的账户登录。如要更换账户，请先断开。"
@@ -5683,14 +5670,7 @@
       "meta": "隐私声明 — ScaleX",
       "title": "隐私声明",
       "speakingHead": "用语音回答",
-      "speaking": "当您按下“语音输入”时，您的浏览器会把您的语音转换成文字。如果浏览器能在您的设备上完成这一步，音频就会留在设备上。否则就由您浏览器的开发商完成：在 Chrome 中是 Google。ScaleX 从不接收音频，也不存储任何音频。只有您选择记录、提问或发送的文字才会被保存，就像您亲手输入的一样；仅仅说话不会记录任何内容。",
-      "postingHead": "Instagram、Facebook 和 TikTok",
-      "postingWho": "如果您通过我们的发布服务连接其中一个平台，一家名为 Zernio 的公司（ZERNIO SOFTWARE SL，位于西班牙）会连接您的账户，并发布您批准的帖子。如果您不这样做，Zernio 不会得到任何关于您的信息。",
-      "postingWhat": "Zernio 会得到您批准的帖子、图片和视频，您所连接账户的名称和 ID，Instagram、Facebook 或 TikTok 给它的访问权限，您企业的一个 ID 编号，以及每个帖子的数据，例如观看次数和点赞数。它用这些来发布您的帖子，并把数据发送给我们。",
-      "postingWhere": "Zernio 表示其主数据库位于伦敦，媒体文件存储在西欧。与它合作的一些公司位于其他地方，例如美国。",
-      "postingEnd": "要结束这一切，请在“已连接的平台”页面按“断开”。Zernio 随后会删除访问权限和该账户的数据，并保留已发布的帖子及其图片和视频。您也可以在 Instagram、Facebook 或 TikTok 的设置中移除它的访问权限。已经发布的帖子会保留。",
-      "postingPolicy": "Zernio 的隐私政策",
-      "postingHelpers": "与 Zernio 合作的公司"
+      "speaking": "当您按下“语音输入”时，您的浏览器会把您的语音转换成文字。如果浏览器能在您的设备上完成这一步，音频就会留在设备上。否则就由您浏览器的开发商完成：在 Chrome 中是 Google。ScaleX 从不接收音频，也不存储任何音频。只有您选择记录、提问或发送的文字才会被保存，就像您亲手输入的一样；仅仅说话不会记录任何内容。"
     },
     "notFound": {
       "title": "找不到页面",
@@ -5725,6 +5705,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "对吗？",
+      "change": "更改"
+    },
     "meta": {
       "title": "与同类企业比较 · ScaleX"
     },
@@ -5798,7 +5782,8 @@
         "staff_cost_per_employee": "每名员工每年的工资"
       },
       "totals": "他们的数字是所有这类企业的合计，包括大企业，并非一家典型企业。"
-    }
+    },
+    "fromWords": "取自您自己的话"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6057,8 @@
       "weekOption": "第 {n} 周 · {day}",
       "twelfth": "{item}（十二分之一）",
       "signedRange": "{low} 至 {high}",
-      "chartLabel": "接下来 {weeks} 周 · 每周末的余额"
+      "chartLabel": "接下来 {weeks} 周 · 每周末的余额",
+      "part": "{item}（一部分）"
     },
     "how": "运作方式",
     "details": "详情",
@@ -6146,7 +6132,8 @@
         "assumed": "Lex 的假设"
       },
       "updateBalance": "更新余额",
-      "setMinimum": "设定最低余额"
+      "setMinimum": "设定最低余额",
+      "part": "{item}（一部分）"
     }
   },
   "competitors": {
@@ -7247,7 +7234,8 @@
         "volume": "{kind, select, service {每 {days} 天约 {volume} 次预约} other {每月约 {volume} 笔销售}}",
         "volumeUnknown": "{kind, select, service {预约数} other {销量}}未知",
         "cost": "交付成本 {cost}",
-        "costUnknown": "交付成本未知"
+        "costUnknown": "交付成本未知",
+        "soldWords": "按仍在销售计算；您写的是“{words}”"
       },
       "perOrder": "单件成本中未包括：{list}。{count, plural, other {这些费用}}按订单而不是按件支付，而一个订单可以包含多件。如果一笔销售就是一个订单，涨价可能比显示的多少掉几笔销售，降价则需要多卖几笔。",
       "first": {
@@ -7264,7 +7252,8 @@
         "assumed": "客户对新价格的反应，是我按您这类企业做的假设，还没有人实际测量过。",
         "most": "在您出售的所有项目中，这一项改价最有可能多赚。",
         "compare": "与其他价格比较"
-      }
+      },
+      "unreadCost": "{also, select, yes {同样未计入} other {未计入}}单件成本：{list}。我看不出{count, plural, other {多久付一次}}。"
     },
     "adsMeasured": "{name} · 最近 {window} 天中有 {days} 天有测量数据",
     "basis": {
@@ -7865,7 +7854,6 @@
       "posted": "已发布",
       "postedOn": "发布于 {day}",
       "failed": "失败",
-      "practised": "演练",
       "withdrawn": "已撤回"
     },
     "platform": {
@@ -7876,7 +7864,6 @@
       "approvedOff": "已批准，正在等待开启发布功能。在此之前不会发布任何内容。",
       "goingOut": "正在发布到 {platform}。",
       "live": "已在 {platform} 上线。",
-      "taken": "TikTok 已收到。请在 TikTok 应用中查看。",
       "withdrawn": "已撤回：已从 {platform} 删除。它的记录仍保留在这里。",
       "propose": "提议发布",
       "proposed": "它在您的队列中，等您同意后发布。",
@@ -8253,6 +8240,8 @@
       "ask_for_the_sale": "成交"
     },
     "moving": {
+      "any": "{count, plural, other {本周小型企业中有 # 个视频创意正在上升}}",
+      "near": "{count, plural, other {本周与您相近的行业有 # 个视频创意正在上升}}",
       "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
       "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
     }
@@ -8727,6 +8716,8 @@
         "moment": "时机"
       },
       "scope": {
+        "any": "小型企业",
+        "near": "与您相近的行业",
         "trade": "您的行业",
         "general": "短视频整体"
       },
@@ -9152,6 +9143,7 @@
       "unknown": "尚不清楚"
     },
     "basis": {
+      "ownWords": "您写的销售渠道：“{quote}”",
       "connected": "已连接用于发布。",
       "salesChannel": "您的一个销售渠道在这里运作。",
       "platforms": "您说过您在那里销售。",
@@ -9943,7 +9935,12 @@
       "noPrice": "还没有任何产品记录了价格",
       "mixedCurrency": "价格和成本使用的是不同的货币",
       "noCost": "没有记录交付成本，因此利润率是未知的，而不是假定的",
-      "offerCurrency": "部分产品或服务的定价货币与您的成本货币不同，而我不做货币换算"
+      "offerCurrency": "部分产品或服务的定价货币与您的成本货币不同，而我不做货币换算",
+      "fixedRange": "您为 {cost} 写了不止一个次数，所以我无法把它折算为每月",
+      "fixedCondition": "{cost} 多久付一次取决于其他情况，所以我无法把它折算为每月",
+      "fixedUnreadable": "我看不出 {cost} 多久付一次，所以无法把它折算为每月",
+      "breakEvenWords": "我看不出 {costs} 多久付一次，因此算出的盈亏平衡点会偏低",
+      "fixedNotCounted": "部分固定成本没有金额、没有可以计算的频率或使用其他货币，因此算出的盈亏平衡点会偏低"
     },
     "formula": {
       "offerMargin": "(价格 − 交付成本) ÷ 价格 × {hundred}",
@@ -9960,7 +9957,8 @@
       "aov": "月营收 ÷ 月订单数",
       "cpa": "广告支出 ÷ (订单数 × ({one} − 复购率))",
       "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）",
-      "blendedTakings": "Σ(产品利润率 × 价格 × 销量) ÷ Σ(价格 × 销量)"
+      "blendedTakings": "Σ(产品利润率 × 价格 × 销量) ÷ Σ(价格 × 销量)",
+      "fixedRead": "Σ(固定成本 ÷ 支付周期月数)，频率取自您自己的话：{rows}"
     },
     "live": {
       "label": "每笔销售您能留下多少",
@@ -9994,10 +9992,10 @@
     "margin_mismatch": "您告诉我您的毛利率约为 {stated}%。根据您的产品价格和成本计算，约为 {computed}%。",
     "product_costs_nothing": "您告诉我{which, select, several {{product} 等产品} unnamed {某个产品} other {{product} }}不花成本。这样每笔销售都会算作纯利润。如果每件都要花钱，请告诉我是多少。",
     "revenue_vs_offers": "您告诉我每月营收约为 {stated}。您各产品的价格乘以销量，加起来约为 {sum}。",
-    "costs_exceed_revenue": "您的每月成本加起来约为 {total}，超过了进账的 {revenue}，而营收却被标记为正在增长。",
+    "costs_exceed_revenue": "您的每月成本合计{least, select, yes {至少} other {约}} {total}，超过营收 {revenue}，而{said, select, words {您这样说您的营收：“{words}”} other {营收标为增长中}}。",
     "inventory_without_supplier": "您的产品持有存货，但我还没有记录任何供应商。",
     "channel_without_revenue": "您标记了一个主要销售渠道，但它还没有营收数字。",
-    "key_person_undocumented": "这项服务高度依赖某一个人，而且还没有任何书面流程。",
+    "key_person_undocumented": "{said, select, words {关于谁能接手这项工作，您说：“{words}”。目前还没有书面流程。} other {这项服务高度依赖某一个人，而且还没有任何书面流程。}}",
     "stage_vs_revenue": "您把这家企业描述为还处于想法阶段。您也告诉我已经有营收进账。",
     "launched_without_sales_answer": "您告诉我企业已经开业。但您关于收入进账的回答仍然显示尚未开业。",
     "stale_financials": "我掌握的最新营收数字是在 {days, plural, other {# 天}}前观测到的。",
@@ -10101,7 +10099,6 @@
       "shopBundle": "已在 Shopify 中创建组合“{title}”，价格为 {price}，即两件商品的全价。",
       "shopMarkdown": "已在 Shopify 中将“{title}”降价 {share}%；原价显示为对比价。",
       "lapsedPost": "我没有发布它：原定日期是 {day}。如果仍然合适，请重新提出。",
-      "lapsedPractice": "这只是一次演练：我检查了它，没有发送任何内容。",
       "lapsedChange": "我没有做这项更改：您在 {day} 批准了它，而其依据的数字现在已超过 {max} 天。没有更改任何内容；需要用最新数字重新提出。",
       "summaryEmail": "本周摘要已通过邮件发送给您。",
       "summaryWhatsapp": "本周摘要已通过 WhatsApp 发送给您。",
@@ -10224,7 +10221,8 @@
       "condition": "广告支出回报率达到 {even}（利润率为 {margin}%）",
       "conditionNotKnown": "在记录您的利润率之前无法得知",
       "saleCosts": "{margin}% 是您 {before}% 的利润率减去每笔销售中刷卡费、包装和配送占去的 {costs}%。",
-      "tiktokPublic": "TikTok 上所有人都能看到"
+      "uncounted": "每笔销售还有一项成本未计入，因此实际利润率更低。",
+      "uncountedNamed": "尚未计入：{names}。每笔销售的成本比这更高，因此实际利润率更低。"
     },
     "duration": {
       "s": "{s} 秒",
@@ -10783,7 +10781,10 @@
       "noFrequency": "{label} 没有频率，所以我无法把它放进某一周。",
       "bufferCurrency": "您的缓冲金额以 {buffer} 计，现金以 {cash} 计，所以我把这条线画在零，而不做换算。",
       "debt": "您有 {amount} 的债务，但您的成本清单上没有任何还款，因此未计入。列在贷款还款下的还款会被计入。",
-      "otherSeries": "您以 {currency} 计的{noun}未计入：两种货币的金额从不相加。"
+      "otherSeries": "您以 {currency} 计的{noun}未计入：两种货币的金额从不相加。",
+      "words": "{label}：您写的是“{words}”。{reason, select, range {这不止一个次数} condition {这取决于其他情况} other {我看不出这是多久一次}}，所以没有计入。",
+      "debtMaybe": "您有 {amount} 的债务。我看不出这是否是还款：{names}。它已计入您的固定成本。",
+      "debtMissed": "您有 {amount} 的债务。{how, select, missed {您的成本清单上有还款} other {您的成本清单上有可能是还款的项目}}，但我无法计入：{names}。"
     },
     "needs": {
       "offersCost": "每项产品或服务的交付成本",
@@ -10793,7 +10794,8 @@
       "cashIn": "您今天以 {currency} 计的现金",
       "provider": "由哪家支付服务商把您的销售款结算给您",
       "buffer": "您希望账户里任何时候至少保留的金额",
-      "debt": "您每次偿还多少债务、多久还一次"
+      "debt": "您每次偿还多少债务、多久还一次",
+      "howOften": "{label} 多久付一次"
     },
     "refusal": {
       "addUp": "把您给出日期上的支出加起来：每月固定成本约 {amount}。",
@@ -10825,7 +10827,12 @@
       "annual": "没有到期日的年度成本，在每月 {day, selectordinal, other {# 日}}预留十二分之一，而不是凭猜测放进某一周。",
       "perSale": "按销售计的成本在销售发生的当周支付。",
       "statement": "今天的现金是您银行对账单在 {day} 的期末余额。此后的进账和出账未计入。",
-      "nothingElse": "其他一切不变：除了您列出的，没有其他成本、付款或一次性支出。税费只有列在您的成本清单上时才计入。"
+      "nothingElse": "其他一切不变：除了您列出的，没有其他成本、付款或一次性支出。税费只有列在您的成本清单上时才计入。",
+      "everyWeek": "按您自己的话，这是每周支付的，因此计入每一周：{names}。",
+      "byWeek": "频率取自您自己的话，具体日期不清楚，因此每周预留一部分：{names}。",
+      "byMonth": "频率取自您自己的话，具体日期不清楚，因此每月月初预留一个月的份额：{names}。",
+      "asDebt": "按您所说，计为偿还债务：{names}。",
+      "stillSold": "按仍在销售计入，因为从您的话里看不出来：{names}。"
     },
     "source": {
       "label": {
@@ -10852,7 +10859,9 @@
       "debtNoRepayment": "未列出还款",
       "lineBuffer": "按您告诉我的，您希望账户里至少保留的金额",
       "lineUnknown": "您不确定希望账户里至少保留多少，所以这条线是账户余额为零",
-      "lineNone": "您没有给出最低金额，所以这条线是账户余额为零"
+      "lineNone": "您没有给出最低金额，所以这条线是账户余额为零",
+      "debtMaybe": "可能是还款，已计入您的固定成本：{names}",
+      "debtMissed": "{how, select, missed {已列出还款} other {列出了可能是还款的项目}}，但我无法计入：{names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10886,12 @@
       "days": "{count, plural, other {# 天}}",
       "sameDayTo": "当天至{count, plural, other { # 天}}",
       "range": "{low}-{high, plural, other {# 天}}",
-      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}"
+      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}",
+      "words": "您说您通过“{words}”收款，我不清楚它通常的付款天数，所以留得宽一些：{days}",
+      "wordsNamed": "您说您通过“{words}”收款，所以我取通常天数中最宽的范围（{names}）{room, select, yes {，并为其他服务商留出余地} other {}}{held, select, yes {，也考虑到新账户的首批付款可能被暂扣} other {}}：{days}，{source}",
+      "wordsEvery": "您说您通过“{words}”收款，我按您说的频率计算：{days}",
+      "methodWords": "您写的付款方式是“{words}”{read, select, yes {} other {，我看不出需要多久}}，所以按当天到 {days, plural, other {# 天}}计算",
+      "alsoWords": "{why}；您还写了付款方式“{words}”{read, select, yes {} other {，我看不出需要多久}}，所以我留得宽一些：{days}"
     },
     "tight": {
       "quarterly": "{label}（{amount}，按季度）",
@@ -10948,7 +10962,8 @@
       "summary": "您未来{weeks, plural, other { # 周}}的余额，从今天的 {start} 到 {end}。",
       "summaryAbove": "{line, select, buffer {始终保持在您 {amount} 的缓冲金额之上。} other {始终保持在零之上。}}",
       "summaryUnder": "{line, select, buffer {谨慎端在 {day} 当周跌破您 {amount} 的缓冲金额。} other {谨慎端在 {day} 当周跌破零。}}"
-    }
+    },
+    "named": "{label}（“{words}”）"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11016,9 @@
       "phraseUnnamed": "您的供应商需要{count, plural, other { {days} 天}}",
       "phraseAssumed": "一次交货需要{count, plural, other { {days} 天}}（假设）",
       "line": "交货时间：{why}",
-      "yourSupplier": "您的供应商"
+      "yourSupplier": "您的供应商",
+      "words": "您说 {supplier} 供应“{words}”，我看不出是否包括这件商品",
+      "wordsOnly": "您说 {supplier} 供应“{words}”，我看不出是否包括这件商品。如果包括，请在该供应商的列表里选中它，就会按 {count, plural, other {{days} 天}}计算"
     },
     "reorder": {
       "arithmetic": "每天 {rate}（最高 {high}）×{count, plural, other { {days} 天}} = {mid}，+ {safety} 安全余量（区间的快端）= {before}{moq}。",
@@ -11257,7 +11274,9 @@
         "formulaDefault": "价格减去交付成本",
         "stated": "按您告诉我的（您的毛利率）",
         "needs": "您的毛利率，或每件产品的交付成本，然后就能算出利润",
-        "lessSaleCosts": "{source}，减去每笔销售中刷卡费、包装和配送占去的 {costs}"
+        "lessSaleCosts": "{source}，减去每笔销售中刷卡费、包装和配送占去的 {costs}",
+        "uncounted": "{source}；每笔销售还有一项成本未计入，因此实际利润率更低",
+        "uncountedNamed": "{source}；尚未计入：{names}，因此实际利润率更低"
       },
       "aov": {
         "measured": "最近 {window} 中{count, plural, other { # 个已测量日}}的营收 ÷ 订单数，取中间一半",
@@ -11382,6 +11401,8 @@
       "contentNotAdded": "尚未测量：日历中的帖子是逐篇评估的，我还不会把它们加总起来与日历的预测区间对照。"
     },
     "pricing": {
+      "bandPlaced": "{why}（您所说最接近“{words}”的类型）",
+      "bandOwn": "我没有专门针对“{words}”的区间，所以取我使用的最宽范围",
       "refuse": {
         "zero": "新价格必须大于零",
         "notAChange": "这不是一次价格调整",
@@ -11473,6 +11494,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "频率取自您自己的话，并折算为每月：{sums}。",
+      "asPay": "按您所说，计为员工工资：{names}。",
+      "maybeLoan": "计为日常开支：{names}。如果这是偿还贷款，就不该算在这里，利润率会更高。",
+      "maybePay": "计为日常开支：{names}。如果这是团队工资，这里就算了两次。",
+      "stillSold": "按仍在销售计入，因为从您的话里看不出来：{names}。"
+    },
+    "nearest": "您写的是“{words}”。与{group}对比，这是最接近您所写内容的组别。",
     "group": {
       "G47": "零售店",
       "G479": "网店和邮购商店",
@@ -11618,9 +11647,14 @@
       "noAmount": "{label}：没有金额。",
       "perPiece": "{label}：它按件计，而您的产品和服务清单没有写明每月卖出多少。",
       "perOrder": "{label}：它按订单计，而我不知道您每月接多少订单。",
+      "payPerSale": "{label}：按件或按订单支付，所以没有算进全年薪酬。",
       "loan": "{label}：这是贷款还款，而 Eurostat 的比率未扣除利息，也不计入贷款本身。",
       "noConvert": "{label}：它以 {currency} 计，而我不换算您自己的成本。",
-      "noFrequency": "{label}：没有频率，所以我无法把它折算为每月。"
+      "noFrequency": "{label}：没有频率，所以我无法把它折算为每月。",
+      "words": "{label}：您写的是“{words}”。{reason, select, range {这不止一个次数} condition {这取决于其他情况} other {我看不出这是多久一次}}，所以我无法把它折算为每月。",
+      "maybeInGrossMargin": "{label}：可能已包含在您给出的毛利率里。",
+      "person": "没有给出每月成本，我也看不出谁是您的员工：{names}。",
+      "unsureStaff": "既未计入工资也未计入人数，因为我看不出他们是不是您的员工：{names}。"
     },
     "need": {
       "revenue": "您的月营收",
@@ -11636,9 +11670,12 @@
       "teamSize": "在企业工作的人数，包括您自己",
       "team": "谁在企业工作",
       "type": "这是什么类型的企业",
-      "country": "企业在哪个国家经营"
+      "country": "企业在哪个国家经营",
+      "isPay": "这是不是员工工资：{names}",
+      "onPayroll": "谁是您的员工：{names}"
     },
     "why": {
+      "ownWords": "欧盟统计局没有“{words}”这一组别，所以没有可对比的数据。",
       "unpricedEmployees": "{count, plural, other {您团队名单上有 {n} 名员工没有以 {currency} 计的月成本，而人员工资在利润率中占比太大，不能略去。}}",
       "unknownStaff": "我不知道除您之外是否还有人领工资，而人员工资在利润率中占比太大，不能略去。",
       "needsRevenue": "它需要您的月营收。",
@@ -11655,8 +11692,13 @@
       "noGroup": "我没有适用于这类企业的 Eurostat 组别。",
       "noCountry": "我不知道企业位于哪个国家。",
       "unknownCountry": "我无法判断“{country}”是哪个国家。",
-      "outsideEu": "Eurostat 的数字覆盖欧盟 {count} 个国家，而{country}不在其中。"
-    }
+      "outsideEu": "Eurostat 的数字覆盖欧盟 {count} 个国家，而{country}不在其中。",
+      "maybePay": "我看不出这是不是您团队的工资：{names}。和团队名单上的工资一起算，可能会扣两次。",
+      "unsureStaff": "我看不出其中谁是您的员工：{names}。员工工资占利润率的比重太大，不能略去。",
+      "noSureEmployees": "我看不出其中有没有您的员工：{names}。"
+    },
+    "named": "{label}（“{words}”）",
+    "unnamedPerson": "您团队名单上的某个人"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11730,7 @@
       "default": "通过批准队列进行的一项网站更改，或您的客户支持助手中的一条回答"
     },
     "arithmetic": {
+      "nearest": "之所以查找，是因为“{words}”最接近：{kind}",
       "notFound": "在您的网站上未找到；{details}",
       "asked": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次}}",
       "askedUnanswered": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次，其中 {unanswered} 次未获回答}}",
@@ -12705,8 +12748,7 @@
       "tiktok_publish": "TikTok 发布",
       "instagram_publish": "Instagram 发布（已用 Instagram 登录）",
       "instagram_service": "Instagram 发布（通过发布服务）",
-      "facebook_service": "Facebook 发布（通过发布服务）",
-      "tiktok_service": "TikTok 发布（通过发布服务）"
+      "facebook_service": "Facebook 发布（通过发布服务）"
     },
     "part": {
       "extra": "授予了同意中未列出的 {scopes}（多一项权限就是拒绝，而不是额外收获）",
@@ -12908,7 +12950,6 @@
         "instagramNoDelete": "Instagram 不允许 ScaleX 删除以这种方式发布的帖子，所以 ScaleX 无法将其下线：如需移除，请在 Instagram 应用中删除。",
         "serviceInstagram": "ScaleX 可以在您登录的 Instagram 账户上发布图片和视频，每一条都须先经您批准。内容通过 Zernio 发出，这是一项支持 Instagram 的发布服务。",
         "serviceFacebook": "ScaleX 可以在您选择的 Facebook 公共主页上发布帖子、图片和视频，每一条都须先经您批准。内容通过 Zernio 发出，这是一项支持 Facebook 的发布服务。",
-        "serviceTikTok": "ScaleX 可以向您登录的 TikTok 账户发布视频，每个视频都须先经您批准。所有人都能看到。发布通过 Zernio 进行，这是一项支持 TikTok 的发布服务。",
         "serviceFacebookDown": "ScaleX 可以请 Facebook 将 ScaleX 发布的帖子下线，不会动其他人发布的任何内容。",
         "metaAds": "ScaleX 可以暂停、恢复营销活动或更改其每日预算，并可用您批准的帖子以暂停状态创建新的营销活动、广告组、创意和广告。ScaleX 绝不会触碰账单或付款方式。",
         "tiktokAdsRead": "ScaleX 每天读取一次每个营销活动的每日花费，以及 TikTok 归因于它的网站购买。",
@@ -13042,7 +13083,6 @@
         "checkPage": "Meta 没有确认删除：请查看公共主页。",
         "checkInstagram": "Meta 没有确认删除：请查看 Instagram 账户。",
         "late": "我没有发布它：原定日期是 {day}。如果仍然合适，请重新提出。",
-        "practised": "这只是一次演练：我检查了它，没有发送任何内容。",
         "noSettings": "请先在“内容”中选择谁可以在 TikTok 上看到它。",
         "tiktokSlow": "TikTok 要求 ScaleX 放慢速度。",
         "tiktokDay": "这个账户今天的 TikTok 发帖限额已用完。",
@@ -13051,8 +13091,6 @@
         "tiktokBanned": "TikTok 表示这个账户目前不能发帖。",
         "tiktokPrivate": "在 TikTok 审核 ScaleX 的应用之前，只允许以私密方式发布（只有您能看到）。",
         "tiktokPrivacy": "TikTok 不再为这个账户提供您选择的可见范围。请在“内容”中重新选择。",
-        "tiktokServiceDay": "这个账户今天已达到 TikTok 的视频发布上限。一有名额，这个视频就会自动发布。",
-        "tiktokServicePublic": "以这种方式发布的 TikTok 帖子所有人都能看到，而这一篇设置为仅少数人可见。没有发送任何内容。请在“内容”中重新选择，然后批准。",
         "tiktokInvalid": "TikTok 拒绝了这样发送的请求。",
         "tiktokNoAnswer": "TikTok 没有正常响应。",
         "tiktokRefused": "TikTok 拒绝了（{reason}）。",
@@ -13453,7 +13491,9 @@
         "what": "项目",
         "amount": "金额",
         "prepare": "准备",
-        "quarterly": "每季度"
+        "quarterly": "每季度",
+        "undated": "没有排到具体日期：{items}",
+        "undatedItem": "{label}，{amount}，“{words}”"
       }
     }
   },
@@ -13527,7 +13567,6 @@
       "instagram_publish": "Instagram 帖子（使用 Instagram 登录）",
       "instagram_service": "Instagram 帖子（通过发布服务）",
       "facebook_service": "Facebook 帖子（通过发布服务）",
-      "tiktok_service": "TikTok 帖子（通过发布服务）",
       "meta_ads": "Facebook 和 Instagram 广告",
       "tiktok_ads": "TikTok 广告",
       "google_ads": "Google Ads",
@@ -13663,6 +13702,9 @@
     }
   },
   "peers": {
+    "nearest": "按您所说最接近“{words}”的类型分组。",
+    "sayNearest": "选择最接近的",
+    "ownWords": "我还不能把“{words}”与其他企业归为一组。请告诉我列表中哪一类最接近。",
     "title": "与 ScaleX 上和您类似的其他企业相比",
     "metric": {
       "average_order_value": "客单价",
@@ -16560,7 +16602,8 @@
         "off": "您的广告已经停了两个多星期。",
         "clear": "还需要更清楚的花费与销售关系。每多一周广告就更准。",
         "margin": "需要您的利润率：一笔销售扣除成本后剩下多少。",
-        "noMargin": "按您的利润率，一笔销售剩不下钱付广告费。请检查价格和成本。"
+        "noMargin": "按您的利润率，一笔销售剩不下钱付广告费。请检查价格和成本。",
+        "saleCosts": "需要一笔销售的全部成本。您有一项还无法计入。"
       },
       "nameOn": "广告花费：{platform}"
     },
@@ -17163,7 +17206,6 @@
       "when": "时间",
       "subject": "主题",
       "text": "正文",
-      "settings": "在 TikTok 上",
       "amount": "金额"
     },
     "amount": {
@@ -17203,28 +17245,5 @@
     "leave": "保持不变",
     "remove": "收回",
     "removeNamed": "收回：{words}"
-  },
-  "outlookWords": {
-    "approved": "已批准。{why}",
-    "hold": {
-      "first_month": "{day}之前，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
-      "sole_trader": "对于个体工商户或未注册的企业，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
-      "plan": "在您的方案中，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
-      "set": "ScaleX 目前还不能在这里发布，因此这个帖子不会发送。",
-      "no_decision": "请先选择 Lex 的工作方式。在此之前，这个帖子不会发送。",
-      "watching": "Lex 仍在观察您的企业，因此这个帖子暂时不会发送。",
-      "switched_off": "ScaleX 尚未开启发布功能，因此这个帖子在等待。",
-      "stopped": "一切都已停止，在您重新启动之前，这个帖子不会发送。"
-    },
-    "posts": {
-      "first_month": "{day}之前，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
-      "sole_trader": "对于个体工商户或未注册的企业，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
-      "plan": "在您的方案中，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
-      "set": "ScaleX 目前还不能在这里发布，因此您批准的帖子不会发送。",
-      "no_decision": "请先选择 Lex 的工作方式。在此之前，您批准的帖子不会发送。",
-      "watching": "Lex 仍在观察您的企业，因此您批准的帖子暂时不会发送。",
-      "stopped": "一切都已停止，在您重新启动之前，您批准的帖子不会发送。",
-      "switched_off": "在 ScaleX 开启发布之前，已批准的帖子会等待。"
-    }
   }
 }

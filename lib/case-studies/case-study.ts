@@ -16,8 +16,9 @@ import { caseStudies, ledgerEntries } from "../../db/schema";
 import { typeEntry, isMapped } from "../benchmarks/map";
 import { toEur } from "../core/fx";
 import { money } from "../core/money";
+import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
 import { rateOn } from "../fx/ecb";
-import { readCurrentField } from "../profile/field-store";
+import { readChoices } from "../profile/choices";
 import { businessCountryIso } from "../phone/countries";
 import { segmentOf } from "../segments/read";
 
@@ -72,13 +73,22 @@ export async function createCaseStudy(args: {
   const currency = entries[0]!.currency;
   const local = entries.reduce((n, e) => n + (e.net_minor ?? 0), 0);
 
-  const [country, type, segment] = await Promise.all([
+  const TYPE = "identity.business_type";
+  const [country, choices, segment] = await Promise.all([
     businessCountryIso(args.profileId),
-    readCurrentField<unknown>(args.profileId, "identity.business_type"),
+    readChoices(args.profileId, [TYPE]),
     segmentOf(args.profileId),
   ]);
-  const entry = typeEntry(type?.value);
-  if (!country || !isMapped(entry) || !segment.segment) {
+  const kind = kindFor(TYPE, choices);
+  const words = wordsFor(TYPE, choices);
+  // A case study is a public claim about the business: its sector is one the owner said.
+  if (words !== null && !isOwnersKind(kind)) {
+    throw new CaseStudyError(
+      `a case study names the business's sector: say which one on the list is nearest to "${words}" first`,
+    );
+  }
+  const entry = typeEntry(kind?.code);
+  if (!country || !isMapped(entry) || !segment.segment || segment.unsure) {
     throw new CaseStudyError(
       "a case study names the business's country, sector and size: fill those in first",
     );

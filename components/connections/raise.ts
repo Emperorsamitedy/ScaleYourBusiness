@@ -13,7 +13,6 @@ export type WriteCardId = Extract<
   | "instagram_publish"
   | "instagram_service"
   | "facebook_service"
-  | "tiktok_service"
   | "tiktok_publish"
   | "tiktok_ads"
   | "shopify_write"
@@ -60,7 +59,7 @@ export const WRITE_CARDS: Readonly<Record<WriteCardId, WriteCard>> = {
     row: "instagram",
     reads: "none",
   },
-  // The same platforms through the posting service, while the business has
+  // The same two platforms through the posting service, while the business has
   // no sign-in of its own there: one card stands in the row (posting.ts).
   instagram_service: {
     title: "cn-posting-instagram-title",
@@ -74,13 +73,6 @@ export const WRITE_CARDS: Readonly<Record<WriteCardId, WriteCard>> = {
     grant: "posting-facebook",
     name: "Facebook",
     row: "facebook",
-    reads: "together",
-  },
-  tiktok_service: {
-    title: "cn-posting-tiktok-title",
-    grant: "posting-tiktok",
-    name: "TikTok",
-    row: "tiktok",
     reads: "together",
   },
   tiktok_publish: {

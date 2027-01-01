@@ -26,8 +26,6 @@ export const NO_READ_SIDE = {
     "Instagram is connected by this consent itself; the service gives reading and posting together",
   facebook_service:
     "the Page is connected by this consent itself; the service gives reading and posting together",
-  tiktok_service:
-    "TikTok is connected by this consent itself; the service gives reading and posting together",
   tiktok_publish: "TikTok is connected by this consent itself; nothing reads it before",
   tiktok_ads: "TikTok gives reading and changing together, so the one consent is all of it",
   google_business_reviews:

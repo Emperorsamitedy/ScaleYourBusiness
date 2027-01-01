@@ -459,31 +459,28 @@ What was wrong, the words and the layout first. Ticked when done:
       is there. Left without paying, "Plan and billing" showed the plan as chosen; now it says there is none
       (`liveSubscriptionOf`). Still to try there: paying a plan with a code
 
-## Connecting Instagram, Facebook and TikTok as any new user (1 January 2027)
+## Their own words count everywhere (1 January 2027)
 
-A teammate tried ScaleX by hand like a new user and could not connect any of the three. Ticked when done:
+An answer typed in one's own words was kept, and then most of the app read it as "other" and did nothing with it. One
+record holds the words; what they come closest to is kept beside them as a guess the owner can confirm, change or
+remove (data-model §3.4). Built in this order; ticked when seen working:
 
-- [ ] 182. Instagram, Facebook and TikTok connect through the same posting service (144), for every business
-  - [ ] TikTok through the service, beside Instagram and Facebook: the same sign-in, permission, posting, figures and
-        disconnect. A business's own TikTok sign-in comes first
-  - [ ] Before the yes to a TikTok post, on every card and from Lex: its settings with "Change this", the video and words
-        one press away, and TikTok's music terms. The yes counts only for what was shown, and Lex
-        never gives it on the words alone, also with "Show me before anything is sent" off. Seen in photos of the test build, Home and Decisions
-  - [ ] Closed to a business: the button says why, and the rows that aren't connected hold the business's own sign-in
-  - [ ] The privacy page names Zernio, what it gets and how to end it, in seven languages (`app/privacy/page.tsx`)
-  - [ ] A business that signed up a moment ago can open each sign-in: no interview, report or plan needed
-        (`app/api/connections/posting-service/new-business.test.ts`)
-  - [ ] /ops says whether it is open to test stores or to everyone, and that a third account needs a card at Zernio
-  - [ ] The card is in at Zernio (the owner)
-  - [x] `POSTING_SERVICE_OPEN_TO=everyone` in production: set on 1 January 2027 on the owner's yes, in force from this
-        release
-  - [ ] Seen live: a new account that isn't a test store connects each of the three
-  - [ ] Seen live: one approved post goes out on each, and its figures come back. Only a stand-in for the service so far
-  - [ ] An approved post that won't go out says why, before and after the yes: the first month and its last day, a sole
-        trader, the plan, no decision on how Lex works, the watch, or posting switched off (`lib/execution/outlook.ts`
-        asks the engine's own questions; no rule changed). After its time it says it was a practice run, not that it was
-        late. The connection's row says the same
-        instead of "posts you approve go out by themselves", and so does Lex after a yes given there. In seven languages; seen in English photos of the test build
+- [ ] 183. The core: one reader (`lib/core/own-words.ts`), bank 1.17.0, one function after every write of a choice
+      (`lib/intake/nearest.ts`), the nearest from the reading that is made anyway, "Closest on the list" under the words
+      on the record, on the fact sheet and right after answering, how often read by plain code (`lib/core/interval.ts`).
+      Built and tested; the new reading has not been tried on a live model (48 cases in
+      `lib/parser/read-option-cases.ts` are waiting for one)
+- [ ] 184. Readers of the kind of business, its legal form, stage and what it sells use `wordsFor` and `kindFor`. First:
+      the ad rules check, which read the words from the old `*_other` records and so saw none for a new answer: it reads both now
+      (`WORD_KEYS`, `lib/research/ad-rules-check.ts`). A nearest may add caution there and never clears anything
+- [ ] 185. Money: a cost's category and how often, restocking and how often customers buy, read with `readInterval`; what
+      it refuses is asked about by its reason. Nothing decided on a nearest that isn't confirmed
+- [ ] 186. The report and Lex: the words in quotes in every prompt; a figure drawn from a nearest says so; Lex sends the
+      nearest with a change it drafts (`payload.nearest`, `lib/assistant/changes.ts`); the report's own list of facts
+      leaves the records beside an answer out (`factMap`, `lib/report/service.ts`)
+- [ ] 187. Marketing: audience, channels, platforms and goals in own words reach the plan, the posts and the videos
+- [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
+      decide with the owner, since each costs a model call
 
 ## Waiting on them
 

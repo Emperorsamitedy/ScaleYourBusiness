@@ -11,20 +11,17 @@
 // doesn't match — older wording, text from a model, a name — prints as
 // it was stored. Nothing here writes.
 //
-// Pure and safe in the browser: the English catalogue is the one source, and
-// a module that reads back brings its part of it there (./english).
+// Pure and safe in the browser: the English catalogue is the one source.
 
 import type { MessageFormatElement } from "@formatjs/icu-messageformat-parser";
 import { isArgumentElement, isLiteralElement, parse } from "@formatjs/icu-messageformat-parser";
-import { englishAt } from "./english";
+import en from "../../messages/en.json";
 import { dayMonth, intlMoney } from "./format";
 import type { AppLocale } from "./locales";
 import { intlTag } from "./locales";
-import { missingWord } from "./missing";
-import type { Words } from "./page-words";
 import type { Tr } from "./tr";
 
-type Tree = Words;
+type Tree = { [key: string]: string | Tree };
 
 export interface StoredMatch {
   /** The message's key, relative to the namespace searched. */
@@ -76,8 +73,10 @@ export function englishPatterns(
   const id = `${namespace}|${JSON.stringify(shapes)}`;
   let list = flatCache.get(id);
   if (list) return list;
-  const node = englishAt(namespace);
-  if (node === undefined) missingWord(new Error(`No English here for ${namespace}`));
+  let node: string | Tree | undefined = en as unknown as Tree;
+  for (const part of namespace.split(".")) {
+    node = typeof node === "object" ? node[part] : undefined;
+  }
   list = [];
   const walk = (tree: Tree, prefix: string) => {
     for (const [k, v] of Object.entries(tree)) {

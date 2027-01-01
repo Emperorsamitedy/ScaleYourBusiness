@@ -45,6 +45,7 @@ export function OwnAnswer({
   read,
   onTake,
   onKeepWords,
+  boxRef,
 }: {
   value: string;
   onChange: (text: string) => void;
@@ -56,11 +57,14 @@ export function OwnAnswer({
   onTake: () => void;
   /** Record the words themselves; null where only an option can be the answer. */
   onKeepWords: (() => void) | null;
+  /** The box itself: pressing "Other" leads here. */
+  boxRef?: React.Ref<HTMLInputElement>;
 }) {
   const { tr } = useIntakeWords();
   return (
     <div className="ix-own">
       <input
+        ref={boxRef}
         className="ix-input"
         type="text"
         autoComplete="off"

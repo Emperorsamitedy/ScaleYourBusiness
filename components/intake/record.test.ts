@@ -1,4 +1,3 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { IntakeArea, IntakeRecord, RecordFact } from "@/lib/intake/types";
 import { beat, parseCssMs } from "./motion";
@@ -20,7 +19,6 @@ import {
   measuredOnly,
   minutesFor,
   moneyReference,
-  longestWordEm,
   optionColumns,
   parseRecordedAt,
   previousQuestion,
@@ -40,6 +38,7 @@ import {
   numberKeyIndex,
   provenanceLines,
   sourceWord,
+  justNear,
 } from "./record";
 import { EN_TR } from "./words";
 
@@ -546,33 +545,6 @@ describe("option tiles", () => {
     expect(optionColumns(0)).toBe(1);
   });
 
-  it("a tile is as wide as the longest word of its question, so none is cut in two", () => {
-    // What Chrome measures in Archivo at the tiles' weight, and no more than 2 % over.
-    for (const [word, real] of [
-      ["accommodation", 7.33],
-      ["Construction", 5.86],
-      ["Lebensmittelherstellung", 10.88],
-    ] as const) {
-      expect(longestWordEm([word]), word).toBeGreaterThanOrEqual(real);
-      expect(longestWordEm([word]), word).toBeLessThan(real * 1.03);
-    }
-    // The longest word counts, not the longest name.
-    expect(longestWordEm(["a b c d e f g h i j"])).toBeLessThan(1);
-    expect(longestWordEm(["Friseur- oder Kosmetiksalon"])).toBe(longestWordEm(["Kosmetiksalon"]));
-    expect(longestWordEm(["Строительство"])).toBeGreaterThan(longestWordEm(["Дом"]));
-    // Chinese may turn to a new line after any character.
-    expect(longestWordEm(["只是默认同意"])).toBe(1);
-    expect(longestWordEm([])).toBe(0);
-    const css = readFileSync("app/intake.css", "utf8");
-    const label = /\.ix-opt-label \{[^}]*overflow-wrap[^}]*\}/.exec(css)?.[0];
-    expect(label).toContain("overflow-wrap: break-word");
-    // Without it a word longer than the whole tile runs out of it.
-    expect(label).toContain("max-width: 100%");
-    expect(css).toMatch(/\.ix-opts \{[^}]*var\(--tile-word/);
-    // No other rule sets the row's columns back to a fixed number.
-    expect(css.match(/\.ix-opts[^{]*\{[^}]*grid-template-columns/g)).toHaveLength(1);
-  });
-
   it("a long list narrows to what holds every word typed, without case or accents", () => {
     const all = ["Kézműves bögre", "Nagy tál", "Чашка"].map((label) => ({ label }));
     const found = (typed: string) => matching(all, typed).map((c) => c.label);
@@ -691,5 +663,25 @@ describe("a question's place in the bank", () => {
     expect(bankId({ id: "2.1" })).toBe("2.1");
     const row_field = { question_id: "2.1", field: "price" };
     expect(bankId({ id: "offers.x.price", row_field })).toBe("2.1");
+  });
+});
+
+describe("what the answer just given is closest to (data-model §3.4)", () => {
+  const near = (basis: "nearest" | "confirmed") => ({
+    ...{ key: "k", words: "dog grooming", codes: ["salon"], text: "Salon", basis },
+  });
+  const before = [fact({ recorded_at: "2026-10-17 10:00:00+00" })];
+  const now = (over: Partial<RecordFact>) => [
+    fact({ recorded_at: "2026-10-17 10:05:00+00", can_change: true, ...over }),
+    ...before,
+  ];
+  it("is said of a new answer that ScaleX placed", () => {
+    expect(justNear(before, now({ nearest: near("nearest") }))).toEqual([near("nearest")]);
+  });
+  it("is not said of an older answer, a confirmed one, or one with nothing near", () => {
+    const old = fact({ nearest: near("nearest"), can_change: true });
+    expect(justNear(before, [old])).toEqual([]);
+    expect(justNear(before, now({ nearest: near("confirmed") }))).toEqual([]);
+    expect(justNear(before, now({}))).toEqual([]);
   });
 });

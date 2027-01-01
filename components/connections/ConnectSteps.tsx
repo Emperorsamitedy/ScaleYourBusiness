@@ -191,11 +191,6 @@ function firstEmpty(form: HTMLElement): HTMLElement | null {
  * brings it up in the picture's place, at the first field still empty. A walk
  * with a question of its own asks it first, where "Show me how" stands: the
  * answer opens the steps there are for it.
- *
- * In one `column` there is one thing to do at a time, top to bottom: the
- * question by itself, then the sign-in, and "Show me how" under it. Who still
- * has to switch their account is shown those steps first, and the sign-in when
- * they come to it.
  */
 export function WithSteps({
   id,
@@ -204,8 +199,6 @@ export function WithSteps({
   writtenCount = null,
   note = null,
   gain = true,
-  column = false,
-  ask = true,
   children,
 }: {
   id: ConnectId;
@@ -217,9 +210,6 @@ export function WithSteps({
   note?: ReactNode;
   /** False where what it gives was just said above. */
   gain?: boolean;
-  column?: boolean;
-  /** False where the walk's question isn't asked by itself: somebody back from a sign-in has the form again. */
-  ask?: boolean;
   children: ReactNode;
 }) {
   const { t } = useCn();
@@ -229,41 +219,28 @@ export function WithSteps({
   // Said here only for its question.
   const said = useSaidGuide(walk?.ask === undefined ? null : walk);
   const [answer, say] = useAnswer(walk);
-  const [askedAgain, setAskedAgain] = useState(false);
   /** Not answered yet, and nobody was sent to a step. */
-  const asking =
-    said?.ask !== undefined && answer === null && steps.asked === null && (ask || askedAgain);
-  /** In one column: the steps before the sign-in are being done, so it waits. */
-  const [before, setBefore] = useState(false);
+  const asking = said?.ask !== undefined && answer === null && steps.asked === null;
+  const [askedAgain, setAskedAgain] = useState(false);
   const count = asking ? null : stepCount(id, writtenCount, undefined, answer);
   const hasSteps = written !== null || walk !== null;
   const shows = steps.open && hasSteps && !asking;
-  const showFirst = (to: Answer | null) => {
-    const first = walk === null ? undefined : pathOf(walk, to).steps[0];
-    if (first !== undefined) steps.show({ id: first.id, n: 1 });
-  };
   const answered = (to: Answer) => {
     say(to);
     setAskedAgain(false);
-    const waits = to === "no";
-    setBefore(waits);
-    // With nothing to do before it, the sign-in itself is next.
-    if (column && !waits) setBrought((n) => n + 1);
-    else showFirst(to);
+    const first = walk === null ? undefined : pathOf(walk, to).steps[0];
+    if (first !== undefined) steps.show({ id: first.id, n: 1 });
   };
   const askAgain = () => {
     say(null);
     setAskedAgain(true);
     // Shut, it forgets the step it was sent to.
-    if (steps.open) steps.toggle();
+    steps.toggle();
   };
   const toggle = () => {
     // Sent to a step before answering, whoever shuts the steps is asked: this button goes.
     if (answer === null) setAskedAgain(true);
     steps.toggle();
-    setBefore(false);
-    // In one column the button goes with the steps: the keyboard goes on from the sign-in.
-    if (column) setBrought((n) => n + 1);
   };
   /** What the answer means for the steps under it, and the way to change it. */
   const saidOver = (line: ReactNode) => (
@@ -282,36 +259,30 @@ export function WithSteps({
   const [brought, setBrought] = useState(0);
   const toBox = useCallback((at: boolean, moved: boolean) => {
     setAtBox(at);
-    if (at) setBefore(false);
     if (at && moved) setBrought((n) => n + 1);
   }, []);
   useEffect(() => {
     if (brought > 0 && box.current) firstEmpty(box.current)?.focus();
   }, [brought]);
-  const answerLine =
-    answer !== null && said?.ask !== undefined ? saidOver(said.ask.answers[answer].note) : null;
   return (
     <div
-      className={column ? "cn-with cn-one" : "cn-with"}
+      className="cn-with"
       data-steps={shows ? "open" : "shut"}
       data-at-box={atBox ? "yes" : undefined}
     >
       <div className="cn-with-in">
         <div className="cn-with-steps">
           {gain && <p className="cn-gain">{t(`${key}.gives`)}</p>}
-          {!(column && asking) && (
-            <ul className="cn-ready">
-              {count !== null && !column && <li>{t("opening.steps", { count })}</li>}
-              <li>{t("opening.ready", { what: t(`${key}.ready`) })}</li>
-              {NEEDS_COMPUTER[id] && <li>{t("opening.computer")}</li>}
-            </ul>
-          )}
+          <ul className="cn-ready">
+            {count !== null && <li>{t("opening.steps", { count })}</li>}
+            <li>{t("opening.ready", { what: t(`${key}.ready`) })}</li>
+            {NEEDS_COMPUTER[id] && <li>{t("opening.computer")}</li>}
+          </ul>
           {note}
           {asking && said !== null && (
             <AskFirst guide={said} onAnswer={answered} take={askedAgain} />
           )}
-          {column && !shows && answerLine}
-          {hasSteps && !asking && (!column || steps.open) && (
+          {hasSteps && !asking && (
             <button
               type="button"
               className={steps.open ? "ghost quiet cn-how" : first ? "next cn-how" : "ghost cn-how"}
@@ -326,22 +297,24 @@ export function WithSteps({
             <div id={stepsId} hidden={!shows}>
               {shows && (
                 <BoxBeside.Provider value={toBox}>
-                  <StepsView id={id} asked={steps.asked} written={written} over={answerLine} />
+                  <StepsView
+                    id={id}
+                    asked={steps.asked}
+                    written={written}
+                    over={
+                      answer !== null && said?.ask !== undefined
+                        ? saidOver(said.ask.answers[answer].note)
+                        : null
+                    }
+                  />
                 </BoxBeside.Provider>
               )}
             </div>
           )}
         </div>
-        {!(column && (asking || (before && shows))) && (
-          <div ref={box} className="cn-with-box">
-            {children}
-          </div>
-        )}
-        {column && hasSteps && !asking && !steps.open && (
-          <button type="button" className="ghost quiet cn-how" onClick={() => showFirst(answer)}>
-            {t("opening.show")}
-          </button>
-        )}
+        <div ref={box} className="cn-with-box">
+          {children}
+        </div>
       </div>
     </div>
   );

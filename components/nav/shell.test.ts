@@ -4,8 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { chipQuestions } from "../chat/ChatScreen";
-import { arrivedUnseen, inlineComposer, staysOpen } from "./LexPanel";
-import { quietStart } from "./LexView";
+import { arrivedUnseen, inlineComposer, quietStart, staysOpen } from "./LexPanel";
 import { leavesPage } from "./RouteProgress";
 import { BAR_FIT_STEPS, firstFit } from "./useBarFit";
 import { stepsAside } from "./useStepAside";

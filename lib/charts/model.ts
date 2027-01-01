@@ -45,7 +45,7 @@ import {
   slowStock,
   windowEnding,
 } from "./opportunity";
-import type { ArchetypeKey, PriceCandidate, VolumeCandidate } from "./profiles";
+import type { ArchetypeKey, ChartArchetype, PriceCandidate, VolumeCandidate } from "./profiles";
 import { CHART_ARCHETYPES } from "./profiles";
 import type { Words } from "./words";
 import { englishChartWords, priceCode } from "./words";
@@ -95,6 +95,8 @@ export interface MarketInputs {
   /** "your salon". */
   noun: string;
   archetype: ArchetypeKey;
+  /** What is read for it, when that isn't the archetype's own row (profiles.ts, chartFor). */
+  row?: ChartArchetype;
   price: PriceSeriesInput | null;
   volume: VolumeSeriesInput | null;
   bookings: BookingsInput | null;
@@ -183,7 +185,7 @@ export function buildMarketModel(
   words: Words = englishChartWords(),
 ): MarketChartModel {
   const { tr } = words;
-  const base = CHART_ARCHETYPES[input.archetype];
+  const base = input.row ?? CHART_ARCHETYPES[input.archetype];
   const row = { ...base, components: base.components.filter((k) => !input.skip?.includes(k)) };
   const title = chartTitle(input.noun);
   const measured = input.price ? [...input.price.values.keys()].sort() : [];
