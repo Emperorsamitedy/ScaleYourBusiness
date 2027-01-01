@@ -1,0 +1,11 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+tlist-1280 /connections h2478 fits 
+tlist-375 /connections h3994 fits 
+tset-375 /connections h4499 fits 
+tset-1280 /connections h2851 fits 
+tsec-1280 /connections h2798 fits 
+tsec-375 /connections h4447 fits 
+tcontent-1280 /content h2060 fits 
+tcontent-375 /content h2944 fits 

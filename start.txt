@@ -1,0 +1,6 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3361
+- Network:       http://10.1.0.18:3361
+✓ Ready in 128ms
+✓ Running next.config.ts took 67ms
+{"event":"account_switched","account_id":"7a02070d-5850-4254-97e5-68c66084fe9d","from":"cbb87964-3c31-481f-9530-bafbde3cc9b9"}
