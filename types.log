@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/locale/Words.tsx(123,9): error TS2322: Type 'string' is not assignable to type '"en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"'.

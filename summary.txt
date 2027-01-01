@@ -1,0 +1,42 @@
+dc69e4a1bbda7467bb1232dce4b011b13c6b535e
+FAILED 2
+FAILED 5
+FAILED build
+FAILED lint
+FAILED types
+ok 1
+ok 10
+ok 3
+ok 4
+ok 6
+ok 7
+ok 8
+ok 9
+=== 2
+2417:{"event":"connector_sync","account_id":"f6969882-dc86-4bee-86ee-e52ed5a2a034","connection_id":"4e58e3f3-1c06-4028-8cf8-a159c6136248","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+2478:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2491:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2510: FAIL  components/intake/record.test.ts > option tiles > a tile is as wide as the longest word of its question, so none is cut in two
+2511:AssertionError: expected 6.5 to be greater than 6.5
+2523: Test Files  1 failed | 83 passed (84)
+2524:      Tests  1 failed | 1193 passed (1194)
+2529:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/record.test.ts,title=components/intake/record.test.ts > option tiles > a tile is as wide as the longest word of its question%2C so none is cut in two,line=550,column=62::AssertionError: expected 6.5 to be greater than 6.5%0A ❯ components/intake/record.test.ts:550:62%0A%0A
+=== 5
+600:{"event":"carts_read_failed","account_id":"f89e28f3-8fd8-409c-85f9-37a66dd4eb1e","connection_id":"2bc2902c-68a2-429c-92bc-2c34509b3661","message":"ProviderError: shopify: boom"}
+624:{"event":"carts_read_failed","account_id":"b49cbbdd-953b-48ad-93b5-8b522c0befc9","connection_id":"602368f0-5000-4fa9-a6e2-8fc96440c86c","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+672:{"event":"carts_read_failed","account_id":"9819ce43-e33d-43aa-8cf8-dbe0266f5d26","connection_id":"f92d5207-ab23-4a92-ba32-74b594366462","message":"ProviderError: shopify: boom"}
+879:{"event":"connector_sync","account_id":"5cb78b3f-55cf-4b5b-962e-be63034417ed","connection_id":"88bc6c42-6959-453e-b1ec-aec9945c6ef0","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","der
+885:{"event":"stock_snapshot_failed","account_id":"cbb5af68-532d-4ce0-9364-55e906261429","connection_id":"51327839-35d1-4678-8423-59b575054636","message":"ProviderError: shopify: boom"}
+919:{"event":"post_readback","account_id":"e3ef781a-2114-42ee-9add-47a868685fb6","connection_id":"73cf8630-104a-4240-b0ae-e8f9a8356031","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":11,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+1236: FAIL  lib/i18n/page-words.test.ts > the frame's later parts are drawn once their words are there > only these draw them, each behind the wait
+1237:SyntaxError: Invalid regular expression: /(from|import\\()\\s*"[./a-z]*/LexView"/: Unterminated group
+1251: Test Files  1 failed | 82 passed (83)
+1252:      Tests  1 failed | 1233 passed (1234)
+1257:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/page-words.test.ts,title=lib/i18n/page-words.test.ts > the frame's later parts are drawn once their words are there > only these draw them%2C each behind the wait,line=142,column=32::SyntaxError: Invalid regular expression: /(from|import\\()\\s*"[./a-z]*/LexView"/: Unterminated group%0A ❯ lib/i18n/page-words.test.ts:1
+=== build
+26:components/locale/Words.tsx(123,9): error TS2322: Type 'string' is not assignable to type '"en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"'.
+=== lint
+8:  14:38  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+10:✖ 1 problem (1 error, 0 warnings)
+=== types
+6:components/locale/Words.tsx(123,9): error TS2322: Type 'string' is not assignable to type '"en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"'.
