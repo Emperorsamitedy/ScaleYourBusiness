@@ -1,0 +1,9 @@
+8b284125f32fe048c6480045a293eab483eb2d65
+FAILED format
+ok lint
+ok migrate
+ok tests
+ok types
+=== format
+2:[warn] lib/content/zz-cleak-temp.test.ts
+3:[warn] Code style issues found in the above file. Run Prettier with --write to fix.
