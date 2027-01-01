@@ -106,8 +106,9 @@
 // way as the rest.
 //
 // Scheduling precision is the hosting decision recorded in
-// TASKS-PHASE3.md: Vercel Hobby runs this once a day with ±59 minutes
-// of slack; Pro runs it every minute. The runner is the same either way.
+// TASKS-PHASE3.md: Vercel Hobby takes each entry once a day with ±59 minutes
+// of slack, so vercel.json has one for every hour of the day; Pro could run
+// it every minute. The runner is the same either way.
 
 import { logSafeError } from "../core/log-safe";
 import { and, eq, isNotNull, isNull, lte, or } from "drizzle-orm";
