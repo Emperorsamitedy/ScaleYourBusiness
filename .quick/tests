@@ -1,0 +1,6 @@
+lib/research
+lib/assistant
+lib/content/posting-service
+components/content
+components/proposals
+app/api/connections

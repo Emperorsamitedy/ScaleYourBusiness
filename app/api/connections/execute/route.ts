@@ -27,6 +27,7 @@ import { earlierConsents } from "../../../../lib/execution/earlier-consent";
 import { lastReadbacks } from "../../../../lib/execution/last-readbacks";
 import { disconnectPostingService } from "../../../../lib/execution/posting-service-login";
 import { isPostingServiceProvider } from "../../../../lib/execution/posting-service-route";
+import { holdOn, holdWords } from "../../../../lib/execution/outlook";
 import { metaExecution } from "../../../../lib/execution/providers/meta";
 import { shopifyWriteVerifier } from "../../../../lib/execution/providers/shopify";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
@@ -42,7 +43,10 @@ import {
   accessLevelCopy,
   accessTierWords,
 } from "../../../../lib/execution/setup";
+import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
+import { requestLocale } from "../../../../lib/i18n/server";
+import { trFor } from "../../../../lib/i18n/server-tr";
 
 const AUTH_COOKIE = "syb_session";
 
@@ -93,6 +97,25 @@ export async function GET(): Promise<NextResponse> {
     );
     // P3-20j: Facebook Login is offered only when SYB's Meta app keys are set.
     const facebookLogin = metaLoginEnv() !== null;
+    // TASKS-TEDI 182: whether what the owner approves is carried out today, for the business on screen.
+    const access = await resolveAccess();
+    const locale = await requestLocale();
+    const holds = new Map(
+      await Promise.all(
+        OFFERED_EXECUTION.map(
+          async (id) =>
+            [
+              id,
+              access &&
+                (await holdOn({
+                  profileId: access.profile_id,
+                  accountId: session.account_id,
+                  capability: id,
+                })),
+            ] as const,
+        ),
+      ),
+    );
     return NextResponse.json({
       access: accessLevelCopy(metaAccessLevel(), facebookLogin),
       facebook_login: {
@@ -115,8 +138,15 @@ export async function GET(): Promise<NextResponse> {
       providers: OFFERED_EXECUTION.map((id) => {
         const spec = EXECUTION_SCOPE_REGISTRY[id];
         const setup = EXECUTION_SETUP[id];
+        const hold = holds.get(id) ?? null;
         return {
           id,
+          goes_ahead: access !== null && hold === null,
+          // The words speak of posts, so only the card that posts has them.
+          held:
+            hold && id === "meta_publish"
+              ? holdWords(hold, trFor(locale, "outlookWords"), locale, "posts")
+              : null,
           label: spec.label,
           consent: spec.consent,
           readback_scopes: spec.readback_scopes,

@@ -92,6 +92,8 @@ import type { AttemptUsage } from "./attempt-usage";
 import { emptyUsage, withUsage } from "./attempt-usage";
 import type { ExecutionContext, ExecutionProvider, HeldFor } from "./providers/fixture";
 import { heldFor, holdRetryAfterMs } from "./providers/fixture";
+import { PRACTICE_RUN } from "./practice-words";
+import { practisedOf } from "./practice";
 import { executionProvider } from "./providers/index";
 import { STALE_NOTE } from "./stale";
 
@@ -391,8 +393,13 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // standing rules, and never for a capability capped below 4. Anything
   // else waits for the owner's yes, as at station 3. So does one Lex drafted
   // and is showing the owner first (specs/lex-shows-v1.md section 7): the
-  // limits never stand in for a press the owner asked for.
-  if (proposal.status === "pending" && !(await waitsForPress(proposal.id))) {
+  // limits never stand in for a press the owner asked for. And so does a TikTok
+  // post through the posting service, which is told that a person saw it.
+  if (
+    proposal.status === "pending" &&
+    args.provider.id !== "tiktok_service" &&
+    !(await waitsForPress(proposal.id))
+  ) {
     const within = await withinLimits({
       profileId: proposal.profile_id,
       capability: args.provider.id,
@@ -441,13 +448,15 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // is sent — not even a read. Before the real-write gate, so approvals that
   // waited out the gate, a long stop or a reconnect lapse the same way.
   if (args.provider.staleApproval) {
-    const sentence = await args.provider.staleApproval(args.op, args.params, ctx, {
+    const late = await args.provider.staleApproval(args.op, args.params, ctx, {
       decided_at: proposal.decided_at,
       execute_not_before: proposal.execute_not_before,
       action: proposal.action,
       now: now(),
     });
-    if (sentence !== null) {
+    if (late !== null) {
+      // One that was only practised was never going to be sent: it says that, not that it ran late.
+      const sentence = (await practisedOf([proposal.id])).size > 0 ? PRACTICE_RUN : late;
       if (await lapseApproval(proposal, sentence, ctx.account_id, now())) {
         await args.provider.lapsed?.(args.op, args.params, ctx, sentence);
       }

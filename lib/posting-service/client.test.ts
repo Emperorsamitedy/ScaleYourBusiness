@@ -81,6 +81,7 @@ describe("the fence", () => {
         "GET /v2/connections/{connection_id}",
         "GET /v2/accounts",
         "DELETE /v2/accounts/{account_id}",
+        "GET /v2/accounts/{account_id}/publishing-limits",
         "POST /v2/posts",
         "GET /v2/posts",
         "GET /v2/posts/{post_id}",
@@ -139,9 +140,12 @@ describe("the fence", () => {
     expect(f.calls).toHaveLength(0);
   });
 
-  it("sends people only to the service's or Meta's own pages", () => {
+  it("sends people only to the service's, Meta's or TikTok's own pages", () => {
     expect(signInUrl("https://zernio.com/connect/welcome?ticket=a")).not.toBeNull();
     expect(signInUrl("https://www.facebook.com/dialog/oauth")).not.toBeNull();
+    expect(signInUrl("https://www.tiktok.com/v2/auth/authorize/")).not.toBeNull();
+    expect(signInUrl("https://tiktok.com.example.org/v2/auth")).toBeNull();
+    expect(signInUrl("http://www.tiktok.com/v2/auth")).toBeNull();
     expect(signInUrl("http://zernio.com/connect")).toBeNull();
     expect(signInUrl("https://zernio.com.example.org/connect")).toBeNull();
     expect(signInUrl("javascript:alert(1)")).toBeNull();
@@ -262,5 +266,87 @@ describe("what a post carries", () => {
       UnlabelledServicePostError,
     );
     expect(f.calls).toHaveLength(0);
+  });
+});
+
+describe("what a TikTok post carries", () => {
+  const TIKTOK: NewServicePost = {
+    ...POST,
+    platform: "tiktok",
+    tiktok: { allow_comment: true, allow_duet: false, allow_stitch: false, brand_organic: true },
+  };
+  const options = (p: NewServicePost) =>
+    (newPostBody(p)["platforms"] as { platformOptions: Record<string, unknown> }[])[0]!
+      .platformOptions;
+  const withOptions = (over: Record<string, unknown>) => {
+    const body = newPostBody(TIKTOK);
+    const [target] = body["platforms"] as Record<string, unknown>[];
+    return {
+      ...body,
+      platforms: [{ ...target, platformOptions: { ...options(TIKTOK), ...over } }],
+    };
+  };
+
+  it("public, every setting said, the AI label and the brand in TikTok's own fields", () => {
+    expect(options(TIKTOK)).toEqual({
+      privacyLevel: "PUBLIC_TO_EVERYONE",
+      allowComment: true,
+      allowDuet: false,
+      allowStitch: false,
+      contentPreviewConfirmed: true,
+      expressConsentGiven: true,
+      videoMadeWithAi: true,
+      commercialContentType: "brand_organic",
+    });
+    expect(servicePostViolation(newPostBody(TIKTOK))).toBeNull();
+    const own = {
+      ...TIKTOK,
+      media_is_ai: false,
+      tiktok: { ...TIKTOK.tiktok!, brand_organic: false },
+    };
+    expect(options(own)).toMatchObject({ videoMadeWithAi: false, commercialContentType: "none" });
+    expect(servicePostViolation(newPostBody(own))).toBeNull();
+  });
+
+  it("refuses one that isn't public, leaves a setting out, adds one, or isn't one video", async () => {
+    expect(servicePostViolation(withOptions({ privacyLevel: "SELF_ONLY" }))).toMatch(/public/);
+    expect(servicePostViolation(withOptions({ allowDuet: undefined }))).toMatch(/duet/);
+    expect(servicePostViolation(withOptions({ videoMadeWithAi: undefined }))).toMatch(/AI/);
+    expect(servicePostViolation(withOptions({ expressConsentGiven: false }))).toMatch(/agreed/);
+    expect(servicePostViolation(withOptions({ commercialContentType: undefined }))).toMatch(
+      /promotes/,
+    );
+    expect(servicePostViolation(withOptions({ draft: true }))).toMatch(/another option/);
+    const body = newPostBody(TIKTOK);
+    expect(servicePostViolation({ ...body, mediaItems: undefined })).toMatch(/one video/);
+    expect(
+      servicePostViolation({
+        ...body,
+        mediaItems: [{ type: "image", url: "https://a.test/a.jpg" }],
+      }),
+    ).toMatch(/one video/);
+    // Without its settings it never leaves.
+    const f = fakePostingService();
+    await expect(f.client.postCreate({ ...POST, platform: "tiktok" }, "k")).rejects.toThrow();
+    expect(f.calls).toHaveLength(0);
+  });
+
+  it("reads what the account has turned off, and that a post waits for room", async () => {
+    const f = fakePostingService();
+    const a = f.account({ platform: "tiktok", profileId: "prof_1" });
+    f.state.limits = { allow_comment: true, allow_duet: false, allow_stitch: true };
+    expect(await f.client.tiktokLimits(a.id)).toEqual({
+      nickname: "Corner shop",
+      comment_disabled: false,
+      duet_disabled: true,
+      stitch_disabled: false,
+      max_video_duration_sec: 600,
+    });
+    f.state.legs = [{ status: "pending", deferral: "tiktok_daily_cap" }, { status: "published" }];
+    const post = await f.client.postCreate({ ...TIKTOK, account_id: a.id }, "k");
+    expect(post.legs[0]).toMatchObject({ status: "pending", deferral: "tiktok_daily_cap" });
+    const read = (await f.client.postRead(post.id))!.legs[0]!;
+    expect(read.deferral).toBeNull();
+    expect(read.unconfirmed).toBe(false);
   });
 });
