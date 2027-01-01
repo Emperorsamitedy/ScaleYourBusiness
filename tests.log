@@ -1,0 +1,361 @@
+"outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_connected","account_id":"264c27b5-924d-41fe-8a2a-14dda22ca85c","provider":"instagram_service","connection_id":"7fcd743a-0380-4e33-b326-5e2f515f521b"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_connected","account_id":"264c27b5-924d-41fe-8a2a-14dda22ca85c","provider":"facebook_service","connection_id":"955cfb41-47a0-4790-9c9a-a768ac0cb189"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_disconnected","account_id":"264c27b5-924d-41fe-8a2a-14dda22ca85c","provider":"instagram_service","connection_id":"7fcd743a-0380-4e33-b326-5e2f515f521b","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_connected","account_id":"0b4af5ac-2908-4fc4-a2cf-19f85f72d9de","provider":"instagram_service","connection_id":"f75a48b7-d670-4687-8fe7-25a70bf2f5ec"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_connected","account_id":"0b4af5ac-2908-4fc4-a2cf-19f85f72d9de","provider":"meta_publish","connection_id":"28d53f21-4fd1-4b03-bbb7-160698545b53"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"posting_service_put_back","account_id":"0b4af5ac-2908-4fc4-a2cf-19f85f72d9de","platform":"instagram","items":1,"approved":1}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_disconnected","account_id":"0b4af5ac-2908-4fc4-a2cf-19f85f72d9de","provider":"instagram_service","connection_id":"f75a48b7-d670-4687-8fe7-25a70bf2f5ec","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > with no other sign-in, what waited stays approved and is not asked again
+{"event":"execution_connected","account_id":"30ad5ef4-2ff8-41b8-b9e8-39f50b7f964a","provider":"instagram_service","connection_id":"e89aee5c-e6c0-4ddb-84a5-07a1d2f6c769"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > with no other sign-in, what waited stays approved and is not asked again
+{"event":"execution_disconnected","account_id":"30ad5ef4-2ff8-41b8-b9e8-39f50b7f964a","provider":"instagram_service","connection_id":"e89aee5c-e6c0-4ddb-84a5-07a1d2f6c769","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"execution_connected","account_id":"dee62e32-b4cb-4c17-bdf6-df36ea04e28b","provider":"instagram_service","connection_id":"445a5ae9-a442-4453-93e8-bc7c004b8ec4"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"execution_disconnected","account_id":"dee62e32-b4cb-4c17-bdf6-df36ea04e28b","provider":"instagram_service","connection_id":"445a5ae9-a442-4453-93e8-bc7c004b8ec4","removed_at_service":false}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_remove_failed","account_id":"dee62e32-b4cb-4c17-bdf6-df36ea04e28b","error_name":"PostingServiceError","error_message":"posting service: account_remove answered 503"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_connected","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","provider":"instagram_service","connection_id":"82813052-865d-49b6-9f32-c4529068afa0"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","platform":"instagram","item_id":"70135c37-30e3-4ab0-ae25-935fe711e760","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":1,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","platform":"instagram","item_id":"70135c37-30e3-4ab0-ae25-935fe711e760","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":2,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","platform":"instagram","item_id":"70135c37-30e3-4ab0-ae25-935fe711e760","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","attempt":3,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execute_due","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","profile_id":"63eeb25e-066f-4794-91b5-c3b59e839889","proposal_id":"e83eb18b-8344-41e2-97cf-e151c8f8beb6","module":"content","result":"failed","detail":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","platform":"instagram","item_id":"70135c37-30e3-4ab0-ae25-935fe711e760","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_reconciled","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","item_id":"70135c37-30e3-4ab0-ae25-935fe711e760","execution_id":"c874d1b9-2a34-449e-bc69-09f39884c409","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_disconnected","account_id":"c7f01db7-ade4-40a4-9901-82a7b75a506b","provider":"instagram_service","connection_id":"82813052-865d-49b6-9f32-c4529068afa0","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_connected","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","provider":"instagram_service","connection_id":"bfe2ab66-f5a7-4906-9694-cf5d18e4991b"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","platform":"instagram","item_id":"c3a5f643-9634-474f-b968-967e6c5158df","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":1,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","platform":"instagram","item_id":"c3a5f643-9634-474f-b968-967e6c5158df","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":2,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","platform":"instagram","item_id":"c3a5f643-9634-474f-b968-967e6c5158df","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","attempt":3,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execute_due","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","profile_id":"0dce404a-aaf6-4415-8a21-9f167c26d023","proposal_id":"6d930909-6bde-4fca-b352-174be53dd825","module":"content","result":"failed","detail":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","platform":"instagram","item_id":"c3a5f643-9634-474f-b968-967e6c5158df","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_reconciled","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","item_id":"c3a5f643-9634-474f-b968-967e6c5158df","execution_id":"5a3b8d25-1370-49eb-b631-cd16b2430c0a","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_disconnected","account_id":"b909858e-5162-4c72-8c7b-0b2262c1cdce","provider":"instagram_service","connection_id":"bfe2ab66-f5a7-4906-9694-cf5d18e4991b","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > another business's connection isn't found
+{"event":"execution_connected","account_id":"db4f6289-2a5e-440b-9315-729ad61cc603","provider":"instagram_service","connection_id":"8c1a2b65-2a5f-454b-a9ef-e7f1cf98bf5a"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > every platform: what is connected, as whom, by which route, what next
+{"event":"execution_connected","account_id":"e99d8597-1cb4-4a4d-8901-61319635eff7","provider":"instagram_service","connection_id":"c8c45e15-1dc6-4051-98c6-3650d9d25b49"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > when its figures were last read, and whether the last read failed, never why
+{"event":"execution_connected","account_id":"7d4b659a-f25e-40a9-a7eb-2e481b07bf15","provider":"instagram_service","connection_id":"7b1112bf-0a3b-4ce7-b2db-555b0bae3114"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > the business's own sign-in is named as the route, and nothing is asked
+{"event":"execution_connected","account_id":"ddb99591-687c-4bac-89e3-6f259e50c15f","provider":"meta_publish","connection_id":"b15df570-5a17-4913-9858-141f48c7b690"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > the business's own sign-in is named as the route, and nothing is asked
+{"event":"execution_connected","account_id":"ddb99591-687c-4bac-89e3-6f259e50c15f","provider":"tiktok_publish","connection_id":"023c9544-d0bc-452b-a68f-b074c4a4a955"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"d6428da1-5ed6-4730-a304-61dd04e940f2","platform":"instagram","outcome":"closed"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"d6428da1-5ed6-4730-a304-61dd04e940f2","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"execution_connected","account_id":"a2c749df-ca87-4dcf-a8f0-6729da640460","provider":"instagram_service","connection_id":"a10807f8-2ad0-4e52-90fa-d6f2926cdeca"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > without the key only what is held has a card, to disconnect it, and nobody can sign in
+{"event":"execution_connected","account_id":"9610f3eb-db23-4380-9701-1a9189984e0d","provider":"instagram_service","connection_id":"22c7857f-fe03-4ca7-88c9-39ddeabd8914"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"7b26f3ab-9d6c-45ca-a1d1-c39d916a28b3","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"7b26f3ab-9d6c-45ca-a1d1-c39d916a28b3","platform":"instagram","outcome":"redirected"}
+
+ ✓ lib/execution/posting-service-login.test.ts (40 tests) 3837ms
+ ✓ components/connections/rows.test.ts (53 tests) 122ms
+ ✓ components/proposals/queue-model.test.ts (47 tests) 71ms
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"test_store_marked","account_id":"c6e8fe7e-e242-4d9f-9293-5d475492c7c2","profile_id":"906e5d5a-9c95-46c4-a48d-1f62f9b66e8b","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"execution_attempt","account_id":"c6e8fe7e-e242-4d9f-9293-5d475492c7c2","execution_id":"75c15fa2-ddc3-4789-977d-bbef644cec37","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_marked","account_id":"ec8a0573-29ac-4b43-a102-7ef5e47f3780","profile_id":"8a22d2e5-30a4-4087-b9a7-38c67f739979","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_unmarked","account_id":"ec8a0573-29ac-4b43-a102-7ef5e47f3780","profile_id":"8a22d2e5-30a4-4087-b9a7-38c67f739979","actor":"Sam","reason":null}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > executes an approved proposal, flips it to executed, and a second call changes nothing
+{"event":"execution_attempt","account_id":"4a17873e-fe40-4840-8886-9564b6e49f90","execution_id":"2a3bda9f-c210-4040-95e1-ade05bb1eb65","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > EXACTLY ONCE under a concurrent race — the unique index arbitrates
+{"event":"execution_attempt","account_id":"9c70bb9b-7bcf-4f97-b715-5bf5eb4fa8fa","execution_id":"8a3b9934-af68-4ab6-99fb-fd6bf8be232a","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"8ac775c0-b6ec-4017-bbd6-fda354599993","execution_id":"0b0183f1-efd8-4823-9846-bdc85f7f5b2a","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"8ac775c0-b6ec-4017-bbd6-fda354599993","execution_id":"0b0183f1-efd8-4823-9846-bdc85f7f5b2a","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"8ac775c0-b6ec-4017-bbd6-fda354599993","execution_id":"0b0183f1-efd8-4823-9846-bdc85f7f5b2a","attempt":3,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"1ef6a383-6e61-42d3-8f45-1e225bab0376","execution_id":"63acb9dc-74d3-4e85-85a1-5c7a23ef45e5","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"1ef6a383-6e61-42d3-8f45-1e225bab0376","execution_id":"63acb9dc-74d3-4e85-85a1-5c7a23ef45e5","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"1ef6a383-6e61-42d3-8f45-1e225bab0376","execution_id":"63acb9dc-74d3-4e85-85a1-5c7a23ef45e5","attempt":3,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"1ef6a383-6e61-42d3-8f45-1e225bab0376","execution_id":"63acb9dc-74d3-4e85-85a1-5c7a23ef45e5","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"effa0bc4-32a0-43c6-9665-40f0094cfea0","execution_id":"21dc0a62-5828-41d9-a314-74cf78c1c1b7","attempt":1,"ok":false,"error":"a refusal another attempt would only repeat"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"effa0bc4-32a0-43c6-9665-40f0094cfea0","execution_id":"71180bfd-b177-4e96-a569-e45aacf873e0","attempt":1,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"effa0bc4-32a0-43c6-9665-40f0094cfea0","execution_id":"71180bfd-b177-4e96-a569-e45aacf873e0","attempt":2,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"effa0bc4-32a0-43c6-9665-40f0094cfea0","execution_id":"71180bfd-b177-4e96-a569-e45aacf873e0","attempt":3,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_refused","account_id":"4a85cd07-4715-4991-8ec3-8eb4bce5ff95","proposal_id":"3fe967f8-0a18-4a63-8e29-8186c79a6cfa","provider":"fixture","op":"set_value","code":"real_writes_off"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"4a85cd07-4715-4991-8ec3-8eb4bce5ff95","execution_id":"dee9be92-7417-4bff-8df9-aa9adfa7d545","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_connected","account_id":"4a85cd07-4715-4991-8ec3-8eb4bce5ff95","provider":"fixture","connection_id":"bd54b406-6ee7-4459-93ea-73c6a166c8dc"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"4a85cd07-4715-4991-8ec3-8eb4bce5ff95","execution_id":"ff0676e6-4c7b-4287-85ce-5cbeaca204f8","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > a pre-flight refusal leaves no execution row and the proposal approved; null goes ahead
+{"event":"execution_attempt","account_id":"a3a0a90b-4d70-4239-955a-cb51b5a5f30b","execution_id":"d8d825bc-84b5-49ef-b9db-86557b2fb2f1","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"fbfaa2c8-fd25-4118-b2fa-629e6947b946","execution_id":"5e6a231b-f094-4016-a63f-5e50126643b9","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"fbfaa2c8-fd25-4118-b2fa-629e6947b946","execution_id":"5e6be0d6-15cb-43d8-b122-9938a415dfb7","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > P3-20a: undo resolves the provider from the execution row itself, and refuses a mismatched one
+{"event":"execution_attempt","account_id":"6c848dcc-e518-4d95-af28-da6876719e41","execution_id":"b3bf0609-c383-466c-af6a-5181e9a48734","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > an op with no undo must have been labelled 'hard' before approval — else it never runs
+{"event":"execution_attempt","account_id":"6d06ee48-5d98-4e14-a432-42b94a1ca850","execution_id":"9781f8ad-0516-4124-99dd-45865f22ccdf","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted before start: nothing moves until resume
+{"event":"execution_attempt","account_id":"eb20322d-664b-4820-8913-f54188845cfa","execution_id":"4a5b0c4d-4de4-4924-bba5-afa369fbd30c","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted MID-FLIGHT: the stop lands between attempts and the loop dies
+{"event":"execution_attempt","account_id":"7a34e326-2211-474d-afd4-796bb848e768","execution_id":"8e023d64-63d1-4a37-9c60-f397f69bc6de","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+ ✓ lib/execution/engine.test.ts (22 tests) 1623ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 161ms
+ ✓ components/content/content-view.test.ts (35 tests) 43ms
+ ✓ lib/watch/line.test.ts (26 tests) 152ms
+ ✓ components/connections/posting.test.ts (21 tests) 372ms
+ ✓ components/connections/server-words.test.ts (15 tests) 162ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"3c885a0f-8f83-4ee1-b5f2-3ce26e6777db","provider":"facebook_service","connection_id":"fd89111f-95e5-409d-b898-e035386fec11"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"d3442351-272e-4655-9027-569a8c695117","provider":"facebook_service","connection_id":"650d66a9-9343-479b-8a01-116f6df26e0e"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"37dfb349-4031-499e-99c7-4d383dcae16b","provider":"facebook_service","connection_id":"cc950171-d969-4142-8f49-eaea905a844b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"63bc4dda-d78b-421f-916a-b79fee6e9512","provider":"facebook_service","connection_id":"b35e344e-85b6-408d-b596-d896f8635474"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"fff6b986-2e50-4b40-bcc5-b58aee02e7c9","provider":"facebook_service","connection_id":"247a5cbd-9b8f-49d5-95ed-48a2f99c302a"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"cacdd9a1-70ca-4e4b-ba3e-e3e889887c0b","provider":"facebook_service","connection_id":"e0014f49-8d1b-4539-b905-73a653b79c35"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"d37b28e3-6043-4d83-b3c3-ccc43f46d7bf","provider":"facebook_service","connection_id":"5c535111-0248-4b0b-8b89-7e9606f730f8"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"c337eb55-0e50-4187-bfdd-14e96a53419f","provider":"facebook_service","connection_id":"62649189-c507-4511-a225-6fd116684cd6"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"7c9a345b-efdd-4aaf-9d7f-6b99a785f94d","provider":"facebook_service","connection_id":"16b6db45-21f2-4649-bf75-a262970a534a"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"a2d58528-de71-4147-9cff-498872190d55","provider":"facebook_service","connection_id":"5c92bee1-9967-4f85-ad50-f3d654b14ef5"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","provider":"facebook_service","connection_id":"cb3ea60d-1561-49fe-bc32-4574e47cd9e6"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","profile_id":"693b26c6-a69b-4f10-b2db-136fb6f8d1f5","proposal_id":"2d5fa1a6-5629-4045-8620-a275d31a9e67","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","proposal_id":"2d5fa1a6-5629-4045-8620-a275d31a9e67","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","item_id":"79664f3a-18bf-4da8-98c0-609e3764996a","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","platform":"facebook","item_id":"79664f3a-18bf-4da8-98c0-609e3764996a","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"ef822969-3707-4277-82c6-f360f1a58ad5","profile_id":"693b26c6-a69b-4f10-b2db-136fb6f8d1f5","proposal_id":"2d5fa1a6-5629-4045-8620-a275d31a9e67","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":10,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"80ad20be-8200-47cf-a098-be3d360062a4","provider":"facebook_service","connection_id":"fac195e2-cd15-4e78-991f-1ea85a245ce1"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"80ad20be-8200-47cf-a098-be3d360062a4","platform":"facebook","item_id":"9251a6cb-136c-46f4-aa16-b24c9083dfcc","execution_id":"6807eb2b-49fa-40a6-a86f-782469b2f4cf","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"80ad20be-8200-47cf-a098-be3d360062a4","execution_id":"6807eb2b-49fa-40a6-a86f-782469b2f4cf","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"80ad20be-8200-47cf-a098-be3d360062a4","profile_id":"166192df-d6bf-40a5-987b-9d25798642a5","proposal_id":"5777874f-d4af-4b48-8247-37b7e65a6610","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"71cbcbfe-f8b5-4cff-b17a-823a278b1cd4","provider":"facebook_service","connection_id":"5d107827-a9ea-49a8-afb1-0b50304ca19e"}
+
+ ✓ lib/execution/outlook.test.ts (13 tests) 2268ms
+     ✓ before the yes, after it, and after its time: practised, never late  849ms
+ ✓ lib/connectors/standing.test.ts (24 tests) 92ms
+ ✓ app/api/connections/posting-service/routes.test.ts (7 tests) 1020ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"5b24fe8b-6584-4653-8cc1-02d0a695c751","profile_id":"9ad675dc-f1a5-4c8f-a9c2-22bd9c0ce6b3","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"ab8e7703-febd-412c-9688-c43438a48fdd","profile_id":"fb84e971-7931-49bc-8768-2447ee35b45c","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"da940a96-9097-4c4f-8927-b644db3dd618","profile_id":"1b8b5549-f598-4b93-9bba-07715b6ea0bd","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"7cc0e845-8dbc-4a3b-8a77-e6eb07e7acd3","profile_id":"420d03b9-cac4-47df-bbb8-305ea1afb1f5","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"7cc0e845-8dbc-4a3b-8a77-e6eb07e7acd3","profile_id":"420d03b9-cac4-47df-bbb8-305ea1afb1f5","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"9cbb6c8e-52dd-4f54-9a07-20c136436c61","profile_id":"30f16be2-fb5a-44a2-a571-c81b5abc9a92","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"5d0e46a6-b17d-4e44-9f9a-ee81603643d8","profile_id":"fbb827d2-cc9e-475f-9c9f-a2dd1d64669d","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"5d0e46a6-b17d-4e44-9f9a-ee81603643d8","profile_id":"fbb827d2-cc9e-475f-9c9f-a2dd1d64669d","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"86de870f-faac-4a4b-b8e4-0cec3cc9d888","profile_id":"040faaf6-256b-4bf6-83e6-202caedb7d75","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 503ms
+ ✓ lib/ladder/ladder.test.ts (8 tests) 888ms
+ ✓ components/connections/openings.test.ts (11 tests) 149ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"ed7f12da-19dc-4934-a75e-47265ce04ac1","platform":"instagram","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"e113287c-e497-4a3a-9932-9e89da345c53","platform":"facebook","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+{"event":"posting_service_start","account_id":"f645eed8-9258-4465-8b2e-37c96997b9a4","platform":"tiktok","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"cb518ff9-ddc6-46db-9d1e-ed77a2ab7863","platform":"instagram","outcome":"redirected"}
+
+ ✓ app/api/connections/posting-service/new-business.test.ts (8 tests) 446ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 79ms
+
+ Test Files  19 passed (19)
+      Tests  475 passed (475)
+   Start at  15:31:14
+   Duration  64.63s (transform 10.63s, setup 0ms, import 35.48s, tests 25.55s, environment 3ms)
+
