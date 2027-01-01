@@ -1,0 +1,8 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+pick-1440-use: <input maxlength="160" placeholder="e.g. Autumn mugs for gifting" autocomplete="off" value="" aria-describedby="st-built 
+pick-1440-off: null INPUT 
+pick-375-use: <input maxlength="160" placeholder="e.g. Autumn mugs for gifting" autocomplete="off" value="" aria-describedby="st-built 
+pick-375-off: null INPUT 
+pickhu-375-use: <input maxlength="160" placeholder="pl. Őszi bögrék ajándékba" autocomplete="off" value="" aria-describedby="st-built-on 
