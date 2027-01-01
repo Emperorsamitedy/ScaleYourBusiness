@@ -1,0 +1,20 @@
+efd57973d428ba21c820886f5d2eb7b03b4694e6
+FAILED build
+FAILED types
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok lint
+=== build
+26:lib/content/brief.ts(1009,43): error TS2550: Property 'findLast' does not exist on type 'ContentBlock[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+27:lib/content/brief.ts(1009,53): error TS7006: Parameter 'b' implicitly has an 'any' type.
+=== types
+6:lib/content/brief.ts(1009,43): error TS2550: Property 'findLast' does not exist on type 'ContentBlock[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+7:lib/content/brief.ts(1009,53): error TS7006: Parameter 'b' implicitly has an 'any' type.

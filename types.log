@@ -1,0 +1,7 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/content/brief.ts(1009,43): error TS2550: Property 'findLast' does not exist on type 'ContentBlock[]'. Do you need to change your target library? Try changing the 'lib' compiler option to 'es2023' or later.
+lib/content/brief.ts(1009,53): error TS7006: Parameter 'b' implicitly has an 'any' type.
