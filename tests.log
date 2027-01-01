@@ -1,0 +1,56 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/ops/readiness.test.ts (84 tests) 5764ms
+     ✓ the callback paths are the features' own  5509ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"f0dc6bd2-5ebd-4409-8ff6-62ae3473433f","profile_id":"76d05225-3a23-4769-be0d-572a9733d52b","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"3d324be7-8b6a-47a3-b896-a982cfa2d987","profile_id":"34fa5bde-a43f-4754-89cd-e327210ebdeb","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"b168261f-529e-471b-b75a-9f5c67630be1","profile_id":"a376126b-6d31-4c90-9730-21bd60158279","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"5fc28d83-589d-409d-b185-57a307f3128f","profile_id":"e1cef9de-1c27-4138-adab-bfbabad98365","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"5fc28d83-589d-409d-b185-57a307f3128f","profile_id":"e1cef9de-1c27-4138-adab-bfbabad98365","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"fdc6b3d1-2b2c-49f8-bbf7-f0729ae79df9","profile_id":"cd43c900-38e4-4f58-b140-c01fa6b3b95a","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"800b2cb4-199a-4d48-963a-8d1e9f8e19f6","profile_id":"f9df9e74-1bdc-4e67-a077-79e3528df5aa","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"800b2cb4-199a-4d48-963a-8d1e9f8e19f6","profile_id":"f9df9e74-1bdc-4e67-a077-79e3528df5aa","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"61832710-5698-4574-8fdb-492f03da7080","profile_id":"718d43f8-c877-47dd-b635-7e1a4ad03ae7","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 1243ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"e0cde34e-69fc-4145-b7f8-8a1a5198d091","platform":"instagram","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"c5a99c4a-9945-4bec-a5dc-ffcd740fde9f","platform":"facebook","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+{"event":"posting_service_start","account_id":"6e9c36e0-3adf-4f78-9998-f7de2dea3c3f","platform":"tiktok","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"5bdf799c-ad17-4b34-b41e-b2124ff7aad3","platform":"instagram","outcome":"redirected"}
+
+ ✓ app/api/connections/posting-service/new-business.test.ts (8 tests) 714ms
+ ✓ app/privacy/page.test.ts (9 tests) 14ms
+ ✓ lib/ladder/overview.test.ts (2 tests) 845ms
+     ✓ test stores only: a marked store has its three rows, an ordinary business none  423ms
+     ✓ open to everyone: an ordinary business has all three; without the key nobody has  312ms
+
+ Test Files  5 passed (5)
+      Tests  112 passed (112)
+   Start at  15:10:22
+   Duration  16.06s (transform 5.86s, setup 0ms, import 6.64s, tests 8.58s, environment 3ms)
+
