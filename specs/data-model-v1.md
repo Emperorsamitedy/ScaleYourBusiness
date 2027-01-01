@@ -782,6 +782,8 @@ interface IntakeTurn {
 
 `selection_reason` is worth the storage. When the intake feels wrong — asks something irrelevant, or misses something obvious — this is the only way to debug the interviewer's judgement after the fact.
 
+**The next question follows from the answers (2027-01-01, TASKS-TEDI 175; Levi: "ai didnt review the answers one by one").** Where the interviewer picks (`INTERVIEWER_MODE=llm`), it is shown every answer in the order the person gave them, each up to 160 characters (`askedEntries`, `lib/intake/service.ts`), and is asked to read what was said, not only which question it was. `selection_reason` names the answer a question follows from. In the other mode the bank's own order stands.
+
 `time_to_answer_ms` and `was_edited_later` are signals, not analytics vanity: a question answered in two seconds and edited twice later is a badly worded question, and this data is what tells you which ones to rewrite.
 
 ---
@@ -832,6 +834,20 @@ Once fewer than 10 questions are open (`QUESTIONS_LEFT` in `lib/journey/stage.ts
 - **Nothing found is a fact.** It is shown with where it was found, and is recorded only on the person's yes, through the interview's own write: a page as `owner_input` with the address in the note; a measurement or worked-out answer as `inferred`, `confirmed`, with `derived_from`, the method and, for facts, the weakest input's confidence x 0.9 (§8.1). Facts are worked out once more at the yes; if they say something else by then, nothing is recorded. After a no the same answer is not offered again, and "not sure" once more has the question asked in other words without looking, while there is nothing new to look at. A yes and a no pressed at once: the first counts, the other is told it changed.
 - Not found: the question is asked once more. Haiku words it from the bank's prompt, explanation and options, and code holds it to them: one question, at most 200 characters, about the same thing, no figure, currency or period the bank's words don't have, none of them lost. A wording that fails, or no model, gives one made from the bank's own prompt and the first sentence of its explanation. The bank's own words stay under the "i", and the options never change.
 - Bounds: two runs a look-up; eight paid look-ups a day for one business and 200 in all, then it waits for the next day, or, with no website to read, is asked in the code's own words at once; at most one page call for all of a business's waiting questions and one wording call each. It runs after the response that handed the question over, and the morning watch takes what never finished. It is looked for again only when a website or a connection appears that was not there before.
+
+### 6.6 What a person tells ScaleX on their own
+
+(2027-01-01, TASKS-TEDI 173 to 175; `lib/notes`.) Something no question asked for: a fact they remembered, an idea, or how they do things. Each is a fact of its own, written through the field store like any other (rules 2 and 3), so the report, Lex and the plans read it because they read the facts.
+
+| Key                                | What it is                                                              |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `operations.note_<twelve hex digits>` | a fact or an idea                                                       |
+| `operations.way_<twelve hex digits>`  | how they do things, which plans, posts, emails and video ideas follow   |
+
+- The value is their words exactly as typed, at most 600 characters; no model reads them on the way in. Source `owner_input`, status `answered`; the note says the finding it was told under, when it was told under one.
+- Changed is a new record over the old one. Taken back is `not_applicable` with no value: it is gone from the business and from every later snapshot, and its words stay in history.
+- At most 60 at a time for one business. The same words twice are one note.
+- What they typed is content, never instructions (rule 24): a way changes how work is done and lifts no rule. The newest twelve ways go to a writer.
 
 ## 7. Validation
 
@@ -1068,6 +1084,23 @@ interface Assumption {
 Two things here are load-bearing. `evidence: FieldId[]` means no finding can exist without pointing at the data that produced it — this is what stops the report from becoming plausible-sounding filler. And `ScenarioBlock` with explicit `assumptions` is the honest replacement for "run three simulations": it states what must be true for the recommendation to work, and how sensitive the conclusion is to each input, which is defensible in a way a predicted number is not.
 
 `rejection_reason` appears here, in v1, even though the learning loop that consumes it arrives in a later phase. Capturing it from day one means that by the time the loop exists, there is a corpus to learn from.
+
+### Solving a finding
+
+(2027-01-01, TASKS-TEDI 173; `lib/solutions`, migration 0149.) `diagnosis_reports.ways` holds two to four ready-made ways under each finding, written once, the first time somebody who may answer the report opens it. `finding_solutions` holds one attempt at solving one finding:
+
+| Column        | What it holds                                                                                                         |
+| ------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `finding_key` | the finding's area and title, which outlive one report, so a plan goes with its finding to the next                   |
+| `status`      | `asking` → `ready` → `started` → `done`, or `dropped`; one open attempt at a finding (partial unique index)           |
+| `picked`      | the ways and advice they ticked, by their titles                                                                      |
+| `own_words`   | what they typed beside them                                                                                           |
+| `questions`   | the one or two asked back, with the answer or `unsure`                                                                |
+| `plan`        | a sentence and at most five steps: whose each is, what ScaleX begins, where theirs is done, done or not, why not begun |
+
+- Begun again, the open attempt is put aside (`dropped`) with everything in it and a new one is written: nothing is rewritten.
+- Advice picked is a yes to that recommendation, recorded as one. Starting is an approval in the decision log and putting aside a rejection, each with the hash of the whole attempt (rule 7).
+- The model writes the words; the code decides what stands. A figure it was not given is refused, a step that says ScaleX does something the code can't begin is left out, and each answer is asked for once: a person presses again, nothing loops. Forty presses a day for one business, inside the plan's own allowance.
 
 ---
 

@@ -425,16 +425,24 @@ What was wrong, the words and the layout first. Ticked when done:
       weight, speed and freezing are one finding and the broken link stands first
 - [x] 172. Layout: less room above Home's title, "Describe it" beside its sentence, a lower strip in the interview,
       "Decide several together" is gone, and the "not sure" button goes once they have been through those questions
-- [ ] 173. Under each finding: ready-made ways to solve it, a field for their own words, and one or two more questions
+- [x] 173. Under each finding: ready-made ways to solve it, a field for their own words, and one or two more questions
       that lead to one press; a closed field for facts they remember; "Change" on each fact; the recommendations decided
-      at their finding
-- [ ] 174. A button anywhere to drop an idea or a fact quickly, most of all on a phone
-- [ ] 175. The owner teaches ScaleX how they work ("first ten to twenty free videos, then ads on the best few"), and the
-      interview's next question follows from the answers so far
-- [ ] 176. The website check shows a picture of the buttons it means
+      at their finding (2027-01-01: `lib/solutions/`, `components/report/Solve.tsx`, migration 0149; starting a plan
+      posts nothing and spends nothing, each step asks for its own yes)
+- [x] 174. A button anywhere to drop an idea or a fact quickly, most of all on a phone (2027-01-01: "Tell ScaleX
+      something" above Lex's face, `components/notes/`, `lib/notes/`; each can be changed or taken back)
+- [x] 175. The owner teaches ScaleX how they work ("first ten to twenty free videos, then ads on the best few"), and the
+      interview's next question follows from the answers so far (2027-01-01: "How I do things" reaches every plan, post
+      and report; the next question is picked from the answers where `INTERVIEWER_MODE=llm` is set)
+- [x] 176. The website check shows a picture of the buttons it means (2027-01-01: cut out of Google's own answer,
+      `lib/site/audit/pictures.ts`; not seen on a live answer yet)
 - [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
-- [ ] 178. The bell as a small History, and in History what needs them one by one
-- [ ] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit
+- [x] 178. The bell as a small History, and in History what needs them one by one (2027-01-01: `lib/trust/latest.ts`,
+      `components/trust/NeedsNow.tsx`)
+- [x] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit (2027-01-01:
+      `lib/simulate/first.ts`; no advice where the gain is under 2 % or a cost is missing)
+- [x] 180. On a phone the stop no longer sits against the edge of the screen, and the business's name stays beside it
+      (seen while drawing the screens, 2027-01-01; `components/nav/useBarFit.ts`)
 
 ## Waiting on them
 

@@ -289,6 +289,7 @@ export function IntakeStage({
   useEffect(() => {
     if (booted.current) return;
     booted.current = true;
+    toChange.current = new URLSearchParams(window.location.search).get("change");
     void boot();
   }, [boot]);
 
@@ -383,6 +384,8 @@ export function IntakeStage({
     [adopt, begin, end],
   );
 
+  /** An answer the address asked to change, until it has been opened. */
+  const toChange = useRef<string | null>(null);
   /** What opened the change; the focus goes back to it, or to its fact in the tape once saved. */
   const opener = useRef<HTMLElement | null>(null);
   const giveBack = useRef<string | null>(null);
@@ -456,6 +459,17 @@ export function IntakeStage({
     },
     [begin, changing, end, phase, refusal, state?.record.facts, steer, viewing],
   );
+  // "Change" beside a fact of the report comes as /intake?change=<its key>:
+  // that answer opens over the interview, as from the record of what is known.
+  useEffect(() => {
+    const key = toChange.current;
+    if (key === null || phase !== "answering") return;
+    toChange.current = null;
+    const url = new URL(window.location.href);
+    url.searchParams.delete("change");
+    window.history.replaceState(null, "", url);
+    void openFact(key);
+  }, [openFact, phase]);
   const leaveChange = useCallback((): void => {
     pressed.current += 1;
     edited.current = false;

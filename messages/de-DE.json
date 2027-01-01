@@ -136,7 +136,12 @@
       "putAway": "Nicht mehr an {name} erinnern",
       "summary": "Ihre wöchentliche Zusammenfassung wurde am {date} gesendet",
       "summaryNew": "Ihre wöchentliche Zusammenfassung wurde gesendet",
-      "plan": "{count, plural, one {Der Marketingplan wartet auf Sie} other {# Marketingpläne warten auf Sie}}"
+      "plan": "{count, plural, one {Der Marketingplan wartet auf Sie} other {# Marketingpläne warten auf Sie}}",
+      "solving": "{count, plural, one {Bei # Befund geht es weiter} other {Bei # Befunden geht es weiter}}",
+      "solvingAsking": "Eine Frage an Sie: {title}",
+      "solvingReady": "Ihr Plan kann starten: {title}",
+      "latest": "Was zuletzt geschah",
+      "history": "Alles im Verlauf ansehen"
     },
     "place": {
       "decisions": "Entscheidungen"
@@ -969,7 +974,8 @@
       "measured": "gemessen",
       "measuredTitle": "Auf Ihrer Website gemessen, nicht beurteilt",
       "summary": "Zusammenfassung",
-      "facts": "Woher das kommt"
+      "facts": "Woher das kommt",
+      "change": "Ändern"
     },
     "recs": {
       "none": "Noch keine Empfehlung: Die Zahlen stützen keine",
@@ -1061,7 +1067,64 @@
       "update": "Bericht aktualisieren",
       "share": "Teilen"
     },
-    "more": "{count, plural, one {# weitere anzeigen} other {# weitere anzeigen}}"
+    "more": "{count, plural, one {# weitere anzeigen} other {# weitere anzeigen}}",
+    "solve": {
+      "refused": {
+        "gone": "Hier hat sich inzwischen etwas geändert. So steht es jetzt.",
+        "nothing": "Wählen Sie mindestens eine aus, oder schreiben Sie Ihre eigene Idee.",
+        "long": "Das ist zu lang. Sagen Sie es kürzer.",
+        "unanswered": "Beantworten Sie jede Frage, oder drücken Sie „Weiß nicht“.",
+        "busy": "Für heute ist es genug. Machen Sie morgen weiter.",
+        "no_answer": "Es kam keine Antwort. Ihre Worte sind noch da: Drücken Sie noch einmal.",
+        "no_ai": "ScaleX kann gerade nicht mitdenken. Versuchen Sie es später noch einmal.",
+        "full": "Mehr kann sich ScaleX nicht merken. Nehmen Sie zuerst etwas zurück.",
+        "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+        "unreachable": "Sie scheinen offline zu sein. Ihre Worte sind noch da."
+      },
+      "pick": {
+        "title": "So lässt es sich lösen. Wählen Sie alles, was Ihnen gefällt.",
+        "numbers": "Die Zahlen, oder Nein sagen",
+        "thinking": "ScaleX überlegt, wie sich das lösen lässt…",
+        "own": "Ihre eigene Idee, oder warum nicht",
+        "ownExample": "Zum Beispiel: Posten ist gut, aber für Werbung will ich noch nicht zahlen",
+        "go": "Damit weitermachen",
+        "going": "Ich überlege…",
+        "keep": "So lassen, wie es war"
+      },
+      "ask": {
+        "title": "{count, plural, one {Zuerst eine Frage} other {Zuerst # Fragen}}",
+        "unsure": "Weiß nicht",
+        "ownLabel": "Ihre Antwort, in Ihren Worten",
+        "own": "oder sagen Sie es auf Ihre Art",
+        "go": "Plan erstellen",
+        "going": "Der Plan entsteht…"
+      },
+      "back": "Meine Auswahl ändern",
+      "plan": {
+        "scalex": "Das macht ScaleX",
+        "you": "Das machen Sie",
+        "waits": "Es ist fertig. Ansehen",
+        "cant": "ScaleX konnte das nicht beginnen:",
+        "retry": "Noch einmal versuchen",
+        "open": "Öffnen, wo Sie es erledigen",
+        "done": "Gelöst. Jeder Schritt ist getan.",
+        "started": "Läuft. Haken Sie ab, was Sie erledigt haben.",
+        "ready": "Ihr Plan ist fertig.",
+        "starting": "Startet…",
+        "start": "Plan starten",
+        "drop": "Plan beenden",
+        "safe": "Damit wird nichts veröffentlicht und nichts ausgegeben. Vor beidem fragt ScaleX Sie noch einmal."
+      },
+      "picked": "Ihre Wahl:",
+      "another": "Anders lösen",
+      "elsewhere": "Läuft noch aus einem früheren Bericht",
+      "tag": {
+        "asking": "eine Frage an Sie",
+        "ready": "Plan fertig",
+        "started": "läuft",
+        "done": "gelöst"
+      }
+    }
   },
   "charts": {
     "panel": {
@@ -2310,7 +2373,11 @@
         "supersededYou": "Sie haben eine Zahl geändert",
         "supersededMany": "{count, plural, one {# Zahl aktualisiert} other {# Zahlen aktualisiert}}",
         "report": "Bericht geschrieben",
-        "reportWriting": "Bericht wird geschrieben"
+        "reportWriting": "Bericht wird geschrieben",
+        "chosen": "Sie haben gewählt, wie Sie es lösen",
+        "began": "Sie haben einen Plan gestartet",
+        "solved": "Gelöst",
+        "aside": "Sie haben es zurückgestellt"
       },
       "more": "und {count, plural, one {# weitere} other {# weitere}}",
       "kept": "Die alten Zahlen bleiben erhalten.",
@@ -2338,6 +2405,18 @@
           "waiting": "Ausstehend"
         },
         "waiting": "{count, plural, one {# noch ausstehend} other {# noch ausstehend}}"
+      }
+    },
+    "needs": {
+      "of": "{at} von {total}",
+      "open": "Öffnen",
+      "next": "Nächstes",
+      "kind": {
+        "decisions": "Wartet auf Ihr Ja oder Nein",
+        "solving": "Das haben Sie begonnen zu lösen",
+        "fixing": "Etwas wird nicht mehr gelesen",
+        "support": "Jemand wartet auf eine Antwort",
+        "plan": "Ihr Marketingplan"
       }
     }
   },
@@ -6985,6 +7064,7 @@
     },
     "pickN": "Wählen Sie {count} Optionen, um sie nebeneinander zu vergleichen.",
     "pickOne": "Wählen Sie eine weitere Option, um sie nebeneinander zu vergleichen.",
+    "numbers": "Die Zahlen zeigen",
     "side": {
       "label": "Über {days} Tage",
       "title": "Was jede bringen könnte",
@@ -7006,7 +7086,6 @@
       "needs": "braucht {list}"
     },
     "headNone": "Noch keine Ihrer {total} Kampagnenideen lässt sich beziffern",
-    "headSome": "{priced} Ihrer {total} Kampagnenideen lassen sich beziffern",
     "whisker": {
       "caption": "Erwarteter Gewinn, niedrig bis hoch · das Quadrat ist der schlimmste Fall",
       "currencies": "Die Optionen sind in mehr als einer Währung, deshalb können sie keine gemeinsame Achse haben. Ich rechne nicht zwischen Währungen um.",
@@ -7104,7 +7183,6 @@
       "assumption": "Die Bereiche nehmen an, dass sich für jedes {one} am Preis {low} bis {high} der {kind, select, service {Buchungen} other {Verkäufe}} in die Gegenrichtung bewegen: eine Planungsannahme für Ihre Art von Unternehmen, keine Messung. Die Gewinnschwelle nimmt nichts an.",
       "profitTitle": "Die Spanne jedes Preises",
       "caption": "Gewinnänderung {period}, niedrig bis hoch · das Quadrat ist der schlimmste Fall",
-      "cantDraw": "Der Gewinn lässt sich noch nicht zeichnen: Dafür braucht es, was Sie {kind, select, service {eine Buchung} other {ein Verkauf}} bis zur Erbringung kostet. <link>Hinzufügen</link>.",
       "pickChange": "Wählen Sie eine Preisänderung, um zu sehen, was sie bewirkt.",
       "refused": "Nicht simuliert: {why}.",
       "unreadable": "Das ist kein Preis, den ich lesen kann.",
@@ -7133,9 +7211,20 @@
         "costUnknown": "Kosten der Erbringung nicht bekannt"
       },
       "perOrder": "Nicht in den Kosten pro Stück enthalten: {list}. Sie zahlen {count, plural, one {diesen Posten} other {diese Posten}} pro Bestellung, nicht pro Stück, und eine Bestellung kann mehrere Stücke enthalten. Wo ein Verkauf einer Bestellung entspricht, kann eine Preiserhöhung ein paar Verkäufe mehr kosten als gezeigt, und eine Senkung braucht ein paar mehr.",
-      "head": {
-        "lose": "{price} lohnt sich, wenn Sie weniger als {count} {kind, select, service {Buchungen} other {Verkäufe}} verlieren",
-        "win": "{price} lohnt sich, wenn Sie mehr als {count} {kind, select, service {Buchungen} other {Verkäufe}} hinzugewinnen"
+      "first": {
+        "sure": "Zuerst das: {name} für {next} statt {price} anbieten",
+        "maybe": "Einen Versuch wert: {name} für {next} statt {price} anbieten",
+        "keep": "{name} bei {price} lassen",
+        "missing": "Ich kann den Preis finden, der Ihnen bei {name} am meisten einbringt",
+        "keepWhy": "Ich habe jeden Preis von {low} bis {high} durchgerechnet, und keiner dürfte Ihnen spürbar mehr einbringen.",
+        "need": "Dafür muss ich zuerst wissen:",
+        "needs": {
+          "unit_cost": "{kind, select, service {was ein Termin Sie kostet} other {was ein Stück Sie kostet}}",
+          "volume": "{kind, select, service {Ihre Buchungen} other {wie viele Sie im Monat verkaufen}}"
+        },
+        "assumed": "Wie Ihre Kunden auf einen neuen Preis reagieren, ist meine Annahme für ein Unternehmen wie Ihres. Gemessen hat das noch niemand.",
+        "most": "Von allem, was Sie anbieten, ist hier mit einem neuen Preis am meisten zu gewinnen.",
+        "compare": "Mit anderen Preisen vergleichen"
       }
     },
     "adsMeasured": "{name} · an {days} der letzten {window} Tage gemessen",
@@ -7145,6 +7234,22 @@
       "ESTIMATED": "Schätzung",
       "STATED": "von Ihnen",
       "ASSUMED": "angenommen"
+    },
+    "first": {
+      "plan": {
+        "sure": "Zuerst das: {title}",
+        "maybe": "Zuerst einen Versuch wert: {title}",
+        "none": "Nichts, was ich durchrechnen kann, dürfte Ihnen gerade mehr einbringen"
+      },
+      "ofThese": "Bringt von diesen am meisten"
+    },
+    "plain": {
+      "more": "Das dürfte Ihnen {period} {amount} mehr Gewinn bringen.",
+      "either": "Das kann Ihnen {period} {gain} mehr Gewinn bringen, oder {loss} weniger.",
+      "less": "Das würde Sie {period} wohl {amount} Gewinn kosten.",
+      "same": "Das würde an Ihrem Gewinn kaum etwas ändern.",
+      "missing": "Was es Ihnen einbringen würde, kann ich noch nicht sagen.",
+      "days": "in den nächsten {days} Tagen"
     }
   },
   "stock": {
@@ -8850,7 +8955,7 @@
       "notRun": {
         "title": "Ihre Website wurde noch nicht geprüft"
       },
-      "notBuilt": "Nur gemessen. Die Beurteilung des Designs anhand von Bildschirmfotos (site-audit §{section}, die visuelle Ebene) ist nicht gebaut: Es wird kein Bildschirmfoto gemacht und kein Modell gefragt.",
+      "notBuilt": "Nur gemessen. Die Beurteilung des Designs anhand von Bildschirmfotos (site-audit §{section}, die visuelle Ebene) ist nicht gebaut: Es wird kein Modell gefragt.",
       "footFix": "Jede Behebung wartet auf Ihre Freigabe. Lex ändert die Kasse nie, sondern sagt Ihnen, wie es geht.",
       "never": {
         "reads": "Liest öffentliche Seiten wie ein Besucher, über denselben abgesicherten Abrufdienst wie jedes andere Lesen der Website.",
@@ -8954,6 +9059,14 @@
         "where": {
           "pages": "Wo: {list}.",
           "links": "{count, plural, one {Der Link führt zu {list}.} other {Die Links führen zu {list}.}}"
+        },
+        "shot": {
+          "all": "Rot umrandet, so wie es ein Handy zeigt.",
+          "some": "{shown} von {count} sind rot umrandet, so wie ein Handy sie zeigt.",
+          "names": "Gemeint sind: {list}.",
+          "altTap": "{count, plural, one {Ein Teil Ihrer Seite auf dem Handy, # Schaltfläche oder Link rot umrandet} other {Ein Teil Ihrer Seite auf dem Handy, # Schaltflächen oder Links rot umrandet}}",
+          "altText": "Ein Teil Ihrer Seite auf dem Handy, der schwer lesbare Text rot umrandet",
+          "name": "„{name}“"
         }
       }
     },
@@ -10247,7 +10360,8 @@
     },
     "ref": {
       "fact": "Fakt {id}",
-      "report": "Bericht {id}"
+      "report": "Bericht {id}",
+      "solution": "Lösung {id}"
     },
     "rate": {
       "some": "{approved} freigegeben von {concluded} abgeschlossenen ({declined} abgelehnt, {lapsed} abgelaufen; {withheld} durch Ihre Grenzen zurückgehalten, nicht gezählt) = {rate} %",
@@ -11298,9 +11412,7 @@
       "assumeBand": "Die Kunden reagieren auf diese Änderung so, wie die Spanne sagt, bei einer Erhöhung wie bei einer Senkung, und sonst ändert sich in der Zwischenzeit nichts.",
       "bandSource": "eine Planungsannahme für diese Art von Unternehmen, keine Messung: noch niemand hat gemessen, wie Ihre Kunden auf eine Preisänderung reagieren",
       "assumeFits": "Zusätzliche Buchungen passen in den Terminkalender.",
-      "assumeFitsSource": "Sie haben mir Ihre wöchentliche Kapazität nicht genannt, deshalb kann ich den Zugewinn nicht auf den vorhandenen Platz begrenzen",
-      "headPick": "Wählen Sie eine Preisänderung für {name}, um zu sehen, was sie verlieren darf und sich trotzdem lohnt.",
-      "headNoPrice": "{name} hat in Ihrem Profil noch keinen Preis."
+      "assumeFitsSource": "Sie haben mir Ihre wöchentliche Kapazität nicht genannt, deshalb kann ich den Zugewinn nicht auf den vorhandenen Platz begrenzen"
     },
     "items": {
       "observed": "gemessen über Ihr verbundenes Konto",
@@ -17001,5 +17113,37 @@
       "unpriced": "{count, plural, one {# Position hat keinen Preis} other {# Positionen haben keinen Preis}}"
     },
     "rest": "{count, plural, one {Danach noch #} other {Danach noch #}}"
+  },
+  "notes": {
+    "label": {
+      "note": "Was Sie ScaleX gesagt haben",
+      "way": "Wie Sie arbeiten"
+    },
+    "title": "ScaleX etwas sagen",
+    "kinds": "Was ist es?",
+    "kind": {
+      "note": "Ein Fakt oder eine Idee",
+      "way": "So mache ich es"
+    },
+    "ask": {
+      "note": "Etwas, das Ihnen eingefallen ist, oder eine neue Idee",
+      "way": "Wie Sie es gern machen",
+      "about": "Was ScaleX dazu wissen sollte"
+    },
+    "example": {
+      "note": "Zum Beispiel: Die Schule nebenan öffnet im September wieder",
+      "way": "Zum Beispiel: erst zehn bis zwanzig kostenlose Videos, dann Werbung für die besten",
+      "about": "Zum Beispiel: Letzten Sommer haben wir das probiert, es brachte drei Kunden"
+    },
+    "remembered": "Ist Ihnen etwas eingefallen? Sagen Sie es ScaleX",
+    "keep": "Merken",
+    "kept": "Gemerkt. ScaleX richtet sich ab jetzt danach.",
+    "told": "{count, plural, one {# Sache, die Sie ScaleX gesagt haben} other {# Sachen, die Sie ScaleX gesagt haben}}",
+    "change": "Ändern",
+    "changeNamed": "Ändern: {words}",
+    "save": "Speichern",
+    "leave": "So lassen",
+    "remove": "Zurücknehmen",
+    "removeNamed": "Zurücknehmen: {words}"
   }
 }

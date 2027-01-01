@@ -527,6 +527,7 @@ export function HomeScreen({
             fixing={fixing}
             support={nav?.support_open ?? 0}
             plan={nav?.plan_waiting ?? 0}
+            solving={nav?.solving ?? []}
             steps={first ? [] : steps}
             open={nav?.open_questions ?? 0}
             locale={locale}

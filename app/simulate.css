@@ -446,6 +446,9 @@
   font-family: var(--f-mono);
   font-size: 13px;
 }
+.sim-needs:last-child {
+  margin-bottom: 0;
+}
 .sim-needs a,
 .sim-inputs .src a {
   color: var(--sheet-ink);
@@ -469,4 +472,41 @@
    (the owner app's type, app/sheet.css). In the classic look it follows the label. */
 :is(.sim-math dt, .sim-tab)::first-letter {
   text-transform: var(--caps-first, inherit);
+}
+
+/* ── in plain words first, the numbers on a press (TASKS-TEDI 179) ── */
+
+.sim-plain {
+  margin: 0 0 6px;
+  max-width: var(--measure);
+  font-size: 17px;
+  line-height: 1.4;
+}
+.sim-plain + .sim-what,
+.sim-what + .sim-what {
+  color: var(--sheet-ink-2);
+}
+.sim-what + .sim-what {
+  margin-top: 4px;
+}
+.fold.sim-numbers {
+  max-width: none;
+}
+.sim-numbers > .fold-body > * + * {
+  margin-top: 14px;
+}
+.sim-sub {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--sheet-ink);
+}
+.sim-most {
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--sheet-ink);
+}
+.sim-be-name .sim-most {
+  margin-left: 12px;
 }

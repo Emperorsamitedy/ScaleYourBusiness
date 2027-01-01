@@ -1075,6 +1075,7 @@ a.auth-cta {
   min-height: 44px;
   padding: 8px 14px;
   border: 1px solid var(--hair-2);
+  border-radius: var(--r-ctl, 0);
   background: transparent;
   color: var(--ink);
   cursor: pointer;

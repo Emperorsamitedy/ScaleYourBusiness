@@ -6,6 +6,7 @@
 import fieldNames from "../../specs/field-names-en.json";
 import { minorUnitExponent } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { noteKindOf } from "../../lib/notes/keys";
 import { rangeOf } from "../../lib/i18n/range";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
@@ -226,6 +227,9 @@ const FIELD_NAMES: Readonly<Record<string, string>> = {
 export function keyWords(key: string, dropSection = true): string {
   const named = FIELD_NAMES[key];
   if (named !== undefined) return named;
+  // What a person told ScaleX on their own has an id for a key, not a name.
+  const note = noteKindOf(key);
+  if (note !== null) return note === "way" ? "how you do things" : "what you told ScaleX";
   const segs = key.split(".").filter((seg) => !UUID_SEG.test(seg));
   const use = dropSection && segs.length > 1 ? segs.slice(1) : segs;
   return use.map((seg) => KEY_LABEL[seg] ?? seg.replace(/_/g, " ")).join(" · ");

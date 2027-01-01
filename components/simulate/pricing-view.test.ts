@@ -6,6 +6,7 @@
 import { describe, expect, it } from "vitest";
 import type { PriceItemRaw, PricingInputs } from "../../lib/simulate/pricing";
 import { PRICING, breakEven, comparePrices } from "../../lib/simulate/pricing";
+import { bestPrice } from "../../lib/simulate/first";
 import { whiskerChart } from "./view";
 import {
   breakEvenView,
@@ -13,8 +14,9 @@ import {
   defaultItem,
   exactToMinor,
   itemLine,
+  minorToExact,
   perOrderLine,
-  shortHeadline,
+  priceTitle,
   stepLabel,
   toggleChange,
 } from "./pricing-view";
@@ -51,25 +53,31 @@ const inputs = (items: PriceItemRaw[]): PricingInputs => ({
 });
 
 describe("the page's title", () => {
-  const compare = (i: PriceItemRaw, ...shares: number[]) =>
-    comparePrices(
-      i,
-      shares.map((share) => ({ kind: "share", share })),
-      "shop",
+  it("says what to charge, or to leave the price alone", () => {
+    const thin = item({ unit_cost: { ...item().unit_cost!, amount_minor: 2600 } });
+    expect(priceTitle(bestPrice(thin, "shop"), thin)).toMatch(
+      /^Do this first: charge €\d+\.\d\d for Mug instead of €34$/,
     );
-  it("says the first rise's break-even by its new price, the same count as the table", () => {
-    expect(shortHeadline(compare(item(), -0.1, 0.1))).toBe(
-      "€37.40 pays if you lose fewer than 44 sales",
+    expect(priceTitle(bestPrice(item(), "shop"), item())).toBe("Leave Mug at €34");
+  });
+  it("says what it could do once the cost is known, and never a price without one", () => {
+    const bare = item({ unit_cost: null });
+    expect(priceTitle(bestPrice(bare, "shop"), bare)).toBe(
+      "I can find the price of Mug that earns you the most",
     );
-    expect(shortHeadline(compare(item(), -0.1))).toBe("€30.60 pays if you gain more than 57 sales");
+    const unpriced = item({ price: null });
+    expect(priceTitle(bestPrice(unpriced, "shop"), unpriced)).toBe(
+      "Mug has no price on your profile yet.",
+    );
   });
-  it("counts bookings for a service", () => {
-    const i = item({ kind: "service" });
-    expect(shortHeadline(compare(i, 0.1))).toMatch(/fewer than \d+ bookings$/);
-  });
-  it("is silent without a count, so the full sentence stands", () => {
-    expect(shortHeadline(compare(item({ volume: null }), 0.1))).toBeNull();
-    expect(shortHeadline(compare(item({ unit_cost: null }), -0.1))).toBeNull();
+});
+
+describe("the price put into the exact field", () => {
+  it("is what the field reads back, with the reader's own comma", () => {
+    expect(minorToExact(3740, "EUR")).toBe("37.40");
+    expect(minorToExact(3740, "EUR", "de-DE")).toBe("37,40");
+    expect(exactToMinor(minorToExact(3740, "EUR", "de-DE"), "EUR")).toBe(3740);
+    expect(exactToMinor(minorToExact(399000, "HUF", "hu-HU"), "HUF")).toBe(399000);
   });
 });
 

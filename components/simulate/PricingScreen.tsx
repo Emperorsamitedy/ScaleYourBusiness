@@ -40,8 +40,9 @@ import {
   changeError,
   changeKey,
   comparePrices,
-  pricingHeadline,
 } from "../../lib/simulate/pricing";
+import type { FirstPrice, PriceNeed } from "../../lib/simulate/first";
+import { bestOf, bestPrice, firstItem } from "../../lib/simulate/first";
 import { RESPONSE_BANDS } from "../../lib/simulate/pricing-bands";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -58,13 +59,14 @@ import {
   defaultItem,
   exactToMinor,
   itemLine,
+  minorToExact,
   perOrderLine,
   periodText,
-  shortHeadline,
+  priceTitle,
   stepLabel,
   toggleChange,
 } from "./pricing-view";
-import { basisWords, cellView, sharedBasis } from "./view";
+import { basisWords, cellView, plainProfit, sharedBasis } from "./view";
 import { Retry } from "../sheet/Retry";
 import { useTr } from "../sheet/useTr";
 
@@ -267,23 +269,7 @@ function SideBySide({ cmp, how }: { cmp: PriceComparison; how: ReactNode }) {
   });
   const basis = sharedBasis(rows.flatMap((r) => r.views));
   return (
-    <SheetCard
-      title={tr("pricing.side.title", { name: item.name })}
-      meta={periodText(item, tr)}
-      foot={
-        <>
-          {basis && (
-            <p className="sim-basis">
-              {tr("option.basis")}: {basis}
-            </p>
-          )}
-          <Fold>
-            <p>{tr("pricing.side.meta")}</p>
-            {how}
-          </Fold>
-        </>
-      }
-    >
+    <>
       <div className="sim-wrap">
         <table className="rt rt-stack sim-table">
           <thead>
@@ -346,7 +332,113 @@ function SideBySide({ cmp, how }: { cmp: PriceComparison; how: ReactNode }) {
           </tbody>
         </table>
       </div>
+      {basis && (
+        <p className="sim-basis">
+          {tr("option.basis")}: {basis}
+        </p>
+      )}
+      <p>{tr("pricing.side.meta")}</p>
+      {how}
+    </>
+  );
+}
+
+/** The facts an answer still waits for, each a link to where it is given. */
+function Needs({ item, needs }: { item: PriceItemRaw; needs: readonly PriceNeed[] }) {
+  const { tr } = useSimWords();
+  return (
+    <p className="sim-needs">
+      <span>{tr("pricing.first.need")}</span>
+      {needs.map((n) => (
+        <Link key={n} href={item.asks[n]}>
+          {tr(`pricing.first.needs.${n}`, { kind: item.kind })}
+        </Link>
+      ))}
+    </p>
+  );
+}
+
+/**
+ * What to charge, under the page's title that says it: what it should earn,
+ * that the customers' reaction is assumed, and the numbers on a press. With
+ * the cost or the count missing it asks for that instead of guessing.
+ */
+function FirstPriceCard({
+  item,
+  best,
+  most,
+  onCompare,
+}: {
+  item: PriceItemRaw;
+  best: FirstPrice;
+  /** Of everything they sell, this has the most to gain. */
+  most: boolean;
+  onCompare: (minor: number) => void;
+}) {
+  const words = useSimWords();
+  const { tr, locale } = words;
+  const money = (minor: number) => moneyText(minor, item.currency, locale);
+  if (best.status === "missing") {
+    return (
+      <SheetCard>
+        <Needs item={item} needs={best.needs} />
+      </SheetCard>
+    );
+  }
+  const assumed = <p className="sim-what">{tr("pricing.first.assumed")}</p>;
+  if (best.status === "keep") {
+    return (
+      <SheetCard>
+        <p className="sim-plain">
+          {tr("pricing.first.keepWhy", {
+            low: money(best.lowest_minor),
+            high: money(best.highest_minor),
+          })}
+        </p>
+        {assumed}
+      </SheetCard>
+    );
+  }
+  const r = best.result;
+  return (
+    <SheetCard
+      foot={
+        <div className="sim-foot">
+          <button type="button" className="act" onClick={() => onCompare(r.new_price_minor)}>
+            {tr("pricing.first.compare")}
+          </button>
+        </div>
+      }
+    >
+      <p className="sim-plain">
+        {plainProfit(r.measures.profit, r.currency, periodText(item, tr), words)}
+      </p>
+      {most && <p className="sim-what">{tr("pricing.first.most")}</p>}
+      {assumed}
+      <Fold label={tr("numbers")} className="sim-numbers">
+        <ul className="sim-be-list">
+          <ChangeRow r={r} item={item} />
+        </ul>
+      </Fold>
     </SheetCard>
+  );
+}
+
+/** One price change, in one plain sentence. */
+function PriceLine({ r, item, most }: { r: PriceResult; item: PriceItemRaw; most: boolean }) {
+  const words = useSimWords();
+  const { tr, locale } = words;
+  return (
+    <li>
+      <h3 className="sim-be-name">
+        {moneyText(r.old_price_minor, r.currency, locale)} →{" "}
+        {moneyText(r.new_price_minor, r.currency, locale)}
+        {most && <span className="sim-most">{tr("first.ofThese")}</span>}
+      </h3>
+      <p className="sim-what">
+        {plainProfit(r.measures.profit, r.currency, periodText(item, tr), words)}
+      </p>
+    </li>
   );
 }
 
@@ -474,7 +566,8 @@ export function PricingScreen() {
         if (!res.ok) return setLoad({ phase: "error" });
         const data = (await res.json()) as { inputs: PricingInputs };
         setLoad({ phase: "ready", inputs: data.inputs });
-        setItemKey(defaultItem(data.inputs)?.key ?? null);
+        // It opens on what has the most to gain from a new price.
+        setItemKey((firstItem(data.inputs) ?? defaultItem(data.inputs))?.key ?? null);
       } catch {
         setLoad({ phase: "error" });
       }
@@ -512,6 +605,15 @@ export function PricingScreen() {
     return comparePrices(item, changes, ready.inputs.archetype, text);
   }, [ready, item, picks, exactChange, text]);
 
+  const best = useMemo(
+    () => (ready && item ? bestPrice(item, ready.inputs.archetype, text) : null),
+    [ready, item, text],
+  );
+  const mostToGain = useMemo(
+    () => (ready ? (firstItem(ready.inputs)?.key ?? null) : null),
+    [ready],
+  );
+
   if (load.phase === "signedout") {
     return (
       <Frame title={tr("signedOut.title")}>
@@ -548,16 +650,26 @@ export function PricingScreen() {
     );
   }
 
-  const title = cmp
-    ? (shortHeadline(cmp, words) ?? pricingHeadline(cmp, text))
-    : item
-      ? tr("pricing.noPrice", { name: item.name })
-      : tr("pricing.pickItem");
+  const title = item ? priceTitle(best, item, words) : tr("pricing.pickItem");
+  const mostOf = cmp ? bestOf(cmp.item, cmp.results) : null;
+  const compareWith = (minor: number) => {
+    if (!item) return;
+    setExact(minorToExact(minor, item.currency, locale));
+    document.getElementById("sim-compare")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const perOrder = perOrderLine(x, item, words);
 
   return (
     <Frame title={title} aside={aside}>
       <div className="sim-stack">
+        {item && best && (
+          <FirstPriceCard
+            item={item}
+            best={best}
+            most={x.items.length > 1 && item.key === mostToGain}
+            onCompare={compareWith}
+          />
+        )}
         <ItemPicker items={x.items} current={itemKey} onPick={setItemKey} />
         {item && item.price && (
           <ChangePicker
@@ -569,53 +681,61 @@ export function PricingScreen() {
             exactNote={exactNote}
           />
         )}
-        {/* A service has no costs and sales of its own on record, so only an offer has these. */}
-        {item?.key.startsWith("offer:") && (
-          <Figures
-            keys={["map", "price"]}
-            subject={item.key.slice("offer:".length)}
-            className="two"
-          />
-        )}
         {cmp && cmp.results.length > 0 ? (
-          <>
-            <SideBySide
-              cmp={cmp}
-              how={
-                <p>
-                  {tr("pricing.assumption", {
-                    one: onePct(locale),
-                    low: bandPct(band.low, locale),
-                    high: bandPct(band.high, locale),
-                    kind: cmp.item.kind,
-                  })}
-                  {perOrder ? ` ${perOrder}` : ""}
-                </p>
-              }
-            />
+          <SheetCard
+            id="sim-compare"
+            title={tr("pricing.side.title", { name: cmp.item.name })}
+            meta={periodText(cmp.item, tr)}
+          >
             {cmp.results.some((r) => r.measures.profit.status === "range") ? (
-              <SheetCard title={tr("pricing.profitTitle")}>
-                <Whiskers
-                  results={cmp.results}
-                  caption={tr("pricing.caption", { period: periodText(cmp.item, tr) })}
-                />
-              </SheetCard>
+              <ul className="sim-be-list">
+                {cmp.results.map((r) => (
+                  <PriceLine key={r.key} r={r} item={cmp.item} most={r === mostOf} />
+                ))}
+              </ul>
             ) : (
-              <p className="sim-note on-desk">
-                {t.rich("pricing.cantDraw", {
-                  kind: cmp.item.kind,
-                  link: (c) => <Link href={cmp.item.asks.unit_cost}>{c}</Link>,
-                })}
-              </p>
+              <p className="sim-what">{tr("plain.missing")}</p>
             )}
-            <SheetCard title={tr("pricing.card.breakEven")}>
+            <Fold label={tr("numbers")} className="sim-numbers">
+              <SideBySide
+                cmp={cmp}
+                how={
+                  <p>
+                    {tr("pricing.assumption", {
+                      one: onePct(locale),
+                      low: bandPct(band.low, locale),
+                      high: bandPct(band.high, locale),
+                      kind: cmp.item.kind,
+                    })}
+                    {perOrder ? ` ${perOrder}` : ""}
+                  </p>
+                }
+              />
+              {/* A service has no costs and sales of its own on record, so only an offer has these. */}
+              {cmp.item.key.startsWith("offer:") && (
+                <Figures
+                  keys={["map", "price"]}
+                  subject={cmp.item.key.slice("offer:".length)}
+                  className="two"
+                />
+              )}
+              {cmp.results.some((r) => r.measures.profit.status === "range") && (
+                <>
+                  <h3 className="sim-sub">{tr("pricing.profitTitle")}</h3>
+                  <Whiskers
+                    results={cmp.results}
+                    caption={tr("pricing.caption", { period: periodText(cmp.item, tr) })}
+                  />
+                </>
+              )}
+              <h3 className="sim-sub">{tr("pricing.card.breakEven")}</h3>
               <ul className="sim-be-list">
                 {cmp.results.map((r) => (
                   <ChangeRow key={r.key} r={r} item={cmp.item} />
                 ))}
               </ul>
-            </SheetCard>
-          </>
+            </Fold>
+          </SheetCard>
         ) : (
           item && item.price && <p className="sim-note on-desk">{tr("pricing.pickChange")}</p>
         )}

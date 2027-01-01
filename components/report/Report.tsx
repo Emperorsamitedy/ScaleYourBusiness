@@ -35,6 +35,11 @@ import { Fold } from "../sheet/Fold";
 import { useNavRefresh } from "../nav/NavContext";
 import { RelatedLinks } from "../nav/RelatedLinks";
 import type { RunningReport } from "../../lib/report/run-progress";
+import { solutionKey, waitsForPerson } from "../../lib/solutions/types";
+import type { Advice } from "./Solve";
+import { Solve } from "./Solve";
+import type { Solving } from "./useSolving";
+import { useSolving } from "./useSolving";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import { useRole } from "../auth/RoleContext";
@@ -463,8 +468,17 @@ function Working({ report, row }: { report: ReportView; row: MeasureRow }) {
 
 /* ── below the figures ── */
 
-function Evidence({ keys, map }: { keys: string[]; map: FactMap }) {
-  const { tr, locale } = useWords();
+function Evidence({
+  keys,
+  map,
+  change,
+}: {
+  keys: string[];
+  map: FactMap;
+  /** Where each of them is changed or answered; a fact nobody can change here has no link. */
+  change?: Record<string, string> | undefined;
+}) {
+  const { t, tr, locale } = useWords();
   return (
     <ul className="rq-evidence">
       {keys.map((k) => {
@@ -480,6 +494,15 @@ function Evidence({ keys, map }: { keys: string[]; map: FactMap }) {
               </>
             )}{" "}
             · <FactLine f={f} />
+            {change?.[k] !== undefined && (
+              <Link
+                className="rq-ev-go noprint"
+                href={change[k]}
+                aria-label={`${t(value === null ? "gaps.answer" : "findings.change")}: ${inputWords(k, map, tr)}`}
+              >
+                {t(value === null ? "gaps.answer" : "findings.change")}
+              </Link>
+            )}
           </li>
         );
       })}
@@ -778,6 +801,140 @@ function ForecastCases({ rec }: { rec: Rec }) {
   );
 }
 
+/** Why a recommendation holds: its reason, break-even, what it rests on and the three cases. */
+function RecWhy({
+  rec,
+  map,
+  findings,
+}: {
+  rec: Rec;
+  map: FactMap;
+  /** Named where it stands apart from them. */
+  findings: readonly Finding[] | null;
+}) {
+  const { t, tr } = useWords();
+  const addresses = (findings === null ? [] : rec.addresses).flatMap((i) =>
+    findings?.[i] ? [findings[i].title] : [],
+  );
+  return (
+    <>
+      <p className="rq-prose">{rec.rationale}</p>
+      {addresses.length > 0 && (
+        <p className="rq-prose">
+          <strong>{t("rec.answers")}</strong> {addresses.join(" · ")}
+        </p>
+      )}
+      <p className="rq-prose">
+        <strong>{t("rec.breakEven")}</strong> {rec.scenario.breakeven_condition}
+      </p>
+      {rec.sensitivity_callouts.map((c) => (
+        <p className="rq-prose" key={c}>
+          <strong>{t("rec.highSensitivity")}</strong> {c}
+        </p>
+      ))}
+      <p className="rq-prose">
+        <strong>{t("rec.changeMind")}</strong> {rec.reversibility.if_you_change_your_mind}
+      </p>
+      <ForecastCases rec={rec} />
+      <p className="rq-label rq-sub-h">{t("rec.assumptions")}</p>
+      <ul className="rq-evidence">
+        {rec.scenario.assumptions.map((a) => {
+          const f = a.source_field !== null ? map[a.source_field] : undefined;
+          return (
+            <li key={a.statement}>
+              <span className="rq-ev-text">{a.statement}</span> ·{" "}
+              {a.source_field !== null ? (
+                <>
+                  <FactLine f={f} /> ·{" "}
+                  {t("rec.from", { input: inputWords(a.source_field, map, tr) })}
+                </>
+              ) : (
+                t("rec.nobody")
+              )}{" "}
+              · {t("rec.sensitivity", { level: a.sensitivity })}
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+/** Answering one recommendation: "Look into this", or "Not for us" with a reason if they give one. */
+function useRespond(reportId: string, index: number, onChanged: () => Promise<void>) {
+  const [declining, setDeclining] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const respond = useCallback(
+    async (response: "look_into" | "not_for_us", reason?: string) => {
+      setBusy(true);
+      try {
+        await fetch("/api/report/respond", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ report_id: reportId, index, response, reason }),
+        });
+        await onChanged();
+      } finally {
+        setBusy(false);
+        setDeclining(false);
+      }
+    },
+    [reportId, index, onChanged],
+  );
+  return { declining, setDeclining, busy, respond };
+}
+
+/** A recommendation's range in one line, where it has one. */
+function RecRange({ rec }: { rec: Rec }) {
+  const { t, locale } = useWords();
+  const range = forecastRange(
+    rec.scenario.downside_case,
+    rec.scenario.upside_case,
+    rec.scenario.base_case,
+  );
+  return range === null ? null : (
+    <p className="rq-rec-range">
+      <span className="fig rq-range-fig">
+        {rangeOf(signedWhole(range.low, locale), signedWhole(range.high, locale), locale)}
+      </span>
+      <span className="rq-label">{t("forecast.range")}</span>
+    </p>
+  );
+}
+
+/** What opens under a recommendation picked at its finding: its numbers, and "Not for us". */
+function RecNumbers({
+  rec,
+  index,
+  reportId,
+  map,
+  onChanged,
+}: {
+  rec: Rec;
+  index: number;
+  reportId: string;
+  map: FactMap;
+  onChanged: () => Promise<void>;
+}) {
+  const { t } = useWords();
+  const { declining, setDeclining, busy, respond } = useRespond(reportId, index, onChanged);
+  return (
+    <>
+      <RecRange rec={rec} />
+      <RecWhy rec={rec} map={map} findings={null} />
+      {rec.status !== "proposed" ? null : declining ? (
+        <Decline busy={busy} onSubmit={(reason) => void respond("not_for_us", reason)} />
+      ) : (
+        <div className="rp-actions noprint">
+          <button type="button" className="act" onClick={() => setDeclining(true)} disabled={busy}>
+            {t("rec.notForUs")}
+          </button>
+        </div>
+      )}
+    </>
+  );
+}
+
 function RecommendationItem({
   rec,
   index,
@@ -796,34 +953,8 @@ function RecommendationItem({
   /** A shared link (idea 51): the recommendation as written, without the owner's answers. */
   readOnly: boolean;
 }) {
-  const [declining, setDeclining] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  const respond = useCallback(
-    async (response: "look_into" | "not_for_us", reason?: string) => {
-      setBusy(true);
-      try {
-        await fetch("/api/report/respond", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ report_id: reportId, index, response, reason }),
-        });
-        await onChanged();
-      } finally {
-        setBusy(false);
-        setDeclining(false);
-      }
-    },
-    [reportId, index, onChanged],
-  );
-
-  const { t, tr, locale } = useWords();
-  const range = forecastRange(
-    rec.scenario.downside_case,
-    rec.scenario.upside_case,
-    rec.scenario.base_case,
-  );
-  const addresses = rec.addresses.flatMap((i) => (findings[i] ? [findings[i].title] : []));
+  const { declining, setDeclining, busy, respond } = useRespond(reportId, index, onChanged);
+  const { t } = useWords();
   return (
     <li className="rq-item rq-rec">
       <div className="rq-rec-main">
@@ -832,53 +963,9 @@ function RecommendationItem({
           {t("rec.meta", { effort: rec.effort, undo: rec.reversibility.level })}
         </p>
       </div>
-      {range !== null && (
-        <p className="rq-rec-range">
-          <span className="fig rq-range-fig">
-            {rangeOf(signedWhole(range.low, locale), signedWhole(range.high, locale), locale)}
-          </span>
-          <span className="rq-label">{t("forecast.range")}</span>
-        </p>
-      )}
+      <RecRange rec={rec} />
       <Fold label="why" className="rq-proof">
-        <p className="rq-prose">{rec.rationale}</p>
-        {addresses.length > 0 && (
-          <p className="rq-prose">
-            <strong>{t("rec.answers")}</strong> {addresses.join(" · ")}
-          </p>
-        )}
-        <p className="rq-prose">
-          <strong>{t("rec.breakEven")}</strong> {rec.scenario.breakeven_condition}
-        </p>
-        {rec.sensitivity_callouts.map((c) => (
-          <p className="rq-prose" key={c}>
-            <strong>{t("rec.highSensitivity")}</strong> {c}
-          </p>
-        ))}
-        <p className="rq-prose">
-          <strong>{t("rec.changeMind")}</strong> {rec.reversibility.if_you_change_your_mind}
-        </p>
-        <ForecastCases rec={rec} />
-        <p className="rq-label rq-sub-h">{t("rec.assumptions")}</p>
-        <ul className="rq-evidence">
-          {rec.scenario.assumptions.map((a) => {
-            const f = a.source_field !== null ? map[a.source_field] : undefined;
-            return (
-              <li key={a.statement}>
-                <span className="rq-ev-text">{a.statement}</span> ·{" "}
-                {a.source_field !== null ? (
-                  <>
-                    <FactLine f={f} /> ·{" "}
-                    {t("rec.from", { input: inputWords(a.source_field, map, tr) })}
-                  </>
-                ) : (
-                  t("rec.nobody")
-                )}{" "}
-                · {t("rec.sensitivity", { level: a.sensitivity })}
-              </li>
-            );
-          })}
-        </ul>
+        <RecWhy rec={rec} map={map} findings={findings} />
       </Fold>
 
       {/* §8: two actions, equal visual weight — "no" is a legitimate answer */}
@@ -918,6 +1005,7 @@ function RecommendationItem({
 export function ReportBody({
   report,
   readOnly,
+  solving = null,
   onChanged,
   foot,
   actions,
@@ -925,6 +1013,8 @@ export function ReportBody({
 }: {
   report: ReportView;
   readOnly: boolean;
+  /** Solving the findings where they stand (./Solve); null on a shared link, and until it is read. */
+  solving?: Solving | null;
   onChanged: () => Promise<void>;
   /** The footer's last line: the snapshot reference, or the shared-link note. */
   foot?: ReactNode;
@@ -986,6 +1076,46 @@ export function ReportBody({
   const tally = severityTally(report.findings, tr);
   const lead = firstSentence(report.summary);
   const lang = report.language ?? "en";
+  // A recommendation is decided at the first finding it answers (TASKS-TEDI 173);
+  // one that answers none here keeps its place in the list below.
+  const recs = report.recommendations.map((rec, index) => ({ rec, index }));
+  const homeOf = (rec: Rec) => rec.addresses.find((i) => report.findings[i] !== undefined);
+  const atFinding = solving?.may === true;
+  const listed = atFinding ? recs.filter(({ rec }) => homeOf(rec) === undefined) : recs;
+  const adviceFor = (i: number): Advice[] =>
+    !atFinding
+      ? []
+      : recs
+          .filter(({ rec }) => homeOf(rec) === i)
+          .map(({ rec, index }) => ({
+            id: `r${index}`,
+            title: rec.title,
+            how: firstSentence(rec.rationale),
+            numbers: (
+              <RecNumbers
+                rec={rec}
+                index={index}
+                reportId={report.id}
+                map={map}
+                onChanged={onChanged}
+              />
+            ),
+            settled:
+              rec.status === "rejected"
+                ? [
+                    t("rec.declined"),
+                    ...(rec.rejection_reason !== null
+                      ? [t("rec.reason", { reason: rec.rejection_reason })]
+                      : []),
+                  ].join(" · ")
+                : null,
+          }));
+  const solutionFor = (f: Finding) =>
+    solving?.solutions.find((s) => s.finding_key === solutionKey(f)) ?? null;
+  // Begun on an earlier report whose finding this one no longer has: it goes on below.
+  const elsewhere = (solving?.solutions ?? []).filter(
+    (s) => s.status !== "done" && !report.findings.some((f) => solutionKey(f) === s.finding_key),
+  );
   const gapRow = (g: Gap) => (
     <li className="rq-gap" key={g.question_id}>
       <div>
@@ -1031,38 +1161,57 @@ export function ReportBody({
         >
           {report.findings.length > 0 ? (
             <ol className="rq-list rq-finds">
-              {report.findings.map((f, i) => (
-                <li key={f.title} id={`rq-f${i + 1}`}>
-                  <details className="rq-proof rq-find">
-                    <summary>
-                      <span className={`word ${SEVERITY_TONE[f.severity]}`}>
-                        {upper(t(`tally.${f.severity}`))}
-                      </span>
-                      <h3 className="rq-item-title">{f.title}</h3>
-                      <span className="rq-label">
-                        {f.area.replace(/_/g, " ")}
-                        {f.kind === "measured" && (
-                          <span title={t("findings.measuredTitle")}>
-                            {" "}
-                            · {t("findings.measured")}
-                          </span>
+              {report.findings.map((f, i) => {
+                const solution = solutionFor(f);
+                return (
+                  <li key={f.title} id={`rq-f${i + 1}`}>
+                    <details className="rq-proof rq-find">
+                      <summary>
+                        <span className={`word ${SEVERITY_TONE[f.severity]}`}>
+                          {upper(t(`tally.${f.severity}`))}
+                        </span>
+                        <h3 className="rq-item-title">{f.title}</h3>
+                        <span className="rq-label">
+                          {f.area.replace(/_/g, " ")}
+                          {f.kind === "measured" && (
+                            <span title={t("findings.measuredTitle")}>
+                              {" "}
+                              · {t("findings.measured")}
+                            </span>
+                          )}
+                          {f.kind === "benchmark" && (
+                            <span title={tb("title")}> · {tb("label")}</span>
+                          )}
+                          {solution && (
+                            <span className={waitsForPerson(solution) ? "sv-tag on" : "sv-tag"}>
+                              {" "}
+                              · {t(`solve.tag.${solution.status as "asking"}`)}
+                            </span>
+                          )}
+                        </span>
+                      </summary>
+                      <div className="rq-find-body">
+                        <p className="rq-prose">{f.detail}</p>
+                        {solving && (
+                          <Solve
+                            title={f.title}
+                            at={i}
+                            reportId={report.id}
+                            advice={adviceFor(i)}
+                            solution={solution}
+                            solving={solving}
+                          />
                         )}
-                        {f.kind === "benchmark" && (
-                          <span title={tb("title")}> · {tb("label")}</span>
+                        {f.evidence.length > 0 && (
+                          <Fold label={t("findings.facts")} className="rq-proof rq-find-facts">
+                            <Evidence keys={f.evidence} map={map} change={solving?.change} />
+                          </Fold>
                         )}
-                      </span>
-                    </summary>
-                    <div className="rq-find-body">
-                      <p className="rq-prose">{f.detail}</p>
-                      {f.evidence.length > 0 && (
-                        <Fold label={t("findings.facts")} className="rq-proof rq-find-facts">
-                          <Evidence keys={f.evidence} map={map} />
-                        </Fold>
-                      )}
-                    </div>
-                  </details>
-                </li>
-              ))}
+                      </div>
+                    </details>
+                  </li>
+                );
+              })}
             </ol>
           ) : lead !== "" ? (
             <p className="rq-prose" lang={lang}>
@@ -1073,33 +1222,54 @@ export function ReportBody({
         <KeyFigures report={report} rows={figures} />
       </div>
 
-      {/* ── recommendations with scenarios and the two equal actions ── */}
-      <SheetCard
-        id="rq-recs"
-        className="rq-card"
-        title={
-          report.recommendations.length === 0
-            ? t("recs.none")
-            : t("recs.title", { count: report.recommendations.length })
-        }
-      >
-        {report.recommendations.length > 0 ? (
-          <ol className="rq-list">
-            {report.recommendations.map((rec, i) => (
-              <RecommendationItem
-                key={rec.title}
-                rec={rec}
-                index={i}
-                reportId={report.id}
-                map={map}
-                findings={report.findings}
-                onChanged={onChanged}
-                readOnly={readOnly}
-              />
+      {/* ── solved from an earlier report: the plan goes on though its finding is gone ── */}
+      {solving && elsewhere.length > 0 && (
+        <SheetCard className="rq-card" title={t("solve.elsewhere")}>
+          <ul className="rq-list">
+            {elsewhere.map((s) => (
+              <li className="rq-item" key={s.id} id={`rq-s-${s.id}`}>
+                <h3 className="rq-item-title">{s.title}</h3>
+                <Solve
+                  title={s.title}
+                  at={null}
+                  reportId={report.id}
+                  advice={[]}
+                  solution={s}
+                  solving={solving}
+                />
+              </li>
             ))}
-          </ol>
-        ) : undefined}
-      </SheetCard>
+          </ul>
+        </SheetCard>
+      )}
+
+      {/* ── recommendations with scenarios and the two equal actions ──
+          The person who decides them finds each at its finding; here are those
+          that answer none, and all of them for everybody else. */}
+      {(listed.length > 0 || !atFinding) && (
+        <SheetCard
+          id="rq-recs"
+          className="rq-card"
+          title={listed.length === 0 ? t("recs.none") : t("recs.title", { count: listed.length })}
+        >
+          {listed.length > 0 ? (
+            <ol className="rq-list">
+              {listed.map(({ rec, index }) => (
+                <RecommendationItem
+                  key={rec.title}
+                  rec={rec}
+                  index={index}
+                  reportId={report.id}
+                  map={map}
+                  findings={report.findings}
+                  onChanged={onChanged}
+                  readOnly={readOnly}
+                />
+              ))}
+            </ol>
+          ) : undefined}
+        </SheetCard>
+      )}
 
       {/* Rule 11 (P2-11): a measurement replaced an estimate, and both are shown. */}
       {measured.length > 0 && <StatedVsMeasuredCard rows={measured} map={map} />}
@@ -1369,6 +1539,24 @@ export function ReportScreen() {
   const told = useRef("");
   /** Only the owner may have it written again (lib/auth/role-actions.ts). */
   const mayUpdate = useRole().can("report.generate");
+  const solving = useSolving(report?.id ?? null, useRole().can("report.respond"), refreshNav);
+  // The bell and History open one finding being solved: /report?solve=<its id>.
+  const wanted = useRef<string | null>(null);
+  useEffect(() => {
+    wanted.current = new URLSearchParams(window.location.search).get("solve");
+  }, []);
+  useEffect(() => {
+    const id = wanted.current;
+    if (id === null || solving === null || report === null) return;
+    wanted.current = null;
+    const s = solving.solutions.find((x) => x.id === id);
+    if (!s) return;
+    const at = report.findings.findIndex((f) => solutionKey(f) === s.finding_key);
+    const row = document.getElementById(at < 0 ? `rq-s-${s.id}` : `rq-f${at + 1}`);
+    const fold = row?.querySelector("details");
+    if (fold) fold.open = true;
+    row?.scrollIntoView({ block: "start" });
+  }, [solving, report]);
 
   const load = useCallback(async (): Promise<boolean> => {
     const res = await fetch("/api/report");
@@ -1646,6 +1834,7 @@ export function ReportScreen() {
       <ReportBody
         report={report}
         readOnly={false}
+        solving={solving}
         onChanged={async () => {
           await load();
         }}

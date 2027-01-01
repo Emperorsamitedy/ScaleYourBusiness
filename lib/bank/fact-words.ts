@@ -25,6 +25,7 @@ import { partialDate } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { ofOwnThings } from "../intake/closed-lists";
 import { readTypedDate } from "../intake/typed-date";
+import { noteKindOf } from "../notes/keys";
 import type { BankWords } from "./words";
 
 interface RawInput {
@@ -306,6 +307,8 @@ export function factWords(words: BankWords): FactWords {
 
   return {
     label(key, entityName) {
+      const note = noteKindOf(key);
+      if (note !== null) return trFor(words.locale, "notes.label")(note);
       const q = byKey.get(key);
       if (q) return words.prompt(q.id, q.prompt.en ?? "") || null;
       const m = ENTITY_KEY.exec(key);

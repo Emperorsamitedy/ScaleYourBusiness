@@ -929,6 +929,8 @@ export const diagnosisReports = pgTable(
     diff: jsonb("diff"),
     /** §6.3: the gaps priced, ranked, the first week marked (lib/diagnosis/priced-gaps.ts). */
     priced_gaps: jsonb("priced_gaps"),
+    /** Ready-made ways to solve each finding (lib/solutions/store.ts); null until somebody opens the report. */
+    ways: jsonb("ways"),
     /**
      * L-5: the language the model wrote the summary, findings and
      * recommendations in — the language of the person who generated it
@@ -6817,6 +6819,70 @@ export const reportRuns = pgTable(
     check(
       "report_runs_ended",
       sql`(${t.finished_at} IS NULL) = (${t.outcome} IS NULL) AND (${t.report_id} IS NULL OR ${t.outcome} = 'done')`,
+    ),
+  ],
+);
+
+/**
+ * How a business is solving one finding (TASKS-TEDI 173): the ways they
+ * liked, their own words, the one or two questions ScaleX asked back, the
+ * plan that came of it and how far it is. Keyed by the finding's area and
+ * title, which outlive one report. A new start puts the open one aside and
+ * never rewrites it.
+ */
+export const findingSolutions = pgTable(
+  "finding_solutions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** The report it was begun on. */
+    report_id: uuid("report_id")
+      .notNull()
+      .references(() => diagnosisReports.id, { onDelete: "cascade" }),
+    /** lib/report/service findingKey. */
+    finding_key: text("finding_key").notNull(),
+    area: text("area").notNull(),
+    title: text("title").notNull(),
+    status: text("status")
+      .$type<"asking" | "ready" | "started" | "done" | "dropped">()
+      .notNull()
+      .default("asking"),
+    /** PickedWay[], typed by lib/solutions/types.ts: this file imports no module. */
+    picked: jsonb("picked").notNull(),
+    /** The person's own idea, or why not, as they typed it. */
+    own_words: text("own_words"),
+    /** FollowUp[]. */
+    questions: jsonb("questions").notNull(),
+    /** SolutionPlan; null until the questions are answered. */
+    plan: jsonb("plan"),
+    started_at: timestamp("started_at", { withTimezone: true, mode: "string" }),
+    /** The users row that pressed. Not a foreign key, like decision_log.user_id. */
+    started_by: uuid("started_by"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    updated_at: timestamp("updated_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("finding_solutions_open")
+      .on(t.profile_id, t.finding_key)
+      .where(sql`status IN ('asking', 'ready', 'started')`),
+    index("finding_solutions_profile_idx").on(t.profile_id, t.created_at),
+    check(
+      "finding_solutions_status",
+      sql`${t.status} IN ('asking', 'ready', 'started', 'done', 'dropped')`,
+    ),
+    check(
+      "finding_solutions_planned",
+      sql`${t.status} NOT IN ('ready', 'started', 'done') OR ${t.plan} IS NOT NULL`,
+    ),
+    check(
+      "finding_solutions_started",
+      sql`${t.status} NOT IN ('started', 'done') OR ${t.started_at} IS NOT NULL`,
     ),
   ],
 );

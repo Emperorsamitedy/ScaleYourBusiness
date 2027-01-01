@@ -334,7 +334,7 @@ function priceInput(item: PriceItemRaw, { t, L }: W): PriceInput {
 }
 
 /** A cost in another currency is no cost to this item: it is never converted. */
-function usableCost(item: PriceItemRaw): MoneyFact | null {
+export function usableCost(item: PriceItemRaw): MoneyFact | null {
   const c = item.unit_cost;
   return c && c.currency.toUpperCase() === item.currency.toUpperCase() ? c : null;
 }
@@ -582,7 +582,7 @@ export function breakEven(
   }
   // "More than N": winning N + 1 or more comes out strictly ahead.
   const n = t_ === null ? null : Math.floor(t_ + 1e-9);
-  const room = item.capacity ? Math.max(0, item.capacity.slots - item.capacity.taken) : null;
+  const room = roomOf(item);
   const roomWords =
     room !== null && exact !== null && exact >= room
       ? t("be.noRoom", { room: num(room, 0, L), days })
@@ -633,6 +633,21 @@ export function volumeAfter(
   return { range: r, capped };
 }
 
+/** Pure: the bookings a book still has room for; null where there is no book. */
+export function roomOf(item: Pick<PriceItemRaw, "capacity">): number | null {
+  return item.capacity ? Math.max(0, item.capacity.slots - item.capacity.taken) : null;
+}
+
+/** Pure: what the profit changes by, with the sales landing anywhere in `volume`. */
+export function profitAfter(
+  now: { volume: number; price: number; next: number; cost: number },
+  volume: Range,
+): Range {
+  const today = now.volume * (now.price - now.cost);
+  const at = (v: number) => v * (now.next - now.cost) - today;
+  return roundRange(range(at(volume.low), at(volume.high)));
+}
+
 const missingCell = (needs: string[]): Cell => ({ status: "missing", needs });
 
 /**
@@ -661,7 +676,7 @@ export function simulatePrice(
   const V = item.volume?.value ?? null;
   const kind = item.kind;
   const days = int(PRICING.horizon_days, L);
-  const room = item.capacity ? Math.max(0, item.capacity.slots - item.capacity.taken) : null;
+  const room = roomOf(item);
 
   const inputs: PriceInput[] = [
     priceInput(item, words),
@@ -732,7 +747,7 @@ export function simulatePrice(
       const C = cost.amount_minor;
       const today = V * (P - C);
       const at = (v: number) => v * (Pn - C) - today;
-      const profit = roundRange(range(at(vr.low), at(vr.high)));
+      const profit = profitAfter({ volume: V, price: P, next: Pn, cost: C }, vr);
       measures.profit = {
         status: "range",
         range: profit,
@@ -839,17 +854,4 @@ export function comparePrices(
   // Cheapest first, so the columns read as a price scale.
   results.sort((a, b) => a.new_price_minor - b.new_price_minor);
   return { item, results, refused };
-}
-
-/** Pure: the screen's headline for an item — the first rise's break-even, or the first change's. */
-export function pricingHeadline(cmp: PriceComparison, w: SimText = englishSimText()): string {
-  const { t } = wordsOf(w);
-  const first =
-    cmp.results.find((r) => r.share > 0 && r.breakeven.status === "lose") ?? cmp.results[0];
-  if (!first) {
-    return cmp.item.price
-      ? t("headPick", { name: cmp.item.name })
-      : t("headNoPrice", { name: cmp.item.name });
-  }
-  return first.breakeven.words;
 }

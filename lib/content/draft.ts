@@ -23,6 +23,7 @@ import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { sonnetAnswerShape, sonnetModel } from "../llm/models";
 import type { MarketingRule } from "../marketing/knowledge";
 import { rulesBlock } from "../marketing/knowledge";
+import { waysBlock } from "../notes/prompt";
 import type { PlannedItem } from "./plan";
 import type { VoiceCard } from "./voice";
 import { renderVoiceCard } from "./voice";
@@ -190,6 +191,8 @@ export async function draftItem(args: {
   answers?: readonly MarketingAnswer[];
   /** "Your style" (lib/style): the owner's confirmed taste. Below every rule here, above our defaults. */
   style?: OwnerStyle | null;
+  /** How the owner said they do things (lib/notes); absent or empty, nothing is said. */
+  ways?: readonly string[];
   /** What is known to work that fits this piece (lib/marketing/knowledge); absent or empty, nothing is said. */
   rules?: readonly MarketingRule[];
   llm?: DraftLlm;
@@ -199,6 +202,7 @@ export async function draftItem(args: {
   const answers = args.answers ?? [];
   const rules = args.rules ?? [];
   const known = rulesBlock(rules);
+  const ways = waysBlock(args.ways ?? []);
   const style = hasTaste(args.style) ? args.style : null;
   const brief =
     `Format: ${args.item.format}. Channel: ${JSON.stringify(args.item.channel_label)}. ` +
@@ -212,6 +216,7 @@ export async function draftItem(args: {
       ...(args.kind === "post" ? [POST_RULES] : []),
       renderVoiceCard(args.card),
       ...(known ? [known] : []),
+      ...(ways ? [ways] : []),
       ...(answers.length > 0 ? [renderAnswers(answers)] : []),
       ...(lessons ? [renderLessons(lessons)] : []),
       ...(args.openings && args.openings.length > 0 ? [openingsPart(args.openings)] : []),

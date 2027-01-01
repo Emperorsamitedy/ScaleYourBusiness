@@ -1,14 +1,14 @@
 // What the bell lists (docs/DASHBOARD-OVERHAUL.md B3): the things that need
 // the owner, read off the menu's own counts (/api/nav) and nothing else.
 // Pure, so the rule is tested: a zero is never listed, and the order is
-// the order of urgency (a decision, a connection that needs fixing, a
-// customer waiting, the marketing plan). After them come the questions still open and the
+// the order of urgency (a decision, a finding being solved, a connection
+// that needs fixing, a customer waiting, the marketing plan). After them come the questions still open and the
 // accounts to connect, which can wait and so never turn the light red.
 
 import type { NavCounts } from "../../app/api/nav/route";
 
 export interface AttentionItem {
-  key: "decisions" | "fixing" | "support" | "plan";
+  key: "decisions" | "solving" | "fixing" | "support" | "plan";
   count: number;
   href: string;
 }
@@ -16,12 +16,13 @@ export interface AttentionItem {
 export function attentionItems(
   counts:
     | (Pick<NavCounts, "pending" | "needs_reconnect" | "support_open"> &
-        Partial<Pick<NavCounts, "plan_waiting">>)
+        Partial<Pick<NavCounts, "plan_waiting" | "solving">>)
     | null,
 ): AttentionItem[] {
   if (!counts) return [];
   const all: AttentionItem[] = [
     { key: "decisions", count: counts.pending ?? 0, href: "/proposals" },
+    { key: "solving", count: counts.solving?.length ?? 0, href: "/report" },
     { key: "fixing", count: counts.needs_reconnect ?? 0, href: "/connections" },
     { key: "support", count: counts.support_open ?? 0, href: "/support" },
     { key: "plan", count: counts.plan_waiting ?? 0, href: "/plan" },
@@ -42,11 +43,46 @@ export function needAt(
   return attentionItems(counts).find((i) => i.href === href) ?? null;
 }
 
+/** One thing that needs them, as History puts it in front of them (TASKS-TEDI 178). */
+export interface NeedStep {
+  id: string;
+  key: AttentionItem["key"];
+  /** Its own sentence; null for what is only counted. */
+  title: string | null;
+  /** How many it stands for: 1, or those without a sentence of their own. */
+  count: number;
+  href: string;
+}
+
+/**
+ * Pure: everything that needs them now, one by one, in the bell's order. The
+ * decisions past the few the counts name are one step to the queue.
+ */
+export function needSteps(
+  counts: (Parameters<typeof attentionItems>[0] & Partial<Pick<NavCounts, "pending_first">>) | null,
+): NeedStep[] {
+  return attentionItems(counts).flatMap(({ key, count, href }): NeedStep[] => {
+    const named =
+      key === "decisions"
+        ? (counts?.pending_first ?? []).map((d) => ({ ...d, href: `/proposals/${d.id}` }))
+        : key === "solving"
+          ? (counts?.solving ?? []).map((s) => ({ ...s, href: `/report?solve=${s.id}` }))
+          : [];
+    const rest = count - named.length;
+    return [
+      ...named.map((x) => ({ id: x.id, key, title: x.title, count: 1, href: x.href })),
+      ...(rest > 0 ? [{ id: key, key, title: null, count: rest, href }] : []),
+    ];
+  });
+}
+
 export interface BellList {
   /** What waits for the owner's yes or answer, always first. */
   needs: AttentionItem[];
   /** The first few decisions, each by its own sentence: the row "N decisions" when there are none. */
   decisions: NonNullable<NavCounts["pending_first"]>;
+  /** The findings being solved that wait for them, each by its own sentence. */
+  solving: NonNullable<NavCounts["solving"]>;
   /** The questions still open: how many, and the first few by name. */
   open: number;
   questions: NonNullable<NavCounts["open_first"]>;
@@ -84,6 +120,7 @@ export function bellList(
   return {
     needs,
     decisions: needs.some((i) => i.key === "decisions") ? (counts?.pending_first ?? []) : [],
+    solving: counts?.solving ?? [],
     open,
     questions: open > 0 ? (counts?.open_first ?? []) : [],
     connect,

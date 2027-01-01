@@ -4,8 +4,10 @@
 // the report being written with how far it is, what needs the owner right
 // now (each decision by its own sentence), then the questions still open with when
 // each was first asked, then the accounts they said they use and has not
-// connected, and for three days that the week's summary was sent (item 27),
-// all from the menu's own counts (components/nav/attention.ts).
+// connected, and for three days that the week's summary was sent (item 27).
+// It is a small History (TASKS-TEDI 178): under what needs them stand the last
+// few things that happened, in History's own words, and the way there. All else is
+// from the menu's own counts (components/nav/attention.ts).
 // A count on the button, red while something needs them now; a short menu
 // under it, each row a link to where the thing lives. It lists; it never
 // decides anything. Before the counts have been read it says it is reading:
@@ -18,13 +20,16 @@ import { usePathname } from "next/navigation";
 import { Bell, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
+import type { AppLocale } from "../../lib/i18n/locales";
 import { DEFAULT_LOCALE, isAppLocale } from "../../lib/i18n/locales";
+import type { LatestLine } from "../../lib/trust/latest";
 import { fmtDay } from "../report/figures";
 import { RunBar } from "../report/RunBar";
 import { IconButton } from "../ui/IconButton";
 import { Menu } from "../ui/Menu";
 import { ConnectLink } from "./ConnectLink";
 import { useReportRun } from "../report/useReportRun";
+import { solvingHref } from "../trust/ledger";
 import { attentionCount, bellList } from "./attention";
 import type { ConnectReminders } from "./NavContext";
 
@@ -65,6 +70,41 @@ function SummaryRow({ onSeen, children }: { onSeen: () => void; children: ReactN
     <Link href="/watch" role="menuitem" className="ui-menu-item">
       {children}
     </Link>
+  );
+}
+
+/** What happened last: History's own lines, read when the bell is opened. */
+function Latest({ locale }: { locale: AppLocale }) {
+  const t = useTranslations("nav.bell");
+  const [latest, setLatest] = useState<LatestLine[]>([]);
+  useEffect(() => {
+    let alive = true;
+    void fetch("/api/trust/latest")
+      .then(async (res) => (res.ok ? ((await res.json()) as { latest: LatestLine[] }) : null))
+      .then((read) => {
+        if (alive && read) setLatest(read.latest);
+      })
+      .catch(() => undefined); // The way to History stays.
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return (
+    <div role="group" aria-label={t("latest")}>
+      <p className="ui-menu-label">{t("latest")}</p>
+      {latest.map((l) => (
+        <PlaceLink key={l.key} href={l.href ?? "/history"} className="ui-menu-item bl-row">
+          <span className="bl-said">{l.title ?? l.what}</span>
+          <span className="bl-sub">
+            {l.title !== null && <>{l.what} · </>}
+            {fmtDay(l.at, undefined, locale)}
+          </span>
+        </PlaceLink>
+      ))}
+      <PlaceLink href="/history" className="ui-menu-item bl-all">
+        {t("history")}
+      </PlaceLink>
+    </div>
   );
 }
 
@@ -169,6 +209,14 @@ export function Notifications({
               </Link>
             )}
           </Fragment>
+        ) : i.key === "solving" ? (
+          list.solving.map((s) => (
+            <PlaceLink key={s.id} href={solvingHref(s.id)} className="ui-menu-item bl-needs">
+              <span className="bl-said">
+                {t(s.status === "asking" ? "solvingAsking" : "solvingReady", { title: s.title })}
+              </span>
+            </PlaceLink>
+          ))
         ) : (
           <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item bl-needs">
             {t(i.key, { count: i.count })}
@@ -180,6 +228,7 @@ export function Notifications({
           {t("summary", { date: fmtDay(summary, undefined, locale) })}
         </SummaryRow>
       )}
+      {counts && <Latest locale={locale} />}
       {list.open > 0 && (
         <div role="group" aria-label={t("open", { count: list.open })}>
           <p className="ui-menu-label">{t("open", { count: list.open })}</p>

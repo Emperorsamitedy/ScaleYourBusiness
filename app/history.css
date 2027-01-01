@@ -657,3 +657,59 @@
     font-size: 20px;
   }
 }
+
+/* What needs them, one thing at a time, over the record (NeedsNow.tsx). */
+.hi-needs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px 24px;
+  margin: 0 0 18px;
+  padding: 18px 22px 20px;
+}
+.hi-needs-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hi-needs-head h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+.hi-needs-head h2::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--needs);
+  vertical-align: 2px;
+}
+.hi-needs-head span {
+  color: var(--sheet-ink-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.hi-needs-one p {
+  margin: 0;
+}
+.hi-needs-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+@media (max-width: 720px) {
+  .hi-needs {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+  .hi-needs-acts > .act {
+    flex: 1;
+    min-height: 44px;
+  }
+}

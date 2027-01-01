@@ -45,17 +45,20 @@ import type {
   SimInputs,
   SimOption,
 } from "../../lib/simulate/model";
-import { SIM, compareOptions, valueText } from "../../lib/simulate/model";
+import { SIM, compareOptions, simulateOption, valueText } from "../../lib/simulate/model";
+import { firstPlan } from "../../lib/simulate/first";
 import { Fold } from "../sheet/Fold";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import { moneyText, num } from "../sheet/num";
 import {
   DEFAULT_SHARE,
   adsDays,
+  allOptions,
   basisWords,
   cellView,
   flagWord,
   headline,
+  plainProfit,
   sharePct,
   shareSteps,
   sharedBasis,
@@ -408,22 +411,8 @@ function SideBySide({ cmp }: { cmp: Comparison }) {
   const rows = [...worded.filter(told), ...worded.filter((r) => !told(r))];
   const basis = sharedBasis(rows.flatMap((r) => r.views));
   return (
-    <SheetCard
-      title={tr("side.title")}
-      meta={tr("side.label", { days: num(SIM.horizon_days, 0, locale) })}
-      foot={
-        <>
-          {basis && (
-            <p className="sim-basis">
-              {tr("option.basis")}: {basis}
-            </p>
-          )}
-          <Fold>
-            <p>{tr("side.meta")}</p>
-          </Fold>
-        </>
-      }
-    >
+    <>
+      <p>{tr("side.label", { days: num(SIM.horizon_days, 0, locale) })}</p>
       <div className="sim-wrap">
         <table className="rt rt-stack sim-table">
           <thead>
@@ -457,7 +446,16 @@ function SideBySide({ cmp }: { cmp: Comparison }) {
           </tbody>
         </table>
       </div>
-    </SheetCard>
+      <p className="sim-basis">
+        {basis && (
+          <>
+            {tr("option.basis")}: {basis}
+            <br />
+          </>
+        )}
+        {tr("side.meta")}
+      </p>
+    </>
   );
 }
 
@@ -560,13 +558,23 @@ export function Whiskers({
   );
 }
 
+/**
+ * One option in plain words: what it is, what it should earn, and the press
+ * that proposes it. Every number behind it opens on a press of its own. The
+ * one to do first is the page's title already, so there it has no name.
+ */
 function OptionCard({
   r,
+  named = true,
+  most = false,
   notice,
   busy,
   onPropose,
 }: {
   r: OptionResult;
+  named?: boolean;
+  /** It earns the most of the options being compared. */
+  most?: boolean;
   notice: Notice | undefined;
   busy: boolean;
   onPropose: () => void;
@@ -584,8 +592,9 @@ function OptionCard({
   return (
     <SheetCard
       className="sim-card"
-      label={tr(`kind.${r.kind}`)}
-      title={r.title}
+      {...(named ? { label: tr(`kind.${r.kind}`) } : {})}
+      title={named ? r.title : undefined}
+      meta={most ? <span className="sim-most">{tr("first.ofThese")}</span> : undefined}
       foot={
         <div className="sim-foot">
           {r.proposable.ok ? (
@@ -613,13 +622,21 @@ function OptionCard({
         </div>
       }
     >
+      <p className="sim-plain">
+        {plainProfit(
+          r.measures.profit,
+          cur,
+          tr("plain.days", { days: num(SIM.horizon_days, 0, locale) }),
+          words,
+        )}
+      </p>
       <p className="sim-what">{r.what}</p>
       {r.guard && (
         <p className="sim-guard">
           <span className="flag alarm">{tr("option.overLimit")}</span> {r.guard}.
         </p>
       )}
-      <Fold>
+      <Fold label={tr("numbers")} className="sim-numbers">
         <div className="sim-wrap">
           <table className="rt rt-stack sim-inputs">
             <thead>
@@ -732,6 +749,14 @@ export function SimulateScreen() {
     return compareOptions(options, ready.inputs, text);
   }, [ready, options, text]);
 
+  // Everything that can be tried, worked out once: what to do first comes from it.
+  const tried = useMemo(
+    () =>
+      ready ? allOptions(ready.catalog).map((o) => simulateOption(o, ready.inputs, text)) : [],
+    [ready, text],
+  );
+  const first = ready ? firstPlan(tried, ready.inputs.currency) : null;
+
   if (load.phase === "signedout") {
     return (
       <Frame title={tr("signedOut.title")} steps={<PlanSteps inputs={null} />}>
@@ -794,13 +819,26 @@ export function SimulateScreen() {
     currency: ready.inputs.currency,
   });
 
+  const card = (r: OptionResult, over: { named?: boolean; most?: boolean } = {}) => (
+    <OptionCard
+      key={r.key}
+      r={r}
+      {...over}
+      notice={notices[r.key]}
+      busy={busy === r.key}
+      onPropose={() => void propose(r)}
+    />
+  );
+  const most = cmp ? firstPlan(cmp.options, ready.inputs.currency)?.result.key : undefined;
+
   return (
     <Frame
-      title={headline(ready.catalog, ready.inputs, tr)}
+      title={headline(first, tried, tr)}
       aside={aside}
       steps={<PlanSteps inputs={ready.inputs} />}
     >
       <div className="sim-stack">
+        {first && card(first.result, { named: false })}
         {/* Which change moves the profit most, before one is picked and tried. */}
         <Figures keys={["moves"]} />
         <Picker
@@ -815,21 +853,16 @@ export function SimulateScreen() {
         />
         {cmp ? (
           <>
-            <SideBySide cmp={cmp} />
-            <SheetCard title={tr("profitCard.label")}>
-              <Whiskers results={cmp.options} />
-            </SheetCard>
             <div className="sim-cards">
-              {cmp.options.map((r) => (
-                <OptionCard
-                  key={r.key}
-                  r={r}
-                  notice={notices[r.key]}
-                  busy={busy === r.key}
-                  onPropose={() => void propose(r)}
-                />
-              ))}
+              {cmp.options.map((r) => card(r, { most: r.key === most }))}
             </div>
+            <SheetCard title={tr("side.title")}>
+              <Fold label={tr("numbers")} className="sim-numbers">
+                <SideBySide cmp={cmp} />
+                <h3 className="sim-sub">{tr("profitCard.label")}</h3>
+                <Whiskers results={cmp.options} />
+              </Fold>
+            </SheetCard>
           </>
         ) : (
           <p className="sim-note on-desk">

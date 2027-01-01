@@ -17,7 +17,6 @@ import {
   changeError,
   comparePrices,
   newPriceOf,
-  pricingHeadline,
   signedMoney,
   simulatePrice,
   volumeAfter,
@@ -272,10 +271,6 @@ describe("the side by side", () => {
   it("puts the columns cheapest first", () => {
     const cmp = comparePrices(mug(), [rise10, cut10, { kind: "share", share: 0.05 }], "shop");
     expect(cmp.results.map((r) => r.new_price_minor)).toEqual([3060, 3570, 3740]);
-  });
-  it("leads with the first rise's break-even", () => {
-    const cmp = comparePrices(mug(), [cut10, rise10], "shop");
-    expect(pricingHeadline(cmp)).toMatch(/^A 10% rise pays as long as you lose fewer than 44/);
   });
   it("prints whole signed money", () => {
     expect(signedMoney(41_720, "EUR")).toBe("+€417");

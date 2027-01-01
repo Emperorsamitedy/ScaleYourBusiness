@@ -35,6 +35,8 @@ vi.mock("../../lib/trust/scorecard", () => ({ buildTrustView }));
 vi.mock("../../lib/trust/fact-changes", () => ({ factChanges: async () => [] }));
 const reportLines = vi.fn<Read>(async () => []);
 vi.mock("../../lib/report/runs", () => ({ reportLines }));
+const solutionLines = vi.fn<Read>(async () => []);
+vi.mock("../../lib/solutions/lines", () => ({ solutionLines }));
 vi.mock("../../lib/bank/words", () => ({ loadFactWords: async () => ({ label: () => null }) }));
 
 const stockApplies = vi.fn<Read>(async () => true);

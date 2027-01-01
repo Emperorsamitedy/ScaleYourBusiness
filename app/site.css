@@ -488,6 +488,26 @@ main.st-screen a.st-tile-go:not(.quiet):is(:hover, :active) {
   margin-top: 6px;
   font-size: 13px;
 }
+/* The buttons or the text a finding means, outlined on the page itself. */
+.st-shots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 8px;
+}
+.st-shots > p {
+  flex: 0 0 100%;
+  margin: 0;
+}
+.st-shots > img {
+  display: block;
+  width: auto;
+  max-width: min(100%, 300px);
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 4px);
+}
 .st-say {
   display: grid;
   gap: 12px;

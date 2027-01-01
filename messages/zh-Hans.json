@@ -136,7 +136,12 @@
       "putAway": "不再提醒我 {name}",
       "summary": "您的每周摘要已于 {date} 发送",
       "summaryNew": "您的每周摘要已发送",
-      "plan": "{count, plural, other {# 个营销计划等您处理}}"
+      "plan": "{count, plural, other {# 个营销计划等您处理}}",
+      "solving": "{count, plural, other {# 项发现可以继续处理}}",
+      "solvingAsking": "有问题问您：{title}",
+      "solvingReady": "计划可以开始了：{title}",
+      "latest": "最近发生的事",
+      "history": "在历史记录中查看全部"
     },
     "place": {
       "decisions": "决定"
@@ -969,7 +974,8 @@
       "measured": "已测量",
       "measuredTitle": "在您的网站上测量所得，而非主观判断",
       "summary": "摘要",
-      "facts": "依据"
+      "facts": "依据",
+      "change": "修改"
     },
     "recs": {
       "none": "暂无建议：数据尚不足以支持",
@@ -1061,7 +1067,64 @@
       "update": "更新报告",
       "share": "分享"
     },
-    "more": "{count, plural, other {再显示 # 项}}"
+    "more": "{count, plural, other {再显示 # 项}}",
+    "solve": {
+      "refused": {
+        "gone": "您打开之后，这里已有变化。下面是现在的情况。",
+        "nothing": "请至少选一个，或写下您自己的想法。",
+        "long": "太长了，请写短一些。",
+        "unanswered": "请回答每个问题，或按“不确定”。",
+        "busy": "今天到此为止，请明天继续。",
+        "no_answer": "没有收到答复。您写的内容还在，请再按一次。",
+        "no_ai": "ScaleX 现在无法一起思考，请稍后再试。",
+        "full": "ScaleX 已记满了。请先收回一条。",
+        "failed": "没有成功，请再试一次。",
+        "unreachable": "您好像断网了。您写的内容还在。"
+      },
+      "pick": {
+        "title": "解决办法。喜欢的都可以选。",
+        "numbers": "看数字，或说不",
+        "thinking": "ScaleX 正在想解决办法…",
+        "own": "您自己的想法，或为什么不行",
+        "ownExample": "例如：发帖可以，但我暂时不想花钱做广告",
+        "go": "就按这个继续",
+        "going": "正在思考…",
+        "keep": "保持原样"
+      },
+      "ask": {
+        "title": "{count, plural, other {先回答 # 个问题}}",
+        "unsure": "不确定",
+        "ownLabel": "用您自己的话回答",
+        "own": "或用您自己的说法",
+        "go": "制定计划",
+        "going": "正在制定计划…"
+      },
+      "back": "更改我的选择",
+      "plan": {
+        "scalex": "由 ScaleX 来做",
+        "you": "由您来做",
+        "waits": "已做好，去看看",
+        "cant": "ScaleX 无法开始这一步：",
+        "retry": "再试一次",
+        "open": "打开操作的页面",
+        "done": "已解决，每一步都完成了。",
+        "started": "进行中。做完的请打勾。",
+        "ready": "您的计划已准备好。",
+        "starting": "正在开始…",
+        "start": "开始这个计划",
+        "drop": "停止这个计划",
+        "safe": "这不会发布任何东西，也不会花钱。两者之前 ScaleX 都会再问您。"
+      },
+      "picked": "您选了：",
+      "another": "换一种办法",
+      "elsewhere": "上一份报告中仍在进行的",
+      "tag": {
+        "asking": "有问题问您",
+        "ready": "计划已备好",
+        "started": "进行中",
+        "done": "已解决"
+      }
+    }
   },
   "charts": {
     "panel": {
@@ -2310,7 +2373,11 @@
         "supersededYou": "您修改了一个数字",
         "supersededMany": "{count, plural, other {更新了 # 个数字}}",
         "report": "报告已完成",
-        "reportWriting": "报告生成中"
+        "reportWriting": "报告生成中",
+        "chosen": "您选择了解决办法",
+        "began": "您开始了一个计划",
+        "solved": "已解决",
+        "aside": "您搁置了它"
       },
       "more": "{count, plural, other {另有 # 项}}",
       "kept": "旧数字仍然保留。",
@@ -2338,6 +2405,18 @@
           "waiting": "等待中"
         },
         "waiting": "{count, plural, other {还有 # 项在等待}}"
+      }
+    },
+    "needs": {
+      "of": "第 {at} 项，共 {total} 项",
+      "open": "打开",
+      "next": "下一项",
+      "kind": {
+        "decisions": "等您说行或不行",
+        "solving": "您已开始解决这一项",
+        "fixing": "有一处已停止读取",
+        "support": "有人在等回复",
+        "plan": "您的营销计划"
       }
     }
   },
@@ -6985,6 +7064,7 @@
     },
     "pickN": "选择 {count} 个选项，并排比较。",
     "pickOne": "再选一个选项，即可并排比较。",
+    "numbers": "查看数字",
     "side": {
       "label": "{days} 天内",
       "title": "每个选项可能带来什么",
@@ -7006,7 +7086,6 @@
       "needs": "需要 {list}"
     },
     "headNone": "{total} 个营销活动想法中，还没有一个可以测算",
-    "headSome": "{total} 个营销活动想法中，有 {priced} 个可以测算",
     "whisker": {
       "caption": "预期利润，从低到高 · 方块表示最坏情况",
       "currencies": "这些选项使用不止一种货币，所以不能共用一条坐标轴。我不会在货币之间换算。",
@@ -7104,7 +7183,6 @@
       "assumption": "这些区间假设：价格每变动 {one}，{kind, select, service {预约数} other {销量}}会反向变动 {low} 到 {high}：这是针对您这类企业的规划假设，不是测量结果。盈亏平衡点不做任何假设。",
       "profitTitle": "每个价格的分布范围",
       "caption": "利润变化（{period}），从低到高 · 方块表示最坏情况",
-      "cantDraw": "暂时还画不出利润：需要知道交付一{kind, select, service {次预约} other {笔销售}}的成本。<link>添加</link>。",
       "pickChange": "选择一个价格变化，看看它的影响。",
       "refused": "未模拟：{why}。",
       "unreadable": "这不是我能读懂的价格。",
@@ -7133,9 +7211,20 @@
         "costUnknown": "交付成本未知"
       },
       "perOrder": "单件成本中未包括：{list}。{count, plural, other {这些费用}}按订单而不是按件支付，而一个订单可以包含多件。如果一笔销售就是一个订单，涨价可能比显示的多少掉几笔销售，降价则需要多卖几笔。",
-      "head": {
-        "lose": "{price} 在流失少于 {count} 笔{kind, select, service {预约} other {销售}}时划算",
-        "win": "{price} 在多赢得超过 {count} 笔{kind, select, service {预约} other {销售}}时划算"
+      "first": {
+        "sure": "先做这个：把 {name} 的价格从 {price} 改为 {next}",
+        "maybe": "值得一试：把 {name} 的价格从 {price} 改为 {next}",
+        "keep": "{name} 保持 {price} 不变",
+        "missing": "我可以为 {name} 找到最赚钱的价格",
+        "keepWhy": "我试算了从 {low} 到 {high} 的所有价格，没有哪个看起来能让您明显多赚。",
+        "need": "我需要先知道：",
+        "needs": {
+          "unit_cost": "{kind, select, service {每次服务的成本} other {每件的成本}}",
+          "volume": "{kind, select, service {您的预约} other {您每月卖出多少}}"
+        },
+        "assumed": "客户对新价格的反应，是我按您这类企业做的假设，还没有人实际测量过。",
+        "most": "在您出售的所有项目中，这一项改价最有可能多赚。",
+        "compare": "与其他价格比较"
       }
     },
     "adsMeasured": "{name} · 最近 {window} 天中有 {days} 天有测量数据",
@@ -7145,6 +7234,22 @@
       "ESTIMATED": "估计",
       "STATED": "由您提供",
       "ASSUMED": "假设"
+    },
+    "first": {
+      "plan": {
+        "sure": "先做这个：{title}",
+        "maybe": "值得先试试：{title}",
+        "none": "目前我能试算的方案里，没有哪个看起来能让您多赚"
+      },
+      "ofThese": "其中收益最高"
+    },
+    "plain": {
+      "more": "{period}预计能让您多赚 {amount}。",
+      "either": "{period}可能多赚 {gain}，也可能少赚 {loss}。",
+      "less": "{period}预计会少赚 {amount}。",
+      "same": "您的利润几乎不会变化。",
+      "missing": "我还说不准它能让您赚多少。",
+      "days": "未来 {days} 天"
     }
   },
   "stock": {
@@ -8850,7 +8955,7 @@
       "notRun": {
         "title": "您的网站还没有检查过"
       },
-      "notBuilt": "仅限测量。根据截图评判设计（site-audit §{section}，视觉层）尚未构建：不会截图，也不会询问模型。",
+      "notBuilt": "仅限测量。根据截图评判设计（site-audit §{section}，视觉层）尚未构建：不会询问模型。",
       "footFix": "每项修复都需您批准。Lex 从不更改结账页面，只会告诉您如何操作。",
       "never": {
         "reads": "像访客一样读取公开页面，使用与其他所有网站读取相同的受保护抓取程序。",
@@ -8954,6 +9059,14 @@
         "where": {
           "pages": "位置：{list}。",
           "links": "{count, plural, other {链接指向：{list}。}}"
+        },
+        "shot": {
+          "all": "红框标出的就是，画面为手机上看到的样子。",
+          "some": "红框标出了 {count} 处中的 {shown} 处，画面为手机上看到的样子。",
+          "names": "具体是：{list}。",
+          "altTap": "{count, plural, other {您的页面在手机上的一部分，红框标出 # 个按钮或链接}}",
+          "altText": "您的页面在手机上的一部分，红框标出难以看清的文字",
+          "name": "“{name}”"
         }
       }
     },
@@ -10247,7 +10360,8 @@
     },
     "ref": {
       "fact": "事实 {id}",
-      "report": "报告 {id}"
+      "report": "报告 {id}",
+      "solution": "解决办法 {id}"
     },
     "rate": {
       "some": "在 {concluded} 项已有结论的事项中批准了 {approved} 项（拒绝 {declined} 项，过期 {lapsed} 项；因您的限额搁置 {withheld} 项，不计入）= {rate}%",
@@ -11298,9 +11412,7 @@
       "assumeBand": "无论涨价还是降价，客户对这次调整的反应都如区间所示，其间其他一切不变。",
       "bandSource": "这是针对这类企业的规划假设，不是测量结果：还没有人测量过您的客户对价格调整的反应",
       "assumeFits": "额外的预约能排进预约簿。",
-      "assumeFitsSource": "您还没有告诉我您每周的接待能力，所以我无法把增量限制在您的空余容量内",
-      "headPick": "为 {name} 选择一个价格调整，看看它在流失多少的情况下仍然划算。",
-      "headNoPrice": "您的资料中还没有 {name} 的价格。"
+      "assumeFitsSource": "您还没有告诉我您每周的接待能力，所以我无法把增量限制在您的空余容量内"
     },
     "items": {
       "observed": "根据您已连接的账户测量",
@@ -17001,5 +17113,37 @@
       "unpriced": "{count, plural, other {# 行没有价格}}"
     },
     "rest": "{count, plural, other {之后还有 # 项}}"
+  },
+  "notes": {
+    "label": {
+      "note": "您告诉 ScaleX 的事",
+      "way": "您的做事方式"
+    },
+    "title": "告诉 ScaleX 一件事",
+    "kinds": "这是什么？",
+    "kind": {
+      "note": "一个事实或想法",
+      "way": "我的做事方式"
+    },
+    "ask": {
+      "note": "您想起的事，或一个新想法",
+      "way": "您喜欢怎么做",
+      "about": "关于这一点，ScaleX 应该知道的事"
+    },
+    "example": {
+      "note": "例如：隔壁的学校九月重新开学",
+      "way": "例如：先发十到二十个免费视频，再给最好的几个投广告",
+      "about": "例如：去年夏天我们试过，带来了三位客户"
+    },
+    "remembered": "想起了什么？告诉 ScaleX",
+    "keep": "记住这一条",
+    "kept": "已记住。ScaleX 从现在起会用到它。",
+    "told": "{count, plural, other {您告诉过 ScaleX # 件事}}",
+    "change": "修改",
+    "changeNamed": "修改：{words}",
+    "save": "保存",
+    "leave": "保持不变",
+    "remove": "收回",
+    "removeNamed": "收回：{words}"
   }
 }

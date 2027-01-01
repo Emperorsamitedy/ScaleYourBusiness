@@ -88,7 +88,13 @@ export function thinkingOff(model: SonnetModel): Anthropic.ThinkingConfigParam {
 
 /** The Sonnet sites that answer or draft, as opposed to the interviewer's pick. */
 export type SonnetAnswerSite =
-  "chat" | "content" | "support_answer" | "support_draft" | "creative_brief" | "review_reply";
+  | "chat"
+  | "content"
+  | "support_answer"
+  | "support_draft"
+  | "creative_brief"
+  | "review_reply"
+  | "solution";
 
 /**
  * What a Sonnet answer site sends, on any Sonnet.
@@ -119,6 +125,8 @@ export const SONNET_ANSWER: Readonly<
   creative_brief: { effort: "low", max_tokens: 12_000 },
   // Idea 45: one short public reply to a review.
   review_reply: { effort: "low", max_tokens: 1_600 },
+  // TASKS-TEDI 173: the ways under up to eight findings at once, the longest of its three answers.
+  solution: { effort: "low", max_tokens: 5_000 },
 };
 
 /**

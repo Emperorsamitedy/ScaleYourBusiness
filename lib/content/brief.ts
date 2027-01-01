@@ -63,6 +63,8 @@ import { logSafeError } from "../core/log-safe";
 import { rulesBlock } from "../marketing/knowledge";
 import type { MarketingRule } from "../marketing/knowledge";
 import { rulesFor } from "../marketing/knowledge-load";
+import { waysBlock } from "../notes/prompt";
+import { waysOfWorking } from "../notes/store";
 import { addressIn } from "../presence/detect";
 import { ModelRefusalError, readAnswer, textOf } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
@@ -323,6 +325,8 @@ export interface GatheredSources {
   borrowed: Borrowed[];
   /** The owner's 13.5 boundaries, verbatim. */
   boundaries: string[];
+  /** How the owner said they do things (lib/notes), in their words. */
+  ways?: string[];
   campaign: string;
   goal_id: string | null;
   niche_read_id: string | null;
@@ -674,6 +678,7 @@ export async function gatherBriefSources(
     sources,
     borrowed,
     boundaries: card.boundaries,
+    ways: await waysOfWorking(profileId),
     campaign: label,
     goal_id: goal?.goal_id ?? null,
     niche_read_id: read?.id ?? null,
@@ -828,6 +833,7 @@ export function renderBriefPrompt(
         | "coming"
         | "niche_read_on"
         | "rules"
+        | "ways"
       >
     >,
 ): string {
@@ -857,6 +863,8 @@ export function renderBriefPrompt(
     for (const b of g.boundaries) lines.push(`- ${b}`);
     lines.push("");
   }
+  const ways = waysBlock(g.ways ?? []);
+  if (ways) lines.push(ways, "");
   if (g.product) {
     lines.push(`THE PRODUCT, unless the campaign names another: ${g.product}`, "");
   }

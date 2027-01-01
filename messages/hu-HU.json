@@ -136,7 +136,12 @@
       "putAway": "Erre ne emlékeztessen többet: {name}",
       "summary": "A heti összefoglalóját elküldtük: {date}",
       "summaryNew": "A heti összefoglalóját elküldtük",
-      "plan": "{count, plural, one {A marketingterv Önre vár} other {# marketingterv vár Önre}}"
+      "plan": "{count, plural, one {A marketingterv Önre vár} other {# marketingterv vár Önre}}",
+      "solving": "{count, plural, one {# megállapítással lehet továbblépni} other {# megállapítással lehet továbblépni}}",
+      "solvingAsking": "Kérdés Önhöz: {title}",
+      "solvingReady": "Indulhat a terve: {title}",
+      "latest": "Mi történt legutóbb",
+      "history": "Az egész az Előzményekben"
     },
     "place": {
       "decisions": "Döntések"
@@ -969,7 +974,8 @@
       "measured": "mért",
       "measuredTitle": "Az Ön oldalán mérve, nem megítélve",
       "summary": "Összefoglaló",
-      "facts": "Miből derült ki"
+      "facts": "Miből derült ki",
+      "change": "Módosítás"
     },
     "recs": {
       "none": "Még nincs ajánlás: a számok egyet sem támasztanak alá",
@@ -1061,7 +1067,64 @@
       "update": "Jelentés frissítése",
       "share": "Megosztás"
     },
-    "more": "{count, plural, one {Még # megjelenítése} other {Még # megjelenítése}}"
+    "more": "{count, plural, one {Még # megjelenítése} other {Még # megjelenítése}}",
+    "solve": {
+      "refused": {
+        "gone": "Ez továbblépett, mióta megnyitotta. Így áll most.",
+        "nothing": "Válasszon legalább egyet, vagy írja le a saját ötletét.",
+        "long": "Ez túl hosszú. Írja le rövidebben.",
+        "unanswered": "Válaszoljon minden kérdésre, vagy nyomja meg: „Nem tudom”.",
+        "busy": "Mára ennyi elég. Holnap folytathatja.",
+        "no_answer": "Nem jött válasz. Amit írt, megmaradt: nyomja meg újra.",
+        "no_ai": "A ScaleX most nem tud együtt gondolkodni Önnel. Próbálja meg később.",
+        "full": "A ScaleX ennél többet nem tud megjegyezni. Előbb vonjon vissza valamit.",
+        "failed": "Ez nem sikerült. Próbálja újra.",
+        "unreachable": "Úgy tűnik, nincs internet. Amit írt, megmaradt."
+      },
+      "pick": {
+        "title": "Így oldható meg. Jelölje be mindet, ami tetszik.",
+        "numbers": "A számok, vagy mondjon nemet",
+        "thinking": "A ScaleX megoldásokon gondolkodik…",
+        "own": "A saját ötlete, vagy hogy miért nem",
+        "ownExample": "Például: posztolni jó, de hirdetésre még nem akarok költeni",
+        "go": "Folytassuk ezzel",
+        "going": "Gondolkodom…",
+        "keep": "Maradjon úgy, ahogy volt"
+      },
+      "ask": {
+        "title": "{count, plural, one {Előbb egy kérdés} other {Előbb # kérdés}}",
+        "unsure": "Nem tudom",
+        "ownLabel": "A válasza, a saját szavaival",
+        "own": "vagy mondja el a maga módján",
+        "go": "Készüljön a terv",
+        "going": "Készül a terv…"
+      },
+      "back": "Mást választok",
+      "plan": {
+        "scalex": "Ezt a ScaleX csinálja",
+        "you": "Ezt Ön csinálja",
+        "waits": "Elkészült. Nézze meg",
+        "cant": "A ScaleX ezt nem tudta elindítani:",
+        "retry": "Próbálja újra",
+        "open": "Megnyitás ott, ahol elvégezheti",
+        "done": "Megoldva. Minden lépés kész.",
+        "started": "Folyamatban. Pipálja ki, amit megtett.",
+        "ready": "Kész a terve.",
+        "starting": "Indul…",
+        "start": "Terv indítása",
+        "drop": "Terv leállítása",
+        "safe": "Ettől még semmi nem jelenik meg és semmi nem kerül pénzbe. A ScaleX mindkettő előtt újra megkérdezi."
+      },
+      "picked": "Ezt választotta:",
+      "another": "Másképp oldanám meg",
+      "elsewhere": "Folyamatban egy korábbi jelentésből",
+      "tag": {
+        "asking": "kérdés vár Önre",
+        "ready": "kész a terv",
+        "started": "folyamatban",
+        "done": "megoldva"
+      }
+    }
   },
   "charts": {
     "panel": {
@@ -2310,7 +2373,11 @@
         "supersededYou": "Ön módosított egy számot",
         "supersededMany": "{count, plural, one {# szám frissítve} other {# szám frissítve}}",
         "report": "Elkészült egy jelentés",
-        "reportWriting": "Készül egy jelentés"
+        "reportWriting": "Készül egy jelentés",
+        "chosen": "Ön megoldást választott",
+        "began": "Ön elindított egy tervet",
+        "solved": "Megoldva",
+        "aside": "Ön félretette"
       },
       "more": "és még {count, plural, one {#} other {#}}",
       "kept": "A régi számok megmaradnak.",
@@ -2338,6 +2405,18 @@
           "waiting": "Vár"
         },
         "waiting": "{count, plural, one {# még vár} other {# még vár}}"
+      }
+    },
+    "needs": {
+      "of": "{at} / {total}",
+      "open": "Megnyitás",
+      "next": "Következő",
+      "kind": {
+        "decisions": "Az Ön igenjére vagy nemjére vár",
+        "solving": "Ennek Ön már nekilátott",
+        "fixing": "Valamit már nem tudunk olvasni",
+        "support": "Valaki válaszra vár",
+        "plan": "Az Ön marketingterve"
       }
     }
   },
@@ -6985,6 +7064,7 @@
     },
     "pickN": "Válasszon {count} lehetőséget, hogy egymás mellett összehasonlítsa őket.",
     "pickOne": "Válasszon még egy lehetőséget, hogy egymás mellett összehasonlítsa őket.",
+    "numbers": "Mutassa a számokat",
     "side": {
       "label": "{days} nap alatt",
       "title": "Mit hozhatnak az egyes lehetőségek",
@@ -7006,7 +7086,6 @@
       "needs": "szükséges: {list}"
     },
     "headNone": "{total} kampányötletéből még egyik sem számszerűsíthető",
-    "headSome": "{total} kampányötletéből {priced} számszerűsíthető",
     "whisker": {
       "caption": "Várható nyereség, alacsonytól magasig · a négyzet a legrosszabb eset",
       "currencies": "A lehetőségek több pénznemben vannak, ezért nem osztozhatnak egy tengelyen. Pénznemek között nem váltok át.",
@@ -7104,7 +7183,6 @@
       "assumption": "A sávok azt feltételezik, hogy az ár minden {one} változására a {kind, select, service {foglalások} other {eladások}} {low}: {high} része az ellenkező irányba mozdul; ez tervezési feltételezés az Önéhez hasonló vállalkozásokra, nem mérés. A fedezeti pont semmit sem feltételez.",
       "profitTitle": "Az egyes árak szórása",
       "caption": "Nyereségváltozás {period}, alacsonytól magasig · a négyzet a legrosszabb eset",
-      "cantDraw": "A nyereség még nem rajzolható meg: ehhez tudni kell, mennyibe kerül Önnek egy {kind, select, service {foglalás} other {eladás}} teljesítése. <link>Adja meg</link>.",
       "pickChange": "Válasszon egy árváltozást, hogy lássa a hatását.",
       "refused": "Nincs szimulálva: {why}.",
       "unreadable": "Ezt az árat nem tudom értelmezni.",
@@ -7133,9 +7211,20 @@
         "costUnknown": "a teljesítés költsége nem ismert"
       },
       "perOrder": "Nem része az egy darabra jutó költségnek: {list}. {count, plural, one {Ezt} other {Ezeket}} rendelésenként fizeti, nem darabonként, és egy rendelésben több darab is lehet. Ahol egy eladás egy rendelés, ott egy áremelés valamivel több eladást veszíthet, mint amennyi látszik, egy árcsökkentéshez pedig valamivel több eladás kell.",
-      "head": {
-        "lose": "{price} megéri, ha {count} {kind, select, service {foglalásnál} other {eladásnál}} kevesebbet veszít",
-        "win": "{price} megéri, ha {count} {kind, select, service {foglalásnál} other {eladásnál}} többet nyer"
+      "first": {
+        "sure": "Ezt tegye meg először: {name} ára legyen {next} a mostani {price} helyett",
+        "maybe": "Érdemes kipróbálni: {name} ára legyen {next} a mostani {price} helyett",
+        "keep": "{name}: maradjon {price} az ára",
+        "missing": "Meg tudom keresni azt az árat, amely a legtöbbet hozza: {name}",
+        "keepWhy": "Minden árat kiszámoltam {low} és {high} között, és egyik sem hozna érezhetően többet Önnek.",
+        "need": "Ehhez először tudnom kell:",
+        "needs": {
+          "unit_cost": "{kind, select, service {mennyibe kerül Önnek egy alkalom} other {mennyibe kerül Önnek egy darab}}",
+          "volume": "{kind, select, service {a foglalásai} other {hány darabot ad el havonta}}"
+        },
+        "assumed": "Az, hogy az ügyfelei hogyan reagálnak egy új árra, az én feltevésem egy ilyen vállalkozásnál. Ezt még senki sem mérte meg.",
+        "most": "Mindabból, amit kínál, ennél hozhat a legtöbbet egy új ár.",
+        "compare": "Összevetem más árakkal"
       }
     },
     "adsMeasured": "{name} · az utolsó {window} napból {days} napon mérve",
@@ -7145,6 +7234,22 @@
       "ESTIMATED": "becslés",
       "STATED": "Öntől",
       "ASSUMED": "feltételezés"
+    },
+    "first": {
+      "plan": {
+        "sure": "Ezt tegye meg először: {title}",
+        "maybe": "Ezt érdemes először kipróbálni: {title}",
+        "none": "Most semmi sem tűnik olyannak, ami többet hozna Önnek"
+      },
+      "ofThese": "Ezek közül ez hozza a legtöbbet"
+    },
+    "plain": {
+      "more": "Ez várhatóan ennyivel több nyereséget hoz Önnek {period}: {amount}.",
+      "either": "Ez {period} akár {gain} többletnyereséget is hozhat, de az is lehet, hogy {loss} összeggel kevesebb marad.",
+      "less": "Ez várhatóan ennyivel csökkentené a nyereségét {period}: {amount}.",
+      "same": "Ez alig változtatna a nyereségén.",
+      "missing": "Azt még nem tudom megmondani, mennyit hozna Önnek.",
+      "days": "a következő {days} napban"
     }
   },
   "stock": {
@@ -8850,7 +8955,7 @@
       "notRun": {
         "title": "A weboldala még nincs ellenőrizve"
       },
-      "notBuilt": "Csak mérés. A dizájn képernyőképek alapján történő megítélése (site-audit, {section}. szakasz, a vizuális réteg) nincs megépítve: nem készül képernyőkép, és nem kérdezek modellt.",
+      "notBuilt": "Csak mérés. A dizájn képernyőképek alapján történő megítélése (site-audit, {section}. szakasz, a vizuális réteg) nincs megépítve: nem kérdezek modellt.",
       "footFix": "Minden javítás az Ön jóváhagyására vár. Lex a fizetési oldalt soha nem módosítja, hanem leírja, hogyan teheti meg.",
       "never": {
         "reads": "A nyilvános oldalakat látogatóként olvassa, ugyanazzal a védett letöltővel, mint minden más weboldal-olvasás.",
@@ -8954,6 +9059,14 @@
         "where": {
           "pages": "Hol: {list}.",
           "links": "{count, plural, one {A link ide visz: {list}.} other {A linkek ide visznek: {list}.}}"
+        },
+        "shot": {
+          "all": "Pirossal bekeretezve, ahogy egy telefon mutatja.",
+          "some": "Pirossal bekeretezve {shown} a {count} közül, ahogy egy telefon mutatja.",
+          "names": "Ezek azok: {list}.",
+          "altTap": "{count, plural, one {Az oldala egy része telefonon, # gomb vagy link pirossal bekeretezve} other {Az oldala egy része telefonon, # gomb vagy link pirossal bekeretezve}}",
+          "altText": "Az oldala egy része telefonon, a nehezen olvasható szöveg pirossal bekeretezve",
+          "name": "„{name}”"
         }
       }
     },
@@ -10247,7 +10360,8 @@
     },
     "ref": {
       "fact": "tény: {id}",
-      "report": "jelentés: {id}"
+      "report": "jelentés: {id}",
+      "solution": "megoldás: {id}"
     },
     "rate": {
       "some": "Lezárva: {concluded}, ebből jóváhagyva: {approved} (elutasítva: {declined}, lejárt: {lapsed}; a korlátai miatt visszatartva, nem számolva: {withheld}) = {rate}%",
@@ -11298,9 +11412,7 @@
       "assumeBand": "Az ügyfelek úgy reagálnak erre a változásra, ahogy a sáv mutatja, emelésnél és csökkentésnél egyaránt, és közben semmi más nem változik.",
       "bandSource": "tervezési feltételezés az ilyen fajta vállalkozásokra, nem mérés: azt, hogyan reagálnak az ügyfelei egy árváltozásra, még senki sem mérte",
       "assumeFits": "A további foglalások beférnek a naptárba.",
-      "assumeFitsSource": "nem adta meg a heti kapacitását, így a nyereséget nem tudom a meglévő szabad helyekhez igazítani",
-      "headPick": "Válasszon egy árváltozást ehhez: {name}, hogy lássa, mennyit veszíthet úgy, hogy még megtérüljön.",
-      "headNoPrice": "{name}: még nincs ára a profilján."
+      "assumeFitsSource": "nem adta meg a heti kapacitását, így a nyereséget nem tudom a meglévő szabad helyekhez igazítani"
     },
     "items": {
       "observed": "az összekapcsolt fiókjából mérve",
@@ -17001,5 +17113,37 @@
       "unpriced": "{count, plural, one {# tételnek nincs ára} other {# tételnek nincs ára}}"
     },
     "rest": "{count, plural, one {Ezután még #} other {Ezután még #}}"
+  },
+  "notes": {
+    "label": {
+      "note": "Amit a ScaleX-nek elmondott",
+      "way": "Ahogyan Ön dolgozik"
+    },
+    "title": "Mondjon valamit a ScaleX-nek",
+    "kinds": "Mi ez?",
+    "kind": {
+      "note": "Tény vagy ötlet",
+      "way": "Ahogy én dolgozom"
+    },
+    "ask": {
+      "note": "Valami, ami eszébe jutott, vagy egy új ötlet",
+      "way": "Hogyan szereti csinálni",
+      "about": "Bármi, amit a ScaleX-nek erről tudnia kell"
+    },
+    "example": {
+      "note": "Például: a szomszéd iskola szeptemberben újra kinyit",
+      "way": "Például: előbb tíz-húsz ingyenes videó, aztán hirdetés a legjobbakra",
+      "about": "Például: tavaly nyáron kipróbáltuk, és három ügyfelet hozott"
+    },
+    "remembered": "Eszébe jutott valami? Mondja el a ScaleX-nek",
+    "keep": "Jegyezze meg",
+    "kept": "Megjegyezve. A ScaleX mostantól számol vele.",
+    "told": "{count, plural, one {# dolog, amit a ScaleX-nek elmondott} other {# dolog, amit a ScaleX-nek elmondott}}",
+    "change": "Módosítás",
+    "changeNamed": "Módosítás: {words}",
+    "save": "Mentés",
+    "leave": "Maradjon így",
+    "remove": "Visszavonás",
+    "removeNamed": "Visszavonás: {words}"
   }
 }

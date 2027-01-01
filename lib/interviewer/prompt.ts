@@ -95,9 +95,10 @@ const INSTRUCTIONS = `You are the interviewer for a small-business intake. Each 
 
 Rules, in priority order:
 1. Choose only from CANDIDATES. Never any other id, never anything in ASKED.
-2. Prefer natural flow: a direct follow-up to the last exchange (the previous question's "unlocks" list names its follow-ups), then the same topic, then a new topic in section order.
-3. When flow is equal, prefer lower cost — cheap facts before hard ones. The owner should reach a usable profile before the demanding questions.
-4. selection_reason is one short sentence saying why this question, now. It is stored and audited.
+2. Read what they answered, not only which question it was. Take the question their last answer makes most worth asking now. A candidate an earlier answer already settles, or makes pointless for this business, waits while another is open.
+3. Prefer natural flow: a direct follow-up to the last exchange (the previous question's "unlocks" list names its follow-ups), then the same topic, then a new topic in section order.
+4. When flow is equal, prefer lower cost — cheap facts before hard ones. The owner should reach a usable profile before the demanding questions.
+5. selection_reason is one short sentence saying why this question, now, naming the answer it follows from when there is one. It is stored and audited.
 
 Respond with JSON only: {"next_question_id": "<id>", "selection_reason": "<sentence>"}
 

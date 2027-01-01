@@ -41,6 +41,20 @@ export function firstFit(fits: (step: number) => boolean, steps: number = BAR_FI
 }
 
 /**
+ * Whether what the bar holds stays inside its own room. Its scroll width alone
+ * doesn't say so: a last button that runs into the empty space at the bar's
+ * edge adds nothing to it, and on a phone the stop sat against the edge of the
+ * screen (2027-01-01).
+ */
+function inside(bar: HTMLElement): boolean {
+  if (bar.scrollWidth > bar.clientWidth + 1) return false;
+  const last = bar.lastElementChild?.getBoundingClientRect();
+  if (!last || last.width === 0) return true;
+  const edge = Number.parseFloat(getComputedStyle(bar).paddingRight) || 0;
+  return last.right <= bar.getBoundingClientRect().right - edge + 1;
+}
+
+/**
  * Folds the bar `ref` holds until its contents fit, and again whenever its
  * width or its words change. `live` is whether the bar is drawn at all: a
  * page outside the frame has none, and the next page inside it has a new one.
@@ -57,7 +71,7 @@ export function useBarFit(ref: RefObject<HTMLElement | null>, live: boolean): vo
       set(
         firstFit((step) => {
           set(step);
-          return bar.scrollWidth <= bar.clientWidth + 1;
+          return inside(bar);
         }),
       );
     };
@@ -76,10 +90,13 @@ export function useBarFit(ref: RefObject<HTMLElement | null>, live: boolean): vo
     width.observe(bar);
     const words = new MutationObserver(later);
     words.observe(bar, { childList: true, subtree: true, characterData: true });
+    // The page's own letters arrive after the first measure and are wider than the stand-ins.
+    document.fonts?.addEventListener("loadingdone", later);
     return () => {
       cancelAnimationFrame(frame);
       width.disconnect();
       words.disconnect();
+      document.fonts?.removeEventListener("loadingdone", later);
     };
   }, [ref, live]);
 }

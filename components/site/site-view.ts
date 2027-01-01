@@ -11,6 +11,7 @@ import type { PageSpeedResult } from "../../lib/site/audit/pagespeed";
 import type { SiteAuditView } from "../../lib/site/audit/view";
 import { NEVER_LINES } from "../../lib/site/audit/view";
 import { dayMonth, intlMoney, intlNumber } from "../../lib/i18n/format";
+import { intlTag } from "../../lib/i18n/locales";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
@@ -69,6 +70,56 @@ export function euroLine(e: EuroFigure, tr: Tr = EN(), locale: AppLocale = "en")
         }).format(m / 100)
       : intlMoney(m / 100, e.currency.toUpperCase(), 0, locale);
   return tr("audit.euroRange", { low: f(e.low_minor), high: f(e.high_minor) });
+}
+
+/** What is shown under a finding about buttons or text (TASKS-TEDI 176). */
+export interface MarksView {
+  /** Null when there are only names to say. */
+  caption: string | null;
+  shots: { src: string; width: number; height: number; alt: string }[];
+  names: string | null;
+}
+
+/**
+ * Pure: which buttons or which text a finding means: the cut-outs kept with
+ * the page it is about, and what the buttons say. Null for every other
+ * finding, and for a check made before pictures were kept.
+ */
+export function marksFor(
+  audit: Pick<SiteAuditView, "pages">,
+  f: SiteFinding,
+  tr: Tr = EN(),
+  locale: AppLocale = "en",
+): MarksView | null {
+  if (f.code !== "tap_targets" && f.code !== "contrast") return null;
+  const marks = audit.pages.find((p) => p.url === f.page_url)?.mobile?.pictures?.[f.code];
+  if (!marks) return null;
+  const shown = marks.shots.reduce((sum, s) => sum + s.marks, 0);
+  const count = f.evidence.value ?? shown;
+  const quoted = marks.names.map((n) => tr("audit.plain.shot.name", { name: n }));
+  return {
+    caption:
+      shown === 0
+        ? null
+        : shown < count
+          ? tr("audit.plain.shot.some", { shown, count })
+          : tr("audit.plain.shot.all"),
+    shots: marks.shots.map((s) => ({
+      src: s.src,
+      width: s.width,
+      height: s.height,
+      alt:
+        f.code === "tap_targets"
+          ? tr("audit.plain.shot.altTap", { count: s.marks })
+          : tr("audit.plain.shot.altText"),
+    })),
+    names:
+      quoted.length === 0
+        ? null
+        : tr("audit.plain.shot.names", {
+            list: new Intl.ListFormat(intlTag(locale), { type: "conjunction" }).format(quoted),
+          }),
+  };
 }
 
 /** The measured value of a finding, with its unit. */

@@ -9,18 +9,14 @@ import type {
   Catalog,
   Cell,
   OptionResult,
+  Range,
   SimInputs,
   SimOption,
   Unit,
 } from "../../lib/simulate/model";
-import {
-  SIM,
-  marginInput,
-  optionKey,
-  orderValueInput,
-  simulateOption,
-  valueText,
-} from "../../lib/simulate/model";
+import { SIM, marginInput, optionKey, orderValueInput, valueText } from "../../lib/simulate/model";
+import type { FirstPlan } from "../../lib/simulate/first";
+import { minorUnitExponent } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -138,14 +134,41 @@ export function shareSteps(): number[] {
   return out;
 }
 
-const priced = (r: OptionResult) => r.measures.revenue.status === "range";
+/**
+ * Pure: the screen's one display line: what to do first (TASKS-TEDI 179).
+ * With nothing worth doing it says so, and with nothing worked out yet it
+ * says that instead.
+ */
+export function headline(
+  first: FirstPlan | null,
+  results: readonly OptionResult[],
+  tr: Tr = ENGLISH_SIM().tr,
+): string {
+  if (first) return tr(`first.plan.${first.surety}`, { title: first.result.title });
+  const known = results.some((r) => r.measures.profit.status === "range");
+  return known ? tr("first.plan.none") : tr("headNone", { total: results.length });
+}
 
-/** Pure: the screen's one display line, from the real numbers. */
-export function headline(c: Catalog, x: SimInputs, tr: Tr = ENGLISH_SIM().tr): string {
-  const results = allOptions(c).map((o) => simulateOption(o, x));
-  const n = results.filter(priced).length;
-  if (n === 0) return tr("headNone", { total: results.length });
-  return tr("headSome", { priced: n, total: results.length });
+/**
+ * Pure: an expected profit in one plain sentence. The range is said whole,
+ * never its better end alone; the arithmetic stays behind a press.
+ */
+export function plainProfit(
+  cell: Cell,
+  currency: string,
+  period: string,
+  w: SimWords = ENGLISH_SIM(),
+): string {
+  const { tr, locale } = w;
+  if (cell.status !== "range") return tr("plain.missing");
+  const { low, high } = cell.range;
+  const unit = 10 ** minorUnitExponent(currency);
+  const amount = (r: Range) => valueText(r, "money", currency, r.low === r.high, locale);
+  const one = (v: number) => amount({ low: v, high: v });
+  if (Math.abs(low) < unit && Math.abs(high) < unit) return tr("plain.same");
+  if (low >= 0) return tr("plain.more", { amount: amount(cell.range), period });
+  if (high <= 0) return tr("plain.less", { amount: amount({ low: -high, high: -low }), period });
+  return tr("plain.either", { gain: one(high), loss: one(-low), period });
 }
 
 /* ── what a plan still needs from the owner (TASKS-TEDI 70) ── */
