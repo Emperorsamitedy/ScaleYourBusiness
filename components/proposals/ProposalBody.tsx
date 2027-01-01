@@ -143,7 +143,7 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
           <div>
             <dt>{t("card.limits")}</dt>
             <dd>
-              {limitLines(data.limits, tr).map((l) => (
+              {limitLines(data.limits, p, tr).map((l) => (
                 <span key={l} className="q-facts-line">
                   {l}
                 </span>

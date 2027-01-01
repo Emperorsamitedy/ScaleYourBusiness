@@ -24,6 +24,7 @@ export type PublishBlockCode =
   | "email"
   | "kind"
   | "channel"
+  | "severalPlatforms"
   | "connect"
   | "connectTikTok"
   | "tiktokNeedsVideo"

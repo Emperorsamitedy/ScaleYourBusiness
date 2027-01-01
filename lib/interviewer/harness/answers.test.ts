@@ -8,8 +8,11 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../../db";
 import { accounts, businessProfiles, fieldRecords, offers } from "../../../db/schema";
 import { loadBank } from "../../bank/loader";
+import { kindFor, wordsFor } from "../../core/own-words";
+import { readOwnersChoices } from "../../profile/choices";
 import { readCurrentField } from "../../profile/field-store";
 import type { ApplicableQuestion } from "../../resolver/applicability";
+import { applicableQuestions } from "../../resolver/applicability";
 import { answerQuestion } from "./answers";
 import { PERSONAS, rngFor } from "./personas";
 
@@ -151,6 +154,27 @@ describe("persona answers, by input type", () => {
       .from(offers)
       .where(eq(offers.profile_id, profileId));
     expect(spine.map((r) => r.id)).toContain(field?.value?.code);
+  });
+
+  it("an owner in own words keeps the words, and what they are nearest to opens what follows", async () => {
+    const owner = PERSONAS.find((p) => p.name === "own-words-groomer")!;
+    const sells = async () =>
+      (await applicableQuestions(profileId)).find((q) => q.writes_to === "identity.sells")!;
+    const asked = async (id: string) =>
+      (await applicableQuestions(profileId)).some((q) => q.id === id);
+    const pinned = owner.overrides["identity.sells"] as { words: string };
+    // With the words alone nothing says it is a service.
+    const alone = { ...owner.overrides, "identity.sells": { words: pinned.words } };
+    await answerQuestion(profileId, { ...owner, overrides: alone }, await sells(), rng);
+    expect(await asked("1.4.2.2")).toBe(false);
+
+    await answerQuestion(profileId, owner, await sells(), rng);
+    const facts = await readOwnersChoices(profileId, ["identity.sells"]);
+    expect(wordsFor("identity.sells", facts)).toBe(pinned.words);
+    expect(kindFor("identity.sells", facts)).toMatchObject({ code: "services", basis: "nearest" });
+    expect(await asked("1.4.2.2")).toBe(true);
+    // The words are there already, so they are not asked for.
+    expect(await asked("1.4a")).toBe(false);
   });
 
   it("file questions become an honest unknown, and a forced-unknown persona obeys allow_unknown: false", async () => {
