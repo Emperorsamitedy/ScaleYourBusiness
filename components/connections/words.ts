@@ -23,14 +23,6 @@ import { gives, joinSentences, labelList, parseTs } from "./patch";
 
 export { joinSentences, labelList };
 
-/** Pure: that it is connected, and what happens from now on only when that is true for this business. */
-export const connectedLine = (
-  connected: string,
-  now: string,
-  goesAhead: boolean,
-  locale: AppLocale,
-): string => joinSentences([connected, goesAhead ? now : ""], locale);
-
 /** Pure: a line of words as a sentence that others can follow. */
 export function sentence(words: string, locale: AppLocale): string {
   const first = words.charAt(0).toLocaleUpperCase(locale) + words.slice(1);

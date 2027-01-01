@@ -692,27 +692,6 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
     done: throughService("Facebook"),
   },
 
-  // With the service's own TikTok app. Nobody has confirmed its sign-in page's address.
-  tiktok_service: {
-    id: "tiktok_service",
-    steps: [
-      WORD_STEP,
-      step("sign_in", "tiktok.sign_in", NO_ADDRESS, {
-        then: "common.allow.then",
-        variants: [way("tiktok.sign_in.phone")],
-        devices: inTheApp(way("tiktok.sign_in.phone")),
-      }),
-      step("permissions", "posting.tt.permissions", NO_ADDRESS, {
-        ...AGREE,
-        name: "tiktok.permissions.name",
-        do: "tiktok.permissions.do",
-        variants: [way("tiktok.permissions.other")],
-        stuck: [trouble("tiktok.permissions.missing")],
-      }),
-    ],
-    done: throughService("TikTok"),
-  },
-
   tiktok_publish: {
     id: "tiktok_publish",
     steps: [

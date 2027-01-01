@@ -209,7 +209,6 @@ async function loadViews(
             "tiktok_publish",
             "instagram_service",
             "facebook_service",
-            "tiktok_service",
           ]),
         ),
       )

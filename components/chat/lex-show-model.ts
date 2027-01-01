@@ -212,13 +212,13 @@ export function writesIn(view: ShowingView): boolean {
 /* ── what is about to leave ── */
 
 export type ExactRow =
-  | { part: Exclude<ExactPart, "amount">; text: string; terms?: string }
+  | { part: Exclude<ExactPart, "amount">; text: string }
   | { part: "amount"; totals: Money[]; unpriced: number }
   /** Nobody stated a price: said, never shown as zero. */
   | { part: "amount"; totals: null };
 
 /** The day stands last, right above the button. */
-const EXACT_ORDER = ["to", "where", "subject", "text", "settings", "amount", "when"] as const;
+const EXACT_ORDER = ["to", "where", "subject", "text", "amount", "when"] as const;
 
 /** Pure: the exact parts as the bar lists them; one nobody stated has no row. */
 export function exactRows(exact: ShowExact | null): ExactRow[] {
@@ -231,11 +231,8 @@ export function exactRows(exact: ShowExact | null): ExactRow[] {
         ? [{ part, totals: null }]
         : [{ part, totals: a.totals, unpriced: a.unpriced }];
     }
-    const text = exact[part] ?? "";
-    if (text.trim() === "") return [];
-    return part === "settings" && exact.terms
-      ? [{ part, text, terms: exact.terms }]
-      : [{ part, text }];
+    const text = exact[part];
+    return text === null || text.trim() === "" ? [] : [{ part, text }];
   });
 }
 

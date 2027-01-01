@@ -60,8 +60,8 @@ const CHANGE_INPUTS = [
   "Set the reply time to 4 hours please",
 ] as const;
 const DISCOVERY_INPUT = [
-  "THE BUSINESS, IN THE OWNER'S OWN WORDS:",
-  "- what it does: a small independent sourdough bakery and coffee counter",
+  "THE BUSINESS:",
+  '- what it does: "a small independent sourdough bakery and coffee counter"',
   "- what it sells: sourdough loaves, pastries, filter coffee",
   "- country: Hungary (Szeged)",
   "",

@@ -495,7 +495,11 @@
       "estimate": "C’est une estimation",
       "estimated": "Marqué comme estimation",
       "which": "Que vouliez-vous dire ?",
-      "unreadable": "Ce n’est pas lisible comme un chiffre. Utilisez des chiffres, avec une virgule ou un point pour les décimales."
+      "unreadable": "Ce n’est pas lisible comme un chiffre. Utilisez des chiffres, avec une virgule ou un point pour les décimales.",
+      "range": "C’est une fourchette. Quel chiffre unique est le plus proche ?",
+      "other_period": "C’est pour une autre période. Combien est-ce pour celle demandée ici ?",
+      "condition": "Cela dépend de quelque chose. Combien est-ce la plupart du temps ?",
+      "unread": "Je ne peux pas lire les mots pour le moment. Écrivez-le en chiffres."
     },
     "typed": {
       "reading": "Lecture de votre réponse…",
@@ -516,6 +520,16 @@
       "names": "Vous avez cité ces noms. Cochez ceux que vous voulez aussi dans votre liste. Vos mots sont gardés dans tous les cas."
     },
     "own": {
+      "nearest": "Le plus proche dans la liste : {value}",
+      "nearestYours": "Vos mots : {words}.",
+      "nearestYes": "C’est ça",
+      "nearestChange": "Changer",
+      "nearestChangeLabel": "Changer ce qui s’en rapproche le plus",
+      "nearestNo": "Pas tout à fait",
+      "nearestPick": "Qu’est-ce qui se rapproche le plus de « {words} » ?",
+      "nearestOpen": "Le plus proche dans la liste : pas encore choisi",
+      "nearestChoose": "Choisir",
+      "nearestNone": "C’est noté. Vos propres mots restent tels quels.",
       "placeholder": "Ou écrivez votre propre réponse",
       "choose": "Écrire ma propre réponse",
       "keep": "Garder mes mots",
@@ -826,7 +840,8 @@
       "print": "Imprimer / PDF"
     },
     "fact": {
-      "notInSnapshot": "absent de cet instantané"
+      "notInSnapshot": "absent de cet instantané",
+      "withheld": "dans les mots du propriétaire, non partagé"
     },
     "panel": {
       "prior": "Rapport précédent : {date}",
@@ -1395,11 +1410,14 @@
         "lost": "Vos publicités ont coûté {amount} de plus que leur gain{losing, plural, =0 {} one {, # sur {total} perd de l’argent} many {, # sur {total} perdent de l’argent} other {, # sur {total} perdent de l’argent}}",
         "losing": "Publicités : {losing, plural, one {# sur {total} perd de l’argent} many {# sur {total} perdent de l’argent} other {# sur {total} perdent de l’argent}}",
         "unknown": "La rentabilité de vos publicités dépend de votre marge",
+        "uncounted": "La rentabilité de vos publicités dépend d’un coût que je ne peux pas encore compter",
         "even": "Aucune de vos publicités ne perd d’argent",
         "answer": "Indiquer votre marge à Lex",
+        "answerCost": "Indiquer ce coût à Lex",
         "next": "Essayer un changement sur le papier",
         "source": "{platform}, du {from} au {to}, ventes telles que la plateforme les compte.",
         "breaksEven": "se rembourse à {back}",
+        "breaksEvenFrom": "se rembourse à {back} au moins",
         "spentBack": "{spent} dépensés, {back} en retour",
         "rowLost": "{amount} perdus",
         "rowEarned": "{amount} gagnés",
@@ -1408,7 +1426,8 @@
           "more": "Peut recevoir plus",
           "leave": "À laisser ainsi",
           "early": "Trop tôt pour le dire",
-          "unknown": "Il faut votre marge"
+          "unknown": "Il faut votre marge",
+          "uncounted": "Il manque un coût de la vente"
         },
         "axis": "Ventes pour {spent} dépensés"
       }
@@ -1988,13 +2007,6 @@
       "title": "Propositions · ScaleX",
       "one": "Proposition · ScaleX"
     },
-    "tiktok": {
-      "settings": "Tout le monde peut voir la vidéo. Commentaires : {comments, select, on {oui} other {non}}. Duos : {duets, select, on {oui} other {non}}. Collages : {stitches, select, on {oui} other {non}}.",
-      "brand": "TikTok l’indique comme promotion de votre propre entreprise.",
-      "change": "Modifier",
-      "open": "Voir la vidéo et son texte",
-      "changed": "Ce post TikTok a changé. Rien n’a été approuvé. Ouvrez-le à nouveau pour le voir tel qu’il est maintenant."
-    },
     "module": "{module, select, marketing {marketing} sales {ventes} support {assistance} operations {opérations} finance {finance} team {équipe} diagnosis {rapport} conversation {issu d’une conversation} site {site web} crm {clients} content {publications} ads {publicités} alert_review {objectifs} benchmarks {entreprises similaires} bundles {lots} hours {horaires d’ouverture} payments {paiements} pipeline {affaires avec des entreprises} presence {site web et pages} reviews {avis} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Lecture de la file d’attente…",
     "notRecorded": "cette décision n’a pas été enregistrée",
@@ -2180,7 +2192,6 @@
       "noTime": "La valider enregistre votre accord à votre nom. Aucune heure n’est fixée, donc je ne l’exécuterai pas de moi-même."
     },
     "lapsed": "Vous l’avez validée, mais elle a expiré avant de pouvoir s’exécuter. Rien ne s’est exécuté.",
-    "practised": "C’était un simple entraînement : j’ai vérifié et je n’ai rien envoyé.",
     "card": {
       "when": "{day} à {clock}",
       "earlier": "plus tôt",
@@ -2672,8 +2683,7 @@
         "google_ads": "Lire vos campagnes. Les mettre en pause et modifier les budgets si vous validez",
         "email_campaign": "Envoyer les e-mails de campagne que vous validez",
         "instagram_service": "Publier ce que vous validez. Lire les résultats de chaque post",
-        "facebook_service": "Publier ce que vous validez. Lire les résultats de chaque post",
-        "tiktok_service": "Publier les vidéos que vous validez. Lire les résultats de chacune"
+        "facebook_service": "Publier ce que vous validez. Lire les résultats de chaque post"
       },
       "may": {
         "meta_ads": "Peut créer et mettre en pause des publicités et modifier les budgets, avec votre accord à chaque fois",
@@ -2686,8 +2696,7 @@
         "google_ads": "Lit vos campagnes. Peut les mettre en pause et modifier les budgets, avec votre accord à chaque fois",
         "email_campaign": "Peut envoyer des e-mails de campagne, avec votre accord à chaque fois",
         "instagram_service": "Peut publier, avec votre accord à chaque fois. Lit les résultats de chaque post",
-        "facebook_service": "Peut publier, avec votre accord à chaque fois. Lit les résultats de chaque post",
-        "tiktok_service": "Peut publier des vidéos, avec votre accord à chaque fois. Lit les résultats de chacune"
+        "facebook_service": "Peut publier, avec votre accord à chaque fois. Lit les résultats de chaque post"
       }
     },
     "need": {
@@ -3079,10 +3088,6 @@
         },
         "facebook_service": {
           "a": "ScaleX peut publier sur votre Page Facebook et demander à Facebook de retirer ces publications."
-        },
-        "tiktok_service": {
-          "a": "ScaleX peut publier sur votre compte TikTok les vidéos que vous validez. Tout le monde peut les voir.",
-          "b": "ScaleX ne peut pas supprimer ces publications. Vous seul le pouvez, dans l’application TikTok."
         }
       },
       "limit": {
@@ -3882,10 +3887,6 @@
       "facebook_service": {
         "gives": "Les posts que vous validez paraissent sur votre Page Facebook sans que vous l’ouvriez.",
         "ready": "un accès Facebook avec le contrôle total de votre Page."
-      },
-      "tiktok_service": {
-        "gives": "Les vidéos que vous validez paraissent sur TikTok sans que vous les importiez.",
-        "ready": "l’accès TikTok où les vidéos doivent paraître."
       }
     },
     "keyKind": {
@@ -3943,8 +3944,7 @@
         "own_app_meta_ads": "Désormais, les changements de publicités que vous validez sont faits pour vous.",
         "own_app_shopify_write": "Désormais, les changements de la boutique que vous validez sont faits pour vous.",
         "instagram_service": "Désormais, les posts que vous validez partent tout seuls.",
-        "facebook_service": "Désormais, les posts que vous validez partent tout seuls.",
-        "tiktok_service": "Désormais, les vidéos que vous validez partent toutes seules."
+        "facebook_service": "Désormais, les posts que vous validez partent tout seuls."
       }
     },
     "guides": {
@@ -5108,11 +5108,6 @@
             "expect": "La page du service de publication, avec les Pages que vous avez cochées.",
             "do": "Choisissez la Page de votre boutique et confirmez-la."
           }
-        },
-        "tt": {
-          "permissions": {
-            "expect": "Le nom du service de publication, le nom et la photo de votre compte, et ce qu’il demande."
-          }
         }
       }
     },
@@ -5283,16 +5278,15 @@
     "posting": {
       "connect": {
         "instagram": "Connecter Instagram",
-        "facebook": "Connecter la Page Facebook",
-        "tiktok": "Connecter TikTok"
+        "facebook": "Connecter la Page Facebook"
       },
       "who": {
         "instagram": "Vous vous connectez sur la page d’Instagram. ScaleX publie par Zernio, un service de publication qui travaille avec Instagram : c’est donc le nom de ce service qui y figure.",
-        "facebook": "Vous vous connectez sur la page de Facebook. ScaleX publie par Zernio, un service de publication qui travaille avec Facebook et qui y porte le nom Social Media Connector.",
-        "tiktok": "Vous vous connectez sur la page de TikTok. ScaleX publie par Zernio, un service de publication qui travaille avec TikTok : c’est donc le nom de ce service qui y figure."
+        "facebook": "Vous vous connectez sur la page de Facebook. ScaleX publie par Zernio, un service de publication qui travaille avec Facebook et qui y porte le nom Social Media Connector."
       },
       "connectedAs": "{platform} est connecté en tant que {who}.",
       "connected": "{platform} est connecté.",
+      "waits": "Les posts validés attendent que la publication soit activée dans ScaleX.",
       "cancelled": "Vous avez annulé sur la page de {platform}. Rien n’a été connecté.",
       "fact": {
         "as": "connecté en tant que",
@@ -5304,21 +5298,17 @@
       "disconnectAsk": "ScaleX cesse de publier sur {platform}. Les publications déjà en ligne restent.",
       "disconnected": {
         "instagram": "Déconnecté. ScaleX ne publie plus sur {platform}. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez le service de publication de la liste des apps.",
-        "facebook": "Déconnecté. ScaleX ne publie plus sur {platform}. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez Social Media Connector de la liste des apps.",
-        "tiktok": "Déconnecté. ScaleX ne publie plus sur {platform}. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez le service de publication de la liste des apps."
+        "facebook": "Déconnecté. ScaleX ne publie plus sur {platform}. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez Social Media Connector de la liste des apps."
       },
       "disconnecting": {
         "instagram": "Déconnecté. ScaleX ne publie plus sur {platform}. Zernio n’a pas encore confirmé que le compte y est retiré. ScaleX le redemande chaque jour jusqu’à ce que ce soit fait. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez le service de publication de la liste des apps.",
-        "facebook": "Déconnecté. ScaleX ne publie plus sur {platform}. Zernio n’a pas encore confirmé que le compte y est retiré. ScaleX le redemande chaque jour jusqu’à ce que ce soit fait. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez Social Media Connector de la liste des apps.",
-        "tiktok": "Déconnecté. ScaleX ne publie plus sur {platform}. Zernio n’a pas encore confirmé que le compte y est retiré. ScaleX le redemande chaque jour jusqu’à ce que ce soit fait. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez le service de publication de la liste des apps."
+        "facebook": "Déconnecté. ScaleX ne publie plus sur {platform}. Zernio n’a pas encore confirmé que le compte y est retiré. ScaleX le redemande chaque jour jusqu’à ce que ce soit fait. Pour retirer aussi l’accès de ce côté-là, ouvrez les réglages de {platform} et retirez Social Media Connector de la liste des apps."
       },
-      "portfolio": "Ma Page appartient à un portefeuille business chez Meta. Vous ne savez pas ? Laissez vide.",
+      "portfolio": "Ma Page appartient à un portefeuille business chez Meta",
       "otherWay": "Connecter sans Zernio",
-      "missing": "Saisissez <b>{word}</b> dans la case ci-dessus, et ce bouton fonctionnera.",
-      "makePage": "Créer une Page sur Facebook",
       "leftover": "Zernio garde encore une connexion à {platform}. Les posts passent désormais par votre propre connexion.",
       "reason": {
-        "start_here": "Commencez par le bouton de connexion dans la ligne de la plateforme. Rien n’a été envoyé.",
+        "start_here": "Commencez par le bouton de la ligne Instagram ou Facebook. Rien n’a été envoyé.",
         "signed_out": "Vous étiez déconnecté de ScaleX. Rien n’a été connecté. Appuyez sur le bouton pour recommencer.",
         "owner_only": "Seul un propriétaire peut donner ou retirer cette autorisation. Rien n’a été envoyé.",
         "word": "Le mot ne correspondait pas. Saisissez-le comme affiché, puis appuyez de nouveau sur le bouton.",
@@ -5328,21 +5318,18 @@
         "foreign": "Cette connexion a été lancée par une autre personne ou pour une autre entreprise. Recommencez à partir d’ici.",
         "not_finished": {
           "instagram": "La connexion s’est arrêtée avant la fin. Si Instagram a demandé un compte professionnel, changez d’abord le vôtre, puis recommencez.",
-          "facebook": "La connexion s’est arrêtée avant la fin. Recommencez et choisissez votre Page à la dernière étape.",
-          "tiktok": "La connexion s’est arrêtée avant la fin. Recommencez et continuez jusqu’à revenir dans ScaleX."
+          "facebook": "La connexion s’est arrêtée avant la fin. Recommencez et choisissez votre Page à la dernière étape."
         },
-        "no_pages": "Facebook n’a montré aucune Page que vous puissiez utiliser. Pas encore de Page ? Créez-en une sur facebook.com/pages/create, puis reconnectez-vous. Si la vôtre appartient à un portefeuille business chez Meta, cochez-le ci-dessous.",
+        "no_pages": "Facebook n’a montré aucune Page que vous puissiez utiliser. Si la vôtre appartient à un portefeuille business chez Meta, cochez-le ci-dessous et recommencez. Pas encore de Page ? Le guide de cette ligne indique quoi saisir.",
         "permissions": "Un élément dont ScaleX a besoin était désactivé. Recommencez et laissez tout activé.",
         "refused": {
           "instagram": "Instagram n’a pas connecté ce compte. Il doit être professionnel : vérifiez le vôtre, puis recommencez.",
-          "facebook": "Facebook n’a pas connecté la Page. La personne qui se connecte doit en avoir le contrôle total. Ensuite, recommencez.",
-          "tiktok": "TikTok n’a pas connecté ce compte. Recommencez et connectez-vous avec le compte où vos vidéos doivent paraître."
+          "facebook": "Facebook n’a pas connecté la Page. La personne qui se connecte doit en avoir le contrôle total. Ensuite, recommencez."
         },
-        "later": "La connexion n’est pas possible pour le moment. Rien n’a été connecté. Réessayez dans quelques minutes.",
-        "internal": "Un problème est survenu de notre côté. Rien n’a été connecté. Réessayez.",
-        "generic": "La connexion n’est pas allée au bout. Rien n’a été connecté. Réessayez.",
-        "not_open": "Cette connexion n’est pas ouverte à votre entreprise. Rien n’a été connecté. Utilisez l’autre connexion dans la ligne de la plateforme.",
-        "team": "Rien n’a été connecté. C’est à ScaleX de corriger ceci de son côté, et nous sommes prévenus. Réessayez plus tard.",
+        "later": "Zernio ne prend pas de connexion pour le moment. Rien n’a été connecté. Réessayez dans quelques minutes.",
+        "internal": "Un problème est survenu de notre côté. Rien n’a été connecté.",
+        "generic": "La connexion n’est pas allée au bout. Rien n’a été connecté.",
+        "team": "C’est à ScaleX de corriger ceci de son côté. Nous sommes prévenus.",
         "other_account": {
           "named": "C’est un autre compte {platform}. Connectez-vous en tant que {who}. Pour changer de compte, déconnectez d’abord.",
           "plain": "C’est un autre compte {platform}. Connectez-vous avec celui utilisé auparavant. Pour changer de compte, déconnectez d’abord."
@@ -5683,14 +5670,7 @@
       "meta": "Politique de confidentialité — ScaleX",
       "title": "Politique de confidentialité",
       "speakingHead": "Répondre à voix haute",
-      "speaking": "Lorsque vous appuyez sur « Parler », votre navigateur transforme votre voix en texte. Lorsque le navigateur peut le faire sur votre appareil, l’audio y reste. Sinon, c’est l’éditeur de votre navigateur qui s’en charge : dans Chrome, Google. ScaleX ne reçoit jamais l’audio et n’en stocke aucun. Seuls les mots que vous choisissez d’enregistrer, de demander ou d’envoyer sont sauvegardés, exactement comme si vous les aviez tapés, et rien n’est enregistré du seul fait de parler.",
-      "postingHead": "Instagram, Facebook et TikTok",
-      "postingWho": "Si vous connectez l’une de ces plateformes par notre service de publication, une société nommée Zernio (ZERNIO SOFTWARE SL, en Espagne) connecte votre compte et publie les posts que vous validez. Sinon, Zernio ne reçoit rien sur vous.",
-      "postingWhat": "Zernio reçoit les posts, images et vidéos que vous validez, le nom et l’identifiant du compte connecté, l’accès que lui donne Instagram, Facebook ou TikTok, un numéro d’identification de votre entreprise et les chiffres de chaque post, comme les vues et les mentions J’aime. Il s’en sert pour publier vos posts et nous envoyer les chiffres.",
-      "postingWhere": "Zernio indique que sa base de données principale est à Londres et que ses médias sont stockés en Europe de l’Ouest. Certaines des sociétés avec lesquelles il travaille sont ailleurs, par exemple aux États-Unis.",
-      "postingEnd": "Pour y mettre fin, appuyez sur « Déconnecter » dans « Plateformes connectées ». Zernio supprime alors l’accès et les chiffres du compte, et garde les posts déjà publiés, avec leurs photos et vidéos. Vous pouvez aussi retirer son accès dans les réglages d’Instagram, de Facebook ou de TikTok. Les posts déjà en ligne y restent.",
-      "postingPolicy": "Politique de confidentialité de Zernio",
-      "postingHelpers": "Les sociétés avec lesquelles Zernio travaille"
+      "speaking": "Lorsque vous appuyez sur « Parler », votre navigateur transforme votre voix en texte. Lorsque le navigateur peut le faire sur votre appareil, l’audio y reste. Sinon, c’est l’éditeur de votre navigateur qui s’en charge : dans Chrome, Google. ScaleX ne reçoit jamais l’audio et n’en stocke aucun. Seuls les mots que vous choisissez d’enregistrer, de demander ou d’envoyer sont sauvegardés, exactement comme si vous les aviez tapés, et rien n’est enregistré du seul fait de parler."
     },
     "notFound": {
       "title": "Page introuvable",
@@ -5725,6 +5705,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Est-ce exact ?",
+      "change": "Changer"
+    },
     "meta": {
       "title": "Comparé à des entreprises similaires · ScaleX"
     },
@@ -5798,7 +5782,8 @@
         "staff_cost_per_employee": "Salaire par an pour chaque employé"
       },
       "totals": "Les leurs sont des totaux pour toutes ces entreprises, grandes comprises, et non ceux d’une entreprise type."
-    }
+    },
+    "fromWords": "Lu dans vos propres mots"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6057,8 @@
       "weekOption": "Semaine {n} · {day}",
       "twelfth": "{item} (un douzième)",
       "signedRange": "{low} à {high}",
-      "chartLabel": "Les {weeks} prochaines semaines · solde à la fin de chaque semaine"
+      "chartLabel": "Les {weeks} prochaines semaines · solde à la fin de chaque semaine",
+      "part": "{item} (une part)"
     },
     "how": "Comment ça marche",
     "details": "Détails",
@@ -6146,7 +6132,8 @@
         "assumed": "Ce que Lex suppose"
       },
       "updateBalance": "Actualiser le solde",
-      "setMinimum": "Fixer un minimum"
+      "setMinimum": "Fixer un minimum",
+      "part": "{item} (une part)"
     }
   },
   "competitors": {
@@ -7247,7 +7234,8 @@
         "volume": "~{volume} {kind, select, service {réservations tous les {days} jours} other {ventes par mois}}",
         "volumeUnknown": "{kind, select, service {réservations} other {ventes}} inconnues",
         "cost": "coûte {cost} à fournir",
-        "costUnknown": "coût de fourniture inconnu"
+        "costUnknown": "coût de fourniture inconnu",
+        "soldWords": "compté comme toujours en vente ; vous avez écrit « {words} »"
       },
       "perOrder": "Non compris dans le coût unitaire : {list}. Vous {count, plural, one {le payez} many {les payez} other {les payez}} par commande, pas par pièce, et une commande peut contenir plusieurs pièces. Lorsqu’une vente correspond à une commande, une hausse peut faire perdre un peu plus de ventes qu’indiqué, et une baisse en demande un peu plus.",
       "first": {
@@ -7264,7 +7252,8 @@
         "assumed": "La réaction de vos clients à un nouveau prix est mon hypothèse pour une entreprise comme la vôtre. Personne ne l’a encore mesurée.",
         "most": "De tout ce que vous vendez, c’est ici qu’un nouveau prix peut rapporter le plus.",
         "compare": "Comparer avec d’autres prix"
-      }
+      },
+      "unreadCost": "{also, select, yes {Non compris non plus} other {Non compris}} dans le coût unitaire : {list}. Je ne sais pas à quelle fréquence vous {count, plural, one {le payez} many {les payez} other {les payez}}."
     },
     "adsMeasured": "{name} · mesurée sur {days} des {window} derniers jours",
     "basis": {
@@ -7865,7 +7854,6 @@
       "posted": "publié",
       "postedOn": "publié le {day}",
       "failed": "échec",
-      "practised": "entraînement",
       "withdrawn": "retiré"
     },
     "platform": {
@@ -7876,7 +7864,6 @@
       "approvedOff": "Validé, en attente de l’activation de la publication. Rien n’est publié d’ici là.",
       "goingOut": "Envoi en cours vers {platform}.",
       "live": "En ligne sur {platform}.",
-      "taken": "TikTok l’a reçu. Vérifiez dans l’application TikTok.",
       "withdrawn": "Retiré : supprimé de {platform}. Son enregistrement reste ici.",
       "propose": "Proposer la publication",
       "proposed": "C’est dans votre file, en attente de votre oui pour être publié.",
@@ -8253,6 +8240,8 @@
       "ask_for_the_sale": "vente"
     },
     "moving": {
+      "any": "{count, plural, one {# idée de vidéo est en hausse chez les petites entreprises cette semaine} many {# d’idées de vidéo sont en hausse chez les petites entreprises cette semaine} other {# idées de vidéo sont en hausse chez les petites entreprises cette semaine}}",
+      "near": "{count, plural, one {# idée de vidéo est en hausse dans un secteur proche du vôtre cette semaine} many {# d’idées de vidéo sont en hausse dans un secteur proche du vôtre cette semaine} other {# idées de vidéo sont en hausse dans un secteur proche du vôtre cette semaine}}",
       "trade": "{count, plural, one {# idée de vidéo est en hausse dans votre secteur cette semaine} many {# d’idées de vidéo sont en hausse dans votre secteur cette semaine} other {# idées de vidéo sont en hausse dans votre secteur cette semaine}}",
       "general": "{count, plural, one {# idée est en hausse dans les vidéos courtes cette semaine} many {# d’idées sont en hausse dans les vidéos courtes cette semaine} other {# idées sont en hausse dans les vidéos courtes cette semaine}}"
     }
@@ -8727,6 +8716,8 @@
         "moment": "Moment fort"
       },
       "scope": {
+        "any": "petites entreprises",
+        "near": "un secteur proche du vôtre",
         "trade": "votre secteur",
         "general": "vidéos courtes en général"
       },
@@ -9152,6 +9143,7 @@
       "unknown": "Pas encore connu"
     },
     "basis": {
+      "ownWords": "Vous l’avez écrit comme lieu de vente : « {quote} »",
       "connected": "Connecté pour publier.",
       "salesChannel": "L’un de vos canaux de vente passe par là.",
       "platforms": "Vous avez dit y vendre.",
@@ -9943,7 +9935,12 @@
       "noPrice": "aucune offre n’a encore de prix enregistré",
       "mixedCurrency": "le prix et le coût sont dans des devises différentes",
       "noCost": "aucun coût de revient n’est enregistré : la marge est donc inconnue plutôt que supposée",
-      "offerCurrency": "certaines offres ont un prix dans une autre devise que vos coûts, et je ne convertis pas d’une devise à l’autre"
+      "offerCurrency": "certaines offres ont un prix dans une autre devise que vos coûts, et je ne convertis pas d’une devise à l’autre",
+      "fixedRange": "vous avez écrit plusieurs nombres de fois pour {cost} : je ne peux donc pas le ramener au mois",
+      "fixedCondition": "la fréquence de {cost} dépend d’autre chose : je ne peux donc pas le ramener au mois",
+      "fixedUnreadable": "je ne comprends pas à quelle fréquence vous payez {cost} : je ne peux donc pas le ramener au mois",
+      "breakEvenWords": "je ne comprends pas à quelle fréquence vous payez {costs} : le seuil de rentabilité serait donc trop bas",
+      "fixedNotCounted": "certains coûts fixes n’ont pas de montant, pas de fréquence que je puisse compter, ou sont dans une autre devise : le seuil de rentabilité serait donc trop bas"
     },
     "formula": {
       "offerMargin": "(prix − coût de revient) ÷ prix × {hundred}",
@@ -9960,7 +9957,8 @@
       "aov": "chiffre d’affaires mensuel ÷ commandes mensuelles",
       "cpa": "dépenses publicitaires ÷ (commandes × ({one} − taux de réachat))",
       "roas": "chiffre d’affaires mensuel ÷ dépenses publicitaires mensuelles (global : tout le chiffre d’affaires rapporté à toutes les dépenses publicitaires, sans attribution)",
-      "blendedTakings": "Σ(marge de l’offre × prix × unités vendues) ÷ Σ(prix × unités vendues)"
+      "blendedTakings": "Σ(marge de l’offre × prix × unités vendues) ÷ Σ(prix × unités vendues)",
+      "fixedRead": "Σ(coût fixe ÷ fréquence en mois), la fréquence étant lue dans vos propres mots : {rows}"
     },
     "live": {
       "label": "Ce qu’il vous reste sur chaque vente",
@@ -9994,10 +9992,10 @@
     "margin_mismatch": "Vous m’avez dit que votre marge brute est d’environ {stated} %. Les prix et les coûts de vos offres donnent environ {computed} %.",
     "product_costs_nothing": "Vous m’avez dit que {which, select, several {{product} et d’autres produits ne vous coûtent} unnamed {un produit ne vous coûte} other {{product} ne vous coûte}} rien. Chaque vente compte alors comme du pur bénéfice. Si vous payez chaque pièce, dites-moi combien.",
     "revenue_vs_offers": "Vous m’avez dit que votre chiffre d’affaires est d’environ {stated} par mois. Les prix de vos offres multipliés par leurs volumes donnent environ {sum}.",
-    "costs_exceed_revenue": "Vos coûts mensuels s’élèvent à environ {total}, soit plus que les {revenue} qui rentrent, alors que le chiffre d’affaires est indiqué comme en croissance.",
+    "costs_exceed_revenue": "Vos coûts mensuels totalisent {least, select, yes {au moins} other {environ}} {total}, plus que les {revenue} qui rentrent, alors que {said, select, words {vous dites de votre chiffre d’affaires : « {words} »} other {le chiffre d’affaires est indiqué en hausse}}.",
     "inventory_without_supplier": "Vos produits ont un stock, mais je n’ai encore aucun fournisseur enregistré.",
     "channel_without_revenue": "Vous avez indiqué un canal de vente principal, mais il n’a pas encore de chiffre d’affaires associé.",
-    "key_person_undocumented": "Le service repose fortement sur une seule personne, et aucune procédure écrite n’existe encore.",
+    "key_person_undocumented": "{said, select, words {Sur qui pourrait reprendre le travail, vous avez dit : « {words} ». Il n’existe pas encore de procédures écrites.} other {Le service repose fortement sur une seule personne, et aucune procédure écrite n’existe encore.}}",
     "stage_vs_revenue": "Vous avez décrit l’entreprise comme une idée. Vous m’avez aussi dit que du chiffre d’affaires rentre déjà.",
     "launched_without_sales_answer": "Vous m’avez dit que l’entreprise est lancée. Votre réponse sur l’argent qui rentre indique encore qu’elle ne l’est pas.",
     "stale_financials": "Le chiffre d’affaires le plus récent dont je dispose a été observé il y a {days, plural, one {# jour} many {# jours} other {# jours}}.",
@@ -10101,7 +10099,6 @@
       "shopBundle": "Lot « {title} » créé dans Shopify à {price}, le prix plein des deux articles.",
       "shopMarkdown": "Prix de « {title} » baissé de {share} % dans Shopify ; l’ancien prix s’affiche comme prix barré.",
       "lapsedPost": "Je ne l’ai pas publié : c’était prévu pour le {day}. Proposez-le à nouveau s’il convient toujours.",
-      "lapsedPractice": "C’était un simple entraînement : j’ai vérifié et je n’ai rien envoyé.",
       "lapsedChange": "Je n’ai pas fait ce changement : vous l’avez validé le {day}, et les chiffres sur lesquels il repose ont maintenant plus de {max} jours. Rien n’a été modifié ; il faut le proposer à nouveau avec des chiffres récents.",
       "summaryEmail": "Le résumé de la semaine vous a été envoyé par e-mail.",
       "summaryWhatsapp": "Le résumé de la semaine vous a été envoyé sur WhatsApp.",
@@ -10224,7 +10221,8 @@
       "condition": "un retour sur dépenses publicitaires de {even}, avec une marge de {margin} %",
       "conditionNotKnown": "inconnu tant que votre marge n’est pas enregistrée",
       "saleCosts": "Les {margin} % sont votre marge de {before} % moins les {costs} % que prennent sur une vente les frais de carte, l’emballage et la livraison.",
-      "tiktokPublic": "Sur TikTok, tout le monde peut la voir"
+      "uncounted": "Un coût de chaque vente n’est pas encore compté : la marge réelle est donc plus basse.",
+      "uncountedNamed": "Pas encore compté : {names}. Chaque vente coûte plus que cela : la marge réelle est donc plus basse."
     },
     "duration": {
       "s": "{s} s",
@@ -10783,7 +10781,10 @@
       "noFrequency": "{label} n’a pas de fréquence : je ne peux donc pas le placer dans une semaine.",
       "bufferCurrency": "Votre réserve est en {buffer} et votre trésorerie en {cash} : je trace donc la ligne à zéro au lieu de convertir.",
       "debt": "Vous avez {amount} de dettes, mais aucun remboursement ne figure dans votre liste de coûts : aucun n’est donc compté. Un remboursement inscrit parmi les remboursements d’emprunt le serait.",
-      "otherSeries": "Votre {noun} en {currency} est laissé de côté : de l’argent en deux devises n’est jamais additionné."
+      "otherSeries": "Votre {noun} en {currency} est laissé de côté : de l’argent en deux devises n’est jamais additionné.",
+      "words": "{label} : vous avez écrit « {words} ». {reason, select, range {C’est plus d’un nombre de fois} condition {Cela dépend d’autre chose} other {Je ne comprends pas à quelle fréquence c’est}} : ce n’est donc pas compté.",
+      "debtMaybe": "Vous avez {amount} de dettes. Je ne sais pas si ceci les rembourse : {names}. C’est compté avec vos coûts fixes.",
+      "debtMissed": "Vous avez {amount} de dettes. {how, select, missed {Un remboursement figure dans votre liste de coûts} other {Ce qui est peut-être un remboursement figure dans votre liste de coûts}}, mais je ne peux pas le compter : {names}."
     },
     "needs": {
       "offersCost": "ce que chaque offre vous coûte à fournir",
@@ -10793,7 +10794,8 @@
       "cashIn": "votre trésorerie aujourd’hui, en {currency}",
       "provider": "quel prestataire de paiement vous verse vos ventes",
       "buffer": "le minimum que vous voudriez garder à tout moment sur le compte",
-      "debt": "ce que vous remboursez sur votre dette, et à quelle fréquence"
+      "debt": "ce que vous remboursez sur votre dette, et à quelle fréquence",
+      "howOften": "à quelle fréquence vous payez {label}"
     },
     "refusal": {
       "addUp": "Additionner ce qui sort aux dates que vous avez indiquées : environ {amount} par mois de coûts fixes.",
@@ -10825,7 +10827,12 @@
       "annual": "Un coût annuel sans date d’échéance est mis de côté un douzième à la fois, le {day, selectordinal, one {#er} many {#} other {#}} de chaque mois, plutôt que deviné dans une seule semaine.",
       "perSale": "Les coûts par vente sont payés la semaine même de la vente.",
       "statement": "La trésorerie d’aujourd’hui est le solde de clôture de votre relevé bancaire au {day}. Ce qui est entré ou sorti depuis n’est pas compté.",
-      "nothingElse": "Rien d’autre ne change : aucun coût, paiement ou dépense ponctuelle au-delà de ce que vous avez listé. Les impôts ne comptent que s’ils figurent dans votre liste de coûts."
+      "nothingElse": "Rien d’autre ne change : aucun coût, paiement ou dépense ponctuelle au-delà de ce que vous avez listé. Les impôts ne comptent que s’ils figurent dans votre liste de coûts.",
+      "everyWeek": "Lu dans vos propres mots comme payé chaque semaine, donc présent chaque semaine : {names}.",
+      "byWeek": "La fréquence est lue dans vos propres mots et les jours ne sont pas connus : une part est donc mise de côté chaque semaine : {names}.",
+      "byMonth": "La fréquence est lue dans vos propres mots et les jours ne sont pas connus : la part d’un mois est donc mise de côté au début de chaque mois : {names}.",
+      "asDebt": "Compté comme remboursement de dette, comme vous l’avez dit : {names}.",
+      "stillSold": "Compté comme toujours en vente, car vos mots ne permettent pas de le savoir : {names}."
     },
     "source": {
       "label": {
@@ -10852,7 +10859,9 @@
       "debtNoRepayment": "aucun remboursement listé",
       "lineBuffer": "le minimum que vous voulez garder sur le compte, comme vous me l’avez dit",
       "lineUnknown": "vous n’êtes pas sûr du minimum que vous voudriez garder sur le compte : la ligne est donc un compte à zéro",
-      "lineNone": "vous n’avez pas donné de minimum : la ligne est donc un compte à zéro"
+      "lineNone": "vous n’avez pas donné de minimum : la ligne est donc un compte à zéro",
+      "debtMaybe": "peut-être un remboursement, compté avec vos coûts fixes : {names}",
+      "debtMissed": "{how, select, missed {un remboursement est listé} other {ce qui est peut-être un remboursement est listé}}, mais je ne peux pas le compter : {names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10886,12 @@
       "days": "{count, plural, one {# jour} many {# jours} other {# jours}}",
       "sameDayTo": "du jour même à {count, plural, one {# jour} many {# jours} other {# jours}}",
       "range": "{low} à {high, plural, one {# jour} many {# jours} other {# jours}}",
-      "newAccount": "vous m’avez dit être payé via {provider}, et l’entreprise est nouvelle : les premiers versements d’un nouveau compte peuvent être retenus pour les vérifications du prestataire, je prévois donc {days}, {source}"
+      "newAccount": "vous m’avez dit être payé via {provider}, et l’entreprise est nouvelle : les premiers versements d’un nouveau compte peuvent être retenus pour les vérifications du prestataire, je prévois donc {days}, {source}",
+      "words": "vous m’avez dit être payé par « {words} » ; je ne connais pas ses délais habituels, je prévois donc large : {days}",
+      "wordsNamed": "vous m’avez dit être payé par « {words} », je prends donc le délai habituel le plus large ({names}){room, select, yes {, avec de la marge pour tout autre} other {}}{held, select, yes {, et au cas où les premiers versements d’un nouveau compte seraient retenus} other {}} : {days}, {source}",
+      "wordsEvery": "vous m’avez dit être payé par « {words} » ; je me fie à la fréquence que vous indiquez : {days}",
+      "methodWords": "vous avez écrit « {words} » comme moyen de paiement{read, select, yes {} other { et je ne sais pas combien de temps cela prend}} : je prévois donc du jour même à {days, plural, one {# jour} many {# de jours} other {# jours}}",
+      "alsoWords": "{why} ; vous avez aussi écrit « {words} » comme moyen de paiement{read, select, yes {} other { et je ne sais pas combien de temps cela prend}}, je laisse donc plus de marge : {days}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, trimestriel)",
@@ -10948,7 +10962,8 @@
       "summary": "Votre solde sur {weeks, plural, one {la semaine à venir} many {les # semaines à venir} other {les # semaines à venir}}, de {start} aujourd’hui à {end}.",
       "summaryAbove": "{line, select, buffer {Il reste au-dessus de votre réserve de {amount}.} other {Il reste au-dessus de zéro.}}",
       "summaryUnder": "{line, select, buffer {Le cas prudent passe sous votre réserve de {amount} la semaine du {day}.} other {Le cas prudent passe sous zéro la semaine du {day}.}}"
-    }
+    },
+    "named": "{label} (« {words} »)"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11016,9 @@
       "phraseUnnamed": "votre fournisseur met {count, plural, one {{days} jour} many {{days} jours} other {{days} jours}}",
       "phraseAssumed": "une livraison prend {count, plural, one {{days} jour} many {{days} jours} other {{days} jours}} (supposé)",
       "line": "délai de livraison : {why}",
-      "yourSupplier": "Votre fournisseur"
+      "yourSupplier": "Votre fournisseur",
+      "words": "vous avez dit que {supplier} fournit « {words} », et je ne sais pas si cela comprend cet article",
+      "wordsOnly": "vous avez dit que {supplier} fournit « {words} », et je ne sais pas si cela comprend cet article. Si oui, choisissez-le chez ce fournisseur et {count, plural, one {{days} jour sera retenu} many {{days} jours seront retenus} other {{days} jours seront retenus}}"
     },
     "reorder": {
       "arithmetic": "{rate} par jour (jusqu’à {high}) sur {count, plural, one {{days} jour} many {{days} jours} other {{days} jours}} = {mid}, + {safety} de marge de sécurité (le haut de la fourchette) = {before}{moq}.",
@@ -11257,7 +11274,9 @@
         "formulaDefault": "prix moins coût de revient",
         "stated": "telle que vous me l’avez indiquée (votre marge brute)",
         "needs": "votre marge brute, ou ce que chaque produit vous coûte à fournir, le bénéfice pourra alors être calculé",
-        "lessSaleCosts": "{source}, moins les {costs} de chaque vente que prennent les frais de carte, l’emballage et la livraison"
+        "lessSaleCosts": "{source}, moins les {costs} de chaque vente que prennent les frais de carte, l’emballage et la livraison",
+        "uncounted": "{source} ; un coût de chaque vente n’est pas encore compté, la marge réelle est donc plus basse",
+        "uncountedNamed": "{source} ; pas encore compté : {names}, la marge réelle est donc plus basse"
       },
       "aov": {
         "measured": "chiffre d’affaires ÷ commandes sur {count, plural, one {# jour mesuré} many {# jours mesurés} other {# jours mesurés}} des {window} derniers jours, moitié centrale",
@@ -11382,6 +11401,8 @@
       "contentNotAdded": "Pas encore mesuré : les publications d’un calendrier sont jugées une à une, et je ne les additionne pas encore pour les comparer à la fourchette prévue du calendrier."
     },
     "pricing": {
+      "bandPlaced": "{why} (le type que vous avez dit le plus proche de « {words} »)",
+      "bandOwn": "je n’ai pas de fourchette propre à « {words} » : c’est donc la plus large que j’utilise",
       "refuse": {
         "zero": "un nouveau prix doit être supérieur à zéro",
         "notAChange": "ce n’est pas un changement de prix",
@@ -11473,6 +11494,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "La fréquence, lue dans vos propres mots et ramenée au mois : {sums}.",
+      "asPay": "Compté comme paie, comme vous l’avez dit : {names}.",
+      "maybeLoan": "Compté comme coût courant : {names}. Si cela rembourse un prêt, sa place n’est pas ici et la marge est plus élevée.",
+      "maybePay": "Compté comme coût courant : {names}. Si c’est la paie de votre équipe, c’est compté deux fois ici.",
+      "stillSold": "Compté comme toujours en vente, car vos mots ne permettent pas de le savoir : {names}."
+    },
+    "nearest": "Vous avez écrit « {words} ». Comparé à {group}, le groupe le plus proche de ce que vous avez écrit.",
     "group": {
       "G47": "des commerces de détail",
       "G479": "des vendeurs en ligne et par correspondance",
@@ -11618,9 +11647,14 @@
       "noAmount": "{label} : aucun montant.",
       "perPiece": "{label} : coût à la pièce, et votre liste d’offres n’indique pas combien vous en vendez par mois.",
       "perOrder": "{label} : coût par commande, et je ne sais pas combien de commandes vous prenez par mois.",
+      "payPerSale": "{label} : c’est payé par pièce ou par commande, ce n’est donc pas dans la paie de l’année.",
       "loan": "{label} : remboursement d’emprunt ; le taux d’Eurostat est calculé avant intérêts et ne compte pas l’emprunt lui-même.",
       "noConvert": "{label} : en {currency}, et je ne convertis pas vos propres coûts.",
-      "noFrequency": "{label} : aucune fréquence, je ne peux donc pas le ramener au mois."
+      "noFrequency": "{label} : aucune fréquence, je ne peux donc pas le ramener au mois.",
+      "words": "{label} : vous avez écrit « {words} ». {reason, select, range {C’est plus d’un nombre de fois} condition {Cela dépend d’autre chose} other {Je ne comprends pas à quelle fréquence c’est}} : je ne peux donc pas le ramener au mois.",
+      "maybeInGrossMargin": "{label} : peut-être déjà compris dans la marge brute que vous avez indiquée.",
+      "person": "Aucun coût mensuel indiqué, et je ne sais pas qui est votre salarié : {names}.",
+      "unsureStaff": "Ni dans la paie ni dans l’effectif, car je ne sais pas s’ils sont vos salariés : {names}."
     },
     "need": {
       "revenue": "votre chiffre d’affaires mensuel",
@@ -11636,9 +11670,12 @@
       "teamSize": "combien de personnes travaillent dans l’entreprise, vous compris",
       "team": "qui travaille dans l’entreprise",
       "type": "le type d’entreprise",
-      "country": "le pays où l’entreprise exerce"
+      "country": "le pays où l’entreprise exerce",
+      "isPay": "si ceci est de la paie : {names}",
+      "onPayroll": "qui est votre salarié : {names}"
     },
     "why": {
+      "ownWords": "Eurostat n’a pas de groupe pour « {words} » : il n’y a donc rien à quoi comparer.",
       "unpricedEmployees": "{count, plural, one {Un salarié de votre liste d’équipe n’a pas de coût mensuel en {currency}, et les salaires pèsent trop dans une marge pour être laissés de côté.} many {{n} salariés de votre liste d’équipe n’ont pas de coût mensuel en {currency}, et les salaires pèsent trop dans une marge pour être laissés de côté.} other {{n} salariés de votre liste d’équipe n’ont pas de coût mensuel en {currency}, et les salaires pèsent trop dans une marge pour être laissés de côté.}}",
       "unknownStaff": "Je ne sais pas si quelqu’un d’autre que vous est rémunéré, et les salaires pèsent trop dans une marge pour être laissés de côté.",
       "needsRevenue": "Il faut votre chiffre d’affaires mensuel.",
@@ -11655,8 +11692,13 @@
       "noGroup": "Je n’ai pas de groupe Eurostat pour ce type d’entreprise.",
       "noCountry": "Je ne sais pas dans quel pays se trouve l’entreprise.",
       "unknownCountry": "Je ne sais pas quel pays désigne « {country} ».",
-      "outsideEu": "Les chiffres d’Eurostat couvrent les {count} pays de l’UE, et {country} n’en fait pas partie."
-    }
+      "outsideEu": "Les chiffres d’Eurostat couvrent les {count} pays de l’UE, et {country} n’en fait pas partie.",
+      "maybePay": "Je ne sais pas si ceci est la paie de votre équipe : {names}. Compté avec la paie de votre équipe, cela pourrait être déduit deux fois.",
+      "unsureStaff": "Je ne sais pas qui parmi eux est votre salarié : {names}. La paie est une part trop grande de la marge pour être laissée de côté.",
+      "noSureEmployees": "Je ne sais pas si l’un d’eux est votre salarié : {names}."
+    },
+    "named": "{label} (« {words} »)",
+    "unnamedPerson": "Une personne de votre liste d’équipe"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11730,7 @@
       "default": "une modification du site web soumise à votre validation, ou une réponse ajoutée à votre assistance en ligne"
     },
     "arithmetic": {
+      "nearest": "Recherché parce que « {words} » est le plus proche de : {kind}",
       "notFound": "introuvable sur votre site ; {details}",
       "asked": "{count, plural, one {demandé {n} fois dans votre chat d’assistance} many {demandé {n} fois dans votre chat d’assistance} other {demandé {n} fois dans votre chat d’assistance}}",
       "askedUnanswered": "{count, plural, one {demandé {n} fois dans votre chat d’assistance, sans réponse : {unanswered}} many {demandé {n} fois dans votre chat d’assistance, sans réponse : {unanswered}} other {demandé {n} fois dans votre chat d’assistance, sans réponse : {unanswered}}}",
@@ -12705,8 +12748,7 @@
       "tiktok_publish": "Publication TikTok",
       "instagram_publish": "Publication Instagram (connecté avec Instagram)",
       "instagram_service": "Publication Instagram (via un service de publication)",
-      "facebook_service": "Publication Facebook (via un service de publication)",
-      "tiktok_service": "Publication TikTok (via un service de publication)"
+      "facebook_service": "Publication Facebook (via un service de publication)"
     },
     "part": {
       "extra": "{scopes} accordé, que le consentement ne mentionne pas (une autorisation de trop est un refus, pas un bonus)",
@@ -12908,7 +12950,6 @@
         "instagramNoDelete": "Instagram ne permet pas à ScaleX de supprimer un post publié de cette façon, ScaleX ne peut donc pas le retirer : pour l’enlever, supprimez-le dans l’application Instagram.",
         "serviceInstagram": "ScaleX peut publier des images et des vidéos sur le compte Instagram avec lequel vous vous connectez, chacune seulement une fois que vous l’avez validée. Elles passent par Zernio, un service de publication qui travaille avec Instagram.",
         "serviceFacebook": "ScaleX peut publier des posts, des images et des vidéos sur la Page Facebook que vous choisissez, chaque publication seulement une fois que vous l’avez validée. Elles passent par Zernio, un service de publication qui travaille avec Facebook.",
-        "serviceTikTok": "ScaleX peut publier des vidéos sur le compte TikTok avec lequel vous vous connectez, chacune seulement après votre validation. Tout le monde peut les voir. Elles partent par Zernio, un service de publication qui travaille avec TikTok.",
         "serviceFacebookDown": "ScaleX peut demander à Facebook de retirer un post publié par ScaleX, et rien de ce que d’autres ont publié.",
         "metaAds": "ScaleX peut mettre en pause ou relancer des campagnes, modifier leur budget quotidien, et créer en pause de nouvelles campagnes, ensembles de publicités, créations et publicités à partir de posts que vous validez. ScaleX ne touchera jamais à la facturation ni aux moyens de paiement.",
         "tiktokAdsRead": "ScaleX lit une fois par jour les dépenses quotidiennes de chaque campagne et les achats sur le site que TikTok lui attribue.",
@@ -13042,7 +13083,6 @@
         "checkPage": "Meta n’a pas confirmé la suppression : regardez la Page.",
         "checkInstagram": "Meta n’a pas confirmé la suppression : regardez le compte Instagram.",
         "late": "Je ne l’ai pas publié : c’était prévu pour le {day}. Proposez-le à nouveau s’il convient toujours.",
-        "practised": "C’était un simple entraînement : j’ai vérifié et je n’ai rien envoyé.",
         "noSettings": "Choisissez d’abord dans Contenus qui peut voir ceci sur TikTok.",
         "tiktokSlow": "TikTok a demandé à ScaleX de ralentir.",
         "tiktokDay": "La limite quotidienne de publications TikTok est atteinte pour ce compte.",
@@ -13051,8 +13091,6 @@
         "tiktokBanned": "TikTok indique que ce compte ne peut pas publier pour le moment.",
         "tiktokPrivate": "Tant que TikTok n’a pas examiné l’app de ScaleX, il ne permet que des publications privées (vous seul les voyez).",
         "tiktokPrivacy": "TikTok ne propose plus la confidentialité choisie pour ce compte. Choisissez-la à nouveau dans Contenus.",
-        "tiktokServiceDay": "Ce compte a atteint le nombre de vidéos que TikTok accepte en un jour. Celle-ci partira toute seule dès qu’il y aura de la place.",
-        "tiktokServicePublic": "Les posts TikTok publiés ainsi sont visibles par tous, et celui-ci était réglé pour moins de personnes. Rien n’a été envoyé. Choisissez à nouveau dans Contenus, puis validez-le.",
         "tiktokInvalid": "TikTok a refusé la demande telle qu’elle a été envoyée.",
         "tiktokNoAnswer": "TikTok n’a pas répondu correctement.",
         "tiktokRefused": "TikTok a refusé ({reason}).",
@@ -13453,7 +13491,9 @@
         "what": "Quoi",
         "amount": "Montant",
         "prepare": "Préparer",
-        "quarterly": "Trimestriel"
+        "quarterly": "Trimestriel",
+        "undated": "Sans date fixée ici : {items}",
+        "undatedItem": "{label}, {amount}, « {words} »"
       }
     }
   },
@@ -13527,7 +13567,6 @@
       "instagram_publish": "Publications Instagram (connexion avec Instagram)",
       "instagram_service": "Publications Instagram (via un service de publication)",
       "facebook_service": "Publications Facebook (via un service de publication)",
-      "tiktok_service": "Publications TikTok (via un service de publication)",
       "meta_ads": "Publicités Facebook et Instagram",
       "tiktok_ads": "Publicités TikTok",
       "google_ads": "Google Ads",
@@ -13663,6 +13702,9 @@
     }
   },
   "peers": {
+    "nearest": "Regroupé selon le type que vous avez dit le plus proche de « {words} ».",
+    "sayNearest": "Choisir le plus proche",
+    "ownWords": "Je ne peux pas encore regrouper « {words} » avec d’autres entreprises. Dites-moi quel type de la liste est le plus proche.",
     "title": "Face à d’autres entreprises comme la vôtre sur ScaleX",
     "metric": {
       "average_order_value": "Panier moyen",
@@ -16560,7 +16602,8 @@
         "off": "vos publicités sont arrêtées depuis plus de deux semaines.",
         "clear": "il faut un lien plus net entre dépenses et ventes. Chaque semaine de publicité le précise.",
         "margin": "il faut votre marge : ce qui reste d’une vente après ses coûts.",
-        "noMargin": "avec votre marge, une vente ne laisse rien pour la publicité. Vérifiez vos prix et vos coûts."
+        "noMargin": "avec votre marge, une vente ne laisse rien pour la publicité. Vérifiez vos prix et vos coûts.",
+        "saleCosts": "a besoin de tous les coûts d’une vente. L’un des vôtres ne peut pas encore être compté."
       },
       "nameOn": "Dépenses publicitaires : {platform}"
     },
@@ -17163,7 +17206,6 @@
       "when": "Quand",
       "subject": "Objet",
       "text": "Texte",
-      "settings": "Sur TikTok",
       "amount": "Montant"
     },
     "amount": {
@@ -17203,28 +17245,5 @@
     "leave": "Laisser ainsi",
     "remove": "Retirer",
     "removeNamed": "Retirer : {words}"
-  },
-  "outlookWords": {
-    "approved": "Validé. {why}",
-    "hold": {
-      "first_month": "Jusqu’au {day}, ScaleX s’entraîne seulement : il vérifie ce post et ne l’envoie pas.",
-      "sole_trader": "Pour une entreprise individuelle ou non immatriculée, ScaleX s’entraîne seulement : il vérifie ce post et ne l’envoie pas.",
-      "plan": "Avec votre formule, ScaleX s’entraîne seulement : il vérifie ce post et ne l’envoie pas.",
-      "set": "ScaleX n’a pas encore le droit de publier ici, donc ce post n’est pas envoyé.",
-      "no_decision": "Choisissez d’abord comment Lex travaille. D’ici là, ce post n’est pas envoyé.",
-      "watching": "Lex observe encore votre entreprise, donc ce post n’est pas encore envoyé.",
-      "switched_off": "La publication n’est pas encore activée dans ScaleX, donc ce post attend.",
-      "stopped": "Tout est arrêté, donc ce post n’est pas envoyé tant que vous ne relancez pas."
-    },
-    "posts": {
-      "first_month": "Jusqu’au {day}, ScaleX s’entraîne seulement : il vérifie les posts que vous validez et ne les envoie pas.",
-      "sole_trader": "Pour une entreprise individuelle ou non immatriculée, ScaleX s’entraîne seulement : il vérifie les posts que vous validez et ne les envoie pas.",
-      "plan": "Avec votre formule, ScaleX s’entraîne seulement : il vérifie les posts que vous validez et ne les envoie pas.",
-      "set": "ScaleX n’a pas encore le droit de publier ici, donc les posts validés ne sont pas envoyés.",
-      "no_decision": "Choisissez d’abord comment Lex travaille. D’ici là, les posts validés ne sont pas envoyés.",
-      "watching": "Lex observe encore votre entreprise, donc les posts validés ne sont pas encore envoyés.",
-      "stopped": "Tout est arrêté, donc les posts validés ne sont pas envoyés tant que vous ne relancez pas.",
-      "switched_off": "Les posts validés attendent que la publication soit activée dans ScaleX."
-    }
   }
 }

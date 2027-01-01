@@ -14,7 +14,6 @@ import { stepAt } from "./fix";
 import { GUIDE_DATA } from "./guide-data";
 import type { PostingPlatform, PostingReturn } from "./posting";
 import {
-  POSTING_NAME,
   SERVICE_ID,
   postingLink,
   postingReasonKey,
@@ -26,12 +25,12 @@ import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingService
 
 const C = en.connections;
 const P = C.posting;
-const PLATFORMS: readonly PostingPlatform[] = ["instagram", "facebook", "tiktok"];
+const PLATFORMS: readonly PostingPlatform[] = ["instagram", "facebook"];
 const onChanged = async () => undefined;
 
 const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): PostingCard => ({
   platform,
-  name: POSTING_NAME[platform],
+  name: platform === "instagram" ? "Instagram" : "Facebook",
   state: "not_connected",
   route: null,
   as: null,
@@ -53,13 +52,13 @@ const held = (platform: PostingPlatform, over: Partial<PostingCard> = {}): Posti
     connection_id: "s1",
     connected_at: "2026-12-20T10:00:00Z",
     as:
-      platform === "facebook"
-        ? { name: "Fernhill Candles", handle: null, url: null }
-        : {
+      platform === "instagram"
+        ? {
             name: "Fernhill Candles",
             handle: "fernhill",
-            url: `https://www.${platform}.com/fernhill`,
-          },
+            url: "https://www.instagram.com/fernhill",
+          }
+        : { name: "Fernhill Candles", handle: null, url: null },
     next: "none",
     ...over,
   });
@@ -72,8 +71,8 @@ const wrap = (child: ReturnType<typeof createElement>): string =>
       child,
     ),
   ).replace(/&#x27;/g, "'");
-const draw = (of: PostingCard, came: PostingReturn | null = null): string =>
-  wrap(createElement(PostingServiceSection, { card: of, came, onChanged }));
+const draw = (of: PostingCard, came: PostingReturn | null = null, realPostingOn = true): string =>
+  wrap(createElement(PostingServiceSection, { card: of, realPostingOn, came, onChanged }));
 const back = (over: Partial<PostingReturn>): PostingReturn => ({
   kind: "error",
   platform: "instagram",
@@ -106,24 +105,11 @@ describe("before it is connected", () => {
       // One filled button on the page, and not before the word is typed.
       expect(html.match(/class="next"/g)).toHaveLength(1);
       expect(html).toMatch(/class="next" type="submit" disabled=""/);
-      // Why it is off stands right under it, and is read with it.
-      expect(html).toContain(`aria-describedby="cn-posting-${p}-missing"`);
-      expect(html).toContain("Type <strong>allow</strong> in the box above");
-      expect(html.indexOf('type="submit"')).toBeLessThan(html.indexOf("in the box above"));
       for (const line of card(p).consent) expect(html).toContain(line.why);
       // Only a Page can sit in a portfolio, and the box starts empty: it asks for more.
       expect(html.includes('name="portfolio"')).toBe(p === "facebook");
       expect(html).not.toContain("checked");
     }
-  });
-
-  it("TikTok's says that everyone can see the videos, and who can delete them", () => {
-    const html = draw(card("tiktok"), back({ kind: "cancelled", platform: "tiktok" }));
-    expect(html).toContain(C.consent.may.tiktok_service.a);
-    expect(html).toContain(C.consent.may.tiktok_service.b);
-    expect(html).toContain(`>${C.tiktok.signIn}</button>`);
-    expect(html).not.toContain(C.guides.ig.ask.question);
-    expect(html).not.toContain(C.consent.limit.tiktok_posting);
   });
 
   it("never names a key, an app or a developer", () => {
@@ -136,9 +122,8 @@ describe("before it is connected", () => {
 });
 
 describe("whose account it is", () => {
-  it("is @name on Instagram and TikTok, and the Page's name on Facebook", () => {
+  it("is @name on Instagram and the Page's name on Facebook", () => {
     expect(postingWho(held("instagram"))).toBe("@fernhill");
-    expect(postingWho(held("tiktok"))).toBe("@fernhill");
     expect(
       postingWho(held("instagram", { as: { name: null, handle: "@fernhill", url: null } })),
     ).toBe("@fernhill");
@@ -157,16 +142,11 @@ describe("whose account it is", () => {
     const html = draw(held("instagram"), came);
     expect(html).toContain("Instagram is connected as @fernhill.");
     expect(html).toContain(C.firstRead.now.instagram_service);
-    // Held for this business, it says why, on all three, and not that they go out.
-    const why = "Until 31 January ScaleX only practises.";
-    for (const platform of ["instagram", "facebook", "tiktok"] as const) {
-      const now = C.firstRead.now[`${platform}_service`];
-      const at = { ...came, platform };
-      expect(draw(held(platform), at)).toContain(now);
-      expect(draw(held(platform), at)).not.toContain(why);
-      expect(draw(held(platform, { held: why }), at)).toContain(why);
-      expect(draw(held(platform, { held: why }), at)).not.toContain(now);
-    }
+    expect(html).not.toContain(P.waits);
+    // Switched off on this server, it says that posts wait, not that they go out.
+    const off = draw(held("instagram"), came, false);
+    expect(off).toContain(P.waits);
+    expect(off).not.toContain(C.firstRead.now.instagram_service);
   });
 
   it("stays in the row with how a post is taken down, and a way to disconnect", () => {
@@ -175,11 +155,6 @@ describe("whose account it is", () => {
     expect(ig).toContain(C.instagram.disconnect);
     expect(ig).not.toContain("<form");
     expect(draw(held("facebook"))).toContain("ScaleX asks Facebook to do it");
-    const tt = draw(held("tiktok"), back({ kind: "connected", platform: "tiktok" }));
-    expect(tt).toContain("TikTok is connected as @fernhill.");
-    expect(tt).toContain(C.firstRead.now.tiktok_service);
-    expect(tt).toContain("only in the TikTok app");
-    expect(tt).toContain(C.instagram.disconnect);
   });
 });
 
@@ -239,15 +214,6 @@ describe("when it isn't connected", () => {
     expect(html).toContain("<form");
   });
 
-  it("no Page: where to make one, with the form there for the next try", () => {
-    const html = draw(card("facebook"), back({ platform: "facebook", reason: "no_pages" }));
-    expect(html).toContain('href="https://www.facebook.com/pages/create"');
-    expect(html).toContain(P.makePage);
-    expect(html).toContain("<form");
-    const other = draw(card("facebook"), back({ platform: "facebook", reason: "later" }));
-    expect(other).not.toContain(P.makePage);
-  });
-
   it("no Page says what to tick, with the box below it", () => {
     const html = draw(card("facebook"), back({ platform: "facebook", reason: "no_pages" }));
     expect(html.indexOf(P.reason.no_pages)).toBeGreaterThan(-1);
@@ -274,8 +240,7 @@ describe("when it isn't connected", () => {
       platform: "facebook",
       reason: null,
     });
-    expect(readPostingReturn("?posting=cancelled&platform=tiktok")?.platform).toBe("tiktok");
-    expect(readPostingReturn("?posting=error&platform=toString&reason=later")).toMatchObject({
+    expect(readPostingReturn("?posting=error&platform=x&reason=later")).toMatchObject({
       platform: null,
       reason: "later",
     });
@@ -297,7 +262,6 @@ describe("once it is disconnected", () => {
   it("each platform has its own words, whichever way it ended", () => {
     for (const how of ["disconnected", "disconnecting"] as const) {
       expect(new Set(PLATFORMS.map((p) => P[how][p])).size, how).toBe(2);
-      // TikTok lists the service by its own name too, as Instagram does.
       for (const p of PLATFORMS) expect(P[how][p], `${how} ${p}`).not.toBe("");
     }
   });

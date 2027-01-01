@@ -11,7 +11,7 @@ import { needsFixing } from "./fix";
 import type { CountedConnection, SocialRow } from "./patch";
 import { canConnect, joinSentences, lastRead, listParts, socialRows } from "./patch";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
-import { SERVICE_ID, isPostingPlatform, serviceStands } from "./posting";
+import { SERVICE_ID, serviceStands } from "./posting";
 import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS, returnCard } from "./raise";
 import type { Connection, ProviderOption } from "./types";
@@ -80,7 +80,7 @@ export interface ListInput {
   gads: (ReadingSignIn & { access_level?: string | null }) | null;
   ttads: ReadingSignIn | null;
   email: { configured: boolean; connection: { status: Status } | null } | null;
-  /** Instagram, the Facebook Page and TikTok through the posting service; empty where it isn't set up. */
+  /** Instagram and the Facebook Page through the posting service; empty where it isn't set up. */
   posting: readonly PostingCard[];
   /** Cards asked for by the address: their row is there, set up or not. */
   shown: ReadonlySet<WriteCardId>;
@@ -97,32 +97,13 @@ const SOCIAL_CARD: Readonly<Record<SocialRow["via"], WriteCardId>> = {
   tiktok: "tiktok_publish",
   instagram_service: "instagram_service",
   facebook_service: "facebook_service",
-  tiktok_service: "tiktok_service",
 };
 
-/** The business's own sign-in in each of those rows. */
+/** The business's own sign-in in each of the two rows. */
 export const OWN_CARD: Readonly<Record<PostingCard["platform"], WriteCardId>> = {
   instagram: "instagram_publish",
   facebook: "meta_publish",
-  tiktok: "tiktok_publish",
 };
-
-/**
- * Pure: whether the business's own sign-in is offered where the posting
- * service's stands. Until the platform has opened ScaleX's own app to
- * everyone, that sign-in turns away whoever isn't invited, so it is there only
- * for who holds it, or just used it.
- */
-export function offersOwnWay(i: {
-  /** The service's sign-in stands in the row. */
-  aside: boolean;
-  held: boolean;
-  used: boolean;
-  /** The platform has opened ScaleX's own app to everyone. */
-  open: boolean;
-}): boolean {
-  return !i.aside || i.held || i.used || i.open;
-}
 
 /** The permission in the row of a platform a key reads; null where there is none. */
 const cardApart = (id: string): WriteCardId | null =>
@@ -229,7 +210,6 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
     service: {
       instagram: i.posting.find((p) => p.platform === "instagram") ?? null,
       facebook: i.posting.find((p) => p.platform === "facebook") ?? null,
-      tiktok: i.posting.find((p) => p.platform === "tiktok") ?? null,
     },
   }).map((s): ListRow => {
     const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
@@ -243,7 +223,7 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       label: s.label,
       gives: !s.available
         ? t("panel.tiktok.soon")
-        : s.via === "tiktok" && i.tiktok?.audited === false
+        : s.id === "tiktok" && i.tiktok?.audited === false
           ? joinSentences([sentence(posts, locale), t("panel.tiktok.private")], locale)
           : posts,
       held: s.status !== null,
@@ -524,7 +504,7 @@ export function standingCard(
   },
 ): WriteCardId {
   const { row } = WRITE_CARDS[card];
-  if (!isPostingPlatform(row)) return card;
+  if (row !== "instagram" && row !== "facebook") return card;
   const service = i.posting.find((p) => p.platform === row) ?? null;
   if (serviceStands(service, i.ownHeld[row])) return SERVICE_ID[row];
   return card === SERVICE_ID[row] ? OWN_CARD[row] : card;

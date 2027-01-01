@@ -21,6 +21,7 @@ import type {
   RecordFact,
 } from "@/lib/intake/types";
 import { toDecimalString } from "@/lib/core/money";
+import type { NearestShown } from "@/lib/intake/nearest-view";
 import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
@@ -393,7 +394,7 @@ export function basisWord(fact: RecordFact, tr: Tr = EN_TR): string | null {
   if (fact.status === "unknown" || fact.status === "skipped") return null;
   const basis = basisOf(fact);
   if (basis) return tr(`basis.${basis}`);
-  return GAP_KEYS.has(fact.status) ? tr(`basis.${fact.status}`) : gapWord(fact.status, tr);
+  return GAP_KEYS.has(fact.status) ? tr(`basis.${fact.status}`) : gapWord(fact.status);
 }
 
 /**
@@ -539,6 +540,21 @@ export const changeable = (fact: RecordFact): boolean =>
  */
 export const showFromStart = (at: { above: boolean; stays: boolean; asked: boolean }): boolean =>
   at.above && (at.stays || at.asked);
+
+/**
+ * What the answer just given is closest to, in its own words: of the facts
+ * newer than any on the record before it, those ScaleX placed and nobody has
+ * confirmed yet.
+ */
+export function justNear(
+  before: readonly RecordFact[],
+  now: readonly RecordFact[],
+): NearestShown[] {
+  const last = before.reduce((at, f) => (f.recorded_at > at ? f.recorded_at : at), "");
+  return now.flatMap((f) =>
+    f.recorded_at > last && f.nearest?.basis === "nearest" && f.can_change ? [f.nearest] : [],
+  );
+}
 
 /* ── the tape ── */
 
@@ -717,56 +733,6 @@ export function optionColumns(n: number): number {
   if (n <= 4) return Math.max(1, n);
   if (n % 4 === 0 || n > 9) return 4;
   return 3;
-}
-
-/** How wide Archivo's letters are at the tiles' weight, in ems, rounded up (measured 2027-01-01). */
-const LETTER_WIDTHS: readonly (readonly [number, string])[] = [
-  [0.24, "ijl"],
-  [0.28, "I'’"],
-  [0.32, "ft.,:;/!"],
-  [0.36, "r()[]-"],
-  [0.53, "cksvxyz"],
-  [0.56, "aeL"],
-  [0.585, "bdghnopquJ0123456789–"],
-  [0.63, "FTZß"],
-  [0.705, "ABEKPSVXY"],
-  [0.74, "CDHNRUw"],
-  [0.8, "GOQ"],
-  [0.86, "mM"],
-  [0.94, "W"],
-];
-const LETTER_WIDTH = new Map(
-  LETTER_WIDTHS.flatMap(([wide, letters]) => [...letters].map((c) => [c, wide] as const)),
-);
-// Archivo has no Cyrillic, so the device's own face stands in, and some run wide.
-const CYRILLIC = /\p{Script=Cyrillic}/u;
-const WIDE_CYRILLIC = /[жмфшщыюДЖМФШЩЫЮ]/u;
-const SQUARE_LETTER = /[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u;
-
-function letterWidth(c: string): number {
-  if (CYRILLIC.test(c)) return WIDE_CYRILLIC.test(c) ? 1.09 : /\p{Lu}/u.test(c) ? 0.83 : 0.69;
-  // An accent adds nothing to its letter.
-  return LETTER_WIDTH.get(c.normalize("NFD").charAt(0)) ?? 0.95;
-}
-
-/**
- * Pure: about how wide the longest word of these names is, in ems of the
- * tiles' own face. A tile is never narrower than this, so no word is cut in
- * two: a row holds fewer tiles instead (app/intake.css). A name may turn to a
- * new line at a space, after a hyphen, and between Chinese characters.
- */
-export function longestWordEm(labels: readonly string[]): number {
-  let most = 0;
-  for (const label of labels) {
-    for (const word of label.split(/\s+|(?<=[-–—])/u)) {
-      let run = 0;
-      for (const c of word) {
-        run = SQUARE_LETTER.test(c) ? 1 : run + letterWidth(c);
-        most = Math.max(most, run);
-      }
-    }
-  }
-  return Math.ceil(most * 100) / 100;
 }
 
 /** The closing card gives completeness as a word, never a percentage. */

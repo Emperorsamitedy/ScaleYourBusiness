@@ -74,14 +74,12 @@ import { useStopped } from "../execution/useStopped";
 import { LexFace, lexState } from "../brand/LexFace";
 import { Logo } from "../brand/Mark";
 import { LanguageToggle } from "../locale/LanguageToggle";
-import { useLaterWords } from "../locale/Words";
 import { InPlaceLink } from "../ui/InPlaceLink";
 import { Kbd } from "../ui/Kbd";
 import { Sheet } from "../ui/Sheet";
 import { ToastProvider, useToast } from "../ui/Toast";
 import { CommandPalette, rememberScreen } from "./CommandPalette";
 import type { PaletteScreen } from "./CommandPalette";
-import { LaterSheet } from "./LaterSheet";
 import { LexHost, inlineComposer } from "./LexPanel";
 import { NoteFab } from "./NoteFab";
 import { Notifications } from "./Notifications";
@@ -863,7 +861,6 @@ function FrameReview({
   children: ReactNode;
 }) {
   const t = useTranslations("home");
-  const nav = useTranslations("nav");
   const refresh = useNavRefresh();
   const toast = useToast();
   const [open, setOpen] = useState<{ id: string; after: (() => void) | null } | null>(null);
@@ -877,21 +874,19 @@ function FrameReview({
     <ReviewOpenerProvider value={opener}>
       {children}
       {open && (
-        <LaterSheet title={nav("item.proposals")} onClose={() => setOpen(null)}>
-          <ReviewSheet
-            id={open.id}
-            halted={stopped === true}
-            returnTo={path}
-            onClose={() => setOpen(null)}
-            onAnswered={(_id, answer) => {
-              const after = open.after;
-              setOpen(null);
-              toast(answer === "approve" ? t("toast.approved") : t("toast.declined"));
-              refresh();
-              after?.();
-            }}
-          />
-        </LaterSheet>
+        <ReviewSheet
+          id={open.id}
+          halted={stopped === true}
+          returnTo={path}
+          onClose={() => setOpen(null)}
+          onAnswered={(_id, answer) => {
+            const after = open.after;
+            setOpen(null);
+            toast(answer === "approve" ? t("toast.approved") : t("toast.declined"));
+            refresh();
+            after?.();
+          }}
+        />
       )}
     </ReviewOpenerProvider>
   );
@@ -1110,11 +1105,6 @@ export function AppFrame({ children }: { children: ReactNode }) {
   const words: CountWords = (kind, count) => t(`count.${kind}`, { count });
   const path = usePathname() ?? "/";
   const framed = showsNav(path);
-  // What opens over a page has its words fetched as soon as the page is up.
-  const { want } = useLaterWords();
-  useEffect(() => {
-    if (framed) want();
-  }, [framed, want]);
   const { counts, refresh } = useCounts(path, framed);
   const reminders = usePutAway(counts?.to_connect ?? [], refresh);
   const [palette, setPalette] = useState(false);

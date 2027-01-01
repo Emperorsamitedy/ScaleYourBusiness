@@ -38,4 +38,12 @@ describe("S7 — employee_count leaves out every owner", () => {
     // One owner in two roles never cancels out the employee the list names.
     expect(employeeCount(2, ["owner", "owner", "employee"])).toBe(1);
   });
+
+  it("own words nobody has settled count as staff only where no team size says how many", () => {
+    expect(employeeCount(null, ["owner", "other"])).toBe(1);
+    expect(employeeCount(2, ["owner", "other"])).toBe(1);
+    expect(employeeCount(1, ["owner", "other"])).toBe(0);
+    // Said to be a co-owner, they are one.
+    expect(employeeCount(2, ["owner", "partner"])).toBe(0);
+  });
 });

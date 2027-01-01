@@ -134,7 +134,6 @@ export function standings(
   const page = find("execute", "meta_publish");
   const pageInstagram = works(page) && i.pageHasInstagram ? page : null;
   const instagram = find("execute", "instagram_publish");
-  const tiktok = find("execute", "tiktok_publish");
   /** The business's own sign-in comes first, unless posts already go through the service. */
   const throughService = (id: string, own: HeldRow | null, ownWorks: boolean) =>
     ownWorks ? own : (find("execute", id) ?? own);
@@ -155,7 +154,7 @@ export function standings(
       WANTED_NAMES.facebook,
       throughService("facebook_service", page, works(page)),
     ),
-    posting("tiktok", WANTED_NAMES.tiktok, throughService("tiktok_service", tiktok, works(tiktok))),
+    posting("tiktok", WANTED_NAMES.tiktok, find("execute", "tiktok_publish")),
     ...KEY_ROWS.map((id) => keyRow(id, WANTED_NAMES[id], CHANGES[id] ?? null)),
     ...SIGN_IN_ROWS.map(signIn),
     posting(EMAIL_ROW, "Campaign email", find("execute", EMAIL_ROW)),

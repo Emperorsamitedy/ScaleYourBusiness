@@ -16,16 +16,12 @@
 // sentence and a decline's reason are stored as they were written and
 // print as they are (rule 4).
 
-import { knowEnglish } from "../../lib/i18n/english";
-import ledgerWords from "../../lib/i18n/english/ledgerWords.json";
 import { intlMoney, intlNumber, dayMonthYear } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import { plainValue, readStored } from "../../lib/i18n/stored";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-
-knowEnglish(ledgerWords);
 
 export interface LedgerWords {
   /** A translator over "ledgerWords". */

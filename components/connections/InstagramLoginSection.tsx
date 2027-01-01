@@ -24,13 +24,11 @@ import { Refusal } from "./Refusal";
 import { Guide } from "./guide";
 import { INSTAGRAM_STEPS } from "./setup-steps";
 import { bold, useCn, useSaid } from "./useCn";
-import { connectedLine } from "./words";
+import { joinSentences } from "./words";
 
 export interface InstagramLoginView {
   label: string;
   configured: boolean;
-  /** Why approved posts aren't sent there today, in the reader's words; null when they go out. */
-  held: string | null;
   consent: string[];
   scope: string;
   readback_scopes: string[];
@@ -99,8 +97,7 @@ export function InstagramLoginSection({
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const connectedNow = () =>
-    connectedLine(t("connected"), tc(nowKey("instagram")), view.held === null, locale);
+  const connectedNow = () => joinSentences([t("connected"), tc(nowKey("instagram"))], locale);
   const showStep = (step: FixStep) => {
     setOpen(true);
     steps.show(step);
@@ -216,7 +213,6 @@ export function InstagramLoginSection({
                   <dt>{t("fact.undo")}</dt>
                   <dd>{t("fact.noUndo")}</dd>
                 </dl>
-                {c.status === "connected" && view.held && <p className="cn-note">{view.held}</p>}
                 {c.last_error && (
                   <div className="cn-wrong">
                     <Refusal

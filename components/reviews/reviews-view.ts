@@ -165,5 +165,8 @@ export function setupSteps(tr: Tr = EN()): { platform: string; steps: string[] }
   }));
 }
 
+/** The English steps, as the screen has always listed them. */
+export const SETUP_STEPS: readonly { platform: string; steps: string[] }[] = setupSteps();
+
 /** The Google card's fixed lines (I-45a), in the reader's language. */
 export const GOOGLE_NEED_KEYS = ["approval", "signIn", "location"] as const;

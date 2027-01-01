@@ -13,8 +13,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import { db } from "../../../../db";
 import { fieldRecords, proposals } from "../../../../db/schema";
 import { resolveAccess } from "../../../../lib/auth/access";
-import { tiktokSeen } from "../../../../lib/content/tiktok-publish";
-import { queueOutlook } from "../../../../lib/execution/outlook";
 import { logSafeError } from "../../../../lib/core/log-safe";
 import { readCurrentField } from "../../../../lib/profile/field-store";
 import { readEvidence, sourceFieldsOf } from "../../../../lib/proposals/evidence";
@@ -67,7 +65,6 @@ export async function GET(
       .from(proposals)
       .where(and(eq(proposals.id, id), eq(proposals.profile_id, access.profile_id)));
     if (!proposal) return NextResponse.json({ error: "no such proposal" }, { status: 404 });
-    const locale = await requestLocale();
     const [business, evidence, limits] = await Promise.all([
       businessName(access.profile_id),
       readEvidence(access.profile_id, sourceFieldsOf([proposal.scenario])),
@@ -75,14 +72,10 @@ export async function GET(
     ]);
     return NextResponse.json({
       // What ScaleX wrote is stored in English and said in the reader's language.
-      proposal: proposalIn(readableBy(proposal, access), locale),
+      proposal: proposalIn(readableBy(proposal, access), await requestLocale()),
       business,
       facts: evidence.facts,
       disagreements: evidence.disagreements,
-      // TASKS-TEDI 182: why this post won't go out once approved, or null.
-      outlook: (await queueOutlook(access.account_id, [proposal], locale))[proposal.id] ?? null,
-      // What a yes to this TikTok post covers, as the piece stands now; null for every other proposal.
-      tiktok: (await tiktokSeen(access.profile_id, [proposal]))[proposal.id] ?? null,
       // Null: the owner never answered 13.5, so there was nothing to check against.
       limits,
       signed_in: access.session !== null,

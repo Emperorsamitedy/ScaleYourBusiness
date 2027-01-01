@@ -54,6 +54,12 @@ export interface InputSpec {
   option_labels?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** The codes of the vocabulary this question offers, in this order; absent, all of them. */
   options?: readonly string[];
+  /**
+   * What the person's own words are nearest to on this list is kept beside them
+   * (data-model §3.4). Not on a list of times: "every six weeks" is read by plain
+   * code (lib/core/interval), never as the nearest of its options.
+   */
+  nearest?: boolean;
   entity_schema?: string;
   allow_unknown?: boolean;
   /** A list where having nothing is a real answer: "None" is offered (TASKS-TEDI 74). */

@@ -24,8 +24,10 @@ import { withAdvisoryLock } from "../../db/advisory-lock";
 import { fieldRecords, nicheAdReads, offers } from "../../db/schema";
 import { loadCompetitors } from "../competitors/service";
 import { logSafeError } from "../core/log-safe";
+import { wordsFor } from "../core/own-words";
 import { metaAdLibraryToken } from "../env";
 import { sellToCountries } from "../market/buyers";
+import { choiceKeys } from "../profile/choices";
 import type { AdLibraryFetch, Coverage, LibraryAd } from "./ad-library";
 import {
   AD_LIBRARY_CAPS,
@@ -149,11 +151,17 @@ export function cleanTerm(raw: unknown): string | null {
 }
 
 /** Pure: the terms the profile suggests — the niche's word, then the strongest offers' last words. */
-export function derivedTerms(businessType: string | null, offerNames: readonly string[]): string[] {
+export function derivedTerms(
+  businessType: string | null,
+  offerNames: readonly string[],
+  ownWords: string | null = null,
+): string[] {
   const out: string[] = [];
   const push = (t: string | null) => {
     if (t && !out.some((o) => o.toLowerCase() === t.toLowerCase())) out.push(t);
   };
+  // What they wrote for the kind of business says it better than any option near it.
+  push(cleanTerm(ownWords));
   push(businessType ? (NICHE_TERM_BY_TYPE[businessType] ?? null) : null);
   for (const name of offerNames) {
     const last = name
@@ -264,7 +272,10 @@ export async function planNicheRead(
       and(
         eq(fieldRecords.profile_id, profileId),
         isNull(fieldRecords.superseded_at),
-        inArray(fieldRecords.field_key, ["legal.country", "identity.business_type"]),
+        inArray(fieldRecords.field_key, [
+          "legal.country",
+          ...choiceKeys(["identity.business_type"]),
+        ]),
       ),
     );
   const byKey = new Map(facts.map((f) => [f.key, f]));
@@ -291,6 +302,7 @@ export async function planNicheRead(
       chosen = derivedTerms(
         textOf(byKey.get("identity.business_type")),
         await offerNames(profileId),
+        wordsFor("identity.business_type", byKey),
       );
     }
   }

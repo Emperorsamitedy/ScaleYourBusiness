@@ -20,6 +20,7 @@ import {
   watchActivity,
 } from "../../db/schema";
 import { canonicalDimensions } from "../connectors/service";
+import { ownAnswer } from "../intake/own-answer";
 import { bootstrapIntake, submitAnswer, submitEntities } from "../intake/service";
 import { readCurrentField } from "../profile/field-store";
 import { addDays } from "../seasons/forecast";
@@ -147,6 +148,8 @@ describe("P5-06/07 — the intake's answers become the forecast's inputs", () =>
       provider: "stripe",
       methods: ["card", "online_payment"],
       founded: null,
+      // Nothing here was answered in own words.
+      ...{ provider_words: null, provider_named: [], provider_placed: null, method_words: null },
     });
     expect(inputs.revenue).toMatchObject({ source: "Stripe", provider: "stripe", currency: "EUR" });
     expect(inputs.revenue?.values.size).toBe(120);
@@ -166,6 +169,29 @@ describe("P5-06/07 — the intake's answers become the forecast's inputs", () =>
     expect(f.payout.code).toBe("stripe");
     // €7.40 × 12 orders on €900 a day.
     expect(f.variable.ratio).toBeCloseTo((740 * 12) / 90_000, 10);
+  });
+
+  it("reads a cost, a way of paying and a provider in the owner's own words", async () => {
+    const s = await bootstrapIntake();
+    created.push(s);
+    const answer = (qid: string, wire: unknown) =>
+      submitAnswer(s.account_id, s.profile_id, qid, { kind: "value", wire });
+    await answer("4.1", "yes");
+    await answer("4.2a", ["online_payment", ownAnswer("meal vouchers")]);
+    await answer("4.2b", ownAnswer("my bank's app"));
+    await submitEntities(s.account_id, s.profile_id, "5.1", [
+      {
+        ...{ category: ownAnswer("kiln upkeep"), amount: money(300) },
+        cadence: ownAnswer("twice a year"),
+      },
+    ]);
+    const inputs = await loadCashInputs(s.account_id, s.profile_id, NOW);
+    expect(inputs.payout).toMatchObject({
+      ...{ provider: "other", provider_words: "my bank's app", method_words: "meal vouchers" },
+    });
+    expect(inputs.costs[0]).toMatchObject({
+      ...{ label: "kiln upkeep", cadence: null, often: { is: "dated", words: "twice a year" } },
+    });
   });
 
   it("'I don't know' to cash today reaches the forecast as a refusal that says so", async () => {

@@ -24,7 +24,6 @@ import {
   proposals,
 } from "../../db/schema";
 import type { WhiteLabel } from "../../db/schema";
-import { tiktokSeen } from "../content/tiktok-publish";
 import { headlineMoneyAllowed } from "../diagnosis/diagnosis-grade";
 import type { Grade } from "../core/grade";
 import { approveProposal } from "../proposals/service";
@@ -57,17 +56,6 @@ export async function approveForClient(args: {
 }) {
   const { firm } = await requireFirm(args.userId, ["principal", "manager"]);
   await requirePartner(args.userId, args.profileId, "approve_actions");
-  // The posting service is told that whoever said yes saw the post, and this console doesn't show it.
-  const [asked] = await db
-    .select({ id: proposals.id, status: proposals.status, action: proposals.action })
-    .from(proposals)
-    .where(and(eq(proposals.id, args.proposalId), eq(proposals.profile_id, args.profileId)));
-  if (asked && Object.keys(await tiktokSeen(args.profileId, [asked])).length > 0) {
-    throw new PartnerActionError(
-      "The owner approves this one: TikTok asks that they see the video and its settings first.",
-      409,
-    );
-  }
   const row = await approveProposal({
     proposalId: args.proposalId,
     userId: args.userId,

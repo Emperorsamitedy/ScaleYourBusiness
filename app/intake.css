@@ -418,6 +418,13 @@ button.ix-tile:disabled {
 .ix-notice .ix-link {
   color: var(--desk-ink);
 }
+/* what an answer in their own words is closest to, under it or above the next question */
+.ix-notice .ix-note {
+  color: inherit;
+}
+.ix-near .ix-offer {
+  margin: 4px 0 8px;
+}
 
 /* ── the two columns ── */
 
@@ -650,28 +657,10 @@ button.ix-tile:disabled {
   font-size: 13px;
 }
 
-/* Option tiles: ink-ruled, sharing their rules, wrapping by --cols: that many
-   in a row at most, and fewer where the longest word (--tile-word) and the
-   tile's own sides would not fit, so a word is never cut in two. */
+/* Option tiles: ink-ruled, sharing their rules, wrapping by --cols. */
 .ix-opts {
-  --most: var(--cols, 4);
-  --between: 0px;
-  --tile-sides: 60px;
   display: grid;
-  grid-template-columns: repeat(
-    auto-fill,
-    minmax(
-      min(
-        100%,
-        max(
-          var(--tile-word, 0em) + var(--tile-sides),
-          (100% - (var(--most) - 1) * var(--between)) / var(--most) - 0.1px
-        )
-      ),
-      1fr
-    )
-  );
-  font-size: 16px; /* what --tile-word's ems are of: the label's own size */
+  grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr));
   border-top: 1px solid var(--sheet-ink);
   border-left: 1px solid var(--sheet-ink);
   margin-bottom: 14px;
@@ -712,8 +701,7 @@ button.ix-tile:disabled {
   font-size: 16px;
   font-weight: 600;
   line-height: 1.3;
-  max-width: 100%; /* or a word longer than the tile runs out of it instead of turning */
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 .ix-opt-help {
   font-size: 12px;
@@ -1532,7 +1520,7 @@ button.ix-tile:disabled {
     max-width: none;
   }
   .ix-opts {
-    --most: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ix-q-last,
   .ix-q-last.solo {
@@ -1763,7 +1751,6 @@ button.ix-tile:disabled {
 
 /* choices: separate rounded tiles, the picked one filled */
 .ix-opts {
-  --between: 8px;
   gap: 8px;
   border: 0;
 }
@@ -1945,9 +1932,6 @@ button.ix-tile:disabled {
 .ix-opt.keyless {
   padding-right: 16px;
 }
-.ix-opts.keyless {
-  --tile-sides: 34px;
-}
 /* a finger has no number keys to press */
 @media (hover: none), (max-width: 640px) {
   .ix-key {
@@ -1955,9 +1939,6 @@ button.ix-tile:disabled {
   }
   .ix-opt {
     padding-right: 16px;
-  }
-  .ix-opts {
-    --tile-sides: 34px;
   }
 }
 

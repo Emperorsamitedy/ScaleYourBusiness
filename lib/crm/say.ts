@@ -14,11 +14,13 @@
 // groups it and picks its plural form; one that is an ISO day is said as
 // the reader's date.
 
-import { englishAt } from "../i18n/english";
 import { dayMonthYear, intlNumber } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
+import en from "../../messages/en.json";
+
+type Messages = { [key: string]: string | Messages };
 
 /** A sentence's key and the values read back out of it. */
 export interface Parsed {
@@ -33,7 +35,11 @@ interface Shape {
 
 /** Pure: the English message for `namespace.key` as written in messages/en.json, or null. */
 function source(namespace: string, key: string): string | null {
-  const at = englishAt(`${namespace}.${key}`);
+  let at: string | Messages | undefined = (en as unknown as Messages)[namespace];
+  for (const part of key.split(".")) {
+    if (typeof at !== "object" || at === null) return null;
+    at = at[part];
+  }
   return typeof at === "string" ? at : null;
 }
 

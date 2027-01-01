@@ -56,7 +56,6 @@ const CONNECTED: Readonly<Record<string, OwnPlatform>> = {
   instagram_service: "instagram",
   facebook_service: "facebook",
   tiktok_publish: "tiktok",
-  tiktok_service: "tiktok",
   google_business_reviews: "google",
 };
 

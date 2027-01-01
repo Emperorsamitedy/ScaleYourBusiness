@@ -39,6 +39,24 @@ describe("P0-39 — every operator, passing and failing", () => {
     expect(evaluate({ op: "includes", field: "tooling.stack", value: "shopify" }, c)).toBe(true);
   });
 
+  it("other_without_words: an Other that says nothing, alone or among ticks", () => {
+    const op = "other_without_words" as const;
+    const words = { code: "other", label_raw: "mobile dog grooming" };
+    const c = ctx({
+      bare: answered({ code: "other" }),
+      old: answered("other"),
+      ticked: answered([{ code: "services" }, { code: "other" }]),
+      said: answered(words),
+      saidToo: answered([{ code: "services" }, words]),
+      option: answered({ code: "restaurant" }),
+      gap: { status: "unknown", value: null },
+    });
+    for (const field of ["bare", "old", "ticked"]) expect(evaluate({ op, field }, c)).toBe(true);
+    for (const field of ["said", "saidToo", "option", "gap", "never_asked"]) {
+      expect(evaluate({ op, field }, c)).toBe(false);
+    }
+  });
+
   it("gt / gte / lt / lte", () => {
     const c = ctx({ "identity.team_size": answered(3) });
     expect(evaluate({ op: "gt", field: "identity.team_size", value: 2 }, c)).toBe(true);

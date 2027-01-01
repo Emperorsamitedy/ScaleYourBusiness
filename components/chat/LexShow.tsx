@@ -30,7 +30,6 @@ import {
   showHref,
 } from "../../lib/assistant/show";
 import type { ShowingView } from "../../lib/assistant/show";
-import { TIKTOK_MUSIC_TERMS } from "../../lib/content/tiktok-card";
 import { signInPath } from "../../lib/auth/return-to";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -268,21 +267,7 @@ function Values({ view, tr }: { view: Pick<ShowingView, "now" | "next">; tr: Tr 
 }
 
 function ExactValue({ row, tr, locale }: { row: ExactRow; tr: Tr; locale: AppLocale }) {
-  if (row.part !== "amount") {
-    return (
-      <>
-        {row.text}
-        {row.terms && (
-          <>
-            {" "}
-            <a href={TIKTOK_MUSIC_TERMS} target="_blank" rel="noopener noreferrer">
-              {row.terms}
-            </a>
-          </>
-        )}
-      </>
-    );
-  }
+  if (row.part !== "amount") return <>{row.text}</>;
   if (row.totals === null) return <>{tr("amount.none")}</>;
   const said = row.totals.map((m) => moneyText(m.amount_minor, m.currency, locale)).join(" + ");
   return (

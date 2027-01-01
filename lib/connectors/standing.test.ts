@@ -58,23 +58,19 @@ function page(rows: readonly HeldRow[], pageHasInstagram: boolean) {
     };
   };
   const works = (id: string) => writes.some((w) => w.provider === id && w.status === "connected");
-  const posting = (["instagram", "facebook", "tiktok"] as const).map(
+  const posting = (["instagram", "facebook"] as const).map(
     (platform: PostingPlatform): PostingCard => {
       const on = writes.find((w) => w.provider === SERVICE_ID[platform]);
       // As the server says it (posting-service-login.ts): a working sign-in of their own comes first.
       const own =
-        platform === "tiktok"
-          ? works("tiktok_publish")
-          : works("meta_publish") && platform === "facebook"
-            ? true
-            : platform === "instagram" &&
-              (works("instagram_publish") || (works("meta_publish") && pageHasInstagram));
+        works("meta_publish") && platform === "facebook"
+          ? true
+          : platform === "instagram" &&
+            (works("instagram_publish") || (works("meta_publish") && pageHasInstagram));
       const stopped = on !== undefined && on.status !== "connected";
       return {
         platform,
-        name: ({ instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } as const)[
-          platform
-        ],
+        name: platform === "instagram" ? "Instagram" : "Facebook",
         state:
           own || (on !== undefined && !stopped)
             ? "connected"
@@ -178,26 +174,6 @@ const CASES: [string, HeldRow[], { connected: number; needs_fixing: number }, bo
     "Instagram and Facebook through the posting service",
     [execute("instagram_service"), execute("facebook_service")],
     { connected: 2, needs_fixing: 0 },
-  ],
-  [
-    "TikTok through the posting service",
-    [execute("tiktok_service")],
-    { connected: 1, needs_fixing: 0 },
-  ],
-  [
-    "TikTok through the posting service, stopped",
-    [execute("tiktok_service", { status: "paused" })],
-    { connected: 0, needs_fixing: 1 },
-  ],
-  [
-    "TikTok's own sign-in working, the service's stopped",
-    [execute("tiktok_publish"), execute("tiktok_service", { status: "paused" })],
-    { connected: 1, needs_fixing: 0 },
-  ],
-  [
-    "TikTok's own sign-in stopped, while posts go through the service",
-    [execute("tiktok_publish", { status: "paused" }), execute("tiktok_service")],
-    { connected: 1, needs_fixing: 0 },
   ],
   [
     "Instagram through the posting service, stopped",
