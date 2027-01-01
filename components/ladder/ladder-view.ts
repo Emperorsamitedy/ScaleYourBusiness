@@ -17,6 +17,7 @@ export const GROUPS: readonly { key: string; capabilities: readonly string[] }[]
       "instagram_publish",
       "instagram_service",
       "facebook_service",
+      "tiktok_service",
     ],
   },
   { key: "ads", capabilities: ["meta_ads", "tiktok_ads", "google_ads"] },
