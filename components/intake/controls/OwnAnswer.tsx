@@ -16,15 +16,34 @@ export function OwnOffer({
 }: {
   read: OwnRead;
   disabled?: boolean;
-  onTake: () => void;
+  /** `code`: the one pressed of several that are only near. */
+  onTake: (code?: string) => void;
   /** Keep the words themselves; null where only an option can be the answer. */
   onKeep: (() => void) | null;
 }) {
   const { tr } = useIntakeWords();
+  if (read.closest) {
+    return (
+      <p className="ix-note ix-offer" role="status">
+        <span>{tr("own.closest")}</span>
+        {read.closest.map((o) => (
+          <button
+            key={o.code}
+            type="button"
+            className="ix-link"
+            disabled={disabled}
+            onClick={() => onTake(o.code)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </p>
+    );
+  }
   return (
     <p className="ix-note ix-offer" role="status">
       <span>{tr(read.whole ? "own.offer" : "own.offerPart", { value: read.value })}</span>
-      <button type="button" className="ix-link" disabled={disabled} onClick={onTake}>
+      <button type="button" className="ix-link" disabled={disabled} onClick={() => onTake()}>
         {tr("own.take")}
       </button>
       {onKeep && (
@@ -45,6 +64,7 @@ export function OwnAnswer({
   read,
   onTake,
   onKeepWords,
+  boxRef,
 }: {
   value: string;
   onChange: (text: string) => void;
@@ -53,14 +73,17 @@ export function OwnAnswer({
   disabled: boolean;
   /** What the words were read as and offers, until they change. */
   read: OwnRead | null;
-  onTake: () => void;
+  onTake: (code?: string) => void;
   /** Record the words themselves; null where only an option can be the answer. */
   onKeepWords: (() => void) | null;
+  /** The box itself: pressing "Other" leads here. */
+  boxRef?: React.Ref<HTMLInputElement>;
 }) {
   const { tr } = useIntakeWords();
   return (
     <div className="ix-own">
       <input
+        ref={boxRef}
         className="ix-input"
         type="text"
         autoComplete="off"

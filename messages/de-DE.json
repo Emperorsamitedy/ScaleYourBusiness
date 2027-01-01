@@ -495,7 +495,11 @@
       "estimate": "Das ist eine Schätzung",
       "estimated": "Als Schätzung markiert",
       "which": "Was meinten Sie?",
-      "unreadable": "Das lässt sich nicht als Zahl lesen. Verwenden Sie Ziffern, mit Komma oder Punkt für Dezimalstellen."
+      "unreadable": "Das lässt sich nicht als Zahl lesen. Verwenden Sie Ziffern, mit Komma oder Punkt für Dezimalstellen.",
+      "range": "Das ist eine Spanne. Welche einzelne Zahl trifft es am besten?",
+      "other_period": "Das gilt für einen anderen Zeitraum. Wie viel ist es für den hier gefragten?",
+      "condition": "Das hängt von etwas ab. Wie viel ist es meistens?",
+      "unread": "Wörter kann ich gerade nicht lesen. Bitte geben Sie es in Ziffern ein."
     },
     "typed": {
       "reading": "Ihre Antwort wird gelesen…",
@@ -516,6 +520,16 @@
       "names": "Diese Namen stehen in Ihrer Antwort. Kreuzen Sie an, was auch auf Ihre Liste soll. Ihre Worte bleiben in jedem Fall erhalten."
     },
     "own": {
+      "nearest": "Am nächsten auf der Liste: {value}",
+      "nearestYours": "Ihre Worte: {words}.",
+      "nearestYes": "Stimmt",
+      "nearestChange": "Ändern",
+      "nearestChangeLabel": "Ändern, was am nächsten kommt",
+      "nearestNo": "Nicht ganz",
+      "nearestPick": "Was kommt „{words}“ am nächsten?",
+      "nearestOpen": "Am nächsten auf der Liste: nicht gewählt",
+      "nearestChoose": "Wählen",
+      "nearestNone": "Notiert. Ihre eigenen Worte bleiben, wie sie sind.",
       "placeholder": "Oder eigene Antwort eingeben",
       "choose": "Eigene Antwort eingeben",
       "keep": "Meine Worte behalten",
@@ -525,7 +539,8 @@
       "takeOrChoose": "Drücken Sie „{take}“, wenn Sie das meinen, oder wählen Sie oben eine Antwort.",
       "takeOrKeep": "Davon hängt ab, was ich als Nächstes frage. Drücken Sie „{take}“ oder „{keep}“.",
       "yesOrNo": "Ich konnte nicht erkennen, ob das Ja oder Nein heißt. Schreiben Sie eins von beiden, oder wählen Sie oben.",
-      "notListed": "Das finde ich nicht auf dieser Liste. Wählen Sie etwas daraus oder „{leave}“.",
+      "notListed": "Das finde ich nicht auf dieser Liste, und von der Antwort hängt ab, was ich als Nächstes frage. Wählen Sie etwas daraus oder „{leave}“.",
+      "closest": "Ich brauche eine Antwort aus dieser Liste, denn davon hängt ab, was ich als Nächstes frage. Am nächsten an Ihren Worten:",
       "tooLong": "Das ist zu lang. Verwenden Sie höchstens {limit} Zeichen.",
       "unread": "Das kann ich gerade nicht lesen. Wählen Sie oben etwas aus, oder drücken Sie noch einmal „{next}“, um Ihre Worte zu behalten.",
       "unreadAgain": "Das kann ich gerade nicht lesen. Wählen Sie oben etwas aus, oder versuchen Sie es mit „{next}“ noch einmal.",
@@ -826,7 +841,8 @@
       "print": "Drucken / PDF"
     },
     "fact": {
-      "notInSnapshot": "nicht in dieser Momentaufnahme"
+      "notInSnapshot": "nicht in dieser Momentaufnahme",
+      "withheld": "in den eigenen Worten des Inhabers, nicht geteilt"
     },
     "panel": {
       "prior": "Letzter Bericht {date}",
@@ -1033,6 +1049,8 @@
       "lede": "Eine schreibgeschützte Kopie von heute, ohne Ihre Antworten auf die Empfehlungen und ohne Zugang zu Ihrem Konto. Sie können sie jederzeit widerrufen.",
       "lasts": "Gültig für",
       "days": "{days, plural, one {# Tag} other {# Tage}}",
+      "quotes": "Was ich gefunden habe, kann Ihre eigenen Eingaben wörtlich zitieren. Lesen Sie den Bericht deshalb, bevor Sie einen Link erstellen.",
+      "readFirst": "Zuerst lesen",
       "make": "Link erstellen",
       "newLink": "Der neue Link",
       "copied": "Kopiert",
@@ -1395,11 +1413,14 @@
         "lost": "Ihre Anzeigen kosteten {amount} mehr, als sie brachten{losing, plural, =0 {} one {, # von {total} verliert Geld} other {, # von {total} verlieren Geld}}",
         "losing": "Anzeigen: {losing, plural, one {# von {total} verliert Geld} other {# von {total} verlieren Geld}}",
         "unknown": "Ob sich Ihre Anzeigen lohnen, hängt von Ihrer Marge ab",
+        "uncounted": "Ob sich Ihre Anzeigen lohnen, hängt von Kosten ab, die ich noch nicht zählen kann",
         "even": "Keine Ihrer Anzeigen verliert Geld",
         "answer": "Lex Ihre Marge nennen",
+        "answerCost": "Lex diese Kosten nennen",
         "next": "Eine Änderung auf dem Papier testen",
         "source": "{platform}, {from} bis {to}, Verkäufe wie von der Plattform gezählt.",
         "breaksEven": "trägt sich ab {back}",
+        "breaksEvenFrom": "trägt sich frühestens ab {back}",
         "spentBack": "{spent} ausgegeben, {back} zurück",
         "rowLost": "{amount} verloren",
         "rowEarned": "{amount} verdient",
@@ -1408,7 +1429,8 @@
           "more": "Verträgt mehr",
           "leave": "So lassen",
           "early": "Noch zu früh",
-          "unknown": "Braucht Ihre Marge"
+          "unknown": "Braucht Ihre Marge",
+          "uncounted": "Kosten pro Verkauf fehlen"
         },
         "axis": "Verkäufe je {spent} Ausgaben"
       }
@@ -5725,6 +5747,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Stimmt das?",
+      "change": "Ändern"
+    },
     "meta": {
       "title": "Vergleich mit ähnlichen Unternehmen · ScaleX"
     },
@@ -5798,7 +5824,8 @@
         "staff_cost_per_employee": "Lohn im Jahr pro Beschäftigtem"
       },
       "totals": "Deren Zahlen sind Summen über alle diese Unternehmen, große eingeschlossen, nicht die eines typischen Unternehmens."
-    }
+    },
+    "fromWords": "Aus Ihren eigenen Worten gelesen"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6099,8 @@
       "weekOption": "Woche {n} · {day}",
       "twelfth": "{item} (ein Zwölftel)",
       "signedRange": "{low} bis {high}",
-      "chartLabel": "Die nächsten {weeks} Wochen · Kontostand am Ende jeder Woche"
+      "chartLabel": "Die nächsten {weeks} Wochen · Kontostand am Ende jeder Woche",
+      "part": "{item} (ein Teil)"
     },
     "how": "So funktioniert es",
     "details": "Einzelheiten",
@@ -6146,7 +6174,8 @@
         "assumed": "Was Lex annimmt"
       },
       "updateBalance": "Kontostand aktualisieren",
-      "setMinimum": "Minimum festlegen"
+      "setMinimum": "Minimum festlegen",
+      "part": "{item} (ein Teil)"
     }
   },
   "competitors": {
@@ -6316,7 +6345,8 @@
       "notSaved": "Das wurde nicht gespeichert.",
       "savedNoBaseline": "Gespeichert. Noch kein Ausgangswert: {note}.",
       "horizon": "Ohne Datum gilt der Zeitraum des Ziels.",
-      "track": "Dieses Ziel verfolgen"
+      "track": "Dieses Ziel verfolgen",
+      "horizonWords": "Sie haben „{words}“ geschrieben. Welcher Tag ist das?"
     },
     "review": {
       "head": "Prüfung der Warnung · {day}",
@@ -7247,7 +7277,8 @@
         "volume": "~{volume} {kind, select, service {Buchungen alle {days} Tage} other {Verkäufe pro Monat}}",
         "volumeUnknown": "{kind, select, service {Buchungen} other {Verkäufe}} nicht bekannt",
         "cost": "kostet {cost} in der Erbringung",
-        "costUnknown": "Kosten der Erbringung nicht bekannt"
+        "costUnknown": "Kosten der Erbringung nicht bekannt",
+        "soldWords": "als noch im Verkauf gezählt; Sie schrieben „{words}“"
       },
       "perOrder": "Nicht in den Kosten pro Stück enthalten: {list}. Sie zahlen {count, plural, one {diesen Posten} other {diese Posten}} pro Bestellung, nicht pro Stück, und eine Bestellung kann mehrere Stücke enthalten. Wo ein Verkauf einer Bestellung entspricht, kann eine Preiserhöhung ein paar Verkäufe mehr kosten als gezeigt, und eine Senkung braucht ein paar mehr.",
       "first": {
@@ -7264,7 +7295,8 @@
         "assumed": "Wie Ihre Kunden auf einen neuen Preis reagieren, ist meine Annahme für ein Unternehmen wie Ihres. Gemessen hat das noch niemand.",
         "most": "Von allem, was Sie anbieten, ist hier mit einem neuen Preis am meisten zu gewinnen.",
         "compare": "Mit anderen Preisen vergleichen"
-      }
+      },
+      "unreadCost": "{also, select, yes {Auch nicht} other {Nicht}} in den Kosten pro Stück enthalten: {list}. Ich kann nicht erkennen, wie oft Sie {count, plural, one {diesen Posten} other {diese Posten}} zahlen."
     },
     "adsMeasured": "{name} · an {days} der letzten {window} Tage gemessen",
     "basis": {
@@ -7746,7 +7778,8 @@
           "moved": "Das hat sich geändert, seit ich es gezeigt habe, deshalb ist nichts hinausgegangen. So ist es jetzt.",
           "cantRead": "Ich kann das gerade nicht vollständig zeigen, deshalb ist nichts hinausgegangen."
         }
-      }
+      },
+      "yourRules": "{count, plural, one {Ihre eigene Regel, die ich nicht prüfen kann: {rules}. Wägen Sie sie selbst ab, bevor Sie Ja sagen.} other {Ihre eigenen Regeln, die ich nicht prüfen kann: {rules}. Wägen Sie sie selbst ab, bevor Sie Ja sagen.}}"
     }
   },
   "mode": {
@@ -8253,6 +8286,8 @@
       "ask_for_the_sale": "Verkauf"
     },
     "moving": {
+      "any": "{count, plural, one {# Videoidee ist diese Woche bei kleinen Unternehmen im Kommen} other {# Videoideen sind diese Woche bei kleinen Unternehmen im Kommen}}",
+      "near": "{count, plural, one {# Videoidee ist diese Woche in einer Branche nahe Ihrer im Kommen} other {# Videoideen sind diese Woche in einer Branche nahe Ihrer im Kommen}}",
       "trade": "{count, plural, one {# Videoidee ist diese Woche in Ihrer Branche im Kommen} other {# Videoideen sind diese Woche in Ihrer Branche im Kommen}}",
       "general": "{count, plural, one {# Videoidee ist diese Woche bei kurzen Videos im Kommen} other {# Videoideen sind diese Woche bei kurzen Videos im Kommen}}"
     }
@@ -8727,6 +8762,8 @@
         "moment": "Anlass"
       },
       "scope": {
+        "any": "kleine Unternehmen",
+        "near": "eine Branche nahe Ihrer",
         "trade": "Ihre Branche",
         "general": "kurze Videos allgemein"
       },
@@ -9152,6 +9189,7 @@
       "unknown": "Noch nicht bekannt"
     },
     "basis": {
+      "ownWords": "Sie haben es als Verkaufsort genannt: „{quote}“",
       "connected": "Zum Veröffentlichen verbunden.",
       "salesChannel": "Einer Ihrer Verkaufskanäle läuft darüber.",
       "platforms": "Sie haben gesagt, dass Sie dort verkaufen.",
@@ -9943,7 +9981,12 @@
       "noPrice": "für noch kein Angebot ist ein Preis erfasst",
       "mixedCurrency": "Preis und Kosten sind in unterschiedlichen Währungen",
       "noCost": "keine Kosten der Leistung erfasst, daher ist die Marge unbekannt statt angenommen",
-      "offerCurrency": "einige Angebote haben einen Preis in einer anderen Währung als Ihre Kosten, und ich rechne nicht zwischen Währungen um"
+      "offerCurrency": "einige Angebote haben einen Preis in einer anderen Währung als Ihre Kosten, und ich rechne nicht zwischen Währungen um",
+      "fixedRange": "Sie haben für {cost} mehr als eine Anzahl genannt, deshalb kann ich keinen Monatswert daraus machen",
+      "fixedCondition": "wie oft Sie {cost} zahlen, hängt von etwas anderem ab, deshalb kann ich keinen Monatswert daraus machen",
+      "fixedUnreadable": "ich kann nicht erkennen, wie oft Sie {cost} zahlen, deshalb kann ich keinen Monatswert daraus machen",
+      "breakEvenWords": "ich kann nicht erkennen, wie oft Sie {costs} zahlen, also käme die Gewinnschwelle zu niedrig heraus",
+      "fixedNotCounted": "einige Fixkosten haben keinen Betrag, keine zählbare Häufigkeit oder sind in einer anderen Währung, also käme die Gewinnschwelle zu niedrig heraus"
     },
     "formula": {
       "offerMargin": "(Preis − Kosten der Leistung) ÷ Preis × {hundred}",
@@ -9960,7 +10003,8 @@
       "aov": "Monatsumsatz ÷ monatliche Bestellungen",
       "cpa": "Werbeausgaben ÷ (Bestellungen × ({one} − Wiederkaufrate))",
       "roas": "Monatsumsatz ÷ monatliche Werbeausgaben (zusammengefasst: gesamter Umsatz über alle Werbeausgaben, nicht zugeordnet)",
-      "blendedTakings": "Σ(Angebotsmarge × Preis × verkaufte Einheiten) ÷ Σ(Preis × verkaufte Einheiten)"
+      "blendedTakings": "Σ(Angebotsmarge × Preis × verkaufte Einheiten) ÷ Σ(Preis × verkaufte Einheiten)",
+      "fixedRead": "Σ(Fixkosten ÷ Monate pro Turnus), die Häufigkeit aus Ihren eigenen Worten gelesen: {rows}"
     },
     "live": {
       "label": "Was Ihnen von jedem Verkauf bleibt",
@@ -9994,10 +10038,10 @@
     "margin_mismatch": "Sie haben mir gesagt, Ihre Bruttomarge liege bei etwa {stated} %. Aus Ihren Angebotspreisen und Kosten ergeben sich etwa {computed} %.",
     "product_costs_nothing": "Sie haben mir gesagt, dass {which, select, several {{product} und andere Produkte Sie nichts kosten} unnamed {ein Produkt Sie nichts kostet} other {{product} Sie nichts kostet}}. Dann zählt jeder Verkauf als reiner Gewinn. Wenn Sie für jedes Stück etwas zahlen, sagen Sie mir bitte, wie viel.",
     "revenue_vs_offers": "Sie haben mir gesagt, der Umsatz liege bei etwa {stated} im Monat. Die Preise Ihrer Angebote mal die Mengen ergeben zusammen etwa {sum}.",
-    "costs_exceed_revenue": "Ihre monatlichen Kosten summieren sich auf etwa {total}, mehr als die {revenue}, die hereinkommen, obwohl der Umsatz als wachsend markiert ist.",
+    "costs_exceed_revenue": "Ihre monatlichen Kosten ergeben zusammen {least, select, yes {mindestens} other {etwa}} {total}, mehr als die {revenue}, die hereinkommen, während {said, select, words {Sie über Ihren Umsatz sagen: „{words}“} other {der Umsatz als wachsend angegeben ist}}.",
     "inventory_without_supplier": "Ihre Produkte haben Lagerbestand, aber ich habe noch keinen Lieferanten erfasst.",
     "channel_without_revenue": "Sie haben einen Hauptvertriebskanal markiert, aber für ihn gibt es noch keine Umsatzzahl.",
-    "key_person_undocumented": "Die Leistung hängt stark von einer Person ab, und es gibt noch keine schriftlichen Abläufe.",
+    "key_person_undocumented": "{said, select, words {Darüber, wer die Arbeit übernehmen könnte, sagen Sie: „{words}“. Schriftliche Abläufe gibt es noch nicht.} other {Die Leistung hängt stark von einer Person ab, und es gibt noch keine schriftlichen Abläufe.}}",
     "stage_vs_revenue": "Sie haben das Unternehmen als Idee beschrieben. Sie haben mir aber auch gesagt, dass bereits Umsatz hereinkommt.",
     "launched_without_sales_answer": "Sie haben mir gesagt, dass das Unternehmen gestartet ist. Ihre Antwort zu den Einnahmen sagt aber noch, dass es nicht gestartet ist.",
     "stale_financials": "Die neueste Umsatzzahl, die ich habe, wurde vor {days, plural, one {# Tag} other {# Tagen}} beobachtet.",
@@ -10224,6 +10268,8 @@
       "condition": "eine Werberendite (ROAS) von {even} bei {margin} % Marge",
       "conditionNotKnown": "nicht bekannt, solange Ihre Marge nicht erfasst ist",
       "saleCosts": "Die {margin} % sind Ihre Marge von {before} % abzüglich der {costs} %, die Kartengebühren, Verpackung und Versand von einem Verkauf nehmen.",
+      "uncounted": "Kosten pro Verkauf sind noch nicht gezählt, die echte Marge ist also niedriger.",
+      "uncountedNamed": "Noch nicht gezählt: {names}. Jeder Verkauf kostet mehr als hier, die echte Marge ist also niedriger.",
       "tiktokPublic": "Auf TikTok können es alle sehen"
     },
     "duration": {
@@ -10783,7 +10829,10 @@
       "noFrequency": "{label} hat keine Häufigkeit, deshalb kann ich es keiner Woche zuordnen.",
       "bufferCurrency": "Ihr Puffer ist in {buffer}, Ihre liquiden Mittel sind in {cash}, deshalb ziehe ich die Linie bei null, statt umzurechnen.",
       "debt": "Sie haben {amount} Schulden, aber auf Ihrer Kostenliste steht keine Rückzahlung, deshalb wird keine gezählt. Eine Rückzahlung unter den Kreditraten würde gezählt.",
-      "otherSeries": "Ihr {noun} in {currency} bleibt außen vor: Geld in zwei Währungen wird nie zusammengezählt."
+      "otherSeries": "Ihr {noun} in {currency} bleibt außen vor: Geld in zwei Währungen wird nie zusammengezählt.",
+      "words": "{label}: Sie haben „{words}“ geschrieben. {reason, select, range {Das ist mehr als eine Anzahl} condition {Das hängt von etwas anderem ab} other {Ich kann nicht erkennen, wie oft das ist}}, deshalb ist es nicht mitgezählt.",
+      "debtMaybe": "Sie haben {amount} Schulden. Ich kann nicht erkennen, ob dies die Rückzahlung ist: {names}. Es ist bei Ihren Fixkosten mitgezählt.",
+      "debtMissed": "Sie haben {amount} Schulden. {how, select, missed {Eine Rückzahlung steht auf Ihrer Kostenliste} other {Etwas, das eine Rückzahlung sein kann, steht auf Ihrer Kostenliste}}, aber ich kann sie nicht mitzählen: {names}."
     },
     "needs": {
       "offersCost": "was Sie die Erbringung jedes Angebots kostet",
@@ -10793,7 +10842,8 @@
       "cashIn": "Ihre liquiden Mittel heute in {currency}",
       "provider": "welcher Zahlungsanbieter Ihnen Ihre Verkäufe auszahlt",
       "buffer": "der Mindestbetrag, den Sie jederzeit auf dem Konto haben möchten",
-      "debt": "was Sie auf Ihre Schulden zurückzahlen, und wie oft"
+      "debt": "was Sie auf Ihre Schulden zurückzahlen, und wie oft",
+      "howOften": "wie oft Sie {label} zahlen"
     },
     "refusal": {
       "addUp": "Zusammenrechnen, was an den von Ihnen genannten Terminen abgeht: etwa {amount} pro Monat an Fixkosten.",
@@ -10825,7 +10875,12 @@
       "annual": "Jährliche Kosten ohne Fälligkeitsdatum werden jeweils am {day}. eines Monats zu einem Zwölftel zurückgelegt, statt geschätzt in eine einzige Woche gelegt zu werden.",
       "perSale": "Kosten pro Verkauf werden in der Woche des Verkaufs bezahlt.",
       "statement": "Die liquiden Mittel heute sind der Schlusssaldo Ihres Kontoauszugs vom {day}. Was seitdem hereinkam oder abging, ist nicht gezählt.",
-      "nothingElse": "Sonst ändert sich nichts: keine Kosten, Zahlungen oder Einmalposten über das hinaus, was Sie aufgeführt haben. Steuern zählen nur, wo sie auf Ihrer Kostenliste stehen."
+      "nothingElse": "Sonst ändert sich nichts: keine Kosten, Zahlungen oder Einmalposten über das hinaus, was Sie aufgeführt haben. Steuern zählen nur, wo sie auf Ihrer Kostenliste stehen.",
+      "everyWeek": "Aus Ihren eigenen Worten als wöchentliche Zahlung gelesen, deshalb in jeder Woche: {names}.",
+      "byWeek": "Die Häufigkeit ist aus Ihren eigenen Worten gelesen, die Tage sind nicht bekannt, deshalb wird jede Woche ein Teil zurückgelegt: {names}.",
+      "byMonth": "Die Häufigkeit ist aus Ihren eigenen Worten gelesen, die Tage sind nicht bekannt, deshalb wird zu Beginn jedes Monats ein Monatsanteil zurückgelegt: {names}.",
+      "asDebt": "Als Rückzahlung von Schulden gezählt, wie Sie gesagt haben: {names}.",
+      "stillSold": "Als noch im Verkauf gezählt, weil ich es aus Ihren Worten nicht erkennen kann: {names}."
     },
     "source": {
       "label": {
@@ -10852,7 +10907,9 @@
       "debtNoRepayment": "keine Rückzahlung aufgeführt",
       "lineBuffer": "der Mindestbetrag, den Sie auf dem Konto haben möchten, wie von Ihnen angegeben",
       "lineUnknown": "Sie sind nicht sicher, wie viel mindestens auf dem Konto bleiben soll, deshalb ist die Linie ein leeres Konto",
-      "lineNone": "Sie haben kein Minimum genannt, deshalb ist die Linie ein leeres Konto"
+      "lineNone": "Sie haben kein Minimum genannt, deshalb ist die Linie ein leeres Konto",
+      "debtMaybe": "vielleicht eine Rückzahlung, bei Ihren Fixkosten mitgezählt: {names}",
+      "debtMissed": "{how, select, missed {eine Rückzahlung ist aufgeführt} other {etwas, das eine Rückzahlung sein kann, ist aufgeführt}}, aber ich kann sie nicht mitzählen: {names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10934,12 @@
       "days": "nach {count, plural, one {# Tag} other {# Tagen}}",
       "sameDayTo": "am selben Tag oder bis zu {count, plural, one {# Tag} other {# Tage}} später",
       "range": "nach {low} bis {high, plural, one {# Tag} other {# Tagen}}",
-      "newAccount": "Sie haben mir gesagt, dass Sie über {provider} bezahlt werden, und das Unternehmen ist neu: Die ersten Auszahlungen eines neuen Kontos können für Prüfungen des Anbieters zurückgehalten werden, daher rechne ich mit {days}, {source}"
+      "newAccount": "Sie haben mir gesagt, dass Sie über {provider} bezahlt werden, und das Unternehmen ist neu: Die ersten Auszahlungen eines neuen Kontos können für Prüfungen des Anbieters zurückgehalten werden, daher rechne ich mit {days}, {source}",
+      "words": "Sie haben gesagt, dass Sie über „{words}“ bezahlt werden. Die üblichen Auszahlungstage kenne ich nicht, deshalb rechne ich großzügig: {days}",
+      "wordsNamed": "Sie haben gesagt, dass Sie über „{words}“ bezahlt werden, deshalb nehme ich die weiteste übliche Spanne ({names}){room, select, yes {, mit Platz für andere} other {}}{held, select, yes {, und dafür, dass erste Auszahlungen eines neuen Kontos zurückgehalten werden} other {}}: {days}, {source}",
+      "wordsEvery": "Sie haben gesagt, dass Sie über „{words}“ bezahlt werden. Ich richte mich danach, wie oft das laut Ihnen ist: {days}",
+      "methodWords": "Sie haben „{words}“ als Zahlungsart geschrieben{read, select, yes {} other {, und ich kann nicht erkennen, wie lange das dauert}}, deshalb rechne ich mit allem vom selben Tag bis zu {days, plural, one {# Tag} other {# Tagen}} danach",
+      "alsoWords": "{why}; Sie haben außerdem „{words}“ als Zahlungsart geschrieben{read, select, yes {} other {, und ich kann nicht erkennen, wie lange das dauert}}, deshalb lasse ich mehr Spielraum: {days}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, vierteljährlich)",
@@ -10948,7 +11010,8 @@
       "summary": "Ihr Kontostand über {weeks, plural, one {die nächste # Woche} other {die nächsten # Wochen}}, von {start} heute bis {end}.",
       "summaryAbove": "{line, select, buffer {Er bleibt über Ihrem Puffer von {amount}.} other {Er bleibt über null.}}",
       "summaryUnder": "{line, select, buffer {Das vorsichtige Ende fällt in der Woche vom {day} unter Ihren Puffer von {amount}.} other {Das vorsichtige Ende fällt in der Woche vom {day} unter null.}}"
-    }
+    },
+    "named": "{label} („{words}“)"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11064,9 @@
       "phraseUnnamed": "Ihr Lieferant braucht {count, plural, one {{days} Tag} other {{days} Tage}}",
       "phraseAssumed": "eine Lieferung dauert {count, plural, one {{days} Tag} other {{days} Tage}} (angenommen)",
       "line": "Lieferzeit: {why}",
-      "yourSupplier": "Ihr Lieferant"
+      "yourSupplier": "Ihr Lieferant",
+      "words": "Sie haben gesagt, dass {supplier} „{words}“ liefert, und ich kann nicht erkennen, ob dieser Artikel dazugehört",
+      "wordsOnly": "Sie haben gesagt, dass {supplier} „{words}“ liefert, und ich kann nicht erkennen, ob dieser Artikel dazugehört. Falls ja, wählen Sie ihn bei diesem Lieferanten aus, dann gilt {count, plural, one {{days} Tag} other {{days} Tage}}"
     },
     "reorder": {
       "arithmetic": "{rate} pro Tag (bis zu {high}) über {count, plural, one {{days} Tag} other {{days} Tage}} = {mid}, + {safety} Sicherheitsbestand (das schnelle Ende der Spanne) = {before}{moq}.",
@@ -11257,7 +11322,9 @@
         "formulaDefault": "Preis minus Kosten der Erbringung",
         "stated": "wie von Ihnen angegeben (Ihre Bruttomarge)",
         "needs": "Ihre Bruttomarge oder die Kosten der Erbringung jedes Produkts, dann lässt sich der Gewinn berechnen",
-        "lessSaleCosts": "{source}, abzüglich {costs} je Verkauf für Kartengebühren, Verpackung und Versand"
+        "lessSaleCosts": "{source}, abzüglich {costs} je Verkauf für Kartengebühren, Verpackung und Versand",
+        "uncounted": "{source}; Kosten pro Verkauf sind noch nicht gezählt, die echte Marge ist also niedriger",
+        "uncountedNamed": "{source}; noch nicht gezählt: {names}, die echte Marge ist also niedriger"
       },
       "aov": {
         "measured": "Umsatz ÷ Bestellungen an {count, plural, one {# gemessenen Tag} other {# gemessenen Tagen}} der letzten {window} Tage, mittlere Hälfte",
@@ -11382,6 +11449,8 @@
       "contentNotAdded": "Noch nicht gemessen: Die Beiträge eines Plans werden einzeln beurteilt, und ich rechne sie noch nicht gegen den vorhergesagten Bereich des Plans zusammen."
     },
     "pricing": {
+      "bandPlaced": "{why} (die Art, die laut Ihnen „{words}“ am nächsten kommt)",
+      "bandOwn": "für „{words}“ habe ich keine eigene Spanne, deshalb ist es die breiteste, die ich verwende",
       "refuse": {
         "zero": "ein neuer Preis muss über null liegen",
         "notAChange": "das ist keine Preisänderung",
@@ -11473,6 +11542,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "Die Häufigkeit aus Ihren eigenen Worten gelesen und auf den Monat gerechnet: {sums}.",
+      "asPay": "Als Löhne gezählt, wie Sie gesagt haben: {names}.",
+      "maybeLoan": "Als laufende Kosten gezählt: {names}. Falls es einen Kredit zurückzahlt, gehört es nicht hierher und die Marge ist höher.",
+      "maybePay": "Als laufende Kosten gezählt: {names}. Falls es Lohn für Ihr Team ist, ist es hier zweimal gezählt.",
+      "stillSold": "Als noch im Verkauf gezählt, weil ich es aus Ihren Worten nicht erkennen kann: {names}."
+    },
+    "nearest": "Sie haben „{words}“ geschrieben. Verglichen mit {group}, der Gruppe, die dem am nächsten kommt.",
     "group": {
       "G47": "Einzelhandelsunternehmen",
       "G479": "Online- und Versandhandelsunternehmen",
@@ -11618,9 +11695,14 @@
       "noAmount": "{label}: kein Betrag.",
       "perPiece": "{label}: pro Stück, und Ihre Angebotsliste sagt nicht, wie viele Sie pro Monat verkaufen.",
       "perOrder": "{label}: pro Bestellung, und ich weiß nicht, wie viele Bestellungen Sie pro Monat erhalten.",
+      "payPerSale": "{label}: Das wird pro Stück oder pro Bestellung gezahlt und ist deshalb nicht im Jahreslohn enthalten.",
       "loan": "{label}: eine Kreditrückzahlung, und die Quote von Eurostat gilt vor Zinsen und zählt den Kredit selbst nicht.",
       "noConvert": "{label}: in {currency}, und Ihre eigenen Kosten rechne ich nicht um.",
-      "noFrequency": "{label}: keine Häufigkeit, deshalb kann ich keinen Monatswert daraus machen."
+      "noFrequency": "{label}: keine Häufigkeit, deshalb kann ich keinen Monatswert daraus machen.",
+      "words": "{label}: Sie haben „{words}“ geschrieben. {reason, select, range {Das ist mehr als eine Anzahl} condition {Das hängt von etwas anderem ab} other {Ich kann nicht erkennen, wie oft das ist}}, deshalb kann ich keinen Monatswert daraus machen.",
+      "maybeInGrossMargin": "{label}: vielleicht schon in der Bruttomarge enthalten, die Sie angegeben haben.",
+      "person": "Keine Monatskosten angegeben, und ich kann nicht erkennen, wer bei Ihnen angestellt ist: {names}.",
+      "unsureStaff": "Weder im Lohn noch in der Kopfzahl, weil ich nicht erkennen kann, ob sie bei Ihnen angestellt sind: {names}."
     },
     "need": {
       "revenue": "Ihren monatlichen Umsatz",
@@ -11636,9 +11718,12 @@
       "teamSize": "die Zahl der Personen im Unternehmen, Sie eingeschlossen",
       "team": "die Personen im Unternehmen",
       "type": "die Art Ihres Unternehmens",
-      "country": "das Land, in dem das Unternehmen tätig ist"
+      "country": "das Land, in dem das Unternehmen tätig ist",
+      "isPay": "ob das Löhne sind: {names}",
+      "onPayroll": "wer bei Ihnen angestellt ist: {names}"
     },
     "why": {
+      "ownWords": "Eurostat hat keine Gruppe für „{words}“, deshalb gibt es nichts zum Vergleichen.",
       "unpricedEmployees": "{count, plural, one {Eine beschäftigte Person auf Ihrer Teamliste hat keine monatlichen Kosten in {currency}, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.} other {{n} Beschäftigte auf Ihrer Teamliste haben keine monatlichen Kosten in {currency}, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.}}",
       "unknownStaff": "Ich weiß nicht, ob außer Ihnen jemand bezahlt wird, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.",
       "needsRevenue": "Dafür braucht es Ihren monatlichen Umsatz.",
@@ -11655,8 +11740,13 @@
       "noGroup": "Für diese Art von Unternehmen habe ich keine Eurostat-Gruppe.",
       "noCountry": "Ich weiß nicht, in welchem Land das Unternehmen ist.",
       "unknownCountry": "Ich kann nicht erkennen, welches Land „{country}“ ist.",
-      "outsideEu": "Die Zahlen von Eurostat decken die {count} EU-Länder ab, und {country} gehört nicht dazu."
-    }
+      "outsideEu": "Die Zahlen von Eurostat decken die {count} EU-Länder ab, und {country} gehört nicht dazu.",
+      "maybePay": "Ich kann nicht erkennen, ob dies Lohn für Ihr Team ist: {names}. Zusammen mit den Löhnen Ihrer Teamliste könnte es zweimal abgezogen werden.",
+      "unsureStaff": "Ich kann nicht erkennen, wer davon bei Ihnen angestellt ist: {names}. Löhne sind ein zu großer Teil der Marge, um sie wegzulassen.",
+      "noSureEmployees": "Ich kann nicht erkennen, ob jemand davon bei Ihnen angestellt ist: {names}."
+    },
+    "named": "{label} („{words}“)",
+    "unnamedPerson": "Jemand auf Ihrer Teamliste"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11778,7 @@
       "default": "eine Website-Änderung über die Freigabe-Warteschlange oder eine Antwort in Ihrem Support-Assistenten"
     },
     "arithmetic": {
+      "nearest": "Gesucht, weil „{words}“ dem am nächsten kommt: {kind}",
       "notFound": "auf Ihrer Website nicht gefunden; {details}",
       "asked": "{count, plural, one {{n} Mal in Ihrem Support-Chat gefragt} other {{n} Mal in Ihrem Support-Chat gefragt}}",
       "askedUnanswered": "{count, plural, one {{n} Mal in Ihrem Support-Chat gefragt, {unanswered} davon unbeantwortet} other {{n} Mal in Ihrem Support-Chat gefragt, {unanswered} davon unbeantwortet}}",
@@ -13168,7 +13259,8 @@
         "declined": "{count, plural, one {Sie haben die Veröffentlichung # Mal abgelehnt: ich schlage sie nicht mehr vor} other {Sie haben die Veröffentlichung # Mal abgelehnt: ich schlage sie nicht mehr vor}}",
         "passed": "sein Datum ({date}) ist vorbei",
         "connectTikTok": "richten Sie unter „Verbundene Plattformen“ das Posten auf TikTok ein, um dies auf TikTok zu veröffentlichen",
-        "tiktokNeedsVideo": "TikTok braucht ein Video, und dieses Element hat noch keins"
+        "tiktokNeedsVideo": "TikTok braucht ein Video, und dieses Element hat noch keins",
+        "severalPlatforms": "„{channel}“ nennt mehr als eine Plattform: legen Sie auf Ihrem Faktenblatt für jede einen eigenen Kanal an, um dies zu veröffentlichen"
       },
       "zoneReason": {
         "noCountry": "kein Land angegeben",
@@ -13453,7 +13545,9 @@
         "what": "Was",
         "amount": "Betrag",
         "prepare": "Vorbereiten",
-        "quarterly": "Vierteljährlich"
+        "quarterly": "Vierteljährlich",
+        "undated": "Keinem Datum zugeordnet: {items}",
+        "undatedItem": "{label}, {amount}, „{words}“"
       }
     }
   },
@@ -13663,6 +13757,9 @@
     }
   },
   "peers": {
+    "nearest": "Gruppiert nach der Art, die laut Ihnen „{words}“ am nächsten kommt.",
+    "sayNearest": "Nächstliegende wählen",
+    "ownWords": "„{words}“ kann ich noch keiner Gruppe von Unternehmen zuordnen. Sagen Sie mir, welche Art aus der Liste am nächsten kommt.",
     "title": "Im Vergleich mit anderen Unternehmen wie Ihrem bei ScaleX",
     "metric": {
       "average_order_value": "Durchschnittlicher Bestellwert",
@@ -15948,7 +16045,13 @@
       "pages_empty": "Sie haben gesagt, dass noch nichts veröffentlicht wird. Deshalb kommen zuerst Inhalte und Belege.",
       "pages_posting": "Sie haben gesagt, dass Sie bereits veröffentlichen, es gibt also etwas zu sehen.",
       "pages_new": "Noch keine Verkäufe, deshalb gelten auch Ihre Seiten als neu. Das ist unsere Annahme.",
-      "money_nothing_to_see": "Eine Anzeige schickt Menschen auf Ihre Seite, deshalb kommen zuerst Beiträge und Belege."
+      "money_nothing_to_see": "Eine Anzeige schickt Menschen auf Ihre Seite, deshalb kommen zuerst Beiträge und Belege.",
+      "channel_near_social_organic": "Sie haben „{words}“ geschrieben. Das wird wie Social Media ohne Anzeigen geplant, dem Ähnlichsten auf unserer Liste.",
+      "channel_near_email": "Sie haben „{words}“ geschrieben. Das wird wie E-Mail geplant, dem Ähnlichsten auf unserer Liste.",
+      "channel_near_website": "Sie haben „{words}“ geschrieben. Das wird wie eine Website geplant, dem Ähnlichsten auf unserer Liste.",
+      "channel_near_direct_message": "Sie haben „{words}“ geschrieben. Das wird wie Direktnachrichten geplant, dem Ähnlichsten auf unserer Liste.",
+      "offer_sale_words": "Sie haben dazu geschrieben: „{words}“. Prüfen Sie, ob Sie es jetzt verkaufen.",
+      "offer_held": "{offer} wartet, weil Sie dazu geschrieben haben: „{words}“."
     },
     "over": "Diese vier Wochen sind vorbei. Der nächste Plan baut auf dem auf, was sie gezeigt haben.",
     "result": {
@@ -16070,7 +16173,8 @@
         "out": "Erschienen",
         "planned": "Geplant"
       }
-    }
+    },
+    "holdsBack": "Sie haben gesagt, das bremst Sie: „{words}“. Prüfen Sie, ob dieser Plan dazu passt."
   },
   "graphs": {
     "common": {
@@ -16560,7 +16664,8 @@
         "off": "Ihre Anzeigen sind seit mehr als zwei Wochen aus.",
         "clear": "braucht einen klareren Zusammenhang zwischen Ausgaben und Umsatz. Jede Woche mit Anzeigen schärft ihn.",
         "margin": "braucht Ihre Marge: was von einem Verkauf nach den Kosten bleibt.",
-        "noMargin": "bei Ihrer Marge bleibt von einem Verkauf nichts für Anzeigen. Prüfen Sie Ihre Preise und Kosten."
+        "noMargin": "bei Ihrer Marge bleibt von einem Verkauf nichts für Anzeigen. Prüfen Sie Ihre Preise und Kosten.",
+        "saleCosts": "braucht alle Kosten eines Verkaufs. Eine davon kann noch nicht gezählt werden."
       },
       "nameOn": "Werbeausgaben: {platform}"
     },
@@ -17209,6 +17314,7 @@
     "hold": {
       "first_month": "Bis zum {day} übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
       "sole_trader": "Bei Einzelunternehmen und nicht angemeldeten Unternehmen übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
+      "legal_form": "Ihre Rechtsform steht in Ihren eigenen Worten, deshalb bin ich vorsichtig: ScaleX übt nur, prüft diesen Beitrag und sendet ihn nicht. Wählen Sie auf Ihrem Faktenblatt die nächstliegende Form.",
       "plan": "In Ihrem Plan übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
       "set": "ScaleX darf hier noch nicht veröffentlichen, deshalb wird dieser Beitrag nicht gesendet.",
       "no_decision": "Legen Sie zuerst fest, wie Lex arbeitet. Bis dahin wird dieser Beitrag nicht gesendet.",
@@ -17219,6 +17325,7 @@
     "posts": {
       "first_month": "Bis zum {day} übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
       "sole_trader": "Bei Einzelunternehmen und nicht angemeldeten Unternehmen übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
+      "legal_form": "Ihre Rechtsform steht in Ihren eigenen Worten, deshalb bin ich vorsichtig: ScaleX übt nur, prüft die Beiträge, die Sie freigeben, und sendet sie nicht. Wählen Sie auf Ihrem Faktenblatt die nächstliegende Form.",
       "plan": "In Ihrem Plan übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
       "set": "ScaleX darf hier noch nicht veröffentlichen, deshalb werden freigegebene Beiträge nicht gesendet.",
       "no_decision": "Legen Sie zuerst fest, wie Lex arbeitet. Bis dahin werden freigegebene Beiträge nicht gesendet.",

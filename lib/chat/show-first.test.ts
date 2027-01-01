@@ -97,13 +97,15 @@ import type { ProposalRow } from "../proposals/service";
 import type { ChatSeams } from "./service";
 import { postMessage } from "./service";
 
+const drafted: { action: object } = { action: { summary: "The drafted thing" } };
+
 function proposal(id: string): ProposalRow {
   return {
     id,
     profile_id: "prof",
     module: "site",
     status: "pending",
-    action: { summary: "The drafted thing" },
+    action: drafted.action,
   } as unknown as ProposalRow;
 }
 
@@ -236,6 +238,7 @@ const INSIDE = ACTION_RUNNERS.filter(
 beforeEach(() => {
   sent.length = 0;
   toSee.now = async () => ({});
+  drafted.action = { summary: "The drafted thing" };
 });
 
 describe("with the showing on", () => {
@@ -263,6 +266,23 @@ describe("with the showing on", () => {
     expect(w.approved).toEqual(["p-1"]);
     expect(w.kept).toEqual([expect.objectContaining({ runner, status: "applied" })]);
     expect(out.reply.text).toContain("Done on your word");
+  });
+
+  it("TEDI 187: one a rule of the owner's own may touch is read before the yes", async () => {
+    drafted.action = {
+      summary: "The drafted thing",
+      detail: { manual_limits: ["never spam people"] },
+    };
+    const w = world();
+    const out = await ask(w, SENTENCES.margin_review);
+    expect(w.approved).toEqual([]);
+    expect(out.reply.text).toContain("“never spam people”");
+    expect(out.reply.text).not.toContain("Done on your word");
+    drafted.action = { summary: "The drafted thing", detail: { manual_limits: [] } };
+    const free = world();
+    const done = await ask(free, SENTENCES.margin_review);
+    expect(free.approved).toEqual(["p-1"]);
+    expect(done.reply.text).not.toContain("Your own rule");
   });
 
   it("stock advice nobody carries out is inside; when that can't be told, it waits", async () => {
@@ -426,6 +446,18 @@ describe("a TikTok post sent through the service, with the showing off", () => {
       expect.objectContaining({ runner: "publish_post", status: "prepared" }),
     ]);
     expect(out.showing[0]!.state).toBe("waiting");
+  });
+
+  it("so does one through the business's own TikTok sign-in", async () => {
+    drafted.action = {
+      kind: "content_publishing",
+      summary: "The Monday video",
+      detail: { platform: "tiktok", item_id: "item-1" },
+    };
+    const w = off();
+    await ask(w, SENTENCES.publish_post);
+    expect(w.approved).toEqual([]);
+    expect(sent).toEqual([]);
   });
 
   it("every other post still goes on the words; one that can't be read waits", async () => {

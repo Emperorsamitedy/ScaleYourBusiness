@@ -47,7 +47,9 @@ const notBrought: string[] = [];
 
 /** Whether a parameter, left out, is English or nothing. */
 function speaksEnglish(p: ts.ParameterDeclaration): boolean {
-  return /[eE]nglish|ENGLISH|\bEN_TR\b|\bEN\b/.test(p.initializer?.getText() ?? "");
+  return /[eE]nglish|ENGLISH|\bEN_TR\b|\bEN\b|\bSENTENCES\b|\bPLAIN\b/.test(
+    p.initializer?.getText() ?? "",
+  );
 }
 
 beforeAll(() => {

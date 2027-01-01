@@ -25,6 +25,7 @@ import type { Confidence } from "../core/confidence";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { isOwnersAnswer } from "../core/source-ref";
+import { platformsRuledOut } from "../marketing/plan-words";
 import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -154,6 +155,71 @@ export interface HardLimit {
   enforcement: "auto" | "manual";
 }
 
+/* ── what the words of a limit name: a number, or a platform ── */
+
+const PERCENT =
+  /(\d{1,3}(?:[.,]\d+)?)\s*(?:%|per\s?cent|prozent|por\s?ciento|pour\s?cent|százalék|процент|個百分點|个百分点)/giu;
+/** The figure is the most they allow. */
+const AT_MOST =
+  /(?<!\p{L})(?:more\s+than|over|above|beyond|max(?:imum|imal|imo)?|at\s+most|up\s+to|exceed\p{L}*|mehr\s+als|über|höchstens|bis\s+zu|m[áa]s\s+del?|máximo|como\s+mucho|superior\p{L}*|plus\s+de|au-delà|supérieur\p{L}*|több\p{L}*|felett|fölött|legfeljebb|maximum|более|больше|выше|свыше|максимум)(?!\p{L})|超过|高于|最多|以上|大于/iu;
+/** The figure is the least, or it can't be told which. */
+const AT_LEAST =
+  /(?<!\p{L})(?:below|under|less\s+than|at\s+least|minimum|unter|weniger|mindestens|menos|debajo|inferior|mínimo|moins|sous|inférieur\p{L}*|alatt\p{L}*|kevesebb\p{L}*|legalább|менее|меньше|ниже|минимум)(?!\p{L})|低于|少于|至少|以下/iu;
+
+/** Pure: the most percent a limit allows, when its words give exactly one figure and plainly cap it. */
+export function atMostPercent(quote: string): number | null {
+  const figures = [...quote.matchAll(PERCENT)].map((m) => Number(m[1]!.replace(",", ".")));
+  const [only] = figures;
+  return figures.length === 1 && only !== undefined && AT_MOST.test(quote) && !AT_LEAST.test(quote)
+    ? only
+    : null;
+}
+
+/** "Only on Instagram", "anything but Facebook": the platform named is the one they allow. */
+const ALLOWS =
+  /(?<!\p{L})(?:only|except|besides?|beyond|apart\s+from|other\s+than|but|stay\s+on|stick\s+to|nur|außer|solo|sólo|solamente|salvo|excepto|menos|seulement|sauf|hormis|uniquement|csak|kivéve|kívül|только|кроме)(?!\p{L})|只|仅|除/iu;
+
+/** What a limit with a number or a platform in it is checked against; left out where nobody knows it. */
+export interface LimitAbout {
+  /** How many percent off the price this is. */
+  percent?: number;
+  /** The platforms it would be seen on. */
+  platforms?: readonly string[];
+}
+
+/** The codes whose words may name a platform: those are all they rule out then. */
+const BY_PLATFORM: ReadonlySet<string> = new Set(["no_paid_ads", "no_new_platforms"]);
+/** Going onto a platform for the first time, or posting and advertising on it. */
+const ONTO_PLATFORM: readonly ProposalKind[] = [
+  "channel_expansion",
+  "content_publishing",
+  "paid_ads_start_or_increase",
+];
+
+/** Pure: what one machine-checked limit says of one action. "weigh": it may be meant, and code can't tell. */
+function saysOf(
+  limit: HardLimit & { code: LimitCode },
+  kind: ProposalKind,
+  about: LimitAbout,
+): "forbids" | "weigh" | "nothing" {
+  const forbids = (LIMIT_TAXONOMY[limit.code].forbids as readonly ProposalKind[]).includes(kind);
+  if (limit.code === "no_discounts" && forbids) {
+    const most = atMostPercent(limit.quote);
+    if (most === null) return "forbids";
+    return about.percent === undefined ? "weigh" : about.percent > most ? "forbids" : "nothing";
+  }
+  if (BY_PLATFORM.has(limit.code)) {
+    const named = platformsRuledOut(limit.quote);
+    const reaches = forbids || (limit.code === "no_new_platforms" && ONTO_PLATFORM.includes(kind));
+    if (named.length === 0 || !reaches) return forbids ? "forbids" : "nothing";
+    // Named as the one they do want: what it rules out is everything else, which the code already says.
+    if (ALLOWS.test(limit.quote)) return forbids ? "forbids" : "weigh";
+    if (about.platforms === undefined) return "weigh";
+    return about.platforms.some((p) => named.includes(p)) ? "forbids" : "nothing";
+  }
+  return forbids ? "forbids" : "nothing";
+}
+
 export type LimitVerdict =
   | { verdict: "pass"; manual: HardLimit[] }
   | { verdict: "blocked"; limit: HardLimit; manual: HardLimit[] };
@@ -162,16 +228,29 @@ export type LimitVerdict =
  * The deterministic check (rule 14). First auto limit whose registry
  * entry forbids this action kind blocks it; manual limits always ride
  * along for the card, whichever way the verdict goes.
+ *
+ * TASKS-TEDI 187: a limit's own words narrow it. "Never more than 20% off"
+ * blocks a deeper cut and not a smaller one; "no Facebook ads" blocks those
+ * and not Google's. Where the proposal doesn't say how much or where, the
+ * limit rides along like a manual one.
  */
-export function checkHardLimits(limits: readonly HardLimit[], kind: ProposalKind): LimitVerdict {
-  const manual = limits.filter((l) => l.enforcement === "manual");
-  for (const limit of limits) {
-    if (limit.enforcement !== "auto" || limit.code === "other") continue;
-    if ((LIMIT_TAXONOMY[limit.code].forbids as readonly ProposalKind[]).includes(kind)) {
-      return { verdict: "blocked", limit, manual };
-    }
-  }
-  return { verdict: "pass", manual };
+export function checkHardLimits(
+  limits: readonly HardLimit[],
+  kind: ProposalKind,
+  about: LimitAbout = {},
+): LimitVerdict {
+  const said = limits.map((limit) => ({
+    limit,
+    says:
+      limit.enforcement !== "auto" || limit.code === "other"
+        ? ("weigh" as const)
+        : saysOf({ ...limit, code: limit.code }, kind, about),
+  }));
+  const manual = said.filter((s) => s.says === "weigh").map((s) => s.limit);
+  const blocked = said.find((s) => s.says === "forbids");
+  return blocked
+    ? { verdict: "blocked", limit: blocked.limit, manual }
+    : { verdict: "pass", manual };
 }
 
 /** Owner-facing caption for a blocked proposal — what blocked_by_limit stores. */
@@ -217,6 +296,8 @@ ${Object.entries(LIMIT_TAXONOMY)
   .map(([code, t]) => `  · ${code} — ${t.description}`)
   .join("\n")}
 - quote: the owner's own words for that limit, verbatim from their answer.
+
+A limit with a number ("never more than 20% off") or a named platform ("no Facebook ads") keeps its code, and its quote keeps that number or name. With any other condition on it ("never email at weekends"), it is "other".
 
 Rules: never merge two limits into one; never invent a limit the owner did not state; if the answer states no limits ("nothing really", "can't think of any"), return an empty list. Return JSON only: {"limits": [{"code", "quote"}]}
 

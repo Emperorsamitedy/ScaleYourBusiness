@@ -419,6 +419,14 @@ describe("the money", () => {
     const stated = profitOf(offer("a", { cost: null }), said(25, "costs.gross_margin"));
     expect(stated?.profit).toEqual(money(1_250, "EUR"));
   });
+  it("asks for a cost of each sale it can't count, and states no profit without it", () => {
+    const short = offer("a", { sale_costs_uncounted: true });
+    expect(profitOf(short, null)).toBeNull();
+    const plan = choosePlan(inputs({ offers: [short] }));
+    expect(plan.money).toBeNull();
+    expect(plan.missing.find((m) => m.part === "money")?.question_id).toBe("5.2");
+    expect(choosePlan(inputs({ offers: [offer("a")] })).money).not.toBeNull();
+  });
   it("spends nothing where a sale leaves nothing, or where the owner ruled ads out", () => {
     const loss = workOutMoney(inputs(), offer("a", { cost: said(money(5_000, "EUR")) }));
     expect(loss?.value).toMatchObject({ break_even_roas: null, test_budget: null });

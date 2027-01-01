@@ -110,6 +110,8 @@ export interface MarketingPlanBody {
   /** M-8: what the stages were weighed on; absent on a plan stored before it. */
   funnel?: PlanFunnel;
   test: Choice<PlanTest> | null;
+  /** What holds the business back, in the owner's own words: to weigh beside the plan. No choice rests on it. */
+  holds_back?: { field_key: string; text: string };
   missing: readonly Missing[];
 }
 

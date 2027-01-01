@@ -24,10 +24,13 @@ import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import type { Facts, Kind } from "../core/own-words";
+import { isOwnersKind, kindFor } from "../core/own-words";
 import { isOwnersAnswer } from "../core/source-ref";
 import { englishTr } from "../i18n/tr";
 import type { Tr } from "../i18n/tr";
 import { addressIn } from "../presence/detect";
+import { readChoices } from "../profile/choices";
 import { readCurrentField, writeField } from "../profile/field-store";
 import type { PageFetcher } from "../site/fetch";
 import { livePageFetcher } from "../site/fetch";
@@ -76,6 +79,34 @@ export const CHECKS = checksSpec as unknown as ChecksSpec;
 export function checksFor(businessType: string | null): string[] {
   return (businessType && CHECKS.by_business_type[businessType]) || CHECKS.default;
 }
+
+/** What is looked for on a site, and how sure it is that it belongs there. */
+export interface CheckPlan {
+  codes: string[];
+  /**
+   * Those looked for only because of what the owner's words are nearest to, and
+   * nobody said it is right: a dog groomer on the road has no opening hours. Not
+   * showing one is no gap by itself.
+   */
+  soft: string[];
+  /** The kind of business they come from; null when nothing says. */
+  kind: Kind | null;
+}
+
+/** Pure: the checks of this business, from its own answer and what its words are nearest to. */
+export function checkPlan(facts: Facts): CheckPlan {
+  const kind = kindFor(BUSINESS_TYPE_KEY, facts);
+  const placed: boolean = isOwnersKind(kind);
+  if (kind === null || placed) {
+    return { codes: checksFor(kind?.code ?? null), soft: [], kind };
+  }
+  const soft = checksFor(kind.code).filter((c) => !CHECKS.default.includes(c));
+  return { codes: [...CHECKS.default, ...soft], soft, kind };
+}
+
+/** The same, read from what is on record now. */
+export const readCheckPlan = async (profileId: string): Promise<CheckPlan> =>
+  checkPlan(await readChoices(profileId, [BUSINESS_TYPE_KEY]));
 
 /** A check's label in the reader's words ("blindspotsWords.check.<code>"); an unknown code shows as itself. */
 export function checkLabel(code: string, tr: Tr = englishTr(BLINDSPOT_WORDS)): string {
@@ -143,7 +174,11 @@ export function candidateLinks(html: string, base: URL): string[] {
 
 export interface SiteChecks {
   version: string;
+  /** The option it was checked as; null when the kind was in their own words, or not known. */
   business_type: string | null;
+  /** Their own words for the kind, and the option they were read as nearest to. */
+  kind_words?: string | null;
+  nearest_type?: string | null;
   checked_at: string;
   pages: string[];
   /** check code → the page it was found on, or null when no page showed it. */
@@ -151,6 +186,14 @@ export interface SiteChecks {
   /** Pages that could not be read, with why. */
   unreadable: { url: string; reason: string }[];
 }
+
+/** Pure: what a reading says it was checked as. */
+export const checkedAs = (
+  kind: Kind | null,
+): Pick<SiteChecks, "business_type" | "kind_words" | "nearest_type"> =>
+  kind === null || kind.words === null
+    ? { business_type: kind?.code ?? null }
+    : { business_type: null, kind_words: kind.words, nearest_type: kind.code };
 
 /** Read the owner's site and record which checks it shows. */
 export async function runSiteChecks(
@@ -168,12 +211,7 @@ export async function runSiteChecks(
   ) {
     return { reason: NO_WEBSITE_REASON };
   }
-  const type = await readCurrentField<{ code?: string } | string>(profileId, BUSINESS_TYPE_KEY);
-  const businessType =
-    typeof type?.value === "string"
-      ? type.value
-      : ((type?.value as { code?: string } | null)?.code ?? null);
-  const codes = checksFor(businessType);
+  const { codes, kind } = await readCheckPlan(profileId);
 
   const pages: string[] = [];
   const unreadable: SiteChecks["unreadable"] = [];
@@ -205,7 +243,7 @@ export async function runSiteChecks(
   }
   const value: SiteChecks = {
     version: CHECKS.version,
-    business_type: businessType,
+    ...checkedAs(kind),
     checked_at: now.toISOString(),
     pages,
     results,

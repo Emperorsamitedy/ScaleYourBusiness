@@ -98,6 +98,33 @@ describe("an answer read off a page", () => {
     expect(says(DEMAND, "growing", river)).toBe(false);
   });
 
+  it("is the page's own words where no option says it, and never a bare other", () => {
+    const quote = "Mobile dog grooming at your door";
+    const TYPE = q("type", { type: "single_select", vocabulary_id: "business_type" } as InputSpec, [
+      { code: "cafe", label: "Café" },
+      { code: "other", label: "Other" },
+    ]);
+    const STAGE = q("stage", {
+      type: "single_select",
+      vocabulary_id: "business_stage",
+    } as InputSpec);
+    const says = (question: PageQuestion, value: string, own_words: string) =>
+      foundOnPages(
+        JSON.stringify({
+          answers: [{ question: question.id, value, own_words, currency: "", quote }],
+        }),
+        [question],
+        [{ url: URL_, text: quote }],
+        "EUR",
+      ).get(question.id);
+    expect(says(TYPE, "", "Mobile dog grooming")).toMatchObject({
+      wire: { code: "other", label_raw: "Mobile dog grooming" },
+    });
+    expect(says(TYPE, "other", "")).toBeUndefined();
+    expect(says(TYPE, "", "cat hotel")).toBeUndefined();
+    expect(says(STAGE, "", "Mobile dog grooming")).toBeUndefined();
+  });
+
   it("is never a list of records or a file", () => {
     expect(onAPage({ type: "entity_list" } as InputSpec)).toBe(false);
     expect(onAPage({ type: "file" } as InputSpec)).toBe(false);

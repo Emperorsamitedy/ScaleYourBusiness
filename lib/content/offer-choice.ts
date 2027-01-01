@@ -32,6 +32,11 @@ export interface OfferFacts {
   contribution: Money | null;
   /** How many sell in a month; null when nobody said and nothing measured it. */
   volume: number | null;
+  /**
+   * From the owner's own words for whether they sell it now: not on sale, or
+   * not clear. Absent when they said it with an option, or not at all.
+   */
+  sale?: "off" | "unclear";
 }
 
 /** Why it was chosen: the plan they approved, what it earns, their word, or being the first listed. */
@@ -52,9 +57,14 @@ export function monthlyEarnings(o: OfferFacts): Money | null {
 
 /** Pure: the offer to put forward; null when the business has none. `offers` is in fact-sheet order. */
 export function chooseOffer(
-  offers: readonly OfferFacts[],
+  all: readonly OfferFacts[],
   bestSellerId: string | null,
 ): OfferChoice | null {
+  // Their own words hold one back behind what is plainly on sale; with nothing else, it still is one.
+  const offers =
+    [all.filter((o) => o.sale === undefined), all.filter((o) => o.sale !== "off")].find(
+      (pool) => pool.length > 0,
+    ) ?? all;
   const best = offers.find((o) => o.offer_id === bestSellerId) ?? null;
   const named = (offer: OfferFacts): OfferChoice => ({ offer, by: "best_seller", earns: null });
   // A loss isn't something to sell more of, so it is never "earns the most".
