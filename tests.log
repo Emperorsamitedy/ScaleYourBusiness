@@ -1,0 +1,463 @@
+e `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `es-ES`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `es-ES`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `es-ES`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `es-ES`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `de-DE`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `de-DE`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `de-DE`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `de-DE`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > keeps the ways to stop an email where they were
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:142:25
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:142:25
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > shows them side by side on the samples page, each in its own frame
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:19
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:19
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > shows them side by side on the samples page, each in its own frame
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:45
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:45
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > the page's Light and Dark hold every email to one look, by the email's own rules
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:228:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:228:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+ ✓ lib/email/layout.test.ts (10 tests) 155ms
+ ✓ lib/marketing/funnel.test.ts (13 tests) 11ms
+ ✓ lib/proposals/hard-limits.test.ts (12 tests) 121ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 17ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 13ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 23ms
+ ✓ lib/pipeline/maths.test.ts (12 tests) 20ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 256ms
+ ✓ lib/core/own-words.test.ts (16 tests) 7ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 1220ms
+ ✓ lib/proposals/generate.test.ts (3 tests) 106ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 30ms
+ ✓ lib/profile/money-download.test.ts (12 tests) 23ms
+ ✓ lib/content/performance.test.ts (7 tests) 414ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 361ms
+ ✓ lib/profile/display-value.test.ts (16 tests) 7ms
+ ✓ lib/content/edit.test.ts (10 tests | 9 skipped) 2ms
+ ✓ lib/pages/fence.test.ts (18 tests) 8ms
+ ✓ lib/intake/own-things.test.ts (15 tests) 16ms
+ ✓ lib/core/field.test.ts (27 tests) 8ms
+ ✓ lib/intake/own-things.db.test.ts (7 tests) 1403ms
+stdout | lib/pipeline/import.test.ts > P5-17 — importing deals under the attestation > lands every row honestly, links what exists, refuses the suppressed, and logs no PII
+{"event":"deals_imported","account_id":"d044951d-92ad-43ef-9751-8293f192ec6a","batch_id":"2f073c18-5107-4656-be7a-469bb317688c","imported":3,"contacts_created":2,"contacts_linked":1,"suppressed":1,"already_exists":0,"invalid":2,"unreadable":{"value":1,"stage":1,"dates":3}}
+
+stdout | lib/pipeline/import.test.ts > P5-17 — importing deals under the attestation > lands every row honestly, links what exists, refuses the suppressed, and logs no PII
+{"event":"deals_imported","account_id":"d044951d-92ad-43ef-9751-8293f192ec6a","batch_id":"2a33da96-527a-47f8-8edc-698fa60c5902","imported":0,"contacts_created":0,"contacts_linked":0,"suppressed":1,"already_exists":3,"invalid":2,"unreadable":{"value":0,"stage":1,"dates":0}}
+
+stdout | lib/pipeline/import.test.ts > P5-17 — importing deals under the attestation > lands every row honestly, links what exists, refuses the suppressed, and logs no PII
+{"event":"deals_imported","account_id":"d044951d-92ad-43ef-9751-8293f192ec6a","batch_id":"002edd5a-78f4-48d1-9dde-15c34d57df06","imported":1,"contacts_created":1,"contacts_linked":0,"suppressed":0,"already_exists":0,"invalid":0,"unreadable":{"value":0,"stage":0,"dates":0}}
+
+ ✓ lib/pipeline/import.test.ts (4 tests) 159ms
+ ✓ lib/content/hooks.test.ts (13 tests) 12ms
+stdout | lib/proposals/ownership.test.ts > ownership clauses — foreign ids are 'no such', own ids still work > undo: another profile's execution id is 'no such execution'
+{"event":"execution_attempt","account_id":"fec0fb0b-c410-429d-ac46-7f76c7444873","execution_id":"8c0f015c-2630-4f71-977a-795978635754","attempt":1,"ok":true}
+
+ ✓ lib/proposals/ownership.test.ts (4 tests) 181ms
+ ✓ lib/simulate/first.test.ts (14 tests) 59ms
+ ✓ lib/profile/snapshot.test.ts (9 tests) 232ms
+ ✓ lib/profile/round-trip.test.ts (3 tests) 77ms
+ ✓ lib/ads/guard.test.ts (16 tests) 7ms
+ ✓ lib/marketing/knowledge.test.ts (9 tests) 23ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 216ms
+stdout | lib/crm/law-review.test.ts > P4-15 — recording a review > stores the row and a decision-log entry holding the hash only; it becomes the latest
+{"event":"law_review_recorded","account_id":null,"review_id":"241acf60-aea1-4080-b707-caf2ac959f1b","table_sha256":"3b4171eb7da00a0a6679c55312dd0b05969500dc4bb076f7eba58f4386eb4d36","reviewed_on":"2026-10-18"}
+
+stdout | lib/crm/law-review.test.ts > P4-15 — the /ops door > the right key records it and goes back to /ops, saying so
+{"event":"law_review_recorded","account_id":null,"review_id":"a4b5043d-0671-407c-82c9-373005bba031","table_sha256":"3b4171eb7da00a0a6679c55312dd0b05969500dc4bb076f7eba58f4386eb4d36","reviewed_on":"2026-10-18"}
+
+ ✓ lib/crm/law-review.test.ts (8 tests) 59ms
+ ✓ lib/stock/assess.test.ts (13 tests) 23ms
+ ✓ lib/stock/words.test.ts (6 tests) 25ms
+ ✓ lib/pages/kit.test.ts (15 tests) 8ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 209ms
+ ✓ lib/proposals/table.test.ts (7 tests) 160ms
+ ✓ lib/profile/factsheet-size.test.ts (7 tests) 1138ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 168ms
+ ✓ lib/pages/kit-load.test.ts (4 tests) 224ms
+ ✓ lib/assistant/name.test.ts (30 tests) 237ms
+ ✓ lib/core/money-read.test.ts (11 tests) 7ms
+ ✓ lib/crm/rhythm.test.ts (26 tests) 16ms
+ ✓ lib/stock/options.test.ts (12 tests) 7ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 83ms
+ ✓ lib/core/money.test.ts (26 tests) 8ms
+ ✓ lib/profile/field-store.test.ts (5 tests) 98ms
+ ✓ lib/core/grade.test.ts (20 tests) 5ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 16108ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 12ms
+ ✓ lib/simulate/words.test.ts (4 tests) 37ms
+ ✓ lib/marketing/chance.test.ts (9 tests) 60ms
+ ✓ lib/content/claims.test.ts (3 tests) 114ms
+ ✓ lib/content/words.test.ts (5 tests) 12ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 6ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 22ms
+ ✓ lib/core/interval.test.ts (108 tests) 14ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 44ms
+ ✓ lib/pages/places.test.ts (10 tests) 8ms
+ ✓ lib/crm/suppression-key.test.ts (6 tests) 46ms
+ ✓ lib/marketing/tour.test.ts (16 tests) 11ms
+ ✓ lib/profile/decision-log.test.ts (5 tests) 117ms
+ ✓ lib/core/currency-table.test.ts (10 tests) 9ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 52ms
+ ✓ lib/core/no-float-money.test.ts (4 tests) 428ms
+     ✓ no line outside the money modules scales a minor-unit amount by itself  425ms
+ ✓ lib/core/primitives.test.ts (19 tests) 7ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 67ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 9ms
+ ✓ lib/profile/dynamic-vocab.test.ts (4 tests) 90ms
+ ✓ lib/profile/size-band.test.ts (10 tests) 6ms
+ ✓ lib/content/channel-kind.test.ts (6 tests) 14ms
+ ✓ lib/core/size-features.test.ts (9 tests) 147ms
+ ✓ lib/content/links.test.ts (11 tests) 7ms
+ ✓ components/content/words.test.ts (5 tests) 18ms
+ ✓ lib/stock/stock-download.test.ts (5 tests) 19ms
+ ✓ lib/profile/asked-at.test.ts (4 tests) 76ms
+ ✓ lib/assistant/list-change.test.ts (7 tests) 11ms
+ ✓ lib/care/chart-view.test.ts (8 tests) 10ms
+ ✓ lib/profile/margin.test.ts (8 tests) 4ms
+ ✓ lib/profile/named-rows.test.ts (8 tests) 5ms
+ ✓ lib/home/first-day-load.test.ts (3 tests) 251ms
+ ✓ lib/content/offer-choice.test.ts (6 tests) 5ms
+ ✓ components/content/tiktok-form.test.ts (3 tests) 36ms
+ ✓ lib/content/moments.test.ts (6 tests) 6ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 5ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 3ms
+ ✓ lib/ads/chance.test.ts (8 tests) 6ms
+ ✓ lib/marketing/result.test.ts (4 tests) 4ms
+ ✓ lib/marketing/sample-chart.test.ts (14 tests) 26ms
+ ✓ lib/marketing/walkthrough.test.ts (10 tests) 12ms
+ ✓ lib/care/goal-words.test.ts (3 tests) 19ms
+ ✓ lib/core/country.test.ts (7 tests) 40ms
+ ✓ lib/core/utterance.test.ts (8 tests) 5ms
+ ✓ lib/core/rate-limit.test.ts (3 tests) 51ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 11ms
+ ✓ lib/proposals/evidence.test.ts (5 tests) 6ms
+ ✓ lib/marketing/ask.test.ts (4 tests) 109ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 155ms
+ ✓ lib/assistant/yes-or-no.test.ts (4 tests) 6ms
+ ✓ lib/content/context.test.ts (3 tests) 3ms
+ ✓ lib/core/business-noun.test.ts (5 tests) 6ms
+ ✓ lib/content/video-title.test.ts (4 tests) 3ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 4ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 4ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 29ms
+ ✓ lib/content/overlap.test.ts (6 tests) 4ms
+ ✓ lib/proposals/readable.test.ts (3 tests) 4ms
+ ✓ lib/core/marks.test.ts (3 tests) 39ms
+ ✓ lib/profile/offer.test.ts (5 tests) 4ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 4ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 13ms
+ ✓ lib/care/horizon.test.ts (4 tests) 7ms
+ ✓ lib/content/caption.test.ts (3 tests) 13ms
+ ✓ lib/content/jobs.test.ts (5 tests) 4ms
+ ✓ lib/core/log-safe.test.ts (2 tests) 3ms
+ ✓ lib/profile/menu-band.test.ts (3 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/chat/longer.test.ts (4 tests) 4ms
+ ✓ lib/profile/sections.test.ts (5 tests) 4ms
+ ✓ components/care/goal-view.test.ts (2 tests) 3ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 3ms
+ ✓ lib/home/home-start.test.ts (4 tests) 3ms
+ ✓ lib/core/confidence.test.ts (3 tests) 3ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+ ✓ lib/care/watch-words.test.ts (2 tests) 3ms
+stderr | lib/email/samples.test.ts > the samples are written without a database or a key
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/samples.test.ts:17:23
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/samples.test.ts:17:23
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+ ✓ lib/email/samples.test.ts (1 test) 486ms
+   ✓ the samples are written without a database or a key  485ms
+
+ Test Files  195 passed (195)
+      Tests  2785 passed | 31 skipped (2816)
+   Start at  19:28:39
+   Duration  218.25s (transform 11.90s, setup 0ms, import 118.69s, tests 78.56s, environment 13ms)
+

@@ -1,0 +1,9 @@
+b154c9e46536d50e0a57146eb166fc06f50fa673
+ok bank
+ok format
+ok lint
+ok migrate
+ok tests
+ok types
+ Test Files  195 passed (195)
+      Tests  2785 passed | 31 skipped (2816)
