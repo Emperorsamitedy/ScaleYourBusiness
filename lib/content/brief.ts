@@ -317,6 +317,8 @@ export interface BriefCampaign {
   /** The owner's name for the campaign; the goal's statement when absent. */
   label?: string | null;
   goal_id?: string | null;
+  /** What is moving now that the owner pressed "Use this" on (lib/research/market): its id. */
+  market_id?: string | null;
 }
 
 export interface GatheredSources {
@@ -354,6 +356,8 @@ export interface GatheredSources {
   niche_read_on?: string | null;
   /** What is known to work that fits this business (lib/marketing/knowledge): guidance, never a source. */
   rules?: MarketingRule[];
+  /** The M source the owner pressed "Use this" on; null when they picked none. */
+  picked?: string | null;
 }
 
 /** What a brief is told when the business's videos have taught nothing yet, or a trend's brief can't use it. */
@@ -424,6 +428,11 @@ async function refusedVideos(profileId: string): Promise<GatheredSources["refuse
   });
 }
 
+const PICK_GONE =
+  "What's moving now has changed since you picked: look at it again, then write, or pick another one";
+const PICK_UNREAD =
+  "what's moving now couldn't be read just now: try again in a minute, or take it off and write without it";
+
 /** Everything a brief may say, numbered. Deterministic: selection, not inference. */
 export async function gatherBriefSources(
   profileId: string,
@@ -448,6 +457,7 @@ export async function gatherBriefSources(
     sources.push({ id: `${PREFIX[kind]}${counters[kind]}`, kind, ref, text: clip(text), ...more });
   };
   // What only helps choose: a read of it that fails costs it, never the brief.
+  const unread = new Set<string>();
   const orNone = async <T>(what: string, read: () => Promise<T[]>): Promise<T[]> => {
     try {
       return await read();
@@ -460,6 +470,7 @@ export async function gatherBriefSources(
           ...logSafeError(error),
         }),
       );
+      unread.add(what);
       return [];
     }
   };
@@ -468,7 +479,7 @@ export async function gatherBriefSources(
   const goals = await listGoals(profileId);
   const goal = campaign.goal_id ? goals.find((g) => g.goal_id === campaign.goal_id) : undefined;
   if (campaign.goal_id && !goal) throw new ContentError("no such goal on this business", 404);
-  const label = campaign.label?.trim() || goal?.statement || "The business, generally";
+  const pickedId = campaign.market_id?.trim() || null;
   if (goal?.statement)
     add("fact", `goals.${goal.goal_id}.statement`, `Campaign goal: ${goal.statement}`);
 
@@ -662,12 +673,23 @@ export async function gatherBriefSources(
 
   // What moves in the market: it can shape an idea, and its words are not the owner's.
   const market = marketToShow(
-    await orNone("market", () => (opts.market ?? liveMarket)(profileId, now)),
+    await orNone("market", () => (opts.market ?? liveMarket)(profileId, now, pickedId)),
+    pickedId,
   );
+  if (pickedId && unread.has("market")) throw new BriefError(PICK_UNREAD, 503);
   for (const m of market) {
     add("market", `market:${m.id}`, marketLine(m));
-    borrowed.push({ ref: `market:${m.id}`, text: `${m.name}. ${m.how}`, name: m.name });
+    // The one they picked may be called by its name; what its line says of it stays another's words.
+    borrowed.push(
+      m.id === pickedId
+        ? { ref: `market:${m.id}`, text: m.how }
+        : { ref: `market:${m.id}`, text: `${m.name}. ${m.how}`, name: m.name },
+    );
   }
+  const pickedItem = market.find((m) => m.id === pickedId && m.state !== "fading");
+  if (pickedId && !pickedItem) throw new BriefError(PICK_GONE);
+  const label =
+    campaign.label?.trim() || goal?.statement || pickedItem?.name || "The business, generally";
 
   const coverage = adLibraryCoverage(country);
   const sellTo = await sellToCountries(profileId);
@@ -680,6 +702,7 @@ export async function gatherBriefSources(
     boundaries: card.boundaries,
     ways: await waysOfWorking(profileId),
     campaign: label,
+    picked: sources.find((s) => s.ref === `market:${pickedId}`)?.id ?? null,
     goal_id: goal?.goal_id ?? null,
     niche_read_id: read?.id ?? null,
     countries,
@@ -717,7 +740,7 @@ Start with the idea, not the slogan:
 - First write "ideas": six rough ideas in English, one line each, in six different places or moments. Then develop the best ${BRIEF_RULES.asked_hooks} into hooks.
 - Every business that sells this films the same scene first: somebody struggles without it, then is relieved. At most one hook may be that scene. The others find what nobody films: who or what else is in the room, the odd hour, the thing it gives away, the use nobody thinks of.
 - The turn of the story comes from what the sources say of this product, place, person or way of working. When any other business could film it word for word, find another idea.
-- End each rough idea with its joke or tension in three words, and the feeling it leaves: funny, tense, tender, curious, useful, proud. The hooks you keep share neither: the same joke in another room is the same idea.
+- End each rough idea with its joke or tension in three words, and the feeling it leaves: funny, tense, tender, curious, useful, proud. The hooks you keep share neither: the same joke in another room is the same idea, in the on-screen text too. A thing that acts like a person (it notices, catches you, is jealous) is one joke, for one hook.
 - An idea is an ordinary moment (who, where), then the one thing in it that makes a stranger think "wait, what?". It is seen, not explained, and the product belongs in it.
 - A slogan is not an idea. A benefit is not an idea. "Me before / me after" is not an idea.
 - The hooks are ${BRIEF_RULES.asked_hooks} different ideas: a different moment, a different first frame and a different script each. Never one idea with the words changed, and never one from ALREADY WRITTEN, unless it says it is worth continuing.
@@ -756,11 +779,13 @@ const movingIds = (sources: readonly BriefSource[]): string[] =>
 
 /**
  * The shape the model is held to, so no answer is lost to a stray quote mark.
- * `styled` adds the style field; `moving` are the M sources it may name.
+ * `styled` adds the style field; `moving` are the M sources it may name, and
+ * `picked` is the one it has to, when the owner picked one.
  */
 export function briefSchema(
   styled: boolean,
   moving: readonly string[] = [],
+  picked: string | null = null,
 ): Record<string, unknown> {
   const text = { type: "string" };
   const list = { type: "array", items: text };
@@ -775,7 +800,7 @@ export function briefSchema(
     ...(styled ? { style: { type: "array", items: { type: "string", enum: STYLE_LINES } } } : {}),
     ideas: list,
     market: object({
-      source: { type: "string", enum: [...moving, "none"] },
+      source: { type: "string", enum: picked ? [picked] : [...moving, "none"] },
       hook: { type: "integer" },
       why: text,
     }),
@@ -833,12 +858,19 @@ export function renderBriefPrompt(
         | "coming"
         | "niche_read_on"
         | "rules"
+        | "picked"
         | "ways"
       >
     >,
 ): string {
   const lines = [`CAMPAIGN: ${g.campaign}`, ...(g.today ? [`TODAY: ${g.today}`] : []), ""];
   const names = (ids: readonly HookPatternId[]) => ids.join(", ");
+  if (g.picked) {
+    lines.push(
+      `THE OWNER PICKED ${g.picked} from what is moving now: two of the hooks are filmed in its form, and both cite it. Take only the way of filming, never the reason its line gives for it, nor its words: that reason is another's claim, and it may run down the owner's own photos or things. The two have different ideas: the second shows something other than what the first shows, not the same point with another object. "market" names the stronger one; "none" is no answer.`,
+      "",
+    );
+  }
   if (
     g.lessons &&
     (hookPrefer(g.lessons).length > 0 || usableAvoid(g.lessons).length > 0 || g.carry_on)
@@ -1212,6 +1244,8 @@ export function checkBrief(
   earlier: readonly EarlierHook[] = [],
   /** The P source of the video one hook continues (GatheredSources.carry_on). */
   carryOn: string | null = null,
+  /** The M source the owner picked (GatheredSources.picked): a hook has to take its form. */
+  picked: string | null = null,
 ): BriefCheck {
   // What is wrong with the part being read: the whole answer's, or one hook's.
   let reasons: string[] = [];
@@ -1289,7 +1323,7 @@ export function checkBrief(
   const used = obj(top["market"]);
   const usedId = typeof used?.["source"] === "string" ? used["source"].trim() : "";
   const usedBy = moving.includes(usedId) ? Number(used?.["hook"]) - 1 : -1;
-  if (used && moving.length > 0) {
+  if (!picked && used && moving.length > 0) {
     const why = typeof used["why"] === "string" ? used["why"].trim() : "";
     const turnedDown = /^none\b/i.test(usedId) && why !== "";
     if (obj(rawHooks[usedBy]) === null && !turnedDown) {
@@ -1482,6 +1516,12 @@ export function checkBrief(
     );
   }
 
+  if (picked && !hooks.some((h) => h.cites.some((c) => c.id === picked))) {
+    whole.push(
+      `no hook that holds up takes its form from ${picked}, which the owner picked: build two on it, cite it in both, and name the stronger one in "market"`,
+    );
+  }
+
   if (whole.length > 0 || hooks.length < BRIEF_RULES.min_hooks) {
     return { ok: false, reasons: [...new Set([...whole, ...faults])] };
   }
@@ -1512,13 +1552,16 @@ export function heldToStyle(
   checked: BriefCheck,
   raw: unknown,
   style: OwnerStyle | null | undefined,
+  /** The M source the owner picked: a hook that takes its form has to be left. */
+  picked: string | null = null,
 ): BriefCheck {
   if (!checked.ok || !hasTaste(style)) return checked;
   const { brief } = checked;
   const faults = brief.hooks.map((h) => neverSaidIn(publicWords(h), style.never_say));
   const hooks = brief.hooks.filter((_, i) => faults[i]!.length === 0);
   const lost = brief.hooks.length - hooks.length;
-  if (lost > 0 && (brief.variants || hooks.length < BRIEF_RULES.min_hooks)) {
+  const pickLost = picked !== null && !hooks.some((h) => h.cites.some((c) => c.id === picked));
+  if (lost > 0 && (brief.variants || pickLost || hooks.length < BRIEF_RULES.min_hooks)) {
     return {
       ok: false,
       reasons: faults.flatMap((f, i) =>
@@ -1617,7 +1660,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
     gathered,
     system: briefSystem(args.locale ?? "en", await businessLanguage(args.profileId)),
     user: renderBriefPrompt(gathered),
-    schema: briefSchema(hasTaste(gathered.style), movingIds(gathered.sources)),
+    schema: briefSchema(hasTaste(gathered.style), movingIds(gathered.sources), gathered.picked),
     check: (raw) =>
       checkBrief(
         raw,
@@ -1627,6 +1670,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
         gathered.lessons,
         gathered.earlier,
         gathered.carry_on?.id ?? null,
+        gathered.picked,
       ),
     llm,
     usage,
@@ -1670,7 +1714,8 @@ export async function writeCheckedBrief(args: {
   campaign?: string;
 }): Promise<BriefRow> {
   const { gathered, system, llm, usage, now } = args;
-  const styled = (raw: unknown) => heldToStyle(args.check(raw), raw, gathered.style);
+  const styled = (raw: unknown) =>
+    heldToStyle(args.check(raw), raw, gathered.style, gathered.picked);
   const base = args.user;
   return withAdvisoryLock(
     `brief:${args.accountId}`,

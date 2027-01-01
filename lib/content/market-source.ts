@@ -9,7 +9,11 @@
 import { marketForBrief } from "../research/market";
 
 export type MarketItem = Awaited<ReturnType<typeof marketForBrief>>[number];
-export type MarketSource = (profileId: string, now: Date) => Promise<MarketItem[]>;
+export type MarketSource = (
+  profileId: string,
+  now: Date,
+  picked?: string | null,
+) => Promise<MarketItem[]>;
 
 export const liveMarket: MarketSource = marketForBrief;
 
@@ -23,12 +27,23 @@ const STATE_WORD: Readonly<Record<MarketItem["state"], string>> = {
 };
 const ORDER: readonly MarketItem["state"][] = ["rising", "seen", "fading"];
 
-/** Pure: the items a brief sees: what rises first, and only a few that fade. */
-export function marketToShow(items: readonly MarketItem[]): MarketItem[] {
+/** Pure: the items a brief sees: what the owner picked, then what rises, and only a few that fade. */
+export function marketToShow(
+  all: readonly MarketItem[],
+  picked: string | null = null,
+): MarketItem[] {
+  const first = all.filter((i) => i.id === picked && i.state !== "fading");
+  const items = all.filter((i) => !first.includes(i));
   const of = (state: MarketItem["state"]) => items.filter((i) => i.state === state);
   const fading = of("fading").slice(0, MARKET_CAPS.fading);
-  const others = [...of("rising"), ...of("seen")].slice(0, MARKET_CAPS.items - fading.length);
-  return [...others, ...fading].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state));
+  const others = [...of("rising"), ...of("seen")].slice(
+    0,
+    MARKET_CAPS.items - fading.length - first.length,
+  );
+  return [
+    ...first,
+    ...[...others, ...fading].sort((a, b) => ORDER.indexOf(a.state) - ORDER.indexOf(b.state)),
+  ];
 }
 
 /** Pure: how a source line reads. The state comes first, so a long line that is cut keeps it. */

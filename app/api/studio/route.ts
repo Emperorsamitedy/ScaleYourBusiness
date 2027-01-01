@@ -3,7 +3,7 @@
 //   GET  /api/studio?slot=                             the niche's ads, the briefs, the goals,
 //                                                      and the calendar slot it was opened for
 //   POST /api/studio {action:"research", terms?, fresh?}  read Meta's Ad Library (read-only)
-//   POST /api/studio {action:"brief", campaign?, goal_id?} Sonnet writes one brief (capped)
+//   POST /api/studio {action:"brief", campaign?, goal_id?, market_id?}  Sonnet writes one brief (capped)
 //   POST /api/studio {action:"trend_brief", trend:{name, format, first_seen, sound}}
 //                                                            D102: a trend-bridge brief (capped, the same way)
 //   POST /api/studio {action:"market", again?}             TASKS-TEDI 160: what is moving in short
@@ -279,7 +279,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       const row = await writeBrief({
         profileId: access.profile_id,
         accountId: access.account_id,
-        campaign: { label, goal_id: goalId },
+        campaign: {
+          label,
+          goal_id: goalId,
+          // What they pressed "Use this" on.
+          market_id: typeof body.market_id === "string" ? body.market_id.slice(0, 120) : null,
+        },
         // L-5: the owner's parts in their language; hooks and scripts in the business's.
         locale: await requestLocale(),
       });

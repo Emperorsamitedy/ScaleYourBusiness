@@ -8594,6 +8594,8 @@
       "inLibrary": "A Hirdetéstárban"
     },
     "brief": {
+      "builtOn": "Erre épül: {name}.",
+      "builtOff": "Eltávolítás",
       "label": "Kreatív terv",
       "earlier": "Korábbi kreatív tervek:",
       "campaignLabel": "Miről szóljon, a saját szavaival",
