@@ -5,12 +5,8 @@
 // (lib/i18n/stored). Anything else, a person's or a model's own words, prints
 // as it is. Pure, and safe in the browser.
 
-import { knowEnglish } from "../i18n/english";
-import contentStored from "../i18n/english/content.stored.json";
 import { readStored } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
-
-knowEnglish(contentStored);
 
 const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   facebook: "Facebook",

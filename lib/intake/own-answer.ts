@@ -12,6 +12,7 @@
 
 import type { EnumValue } from "../core/enum-value";
 import { ALL_CODE, MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "../core/enum-value";
+import type { NearestRead, TypedReading } from "../parser/read-typed";
 import { OWN_UNKNOWN_CODES } from "./basis";
 import { saysAll } from "./own-things";
 import { plainWords, saysLookItUp, saysUnknown } from "./said-words";
@@ -93,6 +94,22 @@ export function ownWordsAmong(value: unknown): string | null {
     if (words !== null) return words;
   }
   return null;
+}
+
+/**
+ * Pure: what a reading says the words are nearest to, to be kept beside them
+ * when the words are the answer: the options it read, then what is only near.
+ * Null when nothing is, or nobody read them.
+ */
+export function nearestIn(reading: TypedReading): NearestRead | null {
+  if (reading.kind === "options") {
+    const more = reading.nearest;
+    return {
+      codes: [...new Set([...reading.codes, ...(more?.codes ?? [])])],
+      near: more?.near ?? "same_kind",
+    };
+  }
+  return (reading.kind === "not_clear" && reading.nearest) || null;
 }
 
 /** The words typed under a choice, and what stands around them when Next is pressed. */

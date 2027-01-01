@@ -123,6 +123,8 @@ export interface OfferInput {
   margin_stated: Known<number> | null;
   /** Card fees, packaging and the like on one sale, in the price's currency (minor units). */
   sale_costs_minor: number;
+  /** A cost of each sale couldn't be counted: what a sale leaves isn't known. */
+  sale_costs_uncounted?: true;
   volume: Known<number> | null;
   main_customer: Known<string> | null;
 }
@@ -237,6 +239,7 @@ export function profitOf(
 ): OfferProfit | null {
   const price = offer.price?.value ?? null;
   if (price === null || price.amount_minor <= 0) return null;
+  if (offer.sale_costs_uncounted) return null;
   const costs = money(offer.sale_costs_minor, price.currency);
   if (offer.cost !== null && offer.cost.value.currency === price.currency) {
     return {
@@ -807,7 +810,11 @@ function missingFor(p: PlanInputs, body: Omit<MarketingPlanBody, "missing">): Mi
   const offer = p.offers.find((o) => o.id === body.offer?.value.offer_id);
   if (!body.money && offer) {
     const lacks = offer.price ? "cost_to_deliver" : "price";
-    out.push({ part: "money", question_id: "3.1", field_key: `offers.${offer.id}.${lacks}` });
+    out.push(
+      offer.price && offer.sale_costs_uncounted
+        ? { part: "money", question_id: "5.2", field_key: "costs.variable", ...has(true) }
+        : { part: "money", question_id: "3.1", field_key: `offers.${offer.id}.${lacks}` },
+    );
   }
   if (!body.test && body.offer && body.channels) {
     out.push({

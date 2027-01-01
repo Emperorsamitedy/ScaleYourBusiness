@@ -14,9 +14,6 @@ import ru from "../../messages/ru-RU.json";
 import zh from "../../messages/zh-Hans.json";
 import type { ExecConnection, ExecView } from "./ExecutionSection";
 import { ExecutionSection } from "./ExecutionSection";
-import { InstagramLoginSection } from "./InstagramLoginSection";
-import { TikTokPostingSection } from "./TikTokPostingSection";
-import { connectedLine } from "./words";
 
 const provider = (id: string) => ({
   id,
@@ -27,8 +24,6 @@ const provider = (id: string) => ({
   confirm_phrase: null,
   credential_fields: [],
   own_app_steps: [],
-  goes_ahead: true,
-  held: null,
 });
 
 const connected = (id: string): ExecConnection => ({
@@ -155,58 +150,5 @@ describe("the write-access card of each permission", () => {
       expect(html, locale).toContain(m.connections.write.nothingSentShop);
       expect(html, locale).not.toContain(m.connections.write.nothingSent);
     }
-  });
-});
-
-/** TASKS-TEDI 182: the business's own sign-ins, as the service's row does. */
-describe("a business whose approved posts aren't sent today", () => {
-  const why = "Until 31 January ScaleX only practises.";
-  const draw = (of: unknown, props: object) =>
-    renderToStaticMarkup(
-      createElement(
-        NextIntlClientProvider,
-        { locale: "en", messages: en, timeZone: "UTC" } as never,
-        createElement(of as never, { ...props, onChanged: async () => undefined } as never),
-      ),
-    );
-  const own = (held: string | null, status: ExecConnection["status"] = "connected") => ({
-    label: "",
-    configured: true,
-    audited: true,
-    held,
-    consent: [],
-    scope: "",
-    readback_scopes: [],
-    confirm_phrase: "",
-    connection: { ...connected("x"), status, last_error: null },
-    account: null,
-  });
-  const page = (held: string | null, status: ExecConnection["status"] = "connected") => ({
-    provider: "meta_publish",
-    view: {
-      access: { level: "standard", headline: "", body: "", routes: [] },
-      facebook_login: { available: false, tester_note: "", one_consent_note: "", off_note: "" },
-      nothing_sent: "",
-      disconnect_note: "",
-      connections: [{ ...connected("meta_publish"), status }],
-      providers: [{ ...provider("meta_publish"), goes_ahead: held === null, held }],
-    },
-  });
-
-  it("says why in each row while connected, and nothing where they go out", () => {
-    for (const of of [InstagramLoginSection, TikTokPostingSection]) {
-      expect(draw(of, { view: own(why) })).toContain(why);
-      expect(draw(of, { view: own(null) })).not.toContain(why);
-      expect(draw(of, { view: own(why, "paused") })).not.toContain(why);
-    }
-    expect(draw(ExecutionSection, page(why))).toContain(why);
-    expect(draw(ExecutionSection, page(null))).not.toContain(why);
-    expect(draw(ExecutionSection, page(why, "paused"))).not.toContain(why);
-  });
-
-  it("just connected: what happens from now on is said only where it will", () => {
-    const now = en.connections.firstRead.now.instagram;
-    expect(connectedLine("It is connected.", now, true, "en")).toBe(`It is connected. ${now}`);
-    expect(connectedLine("It is connected.", now, false, "en")).toBe("It is connected.");
   });
 });

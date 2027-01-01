@@ -37,18 +37,14 @@ import type { PostingServiceProviderId } from "../execution/posting-service-rout
 import { POSTING_SERVICE_ROUTE, SERVICE_PROVIDER } from "../execution/posting-service-route";
 import type { ServicePlatform } from "../posting-service/client";
 import { tellTeam } from "../posting-service/team";
-import {
-  SERVICE_TARGET_KEY,
-  parsePostingServiceCredential,
-} from "../execution/providers/posting-service";
-import { parseTikTokSettings } from "../execution/providers/tiktok";
+import { parsePostingServiceCredential } from "../execution/providers/posting-service";
 import type { MediaStore } from "./media";
 import { vercelBlobStore } from "./media";
 import { mediaOf } from "./media-item";
 import type { ReconcileSummary } from "./publishing";
 import { dbPublishBackend, reconcilePublishing, releaseMedia, toPublishItem } from "./publishing";
 
-const NAME = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } as const;
+const NAME = { instagram: "Instagram", facebook: "Facebook" } as const;
 
 /** How long a published render stays readable at its address for the service. */
 export const SERVICE_MEDIA_KEEP_MS = 24 * 3_600_000;
@@ -71,7 +67,6 @@ export function dbPostingServiceBackend(opts: { store?: MediaStore } = {}): Serv
         publish_attempt: (row.publish_attempt as ServicePublishAttempt | null) ?? null,
         // Only footage known to be the business's own goes out without the AI label.
         media_is_ai: mediaOf(row.provenance)?.is_ai_generated !== false,
-        tiktok_settings: parseTikTokSettings(row.tiktok_settings),
       };
     },
 
@@ -179,7 +174,7 @@ export async function putBackForApproval(args: {
   keep?: string;
 }): Promise<number> {
   const { accountId, platform } = args;
-  const targetKey = SERVICE_TARGET_KEY[platform];
+  const targetKey = platform === "facebook" ? "page_id" : "ig_user_id";
   const running = db
     .select({ id: executions.id })
     .from(executions)
@@ -306,7 +301,7 @@ export async function askAgainWhereReplaced(
   opts: { accountIds?: readonly string[] } = {},
 ): Promise<number> {
   let count = 0;
-  for (const platform of Object.keys(SERVICE_PROVIDER) as ServicePlatform[]) {
+  for (const platform of ["instagram", "facebook"] as const) {
     const waiting = await db
       .selectDistinct({ account_id: businessProfiles.account_id })
       .from(contentItems)
@@ -327,7 +322,7 @@ export async function askAgainWhereReplaced(
 /**
  * What ends with a sign-in at the service that posts no longer take: approved
  * posts that still wait for it, and posts on the Page that only it can ask
- * down. Instagram's and TikTok's can't be asked down at all.
+ * down. Instagram's can't be asked down at all.
  */
 export async function leftoverPostsOf(
   accountId: string,
@@ -339,7 +334,7 @@ export async function leftoverPostsOf(
     .innerJoin(proposals, eq(proposals.id, contentItems.publish_proposal_id))
     .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
     .where(and(eq(businessProfiles.account_id, accountId), waitingHere(platform)));
-  if (platform !== "facebook") return { waiting: waiting?.n ?? 0, can_come_down: 0 };
+  if (platform === "instagram") return { waiting: waiting?.n ?? 0, can_come_down: 0 };
   const [up] = await db
     .select({ n: sql<number>`count(*)::int` })
     .from(contentItems)
@@ -378,8 +373,8 @@ export async function withdrawable(profileId: string): Promise<Set<string>> {
 
 /**
  * The emergency stop was pressed: every post of this account's still waiting
- * at the service is taken back there. One already on its way to the platform
- * can't be; it is read back and shown as it is. A run going on at
+ * at the service is taken back there. One already on its way to Instagram or
+ * Facebook can't be; it is read back and shown as it is. A run going on at
  * this moment looks at the stop itself.
  */
 export async function takeBackOnStop(accountId: string): Promise<ReconcileSummary | null> {

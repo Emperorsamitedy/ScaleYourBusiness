@@ -497,7 +497,7 @@ have their own pictures.
 
 ### Through the posting service
 
-ScaleX's button "Connect Instagram", "Connect Facebook Page" or "Connect TikTok", where the server has the
+ScaleX's button "Connect Instagram" or "Connect Facebook Page", where the server has the
 service's key (TASKS-TEDI 144). These windows name the service, not ScaleX.
 
 - [ ] `instagram_service/permissions` → `public/connect-guide/instagram_service/permissions.webp`
@@ -528,20 +528,6 @@ service's key (TASKS-TEDI 144). These windows name the service, not ScaleX.
   - Cover: the Pages' names
   - Marks: 1 the Page, 2 the button that confirms
   - Creates something: yes, the permission given on Facebook's page
-- [ ] `tiktok_service/sign_in` → `public/connect-guide/tiktok_service/sign_in.webp`
-  - Open: TikTok's page, from ScaleX's button for TikTok. **Its address is not confirmed: write it down**
-  - On screen: the ways to sign in
-  - Before the shot: sign out of TikTok first; type nothing
-  - Cover: nothing
-  - Marks: 1 the ways to sign in
-  - Creates something: no
-- [ ] `tiktok_service/permissions` → `public/connect-guide/tiktok_service/permissions.webp`
-  - Open: the next window. **Its address is not confirmed: write it down**
-  - On screen: the service's name, the account's name and picture, what is asked, the button that agrees. **None of them is confirmed: write them down**
-  - Before the shot: sign in; don't press the button
-  - Cover: the account's name and picture
-  - Marks: 1 the button that agrees
-  - Creates something: no; the button afterwards gives the posting service access
 
 ## 9. TikTok
 
@@ -645,8 +631,7 @@ Take them last, from a test business.
 **No picture is needed** for typing the word of consent: ScaleX's own form is shown
 itself. These are `google_ads/word`, `google_business_reviews/word`,
 `facebook.meta_publish/word`, `facebook.meta_ads/word`, `instagram/word`,
-`instagram_service/word`, `facebook_service/word`, `tiktok_service/word`, `tiktok_publish/word`
-and `tiktok_ads/word`.
+`instagram_service/word`, `facebook_service/word`, `tiktok_publish/word` and `tiktok_ads/word`.
 
 **No picture can be right for everyone** at the bank: every bank's site is
 different, and a real one shows a real account. `bank_statement/start`,

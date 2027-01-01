@@ -215,32 +215,6 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
           },
         ],
       },
-      // 2027-01-01: TikTok through the same service. Videos only, public, no delete.
-      tiktok_service: {
-        label: "TikTok posting (through a posting service)",
-        write_scopes: ["posting_service.publish_tiktok"],
-        readback_scopes: ["posting_service.read_tiktok_figures"],
-        operations: [
-          {
-            op: "publish_tiktok_video",
-            description:
-              "Publish an approved video, for everyone to see, to the TikTok account you signed in with, through the posting service.",
-            reversible: false,
-          },
-        ],
-        consent: [
-          {
-            scope: "posting_service.publish_tiktok",
-            grant: "posting_service.publish_tiktok",
-            why: "ScaleX may publish videos to the TikTok account you sign in with, each one only after you approve it. Everyone can see them. They go out through Zernio, a posting service that works with TikTok.",
-          },
-          {
-            scope: "posting_service.publish_tiktok",
-            grant: "posting_service.publish_tiktok",
-            why: "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
-          },
-        ],
-      },
       // 2026-11-08, the owner's override ("should be done by today"): TikTok
       // posting. One write scope, one IRREVERSIBLE op (TikTok's API can't
       // delete a post), two consent lines on that scope: what SYB may do, and
@@ -879,11 +853,9 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
     for (const o of ops) expect(o.reversible).toBe(false);
   });
 
-  it("the posting service: Instagram's and TikTok's ops are labelled irreversible, Facebook's three are not", () => {
+  it("the posting service: Instagram's op is labelled irreversible, Facebook's three are not", () => {
     const ig = EXECUTION_SCOPE_REGISTRY.instagram_service.operations;
     expect(ig.map((o) => [o.op, o.reversible])).toEqual([["publish_ig_media", false]]);
-    const tt = EXECUTION_SCOPE_REGISTRY.tiktok_service.operations;
-    expect(tt.map((o) => [o.op, o.reversible])).toEqual([["publish_tiktok_video", false]]);
     const fb = EXECUTION_SCOPE_REGISTRY.facebook_service.operations;
     expect(fb.map((o) => [o.op, o.reversible])).toEqual([
       ["publish_page_post", true],

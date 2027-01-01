@@ -11,7 +11,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { CheckResult, FieldFault } from "../../lib/entry/check";
 import type { BenchWords } from "../../lib/entry/options";
 import type { SiteReading } from "../../lib/entry/read-site";
-import { useTakeUp } from "../forms/useTakeUp";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { CheckResultView, SiteBlock } from "./CheckResultView";
@@ -74,13 +73,7 @@ export function EntryForm(p: EntryFormProps) {
   const [copied, setCopied] = useState(false);
 
   const heading = useRef<HTMLHeadingElement>(null);
-  // Chosen or typed on the first step before the page worked.
-  const form = useTakeUp<HTMLFormElement>((shown) => {
-    if (shown.sector) setSector(shown.sector);
-    if (shown.country) setCountry(shown.country);
-    if (shown.site) setSite(shown.site);
-    if (shown.noSite === "yes") setNoSite(true);
-  });
+  const form = useRef<HTMLFormElement>(null);
   const siteKey = useRef("");
   const shownFaults = useRef(0);
 
@@ -332,7 +325,6 @@ export function EntryForm(p: EntryFormProps) {
         </label>
         <select
           className="ax-input"
-          data-take={k}
           value={value}
           onChange={(e) => {
             set(e.target.value);
@@ -351,17 +343,10 @@ export function EntryForm(p: EntryFormProps) {
       </div>
     );
   };
-  const tick = (
-    label: string,
-    on: boolean,
-    set: (v: boolean) => void,
-    k: string,
-    take?: "noSite",
-  ) => (
+  const tick = (label: string, on: boolean, set: (v: boolean) => void, k: string) => (
     <label className="ck-tick">
       <input
         type="checkbox"
-        data-take={take}
         checked={on}
         onChange={(e) => {
           set(e.target.checked);
@@ -435,7 +420,6 @@ export function EntryForm(p: EntryFormProps) {
             type="text"
             inputMode="url"
             autoComplete="url"
-            data-take="site"
             autoCapitalize="none"
             spellCheck={false}
             maxLength={300}
@@ -451,7 +435,7 @@ export function EntryForm(p: EntryFormProps) {
           <span className="ax-note">
             {tr("q.siteNote", { pages: num(p.sitePages, 0, locale) })}
           </span>
-          {tick(tr("q.noSite"), noSite, setNoSite, "site", "noSite")}
+          {tick(tr("q.noSite"), noSite, setNoSite, "site")}
         </div>
         <button type="submit" className="ax-btn ax-primary">
           {tr("next")}

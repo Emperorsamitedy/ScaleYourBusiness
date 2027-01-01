@@ -18,7 +18,7 @@
 // what each needs. Every item that doesn't qualify carries a reason the
 // queue shows, in the owner's words.
 
-import { and, eq, inArray, sql } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, contentItems } from "../../db/schema";
 import { postingServiceEnv } from "../env";
@@ -29,7 +29,7 @@ import {
   parsePostingServiceCredential,
   serviceTargetId,
 } from "../execution/providers/posting-service";
-import { parseTikTokCredential, parseTikTokSettings } from "../execution/providers/tiktok";
+import { parseTikTokCredential } from "../execution/providers/tiktok";
 import { INSTAGRAM_PROVIDER, parseInstagramCredential } from "../execution/providers/instagram";
 import { DEFAULT_POSTING_HOUR, postingClock } from "../market/buyers";
 import { readCurrentField } from "../profile/field-store";
@@ -46,7 +46,6 @@ import { suppressedKinds } from "../trust/suppression";
 import { enumCode } from "../core/enum-value";
 import { mediaOf } from "./media-item";
 import { linksIn } from "./links";
-import { filledIn, serviceTikTokSettings } from "./tiktok-service-settings";
 import type { PublishBlock } from "./publish-words";
 import { ZONE_UNKNOWN, blockWords } from "./publish-words";
 
@@ -78,16 +77,12 @@ export const INSTAGRAM_LOGIN_PUBLISH_UNDO =
  * through the posting service. Instagram has no delete that way ("hard"). A
  * Page post can be asked down, and Facebook answers, so it is "moderate".
  */
-export const SERVICE_PUBLISH_UNDO: Readonly<Record<"instagram" | "facebook" | "tiktok", string>> = {
-  tiktok: TIKTOK_PUBLISH_UNDO,
+export const SERVICE_PUBLISH_UNDO: Readonly<Record<"instagram" | "facebook", string>> = {
   instagram:
     "Instagram doesn't let a posting service delete a post, so ScaleX can't take it down: delete it in the Instagram app.",
   facebook:
     "ScaleX asks Facebook to take the post down and tells you whether it did. If it didn't, delete it on the Page.",
 };
-
-/** Said on the proposal: TikTok takes only public videos through the posting service. */
-export const TIKTOK_PUBLIC = "Everyone can see it on TikTok";
 
 /** The route an Instagram publish proposal takes: Facebook Login (Meta) or Instagram's own sign-in. */
 export const INSTAGRAM_LOGIN_ROUTE = "instagram_login" as const;
@@ -120,7 +115,6 @@ export interface InstagramLoginAssets {
 export interface PostingServiceAssets {
   instagram: string | null;
   facebook: string | null;
-  tiktok: string | null;
 }
 
 /** Item kinds that are published as posts. Shot lists are filmed; emails are sent elsewhere. */
@@ -205,21 +199,13 @@ function check(args: ReadinessArgs): Check {
   if (platform === "tiktok") {
     // TikTok takes videos only (Direct Post, FILE_UPLOAD).
     const tiktok = args.tiktok ?? null;
-    // The business's own TikTok sign-in first, the posting service where there is none.
-    const viaService = tiktok === null ? (args.service?.tiktok ?? null) : null;
-    const openId = tiktok?.open_id ?? viaService;
-    if (openId === null) return no("connectTikTok");
+    if (tiktok === null) return no("connectTikTok");
     if (item.media_path === null || !/\.(mp4|mov|webm)$/i.test(item.media_path)) {
       return no("tiktokNeedsVideo");
     }
     if (item.scheduled_for === null) return no("noDate");
     if (args.zone === null) return no("zone", { reason: args.zoneReason ?? ZONE_UNKNOWN });
-    return {
-      ok: true,
-      platform: "tiktok",
-      target: { open_id: openId },
-      ...(viaService !== null ? { route: POSTING_SERVICE_ROUTE } : {}),
-    };
+    return { ok: true, platform: "tiktok", target: { open_id: tiktok.open_id } };
   }
   // 2026-12-15: Instagram through Instagram's own sign-in, when Meta has no Instagram account.
   const igLogin = args.instagramLogin ?? null;
@@ -326,19 +312,13 @@ export async function postingServiceAssets(
   accountId: string,
 ): Promise<PostingServiceAssets | null> {
   if (postingServiceEnv() === null) return null;
-  const idOf = async (platform: "instagram" | "facebook" | "tiktok"): Promise<string | null> => {
+  const idOf = async (platform: "instagram" | "facebook"): Promise<string | null> => {
     const row = await activeExecutionConnection(accountId, SERVICE_PROVIDER[platform]);
     if (!row || row.status !== "connected") return null;
     return serviceTargetId(parsePostingServiceCredential(executionSecret(row)));
   };
-  const [instagram, facebook, tiktok] = await Promise.all([
-    idOf("instagram"),
-    idOf("facebook"),
-    idOf("tiktok"),
-  ]);
-  return instagram === null && facebook === null && tiktok === null
-    ? null
-    : { instagram, facebook, tiktok };
+  const [instagram, facebook] = await Promise.all([idOf("instagram"), idOf("facebook")]);
+  return instagram === null && facebook === null ? null : { instagram, facebook };
 }
 
 /** The channel_platform value behind an item, from the planned slot's channel. */
@@ -439,10 +419,9 @@ export async function proposePublishing(
     const viaInstagramLogin = ready.route === "instagram_login";
     // TASKS-TEDI 144: through the posting service, said as it is before approval.
     const viaService = ready.route === POSTING_SERVICE_ROUTE;
-    const serviceUndo = viaService ? SERVICE_PUBLISH_UNDO[ready.platform] : null;
-    // On that route TikTok posts are for everyone: the settings are on the item before it is shown.
-    const publicSettings =
-      isTikTok && viaService ? serviceTikTokSettings(item.tiktok_settings) : null;
+    const serviceUndo = viaService
+      ? SERVICE_PUBLISH_UNDO[ready.platform as "instagram" | "facebook"]
+      : null;
     const irreversible =
       isTikTok || viaInstagramLogin || (viaService && ready.platform === "instagram");
     const hh = `${String(hour).padStart(2, "0")}:00`;
@@ -478,9 +457,6 @@ export async function proposePublishing(
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),
           // Read by the queue: the approval says irreversible, not "hard to undo".
           ...(irreversible ? { irreversible: true } : {}),
-          ...(publicSettings
-            ? { audience: "everyone", tiktok: parseTikTokSettings(publicSettings) }
-            : {}),
           // The posting service labels anything not known to be the business's own footage.
           ...(viaService
             ? {
@@ -498,16 +474,6 @@ export async function proposePublishing(
             source_field: evidence[0] ?? null,
             sensitivity: "low",
           },
-          ...(publicSettings
-            ? [
-                {
-                  statement: TIKTOK_PUBLIC,
-                  value: null,
-                  source_field: null,
-                  sensitivity: "low",
-                },
-              ]
-            : []),
         ],
         base_case: {
           case: "base",
@@ -552,15 +518,7 @@ export async function proposePublishing(
     });
     await db
       .update(contentItems)
-      .set({
-        publish_proposal_id: row.id,
-        ...(publicSettings
-          ? { tiktok_settings: sql`${JSON.stringify(publicSettings)}::jsonb` }
-          : // Filled in for the service, not chosen: on the own sign-in the owner picks.
-            isTikTok && filledIn(item.tiktok_settings)
-            ? { tiktok_settings: null }
-            : {}),
-      })
+      .set({ publish_proposal_id: row.id })
       .where(eq(contentItems.id, item.id));
     out.created.push(row);
   }

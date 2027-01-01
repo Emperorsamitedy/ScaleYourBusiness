@@ -10,7 +10,6 @@ import { useState } from "react";
 import { Lightbulb } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useRole } from "../auth/RoleContext";
-import { LaterSheet } from "./LaterSheet";
 import { useStepAside } from "./useStepAside";
 
 // Fetched when it is first opened: not every screen's to carry.
@@ -38,11 +37,7 @@ export function NoteFab() {
       >
         <Lightbulb size={19} strokeWidth={1.75} aria-hidden="true" />
       </button>
-      {open && (
-        <LaterSheet title={t("title")} onClose={() => setOpen(false)}>
-          <NoteSheet onClose={() => setOpen(false)} />
-        </LaterSheet>
-      )}
+      {open && <NoteSheet onClose={() => setOpen(false)} />}
     </>
   );
 }

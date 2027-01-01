@@ -13,7 +13,7 @@
 import { minorUnitExponent } from "../core/money";
 import type { ArchetypeKey } from "../charts/profiles";
 import type { OptionResult, Range } from "./model";
-import type { PriceItemRaw, PriceResult, PricingInputs } from "./pricing";
+import type { OwnKind, PriceItemRaw, PriceResult, PricingInputs } from "./pricing";
 import {
   PRICING,
   newPriceOf,
@@ -25,7 +25,7 @@ import {
 } from "./pricing";
 import { RESPONSE_BANDS } from "./pricing-bands";
 import type { SimText } from "./words";
-import { UNSAID, englishSimText } from "./words";
+import { englishSimText } from "./words";
 
 export const FIRST = {
   /** A price gain under this share of today's profit is not worth a new price tag. */
@@ -139,6 +139,7 @@ export function bestPrice(
   item: PriceItemRaw,
   archetype: ArchetypeKey,
   w: SimText = englishSimText(),
+  own: OwnKind | null = null,
 ): FirstPrice | null {
   if (!item.price) return null;
   const cost = usableCost(item);
@@ -172,7 +173,7 @@ export function bestPrice(
     if (best === null || beats(found, best)) best = found;
   }
   if (best === null) return { status: "keep", lowest_minor: lowest, highest_minor: highest };
-  const result = simulatePrice(item, { kind: "share", share: best.share }, archetype, w);
+  const result = simulatePrice(item, { kind: "share", share: best.share }, archetype, w, own);
   return { status: best.surety, result, profit: best.profit };
 }
 
@@ -184,7 +185,7 @@ export function firstItem(x: PricingInputs): PriceItemRaw | null {
   let best: (Found & { item: PriceItemRaw }) | null = null;
   for (const item of x.items) {
     if (item.currency.toUpperCase() !== x.currency.toUpperCase()) continue;
-    const p = bestPrice(item, x.archetype, UNSAID);
+    const p = bestPrice(item, x.archetype);
     if (!p || (p.status !== "sure" && p.status !== "maybe")) continue;
     const found = { item, profit: p.profit, surety: p.status };
     if (best === null || beats(found, best)) best = found;

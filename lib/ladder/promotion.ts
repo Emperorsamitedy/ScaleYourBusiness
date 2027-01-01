@@ -39,8 +39,6 @@ export const MAX_STATION: Readonly<Record<string, Station>> = {
   google_business_reviews: 3,
   // D6 (2026-11-16): prices and products in the owner's shop, only on the owner's yes.
   shopify_write: 3,
-  // TASKS-TEDI 182: TikTok is told its owner saw each post and agreed, so only on that yes.
-  tiktok_service: 3,
 };
 
 export const RULES = {

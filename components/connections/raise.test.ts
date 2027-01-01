@@ -31,7 +31,7 @@ describe("the permission cards", () => {
   });
 
   it("no two stand in one row, so each platform has its own", () => {
-    // But for the posting service's own: one of them or the own sign-in stands there (rows.ts).
+    // But for the posting service's two: one of them or the own sign-in stands there (rows.ts).
     const service = new Set<string>(Object.values(SERVICE_ID));
     const rows = WRITE_CARD_IDS.filter((id) => !service.has(id)).map((id) => WRITE_CARDS[id].row);
     expect(new Set(rows).size).toBe(rows.length);
@@ -56,7 +56,7 @@ describe("the permission cards", () => {
         expect(drawn).toContain("WRITE_CARDS[provider].title");
       } else expect(drawn, id).toContain(`"${title}"`);
       if (grant === id) expect(drawn).toContain("aria-controls={`cn-grant-${p.id}`}");
-      else if ((Object.values(SERVICE_ID) as string[]).includes(id)) {
+      else if (id === SERVICE_ID.instagram || id === SERVICE_ID.facebook) {
         expect(drawn).toContain("aria-controls={`cn-grant-posting-${platform}`}");
         expect(grant).toBe(`posting-${WRITE_CARDS[id].row}`);
       } else expect(drawn, id).toContain(`aria-controls="cn-grant-${grant}"`);
@@ -149,7 +149,6 @@ describe("the card a sign-in comes back for", () => {
     expect(returnCard("?gads=pick")).toBe("google_ads");
     expect(returnCard("?posting=connected&platform=instagram")).toBe("instagram_service");
     expect(returnCard("?posting=error&platform=facebook&reason=no_pages")).toBe("facebook_service");
-    expect(returnCard("?posting=cancelled&platform=tiktok")).toBe("tiktok_service");
   });
 
   it("is none for a source being read, the set-up guide or a plain address", () => {

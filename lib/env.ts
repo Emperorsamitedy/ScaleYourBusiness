@@ -440,7 +440,7 @@ export interface PostingServiceEnv {
 }
 
 /**
- * TASKS-TEDI 144: Instagram, Facebook and TikTok through a posting service (Zernio),
+ * TASKS-TEDI 144: Instagram and Facebook through a posting service (Zernio),
  * only when ZERNIO_API_KEY is set. Null otherwise: nothing
  * of it is offered, listed or read anywhere (specs/posting-service-v1.md).
  */
@@ -450,9 +450,9 @@ export function postingServiceEnv(source: EnvSource = process.env): PostingServi
 }
 
 /**
- * Who may sign in through the posting service: only the team's marked test
- * stores, or every business once the owner sets POSTING_SERVICE_OPEN_TO=everyone.
- * Anything else reads as closed. The privacy page names the service (/privacy).
+ * Who may sign in through the posting service. Only the team's marked test
+ * stores, until ScaleX's privacy page and list of processors name the
+ * service; then POSTING_SERVICE_OPEN_TO=everyone. Anything else reads as closed.
  */
 export function postingServiceOpenToEveryone(source: EnvSource = process.env): boolean {
   return source.POSTING_SERVICE_OPEN_TO?.trim().toLowerCase() === "everyone";

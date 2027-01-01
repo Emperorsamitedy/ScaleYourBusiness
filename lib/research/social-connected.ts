@@ -251,7 +251,7 @@ export const liveConnectedReader: ConnectedReader = async (accountId, now) => {
   }
   const service = await postingServiceAssets(accountId).catch(() => null);
   if (service) {
-    out.posting = (["instagram", "facebook", "tiktok"] as const).filter((p) => service[p] !== null);
+    out.posting = (["instagram", "facebook"] as const).filter((p) => service[p] !== null);
   }
   const tiktok = await freshTikTokCredential(accountId, tiktokExecution.calls.fresh, now).catch(
     () => null,
