@@ -1002,6 +1002,8 @@ function loginCalls(ctx: Context): MetaLoginCalls {
 export type PublishItemStatus =
   "drafted" | "queued" | "publishing" | "published" | "failed" | "withdrawn";
 export type PublishPlatform = "facebook" | "instagram";
+/** Where a post can be recorded: Meta's two, and TikTok when the posting service sent it. */
+export type PostedPlatform = PublishPlatform | "tiktok";
 export type PublishOp =
   "publish_page_post" | "publish_page_photo" | "publish_page_video" | "publish_ig_media";
 
@@ -1037,7 +1039,7 @@ export interface PublishItem {
 }
 
 export interface PublishedPost {
-  platform: PublishPlatform;
+  platform: PostedPlatform;
   platform_post_id: string;
   url: string | null;
 }
@@ -1054,7 +1056,7 @@ export interface PublishBackend {
   claim(
     itemId: string,
     executionId: string | null,
-    platform: PublishPlatform,
+    platform: PostedPlatform,
     attempt: PublishAttempt,
   ): Promise<boolean>;
   /** Progress on the in-flight attempt: sent_at, the interim ids. */
@@ -1070,7 +1072,7 @@ export interface PublishBackend {
   uncertain(itemId: string, sentence: string): Promise<void>;
   /** Status untouched; the sentence shows on /content. */
   deferred(itemId: string, sentence: string): Promise<void>;
-  withdrawn(item: PublishItem, platform: PublishPlatform, accountId: string): Promise<void>;
+  withdrawn(item: PublishItem, platform: PostedPlatform, accountId: string): Promise<void>;
   /**
    * P3-24b: Meta refused the connection's sign-in. Pause the execute
    * connection and hold every queued item on it (and `item_id`, already

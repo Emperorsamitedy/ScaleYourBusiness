@@ -12,6 +12,8 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
+import type { PostOutlook } from "../proposals/queue-model";
+import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { solvingHref } from "../trust/ledger";
 import { DecisionCard } from "./DecisionCard";
@@ -28,6 +30,8 @@ export function NeedsList<P extends Waiting>({
   ranked,
   total,
   signedIn,
+  tiktok,
+  outlook,
   fixing,
   support,
   plan,
@@ -43,6 +47,10 @@ export function NeedsList<P extends Waiting>({
   /** How many wait in all; null when unknown. */
   total: number | null;
   signedIn: boolean | null;
+  /** What a yes to each waiting TikTok post covers (GET /api/proposals). */
+  tiktok?: Readonly<Record<string, TikTokSeen>> | undefined;
+  /** Why a waiting post won't go out when approved (GET /api/proposals). */
+  outlook?: Readonly<Record<string, PostOutlook>> | undefined;
   /** Connected platforms that need fixing. */
   fixing: number;
   /** Support tickets waiting for a person. */
@@ -73,6 +81,8 @@ export function NeedsList<P extends Waiting>({
               range={r ? moneyRange(r, locale) : null}
               by={p.expires_at ? t("decisions.by", { date: shortDay(p.expires_at, locale) }) : null}
               signedIn={signedIn}
+              tiktok={tiktok?.[p.id]}
+              outlook={outlook?.[p.id]}
               onDecided={onDecided}
               onReview={onReview}
             />

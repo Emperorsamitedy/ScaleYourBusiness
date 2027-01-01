@@ -29,7 +29,11 @@ import {
   changeLines,
   chipLabel,
   consequence,
+  heldAt,
 } from "../proposals/queue-model";
+import type { PostOutlook } from "../proposals/queue-model";
+import type { TikTokSeen } from "../../lib/content/tiktok-card";
+import { TikTokSeenLines, seenBody } from "../proposals/TikTokSeen";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
 
@@ -53,6 +57,12 @@ const wordsOf = (detail: unknown): { find: string; replace: string } | null => {
     : null;
 };
 
+/** A post's own time, which a yes given here keeps. */
+const postTimeOf = (detail: unknown): string | null => {
+  const at = (detail as { publish_at?: unknown } | null | undefined)?.publish_at;
+  return typeof at === "string" ? at : null;
+};
+
 export interface DecisionLike {
   id: string;
   action: { kind?: string; summary: string; detail?: unknown };
@@ -65,6 +75,8 @@ export function DecisionCard({
   range,
   by,
   signedIn,
+  tiktok,
+  outlook,
   onDecided,
   onReview,
 }: {
@@ -75,6 +87,10 @@ export function DecisionCard({
   by: string | null;
   /** Deciding is recorded with a name, so it needs a signed-in person. Null while that is not known yet: the answers stay, and the route refuses whoever may not. */
   signedIn: boolean | null;
+  /** What a yes to this TikTok post covers, from the queue; nothing for any other proposal. */
+  tiktok?: TikTokSeen | undefined;
+  /** Why this post won't go out when approved, from the queue (TASKS-TEDI 182). */
+  outlook?: PostOutlook | undefined;
   /** After a recorded answer; the caller re-reads the queue. */
   onDecided: (id: string, answer: Answer) => void;
   /** Opens the decision in place for a full read. */
@@ -96,6 +112,7 @@ export function DecisionCard({
   const chip = activeChip(reason, tr);
   const p = proposal;
   const words = wordsOf(p.action.detail);
+  const held = heldAt(outlook, postTimeOf(p.action.detail));
   // What a yes posts, orders or prepares, whole, beside the button that gives it.
   const lines = changeLines(p.action, undefined, qw);
   const added = lines?.every((l) => l.before === NOTHING_BEFORE) ? lines : null;
@@ -112,6 +129,7 @@ export function DecisionCard({
           ids: [p.id],
           decision: answer,
           ...(answer === "reject" ? { reason: reason.trim() } : {}),
+          ...(answer === "approve" && tiktok ? seenBody([p.id], { [p.id]: tiktok }) : {}),
         }),
       });
       const j = (await res.json().catch(() => ({}))) as {
@@ -170,6 +188,7 @@ export function DecisionCard({
           ))}
         </dl>
       )}
+      <TikTokSeenLines seen={tiktok} />
       {range && <p className="hd-amt fig">{range}</p>}
       {recorded ? (
         <p className="hd-done" role="status">
@@ -206,6 +225,7 @@ export function DecisionCard({
               {t("decide.decline")}
             </button>
           </div>
+          {held && <p className="hd-note">{held}</p>}
           {why && (
             <p className="hd-note" role="note">
               {why}

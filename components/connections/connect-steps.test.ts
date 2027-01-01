@@ -102,6 +102,30 @@ describe("a connection's opening", () => {
     expect(opening("google_ads", false)).not.toContain('class="gq"');
   });
 
+  it("in one column there is one thing at a time: the question, and nothing else yet", () => {
+    const column = (props: Record<string, unknown>) =>
+      drawn(WithSteps, {
+        id: "instagram_service",
+        steps: steps(false),
+        column: true,
+        children: "THE BOX",
+        ...props,
+      });
+    const asking = column({});
+    expect(asking).toContain(C.guides.ig.ask.question);
+    expect(asking).not.toContain("THE BOX");
+    expect(asking).not.toContain(C.opening.show);
+    // Back from a sign-in, the form is there again and the steps come after it.
+    const again = column({ ask: false });
+    expect(again).not.toContain(C.guides.ig.ask.question);
+    expect(again.indexOf("THE BOX")).toBeGreaterThan(-1);
+    expect(again.indexOf("THE BOX")).toBeLessThan(again.indexOf(C.opening.show));
+    // A platform with no question starts with the sign-in.
+    const tiktok = column({ id: "tiktok_service" });
+    expect(tiktok).toContain("THE BOX");
+    expect(tiktok).toContain(C.opening.tiktok_service.ready);
+  });
+
   it("whoever is sent to a step sees it, answered or not", () => {
     const html = drawn(WithSteps, {
       id: "instagram",
@@ -208,6 +232,7 @@ describe("a platform the server isn't set up for", () => {
     ...shared,
     label: "TikTok posting",
     configured,
+    held: null,
     audited: false,
     readback_scopes: [],
     account: null,
