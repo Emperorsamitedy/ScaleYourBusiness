@@ -154,7 +154,12 @@ export const BRIEF_CAPS = {
  * route's 300 s, less what comes before and after. Every call gets what is
  * left of it, and none starts with less than an answer needs.
  */
-export const BRIEF_TIME = { total_ms: 270_000, least_ms: 60_000 } as const;
+export const BRIEF_TIME = {
+  total_ms: 270_000,
+  least_ms: 90_000,
+  /** What the model writes in a second, with some to spare: 94 on the live site. */
+  tokens_per_second: 80,
+} as const;
 
 /** What a brief's parts may be, checked in code. */
 export const BRIEF_RULES = {
@@ -872,16 +877,19 @@ export const TOO_SLOW =
  */
 export const liveBriefLlm: BriefLlm = async ({ system, user, accountId, timeout_ms }) => {
   const started = Date.now();
-  const shape = sonnetAnswerShape("creative_brief", 6_000);
+  const shape = sonnetAnswerShape("creative_brief");
   const limit = timeout_ms ?? BRIEF_TIME.total_ms;
+  // No longer than there is time for: an answer that runs out of room is logged
+  // and counted, one that is stopped half-way may be paid for and isn't.
+  const room = Math.floor((limit / 1_000) * BRIEF_TIME.tokens_per_second);
   const signal = AbortSignal.timeout(limit);
   const response = await anthropicClient()
     .messages.create(
       {
         model: shape.model,
-        max_tokens: shape.max_tokens,
+        max_tokens: Math.max(1_000, Math.min(shape.max_tokens, room)),
         system,
-        ...(shape.effort.effort ? { output_config: shape.effort } : {}),
+        output_config: shape.effort,
         messages: [{ role: "user", content: user }],
       },
       { signal, timeout: limit + 10_000, maxRetries: 1 },
@@ -1499,6 +1507,8 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
   });
 }
 
+const TOO_LONG =
+  "The video ideas came out too long this time, so none was kept. Try again in a minute.";
 const CUT_OFF = "the answer was cut off before the end: write shorter shots and reasons";
 
 /**
@@ -1559,6 +1569,7 @@ export async function writeCheckedBrief(args: {
               profile_id: args.profileId,
               attempt,
               reasons: checked.reasons.length,
+              ...(answer.cut_off ? { cut_off: true } : {}),
             }),
           );
           continue;
@@ -1596,6 +1607,8 @@ export async function writeCheckedBrief(args: {
         );
         return row!;
       }
+      // That reason is a line for the model, not for the owner.
+      if (rejections.at(-1)?.[0] === CUT_OFF) throw new BriefError(TOO_LONG, 502);
       throw new BriefError(
         `I couldn't write a brief that passed every check in ${BRIEF_CAPS.max_attempts} attempts, so none was kept. Last time: ${(rejections.at(-1) ?? []).slice(0, 2).join("; ")}`,
         502,

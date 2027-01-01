@@ -124,20 +124,20 @@ describe("3. parser prompt token count", () => {
 
 describe("4. discovery", () => {
   const ok = { ok: true, candidates: 3, detail: null };
-  it("passes on 1–3 searches, readable JSON, under 4,000 output", () => {
+  it("passes on 1–3 searches, readable JSON, under 12,000 output", () => {
     const v = judgeDiscovery(
-      obs([exchange({ searches: 2, max_tokens: 4_000, output_tokens: 1_900 })]),
+      obs([exchange({ searches: 2, max_tokens: 12_000, output_tokens: 1_900 })]),
       ok,
     );
     expect(v.pass).toBe(true);
     expect(v.facts).toContain("searches 2 (cap 3)");
   });
-  it("fails on no search, too many, 4,000 output, or unreadable JSON", () => {
+  it("fails on no search, too many, 12,000 output, or unreadable JSON", () => {
     const d = (o: Parameters<typeof exchange>[0]) =>
-      obs([exchange({ max_tokens: 4_000, searches: 1, ...o })]);
+      obs([exchange({ max_tokens: 12_000, searches: 1, ...o })]);
     expect(judgeDiscovery(d({ searches: 0 }), ok).pass).toBe(false);
     expect(judgeDiscovery(d({ searches: 4 }), ok).pass).toBe(false);
-    expect(judgeDiscovery(d({ output_tokens: 4_000 }), ok).pass).toBe(false);
+    expect(judgeDiscovery(d({ output_tokens: 12_000 }), ok).pass).toBe(false);
     expect(judgeDiscovery(d({}), { ok: false, candidates: 0, detail: "no JSON" }).pass).toBe(false);
   });
 });

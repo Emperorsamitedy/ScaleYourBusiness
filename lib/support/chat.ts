@@ -61,19 +61,13 @@ export const SUPPORT_INTENT_MODEL = "claude-haiku-5-5";
 /**
  * The answer and the owner's reply draft run on SONNET_MODEL
  * (lib/llm/models.ts), unset = claude-sonnet-5. This is one such call's
- * model, cap and effort: exactly today's on Sonnet 5; on Sonnet 5.5 an
- * explicit effort and room for thinking.
+ * model, cap and effort, with room for thinking.
  */
 export function supportSonnetShape(
   site: Extract<SonnetAnswerSite, "support_answer" | "support_draft">,
-  todayMaxTokens: number,
-): { model: string; max_tokens: number; effort?: Effort } {
-  const shape = sonnetAnswerShape(site, todayMaxTokens);
-  return {
-    model: shape.model,
-    max_tokens: shape.max_tokens,
-    ...(shape.effort.effort ? { effort: shape.effort.effort } : {}),
-  };
+): { model: string; max_tokens: number; effort: Effort } {
+  const { model, max_tokens, effort } = sonnetAnswerShape(site);
+  return { model, max_tokens, effort: effort.effort };
 }
 
 /** The caps, in code (TASKS-PHASE4 cost discipline). Past either, a human takes over and nothing is spent. */
@@ -85,7 +79,7 @@ export const SUPPORT_MAX_NEW_CONVERSATIONS_PER_DAY = 200;
 /** One visitor's share of that: a script can't spend a business's whole day (review 2026-10-17). */
 export const SUPPORT_MAX_CONVERSATIONS_PER_CLIENT_PER_DAY = 10;
 /** Reserved before a message's model calls and settled after — above one message's real cost. */
-export const SUPPORT_MESSAGE_RESERVE_EUR = 0.02;
+export const SUPPORT_MESSAGE_RESERVE_EUR = 0.025;
 
 export class SupportError extends Error {
   readonly status: number;
@@ -250,7 +244,7 @@ export const liveSupportIntentLlm: SupportIntentLlm = ({ system, user, accountId
   call(SUPPORT_INTENT_MODEL, system, user, accountId, 1_000, INTENT_SCHEMA, "low");
 
 export const liveSupportAnswerLlm: SupportAnswerLlm = ({ system, user, accountId }) => {
-  const shape = supportSonnetShape("support_answer", 400);
+  const shape = supportSonnetShape("support_answer");
   return call(shape.model, system, user, accountId, shape.max_tokens, ANSWER_SCHEMA, shape.effort);
 };
 

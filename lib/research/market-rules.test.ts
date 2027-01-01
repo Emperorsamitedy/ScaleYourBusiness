@@ -120,6 +120,13 @@ describe("reading the answer", () => {
       "Two",
     ]);
   });
+  it("shows a name as a heading, without a quote mark left open", () => {
+    const name = (raw: string) =>
+      readClaims([{ text: `KIND: format\nNAME: ${raw}`, cited: [] }])[0]!.name;
+    expect(name('"day to night" ad')).toBe("Day to night ad");
+    expect(name("„Nap és éj” videó")).toBe("Nap és éj videó");
+    expect(name("Tacky Lights tour")).toBe("Tacky Lights tour");
+  });
   it("cuts the item an answer stopped in, wherever it stopped", () => {
     const whole = "ITEM\nKIND: format\nNAME: One\n";
     for (const rest of ["ITEM", "ITEM\nKI", "ITEM\nKIND: hook\nNAME: Tw"]) {
@@ -244,6 +251,20 @@ describe("what is kept", () => {
     expect(
       why({ cited: [{ url: A, text }], how: "The trainer films a member doing one slow squat." }),
     ).toBe("copied");
+    // A short sentence is copied when all of it is, though no seven words of it are.
+    expect(
+      why({
+        cited: [{ url: A, text: "Coach POV. The trainer slowly lowers one dumbbell." }],
+        how: "The trainer slowly lowers one dumbbell.",
+      }),
+    ).toBe("copied");
+    // Six words in a row is how anybody would say it.
+    expect(
+      why({
+        cited: [{ url: A, text }],
+        how: "From a ladder, the trainer films a member doing push-ups.",
+      }),
+    ).toBe("kept");
   });
   it("needs a kind, a name and one sentence", () => {
     expect(why({ kind: "sound" })).toBe("kind");
@@ -315,6 +336,9 @@ describe("rising, fading, or not known", () => {
     expect(kept({ name: "Rising dough", cited }).direction).toBe("seen");
     const up = cited.map((c) => ({ ...c, text: `${c.text} It is taking off.` }));
     expect(kept({ name: "Rising dough", cited: up }).direction).toBe("rising");
+    // Its name in quote marks is its name all the same.
+    const quoted = [{ url: A, text: 'The "fading light" shot: one lamp, dusk to night.' }];
+    expect(kept({ name: "Fading light shot", cited: quoted }).direction).toBe("seen");
   });
   it("takes a title's word only when the title names the thing", () => {
     const cited = [

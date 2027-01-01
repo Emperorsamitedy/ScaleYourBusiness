@@ -99,7 +99,7 @@ bolted on. So a brief is written in this order, and checked for it:
 - A fact worked out rather than stated goes to the model marked (estimate),
   before the value so a long one keeps the mark, and is never said as a fact.
 - **One time limit for the whole brief**: 270 s, inside the route's 300 s. Each
-  attempt gets what is left, none starts with under 60 s, and a slow answer is
+  attempt gets what is left, none starts with under 90 s, each has room for no more than it has time to write, and a slow answer is
   ended rather than sent (and paid for) again.
 
 The checks prove that hooks differ, move at once, pay off early and rest on

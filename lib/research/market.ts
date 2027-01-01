@@ -131,11 +131,12 @@ NAME: one to eight words, its name exactly as the page writes it, in the page's 
 WHERE: tiktok, instagram, youtube, facebook or any
 SCOPE: trade when the page speaks of this kind of business or of what it sells, country when it speaks of this country, otherwise general
 SEEN: the day it was first seen as YYYY-MM-DD, only when a page gives that day, otherwise unknown
-HOW: one sentence in ${LANGUAGE_FOR_MODEL[language]}, 5 to 25 words, in your own words: what happens in it
-SAYS: one sentence for each page that reports it, with its citation: it repeats the name, cites the passage where the page writes that name, and says whether the page calls it rising or fading or says neither
+HOW: one sentence in ${LANGUAGE_FOR_MODEL[language]}, 5 to 25 words: what happens in it, in your own words, never as the page puts it
+SAYS: one short sentence for each page that reports it, two pages at most, with its citation: it repeats the name, cites the passage where the page writes that name, and says whether the page calls it rising or fading or says neither
 
 Rules:
 - Only what the search results say. Nothing from memory, nothing guessed. When two pages report the same thing, cite both.
+- Nothing that belongs to a holiday or a day that is over by today's date.
 - A thing somebody can picture and film, never advice such as "post more often" or "be authentic".
 - No links, no @handles, no creator's, person's or brand's name, no sentence copied from a page.
 - No figure that isn't in the page's text. Never call anything viral, proven or guaranteed.
@@ -179,12 +180,11 @@ export const liveMarketLlm: MarketLlm = async (key, accountId, now) => {
     anthropicClient().messages.create(
       {
         model: RESEARCH_MODEL,
-        // Medium-effort thinking across four searches counts here too: the first real read
-        // needed over 6,500 before its last item.
+        // Thinking between the searches counts here too.
         max_tokens: 16_000,
-        // Telling a report from a page that only lists tags is judgement; and as
-        // for discovery, thinking stays on beside the search tool.
-        output_config: { effort: "medium" },
+        // At medium effort three real reads thought for 6,500 to 16,500 tokens, and two ran out
+        // of room. Side by side, low found as many ideas and as near to the trade.
+        output_config: { effort: "low" },
         system: marketSystem(key.language),
         messages: [{ role: "user", content: marketUser(key, now) }],
         tools: [

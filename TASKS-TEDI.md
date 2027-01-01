@@ -393,7 +393,9 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     a campaign email and Lex's marketing answers
   - A brief also gets today's date, the busy days ahead, what competitors changed and what is moving; what fades is
     kept out
-  - Not yet seen: a real market read, and a brief written with it by the real model
+  - Tried on a real shop on 31 December 2026: "online shop" found nothing, so a shop is looked up by what it sells, and
+    it found four, two of them about its products. Its video ideas ran out of room three times, as the model's thinking
+    counts in the limit: every part that writes now says how hard to think and has room for it
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## The testers' list of 30 December (read 31 December 2026)

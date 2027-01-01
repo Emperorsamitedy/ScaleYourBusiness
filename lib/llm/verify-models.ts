@@ -156,7 +156,7 @@ export function judgeParserTokenCount(count: number | null, error: string | null
   return verdict(3, "parser prompt below 512 tokens (count_tokens)", facts, failures);
 }
 
-/** 4. discovery at medium: 1–3 searches, JSON after joining text blocks, under 4,000 output. */
+/** 4. discovery at medium: 1–3 searches, JSON after joining text blocks, under 12,000 output. */
 export function judgeDiscovery(
   obs: Observation,
   parsed: { ok: boolean; candidates: number; detail: string | null },
@@ -168,14 +168,19 @@ export function judgeDiscovery(
     facts.push(`searches ${searches(e)} (cap 3)`);
     if (searches(e) < 1) failures.push("discovery ran no search");
     if (searches(e) > 3) failures.push(`discovery ran ${searches(e)} searches, over its cap of 3`);
-    if (e.response.usage.output_tokens >= 4_000) {
-      failures.push(`output ${e.response.usage.output_tokens} is not under 4,000`);
+    if (e.response.usage.output_tokens >= 12_000) {
+      failures.push(`output ${e.response.usage.output_tokens} is not under 12,000`);
     }
   }
   facts.push(`JSON ${parsed.ok ? "read" : "unreadable"}, ${parsed.candidates} candidate(s)`);
   if (!parsed.ok)
     failures.push(`the joined text was not the JSON asked for: ${parsed.detail ?? ""}`);
-  return verdict(4, "discovery: searches, JSON across text blocks, <4,000 output", facts, failures);
+  return verdict(
+    4,
+    "discovery: searches, JSON across text blocks, <12,000 output",
+    facts,
+    failures,
+  );
 }
 
 /** 5. the web search provider runs exactly one search. */
@@ -291,7 +296,7 @@ export const PLANNED_CALLS: readonly PlannedCall[] = [
   { label: "classify", input_tokens: 600, max_tokens: 1_000, searches: 0 },
   { label: "support intent", input_tokens: 400, max_tokens: 1_000, searches: 0 },
   { label: "change intent ×2", input_tokens: 2 * 1_500, max_tokens: 2 * 1_000, searches: 0 },
-  { label: "discovery", input_tokens: 60_000, max_tokens: 4_000, searches: 3 },
+  { label: "discovery", input_tokens: 60_000, max_tokens: 12_000, searches: 3 },
   { label: "web search", input_tokens: 20_000, max_tokens: 1_000, searches: 1 },
   { label: "FAQ, 200 questions", input_tokens: 8_000, max_tokens: 6_000, searches: 0 },
   { label: "prices, 6 pages", input_tokens: 9_000, max_tokens: 3_000, searches: 0 },
