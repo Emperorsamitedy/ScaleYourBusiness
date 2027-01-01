@@ -473,6 +473,9 @@ export async function tiktokCreatorView(
   }
 }
 
+/** A post for TikTok, by whichever sign-in it goes. */
+export const isTikTokPost = (action: unknown): boolean => tiktokDetail(action) !== null;
+
 function tiktokDetail(
   action: unknown,
 ): { item_id: string; through: TikTokCreatorView["through"] } | null {

@@ -1,0 +1,14 @@
+TASKS-TEDI.md
+app/api/words/route.test.ts
+app/api/words/route.ts
+components/locale/Words.tsx
+lib/chat/service.ts
+lib/chat/show-first.test.ts
+lib/content/edit.test.ts
+lib/content/edit.ts
+lib/content/footage.test.ts
+lib/content/footage.ts
+lib/content/tiktok-publish.ts
+lib/content/zz-proof.test.ts
+lib/i18n/browser-english.test.ts
+scripts/vercel-build.mjs

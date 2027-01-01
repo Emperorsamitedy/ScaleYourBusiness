@@ -48,6 +48,20 @@ export function ffmpegAvailable(): boolean {
   return typeof ffmpegPath === "string" && ffmpegPath !== "" && existsSync(ffmpegPath);
 }
 
+/**
+ * How a file from outside is opened, in ffprobe and in FFmpeg. Left to itself
+ * FFmpeg picks its reader from the content, so a playlist named .mov would be
+ * followed to other files or addresses. Only the MP4/MOV reader, only from disk.
+ */
+const FROM_OUTSIDE = ["-f", "mov", "-protocol_whitelist", "file"] as const;
+
+/**
+ * A phone writes the place, its own make, the date and the owner's name into
+ * the file, and FFmpeg copies the first clip's tags and chapters to its output
+ * unless told not to. Nothing crosses over; our label is written after this.
+ */
+const NOTHING_CARRIED_OVER = ["-map_metadata", "-1", "-map_chapters", "-1"] as const;
+
 function bin(): string {
   if (!ffmpegAvailable()) throw new EditError("ffmpeg is not available in this environment", 503);
   return ffmpegPath as string;
@@ -136,6 +150,7 @@ export async function probe(file: string): Promise<ProbeResult> {
     "json",
     "-show_format",
     "-show_streams",
+    ...FROM_OUTSIDE,
     file,
   ]);
   const parsed = JSON.parse(stdout) as {
@@ -273,7 +288,7 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   }
   parts.push(`${vchain}[vout]`);
 
-  const inputs = args.cuts.flatMap((cut) => ["-i", cut.input]);
+  const inputs = args.cuts.flatMap((cut) => [...FROM_OUTSIDE, "-i", cut.input]);
   let audioMap: string[];
   if (musicPath) {
     inputs.push("-i", musicPath);
@@ -287,6 +302,10 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   const disclosure = disclosureLabel("video");
   try {
     await run(bin(), [
+      // Errors only: FFmpeg otherwise prints every input's tags, the place
+      // among them, and a failed run's output goes into the error we log.
+      "-v",
+      "error",
       "-y",
       ...inputs,
       "-filter_complex",
@@ -294,6 +313,7 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
       "-map",
       "[vout]",
       ...audioMap,
+      ...NOTHING_CARRIED_OVER,
       // Rule 17 — burned into the container on EVERY render, no flag.
       "-metadata",
       `comment=${disclosure}`,

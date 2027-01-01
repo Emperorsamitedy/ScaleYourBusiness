@@ -470,7 +470,7 @@ A teammate tried ScaleX by hand like a new user and could not connect any of the
         one press away, and TikTok's music terms. The yes counts only for what was shown, and Lex
         never gives it on the words alone, also with "Show me before anything is sent" off. Seen in photos of the test build, Home and Decisions
   - [ ] Closed to a business: the button says why, and the rows that aren't connected hold the business's own sign-in
-  - [ ] The privacy page names Zernio, what it gets and how to end it, in seven languages (`app/privacy/page.tsx`)
+  - [x] The privacy page names Zernio, what it gets and how to end it, in seven languages (`app/privacy/page.tsx`)
   - [ ] A business that signed up a moment ago can open each sign-in: no interview, report or plan needed
         (`app/api/connections/posting-service/new-business.test.ts`)
   - [ ] /ops says whether it is open to test stores or to everyone, and that a third account needs a card at Zernio
@@ -484,6 +484,11 @@ A teammate tried ScaleX by hand like a new user and could not connect any of the
         asks the engine's own questions; no rule changed). After its time it says it was a practice run, not that it was
         late. The connection's row says the same
         instead of "posts you approve go out by themselves", and so does Lex after a yes given there. In seven languages; seen in English photos of the test build
+- [x] 193. Pages open with only the words they use (owner, 2027-01-01: "Yes, fix them"). Live since 1 January 2027. The
+      front page is 26 KB in place of 246 KB, and the first visit's code went from about 613 KB to 396 KB. Each folder's
+      words stand in `lib/i18n/page-words.json`, made by `npm run words:pages` and checked in every build. On the
+      owner's own slow line Home finished loading in about 5 seconds on a first visit, and about 20 seconds before. Not
+      measured on a phone. The currency follows the country, and long words don't break in tiles
 
 ## Waiting on them
 
