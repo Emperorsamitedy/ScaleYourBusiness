@@ -1,0 +1,345 @@
+38098-55d9-4357-9fe1-e0c44542316d","profile_id":"6dc9d2c0-cd40-4c59-831a-d56f8479502d","proposal_id":"a5da8b51-65e9-4477-b946-8db478563217","module":"ads","result":"executed","detail":"tiktok_ads.set_daily_budget"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > raises 20% from the captured budget, in whole forints, and undoes to the previous budget
+{"event":"ad_change","platform":"tiktok","account_id":"42938098-55d9-4357-9fe1-e0c44542316d","op":"set_daily_budget","phase":"undo","outcome":"restored","campaign_id":"1700000000001"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > an undo leaves the owner's own later budget standing, and changes nothing
+{"event":"execution_connected","account_id":"a0deef9b-0baa-4c44-8d0b-3114053e1bce","provider":"tiktok_ads","connection_id":"15eb7995-e4aa-4259-bf19-28f4e9ba5743"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > an undo leaves the owner's own later budget standing, and changes nothing
+{"event":"ad_change","platform":"tiktok","account_id":"a0deef9b-0baa-4c44-8d0b-3114053e1bce","op":"set_daily_budget","phase":"preflight","outcome":"ok"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > an undo leaves the owner's own later budget standing, and changes nothing
+{"event":"ad_change","platform":"tiktok","account_id":"a0deef9b-0baa-4c44-8d0b-3114053e1bce","op":"set_daily_budget","phase":"execute","outcome":"changed","campaign_id":"1700000000001"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > an undo leaves the owner's own later budget standing, and changes nothing
+{"event":"execution_attempt","account_id":"a0deef9b-0baa-4c44-8d0b-3114053e1bce","execution_id":"082cc7a8-002b-4a4f-a11d-72ee8540bd5b","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > an undo leaves the owner's own later budget standing, and changes nothing
+{"event":"execute_due","account_id":"a0deef9b-0baa-4c44-8d0b-3114053e1bce","profile_id":"d27e2ab7-bb71-4492-acf2-682425415855","proposal_id":"2ce4902e-55c2-4893-814b-1c4339ce1888","module":"ads","result":"executed","detail":"tiktok_ads.set_daily_budget"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a change beyond ±50%, naming it; nothing is sent
+{"event":"execution_connected","account_id":"f18f4b9d-22d6-465b-96bf-b7fe7f3e753f","provider":"tiktok_ads","connection_id":"1208df14-5486-4e37-b71e-fa04f5bb0729"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a change beyond ±50%, naming it; nothing is sent
+{"event":"ad_change","platform":"tiktok","account_id":"f18f4b9d-22d6-465b-96bf-b7fe7f3e753f","op":"set_daily_budget","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a change beyond ±50%, naming it; nothing is sent
+{"event":"execute_due","account_id":"f18f4b9d-22d6-465b-96bf-b7fe7f3e753f","profile_id":"c9022557-70b3-4cdb-8d43-ab401947153e","proposal_id":"ca9053bd-d11b-46f0-b34f-8198fa183db9","module":"ads","result":"refused","detail":"preflight_refused: I didn't change \"Autumn menu\": a 80% change is beyond the 50% allowed in one approval. Nothing was changed."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a cut under TikTok's campaign minimum, naming TikTok's number
+{"event":"execution_connected","account_id":"1f588e84-2579-4940-b8fa-27421e90ff01","provider":"tiktok_ads","connection_id":"24ee522d-a4e9-447d-8d6e-49ed43de1b87"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a cut under TikTok's campaign minimum, naming TikTok's number
+{"event":"ad_change","platform":"tiktok","account_id":"1f588e84-2579-4940-b8fa-27421e90ff01","op":"set_daily_budget","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a cut under TikTok's campaign minimum, naming TikTok's number
+{"event":"execute_due","account_id":"1f588e84-2579-4940-b8fa-27421e90ff01","profile_id":"175c09a8-6db2-4a7e-a7c1-e4e44de4cbd1","proposal_id":"1e71a621-eeb8-456f-b6ff-47eeb504a6bb","module":"ads","result":"refused","detail":"preflight_refused: I didn't change \"Autumn menu\": it would set the daily budget to €42.00, under TikTok's minimum of €50.00 a day. Nothing was changed."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a raise over the owner's monthly ceiling, naming both figures
+{"event":"execution_connected","account_id":"948069f2-f674-413e-bb0b-9fe43982096f","provider":"tiktok_ads","connection_id":"6aee0cf1-bf74-4716-9956-029b82460175"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a raise over the owner's monthly ceiling, naming both figures
+{"event":"ad_change","platform":"tiktok","account_id":"948069f2-f674-413e-bb0b-9fe43982096f","op":"set_daily_budget","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a raise over the owner's monthly ceiling, naming both figures
+{"event":"execute_due","account_id":"948069f2-f674-413e-bb0b-9fe43982096f","profile_id":"40439aa7-5e89-4b44-8c89-74aadc7fb588","proposal_id":"55b3020c-8222-42a3-9eb9-f5581e38938f","module":"ads","result":"refused","detail":"preflight_refused: I didn't change \"Autumn menu\": it would take monthly ad spend to about €3,600.00, over your stated ceiling of €3,000.00. Nothing was changed."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a campaign with a lifetime budget, and one in an ad account it can't see
+{"event":"execution_connected","account_id":"a90cc653-e25a-452d-bf72-d9181e75733a","provider":"tiktok_ads","connection_id":"6bb970a3-af6e-4834-aea9-21133ffc31e2"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a campaign with a lifetime budget, and one in an ad account it can't see
+{"event":"ad_change","platform":"tiktok","account_id":"a90cc653-e25a-452d-bf72-d9181e75733a","op":"set_daily_budget","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a campaign with a lifetime budget, and one in an ad account it can't see
+{"event":"execute_due","account_id":"a90cc653-e25a-452d-bf72-d9181e75733a","profile_id":"f481c2fe-4c84-4aff-ba51-335d2f9e9aec","proposal_id":"00aa89aa-7f1b-4184-bb3d-703bf6cf8736","module":"ads","result":"refused","detail":"preflight_refused: \"Autumn menu\" has no daily budget on the campaign (TikTok calls its budget BUDGET_MODE_TOTAL), and ScaleX changes campaign daily budgets only. Nothing was changed."}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a campaign with a lifetime budget, and one in an ad account it can't see
+{"event":"ad_change","platform":"tiktok","account_id":"a90cc653-e25a-452d-bf72-d9181e75733a","op":"pause_campaign","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > refuses a campaign with a lifetime budget, and one in an ad account it can't see
+{"event":"execute_due","account_id":"a90cc653-e25a-452d-bf72-d9181e75733a","profile_id":"f481c2fe-4c84-4aff-ba51-335d2f9e9aec","proposal_id":"d7e9b44e-ee7b-4126-936e-d67296b369ff","module":"ads","result":"refused","detail":"preflight_refused: Campaign 1700000000002 isn't in the connected TikTok ad accounts. Nothing was changed."}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > never touches a deleted campaign
+{"event":"execution_connected","account_id":"8248f72c-7ae2-4e3a-8890-b8f6fa2372d0","provider":"tiktok_ads","connection_id":"08520b88-4033-4a75-a859-2ba97ce6eafa"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > never touches a deleted campaign
+{"event":"ad_change","platform":"tiktok","account_id":"8248f72c-7ae2-4e3a-8890-b8f6fa2372d0","op":"resume_campaign","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok-ads-exec.test.ts > TikTok Ads — a budget raise, guarded inside the executor > never touches a deleted campaign
+{"event":"execute_due","account_id":"8248f72c-7ae2-4e3a-8890-b8f6fa2372d0","profile_id":"202640b4-ef39-4287-81c7-958a1f7e4644","proposal_id":"81574019-6af3-4a68-8c21-618cf7b41c07","module":"ads","result":"refused","detail":"preflight_refused: \"Autumn menu\" is disable on TikTok, and ScaleX only pauses, resumes or re-budgets campaigns that are on or off. Nothing was changed."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+ ✓ lib/execution/providers/tiktok-ads-exec.test.ts (12 tests) 1450ms
+     ✓ gate off: refused by name, nothing sent, still approved; gate on: DISABLE, then undo to ENABLE  332ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"8c9be512-af04-4120-b8ee-f35bb936f6ea","provider":"facebook_service","connection_id":"48dac7a1-5e9d-441f-b27a-31242a5d21e6"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"9f759956-97d7-4c79-9df3-e646831aced7","provider":"facebook_service","connection_id":"376e77cb-265c-4d3f-be3c-3797e6ad4a46"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"da6c94a5-c5b5-4cfe-bc2f-04673324411f","provider":"facebook_service","connection_id":"36e1f47b-922c-4fef-9807-fbdd2dcfe557"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"2ec03719-5543-4e16-b1cd-6b853fe48faf","provider":"facebook_service","connection_id":"e1be5b9a-eddd-4fe9-a1cb-f284c956b9f2"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"8b58831a-3e25-490a-ac5e-daf807022efc","provider":"facebook_service","connection_id":"7ad5ac4c-60b7-4ec4-91b7-a65d3033f00b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"f311549a-1b3d-4b4f-abcb-dcb57f2e2a8a","provider":"facebook_service","connection_id":"feb2c810-49f5-4fca-8ed7-1b0378181792"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"934b3f6c-6ce0-4bf0-99d9-082184470119","provider":"facebook_service","connection_id":"b7702af2-a238-46ee-9df8-2f44a3c9cbfc"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"0d432ac6-d1fa-4b4c-a291-6fe7651e9120","provider":"facebook_service","connection_id":"b8b5afb5-9e00-412f-9e96-3b9d3b325bf5"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"518d7e22-0214-40c0-b127-e8c1b72d6504","provider":"facebook_service","connection_id":"844e00e2-3618-4e88-9cbc-2dc36e6b6abc"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"9c742ae7-08fd-4f72-9c8d-573c5c6ab756","provider":"facebook_service","connection_id":"8b78046d-9789-49aa-8720-0eed06fd9066"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+{"event":"execution_connected","account_id":"5e2b2886-cdc1-4393-8ba6-849f8970967e","provider":"facebook_service","connection_id":"a815a9bb-d2c5-4b0e-b49d-8e7fd5343fe0"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","provider":"facebook_service","connection_id":"ca67cdc0-2a99-46b6-a065-14fde330a3ed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","profile_id":"09627978-ba81-4c48-9394-e09caca2237a","proposal_id":"84ef8047-67c8-4948-9d3f-7e7ec35ada61","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","proposal_id":"84ef8047-67c8-4948-9d3f-7e7ec35ada61","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","item_id":"fd85afdd-dbba-432c-9c9f-36478773f4f8","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","platform":"facebook","item_id":"fd85afdd-dbba-432c-9c9f-36478773f4f8","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"90aafda3-b68b-42fd-8cee-4982b2b6b810","profile_id":"09627978-ba81-4c48-9394-e09caca2237a","proposal_id":"84ef8047-67c8-4948-9d3f-7e7ec35ada61","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":11,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"e77e57f2-5138-4ee5-9c3f-1612725e7bef","provider":"facebook_service","connection_id":"ddacbb82-c9e9-4efa-b3f0-31902eab8c5e"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"e77e57f2-5138-4ee5-9c3f-1612725e7bef","platform":"facebook","item_id":"ead33eca-a46e-437a-b274-ef883a0c3d17","execution_id":"e29e1cef-7628-4b53-8b56-d50a6be67d36","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"e77e57f2-5138-4ee5-9c3f-1612725e7bef","execution_id":"e29e1cef-7628-4b53-8b56-d50a6be67d36","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"e77e57f2-5138-4ee5-9c3f-1612725e7bef","profile_id":"c3510efe-ede8-4cbf-91bf-7e805161fde8","proposal_id":"47877d72-9f54-48da-ba36-11d4f9b6a3bf","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"22826097-622b-45de-8a72-c650cb0c9a7d","provider":"facebook_service","connection_id":"3402e4fa-6b7a-45dc-80fd-f26305c09b7c"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the business's own sign-ins: each says what holds its posts, and nothing once they go out
+{"event":"execution_connected","account_id":"ba31a886-b89f-49fd-8bab-ea0561472470","provider":"facebook_service","connection_id":"9bfe7529-31b6-49c0-a70b-60d6cdddc199"}
+
+ ✓ lib/execution/outlook.test.ts (15 tests) 2809ms
+     ✓ a sole trader: practised, in the first month and after it; a company's goes out  495ms
+     ✓ Lex gives an approved post a time only when it goes out then  360ms
+     ✓ before the yes, after it, and after its time: practised, never late  565ms
+ ✓ lib/execution/providers/google-ads-exec.test.ts (17 tests) 27ms
+ ✓ components/connections/posting.test.ts (21 tests) 236ms
+ ✓ components/connections/server-words.test.ts (15 tests) 112ms
+ ✓ components/connections/connect-steps.test.ts (18 tests) 224ms
+stdout | lib/execution/due.test.ts > review 2026-10-23, Session D #7 — a pre-bound plan is allow-listed by module and op > through the runner: an approved proposal carrying a Meta plan runs nothing and stays approved
+{"event":"execute_due","account_id":"bac1f2b8-42dc-4287-86d8-8b280e4ab510","profile_id":"8d9a466f-6272-4094-ba8f-31d2c551d3bd","proposal_id":"3e894968-2b59-42d3-8772-b31e6539688f","module":"diagnosis","result":"unroutable","detail":"no executor knows how to run a \"diagnosis\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > executes a due approval on the next call and NOT before; a second call is a no-op
+{"event":"execution_attempt","account_id":"722445ae-99c5-4081-9bd7-e938d2e218dd","execution_id":"50b96459-59b3-40c3-a15a-98bb1a77352a","attempt":1,"ok":true}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > executes a due approval on the next call and NOT before; a second call is a no-op
+{"event":"execute_due","account_id":"722445ae-99c5-4081-9bd7-e938d2e218dd","profile_id":"b8705b7c-9cce-48f7-a99d-a3cf58874ec3","proposal_id":"0fedfe24-87ad-4341-adc0-17dd19509a08","module":"diagnosis","result":"executed","detail":"fixture.set_value"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > executes a due approval on the next call and NOT before; a second call is a no-op
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a halted account is skipped without touching the engine, and runs after resume
+{"event":"execute_due","account_id":"ea8ab8f1-3274-43e7-bc52-ec54c5e8cdf3","profile_id":"5b77c4bf-1926-4a7d-96ac-5069d6cc97e2","proposal_id":"2d27a531-0acf-407e-b730-34e2946a3114","module":"diagnosis","result":"halted","detail":"the emergency stop is on"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":1,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a halted account is skipped without touching the engine, and runs after resume
+{"event":"execution_attempt","account_id":"ea8ab8f1-3274-43e7-bc52-ec54c5e8cdf3","execution_id":"4169b565-cb0b-4135-bce9-d3feef0a3708","attempt":1,"ok":true}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a halted account is skipped without touching the engine, and runs after resume
+{"event":"execute_due","account_id":"ea8ab8f1-3274-43e7-bc52-ec54c5e8cdf3","profile_id":"5b77c4bf-1926-4a7d-96ac-5069d6cc97e2","proposal_id":"2d27a531-0acf-407e-b730-34e2946a3114","module":"diagnosis","result":"executed","detail":"fixture.set_value"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a failed run is recorded once and never retried by the clock
+{"event":"execution_attempt","account_id":"8a134ec6-45bd-423e-9551-0d7d626acd7b","execution_id":"d4b0da35-9b47-4457-b468-76ab27c0616d","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a failed run is recorded once and never retried by the clock
+{"event":"execution_attempt","account_id":"8a134ec6-45bd-423e-9551-0d7d626acd7b","execution_id":"d4b0da35-9b47-4457-b468-76ab27c0616d","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a failed run is recorded once and never retried by the clock
+{"event":"execution_attempt","account_id":"8a134ec6-45bd-423e-9551-0d7d626acd7b","execution_id":"d4b0da35-9b47-4457-b468-76ab27c0616d","attempt":3,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a failed run is recorded once and never retried by the clock
+{"event":"execute_due","account_id":"8a134ec6-45bd-423e-9551-0d7d626acd7b","profile_id":"143ab2e9-9e9c-440c-bf36-5958bcd0cd1b","proposal_id":"c33bb59b-0186-42c9-bd1d-7f48227f20f0","module":"diagnosis","result":"failed","detail":"fixture: injected failure"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a failed run is recorded once and never retried by the clock
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > an approval nothing knows how to run is left approved and said so — the runner never guesses
+{"event":"execute_due","account_id":"4996ca8a-802b-4354-8775-ea59e446240d","profile_id":"9572caad-5d61-4ddd-9133-5aae6479f45f","proposal_id":"34772f2c-0ee3-467e-925b-e2c87f2882c6","module":"diagnosis","result":"unroutable","detail":"no executor knows how to run a \"diagnosis\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > sweeps expiry first: a pending proposal past its window becomes expired, never rejected
+{"event":"execute_due_run","expired":1,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a watching-mode profile's due approval is refused by the engine, not run
+{"event":"execute_due","account_id":"73de7f1d-38ce-4f14-ae62-1109d66fad12","profile_id":"1afd46ff-61e4-4dd8-9ce4-477748344414","proposal_id":"2c323416-c481-4628-ae3b-4ede174fd0f6","module":"diagnosis","result":"refused","detail":"watching: this business is being watched, not changed: the watch blocks every write until it ends"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+ ✓ lib/execution/due.test.ts (10 tests) 727ms
+ ✓ components/connections/guide-data.test.ts (16 tests) 99ms
+ ✓ lib/execution/instagram-login.test.ts (19 tests) 14ms
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > sends once: name filled, address and unsubscribe added, headers and key set
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"sent"}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a refused consent sends nothing and says why
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"refused","codes":["suppressed"]}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > an unconfirmed send is never sent again, nor a row a dead run left sending
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"unknown"}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a service-level refusal releases the row and holds the run; a 4xx about the email fails it
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"service_refused","status":429}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a service-level refusal releases the row and holds the run; a 4xx about the email fails it
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"refused","status":422}
+
+ ✓ lib/execution/providers/followup-email.test.ts (11 tests) 16ms
+ ✓ components/connections/words.test.ts (13 tests) 195ms
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > connects with exactly the registered scopes; the secret is encrypted at rest and never returned
+{"event":"execution_connected","account_id":"cc50a96a-d178-4525-b905-c895c0c06bac","provider":"fixture","connection_id":"6e18f370-040c-48a2-9e8c-053ef65188fd"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > an unknown provider, an empty credential and a second live connection are each refused
+{"event":"execution_connected","account_id":"dbfa7243-2c70-425c-8a72-7c713b3f2090","provider":"fixture","connection_id":"d7639c6b-2236-4996-b878-8750d2b36a53"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that paused is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"54837599-11d9-42f9-a436-8ac1de5ec9e5","provider":"fixture","connection_id":"bd1d919c-193a-494d-8f16-04d11c803fdc"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that paused is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"54837599-11d9-42f9-a436-8ac1de5ec9e5","provider":"fixture","connection_id":"2966ff9f-8b2e-4d81-bd8d-9b9daf650106","replaced":"bd1d919c-193a-494d-8f16-04d11c803fdc","replaced_status":"paused"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that failed is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"66fb31d7-7293-484b-8108-fe1615c3e340","provider":"fixture","connection_id":"6f55cd3a-8526-4618-8013-ffcd8b700eea"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that failed is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"66fb31d7-7293-484b-8108-fe1615c3e340","provider":"fixture","connection_id":"279cee23-b235-4677-be88-a7d930f7afa7","replaced":"6f55cd3a-8526-4618-8013-ffcd8b700eea","replaced_status":"failed"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"7ce7c978-12db-460a-af2d-8448bd9cd6ab","provider":"fixture","connection_id":"eecb247e-5f8f-4a74-b681-3841c889249d"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"7ce7c978-12db-460a-af2d-8448bd9cd6ab","provider":"fixture","connection_id":"16bf3a40-baa0-42bb-8a0c-825c831cbccb"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — the invariants > the measurement side never sees an execute connection
+{"event":"execution_connected","account_id":"bd9347f9-bed6-4f3d-9e74-b5375151ec1a","provider":"fixture","connection_id":"b41fc67b-468c-48d4-9c7b-24f83c83110d"}
+
+ ✓ lib/execution/connections.test.ts (9 tests) 492ms
+ ✓ lib/execution/providers/google-business.test.ts (16 tests) 60ms
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > a pending proposal within the caps runs, approved by the ladder, never by a person
+{"event":"execution_attempt","account_id":"449ffe7c-1ea6-4017-a3bf-e6958a176c44","execution_id":"1cf34432-78e2-42e7-b9be-fe00a058c7e1","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > the daily count comes from what station 4 already did, not from the caller
+{"event":"execution_attempt","account_id":"03150a9b-b838-4309-8fc9-da26308cab4c","execution_id":"25df6981-e3de-40a1-9822-c29baeeeacde","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > the daily count comes from what station 4 already did, not from the caller
+{"event":"execution_attempt","account_id":"03150a9b-b838-4309-8fc9-da26308cab4c","execution_id":"3f8f31cb-0a05-4b41-bdb9-32b27a779e48","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > one still waiting for the owner's press isn't run, and runs as before once it isn't
+{"event":"execution_attempt","account_id":"121b24c3-d891-4b3b-a68b-6da8507007b6","execution_id":"75cd0279-8d57-4cd6-ace2-64c8ffba3d57","attempt":1,"ok":true}
+
+ ✓ lib/execution/station4.test.ts (9 tests) 664ms
+ ✓ components/connections/guide/shots.test.ts (15 tests) 21ms
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > an approved action at the default station opens its plan, then executes
+{"event":"execution_attempt","account_id":"90c22770-e90f-464b-af48-b0c2823f3917","execution_id":"4d007fa0-e977-4d6a-8abd-4e09603b9018","attempt":1,"ok":true}
+
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > a retried execution reads the same plan — one plan per action
+{"event":"execution_attempt","account_id":"45346657-6425-4d4e-ad9b-b2934df630e1","execution_id":"ded915a8-4ec5-4a00-b317-b40f95e974a2","attempt":1,"ok":true}
+
+ ✓ lib/execution/architecture-v2.test.ts (7 tests) 491ms
+ ✓ components/connections/patch.test.ts (20 tests) 27ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 21ms
+ ✓ lib/execution/providers/email-campaign.test.ts (10 tests) 110ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 327ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 65ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 186ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 21ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 106ms
+ ✓ components/connections/openings.test.ts (11 tests) 112ms
+ ✓ components/connections/raise.test.ts (10 tests) 11ms
+ ✓ components/proposals/card-model.test.ts (14 tests) 27ms
+ ✓ lib/execution/setup.test.ts (11 tests) 8ms
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"26f86394-24bd-471f-af0a-15793f916bfb","provider":"email_campaign","connection_id":"cf3f7425-319b-4ca9-8513-f5f95f2b70f8"}
+
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"26f86394-24bd-471f-af0a-15793f916bfb","provider":"email_campaign","connection_id":"9d01bc88-f60c-4ff4-81d2-4c8ff4777e78"}
+
+ ✓ lib/execution/email-consent.test.ts (5 tests) 252ms
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_connected","account_id":"c41d9c0f-9b1c-464a-9051-ae6ea31791a5","provider":"meta_publish","connection_id":"2e30badf-e203-4eed-9e61-454aef7eee69"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_consent","account_id":"c41d9c0f-9b1c-464a-9051-ae6ea31791a5","provider":"meta_publish","connection_id":"2e30badf-e203-4eed-9e61-454aef7eee69"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_connected","account_id":"605abff1-ff79-451f-9456-b8a6f7536187","provider":"meta_publish","connection_id":"5139082b-2ea4-43fc-b2ed-67299a8542b1"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_consent","account_id":"605abff1-ff79-451f-9456-b8a6f7536187","provider":"meta_publish","connection_id":"5139082b-2ea4-43fc-b2ed-67299a8542b1"}
+
+ ✓ lib/execution/consent.test.ts (4 tests) 300ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 58ms
+ ✓ lib/execution/raises.test.ts (10 tests) 7ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 56ms
+ ✓ lib/execution/meta-errors.test.ts (9 tests) 7ms
+ ✓ lib/execution/stale.test.ts (7 tests) 5ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 24ms
+ ✓ components/connections/setup-steps.test.ts (4 tests) 184ms
+ ✓ components/connections/google-data.test.ts (6 tests) 45ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 20ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 8ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 53ms
+ ✓ components/connections/guide/device.test.ts (6 tests) 4ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 61ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 15ms
+ ✓ components/connections/live-word.test.ts (2 tests) 3ms
+ ✓ lib/execution/earlier-consent.test.ts (2 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 4ms
+ ✓ components/connections/read-file.test.ts (3 tests) 4ms
+ ✓ components/connections/permissions.test.ts (2 tests) 56ms
+ ✓ components/connections/key-file.test.ts (3 tests) 3ms
+ ✓ lib/execution/providers/index.test.ts (2 tests) 5ms
+ ✓ lib/execution/consent-word.test.ts (3 tests) 5ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 36ms
+ ✓ lib/execution/pause.test.ts (2 tests) 4ms
+ ✓ components/connections/guide/slide.test.ts (2 tests) 3ms
+
+ Test Files  73 passed (73)
+      Tests  1109 passed (1109)
+   Start at  17:11:34
+   Duration  127.30s (transform 9.37s, setup 0ms, import 51.31s, tests 66.79s, environment 6ms)
+
