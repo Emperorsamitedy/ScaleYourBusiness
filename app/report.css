@@ -159,6 +159,9 @@
 .rq-again .rq-prose {
   margin-bottom: 0;
 }
+.run-bar + .rq-prose {
+  margin-top: 14px;
+}
 .rq-status {
   max-width: 420px;
   display: flex;

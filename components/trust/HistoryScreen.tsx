@@ -309,7 +309,7 @@ export function HistoryScreen({
         )}
       </PageHead>
 
-      <div className={track ? "hi-cols" : undefined}>
+      <div className={track ? "hi-cols" : "hi-one"}>
         <section className="cs hi-sheet" aria-labelledby="hi-record-title">
           <div className="hi-top">
             <h2 id="hi-record-title">{t("record")}</h2>

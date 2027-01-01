@@ -332,12 +332,12 @@
   align-items: start;
   margin-top: 18px;
 }
-.hi-screen > .hi-sheet,
+.hi-one > .hi-sheet,
 .hi-cols > .hi-sheet {
   margin-top: 0;
   padding: 24px 28px;
 }
-.hi-screen > .hi-sheet {
+.hi-one > .hi-sheet {
   margin-top: 18px;
 }
 .hi-top {
@@ -455,6 +455,15 @@
   font-size: 14px;
   line-height: 1.4;
   overflow-wrap: anywhere;
+}
+.hi-what a {
+  align-self: start;
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 3px;
+}
+.hi-what a:hover {
+  text-decoration-color: currentColor;
 }
 .hi-sub {
   margin: 4px 0 0;
@@ -620,7 +629,7 @@
     padding: 18px 16px;
   }
   .hi-cols > .hi-sheet,
-  .hi-screen > .hi-sheet {
+  .hi-one > .hi-sheet {
     padding: 18px 16px;
   }
   .hi-dayrow {

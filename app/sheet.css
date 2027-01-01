@@ -469,7 +469,7 @@ optgroup {
   height: 6px;
   margin: 10px 0 2px;
   border-radius: 3px;
-  background: var(--rule);
+  background: var(--rule-soft);
   overflow: hidden;
 }
 .run-bar > i {
