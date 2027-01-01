@@ -19,6 +19,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { CheckoutOptions } from "../../app/api/checkout/route";
 import { paymentConfirmed, readStatus } from "./payment-return";
+import { RunBar } from "./RunBar";
+import { RUN_EVERY_MS, readRun } from "./useReportRun";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { quietLine, splitByMateriality } from "../../lib/connectors/materiality";
@@ -30,7 +32,9 @@ import { intlTag } from "../../lib/i18n/locales";
 import { wholeMoney } from "../../lib/cash/model";
 import { delta, moneyText, num } from "../sheet/num";
 import { Fold } from "../sheet/Fold";
+import { useNavRefresh } from "../nav/NavContext";
 import { RelatedLinks } from "../nav/RelatedLinks";
+import type { RunningReport } from "../../lib/report/run-progress";
 import { SheetCard } from "../sheet/PageHead";
 import { useTr } from "../sheet/useTr";
 import { useRole } from "../auth/RoleContext";
@@ -1050,7 +1054,11 @@ export function ReportBody({
                     </summary>
                     <div className="rq-find-body">
                       <p className="rq-prose">{f.detail}</p>
-                      {f.evidence.length > 0 && <Evidence keys={f.evidence} map={map} />}
+                      {f.evidence.length > 0 && (
+                        <Fold label={t("findings.facts")} className="rq-proof rq-find-facts">
+                          <Evidence keys={f.evidence} map={map} />
+                        </Fold>
+                      )}
                     </div>
                   </details>
                 </li>
@@ -1312,8 +1320,32 @@ const CONFIRM_WAIT_MS = 3_000;
 const backFromStripe = () =>
   new URLSearchParams(window.location.search).get("checkout") === "success";
 
+/** Asked for a moment ago: the first reading of how far it is has not come back yet. */
+const STARTING: RunningReport = { id: "", started_at: "", step: "reading", percent: 0 };
+
+/** The report being written: which step it is on, and the line from 0 to 100. */
+function BeingWritten({ run, again }: { run: RunningReport; again: boolean }) {
+  const { t } = useWords();
+  return (
+    <>
+      {/* An honest status line, live only while the run is. */}
+      <p className="rq-status live">
+        <span className="live-dot" aria-hidden="true" />{" "}
+        <span role="status" aria-live="polite">
+          {again && `${t("state.again")}: `}
+          {t(`state.step.${run.step}`)}
+        </span>
+        <b className="run-pct">{t("state.percent", { percent: run.percent })}</b>
+      </p>
+      <RunBar percent={run.percent} />
+      <p className="rq-prose">{t("state.readingLede")}</p>
+    </>
+  );
+}
+
 export function ReportScreen() {
   const nav = useNav();
+  const refreshNav = useNavRefresh();
   const { tr: intake } = useTr("intake");
   const { t } = useWords();
   const [report, setReport] = useState<ReportView | null>(null);
@@ -1329,20 +1361,35 @@ export function ReportScreen() {
   /** What going back through the interview would ask, as its closing card counts it. */
   const [open, setOpen] = useState<LeftOpen | null>(null);
   const [toPay, setToPay] = useState(false);
+  /** The report being written now, asked for here or before this page was opened. */
+  const [run, setRun] = useState<RunningReport | null>(null);
+  /** This page's own request is still waiting for its answer. */
+  const asked = useRef(false);
+  /** The run the menu has been told about. */
+  const told = useRef("");
   /** Only the owner may have it written again (lib/auth/role-actions.ts). */
   const mayUpdate = useRole().can("report.generate");
 
   const load = useCallback(async (): Promise<boolean> => {
     const res = await fetch("/api/report");
     if (res.ok) {
-      setReport((await res.json()) as ReportView);
+      const found = (await res.json()) as ReportView & { running?: RunningReport | null };
+      setReport(found);
+      if (!asked.current) setRun(found.running ?? null);
       setState("ready");
       return true;
     }
     const none = (await res.json().catch(() => null)) as {
       payment_required?: boolean;
       open?: LeftOpen | null;
+      running?: RunningReport | null;
     } | null;
+    if (none?.running) {
+      setRun(none.running);
+      setStep("reading");
+      setState("generating");
+      return true;
+    }
     setToPay(none?.payment_required === true);
     setOpen(none?.open ?? null);
     return false;
@@ -1359,6 +1406,38 @@ export function ReportScreen() {
       }
     })();
   }, [load]);
+
+  // While it is being written: how far it is, every few seconds. The page may
+  // have been closed and opened again in between; the run goes on without it.
+  const going = run !== null;
+  useEffect(() => {
+    if (!going) return;
+    let alive = true;
+    const timer = window.setInterval(() => {
+      void readRun().then(async (now) => {
+        if (!alive || !now) return;
+        if (now.running) {
+          setRun(now.running);
+          // The bell shows it too, from now on.
+          if (told.current !== now.running.id) refreshNav();
+          told.current = now.running.id;
+          return;
+        }
+        // Over. The answer to this page's own request says how it ended.
+        if (asked.current) return;
+        if (!now.done) setError(t("state.stopped"));
+        if (!(await load().catch(() => false))) {
+          setRun(null);
+          setState("none");
+        }
+        refreshNav();
+      });
+    }, RUN_EVERY_MS);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [going, load, refreshNav, t]);
 
   const pay = useCallback(
     async (ids: string[]) => {
@@ -1390,7 +1469,8 @@ export function ReportScreen() {
 
   const generate = useCallback(
     async (afterPayment = false) => {
-      setState("generating");
+      // The report they have stays readable while the next one is written.
+      if (report === null || afterPayment) setState("generating");
       setStep(afterPayment ? "confirming" : "reading");
       setError(null);
       try {
@@ -1413,7 +1493,17 @@ export function ReportScreen() {
           window.history.replaceState(null, "", "/report");
           setStep("reading");
         }
+        setRun(STARTING);
+        asked.current = true;
         const res = await fetch("/api/report", { method: "POST" });
+        asked.current = false;
+        if (res.status === 202) {
+          // One is being written already: this page follows that one.
+          const { running } = (await res.json()) as { running: RunningReport | null };
+          setRun(running ?? STARTING);
+          return;
+        }
+        setRun(null);
         // Anything but "pay first" means there is no next page to enter a code on.
         if (res.status !== 402) setToPay(false);
         if (res.status === 402) {
@@ -1421,6 +1511,7 @@ export function ReportScreen() {
           // to Stripe; the webhook makes it real, and coming back here with
           // ?checkout=success retries generation against the paid record.
           // I-52a: an owner with other unpaid businesses is offered them first.
+          setState("generating");
           setStep("checkout");
           const opts = await fetch("/api/checkout")
             .then((r) => (r.ok ? (r.json() as Promise<CheckoutOptions>) : null))
@@ -1446,12 +1537,21 @@ export function ReportScreen() {
         }
         setReport((await res.json()) as ReportView);
         setState("ready");
+        refreshNav();
       } catch {
+        asked.current = false;
+        // The line dropped, not the run: it is followed to its end.
+        const now = await readRun();
+        if (now?.running) {
+          setRun(now.running);
+          return;
+        }
+        setRun(null);
         setError(t("state.unreachable"));
         setState(report ? "ready" : "none");
       }
     },
-    [report, pay, t],
+    [report, pay, refreshNav, t],
   );
 
   // Back from Stripe: kick generation once, waiting for the webhook if it
@@ -1483,20 +1583,15 @@ export function ReportScreen() {
               <Retry />
             </>
           )}
-          {state === "generating" && (
-            <>
-              {/* An honest status line, live only while the request is in flight. */}
+          {state === "generating" &&
+            (step === "reading" ? (
+              <BeingWritten run={run ?? STARTING} again={false} />
+            ) : (
               <p className="rq-status live" role="status" aria-live="polite">
                 <span className="live-dot" aria-hidden="true" />{" "}
-                {step === "checkout"
-                  ? t("state.openingCheckout")
-                  : step === "confirming"
-                    ? t("state.confirming")
-                    : t("state.reading")}
+                {step === "checkout" ? t("state.openingCheckout") : t("state.confirming")}
               </p>
-              <p className="rq-prose">{t("state.readingLede")}</p>
-            </>
-          )}
+            ))}
           {state === "choosing" && options && (
             <CheckoutChoice
               options={options}
@@ -1520,12 +1615,14 @@ export function ReportScreen() {
                 <button className="rp-act" onClick={() => void generate(backFromStripe())}>
                   {t("state.readNow")}
                 </button>
-                <Link className="rp-act" href="/intake?again=start">
-                  {/* The name and number this has on the interview's closing card. */}
-                  {answer && answer.count > 0
-                    ? intake("done.answer", { count: answer.count, kind: answer.kind })
-                    : t("state.answerMore")}
-                </Link>
+                {!open?.settled && (
+                  <Link className="rp-act" href="/intake?again=start">
+                    {/* The name and number this has on the interview's closing card. */}
+                    {answer && answer.count > 0
+                      ? intake("done.answer", { count: answer.count, kind: answer.kind })
+                      : t("state.answerMore")}
+                  </Link>
+                )}
               </div>
             </>
           )}
@@ -1541,6 +1638,11 @@ export function ReportScreen() {
           {error}
         </p>
       )}
+      {run !== null && (
+        <div className="rq-again">
+          <BeingWritten run={run} again />
+        </div>
+      )}
       <ReportBody
         report={report}
         readOnly={false}
@@ -1549,11 +1651,14 @@ export function ReportScreen() {
         }}
         actions={
           <>
-            {mayUpdate && report.changed_since && report.changed_since.count > 0 && (
-              <button type="button" className="act solid" onClick={() => void generate()}>
-                {t("head.update")}
-              </button>
-            )}
+            {run === null &&
+              mayUpdate &&
+              report.changed_since &&
+              report.changed_since.count > 0 && (
+                <button type="button" className="act solid" onClick={() => void generate()}>
+                  {t("head.update")}
+                </button>
+              )}
             <a className="act" href="#rq-share">
               {t("head.share")}
             </a>

@@ -148,7 +148,22 @@
   font-size: 13px;
   border-radius: var(--r-ctl, 0);
 }
+/* the next report is being written while this one is read */
+.rq-again {
+  max-width: 460px;
+  margin: 0 0 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+}
+.rq-again .rq-prose {
+  margin-bottom: 0;
+}
+.run-bar + .rq-prose {
+  margin-top: 14px;
+}
 .rq-status {
+  max-width: 420px;
   display: flex;
   align-items: center;
   gap: 10px;

@@ -1,4 +1,4 @@
-// The ten validation rules — data-model-v1.md §7, P0-79 (steps 32-33).
+// The eleven validation rules — data-model-v1.md §7, P0-79 (steps 32-33).
 //
 // Declarative and versioned (P0-78): each rule names its kind, severity,
 // and the field-key prefixes that trigger re-evaluation. Everything here
@@ -16,7 +16,7 @@ import { presentAmount } from "../i18n/format";
 import { plainWords } from "../intake/said-words";
 import { inWordsOf } from "../profile/named-rows";
 
-export const RULES_VERSION = "1.2.0";
+export const RULES_VERSION = "1.3.0";
 
 export type FindingKind = "gap" | "contradiction" | "implausible" | "stale";
 export type FindingSeverity = "blocking" | "high" | "medium" | "low";
@@ -31,7 +31,7 @@ export interface RuleFiring {
    * units with its currency), stored beside the English as message.args so
    * the reader's language can say it again (lib/validation/words).
    */
-  args?: Record<string, number | MoneyValue>;
+  args?: Record<string, number | string | MoneyValue>;
 }
 
 export interface RuleContext {
@@ -43,6 +43,10 @@ export interface RuleContext {
   entities(spine: string): Promise<Map<string, Record<string, unknown>>>;
   /** Spine-table row count for an entity type. */
   entityCount(spine: "offers" | "suppliers"): Promise<number>;
+  /** The live offers that are things (offers.kind "physical"), in the order they were added. */
+  products(): Promise<string[]>;
+  /** The answers this rule asked about before and the owner said are right, by their keys. */
+  saidRight(ruleId: string): Promise<ReadonlySet<string>>;
   now(): Date;
 }
 
@@ -142,7 +146,17 @@ function monthlyCostMinor(row: Record<string, unknown>): number | null {
   }
 }
 
-/* ---------- the ten rules ---------- */
+/** The English of "product_costs_nothing"; "validationWords" holds the same words. */
+function costsNothingSentence(which: "one" | "several" | "unnamed", product: string): string {
+  const what = {
+    one: `${product} costs`,
+    several: `${product} and other products cost`,
+    unnamed: "a product costs",
+  }[which];
+  return `You told me ${what} you nothing. Then every sale counts as pure profit. If you pay for each one, tell me how much.`;
+}
+
+/* ---------- the eleven rules ---------- */
 
 export const RULES: readonly ValidationRule[] = [
   {
@@ -160,6 +174,38 @@ export const RULES: readonly ValidationRule[] = [
         field_keys: ["costs.gross_margin", "offers"],
         message: `You told me your gross margin is about ${Math.round(stated)}%. Your offer prices and costs work out to about ${Math.round(computed)}%.`,
         args: { stated: Math.round(stated), computed: Math.round(computed) },
+      };
+    },
+  },
+  {
+    // Levi's list of 30 December, point 6: a cost of 0 was taken as said, and
+    // every sale then read as pure profit. A service can cost nothing to give;
+    // a thing is bought or made, so a 0 is asked about once more.
+    id: "product_costs_nothing",
+    kind: "implausible",
+    severity: "high",
+    triggers: ["offers."],
+    async evaluate(ctx) {
+      const offers = await ctx.entities("offers");
+      const right = await ctx.saidRight("product_costs_nothing");
+      const key = (id: string) => `offers.${id}.cost_to_deliver`;
+      const free = (await ctx.products()).filter((id) => {
+        // "It really costs nothing" is an answer: never asked twice.
+        if (right.has(key(id))) return false;
+        const row = offers.get(id);
+        const cost = asMoney(row?.["cost_to_deliver"]);
+        const price = asMoney(row?.["price"]);
+        // Given away for nothing, it makes no profit to misread.
+        return cost?.amount_minor === 0 && (price === null || price.amount_minor > 0);
+      });
+      if (free.length === 0) return null;
+      const said = offers.get(free[0]!)?.["name"];
+      const product = typeof said === "string" && said.trim() !== "" ? said.trim() : null;
+      const which = product === null ? "unnamed" : free.length > 1 ? "several" : "one";
+      return {
+        field_keys: free.map(key),
+        message: costsNothingSentence(which, product ?? ""),
+        args: { which, product: product ?? "" },
       };
     },
   },

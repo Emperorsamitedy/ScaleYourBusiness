@@ -12,6 +12,7 @@ import {
   lookedWith,
   somethingNew,
   standingOf,
+  leftNotSure,
   timesNotSure,
 } from "./standing";
 
@@ -83,6 +84,27 @@ describe("not sure, counted", () => {
         said("unknown"),
       ]),
     ).toBe(1);
+  });
+});
+
+describe("a not sure left as it is", () => {
+  const said = (status: "unknown" | "skipped" | "answered", note: string | null = null) => ({
+    status,
+    note,
+    source: { kind: "owner_input" },
+  });
+
+  it("is one the person came back to, chosen again or passed over", () => {
+    expect(leftNotSure([said("unknown"), said("unknown")])).toBe(true);
+    expect(leftNotSure([said("unknown", PASSED_OVER_NOTE), said("unknown")])).toBe(true);
+  });
+
+  it("is not one said once, handed to Lex, or skipped or answered since", () => {
+    expect(leftNotSure([said("unknown")])).toBe(false);
+    expect(leftNotSure([said("unknown", HANDED_NOTE), said("unknown")])).toBe(false);
+    expect(leftNotSure([said("skipped"), said("unknown"), said("unknown")])).toBe(false);
+    expect(leftNotSure([said("unknown"), said("answered"), said("unknown")])).toBe(false);
+    expect(leftNotSure([])).toBe(false);
   });
 });
 

@@ -16,6 +16,8 @@ import { trackRecord } from "../../lib/forecasts/load";
 import type { TrackView } from "../../lib/forecasts/view";
 import type { FactChange } from "../../lib/trust/fact-changes";
 import { factChanges } from "../../lib/trust/fact-changes";
+import type { ReportLine } from "../../lib/report/runs";
+import { reportLines } from "../../lib/report/runs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("history.meta");
@@ -25,8 +27,20 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function HistoryPage() {
   let facts: FactChange[] | null = null;
   let track: TrackView | null = null;
+  let reports: ReportLine[] = [];
   const access = await resolveAccess().catch(() => null);
   if (access) {
+    try {
+      reports = await reportLines(access.profile_id);
+    } catch (error) {
+      console.error(
+        JSON.stringify({
+          event: "history_reports_error",
+          account_id: access.account_id,
+          ...logSafeError(error),
+        }),
+      );
+    }
     try {
       facts = await factChanges(access.profile_id);
       // L-3a: each fact named in the reader's language, from the bank's overlay.
@@ -64,5 +78,5 @@ export default async function HistoryPage() {
       );
     }
   }
-  return <HistoryScreen facts={facts} track={track} />;
+  return <HistoryScreen facts={facts} track={track} reports={reports} />;
 }

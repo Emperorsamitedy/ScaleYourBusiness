@@ -160,6 +160,7 @@ export function inputsFrom(b: BusinessSaid, extra: Partial<FirstDayInputs> = {})
     decision: null,
     named: [],
     measuring: false,
+    costs_nothing: new Set(),
     ...extra,
   };
 }

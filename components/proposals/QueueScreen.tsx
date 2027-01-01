@@ -36,7 +36,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { EmergencyStop } from "../execution/EmergencyStop";
-import { cardTitle } from "../home/DecisionCard";
 import { moneyText } from "../sheet/num";
 import { RangeBar } from "../sheet/RangeBar";
 import { useTr } from "../sheet/useTr";
@@ -200,7 +199,6 @@ type State =
 type ScheduleKey = "now" | "tomorrow" | "next_week";
 type ApiDecision = "approve" | "reject" | "request_changes";
 type Panel = "decline" | "changes";
-const BULK = "__bulk__";
 
 const DECISION_OF: Record<ApiDecision, Decision> = {
   approve: "approved",
@@ -324,22 +322,18 @@ export function QueueScreen() {
   // The menu's own name for this page, when what waits is not a decision.
   const waitingTitle = useTranslations("nav.item")("proposals");
   const [state, setState] = useState<State>({ phase: "loading" });
-  // Per proposal, keyed by id (and BULK for the bulk sheet): one sheet's
-  // choice never leaks into another's.
+  // Per proposal, keyed by id: one sheet's choice never leaks into another's.
   const [schedules, setSchedules] = useState<Record<string, ScheduleKey>>({});
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [changes, setChanges] = useState<Record<string, string>>({});
   const [panels, setPanels] = useState<Record<string, Panel>>({});
-  const [needs, setNeeds] = useState<Record<string, "reason" | "changes" | "schedule">>({});
+  const [needs, setNeeds] = useState<Record<string, "reason" | "changes">>({});
   const [stamps, setStamps] = useState<Record<string, Stamp>>({});
   const [evidenceOpen, setEvidenceOpen] = useState<Record<string, boolean>>({});
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [focusTarget, setFocusTarget] = useState<string | null>(null);
   const [announce, setAnnounce] = useState("");
   const [halted, setHalted] = useState(false);
-  const [bulk, setBulk] = useState(false);
-  const [picked, setPicked] = useState<Set<string>>(new Set());
-  const [bulkSchedule, setBulkSchedule] = useState<ScheduleKey | "">("");
 
   const itemRefs = useRef(new Map<string, HTMLAnchorElement>());
   const emptyRef = useRef<HTMLHeadingElement>(null);
@@ -392,7 +386,7 @@ export function QueueScreen() {
 
   const onHaltState = useCallback((h: boolean) => setHalted(h), []);
 
-  const setNeed = (key: string, need: "reason" | "changes" | "schedule" | null) =>
+  const setNeed = (key: string, need: "reason" | "changes" | null) =>
     setNeeds((cur) => {
       const next = { ...cur };
       if (need) next[key] = need;
@@ -410,7 +404,7 @@ export function QueueScreen() {
   const decide = async (
     ids: string[],
     decision: ApiDecision,
-    opts: { reason?: string; changes?: string; executeNotBefore?: string | null; bulk?: boolean },
+    opts: { reason?: string; changes?: string; executeNotBefore?: string | null },
   ) => {
     if (ids.length === 0 || state.phase !== "ready") return;
     const ready = state;
@@ -462,15 +456,8 @@ export function QueueScreen() {
         : (nextAfterDecision(order, decided, stillPending) ?? fresh.pending[0]?.id ?? null);
 
     setStamps((cur) => ({ ...cur, ...newStamps }));
-    setPicked((cur) => new Set([...cur].filter((id) => stillPending.has(id))));
     setNeeds({});
     for (const id of decided) openPanel(id, null);
-    if (opts.bulk) {
-      // A bulk answer is stated afresh every time — nothing carries over.
-      setBulkSchedule("");
-      setReasons((cur) => ({ ...cur, [BULK]: "" }));
-      openPanel(BULK, null);
-    }
     setCurrentId(next);
     setFocusTarget(next ?? "__empty__");
 
@@ -497,15 +484,15 @@ export function QueueScreen() {
   };
 
   /** Decline is one action: with a reason it records; without, it opens the reasons. */
-  const declineFor = (key: string, ids: string[]) => {
-    const reason = (reasons[key] ?? "").trim();
+  const declineFor = (id: string) => {
+    const reason = (reasons[id] ?? "").trim();
     if (reason === "") {
-      openPanel(key, "decline");
-      setNeed(key, panels[key] === "decline" ? "reason" : null);
-      requestAnimationFrame(() => document.getElementById(`chip0-${key}`)?.focus());
+      openPanel(id, "decline");
+      setNeed(id, panels[id] === "decline" ? "reason" : null);
+      requestAnimationFrame(() => document.getElementById(`chip0-${id}`)?.focus());
       return;
     }
-    void decide(ids, "reject", { reason, bulk: key === BULK });
+    void decide([id], "reject", { reason });
   };
 
   /** Request changes: with words it records; without, it opens the box for them. */
@@ -534,7 +521,7 @@ export function QueueScreen() {
   };
 
   // Keys: J / K move, A / R / D answer the open proposal. Never while
-  // typing in a field, never with a modifier, never in bulk mode.
+  // typing in a field, never with a modifier.
   const keyHandler = useRef<(e: KeyboardEvent) => void>(() => undefined);
   useEffect(() => {
     keyHandler.current = (e: KeyboardEvent) => {
@@ -552,7 +539,7 @@ export function QueueScreen() {
         focusItem(next);
         return;
       }
-      if (bulk || !current || !mayDecide) return;
+      if (!current || !mayDecide) return;
       const p = state.queue.pending.find((x) => x.id === current);
       if (!p) return;
       if (k === "a") {
@@ -563,7 +550,7 @@ export function QueueScreen() {
         changesFor(p.id);
       } else if (k === "d") {
         e.preventDefault();
-        declineFor(p.id, [p.id]);
+        declineFor(p.id);
       }
     };
   });
@@ -660,7 +647,7 @@ export function QueueScreen() {
 
   /* ── shared pieces ── */
 
-  const reasonBox = (key: string, count: number) => {
+  const reasonBox = (key: string) => {
     const reason = reasons[key] ?? "";
     const chip = activeChip(reason, tr);
     // Why the button below is off, unless the alert above it already says so.
@@ -672,7 +659,7 @@ export function QueueScreen() {
     return (
       <div className="q-panel">
         <p className="q-panel-label" id={`why-${key}`}>
-          {count > 1 ? t("reason.whyAll", { count }) : t("reason.why")}
+          {t("reason.why")}
         </p>
         <div className="q-chips" role="group" aria-labelledby={`why-${key}`}>
           {REASON_CHIPS.map((c: ReasonChip, i) => (
@@ -710,9 +697,9 @@ export function QueueScreen() {
             className="q-btn q-btn-inline"
             disabled={busy || !mayDecide || reason.trim() === ""}
             aria-describedby={askFirst ? `first-${key}` : undefined}
-            onClick={() => (key === BULK ? declineFor(BULK, [...picked]) : declineFor(key, [key]))}
+            onClick={() => declineFor(key)}
           >
-            {count > 1 ? t("reason.recordAll", { count }) : t("reason.record")}
+            {t("reason.record")}
           </button>
           {askFirst && (
             <span className="q-first" id={`first-${key}`}>
@@ -1177,7 +1164,7 @@ export function QueueScreen() {
               type="button"
               className="q-btn"
               disabled={busy || !mayDecide}
-              onClick={() => declineFor(p.id, [p.id])}
+              onClick={() => declineFor(p.id)}
             >
               {t("decide.decline")}
             </button>
@@ -1197,7 +1184,7 @@ export function QueueScreen() {
               </button>
             )}
           </div>
-          {panels[p.id] === "decline" && reasonBox(p.id, 1)}
+          {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
             {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
@@ -1373,13 +1360,13 @@ export function QueueScreen() {
               disabled={busy || !mayDecide}
               aria-keyshortcuts="D"
               aria-expanded={panels[p.id] === "decline"}
-              onClick={() => declineFor(p.id, [p.id])}
+              onClick={() => declineFor(p.id)}
             >
               <span>{t("decide.decline")}</span>
               <kbd aria-hidden="true">D</kbd>
             </button>
           </div>
-          {panels[p.id] === "decline" && reasonBox(p.id, 1)}
+          {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
             {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
@@ -1405,91 +1392,6 @@ export function QueueScreen() {
       </article>
     );
   };
-
-  const bulkSheet = (
-    <section className="q-sheet q-bulk" aria-label={t("bulk.label")}>
-      <header className="q-sheet-head">
-        <h1 className="q-title">
-          {picked.size > 0 ? t("bulk.selected", { count: picked.size }) : t("bulk.tick")}
-        </h1>
-      </header>
-      {/* What each yes would change, read before the one button that says it for all. */}
-      {picked.size > 0 && (
-        <section className="q-picked">
-          {q.pending
-            .filter((p) => picked.has(p.id))
-            .map((p) => (
-              <div key={p.id}>
-                <h2 className="q-picked-title">{cardTitle(p.action)}</h2>
-                {changeLines(p.action, undefined, qw) && changeBlock(p, true)}
-              </div>
-            ))}
-        </section>
-      )}
-      {picked.size > 0 && (
-        <section className="q-decide">
-          <div className="q-schedule">
-            <label htmlFor="sched-bulk">{t("bulk.run", { count: picked.size })}</label>
-            <select
-              id="sched-bulk"
-              className="q-select"
-              value={bulkSchedule}
-              onChange={(e) => {
-                setBulkSchedule(e.target.value as ScheduleKey | "");
-                if (e.target.value) setNeed(BULK, null);
-              }}
-            >
-              <option value="">{t("bulk.choose")}</option>
-              {scheduleOptions(w, undefined).map((s) => (
-                <option key={s.key} value={s.key}>
-                  {s.key === "now" ? t("bulk.noTime") : s.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          {needs[BULK] === "schedule" && (
-            <p className="q-need" role="alert">
-              {t("bulk.need")}
-            </p>
-          )}
-          <div className="q-answers q-answers-2">
-            <button
-              type="button"
-              className="q-btn q-answer"
-              disabled={busy || !mayDecide}
-              onClick={() => {
-                if (bulkSchedule === "") {
-                  setNeed(BULK, "schedule");
-                  document.getElementById("sched-bulk")?.focus();
-                  return;
-                }
-                void decide([...picked], "approve", {
-                  executeNotBefore: executeNotBefore(bulkSchedule, Date.now()),
-                  bulk: true,
-                });
-              }}
-            >
-              <span>{t("bulk.approve", { count: picked.size })}</span>
-            </button>
-            <button
-              type="button"
-              className="q-btn q-answer"
-              disabled={busy || !mayDecide}
-              onClick={() => declineFor(BULK, [...picked])}
-            >
-              <span>{t("bulk.decline", { count: picked.size })}</span>
-            </button>
-          </div>
-          {panels[BULK] === "decline" && reasonBox(BULK, picked.size)}
-          {decideWhy && (
-            <p className="q-role-note" role="note">
-              {decideWhy}
-            </p>
-          )}
-        </section>
-      )}
-    </section>
-  );
 
   return (
     <div className="q-app">
@@ -1518,25 +1420,9 @@ export function QueueScreen() {
                   );
                 }
                 const range = effectOf(p);
-                const on = !bulk && current === p.id;
+                const on = current === p.id;
                 return (
                   <li key={p.id} className={`q-item${on ? " on" : ""}`}>
-                    {bulk && (
-                      <input
-                        type="checkbox"
-                        className="q-pick"
-                        aria-label={t("side.select", { title: p.action.summary })}
-                        checked={picked.has(p.id)}
-                        onChange={() =>
-                          setPicked((cur) => {
-                            const next = new Set(cur);
-                            if (next.has(p.id)) next.delete(p.id);
-                            else next.add(p.id);
-                            return next;
-                          })
-                        }
-                      />
-                    )}
                     <InPlaceLink
                       className="q-item-btn"
                       href={`/proposals/${p.id}`}
@@ -1546,10 +1432,7 @@ export function QueueScreen() {
                       }}
                       aria-current={on ? "true" : undefined}
                       tabIndex={current === p.id ? 0 : -1}
-                      onOpen={() => {
-                        setCurrentId(p.id);
-                        if (bulk) setBulk(false);
-                      }}
+                      onOpen={() => setCurrentId(p.id)}
                     >
                       <span className="q-item-ref">{moduleWord(p.module)}</span>
                       <span className="q-item-title">{p.action.summary}</span>
@@ -1662,25 +1545,11 @@ export function QueueScreen() {
               </ul>
             </details>
           )}
-
-          {pendingIds.length > 1 && (
-            <button
-              type="button"
-              className="q-quiet q-quiet-desk"
-              aria-pressed={bulk}
-              onClick={() => {
-                setBulk(!bulk);
-                setPicked(new Set());
-              }}
-            >
-              {bulk ? t("side.oneAtATime") : t("bulk.label")}
-            </button>
-          )}
         </aside>
 
         <main className="q-main">
           {noticeBox}
-          {bulk ? bulkSheet : open ? sheet(open) : emptySheet}
+          {open ? sheet(open) : emptySheet}
           <WaitingParts sheet={factSheet} />
         </main>
       </div>

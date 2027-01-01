@@ -31,6 +31,7 @@ import {
   firstScreenText,
   hasAddToCart,
   hasCheckoutControl,
+  isBroken,
   pageLinks,
   showsPrice,
 } from "./links";
@@ -274,7 +275,7 @@ export async function walkSite(
       }
       statusOf.set(link.url, seen);
     }
-    if (seen.status !== null && seen.status < 400) continue;
+    if (!isBroken(seen.status)) continue;
     broken.push({
       url: link.url,
       found_on: link.found_on,

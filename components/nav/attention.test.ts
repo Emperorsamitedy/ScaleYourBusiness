@@ -47,6 +47,16 @@ describe("the bell's whole list", () => {
     expect(list.urgent).toBe(true);
   });
 
+  // Levi's list of 30 December, point 14.
+  it("names the first decisions one by one, and only while one waits", () => {
+    const first = [{ id: "a", title: "Lower the price of the lamp to €24.90" }];
+    const list = bellList({ ...quiet, pending: 3, pending_first: first });
+    expect(list.decisions).toEqual(first);
+    expect(list.total).toBe(3); // counted once, as decisions, never again by name
+    expect(bellList({ ...quiet, pending: 0, pending_first: first }).decisions).toEqual([]);
+    expect(bellList({ ...quiet, pending: 3 }).decisions).toEqual([]);
+  });
+
   it("is not red for questions and reminders alone: they can wait", () => {
     const list = bellList({ ...quiet, open_questions: 7, to_connect: [shopify] });
     expect(list.total).toBe(8);
@@ -65,6 +75,7 @@ describe("the bell's whole list", () => {
   it("lists nothing for unknown counts, and nothing before they are read", () => {
     const empty = {
       needs: [],
+      decisions: [],
       open: 0,
       questions: [],
       connect: [],

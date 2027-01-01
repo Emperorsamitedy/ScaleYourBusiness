@@ -40,7 +40,7 @@ import { approveProposal } from "../proposals/service";
 import type { DraftLlm } from "./draft";
 import { draftItem } from "./draft";
 import { disclosureLabel, withDisclosure } from "./disclosure";
-import { addGoal, listGoals, suggestGoalsFromReport, updateGoal } from "./goals";
+import { addGoal, listGoals, removeGoal, suggestGoalsFromReport, updateGoal } from "./goals";
 import { linksIn } from "./links";
 import { type MarketingAnswer, numberedAnswers } from "./marketing-answers";
 import { loadOfferChoice } from "./offer-choice-load";
@@ -218,6 +218,26 @@ describe("a calendar while a marketing plan runs", () => {
 });
 
 describe("P3-14 — goals, end to end", () => {
+  it("takes a goal off the list: no reader has it, and its history stays", async () => {
+    const s = await business();
+    const keep = await addGoal(s.profile_id, { statement: "Reach 200 candles a month" });
+    const goal = await addGoal(s.profile_id, {
+      statement: "Open a second shop",
+      horizon: "12_months",
+    });
+    await removeGoal(s.profile_id, goal.goal_id);
+    expect((await listGoals(s.profile_id)).map((g) => g.goal_id)).toEqual([keep.goal_id]);
+    const history = await readFieldHistory<string>(s.profile_id, `goals.${goal.goal_id}.statement`);
+    expect(history.map((h) => h.field.status).sort()).toEqual(["answered", "not_applicable"]);
+    // Fails: taken off already, and another business's.
+    await expect(removeGoal(s.profile_id, goal.goal_id)).rejects.toMatchObject({ status: 404 });
+    const other = await business();
+    await expect(removeGoal(other.profile_id, keep.goal_id)).rejects.toMatchObject({ status: 404 });
+    // The same goal may be stated again.
+    const again = await addGoal(s.profile_id, { statement: "Open a second shop" });
+    expect((await listGoals(s.profile_id)).map((g) => g.goal_id)).toContain(again.goal_id);
+  });
+
   it("adds, lists and refines a goal through supersession — history keeps the original", async () => {
     const s = await business();
     const goal = await addGoal(s.profile_id, {
@@ -533,6 +553,17 @@ describe("P3-17 — the shot list proposal", () => {
       expect(shot.evidence.length).toBeGreaterThan(0);
     }
     expect((proposal.action as { summary: string }).summary).toContain("Ember Candle");
+  });
+
+  it("asked for again, the one still waiting is shown, not a copy beside it", async () => {
+    const s = await business();
+    const first = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
+    const again = await proposeShotList(s.profile_id, { limitLlm: limitsLlm });
+    expect(again.id).toBe(first.id);
+    // Run out of time: a new one may be asked for.
+    const later = new Date(Date.now() + 15 * 86_400_000);
+    const next = await proposeShotList(s.profile_id, { limitLlm: limitsLlm, now: later });
+    expect(next.id).not.toBe(first.id);
   });
 });
 

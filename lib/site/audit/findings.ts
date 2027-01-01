@@ -22,14 +22,14 @@
 // with the reader's translator, so another language is said, not stored.
 
 import { format, money, roundMinorTo, scaleMinor } from "../../core/money";
-import type { DiagnosisFinding, Severity } from "../../diagnosis/findings";
+import type { Severity } from "../../diagnosis/findings";
 import { intlNumber, presentMoney } from "../../i18n/format";
 import type { AppLocale } from "../../i18n/locales";
 import { rangeOf } from "../../i18n/range";
 import { intlTag } from "../../i18n/locales";
 import type { Tr } from "../../i18n/tr";
 import { fixed, joinSentences, plain, siteEnglish } from "../say";
-import { FIRST_SCREEN_CHARS } from "./links";
+import { FIRST_SCREEN_CHARS, isBroken } from "./links";
 import type { PageSpeedResult, Strategy } from "./pagespeed";
 import type { WalkResult } from "./walk";
 
@@ -669,7 +669,7 @@ export function siteFindings(
   }
 
   // Broken links — one finding per broken address.
-  for (const link of walk.broken) {
+  for (const link of walk.broken.filter((b) => isBroken(b.status))) {
     out.push({
       id: `broken_link:${link.url}`,
       code: "broken_link",
@@ -708,6 +708,14 @@ export function siteFindings(
   );
 }
 
+/**
+ * Pure: a stored check without the links an earlier version called broken
+ * though their page only refuses programs (a sign-in page answering 406).
+ */
+export function withoutRefusals(findings: readonly SiteFinding[]): SiteFinding[] {
+  return findings.filter((f) => f.code !== "broken_link" || isBroken(f.evidence.value ?? null));
+}
+
 /** Pure: the € figure in words, or the reason it isn't there. */
 export function euroWords(
   euro: EuroFigure,
@@ -721,39 +729,6 @@ export function euroWords(
 
 /** The profile fact the audit writes, which report findings cite as evidence (P1-24). */
 export const SITE_AUDIT_KEY = "presence.site_audit";
-
-/** How many measured site findings the report carries, severest first. */
-export const REPORT_SITE_FINDINGS = 4;
-
-const CONFIDENCE: Readonly<Record<FindingBasis, number>> = {
-  field: 0.9,
-  field_origin: 0.8,
-  lab: 0.75,
-  page_read: 0.7,
-};
-
-/**
- * Pure: the measured site findings as diagnosis findings — medium and above,
- * at most REPORT_SITE_FINDINGS, each citing the audit fact. They are marked
- * measured so the report shows them apart from the diagnosis's judgement.
- */
-export function toDiagnosisFindings(
-  findings: readonly SiteFinding[],
-  format: (minor: number, currency: string) => string,
-): DiagnosisFinding[] {
-  return findings
-    .filter((f) => SEVERITY_RANK[f.severity] <= SEVERITY_RANK.medium)
-    .slice(0, REPORT_SITE_FINDINGS)
-    .map((f) => ({
-      area: "sales",
-      title: f.title.en,
-      detail: `${f.detail.en} Threshold: ${f.threshold}. € figure: ${euroWords(f.euro, format)}.`,
-      evidence: [SITE_AUDIT_KEY],
-      severity: f.severity,
-      confidence: CONFIDENCE[f.evidence.basis],
-      kind: "measured",
-    }));
-}
 
 /** Pure: the one-line summary the audit fact carries — what the diagnosis model reads. */
 export function auditSummary(findings: readonly SiteFinding[], pagesMeasured: number): string {

@@ -33,6 +33,8 @@ vi.mock("../../lib/download/respond", () => ({
 const buildTrustView = vi.fn<Read>(async () => ({ history: [] }));
 vi.mock("../../lib/trust/scorecard", () => ({ buildTrustView }));
 vi.mock("../../lib/trust/fact-changes", () => ({ factChanges: async () => [] }));
+const reportLines = vi.fn<Read>(async () => []);
+vi.mock("../../lib/report/runs", () => ({ reportLines }));
 vi.mock("../../lib/bank/words", () => ({ loadFactWords: async () => ({ label: () => null }) }));
 
 const stockApplies = vi.fn<Read>(async () => true);
@@ -119,6 +121,14 @@ describe.each(ROUTES)("GET /api/$path", ({ path, get, read, ids }) => {
     expect((await (await get())(ask(path))).status).toBe(200);
     expect(respond.mock.calls[0]![1]).toBe("xlsx");
     expect((await (await get())(ask(path, "?format=csv"))).status).toBe(400);
+  });
+});
+
+describe("the reports in the history", () => {
+  it("are the session's own business's too", async () => {
+    const { GET } = await import("./trust/download/route");
+    expect((await GET(ask("trust/download", `?format=pdf&profile_id=${OTHER}`))).status).toBe(200);
+    expect(reportLines.mock.calls[0]![0]).toBe(OWN);
   });
 });
 

@@ -214,19 +214,21 @@ export interface Closing extends AnswerName {
  * is done, comes from the journey (lib/journey/stage), so this and Getting
  * started cannot disagree. A file passed over keeps its place in the button
  * but not the first one: someone with nothing to add would never get past it.
+ * Once every one left is a "Not sure" they came back to, the button goes.
  */
 export function closingOf(readout: NonNullable<IntakeState["readout"]>): Closing {
   const { keep_answering: keep, next } = readout;
   const name = answerName(readout);
   const onward: ClosingAct[] = next === "diagnosis" ? ["diagnosis"] : [];
-  const questions: ClosingAct[] = name.count > 0 ? ["questions"] : [];
+  // Gone through again and still not sure: that is their answer, so it isn't asked for once more.
+  const questions: ClosingAct[] = name.count > 0 && !readout.settled ? ["questions"] : [];
   return {
     ...name,
     enough: keep === null && readout.interview_done,
     toDiagnosis: next === "language" || next === "interview" ? keep : null,
     coreOpen: keep === null && !readout.interview_done ? readout.core_open : null,
     acts:
-      name.count > readout.files
+      questions.length > 0 && name.count > readout.files
         ? [...questions, "home", ...onward, "factsheet"]
         : [...onward, "home", ...questions, "factsheet"],
   };

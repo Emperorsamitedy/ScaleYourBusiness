@@ -402,6 +402,40 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     product may be made up
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
+## The testers' list of 30 December (read 31 December 2026)
+
+What was wrong, the words and the layout first. Ticked when done:
+
+- [x] 162. A report being written goes on when its page is left: a line from 0 to 100 on the page, in the bell and in
+      History, and a second one can't start beside it (`report_runs`, migration 0148, `lib/report/runs.ts`). The percent
+      comes from the step it is on and the time in it. Simulations are worked out at once and stored nowhere, so there is
+      nothing of theirs to follow
+- [x] 163. "Connected platforms": the ones that need something first, then the connected ones, the ones with more access
+      on top, then the ones to connect; no button looks pressed when nobody is on it
+- [x] 164. "Test an idea" picks nothing before the owner does
+- [x] 165. A post goal can be changed and taken off the list; what it said stays in the record (`removeGoal`)
+- [x] 166. A sign-in page that refuses a program is not a broken link
+- [x] 167. A thing they sell that costs 0 is asked about once, in the interview and on Home, instead of showing every
+      sale as pure profit (`product_costs_nothing`, `lib/validation/rules.ts`). A service may cost nothing
+- [x] 168. The same shot list isn't suggested twice while one waits; "fewer than one sale" is said as a share
+- [x] 169. Words: no megabytes or milliseconds, "customers who stopped buying", "Price simulations", "Post goals",
+      "Next one", a kind of product instead of product names pasted together on Home
+- [x] 170. The bell names each waiting decision by its own sentence
+- [x] 171. Findings: the facts under one stay closed until pressed; findings that say the same are one; the website's
+      weight, speed and freezing are one finding and the broken link stands first
+- [x] 172. Layout: less room above Home's title, "Describe it" beside its sentence, a lower strip in the interview,
+      "Decide several together" is gone, and the "not sure" button goes once they have been through those questions
+- [ ] 173. Under each finding: ready-made ways to solve it, a field for their own words, and one or two more questions
+      that lead to one press; a closed field for facts they remember; "Change" on each fact; the recommendations decided
+      at their finding
+- [ ] 174. A button anywhere to drop an idea or a fact quickly, most of all on a phone
+- [ ] 175. The owner teaches ScaleX how they work ("first ten to twenty free videos, then ads on the best few"), and the
+      interview's next question follows from the answers so far
+- [ ] 176. The website check shows a picture of the buttons it means
+- [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
+- [ ] 178. The bell as a small History, and in History what needs them one by one
+- [ ] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit
+
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

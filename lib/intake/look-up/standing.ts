@@ -101,6 +101,23 @@ export function timesNotSure(
   return times;
 }
 
+/**
+ * Pure: whether the person came back to a "not sure" and left it as it is:
+ * chosen again, or passed over. `history` as above. The first time is an
+ * answer they may still think about; the second is their answer.
+ */
+export function leftNotSure(
+  history: readonly { status: FieldStatus; note: string | null; source: unknown }[],
+): boolean {
+  let times = 0;
+  for (const r of history) {
+    if (r.status !== "unknown") break;
+    const kind = (r.source as { kind?: unknown } | null)?.kind;
+    if ((kind === "owner_input" || kind === "conversation") && r.note !== HANDED_NOTE) times += 1;
+  }
+  return times >= 2;
+}
+
 /* ── what there is to look at ── */
 
 /** The business's own website and its connected accounts, as one line that says what was looked at. */

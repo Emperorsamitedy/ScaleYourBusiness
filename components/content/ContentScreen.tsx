@@ -41,6 +41,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { FilmSheet } from "./FilmSheet";
+import { GoalRow } from "./GoalRow";
 import { MediaPanel } from "./MediaPanel";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
 import { TikTokPostForm } from "./TikTokPostForm";
@@ -604,6 +605,18 @@ export function ContentScreen() {
     // It is saved: the box empties even if the read after it fails, so it isn't added twice.
     setState({ ...s, busy: true, notice: null, newGoal: "" });
     await load();
+  };
+
+  /** Changes one goal, or takes it off; true once it is recorded. */
+  const onGoal = async (init: RequestInit, query = ""): Promise<boolean> => {
+    setState({ ...s, busy: true, notice: null });
+    const res = await fetch(`/api/goals${query}`, init).catch(() => null);
+    if (!res?.ok) {
+      setState({ ...s, busy: false, notice: res ? tr("failed") : common("unreachable") });
+      return false;
+    }
+    await load();
+    return true;
   };
 
   const today = todayIso();
@@ -1429,19 +1442,29 @@ export function ContentScreen() {
           ) : (
             <ul className="ct-goal-list">
               {s.goals.map((g) => (
-                <li key={g.goal_id}>
-                  <span>{g.statement ?? "-"}</span>
-                  <span className="ct-goal-meta">
-                    {[
-                      g.horizon ? horizonWord(g.horizon, tr) : null,
-                      g.target_value && !saysFigure(g.statement, g.target_value)
-                        ? tr("goals.target", { value: g.target_value })
-                        : null,
-                    ]
-                      .filter((part) => part !== null)
-                      .join(" · ")}
-                  </span>
-                </li>
+                <GoalRow
+                  key={g.goal_id}
+                  statement={g.statement}
+                  meta={[
+                    g.horizon ? horizonWord(g.horizon, tr) : null,
+                    g.target_value && !saysFigure(g.statement, g.target_value)
+                      ? tr("goals.target", { value: g.target_value })
+                      : null,
+                  ]
+                    .filter((part) => part !== null)
+                    .join(" · ")}
+                  busy={s.busy}
+                  onSave={(statement) =>
+                    onGoal({
+                      method: "PUT",
+                      headers: { "content-type": "application/json" },
+                      body: JSON.stringify({ goal_id: g.goal_id, statement }),
+                    })
+                  }
+                  onRemove={() =>
+                    onGoal({ method: "DELETE" }, `?goal_id=${encodeURIComponent(g.goal_id)}`)
+                  }
+                />
               ))}
             </ul>
           )}

@@ -121,10 +121,13 @@
       "name": "Notifications",
       "count": "{count, plural, =0 {Notifications. Nothing needs you} one {Notifications. # thing needs you} other {Notifications. # things need you}}",
       "decisions": "{count, plural, one {# decision waiting} other {# decisions waiting}}",
+      "allDecisions": "{count, plural, one {See the decision waiting} other {See all # decisions waiting}}",
       "fixing": "{count, plural, one {# connection needs fixing} other {# connections need fixing}}",
       "support": "{count, plural, one {# support ticket open} other {# support tickets open}}",
       "empty": "Nothing needs you.",
       "reading": "Reading…",
+      "reportRunning": "Your report is being written: {percent}%",
+      "reportReady": "Your report is ready",
       "open": "{count, plural, one {# open question} other {# open questions}}",
       "toConnect": "{count, plural, one {# account to connect} other {# accounts to connect}}",
       "asked": "First asked {date}",
@@ -369,6 +372,7 @@
       "keep": "Leave an email and I’ll give you a link back to this profile. No password, no account.",
       "home": "Go to Home",
       "answer": "{kind, select, skipped {{count, plural, one {Answer the question you skipped} other {Answer the # questions you skipped}}} unsure {{count, plural, one {Answer the question you weren’t sure about} other {Answer the # questions you weren’t sure about}}} skippedUnsure {{count, plural, one {Answer the question you skipped or weren’t sure about} other {Answer the # questions you skipped or weren’t sure about}}} open {{count, plural, one {Answer the question still open} other {Answer the # questions still open}}} other {{count, plural, one {Answer the question still open or marked “Not sure”} other {Answer the # questions still open or marked “Not sure”}}}}",
+      "nextOne": "Next one",
       "kept": "Everything you answered is kept in your account. You can change any of it on the fact sheet."
     },
     "question": {
@@ -620,7 +624,9 @@
       "gap": "An answer is missing",
       "stale": "An answer may be out of date",
       "confirm": "Confirm both",
-      "fix": "Change one"
+      "fix": "Change one",
+      "confirmOne": "It really costs nothing",
+      "fixOne": "Enter what it costs"
     },
     "tape": {
       "label": "Facts on file, newest first",
@@ -962,7 +968,8 @@
       "title": "{count, plural, one {# finding} other {# findings}}",
       "measured": "measured",
       "measuredTitle": "Measured on your site, not judged",
-      "summary": "Summary"
+      "summary": "Summary",
+      "facts": "Where this comes from"
     },
     "recs": {
       "none": "No recommendation yet: the numbers don’t back one",
@@ -996,15 +1003,23 @@
       "error": "Something went wrong loading the report. Nothing you told me is lost.",
       "openingCheckout": "Opening checkout: the report is paid for before it is written",
       "confirming": "Waiting for Stripe to confirm your payment",
-      "reading": "Reading your profile: the request is running",
-      "readingLede": "This usually takes about a minute.",
+      "readingLede": "This usually takes a few minutes. You can leave this page: the report goes on being written, and the bell shows how far it is.",
       "readNow": "Read my profile now",
       "answerMore": "Answer more first",
       "payFailed": "payment could not be started",
       "payUnreachable": "I couldn't reach the server. Nothing was charged; try again.",
       "notConfirmed": "Stripe hasn't confirmed your payment yet. Refresh this page in a minute: you won't be charged again, and the report starts once it's confirmed.",
       "generationFailed": "generation failed",
-      "unreachable": "I couldn't reach the server. Your answers are safe; try again."
+      "stopped": "The report stopped before it was finished. Nothing you told me is lost. Please start it again.",
+      "unreachable": "I couldn't reach the server. Your answers are safe; try again.",
+      "step": {
+        "reading": "Reading what you told me",
+        "findings": "Finding what matters most",
+        "recommendations": "Working out what to do about it",
+        "writing": "Putting it all together"
+      },
+      "percent": "{percent}%",
+      "again": "Your next report"
     },
     "share": {
       "label": "Share this report",
@@ -1929,13 +1944,11 @@
     },
     "reason": {
       "why": "Why not?",
-      "whyAll": "Why not, for all {count}? One tap is enough",
       "label": "Your reason, in your words",
       "placeholder": "Or say it in a sentence. I learn from it.",
       "need": "Pick a reason first. It’s kept with your decision.",
       "foot": "If you decline, nothing runs and nothing changes. I record it with your reason.",
       "record": "Record the decline",
-      "recordAll": "Record the decline for {count}",
       "first": "Choose or write a reason first."
     },
     "chip": {
@@ -2038,30 +2051,17 @@
       "tomorrow": "no earlier than tomorrow",
       "nextWeek": "no earlier than next week"
     },
-    "bulk": {
-      "label": "Decide several together",
-      "selected": "{count, plural, one {# selected} other {# selected}}",
-      "tick": "Tick proposals in the list",
-      "run": "{count, plural, one {If approved, it runs} other {If approved, all # run}}",
-      "choose": "Choose when",
-      "noTime": "with no set time: a planned post keeps its time",
-      "need": "First choose when they run.",
-      "approve": "Approve {count}",
-      "decline": "Decline {count}"
-    },
     "side": {
       "label": "Proposals",
       "needs": "Needs a decision · {count}",
       "keys": "J / K to move",
-      "select": "Select: {title}",
       "perMonth": "{range} a month",
       "today": "Decided today",
       "youAsked": "You asked: “{words}”",
       "youSaid": "You said: “{words}”",
       "earlier": "Earlier · {count}",
       "expired": "Not approved. Time ran out with no decision, so nothing ran. That doesn’t count as a no.",
-      "runs": "Runs {day} at the earliest.",
-      "oneAtATime": "Back to one at a time"
+      "runs": "Runs {day} at the earliest."
     },
     "history": {
       "approved": "Approved",
@@ -2308,7 +2308,9 @@
         "measured": "Lex measured",
         "superseded": "Figure updated from your connections",
         "supersededYou": "You changed a figure",
-        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}"
+        "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}",
+        "report": "Report written",
+        "reportWriting": "Report being written"
       },
       "more": "and {count, plural, one {# more} other {# more}}",
       "kept": "The old figures are kept.",
@@ -5293,7 +5295,7 @@
       },
       "p05": {
         "name": "Retention",
-        "markers": "repeat · time between · lapsed · value"
+        "markers": "repeat · time between · stopped buying · value"
       },
       "p06": {
         "name": "Email & SMS",
@@ -6917,7 +6919,7 @@
     "tabs": {
       "aria": "Simulator",
       "campaigns": "Campaigns",
-      "pricing": "What-if pricing"
+      "pricing": "Price simulations"
     },
     "start": {
       "heading": "How to make and test a plan",
@@ -7047,7 +7049,7 @@
     },
     "pricing": {
       "loading": "Reading your prices…",
-      "failed": "What-if pricing didn't load.",
+      "failed": "Price simulations didn't load.",
       "empty": {
         "title": "There's nothing priced on your profile yet.",
         "body": "<ask>List what you sell, with its price</ask>, or import your bookings on <conn>Connected platforms</conn>, and this fills in."
@@ -7864,13 +7866,20 @@
       "off": "Publishing is off. Approved posts wait here with their dates. Nothing is posted until it is switched on."
     },
     "goals": {
-      "title": "What your posts are for",
+      "title": "Post goals",
       "empty": "Add a goal, or take Lex's suggestion.",
       "horizon": "{months, plural, one {# month} other {# months}}",
       "target": "target {value}",
       "inputLabel": "A goal in your own words",
       "placeholder": "e.g. twenty more orders a month by June",
-      "add": "Add goal"
+      "add": "Add goal",
+      "change": "Change",
+      "save": "Save",
+      "cancel": "Cancel",
+      "remove": "Remove",
+      "removeAsk": "Remove this goal?",
+      "removeYes": "Yes, remove",
+      "keep": "Keep it"
     },
     "propose": {
       "watching": "Lex is watching the business until {day}. Plans can start after that.",
@@ -8117,16 +8126,16 @@
     "headline": {
       "none": "No customers imported yet",
       "count": "{total, plural, one {# customer} other {# customers}}",
-      "quietNone": "none have gone quiet",
-      "quietAll": "all of them have gone quiet",
-      "quiet": "{lapsed, plural, one {# has gone quiet} other {# have gone quiet}}",
+      "quietNone": "none have stopped buying",
+      "quietAll": "all of them have stopped buying",
+      "quiet": "{lapsed, plural, one {# has stopped buying} other {# have stopped buying}}",
       "join": "{first}, {then}"
     },
     "lifecycle": {
       "active": "active",
       "new": "new",
-      "lapsing": "lapsing",
-      "lapsed": "gone quiet",
+      "lapsing": "not seen lately",
+      "lapsed": "stopped buying",
       "unknown": "no history"
     },
     "noEmail": "no email",
@@ -8311,7 +8320,7 @@
           "spam": "marked as spam",
           "replied": "replied",
           "boughtAgain": "bought again since",
-          "comparison": "{group, select, vip {best customers not emailed, bought again} other {lapsed customers not emailed, bought again}}",
+          "comparison": "{group, select, vip {best customers not emailed, bought again} other {customers who had stopped buying, not emailed, bought again}}",
           "difference": "difference"
         }
       },
@@ -8910,25 +8919,29 @@
         "details": "Details",
         "pagesDetails": "Pages checked",
         "title": {
-          "lcp_slow": "{page} is slow {device}: {value} to appear",
+          "lcp_slow": "{page} is slow {device}: make it faster",
           "cls_unstable": "{page} jumps around while it loads {device}",
-          "inp_slow": "{page} is slow to answer a tap {device}: {value}",
+          "inp_slow": "{page} is slow to answer a tap {device}",
           "tbt_slow": "{page} is briefly frozen while it loads {device}",
-          "page_heavy": "{page} is heavy: {value} to load",
-          "tap_targets": "{value} buttons or links are too small to tap on {page}",
-          "contrast": "{value} pieces of text are hard to read on {page}",
+          "slow_page": "{page} is slow: make it faster",
+          "slow_site": "Your website is slow: make it faster",
+          "page_heavy": "{page} is heavy: make it faster",
+          "tap_targets": "{count, plural, one {# button or link is too small to tap on {page}} other {# buttons or links are too small to tap on {page}}}",
+          "contrast": "{count, plural, one {# piece of text is hard to read on {page}} other {# pieces of text are hard to read on {page}}}",
           "path_long": "Checkout is {value} away from your home page",
           "path_missing": "Lex couldn't find the way to buying from your home page",
           "price_hidden": "Prices aren't shown on the first screen of {page}",
           "form_long": "The form on {page} asks for {value} things",
-          "broken_link": "A link on {page} goes to a missing page"
+          "broken_link": "A link on {page} goes to a missing page",
+          "broken_links": "{count, plural, one {# link on your website goes to a missing page} other {# links on your website go to missing pages}}"
         },
         "why": {
           "lcp_slow": "Visitors wait, and some leave before it shows.",
           "cls_unstable": "Buttons move under the visitor's thumb, so they tap the wrong thing.",
           "inp_slow": "When a tap takes long to answer, visitors tap again or give up.",
           "tbt_slow": "While it is frozen, the page can't answer a tap.",
-          "page_heavy": "Mostly pictures and scripts. On a phone's data that is a long wait.",
+          "slow": "Visitors wait, and some leave before the page shows.",
+          "page_heavy": "Big pictures and extras make it slow to open on a phone.",
           "tap_targets": "A thumb that hits the wrong link is a visitor who gives up.",
           "contrast": "Their colour is too close to the background behind them.",
           "path_long": "Every extra click on the way to buying loses some buyers.",
@@ -8937,7 +8950,11 @@
           "form_long": "Each extra question makes some people give up the form.",
           "broken_link": "A visitor who clicks it hits a dead end."
         },
-        "some": "{count, plural, one {# thing to fix, most costly first} other {# things to fix, most costly first}}"
+        "some": "{count, plural, one {# thing to fix, most costly first} other {# things to fix, most costly first}}",
+        "where": {
+          "pages": "Where: {list}.",
+          "links": "{count, plural, one {The link goes to {list}.} other {The links go to {list}.}}"
+        }
       }
     },
     "title": "Your website, as a customer sees it",
@@ -9819,6 +9836,7 @@
   },
   "validationWords": {
     "margin_mismatch": "You told me your gross margin is about {stated}%. Your offer prices and costs work out to about {computed}%.",
+    "product_costs_nothing": "You told me {which, select, several {{product} and other products cost} unnamed {a product costs} other {{product} costs}} you nothing. Then every sale counts as pure profit. If you pay for each one, tell me how much.",
     "revenue_vs_offers": "You told me revenue is about {stated} a month. Your offers' prices times volumes add up to about {sum}.",
     "costs_exceed_revenue": "Your monthly costs add up to about {total}, more than the {revenue} coming in, while revenue is marked as growing.",
     "inventory_without_supplier": "Your products hold inventory, but I have no supplier recorded yet.",
@@ -10203,6 +10221,7 @@
       "lapsed": "lapsed · never ran",
       "runs": "runs {clock}",
       "done": "done",
+      "writing": "{percent}%",
       "kept": "kept in record",
       "delta": "{delta}% · {verdict}"
     },
@@ -10227,7 +10246,8 @@
       "notKnown": "not known"
     },
     "ref": {
-      "fact": "fact {id}"
+      "fact": "fact {id}",
+      "report": "report {id}"
     },
     "rate": {
       "some": "{approved} approved of {concluded} concluded ({declined} declined, {lapsed} lapsed; {withheld} withheld by your limits, not counted) = {rate}%",
@@ -10240,6 +10260,10 @@
       "tooEarly": "{days} measured day(s) since {day}: the verdict needs {need}",
       "revenue": "daily revenue averaged {after} over the {afterDays} measured day(s) after {day}, against {before} over the {beforeDays} before: {delta}% (thresholds: helped at +{helped}%, backfired at {backfired}%)",
       "notOnRecord": "the published item is not on record: nothing to measure"
+    },
+    "report": {
+      "first": "Your first report",
+      "version": "Your report, version {version}"
     }
   },
   "emails": {
@@ -10733,9 +10757,9 @@
         "titleMissing": "A price change",
         "effect": "{change} on {name}",
         "change": "Profit {low} to {high} a week from this week, depending on how buyers react to the new price.",
-        "assumption": "It starts this week, and customers react as what-if pricing estimates ({source}).",
-        "whyCurrency": "What-if pricing works in {pricing} and your cash is in {cash}; I don't convert.",
-        "whyNothing": "What-if pricing needs one of your offers with a price, a cost to deliver and the number you sell a month.",
+        "assumption": "It starts this week, and customers react as the price simulation estimates ({source}).",
+        "whyCurrency": "The price simulation works in {pricing} and your cash is in {cash}; I don't convert.",
+        "whyNothing": "The price simulation needs one of your offers with a price, a cost to deliver and the number you sell a month.",
         "need": "an offer's price, cost and monthly sales"
       }
     },
@@ -11082,7 +11106,7 @@
         "needs": "a connected shop or till, or your monthly revenue and order count"
       },
       "email": {
-        "title": "{segment, select, lapsed {Win-back email to lapsed customers} other {Thank-you email to your best customers}}",
+        "title": "{segment, select, lapsed {Win-back email to customers who stopped buying} other {Thank-you email to your best customers}}",
         "recipientsSource": "{count, plural, one {# customer} other {# customers}} in the segment from your customer list; {emailable} said yes to email and aren't unsubscribed",
         "noList": "no customer list yet",
         "listNeeds": "your customer list, imported on Customers",
@@ -11101,7 +11125,7 @@
         "worstFormula": "nobody buys again: nothing in, nothing spent",
         "worstWords": "Nobody buys again: {zero} in, {zero} spent.",
         "harmWords": "At your worst past campaign's rate ({rate}), about {count, plural, one {# person} other {# people}} would unsubscribe, honoured at once, for good.",
-        "what": "{segment, select, lapsed {One email, in your voice, to the {emailable} lapsed customers who said yes to email.} other {One email, in your voice, to the {emailable} best customers who said yes to email.}}",
+        "what": "{segment, select, lapsed {One email, in your voice, to the {emailable} customers who stopped buying and said yes to email.} other {One email, in your voice, to the {emailable} best customers who said yes to email.}}",
         "whatNoList": "One email to a segment of your customers, once your customer list is in.",
         "assumption": "{kind, select, winback {This send does what your past win-back emails did.} other {This send does what your past thank-you emails did.}}",
         "assumptionSource": "my projection: the next campaign isn't measured until it's sent",
@@ -12731,8 +12755,8 @@
     "sentence": "{text}.",
     "segment": {
       "label": {
-        "lapsed": "Lapsed customers",
-        "lapsing": "Lapsing customers",
+        "lapsed": "Customers who stopped buying",
+        "lapsing": "Customers not seen lately",
         "new": "New customers",
         "vip": "Best customers",
         "abandoned_cart": "Shoppers who left a cart",
@@ -12743,8 +12767,8 @@
       },
       "all": "every segment",
       "evidence": {
-        "lapsed": "lapsed = last purchase (or activity) more than {days} days before {date}",
-        "lapsing": "lapsing = last purchase between {from} and {to} days ago",
+        "lapsed": "stopped buying = last purchase (or activity) more than {days} days before {date}",
+        "lapsing": "not seen lately = last purchase between {from} and {to} days ago",
         "new": "new = first seen within {days} days with at most one order",
         "vip": "VIP = {orders}+ orders, or {floor}",
         "vipFew": "fewer than {min} contacts carry a spend figure, so only the order count counts",
@@ -12767,7 +12791,8 @@
     "campaign": {
       "fallback": "campaign",
       "summary": {
-        "winback": "{count, plural, one {Win back {n} lapsed customer who said yes to email} other {Win back {n} lapsed customers who said yes to email}}",
+        "winback": "{count, plural, one {Win back {n} customer who stopped buying and said yes to email} other {Win back {n} customers who stopped buying and said yes to email}}",
+        "winbackEarlier": "{count, plural, one {Win back {n} lapsed customer who said yes to email} other {Win back {n} lapsed customers who said yes to email}}",
         "vip": "{count, plural, one {Thank your {n} best customer} other {Thank your {n} best customers}}",
         "cart": "{count, plural, one {Remind {n} shopper who left a cart this week and said yes to email} other {Remind {n} shoppers who left a cart this week and said yes to email}}"
       },
@@ -12848,7 +12873,7 @@
       "canEver": "only {recipients} can ever be measured ({erased} erased): the verdict needs {min}",
       "compared": "{bought}, against {returned} of {measured} {group} I couldn't email ({rate}): {lift} points (helped at {helped}, backfired at {backfired})",
       "group": {
-        "winback": "lapsed customers",
+        "winback": "past customers",
         "vip": "best customers"
       },
       "notRandom": "not randomised: the comparison group never said yes to email, so they differ in more than the email",
@@ -14737,6 +14762,10 @@
           "currency": {
             "title": "What does one sale leave you?",
             "line": "Give your prices in the currency you pay your bills in and I work it out."
+          },
+          "zeroCost": {
+            "title": "What does one sale leave you?",
+            "line": "You told me {offer} costs you nothing. Say what you pay for one and I work it out."
           }
         }
       },

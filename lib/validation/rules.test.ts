@@ -1,4 +1,4 @@
-// Session Q — the nine rules of data-model §7, each with a passing and a
+// Session Q — the rules of data-model §7, each with a passing and a
 // firing case (P0-80). Every scenario is driven through writeField alone:
 // a finding appearing here proves the engine runs on every field write,
 // not as a batch (P0-81). Auto-resolution and persisted resolutions
@@ -12,6 +12,7 @@ import {
   accounts,
   businessProfiles,
   fieldRecords,
+  offers,
   suppliers,
   validationFindings,
 } from "../../db/schema";
@@ -19,7 +20,8 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { writeField } from "../profile/field-store";
-import { resolveFinding } from "./engine";
+import { trFor } from "../i18n/server-tr";
+import { confirmedKeys, resolveFinding, runValidationForWrite } from "./engine";
 import { RULES, RULES_VERSION } from "./rules";
 
 const HUF = "HUF";
@@ -95,6 +97,7 @@ afterAll(async () => {
   for (const id of createdProfiles) {
     await db.delete(fieldRecords).where(eq(fieldRecords.profile_id, id));
     await db.delete(suppliers).where(eq(suppliers.profile_id, id));
+    await db.delete(offers).where(eq(offers.profile_id, id));
     await db.delete(businessProfiles).where(eq(businessProfiles.id, id));
   }
   for (const id of createdAccounts) {
@@ -103,9 +106,9 @@ afterAll(async () => {
 });
 
 describe("the rule set is declarative and versioned (P0-78/79)", () => {
-  it("carries ten rules and a version", () => {
-    expect(RULES).toHaveLength(10);
-    expect(RULES_VERSION).toBe("1.2.0");
+  it("carries eleven rules and a version", () => {
+    expect(RULES).toHaveLength(11);
+    expect(RULES_VERSION).toBe("1.3.0");
     for (const rule of RULES) {
       expect(rule.triggers.length).toBeGreaterThan(0);
     }
@@ -148,6 +151,66 @@ describe("margin_mismatch", () => {
     expect((await open(p, "margin_mismatch"))?.message).toMatchObject({
       args: { stated: 50, computed: 11 },
     });
+  });
+});
+
+// Levi's list of 30 December, point 6.
+describe("product_costs_nothing", () => {
+  const offer = async (p: string, kind: "physical" | "service", name: string, cost: number) => {
+    const [row] = await db.insert(offers).values({ profile_id: p, kind }).returning();
+    await w(p, `offers.${row!.id}.name`, name);
+    await w(p, `offers.${row!.id}.price`, money(4990));
+    await w(p, `offers.${row!.id}.cost_to_deliver`, money(cost));
+    return `offers.${row!.id}.cost_to_deliver`;
+  };
+
+  it("asks about a thing that costs 0, and goes quiet once it has a cost", async () => {
+    const p = await newProfile();
+    await offer(p, "service", "Haircut", 0); // a service can cost nothing to give
+    await offer(p, "physical", "Mug", 900);
+    expect(await open(p, "product_costs_nothing")).toBeNull();
+
+    const lamp = await offer(p, "physical", "Cube lamp", 0);
+    const finding = await open(p, "product_costs_nothing");
+    expect(finding).toMatchObject({ kind: "implausible", field_keys: [lamp] });
+    const said = finding?.message as { en: string; args: Record<string, string> };
+    expect(said.en).toContain("You told me Cube lamp costs you nothing.");
+    // The catalogue holds the very same sentence.
+    expect(trFor("en", "validationWords")("product_costs_nothing", said.args)).toBe(said.en);
+
+    await w(p, lamp, money(1200));
+    expect(await open(p, "product_costs_nothing")).toBeNull();
+
+    // Several put down as 0 before this was asked: the report asks about them in one.
+    await w(p, lamp, money(0));
+    const vase = await offer(p, "physical", "Vase", 0);
+    await resolveFinding((await open(p, "product_costs_nothing"))!.id, "dismissed", null);
+    await runValidationForWrite(p, "offers.", ["product_costs_nothing"]);
+    const both = await open(p, "product_costs_nothing");
+    expect(both?.field_keys).toEqual([lamp, vase]);
+    const two = both?.message as { en: string; args: Record<string, string> };
+    expect(two.en).toContain("Cube lamp and other products cost you nothing");
+    expect(trFor("en", "validationWords")("product_costs_nothing", two.args)).toBe(two.en);
+  });
+
+  it("never asks again about a 0 the owner said is right, but asks about the next one", async () => {
+    const p = await newProfile();
+    const gift = await offer(p, "physical", "Sticker", 0);
+    await resolveFinding(
+      (await open(p, "product_costs_nothing"))!.id,
+      "owner_confirmed",
+      "both are right",
+    );
+    await w(p, `offers.${gift.split(".")[1]}.volume_period`, 12);
+    expect(await open(p, "product_costs_nothing")).toBeNull();
+    expect(await confirmedKeys(p, "product_costs_nothing")).toEqual(new Set([gift]));
+
+    const lamp = await offer(p, "physical", "Cube lamp", 0);
+    const next = await open(p, "product_costs_nothing");
+    expect((next?.message as { en: string }).en).toContain("Cube lamp costs you nothing");
+    expect(next?.field_keys).toEqual([lamp]);
+    const said = next?.message as { en: string; args: Record<string, string> };
+    expect(trFor("en", "validationWords")("product_costs_nothing", said.args)).toBe(said.en);
   });
 });
 

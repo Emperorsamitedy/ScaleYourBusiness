@@ -11,10 +11,10 @@
 // the trust layer (P3-25) can score outcomes against the statement
 // that was true at approval time, not the one edited afterwards.
 
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull, like, notInArray } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbTx } from "../../db";
-import { diagnosisReports, goals } from "../../db/schema";
+import { diagnosisReports, fieldRecords, goals } from "../../db/schema";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -48,12 +48,39 @@ export interface GoalView {
 const ATTRS = ["statement", "horizon", "area", "target_value"] as const;
 type GoalAttr = (typeof ATTRS)[number];
 
-export async function listGoals(profileId: string): Promise<GoalView[]> {
-  const spine = await db
+/** The ids of the goals the person took off: nothing they said of one stands, all of it is kept (rule 3). */
+export async function goalsTakenOff(profileId: string): Promise<Set<string>> {
+  const rows = await db
+    .select({ key: fieldRecords.field_key })
+    .from(fieldRecords)
+    .where(
+      and(
+        eq(fieldRecords.profile_id, profileId),
+        like(fieldRecords.field_key, "goals.%.statement"),
+        eq(fieldRecords.status, "not_applicable"),
+        isNull(fieldRecords.superseded_at),
+      ),
+    );
+  return new Set(rows.map((r) => r.key.split(".")[1]!));
+}
+
+/** The goals that stand, oldest first: every reader of a business's goals starts here. */
+export async function liveGoals(profileId: string): Promise<{ id: string; created_at: string }[]> {
+  const off = [...(await goalsTakenOff(profileId))];
+  return db
     .select({ id: goals.id, created_at: goals.created_at })
     .from(goals)
-    .where(eq(goals.profile_id, profileId))
+    .where(
+      and(
+        eq(goals.profile_id, profileId),
+        off.length === 0 ? undefined : notInArray(goals.id, off),
+      ),
+    )
     .orderBy(goals.created_at);
+}
+
+export async function listGoals(profileId: string): Promise<GoalView[]> {
+  const spine = await liveGoals(profileId);
   const views: GoalView[] = [];
   for (const row of spine) {
     const view: GoalView = {
@@ -212,6 +239,46 @@ export async function updateGoal(
   }
   const [view] = (await listGoals(profileId)).filter((g) => g.goal_id === goalId);
   return view as GoalView;
+}
+
+/**
+ * Take a goal off the list. Every field of it is superseded by "not
+ * applicable", so what it said stays in history (rule 3) and nothing
+ * reads it as a goal any more.
+ */
+export async function removeGoal(profileId: string, goalId: string): Promise<void> {
+  const [live] = (await liveGoals(profileId)).filter((g) => g.id === goalId);
+  if (!live) throw new GoalError("no such goal", 404);
+  const said = await db
+    .select({ key: fieldRecords.field_key })
+    .from(fieldRecords)
+    .where(
+      and(
+        eq(fieldRecords.profile_id, profileId),
+        like(fieldRecords.field_key, `goals.${goalId}.%`),
+        isNull(fieldRecords.superseded_at),
+        inArray(fieldRecords.status, ["answered", "inferred", "unknown", "skipped", "unasked"]),
+      ),
+    );
+  // The statement last: until it is gone the goal still stands, so a try cut short can be made again.
+  const statement = `goals.${goalId}.statement`;
+  const keys = [...said.map((r) => r.key).filter((k) => k !== statement), statement];
+  for (const key of keys) {
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      profileId,
+      createField<unknown>({
+        id: fieldId(key),
+        value: null,
+        status: "not_applicable",
+        confidence: confidence(0),
+        source: { kind: "owner_input" },
+        observed_at: at,
+        recorded_at: at,
+        note: "taken off the list by the owner",
+      }),
+    );
+  }
 }
 
 export interface GoalSuggestion {

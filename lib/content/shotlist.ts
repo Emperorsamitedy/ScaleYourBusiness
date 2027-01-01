@@ -11,6 +11,9 @@
 // photo posts 4:1", counted and divided here, never worded by a model.
 // Too little measured data and the line is simply absent.
 
+import { and, asc, eq, gt } from "drizzle-orm";
+import { db } from "../../db";
+import { proposals } from "../../db/schema";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
@@ -36,6 +39,40 @@ export interface Shot {
 }
 
 /**
+ * The same shot list, still waiting for the owner's answer: asked for again,
+ * that one is shown, not a copy beside it. `same` names what makes two lists
+ * one (the offer; the brief's hook and its slot).
+ */
+export async function waitingShotList(
+  profileId: string,
+  summary: string,
+  same: Readonly<Record<string, unknown>>,
+  now: Date,
+): Promise<ProposalRow | null> {
+  const waiting = await db
+    .select()
+    .from(proposals)
+    .where(
+      and(
+        eq(proposals.profile_id, profileId),
+        eq(proposals.module, "content"),
+        eq(proposals.status, "pending"),
+        gt(proposals.expires_at, now.toISOString()),
+      ),
+    )
+    .orderBy(asc(proposals.created_at));
+  return (
+    waiting.find((p) => {
+      const action = p.action as { summary?: string; detail?: Record<string, unknown> };
+      return (
+        action.summary === summary &&
+        Object.entries(same).every(([k, v]) => (action.detail?.[k] ?? null) === v)
+      );
+    }) ?? null
+  );
+}
+
+/**
  * Build the shot list for the strongest offer, as a proposal. The
  * owner films; the cutting room (P3-18) does the rest.
  */
@@ -58,6 +95,14 @@ export async function proposeShotList(
   const videoChannel = videoChannelOf(await listChannels(profileId));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const channelEvidence = videoChannel ? [`channels.${videoChannel.channel_id}.platform`] : [];
+  const summary = `A shot list for ${offerName}: 7 shots, filmed by you, cut for ${channelLabel}`;
+  const waiting = await waitingShotList(
+    profileId,
+    summary,
+    { offer_id: offerId, brief_id: null },
+    now,
+  );
+  if (waiting) return waiting;
 
   const goals = marketingGoals(await listGoals(profileId)).filter((g) => g.statement !== null);
   // M-2: the approved plan's goal before the first one stated.
@@ -121,7 +166,7 @@ export async function proposeShotList(
     module: "content",
     action: {
       kind: "content_publishing",
-      summary: `A shot list for ${offerName}: 7 shots, filmed by you, cut for ${channelLabel}`,
+      summary,
       detail: {
         shots,
         offer_id: offerId,

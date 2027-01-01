@@ -564,6 +564,7 @@ describe("the closing card (TASKS-TEDI 54, 55)", () => {
       not_asked: 0,
       details: { skipped: 0, unknown: 0 },
       files: 0,
+      settled: false,
       completeness: 0.8,
       interview_done: over.next !== "interview",
       core_open: 0,
@@ -617,6 +618,12 @@ describe("the closing card (TASKS-TEDI 54, 55)", () => {
     ]);
     expect(of({ unknown: 2, files: 1 }).acts[0]).toBe("questions");
     expect(of({ not_asked: 1 }).acts[0]).toBe("questions");
+  });
+
+  it("once each was come back to and is still not sure, the button goes", () => {
+    expect(of({ unknown: 3 }).acts).toContain("questions");
+    expect(of({ unknown: 3, settled: true }).acts).toEqual(["diagnosis", "home", "factsheet"]);
+    expect(of({ unknown: 3, settled: true, next: null }).acts).toEqual(["home", "factsheet"]);
   });
 
   it("counts a field left out of a list as the question it is asked as", () => {

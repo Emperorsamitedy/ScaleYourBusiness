@@ -1325,8 +1325,7 @@ button.ix-tile:disabled {
   display: flex;
   align-items: center;
   gap: 18px;
-  min-height: 42px;
-  padding: 8px var(--ix-pad);
+  padding: 5px var(--ix-pad);
   border-top: 1px solid var(--rule);
   background: var(--paper);
   color: var(--sheet-ink);
@@ -1337,7 +1336,7 @@ button.ix-tile:disabled {
   margin: 0;
   gap: 8px;
   /* The bar runs halfway between the boxes and the strip's foot (TASKS-TEDI 105). */
-  padding: 4px 4px 10px;
+  padding: 2px 4px 5px;
   list-style: none;
   overflow-x: auto;
   scrollbar-width: thin;
@@ -1352,7 +1351,7 @@ button.ix-tile:disabled {
 .ix-tape-fact {
   position: relative;
   display: block;
-  padding: 6px 10px;
+  padding: 4px 10px;
   border: 1px solid var(--rule);
   border-radius: var(--r-s, 0);
   background: none;

@@ -11,7 +11,8 @@
 import { createHash } from "node:crypto";
 import { and, asc, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
-import { decisionLog, goals, modeDecisions } from "../../db/schema";
+import { decisionLog, modeDecisions } from "../../db/schema";
+import { liveGoals } from "../content/goals";
 import { isTestStore } from "../ladder/test-store";
 import { takeSnapshot } from "../profile/snapshot";
 
@@ -53,10 +54,7 @@ export async function recordDayZero(
   if (existing) return { snapshot_id: existing.ref_id, at: existing.at };
 
   const snapshot = await takeSnapshot(profileId, "day_zero");
-  const goalRows = await db
-    .select({ id: goals.id })
-    .from(goals)
-    .where(eq(goals.profile_id, profileId));
+  const goalRows = await liveGoals(profileId);
   const [entry] = await db
     .insert(decisionLog)
     .values({

@@ -29,6 +29,7 @@ import { useTranslations } from "next-intl";
 import "../../app/site.css";
 import type { SiteAuditView } from "../../lib/site/audit/view";
 import { SITE_THRESHOLDS } from "../../lib/site/audit/findings";
+import { ownerFindings } from "../../lib/site/audit/plain";
 import { intlTag } from "../../lib/i18n/locales";
 import { InPlaceDecision } from "../chat/InPlaceDecision";
 import { Fold } from "../sheet/Fold";
@@ -210,7 +211,10 @@ export function Glance({
             <p className="st-tile-big bad">{tr("glance.slow")}</p>
             <p className="st-cap">
               {tr("glance.slowLine", {
-                page: slowPath === tr("homePage") ? tr("audit.plain.home") : slowPath,
+                page:
+                  slowPath === tr("homePage")
+                    ? tr("audit.plain.home")
+                    : tr("audit.plain.page", { path: slowPath }),
                 value: measuredValue(slow, tr, locale),
                 // Google's line for a good page, the threshold the finding was measured against.
                 good: tr("audit.unit.seconds", {
@@ -485,7 +489,9 @@ export function SiteScreen({
     })),
     {
       key: "measured",
-      label: last ? tr("tabs.fix", { count: last.findings.length }) : tr("tabs.measure"),
+      label: last
+        ? tr("tabs.fix", { count: ownerFindings(last.findings).length })
+        : tr("tabs.measure"),
       tab: { kind: "measured" } as Tab,
     },
     ...(audit

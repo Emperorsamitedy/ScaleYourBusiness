@@ -94,8 +94,14 @@ export function DoneCard({
           {acts.map((act, i) => {
             const look = i === 0 ? "act solid" : "act";
             return act === "questions" ? (
-              <InPlaceLink key={act} className={look} href="/intake?again=start" onOpen={onAnswer}>
-                {t("answer", { count: closing.count, kind: closing.kind })}
+              <InPlaceLink
+                key={act}
+                className={look}
+                href="/intake?again=start"
+                onOpen={onAnswer}
+                title={t("answer", { count: closing.count, kind: closing.kind })}
+              >
+                {t("nextOne")}
               </InPlaceLink>
             ) : (
               <Link key={act} className={look} href={CLOSING_HREF[act]}>

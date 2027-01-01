@@ -15,6 +15,7 @@
 
 import { useTranslations } from "next-intl";
 import type { IntakeFinding } from "@/lib/intake/types";
+import { choiceWords } from "./reconcile-words";
 
 export function ReconcilePanel({
   finding,
@@ -40,10 +41,10 @@ export function ReconcilePanel({
       <p className="ix-reconcile-both">{finding.message}</p>
       <div className="ix-actions">
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("confirm")}>
-          {t("confirm")}
+          {t(choiceWords(finding.rule_id).confirm)}
         </button>
         <button type="button" className="act" disabled={busy} onClick={() => onChoose("fix")}>
-          {t("fix")}
+          {t(choiceWords(finding.rule_id).fix)}
         </button>
       </div>
     </aside>

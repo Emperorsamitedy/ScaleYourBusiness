@@ -335,6 +335,16 @@ describe("a title ScaleX wrote is said in the reader's language", () => {
     );
   });
 
+  it("says how a win-back was worded once in today's words, in English too", () => {
+    const once = { summary: "Win back 1 lapsed customer who said yes to email" };
+    expect(titleIn(once, "en")).toBe(
+      "Win back 1 customer who stopped buying and said yes to email",
+    );
+    expect(sp(titleIn(once, "hu-HU")!)).toBe(
+      sp(trFor("hu-HU", "customersWords")("campaign.summary.winback", { count: 1, n: "1" })),
+    );
+  });
+
   it("says a website change's title, the site's own words as they are", () => {
     expect(hu("On shop.example: “Free delivery” → “Free delivery over €50”")).toBe(
       "Oldal: shop.example, „Free delivery” → „Free delivery over €50”",

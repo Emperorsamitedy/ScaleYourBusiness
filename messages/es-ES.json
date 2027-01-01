@@ -121,10 +121,13 @@
       "name": "Notificaciones",
       "count": "{count, plural, =0 {Notificaciones. Nada le necesita} one {Notificaciones. # asunto le necesita} many {Notificaciones. # asuntos le necesitan} other {Notificaciones. # asuntos le necesitan}}",
       "decisions": "{count, plural, one {# decisión pendiente} many {# decisiones pendientes} other {# decisiones pendientes}}",
+      "allDecisions": "{count, plural, one {Ver la decisión pendiente} many {Ver las # decisiones pendientes} other {Ver las # decisiones pendientes}}",
       "fixing": "{count, plural, one {# conexión necesita arreglo} many {# conexiones necesitan arreglo} other {# conexiones necesitan arreglo}}",
       "support": "{count, plural, one {# ticket de soporte abierto} many {# tickets de soporte abiertos} other {# tickets de soporte abiertos}}",
       "empty": "Nada le necesita.",
       "reading": "Leyendo…",
+      "reportRunning": "Se está escribiendo su informe: {percent} %",
+      "reportReady": "Su informe está listo",
       "open": "{count, plural, one {# pregunta abierta} many {# preguntas abiertas} other {# preguntas abiertas}}",
       "toConnect": "{count, plural, one {# cuenta por conectar} many {# cuentas por conectar} other {# cuentas por conectar}}",
       "asked": "Preguntada por primera vez: {date}",
@@ -369,6 +372,7 @@
       "keep": "Deje un correo electrónico y le daré un enlace para volver a este perfil. Sin contraseña ni cuenta.",
       "home": "Ir a Inicio",
       "answer": "{kind, select, skipped {{count, plural, one {Responder la pregunta que se saltó} many {Responder las # preguntas que se saltó} other {Responder las # preguntas que se saltó}}} unsure {{count, plural, one {Responder la pregunta que no tenía clara} many {Responder las # preguntas que no tenía claras} other {Responder las # preguntas que no tenía claras}}} skippedUnsure {{count, plural, one {Responder la pregunta que se saltó o no tenía clara} many {Responder las # preguntas que se saltó o no tenía claras} other {Responder las # preguntas que se saltó o no tenía claras}}} open {{count, plural, one {Responder la pregunta abierta} many {Responder las # preguntas abiertas} other {Responder las # preguntas abiertas}}} other {{count, plural, one {Responder la pregunta abierta o que no tenía clara} many {Responder las # preguntas abiertas o que no tenía claras} other {Responder las # preguntas abiertas o que no tenía claras}}}}",
+      "nextOne": "Siguiente pregunta",
       "kept": "Todo lo que ha respondido queda guardado en su cuenta. Puede cambiarlo en la ficha de datos."
     },
     "question": {
@@ -620,7 +624,9 @@
       "gap": "Falta una respuesta",
       "stale": "Una respuesta puede estar desactualizada",
       "confirm": "Confirmar ambas",
-      "fix": "Cambiar una"
+      "fix": "Cambiar una",
+      "confirmOne": "De verdad no cuesta nada",
+      "fixOne": "Indicar lo que cuesta"
     },
     "tape": {
       "label": "Datos registrados, lo más reciente primero",
@@ -1188,7 +1194,9 @@
         "measured": "Lex midió",
         "superseded": "Cifra actualizada desde sus conexiones",
         "supersededYou": "Usted cambió una cifra",
-        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}"
+        "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}",
+        "report": "Informe escrito",
+        "reportWriting": "Informe en curso"
       },
       "more": "y {count, plural, one {# más} many {# más} other {# más}}",
       "kept": "Las cifras anteriores se conservan.",
@@ -1374,7 +1382,8 @@
       "title": "{count, plural, one {# hallazgo} many {# hallazgos} other {# hallazgos}}",
       "measured": "medido",
       "measuredTitle": "Medido en su sitio web, no juzgado",
-      "summary": "Resumen"
+      "summary": "Resumen",
+      "facts": "De dónde sale esto"
     },
     "recs": {
       "none": "Aún no hay recomendación: los números no la respaldan",
@@ -1408,15 +1417,23 @@
       "error": "Algo ha fallado al cargar el informe. No se pierde nada de lo que me ha contado.",
       "openingCheckout": "Abriendo el pago: el informe se paga antes de redactarlo",
       "confirming": "Esperando a que Stripe confirme su pago",
-      "reading": "Leyendo su perfil: la solicitud está en curso",
-      "readingLede": "Suele tardar alrededor de un minuto.",
+      "readingLede": "Suele tardar unos minutos. Puede salir de esta página: el informe se sigue escribiendo y la campana muestra cuánto lleva.",
       "readNow": "Leer mi perfil ahora",
       "answerMore": "Responder más antes",
       "payFailed": "no se ha podido iniciar el pago",
       "payUnreachable": "No he podido conectar con el servidor y no se ha cobrado nada; inténtelo de nuevo.",
       "notConfirmed": "Stripe aún no ha confirmado su pago. Actualice esta página dentro de un minuto: no se le volverá a cobrar, y el informe empieza en cuanto se confirme.",
       "generationFailed": "la generación ha fallado",
-      "unreachable": "No he podido conectar con el servidor; sus respuestas están a salvo. Inténtelo de nuevo."
+      "stopped": "El informe se detuvo antes de terminarse. No se ha perdido nada de lo que me contó. Inícielo de nuevo, por favor.",
+      "unreachable": "No he podido conectar con el servidor; sus respuestas están a salvo. Inténtelo de nuevo.",
+      "step": {
+        "reading": "Leyendo lo que me contó",
+        "findings": "Buscando lo que más importa",
+        "recommendations": "Pensando qué hacer al respecto",
+        "writing": "Reuniéndolo todo"
+      },
+      "percent": "{percent} %",
+      "again": "Su próximo informe"
     },
     "share": {
       "label": "Compartir este informe",
@@ -2053,13 +2070,11 @@
     },
     "reason": {
       "why": "¿Por qué no?",
-      "whyAll": "¿Por qué no, para las {count}? Con un toque basta",
       "label": "Su motivo, con sus palabras",
       "placeholder": "O dígalo en una frase: aprendo de ello.",
       "need": "Elija primero un motivo. Se guarda junto con su decisión.",
       "foot": "Si la rechaza, no se ejecuta ni cambia nada. Lo registro con su motivo.",
       "record": "Registrar el rechazo",
-      "recordAll": "Registrar el rechazo de las {count}",
       "first": "Primero elija o escriba un motivo."
     },
     "chip": {
@@ -2162,30 +2177,17 @@
       "tomorrow": "no antes de mañana",
       "nextWeek": "no antes de la semana que viene"
     },
-    "bulk": {
-      "label": "Decidir varias a la vez",
-      "selected": "{count, plural, one {# seleccionada} many {# seleccionadas} other {# seleccionadas}}",
-      "tick": "Marque propuestas en la lista",
-      "run": "{count, plural, one {Si se aprueba, se ejecuta} many {Si se aprueban, se ejecutan las #} other {Si se aprueban, se ejecutan las #}}",
-      "choose": "Elija cuándo",
-      "noTime": "sin hora fijada: una publicación programada conserva su hora",
-      "need": "Elija primero cuándo se ejecutan.",
-      "approve": "Aprobar {count}",
-      "decline": "Rechazar {count}"
-    },
     "side": {
       "label": "Propuestas",
       "needs": "Necesitan una decisión · {count}",
       "keys": "J / K para moverse",
-      "select": "Seleccionar: {title}",
       "perMonth": "{range} al mes",
       "today": "Decididas hoy",
       "youAsked": "Usted pidió: «{words}»",
       "youSaid": "Usted dijo: «{words}»",
       "earlier": "Anteriores · {count}",
       "expired": "No aprobada. Se agotó el plazo sin decisión, así que no se ha ejecutado nada. Eso no cuenta como un no.",
-      "runs": "Se ejecuta el {day} como pronto.",
-      "oneAtATime": "Volver a una por una"
+      "runs": "Se ejecuta el {day} como pronto."
     },
     "history": {
       "approved": "Aprobada",
@@ -5293,7 +5295,7 @@
       },
       "p05": {
         "name": "Fidelización",
-        "markers": "repetición · tiempo entre compras · inactivos · valor"
+        "markers": "repetición · tiempo entre compras · dejaron de comprar · valor"
       },
       "p06": {
         "name": "Correo y SMS",
@@ -6917,7 +6919,7 @@
     "tabs": {
       "aria": "Simulador",
       "campaigns": "Campañas",
-      "pricing": "Precios: ¿y si…?"
+      "pricing": "Simulaciones de precios"
     },
     "start": {
       "heading": "Cómo hacer y probar un plan",
@@ -7047,7 +7049,7 @@
     },
     "pricing": {
       "loading": "Leyendo sus precios…",
-      "failed": "La simulación de precios no se ha cargado.",
+      "failed": "Las simulaciones de precios no se han cargado.",
       "empty": {
         "title": "Todavía no hay nada con precio en su perfil.",
         "body": "<ask>Indique lo que vende, con su precio</ask>, o importe sus reservas en <conn>Plataformas conectadas</conn>, y esto se completará."
@@ -7864,13 +7866,20 @@
       "off": "La publicación está desactivada. Las publicaciones aprobadas esperan aquí con su fecha. Hasta que se active, no se publica nada."
     },
     "goals": {
-      "title": "Para qué son sus publicaciones",
+      "title": "Objetivos de sus publicaciones",
       "empty": "Añada un objetivo o acepte la sugerencia de Lex.",
       "horizon": "{months, plural, one {# mes} many {# meses} other {# meses}}",
       "target": "meta: {value}",
       "inputLabel": "Un objetivo con sus propias palabras",
       "placeholder": "p. ej. veinte pedidos más al mes para junio",
-      "add": "Añadir objetivo"
+      "add": "Añadir objetivo",
+      "change": "Cambiar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "remove": "Quitar",
+      "removeAsk": "¿Quitar este objetivo?",
+      "removeYes": "Sí, quitar",
+      "keep": "Conservarlo"
     },
     "propose": {
       "watching": "Lex observa el negocio hasta el {day}. Después se puede planificar.",
@@ -8125,8 +8134,8 @@
     "lifecycle": {
       "active": "activo",
       "new": "nuevo",
-      "lapsing": "en retirada",
-      "lapsed": "inactivo",
+      "lapsing": "sin compras recientes",
+      "lapsed": "dejó de comprar",
       "unknown": "sin historial"
     },
     "noEmail": "sin correo",
@@ -8311,7 +8320,7 @@
           "spam": "marcados como spam",
           "replied": "respondieron",
           "boughtAgain": "volvieron a comprar desde entonces",
-          "comparison": "{group, select, vip {mejores clientes sin correo que volvieron a comprar} other {clientes inactivos sin correo que volvieron a comprar}}",
+          "comparison": "{group, select, vip {mejores clientes sin correo que volvieron a comprar} other {clientes que habían dejado de comprar, sin correo, que volvieron a comprar}}",
           "difference": "diferencia"
         }
       },
@@ -8910,25 +8919,29 @@
         "details": "Detalles",
         "pagesDetails": "Páginas revisadas",
         "title": {
-          "lcp_slow": "{page} va lenta {device}: tarda {value} en aparecer",
+          "lcp_slow": "{page} va lenta {device}: hágala más rápida",
           "cls_unstable": "{page} se mueve mientras carga {device}",
-          "inp_slow": "{page} tarda en responder a un toque {device}: {value}",
+          "inp_slow": "{page} tarda en responder a un toque {device}",
           "tbt_slow": "{page} se congela un momento mientras carga {device}",
-          "page_heavy": "{page} pesa mucho: {value} para cargar",
-          "tap_targets": "{value} botones o enlaces son demasiado pequeños para tocarlos en {page}",
-          "contrast": "{value} textos se leen mal en {page}",
+          "slow_page": "{page} va lenta: hágala más rápida",
+          "slow_site": "Su sitio web va lento: hágalo más rápido",
+          "page_heavy": "{page} pesa demasiado: hágala más rápida",
+          "tap_targets": "{count, plural, one {# botón o enlace es demasiado pequeño para tocarlo en {page}} many {# botones o enlaces son demasiado pequeños para tocarlos en {page}} other {# botones o enlaces son demasiado pequeños para tocarlos en {page}}}",
+          "contrast": "{count, plural, one {# texto se lee mal en {page}} many {# textos se leen mal en {page}} other {# textos se leen mal en {page}}}",
           "path_long": "El pago está a {value} de su página de inicio",
           "path_missing": "Lex no encontró el camino a la compra desde su página de inicio",
           "price_hidden": "Los precios no se ven en la primera pantalla de {page}",
           "form_long": "El formulario de {page} pide {value} datos",
-          "broken_link": "Un enlace de {page} lleva a una página que no existe"
+          "broken_link": "Un enlace de {page} lleva a una página que no existe",
+          "broken_links": "{count, plural, one {# enlace de su sitio web lleva a una página que no existe} many {# enlaces de su sitio web llevan a páginas que no existen} other {# enlaces de su sitio web llevan a páginas que no existen}}"
         },
         "why": {
           "lcp_slow": "Los visitantes esperan y algunos se van antes de que aparezca.",
           "cls_unstable": "Los botones se mueven bajo el dedo del visitante y toca lo que no quería.",
           "inp_slow": "Si un toque tarda en responder, el visitante vuelve a tocar o se rinde.",
           "tbt_slow": "Mientras está congelada, la página no responde a los toques.",
-          "page_heavy": "Sobre todo imágenes y scripts. Con datos móviles es una larga espera.",
+          "slow": "Los visitantes esperan y algunos se van antes de que aparezca la página.",
+          "page_heavy": "Las imágenes grandes y los añadidos hacen que tarde en abrirse en el móvil.",
           "tap_targets": "Un dedo que toca el enlace equivocado es un visitante que se rinde.",
           "contrast": "Su color es demasiado parecido al fondo.",
           "path_long": "Cada clic de más hasta la compra pierde compradores.",
@@ -8937,7 +8950,11 @@
           "form_long": "Cada pregunta de más hace que algunos abandonen el formulario.",
           "broken_link": "Quien hace clic llega a un callejón sin salida."
         },
-        "some": "{count, plural, one {# cosa que arreglar, la más costosa primero} many {# cosas que arreglar, las más costosas primero} other {# cosas que arreglar, las más costosas primero}}"
+        "some": "{count, plural, one {# cosa que arreglar, la más costosa primero} many {# cosas que arreglar, las más costosas primero} other {# cosas que arreglar, las más costosas primero}}",
+        "where": {
+          "pages": "Dónde: {list}.",
+          "links": "{count, plural, one {El enlace lleva a {list}.} many {Los enlaces llevan a {list}.} other {Los enlaces llevan a {list}.}}"
+        }
       }
     },
     "title": "Su web, como la ve un cliente",
@@ -9819,6 +9836,7 @@
   },
   "validationWords": {
     "margin_mismatch": "Me dijo que su margen bruto ronda el {stated} %. Los precios y costes de sus ofertas dan aproximadamente un {computed} %.",
+    "product_costs_nothing": "Me dijo que {which, select, several {{product} y otros productos no le cuestan} unnamed {un producto no le cuesta} other {{product} no le cuesta}} nada. Entonces cada venta cuenta como ganancia pura. Si paga por cada unidad, dígame cuánto.",
     "revenue_vs_offers": "Me dijo que sus ingresos rondan los {stated} al mes. Los precios de sus ofertas multiplicados por sus volúmenes suman aproximadamente {sum}.",
     "costs_exceed_revenue": "Sus costes mensuales suman aproximadamente {total}, más que los {revenue} de ingresos que entran, y eso con los ingresos marcados como en crecimiento.",
     "inventory_without_supplier": "Sus productos tienen existencias en almacén, pero todavía no tengo registrado ningún proveedor.",
@@ -10203,6 +10221,7 @@
       "lapsed": "caducado · nunca se ejecutó",
       "runs": "se ejecuta {clock}",
       "done": "hecho",
+      "writing": "{percent} %",
       "kept": "conservado en el registro",
       "delta": "{delta} % · {verdict}"
     },
@@ -10227,7 +10246,8 @@
       "notKnown": "desconocido"
     },
     "ref": {
-      "fact": "dato {id}"
+      "fact": "dato {id}",
+      "report": "informe {id}"
     },
     "rate": {
       "some": "{approved} aprobadas de {concluded} concluidas ({declined} rechazadas, {lapsed} caducadas; {withheld} retenidas por sus límites, no contadas) = {rate} %",
@@ -10240,6 +10260,10 @@
       "tooEarly": "{days, plural, one {# día medido} many {# días medidos} other {# días medidos}} desde el {day}: el veredicto necesita {need}",
       "revenue": "los ingresos diarios promediaron {after} en {afterDays, plural, one {el # día medido} many {los # días medidos} other {los # días medidos}} después del {day}, frente a {before} en {beforeDays, plural, one {el # día anterior} many {los # días anteriores} other {los # días anteriores}}: {delta} % (umbrales: ayudó a partir de +{helped} %, contraproducente a partir de {backfired} %)",
       "notOnRecord": "el elemento publicado no está en el registro: no hay nada que medir"
+    },
+    "report": {
+      "first": "Su primer informe",
+      "version": "Su informe, versión {version}"
     }
   },
   "emails": {
@@ -11082,7 +11106,7 @@
         "needs": "una tienda o una caja registradora conectada, o sus ingresos mensuales y su número de pedidos"
       },
       "email": {
-        "title": "{segment, select, lapsed {Correo de recuperación para clientes inactivos} other {Correo de agradecimiento a sus mejores clientes}}",
+        "title": "{segment, select, lapsed {Correo de recuperación para clientes que dejaron de comprar} other {Correo de agradecimiento a sus mejores clientes}}",
         "recipientsSource": "{count, plural, one {# cliente} many {# clientes} other {# clientes}} del segmento, de su lista de clientes; {emailable} aceptaron recibir correos y no se han dado de baja",
         "noList": "todavía no hay lista de clientes",
         "listNeeds": "su lista de clientes, importada en Clientes",
@@ -11101,7 +11125,7 @@
         "worstFormula": "nadie vuelve a comprar: no entra nada, no se gasta nada",
         "worstWords": "Nadie vuelve a comprar: entran {zero} y se gastan {zero}.",
         "harmWords": "Con la tasa de su peor campaña anterior ({rate}), {count, plural, one {se daría de baja # persona} many {se darían de baja unas # personas} other {se darían de baja unas # personas}}; la baja se respeta al momento y para siempre.",
-        "what": "{segment, select, lapsed {Un correo, con su estilo, a los {emailable} clientes inactivos que aceptaron recibir correos.} other {Un correo, con su estilo, a los {emailable} mejores clientes que aceptaron recibir correos.}}",
+        "what": "{segment, select, lapsed {Un correo, con su estilo, a los {emailable} clientes que dejaron de comprar y aceptaron recibir correos.} other {Un correo, con su estilo, a los {emailable} mejores clientes que aceptaron recibir correos.}}",
         "whatNoList": "Un correo a un segmento de sus clientes, en cuanto tenga su lista de clientes.",
         "assumption": "{kind, select, winback {Este envío da el mismo resultado que sus correos de recuperación anteriores.} other {Este envío da el mismo resultado que sus correos de agradecimiento anteriores.}}",
         "assumptionSource": "mi proyección: la próxima campaña no se mide hasta que se envía",
@@ -12281,8 +12305,8 @@
     "sentence": "{text}.",
     "segment": {
       "label": {
-        "lapsed": "Clientes inactivos",
-        "lapsing": "Clientes en retirada",
+        "lapsed": "Clientes que dejaron de comprar",
+        "lapsing": "Clientes sin compras recientes",
         "new": "Clientes nuevos",
         "vip": "Mejores clientes",
         "abandoned_cart": "Compradores que dejaron un carrito",
@@ -12293,8 +12317,8 @@
       },
       "all": "todos los segmentos",
       "evidence": {
-        "lapsed": "inactivo = última compra (o actividad) más de {days} días antes del {date}",
-        "lapsing": "en retirada = última compra hace entre {from} y {to} días",
+        "lapsed": "dejó de comprar = última compra (o actividad) más de {days} días antes del {date}",
+        "lapsing": "sin compras recientes = última compra hace entre {from} y {to} días",
         "new": "nuevo = visto por primera vez en los últimos {days} días, con un pedido como máximo",
         "vip": "VIP = {orders} pedidos o más, o {floor}",
         "vipFew": "menos de {min} contactos tienen un importe de gasto, así que solo cuenta el número de pedidos",
@@ -12317,7 +12341,8 @@
     "campaign": {
       "fallback": "campaña",
       "summary": {
-        "winback": "{count, plural, one {Recuperar a {n} cliente inactivo que aceptó recibir correos} many {Recuperar a {n} clientes inactivos que aceptaron recibir correos} other {Recuperar a {n} clientes inactivos que aceptaron recibir correos}}",
+        "winback": "{count, plural, one {Recuperar a {n} cliente que dejó de comprar y aceptó recibir correos} many {Recuperar a {n} clientes que dejaron de comprar y aceptaron recibir correos} other {Recuperar a {n} clientes que dejaron de comprar y aceptaron recibir correos}}",
+        "winbackEarlier": "{count, plural, one {Recuperar a {n} cliente que dejó de comprar y aceptó recibir correos} many {Recuperar a {n} clientes que dejaron de comprar y aceptaron recibir correos} other {Recuperar a {n} clientes que dejaron de comprar y aceptaron recibir correos}}",
         "vip": "{count, plural, one {Dar las gracias a su {n} mejor cliente} many {Dar las gracias a sus {n} mejores clientes} other {Dar las gracias a sus {n} mejores clientes}}",
         "cart": "{count, plural, one {Recordar a {n} comprador que dejó un carrito esta semana y aceptó recibir correos} many {Recordar a {n} compradores que dejaron un carrito esta semana y aceptaron recibir correos} other {Recordar a {n} compradores que dejaron un carrito esta semana y aceptaron recibir correos}}"
       },
@@ -12398,7 +12423,7 @@
       "canEver": "solo se pueden llegar a medir: {recipients} (borrados: {erased}); el veredicto necesita {min}",
       "compared": "{bought}, frente a {returned} de {measured} {group} a los que no pude escribir ({rate}): {lift} puntos (ayudó a partir de {helped}, contraproducente a partir de {backfired})",
       "group": {
-        "winback": "clientes inactivos",
+        "winback": "clientes que dejaron de comprar",
         "vip": "mejores clientes"
       },
       "notRandom": "no aleatorizado: el grupo de comparación nunca aceptó recibir correos, así que se diferencia en algo más que el correo",
@@ -14737,6 +14762,10 @@
           "currency": {
             "title": "¿Cuánto le deja una venta?",
             "line": "Dé sus precios en la moneda en que paga sus facturas y lo calculo."
+          },
+          "zeroCost": {
+            "title": "¿Cuánto le deja una venta?",
+            "line": "Me dijo que {offer} no le cuesta nada. Diga cuánto paga por unidad y lo calculo."
           }
         }
       },

@@ -33,6 +33,9 @@ import { isOwnersAnswer } from "../../core/source-ref";
 import { perCount } from "../../economics/unit-economics";
 import type { DiagnosisFinding } from "../../diagnosis/findings";
 import { pagespeedApiKey } from "../../env";
+import { presentMoney } from "../../i18n/format";
+import type { AppLocale } from "../../i18n/locales";
+import { trFor } from "../../i18n/server-tr";
 import { addressIn } from "../../presence/detect";
 import { readCurrentField, writeField } from "../../profile/field-store";
 import type { PageFetcher } from "../fetch";
@@ -40,7 +43,9 @@ import { siteEnglish } from "../say";
 import { livePageFetcher } from "../fetch";
 import type { PlatformVerdict } from "../platform";
 import type { OwnerSiteFigures, SiteFinding } from "./findings";
-import { SITE_AUDIT_KEY, auditSummary, siteFindings, toDiagnosisFindings } from "./findings";
+import { SITE_AUDIT_KEY, auditSummary, siteFindings, withoutRefusals } from "./findings";
+import { isBroken } from "./links";
+import { toDiagnosisFindings } from "./plain";
 import type { PageSpeedFetch, PageSpeedResult, Strategy } from "./pagespeed";
 import { PAGESPEED_CAPS, PageSpeedError, createPageSpeedClient } from "./pagespeed";
 import type { AuditedPageView, SiteAuditView } from "./view";
@@ -455,9 +460,9 @@ async function viewOf(row: AuditRow, now: Date): Promise<SiteAuditView> {
       clicks: path.clicks ?? null,
       notes: path.notes ?? [],
     },
-    broken: path.broken ?? [],
+    broken: (path.broken ?? []).filter((b) => isBroken(b.status)),
     refused: path.refused ?? [],
-    findings: row.findings as unknown as SiteFinding[],
+    findings: withoutRefusals(row.findings as unknown as SiteFinding[]),
     page_reads: row.page_reads,
     pagespeed: {
       calls: row.pagespeed_calls,
@@ -511,11 +516,13 @@ const fmt = (minor: number, currency: string) => format(money(minor, currency));
 /**
  * The measured site findings for a report, from the audit the snapshot's
  * presence.site_audit fact names — so a report reproduces from its snapshot.
- * Empty when the snapshot holds no audit fact or the audit is gone.
+ * Empty when the snapshot holds no audit fact or the audit is gone. Said in
+ * the report's language.
  */
 export async function siteFindingsForReport(
   auditFact: Field<unknown> | undefined,
   profileId: string,
+  locale: AppLocale = "en",
 ): Promise<DiagnosisFinding[]> {
   const value = auditFact?.value as Partial<SiteAuditFact> | null | undefined;
   if (!value || typeof value.audit_id !== "string") return [];
@@ -524,5 +531,9 @@ export async function siteFindingsForReport(
     .from(siteAudits)
     .where(and(eq(siteAudits.id, value.audit_id), eq(siteAudits.profile_id, profileId)));
   if (!row || row.status !== "read") return [];
-  return toDiagnosisFindings(row.findings as unknown as SiteFinding[], fmt);
+  return toDiagnosisFindings(
+    withoutRefusals(row.findings as unknown as SiteFinding[]),
+    locale === "en" ? fmt : (minor, currency) => presentMoney(money(minor, currency), locale),
+    { tr: trFor(locale, "site"), locale },
+  );
 }

@@ -1,9 +1,13 @@
 // The report API — Session G.
 //
 //   GET  /api/report   the latest report, or 404 when none exists yet, saying
-//                      whether it would have to be paid for first
+//                      whether it would have to be paid for first; either way
+//                      how far the one being written is (`running`)
 //   POST /api/report   generate — returns the existing report unchanged
-//                      when the profile has not moved (the cost guard)
+//                      when the profile has not moved (the cost guard), and
+//                      202 with `running` while one is being written already
+//
+// How far a running one is, on its own: GET /api/report/run.
 //
 // Session-scoped like everything else; the intake cookie is the identity.
 
@@ -15,12 +19,24 @@ import { DiagnosisError } from "../../../lib/diagnosis/findings";
 import { reportAccess } from "../../../lib/billing/report-gate";
 import { paymentsConfigured } from "../../../lib/billing/stripe";
 import { leftOpenOf } from "../../../lib/intake/service";
-import { ReportError, generateReport, latestReport } from "../../../lib/report/service";
+import {
+  ReportBeingWritten,
+  ReportError,
+  generateReport,
+  latestReport,
+} from "../../../lib/report/service";
+import { runningReport } from "../../../lib/report/runs";
 import { requireRole } from "../../../lib/auth/roles";
 import type { Access } from "../../../lib/auth/access";
 import { factWords, labelFactMap } from "../../../lib/bank/fact-words";
 import { loadBankWords } from "../../../lib/bank/words";
 import { requestLocale } from "../../../lib/i18n/server";
+
+/**
+ * Two long model calls: the run goes on after the page is left, up to this
+ * (lib/report/run-progress holds the same limit for a run cut off).
+ */
+export const maxDuration = 300;
 
 /**
  * L-3a: the fact map's labels and coded values in the reader's language,
@@ -58,16 +74,22 @@ export async function GET(): Promise<NextResponse> {
   const session = await resolveSession();
   if (!session) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
-    const report = await latestReport(session.profile_id);
+    const [report, running] = await Promise.all([
+      latestReport(session.profile_id),
+      runningReport(session.profile_id),
+    ]);
     if (!report) {
       const payment_required =
         paymentsConfigured() && (await reportAccess(session.profile_id)) === "payment_required";
       // What "answer the 12 questions …" goes through, counted as the interview's
       // closing card counts it. Not known (no question bank): the button has no number.
       const open = await leftOpenOf(session.account_id, session.profile_id).catch(() => null);
-      return NextResponse.json({ error: "no report yet", payment_required, open }, { status: 404 });
+      return NextResponse.json(
+        { error: "no report yet", payment_required, open, running },
+        { status: 404 },
+      );
     }
-    return NextResponse.json(await inLanguage(report));
+    return NextResponse.json({ ...(await inLanguage(report)), running });
   } catch (error) {
     console.error(
       JSON.stringify({
@@ -129,6 +151,9 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   } catch (error) {
     if (error instanceof DiagnosisError) {
       return NextResponse.json({ error: error.message }, { status: 422 });
+    }
+    if (error instanceof ReportBeingWritten) {
+      return NextResponse.json({ running: error.running }, { status: 202 });
     }
     if (error instanceof ReportError) {
       return NextResponse.json({ error: error.message }, { status: error.status });

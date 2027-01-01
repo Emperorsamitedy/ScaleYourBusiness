@@ -241,9 +241,9 @@ export const GUIDE: readonly GuideScreen[] = [
     place: "Grow",
     what: "Where a business plan is made and tested: a campaign or a price change tried on paper before any money is spent, from the business's own numbers.",
     how: [
-      "To start making and testing a business plan, once the business's facts are in: 1. Open Test an idea and pick two to four campaign options (an email, an ad budget, a content calendar); two are picked already. 2. Read them side by side: what each is likely to bring over four weeks, its worst case, and what is still missing. 3. Press Propose this under the one you want: it goes to Waiting for you, and nothing runs until it is approved. An option that can't be proposed yet says why.",
+      "To start making and testing a business plan, once the business's facts are in: 1. Open Test an idea and pick two to four campaign options (an email, an ad budget, a content calendar). 2. Read them side by side: what each is likely to bring over four weeks, its worst case, and what is still missing. 3. Press Propose this under the one you want: it goes to Waiting for you, and nothing runs until it is approved. An option that can't be proposed yet says why.",
       "When a fact a plan needs is missing: the top of Test an idea names it, with a link to give it. The rest are on the Fact sheet.",
-      "To test a price: open What-if pricing on the same screen and pick a product or service. It shows how many sales a new price can lose, or must win, and still pay. It changes no price.",
+      "To test a price: open Price simulations on the same screen and pick a product or service. It shows how many sales a new price can lose, or must win, and still pay. It changes no price.",
     ],
   },
   {

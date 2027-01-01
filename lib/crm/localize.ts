@@ -17,7 +17,7 @@ import { dayMonth } from "../i18n/format";
 import { watchingUntil } from "../care/watch-words";
 import type { Gate } from "./campaign-send";
 import type { CampaignSummaryKind } from "./segment-proposals";
-import { campaignSummary } from "./segment-proposals";
+import { campaignSummary, earlierWinbackSummary } from "./segment-proposals";
 import { sayer } from "./say";
 import { CUSTOMERS_WORDS, customersEnglish } from "./words";
 
@@ -147,6 +147,9 @@ export function skipLines(
   });
 }
 
+/** What the segment of customers who stopped buying was called once. */
+const EARLIER_LAPSED_LABEL = "Lapsed customers";
+
 const SEGMENTS = ["lapsed", "lapsing", "new", "vip", "abandoned_cart"] as const;
 
 /** The day's list (./today-send) names its segments "today:late": the catalogue's keys have no colon. */
@@ -174,10 +177,20 @@ export function campaignWords(
   tr: Tr,
   locale: AppLocale,
 ): { summary: string; label: string | null } {
-  if (locale === "en") return stored;
   const segment = typeof detail?.segment === "string" ? detail.segment : null;
   const kind = segment ? SUMMARY_KIND[segment] : undefined;
   const n = Array.isArray(detail?.contact_ids) ? detail.contact_ids.length : null;
+  // How a win-back was worded once is said in today's words, in English too.
+  const before = {
+    summary: kind === "winback" && n !== null && stored.summary === earlierWinbackSummary(n),
+    label: segment === "lapsed" && stored.label === EARLIER_LAPSED_LABEL,
+  };
+  if (locale === "en") {
+    return {
+      summary: before.summary ? campaignSummary("winback", n!, tr, locale) : stored.summary,
+      label: before.label ? tr("segment.label.lapsed") : stored.label,
+    };
+  }
   const today = todayReason(segment);
   if (today !== null && n !== null) {
     return {
@@ -188,14 +201,14 @@ export function campaignWords(
   const summary =
     stored.summary === EN("campaign.fallback")
       ? tr("campaign.fallback")
-      : kind && n !== null && campaignSummary(kind, n) === stored.summary
+      : kind && n !== null && (before.summary || campaignSummary(kind, n) === stored.summary)
         ? campaignSummary(kind, n, tr, locale)
         : stored.summary;
   const label =
     stored.label !== null &&
     segment !== null &&
     (SEGMENTS as readonly string[]).includes(segment) &&
-    EN(`segment.label.${segment}`) === stored.label
+    (before.label || EN(`segment.label.${segment}`) === stored.label)
       ? tr(`segment.label.${segment}`)
       : stored.label;
   return { summary, label };

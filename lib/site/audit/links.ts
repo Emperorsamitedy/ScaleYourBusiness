@@ -48,7 +48,7 @@ const BOOKING_HOSTS =
 const seg = (words: string) => new RegExp(`/(${words})(?=$|[/?#.\\-_])`, "i");
 
 const AUTH = seg(
-  "log-?in|sign-?in|sign-?up|signup|register|log-?out|sign-?out|account|accounts|my-account|wp-login\\.php|wp-login|wp-admin|admin|password|belepes|regisztracio|fiokom",
+  "log-?in|sign-?in|sign-?up|signup|register|log-?out|sign-?out|account|accounts|my-account|customer_authentication|customer_identity|wp-login\\.php|wp-login|wp-admin|admin|password|belepes|regisztracio|fiokom",
 );
 const CART_ACTION =
   /\/cart\/(add|change|update|clear)(?=$|[/?#.])|[?&](add-to-cart|add_to_cart|add|quantity)=|\/add-to-cart(?=$|[/?#])/i;
@@ -115,6 +115,17 @@ export function classifyLink(url: URL, text: string, base: URL): Omit<PageLink, 
     return { role: "home", same_origin: true, never_follow: null };
   }
   return { role: "other", same_origin: true, never_follow: null };
+}
+
+/**
+ * Answers a page gives a program but not a person: signed-in only, refused, not
+ * in a form a program asked for, too many asks. The page is there.
+ */
+const REFUSES_PROGRAMS: ReadonlySet<number> = new Set([401, 403, 405, 406, 407, 429, 999]);
+
+/** Pure: whether a link is broken for a person: its page doesn't load, or isn't there. */
+export function isBroken(status: number | null): boolean {
+  return status === null || (status >= 400 && !REFUSES_PROGRAMS.has(status));
 }
 
 /** The address without its fragment — "#reviews" is the same page. */

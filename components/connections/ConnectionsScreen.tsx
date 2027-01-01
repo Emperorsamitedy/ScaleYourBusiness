@@ -1773,7 +1773,7 @@ export function ConnectionsScreen() {
         <Fragment key={r.id}>
           <PlatformRow
             row={r}
-            // What is open has the filled button; there is one on the page.
+            // Only what stopped has the filled button, and not while another row is open.
             lead={r === lead && connectWhy === null && (open === null || isOpen)}
             open={isOpen}
             need={needOf(r.id)}

@@ -11,7 +11,14 @@ import type { FieldStatus } from "../../core/field-status";
 import { addressIn, socialOf } from "../../presence/detect";
 import { normaliseLink } from "../recon-core";
 import { lexDoes } from "./offered";
-import { NEVER_LOOKED, TIMES_NOT_SURE, lookedWith, somethingNew, timesNotSure } from "./standing";
+import {
+  NEVER_LOOKED,
+  TIMES_NOT_SURE,
+  leftNotSure,
+  lookedWith,
+  somethingNew,
+  timesNotSure,
+} from "./standing";
 
 const WEBSITE_KEY = "presence.website_url";
 
@@ -114,6 +121,21 @@ export async function timesNotSureOf(
   profileId: string,
   keys: readonly string[],
 ): Promise<Map<string, number>> {
+  const histories = await historiesOf(profileId, keys);
+  return new Map(keys.map((key) => [key, timesNotSure(histories.get(key) ?? [])]));
+}
+
+/** Whether every one of these was come back to and left "not sure" (./standing leftNotSure). */
+export async function allLeftNotSure(profileId: string, keys: readonly string[]): Promise<boolean> {
+  const histories = await historiesOf(profileId, keys);
+  return keys.length > 0 && keys.every((key) => leftNotSure(histories.get(key) ?? []));
+}
+
+/** Each field's records, newest first. */
+async function historiesOf(
+  profileId: string,
+  keys: readonly string[],
+): Promise<Map<string, { status: FieldStatus; note: string | null; source: unknown }[]>> {
   if (keys.length === 0) return new Map();
   const rows = await db
     .select({
@@ -128,9 +150,7 @@ export async function timesNotSureOf(
   return new Map(
     keys.map((key) => [
       key,
-      timesNotSure(
-        rows.filter((r) => r.key === key).map((r) => ({ ...r, status: r.status as FieldStatus })),
-      ),
+      rows.filter((r) => r.key === key).map((r) => ({ ...r, status: r.status as FieldStatus })),
     ]),
   );
 }

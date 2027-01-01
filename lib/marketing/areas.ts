@@ -45,7 +45,7 @@ export const PANELS: readonly TestPanel[] = [
   {
     no: "05",
     name: "Retention",
-    markers: "repeat · time between · lapsed · value",
+    markers: "repeat · time between · stopped buying · value",
     connected: true,
   },
   {

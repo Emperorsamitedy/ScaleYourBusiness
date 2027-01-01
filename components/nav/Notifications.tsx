@@ -1,7 +1,8 @@
 "use client";
 
 // The bell (docs/DASHBOARD-OVERHAUL.md B3; TASKS-TEDI items 25, 26, 28):
-// what needs the owner right now, then the questions still open with when
+// the report being written with how far it is, what needs the owner right
+// now (each decision by its own sentence), then the questions still open with when
 // each was first asked, then the accounts they said they use and has not
 // connected, and for three days that the week's summary was sent (item 27),
 // all from the menu's own counts (components/nav/attention.ts).
@@ -10,7 +11,7 @@
 // decides anything. Before the counts have been read it says it is reading:
 // "Nothing needs you." is a claim, made only when nothing at all is listed.
 
-import { useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -19,14 +20,17 @@ import { useLocale, useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
 import { DEFAULT_LOCALE, isAppLocale } from "../../lib/i18n/locales";
 import { fmtDay } from "../report/figures";
+import { RunBar } from "../report/RunBar";
 import { IconButton } from "../ui/IconButton";
 import { Menu } from "../ui/Menu";
 import { ConnectLink } from "./ConnectLink";
+import { useReportRun } from "../report/useReportRun";
 import { attentionCount, bellList } from "./attention";
 import type { ConnectReminders } from "./NavContext";
 
 /** Every open question, on the fact sheet's own list. */
 const ALL_OPEN = "/profile?focus=fs-open-h";
+const QUEUE = "/proposals";
 
 /**
  * A row that opens one place on a screen. A screen reads its address once, as
@@ -96,7 +100,16 @@ export function Notifications({
       // As above.
     }
   }, [summary]);
-  const nothing = list.total === 0 && summary === null;
+  // The report being written: listed, never counted, since nobody has to do anything about it.
+  const run = useReportRun(counts?.report_running ?? null);
+  const onReport = usePathname() === "/report";
+  const [opened, setOpened] = useState(false);
+  useEffect(() => {
+    if (run !== "done") setOpened(false);
+    else if (onReport) setOpened(true);
+  }, [run, onReport]);
+  const report = run === "done" && opened ? null : run;
+  const nothing = list.total === 0 && summary === null && report === null;
   // "Nothing needs you" only when nothing at all is listed, spoken as well as shown.
   const said = [
     list.needs.length > 0 || nothing
@@ -129,11 +142,39 @@ export function Notifications({
       ) : (
         nothing && <p className="ui-menu-empty">{t("empty")}</p>
       )}
-      {list.needs.map((i) => (
-        <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item bl-needs">
-          {t(i.key, { count: i.count })}
-        </Link>
-      ))}
+      {report !== null && (
+        <PlaceLink href="/report" className="ui-menu-item bl-row">
+          <span>
+            {report === "done" ? t("reportReady") : t("reportRunning", { percent: report.percent })}
+          </span>
+          {report !== "done" && <RunBar percent={report.percent} />}
+        </PlaceLink>
+      )}
+      {list.needs.map((i) =>
+        i.key === "decisions" && list.decisions.length > 0 ? (
+          <Fragment key={i.key}>
+            {list.decisions.map((d) => (
+              <Link
+                key={d.id}
+                href={`${QUEUE}/${d.id}`}
+                role="menuitem"
+                className="ui-menu-item bl-needs"
+              >
+                <span className="bl-said">{d.title}</span>
+              </Link>
+            ))}
+            {i.count > list.decisions.length && (
+              <Link href={QUEUE} role="menuitem" className="ui-menu-item bl-all">
+                {t("allDecisions", { count: i.count })}
+              </Link>
+            )}
+          </Fragment>
+        ) : (
+          <Link key={i.key} href={i.href} role="menuitem" className="ui-menu-item bl-needs">
+            {t(i.key, { count: i.count })}
+          </Link>
+        ),
+      )}
       {summary !== null && (
         <SummaryRow onSeen={saw}>
           {t("summary", { date: fmtDay(summary, undefined, locale) })}

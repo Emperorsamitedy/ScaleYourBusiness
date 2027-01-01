@@ -54,7 +54,6 @@ import {
   adsDays,
   basisWords,
   cellView,
-  defaultPicks,
   flagWord,
   headline,
   sharePct,
@@ -125,13 +124,6 @@ function useRead<T>(url: string): T | null {
     };
   }, [url]);
   return data;
-}
-
-function pickIdOf(o: SimOption): PickId {
-  if (o.kind === "email") return `email:${o.segment}`;
-  if (o.kind === "content") return "content";
-  if (o.change === "new") return "ads:new";
-  return `ads:${o.campaign_ref}:${o.change}`;
 }
 
 function resolve(
@@ -720,7 +712,6 @@ export function SimulateScreen() {
         if (!res.ok) return setLoad({ phase: "error" });
         const data = (await res.json()) as Payload;
         setLoad({ phase: "ready", ...data });
-        setPicks(defaultPicks(data.catalog, data.inputs).map(pickIdOf));
       } catch {
         setLoad({ phase: "error" });
       }

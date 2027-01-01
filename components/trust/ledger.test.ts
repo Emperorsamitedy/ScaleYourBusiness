@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { LedgerProposal } from "./ledger";
-import { arithmeticWords, byDay, factRow, filterRows, parseTs, proposalRows } from "./ledger";
+import {
+  arithmeticWords,
+  byDay,
+  factRow,
+  filterRows,
+  parseTs,
+  proposalRows,
+  reportRow,
+} from "./ledger";
 
 const NOW = Date.parse("2026-10-17T14:00:00Z");
 
@@ -24,6 +32,19 @@ describe("parseTs", () => {
   });
   it("still reads ISO", () => {
     expect(parseTs("2026-10-17T15:20:35Z")).toBe(Date.parse("2026-10-17T15:20:35Z"));
+  });
+});
+
+// Levi's list of 30 December, point 1.
+describe("reportRow", () => {
+  const at = "2026-10-17 12:00:00+00";
+  it("lists a report under everything only, and says how far one being written is", () => {
+    const written = reportRow({ id: "aaaaaaaa-1", at, version: 1, percent: null });
+    const running = reportRow({ id: "bbbbbbbb-1", at, version: 2, percent: 43 });
+    expect(written).toMatchObject({ title: "Your first report", note: "done", href: "/report" });
+    expect(running).toMatchObject({ title: "Your report, version 2", note: "43%", percent: 43 });
+    expect(filterRows([written, running], "everything")).toHaveLength(2);
+    expect(filterRows([written, running], "decisions")).toEqual([]);
   });
 });
 

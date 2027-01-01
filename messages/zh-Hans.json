@@ -121,10 +121,13 @@
       "name": "通知",
       "count": "{count, plural, =0 {通知。没有需要您处理的事项} other {通知。有 # 项需要您处理}}",
       "decisions": "{count, plural, other {# 项决定待处理}}",
+      "allDecisions": "{count, plural, other {查看全部 # 项待决定}}",
       "fixing": "{count, plural, other {# 个连接需要修复}}",
       "support": "{count, plural, other {# 张客户支持工单待处理}}",
       "empty": "没有需要您处理的事项。",
       "reading": "正在读取…",
+      "reportRunning": "正在生成您的报告：{percent}%",
+      "reportReady": "您的报告已完成",
       "open": "{count, plural, other {# 个未回答的问题}}",
       "toConnect": "{count, plural, other {# 个账户可以连接}}",
       "asked": "首次提问：{date}",
@@ -369,6 +372,7 @@
       "keep": "留下邮箱，我会给您一个返回这份档案的链接。无需密码，无需账户。",
       "home": "前往首页",
       "answer": "{kind, select, skipped {{count, plural, other {回答您跳过的 # 个问题}}} unsure {{count, plural, other {回答您不确定的 # 个问题}}} skippedUnsure {{count, plural, other {回答您跳过或不确定的 # 个问题}}} open {{count, plural, other {回答 # 个未回答的问题}}} other {{count, plural, other {回答 # 个未回答或不确定的问题}}}}",
+      "nextOne": "下一个问题",
       "kept": "您回答的内容都保存在您的账户中，可在事实表中随时修改。"
     },
     "question": {
@@ -620,7 +624,9 @@
       "gap": "缺少一个回答",
       "stale": "有一个回答可能已过时",
       "confirm": "确认两者都正确",
-      "fix": "修改其中一个"
+      "fix": "修改其中一个",
+      "confirmOne": "确实不花钱",
+      "fixOne": "填写成本"
     },
     "tape": {
       "label": "已记录的事实，最新在前",
@@ -962,7 +968,8 @@
       "title": "{count, plural, other {# 项发现}}",
       "measured": "已测量",
       "measuredTitle": "在您的网站上测量所得，而非主观判断",
-      "summary": "摘要"
+      "summary": "摘要",
+      "facts": "依据"
     },
     "recs": {
       "none": "暂无建议：数据尚不足以支持",
@@ -996,15 +1003,23 @@
       "error": "加载报告时出了点问题。您告诉我的内容都不会丢失。",
       "openingCheckout": "正在打开结账页面：报告在付款之后才会撰写",
       "confirming": "正在等待 Stripe 确认您的付款",
-      "reading": "正在读取您的档案：请求正在处理中",
-      "readingLede": "通常需要大约一分钟。",
+      "readingLede": "通常需要几分钟。您可以离开此页面：报告会继续生成，铃铛会显示进度。",
       "readNow": "现在读取我的档案",
       "answerMore": "先多回答一些",
       "payFailed": "无法发起付款",
       "payUnreachable": "我无法连接服务器。没有扣款；请重试。",
       "notConfirmed": "Stripe 尚未确认您的付款。请一分钟后刷新此页面：您不会被重复扣款，付款确认后报告就会开始撰写。",
       "generationFailed": "生成失败",
-      "unreachable": "我无法连接服务器。您的回答都很安全；请重试。"
+      "stopped": "报告在完成之前中断了。您告诉我的内容都没有丢失。请重新开始。",
+      "unreachable": "我无法连接服务器。您的回答都很安全；请重试。",
+      "step": {
+        "reading": "正在阅读您告诉我的内容",
+        "findings": "正在找出最重要的问题",
+        "recommendations": "正在思考该怎么做",
+        "writing": "正在汇总"
+      },
+      "percent": "{percent}%",
+      "again": "您的下一份报告"
     },
     "share": {
       "label": "分享这份报告",
@@ -1929,13 +1944,11 @@
     },
     "reason": {
       "why": "为什么不要？",
-      "whyAll": "这 {count} 项为什么都不要？点一下就够了",
       "label": "您的理由，用您自己的话说",
       "placeholder": "或者用一句话说明。我会从中学习。",
       "need": "请先选择一个理由。它会与您的决定一起保存。",
       "foot": "如果您拒绝，不会执行任何操作，也不会改变任何内容。我会连同您的理由记录下来。",
       "record": "记录拒绝",
-      "recordAll": "为 {count} 项记录拒绝",
       "first": "请先选择或写下一个理由。"
     },
     "chip": {
@@ -2038,30 +2051,17 @@
       "tomorrow": "最早明天",
       "nextWeek": "最早下周"
     },
-    "bulk": {
-      "label": "一起决定多项",
-      "selected": "{count, plural, other {已选择 # 项}}",
-      "tick": "在列表中勾选提案",
-      "run": "{count, plural, other {如果批准，这 # 项的执行时间}}",
-      "choose": "选择时间",
-      "noTime": "不设定时间：已计划的发布保留原定时间",
-      "need": "请先选择它们的执行时间。",
-      "approve": "批准 {count} 项",
-      "decline": "拒绝 {count} 项"
-    },
     "side": {
       "label": "提案",
       "needs": "需要决定 · {count}",
       "keys": "按 J / K 切换",
-      "select": "选择：{title}",
       "perMonth": "每月 {range}",
       "today": "今天已决定",
       "youAsked": "您要求：“{words}”",
       "youSaid": "您说过：“{words}”",
       "earlier": "更早 · {count}",
       "expired": "未批准。时间已到但没有作出决定，因此没有执行任何操作。这不算拒绝。",
-      "runs": "最早于 {day} 执行。",
-      "oneAtATime": "返回逐项处理"
+      "runs": "最早于 {day} 执行。"
     },
     "history": {
       "approved": "已批准",
@@ -2308,7 +2308,9 @@
         "measured": "Lex 已测量",
         "superseded": "从您的连接更新了数字",
         "supersededYou": "您修改了一个数字",
-        "supersededMany": "{count, plural, other {更新了 # 个数字}}"
+        "supersededMany": "{count, plural, other {更新了 # 个数字}}",
+        "report": "报告已完成",
+        "reportWriting": "报告生成中"
       },
       "more": "{count, plural, other {另有 # 项}}",
       "kept": "旧数字仍然保留。",
@@ -5293,7 +5295,7 @@
       },
       "p05": {
         "name": "留存",
-        "markers": "复购 · 复购间隔 · 流失 · 价值"
+        "markers": "复购 · 复购间隔 · 不再购买 · 价值"
       },
       "p06": {
         "name": "邮件与短信",
@@ -6917,7 +6919,7 @@
     "tabs": {
       "aria": "模拟器",
       "campaigns": "营销活动",
-      "pricing": "假设定价"
+      "pricing": "价格模拟"
     },
     "start": {
       "heading": "如何制定并测试计划",
@@ -7047,7 +7049,7 @@
     },
     "pricing": {
       "loading": "正在读取您的价格…",
-      "failed": "假设定价未能加载。",
+      "failed": "价格模拟未能加载。",
       "empty": {
         "title": "您的资料中还没有任何定价。",
         "body": "<ask>列出您销售的内容及其价格</ask>，或在<conn>已连接的平台</conn>中导入您的预约，这里就会填好。"
@@ -7864,13 +7866,20 @@
       "off": "发布已关闭。已批准的帖子及其日期会保留在这里。开启之前不会发布任何内容。"
     },
     "goals": {
-      "title": "您的帖子要达到什么目的",
+      "title": "帖子目标",
       "empty": "添加一个目标，或采用 Lex 的建议。",
       "horizon": "{months, plural, other {# 个月}}",
       "target": "目标值 {value}",
       "inputLabel": "用您自己的话写下一个目标",
       "placeholder": "例如：到六月每月多二十笔订单",
-      "add": "添加目标"
+      "add": "添加目标",
+      "change": "修改",
+      "save": "保存",
+      "cancel": "取消",
+      "remove": "移除",
+      "removeAsk": "移除这个目标？",
+      "removeYes": "是，移除",
+      "keep": "保留"
     },
     "propose": {
       "watching": "Lex 会观察企业到 {day}，之后即可开始规划。",
@@ -8117,16 +8126,16 @@
     "headline": {
       "none": "还没有导入任何客户",
       "count": "{total, plural, other {# 位客户}}",
-      "quietNone": "没有人沉寂",
-      "quietAll": "全都沉寂了",
-      "quiet": "{lapsed, plural, other {其中 # 位已沉寂}}",
+      "quietNone": "没有人停止购买",
+      "quietAll": "全都不再购买",
+      "quiet": "{lapsed, plural, other {其中 # 位不再购买}}",
       "join": "{first}，{then}"
     },
     "lifecycle": {
       "active": "活跃",
       "new": "新客",
-      "lapsing": "渐少",
-      "lapsed": "已沉寂",
+      "lapsing": "近期未购买",
+      "lapsed": "不再购买",
       "unknown": "无记录"
     },
     "noEmail": "无邮箱",
@@ -8311,7 +8320,7 @@
           "spam": "被标记为垃圾邮件",
           "replied": "已回复",
           "boughtAgain": "此后再次购买",
-          "comparison": "{group, select, vip {未收到邮件的最佳客户，再次购买} other {未收到邮件的沉寂客户，再次购买}}",
+          "comparison": "{group, select, vip {未收到邮件的最佳客户，再次购买} other {不再购买且未收到邮件的客户，再次购买}}",
           "difference": "差值"
         }
       },
@@ -8910,25 +8919,29 @@
         "details": "详情",
         "pagesDetails": "已检查的页面",
         "title": {
-          "lcp_slow": "{page}{device}很慢：需要 {value} 才显示",
+          "lcp_slow": "{page}{device}很慢：请让它更快",
           "cls_unstable": "{page}{device}加载时会跳动",
-          "inp_slow": "{page}{device}点按后响应很慢：{value}",
+          "inp_slow": "{page}{device}点按后响应很慢",
           "tbt_slow": "{page}{device}加载时会短暂卡住",
-          "page_heavy": "{page} 太大：需加载 {value}",
-          "tap_targets": "{page} 上有 {value} 个按钮或链接太小，不好点",
-          "contrast": "{page} 上有 {value} 处文字难以看清",
+          "slow_page": "{page}很慢：请让它更快",
+          "slow_site": "您的网站很慢：请让它更快",
+          "page_heavy": "{page}太大：请让它更快",
+          "tap_targets": "{count, plural, other {{page} 上有 # 个按钮或链接太小，不好点}}",
+          "contrast": "{count, plural, other {{page} 上有 # 处文字难以看清}}",
           "path_long": "从首页到结账需要 {value}",
           "path_missing": "Lex 从您的首页找不到购买路径",
           "price_hidden": "{page} 首屏上看不到价格",
           "form_long": "{page} 上的表单要填 {value} 项",
-          "broken_link": "{page} 上有一个链接指向不存在的页面"
+          "broken_link": "{page} 上有一个链接指向不存在的页面",
+          "broken_links": "{count, plural, other {您的网站上有 # 个链接指向不存在的页面}}"
         },
         "why": {
           "lcp_slow": "访客要等待，有些人等不到就离开了。",
           "cls_unstable": "按钮在访客手指下移动，容易点错。",
           "inp_slow": "点按很久没反应时，访客会重复点按或放弃。",
           "tbt_slow": "卡住时页面无法响应点按。",
-          "page_heavy": "主要是图片和脚本，用手机流量要等很久。",
+          "slow": "访客要等待，有些人等不到页面显示就离开了。",
+          "page_heavy": "大图片和附加内容让它在手机上打开得很慢。",
           "tap_targets": "手指点错链接，访客就会放弃。",
           "contrast": "文字颜色和背景太接近。",
           "path_long": "购买路径上每多一次点击都会流失买家。",
@@ -8937,7 +8950,11 @@
           "form_long": "每多一个问题，就有人放弃填写。",
           "broken_link": "点进去的访客会走进死胡同。"
         },
-        "some": "{count, plural, other {# 项需要修复，代价最高的在前}}"
+        "some": "{count, plural, other {# 项需要修复，代价最高的在前}}",
+        "where": {
+          "pages": "位置：{list}。",
+          "links": "{count, plural, other {链接指向：{list}。}}"
+        }
       }
     },
     "title": "客户眼中的您的网站",
@@ -9819,6 +9836,7 @@
   },
   "validationWords": {
     "margin_mismatch": "您告诉我您的毛利率约为 {stated}%。根据您的产品价格和成本计算，约为 {computed}%。",
+    "product_costs_nothing": "您告诉我{which, select, several {{product} 等产品} unnamed {某个产品} other {{product} }}不花成本。这样每笔销售都会算作纯利润。如果每件都要花钱，请告诉我是多少。",
     "revenue_vs_offers": "您告诉我每月营收约为 {stated}。您各产品的价格乘以销量，加起来约为 {sum}。",
     "costs_exceed_revenue": "您的每月成本加起来约为 {total}，超过了进账的 {revenue}，而营收却被标记为正在增长。",
     "inventory_without_supplier": "您的产品持有存货，但我还没有记录任何供应商。",
@@ -10203,6 +10221,7 @@
       "lapsed": "已过期 · 从未执行",
       "runs": "执行时间 {clock}",
       "done": "已完成",
+      "writing": "{percent}%",
       "kept": "保留在记录中",
       "delta": "{delta}% · {verdict}"
     },
@@ -10227,7 +10246,8 @@
       "notKnown": "不知道"
     },
     "ref": {
-      "fact": "事实 {id}"
+      "fact": "事实 {id}",
+      "report": "报告 {id}"
     },
     "rate": {
       "some": "在 {concluded} 项已有结论的事项中批准了 {approved} 项（拒绝 {declined} 项，过期 {lapsed} 项；因您的限额搁置 {withheld} 项，不计入）= {rate}%",
@@ -10240,6 +10260,10 @@
       "tooEarly": "自 {day} 以来已测量 {days} 天：评判需要 {need}",
       "revenue": "{day} 之后的 {afterDays} 个已测量日中，日均营收为 {after}，而之前的 {beforeDays} 天为 {before}：{delta}%（阈值：+{helped}% 为有帮助，{backfired}% 为适得其反）",
       "notOnRecord": "已发布的内容不在记录中：没有可测量的内容"
+    },
+    "report": {
+      "first": "您的第一份报告",
+      "version": "您的报告，第 {version} 版"
     }
   },
   "emails": {
@@ -10733,9 +10757,9 @@
         "titleMissing": "调价",
         "effect": "{name} 调价 {change}",
         "change": "从本周起，每周利润 {low} 至 {high}，取决于买家对新价格的反应。",
-        "assumption": "从本周开始，客户的反应按假设定价的估算（{source}）。",
-        "whyCurrency": "假设定价以 {pricing} 计，而您的现金以 {cash} 计；我不做换算。",
-        "whyNothing": "假设定价需要您的一项产品或服务有价格、交付成本和每月销量。",
+        "assumption": "从本周开始，客户的反应按价格模拟的估算（{source}）。",
+        "whyCurrency": "价格模拟以 {pricing} 计，而您的现金以 {cash} 计；我不做换算。",
+        "whyNothing": "价格模拟需要您的一项产品或服务有价格、交付成本和每月销量。",
         "need": "一项产品或服务的价格、成本和每月销量"
       }
     },
@@ -11082,7 +11106,7 @@
         "needs": "一个已连接的网店或收银机，或者您的月营收和订单数"
       },
       "email": {
-        "title": "{segment, select, lapsed {发给流失客户的挽回邮件} other {发给您最佳客户的感谢邮件}}",
+        "title": "{segment, select, lapsed {发给不再购买的客户的挽回邮件} other {发给您最佳客户的感谢邮件}}",
         "recipientsSource": "您客户名单中该群体有{count, plural, other { # 位客户}}；其中 {emailable} 位同意接收邮件且未退订",
         "noList": "还没有客户名单",
         "listNeeds": "您的客户名单，在“客户”中导入",
@@ -11101,7 +11125,7 @@
         "worstFormula": "没有人再次购买：没有进账，也没有花费",
         "worstWords": "没有人再次购买：进账 {zero}，花费 {zero}。",
         "harmWords": "按您过往表现最差的营销活动的比例（{rate}），约有{count, plural, other { # 人}}会退订，立即且永久生效。",
-        "what": "{segment, select, lapsed {一封以您的口吻撰写的邮件，发给 {emailable} 位同意接收邮件的流失客户。} other {一封以您的口吻撰写的邮件，发给 {emailable} 位同意接收邮件的最佳客户。}}",
+        "what": "{segment, select, lapsed {一封以您的口吻撰写的邮件，发给 {emailable} 位不再购买但同意接收邮件的客户。} other {一封以您的口吻撰写的邮件，发给 {emailable} 位同意接收邮件的最佳客户。}}",
         "whatNoList": "一封发给某一群体客户的邮件，在您的客户名单导入之后。",
         "assumption": "{kind, select, winback {这次发送的效果与您过往的挽回邮件相同。} other {这次发送的效果与您过往的感谢邮件相同。}}",
         "assumptionSource": "我的预测：下一次营销活动要发出后才能测量",
@@ -12281,8 +12305,8 @@
     "sentence": "{text}。",
     "segment": {
       "label": {
-        "lapsed": "已沉寂客户",
-        "lapsing": "渐少客户",
+        "lapsed": "不再购买的客户",
+        "lapsing": "近期未购买的客户",
         "new": "新客户",
         "vip": "最佳客户",
         "abandoned_cart": "留下未结账购物车的顾客",
@@ -12293,8 +12317,8 @@
       },
       "all": "所有分组",
       "evidence": {
-        "lapsed": "已沉寂 = 最后一次购买（或活动）距 {date} 超过 {days} 天",
-        "lapsing": "渐少 = 最后一次购买在 {from} 到 {to} 天前",
+        "lapsed": "不再购买 = 最后一次购买（或活动）距 {date} 超过 {days} 天",
+        "lapsing": "近期未购买 = 最后一次购买在 {from} 到 {to} 天前",
         "new": "新客 = 首次出现在 {days} 天内，且最多一笔订单",
         "vip": "VIP = 订单数达到 {orders} 笔及以上，或{floor}",
         "vipFew": "带有消费金额的联系人少于 {min} 位，因此只按订单数计算",
@@ -12317,7 +12341,8 @@
     "campaign": {
       "fallback": "营销活动",
       "summary": {
-        "winback": "{count, plural, other {赢回 {n} 位同意接收邮件的已沉寂客户}}",
+        "winback": "{count, plural, other {赢回 {n} 位不再购买但同意接收邮件的客户}}",
+        "winbackEarlier": "{count, plural, other {赢回 {n} 位不再购买但同意接收邮件的客户}}",
         "vip": "{count, plural, other {感谢您的 {n} 位最佳客户}}",
         "cart": "{count, plural, other {提醒 {n} 位本周留下购物车并同意接收邮件的顾客}}"
       },
@@ -12398,7 +12423,7 @@
       "canEver": "最多只能衡量 {recipients}（已删除 {erased}）：结论需要 {min}",
       "compared": "{bought}，对比无法发邮件的{group}：{returned}/{measured}（{rate}）；{lift} 个百分点（达到 {helped} 为有帮助，达到 {backfired} 为适得其反）",
       "group": {
-        "winback": "已沉寂客户",
+        "winback": "不再购买的客户",
         "vip": "最佳客户"
       },
       "notRandom": "非随机：对照组从未同意接收邮件，所以他们与收件人的差别不只在于邮件",
@@ -14737,6 +14762,10 @@
           "currency": {
             "title": "一笔销售能留下多少？",
             "line": "请用您付账单的货币给出价格，我来计算。"
+          },
+          "zeroCost": {
+            "title": "一笔销售能留下多少？",
+            "line": "您告诉我{offer}不花成本。告诉我每件您付多少钱，我来计算。"
           }
         }
       },

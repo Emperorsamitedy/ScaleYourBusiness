@@ -26,7 +26,9 @@ import { DiagnosisError } from "../diagnosis/findings";
 import type { RecommendationsLlm } from "../diagnosis/recommendations";
 import { writeField } from "../profile/field-store";
 import { ownerLanguageLine } from "../llm/language";
+import { lastRunDone, reportLines, runningReport } from "./runs";
 import {
+  ReportBeingWritten,
   ReportError,
   generateReport,
   latestReport,
@@ -456,5 +458,46 @@ describe("security review 2026-11-09 — fresh generation is rate-limited", () =
     }
     await expect(freshGenerate()).rejects.toMatchObject({ status: 429, name: "ReportError" });
     await expect(freshGenerate()).rejects.toBeInstanceOf(ReportError);
+  });
+});
+
+describe("the run that writes a report", () => {
+  // Levi's list of 30 December, point 1.
+  it("is a run from its first second: a second one never starts beside it, and a failure is closed", async () => {
+    await write("goals.main_goal", "több vevő");
+    const steps: (string | undefined)[] = [];
+    const before = findingsCalls;
+    const { report } = await generateReport({
+      accountId,
+      profileId,
+      findingsLlm: async (args) => {
+        steps.push((await runningReport(profileId))?.step);
+        await expect(
+          generateReport({ accountId, profileId, findingsLlm, recommendationsLlm }),
+        ).rejects.toBeInstanceOf(ReportBeingWritten);
+        return findingsLlm(args);
+      },
+      recommendationsLlm: async (args) => {
+        steps.push((await runningReport(profileId))?.step);
+        return recommendationsLlm(args);
+      },
+    });
+    expect(steps).toEqual(["findings", "recommendations"]);
+    expect(findingsCalls).toBe(before + 1);
+    expect(await runningReport(profileId)).toBeNull();
+    expect(await lastRunDone(profileId)).toBe(true);
+    expect((await reportLines(profileId))[0]).toMatchObject({ id: report.id, percent: null });
+
+    await write("goals.main_goal", "még több vevő");
+    await expect(
+      generateReport({
+        accountId,
+        profileId,
+        findingsLlm: () => Promise.reject(new Error("the model did not answer")),
+        recommendationsLlm,
+      }),
+    ).rejects.toThrow("the model did not answer");
+    expect(await runningReport(profileId)).toBeNull();
+    expect(await lastRunDone(profileId)).toBe(false);
   });
 });

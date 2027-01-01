@@ -34,7 +34,8 @@
 
 import { and, desc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { goals, modeDecisions, watchActivity } from "../../db/schema";
+import { modeDecisions, watchActivity } from "../../db/schema";
+import { liveGoals } from "../content/goals";
 import { dailySeries, shiftDay, windowStat } from "../trust/series";
 import type { CareState } from "./day-zero";
 import { careState } from "./day-zero";
@@ -339,10 +340,7 @@ export async function runProgressChecks(
   let alerts = 0;
   for (const { profile_id } of inCare) {
     const care = await careState(profile_id);
-    const goalRows = await db
-      .select({ id: goals.id })
-      .from(goals)
-      .where(eq(goals.profile_id, profile_id));
+    const goalRows = await liveGoals(profile_id);
     for (const goal of goalRows) {
       const { measure } = await readGoalMeasure(profile_id, goal.id);
       if (!measure) continue;

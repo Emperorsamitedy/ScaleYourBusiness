@@ -24,6 +24,7 @@ const STATIC = new Set([
 
 /** The figures each parametric rule's sentence needs. */
 const NEEDS: Record<string, readonly string[]> = {
+  product_costs_nothing: ["which", "product"],
   margin_mismatch: ["stated", "computed"],
   revenue_vs_offers: ["stated", "sum"],
   costs_exceed_revenue: ["total", "revenue"],
@@ -62,6 +63,9 @@ export function findingWords(
     } else if (typeof v === "number" && Number.isFinite(v)) {
       // A count is passed as a number so a plural can agree with it.
       values[name] = name === "days" ? v : intlNumber(v, 0, locale);
+    } else if (typeof v === "string") {
+      // A name of theirs, or which of its sentences it is: as it stands.
+      values[name] = v;
     } else return english;
   }
   return tr(ruleId, values);

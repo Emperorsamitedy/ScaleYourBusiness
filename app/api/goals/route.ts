@@ -4,6 +4,7 @@
 //   POST /api/goals   add a goal (the owner's words, owner_input source)
 //   PUT  /api/goals   refine one — every change supersedes, never overwrites;
 //                     `measure` makes it measurable (P3-42)
+//   DELETE /api/goals?goal_id=   take one off the list; its history stays
 //
 // L-4b: a new measure's `baseline_note` comes back in the reader's
 // language ("goalsWords"); the goal rows and facts it writes are as before.
@@ -16,6 +17,7 @@ import {
   GoalError,
   addGoal,
   listGoals,
+  removeGoal,
   suggestGoalsFromReport,
   updateGoal,
 } from "../../../lib/content/goals";
@@ -76,6 +78,22 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       target_value: typeof body.target_value === "string" ? body.target_value : null,
     });
     return NextResponse.json(goal, { status: 201 });
+  } catch (error) {
+    return onError(error);
+  }
+}
+
+export async function DELETE(request: NextRequest): Promise<NextResponse> {
+  const access = await resolveAccess();
+  const profileId = access?.profile_id ?? null;
+  if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
+  const denied = requireRole(access, "profile.edit");
+  if (denied) return denied;
+  const goalId = request.nextUrl.searchParams.get("goal_id");
+  if (!goalId) return NextResponse.json({ error: "goal_id is required" }, { status: 422 });
+  try {
+    await removeGoal(profileId, goalId);
+    return NextResponse.json({ removed: goalId });
   } catch (error) {
     return onError(error);
   }
