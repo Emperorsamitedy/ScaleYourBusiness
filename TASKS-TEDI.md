@@ -436,7 +436,8 @@ What was wrong, the words and the layout first. Ticked when done:
       and report; the next question is picked from the answers where `INTERVIEWER_MODE=llm` is set)
 - [x] 176. The website check shows a picture of the buttons it means (2027-01-01: cut out of Google's own answer,
       `lib/site/audit/pictures.ts`; not seen on a live answer yet)
-- [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
+- [ ] 177. The website check opens the cart and the checkout: NOT YET (Samuel, 2027-01-01: "dont build the cart part
+      yet"). Rule 30 says the check never acts like a buyer, so it waits for a yes
 - [x] 178. The bell as a small History, and in History what needs them one by one (2027-01-01: `lib/trust/latest.ts`,
       `components/trust/NeedsNow.tsx`)
 - [x] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit (2027-01-01:
@@ -446,7 +447,9 @@ What was wrong, the words and the layout first. Ticked when done:
 - [x] 181. The discount code on a plan too, not only on the report (2027-01-01; `lib/billing/subscribe.ts`, D111).
       Three things in its way went with it: the plan's payment page named its ways to pay, which Stripe refuses since
       September 2026; the paid diagnosis never came off the first month ("eur" against "EUR"); and a plan only
-      companies can have said "try again" instead of why. Not tried on the real Stripe yet: one of them has to press it
+      companies can have said "try again" instead of why. Opened on Stripe's real test page the same day: the code field
+      is there. Left without paying, "Plan and billing" showed the plan as chosen; now it says there is none
+      (`liveSubscriptionOf`). Still to try there: paying a plan with a code
 
 ## Waiting on them
 

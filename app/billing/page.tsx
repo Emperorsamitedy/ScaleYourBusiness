@@ -3,22 +3,20 @@
 // on Autonomous ("€1,340 verified this quarter against a €897 fee — 1.5×,
 // threshold 3×"), the card, and the cancellation flow with Watch offered
 // first. A dormant pause says why and how to start again. Stripe's page left
-// without paying leads back to the plans (D111).
+// without paying is no plan: it reads as before it was opened (D111).
 
 import type { Metadata } from "next";
 import Link from "next/link";
-import { and, desc, eq, ne } from "drizzle-orm";
 import { BillingButton } from "../../components/billing/BillingButton";
 import { CancelFlow } from "../../components/billing/CancelFlow";
 import { Bullet } from "../../components/charts/Viz";
 import { BusinessKicker } from "../../components/nav/BusinessKicker";
 import { PageHead, SheetCard } from "../../components/sheet/PageHead";
-import { db } from "../../db";
-import { subscriptions } from "../../db/schema";
 import { resolveAccess } from "../../lib/auth/access";
 import { GUARANTEE } from "../../lib/billing/guarantee";
 import { guaranteeProgress } from "../../lib/billing/guarantee-run";
 import { periodAmount, planPrices } from "../../lib/billing/plans";
+import { liveSubscriptionOf, unpaidCheckout } from "../../lib/billing/subscribe";
 import { scaleMinorBy } from "../../lib/core/money";
 import { dayMonthYear, presentMoney } from "../../lib/i18n/format";
 import { requestLocale } from "../../lib/i18n/server";
@@ -51,22 +49,13 @@ export default async function BillingPage({
   const kicker = <BusinessKicker screen="billing" />;
   const access = await resolveAccess();
   const words = { failed: tr("failed"), notArmed: tr("notArmed") };
-  const [sub] = access
-    ? await db
-        .select()
-        .from(subscriptions)
-        .where(
-          and(
-            eq(subscriptions.profile_id, access.profile_id),
-            ne(subscriptions.status, "canceled"),
-          ),
-        )
-        .orderBy(desc(subscriptions.locked_at))
-        .limit(1)
-    : [];
+  const sub = access ? await liveSubscriptionOf(access.profile_id) : null;
+  const paidJustNow = (await searchParams).checkout === "success";
   const money = (amount_minor: number, currency: string) =>
     presentMoney({ amount_minor, currency }, locale, { whole: true });
-  if (!access || !sub) {
+  // Stripe's page opened and left is no plan. Back from paying it waits for
+  // Stripe's word instead, so that a second payment is never one press away.
+  if (!access || !sub || (unpaidCheckout(sub) && !paidJustNow)) {
     // No plan: what each one is and costs, in the plans page's own words.
     const plan = trFor(locale, "pricing");
     const raw = access ? await readCurrentField<string>(access.profile_id, "legal.country") : null;
@@ -130,11 +119,9 @@ export default async function BillingPage({
   // The quarter's own figures, once there is enough to judge it on.
   const quarter = progress && progress.outcome !== "rolled_forward" ? progress : null;
   const watch = (await planPrices(sub.billing_country)).find((p) => p.tier === "watch");
-  // Not paid yet: there is no card to change, and the way on is the plans
-  // again. Back from paying it only waits for Stripe's word, so that a second
-  // payment is never one press away.
+  // The first payment isn't in: there is no card to change, and a card that
+  // was refused leads back to the plans.
   const unpaid = sub.status === "incomplete";
-  const paidJustNow = (await searchParams).checkout === "success";
   const list = new Intl.ListFormat([locale], { type: "conjunction" });
 
   return (

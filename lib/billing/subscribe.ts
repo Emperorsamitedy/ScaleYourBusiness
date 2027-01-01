@@ -75,14 +75,28 @@ export function liveStripe(): StripeCall {
 
 type Sub = typeof subscriptions.$inferSelect;
 
-async function liveSubscriptionOf(profileId: string): Promise<Sub | null> {
-  const [row] = await db
+/** Stripe's page was opened and nothing was paid there: Stripe named no subscription for it. */
+export function unpaidCheckout(sub: Pick<Sub, "status" | "stripe_subscription_id">): boolean {
+  return sub.status === "incomplete" && !sub.stripe_subscription_id;
+}
+
+/**
+ * The business's plan: one that runs, else one whose first payment is on its
+ * way, else a payment page that was only opened. The newest of each, so that
+ * a page opened later and left never hides the plan they have.
+ */
+export async function liveSubscriptionOf(profileId: string): Promise<Sub | null> {
+  const rows = await db
     .select()
     .from(subscriptions)
     .where(and(eq(subscriptions.profile_id, profileId), ne(subscriptions.status, "canceled")))
-    .orderBy(desc(subscriptions.locked_at))
-    .limit(1);
-  return row ?? null;
+    .orderBy(desc(subscriptions.locked_at));
+  return (
+    rows.find((s) => s.status !== "incomplete") ??
+    rows.find((s) => !unpaidCheckout(s)) ??
+    rows[0] ??
+    null
+  );
 }
 
 async function notify(
