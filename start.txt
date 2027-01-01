@@ -1,0 +1,12 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3361
+- Network:       http://10.1.0.63:3361
+✓ Ready in 123ms
+✓ Running next.config.ts took 65ms
+{"event":"account_switched","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","from":"eb4814e7-a1ae-4bdc-89cd-20293a6b73bf"}
+{"event":"forecasts_recorded_season","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","written":3}
+{"event":"competitor_lookup_failed","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","error_name":"MissingEnvError","error_message":"Missing required environment variable ANTHROPIC_API_KEY — copy .env.example to .env and fill it in"}
+{"event":"competitor_lookup_failed","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","error_name":"MissingEnvError","error_message":"Missing required environment variable ANTHROPIC_API_KEY — copy .env.example to .env and fill it in"}
+{"event":"competitor_lookup_failed","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","error_name":"MissingEnvError","error_message":"Missing required environment variable ANTHROPIC_API_KEY — copy .env.example to .env and fill it in"}
+{"event":"assistant_named","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","own_name":true}
+{"event":"assistant_named","account_id":"6548fc14-dc26-497b-9a5e-3f0f1ffd01c6","own_name":false}
