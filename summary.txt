@@ -1,0 +1,21 @@
+e3fda18314c1eae2ffa0092d2e2a1d2470fd78af
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 69 passed (70)
+      Tests  1 failed | 920 passed (921)
+=== tests
+6: ❯ messages/catalogue.test.ts (22 tests | 1 failed) 15211ms
+114: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+115:AssertionError: expected [ Array(1) ] to deeply equal []
+117:- Expected
+118:+ Received
+120:- []
+121:+ [
+122:+   "de-DE peers.ownWords: \"business\" needs unternehmen",
+123:+ ]
+125: ❯ messages/catalogue.test.ts:653:20
+142:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Ar

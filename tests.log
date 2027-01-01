@@ -1,0 +1,142 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/assistant/changes.test.ts (38 tests) 5519ms
+     ✓ an option by its name needs no reading, and 'not sure' is never the answer  457ms
+ ❯ messages/catalogue.test.ts (22 tests | 1 failed) 15211ms
+     ✓ has a catalogue per language, with English's keys exactly 131ms
+     ✓ parses every message as ICU  2300ms
+     ✓ gives every translation English's placeholders and tags, no more and no fewer  1681ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  1742ms
+     ✓ catches a missing Russian plural form (the check itself) 1ms
+     ✓ leaves no longer sentence word for word in English  530ms
+     ✓ formats every message in every language without an error  4650ms
+     ✓ has no digit or currency sign typed into any message  1146ms
+     ✓ names every menu group and item as GROUPS does 1ms
+     ✓ says the role lines, counts and role words as the code's English does 9ms
+     ✓ formats the translated counts with the translator 13ms
+     ✓ holds L-3a's English to the code's own words 12ms
+     ✓ gives Russian its three counting forms 28ms
+     ✓ names a term and its stems in every language, and a register for each 12ms
+     ✓ finds whole English words only 5ms
+     × uses each language's term wherever English uses the glossary's 1187ms
+     ✓ allows another word only where English uses the term in another sense, and never stale 4ms
+     ✓ would catch a translation that uses another word for a term (the check itself) 1ms
+     ✓ has no en dash in any language  710ms
+     ✓ has no em dash either, but for the one Russian needs  444ms
+     ✓ gives no English message the dash where Russian keeps one 71ms
+     ✓ ends no button's label with an arrow (ux-spec §2)  529ms
+ ✓ lib/economics/unit-economics.test.ts (36 tests) 1646ms
+ ✓ lib/benchmarks/compare.test.ts (40 tests) 81ms
+ ✓ lib/charts/opportunity.test.ts (37 tests) 38ms
+ ✓ lib/validation/rules.test.ts (21 tests) 830ms
+ ✓ lib/cash/model.test.ts (28 tests) 48ms
+stdout | lib/charts/load.test.ts > loadCharts — a salon's bookings import > draws booking revenue a day with appointments as the volume, and prices the no-shows
+{"event":"bookings_imported","account_id":"d7cd135a-b333-4cc8-8737-98d77df1adbf","batch_id":"9df1938f-3e5b-4794-b308-117014ddf962","kind":"bookings","platform":"generic","rows_read":336,"added":336,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","service","status","time"]}
+
+ ✓ lib/charts/load.test.ts (7 tests) 493ms
+stderr | lib/cash/load.test.ts > P5-08 — the watch logs a tight week when it appears, moves or clears > once, quiet while unchanged, again when it moves, once when it clears, never on a refusal
+{"event":"watch_cash_failed","profile_id":"e2876aec-15d6-446d-9119-0b8d966bd264","error_name":"Error","error_message":"boom"}
+
+ ✓ lib/cash/load.test.ts (6 tests) 772ms
+     ✓ reads cash, buffer, provider, costs, offers and the measured series, read-only  399ms
+ ✓ lib/cash/own-words.test.ts (18 tests) 77ms
+ ✓ lib/graphs/flow.test.ts (30 tests) 70ms
+ ✓ components/home/activity-model.test.ts (14 tests) 7ms
+ ✓ lib/charts/told.test.ts (18 tests) 30ms
+ ✓ components/cash/cash-view.test.ts (18 tests) 29ms
+ ✓ lib/graphs/goal.test.ts (12 tests) 913ms
+     ✓ is honest: of the goals given about 65%, about 65% are reached  760ms
+ ✓ lib/graphs/stock.test.ts (15 tests) 1211ms
+     ✓ agrees with the Stock screen for every item: its days, its delivery time, its warning  479ms
+ ✓ components/simulate/view.test.ts (16 tests) 38ms
+ ✓ lib/charts/words.test.ts (7 tests) 19ms
+ ✓ lib/cash/fence.test.ts (7 tests) 14ms
+ ✓ lib/benchmarks/snapshot.test.ts (12 tests) 75ms
+ ✓ lib/benchmarks/purchases.test.ts (10 tests) 29ms
+ ✓ lib/charts/candles.test.ts (16 tests) 14ms
+ ✓ lib/benchmarks/gap.test.ts (17 tests) 14ms
+ ✓ lib/benchmarks/own-words.test.ts (11 tests) 69ms
+ ✓ lib/charts/model.test.ts (11 tests) 108ms
+ ✓ components/simulate/pricing-view.test.ts (17 tests) 25ms
+ ✓ lib/benchmarks/fence.test.ts (6 tests) 12ms
+ ✓ components/home/first-day-model.test.ts (17 tests) 19ms
+ ✓ components/home/home-model.test.ts (15 tests) 6ms
+ ✓ lib/cash/words.test.ts (5 tests) 45ms
+ ✓ lib/cash/scenarios.test.ts (12 tests) 22ms
+ ✓ lib/market/buyers.test.ts (8 tests) 188ms
+ ✓ lib/graphs/price.test.ts (10 tests) 23ms
+ ✓ lib/benchmarks/map.test.ts (16 tests) 20ms
+ ✓ lib/graphs/hours.test.ts (13 tests) 104ms
+ ✓ lib/graphs/duel.test.ts (12 tests) 63ms
+ ✓ lib/cash/warnings.test.ts (10 tests) 428ms
+     ✓ lands under What I noticed, and adds nothing to Waiting for you  396ms
+ ✓ lib/charts/profiles.test.ts (11 tests) 12ms
+ ✓ components/payments/payments-view.test.ts (10 tests) 16ms
+ ✓ lib/graphs/ads.test.ts (12 tests) 3713ms
+     ✓ the fit gives back the curve the days were made with  1285ms
+     ✓ a best spend just under the most ever tried is hardly ever said to be higher than it is  1941ms
+ ✓ lib/benchmarks/words.test.ts (6 tests) 11ms
+ ✓ lib/graphs/parts.test.ts (9 tests) 4307ms
+     ✓ recovers the growth it was given, inside its own margin  1596ms
+     ✓ noise alone is not growth: a flat business is seldom said to have moved  2270ms
+ ✓ lib/graphs/track.test.ts (7 tests) 26ms
+ ✓ lib/graphs/product.test.ts (10 tests) 7ms
+ ✓ lib/cash/bank.test.ts (6 tests) 1008ms
+ ✓ lib/cash/cash-download.test.ts (6 tests) 35ms
+ ✓ lib/core/interval.test.ts (108 tests) 15ms
+ ✓ components/home/first-day.test.ts (6 tests) 274ms
+ ✓ components/home/read-model.test.ts (9 tests) 3ms
+ ✓ lib/graphs/arcs.test.ts (6 tests) 32ms
+ ✓ lib/economics/how-often.test.ts (7 tests) 6ms
+ ✓ components/home/money-model.test.ts (8 tests) 11ms
+ ✓ lib/charts/stock-history.test.ts (5 tests) 14ms
+ ✓ components/home/next-steps.test.ts (7 tests) 3ms
+ ✓ components/home/live-model.test.ts (8 tests) 5ms
+ ✓ lib/graphs/moves.test.ts (7 tests) 4ms
+ ✓ components/home/made-model.test.ts (5 tests) 4ms
+ ✓ components/payments/due.test.ts (6 tests) 13ms
+ ✓ components/simulate/plan-steps.test.ts (4 tests) 97ms
+ ✓ components/home/home-layout.test.ts (6 tests) 3ms
+ ✓ lib/graphs/map.test.ts (7 tests) 5ms
+ ✓ lib/graphs/cash.test.ts (5 tests) 276ms
+ ✓ components/home/card-title.test.ts (4 tests) 3ms
+ ✓ components/simulate/words.test.ts (3 tests) 13ms
+ ✓ lib/graphs/maths.test.ts (7 tests) 11ms
+ ✓ lib/cash/cost-names.test.ts (3 tests) 7ms
+ ✓ components/home/read-now.test.ts (4 tests) 3ms
+ ✓ lib/charts/labels.test.ts (4 tests) 4ms
+ ✓ components/home/useAddressParam.test.ts (3 tests) 4ms
+ ✓ lib/charts/ticks.test.ts (4 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "de-DE peers.ownWords: \"business\" needs unternehmen",
++ ]
+
+ ❯ messages/catalogue.test.ts:653:20
+    651|       }
+    652|     }
+    653|     expect(misses).toEqual([]);
+       |                    ^
+    654|     // The check has teeth: the shell's English uses glossary terms in…
+    655|     // (Six languages' worth; one language alone, CATALOGUE_LOCALE, is…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 69 passed (70)
+      Tests  1 failed | 920 passed (921)
+   Start at  18:43:52
+   Duration  66.09s (transform 7.78s, setup 0ms, import 20.72s, tests 38.26s, environment 6ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Array(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "de-DE peers.ownWords: \"business\" needs unternehmen",%0A+ ]%0A%0A ❯ messages/catalogue.test.ts:653:20%0A%0A
