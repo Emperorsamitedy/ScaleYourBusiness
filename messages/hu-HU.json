@@ -14223,11 +14223,17 @@
     },
     "guarantee": "Ha egy negyedévben az igazolt eredmény nem éri el a díja háromszorosát, a következő negyedév ingyenes, a jóváírás automatikus. Nyolcnál kevesebb lezárt mérésnél a garancia átkerül a következő negyedévre.",
     "credit": "Az árát levonjuk az első számlájából.",
+    "creditFirst": "A diagnózisért fizetett {amount} összeget levonjuk az első fizetésből. Emellé kedvezménykód már nem használható.",
     "choose": "{tier} választása",
     "signIn": "Bejelentkezés",
     "notArmed": "A fizetés még nincs bekapcsolva, így semmit sem számoltunk fel.",
     "failed": "Ez nem indult el. Próbálja újra egy pillanat múlva.",
-    "free": "Ingyenes ellenőrzés kipróbálása"
+    "free": "Ingyenes ellenőrzés kipróbálása",
+    "refused": {
+      "watchOnly": "Ez a csomag csak cégeknek szól. Egyéni vállalkozók és be nem jegyzett vállalkozások a {tier} csomagot választhatják.",
+      "tooLarge": "A ScaleX egyelőre nem ekkora vállalkozásoknak készült.",
+      "hasPlan": "Már van csomagja. Itt találja: {page}."
+    }
   },
   "billing": {
     "meta": {

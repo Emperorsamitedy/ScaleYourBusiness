@@ -5,7 +5,10 @@
 //                       Stripe Checkout in subscription mode — cards, and
 //                       SEPA Direct Debit for euro (§8.5) — and puts the
 //                       paid €49 diagnosis on the first invoice as a credit
-//                       line: deferred revenue against month 1, not a sale
+//                       line: deferred revenue against month 1, not a sale.
+//                       With no such credit, Stripe's page takes a discount
+//                       code (D111): it allows one discount a payment
+//   firstPaymentOffer   which of the two the plans page tells the owner of
 //   handleBillingEvent  the verified webhook's subscription events, once
 //                       each: status, period, dunning (§8.5), the credit
 //                       applied on the first paid invoice
@@ -131,6 +134,42 @@ export async function deferDiagnosisCredits(checkoutSessionId: string): Promise<
   return made.length;
 }
 
+/** The paid diagnosis still waiting to come off a first invoice (§8.1). */
+async function waitingCredit(
+  profileId: string,
+): Promise<typeof diagnosisCredits.$inferSelect | null> {
+  const [credit] = await db
+    .select()
+    .from(diagnosisCredits)
+    .where(and(eq(diagnosisCredits.profile_id, profileId), eq(diagnosisCredits.status, "deferred")))
+    .limit(1);
+  return credit ?? null;
+}
+
+/**
+ * One currency or two. The report's payment keeps Stripe's "eur" and the
+ * price book says "EUR": read as two currencies, no credit ever came off.
+ */
+const sameCurrency = (a: string, b: string) => a.toUpperCase() === b.toUpperCase();
+
+/**
+ * What comes off a plan's first payment, for the plans page to say: the paid
+ * diagnosis, or else whatever discount code the owner has (D111). Null when
+ * no plan can be started: payments are off, or one is already running.
+ */
+export async function firstPaymentOffer(
+  profileId: string,
+  currency: string,
+): Promise<{ kind: "code" } | { kind: "credit"; amount_minor: number; currency: string } | null> {
+  if (!paymentsConfigured()) return null;
+  const live = await liveSubscriptionOf(profileId);
+  if (live && live.status !== "incomplete") return null;
+  const credit = await waitingCredit(profileId);
+  return credit && sameCurrency(credit.currency, currency)
+    ? { kind: "credit", amount_minor: credit.amount_minor, currency }
+    : { kind: "code" };
+}
+
 export async function startSubscription(args: {
   profileId: string;
   tier: SubscriptionTier | "extra_business";
@@ -148,7 +187,7 @@ export async function startSubscription(args: {
   }
   const live = await liveSubscriptionOf(args.profileId);
   if (live && live.status !== "incomplete")
-    throw new PaymentError("this business already has a plan", 409);
+    throw new PaymentError("this business already has a plan", 409, "has_plan");
   if (args.tier === "extra_business") {
     if (!args.parentSubscriptionId)
       throw new PaymentError("an extra business rides on another plan", 422);
@@ -174,16 +213,10 @@ export async function startSubscription(args: {
   const amount = periodAmount(sub.price_amount_minor, sub.currency, args.interval);
 
   // The €49 on the first invoice: a one-time discount line, in the same currency only.
-  const [credit] = await db
-    .select()
-    .from(diagnosisCredits)
-    .where(
-      and(eq(diagnosisCredits.profile_id, args.profileId), eq(diagnosisCredits.status, "deferred")),
-    )
-    .limit(1);
+  const credit = await waitingCredit(args.profileId);
   let coupon: string | null = null;
   let creditMinor = 0;
-  if (credit && credit.currency !== sub.currency) {
+  if (credit && !sameCurrency(credit.currency, sub.currency)) {
     // Never converted (rule 1): a person settles it.
     await db
       .update(diagnosisCredits)
@@ -217,13 +250,21 @@ export async function startSubscription(args: {
     "line_items[0][price_data][unit_amount]": String(amount),
     "line_items[0][price_data][recurring][interval]": args.interval,
     "line_items[0][price_data][product_data][name]": TIER_NAMES[args.tier] ?? "ScaleX",
-    "payment_method_types[0]": "card",
     "metadata[subscription_id]": sub.id,
     "subscription_data[metadata][subscription_id]": sub.id,
   });
-  // §8.5: SEPA Direct Debit alongside cards, where the money is in euro.
-  if (sub.currency === "EUR") params.set("payment_method_types[1]", "sepa_debit");
-  if (coupon) params.set("discounts[0][coupon]", coupon);
+  // §8.5's ways to pay, cards and SEPA Direct Debit for euro, are the ones
+  // switched on in Stripe's dashboard. They are not named here: Stripe
+  // refuses a checkout that names them since its version of 2026-09-30.
+  if (coupon) {
+    params.set("discounts[0][coupon]", coupon);
+  } else {
+    // Stripe takes one discount a payment, so its code field stands only
+    // where no credit does (D111). A code that leaves nothing to pay asks for
+    // no card; the next payment asks for it (the dunning notice below).
+    params.set("allow_promotion_codes", "true");
+    params.set("payment_method_collection", "if_required");
+  }
   const session = await stripe("checkout/sessions", params);
   if (typeof session.url !== "string" || typeof session.id !== "string") {
     throw new PaymentError("could not start the payment", 502);

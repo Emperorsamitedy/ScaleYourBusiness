@@ -2,7 +2,8 @@
 // where it stands, the verified-euro counter, the guarantee's live progress
 // on Autonomous ("€1,340 verified this quarter against a €897 fee — 1.5×,
 // threshold 3×"), the card, and the cancellation flow with Watch offered
-// first. A dormant pause says why and how to start again.
+// first. A dormant pause says why and how to start again. Stripe's page left
+// without paying leads back to the plans (D111).
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -39,7 +40,11 @@ const STOPS: Record<string, string[]> = {
   extra_business: ["watching", "diagnosis", "statement"],
 };
 
-export default async function BillingPage() {
+export default async function BillingPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string | string[] }>;
+}) {
   const locale = await requestLocale();
   const tr = trFor(locale, "billing");
   // Where this screen sits: under the business's own name, in the menu's words.
@@ -125,6 +130,11 @@ export default async function BillingPage() {
   // The quarter's own figures, once there is enough to judge it on.
   const quarter = progress && progress.outcome !== "rolled_forward" ? progress : null;
   const watch = (await planPrices(sub.billing_country)).find((p) => p.tier === "watch");
+  // Not paid yet: there is no card to change, and the way on is the plans
+  // again. Back from paying it only waits for Stripe's word, so that a second
+  // payment is never one press away.
+  const unpaid = sub.status === "incomplete";
+  const paidJustNow = (await searchParams).checkout === "success";
   const list = new Intl.ListFormat([locale], { type: "conjunction" });
 
   return (
@@ -186,7 +196,19 @@ export default async function BillingPage() {
                 className="act solid"
               />
             )}
-            <BillingButton action="portal" label={tr("updateCard")} words={words} className="act" />
+            {!unpaid && (
+              <BillingButton
+                action="portal"
+                label={tr("updateCard")}
+                words={words}
+                className="act"
+              />
+            )}
+            {unpaid && !paidJustNow && (
+              <Link className="act" href="/pricing">
+                {tr("plans")}
+              </Link>
+            )}
           </div>
         </SheetCard>
         {!sub.cancel_at_period_end && sub.status !== "incomplete" && (

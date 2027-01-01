@@ -69,7 +69,7 @@ while it is empty. The comments in `.env.example` have the exact formats.
       `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
       `customer.subscription.created`, `customer.subscription.updated`,
       `customer.subscription.deleted`, `invoice.paid` and
-      `invoice.payment_failed` - **SEPA Direct Debit** is switched on (euro plans offer it beside cards) - **Smart Retries** set the retry schedule for failed payments; SYB
+      `invoice.payment_failed` - **SEPA Direct Debit** is switched on (euro plans offer it beside cards; a plan's page shows only the ways to pay switched on there) - **Smart Retries** set the retry schedule for failed payments; SYB
       tells the owner after each failure and points to the card update - the **customer portal** lets an owner update the card and see invoices
 - [ ] **Compliance (v1 spec §9).** Phone answering stays blocked in every
       country until counsel in that market signs the matrix row (date and
@@ -87,7 +87,8 @@ while it is empty. The comments in `.env.example` have the exact formats.
 
 ### A 100% discount code
 
-So a tester gets the diagnosis free. The code is made in the Stripe dashboard
+So a tester gets the diagnosis free, or the first payment of a plan (since
+2027-01-01). The code is made in the Stripe dashboard
 and typed on Stripe's payment page, never in ScaleX. Make it once in test mode
 and once in live mode: the two are separate, so a code made in one doesn't
 exist in the other.
@@ -110,7 +111,8 @@ exist in the other.
 6. Press **Create coupon**. The code works at once.
 7. Try it. On `/report` press "Read my profile now". On Stripe's page, add the
    promotion code. The total becomes 0 and no card is asked for. You come back to
-   ScaleX and the report is written.
+   ScaleX and the report is written. For a plan, press "Choose Watch" on
+   `/pricing` and add the code the same way.
 
 Good to know:
 
@@ -122,6 +124,13 @@ Good to know:
 - A free report is recorded as 0: it is not a sale, and nothing is credited
   against the first month. A code for less than 100% records what was really
   paid.
+- On a plan, **Once** means the first payment: one month, or the whole first
+  year for somebody who pays yearly. When the next payment comes without a card,
+  ScaleX tells the owner and points to the card update.
+- Stripe takes one discount per payment. Somebody whose paid diagnosis is still
+  to come off the first payment gets that, and no code field.
+- A plan started for a test store counts: on Watch, ScaleX only watches and
+  posts nothing. Without a plan it can post what the owner approves.
 
 ## 4. Measuring a business (read-only connectors)
 

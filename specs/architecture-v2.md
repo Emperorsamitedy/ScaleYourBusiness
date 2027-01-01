@@ -884,3 +884,19 @@ the defaults to its five open questions; the defaults are taken as D91.
   `cold_open`: it may turn up to 60% of the way through and must name its
   bridge. The new parts are optional on a stored brief, so one written before
   still opens, is made and is cut as it was.
+
+- **D111. A discount code on a plan, and one discount per payment.** Asked for on
+  2027-01-01 ("yes add the discount code box to the monthly plan page but not
+  just on this pc"). The code is Stripe's own promotion code, typed on Stripe's
+  page, as for the report (P1-50). Stripe takes one coupon or code per checkout,
+  so its code field stands only where no diagnosis credit (D64) is waiting: what
+  was already paid is never traded for a code, and the plans page says which of
+  the two applies. A code that leaves nothing to pay asks for no card; the next
+  payment asks for it, through §8.5's dunning. The ways to pay are no longer
+  named in the request: since its API version 2026-09-30 Stripe refuses a
+  checkout that names them, and shows the ones switched on in its dashboard
+  (cards, and SEPA Direct Debit for euro), as the report's checkout always did.
+  Found on the way: D64's credit never came off, because the report's payment
+  is stored as "eur" and the price book says "EUR". The two are one currency
+  now. A plan that can't be started answers with a code (`watch_only`,
+  `too_large`, `has_plan`), so the page gives the reason, not "try again".

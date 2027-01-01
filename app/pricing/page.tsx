@@ -1,6 +1,8 @@
 // /pricing — the tiers (v1 spec §8.3): prices from the price book for the
 // reader's market, what each one does in short comparable lines, one button
 // a plan, and the terms once underneath: the guarantee is Autonomous-only (§8.4).
+// Signed in, one line under the intro says what comes off the first payment:
+// a discount code, typed on Stripe's page, or the paid diagnosis (D111).
 //
 // On the entrance's look since 2026-11-20 (app/auth-v2.css): the wordmark,
 // the plans side by side on rounded cards, one solid button each. It had
@@ -14,6 +16,7 @@ import { BillingButton } from "../../components/billing/BillingButton";
 import { Logo } from "../../components/brand/Mark";
 import { resolveAccess } from "../../lib/auth/access";
 import { planPrices } from "../../lib/billing/plans";
+import { firstPaymentOffer } from "../../lib/billing/subscribe";
 import { countryCode } from "../../lib/core/country";
 import { presentMoney } from "../../lib/i18n/format";
 import { requestLocale } from "../../lib/i18n/server";
@@ -50,10 +53,19 @@ export default async function PricingPage() {
   const prices = await planPrices(country);
   const money = (amount_minor: number, currency: string) =>
     presentMoney({ amount_minor, currency }, locale, { whole: true });
-  const words = { failed: tr("failed"), notArmed: tr("notArmed") };
+  const words = {
+    failed: tr("failed"),
+    notArmed: tr("notArmed"),
+    refused: {
+      watch_only: tr("refused.watchOnly", { tier: tr("tier.watch") }),
+      too_large: tr("refused.tooLarge"),
+      has_plan: tr("refused.hasPlan", { page: trFor(locale, "billing")("meta.title") }),
+    },
+  };
   const plans = prices.filter((p) => p.tier !== "extra_business");
   const extra = prices.find((p) => p.tier === "extra_business");
   const first = plans[0];
+  const offer = access && first ? await firstPaymentOffer(access.profile_id, first.currency) : null;
   const plain = (chunks: React.ReactNode) => <>{chunks}</>;
   return (
     <div className="ax ax-signin ax-pricing">
@@ -73,6 +85,15 @@ export default async function PricingPage() {
               : tr("meta.title")}
           </h1>
           <p className="ax-copy">{tr("intro")}</p>
+          {offer?.kind === "code" && (
+            // The report's own sentence: the code is typed on the same Stripe page.
+            <p className="ax-copy">{trFor(locale, "report")("checkout.code")}</p>
+          )}
+          {offer?.kind === "credit" && (
+            <p className="ax-copy">
+              {tr("creditFirst", { amount: money(offer.amount_minor, offer.currency) })}
+            </p>
+          )}
         </div>
         <div className="ax-plans">
           {plans.map((p) => {
