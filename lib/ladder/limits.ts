@@ -30,6 +30,7 @@ const CONTENT_CAPABILITIES = new Set([
   "instagram_publish",
   "instagram_service",
   "facebook_service",
+  "tiktok_service",
 ]);
 
 export type LimitsVerdict = CapsVerdict;

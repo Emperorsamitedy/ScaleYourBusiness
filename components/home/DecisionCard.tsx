@@ -30,6 +30,8 @@ import {
   chipLabel,
   consequence,
 } from "../proposals/queue-model";
+import type { TikTokSeen } from "../../lib/content/tiktok-card";
+import { TikTokSeenLines, seenBody } from "../proposals/TikTokSeen";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
 
@@ -65,6 +67,7 @@ export function DecisionCard({
   range,
   by,
   signedIn,
+  tiktok,
   onDecided,
   onReview,
 }: {
@@ -75,6 +78,8 @@ export function DecisionCard({
   by: string | null;
   /** Deciding is recorded with a name, so it needs a signed-in person. Null while that is not known yet: the answers stay, and the route refuses whoever may not. */
   signedIn: boolean | null;
+  /** What a yes to this TikTok post covers, from the queue; nothing for any other proposal. */
+  tiktok?: TikTokSeen | undefined;
   /** After a recorded answer; the caller re-reads the queue. */
   onDecided: (id: string, answer: Answer) => void;
   /** Opens the decision in place for a full read. */
@@ -112,6 +117,7 @@ export function DecisionCard({
           ids: [p.id],
           decision: answer,
           ...(answer === "reject" ? { reason: reason.trim() } : {}),
+          ...(answer === "approve" && tiktok ? seenBody([p.id], { [p.id]: tiktok }) : {}),
         }),
       });
       const j = (await res.json().catch(() => ({}))) as {
@@ -170,6 +176,7 @@ export function DecisionCard({
           ))}
         </dl>
       )}
+      <TikTokSeenLines seen={tiktok} />
       {range && <p className="hd-amt fig">{range}</p>}
       {recorded ? (
         <p className="hd-done" role="status">

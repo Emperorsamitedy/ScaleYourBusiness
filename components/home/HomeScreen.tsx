@@ -37,6 +37,7 @@ import type { ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import type { NavCounts } from "../../app/api/nav/route";
 import type { ChartsBundle } from "../../lib/charts/load";
+import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import type { HomeStart } from "../../lib/home/home-start";
 import { minorUnitExponent } from "../../lib/core/money";
 import { dayMoney, shortDate, volumeWord } from "../../lib/charts/model";
@@ -116,6 +117,7 @@ interface Queue {
   blocked?: QueueRow[];
   decided: QueueRow[];
   expired: QueueRow[];
+  tiktok?: Record<string, TikTokSeen>;
 }
 
 /** Lex's two lists; what needs the owner has a column of its own. */
@@ -524,6 +526,7 @@ export function HomeScreen({
             ranked={ranked}
             total={count}
             signedIn={signedIn}
+            tiktok={queue?.tiktok}
             fixing={fixing}
             support={nav?.support_open ?? 0}
             plan={nav?.plan_waiting ?? 0}

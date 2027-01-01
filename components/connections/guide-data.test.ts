@@ -49,10 +49,16 @@ function keysOf(guide: Walk): string[] {
 /**
  * The steps on a page of no website, whose address can't be said: ScaleX's own
  * boxes and lists, a window of files, the owner's own inbox and their bank. And
- * TikTok's sign-in for ads, whose address nobody has confirmed.
+ * TikTok's sign-in for ads and the posting service's there, whose address
+ * nobody has confirmed.
  */
 const NO_ADDRESS = new Set(["word", "account", "file", "currency"]);
-const UNSAID = new Set(["tiktok_ads/start", "tiktok_ads/sign_in"]);
+const UNSAID = new Set([
+  "tiktok_ads/start",
+  "tiktok_ads/sign_in",
+  "tiktok_service/sign_in",
+  "tiktok_service/permissions",
+]);
 const elsewhere = (id: string, step: string) =>
   id !== "instagram" && id !== "instagram_service"
     ? NO_ADDRESS.has(step) || id === "bank_statement" || UNSAID.has(`${id}/${step}`)
@@ -155,6 +161,7 @@ describe("every connection's walk", () => {
     const at = (id: WalkId, step: string) =>
       GUIDE_DATA[id].steps.find((s) => s.id === step)?.place.address;
     expect(at("tiktok_ads", "sign_in")).toBeUndefined();
+    expect(at("tiktok_service", "sign_in")).toBeUndefined();
     expect(at("google_ads", "sign_in")).toBeDefined();
   });
 
