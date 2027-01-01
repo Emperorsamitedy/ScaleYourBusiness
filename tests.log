@@ -1,0 +1,57 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/marketing/plan.test.ts (54 tests) 71ms
+ ✓ messages/catalogue.test.ts (22 tests) 15292ms
+     ✓ parses every message as ICU  2353ms
+     ✓ gives every translation English's placeholders and tags, no more and no fewer  1528ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  1718ms
+     ✓ leaves no longer sentence word for word in English  558ms
+     ✓ formats every message in every language without an error  4562ms
+     ✓ has no digit or currency sign typed into any message  1040ms
+     ✓ uses each language's term wherever English uses the glossary's  923ms
+     ✓ has no en dash in any language  886ms
+     ✓ has no em dash either, but for the one Russian needs  719ms
+     ✓ ends no button's label with an arrow (ux-spec §2)  748ms
+ ✓ lib/economics/unit-economics.test.ts (36 tests) 1873ms
+stdout | lib/care/care.test.ts > P3-40b — internal accounts stay out of customer evidence > the ops funnel and cost view leave the internal account out
+{"at":"2027-01-01T20:36:59.731Z","event":"llm_call","workload":"interviewer","account_id":"25e36e24-12bc-4548-a903-06b415636ee3","model":"claude-sonnet-5","duration_ms":1000,"input_tokens":100,"output_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.01}
+
+ ✓ lib/care/care.test.ts (21 tests) 711ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 84ms
+ ✓ lib/care/review.test.ts (12 tests) 1232ms
+ ✓ lib/report/share.test.ts (15 tests) 1219ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"a77fc235-abdf-4076-b2c8-d06069124551","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"2055b136-968b-4c06-89ca-03b2bff90a5d","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"d72fd798-968e-452b-9e32-e346447971c0","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 308ms
+ ✓ lib/validation/rules.test.ts (21 tests) 718ms
+ ✓ lib/intake/own-answer.db.test.ts (32 tests) 2512ms
+ ✓ lib/marketing/own-words.test.ts (25 tests) 97ms
+ ✓ lib/intake/nearest.db.test.ts (13 tests) 1919ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 143ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 15ms
+ ✓ lib/report/own-words.test.ts (10 tests) 31ms
+ ✓ lib/core/own-words.test.ts (16 tests) 6ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 13700ms
+ ✓ lib/diagnosis/own-words.test.ts (9 tests) 5ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 41ms
+ ✓ lib/care/chart-view.test.ts (8 tests) 8ms
+ ✓ lib/economics/how-often.test.ts (7 tests) 7ms
+ ✓ lib/care/goal-words.test.ts (3 tests) 14ms
+ ✓ lib/care/horizon.test.ts (4 tests) 6ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 11ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/care/watch-words.test.ts (2 tests) 2ms
+
+ Test Files  26 passed (26)
+      Tests  502 passed (502)
+   Start at  20:36:35
+   Duration  67.39s (transform 6.07s, setup 0ms, import 24.66s, tests 40.03s, environment 1ms)
+
