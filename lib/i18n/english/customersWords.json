@@ -1,0 +1,173 @@
+{
+  "customersWords": {
+    "join": "{first} {then}",
+    "semi": "{first}; {then}",
+    "sentence": "{text}.",
+    "segment": {
+      "label": {
+        "lapsed": "Customers who stopped buying",
+        "lapsing": "Customers not seen lately",
+        "new": "New customers",
+        "vip": "Best customers",
+        "abandoned_cart": "Shoppers who left a cart",
+        "today_righted": "Put right",
+        "today_second": "Came once",
+        "today_late": "Later than usual",
+        "today_thanks": "Worth a thank-you"
+      },
+      "all": "every segment",
+      "evidence": {
+        "lapsed": "stopped buying = last purchase (or activity) more than {days} days before {date}",
+        "lapsing": "not seen lately = last purchase between {from} and {to} days ago",
+        "new": "new = first seen within {days} days with at most one order",
+        "vip": "VIP = {orders}+ orders, or {floor}",
+        "vipFew": "fewer than {min} contacts carry a spend figure, so only the order count counts",
+        "vipFloor": "top {share} of spend in {currency} starts at {amount} minor units",
+        "match": "{matched} of {all} contacts match; {emailable} hold explicit email consent and no suppression (rule {rule}), {noConsent} lack consent, {noEmail} have no address, {suppressed} are suppressed"
+      }
+    },
+    "skip": {
+      "line": "{segment}: {reason}",
+      "watching": "I'm watching until {date}, and I propose nothing before then.",
+      "posture": "your own answer on customer consent ({question}) was \"no consent\": outbound email stays off until your data says otherwise",
+      "alreadyToday": "already proposed today",
+      "alreadyMonth": "already proposed this month",
+      "cartRecent": "everyone who left a cart this week and said yes to email was already proposed a reminder in the last {days} days",
+      "noCart": "no contact who said yes to email left a cart in the last week",
+      "nobody": "nobody is in this segment",
+      "noConsent": "{count} in the segment, none with explicit email consent: nothing to send to",
+      "declined": "you've declined customer email {count} times: I've stopped proposing it"
+    },
+    "campaign": {
+      "fallback": "campaign",
+      "summary": {
+        "winback": "{count, plural, one {Win back {n} customer who stopped buying and said yes to email} other {Win back {n} customers who stopped buying and said yes to email}}",
+        "winbackEarlier": "{count, plural, one {Win back {n} lapsed customer who said yes to email} other {Win back {n} lapsed customers who said yes to email}}",
+        "vip": "{count, plural, one {Thank your {n} best customer} other {Thank your {n} best customers}}",
+        "cart": "{count, plural, one {Remind {n} shopper who left a cart this week and said yes to email} other {Remind {n} shoppers who left a cart this week and said yes to email}}"
+      },
+      "case": {
+        "winbackBase": "Some of them come back; the readback counts the orders that follow.",
+        "downside": "Nobody answers, and a few unsubscribe (honoured immediately and permanently).",
+        "winbackUpside": "They start buying again. Your records hold {count, plural, one {{n} order} other {{n} orders}} from them so far.",
+        "winbackUpsideUnknown": "They start buying again. How many orders they placed before is not in your records.",
+        "winbackUpsideEarlier": "A lapsed customer is cheaper to win back than a stranger is to win."
+      },
+      "today": {
+        "righted": "{count, plural, one {Write to # customer whose problem was answered} other {Write to # customers whose problem was answered}}",
+        "second": "{count, plural, one {Invite # customer who came once} other {Invite # customers who came once}}",
+        "late": "{count, plural, one {Write to # regular who is later than usual} other {Write to # regulars who are later than usual}}",
+        "thanks": "{count, plural, one {Thank # of your best customers} other {Thank # of your best customers}}"
+      }
+    },
+    "compliance": {
+      "atSend": {
+        "address": "the sending address",
+        "unsubscribe": "each recipient's own unsubscribe link"
+      },
+      "ask": { "name": "Add your business name", "postal": "Add your postal address" },
+      "gap": {
+        "name": "the business's name",
+        "postal_address": "the business's postal address",
+        "because": "{words} ({why})",
+        "disclosure": "the AI disclosure line (ScaleX, everywhere)"
+      },
+      "noCountry": "the business's country isn't known, so its email rules aren't either",
+      "noRules": "ScaleX doesn't yet know the email marketing rules for {country}: nothing is sent there",
+      "regime": {
+        "eu_gdpr": "EU/EEA",
+        "uk_pecr": "UK",
+        "us_can_spam": "United States",
+        "ca_casl": "Canada",
+        "au_spam_act": "Australia"
+      }
+    },
+    "gate": {
+      "stopped": "Everything is stopped (the emergency stop is on). Nothing sends until you resume.",
+      "no_mode_decision": "There's no decision yet on how I work with your business, so nothing sends.",
+      "watching": "I'm watching your business, not changing it, so nothing sends until the watch ends.",
+      "labelled_undoable": "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
+      "not_connected": "Campaign email isn't connected. Connect it on Connected platforms first.",
+      "outbound_off": "Your own answer on customer consent was \"no consent\", so outbound email is off until your data says otherwise.",
+      "email_not_set_up": "Email isn't set up yet: ScaleX's sending key or its public web address is missing, so there's nowhere for an unsubscribe link to point.",
+      "no_draft": "There's no email drafted for this campaign yet.",
+      "draft_not_approved": "You haven't approved the email itself yet.",
+      "draft_changed": "The email changed after you approved it. Approve it again as it is now before it sends.",
+      "draft_incomplete": "The email is missing its unsubscribe slot or its AI disclosure, so it can't be sent as approved.",
+      "law_review_missing": "Nobody has reviewed the email-law rules against current law yet, so no campaign sends.",
+      "law_review_stale": "The email-law rules changed after their last review ({date}), so that review no longer covers them and no campaign sends until they are reviewed again.",
+      "first_campaign_unreviewed": "This is your first campaign, so a person at ScaleX reads it before it goes out. Campaigns share ScaleX's sending address, and this keeps it trusted for everyone. It sends once that review is recorded.",
+      "real_sends_off": "{label} is switched off for now. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
+      "real_sends_label": "Campaign email",
+      "list_lapsed": "This list is more than a week old, so it isn't sent. Anyone still due is on today's list.",
+      "ladder_off": "Lex only watches campaign email for now. Raise it on What Lex may do first."
+    },
+    "send": {
+      "sent": "Sent. Every recipient was checked again at the moment it went.",
+      "unfinished": "The send didn't finish.",
+      "reclaimed": "The send stopped without finishing. Anyone not yet emailed goes out on the next run; anyone it may have reached stays unconfirmed and is never emailed again.",
+      "stillApproved": "Nothing was sent; this stays approved."
+    },
+    "readback": {
+      "recipients": "{count, plural, one {{n} recipient} other {{n} recipients}}",
+      "comparisonCustomers": "{count, plural, one {{n} comparison customer} other {{n} comparison customers}}",
+      "harm": "{recipients} unsubscribed or marked it as spam ({unsubscribed} unsubscribed, {complained} complained) of {sent} sent, {rate}, backfired at {harmRate} with at least {harmMin} people, or any complaints at {complaintRate} or more",
+      "nothingSent": "nothing was sent: nothing to measure",
+      "bought": "bought again since: {returned} of {measured} measured recipients ({rate})",
+      "noExport": "no customer export covering them has come in at least {days} days after the email: import one and the verdict becomes possible",
+      "noExportOf": "no customer export covering them has come in at least {days} days after the email of {date}: import one and the verdict becomes possible",
+      "fewMeasured": "{recipients} measured by a customer export at least {days} days after the email: the verdict needs {min}",
+      "canEver": "only {recipients} can ever be measured ({erased} erased): the verdict needs {min}",
+      "compared": "{bought}, against {returned} of {measured} {group} I couldn't email ({rate}): {lift} points (helped at {helped}, backfired at {backfired})",
+      "group": { "winback": "past customers", "vip": "best customers" },
+      "notRandom": "not randomised: the comparison group never said yes to email, so they differ in more than the email",
+      "uncontrolledBase": "{customers} measured: the comparison needs {min}",
+      "nobodyBought": "nobody bought again, so no comparison could make it a gain ({uncontrolled})",
+      "nextExport": "{uncontrolled}; the next export can measure the rest",
+      "uncontrolled": "uncontrolled: {uncontrolled}, so I can't say the email caused it; a lift alone is never \"helped\""
+    },
+    "measured": {
+      "delivery": "delivery, bounces and spam reports from the email service",
+      "unsubscribes": "unsubscribes from the links in each email",
+      "purchasesOf": "purchases from your customer export of {date}",
+      "purchasesNext": "purchases from your next customer export, once it comes in",
+      "notDelivery": "delivery and spam reports (the email service's webhook isn't set up yet)",
+      "opens": "opens (that needs tracking, which needs its own consent, and Apple Mail reports opens nobody made)",
+      "replies": "replies, which go straight to you",
+      "repliesAt": "replies, which go straight to you at {address}",
+      "sentence": "I counted {counted}; I don't count {notCounted}.",
+      "sentenceControlled": "I counted {counted}; I don't count {notCounted}, and the customers I compare against never said yes to email, so the comparison isn't a controlled test."
+    },
+    "error": {
+      "signIn": "importing, erasing or proposing needs you signed in",
+      "server": "something went wrong on our side",
+      "csvStatement": "csv and statement are required",
+      "status": "status must be one of {values}",
+      "required": "{field} is required",
+      "requiredMany": "{fields} are required",
+      "action": "action must be {actions}",
+      "noFields": "a contact needs at least an email, a name or a phone",
+      "provenance": "consent needs its provenance: how was it obtained?",
+      "suppressed": "that address is permanently suppressed ({reason}): it cannot be re-added",
+      "duplicate": "a contact with that email already exists",
+      "noContact": "no such contact",
+      "noConversation": "no such conversation",
+      "noTicket": "no such ticket",
+      "attestation": "an import needs your attestation: what did these contacts consent to, and how?",
+      "tooLarge": "that file is too large for one import: split it",
+      "noRows": "the CSV needs a header row and at least one contact",
+      "maxRows": "one import takes up to {max} rows: split the file",
+      "noColumns": "no usable columns found: the header needs at least one of: {columns}",
+      "currency": "the file has a spent column: say which currency it is in (three letters, e.g. {example})",
+      "noProposal": "no such proposal",
+      "notEmail": "this proposal isn't a customer email",
+      "draftNotApproved": "only an approved campaign is drafted: this one is {status}",
+      "notStored": "the draft could not be stored",
+      "noProfile": "no such profile",
+      "noCampaign": "no such campaign",
+      "sendNotApproved": "only an approved campaign is sent: this one is {status}",
+      "subject": "the subject line must be one line of at most {max} characters",
+      "changed": "the email changed since you opened it: read it again as it is now, then approve"
+    }
+  }
+}

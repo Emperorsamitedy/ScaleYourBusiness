@@ -11,12 +11,15 @@
 // "Not sure" is the same control in a dashed tile, set
 // apart from the choices: it records an explicit unknown (rule 5).
 //
+// A word is never cut in two: where the longest one would not fit, a row
+// holds fewer tiles (--tile-word, app/intake.css).
+//
 // The design prints help lines under each label ("post, letterbox"). The
 // bank's vocabularies are bare codes with no help text, so none is drawn;
 // `help` renders only when a caller has a real one.
 
 import { forwardRef } from "react";
-import { optionColumns } from "../record";
+import { longestWordEm, optionColumns } from "../record";
 import { FindChoice } from "./Find";
 
 export interface RowSpec {
@@ -75,10 +78,15 @@ export function OptionRows({
     <FindChoice choices={rows}>
       {(shown) => (
         <div
-          className="ix-opts"
+          className={keyed ? "ix-opts" : "ix-opts keyless"}
           role="group"
           aria-labelledby={labelledBy}
-          style={{ "--cols": optionColumns(rows.length) } as React.CSSProperties}
+          style={
+            {
+              "--cols": optionColumns(rows.length),
+              "--tile-word": `${longestWordEm(rows.map((r) => r.label))}em`,
+            } as React.CSSProperties
+          }
         >
           {shown.map((row, i) => (
             <OptionRow

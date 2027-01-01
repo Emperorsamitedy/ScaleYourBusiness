@@ -6,22 +6,26 @@
 // L-2 is what it still says (components/intake/record.test.ts).
 
 import { useCallback } from "react";
-import { createTranslator, useLocale, useTranslations } from "next-intl";
-import en from "@/messages/en.json";
+import { useLocale, useTranslations } from "next-intl";
+import { englishAt, knowEnglish } from "@/lib/i18n/english";
+import intakeError from "@/lib/i18n/english/intake.error.json";
+import intakeTapeName from "@/lib/i18n/english/intake.tape.name.json";
 import type { AppLocale } from "@/lib/i18n/locales";
 import { isAppLocale } from "@/lib/i18n/locales";
+import { englishTr } from "@/lib/i18n/tr";
 
 /** A plain translator over the "intake" namespace: key → text. */
 export type Tr = (key: string, values?: Record<string, string | number>) => string;
 
-const english = createTranslator({ locale: "en", messages: en, namespace: "intake" });
+knowEnglish(intakeError, intakeTapeName);
 
 /** English, from messages/en.json — the default every helper falls back to. */
-export const EN_TR: Tr = (key, values) =>
-  (english as unknown as (k: string, v?: Record<string, string | number>) => string)(key, values);
+export const EN_TR: Tr = englishTr("intake");
 
 /** The refusal codes the catalogue words (intake.error.*): anything else falls back to a general line. */
-export const INTAKE_ERROR_CODES: ReadonlySet<string> = new Set(Object.keys(en.intake.error));
+export const INTAKE_ERROR_CODES: ReadonlySet<string> = new Set(
+  Object.keys(englishAt("intake.error") ?? {}),
+);
 
 /**
  * The catalogue key of a fact's short name in the tape, "costs.<id>.cadence" →
@@ -30,8 +34,8 @@ export const INTAKE_ERROR_CODES: ReadonlySet<string> = new Set(Object.keys(en.in
 export function tapeNameKey(factKey: string): string | null {
   const segs = factKey.split(".").filter((s) => !/^[0-9a-f]{8}-[0-9a-f-]{27}$/.test(s));
   const [group = "", name = "list"] = segs;
-  const names = (en.intake.tape.name as Record<string, Record<string, string>>)[group];
-  return segs.length <= 2 && names && name in names ? `tape.name.${group}.${name}` : null;
+  const known = englishAt(`intake.tape.name.${group}.${name}`) !== undefined;
+  return segs.length <= 2 && known ? `tape.name.${group}.${name}` : null;
 }
 
 /**

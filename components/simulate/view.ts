@@ -20,6 +20,7 @@ import { minorUnitExponent } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
+import { UNSAID } from "../../lib/simulate/words";
 import { englishTr } from "../../lib/i18n/tr";
 import type { Basis } from "../report/basis";
 
@@ -188,8 +189,9 @@ export interface PlanGap {
  */
 export function planGaps(x: SimInputs): PlanGap[] {
   const out: PlanGap[] = [];
-  if (marginInput(x.margin).range === null) out.push({ key: "margin", href: "/intake?ask=5.3a" });
-  if (orderValueInput(x.aov).range === null) {
+  if (marginInput(x.margin, UNSAID).range === null)
+    out.push({ key: "margin", href: "/intake?ask=5.3a" });
+  if (orderValueInput(x.aov, UNSAID).range === null) {
     // It is revenue ÷ orders: with the orders known, the revenue is what's missing.
     if (x.site.stated_orders_monthly === null) {
       out.push({ key: "orders", href: "/intake?ask=4.1b" });

@@ -11,6 +11,11 @@
 // What each writer writes is pinned to the catalogue's English in
 // title-words.test.ts. Server only: it holds every catalogue.
 
+import { knowEnglish } from "../i18n/english";
+import queueWords from "../i18n/english/queueWords.json";
+import pipelineStageInline from "../i18n/english/pipeline.stageInline.json";
+import customersWords from "../i18n/english/customersWords.json";
+import siteWords from "../i18n/english/siteWords.json";
 import { platformName } from "../content/shown-words";
 import { sayer } from "../crm/say";
 import { dayMonthYear, intlNumber } from "../i18n/format";
@@ -24,6 +29,8 @@ import { dayAgain, matchStored, moneyAgain, plainValue, readStored } from "../i1
 import { englishStock } from "../stock/words";
 import { knowledgeSummaryWords } from "../support-desk/words";
 import { clockIn, logWords, weekdayList } from "../watch/words";
+
+knowEnglish(queueWords, pipelineStageInline, customersWords, siteWords);
 
 /** Placeholders a title could split two ways, held to what the writers put there. */
 const SHAPES = {

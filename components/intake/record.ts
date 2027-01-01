@@ -719,6 +719,40 @@ export function optionColumns(n: number): number {
   return 3;
 }
 
+const NARROW_LETTER = /[\p{Mn}iíìîïjltfrI1.,:;'’!|()[\]]/u;
+const WIDE_LETTER = /[mwMWæœÆŒ@%&жмфшщыюДЖМФШЩЫЮ]/u;
+// Archivo has no Cyrillic, so the device's own face stands in: it runs wider.
+const CYRILLIC = /\p{Script=Cyrillic}/u;
+const SQUARE_LETTER = /[\p{Script=Han}\u3000-\u303f\uff00-\uffef]/u;
+
+/**
+ * Pure: about how wide the longest word of these names is, in ems of the
+ * tiles' own face. A tile is never narrower than this, so no word is cut in
+ * two: a row holds fewer tiles instead (app/intake.css). A name may turn to a
+ * new line at a space, after a hyphen, and between Chinese characters.
+ */
+export function longestWordEm(labels: readonly string[]): number {
+  const wide = (c: string) =>
+    NARROW_LETTER.test(c)
+      ? 0.38
+      : WIDE_LETTER.test(c)
+        ? 0.95
+        : /\p{Lu}|\p{N}/u.test(c)
+          ? 0.72
+          : 0.6;
+  let most = 0;
+  for (const label of labels) {
+    for (const word of label.split(/\s+|(?<=[-–—])/u)) {
+      let run = 0;
+      for (const c of word) {
+        run = SQUARE_LETTER.test(c) ? 1 : run + wide(c) * (CYRILLIC.test(c) ? 1.15 : 1);
+        most = Math.max(most, run);
+      }
+    }
+  }
+  return Math.ceil(most * 10) / 10;
+}
+
 /** The closing card gives completeness as a word, never a percentage. */
 export const completenessWord = (overall: number): "good" | "moderate" | "low" =>
   overall >= 0.7 ? "good" : overall >= 0.4 ? "moderate" : "low";
