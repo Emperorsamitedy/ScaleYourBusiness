@@ -6985,6 +6985,7 @@
     },
     "pickN": "选择 {count} 个选项，并排比较。",
     "pickOne": "再选一个选项，即可并排比较。",
+    "numbers": "查看数字",
     "side": {
       "label": "{days} 天内",
       "title": "每个选项可能带来什么",
@@ -7006,7 +7007,6 @@
       "needs": "需要 {list}"
     },
     "headNone": "{total} 个营销活动想法中，还没有一个可以测算",
-    "headSome": "{total} 个营销活动想法中，有 {priced} 个可以测算",
     "whisker": {
       "caption": "预期利润，从低到高 · 方块表示最坏情况",
       "currencies": "这些选项使用不止一种货币，所以不能共用一条坐标轴。我不会在货币之间换算。",
@@ -7104,7 +7104,6 @@
       "assumption": "这些区间假设：价格每变动 {one}，{kind, select, service {预约数} other {销量}}会反向变动 {low} 到 {high}：这是针对您这类企业的规划假设，不是测量结果。盈亏平衡点不做任何假设。",
       "profitTitle": "每个价格的分布范围",
       "caption": "利润变化（{period}），从低到高 · 方块表示最坏情况",
-      "cantDraw": "暂时还画不出利润：需要知道交付一{kind, select, service {次预约} other {笔销售}}的成本。<link>添加</link>。",
       "pickChange": "选择一个价格变化，看看它的影响。",
       "refused": "未模拟：{why}。",
       "unreadable": "这不是我能读懂的价格。",
@@ -7133,9 +7132,20 @@
         "costUnknown": "交付成本未知"
       },
       "perOrder": "单件成本中未包括：{list}。{count, plural, other {这些费用}}按订单而不是按件支付，而一个订单可以包含多件。如果一笔销售就是一个订单，涨价可能比显示的多少掉几笔销售，降价则需要多卖几笔。",
-      "head": {
-        "lose": "{price} 在流失少于 {count} 笔{kind, select, service {预约} other {销售}}时划算",
-        "win": "{price} 在多赢得超过 {count} 笔{kind, select, service {预约} other {销售}}时划算"
+      "first": {
+        "sure": "先做这个：把 {name} 的价格从 {price} 改为 {next}",
+        "maybe": "值得一试：把 {name} 的价格从 {price} 改为 {next}",
+        "keep": "{name} 保持 {price} 不变",
+        "missing": "我可以为 {name} 找到最赚钱的价格",
+        "keepWhy": "我试算了从 {low} 到 {high} 的所有价格，没有哪个看起来能让您明显多赚。",
+        "need": "我需要先知道：",
+        "needs": {
+          "unit_cost": "{kind, select, service {每次服务的成本} other {每件的成本}}",
+          "volume": "{kind, select, service {您的预约} other {您每月卖出多少}}"
+        },
+        "assumed": "客户对新价格的反应，是我按您这类企业做的假设，还没有人实际测量过。",
+        "most": "在您出售的所有项目中，这一项改价最有可能多赚。",
+        "compare": "与其他价格比较"
       }
     },
     "adsMeasured": "{name} · 最近 {window} 天中有 {days} 天有测量数据",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "估计",
       "STATED": "由您提供",
       "ASSUMED": "假设"
+    },
+    "first": {
+      "plan": {
+        "sure": "先做这个：{title}",
+        "maybe": "值得先试试：{title}",
+        "none": "目前我能试算的方案里，没有哪个看起来能让您多赚"
+      },
+      "ofThese": "其中收益最高"
+    },
+    "plain": {
+      "more": "{period}预计能让您多赚 {amount}。",
+      "either": "{period}可能多赚 {gain}，也可能少赚 {loss}。",
+      "less": "{period}预计会少赚 {amount}。",
+      "same": "您的利润几乎不会变化。",
+      "missing": "我还说不准它能让您赚多少。",
+      "days": "未来 {days} 天"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "无论涨价还是降价，客户对这次调整的反应都如区间所示，其间其他一切不变。",
       "bandSource": "这是针对这类企业的规划假设，不是测量结果：还没有人测量过您的客户对价格调整的反应",
       "assumeFits": "额外的预约能排进预约簿。",
-      "assumeFitsSource": "您还没有告诉我您每周的接待能力，所以我无法把增量限制在您的空余容量内",
-      "headPick": "为 {name} 选择一个价格调整，看看它在流失多少的情况下仍然划算。",
-      "headNoPrice": "您的资料中还没有 {name} 的价格。"
+      "assumeFitsSource": "您还没有告诉我您每周的接待能力，所以我无法把增量限制在您的空余容量内"
     },
     "items": {
       "observed": "根据您已连接的账户测量",

@@ -7,11 +7,11 @@ import { minorUnitExponent } from "../../lib/core/money";
 import type {
   BreakEven,
   PriceChange,
-  PriceComparison,
   PriceItemRaw,
   PricingInputs,
 } from "../../lib/simulate/pricing";
 import { PRICING, changeKey } from "../../lib/simulate/pricing";
+import type { FirstPrice } from "../../lib/simulate/first";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
@@ -91,23 +91,28 @@ export interface BreakEvenView {
 const lostCount = (units: number) => Math.max(1, Math.ceil(units - 1e-9));
 const wonCount = (units: number) => Math.floor(units + 1e-9);
 
-/**
- * Pure: the page's title, short: the first rise's break-even by its new
- * price ("€35.70 pays if you lose fewer than 49 sales"). Null where there is
- * no count to say; the full sentence (lib's pricingHeadline) then stands.
- */
-export function shortHeadline(cmp: PriceComparison, w: SimWords = ENGLISH_SIM()): string | null {
-  const first =
-    cmp.results.find((r) => r.share > 0 && r.breakeven.status === "lose") ?? cmp.results[0];
-  if (!first) return null;
-  const be = first.breakeven;
-  if ((be.status !== "lose" && be.status !== "win") || be.units === null) return null;
-  const count = be.status === "lose" ? lostCount(be.units) : wonCount(be.units);
-  return P(w.tr)(`head.${be.status}`, {
-    price: moneyText(first.new_price_minor, first.currency, w.locale),
-    count: num(count, 0, w.locale),
-    kind: cmp.item.kind,
-  });
+/** Pure: a price as the exact-price field takes it: "37.40", with the reader's own comma. */
+export function minorToExact(minor: number, currency: string, locale: AppLocale = "en"): string {
+  const places = minorUnitExponent(currency);
+  const text = (minor / 10 ** places).toFixed(places).replace(/\.0+$/, "");
+  const comma = new Intl.NumberFormat(intlTag(locale)).format(1.5).includes(",");
+  return comma ? text.replace(".", ",") : text;
+}
+
+/** Pure: the page's one line: what to charge, or what is missing before I can say. */
+export function priceTitle(
+  best: FirstPrice | null,
+  item: PriceItemRaw,
+  w: SimWords = ENGLISH_SIM(),
+): string {
+  const t = P(w.tr);
+  if (!best || !item.price) return t("noPrice", { name: item.name });
+  const money = (minor: number) => moneyText(minor, item.currency, w.locale);
+  const price = money(item.price.amount_minor);
+  if (best.status === "missing") return t("first.missing", { name: item.name });
+  if (best.status === "keep") return t("first.keep", { name: item.name, price });
+  const next = money(best.result.new_price_minor);
+  return t(`first.${best.status}`, { name: item.name, next, price });
 }
 
 /** Pure: the break-even as a side-by-side cell. A gap is a flag, never a number. */

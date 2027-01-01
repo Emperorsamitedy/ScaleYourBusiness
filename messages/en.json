@@ -6985,6 +6985,7 @@
     },
     "pickN": "Pick {count} options to compare them side by side.",
     "pickOne": "Pick one more option to compare them side by side.",
+    "numbers": "Show the numbers",
     "side": {
       "label": "Over {days} days",
       "title": "What each could bring",
@@ -7006,7 +7007,6 @@
       "needs": "needs {list}"
     },
     "headNone": "None of your {total} campaign ideas can be priced yet",
-    "headSome": "{priced} of your {total} campaign ideas can be priced",
     "whisker": {
       "caption": "Expected profit, low to high · the square is the worst case",
       "currencies": "The options are in more than one currency, so they can’t share one axis. I don’t convert between currencies.",
@@ -7104,7 +7104,6 @@
       "assumption": "The ranges assume that for each {one} on the price, {low} to {high} of {kind, select, service {bookings} other {sales}} move the other way: a planning assumption for your kind of business, not a measurement. The break-even assumes nothing.",
       "profitTitle": "The spread of each price",
       "caption": "Profit change {period}, low to high · the square is the worst case",
-      "cantDraw": "Profit can’t be drawn yet: it needs what one {kind, select, service {booking} other {sale}} costs you to deliver. <link>Add it</link>.",
       "pickChange": "Pick a price change to see what it does.",
       "refused": "Not simulated: {why}.",
       "unreadable": "That isn't a price I can read.",
@@ -7133,9 +7132,20 @@
         "costUnknown": "cost to deliver not known"
       },
       "perOrder": "Not in the cost of one: {list}. You pay {count, plural, one {it} other {them}} per order, not per piece, and an order can hold several pieces. Where one sale is one order, a rise can lose a few more sales than shown, and a cut needs a few more.",
-      "head": {
-        "lose": "{price} pays if you lose fewer than {count} {kind, select, service {bookings} other {sales}}",
-        "win": "{price} pays if you gain more than {count} {kind, select, service {bookings} other {sales}}"
+      "first": {
+        "sure": "Do this first: charge {next} for {name} instead of {price}",
+        "maybe": "Worth a try: charge {next} for {name} instead of {price}",
+        "keep": "Leave {name} at {price}",
+        "missing": "I can find the price of {name} that earns you the most",
+        "keepWhy": "I worked out every price from {low} to {high}, and none looks likely to earn you clearly more.",
+        "need": "First I need to know:",
+        "needs": {
+          "unit_cost": "{kind, select, service {what one visit costs you} other {what one costs you}}",
+          "volume": "{kind, select, service {your bookings} other {how many you sell a month}}"
+        },
+        "assumed": "How your customers react to a new price is my assumption for a business like yours. Nobody has measured it yet.",
+        "most": "Of everything you sell, this has the most to gain from a new price.",
+        "compare": "Compare it with other prices"
       }
     },
     "adsMeasured": "{name} · measured on {days} of the last {window} days",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "estimate",
       "STATED": "from you",
       "ASSUMED": "assumed"
+    },
+    "first": {
+      "plan": {
+        "sure": "Do this first: {title}",
+        "maybe": "Worth a try first: {title}",
+        "none": "Nothing I can try looks likely to earn you more right now"
+      },
+      "ofThese": "Earns the most of these"
+    },
+    "plain": {
+      "more": "It should bring you {amount} more profit {period}.",
+      "either": "It could bring you {gain} more profit {period}, or leave you with {loss} less.",
+      "less": "It would likely cost you {amount} of profit {period}.",
+      "same": "It would hardly change your profit.",
+      "missing": "I can't say yet what it would earn you.",
+      "days": "in the next {days} days"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "Customers answer this change as the band says, for a rise or a cut alike, and nothing else changes in the meantime.",
       "bandSource": "a planning assumption for this kind of business, not a measurement: nobody has measured how your customers answer a price change yet",
       "assumeFits": "Extra bookings fit in the book.",
-      "assumeFitsSource": "you haven't told me your weekly capacity, so I can't hold the gain to the room you have",
-      "headPick": "Pick a price change for {name} to see what it can lose and still pay.",
-      "headNoPrice": "{name} has no price on your profile yet."
+      "assumeFitsSource": "you haven't told me your weekly capacity, so I can't hold the gain to the room you have"
     },
     "items": {
       "observed": "measured from your connected account",

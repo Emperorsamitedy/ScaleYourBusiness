@@ -9,7 +9,7 @@ import { full } from "./fixtures";
 import type { OptionResult, SimOption } from "./model";
 import { compareOptions, simulateOption } from "./model";
 import type { PriceItemRaw } from "./pricing";
-import { breakEven, comparePrices, pricingHeadline, simulatePrice } from "./pricing";
+import { breakEven, comparePrices, simulatePrice } from "./pricing";
 import { serviceItems } from "./pricing-items";
 import type { SimText } from "./words";
 import { SIM_WORDS, englishSimText } from "./words";
@@ -107,7 +107,6 @@ describe("every sentence goes through the translator", () => {
     }
     const cmp = comparePrices(mug(), [{ kind: "share", share: 0.5 }], "shop", german);
     expect(cmp.refused[0]!.why).toBe(`[pricing.refuse.tooBig {"share":"30${NB}%"}]`);
-    expect(pricingHeadline({ ...cmp, results: [] }, german)).toMatch(/^\[pricing\.headPick /);
     const [cut] = serviceItems(
       {
         rows: [{ service: "Cut", status: "completed", price_minor: 3000, currency: "EUR" }],

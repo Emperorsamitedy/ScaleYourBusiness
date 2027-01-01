@@ -6985,6 +6985,7 @@
     },
     "pickN": "Elija {count} opciones para compararlas una al lado de otra.",
     "pickOne": "Elija una opción más para compararlas una al lado de otra.",
+    "numbers": "Mostrar los números",
     "side": {
       "label": "En {days} días",
       "title": "Lo que podría aportar cada una",
@@ -7006,7 +7007,6 @@
       "needs": "necesita {list}"
     },
     "headNone": "Ninguna de sus {total} ideas de campaña se puede calcular aún",
-    "headSome": "{priced} de sus {total} ideas de campaña se pueden calcular",
     "whisker": {
       "caption": "Beneficio esperado, de menor a mayor · el cuadrado es el peor caso",
       "currencies": "Las opciones están en más de una moneda, así que no pueden compartir un mismo eje; no convierto entre monedas.",
@@ -7104,7 +7104,6 @@
       "assumption": "Los rangos suponen que, por cada {one} de precio, entre {low} y {high} de las {kind, select, service {reservas} other {ventas}} van en sentido contrario: un supuesto de planificación para su tipo de negocio, no una medición. El punto de equilibrio no supone nada.",
       "profitTitle": "La horquilla de cada precio",
       "caption": "Cambio en el beneficio {period}, de menor a mayor · el cuadrado es el peor caso",
-      "cantDraw": "Todavía no puedo dibujar el beneficio: necesito saber lo que le cuesta entregar {kind, select, service {una reserva} other {una venta}}. <link>Añádalo</link>.",
       "pickChange": "Elija un cambio de precio para ver qué supone.",
       "refused": "Sin simular: {why}.",
       "unreadable": "Eso no es un precio que yo pueda leer.",
@@ -7133,9 +7132,20 @@
         "costUnknown": "coste de entrega desconocido"
       },
       "perOrder": "No incluido en el coste de una unidad: {list}. {count, plural, one {Lo paga} many {Los paga} other {Los paga}} por pedido, no por unidad, y un pedido puede incluir varias unidades. Donde una venta es un pedido, una subida puede perder algunas ventas más de las indicadas, y una bajada necesita algunas más.",
-      "head": {
-        "lose": "{price} compensa si pierde menos de {count} {kind, select, service {reservas} other {ventas}}",
-        "win": "{price} compensa si gana más de {count} {kind, select, service {reservas} other {ventas}}"
+      "first": {
+        "sure": "Haga esto primero: cobre {next} por {name} en lugar de {price}",
+        "maybe": "Vale la pena probar: cobre {next} por {name} en lugar de {price}",
+        "keep": "Deje {name} a {price}",
+        "missing": "Puedo encontrar el precio de {name} que más le da",
+        "keepWhy": "He calculado todos los precios de {low} a {high} y ninguno parece darle claramente más.",
+        "need": "Primero necesito saber:",
+        "needs": {
+          "unit_cost": "{kind, select, service {cuánto le cuesta cada cita} other {cuánto le cuesta cada unidad}}",
+          "volume": "{kind, select, service {sus reservas} other {cuántas vende al mes}}"
+        },
+        "assumed": "Cómo reaccionan sus clientes a un precio nuevo es una suposición mía para un negocio como el suyo. Nadie lo ha medido todavía.",
+        "most": "De todo lo que vende, aquí es donde más puede ganar con un precio nuevo.",
+        "compare": "Compararlo con otros precios"
       }
     },
     "adsMeasured": "{name} · medida en {days} de los últimos {window} días",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "estimación",
       "STATED": "indicado por usted",
       "ASSUMED": "supuesto"
+    },
+    "first": {
+      "plan": {
+        "sure": "Haga esto primero: {title}",
+        "maybe": "Vale la pena probar primero: {title}",
+        "none": "Nada de lo que puedo probar parece darle más ahora mismo"
+      },
+      "ofThese": "Es lo que más da de todo esto"
+    },
+    "plain": {
+      "more": "Debería darle {amount} más de beneficio {period}.",
+      "either": "Podría darle {gain} más de beneficio {period}, o dejarle {loss} menos.",
+      "less": "Probablemente le costaría {amount} de beneficio {period}.",
+      "same": "Apenas cambiaría su beneficio.",
+      "missing": "Todavía no puedo decirle cuánto le daría.",
+      "days": "en los próximos {days} días"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "Los clientes responden a este cambio como indica la banda, tanto si es una subida como una bajada, y mientras tanto no cambia nada más.",
       "bandSource": "una hipótesis de planificación para este tipo de negocio, no una medición: nadie ha medido todavía cómo responden sus clientes a un cambio de precio",
       "assumeFits": "Las reservas adicionales caben en la agenda.",
-      "assumeFitsSource": "no me ha indicado su capacidad semanal, así que no puedo limitar la ganancia al hueco que tiene",
-      "headPick": "Elija un cambio de precio para {name} y verá cuánto puede perder sin dejar de compensar.",
-      "headNoPrice": "{name} todavía no tiene precio en su perfil."
+      "assumeFitsSource": "no me ha indicado su capacidad semanal, así que no puedo limitar la ganancia al hueco que tiene"
     },
     "items": {
       "observed": "medido en su cuenta conectada",

@@ -6985,6 +6985,7 @@
     },
     "pickN": "Válasszon {count} lehetőséget, hogy egymás mellett összehasonlítsa őket.",
     "pickOne": "Válasszon még egy lehetőséget, hogy egymás mellett összehasonlítsa őket.",
+    "numbers": "Mutassa a számokat",
     "side": {
       "label": "{days} nap alatt",
       "title": "Mit hozhatnak az egyes lehetőségek",
@@ -7006,7 +7007,6 @@
       "needs": "szükséges: {list}"
     },
     "headNone": "{total} kampányötletéből még egyik sem számszerűsíthető",
-    "headSome": "{total} kampányötletéből {priced} számszerűsíthető",
     "whisker": {
       "caption": "Várható nyereség, alacsonytól magasig · a négyzet a legrosszabb eset",
       "currencies": "A lehetőségek több pénznemben vannak, ezért nem osztozhatnak egy tengelyen. Pénznemek között nem váltok át.",
@@ -7104,7 +7104,6 @@
       "assumption": "A sávok azt feltételezik, hogy az ár minden {one} változására a {kind, select, service {foglalások} other {eladások}} {low}: {high} része az ellenkező irányba mozdul; ez tervezési feltételezés az Önéhez hasonló vállalkozásokra, nem mérés. A fedezeti pont semmit sem feltételez.",
       "profitTitle": "Az egyes árak szórása",
       "caption": "Nyereségváltozás {period}, alacsonytól magasig · a négyzet a legrosszabb eset",
-      "cantDraw": "A nyereség még nem rajzolható meg: ehhez tudni kell, mennyibe kerül Önnek egy {kind, select, service {foglalás} other {eladás}} teljesítése. <link>Adja meg</link>.",
       "pickChange": "Válasszon egy árváltozást, hogy lássa a hatását.",
       "refused": "Nincs szimulálva: {why}.",
       "unreadable": "Ezt az árat nem tudom értelmezni.",
@@ -7133,9 +7132,20 @@
         "costUnknown": "a teljesítés költsége nem ismert"
       },
       "perOrder": "Nem része az egy darabra jutó költségnek: {list}. {count, plural, one {Ezt} other {Ezeket}} rendelésenként fizeti, nem darabonként, és egy rendelésben több darab is lehet. Ahol egy eladás egy rendelés, ott egy áremelés valamivel több eladást veszíthet, mint amennyi látszik, egy árcsökkentéshez pedig valamivel több eladás kell.",
-      "head": {
-        "lose": "{price} megéri, ha {count} {kind, select, service {foglalásnál} other {eladásnál}} kevesebbet veszít",
-        "win": "{price} megéri, ha {count} {kind, select, service {foglalásnál} other {eladásnál}} többet nyer"
+      "first": {
+        "sure": "Ezt tegye meg először: {name} ára legyen {next} a mostani {price} helyett",
+        "maybe": "Érdemes kipróbálni: {name} ára legyen {next} a mostani {price} helyett",
+        "keep": "{name}: maradjon {price} az ára",
+        "missing": "Meg tudom keresni azt az árat, amely a legtöbbet hozza: {name}",
+        "keepWhy": "Minden árat kiszámoltam {low} és {high} között, és egyik sem hozna érezhetően többet Önnek.",
+        "need": "Ehhez először tudnom kell:",
+        "needs": {
+          "unit_cost": "{kind, select, service {mennyibe kerül Önnek egy alkalom} other {mennyibe kerül Önnek egy darab}}",
+          "volume": "{kind, select, service {a foglalásai} other {hány darabot ad el havonta}}"
+        },
+        "assumed": "Az, hogy az ügyfelei hogyan reagálnak egy új árra, az én feltevésem egy ilyen vállalkozásnál. Ezt még senki sem mérte meg.",
+        "most": "Mindabból, amit kínál, ennél hozhat a legtöbbet egy új ár.",
+        "compare": "Összevetem más árakkal"
       }
     },
     "adsMeasured": "{name} · az utolsó {window} napból {days} napon mérve",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "becslés",
       "STATED": "Öntől",
       "ASSUMED": "feltételezés"
+    },
+    "first": {
+      "plan": {
+        "sure": "Ezt tegye meg először: {title}",
+        "maybe": "Ezt érdemes először kipróbálni: {title}",
+        "none": "Most semmi sem tűnik olyannak, ami többet hozna Önnek"
+      },
+      "ofThese": "Ezek közül ez hozza a legtöbbet"
+    },
+    "plain": {
+      "more": "Ez várhatóan ennyivel több nyereséget hoz Önnek {period}: {amount}.",
+      "either": "Ez {period} akár {gain} többletnyereséget is hozhat, de az is lehet, hogy {loss} összeggel kevesebb marad.",
+      "less": "Ez várhatóan ennyivel csökkentené a nyereségét {period}: {amount}.",
+      "same": "Ez alig változtatna a nyereségén.",
+      "missing": "Azt még nem tudom megmondani, mennyit hozna Önnek.",
+      "days": "a következő {days} napban"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "Az ügyfelek úgy reagálnak erre a változásra, ahogy a sáv mutatja, emelésnél és csökkentésnél egyaránt, és közben semmi más nem változik.",
       "bandSource": "tervezési feltételezés az ilyen fajta vállalkozásokra, nem mérés: azt, hogyan reagálnak az ügyfelei egy árváltozásra, még senki sem mérte",
       "assumeFits": "A további foglalások beférnek a naptárba.",
-      "assumeFitsSource": "nem adta meg a heti kapacitását, így a nyereséget nem tudom a meglévő szabad helyekhez igazítani",
-      "headPick": "Válasszon egy árváltozást ehhez: {name}, hogy lássa, mennyit veszíthet úgy, hogy még megtérüljön.",
-      "headNoPrice": "{name}: még nincs ára a profilján."
+      "assumeFitsSource": "nem adta meg a heti kapacitását, így a nyereséget nem tudom a meglévő szabad helyekhez igazítani"
     },
     "items": {
       "observed": "az összekapcsolt fiókjából mérve",

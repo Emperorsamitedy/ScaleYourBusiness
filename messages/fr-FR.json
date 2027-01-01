@@ -6985,6 +6985,7 @@
     },
     "pickN": "Choisissez {count} options pour les comparer côte à côte.",
     "pickOne": "Choisissez une option de plus pour les comparer côte à côte.",
+    "numbers": "Voir les chiffres",
     "side": {
       "label": "Sur {days} jours",
       "title": "Ce que chacune pourrait rapporter",
@@ -7006,7 +7007,6 @@
       "needs": "il faut {list}"
     },
     "headNone": "Aucune de vos {total} idées de campagne n’est encore chiffrable",
-    "headSome": "{priced} de vos {total} idées de campagne sont chiffrables",
     "whisker": {
       "caption": "Bénéfice attendu, du bas au haut · le carré est le pire cas",
       "currencies": "Les options sont dans plusieurs devises : elles ne peuvent donc pas partager un même axe. Je ne convertis pas entre devises.",
@@ -7104,7 +7104,6 @@
       "assumption": "Les fourchettes supposent que pour chaque {one} sur le prix, de {low} à {high} des {kind, select, service {réservations} other {ventes}} évoluent en sens inverse : une hypothèse de planification pour votre type d’entreprise, pas une mesure. Le seuil de rentabilité ne suppose rien.",
       "profitTitle": "La dispersion de chaque prix",
       "caption": "Variation du bénéfice {period}, du bas au haut · le carré est le pire cas",
-      "cantDraw": "Le bénéfice ne peut pas encore être tracé : il faut ce que vous coûte la fourniture {kind, select, service {d’une réservation} other {d’une vente}}. <link>Ajoutez-le</link>.",
       "pickChange": "Choisissez un changement de prix pour voir son effet.",
       "refused": "Non simulé : {why}.",
       "unreadable": "Ce n’est pas un prix que je peux lire.",
@@ -7133,9 +7132,20 @@
         "costUnknown": "coût de fourniture inconnu"
       },
       "perOrder": "Non compris dans le coût unitaire : {list}. Vous {count, plural, one {le payez} many {les payez} other {les payez}} par commande, pas par pièce, et une commande peut contenir plusieurs pièces. Lorsqu’une vente correspond à une commande, une hausse peut faire perdre un peu plus de ventes qu’indiqué, et une baisse en demande un peu plus.",
-      "head": {
-        "lose": "{price} : rentable si vous perdez moins de {count} {kind, select, service {réservations} other {ventes}}",
-        "win": "{price} : rentable si vous gagnez plus de {count} {kind, select, service {réservations} other {ventes}}"
+      "first": {
+        "sure": "À faire en premier : vendre {name} à {next} au lieu de {price}",
+        "maybe": "À essayer : vendre {name} à {next} au lieu de {price}",
+        "keep": "Laissez {name} à {price}",
+        "missing": "Je peux trouver le prix de {name} qui vous rapporte le plus",
+        "keepWhy": "J’ai calculé tous les prix de {low} à {high}, et aucun ne semble vous rapporter nettement plus.",
+        "need": "Il me faut d’abord savoir :",
+        "needs": {
+          "unit_cost": "{kind, select, service {ce que chaque rendez-vous vous coûte} other {ce que chaque pièce vous coûte}}",
+          "volume": "{kind, select, service {vos réservations} other {combien vous en vendez par mois}}"
+        },
+        "assumed": "La réaction de vos clients à un nouveau prix est mon hypothèse pour une entreprise comme la vôtre. Personne ne l’a encore mesurée.",
+        "most": "De tout ce que vous vendez, c’est ici qu’un nouveau prix peut rapporter le plus.",
+        "compare": "Comparer avec d’autres prix"
       }
     },
     "adsMeasured": "{name} · mesurée sur {days} des {window} derniers jours",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "estimation",
       "STATED": "indiqué par vous",
       "ASSUMED": "supposé"
+    },
+    "first": {
+      "plan": {
+        "sure": "À faire en premier : {title}",
+        "maybe": "À essayer en premier : {title}",
+        "none": "Rien de ce que je peux essayer ne semble vous rapporter plus pour l’instant"
+      },
+      "ofThese": "Rapporte le plus parmi ces choix"
+    },
+    "plain": {
+      "more": "Cela devrait vous rapporter {amount} de bénéfice en plus {period}.",
+      "either": "Cela pourrait vous rapporter {gain} de bénéfice en plus {period}, ou vous en laisser {loss} de moins.",
+      "less": "Cela vous coûterait sans doute {amount} de bénéfice {period}.",
+      "same": "Cela ne changerait presque rien à votre bénéfice.",
+      "missing": "Je ne peux pas encore dire ce que cela vous rapporterait.",
+      "days": "dans les {days} prochains jours"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "Les clients réagissent à ce changement comme l’indique la fourchette, pour une hausse comme pour une baisse, et rien d’autre ne change entre-temps.",
       "bandSource": "une hypothèse de planification pour ce type d’entreprise, pas une mesure : personne n’a encore mesuré comment vos clients réagissent à un changement de prix",
       "assumeFits": "Les réservations supplémentaires tiennent dans l’agenda.",
-      "assumeFitsSource": "vous ne m’avez pas indiqué votre capacité hebdomadaire : je ne peux donc pas limiter le gain à la place dont vous disposez",
-      "headPick": "Choisissez un changement de prix pour {name} afin de voir ce qu’il peut perdre tout en restant rentable.",
-      "headNoPrice": "{name} n’a pas encore de prix dans votre profil."
+      "assumeFitsSource": "vous ne m’avez pas indiqué votre capacité hebdomadaire : je ne peux donc pas limiter le gain à la place dont vous disposez"
     },
     "items": {
       "observed": "mesuré sur votre compte connecté",

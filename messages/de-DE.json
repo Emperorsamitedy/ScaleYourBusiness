@@ -6985,6 +6985,7 @@
     },
     "pickN": "Wählen Sie {count} Optionen, um sie nebeneinander zu vergleichen.",
     "pickOne": "Wählen Sie eine weitere Option, um sie nebeneinander zu vergleichen.",
+    "numbers": "Die Zahlen zeigen",
     "side": {
       "label": "Über {days} Tage",
       "title": "Was jede bringen könnte",
@@ -7006,7 +7007,6 @@
       "needs": "braucht {list}"
     },
     "headNone": "Noch keine Ihrer {total} Kampagnenideen lässt sich beziffern",
-    "headSome": "{priced} Ihrer {total} Kampagnenideen lassen sich beziffern",
     "whisker": {
       "caption": "Erwarteter Gewinn, niedrig bis hoch · das Quadrat ist der schlimmste Fall",
       "currencies": "Die Optionen sind in mehr als einer Währung, deshalb können sie keine gemeinsame Achse haben. Ich rechne nicht zwischen Währungen um.",
@@ -7104,7 +7104,6 @@
       "assumption": "Die Bereiche nehmen an, dass sich für jedes {one} am Preis {low} bis {high} der {kind, select, service {Buchungen} other {Verkäufe}} in die Gegenrichtung bewegen: eine Planungsannahme für Ihre Art von Unternehmen, keine Messung. Die Gewinnschwelle nimmt nichts an.",
       "profitTitle": "Die Spanne jedes Preises",
       "caption": "Gewinnänderung {period}, niedrig bis hoch · das Quadrat ist der schlimmste Fall",
-      "cantDraw": "Der Gewinn lässt sich noch nicht zeichnen: Dafür braucht es, was Sie {kind, select, service {eine Buchung} other {ein Verkauf}} bis zur Erbringung kostet. <link>Hinzufügen</link>.",
       "pickChange": "Wählen Sie eine Preisänderung, um zu sehen, was sie bewirkt.",
       "refused": "Nicht simuliert: {why}.",
       "unreadable": "Das ist kein Preis, den ich lesen kann.",
@@ -7133,9 +7132,20 @@
         "costUnknown": "Kosten der Erbringung nicht bekannt"
       },
       "perOrder": "Nicht in den Kosten pro Stück enthalten: {list}. Sie zahlen {count, plural, one {diesen Posten} other {diese Posten}} pro Bestellung, nicht pro Stück, und eine Bestellung kann mehrere Stücke enthalten. Wo ein Verkauf einer Bestellung entspricht, kann eine Preiserhöhung ein paar Verkäufe mehr kosten als gezeigt, und eine Senkung braucht ein paar mehr.",
-      "head": {
-        "lose": "{price} lohnt sich, wenn Sie weniger als {count} {kind, select, service {Buchungen} other {Verkäufe}} verlieren",
-        "win": "{price} lohnt sich, wenn Sie mehr als {count} {kind, select, service {Buchungen} other {Verkäufe}} hinzugewinnen"
+      "first": {
+        "sure": "Zuerst das: {name} für {next} statt {price} anbieten",
+        "maybe": "Einen Versuch wert: {name} für {next} statt {price} anbieten",
+        "keep": "{name} bei {price} lassen",
+        "missing": "Ich kann den Preis finden, der Ihnen bei {name} am meisten einbringt",
+        "keepWhy": "Ich habe jeden Preis von {low} bis {high} durchgerechnet, und keiner dürfte Ihnen spürbar mehr einbringen.",
+        "need": "Dafür muss ich zuerst wissen:",
+        "needs": {
+          "unit_cost": "{kind, select, service {was ein Termin Sie kostet} other {was ein Stück Sie kostet}}",
+          "volume": "{kind, select, service {Ihre Buchungen} other {wie viele Sie im Monat verkaufen}}"
+        },
+        "assumed": "Wie Ihre Kunden auf einen neuen Preis reagieren, ist meine Annahme für ein Unternehmen wie Ihres. Gemessen hat das noch niemand.",
+        "most": "Von allem, was Sie anbieten, ist hier mit einem neuen Preis am meisten zu gewinnen.",
+        "compare": "Mit anderen Preisen vergleichen"
       }
     },
     "adsMeasured": "{name} · an {days} der letzten {window} Tage gemessen",
@@ -7145,6 +7155,22 @@
       "ESTIMATED": "Schätzung",
       "STATED": "von Ihnen",
       "ASSUMED": "angenommen"
+    },
+    "first": {
+      "plan": {
+        "sure": "Zuerst das: {title}",
+        "maybe": "Zuerst einen Versuch wert: {title}",
+        "none": "Nichts, was ich durchrechnen kann, dürfte Ihnen gerade mehr einbringen"
+      },
+      "ofThese": "Bringt von diesen am meisten"
+    },
+    "plain": {
+      "more": "Das dürfte Ihnen {period} {amount} mehr Gewinn bringen.",
+      "either": "Das kann Ihnen {period} {gain} mehr Gewinn bringen, oder {loss} weniger.",
+      "less": "Das würde Sie {period} wohl {amount} Gewinn kosten.",
+      "same": "Das würde an Ihrem Gewinn kaum etwas ändern.",
+      "missing": "Was es Ihnen einbringen würde, kann ich noch nicht sagen.",
+      "days": "in den nächsten {days} Tagen"
     }
   },
   "stock": {
@@ -11298,9 +11324,7 @@
       "assumeBand": "Die Kunden reagieren auf diese Änderung so, wie die Spanne sagt, bei einer Erhöhung wie bei einer Senkung, und sonst ändert sich in der Zwischenzeit nichts.",
       "bandSource": "eine Planungsannahme für diese Art von Unternehmen, keine Messung: noch niemand hat gemessen, wie Ihre Kunden auf eine Preisänderung reagieren",
       "assumeFits": "Zusätzliche Buchungen passen in den Terminkalender.",
-      "assumeFitsSource": "Sie haben mir Ihre wöchentliche Kapazität nicht genannt, deshalb kann ich den Zugewinn nicht auf den vorhandenen Platz begrenzen",
-      "headPick": "Wählen Sie eine Preisänderung für {name}, um zu sehen, was sie verlieren darf und sich trotzdem lohnt.",
-      "headNoPrice": "{name} hat in Ihrem Profil noch keinen Preis."
+      "assumeFitsSource": "Sie haben mir Ihre wöchentliche Kapazität nicht genannt, deshalb kann ich den Zugewinn nicht auf den vorhandenen Platz begrenzen"
     },
     "items": {
       "observed": "gemessen über Ihr verbundenes Konto",

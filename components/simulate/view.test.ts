@@ -6,7 +6,8 @@
 import { describe, expect, it } from "vitest";
 import type { AdsChartModel } from "../../lib/charts/small";
 import { bare, full } from "../../lib/simulate/fixtures";
-import type { SimOption } from "../../lib/simulate/model";
+import { firstPlan } from "../../lib/simulate/first";
+import type { Cell, SimOption } from "../../lib/simulate/model";
 import { SIM, compareOptions, simulateOption } from "../../lib/simulate/model";
 import {
   adsDays,
@@ -14,6 +15,7 @@ import {
   basisWords,
   cellView,
   headline,
+  plainProfit,
   planGaps,
   shareSteps,
   sharedBasis,
@@ -129,13 +131,35 @@ describe("the picker", () => {
     expect(togglePick(picks, picks[0]!)).toHaveLength(SIM.max_options - 1);
   });
 
-  it("the headline counts what can really be priced", () => {
-    expect(headline(catalogOf(full()), full())).toMatch(
-      /^\d+ of your 9 campaign ideas can be priced$/,
-    );
-    expect(headline(catalogOf(bare()), bare())).toBe(
+  it("the headline says what to do first, or that nothing can be worked out yet", () => {
+    const results = (x: ReturnType<typeof full>) =>
+      allOptions(catalogOf(x)).map((o) => simulateOption(o, x));
+    const all = results(full());
+    const first = firstPlan(all, "EUR");
+    expect(headline(first, all)).toMatch(/^(Do this first|Worth a try first): /);
+    expect(headline(null, all)).toBe("Nothing I can try looks likely to earn you more right now");
+    const none = results(bare());
+    expect(headline(firstPlan(none, "EUR"), none)).toBe(
       "None of your 3 campaign ideas can be priced yet",
     );
+  });
+
+  it("says an expected profit in one plain sentence, both ends of it", () => {
+    const cell = (low: number, high: number): Cell => ({
+      status: "range",
+      range: { low, high },
+      bases: [],
+      formula: "",
+      exact: false,
+    });
+    const say = (low: number, high: number) => plainProfit(cell(low, high), "EUR", "a month");
+    expect(say(2_000, 6_000)).toBe("It should bring you €20 to €60 more profit a month.");
+    expect(say(-6_000, -2_000)).toBe("It would likely cost you €20 to €60 of profit a month.");
+    expect(say(-2_000, 6_000)).toBe(
+      "It could bring you €60 more profit a month, or leave you with €20 less.",
+    );
+    expect(say(-40, 60)).toBe("It would hardly change your profit.");
+    expect(plainProfit({ status: "missing", needs: ["x"] }, "EUR", "a month")).not.toMatch(/\d/);
   });
 });
 
