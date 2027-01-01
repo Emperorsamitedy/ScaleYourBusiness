@@ -11,6 +11,8 @@
 // from a proposal's own data (changeLines, adFacts, effectSpan, the
 // evidence sources, durationWord) are L-4 of TASKS-LANGUAGES.md.
 
+import { knowEnglish } from "../../lib/i18n/english";
+import queueWords from "../../lib/i18n/english/queueWords.json";
 import { type BasisInput, basisOfKey, sourceLabel } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyExact, moneyText, num } from "../sheet/num";
@@ -25,6 +27,8 @@ import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { readStored } from "../../lib/i18n/stored";
 import { pricedLine } from "../../lib/purchasing/priced";
+
+knowEnglish(queueWords);
 
 const EN = (): Tr => englishTr("proposals");
 

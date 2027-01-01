@@ -32,6 +32,9 @@ export function englishSimText(): SimText {
   return { tr: englishTr(SIM_WORDS), locale: "en" };
 }
 
+/** For a caller that takes only the figures and shows none of the sentences. */
+export const UNSAID: SimText = { tr: () => "", locale: "en" };
+
 /** A translator scoped to one section of the catalogue ("model", "pricing" …). */
 export function section(w: SimText, prefix: string): Tr {
   return (key, values) => w.tr(`${prefix}.${key}`, values);

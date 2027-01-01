@@ -1,0 +1,38 @@
+{
+  "intake": {
+    "error": {
+      "server": "Something went wrong on our side. Try again.",
+      "unreachable": "I couldn't reach the server. Check you're online and try again.",
+      "open": "I couldn't open that. Try again.",
+      "reopen": "I couldn't reopen that. Try again.",
+      "record": "I couldn't record that. Try again.",
+      "field": "{field}: {problem}",
+      "expected_text": "expected non-empty text",
+      "expected_number": "expected finite number",
+      "min": "must be at least {limit}",
+      "max": "must be at most {limit}",
+      "unreadable_amount": "that doesn’t read as an amount",
+      "unknown_currency": "“{currency}” is not a currency code",
+      "too_precise": "more precise than {currency} allows",
+      "too_large": "too large to hold exactly",
+      "expected_boolean": "expected yes or no",
+      "invalid_date": "that isn’t a real date",
+      "needs_day": "that needs the day too",
+      "unknown_option": "that choice isn’t on the list",
+      "words_too_long": "at most {limit} characters fit here",
+      "not_parseable": "this answer needs its own form",
+      "needs_answer": "this question needs an answer",
+      "reason_needed": "a reason is needed to change an answer",
+      "not_askable": "that question can’t be answered right now: the screen has moved on",
+      "no_answer_to_reopen": "that question has no answer to change",
+      "rows_range": "between {min} and {max} rows required",
+      "not_entity": "that question doesn’t take a list",
+      "read_gone": "what was read is no longer here: read the website again",
+      "unknown_field": "that list has no field called “{field}”",
+      "finding_not_open": "that one is already settled",
+      "invalid": "that answer couldn’t be recorded",
+      "measured": "{provider} keeps this figure up to date, so it can’t be changed here",
+      "changed_since": "this answer was changed somewhere else in the meantime. Nothing was saved: go back and open it again to see what it says now"
+    }
+  }
+}
