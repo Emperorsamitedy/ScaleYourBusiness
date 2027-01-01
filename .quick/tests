@@ -1,0 +1,13 @@
+lib/core/own-words.test.ts
+lib/intake/nearest.db.test.ts
+lib/intake/own-answer.db.test.ts
+lib/diagnosis/own-words.test.ts
+lib/report/own-words.test.ts
+lib/report/share.test.ts
+lib/marketing/plan.test.ts
+lib/marketing/own-words.test.ts
+lib/economics
+lib/care
+lib/validation/rules.test.ts
+lib/i18n
+messages/catalogue.test.ts

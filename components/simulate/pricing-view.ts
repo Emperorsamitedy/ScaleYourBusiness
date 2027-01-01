@@ -194,6 +194,7 @@ export function itemLine(i: PriceItemRaw, w: SimWords = ENGLISH_SIM()): string {
       ? t("item.cost", { cost: moneyText(i.unit_cost.amount_minor, i.currency, locale) })
       : t("item.costUnknown"),
   );
+  if (i.sold_words !== undefined) parts.push(t("item.soldWords", { words: i.sold_words }));
   return parts.join(" · ");
 }
 
@@ -205,9 +206,29 @@ export function perOrderLine(
 ): string | null {
   if (!item || item.kind !== "offer") return null;
   const same = x.per_order_costs.filter((c) => c.currency === item.currency);
-  if (same.length === 0) return null;
-  const list = same
-    .map((c) => `${c.label} (${moneyText(c.amount_minor, c.currency, w.locale)})`)
-    .join(", ");
-  return P(w.tr)("perOrder", { list, count: same.length });
+  const t = P(w.tr);
+  const listed = (list: typeof same) =>
+    list
+      .map((c) => {
+        const amount = moneyText(c.amount_minor, c.currency, w.locale);
+        return `${c.label} (${c.words === undefined ? amount : `${amount}, “${c.words}”`})`;
+      })
+      .join(", ");
+  const perOrder = same.filter((c) => c.words === undefined);
+  const unread = same.filter((c) => c.words !== undefined);
+  const lines = [
+    ...(perOrder.length > 0
+      ? [t("perOrder", { list: listed(perOrder), count: perOrder.length })]
+      : []),
+    ...(unread.length > 0
+      ? [
+          t("unreadCost", {
+            list: listed(unread),
+            count: unread.length,
+            also: perOrder.length > 0 ? "yes" : "no",
+          }),
+        ]
+      : []),
+  ];
+  return lines.length === 0 ? null : lines.join(" ");
 }

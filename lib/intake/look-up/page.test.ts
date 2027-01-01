@@ -98,6 +98,62 @@ describe("an answer read off a page", () => {
     expect(says(DEMAND, "growing", river)).toBe(false);
   });
 
+  it("is the page's own words where no option says it, and never a bare other", () => {
+    const quote = "Mobile dog grooming at your door";
+    const TYPE = q("type", { type: "single_select", vocabulary_id: "business_type" } as InputSpec, [
+      { code: "cafe", label: "Café" },
+      { code: "other", label: "Other" },
+    ]);
+    const STAGE = q("stage", {
+      type: "single_select",
+      vocabulary_id: "business_stage",
+    } as InputSpec);
+    const says = (question: PageQuestion, value: string, own_words: string) =>
+      foundOnPages(
+        JSON.stringify({
+          answers: [{ question: question.id, value, own_words, currency: "", quote }],
+        }),
+        [question],
+        [{ url: URL_, text: quote }],
+        "EUR",
+      ).get(question.id);
+    expect(says(TYPE, "", "Mobile dog grooming")).toMatchObject({
+      wire: { code: "other", label_raw: "Mobile dog grooming" },
+    });
+    expect(says(TYPE, "other", "")).toBeUndefined();
+    expect(says(TYPE, "", "cat hotel")).toBeUndefined();
+    expect(says(STAGE, "", "Mobile dog grooming")).toBeUndefined();
+  });
+
+  it("is the page's own words only where the quote speaks of the question", () => {
+    const HELP: PageQuestion = {
+      ...q("help", { type: "multi_select", vocabulary_id: "support_channel" } as InputSpec, [
+        { code: "phone", label: "Phone" },
+      ]),
+      prompt: "How do customers contact you when they have a problem?",
+    };
+    const SELLS = { type: "multi_select", vocabulary_id: "sells_type" } as InputSpec;
+    const EARNER = { ...SELLS, type: "single_select", words_from: "identity.sells" } as InputSpec;
+    const says = (question: PageQuestion, value: string, own_words: string, quote: string) =>
+      foundOnPages(
+        JSON.stringify({
+          answers: [{ question: question.id, value, own_words, currency: "", quote }],
+        }),
+        [question],
+        [{ url: URL_, text: quote }],
+        "EUR",
+      ).has(question.id);
+    expect(says(HELP, "", "public holidays", "Closed on public holidays")).toBe(false);
+    expect(says(HELP, "phone", "public holidays", "By phone, not on public holidays")).toBe(false);
+    expect(says(HELP, "", "carrier pigeon", "For any problem, contact us by carrier pigeon")).toBe(
+      true,
+    );
+    // What is sold is said by its own name; what earns the most isn't.
+    const sold = "Candles poured by hand";
+    expect(says(q("sells", SELLS), "", "Candles poured by hand", sold)).toBe(true);
+    expect(says(q("earner", EARNER), "", "Candles poured by hand", sold)).toBe(false);
+  });
+
   it("is never a list of records or a file", () => {
     expect(onAPage({ type: "entity_list" } as InputSpec)).toBe(false);
     expect(onAPage({ type: "file" } as InputSpec)).toBe(false);

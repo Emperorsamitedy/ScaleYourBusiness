@@ -11,14 +11,22 @@ import { readFormFigure, typedDecimal } from "@/lib/intake/amount-input";
 import { estimatedCell, gapCell, readCell } from "@/lib/intake/basis";
 import { amountWire, rowCurrencyChoices } from "@/lib/intake/row-currency";
 import { saysUnknown } from "@/lib/intake/said-words";
-import { MAX_OWN_WORDS, ownWordsIn, tidyWords } from "@/lib/core/enum-value";
+import { MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "@/lib/core/enum-value";
 import { ownAnswer, plainly, saysAnything } from "@/lib/intake/own-answer";
 import type { AppLocale } from "@/lib/i18n/locales";
 import type { EntityField, IntakeQuestion, StoredRow } from "@/lib/intake/types";
+import type { TypedReading } from "@/lib/parser/read-typed";
 import { Explain } from "../Explain";
 import { anchorOf } from "../in-words";
 import type { Filled, OwnRead } from "../understand";
-import { filledFrom, offerOf, ownReadFrom, understand } from "../understand";
+import {
+  filledFrom,
+  offerOf,
+  ownReadFrom,
+  unclearKey,
+  understand,
+  withNearest,
+} from "../understand";
 import { useIntakeWords } from "../words";
 import { AmountChoice, settledDecimal } from "./AmountChoice";
 import { OwnOffer } from "./OwnAnswer";
@@ -278,7 +286,10 @@ function SubFieldBox({
           className="ix-input ix-select"
           aria-label={field.prompt}
           value={ownCell(value) ? TYPED : typeof value === "string" ? value : ""}
-          onChange={(e) => onChange(e.target.value)}
+          onChange={(e) =>
+            // "Other" is said in words: it opens their box.
+            onChange(field.own_words && e.target.value === OTHER_CODE ? TYPED : e.target.value)
+          }
         >
           <option value="">{tr("entity.choose", { prompt: field.prompt })}</option>
           {field.options.map((o) => (
@@ -315,9 +326,14 @@ function SubFieldBox({
                 type="button"
                 className="ix-chip"
                 aria-pressed={on}
-                onClick={() =>
-                  onChange(on ? selected.filter((c) => c !== o.code) : [...selected, o.code])
-                }
+                onClick={() => {
+                  if (on) return onChange(selected.filter((c) => c !== o.code));
+                  if (!field.own_words || o.code !== OTHER_CODE) {
+                    return onChange([...selected, o.code]);
+                  }
+                  // "Other" is said in words: it opens their box.
+                  if (!selected.some((c) => ownCell(c))) onChange([...selected, TYPED]);
+                }}
               >
                 {o.label}
               </button>
@@ -552,18 +568,18 @@ function FigureField({
   const figure = readFormFigure(typed, money ? (currency ?? field.currency) : null, locale);
   const [filled, setFilled] = useState<Filled | null>(null);
   /** The words being read, or the ones that couldn't be. */
-  const [words, setWords] = useState<{ said: string; state: "reading" | "failed" } | null>(null);
+  const [words, setWords] = useState<{ said: string; out: TypedReading | null } | null>(null);
   const now = useRef(typed);
   now.current = typed;
 
   const readWords = async (): Promise<void> => {
     if (figure.kind !== "unreadable" || saysUnknown(typed) || words?.said === typed) return;
-    setWords({ said: typed, state: "reading" });
+    setWords({ said: typed, out: null });
     const out = await understand(questionId, field.key, typed.trim());
     if (now.current !== typed) return;
     const next = filledFrom(out, typed.trim(), { currency: currency ?? field.currency, locale });
     if (next === null) {
-      setWords({ said: typed, state: "failed" });
+      setWords({ said: typed, out });
       return;
     }
     setWords(null);
@@ -598,7 +614,7 @@ function FigureField({
       />
       {words !== null && words.said === typed && (
         <p className="ix-note" role="status">
-          {words.state === "reading" ? tr("typed.reading") : tr("amount.unreadable")}
+          {words.out === null ? tr("typed.reading") : tr(unclearKey(words.out))}
         </p>
       )}
       <ReadBack filled={filled} text={typed} row />
@@ -688,7 +704,7 @@ export function EntityListControl({
         if (had) {
           const cell = storedCell(f, r, had, locale);
           if (cell === null) unread = true;
-          else if (cell !== undefined) out[f.key] = cell;
+          else if (cell !== undefined) out[f.key] = withNearest(question.id, f.key, cell);
           continue;
         }
         if (isFigure(f)) {
@@ -699,7 +715,7 @@ export function EntityListControl({
         }
         const wire = wireOf(f, raw);
         if (wire === null) unread = true;
-        else if (wire !== undefined) out[f.key] = wire;
+        else if (wire !== undefined) out[f.key] = withNearest(question.id, f.key, wire);
       }
       return out;
     });
