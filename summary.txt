@@ -1,0 +1,27 @@
+2b71c92bc9827d3bc4828aa692e8c497ff9694a4
+ok format
+ok lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  1 failed | 48 passed (49)
+      Tests  1 failed | 613 passed (614)
+=== tests
+27: ❯ components/connections/guide/shots.test.ts (15 tests | 1 failed) 28ms
+81: FAIL  components/connections/guide/shots.test.ts > the pictures still to take > name every step that has none, so none is forgotten
+82:AssertionError: expected [ 'tiktok_service/word', …(2) ] to deeply equal []
+84:- Expected
+85:+ Received
+87:- []
+88:+ [
+89:+   "tiktok_service/word",
+90:+   "tiktok_service/sign_in",
+91:+   "tiktok_service/permissions",
+92:+ ]
+94: ❯ components/connections/guide/shots.test.ts:80:28
+111:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/connections/guide/shots.test.ts,title=components/connections/guide/shots.test.ts > the pictures still to take > name every step that has none%2C so none is forgotten,line=80,column=28::AssertionError: expected [ 'tikto
+=== types
+5:components/connections/posting.test.ts(34,3): error TS2322: Type 'string' is not assignable to type '"Instagram" | "TikTok" | "Facebook"'.
+6:components/connections/rows.test.ts(106,3): error TS2322: Type 'string' is not assignable to type '"Instagram" | "TikTok" | "Facebook"'.
+7:lib/content/posting-service-publish.test.ts(125,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'PostingServiceAssets'.
+8:lib/content/posting-service-publish.test.ts(159,20): error TS2741: Property 'tiktok' is missing in type '{ instagram: null; facebook: string; }' but required in type 'PostingServiceAssets'.
