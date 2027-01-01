@@ -43,6 +43,8 @@ import { logSafeError } from "../core/log-safe";
 import type { Money } from "../core/money";
 import { sessionDRealWritesOn } from "../env";
 import type { AppLocale } from "../i18n/locales";
+import type { TikTokShown } from "../content/tiktok-card";
+import { tiktokSettingsLine } from "../content/tiktok-card";
 import { trFor } from "../i18n/server-tr";
 import type { Tr } from "../i18n/tr";
 import { approveProposal } from "../proposals/service";
@@ -88,6 +90,8 @@ export interface DraftExact {
   subject: string | null;
   text: string | null;
   amount: ExactAmount | null;
+  /** A TikTok post through the posting service: its settings, read from the piece. Only there. */
+  tiktok?: TikTokShown;
 }
 
 export interface Draft {
@@ -319,6 +323,8 @@ const post: Drafter = async ({ profileId, proposal }) => {
       ? PUBLISH_PLATFORMS[platform as keyof typeof PUBLISH_PLATFORMS].label
       : null;
   const at = str(d.publish_at);
+  const { tiktokSeen } = await import("../content/tiktok-publish");
+  const tiktok = (await tiktokSeen(profileId, [proposal]))[proposal.id]?.settings;
   return {
     leaves: true,
     draft: {
@@ -331,6 +337,7 @@ const post: Drafter = async ({ profileId, proposal }) => {
         where,
         when: at === null ? null : { at, zone: str(d.zone) ?? "UTC" },
         text: publishCaption(item),
+        ...(tiktok ? { tiktok } : {}),
       },
       // The photo and TikTok's settings go out too, and aren't in the words.
       pin: platform === "tiktok" ? approvedTikTokHash(item) : approvedPublishHash(item),
@@ -942,6 +949,12 @@ function worded(exact: DraftExact, r: Reading): ShowExact {
     subject: exact.subject,
     text: exact.text === null ? null : exact.text.split(LINK_SLOT).join(own),
     amount: exact.amount,
+    ...(exact.tiktok
+      ? {
+          settings: tiktokSettingsLine(exact.tiktok, trFor(r.locale, "proposals")),
+          terms: trFor(r.locale, "content")("tiktok.declaration"),
+        }
+      : {}),
   };
 }
 
