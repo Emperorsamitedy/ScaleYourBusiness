@@ -1,0 +1,23 @@
+28f7b420c185f3fb0ea6f2eca07b172652e8f8f9
+ok bank
+ok format
+FAILED lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 86 passed (87)
+      Tests  1 failed | 1011 passed (1012)
+=== lint
+3:  256:24  error  '_' is assigned a value but never used  @typescript-eslint/no-unused-vars
+=== tests
+52: ❯ lib/cash/load.test.ts (5 tests | 1 failed) 603ms
+161: FAIL  lib/cash/load.test.ts > P5-06/07 — the intake's answers become the forecast's inputs > reads cash, buffer, provider, costs, offers and the measured series, read-only
+162:AssertionError: expected { provider: 'stripe', …(6) } to deeply equal { provider: 'stripe', …(2) }
+164:- Expected
+165:+ Received
+169:+   "method_words": null,
+175:+   "provider_named": [],
+176:+   "provider_placed": null,
+177:+   "provider_words": null,
+180: ❯ lib/cash/load.test.ts:146:27
+197:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/cash/load.test.ts,title=lib/cash/load.test.ts > P5-06/07 — the intake's answers become the forecast's inputs > reads cash%2C buffer%2C provider%2C costs%2C offers and the measured series%2C read-only,line=146,column=27::Asser

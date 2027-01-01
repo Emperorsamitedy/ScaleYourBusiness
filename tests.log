@@ -1,0 +1,197 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/ads/proposals.test.ts (33 tests) 1079ms
+ ✓ lib/benchmarks/compare.test.ts (40 tests) 128ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 112ms
+ ✓ lib/simulate/pricing.test.ts (40 tests) 51ms
+ ✓ lib/charts/opportunity.test.ts (37 tests) 79ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"10ebd43e-c300-430d-9fbe-adf69ca06639","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"21236ca4-5dbc-41f5-8096-460e5ec94157","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"f96bb92a-b903-4a7a-a3d0-5d44327a11e7","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 626ms
+ ✓ lib/simulate/model.test.ts (31 tests) 107ms
+ ✓ lib/site-products/parse.test.ts (46 tests) 2051ms
+ ✓ lib/research/ad-rules-check.test.ts (17 tests) 855ms
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"contacts_imported","account_id":"b308256c-ea95-4cf2-a80c-85198ff38f8c","batch_id":"5add4862-a2c9-4ead-a0e2-80f4aca63079","imported":3,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"segment_proposals","profile_id":"41d4f8eb-5ff2-4cf4-9a3b-2af4595a7bd9","account_id":"b308256c-ea95-4cf2-a80c-85198ff38f8c","created":1,"blocked":0,"skipped":[]}
+
+ ✓ lib/simulate/propose.test.ts (10 tests) 966ms
+ ✓ lib/peers/cohort.test.ts (13 tests) 1528ms
+     ✓ narrowing the cohort every way the query layer allows never isolates one business's revenue  751ms
+ ✓ lib/cash/model.test.ts (28 tests) 71ms
+ ✓ lib/ads/break-even.test.ts (16 tests) 209ms
+ ✓ lib/profile/open-questions.test.ts (14 tests) 2091ms
+     ✓ agree with the interview's own closing count once it has nothing left to ask  364ms
+     ✓ agree while a connection measures questions nobody was asked, and once it is gone  303ms
+stdout | lib/charts/load.test.ts > loadCharts — a salon's bookings import > draws booking revenue a day with appointments as the volume, and prices the no-shows
+{"event":"bookings_imported","account_id":"909762ee-f167-4f93-8a6b-0288d080d050","batch_id":"98f10833-f266-4efd-9038-b2c8663de69d","kind":"bookings","platform":"generic","rows_read":336,"added":336,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","service","status","time"]}
+
+ ✓ lib/charts/load.test.ts (7 tests) 479ms
+ ✓ lib/ads/adcreate.test.ts (17 tests) 19ms
+ ✓ lib/site-products/products.db.test.ts (13 tests) 2554ms
+     ✓ is thirty products and one line for the rest, for the report and for Lex  578ms
+stderr | lib/site-products/read.test.ts > the model is the last resort > its failure is no products, not an error
+{"event":"site_products_model_failed","error_name":"Error","error_message":"over the allowance"}
+
+ ✓ lib/site-products/read.test.ts (16 tests) 256ms
+ ✓ lib/profile/factsheet.test.ts (14 tests) 1244ms
+ ✓ lib/blindspots/finder.test.ts (9 tests) 148ms
+stderr | lib/cash/load.test.ts > P5-08 — the watch logs a tight week when it appears, moves or clears > once, quiet while unchanged, again when it moves, once when it clears, never on a refusal
+{"event":"watch_cash_failed","profile_id":"ef32c888-0983-41bf-b3b7-8ac116046bfe","error_name":"Error","error_message":"boom"}
+
+ ❯ lib/cash/load.test.ts (5 tests | 1 failed) 603ms
+     × reads cash, buffer, provider, costs, offers and the measured series, read-only 401ms
+     ✓ 'I don't know' to cash today reaches the forecast as a refusal that says so 78ms
+     ✓ once, quiet while unchanged, again when it moves, once when it clears, never on a refusal 21ms
+     ✓ the morning look writes a tight week only when none stands; Monday says what moved or cleared 19ms
+     ✓ a fresh business with nothing tight logs nothing 7ms
+ ✓ lib/profile/money-export.test.ts (12 tests) 1547ms
+ ✓ lib/ads/suggest-ad.test.ts (10 tests) 259ms
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"ee955585-6de6-4208-b839-e70a0c7a5924","profile_id":"715a0017-c33d-41d0-8551-da31de93b432","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"ee955585-6de6-4208-b839-e70a0c7a5924","profile_id":"715a0017-c33d-41d0-8551-da31de93b432","ref":"presence:meta","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"ee955585-6de6-4208-b839-e70a0c7a5924","profile_id":"715a0017-c33d-41d0-8551-da31de93b432","ref":"presence:tiktok","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > proposes one target when asked for one
+{"event":"presence_proposal","account_id":"493a1b3f-c756-4681-9ed3-ae4f67ee74e4","profile_id":"62f17a66-d853-43e6-8a95-d397dc23c70b","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > what is not proposed > a declined one is not proposed again
+{"event":"presence_proposal","account_id":"0f08c68c-b57c-4fca-b523-bb9113883271","profile_id":"83809388-fe75-47e6-8057-912dc95300f1","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > the owner's own rule (rule 14) > blocks it, and the block is kept in view with the owner's words
+{"event":"presence_proposal","account_id":"8e03eee9-12e6-442e-8252-f6c26a4d8049","profile_id":"cda05f5f-33d9-44d6-ba7c-f1afb8c6eb51","ref":"presence:tiktok","status":"blocked"}
+
+ ✓ lib/presence/propose.test.ts (7 tests) 381ms
+ ✓ lib/launch/part-d.test.ts (8 tests) 380ms
+ ✓ lib/profile/kind-readers.test.ts (15 tests) 398ms
+ ✓ lib/peers/peers.test.ts (16 tests) 547ms
+ ✓ lib/charts/told.test.ts (16 tests) 32ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 19ms
+ ✓ lib/presence/detect.test.ts (19 tests) 21ms
+ ✓ lib/presence/site.test.ts (13 tests) 13ms
+ ✓ lib/charts/words.test.ts (7 tests) 22ms
+ ✓ lib/cash/fence.test.ts (7 tests) 10ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 1323ms
+ ✓ lib/cash/own-words.test.ts (14 tests) 89ms
+ ✓ lib/benchmarks/snapshot.test.ts (12 tests) 88ms
+ ✓ lib/profile/money-download.test.ts (12 tests) 34ms
+ ✓ lib/benchmarks/purchases.test.ts (10 tests) 33ms
+ ✓ lib/profile/display-value.test.ts (16 tests) 10ms
+ ✓ lib/charts/candles.test.ts (16 tests) 15ms
+ ✓ lib/benchmarks/gap.test.ts (17 tests) 17ms
+ ✓ lib/simulate/first.test.ts (14 tests) 58ms
+ ✓ lib/charts/model.test.ts (11 tests) 101ms
+ ✓ lib/blindspots/checks.test.ts (9 tests) 136ms
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_proposal","account_id":"51f01cf5-86a4-4a59-8bd0-14bbac9e68a7","profile_id":"1b939450-ac4e-43d7-8f4d-c08a7d5f0031","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_site_published","account_id":"51f01cf5-86a4-4a59-8bd0-14bbac9e68a7","profile_id":"1b939450-ac4e-43d7-8f4d-c08a7d5f0031","proposal_id":"2cb0e6d8-f94c-428c-9b49-bec1955fdb78","slug":"anna-s-bakery-1b9394"}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"execution_attempt","account_id":"51f01cf5-86a4-4a59-8bd0-14bbac9e68a7","execution_id":"51c56cca-90b5-4555-8bc9-35e03052d33c","attempt":1,"ok":true}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_site_taken_down","account_id":"51f01cf5-86a4-4a59-8bd0-14bbac9e68a7","profile_id":"1b939450-ac4e-43d7-8f4d-c08a7d5f0031","proposal_id":"2cb0e6d8-f94c-428c-9b49-bec1955fdb78","restored":null}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_proposal","account_id":"51f01cf5-86a4-4a59-8bd0-14bbac9e68a7","profile_id":"1b939450-ac4e-43d7-8f4d-c08a7d5f0031","ref":"presence:website","status":"pending"}
+
+ ✓ lib/presence/live.test.ts (3 tests) 244ms
+ ✓ lib/profile/snapshot.test.ts (9 tests) 273ms
+ ✓ lib/profile/round-trip.test.ts (3 tests) 86ms
+ ✓ lib/ads/guard.test.ts (16 tests) 7ms
+ ✓ lib/benchmarks/fence.test.ts (6 tests) 12ms
+ ✓ lib/cash/words.test.ts (5 tests) 48ms
+ ✓ lib/segments/segment.test.ts (12 tests) 187ms
+ ✓ lib/cash/scenarios.test.ts (12 tests) 33ms
+ ✓ lib/profile/factsheet-size.test.ts (7 tests) 1267ms
+ ✓ lib/benchmarks/map.test.ts (16 tests) 24ms
+ ✓ lib/benchmarks/own-words.test.ts (9 tests) 45ms
+ ✓ lib/cash/warnings.test.ts (10 tests) 370ms
+     ✓ lands under What I noticed, and adds nothing to Waiting for you  333ms
+ ✓ lib/charts/profiles.test.ts (11 tests) 13ms
+ ✓ lib/profile/field-store.test.ts (5 tests) 131ms
+ ✓ lib/presence/fence.test.ts (15 tests) 7ms
+ ✓ lib/simulate/words.test.ts (4 tests) 36ms
+ ✓ lib/benchmarks/words.test.ts (6 tests) 12ms
+ ✓ lib/presence/status.test.ts (9 tests) 5ms
+ ✓ lib/cash/bank.test.ts (6 tests) 987ms
+ ✓ lib/profile/decision-log.test.ts (5 tests) 112ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 48ms
+ ✓ lib/profile/dynamic-vocab.test.ts (4 tests) 88ms
+ ✓ lib/profile/size-band.test.ts (10 tests) 6ms
+ ✓ lib/cash/cash-download.test.ts (5 tests) 35ms
+ ✓ lib/profile/asked-at.test.ts (4 tests) 72ms
+ ✓ lib/profile/margin.test.ts (8 tests) 4ms
+ ✓ lib/presence/load.test.ts (1 test) 122ms
+ ✓ lib/profile/named-rows.test.ts (8 tests) 5ms
+ ✓ lib/charts/stock-history.test.ts (5 tests) 17ms
+ ✓ lib/presence/publish.test.ts (9 tests) 5ms
+ ✓ lib/blindspots/words.test.ts (4 tests) 16ms
+ ✓ lib/ads/chance.test.ts (8 tests) 5ms
+ ✓ lib/profile/offer.test.ts (5 tests) 3ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 13ms
+ ✓ lib/cash/cost-names.test.ts (3 tests) 8ms
+ ✓ lib/profile/menu-band.test.ts (3 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/charts/labels.test.ts (4 tests) 3ms
+ ✓ lib/peers/precision.test.ts (4 tests) 3ms
+ ✓ lib/profile/sections.test.ts (5 tests) 3ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 4ms
+ ✓ lib/intake/offer-kind.test.ts (3 tests) 3ms
+ ✓ lib/charts/ticks.test.ts (4 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/cash/load.test.ts > P5-06/07 — the intake's answers become the forecast's inputs > reads cash, buffer, provider, costs, offers and the measured series, read-only
+AssertionError: expected { provider: 'stripe', …(6) } to deeply equal { provider: 'stripe', …(2) }
+
+- Expected
++ Received
+
+  {
+    "founded": null,
++   "method_words": null,
+    "methods": [
+      "card",
+      "online_payment",
+    ],
+    "provider": "stripe",
++   "provider_named": [],
++   "provider_placed": null,
++   "provider_words": null,
+  }
+
+ ❯ lib/cash/load.test.ts:146:27
+    144|     });
+    145|     expect(inputs.buffer).toMatchObject({ status: "known", fact: { amo…
+    146|     expect(inputs.payout).toEqual({
+       |                           ^
+    147|       provider: "stripe",
+    148|       methods: ["card", "online_payment"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 86 passed (87)
+      Tests  1 failed | 1011 passed (1012)
+   Start at  18:01:49
+   Duration  81.33s (transform 8.71s, setup 0ms, import 46.28s, tests 25.17s, environment 7ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/cash/load.test.ts,title=lib/cash/load.test.ts > P5-06/07 — the intake's answers become the forecast's inputs > reads cash%2C buffer%2C provider%2C costs%2C offers and the measured series%2C read-only,line=146,column=27::AssertionError: expected { provider: 'stripe', …(6) } to deeply equal { provider: 'stripe', …(2) }%0A%0A- Expected%0A+ Received%0A%0A  {%0A    "founded": null,%0A+   "method_words": null,%0A    "methods": [%0A      "card",%0A      "online_payment",%0A    ],%0A    "provider": "stripe",%0A+   "provider_named": [],%0A+   "provider_placed": null,%0A+   "provider_words": null,%0A  }%0A%0A ❯ lib/cash/load.test.ts:146:27%0A%0A
