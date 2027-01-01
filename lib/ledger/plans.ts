@@ -94,6 +94,7 @@ export const PROVIDER_CAPABILITY: Readonly<Record<string, PlanCapability>> = {
   // TASKS-TEDI 144: the same post on the same platform, sent by the posting service.
   instagram_service: "meta_post",
   facebook_service: "meta_post",
+  tiktok_service: "tiktok_post",
   email_campaign: "email_campaign",
   purchase_order: "purchase_order",
   followup_email: "deal_followup",

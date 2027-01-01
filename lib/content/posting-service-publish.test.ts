@@ -1,4 +1,4 @@
-// Posting to Instagram and a Facebook Page through the posting service, end to
+// Posting to Instagram, a Facebook Page and TikTok through the posting service, end to
 // end (TASKS-TEDI 144): a fake of the service and the real database. The
 // global fetch is the fake too, so the app's own client is what runs when a
 // path makes one by itself (the emergency stop, the daily job).
@@ -30,7 +30,13 @@ import {
   expectedExecutionScopes,
 } from "../execution/connections";
 import { executeProposal, haltExecutions, resumeExecutions } from "../execution/engine";
-import { SERVICE_TEAM, serviceSignInEnded } from "../execution/providers/posting-service";
+import {
+  SERVICE_TEAM,
+  TIKTOK_DAY_FULL,
+  TIKTOK_PUBLIC_ONLY,
+  serviceSignInEnded,
+} from "../execution/providers/posting-service";
+import { TIKTOK_NO_UNDO, approvedTikTokHash } from "../execution/providers/tiktok";
 import { FAKE_KEY, fakePostingService } from "../posting-service/fake";
 import type { FakePostingService } from "../posting-service/fake";
 import { teamTroubleOver, teamTroubles } from "../posting-service/team";
@@ -40,6 +46,7 @@ import {
   type ServiceBusiness,
   cleanUpServiceBusinesses,
   itemRow,
+  limitsLlm,
   noSleep,
   serviceBusiness,
 } from "./posting-service-fixture";
@@ -56,7 +63,22 @@ import {
   runServicePostReadback,
   serviceFigures,
 } from "./posting-service-readback";
-import { SERVICE_PUBLISH_UNDO, postingServiceAssets, publishReadiness } from "./publish";
+import { SENTENCE_RUNNERS } from "../assistant/sentence-actions";
+import { draftAction } from "../assistant/showing";
+import { approveProposal } from "../proposals/service";
+import {
+  SERVICE_PUBLISH_UNDO,
+  TIKTOK_PUBLIC,
+  postingServiceAssets,
+  publishReadiness,
+} from "./publish";
+import {
+  saveTikTokSettings,
+  tiktokCreatorView,
+  tiktokSeen,
+  tiktokViewForItem,
+} from "./tiktok-publish";
+import { filledIn, serviceTikTokSettings } from "./tiktok-service-settings";
 import { INSTAGRAM_NO_UNDO, PAGE_SIGN_IN_GONE, withdrawItem } from "./publishing";
 
 let service: FakePostingService = fakePostingService();
@@ -116,7 +138,7 @@ describe("which connection a post takes (pure)", () => {
     media_path: "https://blob.test.invalid/r/a.mp4",
     publish_proposal_id: null,
   };
-  const via = { instagram: "ig-service", facebook: "page-service" };
+  const via = { instagram: "ig-service", facebook: "page-service", tiktok: "tt-service" };
   const ready = (over: Partial<Parameters<typeof publishReadiness>[0]>) =>
     publishReadiness({
       item,
@@ -138,6 +160,12 @@ describe("which connection a post takes (pure)", () => {
       route: "posting_service",
       target: { page_id: "page-service" },
     });
+    expect(ready({ platform: "tiktok" })).toEqual({
+      ok: true,
+      platform: "tiktok",
+      route: "posting_service",
+      target: { open_id: "tt-service" },
+    });
   });
 
   it("the business's own Meta or Instagram sign-in comes first, never both", () => {
@@ -148,6 +176,8 @@ describe("which connection a post takes (pure)", () => {
       route: "instagram_login",
       target: { ig_user_id: "own-login" },
     });
+    const tiktok = ready({ platform: "tiktok", tiktok: { open_id: "own-tt" } });
+    expect(tiktok).toEqual({ ok: true, platform: "tiktok", target: { open_id: "own-tt" } });
     // A Page of its own without an Instagram behind it: the Page stays, Instagram goes this way.
     const pageOnly = { page_id: "own-page", ig_user_id: null };
     expect(ready({ assets: pageOnly })).toMatchObject({ route: "posting_service" });
@@ -156,7 +186,13 @@ describe("which connection a post takes (pure)", () => {
 
   it("neither: it asks to connect, as it always did", () => {
     expect(ready({ service: null })).toMatchObject({ ok: false });
-    expect(ready({ service: { instagram: null, facebook: "p" } })).toMatchObject({ ok: false });
+    expect(ready({ service: { instagram: null, facebook: "p", tiktok: null } })).toMatchObject({
+      ok: false,
+    });
+    expect(ready({ platform: "tiktok", service: { ...via, tiktok: null } })).toMatchObject({
+      ok: false,
+      reason: expect.stringMatching(/TikTok/),
+    });
   });
 
   it("without the service's key there is no such route, connected or not", async () => {
@@ -164,6 +200,7 @@ describe("which connection a post takes (pure)", () => {
     expect(await postingServiceAssets(b.account_id)).toEqual({
       instagram: "17841400000000001",
       facebook: null,
+      tiktok: null,
     });
     put("ZERNIO_API_KEY", undefined);
     expect(await postingServiceAssets(b.account_id)).toBeNull();
@@ -547,6 +584,375 @@ describe("where nothing can be taken down", () => {
   });
 });
 
+describe("TikTok", () => {
+  const settingsOf = async (id: string) => (await itemRow(id)).tiktok_settings;
+  const choose = (b: ServiceBusiness, itemId: string, input: Record<string, unknown>) =>
+    saveTikTokSettings({
+      profileId: b.profile_id,
+      accountId: b.account_id,
+      itemId,
+      input: { privacy_level: "PUBLIC_TO_EVERYONE", ...input },
+      service: service.client,
+    });
+
+  it("the proposal says everyone can see it and that it can't be taken down", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const item = await b.draft("tiktok");
+    const p = (await b.propose(item.id)).created[0]!;
+    expect(p.reversibility).toEqual({
+      level: "hard",
+      if_you_change_your_mind: SERVICE_PUBLISH_UNDO.tiktok,
+    });
+    expect(p.action).toMatchObject({
+      detail: {
+        platform: "tiktok",
+        route: "posting_service",
+        irreversible: true,
+        audience: "everyone",
+        tiktok: {
+          privacy_level: "PUBLIC_TO_EVERYONE",
+          allow_comment: false,
+          allow_duet: false,
+          allow_stitch: false,
+          brand_organic: true,
+        },
+      },
+    });
+    expect(JSON.stringify(p.scenario)).toContain(TIKTOK_PUBLIC);
+    expect(filledIn(await settingsOf(item.id))).toBe(true);
+    // An Instagram proposal says nothing of the kind.
+    await b.connect("instagram");
+    const ig = (await b.propose((await b.draft("instagram")).id)).created[0]!;
+    expect(JSON.stringify([ig.scenario, ig.action])).not.toMatch(/everyone/i);
+    expect(service.calls).toHaveLength(0);
+  });
+
+  it("what the owner chose on Content goes out, and a switched-off duet can't be chosen", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    service.state.limits = { allow_comment: true, allow_duet: false, allow_stitch: true };
+    const item = await b.draft("tiktok");
+    const p = (await b.propose(item.id)).created[0]!;
+    expect(await tiktokCreatorView(b.account_id, { service: service.client })).toMatchObject({
+      nickname: "Corner shop",
+      privacy_options: ["PUBLIC_TO_EVERYONE"],
+      audited: true,
+      duet_disabled: true,
+      through: "posting_service",
+    });
+    await expect(choose(b, item.id, { privacy_level: "SELF_ONLY" })).rejects.toThrow();
+    await choose(b, item.id, { allow_comment: true, allow_duet: true });
+    expect(filledIn(await settingsOf(item.id))).toBe(false);
+    await approveProposal({
+      proposalId: p.id,
+      userId: b.user_id,
+      profileId: b.profile_id,
+      executeNotBefore: new Date(Date.now() - 3_600_000).toISOString(),
+    });
+    await b.run();
+    expect((await itemRow(item.id)).status).toBe("published");
+    expect(creates()[0]!.body).toMatchObject({
+      platforms: [
+        {
+          platformOptions: {
+            allowComment: true,
+            allowDuet: false,
+            allowStitch: false,
+            commercialContentType: "none",
+          },
+        },
+      ],
+    });
+  });
+
+  it("a yes covers what the card showed: the settings as they are now, and nothing else", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok", "instagram"] });
+    const item = await b.draft("tiktok");
+    const p = (await b.propose(item.id)).created[0]!;
+    const seen = async () => (await tiktokSeen(b.profile_id, [p]))[p.id]!;
+    const first = await seen();
+    expect(first).toMatchObject({
+      item_id: item.id,
+      settings: { allow_comment: false, brand_organic: true },
+    });
+    const yes = (with_: string | null) =>
+      approveProposal({
+        proposalId: p.id,
+        userId: b.user_id,
+        profileId: b.profile_id,
+        seen: with_,
+      });
+    // Comments turned on after the card was drawn: the card's yes isn't for that.
+    await choose(b, item.id, { allow_comment: true, brand_organic: true });
+    const now = await seen();
+    expect(now.settings.allow_comment).toBe(true);
+    for (const stale of [first.sha256, null]) {
+      await expect(yes(stale)).rejects.toMatchObject({ status: 409, key: "tiktok.changed" });
+    }
+    expect((await itemRow(item.id)).status).toBe("drafted");
+    expect((await yes(now.sha256)).status).toBe("approved");
+    expect((await itemRow(item.id)).publish_approved_sha256).toBe(now.sha256);
+    // Every other post has nothing of the kind, and its yes needs none.
+    const ig = (await b.propose((await b.draft("instagram")).id)).created[0]!;
+    expect(await tiktokSeen(b.profile_id, [ig])).toEqual({});
+    const igYes = { proposalId: ig.id, userId: b.user_id, profileId: b.profile_id, seen: null };
+    expect((await approveProposal(igYes)).status).toBe("approved");
+  });
+
+  it("Lex shows the same settings and music terms with the words", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok", "instagram"] });
+    await b.draft("tiktok");
+    const ctx = {
+      profileId: b.profile_id,
+      accountId: b.account_id,
+      text: "Publish the autumn menu video",
+      role: "owner" as const,
+      userId: b.user_id,
+      onWord: true,
+      showFirst: false,
+      locale: "en" as const,
+      now: new Date(),
+      limitLlm: limitsLlm,
+    };
+    const run = await SENTENCE_RUNNERS.publish_post(ctx);
+    expect(run.created).toHaveLength(1);
+    const said = (run.show ?? []).join("\n");
+    expect(said).toContain("The soup is back.");
+    expect(said).toContain("Comments off, duets off, stitches off.");
+    expect(said).toContain("Music Usage Confirmation");
+    const drafted = async (proposal: (typeof run.created)[number]) =>
+      (await draftAction("publish_post", { profileId: b.profile_id, proposal } as never))!.draft;
+    const draft = await drafted(run.created[0]!);
+    expect(draft.exact!.tiktok).toMatchObject({ allow_comment: false, brand_organic: true });
+    const ig = (await b.propose((await b.draft("instagram")).id)).created[0]!;
+    expect((await drafted(ig)).exact).not.toHaveProperty("tiktok");
+  });
+
+  it("an own sign-in added later doesn't change the choices of a post that waits", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const item = await b.draft("tiktok");
+    await b.propose(item.id);
+    await connectForExecution({
+      accountId: b.account_id,
+      provider: "tiktok_publish",
+      secret: JSON.stringify({
+        v: 1,
+        open_id: "own-open-id",
+        access_token: "t",
+        refresh_token: "r",
+        access_expires_at: Date.now() + 3_600_000,
+        refresh_expires_at: Date.now() + 86_400_000,
+        scopes: ["video.publish"],
+        username: "corner_shop",
+        nickname: "Corner shop",
+      }),
+      verify: async () => ({ granted_scopes: expectedExecutionScopes("tiktok_publish") }),
+    });
+    const own = vi.fn(async () => {
+      throw new Error("the own sign-in is not asked");
+    });
+    const calls = { creatorInfo: own, fresh: own } as never;
+    const args = { profileId: b.profile_id, accountId: b.account_id, itemId: item.id };
+    expect(await tiktokViewForItem({ ...args, calls, service: service.client })).toMatchObject({
+      through: "posting_service",
+      privacy_options: ["PUBLIC_TO_EVERYONE"],
+    });
+    await saveTikTokSettings({
+      ...args,
+      input: { privacy_level: "PUBLIC_TO_EVERYONE", allow_comment: true },
+      calls,
+      service: service.client,
+    });
+    expect(own).not.toHaveBeenCalled();
+    await expect(
+      tiktokViewForItem({ ...args, itemId: crypto.randomUUID(), service: service.client }),
+    ).rejects.toMatchObject({ status: 404 });
+  });
+
+  it("one approved video goes out once, labelled; its link comes later; it can't be taken down", async () => {
+    service.state.legs = [{ status: "pending" }, { status: "published", noUrl: true }];
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const { item_id } = await b.approved("tiktok");
+    await b.run();
+    await b.run();
+    expect(creates()).toHaveLength(1);
+    expect(creates()[0]!.body).toMatchObject({
+      content: `The soup is back.\n\n${LABEL}`,
+      platforms: [
+        {
+          platform: "tiktok",
+          accountId: b.connected.tiktok!.account.id,
+          platformOptions: { privacyLevel: "PUBLIC_TO_EVERYONE", videoMadeWithAi: true },
+        },
+      ],
+    });
+    expect(await itemRow(item_id)).toMatchObject({
+      status: "published",
+      platform: "tiktok",
+      platform_url: null,
+    });
+    const logged = await db
+      .select({ detail: watchActivity.detail })
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, b.profile_id));
+    expect(logged.some((l) => l.detail.startsWith("TikTok took '"))).toBe(true);
+    expect(logged.some((l) => l.detail.startsWith("Published '"))).toBe(false);
+    const post = service.posts[0]!;
+    post.leg = { status: "published" };
+    service.figures.set(post.id, {
+      postId: post.id,
+      platformPostId: `live-${post.id}`,
+      syncStatus: "synced",
+      lastSyncedAt: "2026-12-27T21:00:00.000Z",
+      metrics: { views: 300, reach: 0, likes: 7, comments: 2, shares: 1, saves: 0 },
+    });
+    await runServicePostReadback(new Date(), {
+      client: service.client,
+      accountIds: [b.account_id],
+    });
+    expect((await itemRow(item_id)).platform_url).toBe(`https://www.tiktok.com/p/${post.id}`);
+    const rows = await db
+      .select()
+      .from(metricObservations)
+      .where(eq(metricObservations.connection_id, b.connected.tiktok!.connection_id));
+    expect(Object.fromEntries(rows.map((r) => [r.metric_key, Number(r.value_num)]))).toEqual({
+      "content.views.daily": 300,
+      "content.interactions.daily": 10,
+    });
+    const calls = service.calls.length;
+    await expect(
+      withdrawItem({
+        itemId: item_id,
+        profileId: b.profile_id,
+        userId: b.user_id,
+        provider: b.provider("tiktok"),
+      }),
+    ).rejects.toThrow(TIKTOK_NO_UNDO);
+    expect(service.calls).toHaveLength(calls);
+    expect(await withdrawable(b.profile_id)).toEqual(new Set());
+  });
+
+  it("the business's own footage isn't labelled as AI", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    await b.approved("tiktok", { generated: false });
+    await b.run();
+    expect(creates()[0]!.body).toMatchObject({
+      platforms: [{ platformOptions: { videoMadeWithAi: false } }],
+    });
+  });
+
+  it("the day's room used up: it waits, says so, and goes out without a second post", async () => {
+    service.state.legs = [{ status: "pending", deferral: "tiktok_daily_cap" }];
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const { item_id, proposal_id } = await b.approved("tiktok");
+    await b.run();
+    const waits = await itemRow(item_id);
+    expect(waits.status).toBe("publishing");
+    expect([waits.last_error, (await runOf(proposal_id)).error].join()).toContain(TIKTOK_DAY_FULL);
+    service.posts[0]!.leg = { status: "published" };
+    await age(proposal_id);
+    await b.run();
+    expect((await itemRow(item_id)).status).toBe("published");
+    expect(creates()).toHaveLength(1);
+  });
+
+  it("the stop takes back one that waits for room", async () => {
+    service.state.legs = [{ status: "pending", deferral: "tiktok_daily_cap" }];
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    await b.approved("tiktok");
+    await b.run();
+    await haltExecutions({ accountId: b.account_id, userId: b.user_id, reason: "test" });
+    expect(service.posts[0]!.gone).toBe(true);
+    await resumeExecutions(b.account_id, b.user_id);
+  });
+
+  it("not approved, changed after approval, or set to fewer people: nothing goes out", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const open = (await b.propose((await b.draft("tiktok")).id)).created[0]!;
+    await executeProposal({
+      proposalId: open.id,
+      provider: b.provider("tiktok"),
+      op: "publish_tiktok_video",
+      params: {},
+      sleep: noSleep,
+    }).catch(() => undefined);
+    const { item_id } = await b.approved("tiktok");
+    await db
+      .update(contentItems)
+      .set({
+        tiktok_settings: {
+          privacy_level: "SELF_ONLY",
+          allow_comment: false,
+          allow_duet: false,
+          allow_stitch: false,
+          brand_organic: true,
+        },
+      })
+      .where(eq(contentItems.id, item_id));
+    await b.run();
+    expect((await itemRow(item_id)).status).not.toBe("published");
+    expect(creates()).toHaveLength(0);
+  });
+
+  it("approved for fewer people: it is never widened, and the owner is told what to do", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const { item_id, proposal_id } = await b.approved("tiktok");
+    const tiktok_settings = {
+      privacy_level: "SELF_ONLY",
+      allow_comment: false,
+      allow_duet: false,
+      allow_stitch: false,
+      brand_organic: true,
+    };
+    const publish_approved_sha256 = approvedTikTokHash({
+      ...(await itemRow(item_id)),
+      tiktok_settings,
+    });
+    await db
+      .update(contentItems)
+      .set({ tiktok_settings, publish_approved_sha256 })
+      .where(eq(contentItems.id, item_id));
+    await b.run();
+    const said = [(await itemRow(item_id)).last_error, (await runOf(proposal_id))?.error].join();
+    expect(said).toContain(TIKTOK_PUBLIC_ONLY);
+    expect(creates()).toHaveLength(0);
+  });
+
+  it("put back for approval by its account, like the others", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const { item_id } = await b.approved("tiktok");
+    const back = (keep?: string) =>
+      putBackForApproval({
+        accountId: b.account_id,
+        platform: "tiktok",
+        ...(keep === undefined ? {} : { keep }),
+      });
+    expect(await leftoverPostsOf(b.account_id, "tiktok")).toEqual({ waiting: 1, can_come_down: 0 });
+    expect(await back(b.connected.tiktok!.account.platformUserId)).toBe(0);
+    expect(await back()).toBe(1);
+    expect((await itemRow(item_id)).status).toBe("drafted");
+    await b.run();
+    expect(creates()).toHaveLength(0);
+  });
+
+  it("a picture can't go: TikTok takes videos", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    const out = await b.propose((await b.draft("tiktok", { media: "jpg" })).id);
+    expect(out.created).toHaveLength(0);
+  });
+
+  it("settings filled in here are never taken for a choice (pure)", () => {
+    const chosen = { privacy_level: "SELF_ONLY", allow_comment: true };
+    expect(serviceTikTokSettings(null)).toMatchObject({ filled: true, allow_comment: false });
+    expect(serviceTikTokSettings(chosen)).toMatchObject({
+      privacy_level: "PUBLIC_TO_EVERYONE",
+      allow_comment: true,
+      brand_organic: false,
+    });
+    expect(filledIn(serviceTikTokSettings(chosen))).toBe(false);
+    expect(filledIn(serviceTikTokSettings(serviceTikTokSettings(null)))).toBe(true);
+  });
+});
+
 describe("approved for a sign-in posts no longer take", () => {
   it("is a draft again, its approval ended, and the log says so", async () => {
     const b = await serviceBusiness(service, { connect: ["instagram"] });
@@ -636,6 +1042,10 @@ describe("the figures", () => {
       shares: null,
     });
     expect(serviceFigures("instagram", {}).interactions).toBeNull();
+    // TikTok's reach reads 0 for a day or two: not a figure yet.
+    expect(
+      serviceFigures("tiktok", { views: 9, reach: 0, likes: 3, comments: 1, shares: 4 }),
+    ).toEqual({ views: 9, reach: null, interactions: 8, shares: null });
   });
 
   it("land where every other post's do, dated when they were read; one not read writes nothing", async () => {
@@ -682,6 +1092,36 @@ describe("the figures", () => {
       .from(connectorSyncs)
       .where(eq(connectorSyncs.connection_id, b.connected.instagram!.connection_id));
     expect(sync).toMatchObject({ kind: "readback", ok: true });
+  });
+
+  it("a link that can't be read costs no figures", async () => {
+    service.state.legs = [{ status: "published", noUrl: true }];
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    await b.approved("tiktok");
+    await b.run();
+    const post = service.posts[0]!;
+    service.figures.set(post.id, {
+      postId: post.id,
+      platformPostId: `live-${post.id}`,
+      syncStatus: "synced",
+      lastSyncedAt: "2026-12-27T21:00:00.000Z",
+      metrics: { views: 300, likes: 7, comments: 2, shares: 1 },
+    });
+    const postRead = vi.fn(async () => {
+      throw new Error("no answer");
+    });
+    const client = {
+      ...service.client,
+      figures: async (ids: readonly string[]) =>
+        (await service.client.figures(ids)).map((f) => ({ ...f, url: null })),
+      postRead,
+    };
+    const summary = await runServicePostReadback(new Date(), {
+      client,
+      accountIds: [b.account_id],
+    });
+    expect(postRead).toHaveBeenCalledTimes(1);
+    expect(summary).toMatchObject({ ok: 1, failed: 0, observations: 2 });
   });
 
   it("an account signed out there pauses on the daily job, before a post finds out", async () => {
