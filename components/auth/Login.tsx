@@ -32,6 +32,7 @@ import { mailAppFor } from "../../lib/auth/mail-app";
 import { returnPath } from "../../lib/auth/return-to";
 import type { LanguageOption } from "../../lib/i18n/picker";
 import { Logo } from "../brand/Mark";
+import { useTakeUp } from "../forms/useTakeUp";
 import { LanguageCorner } from "../locale/LanguageToggle";
 import { useTr } from "../sheet/useTr";
 import { AuthReel } from "./AuthReel";
@@ -142,8 +143,12 @@ export function AuthFooter({
       // Unreachable: the page stays in its current language.
     }
   };
+  // Picked before the page worked: the page is read in it now.
+  const foot = useTakeUp<HTMLElement>((shown) => {
+    if (shown.language && shown.language !== language) void change(shown.language);
+  });
   return (
-    <footer className="ax-foot">
+    <footer className="ax-foot" ref={foot}>
       {/* The owner, 2026-11-20: a button in the top right corner between Hungarian and
           English. Every page of the entrance has this footer, so the corner is drawn from here. */}
       <LanguageCorner pinned={pinned} />
@@ -162,7 +167,13 @@ export function AuthFooter({
             <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" />
           </svg>
           <span className="ax-sr">{t("language")}</span>
-          <select value={language} onChange={(e) => void change(e.target.value)}>
+          <select
+            data-take="language"
+            // A browser that puts back what was here before must not change it on its own.
+            autoComplete="off"
+            value={language}
+            onChange={(e) => void change(e.target.value)}
+          >
             {languages.map((l) => (
               <option key={l.code} value={l.code}>
                 {l.name}
@@ -211,6 +222,10 @@ export function LoginScreen({
   const sending = phase === "sending";
 
   useEffect(() => setLastUsed(readLastUsed()), []);
+  // Typed, or filled in by the browser, before the page worked.
+  const form = useTakeUp<HTMLFormElement>((shown) => {
+    if (shown.email) setEmail(shown.email);
+  });
   useEffect(() => {
     if (wait <= 0) return;
     const id = window.setTimeout(() => setWait((w) => w - 1), 1000);
@@ -311,6 +326,7 @@ export function LoginScreen({
       </label>
       <input
         id="ax-email"
+        data-take="email"
         className="ax-input"
         type="email"
         required
@@ -437,7 +453,7 @@ export function LoginScreen({
                 <h1 className="ax-title">{t("signin.headline")}</h1>
                 <p className="ax-sub">{t("signin.sub")}</p>
               </div>
-              <form onSubmit={(e) => void submit(e)} className="ax-form">
+              <form ref={form} onSubmit={(e) => void submit(e)} className="ax-form">
                 {emailField}
                 {submitButton}
               </form>
@@ -483,7 +499,7 @@ export function LoginScreen({
                     </p>
                   </>
                 )}
-                <form onSubmit={(e) => void submit(e)} className="ax-form">
+                <form ref={form} onSubmit={(e) => void submit(e)} className="ax-form">
                   {emailField}
                   {submitButton}
                 </form>
