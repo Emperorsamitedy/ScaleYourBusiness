@@ -1,0 +1,16 @@
+6dc1226802cd5a5b3a1d6b8f9fbe0e812d8906b1
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 75 passed (76)
+=== tests
+127: ❯ lib/content/brief.test.ts (43 tests | 1 failed) 3356ms
+191: FAIL  lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on, and says so when it is gone
+192:BriefError: I couldn't write a brief that passed every check in 3 attempts, so none was kept. Last time: no hook that holds up takes its form from M1, which the owner picked: build two on it, cite it in both, and name the stronger one in "market"; hook 1 has the same idea as "There is a thumbpri
+193: ❯ lib/content/brief.ts:1815:13
+200: ❯ withAdvisoryLock db/advisory-lock.ts:21:14
+201: ❯ lib/content/brief.test.ts:881:5
+212:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/brief.ts,title=lib/content/brief.test.ts > TASKS-TEDI 160 — what a brief knows besides the business > builds on what the owner pressed Use this on%2C and says so when it is gone,line=1815,column=13::BriefError: I coul
