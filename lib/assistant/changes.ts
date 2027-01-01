@@ -105,6 +105,14 @@ import { coerceParsedValue } from "../parser/coerce";
 import { isDynamicVocabulary } from "../profile/dynamic-vocab";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
+import { settleBesideKey, wordsHome } from "../intake/nearest";
+import type { NearestRead, ReadTypedLlm } from "../parser/read-typed";
+import { besideWhich, twinKey, wordsFor } from "../core/own-words";
+import { englishLabel } from "../bank/english-labels";
+import { ownAnswer } from "../intake/own-answer";
+import type { Chosen } from "./own-words";
+import { choiceSaid, closestLine, saidNow } from "./own-words";
+import { otherThanOne } from "./one-figure";
 import { buildFactSheet, repr } from "../profile/factsheet";
 import { readCurrentField, runFieldValidation, writeField } from "../profile/field-store";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../profile/size-band";
@@ -141,6 +149,8 @@ export const CONFIRMED_CONVERSATION = 0.7;
 export interface ChangeSeams {
   scheduleLlm?: ScheduleLlm;
   limitLlm?: LimitLlm;
+  /** Reads what own words for a choice are nearest to (./own-words). */
+  optionLlm?: ReadTypedLlm;
 }
 
 interface Ctx {
@@ -156,7 +166,14 @@ interface Ctx {
 }
 
 export type Prepared =
-  | { status: "asked"; reply: string; summary: string; link: string }
+  | {
+      status: "asked";
+      reply: string;
+      summary: string;
+      link: string;
+      /** What a yes or a no to it stands for, when that is what was asked (./own-words). */
+      payload?: Record<string, unknown>;
+    }
   | {
       status: "link_only";
       reply: string;
@@ -243,10 +260,13 @@ async function currentRecord(
 /** The one fact write: superseding, conversation-sourced, naming the owner's message. */
 async function writeConversationFact(
   ctx: Ctx,
-  key: string,
-  value: unknown,
+  named: string,
+  said: unknown,
   tx: DbTx,
-): Promise<string> {
+  /** What own words were read as nearest to, when the draft has it (lib/intake/nearest). */
+  nearest: NearestRead | null,
+): Promise<{ id: string; key: string }> {
+  const { key, value } = await wordsHome(ctx.profileId, named, said, tx);
   const at = isoDateTime(new Date().toISOString());
   const recordId = await writeField(
     ctx.profileId,
@@ -262,6 +282,7 @@ async function writeConversationFact(
     }),
     { tx },
   );
+  await settleBesideKey({ profileId: ctx.profileId, key, value, sent: nearest, tx });
   // The owner's message now wrote something: say so on it (§2.2).
   await tx
     .update(utterances)
@@ -270,7 +291,7 @@ async function writeConversationFact(
       extracted_fields: sql`${utterances.extracted_fields} || ${JSON.stringify([key])}::jsonb`,
     })
     .where(eq(utterances.id, ctx.ownerUtteranceId));
-  return recordId;
+  return { id: recordId, key };
 }
 
 function factBasis(rec: { id: string } | null): string {
@@ -284,11 +305,17 @@ function factNow(rec: { field: Field<unknown> } | null): string {
   return repr(rec.field.value) ?? "not in your profile";
 }
 
-const asked = (entry: CatalogueEntry, question: string, slot?: string | null): Prepared => ({
+const asked = (
+  entry: CatalogueEntry,
+  question: string,
+  slot?: string | null,
+  payload?: Record<string, unknown>,
+): Prepared => ({
   status: "asked",
   reply: question,
   summary: question,
   link: deepLink(entry, slot),
+  ...(payload ? { payload } : {}),
 });
 
 const linkOnly = (
@@ -456,13 +483,14 @@ async function factBasisNow(ctx: Ctx, row: AssistantChangeRow) {
 
 function applyFact(words: string) {
   return async (ctx: Ctx, row: AssistantChangeRow, tx: DbTx): Promise<Applied> => {
-    const key = String(row.payload.key ?? "");
-    if (key === "") throw new ChangeError("the drafted change names no fact", 500);
-    const recordId = await writeConversationFact(ctx, key, row.payload.value, tx);
+    const named = String(row.payload.key ?? "");
+    if (named === "") throw new ChangeError("the drafted change names no fact", 500);
+    const nearest = (row.payload.nearest as NearestRead | undefined) ?? null;
+    const { id, key } = await writeConversationFact(ctx, named, row.payload.value, tx, nearest);
     return {
       status: "applied",
       result_text: words,
-      result_ref: `field_record:${recordId}`,
+      result_ref: `field_record:${id}`,
       validate: [key],
     };
   };
@@ -478,7 +506,11 @@ function keyLabel(key: string): string {
 }
 
 function optionLabel(spec: InputSpec, code: string): string {
-  return spec.option_labels?.[code]?.en ?? code.replace(/_/g, " ");
+  return (
+    spec.option_labels?.[code]?.en ??
+    (spec.vocabulary_id ? englishLabel(spec.vocabulary_id, code) : undefined) ??
+    code.replace(/_/g, " ")
+  );
 }
 
 const CURRENCY_WORDS: readonly [RegExp, string][] = [
@@ -506,12 +538,15 @@ function amountToken(text: string): string | null {
 /**
  * The owner's amount, read by the one exact reader (lib/core/money.ts): a
  * canonical decimal string ("1234.5"), or a question back when "1.500"
- * could be fifteen hundred or one and a half (review 2026-10-23, #4).
+ * could be fifteen hundred or one and a half (review 2026-10-23, #4), or
+ * when the words around it make it more, or less, than one figure.
  */
-function readOwnerAmount(text: string): string | AskBack | null {
+function readOwnerAmount(text: string, question: string): string | AskBack | null {
   // "Free" and "none yet" are 0 (TASKS-TEDI 44).
   if (saysZero(text)) return "0";
   const token = amountToken(text);
+  const other = otherThanOne(text, token, question);
+  if (other !== null) return { ask: other };
   if (token === null) return null;
   const read = readAmount(token, null);
   if (!read.ok) {
@@ -526,6 +561,10 @@ function readOwnerAmount(text: string): string | AskBack | null {
   }
   return `${read.negative ? "-" : ""}${read.whole}${read.fraction === "" ? "" : `.${read.fraction}`}`;
 }
+
+/** The currency these words name, as a code or a word; undefined when they name none. */
+const currencyIn = (text: string): string | undefined =>
+  isoCodeIn(text) ?? CURRENCY_WORDS.find(([re]) => re.test(text))?.[1];
 
 /** The first ISO 4217 code the owner wrote ("incl VAT 27 EUR" is EUR, never "VAT"). */
 function isoCodeIn(text: string): string | undefined {
@@ -546,6 +585,8 @@ export function wireFor(
   currentCurrency: string | null,
   /** The business's own day, for "today" and "last month" (TASKS-TEDI 43). */
   today: string = todayInZone(null),
+  /** The question's own words: what may stand beside its figure ("5 people"). */
+  question = "",
 ): unknown {
   const text = raw.trim();
   switch (spec.type) {
@@ -553,17 +594,13 @@ export function wireFor(
     case "long_text":
       return text.replace(/^["“']|["”']$/g, "");
     case "number": {
-      const amount = readOwnerAmount(text);
+      const amount = readOwnerAmount(text, question);
       return typeof amount === "string" ? Number(amount) : amount;
     }
     case "money": {
-      const amount = readOwnerAmount(text);
+      const amount = readOwnerAmount(text, question);
       if (amount === null || isAskBack(amount)) return amount;
-      const code =
-        isoCodeIn(text) ??
-        CURRENCY_WORDS.find(([re]) => re.test(text))?.[1] ??
-        currentCurrency ??
-        undefined;
+      const code = currencyIn(text) ?? currentCurrency ?? undefined;
       return { amount_major: amount, ...(code ? { currency: code } : {}) };
     }
     case "boolean":
@@ -578,15 +615,13 @@ export function wireFor(
       return /\d{4}-\d{2}-\d{2}/.exec(text)?.[0] ?? null;
     }
     case "single_select": {
+      // By its name or not at all: no option is looked for inside the words (./own-words reads those).
       const t = text.toLowerCase().replace(/^(a|an|the)\s+/, "");
-      const exact = codes.find(
-        (c) => c === t || optionLabel(spec, c).toLowerCase() === t || c.replace(/_/g, " ") === t,
+      return (
+        codes.find(
+          (c) => c === t || optionLabel(spec, c).toLowerCase() === t || c.replace(/_/g, " ") === t,
+        ) ?? null
       );
-      if (exact) return exact;
-      const contained = codes.filter(
-        (c) => t.includes(optionLabel(spec, c).toLowerCase()) || t.includes(c.replace(/_/g, " ")),
-      );
-      return contained.length === 1 ? contained[0] : null;
     }
     default:
       return null;
@@ -606,6 +641,8 @@ async function prepareFact(
   entry: CatalogueEntry,
   key: string,
   rawValue: string | undefined,
+  /** A yes or a no to the option asked about, already settled. */
+  chosen?: Chosen,
 ): Promise<Prepared> {
   const slot = key;
   const label = keyLabel(key);
@@ -652,7 +689,7 @@ async function prepareFact(
       slot,
     );
   }
-  if (rawValue === undefined || rawValue.trim() === "") {
+  if (!chosen && (rawValue === undefined || rawValue.trim() === "")) {
     return asked(entry, `Your ${label} is ${now} now. What should it be?`, slot);
   }
   const codes = vocab !== null ? await vocabularyCodes(vocab) : [];
@@ -663,8 +700,31 @@ async function prepareFact(
   const zone =
     spec.type === "date" ? (await currentRecord(ctx.profileId, TIMEZONE_KEY))?.field.value : null;
   const today = todayInZone(typeof zone === "string" ? zone : null);
-  const wire = wireFor(spec, rawValue, codes, currentCurrency, today);
+  // A figure given in answer to a question of ours is that reply's, not the message's before it.
+  const figure = spec.type === "number" || spec.type === "money";
+  const reply = saidNow(rawValue ?? "", ctx.ownerText);
+  const raw = figure ? reply.words : (rawValue ?? "");
+  const currency = (reply.before && currencyIn(reply.before)) || currentCurrency;
+  const prompt = (question.prompt as { en?: string } | null)?.en ?? "";
+  let wire = chosen ? null : wireFor(spec, raw, codes, currency, today, prompt);
   if (isAskBack(wire)) return asked(entry, wire.ask, slot);
+  let nearest: NearestRead | null = null;
+  let near: string | null = null;
+  if (spec.type === "single_select" && wire === null) {
+    const said =
+      chosen?.said ??
+      (await choiceSaid({
+        ...{ accountId: ctx.accountId, profileId: ctx.profileId, question, value: raw },
+        ...{ message: ctx.ownerText, locale: ctx.locale ?? "en" },
+        ...(ctx.seams.optionLlm ? { llm: ctx.seams.optionLlm } : {}),
+      }));
+    if (said.kind === "ask") {
+      const open = said.open ? { choosing: said.open } : undefined;
+      return asked(entry, `Your ${label} ${said.why}`, slot, open);
+    }
+    if (said.kind === "words") ({ nearest, near } = said);
+    wire = said.kind === "option" ? said.code : ownAnswer(said.words);
+  }
   // A share asked as a percent, answered as a fraction: "0.35" is 35 %, or a
   // typo for 0.35 % — ask, never store 0.35 points (review 2026-10-23, #13).
   if (
@@ -672,7 +732,7 @@ async function prepareFact(
     isPercentSpec(spec) &&
     wire !== 0 &&
     Math.abs(wire) <= 1 &&
-    !/%/.test(rawValue)
+    !/%/.test(raw)
   ) {
     const pct = Math.round(wire * 100 * 1000) / 1000;
     return asked(
@@ -706,7 +766,7 @@ async function prepareFact(
       : (repr(value) ?? String(value));
   const current =
     rec && spec.type === "single_select" && typeof rec.field.value === "object" && rec.field.value
-      ? (ownWordsIn(rec.field.value) ??
+      ? ((await wordsOn(ctx.profileId, key, rec.field)) ??
         optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now)))
       : now;
   if (rec && isOwnersAnswer(rec.field) && isEqualValue(rec.field.value, value)) {
@@ -715,12 +775,27 @@ async function prepareFact(
   return prepared(entry, {
     nowLine: `Your ${label} is ${current} now.`,
     summary: `Set your ${label} to ${proposed}`,
+    ...(near ? { extra: closestLine(near) } : {}),
     current,
     proposed,
-    payload: { key, value, question_id: question.id },
+    payload: {
+      ...{ key, value, question_id: question.id },
+      ...(nearest ? { nearest } : {}),
+      ...(near ? { near } : {}),
+    },
     basis: factBasis(rec),
     slot,
   });
+}
+
+/** The owner's own words for a choice, the ones an old "Other" kept apart included. */
+async function wordsOn(
+  profileId: string,
+  key: string,
+  field: Field<unknown>,
+): Promise<string | null> {
+  const twin = (await currentRecord(profileId, twinKey(key)))?.field;
+  return wordsFor(key, (k) => (k === key ? field : twin));
 }
 
 /** Score the profile's facts against the owner's name for one; the best unique match wins. */
@@ -742,13 +817,21 @@ async function matchFact(
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
   if (scored.length === 0) return null;
-  const top = scored[0] as { key: string; score: number };
-  const tied = scored.filter((s) => s.score === top.score);
-  return tied.length === 1 ? { key: top.key } : { ambiguous: tied.slice(0, 3).map((t) => t.key) };
+  // What is kept beside an answer is changed by changing the answer: it is never the one offered.
+  const best = scored.filter((s) => s.score === scored[0]!.score);
+  const tied = [...new Set(best.map((s) => besideWhich(s.key) ?? s.key))];
+  return tied.length === 1 ? { key: tied[0]! } : { ambiguous: tied.slice(0, 3) };
 }
 
 const factHandler: Handler = {
   async prepare(ctx, change, entry) {
+    if (change.chosen) {
+      const { key } = change.chosen;
+      const own = entryOwningField(key);
+      return own
+        ? HANDLERS[own.kind].prepare(ctx, { ...change, kind: own.kind }, own)
+        : prepareFact(ctx, entry, key, undefined, change.chosen);
+    }
     const subject = change.params.subject;
     if (!subject) {
       return asked(
@@ -774,11 +857,9 @@ const factHandler: Handler = {
     const owner = entryOwningField(match.key);
     if (owner) {
       const value = change.params.value ?? "";
-      const band = parseBand(value);
       const params: ChangeParams = {
         days: parseDays(value),
         ...(parseTimeRange(value) ?? {}),
-        ...(band ? { band } : {}),
         value,
       };
       return HANDLERS[owner.kind].prepare(ctx, { ...change, kind: owner.kind, params }, owner);
@@ -798,15 +879,32 @@ const BAND_WORDS: Record<SizeBand, string> = {
 
 const sizeHandler: Handler = {
   async prepare(ctx, change, entry) {
-    const band = change.params.band;
+    // The size as they said it, else the one the model read; a yes to an option asked about is that one.
+    const { chosen } = change;
+    const value = saidNow(change.params.value ?? "", ctx.ownerText).words;
+    const band = chosen
+      ? chosen.said.kind === "option"
+        ? parseBand(chosen.said.code)
+        : undefined
+      : value === ""
+        ? change.params.band
+        : parseBand(value);
     const [stated, team] = await Promise.all([
       currentRecord(ctx.profileId, SIZE_BAND_KEY),
       currentRecord(ctx.profileId, TEAM_SIZE_KEY),
     ]);
     const resolved = resolveSizeBand(stated?.field ?? null, team?.field ?? null);
-    const nowWords = resolved
-      ? `${BAND_WORDS[resolved.band]}${resolved.via === "inferred" ? " (worked out from your headcount)" : ""}`
-      : "not stated";
+    const own = ownWordsIn(stated?.field.value);
+    const nowWords =
+      own !== null
+        ? quote(own)
+        : resolved
+          ? `${BAND_WORDS[resolved.band]}${resolved.via === "inferred" ? " (worked out from your headcount)" : ""}`
+          : "not stated";
+    if (!band && (chosen || value !== "")) {
+      const inWords = await prepareFact(ctx, entry, SIZE_BAND_KEY, value, chosen);
+      return inWords.status === "prepared" ? { ...inWords, current: nowWords } : inWords;
+    }
     if (!band) {
       return asked(
         entry,
@@ -1677,7 +1775,7 @@ export async function recordPrepared(args: {
       current_text: p.status === "asked" ? null : p.current,
       proposed_text: p.status === "prepared" ? p.proposed : null,
       link: p.link,
-      payload: p.status === "prepared" ? p.payload : {},
+      payload: p.status === "link_only" ? {} : (p.payload ?? {}),
       basis: p.status === "prepared" ? p.basis : null,
     })
     .returning();

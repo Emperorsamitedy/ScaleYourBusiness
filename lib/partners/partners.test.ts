@@ -475,6 +475,23 @@ describe(
           grade: "B",
         },
       ]);
+      // An "Other" whose words an older answer kept beside it, one that says no more, and an option.
+      const KIND = "identity.business_type";
+      for (const [i, key, value] of [
+        [1, KIND, { code: "other" }],
+        [1, `${KIND}_other`, "a dog hotel"],
+        [2, KIND, { code: "other" }],
+        [3, KIND, { code: "cafe" }],
+      ] as const) {
+        const now = isoDateTime(new Date().toISOString());
+        await writeField(
+          prof[i]!.id,
+          createField<unknown>({
+            ...{ id: fieldId(key), value, status: "answered", confidence: 0.75, note: null },
+            ...{ source: { kind: "owner_input" }, observed_at: now, recorded_at: now },
+          }),
+        );
+      }
       const outsider = await client(); // not mandated: never in the book
       const started = Date.now();
       const book = await bookView(p.user.id);
@@ -488,6 +505,11 @@ describe(
       ]);
       // No report yet means no grade: the money stays hidden (§6.2).
       expect(book[0]!.leaks_money).toEqual([]);
+
+      const sectorOf = (id: string) => book.find((r) => r.profile_id === id)?.sector;
+      expect(sectorOf(prof[1]!.id)).toEqual({ code: "other", label_raw: "a dog hotel" });
+      expect(sectorOf(prof[2]!.id)).toBeNull();
+      expect(sectorOf(prof[3]!.id)).toEqual({ code: "cafe" });
 
       const rollup = await firmRollup(p.firm.id, p.user.id);
       expect(rollup).toMatchObject({ clients_active: 200, leaks_open: 3 });

@@ -146,8 +146,11 @@ def cond_fields(cond, acc):
 # Every operator lib/conditions/evaluate.ts reads (data-model-v1.md section 6.2).
 CONDITION_OPS = {
     "eq", "neq", "includes", "gt", "gte", "lt", "lte",
-    "answered", "unanswered", "unknown", "web_address", "and", "or", "not",
+    "answered", "unanswered", "unknown", "web_address", "other_without_words", "and", "or", "not",
 }
+
+# What an answer's own words are nearest to is kept beside it under this ending (data-model 3.4).
+NEAREST = "_nearest"
 
 
 def cond_nodes(cond):
@@ -181,7 +184,36 @@ def holds(cond, values):
         return value is not None and value != cond["value"]
     if op == "includes":
         return value is not None and cond["value"] in value
+    if op == "other_without_words":
+        # A code stands for itself here: an "other" in these values never has words.
+        return value is not None and (value == "other" or (isinstance(value, list) and "other" in value))
     raise ValueError(op)
+
+
+def adds_only(cond, upside_down=False):
+    """The tests on a nearest in a condition that do more than add: each as the field it reads.
+
+    A nearest is a reading, not the person's answer, so it may bring a question and never take
+    one away: it stands in an "or" beside the same test on the answer itself, outside any "not".
+    """
+    if not cond:
+        return []
+    op = cond.get("op")
+    if op == "not":
+        return adds_only(cond["term"], True)
+    if "terms" not in cond:
+        field = str(cond.get("field", ""))
+        return [field] if field.endswith(NEAREST) else []
+    wrong = []
+    for term in cond["terms"]:
+        field = str(term.get("field", ""))
+        if not field.endswith(NEAREST):
+            wrong += adds_only(term, upside_down)
+            continue
+        answer = {**term, "field": field.removesuffix(NEAREST)}
+        if upside_down or op != "or" or answer not in cond["terms"]:
+            wrong.append(field)
+    return wrong
 
 
 def asked_together(a, b, questions, vocabs):
@@ -196,7 +228,7 @@ def asked_together(a, b, questions, vocabs):
     fields = sorted(set(cond_fields(a, []) + cond_fields(b, [])))
     domains = []
     for field in fields:
-        spec = writers.get(field, {})
+        spec = writers.get(field.removesuffix(NEAREST), {})
         codes = vocabs.get(spec.get("vocabulary_id"), [])
         if spec.get("type") == "boolean":
             domain = [None, True, False]
@@ -219,6 +251,19 @@ def lint(bank):
     issues = collections.defaultdict(list)
 
     question_ids = {q["id"] for q in questions}
+    writers = {q["writes_to"]: q["input"] for q in questions}
+    compared = {
+        node["field"]
+        for q in questions
+        for node in cond_nodes(q.get("condition"))
+        if isinstance(node.get("value"), str) and node["value"] != "other"
+    }
+    # Lists that take their own options alone (lib/intake/closed-lists.ts): no words, so nothing near them.
+    closed = {"offer_kind"} | {
+        spec.get("vocabulary_id")
+        for field, spec in writers.items()
+        if field in compared and "other" not in (vocabs.get(spec.get("vocabulary_id")) or ["other"])
+    }
 
     # everything a question or entity field can write to
     written = {q["writes_to"] for q in questions}
@@ -239,6 +284,13 @@ def lint(bank):
                 issues["select_without_vocabulary"].append(label)
             elif not vid.startswith("__") and vid not in vocabs:
                 issues["missing_vocabulary"].append(f"{label} -> {vid}")
+        if "nearest" in spec and (
+            spec["nearest"] is not True
+            or kind not in ("single_select", "multi_select")
+            or spec.get("vocabulary_id") not in vocabs
+            or spec.get("vocabulary_id") in closed
+        ):
+            issues["nearest_on_a_list_without_words"].append(label)
         # option_labels: the owner's words for a select's codes ("solo" reads
         # "Just me"). Each key must be a code of the question's own static
         # vocabulary, and each label needs English, or the intake would
@@ -328,6 +380,15 @@ def lint(bank):
         for node in cond_nodes(q.get("condition")):
             if node.get("op") not in CONDITION_OPS:
                 issues["unknown_condition_operator"].append(f"{q['id']} -> {node.get('op')}")
+            field = str(node.get("field", ""))
+            if node.get("op") == "other_without_words":
+                spec = writers.get(field, {})
+                if "other" not in (vocabs.get(spec.get("vocabulary_id")) or []):
+                    issues["other_without_words_of_no_other"].append(f"{q['id']} -> {field}")
+            if field.endswith(NEAREST) and writers.get(field.removesuffix(NEAREST), {}).get("nearest") is not True:
+                issues["nearest_of_no_such_list"].append(f"{q['id']} -> {field}")
+        for field in adds_only(q.get("condition")):
+            issues["nearest_does_more_than_add"].append(f"{q['id']} -> {field}")
 
     # A question and its confirmation write one field ("Is money coming in?" and
     # "Money is not coming in yet, correct?"): never both asked, the same kind of

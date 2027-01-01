@@ -1,0 +1,4 @@
+messages/catalogue.test.ts
+scripts/lint-bank-overlays.test.ts
+lib/execution/outlook.test.ts
+lib/profile/kind-readers.test.ts

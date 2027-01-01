@@ -75,31 +75,32 @@ export const ASK_AGAIN_MS: readonly number[] = [2_000, 10_000, 30_000];
 /** The whole catalogue is asked for this often at most, for one language. */
 const ALL_TRIES = 3;
 
-async function fetchWords(of: "later" | "all"): Promise<Words> {
-  const res = await fetch(`/api/words?of=${of}`);
+/** In this page's own language: another tab may have changed the reader's since. */
+async function fetchWords(of: "later" | "all", locale: AppLocale): Promise<Words> {
+  const res = await fetch(`/api/words?of=${of}&in=${locale}`);
   if (!res.ok) throw new Error(String(res.status));
   return (await res.json()) as Words;
 }
 
 /** The late words: fetched when wanted, and again for another language or another name. */
-function useLate(stamp: string): Later {
+function useLate(stamp: string, locale: AppLocale): Later {
   const [got, setGot] = useState<Got | null>(null);
   const [failed, setFailed] = useState(false);
-  const now = useRef({ stamp, got });
-  now.current = { stamp, got };
+  const now = useRef({ stamp, got, locale });
+  now.current = { stamp, got, locale };
   const asking = useRef<{ stamp: string } | null>(null);
   const tries = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const read = useCallback(async () => {
-    const { stamp, got } = now.current;
+    const { stamp, got, locale } = now.current;
     if (!fetchNeeded(stamp, got, asking.current)) return;
     const mine = { stamp };
     asking.current = mine;
     if (timer.current) clearTimeout(timer.current);
     setFailed(false);
     try {
-      const words = await fetchWords("later");
+      const words = await fetchWords("later", locale);
       // Asked again meanwhile, in another language: that answer is the one to keep.
       if (asking.current !== mine) return;
       asking.current = null;
@@ -153,16 +154,21 @@ export function AppWords({
   words: Words;
   children: ReactNode;
 }) {
-  const later = useLate(stamp);
+  const later = useLate(stamp, locale);
 
   // ── a word nobody listed ──
   const [inUse] = useState(() => new Set<Words>());
   const spare = useRef<Got | null>(null);
   const current = useRef(stamp);
   current.current = stamp;
+  const language = useRef(locale);
+  language.current = locale;
   const all = useRef({ stamp: "", tries: 0, asking: false });
   // next-intl draws every reader of its context again when `now` changes, and keeps
-  // their translators. Nothing in the app reads next-intl's `now`.
+  // their translators. Nothing in the app reads next-intl's `now`. A word missing
+  // from a branch that is here comes back this way; where the whole branch was
+  // missing, its translator stays as it was until the page is opened again
+  // (page-words.test.ts keeps that from happening).
   const [drawn, setDrawn] = useState<Date | undefined>(undefined);
 
   const readAll = useCallback(async () => {
@@ -173,7 +179,7 @@ export function AppWords({
     mine.asking = true;
     mine.tries++;
     try {
-      const words = await fetchWords("all");
+      const words = await fetchWords("all", language.current);
       if (current.current !== stamp) return;
       spare.current = { stamp, words };
       for (const part of inUse) fillIn(part, words);

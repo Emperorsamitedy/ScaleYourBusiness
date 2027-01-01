@@ -1,6 +1,7 @@
 // Intake wire contract — shared between route handlers and the client.
 
 import type { JourneyStep } from "../journey/stage";
+import type { NearestOpen, NearestShown } from "./nearest-view";
 
 export interface IntakeOption {
   code: string;
@@ -255,6 +256,8 @@ export interface RecordFact {
   ask?: string;
   /** "Not sure", handed to Lex (lib/intake/look-up): being looked for, or not found. */
   with_lex?: "looking" | "not_found";
+  /** What the person's own words are closest to on the list, shown under them (data-model §3.4). */
+  nearest?: NearestShown | NearestOpen;
   /** Its question, or its row, opens with today's answer in it, to change (TASKS-TEDI 73). */
   can_change?: true;
   /** Its answer is files: they are given, and taken back, on their own question. */
