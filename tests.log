@@ -1,0 +1,69 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ components/connections/rows.test.ts (53 tests) 141ms
+ ✓ components/connections/guide/walk.test.ts (41 tests) 370ms
+ ✓ components/proposals/queue-model.test.ts (46 tests) 62ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 251ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"14ae9167-3b89-44d1-9b79-57caba7888f0","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"60fd9fee-1f7c-4808-9049-da0b3f58e682","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"68c63ce5-cd13-4faf-9967-8d8b908eebb6","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 627ms
+ ✓ components/content/content-view.test.ts (34 tests) 31ms
+ ✓ components/connections/posting.test.ts (21 tests) 271ms
+ ✓ components/connections/connect-steps.test.ts (18 tests) 293ms
+ ✓ components/connections/server-words.test.ts (15 tests) 135ms
+ ✓ lib/ads/break-even.test.ts (14 tests) 352ms
+ ✓ lib/connectors/wanted.test.ts (17 tests) 124ms
+ ✓ components/connections/guide-data.test.ts (16 tests) 112ms
+ ✓ lib/connectors/standing.test.ts (24 tests) 69ms
+ ✓ components/connections/words.test.ts (13 tests) 203ms
+ ✓ components/connections/guide/shots.test.ts (15 tests) 24ms
+ ✓ components/connections/patch.test.ts (20 tests) 26ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 23ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 69ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 198ms
+ ✓ lib/connectors/named-tools.test.ts (8 tests) 1094ms
+     ✓ reminds, stops once connected, starts again if disconnected, and stays away once put away  967ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 17ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 211ms
+ ✓ components/connections/openings.test.ts (11 tests) 187ms
+ ✓ components/connections/raise.test.ts (10 tests) 11ms
+ ✓ components/proposals/card-model.test.ts (14 tests) 29ms
+ ✓ components/connections/execution-section.test.ts (9 tests) 261ms
+ ✓ components/ladder/ladder-view.test.ts (16 tests) 8ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 62ms
+ ✓ components/ladder/ladder-row.test.ts (6 tests) 50ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 57ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 27ms
+ ✓ components/content/words.test.ts (5 tests) 21ms
+ ✓ components/connections/setup-steps.test.ts (4 tests) 188ms
+ ✓ components/connections/google-data.test.ts (6 tests) 44ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 21ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 9ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 49ms
+ ✓ components/connections/guide/device.test.ts (6 tests) 4ms
+ ✓ app/privacy/page.test.ts (9 tests) 14ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 62ms
+ ✓ components/content/tiktok-form.test.ts (2 tests) 35ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 18ms
+ ✓ components/ladder/shadow-viz.test.ts (4 tests) 15ms
+ ✓ components/connections/live-word.test.ts (2 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 4ms
+ ✓ components/connections/read-file.test.ts (3 tests) 4ms
+ ✓ components/connections/permissions.test.ts (2 tests) 52ms
+ ✓ components/connections/key-file.test.ts (3 tests) 3ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 37ms
+ ✓ components/connections/guide/slide.test.ts (2 tests) 3ms
+
+ Test Files  50 passed (50)
+      Tests  620 passed (620)
+   Start at  15:09:10
+   Duration  37.53s (transform 7.30s, setup 0ms, import 24.65s, tests 5.98s, environment 4ms)
+
