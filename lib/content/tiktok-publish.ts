@@ -29,9 +29,13 @@ import type { Observation } from "../connectors/provider";
 import { encryptSecret } from "../connectors/secrets";
 import { upsertObservations } from "../connectors/service";
 import type { ReadbackRunSummary } from "../connectors/sync";
-import { tiktokAuditStatus } from "../env";
+import { postingServiceEnv, tiktokAuditStatus } from "../env";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { pauseExecutionConnection } from "../execution/pause";
+import { POSTING_SERVICE_ROUTE, SERVICE_PROVIDER } from "../execution/posting-service-route";
+import { parsePostingServiceCredential } from "../execution/providers/posting-service";
+import type { PostingServiceClient } from "../posting-service/client";
+import { PostingServiceError, postingServiceClient } from "../posting-service/client";
 import { ExecutionConnectionError } from "../execution/verify";
 import type {
   TikTokCalls,
@@ -378,13 +382,56 @@ export interface TikTokCreatorView {
   duet_disabled: boolean;
   stitch_disabled: boolean;
   max_video_post_duration_sec: number | null;
+  /** Which connection its posts go through: the posting service, or null for the own sign-in. */
+  through: typeof POSTING_SERVICE_ROUTE | null;
+}
+
+/**
+ * The same for an account signed in through the posting service, when the
+ * business has no TikTok sign-in of its own. Posts there are for everyone, so
+ * that is the one choice. Where the service can't say what the account has
+ * turned off, nothing is greyed out: it leaves those off itself.
+ */
+async function serviceCreatorView(
+  accountId: string,
+  client: Pick<PostingServiceClient, "tiktokLimits">,
+): Promise<TikTokCreatorView | null> {
+  if (postingServiceEnv() === null) return null;
+  const row = await activeExecutionConnection(accountId, SERVICE_PROVIDER.tiktok);
+  if (!row || row.status !== "connected") return null;
+  const cred = parsePostingServiceCredential(executionSecret(row));
+  const limits = await client.tiktokLimits(cred.account_id).catch((error: unknown) => {
+    if (!(error instanceof PostingServiceError)) throw error;
+    return null;
+  });
+  return {
+    nickname: limits?.nickname ?? cred.display_name,
+    username: cred.username,
+    privacy_options: ["PUBLIC_TO_EVERYONE"],
+    tiktok_options: ["PUBLIC_TO_EVERYONE"],
+    audited: true,
+    comment_disabled: limits?.comment_disabled ?? false,
+    duet_disabled: limits?.duet_disabled ?? false,
+    stitch_disabled: limits?.stitch_disabled ?? false,
+    max_video_post_duration_sec: limits?.max_video_duration_sec ?? null,
+    through: POSTING_SERVICE_ROUTE,
+  };
 }
 
 /** Read creator_info live (TikTok's rule: the latest, when the post form renders). */
 export async function tiktokCreatorView(
   accountId: string,
-  opts: { calls?: TikTokCalls; now?: Date } = {},
+  opts: {
+    calls?: TikTokCalls;
+    now?: Date;
+    service?: Pick<PostingServiceClient, "tiktokLimits">;
+  } = {},
 ): Promise<TikTokCreatorView> {
+  const own = await activeExecutionConnection(accountId, TIKTOK_PROVIDER);
+  if (!own || own.status !== "connected") {
+    const view = await serviceCreatorView(accountId, opts.service ?? postingServiceClient);
+    if (view !== null) return view;
+  }
   const calls = opts.calls ?? (await defaultCalls());
   try {
     const live = await freshTikTokCredential(accountId, calls.fresh, opts.now ?? new Date());
@@ -402,6 +449,7 @@ export async function tiktokCreatorView(
       duet_disabled: creator.duet_disabled,
       stitch_disabled: creator.stitch_disabled,
       max_video_post_duration_sec: creator.max_video_post_duration_sec,
+      through: null,
     };
   } catch (error) {
     if (error instanceof TikTokRequestError) {
@@ -412,15 +460,20 @@ export async function tiktokCreatorView(
   }
 }
 
-function tiktokDetail(action: unknown): { item_id: string } | null {
+function tiktokDetail(
+  action: unknown,
+): { item_id: string; through: TikTokCreatorView["through"] } | null {
   const a = (action ?? {}) as {
     kind?: unknown;
-    detail?: { item_id?: unknown; platform?: unknown };
+    detail?: { item_id?: unknown; platform?: unknown; route?: unknown };
   };
   return a.kind === "content_publishing" &&
     a.detail?.platform === "tiktok" &&
     typeof a.detail.item_id === "string"
-    ? { item_id: a.detail.item_id }
+    ? {
+        item_id: a.detail.item_id,
+        through: a.detail.route === POSTING_SERVICE_ROUTE ? POSTING_SERVICE_ROUTE : null,
+      }
     : null;
 }
 
@@ -430,6 +483,8 @@ export interface TikTokItemState {
   settings: TikTokPostSettings | null;
   /** The owner may still choose: a draft whose proposal waits for its decision. */
   can_choose: boolean;
+  /** Which connection it was proposed for: the posting service, or null for the own sign-in. */
+  through: TikTokCreatorView["through"];
 }
 
 /** Per item headed for TikTok: its proposal, the settings chosen, and whether they may change. */
@@ -452,7 +507,8 @@ export async function tiktokItemStates(
   const out: Record<string, TikTokItemState> = {};
   for (const item of items) {
     const p = item.publish_proposal_id ? byId.get(item.publish_proposal_id) : undefined;
-    if (!p || tiktokDetail(p.action)?.item_id !== item.id) continue;
+    const headed = p ? tiktokDetail(p.action) : null;
+    if (!p || headed?.item_id !== item.id) continue;
     const [row] =
       item.tiktok_settings !== undefined
         ? [{ tiktok_settings: item.tiktok_settings }]
@@ -465,6 +521,7 @@ export async function tiktokItemStates(
       proposal_status: p.status,
       settings: parseTikTokSettings(row?.tiktok_settings),
       can_choose: item.status === "drafted" && p.status === "pending",
+      through: headed.through,
     };
   }
   return out;
@@ -482,6 +539,7 @@ export async function saveTikTokSettings(args: {
   itemId: string;
   input: unknown;
   calls?: TikTokCalls;
+  service?: Pick<PostingServiceClient, "tiktokLimits">;
 }): Promise<TikTokPostSettings> {
   const raw = (args.input ?? {}) as Record<string, unknown>;
   if (!isTikTokPrivacy(raw["privacy_level"])) {
@@ -500,7 +558,10 @@ export async function saveTikTokSettings(args: {
       409,
     );
   }
-  const view = await tiktokCreatorView(args.accountId, args.calls ? { calls: args.calls } : {});
+  const view = await tiktokCreatorView(args.accountId, {
+    ...(args.calls ? { calls: args.calls } : {}),
+    ...(args.service ? { service: args.service } : {}),
+  });
   if (!view.privacy_options.includes(raw["privacy_level"])) {
     throw new ContentError(
       view.audited
@@ -625,6 +686,8 @@ export async function runTikTokPostReadback(
             eq(contentItems.status, "published"),
             eq(contentItems.platform, "tiktok"),
             isNotNull(contentItems.platform_post_id),
+            // The posting service reads back what it sent (posting-service-readback.ts).
+            sql`${contentItems.publish_attempt}->>'service_post_id' IS NULL`,
             gte(contentItems.published_at, since),
           ),
         )

@@ -54,7 +54,7 @@ import type {
   PublishAttempt,
   PublishBackend,
   PublishItem,
-  PublishPlatform,
+  PostedPlatform,
   ReconcileOutcome,
 } from "../execution/providers/meta";
 import type { MetaExecutionCredential } from "../execution/providers/meta";
@@ -74,7 +74,8 @@ import { supersededByFootage } from "./media-item";
 import { ContentError } from "./plan";
 import { INSTAGRAM_LOGIN_ROUTE, isPublishProposal } from "./publish";
 
-const LABEL: Readonly<Record<PublishPlatform, string>> = {
+const LABEL: Readonly<Record<PostedPlatform, string>> = {
+  tiktok: "TikTok",
   facebook: "Facebook",
   instagram: "Instagram",
 };
@@ -508,7 +509,8 @@ async function tiktokPublishPlan(
     return { unroutable: "TikTok needs a video, and this item has none" };
   return {
     plan: {
-      provider: "tiktok_publish",
+      // Approved for the posting service, it goes out that way and no other.
+      provider: d.route === POSTING_SERVICE_ROUTE ? SERVICE_PROVIDER.tiktok : "tiktok_publish",
       op: "publish_tiktok_video",
       params: { item_id: item.id, platform: "tiktok", target: d.target ?? null },
     },
@@ -548,7 +550,7 @@ export async function reconcilePublishing(
     >;
     now?: () => Date;
     profileId?: string;
-    /** Only the posting service's items, of both platforms or one. */
+    /** Only the posting service's items, of every platform or one. */
     service?: "all" | PostingServiceProviderId;
     /** What isn't live yet is asked back even without a stop: the account is being disconnected. */
     takeBack?: boolean;
@@ -589,7 +591,7 @@ export async function reconcilePublishing(
     const given = opts.serviceProviders?.[id];
     if (given) return given;
     const m = await import("../execution/providers/posting-service");
-    return id === "instagram_service" ? m.instagramServiceExecutor : m.facebookServiceExecutor;
+    return m.SERVICE_EXECUTORS[id];
   };
 
   for (const { item, execution, account_id } of rows) {

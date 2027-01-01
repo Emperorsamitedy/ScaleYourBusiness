@@ -237,7 +237,7 @@ export async function canPromoteToAd(
 }
 
 /** Publishing a generated piece needs at least station 3 on its publish capability. */
-export async function canPublish(profileId: string, capability: "meta_publish" | "tiktok_publish") {
+export async function canPublish(profileId: string, capability: "meta_publish" | "tiktok_publish" | "tiktok_service") {
   const { authorize } = await import("../ladder/ladder");
   const { state } = await authorize(profileId, capability);
   return state === "NEEDS_APPROVAL" || state === "AUTHORIZED";

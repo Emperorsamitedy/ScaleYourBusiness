@@ -304,7 +304,7 @@ async function contentInputs(
     .where(eq(connections.account_id, accountId));
   const publishConnected = conns.some(
     (c) =>
-      ["meta_publish", "instagram_service", "facebook_service"].includes(c.provider) &&
+      ["meta_publish", "instagram_service", "facebook_service", "tiktok_service"].includes(c.provider) &&
       c.purpose === "execute" &&
       c.status === "connected",
   );

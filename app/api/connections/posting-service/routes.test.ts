@@ -136,7 +136,7 @@ describe("the press", () => {
     await signIn(b);
     expect(reasonOf(await press(GOOD, "cross-site"))).toBe("start_here");
     expect(reasonOf(await press({ ...GOOD, confirmation: "yes" }))).toBe("word");
-    expect(reasonOf(await press({ ...GOOD, platform: "tiktok" }))).toBe("start_here");
+    expect(reasonOf(await press({ ...GOOD, platform: "x" }))).toBe("start_here");
     expect(service.calls).toHaveLength(0);
   });
 

@@ -2664,7 +2664,8 @@
         "google_ads": "Leer sus campañas. Pausarlas y cambiar presupuestos si usted lo aprueba",
         "email_campaign": "Enviar los correos de campañas que usted apruebe",
         "instagram_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
-        "facebook_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación"
+        "facebook_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
+        "tiktok_service": "Publicar los vídeos que usted apruebe. Leer cómo fue cada uno"
       },
       "may": {
         "meta_ads": "Puede crear y pausar anuncios y cambiar presupuestos, siempre con su aprobación",
@@ -2677,7 +2678,8 @@
         "google_ads": "Lee sus campañas. Puede pausarlas y cambiar presupuestos, siempre con su aprobación",
         "email_campaign": "Puede enviar correos de campañas, siempre con su aprobación",
         "instagram_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
-        "facebook_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación"
+        "facebook_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
+        "tiktok_service": "Puede publicar vídeos, siempre con su aprobación. Lee cómo fue cada uno"
       }
     },
     "need": {
@@ -3069,6 +3071,10 @@
         },
         "facebook_service": {
           "a": "ScaleX puede publicar en su página de Facebook y pedir a Facebook que retire esas publicaciones."
+        },
+        "tiktok_service": {
+          "a": "ScaleX puede publicar en su cuenta de TikTok los vídeos que usted apruebe. Todo el mundo puede verlos.",
+          "b": "ScaleX no puede borrar esas publicaciones. Solo usted puede, en la aplicación de TikTok."
         }
       },
       "limit": {
@@ -3868,6 +3874,10 @@
       "facebook_service": {
         "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla.",
         "ready": "un acceso de Facebook con control total de su página."
+      },
+      "tiktok_service": {
+        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos.",
+        "ready": "el acceso de TikTok en el que saldrán los vídeos."
       }
     },
     "keyKind": {
@@ -3925,7 +3935,8 @@
         "own_app_meta_ads": "A partir de ahora, los cambios en los anuncios que usted aprueba se hacen por usted.",
         "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted.",
         "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
-        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas."
+        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "tiktok_service": "A partir de ahora, los vídeos que usted aprueba salen solos."
       }
     },
     "guides": {
@@ -5089,6 +5100,11 @@
             "expect": "La página del servicio de publicación, con las páginas que marcó.",
             "do": "Elija la página de su tienda y confírmela."
           }
+        },
+        "tt": {
+          "permissions": {
+            "expect": "El nombre del servicio de publicación, el nombre y la foto de su cuenta, y lo que pide."
+          }
         }
       }
     },
@@ -5259,11 +5275,13 @@
     "posting": {
       "connect": {
         "instagram": "Conectar Instagram",
-        "facebook": "Conectar página de Facebook"
+        "facebook": "Conectar página de Facebook",
+        "tiktok": "Conectar TikTok"
       },
       "who": {
         "instagram": "Inicia sesión en la página de Instagram. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
-        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector."
+        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector.",
+        "tiktok": "Inicia sesión en la página de TikTok. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con TikTok, y por eso allí aparece el nombre de ese servicio."
       },
       "connectedAs": "{platform} está conectado como {who}.",
       "connected": "{platform} está conectado.",
@@ -5279,17 +5297,21 @@
       "disconnectAsk": "ScaleX deja de publicar en {platform}. Las publicaciones que ya están allí se quedan.",
       "disconnected": {
         "instagram": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
-        "facebook": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps."
+        "facebook": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
+        "tiktok": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
       },
       "disconnecting": {
         "instagram": "Desconectado. ScaleX ya no publica en {platform}. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
-        "facebook": "Desconectado. ScaleX ya no publica en {platform}. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps."
+        "facebook": "Desconectado. ScaleX ya no publica en {platform}. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
+        "tiktok": "Desconectado. ScaleX ya no publica en {platform}. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
       },
-      "portfolio": "Mi página pertenece a un portfolio comercial de Meta",
+      "portfolio": "Mi página pertenece a un portfolio comercial de Meta. ¿No lo sabe? Déjelo vacío.",
       "otherWay": "Conectar sin Zernio",
+      "missing": "Escriba <b>{word}</b> en la casilla de arriba y este botón funcionará.",
+      "makePage": "Crear una página en Facebook",
       "leftover": "Zernio aún tiene una sesión de {platform}. Ahora se publica con la sesión propia que usted inició.",
       "reason": {
-        "start_here": "Empiece con el botón de la fila de Instagram o de Facebook. No se ha enviado nada.",
+        "start_here": "Empiece con el botón de conectar en la fila de la plataforma. No se ha enviado nada.",
         "signed_out": "Se había cerrado su sesión en ScaleX. No se ha conectado nada. Pulse el botón para empezar de nuevo.",
         "owner_only": "Solo un propietario puede dar o retirar este permiso. No se ha enviado nada.",
         "word": "La palabra no coincide. Escríbala como se muestra y pulse otra vez el botón.",
@@ -5299,18 +5321,20 @@
         "foreign": "Ese inicio de sesión lo empezó otra persona o es de otro negocio. Empiece de nuevo desde aquí.",
         "not_finished": {
           "instagram": "El inicio de sesión se detuvo antes del final. Si Instagram le pidió una cuenta profesional, cambie antes la suya y empiece de nuevo.",
-          "facebook": "El inicio de sesión se detuvo antes del final. Empiece de nuevo y elija su página de Facebook en el último paso."
+          "facebook": "El inicio de sesión se detuvo antes del final. Empiece de nuevo y elija su página de Facebook en el último paso.",
+          "tiktok": "El inicio de sesión se detuvo antes del final. Empiece de nuevo y siga hasta volver a ScaleX."
         },
-        "no_pages": "Facebook no ha mostrado ninguna página que usted pueda usar. Si la suya pertenece a un portfolio comercial de Meta, márquelo abajo y empiece de nuevo. ¿Aún no tiene página? La guía de esta fila le dice qué escribir.",
+        "no_pages": "Facebook no ha mostrado ninguna página que usted pueda usar. ¿Aún no tiene página? Cree una en facebook.com/pages/create e inicie sesión de nuevo. Si la suya pertenece a un portfolio comercial de Meta, márquelo abajo.",
         "permissions": "Algo que ScaleX necesita estaba desactivado. Empiece de nuevo y déjelo todo activado.",
         "refused": {
           "instagram": "Instagram no ha conectado esta cuenta. Debe ser profesional: compruebe la suya y empiece de nuevo.",
-          "facebook": "Facebook no ha conectado la página. Debe iniciar sesión alguien con control total sobre ella. Después, empiece de nuevo."
+          "facebook": "Facebook no ha conectado la página. Debe iniciar sesión alguien con control total sobre ella. Después, empiece de nuevo.",
+          "tiktok": "TikTok no ha conectado esta cuenta. Empiece de nuevo e inicie sesión con la cuenta en la que saldrán sus vídeos."
         },
-        "later": "Zernio no admite inicios de sesión en este momento. No se ha conectado nada. Inténtelo de nuevo en unos minutos.",
-        "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada.",
-        "generic": "El inicio de sesión no terminó. No se ha conectado nada.",
-        "team": "ScaleX tiene que arreglar esto por su parte. Ya estamos avisados.",
+        "later": "Ahora mismo no se puede iniciar sesión. No se ha conectado nada. Inténtelo de nuevo en unos minutos.",
+        "internal": "Algo ha fallado por nuestra parte. No se ha conectado nada. Inténtelo de nuevo.",
+        "generic": "El inicio de sesión no terminó. No se ha conectado nada. Inténtelo de nuevo.",
+        "team": "No se ha conectado nada. ScaleX tiene que arreglar esto por su parte y ya estamos avisados. Inténtelo de nuevo más tarde.",
         "other_account": {
           "named": "Esa es otra cuenta de {platform}. Inicie sesión como {who}. Para cambiar de cuenta, desconecte antes.",
           "plain": "Esa es otra cuenta de {platform}. Inicie sesión con la que usó antes. Para cambiar de cuenta, desconecte antes."
@@ -5651,7 +5675,14 @@
       "meta": "Aviso de privacidad — ScaleX",
       "title": "Aviso de privacidad",
       "speakingHead": "Responder hablando",
-      "speaking": "Cuando pulsa Hablar, su navegador convierte su voz en texto. Si el navegador puede hacerlo en su dispositivo, el audio se queda en él. Si no, lo hace el fabricante de su navegador: en Chrome, Google. ScaleX nunca recibe el audio ni guarda nada de él. Solo se guardan las palabras que usted decide registrar, preguntar o enviar, exactamente como si las hubiera escrito, y no se registra nada solo por hablar."
+      "speaking": "Cuando pulsa Hablar, su navegador convierte su voz en texto. Si el navegador puede hacerlo en su dispositivo, el audio se queda en él. Si no, lo hace el fabricante de su navegador: en Chrome, Google. ScaleX nunca recibe el audio ni guarda nada de él. Solo se guardan las palabras que usted decide registrar, preguntar o enviar, exactamente como si las hubiera escrito, y no se registra nada solo por hablar.",
+      "postingHead": "Instagram, Facebook y TikTok",
+      "postingWho": "Si conecta una de estas plataformas a través de nuestro servicio de publicación, una empresa llamada Zernio (ZERNIO SOFTWARE SL, en España) conecta su cuenta y publica lo que usted aprueba. Si no lo hace, Zernio no recibe nada sobre usted.",
+      "postingWhat": "Zernio recibe las publicaciones, imágenes y vídeos que usted aprueba, el nombre y el identificador de la cuenta que conecta, el acceso que le da Instagram, Facebook o TikTok, un número de identificación de su negocio y las cifras de cada publicación, como visualizaciones y me gusta. Las usa para publicar lo suyo y enviarnos las cifras.",
+      "postingWhere": "Zernio indica que su base de datos principal está en Londres y que guarda los archivos multimedia en Europa Occidental. Algunas de las empresas con las que trabaja están en otros lugares, como Estados Unidos.",
+      "postingEnd": "Para terminarlo, pulse Desconectar en Plataformas conectadas. Zernio borra entonces el acceso y las cifras de la cuenta, y conserva un registro de lo ya publicado. También puede quitarle el acceso en los ajustes de Instagram, Facebook o TikTok. Lo ya publicado sigue publicado.",
+      "postingPolicy": "Política de privacidad de Zernio",
+      "postingHelpers": "Las empresas con las que trabaja Zernio"
     },
     "notFound": {
       "title": "Página no encontrada",
@@ -12662,7 +12693,8 @@
       "tiktok_publish": "Publicación en TikTok",
       "instagram_publish": "Publicación en Instagram (con sesión iniciada en Instagram)",
       "instagram_service": "Publicación en Instagram (mediante un servicio de publicación)",
-      "facebook_service": "Publicación en Facebook (mediante un servicio de publicación)"
+      "facebook_service": "Publicación en Facebook (mediante un servicio de publicación)",
+      "tiktok_service": "Publicación en TikTok (mediante un servicio de publicación)"
     },
     "part": {
       "extra": "se ha concedido {scopes}, que el consentimiento no menciona (un permiso de más es un rechazo, no un extra)",
@@ -12864,6 +12896,7 @@
         "instagramNoDelete": "Instagram no permite que ScaleX borre una publicación hecha de este modo, así que no puede retirarla: para quitarla, bórrela en la aplicación de Instagram.",
         "serviceInstagram": "ScaleX puede publicar imágenes y vídeos en la cuenta de Instagram con la que inicie sesión, siempre tras su aprobación. Salen a través de Zernio, un servicio de publicación que trabaja con Instagram.",
         "serviceFacebook": "ScaleX puede publicar entradas, imágenes y vídeos en la página de Facebook que usted elija, siempre tras su aprobación. Salen a través de Zernio, un servicio de publicación que trabaja con Facebook.",
+        "serviceTikTok": "ScaleX puede publicar vídeos en la cuenta de TikTok con la que usted inicie sesión, cada uno solo después de que usted lo apruebe. Todo el mundo puede verlos. Salen a través de Zernio, un servicio de publicación que trabaja con TikTok.",
         "serviceFacebookDown": "ScaleX puede pedir a Facebook que retire una publicación que haya hecho ScaleX, y nada de lo que hayan publicado otros.",
         "metaAds": "ScaleX puede pausar o reanudar campañas, cambiar su presupuesto diario y crear en pausa nuevas campañas, conjuntos de anuncios, creativos y anuncios a partir de publicaciones aprobadas por usted. ScaleX nunca tocará la facturación ni los métodos de pago.",
         "tiktokAdsRead": "ScaleX lee una vez al día el gasto diario de cada campaña y las compras en el sitio web que TikTok le atribuye.",
@@ -13005,6 +13038,8 @@
         "tiktokBanned": "TikTok dice que esta cuenta no puede publicar en este momento.",
         "tiktokPrivate": "Hasta que TikTok revise la app de ScaleX, solo permite publicar en privado (solo lo ve usted).",
         "tiktokPrivacy": "TikTok ya no ofrece la privacidad que usted eligió para esta cuenta. Elíjala de nuevo en Contenido.",
+        "tiktokServiceDay": "TikTok admite 15 vídeos al día por cuenta, y esta cuenta ya los ha usado. Este sale solo en cuanto haya sitio.",
+        "tiktokServicePublic": "Las publicaciones de TikTok hechas así las puede ver todo el mundo, y esta estaba limitada a menos personas. No se ha enviado nada. Elija de nuevo en Contenido y apruébela.",
         "tiktokInvalid": "TikTok ha rechazado la solicitud tal como se envió.",
         "tiktokNoAnswer": "TikTok no respondió correctamente.",
         "tiktokRefused": "TikTok lo ha rechazado ({reason}).",
@@ -13479,6 +13514,7 @@
       "instagram_publish": "Publicaciones en Instagram (con inicio de sesión de Instagram)",
       "instagram_service": "Publicaciones en Instagram (mediante un servicio de publicación)",
       "facebook_service": "Publicaciones en Facebook (mediante un servicio de publicación)",
+      "tiktok_service": "Publicaciones en TikTok (mediante un servicio de publicación)",
       "meta_ads": "Anuncios en Facebook e Instagram",
       "tiktok_ads": "Anuncios de TikTok",
       "google_ads": "Google Ads",

@@ -239,6 +239,7 @@ export interface DueRunOptions {
     instagram_publish?: MetaPublishProvider;
     instagram_service?: PostingServicePublishProvider;
     facebook_service?: PostingServicePublishProvider;
+    tiktok_service?: PostingServicePublishProvider;
   } & Partial<Record<ExecutionProviderId, ExecutionProvider>>;
 }
 
@@ -287,6 +288,9 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
         : {}),
       ...(opts.providers?.facebook_service
         ? { facebook_service: opts.providers.facebook_service }
+        : {}),
+      ...(opts.providers?.tiktok_service
+        ? { tiktok_service: opts.providers.tiktok_service }
         : {}),
     },
   });
@@ -361,6 +365,7 @@ const PAUSED_DETAIL = {
   instagram_publish: "The Instagram sign-in is paused",
   instagram_service: "Instagram through the posting service is paused",
   facebook_service: "Facebook through the posting service is paused",
+  tiktok_service: "TikTok through the posting service is paused",
   shopify_write: "The Shopify store-changes connection is paused",
 } as const;
 

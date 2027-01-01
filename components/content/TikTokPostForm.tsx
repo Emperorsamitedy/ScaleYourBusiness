@@ -5,7 +5,8 @@
 // TikTok's own posting rules, kept here: the account's nickname shown, so
 // the owner knows where it goes; "who can see this post" picked by hand from
 // TikTok's live options with NOTHING preselected (and only "Only me" while
-// SYB's app is unaudited); comments, duets and stitches off unless turned
+// SYB's app is unaudited); through the posting service every post is for
+// everyone, said as a fact instead; comments, duets and stitches off unless turned
 // on, and greyed out when the account has them off; the "your brand"
 // disclosure off unless turned on; TikTok's music-usage declaration above
 // the button. The choice is saved while the post's proposal waits; approving
@@ -28,6 +29,8 @@ export interface TikTokItemStateLike {
     brand_organic: boolean;
   } | null;
   can_choose: boolean;
+  /** The posting service takes the post: everyone can see it, so there is no choice of who. */
+  through?: "posting_service" | null;
 }
 
 interface CreatorView {
@@ -38,6 +41,7 @@ interface CreatorView {
   comment_disabled: boolean;
   duet_disabled: boolean;
   stitch_disabled: boolean;
+  through?: "posting_service" | null;
 }
 
 export function TikTokPostForm({
@@ -104,8 +108,10 @@ export function TikTokPostForm({
     );
   }
 
+  const forEveryone = (creator?.through ?? state.through) === "posting_service";
+  const seenBy: Privacy | "" = forEveryone ? "PUBLIC_TO_EVERYONE" : privacy;
   const save = async () => {
-    if (privacy === "") return;
+    if (seenBy === "") return;
     setSaving(true);
     setError(null);
     try {
@@ -114,7 +120,7 @@ export function TikTokPostForm({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           item_id: itemId,
-          privacy_level: privacy,
+          privacy_level: seenBy,
           allow_comment: comment,
           allow_duet: duet,
           allow_stitch: stitch,
@@ -166,22 +172,26 @@ export function TikTokPostForm({
       {creator !== null && (
         <>
           {name && <p>{tr("tiktok.account", { name })}</p>}
-          <label className="ct-field">
-            <span className="cs-label">{tr("tiktok.whoSees")}</span>
-            <select
-              value={privacy}
-              disabled={saving || busy}
-              onChange={(e) => setPrivacy(e.target.value as Privacy | "")}
-            >
-              {/* No default: TikTok requires the owner to pick. */}
-              <option value="">{tr("tiktok.choose")}</option>
-              {creator.privacy_options.map((p) => (
-                <option key={p} value={p}>
-                  {privacyWord(p)}
-                </option>
-              ))}
-            </select>
-          </label>
+          {forEveryone ? (
+            <p>{tr("tiktok.chosen", { privacy: privacyWord("PUBLIC_TO_EVERYONE") })}</p>
+          ) : (
+            <label className="ct-field">
+              <span className="cs-label">{tr("tiktok.whoSees")}</span>
+              <select
+                value={privacy}
+                disabled={saving || busy}
+                onChange={(e) => setPrivacy(e.target.value as Privacy | "")}
+              >
+                {/* No default: TikTok requires the owner to pick. */}
+                <option value="">{tr("tiktok.choose")}</option>
+                {creator.privacy_options.map((p) => (
+                  <option key={p} value={p}>
+                    {privacyWord(p)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
           {!creator.audited && <p className="src ct-sub">{tr("tiktok.privateOnly")}</p>}
           {toggle(tr("tiktok.allowComment"), comment, setComment, creator.comment_disabled)}
           {toggle(tr("tiktok.allowDuet"), duet, setDuet, creator.duet_disabled)}
@@ -204,7 +214,7 @@ export function TikTokPostForm({
           <button
             type="button"
             className="prop-btn"
-            disabled={privacy === "" || saving || busy}
+            disabled={seenBy === "" || saving || busy}
             onClick={() => void save()}
           >
             {saving ? tr("tiktok.saving") : tr("tiktok.save")}

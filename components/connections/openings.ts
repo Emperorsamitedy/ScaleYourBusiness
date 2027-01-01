@@ -17,6 +17,7 @@ export type SignInId =
   | "instagram"
   | "instagram_service"
   | "facebook_service"
+  | "tiktok_service"
   | "tiktok_publish"
   | "tiktok_ads"
   | "google_ads"
@@ -37,6 +38,7 @@ export const NEEDS_COMPUTER: Readonly<Record<ConnectId, boolean>> = {
   instagram: false,
   instagram_service: false,
   facebook_service: false,
+  tiktok_service: false,
   tiktok_publish: false,
   tiktok_ads: false,
   google_ads: false,
@@ -58,6 +60,7 @@ export const SIGNS_IN: Readonly<Record<ConnectId, boolean>> = {
   instagram: true,
   instagram_service: true,
   facebook_service: true,
+  tiktok_service: true,
   tiktok_publish: true,
   tiktok_ads: true,
   google_ads: true,
@@ -87,6 +90,7 @@ export const nowKey = (id: ConnectId): string => `firstRead.now.${id.replace("."
 export const SIGN_IN_STEPS: Readonly<Partial<Record<ConnectId, readonly string[]>>> = {
   instagram_service: ["word", "sign_in", "allow"],
   facebook_service: ["word", "sign_in", "allow"],
+  tiktok_service: ["word", "sign_in", "allow"],
   tiktok_publish: ["word", "sign_in", "allow"],
   tiktok_ads: ["word", "sign_in", "allow", "code"],
   google_ads: ["word", "sign_in", "allow", "pick"],

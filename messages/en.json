@@ -2664,7 +2664,8 @@
         "google_ads": "Read your campaigns. Pause them and change budgets, as you approve",
         "email_campaign": "Send the campaign emails you approve",
         "instagram_service": "Post what you approve. Read how each post did",
-        "facebook_service": "Post what you approve. Read how each post did"
+        "facebook_service": "Post what you approve. Read how each post did",
+        "tiktok_service": "Post the videos you approve. Read how each one did"
       },
       "may": {
         "meta_ads": "May create and pause ads and change budgets, with your yes each time",
@@ -2677,7 +2678,8 @@
         "google_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
         "email_campaign": "May send campaign emails, with your yes each time",
         "instagram_service": "May post, with your yes each time. Reads how each post did",
-        "facebook_service": "May post, with your yes each time. Reads how each post did"
+        "facebook_service": "May post, with your yes each time. Reads how each post did",
+        "tiktok_service": "May post videos, with your yes each time. Reads how each one did"
       }
     },
     "need": {
@@ -3069,6 +3071,10 @@
         },
         "facebook_service": {
           "a": "ScaleX may post to your Facebook Page, and ask Facebook to take those posts down."
+        },
+        "tiktok_service": {
+          "a": "ScaleX may post the videos you approve to your TikTok account. Everyone can see them.",
+          "b": "ScaleX can't delete those posts. Only you can, in the TikTok app."
         }
       },
       "limit": {
@@ -3868,6 +3874,10 @@
       "facebook_service": {
         "gives": "Posts you approve go out on your Facebook Page without you opening it.",
         "ready": "a Facebook login with full control of your Page."
+      },
+      "tiktok_service": {
+        "gives": "Videos you approve go out on TikTok without you uploading them.",
+        "ready": "the TikTok login the videos go to."
       }
     },
     "keyKind": {
@@ -3925,7 +3935,8 @@
         "own_app_meta_ads": "From now on, the ad changes you approve are made for you.",
         "own_app_shopify_write": "From now on, the shop changes you approve are made for you.",
         "instagram_service": "From now on, posts you approve go out by themselves.",
-        "facebook_service": "From now on, posts you approve go out by themselves."
+        "facebook_service": "From now on, posts you approve go out by themselves.",
+        "tiktok_service": "From now on, videos you approve go out by themselves."
       }
     },
     "guides": {
@@ -5089,6 +5100,11 @@
             "expect": "The posting service’s page, with the Pages you ticked.",
             "do": "Choose your shop’s Page and confirm it."
           }
+        },
+        "tt": {
+          "permissions": {
+            "expect": "The posting service’s name, your account’s name and picture, and what it asks for."
+          }
         }
       }
     },
@@ -5259,11 +5275,13 @@
     "posting": {
       "connect": {
         "instagram": "Connect Instagram",
-        "facebook": "Connect Facebook Page"
+        "facebook": "Connect Facebook Page",
+        "tiktok": "Connect TikTok"
       },
       "who": {
         "instagram": "You sign in on Instagram's own page. ScaleX posts through Zernio, a posting service that works with Instagram, so that page names the service.",
-        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector."
+        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector.",
+        "tiktok": "You sign in on TikTok's own page. ScaleX posts through Zernio, a posting service that works with TikTok, so that page names the service."
       },
       "connectedAs": "{platform} is connected as {who}.",
       "connected": "{platform} is connected.",
@@ -5279,17 +5297,21 @@
       "disconnectAsk": "ScaleX stops posting to {platform}. Posts already there stay.",
       "disconnected": {
         "instagram": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
-        "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
+        "tiktok": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
       },
       "disconnecting": {
         "instagram": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
-        "facebook": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
+        "tiktok": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
       },
-      "portfolio": "My Page belongs to a business portfolio at Meta",
+      "portfolio": "My Page belongs to a business portfolio at Meta. Not sure? Leave this empty.",
       "otherWay": "Connect without Zernio",
+      "missing": "Type <b>{word}</b> in the box above, then this button works.",
+      "makePage": "Make a Page on Facebook",
       "leftover": "Zernio still has a sign-in for {platform}. Posts now go through your own sign-in.",
       "reason": {
-        "start_here": "Start with the button in the row of Instagram or Facebook. Nothing was sent.",
+        "start_here": "Start with the Connect button in the platform's row. Nothing was sent.",
         "signed_out": "You were signed out of ScaleX. Nothing was connected. Press the button to start again.",
         "owner_only": "Only an owner can give or take back this permission. Nothing was sent.",
         "word": "The word didn't match. Type it as shown, then press the button again.",
@@ -5299,18 +5321,20 @@
         "foreign": "That sign-in was started by another person or for another business. Start again from here.",
         "not_finished": {
           "instagram": "The sign-in stopped before the end. If Instagram asked for a professional account, switch yours first, then start again.",
-          "facebook": "The sign-in stopped before the end. Start again and choose your Page on the last page."
+          "facebook": "The sign-in stopped before the end. Start again and choose your Page on the last page.",
+          "tiktok": "The sign-in stopped before the end. Start again and go on until you are back in ScaleX."
         },
-        "no_pages": "Facebook showed no Page you can use. If yours belongs to a business portfolio at Meta, tick that below and start again. No Page yet? The set-up guide in this row has what to type.",
+        "no_pages": "Facebook showed no Page you can use. No Page yet? Make one at facebook.com/pages/create, then sign in again. If yours belongs to a business portfolio at Meta, tick that below.",
         "permissions": "Something ScaleX needs was switched off. Start again and leave everything on.",
         "refused": {
           "instagram": "Instagram didn't connect this account. It must be a professional one: check yours, then start again.",
-          "facebook": "Facebook didn't connect the Page. Sign in as someone with full control of it, then start again."
+          "facebook": "Facebook didn't connect the Page. Sign in as someone with full control of it, then start again.",
+          "tiktok": "TikTok didn't connect this account. Start again and sign in with the account your videos go to."
         },
-        "later": "Zernio can't take the sign-in right now. Nothing was connected. Try again in a few minutes.",
-        "internal": "Something went wrong on our side. Nothing was connected.",
-        "generic": "The sign-in didn't finish. Nothing was connected.",
-        "team": "ScaleX has to fix this on its side. We've been told.",
+        "later": "The sign-in can't be done right now. Nothing was connected. Try again in a few minutes.",
+        "internal": "Something went wrong on our side. Nothing was connected. Try again.",
+        "generic": "The sign-in didn't finish. Nothing was connected. Try again.",
+        "team": "Nothing was connected. ScaleX has to fix this on its side, and we've been told. Try again later.",
         "other_account": {
           "named": "That is a different {platform} account. Sign in as {who}. To change accounts, disconnect first.",
           "plain": "That is a different {platform} account. Sign in with the one you used before. To change accounts, disconnect first."
@@ -5651,7 +5675,14 @@
       "meta": "Privacy notice — ScaleX",
       "title": "Privacy notice",
       "speakingHead": "Speaking an answer",
-      "speaking": "When you press Speak, your browser turns your speech into text. Where the browser can do that on your device, the audio stays on it. Otherwise your browser’s maker does it: in Chrome, Google. ScaleX never receives the audio and stores none. Only the words you choose to record, ask or send are saved, exactly as if you had typed them, and nothing is recorded by speaking alone."
+      "speaking": "When you press Speak, your browser turns your speech into text. Where the browser can do that on your device, the audio stays on it. Otherwise your browser’s maker does it: in Chrome, Google. ScaleX never receives the audio and stores none. Only the words you choose to record, ask or send are saved, exactly as if you had typed them, and nothing is recorded by speaking alone.",
+      "postingHead": "Instagram, Facebook and TikTok",
+      "postingWho": "If you connect one of these through our posting service, a company called Zernio (ZERNIO SOFTWARE SL, in Spain) connects your account and publishes the posts you approve. If you don’t, Zernio gets nothing about you.",
+      "postingWhat": "Zernio gets the posts, pictures and videos you approve, the name and id of the account you connect, the access that Instagram, Facebook or TikTok gives it, an id number for your business, and each post’s figures, like views and likes. It uses them to publish your posts and to send us the figures.",
+      "postingWhere": "Zernio says its main database is in London and its media is stored in Western Europe. Some of the companies it works with are elsewhere, such as the United States.",
+      "postingEnd": "To end it, press Disconnect on Connected platforms. Zernio then deletes the access and the account’s figures, and keeps a record of posts already published. You can also remove its access in your Instagram, Facebook or TikTok settings. Posts already up stay up.",
+      "postingPolicy": "Zernio’s privacy policy",
+      "postingHelpers": "The companies Zernio works with"
     },
     "notFound": {
       "title": "Page not found",
@@ -12423,7 +12454,8 @@
       "tiktok_publish": "TikTok posting",
       "instagram_publish": "Instagram posting (signed in with Instagram)",
       "instagram_service": "Instagram posting (through a posting service)",
-      "facebook_service": "Facebook posting (through a posting service)"
+      "facebook_service": "Facebook posting (through a posting service)",
+      "tiktok_service": "TikTok posting (through a posting service)"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -12625,6 +12657,7 @@
         "instagramNoDelete": "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
         "serviceInstagram": "ScaleX may publish pictures and videos to the Instagram account you sign in with, each one only after you approve it. They go out through Zernio, a posting service that works with Instagram.",
         "serviceFacebook": "ScaleX may publish posts, pictures and videos to the Facebook Page you choose, each one only after you approve it. They go out through Zernio, a posting service that works with Facebook.",
+        "serviceTikTok": "ScaleX may publish videos to the TikTok account you sign in with, each one only after you approve it. Everyone can see them. They go out through Zernio, a posting service that works with TikTok.",
         "serviceFacebookDown": "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
         "metaAds": "ScaleX may pause, resume or change the daily budget of campaigns, and create new campaigns, ad sets, creatives and ads paused, from posts you approve. ScaleX will never touch billing or payment methods.",
         "tiktokAdsRead": "ScaleX reads each campaign's daily spend and the website purchases TikTok attributes to it, once a day.",
@@ -12766,6 +12799,8 @@
         "tiktokBanned": "TikTok says this account can''t post right now.",
         "tiktokPrivate": "TikTok only lets ScaleX post privately (only you can see it) until it has audited ScaleX''s app.",
         "tiktokPrivacy": "TikTok no longer offers the privacy you chose for this account. Choose it again on Content.",
+        "tiktokServiceDay": "TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.",
+        "tiktokServicePublic": "TikTok posts made this way can be seen by everyone, and this one was set to fewer people. Nothing was sent. Choose again on Content, then approve it.",
         "tiktokInvalid": "TikTok refused the request as it was sent.",
         "tiktokNoAnswer": "TikTok didn''t answer properly.",
         "tiktokRefused": "TikTok refused with {reason}.",
@@ -13479,6 +13514,7 @@
       "instagram_publish": "Instagram posts (signed in with Instagram)",
       "instagram_service": "Instagram posts (through a posting service)",
       "facebook_service": "Facebook posts (through a posting service)",
+      "tiktok_service": "TikTok posts (through a posting service)",
       "meta_ads": "Facebook and Instagram ads",
       "tiktok_ads": "TikTok ads",
       "google_ads": "Google Ads",
