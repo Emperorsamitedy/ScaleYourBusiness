@@ -1,0 +1,90 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"62321bbc-c0b5-48df-b055-f831f5752905","provider":"facebook_service","connection_id":"48fa646e-ef72-48e9-9538-81fd2ff1701c"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"9dbdcdf8-fc46-4628-aac2-851f1e5d3173","provider":"facebook_service","connection_id":"d626d835-ea51-4a6a-823c-f4ee15104a15"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"b0d56a79-42b3-49e2-807c-c3de2fe96915","provider":"facebook_service","connection_id":"fee6413e-4bb2-4b24-bd81-b70574670ec1"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"effcec95-87bb-4475-af4c-ea15591df361","provider":"facebook_service","connection_id":"84c57587-7fe6-4dc6-a18d-ebc10c2af6b6"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"749ef5b2-07ba-4b1c-aa29-25b95977d411","provider":"facebook_service","connection_id":"8a3d0200-69d0-4e6c-8086-4ccbbabfc32b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"3d218c9c-5465-4c49-89db-98d6902d3330","provider":"facebook_service","connection_id":"1a2a09c8-2bfd-4229-9092-820894025525"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"dcebf8ad-5d1d-4167-a9cb-7aca021fcf4c","provider":"facebook_service","connection_id":"55d08458-479f-4f15-948d-5bdabff92a15"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"a1fe987d-ce8a-490e-92fa-bb86020c7db4","provider":"facebook_service","connection_id":"ab2d9703-08c8-41a2-ab3f-a9764b89c605"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"937664ab-022c-4394-a574-f9bd716b1590","provider":"facebook_service","connection_id":"17405b5d-6602-497e-8921-678c93bb83a4"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"11764ba3-0dde-4daf-b66c-85bf60030696","provider":"facebook_service","connection_id":"f8bda413-be4e-4bac-8124-b874e474f008"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+{"event":"execution_connected","account_id":"99f42d3d-c0ec-4065-ba0f-f6e5abb2e7ae","provider":"facebook_service","connection_id":"5a96bb86-1e05-40a4-a688-770ed26d8099"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+{"event":"execute_due","account_id":"99f42d3d-c0ec-4065-ba0f-f6e5abb2e7ae","profile_id":"5e64c665-e824-4de1-b0af-b046fd0f90ca","proposal_id":"07717b5d-ff34-4b84-b11c-6555343265cd","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":10,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","provider":"facebook_service","connection_id":"f1add3b5-3f14-413a-9fb4-1b7e178d2d4e"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","profile_id":"fc6378dc-0a7f-4261-96de-9daedf74a3d4","proposal_id":"040eaa72-8f48-4710-a983-c91d33c83644","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","proposal_id":"040eaa72-8f48-4710-a983-c91d33c83644","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","item_id":"ce003035-17d2-41b9-8d72-0352f6f810bc","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","platform":"facebook","item_id":"ce003035-17d2-41b9-8d72-0352f6f810bc","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"db9891bb-7dbe-4ec7-b288-ad9ecd361668","profile_id":"fc6378dc-0a7f-4261-96de-9daedf74a3d4","proposal_id":"040eaa72-8f48-4710-a983-c91d33c83644","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":1,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"a1050050-9f54-4911-a29f-16d8d7a24027","provider":"facebook_service","connection_id":"fd7538ea-6b16-4b1f-ab42-e328e18b9ba2"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"a1050050-9f54-4911-a29f-16d8d7a24027","platform":"facebook","item_id":"840c01b7-77e7-41b9-a6ca-d80eb2cb5b31","execution_id":"dbedcf87-759b-42ec-bfef-8a1987cee0f7","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"a1050050-9f54-4911-a29f-16d8d7a24027","execution_id":"dbedcf87-759b-42ec-bfef-8a1987cee0f7","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"a1050050-9f54-4911-a29f-16d8d7a24027","profile_id":"e5565f36-9827-4642-9f7a-2b2a08da13e8","proposal_id":"91b092c9-4733-4d6d-bfe2-f5bf86a7067f","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"a48c32a0-ad35-41b3-aad9-577fcb82bcc2","provider":"facebook_service","connection_id":"9a099905-5249-4f1a-8846-be22992e5b09"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the business's own sign-ins: each says what holds its posts, and nothing once they go out
+{"event":"execution_connected","account_id":"3b581b40-3162-4c15-b575-42e0b95f8918","provider":"facebook_service","connection_id":"75a68dcb-4aa9-4f31-b817-9d6cca1884f5"}
+
+ ✓ lib/execution/outlook.test.ts (15 tests) 3825ms
+     ✓ the first month: practised until its last day, and a post due after it goes out  344ms
+     ✓ Lex gives an approved post a time only when it goes out then  376ms
+     ✓ before the yes, after it, and after its time: practised, never late  973ms
+     ✓ the business's own sign-ins: each says what holds its posts, and nothing once they go out  377ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  17:52:14
+   Duration  12.91s (transform 6.77s, setup 0ms, import 8.83s, tests 3.83s, environment 0ms)
+
