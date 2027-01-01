@@ -51,7 +51,7 @@ import type {
   MetaReadback,
   PostFigures,
   PostInsightsTarget,
-  PublishPlatform,
+  PostedPlatform,
 } from "../execution/providers/meta";
 import { MetaRequestError, parseMetaExecutionCredential } from "../execution/providers/meta";
 import { pausesConnection } from "../execution/meta-errors";
@@ -98,7 +98,7 @@ const FIGURE_METRIC: Readonly<Record<keyof PostFigures, (typeof POST_METRICS)[nu
 
 /** Pure: one post's figures as observations for the day read. Null figures write nothing. */
 export function postObservations(
-  post: { platform: PublishPlatform; platform_post_id: string },
+  post: { platform: PostedPlatform; platform_post_id: string },
   figures: PostFigures,
   day: string,
   observedAt: string,

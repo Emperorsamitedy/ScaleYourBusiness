@@ -132,6 +132,17 @@ describe("P3-21d/e — the publishing queue's words", () => {
     );
   });
 
+  it("a post that will only be practised says that, and a practice run isn't a failure", () => {
+    const at = (over: Partial<QueueItem>) => ({ ...item(over), platform: null });
+    const held = "Approved. Until 31 January ScaleX only practises.";
+    expect(publishLine(at({ status: "queued", held }), true)).toBe(held);
+    expect(publishLine(at({ status: "queued" }), true)).toMatch(/goes out at its posting time/);
+    const ran = at({ status: "failed", last_error: "late", held: "A run.", practised: true });
+    expect(publishLine(ran, true)).toBe("A run.");
+    expect(stateWord(ran, (d) => d)).toEqual({ word: "practice run", tone: "low" });
+    expect(stateWord(at({ status: "failed" }), (d) => d).word).toBe("failed");
+  });
+
   it("Withdraw isn't offered where Instagram has no delete, and is everywhere else", () => {
     const sent = { service_post_id: "post_1" };
     expect(noWithdraw({ platform: "instagram", publish_attempt: sent })).toBe(true);
@@ -151,6 +162,22 @@ describe("P3-21d/e — the publishing queue's words", () => {
     );
     expect(withdrawAsk({ platform: "facebook", publish_attempt: null })).toBe("withdraw.confirm");
     expect(withdrawAsk({ platform: "instagram", publish_attempt: null })).toBe("withdraw.confirm");
+  });
+
+  it("a TikTok video with no public link yet was taken, not seen to be live", () => {
+    const at = (over: object) => ({
+      ...item({ status: "published" }),
+      platform: "tiktok",
+      platform_url: null,
+      publish_attempt: { service_post_id: "s1" },
+      ...over,
+    });
+    expect(publishLine(at({}), true)).toBe("TikTok took it. Check it in the TikTok app.");
+    const link = "https://www.tiktok.com/@shop/video/1";
+    expect(publishLine(at({ platform_url: link }), true)).toBe("Live on TikTok.");
+    // The business's own sign-in, and other platforms, are as they were.
+    expect(publishLine(at({ publish_attempt: null }), true)).toBe("Live on TikTok.");
+    expect(publishLine(at({ platform: "instagram" }), true)).toBe("Live on Instagram.");
   });
 
   it("published and withdrawn items name the platform; drafts need no line", () => {

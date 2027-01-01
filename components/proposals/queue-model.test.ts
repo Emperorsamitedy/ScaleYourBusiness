@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
+import { PRACTICE_RUN } from "../../lib/execution/practice-words";
 import {
   adFacts,
   effectSpan,
   activeChip,
   applyReasonChip,
   approvalNote,
+  heldAt,
   changeLines,
   changeOf,
   consequence,
@@ -473,6 +475,22 @@ describe("approvalNote — never promises an undo window that doesn't exist", ()
     expect(note).toContain("No time is set for it, so I won't carry it out on my own.");
     expect(note).toContain("Nothing sends on approval.");
   });
+
+  it("a post that will only be practised says so, unless the time picked is after that ends", () => {
+    const outlook = { why: "Until 31 January it only practises.", until: "2027-01-31T10:00:00Z" };
+    // The cards on Home and in the chat ask the same, with no time when none is set.
+    expect(heldAt(outlook, null)).toBe(outlook.why);
+    expect(heldAt(outlook, "2027-02-02T10:00:00Z")).toBeNull();
+    expect(heldAt(undefined, null)).toBeNull();
+    const note = (runAt: string, o: typeof outlook | { why: string; until: null } | null) =>
+      approvalNote({ runAt, outlook: o, timeZone: "UTC" });
+    expect(note("2027-01-10T10:00:00Z", outlook)).toContain(outlook.why);
+    expect(note("2027-01-10T10:00:00Z", outlook)).not.toContain("no earlier than");
+    expect(note("2027-02-02T10:00:00Z", outlook)).toContain("no earlier than");
+    expect(note("2027-02-02T10:00:00Z", outlook)).not.toContain(outlook.why);
+    expect(note("2027-02-02T10:00:00Z", { ...outlook, until: null })).toContain(outlook.why);
+    expect(note("2027-01-10T10:00:00Z", null)).toContain("no earlier than");
+  });
 });
 
 describe("the third answer's stamp", () => {
@@ -510,6 +528,14 @@ describe("review 2026-10-23, Session D #1 — lapsedSentence", () => {
     ).toBe(
       "You approved this, but it lapsed before it could run. Nothing ran. I didn't post this.",
     );
+    // One that was only practised was never late: it says what it was.
+    expect(
+      lapsedSentence({
+        status: "expired",
+        decided_at: "2026-10-01T09:00:00Z",
+        execution_result: { lapsed: true, sentence: PRACTICE_RUN },
+      }),
+    ).toBe(PRACTICE_RUN);
     expect(lapsedSentence({ status: "expired", decided_at: null })).toBeNull();
     expect(lapsedSentence({ status: "approved", decided_at: "2026-10-01T09:00:00Z" })).toBeNull();
   });

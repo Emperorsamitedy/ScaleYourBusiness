@@ -29,6 +29,7 @@ import { and, desc, eq, gte, inArray, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   assistantChanges,
+  businessProfiles,
   contacts,
   contentItems,
   dealFollowups,
@@ -42,7 +43,13 @@ import { formatMoney } from "../core/currency-table";
 import { logSafeError } from "../core/log-safe";
 import type { Money } from "../core/money";
 import { sessionDRealWritesOn } from "../env";
+import type { Hold } from "../execution/outlook";
+import { holdWords } from "../execution/outlook";
+import { practisedOf } from "../execution/practice";
 import type { AppLocale } from "../i18n/locales";
+import type { TikTokShown } from "../content/tiktok-card";
+import { tiktokSettingsLine } from "../content/tiktok-card";
+import { isPublishProposal } from "../content/publish";
 import { trFor } from "../i18n/server-tr";
 import type { Tr } from "../i18n/tr";
 import { approveProposal } from "../proposals/service";
@@ -88,6 +95,8 @@ export interface DraftExact {
   subject: string | null;
   text: string | null;
   amount: ExactAmount | null;
+  /** A TikTok post through the posting service: its settings, read from the piece. Only there. */
+  tiktok?: TikTokShown;
 }
 
 export interface Draft {
@@ -319,6 +328,8 @@ const post: Drafter = async ({ profileId, proposal }) => {
       ? PUBLISH_PLATFORMS[platform as keyof typeof PUBLISH_PLATFORMS].label
       : null;
   const at = str(d.publish_at);
+  const { tiktokSeen } = await import("../content/tiktok-publish");
+  const tiktok = (await tiktokSeen(profileId, [proposal]))[proposal.id]?.settings;
   return {
     leaves: true,
     draft: {
@@ -331,6 +342,7 @@ const post: Drafter = async ({ profileId, proposal }) => {
         where,
         when: at === null ? null : { at, zone: str(d.zone) ?? "UTC" },
         text: publishCaption(item),
+        ...(tiktok ? { tiktok } : {}),
       },
       // The photo and TikTok's settings go out too, and aren't in the words.
       pin: platform === "tiktok" ? approvedTikTokHash(item) : approvedPublishHash(item),
@@ -553,6 +565,10 @@ export interface Facts {
   > | null;
   /** Whether the owner approved the exact email. Only read for one. */
   email_approved: boolean;
+  /** What keeps an approved post from going out at its time (lib/execution/outlook); nothing when it goes out. */
+  hold?: Hold;
+  /** Its time came while ScaleX only practised: nothing was sent, and nothing will be. */
+  practised?: true;
 }
 export const NO_FACTS: Facts = { proposal: null, execution: null, email_approved: false };
 
@@ -598,6 +614,45 @@ const proposalIdOf = (row: AssistantChangeRow): string | null => {
   if (typeof own === "string") return own;
   return /^proposal:(.+)$/.exec(row.result_ref ?? "")?.[1] ?? null;
 };
+
+/** Of these, the approved posts that won't go out at their time, and why: the engine's own questions. */
+async function heldPosts(rows: readonly ProposalRow[]): Promise<Map<string, Hold>> {
+  const approved = rows.filter((p) => p.status === "approved");
+  if (approved.length === 0) return new Map();
+  try {
+    const { postHolds } = await import("../execution/outlook");
+    const owners = await db
+      .select({ id: businessProfiles.id, account_id: businessProfiles.account_id })
+      .from(businessProfiles)
+      .where(inArray(businessProfiles.id, [...new Set(approved.map((p) => p.profile_id))]));
+    const each = await Promise.all(
+      owners.map((o) =>
+        postHolds(
+          o.account_id,
+          approved.filter((p) => p.profile_id === o.id),
+          "due",
+        ),
+      ),
+    );
+    return new Map(each.flatMap((m) => [...m]));
+  } catch (error) {
+    console.error(JSON.stringify({ event: "lex_show_outlook_failed", ...logSafeError(error) }));
+    return new Map();
+  }
+}
+
+/** Of these, the approved posts whose time came while ScaleX only practised: they never go out. */
+async function practisedPosts(rows: readonly ProposalRow[]): Promise<Set<string>> {
+  const ids = rows
+    .filter((p) => p.status === "approved" && isPublishProposal(p.action))
+    .map((p) => p.id);
+  try {
+    return await practisedOf(ids);
+  } catch (error) {
+    console.error(JSON.stringify({ event: "lex_show_practised_failed", ...logSafeError(error) }));
+    return new Set();
+  }
+}
 
 const dbStore: ShowStore = {
   async row(profileId, id) {
@@ -649,6 +704,8 @@ const dbStore: ShowStore = {
     const emailed = new Set(
       [...followUps, ...campaigns].filter((e) => e.at !== null).map((e) => e.id),
     );
+    const holds = await heldPosts(found as ProposalRow[]);
+    const practised = await practisedPosts(found as ProposalRow[]);
     for (const row of rows) {
       const id = ids.get(row.id);
       const proposal = found.find((p) => p.id === id && p.profile_id === row.profile_id);
@@ -657,6 +714,8 @@ const dbStore: ShowStore = {
         proposal: proposal as ProposalRow,
         execution: runs.find((e) => e.proposal_id === id) ?? null,
         email_approved: emailed.has(proposal.id),
+        ...(holds.has(proposal.id) ? { hold: holds.get(proposal.id)! } : {}),
+        ...(practised.has(proposal.id) ? { practised: true as const } : {}),
       });
     }
     return out;
@@ -813,15 +872,22 @@ function approvedWords(
   row: AssistantChangeRow,
   subject: ShowSubject | null,
   p: ProposalRow,
-  email_approved: boolean,
+  facts: Facts,
   r: Reading,
 ): string {
   const { tr } = r;
+  const { email_approved, hold, practised } = facts;
   if (p.module === "payments") return tr("lex.shown.said.paymentReady");
   const why = isActionRunner(subject) ? row.result_text : null;
   if (why) return tr("lex.do.held", { why });
   // Approved, an email to customers is only written: it has a yes of its own.
   if (p.module === "crm" && !email_approved) return tr("lex.shown.said.approvedEmail");
+  if (practised) return trFor(r.locale, "proposals")("practised");
+  // A post that won't go out is never given a time.
+  if (hold) {
+    const say = trFor(r.locale, "outlookWords");
+    return say("approved", { why: holdWords(hold, say, r.locale) });
+  }
   if (p.execute_not_before === null) return tr("lex.shown.said.approvedOwner");
   if (!r.real_writes) return tr("lex.shown.said.realWritesOff");
   if (Date.parse(p.execute_not_before) > r.now.getTime()) {
@@ -889,7 +955,7 @@ export function outcomeOf(
   }
   switch (p?.status) {
     case "approved":
-      return is("done", approvedWords(row, subject, p, facts.email_approved, r));
+      return is("done", approvedWords(row, subject, p, facts, r));
     case "executed":
       return is("done", tr((subject !== null && DONE_WORDS[subject]) || "lex.shown.said.changed"));
     case "rejected":
@@ -942,6 +1008,12 @@ function worded(exact: DraftExact, r: Reading): ShowExact {
     subject: exact.subject,
     text: exact.text === null ? null : exact.text.split(LINK_SLOT).join(own),
     amount: exact.amount,
+    ...(exact.tiktok
+      ? {
+          settings: tiktokSettingsLine(exact.tiktok, trFor(r.locale, "proposals")),
+          terms: trFor(r.locale, "content")("tiktok.declaration"),
+        }
+      : {}),
   };
 }
 

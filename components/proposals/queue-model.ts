@@ -15,6 +15,7 @@ import { type BasisInput, basisOfKey, sourceLabel } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyExact, moneyText, num } from "../sheet/num";
 import { CREATES_PAUSED_NOTE } from "../../lib/ads/ad-words";
+import { PRACTICE_RUN } from "../../lib/execution/practice-words";
 import { platformName } from "../../lib/content/shown-words";
 import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
@@ -57,7 +58,8 @@ export function sendingWords(text: string, w: QueueWords = QW()): string {
 
 /**
  * Pure: an ad proposal's stored break-even sentence (lib/ads/break-even) in the
- * reader's language, its figures in the reader's writing; anything else as stored.
+ * reader's language, its figures in the reader's writing, and that a TikTok post
+ * is for everyone (lib/content/publish TIKTOK_PUBLIC); anything else as stored.
  */
 export function adWhyWords(text: string, w: QueueWords = QW()): string {
   if (w.locale === "en") return text;
@@ -1055,6 +1057,27 @@ export function isSameDay(iso: string, now: Date, timeZone?: string): boolean {
 
 /* ── what approving actually does — only what is true ── */
 
+/** What GET /api/proposals says of a post that won't go out as things stand. */
+export interface PostOutlook {
+  why: string;
+  /** The day it ends, when it does. */
+  until: string | null;
+}
+
+/**
+ * Why a post approved now won't go out at its time, or null when it will.
+ * Practised only until a day: one set to go out after it does go out.
+ */
+export function heldAt(
+  outlook: PostOutlook | null | undefined,
+  runAt: string | null,
+): string | null {
+  if (!outlook) return null;
+  const past =
+    outlook.until !== null && runAt !== null && Date.parse(runAt) >= Date.parse(outlook.until);
+  return past ? null : outlook.why;
+}
+
 /**
  * The line under the decision buttons. The design's "you can undo until
  * then" is not offered: no un-approve window exists (lib/execution — an
@@ -1066,6 +1089,8 @@ export function isSameDay(iso: string, now: Date, timeZone?: string): boolean {
 export function approvalNote(args: {
   /** The execute_not_before the approval would carry, or null. */
   runAt: string | null;
+  /** TASKS-TEDI 182: why an approved post won't go out, in the server's words. */
+  outlook?: PostOutlook | null | undefined;
   /** The proposal's own statement of what approval sends, if any. */
   sending?: unknown;
   timeZone?: string;
@@ -1077,7 +1102,10 @@ export function approvalNote(args: {
   const tr = args.tr ?? EN();
   const locale = args.locale ?? "en";
   const parts: string[] = [];
-  if (args.runAt) {
+  const held = heldAt(args.outlook, args.runAt);
+  if (held !== null) {
+    parts.push(held);
+  } else if (args.runAt) {
     parts.push(
       tr("note.queued", {
         day: dayWord(args.runAt, args.timeZone, locale),
@@ -1110,6 +1138,7 @@ export function lapsedSentence(
   if (p.status !== "expired" || !p.decided_at) return null;
   const r = p.execution_result as { lapsed?: unknown; sentence?: unknown } | null | undefined;
   // The engine's own sentence is stored as it was written (rule 4); it follows ours.
+  if (r?.lapsed === true && r.sentence === PRACTICE_RUN) return tr("practised");
   const why = r?.lapsed === true && typeof r.sentence === "string" ? ` ${r.sentence}` : "";
   return `${tr("lapsed")}${why}`;
 }

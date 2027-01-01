@@ -21,11 +21,13 @@ import { ChangeHead } from "./ChangeHead";
 import { nowKey } from "./openings";
 import { Refusal } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
-import { joinSentences } from "./words";
+import { connectedLine } from "./words";
 
 export interface TikTokPostingView {
   label: string;
   configured: boolean;
+  /** Why approved posts aren't sent there today, in the reader's words; null when they go out. */
+  held: string | null;
   audited: boolean;
   consent: string[];
   scope: string;
@@ -96,8 +98,10 @@ export function TikTokPostingSection({
 
   // Until TikTok has checked ScaleX, a video doesn't go out to the public.
   const connectedNow = () =>
-    joinSentences(
-      [t("connected"), view.audited ? tc(nowKey("tiktok_publish")) : t("postsForNow")],
+    connectedLine(
+      t("connected"),
+      view.audited ? tc(nowKey("tiktok_publish")) : t("postsForNow"),
+      view.held === null,
       locale,
     );
   const showStep = (step: FixStep) => {
@@ -224,6 +228,7 @@ export function TikTokPostingSection({
                   <dt>{t("fact.whoSees")}</dt>
                   <dd>{view.audited ? t("fact.chosen") : t("fact.private")}</dd>
                 </dl>
+                {c.status === "connected" && view.held && <p className="cn-note">{view.held}</p>}
                 {c.last_error && (
                   <div className="cn-wrong">
                     <Refusal

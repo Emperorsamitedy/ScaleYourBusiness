@@ -33,7 +33,9 @@ import {
   INSTAGRAM_PROVIDER,
   parseInstagramCredential,
 } from "../../../../lib/execution/providers/instagram";
+import { postsHeld } from "../../../../lib/execution/outlook";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
+import { requestLocale } from "../../../../lib/i18n/server";
 
 function onError(error: unknown, accountId: string): NextResponse {
   if (error instanceof ExecutionConnectionError) {
@@ -74,6 +76,15 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json({
       label: spec.label,
       configured,
+      // TASKS-TEDI 182: why approved posts aren't sent there today, or null when they go out.
+      held: await postsHeld(
+        {
+          profileId: access.profile_id,
+          accountId: session.account_id,
+          capability: INSTAGRAM_PROVIDER,
+        },
+        await requestLocale(),
+      ),
       not_set_up: configured ? null : INSTAGRAM_NOT_SET_UP,
       trade: INSTAGRAM_VS_FACEBOOK,
       // Verbatim from the registry: the card can't promise what it doesn't declare.

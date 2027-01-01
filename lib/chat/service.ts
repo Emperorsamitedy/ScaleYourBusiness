@@ -996,17 +996,25 @@ async function handleAction(
   const go: ProposalRow[] = [];
   const held: ProposalRow[] = [];
   if (word.onWord && userId !== null) {
+    // TikTok is told the owner saw the post and agreed (lib/posting-service
+    // /client), so one sent through the service always waits for the press,
+    // also with the showing off. If that can't be read, all of them wait.
+    const { tiktokSeen } = await import("../content/tiktok-publish");
+    const toSee = await tiktokSeen(profileId, run.created).catch(() => null);
     for (const p of run.created) {
       const routed =
         SHOW_RULES[runner].leaves === "when_routed"
           ? await (seams.routed ?? routedNow)(p).catch(() => null)
           : null;
-      const waits = mustWaitForPress({
-        subject: runner,
-        routed,
-        acts_on_word: word.onWord,
-        show_first: word.showFirst,
-      });
+      const waits =
+        toSee === null ||
+        toSee[p.id] !== undefined ||
+        mustWaitForPress({
+          subject: runner,
+          routed,
+          acts_on_word: word.onWord,
+          show_first: word.showFirst,
+        });
       (waits ? held : go).push(p);
     }
   }
