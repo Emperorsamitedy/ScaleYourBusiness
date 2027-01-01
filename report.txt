@@ -1,0 +1,20 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+sheet-375 /profile h4676 fits 
+sheet-1440 /profile h2261 fits 
+progress-1440 /progress h2825 fits 
+progress-375 /progress h3432 fits 
+grow-1440 /grow h1200 fits 
+grow-375 /grow h2112 fits 
+home-1440 /home h1972 fits 
+report-1440 /report h2451 fits ERR Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+chat-1440 /chat h900 fits 
+report-375 /report h4095 fits ERR Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+own-1440 FAILED Page.captureScreenshot timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.
+own-375-typed: false true 2 left in this part · about 2 min
+Which countries do you sell to, or plan to sell to?
+Speak
+
+Not sure
+Lex, ch 
