@@ -1,0 +1,37 @@
+f94daf068018441ace49b0a308ddea9837ddd26b
+ok bank
+ok format
+FAILED lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 304 passed (305)
+      Tests  1 failed | 3875 passed | 31 skipped (3907)
+=== lint
+3:  181:20  error  '_named' is assigned a value but never used  @typescript-eslint/no-unused-vars
+=== tests
+522: ❯ lib/assistant/changes.test.ts (45 tests | 1 failed) 6260ms
+1748:{"event":"post_readback","account_id":"f11ded4e-b8b4-4e3b-a752-81c22917c7ed","connection_id":"ce49c3a9-9b3f-4bdf-b5a5-44ebe9344b93","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":16,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+1755:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1769:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1783:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1799:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1813:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1829:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1843:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1857:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1871:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1887:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1901:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1915:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1931:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+2203:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+2251:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+2414:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+2467: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest can't be kept, and says so
+2468:Error: the rules should have been enough — no model call expected
+2469: ❯ noModel lib/assistant/changes.test.ts:104:9
+2476: ❯ readIntent lib/chat/service.ts:429:39
+2477: ❯ Module.postMessage lib/chat/service.ts:528:7
+2478: ❯ lib/assistant/changes.test.ts:786:19
+2489:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.test.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest 
