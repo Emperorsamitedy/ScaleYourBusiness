@@ -22,7 +22,7 @@ import { bootstrapIntake } from "../intake/service";
 import { authorize, setStation, stationOf } from "../ladder/ladder";
 import { writeField } from "../profile/field-store";
 import { segmentOf } from "./read";
-import { deriveSegment, routeAfterFreeResult, tierAllowed } from "./segment";
+import { ceilingFor, deriveSegment, routeAfterFreeResult, tierAllowed } from "./segment";
 
 const created: { account_id: string; profile_id: string }[] = [];
 
@@ -89,6 +89,19 @@ describe("§C — derived from legal form, then staff", () => {
       basis: "the business's size isn't known yet",
     });
     expect(deriveSegment({ legal_form: null, team_size: 3, size_band: null }).segment).toBeNull();
+  });
+
+  it("is no company by its own words until the owner says which form it is", () => {
+    const wrote = (basis: "confirmed" | null) => {
+      const words = "a village trust";
+      return deriveSegment({
+        ...{ legal_form: "other", team_size: 4, size_band: null },
+        legal_words: { words, kind: basis && { code: "nonprofit", basis, words, near: null } },
+      });
+    };
+    expect(wrote("confirmed").segment).toBe("small_corp");
+    expect(wrote(null)).toMatchObject({ segment: null, unsure: true });
+    expect([ceilingFor(wrote("confirmed")), ceilingFor(wrote(null))]).toEqual([4, 2]);
   });
 
   it("qualifies at the end of the free result, never at its gate", () => {

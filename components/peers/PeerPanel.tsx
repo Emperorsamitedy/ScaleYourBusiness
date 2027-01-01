@@ -8,6 +8,7 @@
 // that there aren't enough yet (§5.2). Rendered on the server; the one
 // button (contribute / stop) is ./PeerContribute.
 
+import Link from "next/link";
 import cohortsFile from "../../specs/peer-cohorts-v1.json";
 import type { PeerBenchmark } from "../../lib/peers/benchmark";
 import type { PeerMetric } from "../../lib/peers/cohort";
@@ -19,6 +20,9 @@ import { Fold } from "../sheet/Fold";
 import { SheetCard } from "../sheet/PageHead";
 import { RangeBar } from "../sheet/RangeBar";
 import { PeerContribute } from "./PeerContribute";
+
+/** Where the nearest kind is confirmed, changed or picked: under the answer on the fact sheet. */
+const NEAREST_HREF = "/profile#fact-identity.business_type";
 
 const BANDS = (
   cohortsFile as { revenue_bands: { bands: { id: string; from: number; to: number | null }[] } }
@@ -162,14 +166,28 @@ export function PeerPanel({
   );
   const short = benchmarks.filter((b) => b.status === "not_enough");
   const unmeasured = benchmarks.filter((b) => b.status === "not_measured").map((b) => b.metric);
-  const unplaced = benchmarks.some((b) => b.status === "unplaced");
+  const unplaced = benchmarks.find(
+    (b): b is Extract<PeerBenchmark, { status: "unplaced" }> => b.status === "unplaced",
+  );
+  const untyped = unplaced?.missing.includes("business_type") ? unplaced.kind_words : null;
   const month = served[0]?.cohort.month ?? short.find((b) => b.status === "not_enough")?.month;
   const names = (ms: readonly PeerMetric[]) => list.format(ms.map((m) => tr(`metric.${m}`)));
 
   return (
     <SheetCard title={tr("title")} className="pp-card">
       {unplaced ? (
-        <p className="bm-copy">{tr("unplaced")}</p>
+        <>
+          <p className="bm-copy">
+            {untyped === null ? tr("unplaced") : tr("ownWords", { words: untyped })}
+          </p>
+          {untyped !== null && (
+            <p className="bm-copy">
+              <Link className="act" href={NEAREST_HREF}>
+                {tr("sayNearest")}
+              </Link>
+            </p>
+          )}
+        </>
       ) : (
         <>
           {served.length > 0 && (
@@ -178,6 +196,9 @@ export function PeerPanel({
                 <Served key={b.metric} b={b} locale={locale} tr={tr} />
               ))}
             </ul>
+          )}
+          {served[0]?.kind_words && (
+            <p className="bm-note">{tr("nearest", { words: served[0].kind_words })}</p>
           )}
           {served.length === 0 && short.length > 0 && <p className="bm-copy">{tr("notYet")}</p>}
         </>

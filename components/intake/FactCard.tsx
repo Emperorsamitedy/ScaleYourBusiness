@@ -11,6 +11,7 @@ import { useTranslations } from "next-intl";
 import type { RecordFact } from "@/lib/intake/types";
 import { partialDate } from "@/lib/i18n/format";
 import { factHome, factLabel, factValue, sourceWord } from "./record";
+import { NearestLine } from "./Nearest";
 import { useIntakeWords } from "./words";
 
 export function FactCard({ fact, onClose }: { fact: RecordFact; onClose: () => void }) {
@@ -25,6 +26,10 @@ export function FactCard({ fact, onClose }: { fact: RecordFact; onClose: () => v
           {factLabel(fact)}
         </h1>
         <p className={value.figure ? "ix-fact-val fig" : "ix-fact-val"}>{value.full}</p>
+        {fact.said !== undefined && (
+          <p className="ix-note">{tr("own.nearestYours", { words: fact.said })}</p>
+        )}
+        {fact.nearest && <NearestLine nearest={fact.nearest} readOnly />}
         <dl className="ix-fact-from">
           <div>
             <dt>{t("from")}</dt>

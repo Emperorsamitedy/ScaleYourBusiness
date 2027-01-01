@@ -20,8 +20,12 @@ import {
 } from "../../db/schema";
 import { typeEntry, isMapped } from "../benchmarks/map";
 import { countryCode } from "../core/country";
+import { isOwnersKind, kindFor } from "../core/own-words";
 import { PEER_K } from "../peers/aggregate";
+import { choiceKeys } from "../profile/choices";
 import { segmentOf } from "../segments/read";
+
+const TYPE = "identity.business_type";
 
 export class LaunchError extends Error {
   readonly status: number;
@@ -72,6 +76,9 @@ export async function contributingCohorts(country: string): Promise<CohortCount[
       profile_id: fieldRecords.profile_id,
       key: fieldRecords.field_key,
       value: fieldRecords.value,
+      status: fieldRecords.status,
+      source: fieldRecords.source,
+      note: fieldRecords.note,
     })
     .from(fieldRecords)
     .where(
@@ -80,27 +87,28 @@ export async function contributingCohorts(country: string): Promise<CohortCount[
           fieldRecords.profile_id,
           consented.map((c) => c.profile_id),
         ),
-        inArray(fieldRecords.field_key, ["legal.country", "identity.business_type"]),
+        inArray(fieldRecords.field_key, ["legal.country", ...choiceKeys([TYPE])]),
         isNull(fieldRecords.superseded_at),
       ),
     );
   const byProfile = new Map<string, { country?: string | null; nace?: string }>();
-  for (const f of facts) {
-    const held = byProfile.get(f.profile_id) ?? {};
-    if (f.key === "legal.country" && typeof f.value === "string")
-      held.country = countryCode(f.value);
-    if (f.key === "identity.business_type") {
-      const e = typeEntry(f.value);
-      if (isMapped(e)) held.nace = e.nace;
-    }
-    byProfile.set(f.profile_id, held);
+  for (const { profile_id } of consented) {
+    const own = facts.filter((f) => f.profile_id === profile_id);
+    const country = own.find((f) => f.key === "legal.country")?.value;
+    // It decides whether a group is big enough, so only a kind the owner said counts.
+    const kind = kindFor(TYPE, own);
+    const e = typeEntry(isOwnersKind(kind) ? kind.code : null);
+    byProfile.set(profile_id, {
+      ...(typeof country === "string" ? { country: countryCode(country) } : {}),
+      ...(isMapped(e) ? { nace: e.nace } : {}),
+    });
   }
   const counts = new Map<string, Set<string>>();
   for (const c of consented) {
     const p = byProfile.get(c.profile_id);
     if (p?.country !== iso || !p.nace || !measured.has(c.account_id)) continue;
-    const segment = (await segmentOf(c.profile_id)).segment;
-    if (segment === null) continue;
+    const { segment, unsure } = await segmentOf(c.profile_id);
+    if (segment === null || unsure) continue;
     const key = `${p.nace}|${segment}`;
     const set = counts.get(key) ?? new Set<string>();
     set.add(c.profile_id);
