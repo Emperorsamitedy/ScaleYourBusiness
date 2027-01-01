@@ -1,0 +1,7 @@
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/zz-proof.test.ts
+   5:40  error  Unexpected control character(s) in regular expression: \x1b                    no-control-regex
+  20:31  error  Unexpected control character(s) in regular expression: \x00, \x08, \x0e, \x1a  no-control-regex
+
+✖ 2 problems (2 errors, 0 warnings)
+

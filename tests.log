@@ -1,0 +1,158 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/zz-proof.test.ts > proof
+#### install: 0 
+#### as built: exit 0, 883 characters, 0 binary
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ â lib/content/footage.test.ts (20 tests) 6487ms
+     â two clips (one silent) â a 9:16 video item, disclosed, proposed for Instagram; clips released  4478ms
+     â the place, phone, date and owner in a clip reach neither the video, the records nor the log  1107ms
+ â lib/content/edit.test.ts (15 tests | 1 skipped) 3173ms
+     â cuts, crops to vertical, captions, and burns the disclosure into metadata  911ms
+     â D110: burns the line into the top third, clear of the platform's buttons  462ms
+     â D110: keeps eight long Hungarian words in the top third  451ms
+     â square crop frames 1080Ã1080  382ms
+
+ Test Files  2 passed (2)
+      Tests  34 passed | 1 skipped (35)
+   Start at  19:25:53
+   Duration  14.92s (transform 3.70s, setup 0ms, import 5.02s, tests 9.66s, environment 0ms)
+
+
+#### rule removed: exit 1, 7148 characters, 0 binary
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ â¯ lib/content/footage.test.ts (20 tests | 1 failed) 4259ms
+     â cuts every clip from its start, at most its share of a minute, and refuses under 3 s 2ms
+     â knows a video container by its bytes, not its name, and cleans the file's name 0ms
+     â grants one server-chosen pathname for the owner's shot list, typed and capped 108ms
+     â stops at the clip count 52ms
+     â believes an upload only from the store's own answer 39ms
+     â refuses bytes that aren't video, whatever the name, and keeps the rest 29ms
+     â a cut needs clips and a caption, and only one runs at a time 46ms
+     â without FFmpeg the cut waits â no attempt spent, the sentence says why 57ms
+     â an ffconcat list named .mov fails by name, without retrying 32ms
+     â an HLS playlist named .mov fails by name, without retrying 40ms
+     â a web page named .mov fails by name, without retrying 28ms
+     â an almost empty file named .mov fails by name, without retrying 35ms
+     â cuts in the owner's order, and only in an exact reordering of the uploaded clips 0ms
+     â with nothing typed, the brief's own line is what gets burned in and its caption goes under it 86ms
+     â a brief from before captions gives its hook line, and a list with no shots has no sheet 1ms
+     â two clips (one silent) â a 9:16 video item, disclosed, proposed for Instagram; clips released  1796ms
+     Ã the place, phone, date and owner in a clip reach neither the video, the records nor the log 1652ms
+     â footage that can't be read fails by name, without retrying 47ms
+     â an approved generated version is never published once footage for it exists 77ms
+     â footage replaces generated media IN PLACE on a draft, and the label stops saying generated 44ms
+ â¯ lib/content/edit.test.ts (15 tests | 2 failed | 1 skipped) 2899ms
+     â cuts, crops to vertical, captions, and burns the disclosure into metadata  904ms
+     â D110: burns the line into the top third, clear of the platform's buttons  382ms
+     â D110: keeps eight long Hungarian words in the top third  450ms
+     â D110: a Chinese line needs a Chinese font on the server; other languages never do 1ms
+     â D110: says so instead of a blank strip where there is none 53ms
+     â D110: breaks a Chinese line instead of cutting its ends off
+     â square crop frames 1080Ã1080  369ms
+     â refuses to score with any track not in the licensed manifest â which is empty, on record 69ms
+     â refuses an edit with no segments 0ms
+     Ã android: no place, device, date, owner or chapter in the cut, only our label 231ms
+     Ã iphone: no place, device, date, owner or chapter in the cut, only our label 216ms
+     â without that rule the same cut carries the place and the chapter out 94ms
+     â a cut that fails doesn't say the place in its error 59ms
+     â a playlist named .mov is never followed, neither when measured nor when cut 68ms
+     â states whether ffmpeg is available rather than assuming 0ms
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 31 passed | 1 skipped (35)
+   Start at  19:26:09
+   Duration  11.68s (transform 3.12s, setup 0ms, import 4.29s, tests 7.16s, environment 0ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.test.ts,title=lib/content/edit.test.ts > Files from outside%3A nothing private leaves with the video > android%3A no place%2C device%2C date%2C owner or chapter in the cut%2C only our label,line=317,column=33::AssertionError: expected [ '47.4979', '2026-12-24', â¦(2) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "47.4979",%0A+   "2026-12-24",%0A+   "Example Owner",%0A+   "Example kitchen",%0A+ ]%0A%0A â¯ lib/content/edit.test.ts:317:33%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.test.ts,title=lib/content/edit.test.ts > Files from outside%3A nothing private leaves with the video > iphone%3A no place%2C device%2C date%2C owner or chapter in the cut%2C only our label,line=317,column=33::AssertionError: expected [ 'Example kitchen' ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "Example kitchen",%0A+ ]%0A%0A â¯ lib/content/edit.test.ts:317:33%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/footage.test.ts,title=lib/content/footage.test.ts > P3-52 â end to end through the cutting room > the place%2C phone%2C date and owner in a clip reach neither the video%2C the records nor the log,line=717,column=31::AssertionError: expected [ '47.4979', '2026-12-24', â¦(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "47.4979",%0A+   "2026-12-24",%0A+   "Example Owner",%0A+ ]%0A%0A â¯ lib/content/footage.test.ts:717:31%0A%0A
+
+â¯â¯â¯â¯â¯â¯â¯ Failed Tests 3 â¯â¯â¯â¯â¯â¯â¯
+
+ FAIL  lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > android: no place, device, date, owner or chapter in the cut, only our label
+AssertionError: expected [ '47.4979', '2026-12-24', â¦(2) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "47.4979",
++   "2026-12-24",
++   "Example Owner",
++   "Example kitchen",
++ ]
+
+ â¯ lib/content/edit.test.ts:317:33
+    315|       });
+    316|       const after = await told(output);
+    317|       expect(found(after.text)).toEqual([]);
+       |                                 ^
+    318|       expect(found(after.text, ["creation_time", "timecode", "10:11:12â¦
+    319|       expect(after.read.chapters).toEqual([]);
+
+â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯[1/3]â¯
+
+ FAIL  lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > iphone: no place, device, date, owner or chapter in the cut, only our label
+AssertionError: expected [ 'Example kitchen' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Example kitchen",
++ ]
+
+ â¯ lib/content/edit.test.ts:317:33
+    315|       });
+    316|       const after = await told(output);
+    317|       expect(found(after.text)).toEqual([]);
+       |                                 ^
+    318|       expect(found(after.text, ["creation_time", "timecode", "10:11:12â¦
+    319|       expect(after.read.chapters).toEqual([]);
+
+â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯[2/3]â¯
+
+ FAIL  lib/content/footage.test.ts > P3-52 â end to end through the cutting room > the place, phone, date and owner in a clip reach neither the video, the records nor the log
+AssertionError: expected [ '47.4979', '2026-12-24', â¦(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "47.4979",
++   "2026-12-24",
++   "Example Owner",
++ ]
+
+ â¯ lib/content/footage.test.ts:717:31
+    715|       logged,
+    716|     ].join("\n");
+    717|     expect(found(everything)).toEqual([]);
+       |                               ^
+    718|     expect(stdout).toContain(disclosureLabel("video"));
+    719|   }, 120_000);
+
+â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯â¯[3/3]â¯
+
+
+
+ ✓ lib/content/zz-proof.test.ts (1 test) 28969ms
+   ✓ proof  28966ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:25:52
+   Duration  29.20s (transform 30ms, setup 0ms, import 43ms, tests 28.97s, environment 0ms)
+
