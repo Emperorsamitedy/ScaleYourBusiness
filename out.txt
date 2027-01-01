@@ -1,0 +1,5 @@
+one shot 277.7
+one shot, colour 293.8
+shot, smaller shot over it, colour on both 608.1
+read the whole picture back 28.119999999995343
+write H.264 in the browser, 60 frames, colour {"ms":339.4366666666659,"n":60,"bytes":3001567,"err":null}

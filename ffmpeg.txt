@@ -1,0 +1,4 @@
+read 300 frames 1.48 s, cpu 5.15 s
+write 150 frames, veryfast 3.02 s, cpu 10.83 s
+write 150 frames, fast 6.43 s, cpu 23.36 s
+write 150 frames, medium 7.46 s, cpu 26.72 s
