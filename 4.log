@@ -1,0 +1,596 @@
+USD"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"execution_connected","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","provider":"meta_publish","connection_id":"8b15a090-6afd-4066-b854-1a9747acdbfa"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_candidates_submitted","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","generation_id":"234d2f13-2596-4c70-a33a-343f230077df","provider":"higgsfield","submitted":3,"of":3,"held_minor":168,"currency":"USD"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_candidates_collected","taken":3,"checked":2,"ready":0,"failed":0,"swept":0,"retried":1,"waiting":0,"sets_settled":0,"left":0}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_generation_cost","workload":"ai_video","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","generation_id":"234d2f13-2596-4c70-a33a-343f230077df","candidate_id":"8c594016-7002-48df-a173-75960c177e4f","ordinal":2,"provider":"higgsfield","model":"higgsfield/kling-video/v3.0/pro/text-to-video","request_id":"00000000-0000-4000-8000-000000000002","cost_minor":56,"currency":"USD","status":"ready"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_generation_cost","workload":"ai_video","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","generation_id":"234d2f13-2596-4c70-a33a-343f230077df","candidate_id":"32142fa6-6f38-46af-8238-6d64d73e40da","ordinal":3,"provider":"higgsfield","model":"higgsfield/kling-video/v3.0/pro/text-to-video","request_id":"00000000-0000-4000-8000-000000000003","cost_minor":56,"currency":"USD","status":"ready"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_candidates_collected","taken":3,"checked":1,"ready":2,"failed":0,"swept":0,"retried":0,"waiting":0,"sets_settled":0,"left":0}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_generation_cost","workload":"ai_video","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","generation_id":"234d2f13-2596-4c70-a33a-343f230077df","candidate_id":"05532902-1d53-4c4c-adbe-f2f5e1b2e576","ordinal":1,"provider":"higgsfield","model":"higgsfield/kling-video/v3.0/pro/text-to-video","request_id":"00000000-0000-4000-8000-000000000004","cost_minor":56,"currency":"USD","status":"ready"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_candidates_settled","account_id":"96a77863-33c0-40ce-9a52-96c0d81b9fcb","generation_id":"234d2f13-2596-4c70-a33a-343f230077df","made":3,"of":3,"cost_minor":168,"currency":"USD"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry takes its room from the ledger and gives back what an unbilled attempt didn't spend
+{"event":"media_candidates_collected","taken":1,"checked":0,"ready":1,"failed":0,"swept":0,"retried":0,"waiting":0,"sets_settled":1,"left":0}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry the caps can't take is refused, and the candidate closes with its reason
+{"event":"execution_connected","account_id":"ee97fee3-8843-4bbf-a426-dfdf56cf67ea","provider":"meta_publish","connection_id":"4d70d6e2-cdff-463e-b30a-03dad0e35509"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry the caps can't take is refused, and the candidate closes with its reason
+{"event":"media_candidates_submitted","account_id":"ee97fee3-8843-4bbf-a426-dfdf56cf67ea","generation_id":"babcd568-872e-4b6f-96a9-66c6994482c0","provider":"higgsfield","submitted":3,"of":3,"held_minor":168,"currency":"USD"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry the caps can't take is refused, and the candidate closes with its reason
+{"event":"media_generation_cost","workload":"ai_video","account_id":"ee97fee3-8843-4bbf-a426-dfdf56cf67ea","generation_id":"babcd568-872e-4b6f-96a9-66c6994482c0","candidate_id":"ff0b10b1-91d7-484c-8340-236ebdb16a13","ordinal":1,"provider":"higgsfield","request_id":"00000000-0000-4000-8000-000000000001","cost_minor":0,"currency":"USD","status":"failed"}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > a retry the caps can't take is refused, and the candidate closes with its reason
+{"event":"media_candidates_collected","taken":3,"checked":2,"ready":0,"failed":1,"swept":0,"retried":0,"waiting":0,"sets_settled":0,"left":0}
+
+stdout | lib/content/candidates.test.ts > P6-03 — generating and picking > the database refuses a candidate without the AI label
+{"event":"execution_connected","account_id":"c72e4d1c-8da1-4b7d-ab80-16a7964d576d","provider":"meta_publish","connection_id":"c7c4767f-89fa-419c-b3fe-b7da5157b745"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — proposing from the owner's photo > starts from the newest photo with no person in it, and says so; a photo of a person is never used
+{"event":"execution_connected","account_id":"7953464a-6f93-477b-9025-9fbd5528cc96","provider":"meta_publish","connection_id":"161668cc-f9b8-40b9-af3d-1037b09a1405"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — proposing from the owner's photo > starts from the newest photo with no person in it, and says so; a photo of a person is never used
+{"event":"execution_connected","account_id":"00e764bf-018b-4d5e-979b-fc3acf79d240","provider":"meta_publish","connection_id":"f270a3d7-7b9d-49f2-8b52-c0968cce724d"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — generating from the owner's photo > hands the photo over once, without the key on the storage host, and every clip starts from it
+{"event":"execution_connected","account_id":"f4740f31-6622-4c54-9dce-a7345ba856c9","provider":"meta_publish","connection_id":"9b787a48-b8f6-4bf5-a126-309d9660ebda"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — generating from the owner's photo > hands the photo over once, without the key on the storage host, and every clip starts from it
+{"event":"media_candidates_submitted","account_id":"f4740f31-6622-4c54-9dce-a7345ba856c9","generation_id":"a4ead606-bb85-4756-8899-522cc8a820d8","provider":"higgsfield","submitted":3,"of":3,"held_minor":168,"currency":"USD"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — generating from the owner's photo > a photo that left the library, or gained a person, generates nothing and charges nothing
+{"event":"execution_connected","account_id":"51ae9a92-32e1-45b5-aab9-a13e73e10fa6","provider":"meta_publish","connection_id":"b2aaf095-3dc8-4001-bb67-022f29b49505"}
+
+stdout | lib/content/candidates.test.ts > P6-03b — generating from the owner's photo > a photo the provider won't take leaves the proposal approved and nothing claimed
+{"event":"execution_connected","account_id":"f1c06108-5536-4ede-a206-88258f144300","provider":"meta_publish","connection_id":"28c01f53-980b-47b8-8621-6dda8011bc6d"}
+
+ ✓ lib/content/candidates.test.ts (23 tests) 3361ms
+     ✓ submits three and returns at once; the background collects three labelled clips, each its own cost line; the pick is placed and offered, the rest kept  321ms
+ ✓ lib/intake/service.test.ts (23 tests) 7202ms
+     ✓ refuses unknown where the bank forbids it, honours it elsewhere  342ms
+     ✓ estimate toggle lowers confidence and shows in provenance  681ms
+     ✓ serves the skipped question via ask, even once done, and accepts the answer  1912ms
+     ✓ an unknown field key is a 422, not silent data loss  528ms
+     ✓ a bad value in row 3 writes NOTHING and leaves the question askable  677ms
+     ✓ writes 5 product rows: spines, per-entity records, collapsing chip  648ms
+stderr | lib/entry/read-site.test.ts > when it can't be read > a badly written link or code is read past, and nothing unforeseen is left out
+{"event":"entry_site_unread","account_id":null,"error":"TypeError"}
+
+ ✓ lib/entry/read-site.test.ts (41 tests) 7763ms
+     ✓ a Hungarian café: nothing wrong, its prices read, H-P 9-18 understood  487ms
+     ✓ a page made to hurt is read as fast as any other  7055ms
+stdout | lib/content/generation.test.ts > P3-53 — proposing > off: nothing is proposed, and the refusal says generation isn't set up
+{"event":"execution_connected","account_id":"b2ffbfce-5c21-4d00-aa36-60f1007b79ad","provider":"meta_publish","connection_id":"039e890d-7d14-4d83-9c50-c1d48392f5cb"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > a proposal states its cost, caps and prompt, and generates nothing
+{"event":"execution_connected","account_id":"4d247787-b983-421e-90c1-918c013eea8f","provider":"meta_publish","connection_id":"697b487d-ece9-4f65-97a5-bbfa4a25f0e2"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > refuses a competitor by name, and refuses when the owner's footage exists
+{"event":"execution_connected","account_id":"27b51953-e53d-4466-bb9b-d4fe37bf47ca","provider":"meta_publish","connection_id":"bc7fcefe-4e9b-4c1d-b756-c7895da6be09"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > the monthly and per-item caps refuse before anything is proposed
+{"event":"execution_connected","account_id":"e7d084b0-b59d-416e-a8ed-a7332bb617e0","provider":"meta_publish","connection_id":"edc81923-d601-4261-ac85-44e0ab07c19a"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"execution_connected","account_id":"3e79a5c1-479a-43d3-a80c-2cb41d2e5ca1","provider":"meta_publish","connection_id":"109ccfb6-9c6d-4dbd-9f8c-b5731dbb77e1"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_attached","profile_id":"542473c0-79c1-4038-b5ef-29ce0b3b2e48","item_id":"49db9a41-efda-4e88-ab8e-44714376d5e2","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_placed","profile_id":"542473c0-79c1-4038-b5ef-29ce0b3b2e48","item_id":"49db9a41-efda-4e88-ab8e-44714376d5e2","source_item_id":"49db9a41-efda-4e88-ab8e-44714376d5e2","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"media_generated","account_id":"3e79a5c1-479a-43d3-a80c-2cb41d2e5ca1","generation_id":"6bb9c3c9-a302-43c9-b148-4d4c63759359","provider":"fake","model":"fake-image-1","media":"image","cost_minor":4,"currency":"EUR","item_id":"49db9a41-efda-4e88-ab8e-44714376d5e2"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"execution_connected","account_id":"5f729276-7812-44a3-8a43-bcfd3fc8056f","provider":"meta_publish","connection_id":"5a96b693-58c2-4826-81a2-9738c5a96db7"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_attached","profile_id":"49339927-30f5-4c12-9ac8-ef35b266e560","item_id":"7571e6b9-0961-4553-af39-1e1751509faf","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_placed","profile_id":"49339927-30f5-4c12-9ac8-ef35b266e560","item_id":"7571e6b9-0961-4553-af39-1e1751509faf","source_item_id":"7571e6b9-0961-4553-af39-1e1751509faf","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generated","account_id":"5f729276-7812-44a3-8a43-bcfd3fc8056f","generation_id":"ff778571-9cd9-4ef5-a33d-323117c305f9","provider":"fake","model":"fake-image-1","media":"image","cost_minor":8,"currency":"EUR","item_id":"7571e6b9-0961-4553-af39-1e1751509faf"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"5f729276-7812-44a3-8a43-bcfd3fc8056f","generation_id":"cacf637a-d826-44a7-a8a1-487281655227","provider":"fake","cost_minor":8,"currency":"EUR"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"5f729276-7812-44a3-8a43-bcfd3fc8056f","generation_id":"badc2431-b632-469e-8d36-a33b6671d665","provider":"fake","cost_minor":0,"currency":"EUR"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > footage that arrived while it waited wins: nothing generated, nothing charged
+{"event":"execution_connected","account_id":"c89c01de-0fb2-4a94-aee8-468b97bb8642","provider":"meta_publish","connection_id":"20441544-f80e-4d5b-9da5-b65cf4d3fa73"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > a clip for a shot list: a video item, the label in the container, Reels-ready
+{"event":"execution_connected","account_id":"a9276355-8c46-435f-acf9-4fcee803ee10","provider":"meta_publish","connection_id":"084f24d2-9876-477d-9401-1d396f6269b1"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > a clip for a shot list: a video item, the label in the container, Reels-ready
+{"event":"content_media_attached","profile_id":"5d38ef45-8370-4afe-9620-435f3c6cb094","item_id":"25d22ea8-3591-49c3-81fa-bec6f227be7c","store":"memory","content_type":"video/mp4","bytes":15640}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > a clip for a shot list: a video item, the label in the container, Reels-ready
+{"event":"content_media_placed","profile_id":"5d38ef45-8370-4afe-9620-435f3c6cb094","item_id":"25d22ea8-3591-49c3-81fa-bec6f227be7c","source_item_id":"7d0915dd-575b-4947-a7b3-34f3f7944a38","origin":"generated_video","created":true}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > a clip for a shot list: a video item, the label in the container, Reels-ready
+{"event":"media_generated","account_id":"a9276355-8c46-435f-acf9-4fcee803ee10","generation_id":"d9b2e7fb-3da7-4b8e-b2dc-6f865b1aa962","provider":"fake","model":"fake-clip-1","media":"video","cost_minor":50,"currency":"EUR","item_id":"25d22ea8-3591-49c3-81fa-bec6f227be7c"}
+
+ ✓ lib/content/generation.test.ts (18 tests) 1303ms
+     ✓ a clip for a shot list: a video item, the label in the container, Reels-ready  468ms
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > refuses by name when what would go out isn't what was approved
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > refuses an item with no settings chosen
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > unaudited: anything but SELF_ONLY is refused before TikTok refuses it at init
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > refuses a privacy TikTok no longer offers this account
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stderr | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"tiktok_refused","account_id":"account-1","request":"creator_info","http_status":401,"code":"access_token_invalid","kind":"auth"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stderr | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"tiktok_refused","account_id":"account-1","request":"creator_info","http_status":429,"code":"rate_limit_exceeded","kind":"rate_limit"}
+
+stderr | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"tiktok_refused","account_id":"account-1","request":"creator_info","http_status":429,"code":"rate_limit_exceeded","kind":"rate_limit"}
+
+stderr | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"tiktok_refused","account_id":"account-1","request":"creator_info","http_status":429,"code":"rate_limit_exceeded","kind":"rate_limit"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > a sign-in TikTok refuses pauses the connection; a rate limit only defers
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"deferred"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — preflight (reads only; a refusal leaves the proposal approved) > refuses an approval for a different TikTok account than the one connected now
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"preflight","outcome":"refused"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > claims, uploads by FILE_UPLOAD with sent_at before the last chunk, and records TikTok's id
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > real footage goes out with is_aigc false and its own honest label
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > a public post keeps its public id and link
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"published"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > a lost answer on the last chunk is never re-sent: it stays publishing and is read back by publish_id
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"no_answer"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > a lost answer on the last chunk is never re-sent: it stays publishing and is read back by publish_id
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"reconcile","outcome":"found"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > still processing after the polls: uncertain, retryable, and the sweep settles it later
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"processing"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > still processing after the polls: uncertain, retryable, and the sweep settles it later
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","phase":"reconcile","outcome":"found"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > TikTok's FAILED is a definite 'nothing was published'
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"failed"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > no answer to init: nothing can follow it, so nothing went out — failed, and no chunk sent
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"failed"}
+
+stderr | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > TikTok refusing an unaudited public post at init fails by name, nothing published
+{"event":"tiktok_refused","account_id":"account-1","request":"video_init","http_status":403,"code":"unaudited_client_can_only_post_to_private_accounts","kind":"unaudited"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > TikTok refusing an unaudited public post at init fails by name, nothing published
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"failed"}
+
+stdout | lib/execution/providers/tiktok.test.ts > TikTok — execute, at most once > the emergency stop between init and the last chunk puts it back in the queue, nothing sent
+{"event":"content_publish","platform":"tiktok","account_id":"account-1","item_id":"item-1","execution_id":"exec-1","attempt":1,"op":"publish_tiktok_video","phase":"publish","outcome":"halted"}
+
+ ✓ lib/execution/providers/tiktok.test.ts (35 tests) 38ms
+ ✓ lib/benchmarks/compare.test.ts (37 tests) 90ms
+ ✓ lib/site/audit/audit.test.ts (28 tests) 85ms
+ ✓ lib/billing/lifecycle.test.ts (17 tests) 704ms
+ ✓ app/api/marketing-plan/route.test.ts (12 tests) 2227ms
+     ✓ draws up, approves and ends a plan from the owner's facts, and carries nothing out  362ms
+     ✓ keeps one draft and one approved plan: the older ones are put aside  377ms
+stderr | lib/style/style.test.ts > on file > reads the words, tells what it could not open, and stops at the day's limit
+{"event":"style_read_failed","account_id":"2b60867b-5a63-4d0f-a8b4-64be9cdbef52","error_name":"Error","error_message":"down"}
+
+ ✓ lib/style/style.test.ts (20 tests) 463ms
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > backfills into metric_observations on the execute connection, with its cursor and a run row
+{"event":"execution_connected","account_id":"38e07722-0b4e-4681-9df6-987fdd91237c","provider":"tiktok_ads","connection_id":"87b3574d-881a-462a-8bf0-eb547ba88da5"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > backfills into metric_observations on the execute connection, with its cursor and a run row
+{"event":"connector_sync_started","account_id":"38e07722-0b4e-4681-9df6-987fdd91237c","connection_id":"87b3574d-881a-462a-8bf0-eb547ba88da5","provider":"tiktok_ads","kind":"backfill"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > backfills into metric_observations on the execute connection, with its cursor and a run row
+{"event":"connector_sync","account_id":"38e07722-0b4e-4681-9df6-987fdd91237c","connection_id":"87b3574d-881a-462a-8bf0-eb547ba88da5","provider":"tiktok_ads","kind":"backfill","ok":true,"pages":13,"observations":733,"duration_ms":249,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:refused","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused","marketing.cost_per_purchase:written"]}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > backfills into metric_observations on the execute connection, with its cursor and a run row
+{"event":"execution_connected","account_id":"38e07722-0b4e-4681-9df6-987fdd91237c","provider":"tiktok_publish","connection_id":"872428f3-951c-4764-822c-96df5e4dbc82"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > records a refusal on the connection and writes nothing
+{"event":"execution_connected","account_id":"f9e91983-13d4-4364-a7d5-1b86b8d3a158","provider":"tiktok_ads","connection_id":"388874fe-1705-4ab2-ad91-598d295f8ad5"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > records a refusal on the connection and writes nothing
+{"event":"connector_sync_started","account_id":"f9e91983-13d4-4364-a7d5-1b86b8d3a158","connection_id":"388874fe-1705-4ab2-ad91-598d295f8ad5","provider":"tiktok_ads","kind":"backfill"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > records a refusal on the connection and writes nothing
+{"event":"tiktok_call_failed","account_id":null,"request":"advertiser_info","attempt":1,"kind":"auth","code":40105}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > records a refusal on the connection and writes nothing
+{"event":"connector_sync","account_id":"f9e91983-13d4-4364-a7d5-1b86b8d3a158","connection_id":"388874fe-1705-4ab2-ad91-598d295f8ad5","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":192,"error":"TikTokRequestError: TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.","derived":[]}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"execution_connected","account_id":"001b1517-99d6-4a64-9860-dea1be72fe74","provider":"tiktok_ads","connection_id":"e7588100-5d14-4a6a-888b-c2ff4d92a827"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"connector_sync_started","account_id":"001b1517-99d6-4a64-9860-dea1be72fe74","connection_id":"e7588100-5d14-4a6a-888b-c2ff4d92a827","provider":"tiktok_ads","kind":"backfill"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"connector_sync","account_id":"001b1517-99d6-4a64-9860-dea1be72fe74","connection_id":"e7588100-5d14-4a6a-888b-c2ff4d92a827","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":7,"error":"Error: disconnected while it was being read","derived":[]}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"execution_connected","account_id":"e9c00f28-1616-47f4-a8ad-345271d7e790","provider":"tiktok_ads","connection_id":"5276879f-31ae-4c4d-84cc-cde0a33b7dbc"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"connector_sync_started","account_id":"e9c00f28-1616-47f4-a8ad-345271d7e790","connection_id":"5276879f-31ae-4c4d-84cc-cde0a33b7dbc","provider":"tiktok_ads","kind":"backfill"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the daily read through the one consent > one disconnected while it is being read stays disconnected, and that page isn't kept
+{"event":"connector_sync","account_id":"e9c00f28-1616-47f4-a8ad-345271d7e790","connection_id":"5276879f-31ae-4c4d-84cc-cde0a33b7dbc","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"TikTokRequestError: refused","derived":[]}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > refuses to start without the phrase, or without the app set up
+{"event":"tiktok_login_start","account_id":"9a216145-ff00-4b73-8484-24bccd9a2dac","outcome":"phrase_mismatch"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > connects on exactly the registry's scopes, the consent on record, the secret never in the exchange URL
+{"event":"tiktok_login_start","account_id":"5dab52f3-b80a-4884-b922-691b207d7b9b","outcome":"redirected"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > connects on exactly the registry's scopes, the consent on record, the secret never in the exchange URL
+{"event":"execution_connected","account_id":"5dab52f3-b80a-4884-b922-691b207d7b9b","provider":"tiktok_ads","connection_id":"9260bb1c-bb98-46b1-8fd7-9d9a39646aad"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > connects on exactly the registry's scopes, the consent on record, the secret never in the exchange URL
+{"event":"execution_consent","account_id":"5dab52f3-b80a-4884-b922-691b207d7b9b","provider":"tiktok_ads","connection_id":"9260bb1c-bb98-46b1-8fd7-9d9a39646aad","advertisers":1}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > connects on exactly the registry's scopes, the consent on record, the secret never in the exchange URL
+{"event":"tiktok_login_callback","account_id":"5dab52f3-b80a-4884-b922-691b207d7b9b","outcome":"connected","connection_id":"9260bb1c-bb98-46b1-8fd7-9d9a39646aad"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > with several ad accounts nothing connects until the owner picks, and only the picked are read
+{"event":"tiktok_login_start","account_id":"a493261f-1fd0-4f8d-b534-45f9b215cacc","outcome":"redirected"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > with several ad accounts nothing connects until the owner picks, and only the picked are read
+{"event":"tiktok_login_callback","account_id":"a493261f-1fd0-4f8d-b534-45f9b215cacc","outcome":"pick","count":3}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > with several ad accounts nothing connects until the owner picks, and only the picked are read
+{"event":"execution_connected","account_id":"a493261f-1fd0-4f8d-b534-45f9b215cacc","provider":"tiktok_ads","connection_id":"ca3dcb6c-5978-4050-9491-7043e8480c75"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > with several ad accounts nothing connects until the owner picks, and only the picked are read
+{"event":"execution_consent","account_id":"a493261f-1fd0-4f8d-b534-45f9b215cacc","provider":"tiktok_ads","connection_id":"ca3dcb6c-5978-4050-9491-7043e8480c75","advertisers":2}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > with several ad accounts nothing connects until the owner picks, and only the picked are read
+{"event":"tiktok_login_finish","account_id":"a493261f-1fd0-4f8d-b534-45f9b215cacc","outcome":"connected","connection_id":"ca3dcb6c-5978-4050-9491-7043e8480c75","advertisers":2}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"tiktok_login_start","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","outcome":"redirected"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"execution_connected","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","provider":"tiktok_ads","connection_id":"f9829aab-a105-4be7-93bd-0006a761f4e7"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"execution_consent","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","provider":"tiktok_ads","connection_id":"f9829aab-a105-4be7-93bd-0006a761f4e7","advertisers":1}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"tiktok_login_callback","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","outcome":"connected","connection_id":"f9829aab-a105-4be7-93bd-0006a761f4e7"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"tiktok_login_start","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","outcome":"redirected"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"execution_connected","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","provider":"tiktok_ads","connection_id":"046096f3-4e97-49ce-b2f6-b3b003862f08","replaced":"f9829aab-a105-4be7-93bd-0006a761f4e7","replaced_status":"failed"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"execution_consent","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","provider":"tiktok_ads","connection_id":"046096f3-4e97-49ce-b2f6-b3b003862f08","advertisers":1}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > one that stopped is signed in to again in place; a working one is not
+{"event":"tiktok_login_callback","account_id":"9005a9a7-e510-49dc-8777-000d1ab3d24b","outcome":"connected","connection_id":"046096f3-4e97-49ce-b2f6-b3b003862f08"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > refuses a grant with a first-level permission (it includes everything), and stores nothing
+{"event":"tiktok_login_start","account_id":"760c6eb3-5cee-4a7a-9503-0cc2481c331b","outcome":"redirected"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > refuses a grant with a first-level permission (it includes everything), and stores nothing
+{"event":"tiktok_login_callback","account_id":"760c6eb3-5cee-4a7a-9503-0cc2481c331b","outcome":"failed","reason":"scope"}
+
+stdout | lib/tiktok/sync.test.ts > TikTok Ads — the sign-in > a cancel on TikTok's page is a plain sentence, nothing connected
+{"event":"tiktok_login_callback","account_id":"5649a91a-0176-438b-a82a-d1dc2b3c706a","outcome":"cancelled"}
+
+ ✓ lib/tiktok/sync.test.ts (12 tests) 1160ms
+     ✓ backfills into metric_observations on the execute connection, with its cursor and a run row  698ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"fccbc9e3-d99a-4a8a-b79b-a97691542202","provider":"facebook_service","connection_id":"89f81d3e-704d-427a-bd48-14164dbe3be6"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"ef179f2f-5ac6-40ae-b7ae-f2a785a521e3","provider":"facebook_service","connection_id":"f28d45ee-8f82-4a74-9f0e-7729bb768d37"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"791d6dc8-504e-4a31-8700-49af6c3211de","provider":"facebook_service","connection_id":"9a39786d-2599-4d7d-a188-c84112fa8c8d"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"a5b5a47d-e95f-428d-93f6-944f973f4d3d","provider":"facebook_service","connection_id":"23d797c5-5d1f-4647-96bf-9c13c6239078"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"187bd2a4-a1c6-4d01-b5a5-4889482657fc","provider":"facebook_service","connection_id":"215c6a53-65d6-4230-a27f-1cbd101afa5c"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"5404c0e5-5e1e-4fa6-9bf6-7bcc263f1568","provider":"facebook_service","connection_id":"dd641358-6e77-453b-8fc5-a4c2b2ce905b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"1a7d7b42-c0f7-46b1-8ae8-667723892bd3","provider":"facebook_service","connection_id":"f9618d72-295b-46a5-a844-8408d92b6e10"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"b2a78d81-199e-4240-9069-f0bbba1766ac","provider":"facebook_service","connection_id":"9f8c8964-0882-4612-9c61-f757deb56155"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"dedeeb67-da9e-4aaf-a1fd-ed97bdec6b59","provider":"facebook_service","connection_id":"250431ce-68e8-4900-a8ad-4600072ca8ea"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"2ded78bb-b12b-48a2-8624-d4c6cd2a4d28","provider":"facebook_service","connection_id":"a269bbf7-a230-44d9-b1e7-e996c57e1575"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+{"event":"execution_connected","account_id":"aaf655df-9c7e-40e7-ad51-fc3b456a8329","provider":"facebook_service","connection_id":"5eb3c404-1791-4422-8124-f32d1639f663"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+{"event":"execute_due","account_id":"aaf655df-9c7e-40e7-ad51-fc3b456a8329","profile_id":"23ac81bf-4dac-4b51-956a-14947ac24582","proposal_id":"ad49b071-78c7-4cb2-924a-cce1be04f655","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":10,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","provider":"facebook_service","connection_id":"3055c5f4-8aa0-41c6-8318-a9d7eff3dacd"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","profile_id":"cbfad832-fa36-470c-9a81-1b3206ec233d","proposal_id":"4b35771e-0645-464f-9b49-67326d736d4f","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","proposal_id":"4b35771e-0645-464f-9b49-67326d736d4f","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","item_id":"40cb0a13-7169-4529-84c4-f2326cf5b6fd","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","platform":"facebook","item_id":"40cb0a13-7169-4529-84c4-f2326cf5b6fd","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"b29935e5-00e1-4e2a-9049-389a4e51af61","profile_id":"cbfad832-fa36-470c-9a81-1b3206ec233d","proposal_id":"4b35771e-0645-464f-9b49-67326d736d4f","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":1,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"0e6deade-7d03-4086-b966-dca962005f62","provider":"facebook_service","connection_id":"fdc6de45-d976-46c2-8780-cb2a1ece7212"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"0e6deade-7d03-4086-b966-dca962005f62","platform":"facebook","item_id":"733a3aa0-1003-4748-9eb5-601fd798c4f5","execution_id":"1b066a17-9977-42d3-9d31-14444e8a1671","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"0e6deade-7d03-4086-b966-dca962005f62","execution_id":"1b066a17-9977-42d3-9d31-14444e8a1671","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"0e6deade-7d03-4086-b966-dca962005f62","profile_id":"cca2f920-5781-4c26-8237-c7cfed787ba8","proposal_id":"6e5285fd-7236-4e0c-8f3d-d931470d5c1b","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"fc87a8e7-f6e6-4d1b-ae58-d700b684c6dc","provider":"facebook_service","connection_id":"4ebb660b-1539-4ebe-8d80-9fd2edce31f2"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the business's own sign-ins: each says what holds its posts, and nothing once they go out
+{"event":"execution_connected","account_id":"ffcb1a97-3486-494f-95ed-75c3a2d2015c","provider":"facebook_service","connection_id":"1a5e0418-21e2-4751-b3d7-ae7aa2a80d1c"}
+
+ ❯ lib/execution/outlook.test.ts (15 tests | 1 failed) 2072ms
+     ✓ goes out for a business with nothing holding it 114ms
+     ✓ the first month: practised until its last day, and a post due after it goes out 85ms
+     ✓ a marked test store in its first month: goes out, a sole trader's too 51ms
+     ✓ a sole trader: practised, in the first month and after it; a company's goes out 69ms
+     ✓ the Watch plan: practised; the Act plan's goes out 90ms
+     ✓ a platform held lower by itself: not sent, and only there 72ms
+     ✓ no decision on how Lex works: not sent 40ms
+     ✓ while Lex watches: not sent, except one approved by asking Lex 62ms
+     ✓ real posts switched off, and everything stopped: not sent until they are back 113ms
+     × Lex gives an approved post a time only when it goes out then 229ms
+     ✓ before the yes, after it, and after its time: practised, never late  526ms
+     ✓ past its first month it reads as it always did, and goes out 133ms
+     ✓ the connection's own row: what holds the posts there, and nothing once they go out 89ms
+     ✓ the business's own sign-ins: each says what holds its posts, and nothing once they go out 175ms
+     ✓ every reason has its words in every language, the day in the reader's 12ms
+ ✓ lib/connectors/woocommerce.test.ts (21 tests) 117ms
+stderr | lib/posting-service/client.test.ts > retries > a create that got no answer is sent again under the same key and body, three times at most
+{"event":"posting_service_refused","request":"post_create","attempt":1,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/posting-service/client.test.ts > retries > a create that got no answer is sent again under the same key and body, three times at most
+{"event":"posting_service_refused","request":"post_create","attempt":2,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/posting-service/client.test.ts > retries > a create that got no answer is sent again under the same key and body, three times at most
+{"event":"posting_service_refused","request":"post_create","attempt":3,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/posting-service/client.test.ts > retries > a refusal after a lost answer still says the first may have gone through
+{"event":"posting_service_refused","request":"post_create","attempt":1,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/posting-service/client.test.ts > retries > a refusal after a lost answer still says the first may have gone through
+{"event":"posting_service_refused","request":"post_create","attempt":2,"http_status":422,"code":"bad","kind":"refused"}
+
+stderr | lib/posting-service/client.test.ts > retries > a plain refusal is final, and a sign-in is never opened twice
+{"event":"posting_service_refused","request":"post_create","attempt":1,"http_status":422,"code":"bad","kind":"refused"}
+
+stderr | lib/posting-service/client.test.ts > retries > a plain refusal is final, and a sign-in is never opened twice
+{"event":"posting_service_refused","request":"connection_start","attempt":1,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/posting-service/client.test.ts > retries > a stop counts as done only when the service says the post is gone
+{"event":"posting_service_refused","request":"post_stop","attempt":1,"http_status":404,"code":"post_not_found","kind":"not_found"}
+
+stderr | lib/posting-service/client.test.ts > retries > a stop counts as done only when the service says the post is gone
+{"event":"posting_service_refused","request":"post_stop","attempt":1,"http_status":404,"code":"platform_api_error","kind":"refused"}
+
+ ✓ lib/posting-service/client.test.ts (19 tests) 173ms
+ ✓ lib/research/competitor.test.ts (11 tests) 642ms
+ ✓ lib/auth/welcome.test.ts (14 tests) 705ms
+ ✓ lib/site-products/products.db.test.ts (13 tests) 3906ms
+     ✓ is thirty products and one line for the rest, for the report and for Lex  793ms
+     ✓ five hundred go in together  312ms
+stdout | app/api/checkout/checkout.test.ts > I-52a — one checkout, several businesses > one session: this business in full, the added one at the extra price
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | app/api/checkout/checkout.test.ts > I-52a — one checkout, several businesses > one session: this business in full, the added one at the extra price
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"already"}
+
+ ✓ app/api/checkout/checkout.test.ts (12 tests) 668ms
+ ✓ components/connections/guide-data.test.ts (16 tests) 126ms
+ ✓ lib/marketing/funnel-load.test.ts (8 tests) 321ms
+stdout | lib/crm/jurisdiction.test.ts > P4-16 — canSendMarketing > an imported recipient's own country adds its rules; an unknown one refuses rather than guesses
+{"event":"contacts_imported","account_id":"4b53a50e-c316-4c3c-b432-4e6bed634ea9","batch_id":"5b77b367-e1ea-4ff3-81d3-2a9cee67911c","imported":4,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":[],"purchase_refreshed":0,"unreadable":0,"country_column":true,"country_unreadable":1}
+
+ ✓ lib/crm/jurisdiction.test.ts (15 tests) 214ms
+ ✓ lib/intake/change.db.test.ts (11 tests) 3063ms
+     ✓ takes its old percentage with it when it no longer fits the price, and comes back when it does  338ms
+ ✓ components/cash/cash-view.test.ts (18 tests) 47ms
+ ✓ components/carts/carts-view.test.ts (15 tests) 34ms
+stderr | lib/auth/access.test.ts > the login never shows the link outside local development > THE ATTACK: a failed send (a burst into the rate limit, an unverified sender) is a failure, never the link
+{"event":"login_email_failed","status":429,"to_domain":"example.com"}
+
+ ✓ lib/auth/access.test.ts (16 tests) 245ms
+ ✓ components/connections/guide/shots.test.ts (15 tests) 29ms
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > an approved action at the default station opens its plan, then executes
+{"event":"execution_attempt","account_id":"baa87ab9-060f-4416-974f-39d41f30c36c","execution_id":"ff0abc14-6a89-4191-8fe4-5ae11884c639","attempt":1,"ok":true}
+
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > a retried execution reads the same plan — one plan per action
+{"event":"execution_attempt","account_id":"ff677f46-c202-4e68-ad8c-9059842e8cfa","execution_id":"9f88db4d-c59e-45ba-8d3e-88b9630ce662","attempt":1,"ok":true}
+
+ ✓ lib/execution/architecture-v2.test.ts (7 tests) 519ms
+ ✓ lib/research/pending.test.ts (10 tests) 1927ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 30ms
+ ✓ lib/charts/words.test.ts (7 tests) 32ms
+ ✓ lib/people/fence.test.ts (12 tests) 164ms
+ ✓ lib/signals/fence.test.ts (52 tests) 23ms
+ ✓ lib/proposals/generate.test.ts (3 tests) 232ms
+ ✓ lib/profile/money-download.test.ts (12 tests) 36ms
+ ✓ lib/profile/display-value.test.ts (16 tests) 10ms
+ ✓ lib/warnings/email.test.ts (16 tests) 153ms
+ ✓ lib/requests/service.test.ts (8 tests) 244ms
+ ✓ app/api/cron/weekly-watch/route.test.ts (7 tests) 1192ms
+     ✓ a failing step is logged and reported as null; the summaries still go  1172ms
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_proposal","account_id":"28227138-0ade-4152-8055-55674ef9cf99","profile_id":"83d964b2-c438-4b9d-a444-c040fbacf5ea","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_site_published","account_id":"28227138-0ade-4152-8055-55674ef9cf99","profile_id":"83d964b2-c438-4b9d-a444-c040fbacf5ea","proposal_id":"c4a3f46d-a4f4-4f0b-8709-0405113d6e3e","slug":"anna-s-bakery-83d964"}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"execution_attempt","account_id":"28227138-0ade-4152-8055-55674ef9cf99","execution_id":"5c8e0dce-9ad2-4fac-bd32-92c78407a9cf","attempt":1,"ok":true}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_site_taken_down","account_id":"28227138-0ade-4152-8055-55674ef9cf99","profile_id":"83d964b2-c438-4b9d-a444-c040fbacf5ea","proposal_id":"c4a3f46d-a4f4-4f0b-8709-0405113d6e3e","restored":null}
+
+stdout | lib/presence/live.test.ts > a business's first website, from proposal to the web and back > goes up only after the yes, exactly as approved, and comes down by the engine's undo
+{"event":"presence_proposal","account_id":"28227138-0ade-4152-8055-55674ef9cf99","profile_id":"83d964b2-c438-4b9d-a444-c040fbacf5ea","ref":"presence:website","status":"pending"}
+
+ ✓ lib/presence/live.test.ts (3 tests) 340ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 131ms
+ ✓ lib/bundles/pairs.test.ts (12 tests) 27ms
+ ✓ app/api/phone/recording/route.test.ts (5 tests) 368ms
+ ✓ app/api/support/phone/recording/route.test.ts (5 tests) 448ms
+ ✓ lib/cash/words.test.ts (5 tests) 71ms
+ ✓ lib/pages/kit-load.test.ts (4 tests) 450ms
+ ✓ components/simulate/pricing-view.test.ts (16 tests) 44ms
+ ✓ lib/vocab/vocab.test.ts (7 tests) 476ms
+ ✓ lib/journey/read.test.ts (4 tests) 2294ms
+     ✓ goes on to the diagnosis when every answer is I don't know  310ms
+ ✓ lib/connectors/live-fetch.test.ts (10 tests) 63ms
+ ✓ app/api/page-setup/route.test.ts (3 tests) 247ms
+ ✓ lib/presence/status.test.ts (9 tests) 9ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 53ms
+stdout | app/api/bank-statement/route.test.ts > I-54a — importing a bank statement > an owner imports, and GET then says the latest balance
+{"event":"balance_imported","account_id":"2d4f0547-c840-4dac-a620-3bc2af463a11","batch_id":"b0a2bc6d-cb5a-4822-a08c-4c520cc05277","from":"2026-12-31","through":"2026-12-31","days":1,"skipped":{"date_unreadable":0,"balance_unreadable":0,"day_unclear":0}}
+
+ ✓ app/api/bank-statement/route.test.ts (4 tests) 156ms
+ ✓ components/stock/po-view.test.ts (8 tests) 50ms
+ ✓ lib/signals/outside.test.ts (6 tests) 306ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 67ms
+ ✓ lib/core/no-float-money.test.ts (4 tests) 537ms
+     ✓ no line outside the money modules scales a minor-unit amount by itself  532ms
+ ✓ lib/intake/recon.db.test.ts (2 tests) 1721ms
+ ✓ lib/hours/grid.test.ts (7 tests) 8ms
+ ✓ lib/ideas/describe.test.ts (9 tests) 9ms
+ ✓ lib/watch/job.test.ts (2 tests) 280ms
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > five answers are there, the sales in forints with their source, and none is asked again
+{"event":"entry_answers_carried","account_id":"566a9207-5d61-496f-9424-1aa3057dc054","count":5}
+
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > five answers are there, the sales in forints with their source, and none is asked again
+{"event":"entry_answers_carried","account_id":"566a9207-5d61-496f-9424-1aa3057dc054","count":0}
+
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > a result from the six-question check still carries its three
+{"event":"entry_answers_carried","account_id":"4929867e-ca53-4320-be03-7bd8883e8b90","count":3}
+
+ ✓ lib/journey/carry-entry.db.test.ts (2 tests) 2151ms
+     ✓ five answers are there, the sales in forints with their source, and none is asked again  490ms
+ ✓ components/nav/palette-model.test.ts (7 tests) 8ms
+ ✓ lib/content/links.test.ts (11 tests) 11ms
+ ✓ components/mode/mode-view.test.ts (8 tests) 24ms
+ ✓ lib/graphs/arcs.test.ts (6 tests) 53ms
+ ✓ lib/forecasts/load.test.ts (1 test) 172ms
+ ✓ components/intake/Explain.escape.test.ts (2 tests) 35ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 11ms
+ ✓ lib/core/utterance.test.ts (8 tests) 8ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 78ms
+ ✓ lib/core/rate-limit.test.ts (3 tests) 81ms
+ ✓ lib/download/respond.test.ts (4 tests) 226ms
+ ✓ lib/core/business-noun.test.ts (5 tests) 9ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 6ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 5ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 82ms
+ ✓ app/api/cron/collect-video/route.test.ts (3 tests) 25ms
+ ✓ app/api/cron/customers-today/route.test.ts (3 tests) 25ms
+ ✓ components/home/read-now.test.ts (4 tests) 5ms
+ ✓ lib/support-desk/disclosure.test.ts (2 tests) 4ms
+ ✓ components/sheet/num.test.ts (6 tests) 6ms
+ ✓ app/api/team/route.test.ts (2 tests) 54ms
+ ✓ lib/auth/mail-app.test.ts (3 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+AssertionError: expected 'This was a practice run: I checked it…' to match /^Approved\. For a sole trader/
+
+- Expected:
+/^Approved\. For a sole trader/
+
++ Received:
+"This was a practice run: I checked it and sent nothing."
+
+ ❯ lib/execution/outlook.test.ts:276:34
+    274|     await db.delete(measurementPlans).where(eq(measurementPlans.propos…
+    275|     await legalForm(b, "sole_trader");
+    276|     expect((await again()).said).toMatch(/^Approved\. For a sole trade…
+       |                                  ^
+    277|
+    278|     await db.delete(assistantChanges).where(eq(assistantChanges.profil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 909 passed (910)
+   Start at  17:47:40
+   Duration  122.57s (transform 8.10s, setup 0ms, import 57.00s, tests 52.56s, environment 9ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then,line=276,column=34::AssertionError: expected 'This was a practice run: I checked it…' to match /^Approved\. For a sole trader/%0A%0A- Expected:%0A/^Approved\. For a sole trader/%0A%0A+ Received:%0A"This was a practice run: I checked it and sent nothing."%0A%0A ❯ lib/execution/outlook.test.ts:276:34%0A%0A

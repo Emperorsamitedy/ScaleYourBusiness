@@ -1,0 +1,23 @@
+be29b65c5d28ce25092e0077e541b7fc047627af
+FAILED 4
+ok 1
+ok 10
+ok 2
+ok 3
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 4
+475:{"event":"connector_sync","account_id":"f9e91983-13d4-4364-a7d5-1b86b8d3a158","connection_id":"388874fe-1705-4ab2-ad91-598d295f8ad5","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":192,"error":"TikTokRequestError: TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.","derived":[]}
+484:{"event":"connector_sync","account_id":"001b1517-99d6-4a64-9860-dea1be72fe74","connection_id":"e7588100-5d14-4a6a-888b-c2ff4d92a827","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":7,"error":"Error: disconnected while it was being read","derived":[]}
+493:{"event":"connector_sync","account_id":"e9c00f28-1616-47f4-a8ad-345271d7e790","connection_id":"5276879f-31ae-4c4d-84cc-cde0a33b7dbc","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"TikTokRequestError: refused","derived":[]}
+806: FAIL  lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then
+807:AssertionError: expected 'This was a practice run: I checked it…' to match /^Approved\. For a sole trader/
+826: Test Files  1 failed | 83 passed (84)
+827:      Tests  1 failed | 909 passed (910)
+832:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > Lex gives an approved post a time only when it goes out then,line=276,column=34::AssertionError: expected 'This was a practice run: I checked it…' to match /^Approved\. For a sole trader/%0A%0A- Expected:%0A/^Approved\. For a sole trader/
