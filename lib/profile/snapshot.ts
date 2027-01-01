@@ -31,6 +31,7 @@ import {
   suppliers,
 } from "../../db/schema";
 import type { Field } from "../core/field";
+import { standsBeside } from "../core/own-words";
 import { isNoteKey } from "../notes/keys";
 import type { FieldRecordRow } from "./field-codec";
 import { rowToField } from "./field-codec";
@@ -218,12 +219,14 @@ export async function takeSnapshot(
     entities,
   );
 
+  const held = new Set(current.map((r) => r.field_key));
   const [snapshot] = await db
     .insert(profileSnapshots)
     .values({
       profile_id: profileId,
       content_hash: hash,
-      fact_count: current.length,
+      // What only stands beside an answer is kept with it, and is no fact more (data-model §3.4).
+      fact_count: current.filter((r) => !standsBeside(r.field_key, (key) => held.has(key))).length,
       entity_count: entities.length,
       reason,
       entities,

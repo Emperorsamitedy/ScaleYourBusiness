@@ -13,6 +13,9 @@
 // database, so the menu, the fact sheet and the tests share one function.
 
 import type { EnumValue } from "../core/enum-value";
+import { ownWordsIn } from "../core/enum-value";
+import type { Kind } from "../core/own-words";
+import { isOwnersKind } from "../core/own-words";
 import type { Field } from "../core/field";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -75,6 +78,8 @@ const toIso = (t: string): string => {
  * The band to use, or null when there is none to use.
  *
  *   · The owner's answer wins, always.
+ *   · Said in their own words it is no band, so the headcount below gives
+ *     the band, as inferred, and the words stay the answer.
  *   · An explicit "I don't know" on the band stays a gap (rule 5): no
  *     inference papers over it, so nothing is hidden.
  *   · Otherwise (never asked, or skipped), an answered headcount gives an
@@ -87,7 +92,7 @@ export function resolveSizeBand(
   now: Date = new Date(),
 ): ResolvedSizeBand | null {
   if (stated?.status === "unknown") return null;
-  if (isOwnersAnswer(stated)) {
+  if (isOwnersAnswer(stated) && ownWordsIn(stated.value) === null) {
     const code = codeOf(stated.value);
     return code !== null && isSizeBand(code) ? { band: code, via: "stated" } : null;
   }
@@ -112,4 +117,22 @@ export function resolveSizeBand(
       note: null,
     }),
   };
+}
+
+/**
+ * The band the menu is drawn by. A size in their own words that they placed on
+ * the list is that band; one nobody placed waits for the headcount, and only
+ * without it does the nearest stand in, as inferred. The menu hides nothing for
+ * good; no figure, rule or fact is worked out from this.
+ */
+export function menuBand(
+  stated: BandInputRecord | null | undefined,
+  teamSize: BandInputRecord | null | undefined,
+  kind: Kind | null,
+): { band: SizeBand; via: "stated" | "inferred" } | null {
+  const near = kind !== null && kind.words !== null && isSizeBand(kind.code) ? kind.code : null;
+  if (near !== null && isOwnersKind(kind)) return { band: near, via: "stated" };
+  return (
+    resolveSizeBand(stated, teamSize) ?? (near === null ? null : { band: near, via: "inferred" })
+  );
 }
