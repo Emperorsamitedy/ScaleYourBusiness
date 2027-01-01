@@ -2,9 +2,9 @@
 
 // "What's moving now" (TASKS-TEDI 160): formats, topics, openings and moments
 // that other websites report in short video, each with its page and its date
-// (lib/research/market). "Use this" fills the trend form above it; the person
-// still reads and sends that form. What fades has no "Use this": the form
-// takes nothing older than a week. Under it, what the business's own posts
+// (lib/research/market). "Use this" builds the next video ideas on it: the form
+// above says so, and the person still presses the button there. What fades has
+// no "Use this". Under it, what the business's own posts
 // showed, and TikTok's own page to look for oneself: ScaleX never reads it.
 
 import Link from "next/link";

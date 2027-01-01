@@ -782,7 +782,7 @@ interface IntakeTurn {
 
 `selection_reason` is worth the storage. When the intake feels wrong — asks something irrelevant, or misses something obvious — this is the only way to debug the interviewer's judgement after the fact.
 
-**The next question follows from the answers (2027-01-01, TASKS-TEDI 175; Levi: "ai didnt review the answers one by one").** Where the interviewer picks (`INTERVIEWER_MODE=llm`), it is shown every answer in the order the person gave them, each up to 160 characters (`askedEntries`, `lib/intake/service.ts`), and is asked to read what was said, not only which question it was. `selection_reason` names the answer a question follows from. In the other mode the bank's own order stands.
+**The next question follows from the answers (2027-01-01, TASKS-TEDI 175; Levi: "ai didnt review the answers one by one").** Where the interviewer picks (`INTERVIEWER_MODE=llm`), it is shown every answer in the order the person gave them, each up to 160 characters (`askedEntries`, `lib/intake/service.ts`), and is asked to read what was said, not only which question it was. `selection_reason` names the answer a question follows from. In the other mode the bank's own order stands. It stands too before the first answer, when a call fails or takes over 12 seconds, and past 200 picks a day for one business or 800 for everyone (`interviewersPick`): the interview never waits on the model, and never stops for it.
 
 `time_to_answer_ms` and `was_edited_later` are signals, not analytics vanity: a question answered in two seconds and edited twice later is a badly worded question, and this data is what tells you which ones to rewrite.
 

@@ -75,6 +75,10 @@ describe("what a brief sees of the market", () => {
     expect(shown.map((i) => i.id)).toEqual(["g", "h", "i", "d", "a", "b"]);
     expect(shown).toHaveLength(MARKET_CAPS.items);
     expect(marketToShow([])).toEqual([]);
+    // What the owner picked is always there, first; something that fades can't be picked.
+    const picked = marketToShow(many, "f").map((i) => i.id);
+    expect(picked).toEqual(["f", "g", "h", "i", "a", "b"]);
+    expect(marketToShow(many, "c")).toEqual(shown);
   });
 
   it("reads its own line back, and nothing else as one", () => {

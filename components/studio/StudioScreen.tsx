@@ -3,7 +3,7 @@
 // Grow · Creative studio — Phase 3 Session K (P3-50, P3-51), in the owner's
 // order (D110). Top to bottom: what the next video is about (a trend's form is
 // folded under it); then what is moving in short video now (TASKS-TEDI 160,
-// ./MovingNow), which fills that form; then the creative brief, each hook led by the moment the
+// ./MovingNow), which the ideas can be built on; then the creative brief, each hook led by the moment the
 // video shows, with its script, shots and citations folded, and "Make this",
 // which puts a shot-list PROPOSAL in the approval queue; then AI video; and
 // last the trade's longest-running ads from Meta's Ad Library, headed "by
@@ -63,6 +63,7 @@ import {
   setProgress,
   slotDay,
   videoTargets,
+  stillMoving,
 } from "./studio-view";
 
 /** TB-4: the studio's view of Instagram's trending music (lib/content/trending-audio). */
@@ -94,14 +95,6 @@ interface StudioData {
   video: StudioVideoView;
   /** TASKS-TEDI 160: what is moving in short video, from the last read; null when it couldn't be read. */
   moving: MarketMovingView | null;
-}
-
-/** What "Use this" puts in the trend form, for the person to read and send. */
-interface TrendStart {
-  name: string;
-  format: string;
-  /** Blank when no page gives the day: it is theirs to say. */
-  first_seen: string;
 }
 
 /** The server's error sentence (English, L-4), or the screen's own when there is none. */
@@ -321,10 +314,15 @@ function Cites({
 function BriefForm({
   data,
   busy,
+  built,
+  onUnbuild,
   onWrite,
 }: {
   data: StudioData;
   busy: boolean;
+  /** What is moving now that the ideas are built on; `n` counts the presses of "Use this". */
+  built: { n: number; item: MarketSeen } | null;
+  onUnbuild: () => void;
   onWrite: (campaign: string, goalId: string) => void;
 }) {
   const { tr } = useTr("studio");
@@ -332,6 +330,12 @@ function BriefForm({
   const [campaign, setCampaign] = useState(() => studioLink(window.location.search).about);
   const [goal, setGoal] = useState("");
   const used = data.brief_allowance.calls_left === 0;
+  // Pressed further down the page: the eye and the keyboard go to what it changed.
+  const about = useRef<HTMLInputElement>(null);
+  const pressed = built?.n;
+  useEffect(() => {
+    if (pressed !== undefined) about.current?.focus();
+  }, [pressed]);
   return (
     <form
       className="st-brief-form"
@@ -343,6 +347,8 @@ function BriefForm({
       <label>
         <span>{tr("brief.campaignLabel")}</span>
         <input
+          ref={about}
+          aria-describedby={built ? BUILT_ON : undefined}
           value={campaign}
           onChange={(e) => setCampaign(e.target.value)}
           maxLength={160}
@@ -366,10 +372,29 @@ function BriefForm({
       <button type="submit" className="act solid" disabled={busy || used}>
         {busy ? tr("brief.writing") : tr("brief.write")}
       </button>
+      {built && (
+        <p className="st-note st-wide" id={BUILT_ON}>
+          {tr("brief.builtOn", { name: built.item.name })}{" "}
+          <button
+            type="button"
+            className="st-link"
+            aria-label={`${tr("brief.builtOff")}: ${built.item.name}`}
+            disabled={busy}
+            onClick={() => {
+              onUnbuild();
+              about.current?.focus();
+            }}
+          >
+            {tr("brief.builtOff")}
+          </button>
+        </p>
+      )}
       {used && <p className="st-note st-wide">{tr("brief.used")}</p>}
     </form>
   );
 }
+
+const BUILT_ON = "st-built-on";
 
 /** The brief's name: where a link to an earlier brief lands. */
 const OPEN_BRIEF = "st-open-brief";
@@ -503,25 +528,16 @@ function BriefCard({
 function TrendForm({
   data,
   busy,
-  start,
   onWrite,
 }: {
   data: StudioData;
   busy: boolean;
-  start: TrendStart | null;
   onWrite: (trend: { name: string; format: string; first_seen: string; sound: string }) => void;
 }) {
   const { tr } = useTr("studio");
-  const [name, setName] = useState(start?.name ?? "");
-  const [format, setFormat] = useState(start?.format ?? "");
-  const [firstSeen, setFirstSeen] = useState(
-    () => start?.first_seen ?? new Date().toISOString().slice(0, 10),
-  );
-  // Filled from the list below it: the eye and the keyboard go to what was filled.
-  const nameBox = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (start) nameBox.current?.focus();
-  }, [start]);
+  const [name, setName] = useState("");
+  const [format, setFormat] = useState("");
+  const [firstSeen, setFirstSeen] = useState(() => new Date().toISOString().slice(0, 10));
   const [sound, setSound] = useState<string>(TREND_SOUNDS[0]);
   // TB-4: Instagram's trending music, read only when asked, never stored.
   const [audio, setAudio] = useState<TrendingAudioView | "loading" | null>(null);
@@ -561,7 +577,6 @@ function TrendForm({
       <label>
         <span>{tr("trend.name")}</span>
         <input
-          ref={nameBox}
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={TREND_RULES.max_name_chars}
@@ -845,7 +860,7 @@ export function StudioScreen() {
   const [shown, setShown] = useState<string | null>(null);
   const [looking, setLooking] = useState(false);
   const [movingNotice, setMovingNotice] = useState<MovingNotice>(null);
-  const [trendStart, setTrendStart] = useState<{ n: number; from: TrendStart } | null>(null);
+  const [pressed, setPressed] = useState<{ n: number; item: MarketSeen } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -931,19 +946,24 @@ export function StudioScreen() {
     } else setMovingNotice("error");
     setLooking(false);
   };
-  const takeTrend = (i: MarketSeen) =>
-    setTrendStart((t) => ({
-      n: (t?.n ?? 0) + 1,
-      from: { name: i.name, format: i.how, first_seen: i.first_seen ?? "" },
-    }));
+  const buildOn = (item: MarketSeen) => setPressed((b) => ({ n: (b?.n ?? 0) + 1, item }));
+  const moving = stillMoving(data?.moving?.items ?? [], pressed?.item ?? null);
+  const built = pressed && moving ? { n: pressed.n, item: moving } : null;
 
   const write = async (campaign: string, goalId: string) => {
     setWriting(true);
     setNotice(null);
-    const res = await post({ action: "brief", campaign, goal_id: goalId });
+    const res = await post({
+      action: "brief",
+      campaign,
+      goal_id: goalId,
+      ...(built ? { market_id: built.item.id } : {}),
+    });
     if (res.ok) {
       const { brief_id } = (await res.json()) as { brief_id: string };
       setShown(brief_id);
+      // Not one they pressed while this was being written.
+      setPressed((b) => (b?.n === built?.n ? null : b));
       setNotice(tr("notice.written"));
     } else setNotice(await errorOf(res, tr));
     setWriting(false);
@@ -1088,19 +1108,19 @@ export function StudioScreen() {
             })}
           </p>
         )}
-        <BriefForm data={data} busy={writing} onWrite={write} />
+        <BriefForm
+          data={data}
+          busy={writing}
+          built={built}
+          onUnbuild={() => setPressed(null)}
+          onWrite={write}
+        />
         <Fold
-          key={trendStart?.n ?? 0}
           label={tr("trend.title")}
           className="st-trend"
-          open={trendStart !== null || studioLink(window.location.search).trend}
+          open={studioLink(window.location.search).trend}
         >
-          <TrendForm
-            data={data}
-            busy={writing}
-            start={trendStart?.from ?? null}
-            onWrite={(t) => void writeTrend(t)}
-          />
+          <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
         </Fold>
         {data.briefs.length > 1 && (
           <p className="st-note">
@@ -1127,7 +1147,7 @@ export function StudioScreen() {
           busy={looking}
           notice={movingNotice}
           onLook={(again) => void lookAtMarket(again)}
-          onUse={takeTrend}
+          onUse={buildOn}
         />
       )}
       {brief && (
