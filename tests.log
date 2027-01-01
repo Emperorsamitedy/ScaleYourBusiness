@@ -1,0 +1,368 @@
+ervice_put_back","account_id":"5b2117e9-8853-4f44-9584-93902f5d4b66","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > before or after the sign-in it says so, the team is told, and a sign-in that works clears it
+{"event":"posting_service_callback","account_id":"5b2117e9-8853-4f44-9584-93902f5d4b66","platform":"instagram","outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_start","account_id":"3d789fc3-6628-441f-8183-2c93ef7fa823","platform":"instagram","outcome":"redirected"}
+
+stderr | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_refused","request":"connection_read","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_refused","request":"connection_read","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_refused","request":"connection_read","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stdout | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_callback","account_id":"3d789fc3-6628-441f-8183-2c93ef7fa823","platform":"instagram","outcome":"failed","reason":"later"}
+
+stderr | lib/execution/posting-service-login.test.ts > refused for ScaleX's own side > a service that is only down is nobody's to fix: no mark
+{"event":"posting_service_callback_failed","account_id":"3d789fc3-6628-441f-8183-2c93ef7fa823","error_name":"PostingServiceError","error_message":"posting service: connection_read answered 503"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > removes one nobody came back for, once the sign-in can't end any more
+{"event":"posting_service_start","account_id":"0b844063-4979-4833-a0d2-1ce46f1c7cab","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"posting_service_start","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"execution_connected","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","provider":"instagram_service","connection_id":"9e49d57a-962d-4d23-971e-83887881293e"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"execution_consent","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","provider":"instagram_service","connection_id":"9e49d57a-962d-4d23-971e-83887881293e"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"posting_service_put_back","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"posting_service_callback","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","platform":"instagram","outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > the daily look for accounts left behind > keeps the one in use, and one that waits for a new sign-in
+{"event":"posting_service_start","account_id":"4a2d2f6a-6782-40d5-97a9-35994c118dcf","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_start","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_connected","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","connection_id":"465f2bf9-e7fa-45e7-ac2f-a6ac0ae6995d"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_consent","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","connection_id":"465f2bf9-e7fa-45e7-ac2f-a6ac0ae6995d"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_put_back","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_callback","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_connection_paused","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","connection_id":"465f2bf9-e7fa-45e7-ac2f-a6ac0ae6995d","source":"publish","transitioned":true,"items_held":1,"code":null,"subcode":null}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"content_publish","route":"posting_service","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","item_id":"ef3dba4c-c26b-4251-9e90-0f21e3c393bc","execution_id":null,"attempt":null,"phase":"preflight","outcome":"paused"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execute_due","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","profile_id":"42e1b7ee-bb62-4ba0-898a-e9d189176ae8","proposal_id":"076a7bbf-edab-488b-9638-ac682140b178","module":"content","result":"refused","detail":"preflight_refused: I couldn't post: the connection expired. Reconnect and I'll pick up where I left off."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_start","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_connected","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","connection_id":"c5ebdd27-fe03-44ba-9ddf-f63a3e4d7f5b","replaced":"465f2bf9-e7fa-45e7-ac2f-a6ac0ae6995d","replaced_status":"paused"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_consent","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","connection_id":"c5ebdd27-fe03-44ba-9ddf-f63a3e4d7f5b"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_put_back","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","items":1,"approved":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_connection_resumed","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","provider":"instagram_service","items":1,"runs":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"posting_service_callback","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"content_publish","route":"posting_service","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","platform":"instagram","item_id":"ef3dba4c-c26b-4251-9e90-0f21e3c393bc","execution_id":"d16174b9-ca68-4011-9e11-4cb23111316f","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execution_attempt","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","execution_id":"d16174b9-ca68-4011-9e11-4cb23111316f","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in again > a paused connection comes back with its posts, and they go out once
+{"event":"execute_due","account_id":"f775e099-2098-4f69-9e93-315235bbbb6d","profile_id":"42e1b7ee-bb62-4ba0-898a-e9d189176ae8","proposal_id":"076a7bbf-edab-488b-9638-ac682140b178","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"execution_connected","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","provider":"instagram_service","connection_id":"ffd9e2a5-dfdf-418c-b841-700861035b88"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"posting_service_start","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"execution_connected","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","provider":"instagram_service","connection_id":"39ec0b47-2f02-4b29-a9bc-11f43d6e2299","replaced":"ffd9e2a5-dfdf-418c-b841-700861035b88","replaced_status":"paused"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"execution_consent","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","provider":"instagram_service","connection_id":"39ec0b47-2f02-4b29-a9bc-11f43d6e2299"}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"posting_service_put_back","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/execution/posting-service-login.test.ts > signing in to another account > the old one is removed at the service, and asked for again until it is
+{"event":"posting_service_callback","account_id":"f2f5cac8-929d-482d-bf91-83e4fd778871","platform":"instagram","outcome":"connected"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_connected","account_id":"03d6a8b8-6bc8-45be-9c24-6dd59c9e8565","provider":"instagram_service","connection_id":"0539c8d7-3d2d-4736-ac6f-1ecafc2a63be"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_connected","account_id":"03d6a8b8-6bc8-45be-9c24-6dd59c9e8565","provider":"facebook_service","connection_id":"fe3d3275-f30a-42e9-95e6-6deae35dd931"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > posting ends here at once and the account is removed there
+{"event":"execution_disconnected","account_id":"03d6a8b8-6bc8-45be-9c24-6dd59c9e8565","provider":"instagram_service","connection_id":"0539c8d7-3d2d-4736-ac6f-1ecafc2a63be","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_connected","account_id":"a83891b6-fdac-4f87-851a-a203f821a882","provider":"instagram_service","connection_id":"64bec99c-91c6-4722-8a4f-ba77c13ea1ac"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_connected","account_id":"a83891b6-fdac-4f87-851a-a203f821a882","provider":"meta_publish","connection_id":"82c1d383-7750-408d-b93b-fcf0f08772b2"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"posting_service_put_back","account_id":"a83891b6-fdac-4f87-851a-a203f821a882","platform":"instagram","items":1,"approved":1}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > beside the business's own sign-in: what waited for this one is asked again on the new way
+{"event":"execution_disconnected","account_id":"a83891b6-fdac-4f87-851a-a203f821a882","provider":"instagram_service","connection_id":"64bec99c-91c6-4722-8a4f-ba77c13ea1ac","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > with no other sign-in, what waited stays approved and is not asked again
+{"event":"execution_connected","account_id":"c2b287c6-1f8e-4447-ba08-4da77b3009d7","provider":"instagram_service","connection_id":"9177fe63-4a22-4546-9255-bf0ebedc54b3"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > with no other sign-in, what waited stays approved and is not asked again
+{"event":"execution_disconnected","account_id":"c2b287c6-1f8e-4447-ba08-4da77b3009d7","provider":"instagram_service","connection_id":"9177fe63-4a22-4546-9255-bf0ebedc54b3","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"execution_connected","account_id":"da888e7e-a1b0-4329-8ce1-7106bbc86c64","provider":"instagram_service","connection_id":"9475192d-ba0d-4683-b8bd-a72b6d2ad339"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_refused","request":"account_remove","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"execution_disconnected","account_id":"da888e7e-a1b0-4329-8ce1-7106bbc86c64","provider":"instagram_service","connection_id":"9475192d-ba0d-4683-b8bd-a72b6d2ad339","removed_at_service":false}
+
+stderr | lib/execution/posting-service-login.test.ts > disconnect > the service not answering doesn't keep the permission: the daily job asks again
+{"event":"posting_service_remove_failed","account_id":"da888e7e-a1b0-4329-8ce1-7106bbc86c64","error_name":"PostingServiceError","error_message":"posting service: account_remove answered 503"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_connected","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","provider":"instagram_service","connection_id":"99bc7516-5fb0-4152-b30b-6a7eacb03a50"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","platform":"instagram","item_id":"71cdfd0e-c5cb-42dd-9a13-c9cd98d3990b","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":1,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","platform":"instagram","item_id":"71cdfd0e-c5cb-42dd-9a13-c9cd98d3990b","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":2,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","platform":"instagram","item_id":"71cdfd0e-c5cb-42dd-9a13-c9cd98d3990b","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_attempt","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","attempt":3,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execute_due","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","profile_id":"835cf3b5-91b9-4377-8ed2-59fb76d613a9","proposal_id":"30400348-f623-435a-bbd3-17efc243fd7f","module":"content","result":"failed","detail":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_publish","route":"posting_service","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","platform":"instagram","item_id":"71cdfd0e-c5cb-42dd-9a13-c9cd98d3990b","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"content_reconciled","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","item_id":"71cdfd0e-c5cb-42dd-9a13-c9cd98d3990b","execution_id":"480cb0f1-9a24-4fc2-a6f7-c31643c9880a","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > what is to be removed is written down before the service is asked anything
+{"event":"execution_disconnected","account_id":"576f1791-ead1-4e93-90e8-15ea98c149c0","provider":"instagram_service","connection_id":"99bc7516-5fb0-4152-b30b-6a7eacb03a50","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_connected","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","provider":"instagram_service","connection_id":"02106dd2-dd3d-4ffa-a9ec-36d1bd5f260d"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","platform":"instagram","item_id":"45c26e55-b271-4b34-9bb7-abdf816f9b5e","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":1,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","platform":"instagram","item_id":"45c26e55-b271-4b34-9bb7-abdf816f9b5e","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":2,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","platform":"instagram","item_id":"45c26e55-b271-4b34-9bb7-abdf816f9b5e","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_attempt","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","attempt":3,"ok":false,"error":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice.","usage_pct":null,"requests":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execute_due","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","profile_id":"42a655b6-3a27-4de7-99a3-39c274ae58e9","proposal_id":"a59b6b95-772b-4252-9b5f-f12dabf38e12","module":"content","result":"failed","detail":"Instagram is still working on this post. ScaleX reads it again on its next run and doesn't post it twice."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_publish","route":"posting_service","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","platform":"instagram","item_id":"45c26e55-b271-4b34-9bb7-abdf816f9b5e","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"content_reconciled","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","item_id":"45c26e55-b271-4b34-9bb7-abdf816f9b5e","execution_id":"5a070f06-3261-4cc6-bdbc-3c2d340269ab","outcome":"not_sent"}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > a post still waiting there is taken back first
+{"event":"execution_disconnected","account_id":"d3d73cbe-8db2-41d9-ac0f-029d0e7dda37","provider":"instagram_service","connection_id":"02106dd2-dd3d-4ffa-a9ec-36d1bd5f260d","removed_at_service":true}
+
+stdout | lib/execution/posting-service-login.test.ts > disconnect > another business's connection isn't found
+{"event":"execution_connected","account_id":"34cef146-845e-4a71-add2-24f0acb95f86","provider":"instagram_service","connection_id":"9fce817a-6aa5-4a57-92e6-dfb74dd28f1c"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > every platform: what is connected, as whom, by which route, what next
+{"event":"execution_connected","account_id":"e22bc2c7-b35f-4571-b647-d00cddc9ddbe","provider":"instagram_service","connection_id":"5f24eaeb-e5ce-425c-9684-0840c46d1494"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > when its figures were last read, and whether the last read failed, never why
+{"event":"execution_connected","account_id":"0a2aadde-9175-440d-b240-dd7dab6a0a1a","provider":"instagram_service","connection_id":"a4a4f6a4-9942-4436-bab1-f7ee8b715958"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > the business's own sign-in is named as the route, and nothing is asked
+{"event":"execution_connected","account_id":"a4a9ab7e-d121-4f1d-b4b5-79fcb0d5634e","provider":"meta_publish","connection_id":"4e2afd0b-5820-4d05-b202-6b6ba7e6b6e9"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > the business's own sign-in is named as the route, and nothing is asked
+{"event":"execution_connected","account_id":"a4a9ab7e-d121-4f1d-b4b5-79fcb0d5634e","provider":"tiktok_publish","connection_id":"538a741a-1fe8-4c9f-8433-6e22fe55d49f"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"b69a38ba-1db0-4cda-b48e-2997e5b23174","platform":"instagram","outcome":"closed"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"b69a38ba-1db0-4cda-b48e-2997e5b23174","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"execution_connected","account_id":"ffca896e-57d1-4834-bc09-c3822c940d6e","provider":"instagram_service","connection_id":"2b5a95d1-8471-4266-a2c5-862720f4e5f3"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > without the key only what is held has a card, to disconnect it, and nobody can sign in
+{"event":"execution_connected","account_id":"84fff83c-a3e6-4d51-8bab-4e611e13b304","provider":"instagram_service","connection_id":"a58b44ae-c985-454c-805c-73ba6147f4a2"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"8f045355-22f8-42d1-afe5-05f74c2d53f3","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"8f045355-22f8-42d1-afe5-05f74c2d53f3","platform":"instagram","outcome":"redirected"}
+
+ ✓ lib/execution/posting-service-login.test.ts (41 tests) 6227ms
+     ✓ opened for more, or for less: refused, and signed out at the service again  346ms
+     ✓ each way it ends badly has its own next step  405ms
+     ✓ a paused connection comes back with its posts, and they go out once  357ms
+ ✓ components/connections/rows.test.ts (53 tests) 143ms
+ ✓ app/api/connections/one-button.test.ts (62 tests) 3885ms
+     ✓ offers the button only where ScaleX's side is set up  496ms
+ ✓ components/connections/posting.test.ts (21 tests) 405ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"fa1dc3ca-40d0-4426-9a31-d14f429e59cc","provider":"facebook_service","connection_id":"866a0ea5-9485-4cc8-82c1-a013466eb31d"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"a6f81e5b-6682-415d-ba03-9cb24b069a5a","provider":"facebook_service","connection_id":"390d6a6f-0e71-4fb5-bdd5-37886da3fb22"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"f10c0831-d686-4df9-abdb-e967f52e3516","provider":"facebook_service","connection_id":"09a112ad-78da-41aa-a3b5-2b3caef0bdca"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"87cb385d-5dee-4624-a2ac-60d8107fe8ec","provider":"facebook_service","connection_id":"f387e868-5272-4ba5-a315-4cb55f310dab"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"9af124ca-faab-4593-b967-c8180c24233d","provider":"facebook_service","connection_id":"c64c5e0d-cc50-472c-bf3a-f753bd60fc9b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"e946e3ac-387b-4eb9-8aa2-509f356da945","provider":"facebook_service","connection_id":"5bdef44a-4164-4643-a0c4-4e5fd0b792cc"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"b3a811be-bef2-471f-aae2-c53651769119","provider":"facebook_service","connection_id":"1142bbe8-db48-44a2-a69f-c91d8f9aa524"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"7f232e96-35d6-4e06-a87b-b99e38d6fce1","provider":"facebook_service","connection_id":"3baafc27-a82b-4fd3-99cf-7f8324f71dd1"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"0f6497ad-97fb-4204-b3cf-9e9309321ec5","provider":"facebook_service","connection_id":"8ed36c05-c9ca-40f9-aaa9-a8af8bb3342e"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"6f8cba2c-370b-469d-946c-e2f820fd8676","provider":"facebook_service","connection_id":"e572dadc-0b4f-46e9-a2be-29987d829974"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","provider":"facebook_service","connection_id":"fdb3b17c-4412-41ad-8eaa-d6e9fb94ac14"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","profile_id":"4be4c803-db17-401c-bbea-2f9ba318e23c","proposal_id":"448cf79d-62c3-41e0-9221-9352b47a8ec1","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","proposal_id":"448cf79d-62c3-41e0-9221-9352b47a8ec1","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","item_id":"33164bff-6830-43a3-b411-ba896df7419f","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","platform":"facebook","item_id":"33164bff-6830-43a3-b411-ba896df7419f","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"5d330ef9-4c75-4813-9303-1b9f996c19c2","profile_id":"4be4c803-db17-401c-bbea-2f9ba318e23c","proposal_id":"448cf79d-62c3-41e0-9221-9352b47a8ec1","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":10,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"20c9b19e-ece3-43c2-bb59-c8945fc6e037","provider":"facebook_service","connection_id":"7995f12a-f34b-498f-b461-5032ca07781e"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"20c9b19e-ece3-43c2-bb59-c8945fc6e037","platform":"facebook","item_id":"333120e7-844f-41a8-8d91-1b392499304b","execution_id":"d7079c7e-8c40-4b63-a6e5-b865579db497","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"20c9b19e-ece3-43c2-bb59-c8945fc6e037","execution_id":"d7079c7e-8c40-4b63-a6e5-b865579db497","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"20c9b19e-ece3-43c2-bb59-c8945fc6e037","profile_id":"a8038dbd-86f5-498d-8ee5-9049723f757a","proposal_id":"8fdac6f1-c94e-4af1-ab73-5967294cf36c","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"a59f3b15-d6d9-4c16-b9e7-85b1ab6ee697","provider":"facebook_service","connection_id":"1cbf7d7e-49a3-4413-a762-c7f58ed62d60"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the business's own sign-ins: each says what holds its posts, and nothing once they go out
+{"event":"execution_connected","account_id":"f747fa34-ecb6-4d03-8019-a98f7105edc0","provider":"facebook_service","connection_id":"8c53730b-561b-46e9-babc-c15aa3c5f9ec"}
+
+ ✓ lib/execution/outlook.test.ts (14 tests) 2388ms
+     ✓ before the yes, after it, and after its time: practised, never late  769ms
+ ✓ components/connections/server-words.test.ts (15 tests) 174ms
+ ✓ components/connections/connect-steps.test.ts (18 tests) 354ms
+ ✓ components/connections/guide-data.test.ts (16 tests) 155ms
+ ✓ app/api/connections/posting-service/routes.test.ts (7 tests) 1112ms
+ ✓ components/connections/words.test.ts (13 tests) 260ms
+ ✓ components/connections/patch.test.ts (20 tests) 40ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 435ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 271ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 39ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 155ms
+ ✓ components/connections/openings.test.ts (11 tests) 150ms
+ ✓ components/connections/raise.test.ts (10 tests) 15ms
+ ✓ components/connections/setup-steps.test.ts (4 tests) 206ms
+ ✓ components/connections/google-data.test.ts (6 tests) 59ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 30ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 71ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 89ms
+ ✓ components/connections/live-word.test.ts (2 tests) 5ms
+ ✓ components/connections/read-file.test.ts (3 tests) 5ms
+ ✓ components/connections/permissions.test.ts (2 tests) 65ms
+ ✓ components/connections/key-file.test.ts (3 tests) 4ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 53ms
+
+ Test Files  27 passed (27)
+      Tests  377 passed (377)
+   Start at  15:45:16
+   Duration  51.89s (transform 9.50s, setup 0ms, import 29.98s, tests 16.80s, environment 6ms)
+
