@@ -1,0 +1,62 @@
+b9a4ac730f938557268b28140639f37189623d49
+FAILED 10
+FAILED 8
+FAILED build
+FAILED lint
+FAILED types
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 9
+=== 10
+222:KeyError: 'id'
+362: FAIL  lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator
+363:AssertionError: expected [ …(3) ] to deeply equal []
+386: Test Files  1 failed | 82 passed (83)
+387:      Tests  1 failed | 1014 passed (1015)
+392:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator,line=120,column=20::AssertionError: expected [ …(3) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "lib/profile/gap-words.ts:37 gapBuysText(priority, count)",%
+=== 8
+498:{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":8,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+504:{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+510:{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+516:{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+522:{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":117,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+528:{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+534:{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+540:{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+546:{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+552:{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":95,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+558:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+564:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+570:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+576:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+582:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+588:{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+594:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+600:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+606:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+612:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+618:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+624:{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+630:{"event":"connector_sync","account_id":"ee7d8605-6643-451d-a221-7ff1c944d5b3","connection_id":"ee63491f-558b-42b3-ab87-6a21bb1d3b82","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":75,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+642:{"event":"connector_sync","account_id":"fc5339ce-497c-412f-af49-ac0ac863f16a","connection_id":"4d03465c-7a53-4117-81c0-6985495b50a7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+654:{"event":"connector_sync","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+660:{"event":"connector_sync","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+939: FAIL  components/reviews/reviews-view.test.ts > the list's words > setup steps exist for Google and Trustpilot, in plain words
+940:TypeError: Cannot read properties of undefined (reading 'map')
+952: Test Files  1 failed | 82 passed (83)
+953:      Tests  1 failed | 982 passed (983)
+958:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/reviews/reviews-view.test.ts,title=components/reviews/reviews-view.test.ts > the list's words > setup steps exist for Google and Trustpilot%2C in plain words,line=114,column=24::TypeError: Cannot read properties of undefined (reading 'map')%0A ❯ components/reviews/reviews-view.test.ts:114:24%0A%0A
+=== build
+26:components/reviews/reviews-view.test.ts(15,3): error TS2724: '"./reviews-view"' has no exported member named 'SETUP_STEPS'. Did you mean 'setupSteps'?
+27:components/reviews/reviews-view.test.ts(114,29): error TS7006: Parameter 's' implicitly has an 'any' type.
+=== lint
+8:  40:7  error  'STORES' is assigned a value but never used  @typescript-eslint/no-unused-vars
+10:✖ 1 problem (1 error, 0 warnings)
+=== types
+6:components/reviews/reviews-view.test.ts(15,3): error TS2724: '"./reviews-view"' has no exported member named 'SETUP_STEPS'. Did you mean 'setupSteps'?
+7:components/reviews/reviews-view.test.ts(114,29): error TS7006: Parameter 's' implicitly has an 'any' type.

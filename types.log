@@ -1,0 +1,7 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/reviews/reviews-view.test.ts(15,3): error TS2724: '"./reviews-view"' has no exported member named 'SETUP_STEPS'. Did you mean 'setupSteps'?
+components/reviews/reviews-view.test.ts(114,29): error TS7006: Parameter 's' implicitly has an 'any' type.

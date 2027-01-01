@@ -1,0 +1,547 @@
+e columns, demands a currency for a spent column, and counts the unreadable
+{"event":"contacts_imported","account_id":"8e84a1a8-33ec-4804-ad9b-004a3167c00f","batch_id":"cf969e18-f919-4a1c-a6e3-2b8b33ed2628","imported":3,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":3,"country_column":false,"country_unreadable":0}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > THE DONE-WHEN: a lapsed segment computes from imported data and a win-back proposal citing it renders in the queue
+{"event":"contacts_imported","account_id":"e77e0044-9cce-4ed6-9a66-750b2a9a77d2","batch_id":"950b9aa8-e68e-4413-807c-efa4ca29af19","imported":3,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > THE DONE-WHEN: a lapsed segment computes from imported data and a win-back proposal citing it renders in the queue
+{"event":"segment_proposals","profile_id":"1547b529-8689-42aa-bb52-921eeec34bad","account_id":"e77e0044-9cce-4ed6-9a66-750b2a9a77d2","created":2,"blocked":0,"skipped":[]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > THE DONE-WHEN: a lapsed segment computes from imported data and a win-back proposal citing it renders in the queue
+{"event":"segment_proposals","profile_id":"1547b529-8689-42aa-bb52-921eeec34bad","account_id":"e77e0044-9cce-4ed6-9a66-750b2a9a77d2","created":0,"blocked":0,"skipped":["lapsed: already proposed this month","vip: already proposed this month"]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > M-7: a win-back carries one tagged link, the same for everyone; a thank-you, or no website, none
+{"event":"segment_proposals","profile_id":"fab0b55b-f907-4a04-a4bb-b1aac147084b","account_id":"829820df-7551-4169-af21-9fccc5ff919a","created":2,"blocked":0,"skipped":[]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > M-7: a win-back carries one tagged link, the same for everyone; a thank-you, or no website, none
+{"event":"segment_proposals","profile_id":"8574947d-75e5-4931-9d11-84cee17acf8d","account_id":"a6ee6975-2351-4f57-8471-6ba76ebf9987","created":2,"blocked":0,"skipped":[]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > nobody emailable → nothing proposed, with the reason; posture 'no consent' switches outbound off wholesale
+{"event":"segment_proposals","profile_id":"4cffc3a6-99fb-4f2f-a901-a9aa4f4d0168","account_id":"87ebe6bd-06a3-4e7c-8cf4-920aa711060c","created":0,"blocked":0,"skipped":["lapsed: 1 in the segment, none with explicit email consent: nothing to send to","vip: nobody is in this segment"]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > suppression learning: three declines of customer email silence the proposal
+{"event":"segment_proposals","profile_id":"717d88a6-39ad-4e8e-967d-ed90b20348a9","account_id":"722a2e4f-c623-416b-b3cd-5c02618277fd","created":1,"blocked":0,"skipped":["vip: nobody is in this segment"]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > suppression learning: three declines of customer email silence the proposal
+{"event":"segment_proposals","profile_id":"717d88a6-39ad-4e8e-967d-ed90b20348a9","account_id":"722a2e4f-c623-416b-b3cd-5c02618277fd","created":1,"blocked":0,"skipped":["vip: nobody is in this segment"]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > suppression learning: three declines of customer email silence the proposal
+{"event":"segment_proposals","profile_id":"717d88a6-39ad-4e8e-967d-ed90b20348a9","account_id":"722a2e4f-c623-416b-b3cd-5c02618277fd","created":1,"blocked":0,"skipped":["vip: nobody is in this segment"]}
+
+stdout | lib/crm/segments.test.ts > P4-13/14 — segments and the win-back proposal > suppression learning: three declines of customer email silence the proposal
+{"event":"segment_proposals","profile_id":"717d88a6-39ad-4e8e-967d-ed90b20348a9","account_id":"722a2e4f-c623-416b-b3cd-5c02618277fd","created":0,"blocked":0,"skipped":["lapsed: you've declined customer email 3 times: I've stopped proposing it","vip: nobody is in this segment"]}
+
+ ✓ lib/crm/segments.test.ts (10 tests) 343ms
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > backfills a year in pages, then syncs incrementally and changes nothing
+{"event":"connector_sync_started","account_id":"f0a863f4-16c1-4b4f-ae75-a7a61e113fa5","connection_id":"773f67a7-fc4c-46a5-861c-2e4936c81a8d","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > backfills a year in pages, then syncs incrementally and changes nothing
+{"event":"connector_sync","account_id":"f0a863f4-16c1-4b4f-ae75-a7a61e113fa5","connection_id":"773f67a7-fc4c-46a5-861c-2e4936c81a8d","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":194,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > backfills a year in pages, then syncs incrementally and changes nothing
+{"event":"connector_sync_started","account_id":"f0a863f4-16c1-4b4f-ae75-a7a61e113fa5","connection_id":"773f67a7-fc4c-46a5-861c-2e4936c81a8d","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > backfills a year in pages, then syncs incrementally and changes nothing
+{"event":"connector_sync","account_id":"f0a863f4-16c1-4b4f-ae75-a7a61e113fa5","connection_id":"773f67a7-fc4c-46a5-861c-2e4936c81a8d","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":0,"duration_ms":24,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a re-run after a wiped cursor re-ingests without double-counting
+{"event":"connector_sync_started","account_id":"7379dbd5-ac42-4785-b350-9b5568ef7146","connection_id":"38f2c4e6-fb23-4681-a33f-b18f16d35e18","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a re-run after a wiped cursor re-ingests without double-counting
+{"event":"connector_sync","account_id":"7379dbd5-ac42-4785-b350-9b5568ef7146","connection_id":"38f2c4e6-fb23-4681-a33f-b18f16d35e18","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":136,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a re-run after a wiped cursor re-ingests without double-counting
+{"event":"connector_sync_started","account_id":"7379dbd5-ac42-4785-b350-9b5568ef7146","connection_id":"38f2c4e6-fb23-4681-a33f-b18f16d35e18","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a re-run after a wiped cursor re-ingests without double-counting
+{"event":"connector_sync","account_id":"7379dbd5-ac42-4785-b350-9b5568ef7146","connection_id":"38f2c4e6-fb23-4681-a33f-b18f16d35e18","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":90,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > resumes from a partial cursor instead of restarting
+{"event":"connector_sync_started","account_id":"aa86812d-6240-49ed-939a-7983e2c23c14","connection_id":"bc791051-a37e-4130-adf6-b364eff0abf7","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > resumes from a partial cursor instead of restarting
+{"event":"connector_sync","account_id":"aa86812d-6240-49ed-939a-7983e2c23c14","connection_id":"bc791051-a37e-4130-adf6-b364eff0abf7","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":36,"duration_ms":29,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a successful sync derives the monthly facts (P2-05 end to end)
+{"event":"connector_sync_started","account_id":"6580ea04-5848-47b9-a2c3-7ad3751e44f7","connection_id":"318ef01b-6fba-4171-b664-4213b792f919","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > a successful sync derives the monthly facts (P2-05 end to end)
+{"event":"connector_sync","account_id":"6580ea04-5848-47b9-a2c3-7ad3751e44f7","connection_id":"318ef01b-6fba-4171-b664-4213b792f919","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":112,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > writes one telemetry row per run
+{"event":"connector_sync_started","account_id":"4993b8f4-5040-408f-8e04-0714a508f542","connection_id":"e67d0a54-b52b-4858-886f-d14dfd486b9d","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > writes one telemetry row per run
+{"event":"connector_sync","account_id":"4993b8f4-5040-408f-8e04-0714a508f542","connection_id":"e67d0a54-b52b-4858-886f-d14dfd486b9d","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":111,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > writes one telemetry row per run
+{"event":"connector_sync_started","account_id":"4993b8f4-5040-408f-8e04-0714a508f542","connection_id":"e67d0a54-b52b-4858-886f-d14dfd486b9d","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — backfill, then incremental > writes one telemetry row per run
+{"event":"connector_sync","account_id":"4993b8f4-5040-408f-8e04-0714a508f542","connection_id":"e67d0a54-b52b-4858-886f-d14dfd486b9d","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":0,"duration_ms":18,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync_started","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":8,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync_started","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync_started","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync_started","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync_started","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > counts consecutive failures and parks the connection at the cap
+{"event":"connector_sync","account_id":"e534086c-a4ad-4452-8075-c8d1c9e58a22","connection_id":"9a56701d-5809-44a0-9fc2-e1f8ee72e804","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":117,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync_started","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync_started","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync_started","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync_started","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync_started","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped is counted as needing fixing, by itself or paused, for its own business only
+{"event":"connector_sync","account_id":"fe9e85de-1b56-4d01-ae2c-5e24c66b9c7b","connection_id":"1eac7be4-0f35-4b59-96fe-30d449d8b846","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":95,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync_started","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a read the owner asked for never stops the source: the failure is kept, not counted
+{"event":"connector_sync","account_id":"e56577b1-e059-4cc6-b8b5-1e8b34175643","connection_id":"e74371f5-1f8f-4485-8d80-3c0f4717b26e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync_started","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > trouble that passes by itself is kept and not counted, every night it lasts
+{"event":"connector_sync","account_id":"d0e7a6de-b614-498e-b219-0735c82c20ed","connection_id":"fb3e0672-b329-4f4f-a64f-11d561341d4f","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a permission that ended stops it at once, and pressing again doesn't start it
+{"event":"connector_sync_started","account_id":"ee7d8605-6643-451d-a221-7ff1c944d5b3","connection_id":"ee63491f-558b-42b3-ab87-6a21bb1d3b82","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a permission that ended stops it at once, and pressing again doesn't start it
+{"event":"connector_sync","account_id":"ee7d8605-6643-451d-a221-7ff1c944d5b3","connection_id":"ee63491f-558b-42b3-ab87-6a21bb1d3b82","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":75,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped reads again with the key it has, when the owner presses for it
+{"event":"connector_sync_started","account_id":"61d162ce-1608-40fb-97f2-ab186bbd8db6","connection_id":"a83ba957-481d-4896-bb5d-de9138ef4623","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a source that stopped reads again with the key it has, when the owner presses for it
+{"event":"connector_sync","account_id":"61d162ce-1608-40fb-97f2-ab186bbd8db6","connection_id":"a83ba957-481d-4896-bb5d-de9138ef4623","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":122,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a failure never stores the credential in the error text
+{"event":"connector_sync_started","account_id":"fc5339ce-497c-412f-af49-ac0ac863f16a","connection_id":"4d03465c-7a53-4117-81c0-6985495b50a7","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — failure discipline > a failure never stores the credential in the error text
+{"event":"connector_sync","account_id":"fc5339ce-497c-412f-af49-ac0ac863f16a","connection_id":"4d03465c-7a53-4117-81c0-6985495b50a7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > a second run on a locked connection stands down instead of interleaving
+{"event":"connector_sync_started","account_id":"9cbfd720-d142-4b7b-aa6e-07e57904eb6a","connection_id":"ddb66fed-06a5-4a82-b2f7-f78b9eb282e9","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > a second run on a locked connection stands down instead of interleaving
+{"event":"connector_sync","account_id":"9cbfd720-d142-4b7b-aa6e-07e57904eb6a","connection_id":"ddb66fed-06a5-4a82-b2f7-f78b9eb282e9","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":121,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > the lock is released after a run, including a failing one
+{"event":"connector_sync_started","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > the lock is released after a run, including a failing one
+{"event":"connector_sync","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > the lock is released after a run, including a failing one
+{"event":"connector_sync_started","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > P2-06 — the per-connection lock > the lock is released after a run, including a failing one
+{"event":"connector_sync","account_id":"050025a3-be81-4804-a6f0-ea09969a278a","connection_id":"d5a55176-466f-4ae0-ba96-1dfe25f077b7","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+stdout | lib/connectors/sync.test.ts > a read a person asked for > uses nothing kept from before; the daily one keeps what it has
+{"event":"connector_sync_started","account_id":"8400ec4a-cdd8-42a2-882b-39b5ea2a0176","connection_id":"02dd8cd8-428e-4a7e-85f7-a2f907b85781","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > a read a person asked for > uses nothing kept from before; the daily one keeps what it has
+{"event":"connector_sync","account_id":"8400ec4a-cdd8-42a2-882b-39b5ea2a0176","connection_id":"02dd8cd8-428e-4a7e-85f7-a2f907b85781","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":112,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > a read a person asked for > uses nothing kept from before; the daily one keeps what it has
+{"event":"connector_sync_started","account_id":"8400ec4a-cdd8-42a2-882b-39b5ea2a0176","connection_id":"02dd8cd8-428e-4a7e-85f7-a2f907b85781","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/sync.test.ts > a read a person asked for > uses nothing kept from before; the daily one keeps what it has
+{"event":"connector_sync","account_id":"8400ec4a-cdd8-42a2-882b-39b5ea2a0176","connection_id":"02dd8cd8-428e-4a7e-85f7-a2f907b85781","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":0,"duration_ms":16,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > a read's progress, for a caller that shows it > tells each page as it lands, then that the facts are being worked out
+{"event":"connector_sync_started","account_id":"50f58721-5de6-4ca5-b3f9-d8bd3d9273c7","connection_id":"b02c78e3-475c-4a12-a4d8-ade5e2a6a6d3","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > a read's progress, for a caller that shows it > tells each page as it lands, then that the facts are being worked out
+{"event":"connector_sync","account_id":"50f58721-5de6-4ca5-b3f9-d8bd3d9273c7","connection_id":"b02c78e3-475c-4a12-a4d8-ade5e2a6a6d3","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":112,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/sync.test.ts > a read's progress, for a caller that shows it > a listener that throws never breaks the read
+{"event":"connector_sync_started","account_id":"602794dd-0997-4324-ba9d-b031e42c2de1","connection_id":"9a7c897e-a093-4272-b174-10e4d73de5a2","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/sync.test.ts > a read's progress, for a caller that shows it > a listener that throws never breaks the read
+{"event":"connector_sync","account_id":"602794dd-0997-4324-ba9d-b031e42c2de1","connection_id":"9a7c897e-a093-4272-b174-10e4d73de5a2","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":128,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/sync.test.ts (20 tests) 2246ms
+     ✓ counts consecutive failures and parks the connection at the cap  330ms
+ ✓ lib/intake/own-answer.test.ts (24 tests) 13ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"308cb519-60b4-44ab-ab4d-e649bfabb49d","profile_id":"173ac1df-970d-4f67-a132-5666dabe3e00","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 259ms
+ ✓ lib/connectors/derive.test.ts (13 tests) 503ms
+ ✓ lib/resolver/applicability.test.ts (14 tests) 1665ms
+ ✓ lib/crm/words.test.ts (12 tests) 41ms
+ ✓ lib/ledger/revenue-measure.test.ts (19 tests) 183ms
+ ✓ components/connections/posting.test.ts (19 tests) 133ms
+ ✓ lib/purchasing/po.test.ts (22 tests) 77ms
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > connects with exactly the registered scopes; the secret is encrypted at rest and never returned
+{"event":"execution_connected","account_id":"ca1b2dd2-6a33-4608-af61-235ae3f2fafe","provider":"fixture","connection_id":"c723b9ac-4c33-4a47-a21b-948883282ccf"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > an unknown provider, an empty credential and a second live connection are each refused
+{"event":"execution_connected","account_id":"dc533f33-032a-46a8-9829-e64a8657f07f","provider":"fixture","connection_id":"663da1f6-6b9f-4651-8ba9-3dbfc9b1c2c0"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that paused is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"1cde8ce4-d9c1-4e25-8c3a-f8cae2f876f8","provider":"fixture","connection_id":"5c3b13a4-afef-4ef9-a9f6-f7401a4c6a1a"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that paused is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"1cde8ce4-d9c1-4e25-8c3a-f8cae2f876f8","provider":"fixture","connection_id":"c9bf9e61-9e9a-4e78-8a06-5596b4af114a","replaced":"5c3b13a4-afef-4ef9-a9f6-f7401a4c6a1a","replaced_status":"paused"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that failed is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"b3050f3c-2a55-4af1-86a5-be032242d689","provider":"fixture","connection_id":"823594fa-16aa-48e6-b108-8b75707f96f2"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that failed is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"b3050f3c-2a55-4af1-86a5-be032242d689","provider":"fixture","connection_id":"8ab3be5a-8fc7-4654-bcaa-66664c44743a","replaced":"823594fa-16aa-48e6-b108-8b75707f96f2","replaced_status":"failed"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"5ab9475c-61e1-4ce2-936c-9bd320b68548","provider":"fixture","connection_id":"eeaa4ba9-65e6-4535-aae6-701580faac2e"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"5ab9475c-61e1-4ce2-936c-9bd320b68548","provider":"fixture","connection_id":"56f3795c-a2ee-4427-bc14-c18ff145b93d"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — the invariants > the measurement side never sees an execute connection
+{"event":"execution_connected","account_id":"10981179-499b-4986-a10c-e3110f0efe81","provider":"fixture","connection_id":"41f21f43-0ca9-4e54-b5a2-e3f6c445aa6c"}
+
+ ✓ lib/execution/connections.test.ts (9 tests) 367ms
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > raises once: a content calendar through the existing path, drafting nothing
+{"event":"season_content_push","account_id":"11355e3c-5090-402e-be26-eb88fcc239f5","profile_id":"5036c968-a972-468c-bd0d-07312ee296e8","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice: the same stretch a week later, two weeks out, raises nothing more
+{"event":"season_content_push","account_id":"b4dc8fea-0088-45a5-849b-bd7eea6ba040","profile_id":"44718310-4154-4b73-b9c5-81ab18801ca3","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice when two runs race: one proposal, held by the unique index
+{"event":"season_content_push","account_id":"bcd82345-415f-408c-9b8c-faa24c0f7897","profile_id":"a33036c5-2421-42f4-9a47-4925161b7e02","ref":"season:content:2026-11-23","status":"created"}
+
+ ✓ lib/content/season-push.test.ts (8 tests) 395ms
+ ✓ lib/marketing/landing-v2.test.ts (30 tests) 64ms
+ ✓ components/studio/studio-view.test.ts (19 tests) 21ms
+ ✓ lib/research/ad-library.test.ts (16 tests) 13ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"4684eb68-3c28-49f6-b2df-d84bafe25b8e","item_id":"a52350f2-1f46-42ec-a724-6850b9f2eec6","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"4684eb68-3c28-49f6-b2df-d84bafe25b8e","item_id":"a52350f2-1f46-42ec-a724-6850b9f2eec6","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"81d1fa31-7412-4c98-adc3-4bc928bc35a5","item_id":"7aa80dee-9dcd-473c-85da-f5890528ee5c","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"81d1fa31-7412-4c98-adc3-4bc928bc35a5","item_id":"7aa80dee-9dcd-473c-85da-f5890528ee5c","store":"memory","content_type":"image/jpeg","bytes":6}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > a rendered fixture clip from the cutting room's own test-clip generator lands as video/mp4
+{"event":"content_media_attached","profile_id":"895f792d-2696-459a-aad5-900e373ffaff","item_id":"3cb5d336-e78b-4c2a-ad38-ab76bcdf623e","store":"memory","content_type":"video/mp4","bytes":323123}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > a rendered fixture clip from the cutting room's own test-clip generator lands as video/mp4
+{"event":"content_media_released","profile_id":"895f792d-2696-459a-aad5-900e373ffaff","item_id":"3cb5d336-e78b-4c2a-ad38-ab76bcdf623e","store":"memory"}
+
+ ✓ lib/content/media.test.ts (8 tests) 275ms
+ ✓ lib/signals/holidays.test.ts (21 tests) 7ms
+ ✓ lib/entry/check.test.ts (20 tests) 533ms
+ ✓ lib/graphs/stock.test.ts (15 tests) 1202ms
+     ✓ agrees with the Stock screen for every item: its days, its delivery time, its warning  500ms
+stdout | lib/ideas/keep.test.ts > I-10 — a check kept as an idea business > is a new business of its own, made an idea, with what was stated as owner facts
+{"event":"business_added","account_id":"5a962bd8-ea44-4a0b-9dce-008ce4912006"}
+
+stdout | lib/ideas/keep.test.ts > I-10 — a check kept as an idea business > is a new business of its own, made an idea, with what was stated as owner facts
+{"event":"idea_kept","account_id":"5a962bd8-ea44-4a0b-9dce-008ce4912006","profile_id":"f6f78339-31c6-4e0f-997c-2cc12851f401"}
+
+stdout | lib/ideas/keep.test.ts > I-10 — a check kept as an idea business > can't be kept twice
+{"event":"business_added","account_id":"daa72c94-c0fa-4016-b81d-8ecf855e2cd0"}
+
+stdout | lib/ideas/keep.test.ts > I-10 — a check kept as an idea business > can't be kept twice
+{"event":"idea_kept","account_id":"daa72c94-c0fa-4016-b81d-8ecf855e2cd0","profile_id":"06abf4cd-8182-4a24-be85-722db5424180"}
+
+stdout | lib/ideas/keep.test.ts > rule 40 — an idea has no connection, proposal or execution (the database holds it) > refuses a connection for an idea, and allows it once launched
+{"event":"business_added","account_id":"9f975e9b-3f39-45c8-b98e-d4bb7280c06e"}
+
+stdout | lib/ideas/keep.test.ts > rule 40 — an idea has no connection, proposal or execution (the database holds it) > refuses a connection for an idea, and allows it once launched
+{"event":"idea_kept","account_id":"9f975e9b-3f39-45c8-b98e-d4bb7280c06e","profile_id":"e902c5c5-6b9b-459d-a1df-7073ca0eb725"}
+
+stdout | lib/ideas/keep.test.ts > rule 40 — an idea has no connection, proposal or execution (the database holds it) > refuses a proposal for an idea
+{"event":"business_added","account_id":"08a7591d-8ab7-4a57-a54e-37ff8ff7a542"}
+
+stdout | lib/ideas/keep.test.ts > rule 40 — an idea has no connection, proposal or execution (the database holds it) > refuses a proposal for an idea
+{"event":"idea_kept","account_id":"08a7591d-8ab7-4a57-a54e-37ff8ff7a542","profile_id":"3583861e-d375-4d7e-b5ba-85419c466250"}
+
+stdout | lib/ideas/keep.test.ts > I-32 — a result read against the lines kept with the test > records each result, reads it, and never edits one
+{"event":"business_added","account_id":"1c9c5e61-cd16-4c3b-97ad-84ec233d4379"}
+
+stdout | lib/ideas/keep.test.ts > I-32 — a result read against the lines kept with the test > records each result, reads it, and never edits one
+{"event":"idea_kept","account_id":"1c9c5e61-cd16-4c3b-97ad-84ec233d4379","profile_id":"fdc37969-78e9-424e-b682-9ee7892611f3"}
+
+stdout | lib/ideas/keep.test.ts > I-50 — launching is one way, and the plan is kept > makes it operating, suggests the first connector, and can't go back
+{"event":"business_added","account_id":"a0446725-3e4e-4f34-9090-fe3dca4305e1"}
+
+stdout | lib/ideas/keep.test.ts > I-50 — launching is one way, and the plan is kept > makes it operating, suggests the first connector, and can't go back
+{"event":"idea_kept","account_id":"a0446725-3e4e-4f34-9090-fe3dca4305e1","profile_id":"dd1a88c1-4435-48e0-891f-fac01fe20660"}
+
+stdout | lib/ideas/keep.test.ts > I-51 — after launch, the plan beside what was measured, per assumption > compares revenue, customers and price once thirty days are measured
+{"event":"business_added","account_id":"197e7fe9-205a-461f-8eaf-940b1683d1cf"}
+
+stdout | lib/ideas/keep.test.ts > I-51 — after launch, the plan beside what was measured, per assumption > compares revenue, customers and price once thirty days are measured
+{"event":"idea_kept","account_id":"197e7fe9-205a-461f-8eaf-940b1683d1cf","profile_id":"ea4737bf-7b73-4f98-ac18-40e8133f40c7"}
+
+ ✓ lib/ideas/keep.test.ts (8 tests) 547ms
+ ✓ lib/presence/site.test.ts (12 tests) 10ms
+ ✓ lib/site/audit/plain.test.ts (11 tests) 33ms
+ ✓ lib/journey/stage.test.ts (19 tests) 6ms
+ ✓ lib/benchmarks/fence.test.ts (6 tests) 13ms
+ ✓ components/home/home-model.test.ts (15 tests) 7ms
+stdout | lib/crm/law-review.test.ts > P4-15 — recording a review > stores the row and a decision-log entry holding the hash only; it becomes the latest
+{"event":"law_review_recorded","account_id":null,"review_id":"7e697c1b-e924-4a8a-a976-cf93d356dd63","table_sha256":"3b4171eb7da00a0a6679c55312dd0b05969500dc4bb076f7eba58f4386eb4d36","reviewed_on":"2026-10-18"}
+
+stdout | lib/crm/law-review.test.ts > P4-15 — the /ops door > the right key records it and goes back to /ops, saying so
+{"event":"law_review_recorded","account_id":null,"review_id":"f380d945-23ca-4b64-9640-1c56641502cb","table_sha256":"3b4171eb7da00a0a6679c55312dd0b05969500dc4bb076f7eba58f4386eb4d36","reviewed_on":"2026-10-18"}
+
+ ✓ lib/crm/law-review.test.ts (8 tests) 63ms
+ ✓ components/support/support-view.test.ts (12 tests) 21ms
+ ✓ components/proposals/card-model.test.ts (14 tests) 20ms
+ ✓ lib/proposals/hard-limits.test.ts (8 tests) 132ms
+ ✓ lib/research/live.test.ts (12 tests) 313ms
+     ✓ gives up at the timeout instead of waiting — rule 2 on the wire  300ms
+ ❯ components/reviews/reviews-view.test.ts (12 tests | 1 failed) 24ms
+     ✓ counts this month's reviews of 3 stars or fewer, of all this month's 12ms
+     ✓ singular, none poor, none this month, none at all 1ms
+     ✓ stars as words, never drawn 0ms
+     ✓ dates are short, with the year only when it isn't this one 0ms
+     ✓ says how a review was read when it isn't plain 0ms
+     ✓ the aside counts what's on file and how long it's kept 0ms
+     × setup steps exist for Google and Trustpilot, in plain words 3ms
+     ✓ Gmail's confirmation, said plainly; nothing when none came 0ms
+     ✓ counts the listed reviews per rating, 5 down to 1 1ms
+     ✓ adds a row for reviews with no rating only when there are any 1ms
+     ✓ says the Google card's fixed lines in English exactly as lib/google-business/words does 0ms
+     ✓ writes dates, months and star counts the reader's way outside English 4ms
+ ✓ lib/carts/words.test.ts (5 tests) 23ms
+ ✓ lib/assistant/name.test.ts (30 tests) 233ms
+ ✓ lib/benchmarks/map.test.ts (16 tests) 20ms
+ ✓ lib/graphs/ads.test.ts (12 tests) 3695ms
+     ✓ the fit gives back the curve the days were made with  1276ms
+     ✓ a best spend just under the most ever tried is hardly ever said to be higher than it is  1911ms
+ ✓ lib/core/grade.test.ts (20 tests) 5ms
+stdout | lib/ops/summary.test.ts > P1-51 — cost telemetry > recordLlmCall persists the record and costSummary sums it by workload
+{"at":"2027-01-01T15:53:35.907Z","event":"llm_call","workload":"interviewer","account_id":"deab9c7a-d174-4c04-9439-23f854adc778","model":"claude-sonnet-5","duration_ms":1200,"input_tokens":3500,"output_tokens":60,"cache_creation_input_tokens":0,"cache_read_input_tokens":12000,"cost_eur":0.009312}
+
+stdout | lib/ops/summary.test.ts > P1-51 — cost telemetry > recordLlmCall persists the record and costSummary sums it by workload
+{"at":"2027-01-01T15:53:35.911Z","event":"llm_call","workload":"diagnosis","account_id":"deab9c7a-d174-4c04-9439-23f854adc778","model":"claude-opus-4-8","duration_ms":40000,"input_tokens":20000,"output_tokens":4000,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.14}
+
+ ✓ lib/ops/summary.test.ts (5 tests) 146ms
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"Error","error_message":"overloaded"}
+
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"overloaded"}
+
+ ✓ lib/parser/read-option.test.ts (10 tests) 10ms
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > goes as the platform and the stars, taps through to /reviews, and goes once
+{"event":"push_plan","account_id":"c72470be-e7ba-4c92-a630-86172d082fee","act":"send","count":0,"dropped":0,"reviews":1,"reviews_settled":1}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > goes as the platform and the stars, taps through to /reviews, and goes once
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"A 2-star review on Google","url":"/reviews"}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > goes as the platform and the stars, taps through to /reviews, and goes once
+{"event":"push_sent","account_id":"c72470be-e7ba-4c92-a630-86172d082fee","subscription_id":"46259a91-0a51-4ab2-8777-0f770f147c71","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > waits through quiet hours, then the morning beat sends it
+{"event":"push_plan","account_id":"86297b28-0897-43dd-b46e-b658b18af721","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":0,"dropped":0,"reviews_settled":0}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > waits through quiet hours, then the morning beat sends it
+{"event":"push_plan","account_id":"86297b28-0897-43dd-b46e-b658b18af721","act":"send","count":0,"dropped":0,"reviews":1,"reviews_settled":1}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > waits through quiet hours, then the morning beat sends it
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"A 2-star review on Google","url":"/reviews"}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > waits through quiet hours, then the morning beat sends it
+{"event":"push_sent","account_id":"86297b28-0897-43dd-b46e-b658b18af721","subscription_id":"1d982d5a-b523-4ca0-92cd-bec3174997d5","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > rides along with a proposal's alert: one alert for both
+{"event":"push_plan","account_id":"420c4ffd-ea9c-46ce-8024-62536e3e0c8f","act":"send","count":1,"dropped":0,"reviews":1,"reviews_settled":1}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > rides along with a proposal's alert: one alert for both
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes, and a review worth knowing","url":"/proposals"}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > rides along with a proposal's alert: one alert for both
+{"event":"push_sent","account_id":"420c4ffd-ea9c-46ce-8024-62536e3e0c8f","subscription_id":"0bd24a25-c617-4144-a988-d9d6a5e3eaf1","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > a pasted review, or an account with no device, is settled without an alert
+{"event":"push_plan","account_id":"1149c539-6692-4503-ab38-dd32183edbba","act":"drop","why":"nothing_waiting","dropped":0,"reviews_settled":1}
+
+stdout | lib/push/review-flush.test.ts > I-45d — a review alert reaches the phone > a pasted review, or an account with no device, is settled without an alert
+{"event":"push_plan","account_id":"295ef07d-5013-492f-9492-208cfcd6422c","act":"drop","why":"no_devices","dropped":0,"reviews_settled":1}
+
+ ✓ lib/push/review-flush.test.ts (4 tests) 259ms
+ ✓ lib/intake/cost-bucket.test.ts (5 tests) 434ms
+ ✓ components/report/figures.test.ts (20 tests) 7ms
+ ✓ lib/intake/rebase-basis.test.ts (7 tests) 126ms
+ ✓ lib/push/app-shell.test.ts (9 tests) 9ms
+ ✓ app/api/content/media/serve.test.ts (6 tests) 11ms
+ ✓ lib/crm/suppression-key.test.ts (6 tests) 60ms
+ ✓ lib/ideas/towns.test.ts (7 tests) 63ms
+ ✓ lib/billing/guarantee.test.ts (8 tests) 7ms
+ ✓ lib/profile/dynamic-vocab.test.ts (4 tests) 109ms
+ ✓ lib/diagnosis/statement-bars.test.ts (8 tests) 9ms
+ ✓ lib/stock/stock-download.test.ts (5 tests) 17ms
+ ✓ lib/intake/look-up/wording.test.ts (7 tests) 17ms
+ ✓ lib/presence/load.test.ts (1 test) 171ms
+ ✓ lib/support/sla.test.ts (9 tests) 4ms
+ ✓ lib/forecasts/record.test.ts (2 tests) 97ms
+ ✓ components/watch/quiet-hours.test.ts (5 tests) 65ms
+ ✓ components/hours/hours-view.test.ts (4 tests) 4ms
+ ✓ lib/tiktok/scopes.test.ts (6 tests) 6ms
+ ✓ components/voice/MicButton.test.ts (7 tests) 13ms
+ ✓ lib/fx/ecb.test.ts (6 tests) 39ms
+ ✓ components/home/live-model.test.ts (8 tests) 4ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 3ms
+ ✓ lib/marketing/sample-chart.test.ts (14 tests) 25ms
+ ✓ lib/core/country.test.ts (7 tests) 37ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 2ms
+ ✓ components/connections/live-word.test.ts (2 tests) 3ms
+ ✓ lib/content/caption.test.ts (3 tests) 11ms
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"key","request":null,"http_status":401,"code":null}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/posting-service/team.test.ts (2 tests) 32ms
+ ✓ components/grow/grow-tools.test.ts (3 tests) 3ms
+ ✓ lib/intake/row-currency.test.ts (4 tests) 4ms
+ ✓ lib/notes/prompt.test.ts (3 tests) 4ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 3ms
+ ✓ lib/care/watch-words.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  components/reviews/reviews-view.test.ts > the list's words > setup steps exist for Google and Trustpilot, in plain words
+TypeError: Cannot read properties of undefined (reading 'map')
+ ❯ components/reviews/reviews-view.test.ts:114:24
+    112|   });
+    113|   it("setup steps exist for Google and Trustpilot, in plain words", ()…
+    114|     expect(SETUP_STEPS.map((s) => s.platform)).toEqual(["Google", "Tru…
+       |                        ^
+    115|     for (const s of SETUP_STEPS) {
+    116|       for (const step of s.steps) expect(step).not.toMatch(/MX|webhook…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 82 passed (83)
+      Tests  1 failed | 982 passed (983)
+   Start at  15:52:39
+   Duration  69.48s (transform 4.63s, setup 0ms, import 32.95s, tests 28.20s, environment 5ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/reviews/reviews-view.test.ts,title=components/reviews/reviews-view.test.ts > the list's words > setup steps exist for Google and Trustpilot%2C in plain words,line=114,column=24::TypeError: Cannot read properties of undefined (reading 'map')%0A ❯ components/reviews/reviews-view.test.ts:114:24%0A%0A

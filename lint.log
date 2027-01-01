@@ -1,0 +1,23 @@
+$ npm run lint
+
+> syb@0.15.0 lint
+> eslint .
+
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts
+  40:7  error  'STORES' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)
+
+$ npm run format:check
+
+> syb@0.15.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+$ python3 scripts/lint_bank.py
+OK - specs/question-bank-v1.json
+   172 questions | 61 vocabularies | 8 entity schemas
+   core 46 (21 always asked) | important 116 | deep 10
+   937 strings to translate | overlays: de-DE, es-ES, fr-FR, hu-HU, ru-RU, zh-Hans
