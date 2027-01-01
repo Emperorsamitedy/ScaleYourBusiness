@@ -72,6 +72,9 @@ export type DiscoveryLlm = (args: {
   accountId: string;
 }) => Promise<{ text: string; calls: LlmCallRecord[] }>;
 
+/** Inside the route's own 180 s, with room for the profile reads around it. */
+const DISCOVERY_TIMEOUT_MS = 150_000;
+
 /** Exported for the live check (npm run verify:models). */
 export const DISCOVERY_SYSTEM = `You find direct competitors of a small business, using web search.
 
@@ -93,21 +96,31 @@ ${FACTS_AS_GIVEN}`;
 /** The one live model call: Haiku with server-side web search. */
 export const liveDiscoveryLlm: DiscoveryLlm = async ({ system, user, accountId }) => {
   const started = Date.now();
-  const response = await anthropicClient().messages.create({
-    model: RESEARCH_MODEL,
-    // Room for medium-effort thinking across up to three searches, then the JSON.
-    max_tokens: 4_000,
-    // Medium, not low: choosing which businesses really compete is
-    // judgement, and at low effort the model is likelier to skip a search.
-    // JSON is asked for in the prompt, not output_config, so thinking stays
-    // on alongside the search tool (Haiku 5.5 notes). The date grounds it
-    // in recent results.
-    output_config: { effort: "medium" },
-    system: `${system}\n\nThe current date is ${new Date().toISOString().slice(0, 10)}.`,
-    messages: [{ role: "user", content: user }],
-    tools: [
-      { type: "web_search_20250305", name: "web_search", max_uses: DISCOVERY_CAPS.max_searches },
-    ],
+  // Ended by its signal, which the SDK never sends again: a slow search would be paid for twice.
+  const signal = AbortSignal.timeout(DISCOVERY_TIMEOUT_MS);
+  const create = anthropicClient().messages.create(
+    {
+      model: RESEARCH_MODEL,
+      // Room for medium-effort thinking across up to three searches, then the JSON: the market
+      // read, its like, used 6,500 and more on real runs.
+      max_tokens: 12_000,
+      // Medium, not low: choosing which businesses really compete is
+      // judgement, and at low effort the model is likelier to skip a search.
+      // JSON is asked for in the prompt, not output_config, so thinking stays
+      // on alongside the search tool (Haiku 5.5 notes). The date grounds it
+      // in recent results.
+      output_config: { effort: "medium" },
+      system: `${system}\n\nThe current date is ${new Date().toISOString().slice(0, 10)}.`,
+      messages: [{ role: "user", content: user }],
+      tools: [
+        { type: "web_search_20250305", name: "web_search", max_uses: DISCOVERY_CAPS.max_searches },
+      ],
+    },
+    { signal, timeout: DISCOVERY_TIMEOUT_MS + 10_000, maxRetries: 1 },
+  );
+  const response = await create.catch((error: unknown) => {
+    if (!signal.aborted) throw error;
+    throw new ResearchError("the search took too long this time: try again in a minute");
   });
   const record = buildCallRecord({
     workload: RESEARCH_WORKLOADS.discovery,
@@ -127,6 +140,11 @@ export const liveDiscoveryLlm: DiscoveryLlm = async ({ system, user, accountId }
   // A refusal throws, never parsed: no candidate is proposed from a decline.
   const { text, refusal } = readAnswer(response, record);
   if (refusal !== null) throw new ResearchError(declined(refusal));
+  if (response.stop_reason === "max_tokens") {
+    throw new ResearchError(
+      "the search found more than it could write down: try again in a minute",
+    );
+  }
   return { text, calls: [record] };
 };
 
