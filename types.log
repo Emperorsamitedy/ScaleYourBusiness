@@ -1,0 +1,5 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/assistant/changes.ts(984,5): error TS2304: Cannot find name 'ownWordsListed'.

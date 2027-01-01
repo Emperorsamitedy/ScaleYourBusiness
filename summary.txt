@@ -1,0 +1,64 @@
+8acdb7d8b307a322b8f4601adb1f87a6d9d3aecb
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  1 failed | 202 passed (203)
+      Tests  5 failed | 2676 passed | 37 skipped (2718)
+=== tests
+152: ❯ lib/assistant/changes.test.ts (45 tests | 5 failed) 8305ms
+1391:{"event":"post_readback","account_id":"08249fca-c403-499e-b1e5-caeb8765c933","connection_id":"c16c14f3-cc53-436d-83ce-3fca72db8ec3","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":14,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+1399:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1413:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1427:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1443:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1457:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1473:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1487:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1501:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1515:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1531:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1545:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1559:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1575:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+1808:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1852:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1991: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > puts one thing on a list and takes one off it, and leaves the rest (TASKS-TEDI 183)
+1992:ReferenceError: ownWordsListed is not defined
+1993: ❯ prepareList lib/assistant/changes.ts:982:13
+2000: ❯ handleChange lib/chat/service.ts:722:20
+2001: ❯ Module.postMessage lib/chat/service.ts:552:21
+2002: ❯ lib/assistant/changes.test.ts:694:17
+2006: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > goes on as it is where that option is there, and is asked about where it isn't
+2007:ReferenceError: ownWordsListed is not defined
+2008: ❯ prepareList lib/assistant/changes.ts:982:13
+2015: ❯ handleChange lib/chat/service.ts:722:20
+2016: ❯ Module.postMessage lib/chat/service.ts:552:21
+2017: ❯ lib/assistant/changes.test.ts:735:18
+2021: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > keeps an option named beside it, on a yes and on a no
+2022:ReferenceError: ownWordsListed is not defined
+2023: ❯ prepareList lib/assistant/changes.ts:982:13
+2030: ❯ handleChange lib/chat/service.ts:722:20
+2031: ❯ Module.postMessage lib/chat/service.ts:552:21
+2032: ❯ lib/assistant/changes.test.ts:758:24
+2036: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > takes every option it was read as, and only the ones not there are asked about
+2037:ReferenceError: ownWordsListed is not defined
+2038: ❯ prepareList lib/assistant/changes.ts:982:13
+2045: ❯ handleChange lib/chat/service.ts:722:20
+2046: ❯ Module.postMessage lib/chat/service.ts:552:21
+2047: ❯ lib/assistant/changes.test.ts:769:15
+2051: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest can't be kept, and says so
+2052:ReferenceError: ownWordsListed is not defined
+2053: ❯ prepareList lib/assistant/changes.ts:982:13
+2060: ❯ handleChange lib/chat/service.ts:722:20
+2061: ❯ Module.postMessage lib/chat/service.ts:552:21
+2062: ❯ lib/assistant/changes.test.ts:791:19
+2073:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > puts one thing on a list and takes one off it%2C and leaves the rest (TASKS-TEDI 183),line=982,column=1
+2075:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > goes on as it is where that option is t
+2077:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > keeps an option named beside it%2C on a
+2079:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > takes every option it was read as%2C an
+2081:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest can't
+=== types
+5:lib/assistant/changes.ts(984,5): error TS2304: Cannot find name 'ownWordsListed'.

@@ -1,0 +1,492 @@
+plan/PlanScreen.test.ts (30 tests) 386ms
+ ✓ lib/report/service.test.ts (10 tests) 2503ms
+     ✓ allows 10 fresh generations a day, then refuses the 11th with a 429  758ms
+ ✓ app/api/marketing-plan/route.test.ts (12 tests) 1792ms
+     ✓ keeps one draft and one approved plan: the older ones are put aside  301ms
+ ✓ lib/chat/show-first.test.ts (64 tests) 337ms
+stderr | lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list, says so in the log, and doesn't call again for it
+{"event":"interviewer_unavailable","account_id":"7d7e362d-17e4-4256-8c97-fc5832a47769","error_name":"Error","error_message":"Request timed out."}
+
+ ✓ lib/intake/again.test.ts (12 tests) 6139ms
+     ✓ asks every one once, never returns to the card between them, and ends, across a reload  1966ms
+     ✓ skipping past an "I don't know" again leaves it one: the profile loses nothing (rule 5)  1729ms
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"forecasts_recorded_stock","account_id":"efefa3e1-5d1f-4228-a852-3b837f40bcad","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"efefa3e1-5d1f-4228-a852-3b837f40bcad","profile_id":"03e175f1-4874-4e5e-9b57-011b22b358ab","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"efefa3e1-5d1f-4228-a852-3b837f40bcad","profile_id":"03e175f1-4874-4e5e-9b57-011b22b358ab","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"efefa3e1-5d1f-4228-a852-3b837f40bcad","profile_id":"03e175f1-4874-4e5e-9b57-011b22b358ab","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"forecasts_recorded_stock","account_id":"0c6a6aef-0f27-4ccb-a1d4-2e68fbb0d99a","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"0c6a6aef-0f27-4ccb-a1d4-2e68fbb0d99a","profile_id":"6fb4cbc9-02b9-4181-ba79-755de6adb49b","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"0c6a6aef-0f27-4ccb-a1d4-2e68fbb0d99a","profile_id":"6fb4cbc9-02b9-4181-ba79-755de6adb49b","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"0c6a6aef-0f27-4ccb-a1d4-2e68fbb0d99a","profile_id":"6fb4cbc9-02b9-4181-ba79-755de6adb49b","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"5ac2bbd7-6aa2-433a-a0ca-154c0fba713f","account_id":"d6dddaf0-6dd7-42a0-8cf0-4800a958b88b","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"5ac2bbd7-6aa2-433a-a0ca-154c0fba713f","account_id":"d6dddaf0-6dd7-42a0-8cf0-4800a958b88b","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"execute_due","account_id":"d6dddaf0-6dd7-42a0-8cf0-4800a958b88b","profile_id":"5ac2bbd7-6aa2-433a-a0ca-154c0fba713f","proposal_id":"b5749d1f-6205-4356-80b1-3b73a6078372","module":"stock","result":"unroutable","detail":"no executor knows how to run a \"stock\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > the owner's manual limits ride along; a limit on another kind doesn't block it
+{"event":"stock_reorder_notes","profile_id":"d79a9088-c277-4577-b27e-49944c36359e","account_id":"10f729e3-ffb3-4ad5-9f6c-2f8298ff024d","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > three declined reorder notes silence the kind, saying why
+{"event":"stock_reorder_notes","profile_id":"8e2c2595-935a-4ff8-a65d-0033ef99dba2","account_id":"35663182-96dd-4476-8933-85e150123630","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"forecasts_recorded_stock","account_id":"c0eeb024-5bb8-405f-865a-76e7d5c38547","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"stock_warnings","account_id":"c0eeb024-5bb8-405f-865a-76e7d5c38547","profile_id":"0cc268b4-8a42-4cc9-8179-92981f58e58f","warnings":1,"written":1}
+
+ ✓ lib/stock/reorder.test.ts (8 tests) 1220ms
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"contacts_imported","account_id":"61f8e783-1a8c-4e85-b317-39b415ac2b3f","batch_id":"5307ebcd-d9a7-4c20-aca1-196de1ff7b61","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"cec765e6-d332-4ce7-84c1-aa967ce9577d","account_id":"61f8e783-1a8c-4e85-b317-39b415ac2b3f","items":2,"created":9,"blocked":0,"skipped":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"cec765e6-d332-4ce7-84c1-aa967ce9577d","account_id":"61f8e783-1a8c-4e85-b317-39b415ac2b3f","items":2,"created":0,"blocked":0,"skipped":9}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > a "we never discount" rule refuses the markdown — born blocked, in the owner's words
+{"event":"stock_proposals","profile_id":"b340ef04-42db-4ee4-8b6c-1614e2bf66fa","account_id":"5c91a9c8-3719-40e7-95d1-b56437ded5b4","items":2,"created":6,"blocked":2,"skipped":2}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > three declines of a kind silence it, saying why
+{"event":"stock_proposals","profile_id":"c3ee0632-30cc-4797-9524-20899d76b1a3","account_id":"323f3e46-7706-4cb2-a9c2-9adcb247113b","items":2,"created":6,"blocked":0,"skipped":4}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"contacts_imported","account_id":"ed4173b4-f9d2-4ebc-9a30-e11a32a4a2bb","batch_id":"c8161582-7442-4ffa-8f0c-54af7d5158b8","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"35bf905f-74d9-41e2-8a60-3aa9070a6de6","account_id":"ed4173b4-f9d2-4ebc-9a30-e11a32a4a2bb","items":2,"created":9,"blocked":0,"skipped":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"35bf905f-74d9-41e2-8a60-3aa9070a6de6","account_id":"ed4173b4-f9d2-4ebc-9a30-e11a32a4a2bb","items":2,"created":0,"blocked":0,"skipped":9}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > the database refuses a duplicate stock ref outright
+{"event":"stock_proposals","profile_id":"276b378d-2bab-40dd-a0de-cb145d76346a","account_id":"3731d089-7c97-4df0-94d6-4709ff4bf8c1","items":2,"created":8,"blocked":0,"skipped":2}
+
+ ✓ lib/stock/propose.test.ts (8 tests) 1230ms
+     ✓ creates pending proposals with their evidence, scenario and reversibility — and executes nothing  391ms
+ ✓ lib/content/winners.test.ts (19 tests) 570ms
+     ✓ judges each published video at 48 hours, finds the pattern it opened with, and says what won  393ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"ce7fdced-36ad-4aa1-9f45-afcdee658789","profile_id":"528a5eeb-b79e-4473-9643-17d3e75adef0","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 272ms
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"Error","error_message":"overloaded"}
+
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"overloaded"}
+
+ ✓ lib/parser/read-option.test.ts (22 tests) 21ms
+ ✓ lib/content/edit.test.ts (15 tests | 14 skipped) 3ms
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > one proposal per qualifying draft, naming item, platform and target, at 10:00 local
+{"event":"execution_connected","account_id":"8e6ad46e-6f35-4582-85a6-b22d4e9d11c5","provider":"meta_publish","connection_id":"263000c2-b1d2-43cf-8ec6-f0ecc3bceea7"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > approving without a time keeps the proposal's posting time; nothing is pre-bound to execute
+{"event":"execution_connected","account_id":"528dc1cb-70fa-4f0e-b36f-c8858733a8dd","provider":"meta_publish","connection_id":"387ed56f-f20b-43aa-b869-dae018727ef1"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_connected","account_id":"d9e4f498-4113-4f26-b8d5-1be57981b8a8","provider":"meta_publish","connection_id":"ff36d903-7ff9-4873-b7ab-76b709369b97"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_consent","account_id":"d9e4f498-4113-4f26-b8d5-1be57981b8a8","provider":"meta_publish","connection_id":"ff36d903-7ff9-4873-b7ab-76b709369b97"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > a draft whose date has passed is not proposed
+{"event":"execution_connected","account_id":"eddcef65-43ca-4f76-9fc7-dcb44a7a1749","provider":"meta_publish","connection_id":"96c3386f-9426-4a01-8875-c1a196cee8cf"}
+
+ ✓ lib/content/publish.test.ts (10 tests) 427ms
+ ✓ lib/intake/areas.test.ts (33 tests) 11ms
+ ✓ lib/ads/adcreate.test.ts (18 tests) 38ms
+ ✓ lib/ads/break-even.test.ts (16 tests) 279ms
+ ✓ lib/proposals/hard-limits.test.ts (16 tests) 216ms
+ ✓ lib/intake/left-out-finished.db.test.ts (9 tests) 5629ms
+     ✓ counts them on the closing card, and the button goes through every one, once  920ms
+     ✓ stops offering them once each was come back to and is still not sure  744ms
+     ✓ is the same count on the report's button, by the same name  331ms
+     ✓ keeps the part open to be chosen while one is skipped, and asks it there  490ms
+     ✓ in a part the person chose, one just left out is passed over, as a skipped question is  702ms
+     ✓ an answer taken back and not given again is asked next, not lost  435ms
+     ✓ the list itself can't be taken back, so its rows and left-out fields stay  326ms
+     ✓ is not a complete interview, as Getting started says too  365ms
+ ✓ components/intake/understand.test.ts (23 tests) 93ms
+ ✓ lib/intake/nearest.db.test.ts (13 tests) 2242ms
+ ✓ lib/assistant/intent.test.ts (20 tests) 41ms
+ ✓ lib/intake/record-view.test.ts (21 tests) 21ms
+ ✓ lib/partners/nav.test.ts (6 tests) 425ms
+ ✓ lib/marketing/funnel-load.test.ts (8 tests) 267ms
+ ✓ lib/proposals/service.test.ts (13 tests) 337ms
+ ✓ lib/assistant/show.test.ts (29 tests) 43ms
+ ✓ lib/intake/leftover/findings.test.ts (22 tests) 37ms
+ ✓ lib/intake/in-words.db.test.ts (15 tests) 2727ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 84ms
+stdout | lib/proposals/margin-review.test.ts > a margin review proposal (I-44a) > drafts one, with its log entry, once a month, with nothing to execute it
+{"event":"margin_review_proposal","profile_id":"4fd467c0-f5d5-4a52-a4ef-82b0b997eb13","account_id":"022c2abf-ac46-4062-8889-94b016f66eb4","ref":"benchmark:operating_margin:2026-11","status":"created"}
+
+ ✓ lib/proposals/margin-review.test.ts (5 tests) 1710ms
+ ✓ lib/content/lessons.test.ts (17 tests) 10ms
+ ✓ components/home/activity-model.test.ts (14 tests) 8ms
+ ✓ lib/intake/change.db.test.ts (11 tests) 2286ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 21ms
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"7e4da07a-92b8-4709-a7fb-90872269c857","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"7e4da07a-92b8-4709-a7fb-90872269c857","attempt":2,"error_name":"ParserError","error_message":"asked once already"}
+
+ ✓ lib/intake/nearest-daily.db.test.ts (8 tests) 2184ms
+ ✓ lib/parser/parse.test.ts (10 tests) 1180ms
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"5f8a5a5f-b54f-4b15-9001-797a651cbf56","batch_id":"724e1de8-a776-4428-8c7e-581eeecd6639","as_of":"2026-10-20","imported":2,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"5f8a5a5f-b54f-4b15-9001-797a651cbf56","batch_id":"21466867-5325-46aa-a004-665d7f8e20ab","as_of":"2026-10-20","imported":1,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+ ✓ lib/stock/import.test.ts (12 tests) 137ms
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > raises once: a content calendar through the existing path, drafting nothing
+{"event":"season_content_push","account_id":"699f8d26-1757-47e5-bd40-9b8ac6d7c1fe","profile_id":"a8d9a636-2315-4ab8-adb8-2c0e207090ba","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice: the same stretch a week later, two weeks out, raises nothing more
+{"event":"season_content_push","account_id":"6a8db1b7-a28a-45c2-b558-a296b8a28104","profile_id":"d2fa1d26-ff4f-419e-b2eb-dcab2106031b","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice when two runs race: one proposal, held by the unique index
+{"event":"season_content_push","account_id":"0811547c-fd72-469d-8ea0-0c4b16264b8d","profile_id":"c23f8bc5-df84-4edb-86e9-dc55fc502a42","ref":"season:content:2026-11-23","status":"created"}
+
+ ✓ lib/content/season-push.test.ts (8 tests) 413ms
+ ✓ lib/ads/suggest-ad.test.ts (10 tests) 316ms
+ ✓ lib/marketing/landing-v2.test.ts (30 tests) 80ms
+ ✓ lib/intake/typed-date.test.ts (17 tests) 45ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"19743981-27f1-4736-a81a-a25565a7d323","item_id":"49105d70-12e6-4fba-b00b-d8b947052186","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"19743981-27f1-4736-a81a-a25565a7d323","item_id":"49105d70-12e6-4fba-b00b-d8b947052186","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"6558df17-e8f9-44d2-9da1-3ab614a16424","item_id":"d7608dd8-1c60-45f9-b1e0-f9585c387f38","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"6558df17-e8f9-44d2-9da1-3ab614a16424","item_id":"d7608dd8-1c60-45f9-b1e0-f9585c387f38","store":"memory","content_type":"image/jpeg","bytes":6}
+
+ ✓ lib/content/media.test.ts (8 tests | 1 skipped) 246ms
+ ✓ lib/report/own-words.test.ts (11 tests) 35ms
+ ✓ lib/marketing/funnel.test.ts (13 tests) 14ms
+ ✓ lib/intake/left-out.db.test.ts (10 tests) 2750ms
+     ✓ is Getting started's own, so the two cannot disagree  965ms
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+ ✓ lib/intake/resume.test.ts (17 tests) 277ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 15ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 27ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 330ms
+ ✓ lib/intake/recon-core.test.ts (15 tests) 11ms
+ ✓ lib/proposals/generate.test.ts (3 tests) 154ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 36ms
+ ✓ lib/intake/own-things.db.test.ts (7 tests) 1850ms
+ ✓ lib/intake/live-reading.test.ts (8 tests) 24ms
+ ✓ lib/content/performance.test.ts (7 tests) 583ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 499ms
+ ✓ components/proposals/card-model.test.ts (16 tests) 28ms
+ ✓ lib/intake/own-things.test.ts (15 tests) 19ms
+stderr | components/intake/own-answer-view.test.ts > the field for an answer of one's own > is under a yes or no, one choice and several, before 'Not sure'
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:208:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/own-answer-view.test.ts (11 tests) 121ms
+ ✓ lib/content/hooks.test.ts (13 tests) 14ms
+stdout | lib/proposals/ownership.test.ts > ownership clauses — foreign ids are 'no such', own ids still work > undo: another profile's execution id is 'no such execution'
+{"event":"execution_attempt","account_id":"6968171e-4084-4917-ab27-91c35539b3ca","execution_id":"bc8bbb40-9b1e-491d-833d-08b8fac9ab74","attempt":1,"ok":true}
+
+ ✓ lib/proposals/ownership.test.ts (4 tests) 244ms
+ ✓ lib/intake/look-up/page.test.ts (8 tests) 43ms
+ ✓ lib/intake/fill-field.db.test.ts (8 tests) 1476ms
+ ✓ lib/ads/guard.test.ts (16 tests) 9ms
+ ✓ lib/marketing/knowledge.test.ts (9 tests) 30ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 289ms
+ ✓ components/home/first-day-model.test.ts (17 tests) 26ms
+ ✓ components/home/home-model.test.ts (15 tests) 8ms
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"timeout"}
+
+stderr | lib/parser/read-typed.test.ts > the call > takes a refusal as the answer, without asking again
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"ParserError","error_message":"declined"}
+
+ ✓ lib/parser/read-typed.test.ts (10 tests) 12ms
+ ✓ lib/stock/assess.test.ts (13 tests) 27ms
+ ✓ lib/stock/words.test.ts (6 tests) 31ms
+stderr | components/intake/in-words.test.ts > the box for the person's own words > comes first, with the rows one press away
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:208:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/in-words.test.ts (11 tests) 87ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 289ms
+ ✓ lib/proposals/table.test.ts (7 tests) 237ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 232ms
+ ✓ lib/assistant/name.test.ts (30 tests) 290ms
+ ✓ lib/intake/nearest.test.ts (11 tests) 8ms
+ ✓ lib/intake/language.test.ts (10 tests) 1968ms
+ ✓ lib/stock/options.test.ts (12 tests) 8ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 98ms
+stderr | lib/intake/suggest.test.ts > on question 8.2b > tries a broken answer once more, then gives up
+{"event":"suggest_answer_failed","account_id":"1fed10ef-a7b5-4cae-bf39-deb2b07d4589","attempt":1,"error_name":"SyntaxError","error_message":"Unexpected token 'o', \"not json\" is not valid JSON"}
+
+stderr | lib/intake/suggest.test.ts > on question 8.2b > tries a broken answer once more, then gives up
+{"event":"suggest_answer_failed","account_id":"1fed10ef-a7b5-4cae-bf39-deb2b07d4589","attempt":2,"error_name":"SyntaxError","error_message":"Unexpected token 'o', \"not json\" is not valid JSON"}
+
+ ✓ lib/intake/suggest.test.ts (8 tests) 1571ms
+ ✓ lib/intake/fill-field.test.ts (14 tests) 7ms
+ ✓ lib/intake/cost-bucket.test.ts (5 tests) 501ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 14ms
+ ✓ lib/intake/none.db.test.ts (6 tests) 1830ms
+ ✓ lib/marketing/chance.test.ts (9 tests) 70ms
+ ✓ lib/content/claims.test.ts (3 tests) 134ms
+ ✓ lib/intake/area-selection.test.ts (8 tests) 1532ms
+ ✓ lib/assistant/list-change.test.ts (8 tests) 26ms
+ ✓ lib/content/words.test.ts (5 tests) 15ms
+ ✓ lib/intake/rebase-basis.test.ts (7 tests) 152ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 8ms
+ ✓ lib/intake/leftover/readers.test.ts (2 tests) 861ms
+     ✓ is read wherever a typed one is  744ms
+ ✓ lib/intake/next-question-cache.test.ts (5 tests) 5616ms
+     ✓ doesn't consult it before the first answer: there is nothing to follow from, and anyone can open one  1219ms
+     ✓ keeps the pick while a question opened by its link is on the screen  1222ms
+     ✓ consults the interviewer once, then serves repeat reads from the stored pick  1041ms
+     ✓ re-picks exactly once after an answer, because the stored pick is no longer a candidate  1047ms
+     ✓ never consults the interviewer in deterministic mode  1006ms
+ ✓ components/intake/Explain.test.ts (8 tests) 42ms
+ ✓ lib/intake/amount-input.test.ts (10 tests) 29ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 61ms
+ ✓ lib/intake/basis.test.ts (15 tests) 8ms
+ ✓ lib/content/channel-kind.test.ts (7 tests) 51ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 28ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 49ms
+ ✓ lib/intake/unnamed-row.test.ts (13 tests) 26ms
+ ✓ lib/marketing/tour.test.ts (16 tests) 14ms
+ ✓ lib/intake/leftover/model.test.ts (7 tests) 9ms
+ ✓ lib/intake/understand.test.ts (7 tests) 1300ms
+ ✓ components/home/first-day.test.ts (6 tests) 418ms
+ ✓ lib/intake/look-up/standing.test.ts (9 tests) 5ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 85ms
+ ✓ lib/intake/recon.db.test.ts (2 tests) 1249ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 9ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 25ms
+ ✓ lib/intake/said-words.test.ts (8 tests) 13ms
+ ✓ lib/intake/telemetry.test.ts (3 tests) 102ms
+ ✓ lib/content/links.test.ts (11 tests) 8ms
+ ✓ lib/content/offer-choice.test.ts (7 tests) 5ms
+ ✓ components/intake/found-answer.test.ts (5 tests) 55ms
+ ✓ lib/stock/stock-download.test.ts (5 tests) 23ms
+ ✓ lib/intake/look-up/wording.test.ts (7 tests) 29ms
+ ✓ components/home/read-model.test.ts (9 tests) 5ms
+ ✓ components/chat/useChat.test.ts (8 tests) 5ms
+ ✓ components/chat/chat-view.test.ts (8 tests) 19ms
+ ✓ lib/economics/how-often.test.ts (7 tests) 8ms
+ ✓ components/home/card-title.test.ts (5 tests) 39ms
+ ✓ components/home/money-model.test.ts (8 tests) 6ms
+ ✓ lib/report/runs.test.ts (5 tests) 1084ms
+ ✓ lib/intake/look-up/worked-out.test.ts (5 tests) 7ms
+ ✓ components/intake/leftover-panel.test.ts (4 tests) 57ms
+ ✓ lib/content/moments.test.ts (6 tests) 8ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 6ms
+ ✓ components/intake/send-file.test.ts (4 tests) 107ms
+ ✓ components/intake/Explain.escape.test.ts (2 tests) 20ms
+ ✓ components/home/next-steps.test.ts (7 tests) 5ms
+ ✓ components/home/live-model.test.ts (8 tests) 6ms
+ ✓ components/chat/words.test.ts (4 tests) 24ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 4ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 9ms
+ ✓ lib/ads/chance.test.ts (8 tests) 7ms
+ ✓ lib/marketing/result.test.ts (4 tests) 5ms
+ ✓ components/chat/chat-turn.test.ts (6 tests) 40ms
+ ✓ components/home/made-model.test.ts (5 tests) 5ms
+ ✓ lib/marketing/sample-chart.test.ts (14 tests) 31ms
+ ✓ lib/marketing/walkthrough.test.ts (10 tests) 15ms
+ ✓ lib/intake/asked-entries.test.ts (4 tests) 6ms
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":2,"error_name":"Error","error_message":"down"}
+
+ ✓ lib/parser/read-names.test.ts (6 tests) 10ms
+ ✓ components/home/home-layout.test.ts (6 tests) 5ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 10ms
+ ✓ components/intake/live-reading.test.ts (3 tests) 51ms
+ ✓ lib/proposals/evidence.test.ts (5 tests) 8ms
+ ✓ lib/marketing/ask.test.ts (4 tests) 138ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 227ms
+ ✓ lib/intake/offer-kind.test.ts (4 tests) 10ms
+ ✓ lib/intake/browser-prefill.test.ts (5 tests) 7ms
+ ✓ lib/assistant/yes-or-no.test.ts (4 tests) 7ms
+ ✓ lib/content/context.test.ts (3 tests) 4ms
+ ✓ lib/content/video-title.test.ts (4 tests) 3ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 5ms
+ ✓ components/chat/rows-draft.test.ts (2 tests) 41ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 4ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 63ms
+ ✓ lib/content/overlap.test.ts (6 tests) 5ms
+ ✓ lib/proposals/readable.test.ts (3 tests) 5ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 3ms
+ ✓ lib/content/caption.test.ts (3 tests) 15ms
+ ✓ lib/report/changed-since.test.ts (3 tests) 4ms
+ ✓ components/home/read-now.test.ts (4 tests) 4ms
+ ✓ lib/content/jobs.test.ts (5 tests) 5ms
+ ✓ lib/intake/row-currency.test.ts (4 tests) 5ms
+ ✓ components/intake/tape-boxes.test.ts (3 tests) 4ms
+ ✓ lib/chat/longer.test.ts (4 tests) 5ms
+ ✓ lib/intake/look-up/offered.test.ts (3 tests) 4ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 4ms
+ ✓ components/home/useAddressParam.test.ts (3 tests) 4ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > puts one thing on a list and takes one off it, and leaves the rest (TASKS-TEDI 183)
+ReferenceError: ownWordsListed is not defined
+ ❯ prepareList lib/assistant/changes.ts:982:13
+    980|     spec,
+    981|     next.map((v) => (ownWordsIn(v) === null ? v.code : v)),
+    982|     options.map((o) => o.code),
+       |             ^
+    983|     "EUR",
+    984|     ownWordsListed(value),
+ ❯ handleChange lib/chat/service.ts:722:20
+ ❯ Module.postMessage lib/chat/service.ts:552:21
+ ❯ lib/assistant/changes.test.ts:694:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > goes on as it is where that option is there, and is asked about where it isn't
+ReferenceError: ownWordsListed is not defined
+ ❯ prepareList lib/assistant/changes.ts:982:13
+    980|     spec,
+    981|     next.map((v) => (ownWordsIn(v) === null ? v.code : v)),
+    982|     options.map((o) => o.code),
+       |             ^
+    983|     "EUR",
+    984|     ownWordsListed(value),
+ ❯ handleChange lib/chat/service.ts:722:20
+ ❯ Module.postMessage lib/chat/service.ts:552:21
+ ❯ lib/assistant/changes.test.ts:735:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > keeps an option named beside it, on a yes and on a no
+ReferenceError: ownWordsListed is not defined
+ ❯ prepareList lib/assistant/changes.ts:982:13
+    980|     spec,
+    981|     next.map((v) => (ownWordsIn(v) === null ? v.code : v)),
+    982|     options.map((o) => o.code),
+       |             ^
+    983|     "EUR",
+    984|     ownWordsListed(value),
+ ❯ handleChange lib/chat/service.ts:722:20
+ ❯ Module.postMessage lib/chat/service.ts:552:21
+ ❯ lib/assistant/changes.test.ts:758:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > takes every option it was read as, and only the ones not there are asked about
+ReferenceError: ownWordsListed is not defined
+ ❯ prepareList lib/assistant/changes.ts:982:13
+    980|     spec,
+    981|     next.map((v) => (ownWordsIn(v) === null ? v.code : v)),
+    982|     options.map((o) => o.code),
+       |             ^
+    983|     "EUR",
+    984|     ownWordsListed(value),
+ ❯ handleChange lib/chat/service.ts:722:20
+ ❯ Module.postMessage lib/chat/service.ts:552:21
+ ❯ lib/assistant/changes.test.ts:769:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest can't be kept, and says so
+ReferenceError: ownWordsListed is not defined
+ ❯ prepareList lib/assistant/changes.ts:982:13
+    980|     spec,
+    981|     next.map((v) => (ownWordsIn(v) === null ? v.code : v)),
+    982|     options.map((o) => o.code),
+       |             ^
+    983|     "EUR",
+    984|     ownWordsListed(value),
+ ❯ handleChange lib/chat/service.ts:722:20
+ ❯ Module.postMessage lib/chat/service.ts:552:21
+ ❯ lib/assistant/changes.test.ts:791:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 202 passed (203)
+      Tests  5 failed | 2676 passed | 37 skipped (2718)
+   Start at  20:55:15
+   Duration  311.09s (transform 14.23s, setup 0ms, import 140.65s, tests 144.22s, environment 18ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > puts one thing on a list and takes one off it%2C and leaves the rest (TASKS-TEDI 183),line=982,column=13::ReferenceError: ownWordsListed is not defined%0A ❯ prepareList lib/assistant/changes.ts:982:13%0A ❯ handleChange lib/chat/service.ts:722:20%0A ❯ Module.postMessage lib/chat/service.ts:552:21%0A ❯ lib/assistant/changes.test.ts:694:17%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > goes on as it is where that option is there%2C and is asked about where it isn't,line=982,column=13::ReferenceError: ownWordsListed is not defined%0A ❯ prepareList lib/assistant/changes.ts:982:13%0A ❯ handleChange lib/chat/service.ts:722:20%0A ❯ Module.postMessage lib/chat/service.ts:552:21%0A ❯ lib/assistant/changes.test.ts:735:18%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > keeps an option named beside it%2C on a yes and on a no,line=982,column=13::ReferenceError: ownWordsListed is not defined%0A ❯ prepareList lib/assistant/changes.ts:982:13%0A ❯ handleChange lib/chat/service.ts:722:20%0A ❯ Module.postMessage lib/chat/service.ts:552:21%0A ❯ lib/assistant/changes.test.ts:758:24%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > takes every option it was read as%2C and only the ones not there are asked about,line=982,column=13::ReferenceError: ownWordsListed is not defined%0A ❯ prepareList lib/assistant/changes.ts:982:13%0A ❯ handleChange lib/chat/service.ts:722:20%0A ❯ Module.postMessage lib/chat/service.ts:552:21%0A ❯ lib/assistant/changes.test.ts:769:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > one thing for a list that reads as an option (TASKS-TEDI 183) > adds what was named when the rest can't be kept%2C and says so,line=982,column=13::ReferenceError: ownWordsListed is not defined%0A ❯ prepareList lib/assistant/changes.ts:982:13%0A ❯ handleChange lib/chat/service.ts:722:20%0A ❯ Module.postMessage lib/chat/service.ts:552:21%0A ❯ lib/assistant/changes.test.ts:791:19%0A%0A
