@@ -6,6 +6,7 @@
 // is kept at /landing-v1.
 
 import type { Metadata } from "next";
+import { PageWords } from "@/components/locale/PageWords";
 import { LandingV2 } from "@/components/marketing/LandingV2";
 import { shownRate } from "@/lib/fx/ecb";
 import { requestLocale } from "@/lib/i18n/server";
@@ -27,5 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const locale = await requestLocale();
   const [prices, rate] = await Promise.all([landingV2Prices(), shownRate(locale)]);
-  return <LandingV2 prices={prices} rate={rate} />;
+  return (
+    <PageWords of="/">
+      <LandingV2 prices={prices} rate={rate} />
+    </PageWords>
+  );
 }
