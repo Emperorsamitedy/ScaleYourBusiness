@@ -1,7 +1,9 @@
 // M-2 prep, proven at every Sonnet and Opus call site with a fake client:
 //
-//   · SONNET_MODEL / DIAGNOSIS_MODEL unset → today's models and today's
-//     request bodies, byte for byte (toStrictEqual on the whole body);
+//   · SONNET_MODEL / DIAGNOSIS_MODEL unset → claude-sonnet-5 and
+//     claude-opus-4-8, each request body whole (toStrictEqual). Sonnet 5
+//     thinks inside max_tokens too, so the answer sites say an effort and
+//     leave room (1 January 2027: a real brief thought 6,000 away);
 //   · claude-sonnet-5-5 → no `disabled` thinking anywhere (between_tools at
 //     the interviewer, at effort high or below), an explicit effort on the
 //     answer sites, the interviewer's bank prefix and breakpoint unchanged;
@@ -127,7 +129,8 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveAnswerLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 400,
+      max_tokens: 1_200,
+      output_config: { effort: "low" },
       system: [{ type: "text", text: "s", cache_control: { type: "ephemeral" } }],
       messages: [{ role: "user", content: "u" }],
     });
@@ -138,7 +141,8 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveContentDraftLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 900,
+      max_tokens: 2_000,
+      output_config: { effort: "low" },
       system: "s",
       messages: [{ role: "user", content: "u" }],
     });
@@ -149,9 +153,9 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveSupportAnswerLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 400,
+      max_tokens: 1_200,
       system: "s",
-      output_config: { format: schemaFormat },
+      output_config: { effort: "low", format: schemaFormat },
       messages: [{ role: "user", content: "u" }],
     });
   });
@@ -161,7 +165,8 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveBriefLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 6_000,
+      max_tokens: 12_000,
+      output_config: { effort: "low" },
       system: "s",
       messages: [{ role: "user", content: "u" }],
     });
@@ -194,9 +199,9 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveReplyDraftLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 700,
+      max_tokens: 1_600,
       system: "s",
-      output_config: { format: schemaFormat },
+      output_config: { effort: "low", format: schemaFormat },
       messages: [{ role: "user", content: "u" }],
     });
   });
@@ -206,9 +211,9 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: exactly today's models and req
     await liveReviewReplyLlm(args);
     expect(lastSent()).toStrictEqual({
       model: "claude-sonnet-5",
-      max_tokens: 600,
+      max_tokens: 1_600,
       system: "s",
-      output_config: { format: schemaFormat },
+      output_config: { effort: "low", format: schemaFormat },
       messages: [{ role: "user", content: "u" }],
     });
     expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5", workload: "review_reply" });

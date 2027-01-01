@@ -90,8 +90,8 @@ const REPLY_SCHEMA = {
 
 export const liveReviewReplyLlm: ReviewReplyLlm = async ({ system, user, accountId }) => {
   const started = Date.now();
-  // Sonnet 5: no effort, today's cap. Sonnet 5.5: an explicit effort and room for thinking.
-  const shape = sonnetAnswerShape("review_reply", 600);
+  // An explicit effort and room for thinking (lib/llm/models.ts says why).
+  const shape = sonnetAnswerShape("review_reply");
   const format = { type: "json_schema" as const, schema: REPLY_SCHEMA };
   const response = await anthropicClient().messages.create({
     model: shape.model,

@@ -1058,6 +1058,25 @@ describe("P3-51 — writing, refusing, capping", () => {
     expect(given).toEqual([BRIEF_TIME.total_ms, BRIEF_TIME.total_ms - 110_000]);
   });
 
+  it("tells the owner plainly when every answer ran out of room", async () => {
+    const s = await business();
+    let calls = 0;
+    const llm: BriefLlm = async () => {
+      calls += 1;
+      return { text: '{"ideas":["a', cost_eur: 0.06, model: "claude-sonnet-5", cut_off: true };
+    };
+    await expect(
+      writeBrief({
+        profileId: s.profile_id,
+        accountId: s.account_id,
+        campaign: {},
+        llm,
+        usage: freeUsage,
+        limitLlm: noLimits,
+      }),
+    ).rejects.toThrow(/^The video ideas came out too long this time, so none was kept\./);
+    expect(calls).toBe(BRIEF_CAPS.max_attempts);
+  });
   it("keeps nothing after max_attempts refused attempts", async () => {
     const s = await studio();
     const llm = scriptedLlm([() => "I would rather not."]);
