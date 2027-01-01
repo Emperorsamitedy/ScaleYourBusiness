@@ -1,0 +1,19 @@
+signed in at /home
+js /: 20 files, raw 1976920, on the wire 613125
+js /login: 19 files, raw 1938200, on the wire 601333
+js /intake: 20 files, raw 2000057, on the wire 621022
+js /pricing: 19 files, raw 1925748, on the wire 597728
+js /idea: 19 files, raw 1961772, on the wire 607654
+js /start: 19 files, raw 1935296, on the wire 600571
+js /grow: 19 files, raw 1934644, on the wire 600405
+js /home: 23 files, raw 2044854, on the wire 641440
+js /customers: 20 files, raw 1968054, on the wire 611719
+js /support: 20 files, raw 1975166, on the wire 611630
+js /connections: 20 files, raw 2154162, on the wire 658596
+typed customers, late words held: opened true, held 1, asked 1; field "" LOST, after opening Lex LOST; page read again 0 times; Lex works true; errors none
+typed support, late words held: opened true, held 1, asked 1; field "(field gone)" LOST, after opening Lex LOST; page read again 2 times; Lex works true; errors none
+typed customers, late words failing first: opened true, held 1, asked 2; field "One line, half written" KEPT, after opening Lex LOST; page read again 0 times; Lex works true; errors none
+typed support, late words failing first: opened true, held 1, asked 2; field "One line, half written" KEPT, after opening Lex LOST; page read again 2 times; Lex works true; errors none
+switch in flight: page hu-HU, held 1, failed 0, Lex says "Lex Ask about Fernhill Ceramics Ask What needs me today? Why did sales change this week? What should I fix fir"
+switch failed after: page hu-HU, held 0, failed 1, Lex says "Lex Ask about Fernhill Ceramics Ask What needs me today? Why did sales change this week? What should I fix fir"
+missing: asked for all 0; button "" then ""; field "First second"; told nothing
