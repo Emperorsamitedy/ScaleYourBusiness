@@ -1,0 +1,107 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_plan","account_id":"3979e114-dace-4004-8a25-ae5c8f0fba56","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_sent","account_id":"3979e114-dace-4004-8a25-ae5c8f0fba56","subscription_id":"1cb99a8a-04a0-4256-b340-fd9588d14ba9","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"warning_alerts","account_id":"3979e114-dace-4004-8a25-ae5c8f0fba56","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_plan","account_id":"5db91640-63e0-4bfd-bc34-aff845bd3b69","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_sent","account_id":"5db91640-63e0-4bfd-bc34-aff845bd3b69","subscription_id":"713af1a4-e42a-4f51-997b-9868a8af57ab","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"warning_alerts","account_id":"5db91640-63e0-4bfd-bc34-aff845bd3b69","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_plan","account_id":"66c12860-b0ee-4b3d-986a-8bfdc5491be3","act":"send","count":0,"dropped":0,"warnings":3,"warnings_settled":3}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"3 warnings worth knowing","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_sent","account_id":"66c12860-b0ee-4b3d-986a-8bfdc5491be3","subscription_id":"1bb9f4ed-ccca-46ed-8a92-ef241c5191f3","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"warning_alerts","account_id":"66c12860-b0ee-4b3d-986a-8bfdc5491be3","count":3,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_plan","account_id":"466a970a-2a38-4131-8eca-7a8e30f3a17e","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_sent","account_id":"466a970a-2a38-4131-8eca-7a8e30f3a17e","subscription_id":"7f026203-4dde-4b8a-b6da-2da8a838dd3d","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"warning_alerts","account_id":"466a970a-2a38-4131-8eca-7a8e30f3a17e","count":1,"kinds":["cash_warning"],"email":"off"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"push_plan","account_id":"29d47df7-4318-4d46-84db-4f92b6468fa8","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"warning_alerts","account_id":"29d47df7-4318-4d46-84db-4f92b6468fa8","count":1,"kinds":["cash_warning"],"email":"not_configured"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"5c296039-ab23-4013-ad84-9d3851540a90","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":0,"dropped":0,"warnings_settled":0}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"warning_alerts","account_id":"5c296039-ab23-4013-ad84-9d3851540a90","count":1,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"5c296039-ab23-4013-ad84-9d3851540a90","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Something you sell could run out before its next delivery","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_sent","account_id":"5c296039-ab23-4013-ad84-9d3851540a90","subscription_id":"70b75c49-3495-411c-9b46-1081c5518ce4","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"push_plan","account_id":"b27bb868-4c28-49aa-88be-87c5e6a05a0b","act":"drop","why":"no_devices","dropped":0,"warnings_settled":2}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"warning_alerts","account_id":"b27bb868-4c28-49aa-88be-87c5e6a05a0b","count":2,"kinds":["cash_warning","stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"push_plan","account_id":"0f66c8ea-fd8c-4ef5-9ccf-9442b715028a","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"warning_alerts","account_id":"0f66c8ea-fd8c-4ef5-9ccf-9442b715028a","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+ ✓ lib/warnings/alerts.test.ts (9 tests) 875ms
+ ✓ lib/warnings/sweep.test.ts (12 tests) 809ms
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"bc32f0d6-4610-4c9c-accb-46e7c62cba39","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"bc32f0d6-4610-4c9c-accb-46e7c62cba39","attempt":2,"error_name":"ParserError","error_message":"asked once already"}
+
+ ✓ lib/intake/nearest-daily.db.test.ts (6 tests) 4223ms
+     ✓ are read once, and only what stands beside the answer is written  310ms
+     ✓ leave out an idea, a stopped business and an answer typed since  326ms
+ ✓ lib/warnings/w6.test.ts (8 tests) 746ms
+ ✓ lib/warnings/email.test.ts (16 tests) 235ms
+ ✓ lib/interviewer/harness/answers.test.ts (7 tests) 3053ms
+ ✓ lib/warnings/news.test.ts (19 tests) 12ms
+ ✓ lib/warnings/daily.test.ts (2 tests) 2044ms
+     ✓ checks stock and cash, then tells what is news  1835ms
+
+ Test Files  8 passed (8)
+      Tests  79 passed (79)
+   Start at  19:35:37
+   Duration  31.95s (transform 7.11s, setup 0ms, import 17.96s, tests 12.00s, environment 4ms)
+
