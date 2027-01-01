@@ -7,12 +7,15 @@
 // another language only when SYB's own English for the same key and values
 // reproduces it byte for byte.
 
+import { englishAt, knowEnglish } from "../i18n/english";
+import siteWords from "../i18n/english/siteWords.json";
 import { intlNumber } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
-import en from "../../messages/en.json";
+
+knowEnglish(siteWords);
 
 /** The namespace of every sentence on this page. */
 export const SITE_WORDS = "siteWords";
@@ -41,14 +44,8 @@ export function joinSentences(parts: readonly string[], tr: Tr): string {
 
 /* ── saying a stored English sentence again ── */
 
-type Messages = { [key: string]: string | Messages };
-
 function source(key: string): string | null {
-  let at: string | Messages | undefined = (en as unknown as Messages)[SITE_WORDS];
-  for (const part of key.split(".")) {
-    if (typeof at !== "object" || at === null) return null;
-    at = at[part];
-  }
+  const at = englishAt(`${SITE_WORDS}.${key}`);
   return typeof at === "string" ? at : null;
 }
 

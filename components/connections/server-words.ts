@@ -15,30 +15,28 @@
 // server-words.test.ts holds the catalogue's English to the code that
 // writes each sentence.
 
+import { englishAt as englishOf, knowEnglish } from "../../lib/i18n/english";
+import connectionsWords from "../../lib/i18n/english/connectionsWords.json";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { dayAgain } from "../../lib/i18n/stored";
+import type { Words } from "../../lib/i18n/page-words";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-import en from "../../messages/en.json";
 import { joinSentences } from "./patch";
+
+knowEnglish(connectionsWords);
 
 /** The namespace of every server-built sentence on /connections. */
 export const CONNECTIONS_WORDS = "connectionsWords";
 
 const english = (): Tr => englishTr(CONNECTIONS_WORDS);
 
-type Messages = { [key: string]: string | Messages };
-
-function subtree(path: string): Messages | null {
-  let at: string | Messages | undefined = (en as unknown as Messages)[CONNECTIONS_WORDS];
-  for (const part of path.split(".")) {
-    if (typeof at !== "object" || at === null) return null;
-    at = at[part];
-  }
-  return typeof at === "object" && at !== null ? at : null;
+function subtree(path: string): Words | null {
+  const at = englishOf(`${CONNECTIONS_WORDS}.${path}`);
+  return typeof at === "object" ? at : null;
 }
 
-function leaves(tree: Messages, prefix: string): [string, string][] {
+function leaves(tree: Words, prefix: string): [string, string][] {
   const out: [string, string][] = [];
   for (const [k, v] of Object.entries(tree)) {
     const key = `${prefix}.${k}`;

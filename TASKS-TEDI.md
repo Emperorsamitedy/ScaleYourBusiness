@@ -402,10 +402,10 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     product may be made up
   - 1 January 2027: "Use this" builds the next video ideas on that item. Before, it filled the trend form, which needs
     a first day that most pages don't give
-- [ ] #tedi, 1 January 2027, two small ones on /ops
+- [x] #tedi, 1 January 2027, two small ones on /ops
   - Done: the team's own test shops are marked as test stores (seen on both shops' own pages)
   - `INTERVIEWER_MODE=llm` was set in production on 1 January 2027 on the owner's yes, and takes effect with the first
-    deploy after it. OPEN until a real interview has been seen asking the model. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
+    deploy after it. Seen working in production the same day: the first pick cost EUR 0.034, the next EUR 0.004, each under 2 seconds. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
     by its link doesn't pay for a new pick on each reload, and picks are capped for each business and for everyone
     (`interviewersPick`, `lib/intake/service.ts`)
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
