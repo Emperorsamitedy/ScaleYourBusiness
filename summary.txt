@@ -1,0 +1,24 @@
+b5261d094b180ebbf820eaf47375502827e3c64a
+FAILED 10
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 10
+247:KeyError: 'id'
+356: FAIL  messages/catalogue.test.ts > rule 3: figures are formatted, never written in > has no digit or currency sign typed into any message
+357:AssertionError: en connectionsWords.said.post.tiktokServiceDay: expected 'TikTok takes 15 videos a day from one…' not to match /[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/
+375: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+376:AssertionError: expected [ …(4) ] to deeply equal []
+400: Test Files  1 failed | 82 passed (83)
+401:      Tests  2 failed | 1005 passed (1007)
+406:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > rule 3%3A figures are formatted%2C never written in > has no digit or currency sign typed into any message,line=215,column=49::AssertionError: en connectionsWords.said.post.tiktokServiceDay: expected 'TikTok takes 15 videos a day from one…' not to match /[0-9€$£¥₽₹₩]
+408:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ …(4) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "hu-HU connections.postin
