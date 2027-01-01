@@ -13,6 +13,8 @@ import { intlTag } from "../../lib/i18n/locales";
 import { readStored } from "../../lib/i18n/stored";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import type { MarketMovingView, MarketSeen } from "../../lib/research/market";
+import type { MarketDirection } from "../../lib/research/market-rules";
 import { num } from "../sheet/num";
 
 const EN = (): Tr => englishTr("studio");
@@ -98,6 +100,30 @@ export function countryText(code: string, locale: AppLocale = "en"): string {
   }
 }
 
+/** A country's name in the reader's language, English included. */
+export function countryWord(code: string, locale: AppLocale = "en"): string {
+  return new Intl.DisplayNames([intlTag(locale)], { type: "region" }).of(code) ?? code;
+}
+
+/** TASKS-TEDI 160: what is moving, by direction, in the order it is shown; an empty one is left out. */
+export function movingGroups(
+  items: readonly MarketSeen[],
+): { direction: MarketDirection; items: MarketSeen[] }[] {
+  return (["rising", "fading", "seen"] as const)
+    .map((direction) => ({ direction, items: items.filter((i) => i.direction === direction) }))
+    .filter((g) => g.items.length > 0);
+}
+
+/** The one sentence over the list: nothing looked for, nothing found, nothing new, nothing for the trade, or what it is. */
+export function movingNote(
+  m: Pick<MarketMovingView, "read_at" | "items" | "nothing_new">,
+): "first" | "nothing" | "older" | "general" | "found" {
+  if (m.read_at === null) return "first";
+  if (m.items.length === 0) return "nothing";
+  if (m.nothing_new) return "older";
+  return m.items.some((i) => i.scope === "trade") ? "found" : "general";
+}
+
 /** A count in the reader's figures (the studio's versions and candidates). */
 export function countText(n: number, locale: AppLocale = "en"): string {
   return locale === "en" ? String(n) : num(n, 0, locale);
@@ -120,6 +146,7 @@ export const SOURCE_WORD: Readonly<Record<string, string>> = {
   post: "Your post",
   competitor: "Competitor",
   ad: "Ad from your trade",
+  market: "Seen in your market",
   trend: "Trend",
 };
 

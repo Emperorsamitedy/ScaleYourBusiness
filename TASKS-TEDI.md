@@ -284,8 +284,11 @@ Listed to the owner on 28 December; none starts before they say which.
 - [x] 134. An animation when the language changes (`components/locale/words-fade.ts`; the landing page and every page with
       the switch)
 - [x] 135. Landing page: what happens if a business is too big
-- [ ] 136. A phone app in the app stores
-- [ ] 137. A button to ask for a custom feature and its price
+- [ ] 136. A phone app in the app stores: not started. ScaleX can be put on the home screen today, and Settings now
+      says how ("ScaleX as an app", `components/watch/InstallCard.tsx`)
+- [x] 137. A button to ask for a custom feature and its price ("Missing something?" at the foot of Grow;
+      the team answers on /ops with a price, an owner says yes or no there, and a yes charges nothing;
+      `lib/requests/service.ts`)
 - [ ] 138. A short list of the features on hold
 
 ## New from #tedi, 28 December 2026, 17:06 to 17:13
@@ -329,8 +332,8 @@ Listed to the owner on 28 December; none starts before they say which.
 Asked in the channels on 28 and 29 December. Ticked when done:
 
 - [x] 145. Show clearly when a platform already has all the access it can have
-      (`accessOf` in `components/connections/rows.ts`: "Nothing more to allow", or "Only reads, nothing to add",
-      where the link to give more would stand; an optional permission that wasn't given is counted instead)
+      (`accessOf` in `components/connections/rows.ts`: "Highest access given" where the link "Give more access" would
+      stand; the link is there while anything can still be given. Since 159 there is one such line and one such link)
 - [x] 146. The "Connected" movement: smoother, and growing from the middle
       (`app/connections.css`. The old one was rounded to the pixel grid: it stood still for a few frames, and at a phone's
       or a 125% screen's sharpness one frame jumped. Measured frame by frame in Chrome, the jump is gone and the stops nearly so.
@@ -367,39 +370,65 @@ Asked in the channels on 28 and 29 December. Ticked when done:
       box of text there "looks like AI slop"). The box is gone from every guide: a step with no picture is one short
       instruction and its buttons. Still to take, from a signed-in account: Instagram's own screens
 
+Asked in the channels from 29 to 31 December. The connections come first (#dev-team, 31 December):
+
+- [x] 159. Connections, finished: the same words and the same icon everywhere, and every problem found in a full check
+      of all platforms put right
+  - One line of access: "Highest access given" with one check mark, or the link "Give more access"
+  - One answer on where a platform stands (`lib/connectors/standing.ts`), used by Connected platforms, the menu, the
+    bell, Home, Getting started and Lex. "Needs fixing" is decided in one place (`lib/connectors/needs-fixing.ts`)
+  - Shops: Shopify counts as connected only after one real read of orders; a source that stopped has "Try again";
+    a permission given at the platform is seen by the next "Read now"
+  - Google Ads, TikTok Ads, Google Business Profile and Instagram sign in again in the row; the first read starts
+    by itself; "Not available yet" where ScaleX itself still waits for a platform's approval
+  - Instagram and the Facebook Page through the posting service: an unused sign-in there is removed; posts that wait
+    are put back when the way they go out changes; an ad runs as the Page once one post has gone out on it
+  - Tested with stand-ins for every platform. Not yet with a real account
+- [x] 160. The marketing side knows what is going on in the market, and much more about marketing
+  - "What's moving now" on Studio (`lib/research/market.ts`, `specs/market-read-v1.md`): what rises and what fades in
+    the business's trade and country, each with its sources and date. Read every Monday or on a press, at most €1 a
+    day in all. It never reads TikTok, Instagram or Facebook by machine
+  - Marketing knowledge (`specs/marketing-knowledge-v1.json`, `lib/marketing/knowledge.ts`): over 100 rules from
+    studies, the platforms and practitioners, each with its source. The ones that fit go into a video brief, a post,
+    a campaign email and Lex's marketing answers
+  - A brief also gets today's date, the busy days ahead, what competitors changed and what is moving; what fades is
+    kept out
+  - Not yet seen: a real market read, and a brief written with it by the real model
+- [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
+
 ## The testers' list of 30 December (read 31 December 2026)
 
 What was wrong, the words and the layout first. Ticked when done:
 
-- [x] 159. A report being written goes on when its page is left: a line from 0 to 100 on the page, in the bell and in
-      History, and a second one can't start beside it (`report_runs`, migration 0146, `lib/report/runs.ts`). The percent
+- [x] 162. A report being written goes on when its page is left: a line from 0 to 100 on the page, in the bell and in
+      History, and a second one can't start beside it (`report_runs`, migration 0148, `lib/report/runs.ts`). The percent
       comes from the step it is on and the time in it. Simulations are worked out at once and stored nowhere, so there is
       nothing of theirs to follow
-- [x] 160. "Connected platforms": the ones that need something first, then the connected ones, the ones with more access
+- [x] 163. "Connected platforms": the ones that need something first, then the connected ones, the ones with more access
       on top, then the ones to connect; no button looks pressed when nobody is on it
-- [x] 161. "Test an idea" picks nothing before the owner does
-- [x] 162. A post goal can be changed and taken off the list; what it said stays in the record (`removeGoal`)
-- [x] 163. A sign-in page that refuses a program is not a broken link
-- [x] 164. A thing they sell that costs 0 is asked about once, in the interview and on Home, instead of showing every
+- [x] 164. "Test an idea" picks nothing before the owner does
+- [x] 165. A post goal can be changed and taken off the list; what it said stays in the record (`removeGoal`)
+- [x] 166. A sign-in page that refuses a program is not a broken link
+- [x] 167. A thing they sell that costs 0 is asked about once, in the interview and on Home, instead of showing every
       sale as pure profit (`product_costs_nothing`, `lib/validation/rules.ts`). A service may cost nothing
-- [x] 165. The same shot list isn't suggested twice while one waits; "fewer than one sale" is said as a share
-- [x] 166. Words: no megabytes or milliseconds, "customers who stopped buying", "Price simulations", "Post goals",
+- [x] 168. The same shot list isn't suggested twice while one waits; "fewer than one sale" is said as a share
+- [x] 169. Words: no megabytes or milliseconds, "customers who stopped buying", "Price simulations", "Post goals",
       "Next one", a kind of product instead of product names pasted together on Home
-- [x] 167. The bell names each waiting decision by its own sentence
-- [x] 168. Findings: the facts under one stay closed until pressed; findings that say the same are one; the website's
+- [x] 170. The bell names each waiting decision by its own sentence
+- [x] 171. Findings: the facts under one stay closed until pressed; findings that say the same are one; the website's
       weight, speed and freezing are one finding and the broken link stands first
-- [x] 169. Layout: less room above Home's title, "Describe it" beside its sentence, a lower strip in the interview,
+- [x] 172. Layout: less room above Home's title, "Describe it" beside its sentence, a lower strip in the interview,
       "Decide several together" is gone, and the "not sure" button goes once they have been through those questions
-- [ ] 170. Under each finding: ready-made ways to solve it, a field for their own words, and one or two more questions
+- [ ] 173. Under each finding: ready-made ways to solve it, a field for their own words, and one or two more questions
       that lead to one press; a closed field for facts they remember; "Change" on each fact; the recommendations decided
       at their finding
-- [ ] 171. A button anywhere to drop an idea or a fact quickly, most of all on a phone
-- [ ] 172. The owner teaches ScaleX how they work ("first ten to twenty free videos, then ads on the best few"), and the
+- [ ] 174. A button anywhere to drop an idea or a fact quickly, most of all on a phone
+- [ ] 175. The owner teaches ScaleX how they work ("first ten to twenty free videos, then ads on the best few"), and the
       interview's next question follows from the answers so far
-- [ ] 173. The website check shows a picture of the buttons it means
-- [ ] 174. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
-- [ ] 175. The bell as a small History, and in History what needs them one by one
-- [ ] 176. Simulations say what to do first, the numbers behind a press, and look for the most profit
+- [ ] 176. The website check shows a picture of the buttons it means
+- [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
+- [ ] 178. The bell as a small History, and in History what needs them one by one
+- [ ] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit
 
 ## Waiting on them
 

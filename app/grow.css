@@ -153,6 +153,99 @@
   }
 }
 
+/* the foot: ask for what ScaleX doesn't do yet, and read the answer (TASKS-TEDI 137) */
+.gw-missing {
+  margin-top: 20px;
+}
+.gw-missing form {
+  display: grid;
+  gap: 6px;
+  max-width: 640px;
+  margin-top: 14px;
+}
+.gw-missing label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.gw-missing textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl);
+  background: var(--paper);
+  color: var(--sheet-ink);
+  font: inherit;
+  /* 16px: a phone doesn't zoom in on the box. */
+  font-size: 16px;
+  line-height: 1.45;
+  resize: vertical;
+}
+.gw-missing button {
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+.gw-missing button.gw-go:hover:not(:disabled) {
+  background: var(--sheet-ink);
+}
+.gw-missing button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.gw-missing button.gw-go:disabled:hover {
+  color: var(--sheet-ink);
+}
+.gw-missing button.gw-second {
+  padding: 0;
+  border: 0;
+  text-decoration: underline;
+}
+.gw-missing form .gw-go {
+  justify-self: start;
+  margin-top: 4px;
+}
+.gw-notice {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+.gw-notice:empty {
+  margin: 0;
+}
+.gw-asks {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.gw-asks li {
+  display: grid;
+  gap: 4px;
+  max-width: 760px;
+  padding: 14px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.gw-asks li:last-child {
+  padding-bottom: 0;
+}
+.gw-asked,
+.gw-answer,
+.gw-price {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.gw-asked,
+.gw-price {
+  font-weight: 650;
+}
+.gw-asks .gw-acts {
+  /* One column: the tools' own place for buttons would make four of it. */
+  grid-column: 1;
+  justify-content: flex-start;
+  margin-top: 6px;
+}
+
 /* "Ads and videos": two tabs, one tool */
 .gw-tabs {
   display: flex;

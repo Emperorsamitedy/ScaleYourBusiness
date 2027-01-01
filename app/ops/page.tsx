@@ -26,6 +26,8 @@ import { listCountryRules, recentCountryChanges } from "../../lib/compliance/mat
 import { Logo } from "../../components/brand/Mark";
 import { crossCustomerApprovalRate, crossCustomerOutcomes } from "../../lib/trust/gate";
 import { listTestStores } from "../../lib/ladder/test-store";
+import { requestsForOps } from "../../lib/requests/service";
+import { moneyText } from "../../components/sheet/num";
 
 export const metadata: Metadata = { title: "Ops · ScaleX" };
 export const dynamic = "force-dynamic";
@@ -62,6 +64,7 @@ export default async function OpsPage({
     campaign_review?: string;
     compliance_matrix?: string;
     test_store?: string;
+    feature_request?: string;
   }>;
 }) {
   const params = await searchParams;
@@ -99,6 +102,8 @@ export default async function OpsPage({
     crossCustomerOutcomes(),
   ]);
   const testStores = await listTestStores();
+  const asked = await requestsForOps();
+  const askedOpen = asked.filter((r) => r.answer === null).length;
   // P4-15: the email-law review — the table as it is now, and whether a review covers it.
   const tableHash = jurisdictionTableHash();
   const verdict = lawReviewVerdict(review, tableHash);
@@ -122,6 +127,12 @@ export default async function OpsPage({
           <a href="#launch-readiness">
             launch readiness: {readiness.counts.missing} missing, {readiness.counts.check} to check
           </a>
+          {askedOpen > 0 && (
+            <>
+              {" "}
+              · <a href="#ops-requests-title">features asked for: {askedOpen} to answer</a>
+            </>
+          )}
         </span>
       </header>
 
@@ -285,6 +296,85 @@ export default async function OpsPage({
             Record that this table was reviewed against current law
           </button>
         </form>
+      </section>
+
+      <section className="card ops-card" aria-labelledby="ops-requests-title">
+        <span className="auth-eyebrow" id="ops-requests-title">
+          features asked for
+        </span>
+        <p className="auth-copy">
+          What businesses wrote under &ldquo;Missing something?&rdquo; on Grow. Your answer shows
+          there, so write it in their language. A price is something an owner says yes or no to; a
+          yes charges nothing by itself. Leave the price empty when it costs nothing extra or
+          can&rsquo;t be done.
+        </p>
+        {params.feature_request && (
+          <p className="auth-copy" role="status">
+            {params.feature_request}
+          </p>
+        )}
+        {asked.length === 0 ? (
+          <p className="auth-copy">Nothing waits for an answer.</p>
+        ) : (
+          <table className="ops-table">
+            <thead>
+              <tr>
+                <th>Asked</th>
+                <th>By</th>
+                <th>What</th>
+                <th>Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              {asked.map((r) => (
+                <tr key={r.id}>
+                  <td>{r.asked_at.slice(0, 10)}</td>
+                  <td>{r.email ?? "no email"}</td>
+                  <td>{r.words}</td>
+                  <td>
+                    {r.answer !== null ? (
+                      <>
+                        {r.answer}
+                        {r.price &&
+                          ` · ${moneyText(r.price.amount_minor, r.price.currency)} ${r.price.every === "month" ? "a month" : "once"}`}
+                        {" · said yes"}
+                      </>
+                    ) : (
+                      <form className="ops-form" method="post" action="/api/ops/feature-request">
+                        <input type="hidden" name="key" value={params.key ?? ""} />
+                        <input type="hidden" name="id" value={r.id} />
+                        <label className="auth-copy">
+                          Answer <textarea name="answer" required maxLength={1000} rows={3} />
+                        </label>
+                        <label className="auth-copy">
+                          Price <input name="price" inputMode="decimal" autoComplete="off" />
+                        </label>
+                        <label className="auth-copy">
+                          Currency{" "}
+                          <input name="currency" defaultValue="EUR" maxLength={3} size={4} />
+                        </label>
+                        <label className="auth-copy">
+                          Paid{" "}
+                          <select name="every" defaultValue="once">
+                            <option value="once">once</option>
+                            <option value="month">every month</option>
+                          </select>
+                        </label>
+                        <label className="auth-copy">
+                          Your name{" "}
+                          <input name="actor" required maxLength={200} autoComplete="off" />
+                        </label>
+                        <button type="submit" className="next">
+                          Answer
+                        </button>
+                      </form>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
 
       <section className="card ops-card" aria-labelledby="ops-test-store-title">

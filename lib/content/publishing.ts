@@ -25,7 +25,7 @@
 // /content, which goes through the engine's undoExecution like any undo.
 
 import { markLabellingPublished } from "../growth/library";
-import { and, eq, inArray, lt, ne, or, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, lt, ne, or, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   businessProfiles,
@@ -191,7 +191,8 @@ export async function instagramLoginCredential(
     }
     if (row.status !== "connected") {
       return {
-        refused: `The Instagram sign-in is ${row.status}. Sign in again on Connected platforms; nothing was sent.`,
+        refused:
+          "Instagram's sign-in needs fixing. Sign in again on Connected platforms; nothing was sent.",
       } as const;
     }
     let cred = parseInstagramCredential(executionSecret(row));
@@ -270,7 +271,8 @@ export function dbPublishBackend(
       }
       if (row.status !== "connected") {
         return {
-          refused: `The Meta publishing connection is ${row.status}. Reconnect it on Connected platforms; nothing was sent.`,
+          refused:
+            "Meta publishing needs fixing. Reconnect it on Connected platforms; nothing was sent.",
         };
       }
       return parseMetaExecutionCredential(executionSecret(row), "meta_publish");
@@ -287,7 +289,12 @@ export function dbPublishBackend(
           last_error: null,
         })
         .where(
-          and(eq(contentItems.id, itemId), inArray(contentItems.status, ["drafted", "queued"])),
+          and(
+            eq(contentItems.id, itemId),
+            inArray(contentItems.status, ["drafted", "queued"]),
+            // Its approval still stands: one put back for approval meanwhile has none (rule 12).
+            isNotNull(contentItems.publish_approved_sha256),
+          ),
         )
         .returning({ id: contentItems.id });
       return rows.length === 1;
@@ -696,6 +703,14 @@ async function settleExecution(
     .where(and(eq(executions.id, execution.id), eq(executions.status, "running")));
 }
 
+/** An Instagram post that went out a way that has no delete. */
+export const INSTAGRAM_NO_UNDO =
+  "ScaleX can't take this post down from Instagram. Delete it in the Instagram app.";
+
+/** A Page post the posting service sent, after its sign-in ended: nobody else can ask for it. */
+export const PAGE_SIGN_IN_GONE =
+  "ScaleX can't take this post down any more: the sign-in it went out with was disconnected. Delete it on the Page.";
+
 /**
  * Withdraw on /content (P3-21e): the stored undo, through the engine's
  * undoExecution — halt, watch and ownership checks included. Deletes the
@@ -725,6 +740,26 @@ export async function withdrawItem(args: {
   }
   if (!item.publish_execution_id) {
     throw new ContentError("this post has no stored undo: check the Page by hand", 409);
+  }
+  if (item.platform === "instagram") {
+    // Instagram's own sign-in and the posting service have no delete: their
+    // runs kept no undo. One sent through the business's Meta sign-in did.
+    const [run] = await db
+      .select({ undo: executions.undo_payload })
+      .from(executions)
+      .where(eq(executions.id, item.publish_execution_id));
+    if (run && run.undo === null) throw new ContentError(INSTAGRAM_NO_UNDO, 409);
+  }
+  const attempt = item.publish_attempt as { service_post_id?: unknown } | null;
+  if (item.platform === "facebook" && attempt?.service_post_id) {
+    const [profile] = await db
+      .select({ account_id: businessProfiles.account_id })
+      .from(businessProfiles)
+      .where(eq(businessProfiles.id, args.profileId));
+    const held = profile
+      ? await activeExecutionConnection(profile.account_id, SERVICE_PROVIDER.facebook)
+      : null;
+    if (held === null) throw new ContentError(PAGE_SIGN_IN_GONE, 409);
   }
   return undoExecution({
     executionId: item.publish_execution_id,

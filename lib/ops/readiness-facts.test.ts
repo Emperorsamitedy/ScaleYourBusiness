@@ -6,6 +6,8 @@ import "dotenv/config";
 import { describe, expect, it } from "vitest";
 import journal from "../../db/migrations/meta/_journal.json";
 import { BUNDLED_BANK_VERSION, bundledMigrations, readReadinessFacts } from "./readiness-facts";
+import { EXECUTE_DUE_MARK, clearMark, readMark, setMark } from "../core/marks";
+import { teamTroubleOver, tellTeam } from "../posting-service/team";
 import { launchReadiness } from "./readiness";
 
 const known = { law_review: null, first_campaigns_waiting: 0 };
@@ -53,6 +55,33 @@ describe("readReadinessFacts — what the database says", () => {
 
     const items = launchReadiness({}, facts).groups.find((g) => g.key === "database")!.items;
     expect(items.map((i) => i.status)).toEqual(["ready", "ready"]);
+  });
+
+  it("says when the posting run last ended, and what the posting service refused", async () => {
+    const before = await readMark(EXECUTE_DUE_MARK);
+    const now = new Date("2026-12-31T12:00:00Z");
+    try {
+      await clearMark(EXECUTE_DUE_MARK);
+      await teamTroubleOver();
+      expect(await readReadinessFacts(known, now)).toMatchObject({
+        posting_run: { minutes_ago: null },
+        posting_trouble: [],
+      });
+      await setMark(EXECUTE_DUE_MARK, new Date("2026-12-31T07:30:00Z"));
+      await tellTeam(
+        null,
+        { status: 402, code: "payment_required" },
+        new Date("2026-12-29T11:00:00Z"),
+      );
+      expect(await readReadinessFacts(known, now)).toMatchObject({
+        posting_run: { minutes_ago: 270 },
+        posting_trouble: [{ trouble: "billing", days_ago: 2 }],
+      });
+    } finally {
+      await teamTroubleOver();
+      await clearMark(EXECUTE_DUE_MARK);
+      if (before) await setMark(EXECUTE_DUE_MARK, before);
+    }
   });
 
   it("the facts passed in are carried through untouched", async () => {

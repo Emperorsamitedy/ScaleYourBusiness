@@ -33,6 +33,7 @@ export const ONE_BUTTON_REASONS = [
   "foreign",
   "too_much",
   "not_readable",
+  "sandbox",
   "busy",
   "refused",
   "unfinished",

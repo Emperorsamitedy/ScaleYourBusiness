@@ -32,8 +32,10 @@ import type { AppLocale } from "../i18n/locales";
 import { splitLanguageLine, withLanguage } from "../llm/language";
 import { businessLanguage } from "../llm/language-of";
 import type { LimitLlm } from "../proposals/hard-limits";
+import { sameThing } from "../research/market-rules";
 import {
   BRIEF_RULES,
+  type Borrowed,
   type BriefCitation,
   type BriefContent,
   BriefError,
@@ -45,8 +47,10 @@ import {
   type TrendBeat,
   type TrendMeta,
   type TrendVariant,
+  borrowedWords,
   briefUsage,
   gatherBriefSources,
+  isFading,
   NO_LESSONS,
   liveBriefLlm,
   renderBriefPrompt,
@@ -57,7 +61,7 @@ import {
 import { unsupportedClaims } from "./claims";
 import { borrowedIndex, findBorrowings } from "./overlap";
 import type { Shot } from "./shotlist";
-import { TREND_RULES, TREND_SOUNDS, type TrendSound } from "./trend-rules";
+import { HANDLE, LINK, TREND_RULES, TREND_SOUNDS, type TrendSound } from "./trend-rules";
 
 export { TREND_RULES, TREND_SOUNDS, type TrendSound };
 
@@ -115,9 +119,6 @@ const SOUND_WORD: Readonly<Record<TrendSound, string>> = {
   original_audio: "the business's own audio",
   voice_only: "voice and sound effects only, no music",
 };
-
-const LINK = /\bhttps?:\/\/|\bwww\.|\.(com|net|org|io|tv|app|ly)\b/i;
-const HANDLE = /(^|\s)@[\w.]{2,}/;
 
 /** Pure: the team's description of the trend, or every reason it was refused. */
 export function checkTrendInput(
@@ -263,9 +264,7 @@ export function checkTrendBrief(
       reasons.push(`${where} has a link or an @handle: name no account, creator or site`);
     }
     for (const b of findBorrowings(t, borrowed)) {
-      reasons.push(
-        `${where} repeats "${b.phrase}" from another business's ad (${nameOf(b.ref)}): say it in the owner's own words`,
-      );
+      reasons.push(`${where} ${borrowedWords(b.phrase, b.ref, nameOf(b.ref))}`);
     }
     return t;
   };
@@ -280,6 +279,7 @@ export function checkTrendBrief(
       const s = byId.get(id);
       if (!s) reasons.push(`${where} cites ${id}, which is not a source`);
       else out.push({ id: s.id, kind: s.kind, ref: s.ref });
+      if (isFading(s)) reasons.push(`${where} builds on ${id}, which is fading: find another idea`);
     }
     return out;
   };
@@ -471,6 +471,31 @@ export function checkTrendBrief(
 
 /* ── writing one ── */
 
+/**
+ * Pure: the texts a trend brief may not copy. "Use this" puts a market item's
+ * own words in the form, and the brief is asked to make exactly that one, so
+ * that one item is left out: the one of that name, or else the one the form
+ * shares the longest run of words with. An ad's words, and every other item's,
+ * stay another's.
+ */
+export function othersWords(
+  borrowed: readonly Borrowed[],
+  trend: { name: string; format: string },
+): Borrowed[] {
+  const shared = (b: Borrowed): number =>
+    Math.max(
+      0,
+      ...findBorrowings(`${trend.name}. ${trend.format}`, borrowedIndex([b])).map(
+        (f) => f.phrase.split(" ").length,
+      ),
+    );
+  const items = borrowed.filter((b) => b.name !== undefined);
+  const asked =
+    items.find((b) => sameThing(b.name!, trend.name)) ??
+    items.filter((b) => shared(b) > 0).sort((a, b) => shared(b) - shared(a))[0];
+  return borrowed.filter((b) => b !== asked);
+}
+
 export interface WriteTrendBriefArgs {
   profileId: string;
   accountId: string;
@@ -491,7 +516,7 @@ export async function writeTrendBrief(args: WriteTrendBriefArgs): Promise<BriefR
   const gathered = await gatherBriefSources(
     args.profileId,
     { label: `Trend: ${trend.name}` },
-    args.limitLlm ? { limitLlm: args.limitLlm } : {},
+    { now, ...(args.limitLlm ? { limitLlm: args.limitLlm } : {}) },
   );
   if (!gathered.sources.some((s) => s.kind === "fact")) {
     throw new BriefError(
@@ -499,7 +524,7 @@ export async function writeTrendBrief(args: WriteTrendBriefArgs): Promise<BriefR
     );
   }
   gathered.sources.push(trendSource(trend));
-  const index = borrowedIndex(gathered.borrowed);
+  const index = borrowedIndex(othersWords(gathered.borrowed, trend));
   return writeCheckedBrief({
     profileId: args.profileId,
     accountId: args.accountId,

@@ -66,7 +66,7 @@ import type { StyleFollowed } from "../../lib/style/rules";
 import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
-import { askedOpen } from "../../lib/nav/new-tab";
+import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { rangeOf } from "../../lib/i18n/range";
 import { intlTag } from "../../lib/i18n/locales";
@@ -95,6 +95,7 @@ import {
   publishLine,
   stateWord,
   tileMedia,
+  withdrawAsk,
   CALL_CONTINUES,
   CALL_TONE,
   WINNER_MIN_BASELINE,
@@ -156,6 +157,8 @@ interface ContentItem {
   platform_url: string | null;
   published_at: string | null;
   publish_proposal_id: string | null;
+  /** Whether its run kept an undo; false = the screen says where it is taken down. */
+  can_withdraw?: boolean;
   /** Its id at the posting service, when it went out that way. */
   publish_attempt?: { service_post_id?: string } | null;
   last_error: string | null;
@@ -206,6 +209,8 @@ type State =
       videoCalls: Record<string, VideoCallLike>;
       /** D108: where the buyers are and the clock posts are planned on. */
       market: MarketView | null;
+      /** TASKS-TEDI 160: video ideas rising this week; null when there is nothing to say. */
+      moving: { rising: number; where: "trade" | "general" } | null;
       /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
       adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
@@ -420,6 +425,7 @@ export function ContentScreen() {
       performance?: Record<string, PerformanceLike>;
       video_calls?: Record<string, VideoCallLike>;
       market?: MarketView | null;
+      moving?: { rising: number; where: "trade" | "general" } | null;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -456,6 +462,7 @@ export function ContentScreen() {
       performance: content.performance ?? {},
       videoCalls: content.video_calls ?? {},
       market: content.market ?? null,
+      moving: content.moving ?? null,
       adCountry: cur.phase === "ready" ? cur.adCountry : "",
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
@@ -750,6 +757,14 @@ export function ContentScreen() {
       {s.notice && (
         <p className="ct-notice" aria-live="polite">
           {s.notice}
+        </p>
+      )}
+
+      {s.moving && (
+        <p className="ct-moving">
+          <Link href={openAt("/studio", { focus: "st-moving" })}>
+            {tr(`moving.${s.moving.where}`, { count: s.moving.rising })}
+          </Link>
         </p>
       )}
 
@@ -1231,7 +1246,7 @@ export function ContentScreen() {
               })()}
               {open.status === "published" && s.confirmWithdraw === open.id && (
                 <p className="ct-why">
-                  {tr("withdraw.confirm", { platform: platformWord(open.platform, tr) })}
+                  {tr(withdrawAsk(open), { platform: platformWord(open.platform, tr) })}
                 </p>
               )}
               <div className="ct-actions">

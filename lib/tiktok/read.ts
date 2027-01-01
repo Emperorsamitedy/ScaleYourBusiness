@@ -213,6 +213,36 @@ export function aggregateTikTok(
   return out;
 }
 
+export interface TikTokAdvertiser {
+  id: string;
+  name: string;
+  currency: string;
+}
+
+/** The ad accounts TikTok describes with a name and a currency, in the order asked. */
+export async function describeAdvertisers(
+  ctx: TikTokContext,
+  token: string,
+  ids: readonly string[],
+  accountId: string | null = null,
+): Promise<TikTokAdvertiser[]> {
+  const data = await tiktokRead(ctx, "advertiser_info", {
+    token,
+    query: { advertiser_ids: [...ids], fields: ["advertiser_id", "name", "currency", "timezone"] },
+    account_id: accountId,
+  });
+  const list = Array.isArray(data["list"]) ? data["list"] : [];
+  const found = new Map<string, TikTokAdvertiser>();
+  for (const item of list) {
+    const a = (item ?? {}) as Record<string, unknown>;
+    const id = String(a["advertiser_id"] ?? "");
+    const currency = typeof a["currency"] === "string" ? a["currency"].toUpperCase() : "";
+    const name = typeof a["name"] === "string" ? a["name"].trim().slice(0, 200) : "";
+    if (/^[A-Z]{3}$/.test(currency)) found.set(id, { id, name: name === "" ? id : name, currency });
+  }
+  return ids.flatMap((id) => found.get(id) ?? []);
+}
+
 /** Each ad account's currency, from TikTok's advertiser info. */
 export async function readAdvertiserCurrencies(
   ctx: TikTokContext,
@@ -220,19 +250,8 @@ export async function readAdvertiserCurrencies(
   accountId: string | null = null,
 ): Promise<Map<string, string>> {
   const ids = cred.advertiser_ids.slice(0, TIKTOK_MAX_ADVERTISERS);
-  const data = await tiktokRead(ctx, "advertiser_info", {
-    token: cred.access_token,
-    query: { advertiser_ids: ids, fields: ["advertiser_id", "name", "currency", "timezone"] },
-    account_id: accountId,
-  });
-  const list = Array.isArray(data["list"]) ? data["list"] : [];
-  const out = new Map<string, string>();
-  for (const item of list) {
-    const a = (item ?? {}) as Record<string, unknown>;
-    const id = String(a["advertiser_id"] ?? "");
-    const currency = typeof a["currency"] === "string" ? a["currency"].toUpperCase() : "";
-    if (ids.includes(id) && /^[A-Z]{3}$/.test(currency)) out.set(id, currency);
-  }
+  const described = await describeAdvertisers(ctx, cred.access_token, ids, accountId);
+  const out = new Map(described.map((a) => [a.id, a.currency]));
   for (const id of ids) {
     if (!out.has(id)) {
       throw new TikTokReadError(`tiktok: ad account ${id} didn't report its currency`);

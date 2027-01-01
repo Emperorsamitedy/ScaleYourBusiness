@@ -1842,7 +1842,7 @@ function publishProvider(
     const current = p.platform === "facebook" ? cred.page_id : cred.ig_user_id;
     if (current !== p.target_id) {
       throw new PublishError(
-        `You approved this for ${PLATFORM_LABEL[p.platform]} account ${p.target_id}, but ${variant.connection} now points at ${current ?? "none"}. Nothing was sent; it needs approving again.`,
+        `You approved this for a different ${PLATFORM_LABEL[p.platform]} account than the one connected now. Nothing was sent; it needs approving again.`,
       );
     }
     return cred;
@@ -2639,10 +2639,16 @@ export interface AdsBackend {
    * it (rule 13): the new ops refuse until the owner reconnects.
    */
   consentCurrent(accountId: string): Promise<boolean>;
-  /** The Page (and Instagram account) the ad runs as: the publish connection's asset ids, never its token. */
+  /**
+   * The Page (and Instagram account) the ad runs as: asset ids, never a token.
+   * `via` when the Page is held through the posting service: ScaleX has no
+   * word from Meta that this ad account may use it, so Meta is asked first.
+   */
   adIdentity(
     accountId: string,
-  ): Promise<{ page_id: string; ig_user_id: string | null } | { refused: string }>;
+  ): Promise<
+    { page_id: string; ig_user_id: string | null; via?: "posting_service" } | { refused: string }
+  >;
   /** The item still hashes to what the owner approved (caption as it goes out, and its media). */
   itemAsApproved(profileId: string, itemId: string, approvedHash: string): Promise<boolean>;
   /** The build's journal for this execution — created on first read, kept for ever. */
@@ -3030,6 +3036,10 @@ function logAdChange(event: Record<string, unknown>): void {
   console.log(JSON.stringify({ event: "ad_change", ...event }));
 }
 
+/** Meta won't let this ad account advertise as a Page held through the posting service. */
+export const AD_PAGE_REFUSED =
+  "Meta didn't let this ad run as your Facebook Page. Nothing was created. On Connected platforms, open Facebook, press Connect without Zernio and sign in there. Then make the ad again.";
+
 /** A Meta refusal as the owner reads it, for an ad change. */
 function adRefusal(failure: MetaFailure, dryRun: boolean): AdChangeError {
   if (dryRun && failure.kind === "unknown") {
@@ -3207,18 +3217,31 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
     noDryRun?: boolean;
   }
 
+  type AdWrite =
+    | "campaign_update"
+    | "campaign_create"
+    | "adset_create"
+    | "adset_update"
+    | "adcreative_create"
+    | "ad_create"
+    | "ad_update"
+    | "advideo_upload";
+
+  /** The one place a dry run is sent: Meta checks the call and changes nothing. */
+  async function dryRun(
+    run: Run,
+    which: AdWrite,
+    ids: Readonly<Record<string, string>>,
+    fields: Record<string, string>,
+    reach: string,
+  ): Promise<void> {
+    await call(run, which, ids, { ...fields, execution_options: VALIDATE_ONLY }, reach);
+  }
+
   /** The identical call with validate_only first, refused on any error before anything changes. */
   async function validatedWrite(
     run: Run,
-    which:
-      | "campaign_update"
-      | "campaign_create"
-      | "adset_create"
-      | "adset_update"
-      | "adcreative_create"
-      | "ad_create"
-      | "ad_update"
-      | "advideo_upload",
+    which: AdWrite,
     ids: Readonly<Record<string, string>>,
     fields: Record<string, string>,
     reach: string,
@@ -3227,7 +3250,7 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
     const once = opts.once ?? which === "campaign_create";
     if (!opts.noDryRun) {
       try {
-        await call(run, which, ids, { ...fields, execution_options: VALIDATE_ONLY }, reach);
+        await dryRun(run, which, ids, fields, reach);
       } catch (error) {
         // A refused sign-in pauses the connection (P3-24b): passed up as it is.
         if (error instanceof MetaRequestError && !pausesConnection(error.failure)) {
@@ -3407,7 +3430,7 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
       (p.ig_user_id !== null && identity.ig_user_id !== p.ig_user_id)
     ) {
       throw new AdChangeError(
-        "The Meta publishing connection no longer points at the Page or Instagram account you approved this ad for. Nothing was created; it needs approving again.",
+        "Facebook is connected to a different Page or Instagram account than the one you approved this ad for. Nothing was created; it needs approving again.",
       );
     }
     const targeting = targetingViolation(p.special_ad_categories, p.targeting);
@@ -3463,6 +3486,44 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
     const matches = listData(body).filter((r) => r[field] === name);
     if (matches.length !== 1) return null;
     return stringId(matches[0]!, "id");
+  }
+
+  /**
+   * TASKS-TEDI 159: a Page held through the posting service, asked of Meta
+   * before the first create. Meta's own dry run of the creative says whether
+   * this ad account may advertise as it; the words and the link are the
+   * approved ones, and nothing is made. A Page from Meta's own sign-in was
+   * checked when it was connected, so it isn't asked again.
+   */
+  async function pageTaken(run: Run, p: AdRunParams, reach: string): Promise<void> {
+    const identity = await run.b.adIdentity(run.account_id);
+    if ("refused" in identity || identity.via !== "posting_service") return;
+    const story = { page_id: p.page_id, link_data: { link: p.link, message: p.caption } };
+    try {
+      await dryRun(
+        run,
+        "adcreative_create",
+        { ad_account_id: run.cred.ad_account_id as string },
+        {
+          name: adObjectName(p.name, "creative", p.build_tag),
+          object_story_spec: JSON.stringify(story),
+        },
+        reach,
+      );
+    } catch (error) {
+      if (!(error instanceof MetaRequestError) || pausesConnection(error.failure)) throw error;
+      const { kind } = error.failure;
+      if (kind !== "permission" && kind !== "unknown") throw adRefusal(error.failure, true);
+      logAdChange({
+        account_id: run.account_id,
+        op: AD_STEP_OP.creative,
+        phase: "page_check",
+        outcome: "refused",
+        code: error.failure.code,
+        subcode: error.failure.subcode,
+      });
+      throw new AdChangeError(AD_PAGE_REFUSED);
+    }
   }
 
   /**
@@ -3558,6 +3619,9 @@ function adsProvider(ctx: Context, loadBackend: () => Promise<AdsBackend>): Exec
       });
       return id;
     };
+
+    // Before the first create, so a Page Meta won't take leaves nothing behind.
+    if (!steps.campaign) await pageTaken(run, p, reach);
 
     const campaignId = await ensure("campaign", (name, beforeWrite, noAnswer) =>
       validatedWrite(

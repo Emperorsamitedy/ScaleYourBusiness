@@ -53,6 +53,8 @@ export const PUBLIC: Record<string, string> = {
   "cron/faq-cluster/route.ts": "Vercel cron, CRON_SECRET",
   "cron/fx-rates/route.ts": "Vercel cron, CRON_SECRET (the multi-market spec §A.3's ECB rates)",
   "cron/close-measurements/route.ts": "Vercel cron, CRON_SECRET (architecture v2 steps 5–6)",
+  "cron/market-read/route.ts":
+    "Vercel cron, CRON_SECRET (what is moving in short video; its rows name no business)",
   "cron/ledger-head/route.ts": "Vercel cron, CRON_SECRET (the v1 spec §3.5's daily chain head)",
   "cron/push-held/route.ts": "Vercel cron, CRON_SECRET (idea 53's held phone alerts)",
   "cron/render-footage/route.ts": "Vercel cron, CRON_SECRET",
@@ -81,6 +83,7 @@ export const PUBLIC: Record<string, string> = {
   "ops/campaign-review/route.ts": "operator panel, OPS_KEY",
   "ops/law-review/route.ts": "operator panel, OPS_KEY",
   "ops/test-store/route.ts": "operator panel, OPS_KEY",
+  "ops/feature-request/route.ts": "operator panel, OPS_KEY",
   "ops/compliance-matrix/route.ts": "operator panel, OPS_KEY (the v1 spec §9.2's country matrix)",
   "phone/voice/route.ts": "Twilio voice webhook, X-Twilio-Signature (P6-02)",
   "phone/recording/route.ts": "Twilio recording status callback, X-Twilio-Signature (P6-08)",

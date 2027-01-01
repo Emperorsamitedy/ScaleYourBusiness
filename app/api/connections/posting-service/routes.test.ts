@@ -181,6 +181,44 @@ describe("the press", () => {
   });
 });
 
+describe("coming back as someone who may not give the permission", () => {
+  it("connects nothing, takes the account off again, and the press is spent", async () => {
+    const b = await serviceBusiness(service);
+    await signIn(b);
+    const gone = await press(GOOD);
+    const [pair = ""] = gone.headers.getSetCookie().join("\n").split(";");
+    service.finishSignIn();
+    const sent = service.sent("POST", "/connections")[0]!.body as { redirectUrl: string };
+    const state = new URL(sent.redirectUrl).searchParams.get(STATE_PARAM)!;
+    const back = () => {
+      jar.set(pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1));
+      return callback.GET(new NextRequest(`${at("/callback")}?${STATE_PARAM}=${state}`));
+    };
+    await signIn(b, "manager");
+    expect(["owner_only", "foreign"]).toContain(reasonOf(await back()));
+    expect(service.accounts).toHaveLength(0);
+    await signIn(b);
+    expect(reasonOf(await back())).toBe("start_again");
+  });
+});
+
+describe("without the key", () => {
+  it("what is held is still shown and can be disconnected; nothing else is there", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const none = await serviceBusiness(service);
+    put("ZERNIO_API_KEY", undefined);
+    await signIn(none);
+    expect((await base.GET()).status).toBe(404);
+    expect((await press(GOOD)).status).toBe(404);
+    await signIn(b);
+    expect(await (await base.GET()).json()).toMatchObject({ cards: [{ state: "not_working" }] });
+    const id = b.connected.instagram!.connection_id;
+    // Posting ends here at once; the service is asked when the key is back.
+    expect(await (await remove(base.DELETE, id)).json()).toMatchObject({ removed: false });
+    expect(await statusOf(id)).toBe("disconnected");
+  });
+});
+
 describe("a business the service isn't open to", () => {
   it("finds no such route, and nothing is asked of the service", async () => {
     put("POSTING_SERVICE_OPEN_TO", undefined);

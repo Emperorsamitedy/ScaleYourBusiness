@@ -41,15 +41,15 @@ export function CardState({
   locale: AppLocale;
 }) {
   const { t } = useCn("connections.write");
+  const { t: ts } = useCn("connections.status");
   const { t: tc } = useCn("connections.card");
   if (held === null) return <p className="cn-wp-state">{none ?? t("notGranted")}</p>;
-  const word = t.has(`status.${held.status}`) ? t(`status.${held.status}`) : held.status;
   return (
     <p className="cn-wp-state">
       {held.status === "connected" ? (
-        <LiveWord>{word}</LiveWord>
+        <LiveWord>{ts("connected")}</LiveWord>
       ) : (
-        <span className="word alarm cn-stopped">{word}</span>
+        <span className="word alarm cn-stopped">{ts("needsFixing")}</span>
       )}{" "}
       <span>{tc("since", { day: storedDay(held.created_at, locale) })}</span>
     </p>

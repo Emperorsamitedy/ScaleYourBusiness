@@ -2,7 +2,8 @@
 
 // Grow · Creative studio — Phase 3 Session K (P3-50, P3-51), in the owner's
 // order (D110). Top to bottom: what the next video is about (a trend's form is
-// folded under it); then the creative brief, each hook led by the moment the
+// folded under it); then what is moving in short video now (TASKS-TEDI 160,
+// ./MovingNow), which fills that form; then the creative brief, each hook led by the moment the
 // video shows, with its script, shots and citations folded, and "Make this",
 // which puts a shot-list PROPOSAL in the approval queue; then AI video; and
 // last the trade's longest-running ads from Meta's Ad Library, headed "by
@@ -22,6 +23,7 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import type { BriefCitation, BriefRead, BriefSource } from "../../lib/content/brief";
 import type { StudioVideoView } from "../../lib/content/candidates";
+import type { MarketMovingView, MarketSeen } from "../../lib/research/market";
 import type { NicheView } from "../../lib/research/niche";
 import { TREND_RULES, TREND_SOUNDS } from "../../lib/content/trend-rules";
 import { channelWord, disclosureWords, itemTitle } from "../../lib/content/shown-words";
@@ -36,6 +38,7 @@ import { InPlaceLink } from "../ui/InPlaceLink";
 import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { followedWords } from "../style/followed";
 import type { Tr } from "../../lib/i18n/tr";
+import { MovingNow, type MovingNotice } from "./MovingNow";
 import {
   canPick,
   candidateStateWord,
@@ -89,6 +92,16 @@ interface StudioData {
   slot: { id: string; date: string; channel_label: string } | null;
   /** P6-03: AI video for the briefs' shot lists. */
   video: StudioVideoView;
+  /** TASKS-TEDI 160: what is moving in short video, from the last read; null when it couldn't be read. */
+  moving: MarketMovingView | null;
+}
+
+/** What "Use this" puts in the trend form, for the person to read and send. */
+interface TrendStart {
+  name: string;
+  format: string;
+  /** Blank when no page gives the day: it is theirs to say. */
+  first_seen: string;
 }
 
 /** The server's error sentence (English, L-4), or the screen's own when there is none. */
@@ -194,7 +207,7 @@ function NicheAds({
   return (
     <SheetCard
       title={tr("niche.label")}
-      meta={tr("niche.ranked", { day: dayText(read.read_at, locale) })}
+      meta={tr("niche.ranked", { day: dayText(read.read_at, locale), days: read.age_days })}
       foot={searched}
     >
       {niche.last_failure && (
@@ -405,6 +418,7 @@ function BriefCard({
               </li>
             ))}
           </ol>
+          {brief.rules > 0 && <p>{tr("brief.rules", { count: brief.rules })}</p>}
         </details>
       }
     >
@@ -489,16 +503,25 @@ function BriefCard({
 function TrendForm({
   data,
   busy,
+  start,
   onWrite,
 }: {
   data: StudioData;
   busy: boolean;
+  start: TrendStart | null;
   onWrite: (trend: { name: string; format: string; first_seen: string; sound: string }) => void;
 }) {
   const { tr } = useTr("studio");
-  const [name, setName] = useState("");
-  const [format, setFormat] = useState("");
-  const [firstSeen, setFirstSeen] = useState(() => new Date().toISOString().slice(0, 10));
+  const [name, setName] = useState(start?.name ?? "");
+  const [format, setFormat] = useState(start?.format ?? "");
+  const [firstSeen, setFirstSeen] = useState(
+    () => start?.first_seen ?? new Date().toISOString().slice(0, 10),
+  );
+  // Filled from the list below it: the eye and the keyboard go to what was filled.
+  const nameBox = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (start) nameBox.current?.focus();
+  }, [start]);
   const [sound, setSound] = useState<string>(TREND_SOUNDS[0]);
   // TB-4: Instagram's trending music, read only when asked, never stored.
   const [audio, setAudio] = useState<TrendingAudioView | "loading" | null>(null);
@@ -538,6 +561,7 @@ function TrendForm({
       <label>
         <span>{tr("trend.name")}</span>
         <input
+          ref={nameBox}
           value={name}
           onChange={(e) => setName(e.target.value)}
           maxLength={TREND_RULES.max_name_chars}
@@ -819,6 +843,9 @@ export function StudioScreen() {
   const [videoBusy, setVideoBusy] = useState<string | null>(null);
   const [notice, setNotice] = useState<ReactNode>(null);
   const [shown, setShown] = useState<string | null>(null);
+  const [looking, setLooking] = useState(false);
+  const [movingNotice, setMovingNotice] = useState<MovingNotice>(null);
+  const [trendStart, setTrendStart] = useState<{ n: number; from: TrendStart } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -886,6 +913,29 @@ export function StudioScreen() {
     setReading(false);
     await load();
   };
+
+  /** TASKS-TEDI 160: look at what is moving. The answer is that part of the screen alone. */
+  const lookAtMarket = async (again: boolean) => {
+    setLooking(true);
+    setMovingNotice(null);
+    const res = await post({ action: "market", again });
+    if (res.ok) {
+      const out = (await res.json()) as {
+        moving: MarketMovingView;
+        wait: MovingNotice;
+        failed: boolean;
+        read: boolean;
+      };
+      setData((d) => d && { ...d, moving: out.moving });
+      setMovingNotice(out.failed ? "error" : out.read ? null : out.wait);
+    } else setMovingNotice("error");
+    setLooking(false);
+  };
+  const takeTrend = (i: MarketSeen) =>
+    setTrendStart((t) => ({
+      n: (t?.n ?? 0) + 1,
+      from: { name: i.name, format: i.how, first_seen: i.first_seen ?? "" },
+    }));
 
   const write = async (campaign: string, goalId: string) => {
     setWriting(true);
@@ -1040,11 +1090,17 @@ export function StudioScreen() {
         )}
         <BriefForm data={data} busy={writing} onWrite={write} />
         <Fold
+          key={trendStart?.n ?? 0}
           label={tr("trend.title")}
           className="st-trend"
-          open={studioLink(window.location.search).trend}
+          open={trendStart !== null || studioLink(window.location.search).trend}
         >
-          <TrendForm data={data} busy={writing} onWrite={(t) => void writeTrend(t)} />
+          <TrendForm
+            data={data}
+            busy={writing}
+            start={trendStart?.from ?? null}
+            onWrite={(t) => void writeTrend(t)}
+          />
         </Fold>
         {data.briefs.length > 1 && (
           <p className="st-note">
@@ -1065,6 +1121,15 @@ export function StudioScreen() {
           </p>
         )}
       </SheetCard>
+      {data.moving && (
+        <MovingNow
+          moving={data.moving}
+          busy={looking}
+          notice={movingNotice}
+          onLook={(again) => void lookAtMarket(again)}
+          onUse={takeTrend}
+        />
+      )}
       {brief && (
         <BriefCard
           brief={brief}

@@ -53,7 +53,7 @@ interface Said {
 
 /** Ending the service's sign-in: asked once, then done, and said in words. */
 function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
-  const { t } = useCn("connections.posting");
+  const { t, locale } = useCn("connections.posting");
   const { t: ti } = useCn("connections.instagram");
   const said = useSaid();
   const [asking, setAsking] = useState(false);
@@ -82,6 +82,7 @@ function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
       const payload = (await res.json().catch(() => null)) as {
         error?: unknown;
         removed?: unknown;
+        asked_again?: unknown;
       } | null;
       if (!res.ok) {
         const text =
@@ -91,8 +92,13 @@ function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
       }
       setAsking(false);
       // Ended here either way; the second says the service still has to confirm it.
-      const text = t(payload?.removed === false ? "disconnecting" : "disconnected", { platform });
-      setOutcome({ ok: true, text });
+      const how = payload?.removed === false ? "disconnecting" : "disconnected";
+      const text = t(`${how}.${card.platform}`, { platform });
+      const again = typeof payload?.asked_again === "number" ? payload.asked_again : 0;
+      setOutcome({
+        ok: true,
+        text: joinSentences([text, again > 0 ? t("askedAgain", { count: again }) : ""], locale),
+      });
       await onChanged();
     } catch {
       setOutcome({ ok: false, text: ti("unreachable") });
@@ -169,6 +175,8 @@ export function PostingLeftover({
   const { t } = useCn("connections.posting");
   const { acts, outcome } = useDisconnect(card, onChanged);
   if (card.connection_id === null && outcome === null) return null;
+  // What ends with it, said before the button.
+  const { waiting = 0, can_come_down = 0 } = card.leftover ?? {};
   return (
     <div className="cn-part">
       {card.connection_id !== null && (
@@ -176,6 +184,10 @@ export function PostingLeftover({
           <p className="cn-change-line">
             {t("leftover", { platform: POSTING_NAME[card.platform] })}
           </p>
+          {waiting > 0 && <p className="cn-note">{t("leftoverWaiting", { count: waiting })}</p>}
+          {can_come_down > 0 && (
+            <p className="cn-note">{t("leftoverDown", { count: can_come_down })}</p>
+          )}
           {acts}
         </>
       )}
@@ -213,7 +225,9 @@ export function PostingServiceSection({
   const status = serviceStatus(card);
   const held =
     status === null ? null : { status, created_at: card.connected_at ?? new Date().toISOString() };
-  const grantable = status !== "connected";
+  // Nothing to press while the service itself is out: a new sign-in wouldn't help.
+  const notWorking = card.state === "not_working";
+  const grantable = status !== "connected" && !notWorking;
 
   /** Said once, about the sign-in that just came back. */
   const [back] = useState<(Said & { fix: FixPoint | null }) | null>(() => {
@@ -235,7 +249,7 @@ export function PostingServiceSection({
     }
     return {
       ok: false,
-      text: t(postingReasonKey(came.reason, platform), { platform: name }),
+      text: t(postingReasonKey(came.reason, platform, who), { platform: name, who: who ?? "" }),
       fix: postingReasonPoint(came.reason, platform),
     };
   });
@@ -348,6 +362,7 @@ export function PostingServiceSection({
                 {status === "connected" && !realPostingOn && (
                   <p className="cn-note">{t("waits")}</p>
                 )}
+                {notWorking && <p className="cn-note">{t("notWorking", { platform: name })}</p>}
                 {card.trouble !== null && (
                   <div className="cn-wrong">
                     <Refusal

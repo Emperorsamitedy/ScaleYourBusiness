@@ -1,7 +1,6 @@
 // The "you said you use this" reminders (TASKS-TEDI item 26): only for what
-// the person named, what can be connected here and is not, and never again
-// once put away. The table is held to the question bank and to the
-// connection registries, so a code or a connector that goes is noticed.
+// the list on Getting started says is left to connect, and never again once
+// put away. The table is held to that list and to the rows /connections draws.
 
 import "dotenv/config";
 import { readFileSync, readdirSync } from "node:fs";
@@ -15,60 +14,32 @@ import {
   connections,
   fieldRecords,
 } from "../../db/schema";
-import { isExecutionProviderId } from "../execution/scopes";
-import type { NamedPlatform } from "./named-tools";
+import { sectionOfFieldKey } from "../profile/sections";
 import {
-  ANSWER_CODES,
-  CHANNEL_PLATFORM,
   NAMED_PLATFORMS,
   PLATFORMS,
-  TOOLS_FIELD,
   connectReminders,
-  namedIn,
+  isNamedPlatform,
+  placeOf,
   putReminderAway,
   remindersFor,
 } from "./named-tools";
-import { sectionOfFieldKey } from "../profile/sections";
-import { SCOPE_REGISTRY } from "./scopes";
+import type { WantedPlatform } from "./wanted";
 import { isWantedId } from "./wanted";
-import { WANTED_CODES } from "./wanted-names";
 import { readWanted, setNeeded } from "./wanted-read";
 
-const bank = JSON.parse(readFileSync("specs/question-bank-v1.json", "utf8")) as {
-  vocabularies: Record<string, string[]>;
-  questions: { writes_to: string; input: { vocabulary_id?: string } }[];
-  entity_schemas: Record<string, { fields: { key: string; input: { vocabulary_id?: string } }[] }>;
-};
-
 describe("the table", () => {
-  it("names only codes the bank has, on the fields that hold them", () => {
-    for (const [field, { vocabulary, codes }] of Object.entries(ANSWER_CODES)) {
-      const held =
-        field === CHANNEL_PLATFORM
-          ? bank.entity_schemas.channel?.fields.find((f) => f.key === "platform")?.input
-          : bank.questions.find((q) => q.writes_to === field)?.input;
-      expect(held?.vocabulary_id, field).toBe(vocabulary);
-      for (const code of Object.keys(codes)) {
-        expect(bank.vocabularies[vocabulary], `${field}: ${code}`).toContain(code);
-      }
-    }
-    expect(bank.questions.some((q) => q.writes_to === TOOLS_FIELD)).toBe(true);
-  });
-
   // The list on Getting started and /connections (wanted.ts) and these reminders say one thing.
-  it("is known, by the same id for the same code, to the list of platforms to connect", () => {
-    for (const p of NAMED_PLATFORMS) expect(isWantedId(p), p).toBe(true);
-    for (const [field, { codes }] of Object.entries(ANSWER_CODES)) {
-      expect(WANTED_CODES[field]?.codes, field).toMatchObject(codes);
+  it("is known by the same id to the list of platforms to connect", () => {
+    for (const p of NAMED_PLATFORMS) {
+      expect(isWantedId(p), p).toBe(true);
+      expect(isNamedPlatform(p), p).toBe(true);
     }
+    expect(isNamedPlatform("etsy")).toBe(false);
   });
 
-  it("names only connections that exist, each with its own place on Connections", () => {
+  it("has each platform's own place on Connections", () => {
     for (const p of NAMED_PLATFORMS) {
-      expect(PLATFORMS[p].providers.length).toBeGreaterThan(0);
-      for (const id of PLATFORMS[p].providers) {
-        expect(Object.hasOwn(SCOPE_REGISTRY, id) || isExecutionProviderId(id), id).toBe(true);
-      }
       expect(PLATFORMS[p].href()).toMatch(/^\/connections\?tab=(read|write)&focus=cn-/);
     }
   });
@@ -84,7 +55,7 @@ describe("the table", () => {
     for (const p of NAMED_PLATFORMS) {
       const place = new URLSearchParams(PLATFORMS[p].href().split("?")[1]).get("focus") ?? "";
       if (place.startsWith("cn-src-")) {
-        expect(PLATFORMS[p].providers as readonly string[]).toContain(place.slice(7));
+        expect(place.slice(7)).toBe(p);
       } else {
         // Once: the page goes to the first one it finds. A card drawn per group names its id in code.
         const ids = drawn.match(new RegExp(`(?<!labelledby=)"${place}"`, "g")) ?? [];
@@ -94,120 +65,45 @@ describe("the table", () => {
   });
 });
 
-describe("what an answer names", () => {
-  it("reads codes as the intake stores them, and the two written answers by name", () => {
+describe("who is reminded about what", () => {
+  const list = (...of: [string, WantedPlatform["state"]][]) =>
+    of.map(([id, state]) => ({ id, state }));
+  const platforms = (...i: Parameters<typeof remindersFor>) =>
+    remindersFor(...i).map((r) => r.platform);
+
+  it("reminds about what is left to connect, Google reviews too", () => {
+    const wanted = list(["shopify", "to_connect"], ["google_business_reviews", "to_connect"]);
+    expect(platforms(wanted, new Set())).toEqual(["shopify", "google_business_reviews"]);
+    expect(platforms(wanted, new Set(["google_business_reviews"]))).toEqual(["shopify"]);
+  });
+
+  it("never about what is connected, needs fixing, can't be connected or isn't needed", () => {
     expect(
-      namedIn("presence.platforms", [{ code: "shopify" }, { code: "instagram_shop" }]),
-    ).toEqual(["shopify", "instagram"]);
-    expect(namedIn("revenue.payment.provider", { code: "stripe" })).toEqual(["stripe"]);
-    expect(namedIn("channels.3f2a.platform", "tiktok")).toEqual(["tiktok"]);
-    expect(namedIn("marketing.social_accounts", "insta @fernhill, and a facebook page")).toEqual([
-      "instagram",
-      "facebook",
-    ]);
-    expect(namedIn(TOOLS_FIELD, "Stripe, Google Analytics and a spreadsheet")).toEqual([
-      "stripe",
-      "ga4",
-    ]);
-  });
-
-  it("leaves out what the answer says is not used, no longer used or not used yet", () => {
-    const social = (said: string) => namedIn("marketing.social_accounts", said);
-    const tools = (said: string) => namedIn(TOOLS_FIELD, said);
-    for (const [said, used] of [
-      ["We don't have Instagram, only Facebook", ["facebook"]],
-      ["Nincs Instagramunk, csak Facebook", ["facebook"]],
-      ["nincs instagramunk csak facebook", ["facebook"]],
-      ["none, no tiktok", []],
-      ["We don't have Instagram, Facebook or TikTok", []],
-      ["Sem Instagram, sem Facebook", []],
-      ["Se Instagram, se TikTok", []],
-      ["Facebook van, Instagram nincs", ["facebook"]],
-      ["Instagram nincs, Facebook van", ["facebook"]],
-      ["Instagram: nincs. Facebook: Fernhill Kerámia", ["facebook"]],
-      ["TikTok nélkül, Facebook és Instagram: @fernhill", ["instagram", "facebook"]],
-      ["Volt Instagramunk, de már csak a Facebook él", ["facebook"]],
-      ["Kein Instagram, nur Facebook", ["facebook"]],
-      ["Wir haben Facebook, aber kein TikTok", ["facebook"]],
-      ["No tenemos página de Facebook, solo Instagram", ["instagram"]],
-      ["Nous n’avons pas Instagram, seulement Facebook", ["facebook"]],
-      ["Инстаграма нет, только Фейсбук", ["facebook"]],
-      ["没有Instagram，只有Facebook", ["facebook"]],
-      ["Not on TikTok yet, planning it for spring", []],
-    ] as const) {
-      expect(social(said), said).toEqual(used);
-    }
-    for (const [said, used] of [
-      ["We left Shopify last year", []],
-      ["We moved from Shopify to our own site. Stripe for payments", ["stripe"]],
-      ["Shopify and Stripe, we stopped using both", []],
-      ["Tavaly otthagytuk a Shopifyt, most Stripe", []],
-      ["Már nem használunk Shopifyt", []],
-      ["Wir nutzen Shopify nicht mehr", []],
-    ] as const) {
-      expect(tools(said), said).toEqual(used);
-    }
-  });
-
-  it("still counts a name beside a denial of something else", () => {
-    const social = (said: string) => namedIn("marketing.social_accounts", said);
-    for (const [said, used] of [
-      ["Csak Facebook, más nincs", ["facebook"]],
-      ["Just Facebook, nothing else", ["facebook"]],
-      ["Nem csak Facebook, hanem Instagram is", ["instagram", "facebook"]],
-      ["Not only Facebook but Instagram too", ["instagram", "facebook"]],
-      ["instagram.com/no-waste-shop, facebook @not.a.bakery", ["instagram", "facebook"]],
-      ["No website, Instagram @fernhill", ["instagram"]],
-      ["Nuestra página de Facebook se llama Fernhill", ["facebook"]],
-      ["Van Facebook oldalunk és Instagramunk", ["instagram", "facebook"]],
-      ["Есть инстаграм и фейсбук", ["instagram", "facebook"]],
-      ["我们有Instagram和Facebook", ["instagram", "facebook"]],
-    ] as const) {
-      expect(social(said), said).toEqual(used);
-    }
-    expect(namedIn(TOOLS_FIELD, "Shopify-t és a Stripe-ot használjuk")).toEqual([
-      "shopify",
-      "stripe",
-    ]);
-  });
-
-  it("names nothing for what cannot be connected, ordinary words, or another field", () => {
-    expect(namedIn("presence.platforms", [{ code: "etsy" }, { code: "none" }])).toEqual([]);
-    expect(namedIn("revenue.payment.provider", { code: "other", label_raw: "Stripe" })).toEqual([]);
-    expect(namedIn(TOOLS_FIELD, "a square notebook and pinstripe paper")).toEqual([]);
-    expect(namedIn("channels.3f2a.type", "tiktok")).toEqual([]);
-    expect(namedIn("identity.legal_name", "Stripe & Sons")).toEqual([]);
-    expect(namedIn("presence.platforms", null)).toEqual([]);
+      platforms(
+        list(
+          ["shopify", "connected"],
+          ["stripe", "needs_fixing"],
+          ["etsy", "not_yet"],
+          ["square", "not_needed"],
+        ),
+        new Set(),
+      ),
+    ).toEqual([]);
   });
 });
 
-describe("who is reminded about what", () => {
-  const set = (...p: NamedPlatform[]) => new Set<NamedPlatform>(p);
-  const offered = () => true;
-  const platforms = (i: Parameters<typeof remindersFor>[0]) =>
-    remindersFor({ offered, ...i }).map((r) => r.platform);
-
-  it("reminds about what was named and is not connected", () => {
-    const i = { named: set("stripe", "shopify"), held: new Set<string>(), putAway: set() };
-    expect(platforms(i)).toEqual(["shopify", "stripe"]);
-    expect(platforms({ ...i, held: new Set(["shopify"]) })).toEqual(["stripe"]);
+describe("where one is connected or put right", () => {
+  it("is its own sign-in to connect it, and its row to put it right", () => {
+    expect(placeOf({ id: "google_ads", state: "to_connect" })).toBe(PLATFORMS.google_ads.href());
+    expect(placeOf({ id: "google_ads", state: "needs_fixing" })).toBe(
+      "/connections?tab=read&focus=cn-src-google_ads",
+    );
   });
 
-  it("never reminds about what is held, put away, not offered here or not named", () => {
-    const none = new Set<string>();
-    expect(platforms({ named: set(), held: none, putAway: set() })).toEqual([]);
-    expect(platforms({ named: set("stripe"), held: none, putAway: set("stripe") })).toEqual([]);
-    expect(
-      platforms({ named: set("tiktok"), held: none, putAway: set(), offered: () => false }),
-    ).toEqual([]);
-    // Meta's one connection covers both of its socials.
-    expect(
-      platforms({
-        named: set("facebook", "instagram"),
-        held: new Set(["meta_publish"]),
-        putAway: set(),
-      }),
-    ).toEqual([]);
+  it("is nowhere while there is nothing to press", () => {
+    expect(placeOf({ id: "shopify", state: "connected" })).toBeNull();
+    expect(placeOf({ id: "shopify", state: "not_needed" })).toBeNull();
+    expect(placeOf({ id: "etsy", state: "not_yet" })).toBeNull();
   });
 });
 
@@ -241,7 +137,7 @@ describe("one business, from the database", () => {
     });
     await db.insert(fieldRecords).values([
       row("presence.platforms", [{ code: "shopify" }], "owner_input"),
-      row(TOOLS_FIELD, "Stripe for payments", "conversation"),
+      row("tooling.tools", "Stripe for payments", "conversation"),
       // Ads that stopped: nothing to connect, in the bell or on the list.
       row("marketing.ad_platforms", [{ code: "facebook_ads" }], "owner_input"),
       row("marketing.advertising_status", { code: "previously" }, "owner_input"),

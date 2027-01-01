@@ -6,7 +6,7 @@ describe("what the bell lists", () => {
     const items = attentionItems({ pending: 2, needs_reconnect: 1, support_open: 3 });
     expect(items).toEqual([
       { key: "decisions", count: 2, href: "/proposals" },
-      { key: "paused", count: 1, href: "/connections" },
+      { key: "fixing", count: 1, href: "/connections" },
       { key: "support", count: 3, href: "/support" },
     ]);
     expect(attentionCount(items)).toBe(6);
@@ -15,7 +15,7 @@ describe("what the bell lists", () => {
   it("never lists a zero, and lists nothing before the counts have been read", () => {
     expect(attentionItems({ pending: 0, needs_reconnect: 0, support_open: 0 })).toEqual([]);
     expect(attentionItems({ pending: 0, needs_reconnect: 2, support_open: 0 })).toEqual([
-      { key: "paused", count: 2, href: "/connections" },
+      { key: "fixing", count: 2, href: "/connections" },
     ]);
     expect(attentionItems(null)).toEqual([]);
     expect(attentionCount([])).toBe(0);
@@ -91,7 +91,7 @@ describe("the bell's whole list", () => {
 describe("the red light beside a menu item", () => {
   it("is on only where something needs the owner", () => {
     const counts = { ...quiet, needs_reconnect: 1 };
-    expect(needAt(counts, "/connections")).toMatchObject({ key: "paused", count: 1 });
+    expect(needAt(counts, "/connections")).toMatchObject({ key: "fixing", count: 1 });
     expect(needAt(counts, "/proposals")).toBeNull();
     expect(needAt(counts, "/profile")).toBeNull(); // open questions are not urgent
     expect(needAt(null, "/connections")).toBeNull();

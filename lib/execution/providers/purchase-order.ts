@@ -85,7 +85,7 @@ export const PO_HELD = "Waiting for email to be set up.";
 
 const HELD_WHY: Record<NotSentReason, string> = {
   email_not_set_up: "Email isn't set up on ScaleX's sending domain yet.",
-  real_writes_off: "Real sending is switched off until the two-week unattended test completes.",
+  real_writes_off: "Real sending is switched off for now.",
 };
 
 /** Pure: the owner's sentence for a held order, every reason named. */

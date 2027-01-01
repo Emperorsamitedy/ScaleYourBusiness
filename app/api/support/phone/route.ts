@@ -26,7 +26,6 @@ import { logSafeError } from "../../../../lib/core/log-safe";
 import { phoneRecordingKeepDays, twilioEnv, twilioMissing } from "../../../../lib/env";
 import { requestTr } from "../../../../lib/i18n/request-tr";
 import type { Tr } from "../../../../lib/i18n/tr";
-import { STEPS, VOICE_PATH } from "../../../../lib/phone/line";
 import { lineForProfile } from "../../../../lib/phone/settings";
 import { recordingMissing } from "../../../../lib/phone-recording/recordings";
 import {
@@ -77,7 +76,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       if (denied) return denied;
       return NextResponse.json({ turns: await readCall(access.profile_id, callId) });
     }
-    const origin = process.env.APP_URL?.replace(/\/$/, "") || request.nextUrl.origin;
     const [line, calls] = await Promise.all([
       lineForProfile(access.profile_id),
       listCalls(access.profile_id),
@@ -85,10 +83,9 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     // Playing a recording needs a signed-in owner (./recording), never the anonymous interview.
     const sessionRole = roleOf(access.session);
     return NextResponse.json({
-      missing: twilioMissing(),
+      // Yes or no only: what is missing, and the addresses for Twilio, are /ops' to say.
+      configured: twilioMissing().length === 0,
       number: twilioEnv()?.phoneNumber ?? null,
-      voice_url: `${origin}${VOICE_PATH}`,
-      status_url: `${origin}${VOICE_PATH}?step=${STEPS[4]}`,
       line: line
         ? {
             phone_number: line.phone_number,
@@ -96,12 +93,12 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
             handover_number: line.handover_number,
           }
         : null,
-      // P6-08: off by default; what the server lacks before it can be on.
+      // P6-08: off by default, and only where the server can.
       recording: {
         on: line?.record_calls === true,
         changed_at: line?.record_changed_at ?? null,
         keep_days: phoneRecordingKeepDays(),
-        missing: recordingMissing(),
+        available: recordingMissing().length === 0,
         can_play: sessionRole !== null && roleAllows(sessionRole, "phone.recordings"),
       },
       // Decision 2: whether this person reads transcripts, messages and full numbers.

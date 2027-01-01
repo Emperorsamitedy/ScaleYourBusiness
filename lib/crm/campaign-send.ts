@@ -184,7 +184,7 @@ export const GATE_WORDS: Readonly<
   watching: "I'm watching your business, not changing it, so nothing sends until the watch ends.",
   labelled_undoable:
     "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
-  not_connected: "Campaign email isn't connected. Grant it on Connected platforms first.",
+  not_connected: "Campaign email isn't connected. Connect it on Connected platforms first.",
   list_lapsed:
     "This list is more than a week old, so it isn't sent. Anyone still due is on today's list.",
   ladder_off: "Lex only watches campaign email for now. Raise it on What Lex may do first.",
@@ -229,6 +229,11 @@ export function unsubscribeBase(url: string | null): string | null {
   }
 }
 
+/** Whether this server can send campaign email at all: a sending key, and an https address to leave from. */
+export function campaignEmailReady(): boolean {
+  return Boolean(resendApiKey()) && unsubscribeBase(appUrl()) !== null;
+}
+
 /** How a run reads the operator's first-campaign review (tests and the demo seed stand in). */
 export type CampaignReviewLookup = (accountId: string) => Promise<CampaignReviewVerdict>;
 
@@ -265,7 +270,7 @@ async function readinessGates(
   if ((await outboundPosture(proposal.profile_id)) === "disabled") {
     gates.push({ code: "outbound_off", words: GATE_WORDS.outbound_off });
   }
-  if (!resendApiKey() || unsubscribeBase(appUrl()) === null) {
+  if (!campaignEmailReady()) {
     gates.push({ code: "email_not_set_up", words: GATE_WORDS.email_not_set_up });
   }
   const d = draftFacts(await campaignDraftFor(proposal.id));

@@ -171,11 +171,11 @@ describe("a platform the server isn't set up for", () => {
     ...shared,
     label: "Google Ads",
     configured,
-    missing: configured ? [] : ["GOOGLE_ADS_DEVELOPER_TOKEN"],
     access_level: null,
     account: null,
     last_read: null,
     pick: null,
+    pick_error: null,
   });
   const google = (configured: boolean): GoogleView => ({
     ...shared,
@@ -189,17 +189,20 @@ describe("a platform the server isn't set up for", () => {
     location_title: null,
     last_read: null,
     pick: null,
+    pick_error: null,
   });
   const tiktokAds = (configured: boolean): TikTokView => ({
     label: "TikTok Ads",
     configured,
-    missing: configured ? [] : ["TIKTOK_ADS_APP_ID"],
     consent: [],
     scopes: [],
     confirm_phrase: "",
     connection: null,
     advertisers: null,
     last_read: null,
+    pick: null,
+    pick_max: 20,
+    pick_error: null,
   });
   const tiktok = (configured: boolean): TikTokPostingView => ({
     ...shared,
@@ -248,6 +251,83 @@ describe("a platform the server isn't set up for", () => {
     expect(held(true)).not.toContain(change.may.google_business_reviews);
     expect(held(false)).toContain(change.may.google_business_reviews);
     expect(held(false)).not.toContain(G.earlier);
+  });
+
+  it("one that stopped is signed in to again in place; one that works is not asked again", () => {
+    const held = (status: "connected" | "paused" | "failed") => {
+      const connection = {
+        id: "c1",
+        status,
+        granted_scopes: [],
+        last_error: null,
+        location_title: null,
+        account_label: null,
+        created_at: "2026-10-01T10:00:00Z",
+        disconnected_at: null,
+      };
+      return {
+        google_ads: drawn(GoogleAdsSection, {
+          view: { ...gads(true), connection } as unknown as GoogleAdsView,
+          onChanged,
+        }),
+        google: drawn(GoogleBusinessSection, {
+          view: { ...google(true), connection } as unknown as GoogleView,
+          earlier: false,
+          onChanged,
+        }),
+        tiktok_ads: drawn(TikTokAdsSection, {
+          view: { ...tiktokAds(true), connection } as unknown as TikTokView,
+          onChanged,
+        }),
+        tiktok: drawn(TikTokPostingSection, {
+          view: { ...tiktok(true), connection } as unknown as TikTokPostingView,
+          onChanged,
+        }),
+      };
+    };
+    const again = `>${en.connections.write.reconnect}</button>`;
+    for (const status of ["paused", "failed"] as const) {
+      for (const [id, html] of Object.entries(held(status))) expect(html, id).toContain(again);
+    }
+    for (const [id, html] of Object.entries(held("connected"))) {
+      expect(html, id).not.toContain(again);
+    }
+    // Reading now is offered while it works, never where it stopped.
+    const readNow = `>${en.connections.settings.syncNow}</button>`;
+    const works = held("connected");
+    const ended = held("failed");
+    for (const id of ["google_ads", "google", "tiktok_ads"] as const) {
+      expect(works[id], id).toContain(readNow);
+      expect(ended[id], id).not.toContain(readNow);
+    }
+  });
+
+  it("a sign-in waiting for its pick: TikTok's ad accounts, none ticked; or why the list didn't come", () => {
+    const picking = drawn(TikTokAdsSection, {
+      view: {
+        ...tiktokAds(true),
+        pick: [
+          { id: "1", name: "Shop ads", currency: "EUR" },
+          { id: "2", name: "Agency", currency: "USD" },
+        ],
+      },
+      onChanged,
+    });
+    expect(picking).toContain("Shop ads");
+    expect(picking.match(/type="checkbox"/g)).toHaveLength(2);
+    expect(picking).not.toContain("checked");
+    const failed = drawn(GoogleAdsSection, {
+      view: { ...gads(true), pick_error: "google_busy" },
+      onChanged,
+    });
+    expect(failed).toContain('role="alert"');
+    expect(failed).toContain(en.connections.signInRead.again);
+    // One that expired is started again: reading the list again would only fail.
+    const expired = drawn(GoogleAdsSection, {
+      view: { ...gads(true), pick_error: "start_again" },
+      onChanged,
+    });
+    expect(expired).not.toContain(en.connections.signInRead.again);
   });
 
   it("and where it is set up, it can be connected", () => {

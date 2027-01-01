@@ -36,6 +36,7 @@ import { isConnectionsReason } from "../../lib/execution/meta-login-reasons";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import type { ConsentId } from "./ConsentFold";
 import { ConsentFold } from "./ConsentFold";
+import { DisconnectAct } from "./DisconnectAct";
 import { ConsentRecord } from "./ConsentRecord";
 import { KeyNote, ShowMeHow, WithSteps, useKeyCheck, useSteps } from "./ConnectSteps";
 import type { FixStep } from "./fix";
@@ -94,6 +95,9 @@ export interface ExecConnection {
   last_error?: string | null;
   /** Given before the consent covered all it does now (lib/execution/earlier-consent). */
   earlier_consent?: boolean | null;
+  /** meta_publish: when its posts' figures were last read, and whether the newest read failed. */
+  last_read?: string | null;
+  last_read_failed?: boolean;
   /** P3-22d, meta_ads: the access tier Meta last reported, verbatim, and in words. */
   access_tier?: string | null;
   access_tier_seen_at?: string | null;
@@ -315,7 +319,10 @@ function ConnectedWrite({
         <Refusal
           id={ownApp ? ownAppId(card) : null}
           platform={label}
-          text={c.last_error ?? t("pausedDefault")}
+          text={
+            c.last_error ??
+            t(c.provider === "shopify_write" ? "pausedDefaultShop" : "pausedDefault")
+          }
           status={c.status}
           point={(c.last_error != null ? refusedAt(c.last_error) : null) ?? "copy_key"}
           onStep={onStep}
@@ -333,9 +340,11 @@ function ConnectedWrite({
             {reconnecting ? t("close") : t("reconnect")}
           </button>
         )}
-        <button type="button" className="ghost" disabled={busy} onClick={() => void disconnect()}>
-          {busy ? t("disconnecting") : t("disconnect")}
-        </button>
+        <DisconnectAct
+          stops={t(`stops.${card}`)}
+          busy={busy}
+          onDisconnect={() => void disconnect()}
+        />
       </div>
       {error !== null && (
         <p className="cn-error" role="alert">

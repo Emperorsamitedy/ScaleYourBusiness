@@ -133,7 +133,7 @@ export function shopifyJson(status: number, body: unknown): ShopifyResponse {
   return { status, json: async () => body };
 }
 
-const FAKE_TOKEN = "shpat_fakeAccessToken";
+export const FAKE_TOKEN = "shpat_fakeAccessToken";
 
 function moneyBag(amount: string, currencyCode: string) {
   return { shopMoney: { amount, currencyCode } };

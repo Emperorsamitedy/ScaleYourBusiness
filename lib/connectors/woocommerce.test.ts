@@ -16,7 +16,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Observation, Provider, PullPage } from "./provider";
-import { ProviderError } from "./provider";
+import { PassingError, ProviderError } from "./provider";
+import { refusedAt } from "../../components/connections/fix";
+import { parseServer } from "../../components/connections/server-words";
 import {
   WOO_BACKFILL_DAYS,
   WOO_MAX_ATTEMPTS,
@@ -149,6 +151,92 @@ describe("P2-17 — connecting proves both reads", () => {
   it("a site without the WooCommerce API is named as the likely problem", async () => {
     const { provider } = woo({ respond: () => wooJson(404, { code: "rest_no_route" }) });
     await expect(provider.connect(FAKE_WOO_SECRET)).rejects.toThrow(/wasn't found at this address/);
+  });
+});
+
+describe("connecting with the address as people type it", () => {
+  const keptOf = (r: { secret?: string }) =>
+    (JSON.parse(r.secret ?? "{}") as { site_url?: string }).site_url;
+
+  it("makes it whole, and keeps the whole one", async () => {
+    const { fake, provider } = woo();
+    const host = new URL(FAKE_WOO_CREDENTIAL.site_url as string).host;
+    const made = await provider.connect(secretWith({ site_url: ` ${host}/wp-admin/index.php ` }));
+    expect(keptOf(made)).toBe(FAKE_WOO_CREDENTIAL.site_url);
+    expect(fake.calls.every((c) => c.url.protocol === "https:")).toBe(true);
+  });
+
+  it("tries /shop as typed first, and without it only when no store answers there", async () => {
+    const typed = `${FAKE_WOO_CREDENTIAL.site_url}/shop`;
+    const page = woo();
+    expect(keptOf(await page.provider.connect(secretWith({ site_url: typed })))).toBe(
+      FAKE_WOO_CREDENTIAL.site_url,
+    );
+    expect(page.fake.calls[0]?.url.pathname).toMatch(/^\/shop\//);
+    // WordPress itself lives there.
+    const folder = woo({
+      respond: (call) => (call.url.pathname.startsWith("/shop/") ? wooJson(200, []) : null),
+    });
+    expect(keptOf(await folder.provider.connect(secretWith({ site_url: typed })))).toBe(typed);
+    // A key that isn't accepted is the key's trouble, not the address's.
+    const key = woo({ respond: () => wooJson(401, {}) });
+    await expect(key.provider.connect(secretWith({ site_url: typed }))).rejects.toThrow(
+      /not accepted/,
+    );
+    expect(key.fake.calls).toHaveLength(1);
+  });
+});
+
+describe("an address that doesn't answer as a store", () => {
+  const message = (e: unknown) => (e as Error).message;
+  const answer = (respond: () => ReturnType<typeof wooJson>) =>
+    woo({ respond })
+      .provider.pull(FAKE_WOO_SECRET, null, NOW)
+      .catch((e: unknown) => e);
+
+  it("a web page is named as one, and is trouble that passes", async () => {
+    const page = await answer(() => ({
+      status: 200,
+      json: () => Promise.reject(new SyntaxError("a page")),
+      header: () => null,
+    }));
+    expect(page).toBeInstanceOf(PassingError);
+    expect(parseServer(message(page))?.key).toBe("said.source.wooWebPage");
+    expect(refusedAt(`ProviderError: ${message(page)}`)).toBe("address");
+  });
+
+  it("a redirect is refused by the address it names, and never followed", async () => {
+    const to = (location: string) => answer(() => wooJson(301, {}, { location }));
+    const moved = await to("https://www.elsewhere.example.com/wp-json/x?token=1");
+    expect(parseServer(message(moved))).toEqual({
+      key: "said.source.wooMoved",
+      values: { provider: "woocommerce", address: "https://www.elsewhere.example.com" },
+    });
+    expect(refusedAt(message(moved))).toBe("address");
+    // WordPress in a folder: the address without it would find no store.
+    expect(message(await to("https://www.elsewhere.example.com/blog/wp-json/wc/v3/x"))).toContain(
+      "https://www.elsewhere.example.com/blog. Enter that",
+    );
+    // Nowhere an owner could type: the same site, plain http, or an inside address.
+    for (const location of ["/login", "http://www.elsewhere.example.com/", "https://10.0.0.1/"]) {
+      expect(await to(location), location).toBeInstanceOf(PassingError);
+    }
+  });
+
+  it("an address ScaleX won't call is refused at once; a silent one is asked again", async () => {
+    const asked = (error: Error) => {
+      let n = 0;
+      const provider = createWooCommerceProvider({
+        fetch: async () => {
+          n += 1;
+          throw error;
+        },
+        sleep: async () => {},
+      });
+      return provider.pull(FAKE_WOO_SECRET, null, NOW).catch(() => n);
+    };
+    expect(await asked(new ProviderError("woocommerce: no"))).toBe(1);
+    expect(await asked(new Error("reset"))).toBe(WOO_MAX_ATTEMPTS);
   });
 });
 

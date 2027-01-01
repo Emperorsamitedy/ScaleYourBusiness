@@ -24,7 +24,7 @@
 //     campaign; undo pauses the campaign first, then the ad set and ad.
 
 import "dotenv/config";
-import { eq, inArray } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../../../db";
 import {
@@ -52,7 +52,12 @@ import { isoDateTime } from "../../core/iso";
 import { adsPlan, dbAdsBackend } from "../../ads/executing";
 import {
   ADCREATE,
+  AD_NEEDS_FIRST_POST,
+  AD_NEEDS_PAGE,
+  AD_PAGE_NEEDS_FIXING,
   CREATES_PAUSED_NOTE,
+  adIdentityFor,
+  adItemStates,
   proposeAdRun,
   reclaimStaleAdBuilds,
 } from "../../ads/adcreate";
@@ -68,6 +73,7 @@ import { haltExecutions, resumeExecutions, undoExecution } from "../engine";
 import type { MetaExecFetch, MetaExecRequestInit, MetaExecResponse } from "./meta";
 import {
   AD_BUILD_RETRY_MS,
+  AD_PAGE_REFUSED,
   VALIDATE_ONLY,
   adObjectName,
   adWriteViolation,
@@ -127,6 +133,8 @@ interface FakeOptions {
   dropOn?: "campaigns" | "adsets" | "adcreatives" | "ads";
   /** Polls before an uploaded video reads ready. */
   videoPollsToReady?: number;
+  /** Meta won't let this ad account advertise as the Page. */
+  refusePage?: boolean;
   /** Run before the fake answers a call — e.g. to pull the emergency stop. */
   before?: (call: Call) => Promise<void>;
 }
@@ -179,6 +187,9 @@ function fakeAds(opts: FakeOptions = {}) {
             .filter(([, o]) => o.kind === kind && o.name.includes(tag))
             .map(([id, o]) => ({ id, [field]: o.name })),
         });
+      }
+      if (opts.refusePage && kind === "creative") {
+        return metaError(200, "The ad account can't use this Page");
       }
       if (dryRun) return ok({ success: true });
       const id = `${kind === "video" ? 9 : 12}${String(++n).padStart(9, "0")}`;
@@ -348,7 +359,11 @@ interface BizOptions {
   media?: string;
   body?: string;
   mode?: "instant" | "watching";
+  /** Where the Page is held: Meta's own sign-in, the posting service (with a post out already or not), or nowhere. */
+  page?: "own" | "service" | "service_unposted" | "none";
 }
+
+const SERVICE_ACCOUNT = "acc_service_1";
 
 async function business(o: BizOptions = {}) {
   const s = await bootstrapIntake();
@@ -371,12 +386,34 @@ async function business(o: BizOptions = {}) {
       role: "owner",
     })
     .returning({ id: users.id });
-  await connectForExecution({
-    accountId: s.account_id,
-    provider: "meta_publish",
-    secret: JSON.stringify({ access_token: PUBLISH_TOKEN, page_id: PAGE, ig_user_id: IG }),
-    verify: async () => ({ granted_scopes: expectedExecutionScopes("meta_publish") }),
-  });
+  const held = o.page ?? "own";
+  if (held === "own") {
+    await connectForExecution({
+      accountId: s.account_id,
+      provider: "meta_publish",
+      secret: JSON.stringify({ access_token: PUBLISH_TOKEN, page_id: PAGE, ig_user_id: IG }),
+      verify: async () => ({ granted_scopes: expectedExecutionScopes("meta_publish") }),
+    });
+  } else if (held !== "none") {
+    await connectForExecution({
+      accountId: s.account_id,
+      provider: "facebook_service",
+      secret: JSON.stringify({
+        v: 1,
+        service: "zernio",
+        platform: "facebook",
+        profile_id: "prof_1",
+        account_id: SERVICE_ACCOUNT,
+        // Not documented as the Page's own number, so never the one an ad names.
+        platform_user_id: "555000555",
+        username: null,
+        display_name: "Ember & Oak",
+        profile_url: null,
+        areas: ["posting", "analytics"],
+      }),
+      verify: async () => ({ granted_scopes: expectedExecutionScopes("facebook_service") }),
+    });
+  }
   const adsSecret = JSON.stringify({ access_token: TOKEN, ad_account_id: `act_${ACT}` });
   const verify = async () => ({ granted_scopes: expectedExecutionScopes("meta_ads") });
   if (o.oldConsent) {
@@ -430,6 +467,27 @@ async function business(o: BizOptions = {}) {
       provenance: { test: true },
     })
     .returning();
+  if (held === "service") {
+    await db.insert(contentItems).values({
+      profile_id: s.profile_id,
+      proposal_id: plan.id,
+      kind: "post",
+      channel_label: "Facebook",
+      platform: "facebook",
+      status: "published",
+      scheduled_for: "2026-10-01",
+      title: "Opening",
+      body: "We are open.",
+      disclosure: LABEL,
+      platform_post_id: `${PAGE}_122100000000001`,
+      published_at: "2026-10-01T10:00:00Z",
+      publish_attempt: {
+        service_post_id: "post_1",
+        request: { account_id: SERVICE_ACCOUNT },
+      } as never,
+      provenance: { test: true },
+    });
+  }
   return { ...s, user_id: u!.id, item_id: item!.id };
 }
 
@@ -1020,6 +1078,82 @@ describe("P3-54 — the build, through the engine", () => {
     const summary = await run(b);
     expect(summary.outcomes[0]!.detail).toMatch(/^watching/);
     expect(graph.calls).toHaveLength(0);
+  });
+});
+
+describe("a Page held through the posting service", () => {
+  it("is the one its own posts name; without one yet, or with no Page at all, it says what to press", async () => {
+    const own = await business();
+    expect(await adIdentityFor(own.account_id)).toEqual({ page_id: PAGE, ig_user_id: IG });
+    const posted = await business({ page: "service" });
+    expect(await adIdentityFor(posted.account_id)).toEqual({
+      page_id: PAGE,
+      ig_user_id: null,
+      via: "posting_service",
+    });
+    const unposted = await business({ page: "service_unposted" });
+    expect(await adIdentityFor(unposted.account_id)).toEqual({ refused: AD_NEEDS_FIRST_POST });
+    const none = await business({ page: "none" });
+    expect(await adIdentityFor(none.account_id)).toEqual({ refused: AD_NEEDS_PAGE });
+    // Connected, but stopped working: that is not "none is connected".
+    for (const b of [own, posted]) {
+      await db
+        .update(connections)
+        .set({ status: "paused" })
+        .where(
+          and(
+            eq(connections.account_id, b.account_id),
+            inArray(connections.provider, ["meta_publish", "facebook_service"]),
+          ),
+        );
+      expect(await adIdentityFor(b.account_id)).toEqual({ refused: AD_PAGE_NEEDS_FIXING });
+    }
+    for (const said of [AD_NEEDS_FIRST_POST, AD_NEEDS_PAGE, AD_PAGE_REFUSED]) {
+      expect(said).toContain("Connected platforms");
+      expect(said).toContain("Facebook");
+    }
+  });
+
+  it("Meta is asked first whether the ad may run as it, then the ad is made", async () => {
+    const b = await business({ page: "service", website: "https://emberandoak.test" });
+    await proposeAndApprove(b);
+    const { graph, run } = harness();
+    expect((await run(b)).executed).toBe(1);
+    const asked = graph.calls.filter((c) => c.method === "POST")[0]!;
+    expect(asked.url.pathname).toBe(`${V}/act_${ACT}/adcreatives`);
+    expect(asked.form.get("execution_options")).toBe(VALIDATE_ONLY);
+    expect(JSON.parse(asked.form.get("object_story_spec")!)).toMatchObject({ page_id: PAGE });
+    expect(graph.creates("ads")).toHaveLength(1);
+  });
+
+  it("refused by Meta: nothing is created, and it says so", async () => {
+    const b = await business({ page: "service", website: "https://emberandoak.test" });
+    const p = await proposeAndApprove(b);
+    const { graph, run } = harness({ refusePage: true });
+    const summary = await run(b);
+    expect(summary.executed).toBe(0);
+    expect(graph.writes()).toHaveLength(0);
+    expect(graph.objects.size).toBe(0);
+    expect(summary.outcomes[0]!.detail).toContain(AD_PAGE_REFUSED);
+    expect((await buildFor(p.id))?.campaign_id ?? null).toBeNull();
+
+    // It says to make the ad again, so it can be: a new proposal, with its own yes.
+    const [item] = await db.select().from(contentItems).where(eq(contentItems.id, b.item_id));
+    const state = async () => (await adItemStates(b.profile_id, [item!]))[b.item_id]!;
+    expect((await state()).build).toMatchObject({ last_error: AD_PAGE_REFUSED, again: true });
+    const propose = () => proposeAdRun(b.profile_id, { item_id: b.item_id, limitLlm: noLimits });
+    // Not when a campaign had been sent to Meta: that build is never made twice.
+    const steps = (value: object) =>
+      db.update(adBuilds).set({ steps: value }).where(eq(adBuilds.proposal_id, p.id));
+    await steps({ campaign: { sent_at: "2026-10-23T10:00:00Z", id: null } });
+    expect(await propose()).toHaveProperty("skipped");
+    expect((await state()).build).toMatchObject({ again: false });
+    await steps({});
+    const next = await propose();
+    if (!("created" in next)) throw new Error(next.skipped);
+    expect(next.created.status).toBe("pending");
+    expect(await state()).toMatchObject({ build: null, proposal: { id: next.created.id } });
+    expect(await propose()).toHaveProperty("skipped");
   });
 });
 

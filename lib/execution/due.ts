@@ -361,6 +361,7 @@ const PAUSED_DETAIL = {
   instagram_publish: "The Instagram sign-in is paused",
   instagram_service: "Instagram through the posting service is paused",
   facebook_service: "Facebook through the posting service is paused",
+  shopify_write: "The Shopify store-changes connection is paused",
 } as const;
 
 async function accountOf(profileId: string): Promise<string> {

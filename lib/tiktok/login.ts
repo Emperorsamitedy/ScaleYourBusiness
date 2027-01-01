@@ -8,8 +8,10 @@
 // hour and once. The server trades it (app id + secret, never the browser)
 // for a long-term token, the ad accounts it reaches and its scope ids. The
 // scopes must be EXACTLY the registry's (P3-20b: one more or fewer is refused
-// by name); then the token is proven by reading the ad accounts' currencies,
-// encrypted at rest, and the consent is a decision-log row whose hash covers
+// by name); one ad account connects now, and several wait, encrypted in the
+// owner's own cookie, for their pick. The token is proven by reading the picked
+// ad accounts' names and currencies, encrypted at rest, and the consent is a
+// decision-log row whose hash covers
 // what was shown, what was typed, the scopes and the ad accounts. Consent and
 // connection stand or fall together.
 //
@@ -31,12 +33,14 @@ import { businessProfiles, decisionLog } from "../../db/schema";
 import { derivedKey } from "../core/derived-key";
 import { logSafeError } from "../core/log-safe";
 import { secretMatches } from "../core/secret-compare";
+import { decryptSecret, encryptSecret } from "../connectors/secrets";
 import type { TikTokAdsEnv } from "../env";
 import { appUrl } from "../env";
 import type { PublicExecutionConnection } from "../execution/connections";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   connectForExecution,
   disconnectExecution,
   verifyExecutionScopes,
@@ -46,7 +50,8 @@ import { phraseHash } from "../execution/meta-login";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import type { TikTokContext, TikTokCredential } from "./api";
 import { TikTokRequestError, defaultTikTokContext, parseTikTokCredential, tiktokCall } from "./api";
-import { TIKTOK_MAX_ADVERTISERS, readAdvertiserCurrencies } from "./read";
+import type { TikTokAdvertiser } from "./read";
+import { TIKTOK_MAX_ADVERTISERS, describeAdvertisers } from "./read";
 import type { TikTokReason } from "./reasons";
 import { tiktokScopeNames } from "./scopes";
 
@@ -63,6 +68,9 @@ const SKEW_MS = 60 * 1000;
 export const TIKTOK_COOKIE_PATH = "/api/connections/tiktok";
 export const TIKTOK_CALLBACK_PATH = "/api/connections/tiktok/callback";
 export const TIKTOK_NONCE_COOKIE = "syb_tiktok_nonce";
+export const TIKTOK_PENDING_COOKIE = "syb_tiktok_pending";
+/** The most ad accounts described for the owner to pick from (a cookie holds their ids). */
+export const TIKTOK_PICK_CAP = 50;
 
 export class TikTokLoginError extends ExecutionConnectionError {
   readonly reason: TikTokReason;
@@ -125,7 +133,7 @@ export function tiktokCookieOptions(origin: string, maxAgeSeconds = TIKTOK_LOGIN
 /** /connections with the flow's outcome as a closed code: what the TikTok card reads. */
 export function tiktokReturnUrl(
   origin: string,
-  outcome: { kind: "connected" | "cancelled" } | { kind: "failed"; reason: TikTokReason },
+  outcome: { kind: "connected" | "pick" | "cancelled" } | { kind: "failed"; reason: TikTokReason },
 ): string {
   const url = new URL("/connections", origin);
   url.searchParams.set("tiktokads", outcome.kind === "failed" ? "error" : outcome.kind);
@@ -248,7 +256,7 @@ export function reasonForTikTokFailure(error: unknown): TikTokReason {
 
 /* ── the token exchange ────────────────────────────────────────────── */
 
-/** auth_code → the credential SYB stores: token, ad accounts, scope ids. One attempt (a code works once). */
+/** auth_code → what TikTok granted: token, the ad accounts it reaches, scope ids. One attempt (a code works once). */
 export async function exchangeTikTokCode(
   ctx: TikTokContext,
   app: TikTokLoginConfig["app"],
@@ -273,10 +281,57 @@ export async function exchangeTikTokCode(
     JSON.stringify({
       v: 1,
       access_token: token,
-      advertiser_ids: ids.slice(0, TIKTOK_MAX_ADVERTISERS),
+      advertiser_ids: ids.slice(0, TIKTOK_PICK_CAP),
       scope_ids: scope,
     }),
   );
+}
+
+/* ── the pending grant ─────────────────────────────────────────────── */
+
+interface PendingTikTok {
+  v: 1;
+  account_id: string;
+  profile_id: string;
+  credential: TikTokCredential;
+  expires_at: number;
+}
+
+/** A sign-in that waits for its pick, encrypted for the owner's own httpOnly cookie. */
+export function sealTikTokPending(p: PendingTikTok): string {
+  return Buffer.from(encryptSecret(JSON.stringify(p))).toString("base64url");
+}
+
+const NO_PENDING = "There's no TikTok sign-in waiting, or it expired. Sign in with TikTok again.";
+
+export function openTikTokPending(
+  raw: string | null | undefined,
+  args: { accountId: string; profileId: string; now?: Date },
+): PendingTikTok {
+  const gone = () => new TikTokLoginError("start_again", NO_PENDING, 409);
+  if (!raw) throw gone();
+  let p: Record<string, unknown>;
+  let credential: TikTokCredential;
+  try {
+    p = JSON.parse(decryptSecret(Buffer.from(raw, "base64url").toString("utf8"))) as Record<
+      string,
+      unknown
+    >;
+    credential = parseTikTokCredential(JSON.stringify(p["credential"]));
+  } catch {
+    throw gone();
+  }
+  if (
+    p["v"] !== 1 ||
+    typeof p["expires_at"] !== "number" ||
+    (args.now ?? new Date()).getTime() > p["expires_at"]
+  ) {
+    throw gone();
+  }
+  if (p["account_id"] !== args.accountId || p["profile_id"] !== args.profileId) {
+    throw new TikTokLoginError("foreign", NO_PENDING, 403);
+  }
+  return { ...(p as unknown as PendingTikTok), credential };
 }
 
 export function hashTikTokConsent(p: {
@@ -306,7 +361,8 @@ export function hashTikTokConsent(p: {
 /**
  * Grant: refused, with nothing stored, unless the phrase matches and the
  * business is this account's; then scope-matched exactly, proven with
- * TikTok (each ad account's currency is read), encrypted, stored and logged.
+ * TikTok (each ad account's name and currency is read), encrypted, stored and
+ * logged. The credential holds only the ad accounts ScaleX is to read.
  */
 export async function consentToTikTokAds(args: {
   accountId: string;
@@ -332,18 +388,27 @@ export async function consentToTikTokAds(args: {
   if (!profile) throw new ExecutionConnectionError("no such business on this account", 404);
   const ctx = args.ctx ?? defaultTikTokContext();
 
+  // TikTok reports scopes only at the exchange; the proof is that the token reads every ad account.
+  const granted = tiktokScopeNames(args.credential.scope_ids);
+  verifyExecutionScopes(TIKTOK_PROVIDER, granted);
+  const ids = args.credential.advertiser_ids;
+  const described = await describeAdvertisers(
+    ctx,
+    args.credential.access_token,
+    ids,
+    args.accountId,
+  );
+  if (described.length !== ids.length) {
+    throw new TikTokLoginError("tiktok_permission", "TikTok didn't describe that ad account.", 502);
+  }
   const connection = await connectForExecution({
     accountId: args.accountId,
     provider: TIKTOK_PROVIDER,
-    secret: JSON.stringify(args.credential),
-    // TikTok reports scopes only at the exchange; the proof is that the token reads every ad account.
-    verify: async (plain) => {
-      const cred = parseTikTokCredential(plain);
-      const granted = tiktokScopeNames(cred.scope_ids);
-      verifyExecutionScopes(TIKTOK_PROVIDER, granted);
-      await readAdvertiserCurrencies(ctx, cred, args.accountId);
-      return { granted_scopes: granted };
-    },
+    secret: JSON.stringify({
+      ...args.credential,
+      names: Object.fromEntries(described.map((a) => [a.id, a.name])),
+    }),
+    verify: async () => ({ granted_scopes: granted }),
   });
   const consent_hash = hashTikTokConsent({
     account_id: args.accountId,
@@ -394,7 +459,7 @@ export async function revokeTikTokAds(
 
 /* ── the steps ─────────────────────────────────────────────────────── */
 
-/** Step 1, before any redirect: configured, the phrase typed, nothing live already. */
+/** Step 1, before any redirect: configured, the phrase typed, nothing working already. */
 export async function startTikTokLogin(args: {
   accountId: string;
   profileId: string;
@@ -414,10 +479,11 @@ export async function startTikTokLogin(args: {
       422,
     );
   }
-  if (await activeExecutionConnection(args.accountId, TIKTOK_PROVIDER)) {
+  // One that stopped is signed in again in place: it is replaced once the new one is proven.
+  if (!canSignInAgain(await activeExecutionConnection(args.accountId, TIKTOK_PROVIDER))) {
     throw new TikTokLoginError(
       "already_connected",
-      "TikTok is already connected. Revoke it first.",
+      "TikTok Ads is already connected. Disconnect it first.",
       409,
     );
   }
@@ -443,13 +509,15 @@ export async function startTikTokLogin(args: {
 
 export type TikTokCallbackOutcome =
   | { kind: "connected"; connection: PublicExecutionConnection }
+  | { kind: "pick"; pending: string; count: number }
   | { kind: "cancelled" }
   | { kind: "failed"; reason: TikTokReason };
 
 /**
  * Step 2, TikTok's redirect back. The state must verify against the nonce
  * cookie and the signed-in account; the auth code is exchanged server-side;
- * the scopes must be exactly the registry's; then the consent.
+ * the scopes must be exactly the registry's; then one ad account connects now,
+ * and several wait for the owner's pick.
  */
 export async function completeTikTokCallback(args: {
   accountId: string | null;
@@ -488,6 +556,22 @@ export async function completeTikTokCallback(args: {
     const credential = await exchangeTikTokCode(ctx, args.config.app, args.query.auth_code);
     // Exactly the registry's scopes, before anything is read with the token.
     verifyExecutionScopes(TIKTOK_PROVIDER, tiktokScopeNames(credential.scope_ids));
+    if (credential.advertiser_ids.length > 1) {
+      return done(
+        {
+          kind: "pick",
+          count: credential.advertiser_ids.length,
+          pending: sealTikTokPending({
+            v: 1,
+            account_id: state.account_id,
+            profile_id: state.profile_id,
+            credential,
+            expires_at: (args.now ?? new Date()).getTime() + TIKTOK_LOGIN_TTL_MS,
+          }),
+        },
+        { count: credential.advertiser_ids.length },
+      );
+    }
     const { connection } = await consentToTikTokAds({
       accountId: state.account_id,
       profileId: state.profile_id,
@@ -510,4 +594,57 @@ export async function completeTikTokCallback(args: {
     }
     return done({ kind: "failed", reason });
   }
+}
+
+/** The picker's list: read from TikTok with the waiting grant, which never leaves. */
+export async function listPendingAdvertisers(args: {
+  accountId: string;
+  profileId: string;
+  pendingCookie: string | null | undefined;
+  ctx?: TikTokContext;
+  now?: Date;
+}): Promise<TikTokAdvertiser[]> {
+  const { credential } = openTikTokPending(args.pendingCookie, args);
+  return describeAdvertisers(
+    args.ctx ?? defaultTikTokContext(),
+    credential.access_token,
+    credential.advertiser_ids,
+    args.accountId,
+  );
+}
+
+/** Step 3, the pick: only ad accounts of the waiting grant, then the consent to exactly those. */
+export async function finishTikTokLogin(args: {
+  accountId: string;
+  profileId: string;
+  userId: string | null;
+  advertiserIds: unknown;
+  pendingCookie: string | null | undefined;
+  ctx?: TikTokContext;
+  now?: Date;
+}): Promise<PublicExecutionConnection> {
+  const { credential } = openTikTokPending(args.pendingCookie, args);
+  const asked = Array.isArray(args.advertiserIds) ? [...new Set(args.advertiserIds)] : [];
+  const picked = credential.advertiser_ids.filter((id) => asked.includes(id));
+  if (
+    picked.length === 0 ||
+    picked.length !== asked.length ||
+    picked.length > TIKTOK_MAX_ADVERTISERS
+  ) {
+    throw new TikTokLoginError("start_again", "Pick from the ad accounts listed.", 422);
+  }
+  const { connection } = await consentToTikTokAds({
+    accountId: args.accountId,
+    profileId: args.profileId,
+    userId: args.userId,
+    confirmation: TIKTOK_PHRASE,
+    credential: { ...credential, advertiser_ids: picked },
+    ...(args.ctx ? { ctx: args.ctx } : {}),
+  });
+  log("tiktok_login_finish", args.accountId, {
+    outcome: "connected",
+    connection_id: connection.id,
+    advertisers: picked.length,
+  });
+  return connection;
 }

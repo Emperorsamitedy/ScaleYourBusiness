@@ -28,6 +28,10 @@ const FOUR = [
 const draw = (
   platforms: readonly WantedPlatform[],
   mayChange = true,
+  places: Record<string, string> = {
+    instagram: "/connections?focus=ig",
+    square: "/connections?focus=sq",
+  },
   locale: "en" | "de-DE" = "en",
   messages: unknown = en,
 ) =>
@@ -35,7 +39,7 @@ const draw = (
     createElement(
       NextIntlClientProvider,
       { locale, messages, timeZone: "UTC" } as never,
-      createElement(WantedList, { platforms, mayChange }),
+      createElement(WantedList, { platforms, places, mayChange }),
     ),
   );
 
@@ -46,7 +50,7 @@ describe("the platforms from the answers", () => {
     for (const word of ["Shopify", "Instagram", "Etsy", "Stripe", "Not connected"]) {
       expect(html).toContain(word);
     }
-    expect(html).toContain("ScaleX can&#x27;t connect this one yet");
+    expect(html).toContain("Not available yet");
   });
 
   it("offers a press only on what is left to connect, or was put aside", () => {
@@ -57,13 +61,25 @@ describe("the platforms from the answers", () => {
     expect(draw(FOUR, false)).not.toContain("<button");
   });
 
+  it("leads each one left to its own sign-in, and one that needs fixing to its row", () => {
+    const html = draw([...FOUR, p("square", "Square", "needs_fixing")]);
+    expect(html).toContain("1 of 3 connected");
+    expect(html).toMatch(/href="[^"]*focus=ig">Connect<span class="sr-only"> Instagram</);
+    expect(html).toMatch(/href="[^"]*focus=sq">Fix<span class="sr-only"> Square</);
+    expect(html).toContain("Needs fixing");
+    // It is connected: there is no saying it isn't needed from here.
+    expect(html).not.toContain('one<span class="sr-only"> Square</span>');
+    expect(html.match(/<a /g)).toHaveLength(2);
+    expect(draw([...FOUR, p("square", "Square", "needs_fixing")], false)).not.toContain("<a ");
+  });
+
   it("says when all are, and gives no count when there is nothing to count", () => {
     expect(draw(FOUR.filter((x) => x.id !== "instagram"))).toContain("All connected");
     expect(draw([p("etsy", "Etsy", "not_yet")])).not.toContain("gs-wanted-count");
   });
 
   it("speaks the reader's language", () => {
-    const html = draw(FOUR, true, "de-DE", de);
+    const html = draw(FOUR, true, {}, "de-DE", de);
     expect(html).toContain("1 von 2 verbunden");
     expect(html).toContain("Nicht verbunden");
   });

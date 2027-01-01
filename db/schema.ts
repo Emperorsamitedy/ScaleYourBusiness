@@ -1541,6 +1541,18 @@ export interface CartReadState {
    * subscribed, left as recorded, as of the last read that had shoppers.
    */
   consent_differs?: number | null;
+  /** Feature 34: the same run's stock read, kept beside the carts' (absent until one was tried). */
+  stock?: StockReadState | null;
+}
+
+/** A store's stock reads: when one last landed, and whether the last try did not. */
+export interface StockReadState {
+  /** The last read that landed in full; null when none has. */
+  ok_at: string | null;
+  /** The last read that didn't, when it came after the last good one. Set as a read starts, so one cut short shows. */
+  failed_at: string | null;
+  /** The shop has more products than one read takes. */
+  too_many: boolean;
 }
 
 /** One line of a cart: the product, how many, at what unit price (the cart's currency). */
@@ -3522,6 +3534,42 @@ export const nicheAdReads = pgTable(
       "niche_ad_reads_failed_says_why",
       sql`${t.status} <> 'failed' OR ${t.reason} IS NOT NULL`,
     ),
+  ],
+);
+
+/**
+ * TASKS-TEDI 160: one look at what is moving in short video, for a trade, a
+ * country and a language (specs/market-read-v1.md). A dated cache of what
+ * public pages report, shared by every business with the same three: nothing
+ * about any business is in it, so it names no account and no profile. Not a
+ * Field<T>, for the same reason as niche_ad_reads.
+ */
+export const marketReads = pgTable(
+  "market_reads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    /** A business_type code; for a shop, with its aisle: "ecommerce_store:home". */
+    trade: text("trade").notNull(),
+    /** ISO 3166 alpha-2, where the buyers are. */
+    country: text("country").notNull(),
+    /** The app language its lines are written in. */
+    language: text("language").notNull(),
+    /** "reading": under way; "read": done, maybe with nothing found; "failed": `reason` says how. */
+    status: text("status").notNull().default("reading"),
+    reason: text("reason"),
+    read_at: timestamp("read_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+    /** Web searches it used, against its cap. */
+    searches: integer("searches").notNull().default(0),
+    /** MarketItem[] (lib/research/market-rules.ts), each with its pages. */
+    items: jsonb("items").$type<Record<string, unknown>[]>().notNull().default([]),
+    /** How many the checks left out, by reason: nothing disappears in silence. */
+    left_out: jsonb("left_out").$type<Record<string, number>>().notNull().default({}),
+  },
+  (t) => [
+    index("market_reads_newest").on(t.trade, t.country, t.language, t.read_at),
+    check("market_reads_status", sql`${t.status} IN ('reading', 'read', 'failed')`),
+    check("market_reads_reason", sql`(${t.status} = 'failed') = (${t.reason} IS NOT NULL)`),
+    check("market_reads_country", sql`${t.country} ~ '^[A-Z]{2}$'`),
   ],
 );
 
@@ -6769,6 +6817,52 @@ export const reportRuns = pgTable(
     check(
       "report_runs_ended",
       sql`(${t.finished_at} IS NULL) = (${t.outcome} IS NULL) AND (${t.report_id} IS NULL OR ${t.outcome} = 'done')`,
+    ),
+  ],
+);
+
+/**
+ * "Missing something?" (TASKS-TEDI 137): what somebody at a business wishes
+ * ScaleX did, in their words, the team's answer with its price, and the
+ * owner's yes or no. Saying yes charges nothing.
+ */
+export const featureRequests = pgTable(
+  "feature_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id, { onDelete: "cascade" }),
+    /** Who asked; kept without them once they leave the team. */
+    asked_by: uuid("asked_by").references(() => users.id, { onDelete: "set null" }),
+    words: text("words").notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    answer: text("answer"),
+    /** Integer minor units with its currency (rule 1); null: an answer with no price. */
+    price_minor: bigint("price_minor", { mode: "number" }),
+    price_currency: text("price_currency"),
+    /** Whether the price is asked once or every month. */
+    price_every: text("price_every"),
+    answered_by: text("answered_by"),
+    answered_at: timestamp("answered_at", { withTimezone: true, mode: "string" }),
+    accepted: boolean("accepted"),
+    decided_at: timestamp("decided_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("feature_requests_account").on(t.account_id, t.created_at),
+    check("feature_requests_words", sql`length(trim(${t.words})) BETWEEN 1 AND 1000`),
+    check(
+      "feature_requests_price",
+      sql`(${t.price_minor} IS NULL AND ${t.price_currency} IS NULL AND ${t.price_every} IS NULL)
+        OR (${t.price_minor} >= 0 AND ${t.price_currency} IS NOT NULL AND ${t.price_every} IN ('once', 'month'))`,
+    ),
+    check("feature_requests_answer", sql`(${t.answer} IS NULL) = (${t.answered_at} IS NULL)`),
+    check(
+      "feature_requests_decision",
+      sql`(${t.accepted} IS NULL) = (${t.decided_at} IS NULL)
+        AND (${t.accepted} IS NULL OR ${t.price_minor} IS NOT NULL)`,
     ),
   ],
 );

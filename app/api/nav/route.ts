@@ -7,19 +7,13 @@
 import { and, count, desc, eq, inArray, isNull } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "../../../db";
-import {
-  connections,
-  diagnosisReports,
-  fieldRecords,
-  proposals,
-  supportTickets,
-} from "../../../db/schema";
+import { diagnosisReports, fieldRecords, proposals, supportTickets } from "../../../db/schema";
 import { resolveAccess } from "../../../lib/auth/access";
 import { enumCode } from "../../../lib/core/enum-value";
 import type { FieldStatus } from "../../../lib/core/field-status";
 import { logSafeError } from "../../../lib/core/log-safe";
-import { countStoppedReads } from "../../../lib/connectors/service";
-import { countPausedExecutionConnections } from "../../../lib/execution/connections";
+import { countStandings } from "../../../lib/connectors/standing";
+import { readStandings } from "../../../lib/connectors/standing-read";
 import type { SizeBand } from "../../../lib/core/size-features";
 import { modeInForce } from "../../../lib/mode/service";
 import { measuredMetricsFor } from "../../../lib/interviewer/first-interview";
@@ -101,14 +95,14 @@ export interface NavCounts {
   to_connect?: ConnectReminder[];
   /** When the week's summary last went out, for as long as that is news (lib/summary/sent). */
   summary_sent?: string | null;
+  /** Platforms connected and working, each once: the page's own figure (lib/connectors/standing). */
   connections: number;
+  /** Those whose figures or reviews are being read: what Home's next step asks for. */
+  reading: number;
   /**
-   * P3-24b, the needs-you flag beside Connections: write connections that
-   * paused themselves because Meta refused their sign-in, and (since
-   * 2026-11-20, the first review's leftover) sources that stopped reading by
-   * themselves after repeated failures. The menu prints "N paused" there
-   * instead of the connected count, until each is reconnected or resumed.
-   * A source the owner paused is their own choice and is not counted.
+   * The needs-you flag beside Connections: platforms whose row says "Needs
+   * fixing". The menu prints that instead of the connected count, until each
+   * is put right.
    */
   needs_reconnect: number;
   /** P4-11: support tickets waiting for a person — chat and email alike. */
@@ -198,6 +192,8 @@ export async function GET(): Promise<NextResponse> {
   try {
     // Read once, for every number below that rests on the answers' conditions.
     const conditions = buildConditionContext(profileId);
+    // Read once, for the count, the flag and the reminders.
+    const standing = readStandings(access.account_id);
     const role = roleOf(access) ?? "viewer";
     const mayConnect = access.session !== null && roleAllows(role, "connections.manage");
     const current = db
@@ -211,9 +207,7 @@ export async function GET(): Promise<NextResponse> {
       statuses,
       open,
       toConnect,
-      connRows,
-      pausedCount,
-      stoppedCount,
+      platforms,
       idRows,
       decision,
       openRows,
@@ -240,15 +234,8 @@ export async function GET(): Promise<NextResponse> {
           return list && { count: list.length, first: await firstOpen(profileId, list) };
         },
       ),
-      mayConnect ? connectReminders(access.account_id, profileId) : [],
-      db
-        .select({ n: count() })
-        .from(connections)
-        .where(
-          and(eq(connections.account_id, access.account_id), eq(connections.status, "connected")),
-        ),
-      countPausedExecutionConnections(access.account_id),
-      countStoppedReads(access.account_id),
+      mayConnect ? connectReminders(access.account_id, profileId, standing) : [],
+      standing.then(countStandings),
       db
         .select({ key: fieldRecords.field_key, value: fieldRecords.value })
         .from(fieldRecords)
@@ -326,8 +313,9 @@ export async function GET(): Promise<NextResponse> {
       open_first: open?.first ?? [],
       to_connect: toConnect,
       summary_sent: summarySent,
-      connections: Number(connRows[0]?.n ?? 0),
-      needs_reconnect: pausedCount + stoppedCount,
+      connections: platforms.connected,
+      reading: platforms.reading,
+      needs_reconnect: platforms.needs_fixing,
       support_open: Number(openRows[0]?.n ?? 0),
       plan_waiting: planWaits,
       size_band: sized ? { band: sized.band, via: sized.via } : null,

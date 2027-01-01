@@ -6,10 +6,15 @@
 // are, and so does a line that doesn't read.
 
 import type { FactWords } from "../bank/fact-words";
+import type { BriefSource } from "./brief";
 import { keyWords } from "../../components/report/figures";
 import type { AppLocale } from "../i18n/locales";
 import { moneyAgain } from "../i18n/stored";
+import { dayMonthYear } from "../i18n/format";
+import { trFor } from "../i18n/server-tr";
 import type { Tr } from "../i18n/tr";
+import { changeIn } from "../competitors/changes";
+import { marketParts, marketSaid } from "./market-source";
 
 const FACT = /^([a-z_]+(?:\.[a-z0-9_-]+)+)(?: \(background\))?( \(estimate\))? = (.*)$/s;
 const OFFER_NAME = /^offers\.([0-9a-f-]{36})\.name = (.*)$/s;
@@ -22,6 +27,8 @@ const SOURCE_OF: Readonly<Record<string, string>> = {
   ad: "ad",
   finding: "finding",
   competitor: "competitor",
+  change: "competitor",
+  market: "market",
   trend: "trend",
   post: "post",
   performance: "post",
@@ -73,6 +80,15 @@ export function sourceText(
     const line = pair(factName(key, fw, isName ? null : (offers.get(id) ?? null)), said);
     return estimate ? tr("sourceText.estimate", { line }) : line;
   }
+  const market = marketParts(text);
+  if (market) {
+    const { state, read_on, line } = market;
+    return tr("sourceText.market", {
+      state,
+      day: dayMonthYear(read_on, locale),
+      text: marketSaid(line),
+    });
+  }
   const ad = AD.exec(text);
   if (ad) {
     const [, page = "", yours, format, days, live, versions, rest = ""] = ad;
@@ -114,19 +130,31 @@ export function sourceText(
 }
 
 /** A brief's sources with their text read for the screen, in the same order. */
-export function sourcesIn<T extends { text: string }>(
+export function sourcesIn<T extends { text: string; change?: BriefSource["change"] }>(
   sources: readonly T[],
   fw: FactWords,
   tr: Tr,
   locale: AppLocale,
-): T[] {
+): Omit<T, "change">[] {
   const offers = new Map(
     sources.flatMap((s) => {
       const m = OFFER_NAME.exec(s.text);
       return m ? [[m[1]!, m[2]!] as const] : [];
     }),
   );
-  return sources.map((s) => ({ ...s, text: sourceText(s.text, offers, fw, tr, locale) }));
+  return sources.map(({ change, ...s }) => ({
+    ...s,
+    // A competitor's change is said again from its stored parts.
+    text: change
+      ? tr("sourceText.dated", {
+          day: dayMonthYear(change.on, locale),
+          text: changeIn(change.detail, change.meta, {
+            tr: trFor(locale, "competitorsWords"),
+            locale,
+          }),
+        })
+      : sourceText(s.text, offers, fw, tr, locale),
+  }));
 }
 
 /** What an item was written from, by key: a fact's name, or the kind of source it is. */

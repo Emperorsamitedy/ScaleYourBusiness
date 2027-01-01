@@ -17,12 +17,15 @@
 // (lib/bookings/words.ts), as are the import's refusals.
 
 import { Fold } from "../sheet/Fold";
+import type { ReactNode } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { moneyText, num } from "../sheet/num";
+import { InPlaceLink } from "../ui/InPlaceLink";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
 import { CONNECTIONS_WORDS } from "./server-words";
 import { FilePick } from "./FilePick";
+import { readFileText } from "./read-file";
 import { useCn } from "./useCn";
 import type { CnTr } from "./words";
 import { IMPORT_SAMPLES, calendarDay, dateOrderExample, percent } from "./words";
@@ -302,7 +305,12 @@ function Counted({ o }: { o: Outcome }) {
   );
 }
 
-export function BookingsImportSection() {
+export function BookingsImportSection({
+  onSquare = null,
+}: {
+  /** Opens Square's row, where it can be connected instead; null where it can't. */
+  onSquare?: (() => void) | null;
+}) {
   const { t, locale } = useCn("connections.bookings");
   const { t: ti } = useCn("connections.import");
   const { t: tw } = useCn(CONNECTIONS_WORDS);
@@ -334,6 +342,7 @@ export function BookingsImportSection() {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setOutcome(null);
     try {
       const res = await fetch("/api/bookings", {
         method: "POST",
@@ -386,6 +395,17 @@ export function BookingsImportSection() {
       <div className="cs-body bk-body">
         <Fold className="cn-fold">
           <p>{t("lede")}</p>
+          {onSquare !== null && (
+            <p>
+              {t.rich("square", {
+                a: (chunks: ReactNode) => (
+                  <InPlaceLink href="/connections?focus=cn-src-square" onOpen={onSquare}>
+                    {chunks}
+                  </InPlaceLink>
+                ),
+              })}
+            </p>
+          )}
         </Fold>
 
         {(view?.measures ?? []).map(({ source, measures }) => (
@@ -427,7 +447,7 @@ export function BookingsImportSection() {
               name={fileName}
               onPick={(file) => {
                 setFileName(file.name);
-                void file.text().then(setCsv);
+                void readFileText(file, locale).then(setCsv);
               }}
             />
           </label>

@@ -110,7 +110,8 @@ const transcript = (callId: string) =>
 
 interface Listed {
   can_read: boolean;
-  recording: { can_play: boolean };
+  configured: boolean;
+  recording: { can_play: boolean; available: boolean };
   calls: { id: string; caller_number: string | null; message: string | null; outcome: string }[];
 }
 
@@ -157,6 +158,17 @@ describe("GET /api/support/phone — what callers said, for owners and managers 
     expect(body).not.toContain(CALLER);
     expect(body).not.toContain("7700900");
     expect(body).not.toContain(MESSAGE);
+  });
+
+  it("says yes or no to whether it can answer calls, never a setting's name or an address", async () => {
+    const b = await withCall();
+    as(b, "owner");
+    const json = (await (await list()).json()) as Listed;
+    expect(typeof json.configured).toBe("boolean");
+    expect(typeof json.recording.available).toBe("boolean");
+    const body = JSON.stringify(json);
+    expect(body).not.toMatch(/TWILIO_|APP_URL|BLOB_|CONNECTOR_KEY/);
+    expect(body).not.toContain("/api/phone/voice");
   });
 
   it("a viewer is refused the transcript, with nothing said in the refusal", async () => {

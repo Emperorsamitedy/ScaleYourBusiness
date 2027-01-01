@@ -6,9 +6,10 @@
 // the business's revenue, which says something else in the same fixture.
 
 import "dotenv/config";
+import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
-import { metricObservations } from "../../db/schema";
+import { contentItems, metricObservations } from "../../db/schema";
 import {
   fxAdChange,
   fxBusiness,
@@ -23,9 +24,11 @@ import { AD_READBACK, judgeCampaign } from "./campaign-readback";
 import type { CampaignWindow } from "./campaign-readback";
 import {
   POST_READBACK,
+  addFigure,
   ageInDays,
   comparisonAge,
   judgePost,
+  loadPostSnapshots,
   median,
   postOutcome,
   postOutcomes,
@@ -154,6 +157,47 @@ describe("P3-23b — the campaign thresholds, at the boundary, both directions",
     expect(out.arithmetic).toContain("€140.00");
     expect(out.arithmetic).toContain("attribution is Meta's own");
     expect(out.delta_pct).toBe(38);
+  });
+});
+
+describe("one post read under two ids", () => {
+  it("the platform's own reading wins whichever came first; an earlier one only fills a gap", () => {
+    for (const order of [
+      [false, true],
+      [true, false],
+    ]) {
+      const days: Parameters<typeof addFigure>[0] = new Map();
+      for (const platform of order)
+        addFigure(days, "2026-12-28", "views", platform ? 120 : 90, platform);
+      addFigure(days, "2026-12-28", "reach", 40, false);
+      expect(days.get("2026-12-28")).toEqual({
+        views: 120,
+        reach: 40,
+        interactions: null,
+        shares: null,
+      });
+    }
+  });
+
+  it("the first days, kept under the posting service's id, belong to the same post", async () => {
+    const b = await fxBusiness();
+    const conn = await fxExecuteConnection(b.account_id);
+    const post = "17900000000000900";
+    const { item } = await fxPublishedItem(b, {
+      platform: "instagram",
+      post_id: post,
+      published_at: "2026-10-01T10:00:00Z",
+    });
+    await fxSnapshots(conn.id, "instagram", "post_first", "2026-10-01", [{ age: 1, reach: 40 }]);
+    await fxSnapshots(conn.id, "instagram", post, "2026-10-01", [{ age: 2, reach: 70 }]);
+    const days = async () =>
+      [...(await loadPostSnapshots(b.account_id, "instagram", [post])).get(post)!.keys()].sort();
+    expect(await days()).toEqual(["2026-10-03"]);
+    await db
+      .update(contentItems)
+      .set({ publish_attempt: { service_post_id: "post_first" } as never })
+      .where(eq(contentItems.id, item.id));
+    expect(await days()).toEqual(["2026-10-02", "2026-10-03"]);
   });
 });
 

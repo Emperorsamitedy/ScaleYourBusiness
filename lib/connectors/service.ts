@@ -10,17 +10,20 @@
 // is an explicit field list — not an Omit<> over the row type — so adding
 // a column to the table cannot silently widen what an API hands out.
 
-import { and, count, eq, ne } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { sql } from "drizzle-orm";
 import { db } from "../../db";
+import type { StockReadState } from "../../db/schema";
 import { abandonedCheckouts, connections, metricObservations } from "../../db/schema";
 import { isoDate, isoDateTime } from "../core/iso";
 import { money } from "../core/money";
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import type { Observation, ObservationDimensions } from "./provider";
 import { LABEL_DIMENSIONS, MONEY_METRICS, ProviderError, isMetricKey } from "./provider";
+import { NAV_CONNECTOR, NAV_LABEL } from "./nav/id";
 import { SHOPIFY_CUSTOMERS_SCOPE, shopifyExtraScopes } from "./providers/shopify";
 import { getProvider } from "./registry";
+import { heldAccess } from "./oauth/held";
 import { isGoogleDataProvider, refreshTokenIn } from "./oauth-google/grant";
 import { releaseGrant } from "./oauth-google/revoke";
 import { decryptSecret, encryptSecret } from "./secrets";
@@ -55,8 +58,12 @@ export interface PublicConnection {
   granted_scopes: string[];
   /** Shopify: read_customers is given, and customer data still waits for a yes of its own there. */
   customer_data_withheld: boolean;
+  /** Made with one button, through ScaleX's own app, whose permissions are fixed. */
+  one_button: boolean;
   cursor: string | null;
   last_sync_at: string | null;
+  /** Stores: how the last stock read went; null where none was tried. */
+  stock_read: StockReadState | null;
   failure_count: number;
   last_error: string | null;
   created_at: string;
@@ -77,21 +84,34 @@ export function scopesNow(
   return shopper === "not_granted" ? rest : [...rest, SHOPIFY_CUSTOMERS_SCOPE].sort();
 }
 
+/** Whether the access at rest came from a one-button sign-in. Only that is said of it, never what it holds. */
+function madeWithOneButton(row: Pick<ConnectionRow, "encrypted_secret">): boolean {
+  if (row.encrypted_secret == null) return false;
+  try {
+    return heldAccess(decryptSecret(row.encrypted_secret)) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function toPublicConnection(row: ConnectionRow): PublicConnection {
   const provider = isProviderId(row.provider) ? getProvider(row.provider) : null;
   return {
     id: row.id,
     account_id: row.account_id,
     provider: row.provider,
-    label: provider?.label ?? row.provider,
+    // NAV has its own reader (lib/connectors/nav), so the registry doesn't name it.
+    label: provider?.label ?? (row.provider === NAV_CONNECTOR ? NAV_LABEL : row.provider),
     // A provider the registry doesn't know can't vouch for anything.
     scope_verification: provider?.scopeVerification ?? "probed",
     purpose: "measure",
     status: row.status,
     granted_scopes: scopesNow(row),
     customer_data_withheld: row.provider === "shopify" && row.cart_read?.shopper === "refused",
+    one_button: madeWithOneButton(row),
     cursor: row.cursor,
     last_sync_at: row.last_sync_at,
+    stock_read: row.cart_read?.stock ?? null,
     failure_count: row.failure_count,
     last_error: row.last_error,
     created_at: row.created_at,
@@ -175,6 +195,30 @@ export async function activeConnection(
 }
 
 /**
+ * Refuse a credential that may do more than read (rule 9). Shopify's refusal
+ * says where to take the scopes off (TASKS-TEDI 91), and what to press after:
+ * connect, or Read now for a connection that stands already.
+ */
+export function refuseExtraScopes(
+  provider: ProviderId,
+  granted: readonly string[],
+  standing = false,
+): void {
+  try {
+    verifyGrantedScopes(provider, granted);
+  } catch (error) {
+    if (!(error instanceof ScopeViolationError)) throw error;
+    const extra = error.violations.map((v) => v.scope).filter((s) => s !== "");
+    throw new ConnectorError(
+      provider === "shopify" && extra.length > 0
+        ? shopifyExtraScopes(extra, standing)
+        : error.message,
+      422,
+    );
+  }
+}
+
+/**
  * Connect a provider to an account. The secret is proven, scope-checked,
  * encrypted and stored — in that order — and never returned.
  */
@@ -194,25 +238,19 @@ export async function connect(
   }
 
   let granted: string[];
+  let waiting: string | undefined;
+  let kept: string | undefined;
   try {
-    granted = (await getProvider(providerId).connect(secret)).granted_scopes;
+    ({
+      granted_scopes: granted,
+      waiting,
+      secret: kept,
+    } = await getProvider(providerId).connect(secret));
   } catch (error) {
     if (error instanceof ProviderError) throw new ConnectorError(error.message, 400);
     throw error;
   }
-  try {
-    verifyGrantedScopes(providerId, granted);
-  } catch (error) {
-    if (error instanceof ScopeViolationError) {
-      // Shopify's refusal says where to take the scopes off (TASKS-TEDI 91).
-      const extra = error.violations.map((v) => v.scope).filter((s) => s !== "");
-      throw new ConnectorError(
-        providerId === "shopify" && extra.length > 0 ? shopifyExtraScopes(extra) : error.message,
-        422,
-      );
-    }
-    throw error;
-  }
+  refuseExtraScopes(providerId, granted);
 
   const [row] = await db
     .insert(connections)
@@ -221,8 +259,9 @@ export async function connect(
       provider: providerId,
       purpose: "measure",
       status: "connected",
-      encrypted_secret: encryptSecret(secret),
+      encrypted_secret: encryptSecret(kept ?? secret),
       granted_scopes: granted,
+      last_error: waiting ?? null,
     })
     .returning();
   if (!row) throw new ConnectorError("connection could not be stored", 500);
@@ -275,28 +314,25 @@ export async function resumeConnection(connectionId: string): Promise<PublicConn
   return toPublicConnection(row);
 }
 
-/** The account's MEASURE connections (P3-20b): execute rows are listed by lib/execution/connections. */
 /**
- * Sources on the account that stopped reading by themselves: parked as
- * "failed" after repeated read failures (lib/connectors/sync.ts), and left
- * until the owner resumes or reconnects them. It is what the menu counts as
- * needing the owner (/api/nav). A source the owner paused is their own
- * choice, so it is not one of these.
+ * "Read now" or "Try again" on a source that stopped: it reads again with the
+ * key it has. One whose permission ended stays stopped, because only signing
+ * in again helps. The Trust Ladder stays where the stop put it
+ * (lib/ladder/connector-health.ts): what the owner climbed back from is theirs
+ * to climb again, not the retry's to hand back.
  */
-export async function countStoppedReads(accountId: string): Promise<number> {
-  const [row] = await db
-    .select({ n: count() })
-    .from(connections)
-    .where(
-      and(
-        eq(connections.account_id, accountId),
-        eq(connections.purpose, "measure"),
-        eq(connections.status, "failed"),
-      ),
-    );
-  return Number(row?.n ?? 0);
+export async function resumeForRead(row: ConnectionRow): Promise<void> {
+  if (row.status !== "failed" && row.status !== "paused") return;
+  if (row.last_error?.startsWith("AccessEndedError")) return;
+  try {
+    await resumeConnection(row.id);
+  } catch (error) {
+    // Pressed twice: the other press started it again already.
+    if (!(error instanceof ConnectorError && error.status === 409)) throw error;
+  }
 }
 
+/** The account's MEASURE connections (P3-20b): execute rows are listed by lib/execution/connections. */
 export async function listConnections(accountId: string): Promise<PublicConnection[]> {
   const rows = await db
     .select()

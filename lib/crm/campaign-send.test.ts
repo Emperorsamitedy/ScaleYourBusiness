@@ -71,6 +71,7 @@ import {
   STALE_RUN_MS,
   approveCampaignEmail,
   approvedRecipients,
+  campaignEmailReady,
   campaignFromHeader,
   campaignGates,
   campaignPlanFor,
@@ -1328,6 +1329,15 @@ describe("review 2026-10-23 #15 — disconnecting stops a run mid-way", () => {
 });
 
 describe("review 2026-10-23 #5a — campaigns can send from a sender of their own", () => {
+  it("campaign email can be connected only where this server can send it", () => {
+    expect(campaignEmailReady()).toBe(true);
+    process.env.APP_URL = "http://localhost:3000";
+    expect(campaignEmailReady()).toBe(false);
+    process.env.APP_URL = "https://syb.test";
+    delete process.env.RESEND_API_KEY;
+    expect(campaignEmailReady()).toBe(false);
+  });
+
   it("CAMPAIGN_EMAIL_FROM, when set, is the From; unset, campaigns share EMAIL_FROM and the screen says so", async () => {
     const b = await business();
     const ann = await person(b, "ann", "explicit_consent");

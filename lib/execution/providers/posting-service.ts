@@ -101,6 +101,9 @@ export const serviceSignInEnded = (p: ServicePlatform): string =>
   `${NAME[p]} asks for a new sign-in, and nothing is posted there until then. Sign in again on Connected platforms.`;
 export const SERVICE_BUSY =
   "The posting service isn't taking posts right now. Nothing was sent; it goes out on a later run.";
+/** The service's plan, bill or key: nothing the owner can do, so it says who does. */
+export const SERVICE_TEAM =
+  "This post is waiting. ScaleX has to fix something on its side first. We've been told, and it goes out after that.";
 export const serviceTakenBack = (p: ServicePlatform): string =>
   `ScaleX took this back before it went out, because you pressed stop or disconnected ${NAME[p]}. It isn't on ${NAME[p]}. To post it, plan it again.`;
 const OTHER_ACCOUNT = (p: ServicePlatform): string =>
@@ -236,6 +239,8 @@ export interface ServiceBackend {
   withdrawn(item: ServicePublishItem, platform: ServicePlatform, accountId: string): Promise<void>;
   /** The account needs a new sign-in: the connection pauses and its queued posts wait. */
   paused(accountId: string, platform: ServicePlatform, sentence: string): Promise<void>;
+  /** The service refused for its plan, its bill or the key: kept, so ScaleX's team sees it. */
+  team(accountId: string, error: PostingServiceError): Promise<void>;
 }
 
 /** A run that waits instead of ending (the engine: failed + held_for). */
@@ -351,19 +356,6 @@ export function createPostingServiceProvider(
         attempt: ctx.attempt ?? null,
         phase,
         outcome,
-      }),
-    );
-  }
-
-  /** The service can't take work for a reason only ScaleX's team can put right. */
-  function tellTeam(ctx: ExecutionContext, error: PostingServiceError): void {
-    console.error(
-      JSON.stringify({
-        event: "posting_service_team_action",
-        account_id: ctx.account_id,
-        request: error.request,
-        http_status: error.status,
-        code: error.code,
       }),
     );
   }
@@ -629,12 +621,15 @@ export function createPostingServiceProvider(
         return null;
       } catch (error) {
         if (error instanceof PostingServiceError) {
-          if (error.kind === "team") tellTeam(ctx, error);
+          if (error.kind === "team") await b.team(ctx.account_id, error);
           if (error.kind === "reconnect") {
             await b.paused(ctx.account_id, platform, serviceSignInEnded(platform));
             return { code: "refused", message: PAUSED_WORK_SENTENCE.publish };
           }
-          return refuse({ code: "deferred", message: SERVICE_BUSY });
+          return refuse({
+            code: "deferred",
+            message: error.kind === "team" ? SERVICE_TEAM : SERVICE_BUSY,
+          });
         }
         if (error instanceof PublishError || error instanceof ExecutionConnectionError) {
           return refuse({ code: "refused", message: error.message });
@@ -741,8 +736,8 @@ export function createPostingServiceProvider(
             throw new ServiceHold(held.held_for, PAUSED_WORK_SENTENCE.publish);
           }
           case "team":
-            tellTeam(ctx, error);
-            throw await wait("remaining", SERVICE_BUSY, SERVICE_WAIT_MS);
+            await b.team(ctx.account_id, error);
+            throw await wait("remaining", SERVICE_TEAM, SERVICE_WAIT_MS);
           case "rate_limited":
           case "read_only":
             throw await wait("remaining", SERVICE_BUSY, error.retry_after_ms ?? SERVICE_WAIT_MS);
@@ -856,7 +851,7 @@ export function createPostingServiceProvider(
         );
       } catch (error) {
         if (!(error instanceof PostingServiceError)) throw error;
-        if (error.kind === "team") tellTeam(ctx, error);
+        if (error.kind === "team") await b.team(ctx.account_id, error);
         throw new PublishError(
           error.kind === "refused" || error.kind === "reconnect" || error.kind === "not_found"
             ? `Facebook didn't take this post down. ${byHand}`

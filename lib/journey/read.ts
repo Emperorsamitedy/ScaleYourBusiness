@@ -2,17 +2,18 @@
 // query is scoped to the profile or its account (the one door has already
 // been asked by the caller).
 
-import { and, count, eq, isNull } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import {
   accounts,
   businessProfiles,
-  connections,
   diagnosisReports,
   fieldRecords,
   intakeEvents,
   modeDecisions,
 } from "../../db/schema";
+import { countStandings } from "../connectors/standing";
+import { readStandings } from "../connectors/standing-read";
 import { readWanted } from "../connectors/wanted-read";
 import type { FieldStatus } from "../core/field-status";
 import { measuredMetricsFor } from "../interviewer/first-interview";
@@ -21,7 +22,9 @@ import { buildConditionContext } from "../resolver/applicability";
 import { type Journey, type JourneyFacts, journeyOf } from "./stage";
 
 export async function journeyFacts(accountId: string, profileId: string): Promise<JourneyFacts> {
-  const [currency, factRows, conditions, core, report, connRows, mode, measured, wanted] =
+  // Read once, for the count and for the platforms the answers name.
+  const standing = readStandings(accountId);
+  const [currency, factRows, conditions, core, report, platforms, mode, measured, wanted] =
     await Promise.all([
       db
         .select({ chosen_at: accounts.reporting_currency_chosen_at })
@@ -49,17 +52,14 @@ export async function journeyFacts(accountId: string, profileId: string): Promis
         .from(diagnosisReports)
         .where(eq(diagnosisReports.profile_id, profileId))
         .limit(1),
-      db
-        .select({ n: count() })
-        .from(connections)
-        .where(and(eq(connections.account_id, accountId), eq(connections.status, "connected"))),
+      standing.then(countStandings),
       db
         .select({ id: modeDecisions.id })
         .from(modeDecisions)
         .where(eq(modeDecisions.profile_id, profileId))
         .limit(1),
       measuredMetricsFor(accountId),
-      readWanted(accountId, profileId),
+      readWanted(accountId, profileId, standing),
     ]);
   const statuses = new Map(factRows.map((r) => [r.key, r.status as FieldStatus]));
   return {
@@ -68,7 +68,7 @@ export async function journeyFacts(accountId: string, profileId: string): Promis
     core_done: core.length > 0,
     open_questions: await countOpenQuestions(conditions, statuses, measured),
     has_report: report.length > 0,
-    connections: Number(connRows[0]?.n ?? 0),
+    connections: platforms.connected,
     mode_decided: mode.length > 0,
     wanted,
   };

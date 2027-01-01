@@ -46,6 +46,7 @@ import { SEGMENT_KIND, SEGMENT_MODULE, SegmentProposalError } from "./segment-pr
 import { BUSINESS_NAME_KEY } from "./support-settings";
 import { customersEnglish, listWords } from "./words";
 import { businessLanguage } from "../llm/language-of";
+import { emailRules } from "../marketing/knowledge-load";
 import { isOwnersAnswer } from "../core/source-ref";
 import { ownerStyle } from "../style/store";
 
@@ -270,6 +271,7 @@ export async function draftCampaign(
     language: await businessLanguage(profileId),
     answers: await readMarketingAnswers(profileId),
     style: await ownerStyle(profileId),
+    rules: await emailRules(profileId, "ask_for_the_sale"),
     ...(opts.draftLlm ? { llm: opts.draftLlm } : {}),
   });
 

@@ -97,7 +97,7 @@
       "charts": "Diagramme"
     },
     "count": {
-      "paused": "{count} pausiert",
+      "fixing": "{count} zu beheben",
       "questions": "{count, plural, one {# Frage noch offen} other {# Fragen noch offen}}"
     },
     "role": {
@@ -122,7 +122,7 @@
       "count": "{count, plural, =0 {Benachrichtigungen. Nichts braucht Sie} one {Benachrichtigungen. # Sache braucht Sie} other {Benachrichtigungen. # Sachen brauchen Sie}}",
       "decisions": "{count, plural, one {# Entscheidung wartet} other {# Entscheidungen warten}}",
       "allDecisions": "{count, plural, one {Die offene Entscheidung ansehen} other {Alle # offenen Entscheidungen ansehen}}",
-      "paused": "{count, plural, one {# Verbindung pausiert} other {# Verbindungen pausiert}}",
+      "fixing": "{count, plural, one {Bei # Verbindung ist etwas zu beheben} other {Bei # Verbindungen ist etwas zu beheben}}",
       "support": "{count, plural, one {# Support-Ticket offen} other {# Support-Tickets offen}}",
       "empty": "Nichts braucht Sie.",
       "reading": "Wird gelesen…",
@@ -422,7 +422,7 @@
       "removeFailed": "Die Datei wurde nicht entfernt. Versuchen Sie es noch einmal.",
       "off": "Hier können noch keine Dateien hinzugefügt werden. Überspringen Sie die Frage: Sie bleibt für später offen.",
       "signIn": "Dateien werden in Ihrem Konto aufbewahrt. Überspringen Sie das vorerst und fügen Sie sie hinzu, sobald Ihr Unternehmen in einem Konto gespeichert ist.",
-      "statement": "Das sieht nach einem Kontoauszug aus. ScaleX kann ihn unter <a>Verbindungen</a> lesen.",
+      "statement": "Das sieht nach einem Kontoauszug aus. ScaleX kann ihn unter <a>Verbundene Plattformen</a> lesen.",
       "stock": "Das sieht nach einer Bestandsliste aus. ScaleX kann sie unter <a>Lagerbestand</a> lesen.",
       "again": "Erneut versuchen",
       "why": {
@@ -758,7 +758,7 @@
       "on": "Stand",
       "close": "Schließen",
       "sheet": "Faktenblatt öffnen",
-      "connections": "Verbindungen öffnen"
+      "connections": "„Verbundene Plattformen“ öffnen"
     }
   },
   "voice": {
@@ -1679,7 +1679,7 @@
       "thinRule": "Zu wenige Tage für ein Urteil: Lex hat weniger als {min} der letzten {of} Tage und weiß noch nicht, was üblich ist.",
       "driftRule": "Steigt oder sinkt: {days} Tage oder mehr in Folge außerhalb des üblichen Bereichs. Lex notiert das, ändert während der Beobachtung aber nichts.",
       "connect": "Verbinden Sie Zahlungen, Kasse, Onlineshop, Analytics oder Werbung, und Lex liest daraus täglich die Zahlen für das ganze Unternehmen. <a>Verbundene Plattformen</a>",
-      "noDaily": "Noch keine Tageswerte. Sie kommen mit der nächsten Synchronisierung.",
+      "noDaily": "Noch keine Tageswerte. Sie kommen mit dem nächsten Lesen.",
       "col": {
         "from": "Gelesen aus",
         "days": "Gelesene Tage",
@@ -1850,6 +1850,13 @@
     "goals": {
       "title": "Ihre Ziele",
       "from": "Bewertet ab {date}"
+    },
+    "install": {
+      "title": "ScaleX als App",
+      "line": "Öffnet sich über ein eigenes Symbol, ohne Adressleiste.",
+      "button": "Installieren",
+      "iphone": "Tippen Sie in Safari auf „Teilen“ und dann auf „Zum Home-Bildschirm“.",
+      "android": "Öffnen Sie das Menü Ihres Browsers und fügen Sie ScaleX zum Startbildschirm hinzu."
     }
   },
   "signals": {
@@ -2361,29 +2368,34 @@
       "readOnly": "{labels}: Ich lese nur."
     },
     "status": {
-      "connected": "verbunden",
-      "paused": "pausiert",
-      "failed": "fehlgeschlagen",
-      "disconnected": "getrennt"
+      "connected": "Verbunden",
+      "notConnected": "Nicht verbunden",
+      "needsFixing": "Muss behoben werden",
+      "unavailable": "Noch nicht verfügbar",
+      "readFailed": "Letztes Lesen fehlgeschlagen",
+      "notRead": "Noch nicht gelesen",
+      "notReading": "Liest noch nicht",
+      "highest": "Höchster Zugriff erteilt",
+      "more": "Mehr Zugriff geben"
     },
     "banner": {
       "see": "Sie sehen, was verbunden ist.",
       "seeAndRead": "Sie sehen, was verbunden ist, und können jede Quelle jetzt erneut lesen.",
-      "readAgainGroup": "Jetzt erneut lesen",
+      "readAgainGroup": "Jetzt lesen",
       "readingOne": "{label} wird gelesen…",
-      "readAgain": "{label} jetzt erneut lesen"
+      "readAgain": "{label} jetzt lesen"
     },
     "sync": {
-      "didntRun": "Die Synchronisierung wurde nicht ausgeführt.",
-      "locked": "Für {label} läuft bereits eine Synchronisierung.",
+      "didntRun": "Es wurde nichts gelesen.",
+      "locked": "{label} wird gerade schon gelesen.",
       "reading": "{label} wird gelesen. {count, plural, =0 {Noch nichts da.} one {Bisher # Tageswert.} other {Bisher # Tageswerte.}}",
       "working": "{label} ist gelesen. Jetzt wird ermittelt, was sich geändert hat.",
-      "done": "{label} synchronisiert. {count, plural, one {# Tageswert gelesen.} other {# Tageswerte gelesen.}}",
-      "failed": "{label} wurde nicht synchronisiert. {reason}",
+      "done": "{label} ist gelesen. {count, plural, one {# Tageswert gelesen.} other {# Tageswerte gelesen.}}",
+      "failed": "{label} wurde nicht gelesen. {reason}",
       "noReason": "Es wurde kein Grund angegeben."
     },
     "pageSetup": {
-      "label": "Vor dem Schreibzugriff",
+      "label": "Noch keine Seite?",
       "title": {
         "todo": "Noch keine Facebook-Seite und kein professionelles Instagram-Konto?",
         "done": "Ihre Seite ist verbunden",
@@ -2404,8 +2416,8 @@
         "open": "Instagrams eigene Anleitung öffnen"
       },
       "step3": {
-        "title": "Kommen Sie zurück und geben Sie ScaleX Schreibzugriff",
-        "lede": "Nutzen Sie die Karte zum Veröffentlichen auf diesem Bildschirm. ScaleX liest dann, welche Seiten Meta ihm zeigt und ob mit Ihrer Seite ein Instagram-Konto verbunden ist. Ihr Passwort sieht es nie."
+        "title": "Kommen Sie zurück und verbinden Sie sie, in derselben Zeile",
+        "lede": "ScaleX liest dann, welche Seiten Meta ihm zeigt und ob mit Ihrer Seite ein Instagram-Konto verbunden ist. Ihr Passwort sieht es nie."
       },
       "newTab": "(öffnet sich in einem neuen Tab)",
       "row": {
@@ -2546,18 +2558,20 @@
       "yoursCount": "{connected, number} von {total, number} verbunden",
       "yoursDone": "Alle verbunden",
       "unread": "Das konnte ich gerade nicht prüfen. Versuchen Sie es später noch einmal.",
-      "files": "Ihre eigenen Dateien"
+      "files": "Ihre eigenen Dateien",
+      "testOnly": "Vorerst lassen sich nur Googles Testkonten verbinden",
+      "meanwhile": {
+        "google_business_reviews": "Bis dahin leiten Sie die Bewertungs-E-Mails von Google weiter oder fügen eine Bewertung unter „Bewertungen“ ein",
+        "google_ads": "Bis dahin nutzt ScaleX die Werbeausgaben aus Ihren Antworten",
+        "tiktok_ads": "Bis dahin nutzt ScaleX die Werbeausgaben aus Ihren Antworten"
+      },
+      "whatsapp": "Ihre Wochenübersicht per WhatsApp erhalten"
     },
     "change": {
       "title": "ScaleX Änderungen erlauben",
       "titleBoth": "ScaleX Lesen und Ändern erlauben",
-      "rest": "Den Rest erlauben",
       "also": "darf auch ändern, mit Ihrer Freigabe",
-      "only": "darf ändern, liest noch nicht",
-      "nothingMore": "Nichts weiter zu erlauben",
-      "readsNothingMore": "Liest nur, mehr geht nicht",
-      "optionalLeft": "{count, plural, one {# optionale Erlaubnis} other {# optionale Erlaubnisse}} noch nicht erteilt",
-      "optionalHow": "Noch nicht erteilt. Um sie zu erteilen, trennen Sie die Verbindung und verbinden Sie erneut:",
+      "optionalHow": "Um mehr Zugriff zu geben, trennen Sie die Verbindung und verbinden Sie erneut, mit diesem Zusatz:",
       "through": "Instagram ist zusammen mit Ihrer Facebook-Seite verbunden.",
       "openFacebook": "Facebook öffnen",
       "does": {
@@ -2601,15 +2615,14 @@
       "checked": "geprüft",
       "checkedReported": "{label} hat genau diese Berechtigungen gemeldet, und ich habe sie geprüft: Nichts hiervon kann auf Ihrer Seite etwas ändern.",
       "checkedProbed": "Diese Lesezugriffe wurden getestet und funktionieren. {label} kann keiner App mitteilen, was der Schlüssel sonst noch erlaubt.",
-      "lastSync": "letzte Synchronisierung",
+      "lastSync": "zuletzt gelesen",
       "never": "nie",
       "history": "Historie",
       "carts": "Warenkörbe",
-      "cartsRead": "Ich lese die nicht abgeschlossenen Bestellvorgänge mit ihrem Inhalt, unter demselben read_orders.",
-      "cartsCustomers": "Mit read_customers lese ich außerdem zu jedem Warenkorb die E-Mail-Adresse der einkaufenden Person und deren Einstellung zum E-Mail-Marketing. Warenkörbe behalten nur eine unkenntlich gemachte Kopie. Personen, die Shopify als Abonnenten führt, werden mit ihrer E-Mail-Adresse zu Kontakten, die Sie löschen können.",
-      "cartsNoCustomers": "Shopify verrät nur einer App, die Ihre Kunden lesen darf, wer einen Warenkorb verlassen hat. Fügen Sie das optionale read_customers hinzu, dann ordne ich Warenkörbe Ihren Kontakten zu; ohne es wird keiner zugeordnet.",
-      "syncing": "Wird synchronisiert…",
-      "syncNow": "Jetzt synchronisieren",
+      "cartsRead": "Ich lese die nicht abgeschlossenen Bestellvorgänge mit ihrem Inhalt.",
+      "cartsCustomers": "Außerdem lese ich zu jedem Warenkorb die E-Mail-Adresse der einkaufenden Person und deren Einstellung zum E-Mail-Marketing. Warenkörbe behalten nur eine unkenntlich gemachte Kopie. Personen, die Shopify als Abonnenten führt, werden mit ihrer E-Mail-Adresse zu Kontakten, die Sie löschen können.",
+      "syncing": "Wird gelesen…",
+      "syncNow": "Jetzt lesen",
       "hideMatching": "Zuordnung ausblenden",
       "matchProducts": "Produkte zuordnen",
       "matchChannels": "Kanäle zuordnen",
@@ -2618,11 +2631,30 @@
       "keepIt": "Behalten",
       "disconnect": "Trennen",
       "disconnected": "{label} ist getrennt. Der Zugriff von ScaleX ist gelöscht. Die bereits gelesenen Zahlen bleiben.",
-      "disconnectFailed": "Das Trennen hat nicht geklappt."
+      "disconnectFailed": "Das Trennen hat nicht geklappt.",
+      "tryAgain": "Erneut versuchen",
+      "stockRead": "Bestand zuletzt gelesen",
+      "stockTooMany": "Es sind mehr Produkte, als ScaleX auf einmal lesen kann.",
+      "stockUnfinished": "Der letzte Versuch wurde nicht fertig. ScaleX versucht es von selbst noch einmal.",
+      "disconnectedNav": "NAV ist getrennt. Der Zugriff von ScaleX ist gelöscht. Löschen Sie jetzt auch den technischen Benutzer in Online Számla.",
+      "whoLeft": {
+        "title": "Wer einen Warenkorb liegen ließ",
+        "version": "Öffnen Sie im Dev Dashboard von Shopify Ihre App, dann <b>Versions</b> und <b>Create version</b>. Fügen Sie <b>read_customers</b> hinzu, damit sie Ihre Kunden sieht, und drücken Sie <b>Release</b>.",
+        "accept": "Öffnen Sie die App einmal im Adminbereich Ihres Shops und nehmen Sie die Änderung an.",
+        "email": "Drücken Sie in den <b>Settings</b> der App <b>Manage</b> neben den geschützten Daten. Wählen Sie <b>Email</b> und drücken Sie dann <b>Request access</b>.",
+        "read": "Drücken Sie hier <b>Jetzt lesen</b>.",
+        "withheld": "Shopify hat die E-Mail-Adressen der Einkaufenden noch nicht freigeschaltet. Drücken Sie in den <b>Settings</b> Ihrer App <b>Manage</b> neben den geschützten Daten und wählen Sie <b>Email</b>. Drücken Sie dann hier <b>Jetzt lesen</b>.",
+        "oneButton": "Bei dieser Anmeldung verrät Shopify nicht, wer einen Warenkorb liegen ließ. Um das zu ergänzen, trennen Sie die Verbindung und verbinden Sie dann mit dem Schlüssel Ihrer eigenen App."
+      },
+      "there": {
+        "shopify": "Deinstallieren Sie in Shopify auch die App, mit der ScaleX liest. Eine zweite App für Änderungen lassen Sie, falls Sie eine haben.",
+        "stripe": "Löschen Sie in Stripe auch den Schlüssel, den Sie für ScaleX erstellt haben.",
+        "woocommerce": "Löschen Sie in WooCommerce auch den Schlüssel, den Sie für ScaleX erstellt haben."
+      }
     },
     "history": {
-      "notSynced": "Noch nicht synchronisiert. Die erste Synchronisierung liest {days, plural, one {den letzten # Tag} other {die letzten # Tage}}.",
-      "never": "Nie synchronisiert.",
+      "notSynced": "Noch nicht gelesen. Das erste Lesen umfasst {days, plural, one {den letzten # Tag} other {die letzten # Tage}}.",
+      "never": "Nie gelesen.",
       "upToDate": "Aktuell bis einschließlich {day}, über {days, plural, one {den letzten # Tag} other {die letzten # Tage}}.",
       "readThrough": "Gelesen bis einschließlich {day}, {share} {days, plural, one {des letzten # Tages} other {der letzten # Tage}}."
     },
@@ -2847,7 +2879,8 @@
       },
       "stripe": {
         "key": {
-          "label": "Eingeschränkter Schlüssel"
+          "label": "Eingeschränkter Schlüssel",
+          "placeholder": "rk_live_…"
         }
       },
       "shopify": {
@@ -2978,18 +3011,11 @@
         "google_business_reviews": "Google Unternehmensprofil",
         "shopify_write": "Shopify-Shop-Änderungen"
       },
-      "status": {
-        "connected": "verbunden",
-        "paused": "pausiert",
-        "failed": "fehlgeschlagen",
-        "disconnected": "getrennt"
-      },
       "notGranted": "Noch nicht erlaubt",
       "grant": "Erlauben",
       "allows": "Was das erlaubt",
       "close": "Schließen",
       "reconnect": "Neu verbinden",
-      "disconnect": "Trennen",
       "disconnecting": "Wird getrennt…",
       "cancel": "Abbrechen",
       "checking": "Wird geprüft…",
@@ -3193,26 +3219,23 @@
         "note": "Meta begrenzt je nach Stufe, wie viele Aufrufe ScaleX pro Stunde für dieses Werbekonto machen darf. Das reicht für ein Unternehmen, nicht für einen ganzen Kundenstamm. ScaleX wartet auf den nächsten Lauf, sobald Meta meldet, dass {share} des Limits verbraucht sind. Höhere Limits erfordern eine Prüfung durch Meta, die ScaleX beantragt, sobald innerhalb von {days, plural, one {# Tag} other {# Tagen}} {calls, plural, one {# erfolgreicher Aufruf vorliegt} other {# erfolgreiche Aufrufe vorliegen}}."
       },
       "onRecord": "Der festgehaltene Wortlaut, auf Englisch",
-      "earlier": "Diese Erlaubnis umfasst weniger als heute. Für den Rest trennen Sie die Verbindung und erteilen Sie sie dann neu."
+      "earlier": "Diese Erlaubnis umfasst weniger als heute. Für den Rest trennen Sie die Verbindung und erteilen Sie sie dann neu.",
+      "pausedDefaultShop": "Shopify akzeptiert diese Verbindung nicht mehr. Verbinden Sie sie neu, dann macht ScaleX dort weiter, wo es aufgehört hat.",
+      "stops": {
+        "meta_publish": "ScaleX postet nicht mehr auf Ihrer Seite und deren Instagram und erstellt keine neuen Anzeigen dafür. Vorhandene Beiträge bleiben.",
+        "meta_ads": "ScaleX ändert Ihre Anzeigen nicht mehr. Laufende Anzeigen laufen weiter.",
+        "shopify_write": "ScaleX ändert nichts mehr in Ihrem Shop. Bereits gemachte Änderungen bleiben."
+      }
     },
     "email": {
       "aria": "Kampagnen-E-Mail",
       "label": "Kampagnen-E-Mail",
-      "status": {
-        "connected": "verbunden",
-        "paused": "pausiert",
-        "failed": "fehlgeschlagen",
-        "disconnected": "getrennt"
-      },
-      "notGranted": "Nicht erteilt",
-      "grant": "Erlauben",
+      "grant": "Verbinden",
       "close": "Schließen",
-      "disconnect": "Trennen",
-      "disconnecting": "Wird getrennt…",
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
       "connectFailed": "Die Verbindung hat nicht geklappt.",
       "disconnectFailed": "Das Trennen hat nicht geklappt.",
-      "granted": "Die Kampagnen-E-Mail ist erteilt, und Ihre Einwilligung ist erfasst.",
+      "granted": "Die Kampagnen-E-Mail ist verbunden, und Ihre Einwilligung ist erfasst.",
       "disconnected": "Die Kampagnen-E-Mail ist getrennt. Es wird nichts mehr gesendet.",
       "fact": {
         "sentAs": "gesendet als",
@@ -3230,17 +3253,17 @@
       "repliesTo": "Antworten gehen an (eine Adresse, die Sie lesen)",
       "typeToConfirm": "Geben Sie zur Bestätigung <b>{phrase}</b> ein",
       "recording": "Wird erfasst…",
-      "allow": "Kampagnen-E-Mail erlauben",
+      "allow": "Kampagnen-E-Mail verbinden",
       "nothingSent": "Das Erteilen erfasst Ihre Einwilligung. Nichts wird gesendet, bevor Sie eine Kampagne und dann die E-Mail selbst freigeben, und jede empfangende Person wird im Moment des Versands erneut geprüft.",
       "how": {
         "body": "Sie geben ScaleX dafür weder ein Passwort noch einen Schlüssel. Jede Kampagne geht nur an Kunden, die ausdrücklich zugestimmt haben, von Ihnen zu hören, jede Person wird im Moment des Versands erneut geprüft, und jede E-Mail enthält einen eigenen Abmeldelink, der sofort und dauerhaft gilt."
       },
-      "realSendsOff": "{label} ist ausgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist. Es wurde nichts gesendet; die Freigabe bleibt bestehen. Der Versand erfolgt beim ersten Lauf nach dem Einschalten.",
+      "realSendsOff": "{label} ist vorerst ausgeschaltet. Es wurde nichts gesendet; die Freigabe bleibt bestehen. Der Versand erfolgt beim ersten Lauf nach dem Einschalten.",
       "sharedSender": "Vorerst gehen Kampagnen und die Anmelde-E-Mails von ScaleX über dieselbe Absenderadresse hinaus. Würde eine Kampagne viele Spam-Beschwerden auslösen, könnten auch Anmelde-E-Mails verlangsamt werden.",
       "senderBelow": "(Name und Adresse, die Sie unten angeben)"
     },
     "google": {
-      "label": "Bewertungen im Google Unternehmensprofil",
+      "label": "Google Unternehmensprofil",
       "status": {
         "connected": "verbunden",
         "paused": "pausiert",
@@ -3254,22 +3277,22 @@
       "keepIt": "Behalten",
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
       "connectFailed": "Die Verbindung hat nicht geklappt.",
-      "revokeFailed": "Das Widerrufen hat nicht geklappt.",
+      "revokeFailed": "Das Trennen hat nicht geklappt.",
       "connected": "Das Google Unternehmensprofil ist verbunden, und Ihre Einwilligung ist erfasst.",
       "signedInPick": "Mit Google angemeldet. Wählen Sie den Standort, den ScaleX lesen soll.",
       "youCancelled": "Sie haben auf der Seite von Google abgebrochen. Es wurde nichts verbunden.",
       "nothingConnected": "Es wurde nichts verbunden.",
-      "revoked": "Widerrufen. Der Zugriff von ScaleX auf Google ist gelöscht, und das Lesen wurde beendet.",
+      "revoked": "Getrennt. Der Zugriff von ScaleX auf Google ist gelöscht, und das Lesen wurde beendet.",
       "fact": {
         "location": "Standort",
         "lastRead": "zuletzt gelesen",
-        "notYet": "noch nicht: ScaleX liest einmal täglich"
+        "notYet": "Noch nicht gelesen"
       },
       "revokeAsk": "ScaleX hört auf, Ihre Google-Bewertungen zu lesen.",
-      "revoking": "Wird widerrufen…",
-      "yesRevoke": "Ja, widerrufen",
-      "revoke": "Widerrufen",
-      "revokeNote": "Das Widerrufen löscht den Zugriff von ScaleX hier sofort, und ScaleX hört auf zu lesen. Bereits gelesene Bewertungen bleiben unter „Bewertungen“, bis Sie sie entfernen oder ihr Jahr abgelaufen ist. Um ScaleX auch bei Google zu entfernen, öffnen Sie in Ihrem Google-Konto die Seite „Sicherheit“ und dann „Ihre Verbindungen zu Drittanbieter-Apps und -Diensten“.",
+      "revoking": "Wird getrennt…",
+      "yesRevoke": "Ja, trennen",
+      "revoke": "Trennen",
+      "revokeNote": "Das Trennen löscht den Zugriff von ScaleX hier sofort, und ScaleX hört auf zu lesen. Bereits gelesene Bewertungen bleiben unter „Bewertungen“, bis Sie sie entfernen oder ihr Jahr abgelaufen ist. Um ScaleX auch bei Google zu entfernen, öffnen Sie in Ihrem Google-Konto die Seite „Sicherheit“ und dann „Ihre Verbindungen zu Drittanbieter-Apps und -Diensten“.",
       "pickTitle": "Wählen Sie den Standort, den ScaleX liest",
       "recording": "Wird erfasst…",
       "readLocation": "Bewertungen dieses Standorts lesen",
@@ -3284,7 +3307,7 @@
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An Google wurde nichts gesendet.",
         "unavailable": "Das Lesen von Bewertungen bei Google ist noch nicht eingerichtet.",
         "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
-        "already_connected": "Das Google Unternehmensprofil ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes zu verbinden.",
+        "already_connected": "Das Google Unternehmensprofil ist bereits verbunden. Trennen Sie es zuerst, um ein anderes zu verbinden.",
         "start_again": "Diese Google-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese Google-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
         "google_error": "Die Google-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
@@ -3298,7 +3321,7 @@
         "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
         "generic": "Die Google-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
       },
-      "earlier": "Diese Erlaubnis gilt nur fürs Lesen. Für Antworten und Öffnungszeiten widerrufen Sie sie und verbinden dann neu."
+      "earlier": "Diese Erlaubnis gilt nur fürs Lesen. Für Antworten und Öffnungszeiten trennen Sie die Verbindung und verbinden dann neu."
     },
     "import": {
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
@@ -3337,7 +3360,7 @@
       "label": "Buchungen importieren · einmal gelesen, nichts zurückgeschrieben",
       "title": "Ihre Termine, aus jedem Buchungssystem",
       "lastImport": "Letzter Import am {day} · {platform}",
-      "lede": "Fresha, Mindbody, Booksy, SimplyBook.me, Timely und die meisten anderen lassen sich nicht verbinden, aber alle exportieren Ihre Termine. Exportieren Sie sie als CSV und geben Sie mir die Datei. Ich lese das Datum, was passiert ist, die Leistung, wer sie erbracht hat, und den Preis. Für jede Person aus Ihrer Kundschaft behalte ich einen Einweg-Code, damit ich erkennen kann, wer wiederkam. Namen, E-Mail-Adressen oder Telefonnummern behalte ich nie. Wenn Sie Square Appointments nutzen, verbinden Sie stattdessen oben Square mit seinen beiden Terminberechtigungen.",
+      "lede": "Fresha, Mindbody, Booksy, SimplyBook.me, Timely und die meisten anderen lassen sich nicht verbinden, aber alle exportieren Ihre Termine. Exportieren Sie sie als CSV und geben Sie mir die Datei. Ich lese das Datum, was passiert ist, die Leistung, wer sie erbracht hat, und den Preis. Für jede Person aus Ihrer Kundschaft behalte ich einen Einweg-Code, damit ich erkennen kann, wer wiederkam. Namen, E-Mail-Adressen oder Telefonnummern behalte ich nie.",
       "measuresSub": "{source} · {from} bis {to}",
       "source": {
         "import": "Ihr Buchungsexport",
@@ -3411,7 +3434,8 @@
       },
       "unknownStatuses": "Status, die ich nicht kannte: {list}. Ich rate nicht, was sie bedeuten.",
       "unknownStatus": "„{word}“ ({count})",
-      "listSep": ", "
+      "listSep": ", ",
+      "square": "Square Appointments lässt sich stattdessen verbinden: <a>zu Square</a>."
     },
     "tiktok": {
       "label": "Posten auf TikTok",
@@ -3422,16 +3446,15 @@
         "disconnected": "getrennt"
       },
       "notGranted": "Nicht verbunden",
-      "notSetUpYet": "Noch nicht verfügbar",
       "connect": "Verbinden",
       "close": "Schließen",
       "keepIt": "Behalten",
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
-      "revokeFailed": "Das Widerrufen hat nicht geklappt.",
+      "revokeFailed": "Das Trennen hat nicht geklappt.",
       "connected": "Das Posten auf TikTok ist verbunden, und Ihre Einwilligung ist erfasst.",
       "youCancelled": "Sie haben auf der Seite von TikTok abgebrochen. Es wurde nichts verbunden.",
-      "revoked": "Widerrufen. Der Zugriff von ScaleX auf TikTok ist hier gelöscht, und TikTok wurde gebeten, ihn ebenfalls zu widerrufen.",
-      "revokedHereOnly": "Hier widerrufen. TikTok hat nicht bestätigt, dass es den Zugriff von ScaleX ebenfalls widerrufen hat. Prüfen Sie das in der TikTok-App.",
+      "revoked": "Getrennt. Der Zugriff von ScaleX auf TikTok ist hier gelöscht, und TikTok wurde gebeten, ihn ebenfalls zu entfernen.",
+      "revokedHereOnly": "Hier getrennt. TikTok hat nicht bestätigt, dass es den Zugriff von ScaleX ebenfalls entfernt hat. Prüfen Sie das in der TikTok-App.",
       "fact": {
         "account": "TikTok-Konto",
         "whoSees": "wer Beiträge sieht",
@@ -3444,10 +3467,10 @@
         "privateAccount": "TikTok blockiert außerdem jeden Beitrag von ScaleX, solange das TikTok-Konto selbst nicht auf privat gestellt ist. Verbinden Sie für einen Test vor der Prüfung ein Zweitkonto, nicht das Ihres Shops, damit das Konto Ihres Shops öffentlich bleibt."
       },
       "revokeAsk": "ScaleX hört auf, auf TikTok zu posten. Bereits gepostete Beiträge bleiben.",
-      "revoking": "Wird widerrufen…",
-      "yesRevoke": "Ja, widerrufen",
-      "revoke": "Widerrufen",
-      "revokeNote": "Das Widerrufen löscht den Zugriff von ScaleX hier sofort und bittet TikTok, ihn ebenfalls zu widerrufen. Beiträge auf TikTok bleiben dort. Um es auf der Seite von TikTok zu prüfen, öffnen Sie Einstellungen und Datenschutz, dann Sicherheit und Berechtigungen, dann Berechtigungen für Apps und Dienste.",
+      "revoking": "Wird getrennt…",
+      "yesRevoke": "Ja, trennen",
+      "revoke": "Trennen",
+      "revokeNote": "Das Trennen löscht den Zugriff von ScaleX hier sofort und bittet TikTok, ihn ebenfalls zu entfernen. Beiträge auf TikTok bleiben dort. Um es auf der Seite von TikTok zu prüfen, öffnen Sie Einstellungen und Datenschutz, dann Sicherheit und Berechtigungen, dann Berechtigungen für Apps und Dienste.",
       "tiktokScreen": "TikTok zeigt dann eine eigene Seite und fragt nach dem Posten von Videos, Ihrem Basisprofil und Ihren öffentlichen Videos. Erlauben Sie das und kommen Sie hierher zurück.",
       "typeToConfirm": "Geben Sie zur Bestätigung <b>{phrase}</b> ein",
       "opening": "TikTok wird geöffnet…",
@@ -3459,7 +3482,7 @@
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An TikTok wurde nichts gesendet.",
         "unavailable": "Das Posten auf TikTok ist noch nicht eingerichtet.",
         "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
-        "already_connected": "Das Posten auf TikTok ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes Konto zu verbinden.",
+        "already_connected": "Das Posten auf TikTok ist bereits verbunden. Trennen Sie es zuerst, um ein anderes Konto zu verbinden.",
         "start_again": "Diese TikTok-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese TikTok-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
         "tiktok_error": "Die TikTok-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
@@ -3468,21 +3491,22 @@
         "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
         "generic": "Die TikTok-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
       },
-      "readback": "Um zu sehen, wie Ihre öffentlichen Beiträge ankommen, liest dieselbe Anmeldung außerdem:"
+      "readback": "Um zu sehen, wie Ihre öffentlichen Beiträge ankommen, liest dieselbe Anmeldung außerdem:",
+      "postsForNow": "Bis TikTok ScaleX geprüft hat, gehen Ihre freigegebenen Videos nur auf ein privat gestelltes Konto, und nur Sie sehen sie."
     },
     "tiktokAds": {
-      "label": "TikTok-Anzeigenverwaltung",
-      "connected": "TikTok ist verbunden, und Ihre Einwilligung ist festgehalten.",
+      "label": "TikTok Ads",
+      "connected": "TikTok Ads ist verbunden, und Ihre Einwilligung ist festgehalten.",
       "youCancelled": "Sie haben auf der Seite von TikTok abgebrochen. Es wurde nichts verbunden.",
-      "revoked": "Widerrufen. Der Zugriff von ScaleX auf TikTok ist hier gelöscht; Lesen und Änderungen sind beendet.",
+      "revoked": "Getrennt. Der Zugriff von ScaleX auf TikTok ist hier gelöscht; Lesen und Änderungen sind beendet.",
       "whyOne": "TikTok gibt einer App eine einzige Liste von Berechtigungen, daher gehören das Lesen Ihrer Kampagnen und das Ändern zusammen. ScaleX hält beides als diese eine Einwilligung: Es liest einmal täglich und ändert eine Kampagne erst nach Ihrer Freigabe eines Vorschlags.",
       "fact": {
         "adAccounts": "Werbekonten",
         "lastRead": "zuletzt gelesen",
-        "notYet": "noch nicht: ScaleX liest einmal täglich"
+        "notYet": "Noch nicht gelesen"
       },
       "revokeAsk": "ScaleX liest Ihre TikTok-Kampagnen nicht mehr und kann sie nicht ändern.",
-      "revokeNote": "Das Widerrufen löscht den Zugriff von ScaleX hier sofort. Bereits gelesene Zahlen bleiben. Um ScaleX auch bei TikTok zu entfernen, nehmen Sie die App von ScaleX aus den autorisierten Apps Ihres TikTok-Werbekontos.",
+      "revokeNote": "Das Trennen löscht den Zugriff von ScaleX hier sofort. Bereits gelesene Zahlen bleiben. Um ScaleX auch bei TikTok zu entfernen, nehmen Sie die App von ScaleX aus den autorisierten Apps Ihres TikTok-Werbekontos.",
       "tiktokScreen": "TikTok zeigt dann die App von ScaleX mit diesen Berechtigungen und schickt Ihnen per E-Mail einen Code zur Bestätigung. Erlauben Sie es und kehren Sie hierher zurück.",
       "typeToConfirm": "Geben Sie zur Bestätigung <b>{phrase}</b> ein",
       "opening": "TikTok wird geöffnet…",
@@ -3499,17 +3523,17 @@
       "close": "Schließen",
       "keepIt": "Behalten",
       "unreachable": "Ich konnte den Server nicht erreichen. Versuchen Sie es erneut.",
-      "revokeFailed": "Das Widerrufen hat nicht geklappt.",
-      "revoking": "Wird widerrufen…",
-      "yesRevoke": "Ja, widerrufen",
-      "revoke": "Widerrufen",
+      "revokeFailed": "Das Trennen hat nicht geklappt.",
+      "revoking": "Wird getrennt…",
+      "yesRevoke": "Ja, trennen",
+      "revoke": "Trennen",
       "reason": {
         "start_here": "Starten Sie die TikTok-Anmeldung auf der Seite „Verbundene Plattformen“ von ScaleX, mit der Schaltfläche dort. An TikTok wurde nichts gesendet.",
         "signed_out": "Sie müssen sich zuerst bei ScaleX anmelden; verbinden Sie TikTok dann erneut.",
         "owner_only": "Nur Inhaber können diese Berechtigung erteilen oder zurücknehmen. An TikTok wurde nichts gesendet.",
         "unavailable": "TikTok Ads ist noch nicht eingerichtet.",
         "phrase": "Das Bestätigungswort stimmte nicht. Geben Sie es wie angezeigt ein und beginnen Sie dann neu.",
-        "already_connected": "TikTok ist bereits verbunden. Widerrufen Sie es zuerst, um es neu zu verbinden.",
+        "already_connected": "TikTok Ads ist bereits verbunden. Trennen Sie es zuerst, um es neu zu verbinden.",
         "start_again": "Diese TikTok-Anmeldung ist abgelaufen oder wurde bereits verwendet. Beginnen Sie unter „Verbundene Plattformen“ neu.",
         "foreign": "Diese TikTok-Anmeldung wurde von einem anderen ScaleX-Konto aus gestartet. Nutzen Sie zur Anmeldung bei ScaleX dieses Konto oder beginnen Sie neu.",
         "tiktok_error": "Die TikTok-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
@@ -3521,11 +3545,16 @@
         "tiktok_refused": "TikTok hat die Anmeldung abgelehnt. Es wurde nichts verbunden.",
         "internal": "Bei uns ist etwas schiefgelaufen. Es wurde nichts verbunden.",
         "generic": "Die TikTok-Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
-      }
+      },
+      "signedInPick": "Mit TikTok angemeldet. Wählen Sie die Werbekonten, die ScaleX lesen soll.",
+      "pickTitle": "Wählen Sie die Werbekonten dieses Unternehmens",
+      "pickMost": "Höchstens {max}.",
+      "connectPicked": "Diese verbinden",
+      "onlyThese": "ScaleX liest nur diese."
     },
     "googleAds": {
       "label": "Google Ads",
-      "whatItCanDo": "Googles Berechtigung kann auch Ihre Kampagnen, Budgets und Anzeigen ändern. ScaleX liest damit einmal am Tag Ihre Ausgaben und Ergebnisse und ändert etwas nur über einen Vorschlag, den Sie freigeben. Sie können sie jederzeit widerrufen.",
+      "whatItCanDo": "Googles Berechtigung kann auch Ihre Kampagnen, Budgets und Anzeigen ändern. ScaleX liest damit einmal am Tag Ihre Ausgaben und Ergebnisse und ändert etwas nur über einen Vorschlag, den Sie freigeben. Sie können die Verbindung jederzeit trennen.",
       "accessLevel": {
         "test": "Nur Testkonten. Google hat ScaleX noch nicht für echte Werbekonten freigegeben, deshalb wird ein echtes abgelehnt, bis das geschieht."
       },
@@ -3533,10 +3562,10 @@
         "account": "Werbekonto"
       },
       "revokeAsk": "ScaleX hört auf, Ihr Google Ads zu lesen, und kann dort nichts mehr ändern.",
-      "revokeNote": "Widerrufen löscht ScaleX’ Zugriff hier sofort. Bereits gelesene Ausgaben bleiben in Ihren Zahlen. Um ScaleX auch bei Google zu entfernen, öffnen Sie in Ihrem Google-Konto die Seite Sicherheit und dann die Verbindungen zu Drittanbietern.",
+      "revokeNote": "Das Trennen löscht ScaleX’ Zugriff hier sofort. Bereits gelesene Ausgaben bleiben in Ihren Zahlen. Um ScaleX auch bei Google zu entfernen, öffnen Sie in Ihrem Google-Konto die Seite Sicherheit und dann die Verbindungen zu Drittanbietern.",
       "connected": "Google Ads ist verbunden, und Ihre Einwilligung ist erfasst.",
       "signedInPick": "Bei Google angemeldet. Wählen Sie das Werbekonto, das ScaleX lesen soll.",
-      "revoked": "Widerrufen. ScaleX’ Zugriff auf Google Ads ist gelöscht: Es wird nichts gelesen oder geändert.",
+      "revoked": "Getrennt. ScaleX’ Zugriff auf Google Ads ist gelöscht: Es wird nichts gelesen oder geändert.",
       "pickTitle": "Wählen Sie das Werbekonto",
       "managerNote": "ein Manager-Konto: ScaleX verbindet das Werbekonto selbst",
       "connectAccount": "Dieses Werbekonto verbinden",
@@ -3544,7 +3573,7 @@
       "nothingWritten": "Beim Verbinden wird Ihre Einwilligung erfasst, und ScaleX liest Ihre Ausgaben einmal am Tag. Bei Google Ads ändert sich nichts, bis Sie einen Vorschlag freigeben.",
       "reason": {
         "unavailable": "Google Ads ist noch nicht eingerichtet.",
-        "already_connected": "Google Ads ist bereits verbunden. Widerrufen Sie es zuerst, um ein anderes Konto zu verbinden.",
+        "already_connected": "Google Ads ist bereits verbunden. Trennen Sie es zuerst, um ein anderes Konto zu verbinden.",
         "scope": "Google hat nicht genau die eine Berechtigung erteilt, um die ScaleX bittet. Erlauben Sie auf Googles Bildschirm die Google-Ads-Berechtigung und versuchen Sie es erneut.",
         "no_accounts": "Google hat ScaleX für dieses Google-Konto kein Google-Ads-Konto gezeigt. Nutzen Sie zur Anmeldung das Konto, das Zugriff auf Ihre Anzeigen hat, und versuchen Sie es erneut.",
         "managers_only": "Dieses Google-Konto erreicht nur Manager-Konten. ScaleX verbindet das Werbekonto selbst: Geben Sie Ihrem Google-Konto Zugriff darauf und versuchen Sie es erneut.",
@@ -3588,7 +3617,7 @@
         "undo": "einen Beitrag entfernen",
         "noUndo": "nur in der Instagram-App"
       },
-      "trade": "Die Anmeldung mit Instagram braucht keine Facebook-Seite, aber Instagram lässt ScaleX einen so erstellten Beitrag nicht löschen. Über Facebook kann ScaleX einen Beitrag wieder entfernen.",
+      "trade": "Die Anmeldung mit Instagram braucht keine Facebook-Seite, aber Instagram lässt ScaleX einen so erstellten Beitrag nicht löschen. Über Ihre eigene Facebook-Anmeldung bei Meta kann ScaleX einen Beitrag wieder entfernen.",
       "disconnectAsk": "ScaleX postet auf diesem Weg nicht mehr auf Instagram. Bereits gepostete Beiträge bleiben.",
       "disconnecting": "Wird getrennt…",
       "yesDisconnect": "Ja, trennen",
@@ -3619,7 +3648,8 @@
         "s2": "Wählen Sie <b>Zu professionellem Konto wechseln</b>, dann <b>Business</b>. Ein privates Konto wird dadurch öffentlich.",
         "s3": "Solange die Meta-App von ScaleX im Testbetrieb ist, fügt das ScaleX-Team Ihr Konto zuerst als Instagram-Tester hinzu. Nehmen Sie die Einladung in den Einstellungen von Instagram an.",
         "s4": "Wählen Sie <b>Mit Instagram anmelden und das Posten erlauben</b>, melden Sie sich auf der eigenen Seite von Instagram an und erlauben Sie das Posten. ScaleX sieht das Passwort nie."
-      }
+      },
+      "noResults": "ScaleX liest die Ergebnisse von so veröffentlichten Beiträgen nicht."
     },
     "group": {
       "connected": "Verbunden"
@@ -3763,7 +3793,7 @@
     },
     "keyKind": {
       "right": "Das ist die richtige Art von Schlüssel.",
-      "test": "Dieser Schlüssel stammt aus der Sandbox von Stripe und zeigt nur Testverkäufe.",
+      "test": "Dieser Schlüssel stammt aus der Sandbox von Stripe, dort sind die Zahlungen erfunden. Erstellen Sie einen in Ihrem Live-Konto.",
       "back": "Zurück zu Schritt {step}",
       "is": {
         "stripe_full": "Das ist der Stripe-Schlüssel mit Vollzugriff, der Geld bewegen kann. ScaleX nimmt ihn nicht an.",
@@ -3792,7 +3822,6 @@
       }
     },
     "fix": {
-      "needs": "muss behoben werden",
       "step": "Schritt {step} behebt das.",
       "show": "Schritt {step} zeigen",
       "newKey": "Trennen und neuen Schlüssel eingeben"
@@ -3811,9 +3840,9 @@
         "instagram": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus.",
         "own_app_meta_publish": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus.",
         "tiktok_publish": "Ab jetzt gehen Videos, die Sie freigeben, von selbst hinaus.",
-        "tiktok_ads": "Ihre Ausgaben und Ergebnisse werden innerhalb eines Tages gelesen, danach einmal täglich.",
-        "google_ads": "Ihre Ausgaben und Ergebnisse werden innerhalb eines Tages gelesen, danach einmal täglich.",
-        "google_business_reviews": "Ihre Bewertungen werden innerhalb eines Tages gelesen, danach einmal täglich.",
+        "tiktok_ads": "Ihre Ausgaben und Ergebnisse werden jetzt gelesen, danach einmal täglich.",
+        "google_ads": "Ihre Ausgaben und Ergebnisse werden jetzt gelesen, danach einmal täglich.",
+        "google_business_reviews": "Ihre Bewertungen werden jetzt gelesen, danach einmal täglich.",
         "own_app_meta_ads": "Ab jetzt werden Änderungen an Anzeigen, die Sie freigeben, für Sie ausgeführt.",
         "own_app_shopify_write": "Ab jetzt werden Änderungen im Shop, die Sie freigeben, für Sie ausgeführt.",
         "instagram_service": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus.",
@@ -4414,7 +4443,7 @@
         "balance": {
           "name": "Eine einzige Sache lesen lassen",
           "expect": "Eine lange Liste, in der jede Zeile auf <b>None</b> steht, darüber ein Suchfeld.",
-          "do": "Suchen Sie balance und stellen Sie die Zeile zu balance transactions auf <b>Read</b>. Den Rest lassen Sie.",
+          "do": "Suchen Sie balance und stellen Sie die Zeile <b>Balance</b> auf <b>Read</b>. Den Rest lassen Sie.",
           "missing": {
             "says": "ScaleX meldet später, dass eine Leseberechtigung fehlt.",
             "do": "Drücken Sie in der Liste von Stripe die drei Punkte neben dem Schlüssel, dann <b>Edit key</b>, und stellen Sie diese Zeile auf <b>Read</b>. Der Schlüssel bleibt derselbe."
@@ -4533,8 +4562,8 @@
             "do": "Dann haben Sie ihn schon. Gehen Sie zum nächsten Schritt."
           },
           "refused": {
-            "says": "ScaleX ist verbunden, liest aber keine Bestellungen: Shopify sagt, die App dürfe das nicht.",
-            "do": "Holen Sie diesen Schritt jetzt nach und drücken Sie in ScaleX <b>Jetzt synchronisieren</b>."
+            "says": "ScaleX meldet, dass die App noch keine Bestellungen lesen darf.",
+            "do": "Holen Sie diesen Schritt jetzt nach und drücken Sie in ScaleX erneut <b>Shopify verbinden</b>. Ist Shopify schon verbunden, drücken Sie <b>Jetzt lesen</b>."
           },
           "where": "<b>Select</b> steht neben <b>Customer data</b>. <b>Request access</b> ist oben rechts.",
           "then": "Sie haben ihn sofort. Es gibt keine Wartezeit."
@@ -4585,7 +4614,7 @@
         },
         "done": {
           "refused": {
-            "do": "Gehen Sie zum Schritt <b>Zugriff auf Bestellungen anfordern</b> zurück, holen Sie ihn nach und drücken Sie in ScaleX <b>Jetzt synchronisieren</b>."
+            "do": "Gehen Sie zum Schritt <b>Zugriff auf Bestellungen anfordern</b> zurück, holen Sie ihn nach und drücken Sie erneut <b>Shopify verbinden</b>."
           }
         }
       },
@@ -5013,7 +5042,7 @@
       },
       "read": {
         "waiting": "{platform} hat nicht geantwortet. ScaleX versucht es von selbst noch einmal.",
-        "stopped": "{platform} antwortet nicht mehr, deshalb wird nichts mehr gelesen. Verbinden Sie erneut.",
+        "stopped": "{platform} antwortet nicht mehr, deshalb wird nichts mehr gelesen. Drücken Sie „Erneut versuchen“.",
         "retry": "{platform} hat nicht geantwortet. Drücken Sie in einer Minute noch einmal auf die Schaltfläche.",
         "lacks": "{platform}: Eine Leseberechtigung fehlt. Fügen Sie sie hinzu und versuchen Sie es erneut.",
         "over": "{platform}: Das darf mehr als lesen. Entfernen Sie die überzähligen Berechtigungen und versuchen Sie es erneut.",
@@ -5037,7 +5066,16 @@
         "instagram_basic": "Ihr Instagram-Konto sehen",
         "instagram_content_publish": "Auf Instagram veröffentlichen",
         "instagram_manage_contents": "Instagram-Beiträge löschen",
-        "instagram_manage_insights": "Instagram-Zahlen lesen"
+        "instagram_manage_insights": "Instagram-Zahlen lesen",
+        "read_balance_transactions": "Zahlungen und Erstattungen lesen",
+        "all_orders": "Ältere Bestellungen lesen",
+        "analytics_readonly": "Lesen, wer Ihre Website besucht",
+        "webmasters_readonly": "Lesen, wie man Sie bei Google findet",
+        "PAYMENTS_READ": "Zahlungen lesen",
+        "MERCHANT_PROFILE_READ": "Liste Ihrer Standorte lesen",
+        "APPOINTMENTS_READ": "Termine lesen",
+        "APPOINTMENTS_ALL_READ": "Termine aller Mitarbeitenden lesen",
+        "ORDERS_READ": "Bestellungen lesen"
       }
     },
     "googleData": {
@@ -5116,7 +5154,8 @@
         "busy": "{label} hat nicht geantwortet. Drücken Sie die Schaltfläche in einigen Minuten erneut.",
         "refused": "{label} hat die Anmeldung nicht angenommen. Drücken Sie die Schaltfläche erneut.",
         "unfinished": "Bei {label} wurde es nicht abgeschlossen. Es wurde nichts verbunden. Drücken Sie die Schaltfläche erneut.",
-        "internal": "Das wurde nicht verbunden. Drücken Sie die Schaltfläche erneut."
+        "internal": "Das wurde nicht verbunden. Drücken Sie die Schaltfläche erneut.",
+        "sandbox": "Das war die Sandbox von Stripe, dort sind die Zahlungen erfunden. Wechseln Sie in Stripe zu Ihrem Live-Konto und drücken Sie die Schaltfläche erneut."
       }
     },
     "showLex": {
@@ -5159,8 +5198,14 @@
         "noDown": "nur in der App von {platform}"
       },
       "disconnectAsk": "ScaleX postet nicht mehr auf {platform}. Bereits gepostete Beiträge bleiben.",
-      "disconnected": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps.",
-      "disconnecting": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist.",
+      "disconnected": {
+        "instagram": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps.",
+        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps."
+      },
+      "disconnecting": {
+        "instagram": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps.",
+        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps."
+      },
       "portfolio": "Meine Seite gehört zu einem Unternehmensportfolio bei Meta",
       "otherWay": "Ohne Zernio verbinden",
       "leftover": "Bei Zernio besteht noch eine Anmeldung für {platform}. Beiträge gehen jetzt über Ihre eigene Anmeldung.",
@@ -5185,8 +5230,24 @@
         },
         "later": "Zernio nimmt gerade keine Anmeldung an. Es wurde nichts verbunden. Versuchen Sie es in ein paar Minuten noch einmal.",
         "internal": "Bei uns ist etwas schiefgegangen. Es wurde nichts verbunden.",
-        "generic": "Die Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden."
-      }
+        "generic": "Die Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
+        "team": "Das muss ScaleX auf der eigenen Seite beheben. Wir wissen Bescheid.",
+        "other_account": {
+          "named": "Das ist ein anderes {platform}-Konto. Melden Sie sich als {who} an. Um das Konto zu wechseln, trennen Sie zuerst.",
+          "plain": "Das ist ein anderes {platform}-Konto. Melden Sie sich mit dem bisherigen an. Um das Konto zu wechseln, trennen Sie zuerst."
+        }
+      },
+      "notWorking": "Das Veröffentlichen auf {platform} funktioniert gerade nicht. Das muss ScaleX auf der eigenen Seite beheben.",
+      "leftoverWaiting": "{count, plural, one {# freigegebener Beitrag wartet noch auf diese Anmeldung. Wenn Sie sie trennen, bittet ScaleX Sie erneut um die Freigabe.} other {# freigegebene Beiträge warten noch auf diese Anmeldung. Wenn Sie sie trennen, bittet ScaleX Sie erneut um die Freigabe.}}",
+      "leftoverDown": "{count, plural, one {# Beitrag auf Ihrer Seite ging über Zernio. Nach dem Trennen können Sie ihn nur noch auf Facebook löschen.} other {# Beiträge auf Ihrer Seite gingen über Zernio. Nach dem Trennen können Sie sie nur noch auf Facebook löschen.}}",
+      "askedAgain": "{count, plural, one {# Beitrag muss erneut freigegeben werden.} other {# Beiträge müssen erneut freigegeben werden.}}"
+    },
+    "signInRead": {
+      "reading": "Wird gelesen. Das erste Mal dauert ein paar Minuten.",
+      "done": "Gerade gelesen.",
+      "failed": "Das Lesen hat nicht geklappt. Drücken Sie die Schaltfläche, um es noch einmal zu versuchen.",
+      "still": "Wird noch gelesen. Schauen Sie in ein paar Minuten wieder nach.",
+      "again": "Erneut versuchen"
     }
   },
   "landing": {
@@ -5786,7 +5847,7 @@
         "shopper": {
           "title": "Lex sehen lassen, wer einen Warenkorb verlassen hat",
           "body": "Die Shop-Verbindung gibt die Daten der Käufer noch nicht weiter.",
-          "go": "Verbindungen öffnen"
+          "go": "„Verbundene Plattformen“ öffnen"
         },
         "consent": {
           "title": "An der Kasse um ein Ja bitten",
@@ -6811,7 +6872,7 @@
       "connected": "ScaleX liest Ihre Bewertungen einmal täglich und fügt neue hier hinzu. Eine Bewertung, die Sie auch weitergeleitet haben, erscheint nur einmal.",
       "lastRead": "Zuletzt gelesen am {day}.",
       "before": "Bevor es funktionieren kann",
-      "whatItCanDo": "Die Berechtigung von Google erlaubt auch, Antworten auf Ihre Bewertungen zu veröffentlichen und Ihren Eintrag im Google Unternehmensprofil zu bearbeiten. ScaleX liest damit Ihre Bewertungen und veröffentlicht eine Antwort oder ändert Ihre Öffnungszeiten erst nach Ihrer Freigabe genau dieser Änderung. Sie können sie jederzeit widerrufen.",
+      "whatItCanDo": "Die Berechtigung von Google erlaubt auch, Antworten auf Ihre Bewertungen zu veröffentlichen und Ihren Eintrag im Google Unternehmensprofil zu bearbeiten. ScaleX liest damit Ihre Bewertungen und veröffentlicht eine Antwort oder ändert Ihre Öffnungszeiten erst nach Ihrer Freigabe genau dieser Änderung. Sie können die Verbindung jederzeit trennen.",
       "notSetUp": "Noch nicht eingerichtet. Google lässt Apps Bewertungen aus dem Unternehmensprofil erst lesen, nachdem es sie zugelassen hat, und die Zulassung für ScaleX liegt noch nicht vor. Bis dahin leiten Sie die Bewertungs-E-Mails von Google weiter oder fügen eine Bewertung ein.",
       "needs": {
         "approval": "Die Zulassung von ScaleX durch Google zur Nutzung der Unternehmensprofil-APIs (Googles eigene Prüfung von ScaleX).",
@@ -7277,7 +7338,7 @@
       },
       "why": {
         "email_not_set_up": "Der E-Mail-Versand ist auf der Absenderdomain von ScaleX noch nicht eingerichtet.",
-        "real_writes_off": "Der echte Versand ist ausgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist."
+        "real_writes_off": "Der echte Versand ist vorerst ausgeschaltet."
       },
       "notSentAfter": "Laden Sie sie herunter und senden Sie sie selbst.",
       "heldAfter": "Sie gilt nicht als erledigt: Sie geht von selbst raus, sobald der Versand eingeschaltet ist. Bis dahin können Sie sie herunterladen, selbst senden und dann als von Hand gesendet markieren.",
@@ -7365,6 +7426,10 @@
       "loses": "verliert {amount}",
       "others": "Dieselben Wege würden aus {name} höchstens {amount} freimachen.",
       "yourself": "Preise und Paare ändern Sie selbst. Lex tut das nie."
+    },
+    "readProblem": {
+      "tooMany": "{label} hat mehr Produkte, als ScaleX auf einmal lesen kann. Der Bestand hier ist deshalb nicht aktuell.",
+      "unfinished": "Der Bestand von {label} wurde zuletzt nicht fertig gelesen. ScaleX versucht es von selbst noch einmal."
     }
   },
   "chat": {
@@ -7374,6 +7439,22 @@
     },
     "yourBusiness": "Ihr Unternehmen",
     "loading": "Das Gespräch wird geöffnet…",
+    "connection": {
+      "connected": "{name} ist verbunden.",
+      "connectedRead": "{name} ist verbunden. Zuletzt gelesen am {date}.",
+      "needsFixing": "Bei {name} ist etwas zu beheben.",
+      "notRead": "{name}: Ich darf dort etwas ändern, aber noch nichts lesen.",
+      "notConnected": "{name} ist nicht verbunden.",
+      "unavailable": "{name} ist noch nicht verfügbar.",
+      "none": "Noch ist nichts verbunden.",
+      "all": "Verbunden: {names}.",
+      "allFixing": "Muss behoben werden: {names}.",
+      "allNotRead": "Liest noch nicht: {names}.",
+      "howConnect": "Zum Verbinden brauche ich Ihre eigene Anmeldung, das machen also Sie. Es dauert eine Minute.",
+      "howFix": "Öffnen Sie die Zeile und drücken Sie „Beheben“.",
+      "howChange": "Öffnen Sie die Zeile, um etwas zu ändern oder die Verbindung zu trennen.",
+      "howAll": "Verbinden und trennen können Sie unter „Verbundene Plattformen“."
+    },
     "signedOut": {
       "title": "Sie sind nicht angemeldet",
       "copy": "Um Lex zu fragen, müssen Sie angemeldet sein. Die Antworten beruhen auf Ihren eigenen Zahlen.",
@@ -7441,7 +7522,7 @@
       "carriedOwner": "Eine Freigabe hält Ihre Entscheidung fest; ausführen müssen Sie ihn selbst.",
       "carriedMixed": "Nach der Freigabe führt ScaleX einige davon selbst aus, den Rest erledigen Sie; bei jedem steht, welcher Fall es ist.",
       "emailStep": "Die E-Mail selbst wartet weiter auf Ihr Ja auf {screen}, wo Sie genau lesen, was darin steht.",
-      "realWritesOff": "Änderungen an externen Konten bleiben abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist; ein freigegebener Vorschlag wartet so lange.",
+      "realWritesOff": "Änderungen an externen Konten sind vorerst abgeschaltet. Ein freigegebener Vorschlag wartet, bis sie eingeschaltet sind.",
       "stopHint": "Wenn Sie das nicht gemeint haben, drücken Sie auf „Wartet auf Sie“ den Notstopp, und nichts läuft.",
       "held": "{count, plural, one {Ein weiterer wurde von einer Ihrer festen Regeln zurückgehalten und läuft nicht.} other {# weitere wurden von Ihren festen Regeln zurückgehalten und laufen nicht.}}",
       "nothing": "{screen} hat gerade nichts Neues vorzuschlagen; die Seite zeigt, warum.",
@@ -7647,7 +7728,7 @@
     },
     "publish": {
       "approvedOn": "Freigegeben. Er geht zur geplanten Zeit hinaus.",
-      "approvedOff": "Freigegeben; wartet darauf, dass das Veröffentlichen eingeschaltet wird. Bis dahin wird nichts an Meta gesendet.",
+      "approvedOff": "Freigegeben; wartet darauf, dass das Veröffentlichen eingeschaltet wird. Bis dahin wird nichts veröffentlicht.",
       "goingOut": "Geht jetzt an {platform}.",
       "live": "Live auf {platform}.",
       "withdrawn": "Zurückgezogen: auf {platform} gelöscht. Sein Eintrag bleibt hier.",
@@ -7772,7 +7853,8 @@
       "keep": "Behalten",
       "button": "Zurückziehen",
       "done": "Von {platform} zurückgezogen.",
-      "noDelete": "Instagram lässt ScaleX einen so veröffentlichten Beitrag nicht löschen. Um ihn zu entfernen, löschen Sie ihn in der Instagram-App."
+      "noDelete": "Instagram lässt ScaleX einen so veröffentlichten Beitrag nicht löschen. Um ihn zu entfernen, löschen Sie ihn in der Instagram-App.",
+      "confirmAsk": "Zurückziehen? ScaleX bittet {platform}, den Beitrag zu entfernen. Der Eintrag bleibt hier; der Beitrag lässt sich nicht wiederherstellen."
     },
     "action": {
       "decide": "In der Warteschlange entscheiden",
@@ -7780,8 +7862,8 @@
       "connections": "Verbundene Plattformen"
     },
     "fine": {
-      "on": "Jeder Beitrag geht zu seiner Zeit hinaus, und nur nach seinem eigenen Ja in der Warteschlange. Der Notstopp hält ihn an, „Zurückziehen“ löscht ihn.",
-      "off": "Das Veröffentlichen ist aus. Freigegebene Beiträge warten hier mit ihrem Datum, an Meta wird nichts gesendet."
+      "on": "Jeder Beitrag geht zu seiner Zeit hinaus, und nur nach seinem eigenen Ja in der Warteschlange. Der Notstopp hält ihn an. Manche Beiträge lassen sich später zurückziehen; bei jeder Freigabe steht, welche.",
+      "off": "Das Veröffentlichen ist aus. Freigegebene Beiträge warten hier mit ihrem Datum. Solange es aus ist, wird nichts veröffentlicht."
     },
     "goals": {
       "title": "Ziele Ihrer Beiträge",
@@ -8023,6 +8105,10 @@
       "get_noticed": "Reichweite",
       "build_trust": "Vertrauen",
       "ask_for_the_sale": "Verkauf"
+    },
+    "moving": {
+      "trade": "{count, plural, one {# Videoidee ist diese Woche in Ihrer Branche im Kommen} other {# Videoideen sind diese Woche in Ihrer Branche im Kommen}}",
+      "general": "{count, plural, one {# Videoidee ist diese Woche bei kurzen Videos im Kommen} other {# Videoideen sind diese Woche bei kurzen Videos im Kommen}}"
     }
   },
   "customers": {
@@ -8334,6 +8420,7 @@
       "post": "Ihr Beitrag",
       "competitor": "Wettbewerber",
       "ad": "Anzeige aus Ihrer Branche",
+      "market": "Aus Ihrem Markt",
       "trend": "Trend",
       "cited": "{source} ({numbers})"
     },
@@ -8367,7 +8454,7 @@
       "yourCountry": "Ihr Land",
       "notReadCopy": "Ich suche in der öffentlichen Werbebibliothek von Meta nach den Anzeigen, die Unternehmen wie Ihres am längsten laufen lassen.",
       "lastTry": "Letzter Versuch, {day}: {reason}.",
-      "ranked": "Nach Laufzeit, nicht nach Ergebnissen · {day}",
+      "ranked": "Nach Laufzeit, nicht nach Ergebnissen · gelesen {days, plural, =0 {heute} one {vor # Tag} other {vor # Tagen}}, {day}",
       "searched": "Gesucht nach {terms}, Anzeigen mit Reichweite in {country}. {ads, plural, one {# Anzeige} other {# Anzeigen}} in {requests, plural, one {# Abfrage} other {# Abfragen}} aus der öffentlichen Werbebibliothek von Meta gelesen. Einstiege, Angebote und Handlungsaufforderungen werden automatisch herausgesucht und bleiben leer, wenn nichts gefunden wurde.",
       "quotedTerm": "„{term}“",
       "competitorsOnly": "nur Ihre Wettbewerber",
@@ -8412,7 +8499,8 @@
       "write": "Videoideen schreiben",
       "used": "Die Ideen für diesen Monat sind aufgebraucht. Neue gibt es nächsten Monat.",
       "attempts": "{count, plural, one {# Versuch} other {# Versuche}}",
-      "sources": "Quellen ({count, plural, one {#} other {#}})",
+      "sources": "Worauf das beruht ({count, plural, one {#} other {#}})",
+      "rules": "Mit {count, plural, one {# Marketingregel} other {# Marketingregeln}} aus Studien und von den Plattformen.",
       "who": "Für wen es ist",
       "offer": "Das Angebot",
       "script": "Skript · etwa {seconds} s",
@@ -8462,7 +8550,7 @@
       "audio": {
         "show": "Sehen, was auf Instagram im Trend liegt",
         "loading": "Wird gelesen…",
-        "lede": "Musik, die gerade auf Instagram im Trend liegt, die für Werbung freigegebenen Titel zuerst. Nur diese dürfen in einem Video bleiben, das Sie bewerben.",
+        "lede": "Musik, die gerade auf Instagram im Trend liegt, die für Werbung freigegebenen Titel zuerst. Nur diese dürfen in einem Video bleiben, das Sie bewerben. Die Liste gilt nicht speziell für Ihr Land oder Ihre Branche.",
         "cleared": "Für Werbung freigegeben",
         "notCleared": "Nicht für Werbung freigegeben",
         "unknown": "Werbung unbekannt",
@@ -8472,6 +8560,58 @@
         "notConnected": "Um diese Liste zu sehen, verbinden Sie zuerst Instagram zum Veröffentlichen.",
         "refused": "Instagram hat nicht geantwortet: {why}"
       }
+    },
+    "moving": {
+      "title": "Was sich gerade bewegt",
+      "read": "Gelesen am {day}",
+      "look": "Jetzt nachsehen",
+      "again": "Erneut nachsehen",
+      "looking": "Suche läuft…",
+      "minute": "Das dauert etwa eine Minute.",
+      "againFrom": "Sie können ab {when} erneut nachsehen.",
+      "use": "Das nehmen",
+      "undated": "ohne Datum",
+      "firstSeen": "zuerst gesehen am {day}",
+      "kind": {
+        "format": "Format",
+        "topic": "Thema",
+        "hook": "Einstieg",
+        "moment": "Anlass"
+      },
+      "scope": {
+        "trade": "Ihre Branche",
+        "general": "kurze Videos allgemein"
+      },
+      "direction": {
+        "rising": "Im Kommen",
+        "fading": "Am Abklingen",
+        "seen": "Gesehen, Richtung unbekannt"
+      },
+      "note": {
+        "first": "Sehen Sie, über welche Videoformate, Themen und Einstiege andere Websites gerade berichten.",
+        "nothing": "Die letzte Suche fand nichts, was gut genug belegt ist.",
+        "older": "Die letzte Suche fand nichts Neues. Das hier stammt aus der Suche davor.",
+        "general": "Für Ihre Branche war diesmal nichts dabei. Hier geht es um kurze Videos allgemein.",
+        "found": "Was andere Websites berichten, jeweils mit Link."
+      },
+      "notice": {
+        "today": "Heute schon gelesen. Morgen können Sie erneut nachsehen.",
+        "running": "Eine Suche läuft bereits. Öffnen Sie diese Seite in einer Minute noch einmal.",
+        "tries": "Das war der letzte Versuch für heute. Sehen Sie morgen wieder nach.",
+        "budget": "Die Suchen für heute sind aufgebraucht. Sehen Sie morgen wieder nach.",
+        "error": "Die letzte Suche hat nicht geklappt. Drücken Sie den Knopf, um es erneut zu versuchen."
+      },
+      "missing": {
+        "trade": "Geben Sie zuerst in <a>Ihrem Profil</a> an, was für ein Unternehmen Sie haben.",
+        "country": "Geben Sie zuerst in <a>Ihrem Profil</a> an, in welche Länder Sie verkaufen."
+      },
+      "own": "Am besten unter Ihren eigenen Beiträgen auf {platform}: {format}.",
+      "format": {
+        "reel": "Videos",
+        "photo": "Fotos",
+        "text": "Textbeiträge"
+      },
+      "tiktok": "Um selbst nachzusehen, öffnen Sie das <a>TikTok Creative Center</a>."
     },
     "patterns": {
       "problem": "Problem",
@@ -8540,7 +8680,9 @@
       "prices": "Preise: {text}",
       "strong": "stark bei: {text}",
       "weak": "schwach bei: {text}",
-      "rated": "Bewertung {rating}/{best}{count, plural, =0 {} one { (# Bewertung)} other { (# Bewertungen)}}"
+      "rated": "Bewertung {rating}/{best}{count, plural, =0 {} one { (# Bewertung)} other { (# Bewertungen)}}",
+      "dated": "{day}: {text}",
+      "market": "{state, select, rising {Im Kommen} fading {Lässt nach} other {Gesehen}}, {day}: {text}"
     }
   },
   "site": {
@@ -9192,8 +9334,6 @@
       "titleOn": "Nimmt Anrufe unter {number} an",
       "what": "Die Leitung sagt zuerst, dass sie der automatische Assistent von ScaleX ist. Sie nutzt nur die Antworten, die Sie freigegeben haben, und bucht, verspricht oder erstattet nie etwas. Wenn sie etwas nicht weiß, nimmt sie eine Nachricht auf oder verbindet den Anrufer mit Ihnen. Anrufer hören, dass der Anruf transkribiert wird, bevor irgendetwas transkribiert wird, und es wird kein Ton gespeichert.",
       "whatRecorded": "Die Leitung sagt zuerst, dass sie der automatische Assistent von ScaleX ist. Sie nutzt nur die Antworten, die Sie freigegeben haben, und bucht, verspricht oder erstattet nie etwas. Wenn sie etwas nicht weiß, nimmt sie eine Nachricht auf oder verbindet den Anrufer mit Ihnen. Anrufer hören, dass der Anruf aufgezeichnet und transkribiert wird, bevor irgendetwas davon geschieht.",
-      "needsKeys": "Um Anrufe anzunehmen, braucht ScaleX ein Twilio-Konto und eine Twilio-Nummer. Tragen Sie diese Einstellungen auf dem Server ein und kommen Sie dann hierher zurück:",
-      "setUp": "Stellen Sie in Twilio den Webhook „A call comes in“ dieser Nummer auf die erste Adresse und ihre Statusmeldung auf die zweite, beide als HTTP POST.",
       "turnOn": "Anrufe unter {number} annehmen",
       "turnOff": "Nicht mehr annehmen",
       "handoverLabel": "Anrufer, die eine Person sprechen möchten, verbinden mit",
@@ -9228,12 +9368,12 @@
         "explain": "Ist die Aufzeichnung an, erfahren Anrufer, dass der Anruf aufgezeichnet wird, bevor Ton gespeichert wird. Jede Aufzeichnung wird {days, plural, one {# Tag} other {# Tage}} aufbewahrt und dann endgültig gelöscht; wer einen Anruf oder einen Kontakt löscht, löscht auch die Aufzeichnung. Nur ein Inhaber kann sie anhören.",
         "stopsOnTransfer": "Wird ein Anruf an Sie durchgestellt, stoppt die Aufzeichnung vorher. Wer abnimmt, wird also nie aufgezeichnet.",
         "changed": "Zuletzt umgeschaltet: {when}.",
-        "needsSetup": "Die Aufzeichnung lässt sich auf diesem Server noch nicht einschalten. Dafür fehlen diese Einstellungen:",
         "turnOn": "Anrufe aufzeichnen",
         "turnOff": "Anrufe nicht mehr aufzeichnen",
         "listen": "Aufzeichnung des Anrufs",
         "kept": "Aufgezeichnet · aufbewahrt bis {date}",
-        "notKept": "Aufgezeichnet · die Aufzeichnung ist nicht verfügbar"
+        "notKept": "Aufgezeichnet · die Aufzeichnung ist nicht verfügbar",
+        "notYet": "Anrufe aufzeichnen ist noch nicht verfügbar."
       },
       "notice": {
         "on": "Die Telefonleitung nimmt Anrufe an.",
@@ -9254,7 +9394,7 @@
         "signIn": "Bitte erst anmelden, um die Telefonleitung zu ändern.",
         "action": "Das kann die Telefonleitung nicht."
       },
-      "notSetUp": "Noch nicht eingerichtet."
+      "notSetUp": "Noch nicht verfügbar. ScaleX kann hier noch keine Anrufe für Sie annehmen."
     },
     "viz": {
       "byStanding": "Tickets nach Stand",
@@ -9808,7 +9948,9 @@
       "lapsedChange": "Diese Änderung habe ich nicht vorgenommen: Sie haben sie am {day} freigegeben, und die Zahlen dahinter sind inzwischen mehr als {max} Tage alt. Es wurde nichts geändert; sie muss mit frischen Zahlen neu vorgeschlagen werden.",
       "summaryEmail": "Die Zusammenfassung der Woche wurde Ihnen per E-Mail gesendet.",
       "summaryWhatsapp": "Die Zusammenfassung der Woche wurde Ihnen auf WhatsApp gesendet.",
-      "summaryBoth": "Die Zusammenfassung der Woche wurde Ihnen per E-Mail und auf WhatsApp gesendet."
+      "summaryBoth": "Die Zusammenfassung der Woche wurde Ihnen per E-Mail und auf WhatsApp gesendet.",
+      "askedAgainOne": "{count} Beitrag für {platform} muss erneut freigegeben werden: Die Anmeldung, für die er freigegeben war, wird nicht mehr genutzt.",
+      "askedAgain": "{count} Beiträge für {platform} müssen erneut freigegeben werden: Die Anmeldung, für die sie freigegeben waren, wird nicht mehr genutzt."
     },
     "found": {
       "none": "keine Preise darauf",
@@ -9838,7 +9980,11 @@
       "resumedChange": "{label}: wieder verbunden. {count, plural, one {# Anzeigenänderung geht} other {# Anzeigenänderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
       "pausedPosts": "{label}: von selbst pausiert. {why} {count, plural, one {# Beitrag wartet} other {# Beiträge warten}} auf die erneute Verbindung.",
       "resumedPosts": "{label}: wieder verbunden. {count, plural, one {# Beitrag ist zurück in der Warteschlange und geht} other {# Beiträge sind zurück in der Warteschlange und gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
-      "resumedChanges": "{label}: wieder verbunden. {count, plural, one {# Anzeigenänderung geht} other {# Anzeigenänderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung."
+      "resumedChanges": "{label}: wieder verbunden. {count, plural, one {# Anzeigenänderung geht} other {# Anzeigenänderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "resumedShopChange": "{label}: wieder verbunden. {count, plural, one {# Shop-Änderung geht} other {# Shop-Änderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "resumedShopChanges": "{label}: wieder verbunden. {count, plural, one {# Shop-Änderung geht} other {# Shop-Änderungen gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung.",
+      "resumed": "{label}: wieder verbunden.",
+      "resumedOnePost": "{label}: wieder verbunden. {count, plural, one {# Beitrag ist zurück in der Warteschlange und geht} other {# Beiträge sind zurück in der Warteschlange und gehen}} beim nächsten Durchlauf raus, nach erneuter Prüfung."
     }
   },
   "queueWords": {
@@ -10813,7 +10959,7 @@
     "noEmailWhy": {
       "read": "Der Bestellvorgang hatte keine Kunden-E-Mail: ein Bestellentwurf oder einer, den eine App angelegt hat.",
       "notGranted": "Shopify verrät nur einer App, die Ihre Kunden lesen darf, wer einen Warenkorb zurückgelassen hat. Fügen Sie der App im Dev Dashboard von Shopify read_customers hinzu, veröffentlichen Sie eine neue Version und verbinden Sie sie erneut.",
-      "refused": "Die App hat read_customers, aber Shopify hat die Kundendaten trotzdem zurückgehalten. Erlauben Sie im Dev Dashboard der App den Zugriff auf Kundendaten (E-Mail) und veröffentlichen Sie eine neue Version, dann ordnet die nächste Synchronisierung die Warenkörbe zu.",
+      "refused": "Die App hat read_customers, aber Shopify hat die Kundendaten trotzdem zurückgehalten. Erlauben Sie im Dev Dashboard der App den Zugriff auf Kundendaten (E-Mail) und veröffentlichen Sie eine neue Version, dann ordnet das nächste Lesen die Warenkörbe zu.",
       "unknown": "Shopify verrät nur einer App, die Ihre Kunden lesen darf (read_customers), wer einen Warenkorb zurückgelassen hat."
     },
     "checkout": {
@@ -11576,7 +11722,7 @@
   "reviewsWords": {
     "googleRead": {
       "ok": "Ohne Probleme gelesen.",
-      "auth": "Google akzeptiert den Zugriff von ScaleX nicht mehr, deshalb werden keine Bewertungen gelesen. Widerrufen Sie ihn hier und verbinden Sie erneut.",
+      "auth": "Google akzeptiert den Zugriff von ScaleX nicht mehr, deshalb werden keine Bewertungen gelesen. Verbinden Sie es unter „Verbundene Plattformen“ neu.",
       "permission": "Laut Google darf ScaleX dieses Unternehmensprofil nicht mehr lesen. Prüfen Sie, ob Ihr Google-Konto es noch verwaltet.",
       "quota": "Google hat ScaleX gebeten, langsamer zu machen. ScaleX versucht es beim nächsten täglichen Lesen erneut.",
       "unavailable": "Google hat nicht geantwortet. ScaleX versucht es beim nächsten täglichen Lesen erneut.",
@@ -12244,7 +12390,7 @@
       "no_mode_decision": "Es gibt noch keine Entscheidung, wie ich mit Ihrem Unternehmen arbeite, daher wird nichts gesendet.",
       "watching": "Ich beobachte Ihr Unternehmen, statt es zu verändern, daher wird nichts gesendet, bis die Beobachtung endet.",
       "labelled_undoable": "Diese Kampagne wurde als rückgängig machbar freigegeben, aber eine gesendete E-Mail lässt sich nicht zurückholen. Lehnen Sie sie in der Warteschlange ab und schlagen Sie sie neu vor.",
-      "not_connected": "Kampagnen-E-Mail ist nicht verbunden. Erteilen Sie den Zugriff zuerst unter „Verbundene Plattformen“.",
+      "not_connected": "Kampagnen-E-Mail ist nicht verbunden. Verbinden Sie sie zuerst unter „Verbundene Plattformen“.",
       "outbound_off": "Ihre eigene Antwort zur Einwilligung Ihrer Kunden lautete „keine Einwilligung“, daher sind ausgehende E-Mails aus, bis Ihre Daten etwas anderes zeigen.",
       "email_not_set_up": "E-Mail ist noch nicht eingerichtet: Der Versandschlüssel von ScaleX oder seine öffentliche Webadresse fehlt, also gibt es kein Ziel für einen Abmeldelink.",
       "no_draft": "Für diese Kampagne ist noch keine E-Mail entworfen.",
@@ -12254,7 +12400,7 @@
       "law_review_missing": "Niemand hat die E-Mail-Rechtsregeln bisher am geltenden Recht geprüft, daher wird keine Kampagne gesendet.",
       "law_review_stale": "Die E-Mail-Rechtsregeln haben sich nach ihrer letzten Prüfung ({date}) geändert, daher deckt diese Prüfung sie nicht mehr ab, und keine Kampagne wird gesendet, bis sie erneut geprüft sind.",
       "first_campaign_unreviewed": "Dies ist Ihre erste Kampagne, deshalb liest eine Person bei ScaleX sie, bevor sie hinausgeht. Kampagnen teilen sich die Absenderadresse von ScaleX, und so bleibt sie für alle vertrauenswürdig. Sie wird gesendet, sobald diese Prüfung erfasst ist.",
-      "real_sends_off": "{label} ist abgeschaltet, bis der zweiwöchige unbeaufsichtigte Test abgeschlossen ist. Nichts wurde gesendet; dies bleibt freigegeben. Es geht beim ersten Lauf nach dem Einschalten hinaus.",
+      "real_sends_off": "{label} ist vorerst abgeschaltet. Nichts wurde gesendet; dies bleibt freigegeben. Es geht beim ersten Lauf nach dem Einschalten hinaus.",
       "real_sends_label": "Kampagnen-E-Mail",
       "list_lapsed": "Diese Liste ist über eine Woche alt und wird nicht gesendet. Wer noch ansteht, ist auf der heutigen Liste.",
       "ladder_off": "Lex beobachtet Kampagnen-E-Mails vorerst nur. Stufen Sie das zuerst unter „Was Lex tun darf“ höher."
@@ -12463,8 +12609,10 @@
         "unreadable": "der gespeicherte Google-Zugriff konnte nicht gelesen werden",
         "noSuchBusiness": "dieses Unternehmen gibt es in diesem Konto nicht",
         "neverWrites": "ScaleX schreibt nie in Ihr Google Unternehmensprofil: Diese Berechtigung dient nur zum Lesen von Bewertungen.",
-        "authLost": "Google akzeptiert den Zugriff von ScaleX nicht mehr. Widerrufen Sie ihn und verbinden Sie neu, um weiter Bewertungen zu lesen.",
-        "didntFinish": "Google hat den Vorgang nicht abgeschlossen: {reason}"
+        "authLost": "Google akzeptiert den Zugriff von ScaleX nicht mehr. Verbinden Sie neu, um weiter Bewertungen zu lesen.",
+        "didntFinish": "Google hat den Vorgang nicht abgeschlossen: {reason}",
+        "accessEnded": "Google akzeptiert den Zugriff von ScaleX nicht mehr.",
+        "notManaged": "Google hat ScaleX Ihre Bewertungen nicht lesen lassen. Prüfen Sie, ob Ihr Google-Konto dieses Unternehmen noch verwaltet."
       },
       "metaCred": {
         "oneLine": "{provider}: fügen Sie das Zugriffstoken in einer einzigen Zeile ein",
@@ -12515,7 +12663,7 @@
         "busy": "{provider}: nach {attempts, plural, one {# Versuch} other {# Versuchen}} immer noch begrenzt oder nicht erreichbar",
         "stripeFullAccess": "das ist ein geheimer Schlüssel mit Vollzugriff, der Geld bewegen kann. Erstellen Sie stattdessen in Stripe einen weiteren geheimen Schlüssel mit benutzerdefinierten Berechtigungen",
         "stripePublishable": "das ist ein veröffentlichbarer Schlüssel, der keine Zahlungen lesen kann. Erstellen Sie stattdessen in Stripe einen geheimen Schlüssel mit benutzerdefinierten Berechtigungen",
-        "stripeNotRestricted": "das sieht nicht wie ein Stripe-Schlüssel mit benutzerdefinierten Berechtigungen aus. Diese beginnen mit rk_test_ oder rk_live_",
+        "stripeNotRestricted": "das sieht nicht wie ein Stripe-Schlüssel mit benutzerdefinierten Berechtigungen aus. Diese beginnen mit rk_live_",
         "stripeRejected": "{provider}: dieser Schlüssel wurde nicht akzeptiert. Er ist vielleicht falsch eingegeben, widerrufen oder abgelaufen",
         "keyMissing": "{provider}: dem Schlüssel fehlt eine Leseberechtigung",
         "stripeMissingSaid": "{provider}: dem Schlüssel fehlt eine Leseberechtigung. Stripe meldet: {message}",
@@ -12579,7 +12727,11 @@
         "accessEnded": "{provider}: Die Erlaubnis für ScaleX ist abgelaufen. Verbinden Sie es mit einer neuen Anmeldung",
         "renewalUnavailable": "{provider}: ScaleX konnte den Zugriff gerade nicht erneuern",
         "gaSignedInCantRead": "{provider}: Das Google-Konto, mit dem Sie sich angemeldet haben, kann die Property {property} nicht mehr lesen",
-        "scSignedInCantRead": "{provider}: Das Google-Konto, mit dem Sie sich angemeldet haben, kann {site} nicht mehr lesen"
+        "scSignedInCantRead": "{provider}: Das Google-Konto, mit dem Sie sich angemeldet haben, kann {site} nicht mehr lesen",
+        "stripeSandbox": "{provider}: dieser Schlüssel stammt aus der Sandbox, dort sind die Zahlungen erfunden. Wechseln Sie in Stripe zu Ihrem Live-Konto und erstellen Sie den Schlüssel dort",
+        "shopifyExtraNow": "{provider}: die App darf mehr, als ScaleX erlaubt. Entfernen Sie unter Versions bei Scopes {extra}, wählen Sie Release und drücken Sie dann „Jetzt lesen“",
+        "wooWebPage": "{provider}: der Shop hat mit einer Webseite geantwortet statt mit Bestellungen. Prüfen Sie die Adresse und ob die Website offen ist. Wählen Sie in WordPress unter Settings, dann Permalinks, etwas anderes als Plain",
+        "wooMoved": "{provider}: der Shop leitet ScaleX weiter an {address}. Geben Sie das als Shop-Adresse ein"
       },
       "posting": {
         "tiktokAuth": "TikTok akzeptiert die Anmeldung von ScaleX nicht mehr. Verbinden Sie TikTok unter „Verbundene Plattformen“ neu.",
@@ -12614,6 +12766,161 @@
         "shopItems": "ScaleX darf ein von Ihnen freigegebenes Bündel anlegen und einen von Ihnen freigegebenen Artikel im Preis senken, um höchstens die Hälfte und nie unter seine Kosten. Beides lässt sich in ScaleX rückgängig machen.",
         "shopPages": "ScaleX darf den Text einer Seite Ihres Shops nach Ihrer Freigabe der genauen Änderung anpassen und prüft danach, ob die Seite noch lädt.",
         "shopNever": "ScaleX rührt Kasse, Zahlungen, Bestellungen, Kunden, Versand, Steuern und Rabatte niemals an und löscht nie etwas."
+      },
+      "tiktokAds": {
+        "auth": "TikTok hat den Zugriff von ScaleX nicht akzeptiert. Verbinden Sie TikTok Ads unter „Verbundene Plattformen“ neu.",
+        "permission": "Laut TikTok reicht der Zugriff von ScaleX für dieses Werbekonto nicht aus. Trennen Sie TikTok Ads, verbinden Sie es dann neu und erlauben Sie alles, was aufgeführt ist."
+      },
+      "emailNotReady": "Kampagnen-E-Mails sind in ScaleX noch nicht verfügbar. Es wurde nichts geändert.",
+      "shop": {
+        "notAccepted": "Shopify hat die ScaleX-App für Shop-Änderungen nicht akzeptiert. Prüfen Sie, ob die App im Shop installiert ist, und verbinden Sie sie unter „Verbundene Plattformen“ neu. Es wurde nichts geändert.",
+        "stopped": "Shopify akzeptiert die ScaleX-App für Shop-Änderungen nicht mehr. Verbinden Sie sie unter „Verbundene Plattformen“ neu. Es wurde nichts geändert."
+      },
+      "bank": {
+        "tooLarge": "diese Datei ist zu groß für einen Import: teilen Sie sie",
+        "currency": "geben Sie die Währung des Kontos an (drei Buchstaben)",
+        "rows": "die Datei braucht eine Kopfzeile und mindestens eine weitere Zeile",
+        "tooManyRows": "ein Import nimmt bis zu {max} Zeilen: teilen Sie die Datei",
+        "noDate": "keine Datumsspalte gefunden: die Kopfzeile braucht ein Datum (Datum, Buchungsdatum)",
+        "noBalance": "keine Spalte mit dem Kontostand gefunden: der Auszug braucht den Saldo nach jeder Zeile (Saldo, Kontostand). Beträge allein sagen nicht, was auf dem Konto war.",
+        "bothOrders": "in dieser Datei steht beim Datum mal der Tag, mal der Monat zuerst",
+        "decimalAmbiguous": "Beträge wie {amount} können tausendzweihundert oder eins Komma zwei sein: geben Sie an, ob Punkt oder Komma die Tausender trennt",
+        "decimalBoth": "die Beträge in dieser Datei sind auf beide Arten geschrieben ({comma} und {dot}), daher kann ich sie nicht lesen",
+        "decimalContradicts": "Sie haben angegeben, was die Tausender trennt, aber die Datei enthält Beträge, die nur andersherum stimmen",
+        "dates": "ein Datum wie {sample} lässt sich auf zwei Arten lesen: geben Sie an, ob Tag oder Monat zuerst steht",
+        "nothingRead": "keine Zeile der Datei war lesbar: es wurde nichts importiert",
+        "notInOrder": "die Zeilen sind nicht nach Datum sortiert, daher ist unklar, welcher Saldo den Tag schließt: exportieren Sie den Auszug nach Datum sortiert",
+        "disagree": "die Zeilen dieses einen Tages widersprechen sich, und die Datei sagt nicht, welche die letzte war: es wurde nichts importiert",
+        "throughDay": "der letzte Tag des Auszugs muss ein Datum sein, etwa {sample}",
+        "rowsAfter": "der Auszug hat Zeilen nach dem Tag, den Sie als letzten angegeben haben",
+        "future": "ein Auszug kann nicht über heute hinausgehen",
+        "tooManyDays": "ein Import deckt bis zu {max} Tage ab: teilen Sie den Auszug",
+        "notRecorded": "der Import konnte nicht gespeichert werden",
+        "noProfile": "dieses Konto hat noch kein Unternehmensprofil",
+        "needed": "die Datei und ihre Währung werden benötigt",
+        "signIn": "zum Importieren müssen Sie angemeldet sein",
+        "mySide": "bei mir ist etwas schiefgelaufen"
+      },
+      "tail": {
+        "sent": "Es wurde nichts gesendet.",
+        "sentTikTok": "An TikTok wurde nichts gesendet.",
+        "published": "Es wurde nichts veröffentlicht.",
+        "created": "Es wurde nichts erstellt.",
+        "again": "Es muss erneut freigegeben werden.",
+        "sentAgain": "Es wurde nichts gesendet; es muss erneut freigegeben werden.",
+        "createdAgain": "Es wurde nichts erstellt; es muss erneut freigegeben werden.",
+        "sentNext": "Es wurde nichts gesendet; es geht beim nächsten Durchlauf raus.",
+        "next": "Es geht beim nächsten Durchlauf raus.",
+        "onlyMe": "Wählen Sie unter „Inhalte“ „Nur ich“ und geben Sie ihn erneut frei.",
+        "onPage": "Löschen Sie ihn auf der Seite."
+      },
+      "post": {
+        "stopped": "Der Durchlauf brach ab, bevor etwas gesendet wurde.",
+        "stoppedMeta": "Der Durchlauf brach ab, bevor etwas an Meta gesendet wurde.",
+        "stopOn": "Der Notstopp kam, bevor das rausging. Es wurde nichts veröffentlicht; es geht raus, wenn Sie fortsetzen.",
+        "stopChange": "Der Notstopp kam, bevor die Änderung gesendet wurde. Es wurde nichts geändert; es geht weiter, wenn Sie fortsetzen.",
+        "mayPage": "Das habe ich vielleicht veröffentlicht: Sehen Sie auf der Seite nach. Meta hat es nicht bestätigt, und ich veröffentliche es nicht noch einmal.",
+        "mayInstagram": "Das habe ich vielleicht veröffentlicht: Sehen Sie im Instagram-Konto nach. Meta hat es nicht bestätigt, und ich veröffentliche es nicht noch einmal.",
+        "mayPageService": "Das habe ich vielleicht veröffentlicht: Sehen Sie auf der Seite nach. Der Veröffentlichungsdienst hat es nicht bestätigt, und ich veröffentliche es nicht noch einmal.",
+        "mayInstagramService": "Das habe ich vielleicht veröffentlicht: Sehen Sie im Instagram-Konto nach. Der Veröffentlichungsdienst hat es nicht bestätigt, und ich veröffentliche es nicht noch einmal.",
+        "mayTikTok": "Das habe ich vielleicht veröffentlicht: Sehen Sie auf TikTok nach. TikTok hat es nicht bestätigt, und ich veröffentliche es nicht noch einmal.",
+        "stillGoing": "{platform} arbeitet noch an diesem Beitrag. ScaleX sieht beim nächsten Durchlauf wieder nach und veröffentlicht ihn nicht doppelt.",
+        "stillTikTok": "TikTok verarbeitet diesen Beitrag noch. Ich sehe beim nächsten Durchlauf wieder nach und veröffentliche ihn nicht noch einmal.",
+        "busy": "Der Veröffentlichungsdienst nimmt gerade keine Beiträge an. Es wurde nichts gesendet; er geht bei einem späteren Durchlauf raus.",
+        "team": "Dieser Beitrag wartet. ScaleX muss zuerst etwas auf der eigenen Seite beheben. Wir wissen Bescheid, danach geht er raus.",
+        "takenBack": "ScaleX hat das zurückgenommen, bevor es rausging, weil Sie auf Stopp gedrückt oder {platform} getrennt haben. Es ist nicht auf {platform}. Planen Sie es neu, um es zu veröffentlichen.",
+        "takenBackShort": "Das wurde zurückgenommen, bevor es rausging. Es ist nicht auf {platform}.",
+        "neverReached": "Der Beitrag ist beim Veröffentlichungsdienst nie angekommen.",
+        "otherAccount": "Sie haben das für ein anderes {platform}-Konto freigegeben als das jetzt verbundene.",
+        "restricted": "{platform} hat dieses Konto eingeschränkt und nimmt von keiner App Beiträge an. Öffnen Sie {platform}, um den Grund zu sehen, und planen Sie das dann neu.",
+        "duplicate": "Derselbe Text ist schon auf {platform} oder auf dem Weg dorthin, deshalb wurde das nicht gesendet. Ändern Sie den Text und geben Sie es erneut frei.",
+        "notTaken": "Der Veröffentlichungsdienst für {platform} hat diesen Beitrag so nicht angenommen. Es wurde nichts gesendet. Ändern Sie Bild, Video oder Text und geben Sie ihn dann erneut frei.",
+        "failedContent": "{platform} hat Bild, Video oder Text so nicht angenommen. Der Beitrag ist nicht veröffentlicht. Ändern Sie sie und geben Sie ihn dann erneut frei.",
+        "failedRules": "{platform} hat diesen Beitrag nach den eigenen Regeln abgelehnt. Er ist nicht veröffentlicht.",
+        "failedRejected": "{platform} hat diesen Beitrag abgelehnt. Er ist nicht veröffentlicht. Ändern Sie Bild, Video oder Text und geben Sie ihn dann erneut frei.",
+        "failedAccount": "{platform} sagt, dass beim Konto zuerst etwas in Ordnung gebracht werden muss. Der Beitrag ist nicht veröffentlicht. Öffnen Sie {platform}, um zu sehen, was verlangt wird, und planen Sie ihn dann neu.",
+        "failedLimit": "{platform} nimmt von diesem Konto vorerst keine Beiträge mehr an. Er ist nicht veröffentlicht. Planen Sie ihn für einen anderen Tag.",
+        "failedNoAnswer": "{platform} hat dem Veröffentlichungsdienst nicht rechtzeitig geantwortet. Der Beitrag ist nicht veröffentlicht. Planen Sie ihn neu.",
+        "notConnected": "{platform} ist nicht verbunden. Melden Sie sich unter „Verbundene Plattformen“ an; es wurde nichts gesendet.",
+        "waitsSignIn": "{platform} wartet auf eine neue Anmeldung. Melden Sie sich unter „Verbundene Plattformen“ erneut an; es wurde nichts gesendet.",
+        "linkBeside": "Der Link zu diesem Beitrag steht nicht im Text und kann auf diesem Weg nicht daneben gesendet werden. Es wurde nichts gesendet. Setzen Sie den Link in den Text und geben Sie den Beitrag erneut frei.",
+        "needsMedia": "Instagram braucht ein Bild oder ein Video, und dieser Beitrag hat keins.",
+        "needsVideo": "TikTok braucht ein Video, und dieser Beitrag hat keins.",
+        "captionLong": "Bildtexte auf {platform} haben höchstens {max} Zeichen, dieser ist länger.",
+        "postLong": "Beiträge auf {platform} haben höchstens {max} Zeichen, dieser ist länger.",
+        "fileKind": "{platform} nimmt diese Art von Datei nicht an.",
+        "fileType": "Instagram nimmt diesen Dateityp nicht an.",
+        "png": "Instagram nimmt nur JPEG-Bilder an, und dieses ist ein PNG.",
+        "howMany": "Instagram nimmt ein bis zehn Bilder oder Videos an.",
+        "notAsApproved": "Was rausgehen würde, ist nicht das, was Sie freigegeben haben: Text, Bild oder Video haben sich danach geändert.",
+        "notAsApprovedTikTok": "Was rausgehen würde, ist nicht das, was Sie freigegeben haben: Text, Video oder TikTok-Einstellungen haben sich danach geändert.",
+        "container": "Instagram hat den Beitrag nicht angelegt.",
+        "process": "Instagram konnte Bild oder Video nicht verarbeiten ({state}).",
+        "processSlow": "Instagram hat Bild oder Video noch verarbeitet, als ScaleX das Warten beendet hat.",
+        "reelOpen": "Facebook hat das Hochladen des Reels nicht gestartet.",
+        "reelTake": "Facebook hat das hochgeladene Reel nicht angenommen.",
+        "pageToken": "ScaleX kommt nicht an die Seite {page}. Verbinden Sie das Veröffentlichen über Meta unter „Verbundene Plattformen“ neu.",
+        "usedPage": "Meta meldet, dass diese Seite ihr Limit derzeit zu {percent} % ausgeschöpft hat.",
+        "usedAccount": "Meta meldet, dass dieses Konto sein Limit derzeit zu {percent} % ausgeschöpft hat.",
+        "perDay": "Das Instagram-Limit von {max} Beiträgen pro Tag aus Apps ist für dieses Konto ausgeschöpft.",
+        "metaNoAnswer": "Meta hat immer wieder nicht geantwortet, deshalb wurde nichts veröffentlicht.",
+        "metaSlow": "Meta hat ScaleX immer wieder gebeten, langsamer zu machen, deshalb wurde nichts veröffentlicht.",
+        "ourSide": "Bei ScaleX ist etwas schiefgegangen, bevor etwas gesendet wurde.",
+        "pausedPost": "Ich konnte nicht veröffentlichen: Die Verbindung ist abgelaufen. Verbinden Sie neu, dann mache ich dort weiter, wo ich aufgehört habe.",
+        "pausedAd": "Ich konnte die Anzeige nicht ändern: Die Verbindung ist abgelaufen. Verbinden Sie neu, dann mache ich dort weiter, wo ich aufgehört habe.",
+        "instagramNotSignedIn": "Bei Instagram besteht keine Anmeldung. Melden Sie sich unter „Verbundene Plattformen“ mit Instagram an; es wurde nichts gesendet.",
+        "metaNotConnected": "Das Veröffentlichen über Meta ist nicht verbunden. Verbinden Sie es unter „Verbundene Plattformen“; es wurde nichts gesendet.",
+        "tiktokNotConnected": "Das Veröffentlichen auf TikTok ist nicht verbunden. Verbinden Sie es unter „Verbundene Plattformen“; es wurde nichts gesendet.",
+        "noDelete": "Instagram lässt ScaleX einen so veröffentlichten Beitrag nicht löschen: Löschen Sie ihn in der Instagram-App.",
+        "cantTakeDown": "ScaleX kann diesen Beitrag nicht von Instagram entfernen. Löschen Sie ihn in der Instagram-App.",
+        "pageSignInGone": "ScaleX kann diesen Beitrag nicht mehr entfernen: Die Anmeldung, über die er rausging, wurde getrennt. Löschen Sie ihn auf der Seite.",
+        "noDeleteTikTok": "TikTok lässt Apps keine Beiträge löschen, deshalb kann ScaleX diesen nicht entfernen. Löschen Sie ihn in der TikTok-App, wenn er weg soll.",
+        "noId": "ScaleX findet diesen Beitrag beim Veröffentlichungsdienst nicht.",
+        "goneAtService": "Der Veröffentlichungsdienst hat diesen Beitrag nicht mehr.",
+        "notDown": "Facebook hat diesen Beitrag nicht entfernt.",
+        "downUnknown": "Facebook hat noch nicht gesagt, ob der Beitrag entfernt ist. Drücken Sie noch einmal auf „Zurückziehen“, um nachzusehen.",
+        "downNoAnswer": "Der Veröffentlichungsdienst hat nicht geantwortet, der Beitrag ist also noch da. Drücken Sie noch einmal auf „Zurückziehen“ oder löschen Sie ihn auf der Seite.",
+        "checkPage": "Meta hat das Löschen nicht bestätigt: Sehen Sie auf der Seite nach.",
+        "checkInstagram": "Meta hat das Löschen nicht bestätigt: Sehen Sie im Instagram-Konto nach.",
+        "late": "Das habe ich nicht veröffentlicht: Es war am {day} fällig. Schlagen Sie es erneut vor, wenn es noch passt.",
+        "noSettings": "Wählen Sie zuerst unter „Inhalte“, wer das auf TikTok sehen darf.",
+        "tiktokSlow": "TikTok hat ScaleX gebeten, langsamer zu machen.",
+        "tiktokDay": "Das TikTok-Tageslimit für Beiträge dieses Kontos ist ausgeschöpft.",
+        "tiktokDayReached": "Das TikTok-Tageslimit für Beiträge dieses Kontos wurde erreicht.",
+        "tiktokApp": "Das TikTok-Tageslimit für Konten, für die ScaleX veröffentlichen darf, ist ausgeschöpft.",
+        "tiktokBanned": "TikTok sagt, dass dieses Konto derzeit nichts veröffentlichen darf.",
+        "tiktokPrivate": "Bis TikTok die App von ScaleX geprüft hat, darf ScaleX nur privat veröffentlichen (nur Sie sehen es).",
+        "tiktokPrivacy": "TikTok bietet die gewählte Sichtbarkeit für dieses Konto nicht mehr an. Wählen Sie sie unter „Inhalte“ neu.",
+        "tiktokInvalid": "TikTok hat die Anfrage so abgelehnt.",
+        "tiktokNoAnswer": "TikTok hat nicht richtig geantwortet.",
+        "tiktokRefused": "TikTok hat abgelehnt ({reason}).",
+        "tiktokFormat": "TikTok konnte das Format des Videos nicht lesen.",
+        "tiktokLength": "Das Video ist länger oder kürzer, als TikTok für dieses Konto erlaubt.",
+        "tiktokFrames": "TikTok nimmt die Bildrate des Videos nicht an.",
+        "tiktokSize": "TikTok nimmt die Bildgröße des Videos nicht an.",
+        "tiktokInternal": "Bei TikTok selbst gab es ein Problem.",
+        "tiktokFetch": "TikTok konnte das Video nicht abrufen.",
+        "cancelled": "Der Beitrag wurde abgebrochen.",
+        "tiktokTaken": "Das TikTok-Konto hat ScaleX den Zugriff während des Veröffentlichens entzogen.",
+        "tiktokCaption": "TikTok hat den Text beanstandet.",
+        "tiktokFlagged": "TikTok hat den Beitrag beanstandet.",
+        "tiktokFailed": "TikTok hat einen Fehler gemeldet.",
+        "tiktokFailedWhy": "TikTok hat einen Fehler gemeldet ({reason}).",
+        "tiktokStart": "TikTok hat nicht geantwortet, als ScaleX den Beitrag begonnen hat.",
+        "tiktokPlace": "TikTok hat nicht gesagt, wohin das Video hochgeladen werden soll.",
+        "tiktokUploads": "TikTok hat das Hochladen immer wieder abgelehnt.",
+        "tiktokUpload": "TikTok hat das Hochladen abgelehnt (Status {status}).",
+        "noTikTokVideo": "Dieser Beitrag hat kein Video, das TikTok annimmt.",
+        "videoUnread": "ScaleX konnte das Video nicht aus dem eigenen Speicher lesen, oder es ist größer, als ScaleX zu TikTok hochlädt.",
+        "videoEmpty": "Das Video ist leer.",
+        "adNeedsPage": "Eine Anzeige läuft als Ihre Facebook-Seite, und es ist keine verbunden. Verbinden Sie zuerst Facebook unter „Verbundene Plattformen“.",
+        "adPageNeedsFixing": "Eine Anzeige läuft als Ihre Facebook-Seite, und diese Verbindung muss in Ordnung gebracht werden. Beheben Sie das zuerst bei Facebook unter „Verbundene Plattformen“.",
+        "adOwnSignIn": "Eine Anzeige braucht zuerst einen Beitrag auf Ihrer Facebook-Seite. Veröffentlichen Sie einen mit ScaleX, oder verbinden Sie Facebook unter „Verbundene Plattformen“ ohne Zernio.",
+        "adPageRefused": "Meta hat nicht zugelassen, dass diese Anzeige als Ihre Facebook-Seite läuft. Es wurde nichts erstellt. Öffnen Sie unter „Verbundene Plattformen“ Facebook, drücken Sie auf „Ohne Zernio verbinden“ und melden Sie sich dort an. Erstellen Sie die Anzeige dann neu.",
+        "adOtherPage": "Facebook ist mit einer anderen Seite oder einem anderen Instagram-Konto verbunden als bei Ihrer Freigabe dieser Anzeige.",
+        "instagramNeedsFixing": "Die Anmeldung bei Instagram muss in Ordnung gebracht werden. Melden Sie sich unter „Verbundene Plattformen“ erneut an; es wurde nichts gesendet.",
+        "metaNeedsFixing": "Das Veröffentlichen über Meta muss in Ordnung gebracht werden. Verbinden Sie es unter „Verbundene Plattformen“ neu; es wurde nichts gesendet.",
+        "tiktokIs": "Die Verbindung zu TikTok muss in Ordnung gebracht werden. Verbinden Sie sie unter „Verbundene Plattformen“ neu; es wurde nichts gesendet."
       }
     },
     "bookings": {
@@ -14173,9 +14480,10 @@
       "window": "{minutes} Min.",
       "windowGroup": "Zeitraum",
       "notConnected": "Verbinden Sie Google Analytics, um hier Besucher zu sehen.",
-      "paused": "Google Analytics ist pausiert",
+      "paused": "Google Analytics muss behoben werden",
       "unavailable": "Google Analytics hat gerade nicht geantwortet. Neuer Versuch in einer halben Minute.",
       "connect": "Verbinden",
+      "fix": "Beheben",
       "summary": "Jetzt {now} auf Ihrer Website; um {time} waren es {base}.",
       "caption": "Personen auf Ihrer Website, Minute für Minute",
       "colTime": "Uhrzeit",
@@ -14210,7 +14518,7 @@
     },
     "needs": {
       "empty": "Nichts braucht Sie.",
-      "paused": "{count, plural, one {# Verbindung ist pausiert.} other {# Verbindungen sind pausiert.}}",
+      "fixing": "{count, plural, one {Bei # Verbindung ist etwas zu beheben.} other {Bei # Verbindungen ist etwas zu beheben.}}",
       "all": "{count, plural, one {# Entscheidung ansehen} other {Alle # Entscheidungen ansehen}}"
     },
     "feed": {
@@ -14864,6 +15172,24 @@
     "lede": "Lex bereitet vor, die Freigabe geben Sie.",
     "waiting": "{count, plural, one {# wartet auf Sie} other {# warten auf Sie}}",
     "unanswered": "{count, plural, one {# wartet auf Antwort} other {# warten auf Antwort}}",
+    "missing": {
+      "title": "Fehlt etwas?",
+      "line": "Sagen Sie, was Sie brauchen. Die Antwort steht dann hier, mit Preis, falls es extra kostet.",
+      "label": "Was soll ScaleX tun?",
+      "send": "Senden",
+      "sent": "Gesendet. Die Antwort steht dann hier.",
+      "full": "Ihre früheren Wünsche warten noch auf eine Antwort. Senden Sie diesen danach.",
+      "failed": "Das hat nicht geklappt. Versuchen Sie es noch einmal.",
+      "looking": "Wartet auf unsere Antwort",
+      "once": "{price} einmalig",
+      "month": "{price} im Monat",
+      "yes": "Ja, bitte bauen",
+      "no": "Nein, danke",
+      "ownerOnly": "Ein Inhaber des Unternehmens kann zusagen.",
+      "agreed": "Zugesagt. Es wurde nichts berechnet.",
+      "declined": "Abgelehnt",
+      "unread": "Ihre früheren Wünsche konnten nicht geladen werden."
+    },
     "tools": {
       "plan": {
         "line": "Wer zuerst, womit, wo und für wie viel, für die nächsten vier Wochen.",
@@ -15006,12 +15332,7 @@
       "connect": "Verbindungen ändern",
       "mode": "Ändern, wie Lex arbeitet"
     },
-    "steps": "Einrichtungsschritte",
-    "wanted": {
-      "connected": "Verbunden",
-      "to_connect": "Nicht verbunden",
-      "not_yet": "Das kann ScaleX noch nicht verbinden"
-    }
+    "steps": "Einrichtungsschritte"
   },
   "warningStop": {
     "meta": "Warn-E-Mails · ScaleX",

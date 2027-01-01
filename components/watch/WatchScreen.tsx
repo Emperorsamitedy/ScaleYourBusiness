@@ -27,6 +27,7 @@ import { BusinessKicker } from "../nav/BusinessKicker";
 import { PageHead, SheetCard } from "../sheet/PageHead";
 import type { Manner } from "../../lib/assistant/manner";
 import { AssistantCard } from "./AssistantForm";
+import { InstallCard } from "./InstallCard";
 import { PhoneAlertsCard } from "./PhoneAlertsCard";
 import { Spark, Trend } from "../charts/Viz";
 import { Sheet } from "../ui/Sheet";
@@ -114,8 +115,8 @@ export interface SummaryView {
   /** Warnings sent at once (2026-11-20): one email the day a warning appears. On unless switched off. */
   warnings?: boolean;
   whatsapp?: {
-    /** The settings this server lacks, by name. Empty = WhatsApp can go. */
-    missing: string[];
+    /** This server can send it. */
+    can_send: boolean;
     opted_in: boolean;
     /** The last three digits only ("•••123"). */
     number: string | null;
@@ -833,7 +834,7 @@ function WhatsAppSettings({ summary, onChanged }: { summary: SummaryView; onChan
   const [problem, setProblem] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const consent = t("whatsapp.consent");
-  const canSend = wa.missing.length === 0;
+  const canSend = wa.can_send;
   const join = locale === "zh-Hans" ? "" : " ";
 
   const call = async (init: RequestInit, url = "/api/summary/whatsapp") => {
@@ -1146,6 +1147,7 @@ export function WatchSettingsScreen({
           </ul>
           {assistant !== null && <AssistantCard {...assistant} />}
           <PhoneAlertsCard />
+          <InstallCard />
         </div>
         <SwitchesColumn
           summary={summary}

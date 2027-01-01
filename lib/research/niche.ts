@@ -1,8 +1,8 @@
 // Niche research — P3-50's service: the best businesses' ads, for one
 // business, read from Meta's Ad Library and kept as a cache.
 //
-// What it reads FROM. The owner's own facts: the country (1.1b), what kind
-// of business it is (1.2), its strongest offers, and the competitors they
+// What it reads FROM. The owner's own facts: the country it sells to (1.1c,
+// else the one it operates in, 1.1b), what kind of business it is (1.2), its strongest offers, and the competitors they
 // listed (feature 35). Search terms are derived from those — or are the
 // owner's own, typed on the studio screen, which then stick for the next
 // read. Branching on the business type is a lookup in a table, not code.
@@ -25,6 +25,7 @@ import { fieldRecords, nicheAdReads, offers } from "../../db/schema";
 import { loadCompetitors } from "../competitors/service";
 import { logSafeError } from "../core/log-safe";
 import { metaAdLibraryToken } from "../env";
+import { sellToCountries } from "../market/buyers";
 import type { AdLibraryFetch, Coverage, LibraryAd } from "./ad-library";
 import {
   AD_LIBRARY_CAPS,
@@ -220,6 +221,37 @@ async function latestRow(profileId: string, status?: "read" | "failed") {
 
 export type NicheReadRow = typeof nicheAdReads.$inferSelect;
 
+/** What the business sells, by name, the best seller first. */
+export async function offerNames(profileId: string): Promise<string[]> {
+  const [rows, facts] = await Promise.all([
+    db.select({ id: offers.id }).from(offers).where(eq(offers.profile_id, profileId)),
+    db
+      .select({
+        key: fieldRecords.field_key,
+        value: fieldRecords.value,
+        status: fieldRecords.status,
+      })
+      .from(fieldRecords)
+      .where(
+        and(
+          eq(fieldRecords.profile_id, profileId),
+          isNull(fieldRecords.superseded_at),
+          like(fieldRecords.field_key, "offers.%"),
+        ),
+      ),
+  ]);
+  const of = new Map(facts.map((f) => [f.key, f]));
+  return rows
+    .map((o) => {
+      const name = textOf(of.get(`offers.${o.id}.name`));
+      const volume = of.get(`offers.${o.id}.volume_period`)?.value;
+      return { name, volume: typeof volume === "number" ? volume : -1 };
+    })
+    .filter((o): o is { name: string; volume: number } => o.name !== null)
+    .sort((a, b) => b.volume - a.volume)
+    .map((o) => o.name);
+}
+
 /** What a read for this profile would ask, from its own facts (and the owner's last terms). */
 export async function planNicheRead(
   profileId: string,
@@ -236,7 +268,13 @@ export async function planNicheRead(
       ),
     );
   const byKey = new Map(facts.map((f) => [f.key, f]));
-  const coverage = adLibraryCoverage(textOf(byKey.get("legal.country")));
+  // The ads its buyers see: the first country it sells to that the Library covers.
+  const { codes } = await sellToCountries(profileId);
+  const coverage = adLibraryCoverage(
+    codes.find((c) => adLibraryCoverage(c).covered) ??
+      codes[0] ??
+      textOf(byKey.get("legal.country")),
+  );
 
   let chosen: string[];
   let from: NichePlan["terms_from"] = "profile";
@@ -250,36 +288,9 @@ export async function planNicheRead(
       chosen = lastTerms.slice(0, NICHE_CAPS.max_terms);
       from = "owner";
     } else {
-      const offerRows = await db
-        .select({ id: offers.id })
-        .from(offers)
-        .where(eq(offers.profile_id, profileId));
-      const offerFacts = await db
-        .select({
-          key: fieldRecords.field_key,
-          value: fieldRecords.value,
-          status: fieldRecords.status,
-        })
-        .from(fieldRecords)
-        .where(
-          and(
-            eq(fieldRecords.profile_id, profileId),
-            isNull(fieldRecords.superseded_at),
-            like(fieldRecords.field_key, "offers.%"),
-          ),
-        );
-      const of = new Map(offerFacts.map((f) => [f.key, f]));
-      const named = offerRows
-        .map((o) => {
-          const name = textOf(of.get(`offers.${o.id}.name`));
-          const volume = of.get(`offers.${o.id}.volume_period`)?.value;
-          return { name, volume: typeof volume === "number" ? volume : -1 };
-        })
-        .filter((o): o is { name: string; volume: number } => o.name !== null)
-        .sort((a, b) => b.volume - a.volume);
       chosen = derivedTerms(
         textOf(byKey.get("identity.business_type")),
-        named.map((o) => o.name),
+        await offerNames(profileId),
       );
     }
   }
@@ -548,6 +559,12 @@ export async function latestNicheRead(profileId: string): Promise<NicheReadRow |
   return latestRow(profileId, "read");
 }
 
+/** Pure: how many days ago a read was made, by the date shown beside it (UTC): last night is 1. */
+export function nicheReadAge(read: Pick<NicheReadRow, "read_at">, now: Date): number {
+  const day = (ms: number) => Math.floor(ms / 86_400_000);
+  return Math.max(0, day(now.getTime()) - day(msOf(read.read_at)));
+}
+
 /** The honesty the screen prints beside the ads, every time. */
 export const NICHE_CAVEATS = [
   "Meta's Ad Library shows no results for ordinary business ads: no spend, no reach, no sales. I rank by how long an ad has run and how many versions its business keeps live. Advertisers rarely keep paying for an ad that doesn't work, but it is a proxy, not a measurement.",
@@ -566,6 +583,8 @@ export interface NicheView {
   last_read: {
     id: string;
     read_at: string;
+    /** Days since the date it was read (nicheReadAge). */
+    age_days: number;
     country: string | null;
     terms: string[];
     ads_read: number;
@@ -606,6 +625,7 @@ export async function nicheView(profileId: string, now = new Date()): Promise<Ni
       ? {
           id: read.id,
           read_at: isoOf(read.read_at),
+          age_days: nicheReadAge(read, now),
           country: read.country,
           terms: read.terms,
           ads_read: adsOf(read).length,

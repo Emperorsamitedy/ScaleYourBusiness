@@ -37,7 +37,7 @@
 import { addDays, advanceCursor, dayString, planWindow } from "../days";
 import { DecimalError, decimalToMinor } from "../decimal";
 import type { Observation, Provider, PullPage } from "../provider";
-import { ProviderError } from "../provider";
+import { ProviderError, READ_TIMEOUT_MS } from "../provider";
 
 export const META_API_VERSION = "v25.0";
 export const META_GRAPH_ORIGIN = "https://graph.facebook.com";
@@ -434,18 +434,20 @@ async function accountCurrency(ctx: Context, cred: MetaCredential): Promise<stri
   return currency.toUpperCase();
 }
 
-const defaultFetch: MetaFetch = async (url, init) => {
+/** The live fetch every Meta Ads read goes through. Exported for its tests. */
+export const metaLiveFetch: MetaFetch = async (url, init) => {
   const response = await fetch(url, {
     method: init.method,
     headers: init.headers,
     cache: "no-store",
+    signal: AbortSignal.timeout(READ_TIMEOUT_MS),
   });
   return { status: response.status, json: () => response.json() as Promise<unknown> };
 };
 
 export function createMetaAdsProvider(options: MetaProviderOptions = {}): Provider {
   const ctx: Context = {
-    fetch: options.fetch ?? defaultFetch,
+    fetch: options.fetch ?? metaLiveFetch,
     sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
   };
 

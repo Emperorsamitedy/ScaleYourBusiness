@@ -499,7 +499,7 @@ describe("THE REAL-WRITE GATE covers the ad ops", () => {
     const off = await run(b);
     expect(off.refused).toBe(1);
     expect(off.outcomes[0]?.detail).toMatch(
-      /^real_writes_off: Meta ad management is switched off until the two-week unattended test completes\. Nothing was sent; this stays approved/,
+      /^real_writes_off: Meta ad management is switched off for now\. Nothing was sent; this stays approved/,
     );
     expect(graph.calls).toHaveLength(0); // not even a read
     expect((await proposalRow(id)).status).toBe("approved");

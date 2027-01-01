@@ -12,8 +12,8 @@ export interface NextInput {
   pending: number | null;
   /** Questions still open; null while unknown. */
   open: number | null;
-  /** Measurement connections being read; null while unknown. */
-  connections: number | null;
+  /** Platforms whose figures or reviews are being read; null while unknown. */
+  reading: number | null;
   /** The live-visitors line's state; null before its first reading. */
   live: "live" | "not_connected" | "paused" | "unavailable" | null;
   /** Whether the owner stated a cash buffer; null when the forecast refused or is unread. */
@@ -50,8 +50,8 @@ export function nextSteps(i: NextInput, limit = 3): NextStep[] {
   if (i.pending === null || i.pending > 0) return [];
   const out: NextStep[] = [];
   if (i.open !== null && i.open >= QUESTIONS_LEFT) out.push("questions");
-  else if (i.connections === 0) out.push("connect");
-  else if (i.connections !== null && i.live === "not_connected") out.push("analytics");
+  else if (i.reading === 0) out.push("connect");
+  else if (i.reading !== null && i.live === "not_connected") out.push("analytics");
   if (i.buffer === false) out.push("buffer");
   if (i.goals === 0) out.push("goal");
   return out.slice(0, limit);

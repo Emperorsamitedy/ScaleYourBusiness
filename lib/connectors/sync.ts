@@ -16,7 +16,10 @@
 // Failure discipline: every failed run increments failure_count; at
 // MAX_CONSECUTIVE_FAILURES the connection is parked as "failed" and left
 // alone until an owner resumes it. A success resets the count. Errors are
-// stored as text; no code path puts the secret in one.
+// stored as text; no code path puts the secret in one. Two kinds are stored
+// and never counted: a read the owner asked for (pressing Read now while
+// something is put right at the platform must not stop the source), and
+// trouble that passes by itself (PassingError).
 //
 // JOB-QUEUE DECISION (recorded, not assumed): this stays a cron route
 // until a real provider's sync demonstrably exceeds serverless limits —
@@ -29,9 +32,10 @@ import { logSafeError } from "../core/log-safe";
 import { and, desc, eq, inArray, ne, or } from "drizzle-orm";
 import { db } from "../../db";
 import { withAdvisoryLock } from "../../db/advisory-lock";
+import type { CartReadState, StockReadState } from "../../db/schema";
 import { connections, connectorSyncs, metricObservations } from "../../db/schema";
 import type { CartRead, Provider } from "./provider";
-import { TooManyCartsError } from "./provider";
+import { PassingError, TooManyCartsError, TooManyProductsError } from "./provider";
 import type { DeriveOutcome } from "./derive";
 import type { AnomalyOutcome } from "../anomaly/detect";
 import type { MetaReadback } from "../execution/providers/meta";
@@ -53,12 +57,12 @@ import { normalizeEmail } from "../crm/contacts";
 import { deriveBookingFacts, storeAppointments } from "../bookings/store";
 import { demoteOnConnectorFailure } from "../ladder/connector-health";
 import { getProvider } from "./registry";
-import { EXECUTE_READ_PROVIDERS, executeReadSource } from "./execute-reads";
+import { EXECUTE_READ_PROVIDERS, executeReadSource, signInRefused } from "./execute-reads";
 import { AccessEndedError } from "./oauth/errors";
 import { usableSecret } from "./oauth/renew";
 import { clearEndedAttempts } from "./oauth/attempts";
 import { isProviderId } from "./scopes";
-import { upsertObservations } from "./service";
+import { refuseExtraScopes, upsertObservations } from "./service";
 
 /** Kept here as a literal so the runner never imports the NAV module. */
 const NAV_CONNECTOR_ID = "nav_online_szamla";
@@ -79,8 +83,10 @@ export interface SyncOutcome {
    * Set when nothing ran, and why. "not_measurement": an execute connection
    * (P3-20b) — never synced. "imported": a bookings import source
    * (specs/bookings.md) — the owner hands its data over; there is nothing to pull.
+   * "own_reader": NAV, read by its own runner (lib/connectors/nav/service.ts).
    */
-  skipped: "locked" | "not_found" | "not_connected" | "not_measurement" | "imported" | null;
+  skipped:
+    "locked" | "not_found" | "not_connected" | "not_measurement" | "imported" | "own_reader" | null;
   pages: number;
   observations: number;
   duration_ms: number;
@@ -150,6 +156,8 @@ async function readCarts(
   provider: Provider,
   secret: string,
   now: Date,
+  /** This run's stock read, kept in the same column. */
+  stock: StockReadState | null,
 ): Promise<SyncOutcome["carts"]> {
   if (!provider.readAbandonedCheckouts) return null;
   try {
@@ -164,6 +172,7 @@ async function readCarts(
           ok_at: now.toISOString(),
           failed_at: null,
           too_many: false,
+          stock,
           shopper: read.shopper ?? null,
           // Review 2026-11-01: only a read that had shoppers can say; otherwise it's unknown, not stale.
           consent_differs:
@@ -202,6 +211,7 @@ async function readCarts(
           ok_at: row.cart_read?.ok_at ?? null,
           failed_at: now.toISOString(),
           too_many: error instanceof TooManyCartsError,
+          stock,
           shopper: row.cart_read?.shopper ?? null,
           consent_differs: row.cart_read?.consent_differs ?? null,
         },
@@ -221,18 +231,50 @@ async function readCarts(
   }
 }
 
+/** Keep how the stock read went beside the carts', never fatal: it is only what the screens say. */
+async function keepStockState(
+  row: typeof connections.$inferSelect,
+  stock: StockReadState,
+): Promise<StockReadState> {
+  const carts: CartReadState = row.cart_read ?? { ok_at: null, failed_at: null, too_many: false };
+  await db
+    .update(connections)
+    .set({ cart_read: { ...carts, stock } })
+    .where(eq(connections.id, row.id))
+    .catch((e: unknown) =>
+      console.error(
+        JSON.stringify({
+          event: "stock_read_state_failed",
+          account_id: row.account_id,
+          connection_id: row.id,
+          ...logSafeError(e),
+        }),
+      ),
+    );
+  return stock;
+}
+
 /**
  * Feature 34: take a store's stock snapshot. Read-only like every pull, and
  * never fatal: a failed snapshot is logged and the sync stays a success, so
- * the slow-stock screen reads the last snapshot that landed, with its date.
+ * the slow-stock screen reads the last snapshot that landed, with its date
+ * and why there is no later one. The read is marked as not landed before it
+ * starts, so a run cut short says so too.
  */
 async function readStockSnapshot(
   row: typeof connections.$inferSelect,
   provider: Provider,
   secret: string,
   now: Date,
-): Promise<SyncOutcome["stock"]> {
-  if (!provider.readStock) return null;
+): Promise<{ read: SyncOutcome["stock"]; state: StockReadState | null }> {
+  const before = row.cart_read?.stock ?? null;
+  if (!provider.readStock) return { read: null, state: before };
+  const failed = (too_many: boolean): StockReadState => ({
+    ok_at: before?.ok_at ?? null,
+    failed_at: now.toISOString(),
+    too_many,
+  });
+  await keepStockState(row, failed(false));
   try {
     const [latest] = await db
       .select({ currency: metricObservations.currency })
@@ -258,7 +300,14 @@ async function readStockSnapshot(
         cost_unknown: read.cost_unknown,
       }),
     );
-    return { observations: stored, untracked: read.untracked, cost_unknown: read.cost_unknown };
+    return {
+      read: { observations: stored, untracked: read.untracked, cost_unknown: read.cost_unknown },
+      state: await keepStockState(row, {
+        ok_at: now.toISOString(),
+        failed_at: null,
+        too_many: false,
+      }),
+    };
   } catch (error) {
     console.error(
       JSON.stringify({
@@ -268,7 +317,10 @@ async function readStockSnapshot(
         message: errorText(error),
       }),
     );
-    return null;
+    return {
+      read: null,
+      state: await keepStockState(row, failed(error instanceof TooManyProductsError)),
+    };
   }
 }
 
@@ -295,7 +347,7 @@ function errorText(error: unknown): string {
 
 /**
  * How far a read has got, for a caller that shows it (the Connections
- * screen's "Sync now"). Counts only: no figure and nothing of the provider's.
+ * screen's "Read now"). Counts only: no figure and nothing of the provider's.
  */
 export interface SyncProgress {
   /** "reading": pages are still arriving. "working": all read, the facts and checks follow. */
@@ -310,7 +362,14 @@ export interface SyncProgress {
 export async function syncConnection(
   connectionId: string,
   now = new Date(),
-  opts: { onProgress?: (progress: SyncProgress) => void } = {},
+  opts: {
+    onProgress?: (progress: SyncProgress) => void;
+    /**
+     * The owner pressed for this read, and may have just allowed more there:
+     * nothing kept from before is used, and a failure is kept and shown, not counted.
+     */
+    asked?: boolean;
+  } = {},
 ): Promise<SyncOutcome> {
   const startedAt = Date.now();
   const outcome: SyncOutcome = {
@@ -366,7 +425,21 @@ export async function syncConnection(
         outcome.skipped = "imported";
         return outcome;
       }
+      if (row.provider === NAV_CONNECTOR_ID) {
+        outcome.skipped = "own_reader";
+        return outcome;
+      }
       outcome.kind = row.cursor === null ? "backfill" : "incremental";
+      // A run cut off by the server's time limit never gets to recordSync: this line is its trace.
+      console.log(
+        JSON.stringify({
+          event: "connector_sync_started",
+          account_id: row.account_id,
+          connection_id: row.id,
+          provider: row.provider,
+          kind: outcome.kind,
+        }),
+      );
 
       try {
         if (readSource === null && !isProviderId(row.provider)) {
@@ -377,6 +450,12 @@ export async function syncConnection(
         const provider: Pick<Provider, "pull"> = readSource ?? (measureProvider as Provider);
         // One-button access is renewed before it ends; a pasted key is itself.
         const secret = await usableSecret(row, now);
+        if (opts.asked === true) measureProvider?.forget?.(secret);
+        // Rule 9 again: what the key may do can grow at the platform after it was connected.
+        if (measureProvider?.scopesHeld) {
+          const held = await measureProvider.scopesHeld(secret);
+          if (held.length > 0) refuseExtraScopes(measureProvider.id, held, true);
+        }
 
         let cursor = row.cursor;
         let done = false;
@@ -404,10 +483,13 @@ export async function syncConnection(
                 scope: row.provider,
               });
             }
-            await tx
+            // Disconnected while it was being read: this page isn't kept, and reading stops.
+            const kept = await tx
               .update(connections)
               .set({ cursor: page.cursor })
-              .where(eq(connections.id, row.id));
+              .where(and(eq(connections.id, row.id), ne(connections.status, "disconnected")))
+              .returning({ id: connections.id });
+            if (kept.length === 0) throw new Error("disconnected while it was being read");
           });
           cursor = page.cursor;
           done = page.done;
@@ -415,22 +497,25 @@ export async function syncConnection(
           tell("reading");
         }
 
+        tell("working");
+        // The owner's own figures first: a large shop's stock takes long, and a
+        // run cut short there must not be marked as read with no new figures.
+        outcome.derived = await deriveFactsFromObservations(row.id);
+        // Bookings: the 28-day measures, when this connection reads appointments.
+        outcome.derived.push(...(await deriveBookingFacts(row.id, now)));
         await db
           .update(connections)
           .set({ last_sync_at: now.toISOString(), failure_count: 0, last_error: null })
           .where(eq(connections.id, row.id));
         outcome.ok = true;
-        tell("working");
-        // Feature 34: a store's stock snapshot, once per run, after the pages.
-        outcome.stock = measureProvider
-          ? await readStockSnapshot(row, measureProvider, secret, now)
-          : null;
-        if (outcome.stock) outcome.observations += outcome.stock.observations;
-        // Idea 47: the store's abandoned checkouts, once per run, after the stock.
-        outcome.carts = measureProvider ? await readCarts(row, measureProvider, secret, now) : null;
-        outcome.derived = await deriveFactsFromObservations(row.id);
-        // Bookings: the 28-day measures, when this connection reads appointments.
-        outcome.derived.push(...(await deriveBookingFacts(row.id, now)));
+        if (measureProvider) {
+          // Feature 34: a store's stock snapshot, once per run, after the pages.
+          const stock = await readStockSnapshot(row, measureProvider, secret, now);
+          outcome.stock = stock.read;
+          outcome.observations += stock.read?.observations ?? 0;
+          // Idea 47: the store's abandoned checkouts, once per run, after the stock.
+          outcome.carts = await readCarts(row, measureProvider, secret, now, stock.state);
+        }
         // P2-13: one honest line in the watch log, only for real work.
         await recordSyncActivity({
           connectionId: row.id,
@@ -456,19 +541,25 @@ export async function syncConnection(
         }
       } catch (error) {
         outcome.error = errorText(error);
-        const failures = row.failure_count + 1;
+        const counted = !opts.asked && !(error instanceof PassingError);
+        const failures = row.failure_count + (counted ? 1 : 0);
         // The platform said the owner's permission is over: asking again changes nothing.
-        const parked = failures >= MAX_CONSECUTIVE_FAILURES || error instanceof AccessEndedError;
-        await db
+        const parked =
+          (counted && failures >= MAX_CONSECUTIVE_FAILURES) ||
+          error instanceof AccessEndedError ||
+          (row.purpose === "execute" && signInRefused(error));
+        // Never one disconnected meanwhile: writing a status there would bring it back.
+        const marked = await db
           .update(connections)
           .set({
             failure_count: failures,
             last_error: outcome.error,
             status: parked ? "failed" : row.status,
           })
-          .where(eq(connections.id, row.id));
+          .where(and(eq(connections.id, row.id), ne(connections.status, "disconnected")))
+          .returning({ id: connections.id });
         // The v1 spec §11.2: what depended on it drops to station 1, the owner told.
-        if (parked) {
+        if (parked && marked.length > 0) {
           await demoteOnConnectorFailure({
             accountId: row.account_id,
             provider: row.provider,

@@ -119,6 +119,19 @@ describe("deterministic recognition — no model call", () => {
       kind: "connection",
       params: { provider: "stripe" },
     });
+    // An ads account and a business profile come before the plain name inside them.
+    for (const [said, provider] of [
+      ["Connect Google Ads", "google_ads"],
+      ["Connect TikTok ads", "tiktok_ads"],
+      ["Connect Instagram ads", "meta_ads"],
+      ["Connect my Google Business Profile", "google_business_reviews"],
+      ["Connect TikTok", "tiktok"],
+      ["Connect Instagram", "instagram"],
+      ["Connect Facebook", "facebook"],
+      ["Connect Google Analytics", "ga4"],
+    ] as const) {
+      expect(detectByRules(said).change, said).toMatchObject({ params: { provider } });
+    }
     expect(detectByRules("Stop emailing me about new tickets").change).toMatchObject({
       kind: "support_notify",
       params: { on: false },

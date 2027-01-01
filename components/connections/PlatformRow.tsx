@@ -3,6 +3,7 @@
 // One platform's row on /connections: its name and what it gives, where it
 // stands, and its one button. What opens under it is ConnectionsScreen's.
 
+import { Check } from "lucide-react";
 import type { Access, ListRow } from "./rows";
 import { LiveWord } from "./LiveWord";
 import { useCn } from "./useCn";
@@ -11,21 +12,26 @@ import { useCn } from "./useCn";
 export type Need = "own" | "not_needed" | null;
 
 /** Where a platform stands, at a glance. */
-function Standing({ row }: { row: ListRow }) {
+function Standing({ row, own }: { row: ListRow; own: boolean }) {
   const { t } = useCn();
   if (row.unread) return <>{t("panel.unread")}</>;
-  if (!row.available) return <>{t("tiktok.notSetUpYet")}</>;
-  if (!row.held) return null;
-  if (row.broken) return <span className="word alarm">{t("fix.needs")}</span>;
+  if (!row.available) return <>{t("status.unavailable")}</>;
+  // Said only of the owner's own: on every other row "Connect" says it.
+  if (!row.held) return own ? <>{t("status.notConnected")}</> : null;
+  if (row.broken) return <span className="word alarm">{t("status.needsFixing")}</span>;
+  const read =
+    row.read === "failed"
+      ? t("status.readFailed")
+      : row.read === "never"
+        ? t("status.notRead")
+        : row.at !== null
+          ? t("panel.readAt", { at: row.at })
+          : null;
   return (
     <>
-      <LiveWord>{t("status.connected")}</LiveWord>
-      {row.at !== null && <span className="cn-at">{t("panel.readAt", { at: row.at })}</span>}
-      {row.changes && (
-        <span className="cn-at">
-          {t(row.source?.connection == null ? "change.only" : "change.also")}
-        </span>
-      )}
+      {row.reading ? <LiveWord>{t("status.connected")}</LiveWord> : t("status.notReading")}
+      {read !== null && <span className="cn-at">{read}</span>}
+      {row.changes && <span className="cn-at">{t("change.also")}</span>}
     </>
   );
 }
@@ -48,7 +54,7 @@ export function PlatformRow({
   need: Need;
   /** What it could still be given, now it is connected; null when nothing. */
   give: "allow" | "renew" | null;
-  /** How much access it has, said where that link would stand; null when it isn't known. */
+  /** How much access it has: all of it is said where that link would stand; null when it isn't known. */
   access: Access | null;
   onPress: () => void;
   onGive: () => void;
@@ -66,31 +72,28 @@ export function PlatformRow({
       <span className="sr-only"> {row.label}</span>
     </button>
   );
+  const more = !row.broken && (give !== null || access === "part");
   const classes = [open ? "on" : "", row.held ? "" : "off"].filter((c) => c !== "").join(" ");
   return (
     <tr id={`cn-src-${row.id}`} className={classes === "" ? undefined : classes}>
       <th scope="row" className="cn-name">
         {row.label}
         {row.gives !== "" && <span className="cn-gives">{row.gives}</span>}
-        {give !== null &&
-          !row.broken &&
-          !open &&
-          quiet(t(give === "renew" ? "change.rest" : "change.title"), onGive)}
-        {give === null && access !== null && (
-          <span className="cn-access">
-            {access.kind === "part" ? (
-              t("change.optionalLeft", { count: access.left })
-            ) : (
-              <>
-                <span aria-hidden="true">✓ </span>
-                {t(access.kind === "all" ? "change.nothingMore" : "change.readsNothingMore")}
-              </>
-            )}
+        {row.instead !== undefined && (
+          <a className="cn-gives" href={row.instead.href}>
+            {row.instead.words}
+          </a>
+        )}
+        {more && !open && quiet(t("status.more"), onGive)}
+        {give === null && access === "all" && (
+          <span className="cn-access cn-highest">
+            <Check size={14} aria-hidden="true" />
+            {t("status.highest")}
           </span>
         )}
       </th>
       <td className="cn-last">
-        <Standing row={row} />
+        <Standing row={row} own={need === "own"} />
         {need === "own" && !row.held && onNeed !== null && quiet(t("need.no"), () => onNeed(false))}
         {need === "not_needed" && !row.held && (
           <>
@@ -112,7 +115,7 @@ export function PlatformRow({
               ? t("panel.close")
               : row.broken
                 ? t("panel.fix")
-                : row.held
+                : row.held && row.reading
                   ? t("panel.settings")
                   : (row.connect ?? t("panel.connect"))}
             {(row.connect === null || row.held || open) && (

@@ -120,6 +120,26 @@ describe("reversibilityLabel — absent means permanent", () => {
     expect(r.note).toBe("Undo it.");
   });
 
+  it("is IRREVERSIBLE for a post nothing can take down, proposed before its flag was written", () => {
+    const post = { item_id: "i", publish_at: "2026-12-30T10:00:00Z" };
+    const word = (detail: unknown) => reversibilityLabel({ level: "hard" }, detail).word;
+    for (const gone of [
+      { ...post, platform: "tiktok" },
+      { ...post, platform: "instagram", route: "instagram_login" },
+    ]) {
+      expect(word(gone)).toBe("Irreversible");
+      expect(shortReversibility({ level: "hard" }, undefined, gone)).toBe("irreversible");
+    }
+    // ScaleX can take these back, or they post nothing.
+    for (const stays of [
+      { ...post, platform: "instagram" },
+      { ...post, platform: "facebook", route: "posting_service" },
+      { platform: "tiktok" },
+    ]) {
+      expect(word(stays)).toBe("Reversible · hard to undo");
+    }
+  });
+
   it("is IRREVERSIBLE when null or unrecognised", () => {
     expect(reversibilityLabel(null).word).toBe("Irreversible");
     expect(reversibilityLabel({ level: "sometimes" }).reversible).toBe(false);

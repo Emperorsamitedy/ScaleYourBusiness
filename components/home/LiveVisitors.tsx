@@ -138,7 +138,7 @@ export function LiveVisitors({
         <p className="lv-why">{tr(why)}</p>
         {why !== "unavailable" && (
           <Link href="/connections" className="lv-link">
-            {tr("connect")}
+            {tr(why === "paused" ? "fix" : "connect")}
           </Link>
         )}
       </>,

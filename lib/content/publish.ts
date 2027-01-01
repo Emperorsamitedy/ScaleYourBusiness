@@ -456,7 +456,7 @@ export async function proposePublishing(
           // TikTok's AI-generated content label goes on generated clips (rule 17).
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),
           // Read by the queue: the approval says irreversible, not "hard to undo".
-          ...(viaService && irreversible ? { irreversible: true } : {}),
+          ...(irreversible ? { irreversible: true } : {}),
           // The posting service labels anything not known to be the business's own footage.
           ...(viaService
             ? {
@@ -487,7 +487,9 @@ export async function proposePublishing(
             ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the TikTok app."
             : irreversible
               ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the Instagram app."
-              : "It does nothing you can measure, and you can withdraw it at any time.",
+              : serviceUndo !== null
+                ? "It does nothing you can measure. You can ask to take it down while Facebook stays connected here; Facebook may refuse."
+                : "It does nothing you can measure, and you can withdraw it at any time.",
           profit_delta_monthly: null,
           formula: null,
         },

@@ -35,7 +35,7 @@ export function serviceStands(card: PostingCard | null, ownHeld: boolean): boole
 
 /** The service's connection as the row's status; null when it holds none. */
 export function serviceStatus(card: PostingCard): "connected" | "paused" | null {
-  if (card.state === "sign_in_again") return "paused";
+  if (card.state === "sign_in_again" || card.state === "not_working") return "paused";
   return card.connection_id === null ? null : "connected";
 }
 
@@ -91,6 +91,7 @@ const FOR_BOTH: ReadonlySet<string> = new Set<PostingServiceReason>([
   "no_pages",
   "permissions",
   "later",
+  "team",
   "internal",
 ]);
 /** Said with the platform's name in it. */
@@ -101,11 +102,22 @@ const NAMED: ReadonlySet<string> = new Set<PostingServiceReason>([
 /** Put right differently on each platform: each has its own words. */
 const OWN_WORDS: ReadonlySet<string> = new Set<PostingServiceReason>(["not_finished", "refused"]);
 
-/** Where the words for a reason are, under connections.posting: a code from the closed set, never the address's text. */
-export function postingReasonKey(reason: string | null, platform: PostingPlatform | null): string {
+/**
+ * Where the words for a reason are, under connections.posting: a code from the
+ * closed set, never the address's text. `who` is the account that was
+ * connected, so a sign-in with another one can name it.
+ */
+export function postingReasonKey(
+  reason: string | null,
+  platform: PostingPlatform | null,
+  who: string | null = null,
+): string {
   if (reason !== null) {
     if (FOR_BOTH.has(reason)) return `reason.${reason}`;
     if (platform !== null && NAMED.has(reason)) return `reason.${reason}`;
+    if (platform !== null && reason === "other_account") {
+      return `reason.other_account.${who === null ? "plain" : "named"}`;
+    }
     if (platform !== null && OWN_WORDS.has(reason)) return `reason.${reason}.${platform}`;
   }
   return "reason.generic";

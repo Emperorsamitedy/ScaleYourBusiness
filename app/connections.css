@@ -108,6 +108,16 @@
   line-height: 1.4;
   color: var(--sheet-ink-2);
 }
+/* The tick keeps to the first line where the words take two. */
+.cn-highest {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.cn-highest > svg {
+  flex: none;
+  margin-top: 2px;
+}
 .cn-table td.cn-last {
   width: 34%;
   padding: 12px 20px;
@@ -130,6 +140,18 @@
 }
 .cn-table tbody tr.on > * {
   background: var(--inset);
+}
+/* The tint of an opened row goes on past its words, so they don't touch its edge. */
+.cn-table tbody tr.on > :first-child {
+  box-shadow: -12px 0 0 var(--inset);
+}
+.cn-table tbody tr.on > :last-child {
+  box-shadow: 12px 0 0 var(--inset);
+}
+.cn-table tbody tr.cn-open > td {
+  box-shadow:
+    -12px 0 0 var(--inset),
+    12px 0 0 var(--inset);
 }
 /* Connected: the word, and under it when it was last read. It breathes from its
    middle: a transform only, so nothing beside it moves; still while it is off
@@ -444,6 +466,9 @@
   align-items: center;
   gap: 10px 12px;
 }
+:is(.cn-detail, .cn-wp-detail) > :is(.cn-note, .cn-more, .cn-wrong) + .cn-acts {
+  margin-top: 14px;
+}
 .cn-acts .ghost:not(.quiet) {
   min-height: 40px;
   background: var(--paper);
@@ -700,6 +725,19 @@
 .cn-part > .cn-change-line + :is(.prop-btn, .cn-acts) {
   margin-top: 12px;
 }
+/* What a connected one could still be given, and how: in sight, under its settings. */
+.cn-more {
+  margin-top: 18px;
+  max-width: var(--measure);
+}
+.cn-more-of {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.cn-more > .prop-btn {
+  margin-top: 10px;
+}
+
 /* The other way to connect the same platform: closed until asked for. */
 .cn-own-way > .ghost {
   min-height: 44px;
@@ -915,9 +953,13 @@
   .cn-part {
     padding: 12px 0 14px;
   }
+  .cn-table tbody tr.on,
   .cn-table tbody tr.on > *,
+  .cn-table tbody tr.on > :first-child,
+  .cn-table tbody tr.on > :last-child,
   .cn-table tbody tr.cn-open > td {
     background: none;
+    box-shadow: none;
   }
   .cn-facts {
     grid-template-columns: minmax(0, 1fr);

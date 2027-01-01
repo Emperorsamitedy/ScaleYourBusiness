@@ -313,7 +313,8 @@
         "term": "anmelden",
         "stems": [
           "anmeld",
-          "angemeldet"
+          "angemeldet",
+          "melden sie sich"
         ]
       },
       "fr-FR": {
@@ -326,7 +327,9 @@
       "hu-HU": {
         "term": "bejelentkezés",
         "stems": [
-          "bejelentkez"
+          "bejelentkez",
+          "jelentkezzen be",
+          "be kell jelentkez"
         ]
       },
       "ru-RU": {
@@ -334,7 +337,8 @@
         "stems": [
           "вход",
           "войти",
-          "вошли"
+          "вошли",
+          "войдите"
         ]
       },
       "zh-Hans": {
@@ -638,7 +642,8 @@
         "term": "aprobación",
         "stems": [
           "aprob",
-          "aprueb"
+          "aprueb",
+          "apruéb"
         ]
       },
       "de-DE": {
@@ -646,7 +651,9 @@
         "stems": [
           "freigab",
           "freigeb",
-          "freizugeb"
+          "freizugeb",
+          "freigegeb",
+          "erneut frei"
         ]
       },
       "fr-FR": {
@@ -658,7 +665,8 @@
       "hu-HU": {
         "term": "jóváhagyás",
         "stems": [
-          "jóváhagy"
+          "jóváhagy",
+          "hagyja jóvá"
         ]
       },
       "ru-RU": {
@@ -987,7 +995,8 @@
       "hu-HU": {
         "term": "összekapcsolt fiók",
         "stems": [
-          "összekapcsol"
+          "összekapcsol",
+          "kapcsolja össze"
         ]
       },
       "ru-RU": {

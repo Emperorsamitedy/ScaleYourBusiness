@@ -254,7 +254,7 @@ export function HomeScreen({
   );
   /** The row the open review came from: its title is on the sheet before the read returns. */
   const reviewed = review ? (everything.find((p) => p.id === review) ?? null) : null;
-  const paused = nav?.needs_reconnect ?? 0;
+  const fixing = nav?.needs_reconnect ?? 0;
   // L8: a person who signs up lands here before any interview, and Lex offers it
   // in the headline. Known only once the menu has been read, and only while
   // nothing waits for a decision.
@@ -262,13 +262,13 @@ export function HomeScreen({
   const steps = nextSteps({
     pending: count,
     open: nav ? (nav.open_questions ?? null) : null,
-    connections: nav ? nav.connections : null,
+    reading: nav ? nav.reading : null,
     live,
     buffer: cash ? cash.lineKind === "buffer" : null,
     goals: nav ? nav.goals : null,
   });
   // One definition with the bell (components/nav/attention.ts): decisions waiting,
-  // connections paused, support tickets open. A tight week in the cash forecast is a
+  // connections to fix, support tickets open. A tight week in the cash forecast is a
   // warning in the list, not a thing to answer, so it is not counted.
   const needsCount = nav ? attentionCount(attentionItems(nav)) : count;
 
@@ -524,7 +524,7 @@ export function HomeScreen({
             ranked={ranked}
             total={count}
             signedIn={signedIn}
-            paused={paused}
+            fixing={fixing}
             support={nav?.support_open ?? 0}
             plan={nav?.plan_waiting ?? 0}
             steps={first ? [] : steps}

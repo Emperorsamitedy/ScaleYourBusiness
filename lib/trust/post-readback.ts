@@ -22,7 +22,7 @@
 //
 // The scorecard's verdicts are unchanged; only the series is finer.
 
-import { and, desc, eq, inArray, isNotNull, lt } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, lt, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, connections, contentItems, metricObservations } from "../../db/schema";
 import { canonicalDimensions } from "../connectors/service";
@@ -166,6 +166,50 @@ export const POST_READER: Readonly<Record<string, readonly string[]>> = {
   tiktok: ["tiktok_publish"],
 };
 
+/**
+ * Pure: one reading put onto its post's days. A figure read under the post's
+ * platform id wins; one read earlier under another id only fills a gap.
+ */
+export function addFigure(
+  byDay: Map<string, PostFigures>,
+  day: string,
+  figure: keyof PostFigures,
+  value: number,
+  underPlatformId: boolean,
+): void {
+  const f = byDay.get(day) ?? { views: null, reach: null, interactions: null, shares: null };
+  if (underPlatformId || f[figure] === null) f[figure] = value;
+  byDay.set(day, f);
+}
+
+/**
+ * The posting service's own id for each of these posts → the platform's id.
+ * A post can go out before its platform id is known; its first figures are
+ * then stored under the service's id, and belong to the same post.
+ */
+async function earlierIds(
+  accountId: string,
+  platform: string,
+  postIds: readonly string[],
+): Promise<Map<string, string>> {
+  const serviceId = sql<string | null>`${contentItems.publish_attempt}->>'service_post_id'`;
+  const rows = await db
+    .select({ now: contentItems.platform_post_id, first: serviceId })
+    .from(contentItems)
+    .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
+    .where(
+      and(
+        eq(businessProfiles.account_id, accountId),
+        eq(contentItems.platform, platform),
+        inArray(contentItems.platform_post_id, [...postIds]),
+        sql`${serviceId} IS NOT NULL`,
+      ),
+    );
+  return new Map(
+    rows.flatMap((r) => (r.now && r.first && r.first !== r.now ? [[r.first, r.now]] : [])),
+  );
+}
+
 /** Every measured snapshot of these posts, from the account's own publishing connection(s). */
 export async function loadPostSnapshots(
   accountId: string,
@@ -185,7 +229,10 @@ export async function loadPostSnapshots(
       ),
     );
   if (conns.length === 0) return out;
-  const keys = postIds.map((id) => canonicalDimensions({ platform, platform_post_id: id }));
+  const earlier = await earlierIds(accountId, platform, postIds);
+  const keys = [...postIds, ...earlier.keys()].map((id) =>
+    canonicalDimensions({ platform, platform_post_id: id }),
+  );
   const rows = await db
     .select({
       metric_key: metricObservations.metric_key,
@@ -205,18 +252,12 @@ export async function loadPostSnapshots(
       ),
     );
   for (const r of rows) {
-    const id = r.dimensions?.platform_post_id;
+    const read = r.dimensions?.platform_post_id;
     const figure = METRIC_FIGURE[r.metric_key];
-    if (!id || !figure || r.value_num === null) continue;
+    if (!read || !figure || r.value_num === null) continue;
+    const id = earlier.get(read) ?? read;
     const byDay = out.get(id) ?? new Map<string, PostFigures>();
-    const f = byDay.get(r.period_date) ?? {
-      views: null,
-      reach: null,
-      interactions: null,
-      shares: null,
-    };
-    f[figure] = Number(r.value_num);
-    byDay.set(r.period_date, f);
+    addFigure(byDay, r.period_date, figure, Number(r.value_num), id === read);
     out.set(id, byDay);
   }
   return out;

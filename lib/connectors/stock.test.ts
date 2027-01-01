@@ -30,14 +30,27 @@ import {
 } from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
 import { latestObservedDate } from "./derive";
-import { STOCK_METRICS } from "./provider";
-import { createShopifyProvider, aggregateStock, SHOPIFY_QUERIES } from "./providers/shopify";
-import { FAKE_SHOPIFY_SECRET, fakeShopify, shopOrder } from "./providers/shopify-fake";
+import { STOCK_METRICS, TooManyProductsError } from "./provider";
+import {
+  createShopifyProvider,
+  aggregateStock,
+  SHOPIFY_MAX_THROTTLE_WAIT_MS,
+  SHOPIFY_QUERIES,
+  throttleWaitMs,
+} from "./providers/shopify";
+import { FAKE_SHOPIFY_SECRET, fakeShopify, shopOrder, shopifyJson } from "./providers/shopify-fake";
 import { createWooCommerceProvider } from "./providers/woocommerce";
-import { FAKE_WOO_SECRET, fakeWoo } from "./providers/woocommerce-fake";
+import {
+  FAKE_WOO_CREDENTIAL,
+  FAKE_WOO_SECRET,
+  fakeWoo,
+  wooJson,
+} from "./providers/woocommerce-fake";
 import { overrideProviderForTests } from "./registry";
 import { SCOPE_REGISTRY, auditRegistry } from "./scopes";
-import { connect } from "./service";
+import { decryptSecret } from "./secrets";
+import { connect, toPublicConnection } from "./service";
+import { loadStock } from "../stock/load";
 import { syncConnection } from "./sync";
 
 const NOW = new Date("2026-10-22T06:00:00Z");
@@ -157,7 +170,92 @@ describe("Shopify — the stock snapshot", () => {
     const provider = createShopifyProvider({ fetch: fake.fetch, sleep: noSleep });
     const read = await provider.readStock!(FAKE_SHOPIFY_SECRET, NOW, { currency: null });
     expect(read.observations.filter((o) => o.metric_key === "stock.on_hand")).toHaveLength(23);
-    expect(fake.calls.filter((c) => c.query === SHOPIFY_QUERIES.stock)).toHaveLength(3);
+    expect(fake.calls.filter((c) => c.query === SHOPIFY_QUERIES.stock)).toHaveLength(1);
+  });
+
+  const shopOf = (n: number) =>
+    Array.from({ length: n }, (_, i) => ({
+      id: `gid://shopify/Product/${i + 1}`,
+      title: `P${i + 1}`,
+      status: "ACTIVE",
+      variants: [{ quantity: 1, price: "1.00", cost: "0.50" }],
+    }));
+  const refusal = (code: string, extensions?: unknown) =>
+    shopifyJson(200, {
+      errors: [{ message: "Query cost is too high", extensions: { code } }],
+      ...(extensions === undefined ? {} : { extensions }),
+    });
+
+  it("asks for smaller pages when Shopify says one costs too much, and still reads every product", async () => {
+    const asked: number[] = [];
+    const fake = fakeShopify({
+      products: shopOf(33),
+      respond: (call) => {
+        if (!call.query?.startsWith("query Stock")) return null;
+        const { first } = (JSON.parse(call.init.body) as { variables: { first: number } })
+          .variables;
+        asked.push(first);
+        return first > 10 ? refusal("MAX_COST_EXCEEDED") : null;
+      },
+    });
+    const provider = createShopifyProvider({ fetch: fake.fetch, sleep: noSleep });
+    const read = await provider.readStock!(FAKE_SHOPIFY_SECRET, NOW, { currency: null });
+    expect(read.observations.filter((o) => o.metric_key === "stock.on_hand")).toHaveLength(33);
+    // Down to the size that fits, and then it stays there.
+    expect(asked).toEqual([50, 20, 10, 10, 10, 10]);
+  });
+
+  it("waits as long as Shopify's bucket needs to refill, and never longer than its cap", async () => {
+    const sleeps: number[] = [];
+    let refused = false;
+    const status = (currentlyAvailable: number) => ({
+      cost: {
+        requestedQueryCost: 900,
+        throttleStatus: { maximumAvailable: 2000, currentlyAvailable, restoreRate: 100 },
+      },
+    });
+    const fake = fakeShopify({
+      products: shopOf(2),
+      respond: (call) => {
+        if (refused || !call.query?.startsWith("query Stock")) return null;
+        refused = true;
+        return refusal("THROTTLED", status(400));
+      },
+    });
+    const provider = createShopifyProvider({
+      fetch: fake.fetch,
+      sleep: async (ms) => {
+        sleeps.push(ms);
+      },
+    });
+    await provider.readStock!(FAKE_SHOPIFY_SECRET, NOW, { currency: null });
+    expect(sleeps).toEqual([5_000]);
+    expect(throttleWaitMs(status(1_900))).toBe(0);
+    expect(
+      throttleWaitMs({
+        cost: {
+          requestedQueryCost: 1_000_000,
+          throttleStatus: { currentlyAvailable: 0, restoreRate: 1 },
+        },
+      }),
+    ).toBe(SHOPIFY_MAX_THROTTLE_WAIT_MS);
+    expect(throttleWaitMs(undefined)).toBeNull();
+  });
+
+  it("a shop with more products than one read takes is refused whole, never read in part", async () => {
+    const endless = {
+      data: {
+        shop: { currencyCode: "EUR" },
+        products: { nodes: [], pageInfo: { hasNextPage: true, endCursor: "x" } },
+      },
+    };
+    const fake = fakeShopify({
+      respond: (call) => (call.query?.startsWith("query Stock") ? shopifyJson(200, endless) : null),
+    });
+    const provider = createShopifyProvider({ fetch: fake.fetch, sleep: noSleep });
+    await expect(
+      provider.readStock!(FAKE_SHOPIFY_SECRET, NOW, { currency: null }),
+    ).rejects.toBeInstanceOf(TooManyProductsError);
   });
 
   it("a variant cost in another currency than the shop's is unknown, never converted", () => {
@@ -278,6 +376,15 @@ describe("WooCommerce — the stock snapshot", () => {
     const read = await provider.readStock!(FAKE_WOO_SECRET, NOW, { currency: null });
     expect(read.observations.map((o) => o.metric_key)).toEqual(["stock.on_hand"]);
   });
+
+  it("more products than one read takes is said as that, not as a read that didn't finish", async () => {
+    const page = Array.from({ length: 100 }, (_, i) => ({ id: i + 1, name: `P${i}`, price: "1" }));
+    const fake = fakeWoo({ respond: () => wooJson(200, page, { "x-wp-totalpages": "9999" }) });
+    const provider = createWooCommerceProvider({ fetch: fake.fetch, sleep: noSleep });
+    await expect(
+      provider.readStock!(FAKE_WOO_SECRET, NOW, { currency: "EUR" }),
+    ).rejects.toBeInstanceOf(TooManyProductsError);
+  });
 });
 
 /* ── through the sync runner ── */
@@ -304,6 +411,33 @@ afterAll(async () => {
   await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));
   await db.delete(businessProfiles).where(inArray(businessProfiles.id, ids));
   await db.delete(accounts).where(inArray(accounts.id, accountIds));
+});
+
+/** How the last stock read went, as the screens are given it. */
+const stockRead = async (id: string) => {
+  const [row] = await db.select().from(connections).where(eq(connections.id, id));
+  return toPublicConnection(row!).stock_read;
+};
+
+describe("a store address typed without its beginning", () => {
+  it("is stored whole, so every later read finds the store", async () => {
+    restores.push(
+      overrideProviderForTests(
+        "woocommerce",
+        createWooCommerceProvider({ fetch: fakeWoo({}).fetch, sleep: noSleep }),
+      ),
+    );
+    const s = await bootstrapIntake();
+    created.push(s);
+    const whole = FAKE_WOO_CREDENTIAL.site_url as string;
+    const typed = JSON.stringify({ ...FAKE_WOO_CREDENTIAL, site_url: new URL(whole).host });
+    const conn = await connect(s.account_id, "woocommerce", typed);
+    const [row] = await db.select().from(connections).where(eq(connections.id, conn.id));
+    expect(JSON.parse(decryptSecret(row!.encrypted_secret as string))).toMatchObject({
+      site_url: whole,
+    });
+    expect((await syncConnection(conn.id, NOW)).ok).toBe(true);
+  });
 });
 
 describe("the sync takes the snapshot", () => {
@@ -337,6 +471,37 @@ describe("the sync takes the snapshot", () => {
     expect(onHand).toHaveLength(3);
     expect(onHand[0]!.period_date).toBe("2026-10-22");
     expect(await latestObservedDate(conn.id)).toBe("2026-10-21");
+    expect(await stockRead(conn.id)).toEqual({
+      ok_at: NOW.toISOString(),
+      failed_at: null,
+      too_many: false,
+    });
+    expect((await loadStock(s.account_id, s.profile_id, NOW)).sources).toMatchObject([
+      { as_of: "2026-10-22", problem: null },
+    ]);
+  });
+
+  it("a permission to change things, added after connecting, stops the read at once", async () => {
+    const scopes = ["read_orders", "read_products"];
+    const fake = fakeShopify({ now: NOW, scopes });
+    restores.push(
+      overrideProviderForTests(
+        "shopify",
+        createShopifyProvider({ fetch: fake.fetch, sleep: noSleep }),
+      ),
+    );
+    const s = await bootstrapIntake();
+    created.push(s);
+    const conn = await connect(s.account_id, "shopify", FAKE_SHOPIFY_SECRET);
+    expect((await syncConnection(conn.id, NOW)).ok).toBe(true);
+
+    scopes.push("write_products");
+    const before = fake.calls.length;
+    const outcome = await syncConnection(conn.id, NOW);
+    expect(outcome.ok).toBe(false);
+    expect(outcome.error).toMatch(/remove write_products from Scopes.*press Read now/);
+    // Only the token was asked for: nothing of the shop's was read with it.
+    expect(fake.calls.slice(before).every((c) => c.query === null)).toBe(true);
   });
 
   it("a failing snapshot leaves the sync a success", async () => {
@@ -359,5 +524,15 @@ describe("the sync takes the snapshot", () => {
     const outcome = await syncConnection(conn.id, NOW);
     expect(outcome.ok).toBe(true);
     expect(outcome.stock).toBeNull();
+    // The figures that did land are the business's facts, and the screens can say why stock isn't new.
+    expect(outcome.derived.length).toBeGreaterThan(0);
+    expect(await stockRead(conn.id)).toEqual({
+      ok_at: null,
+      failed_at: NOW.toISOString(),
+      too_many: false,
+    });
+    expect((await loadStock(s.account_id, s.profile_id, NOW)).sources).toMatchObject([
+      { as_of: null, problem: "unfinished" },
+    ]);
   });
 });

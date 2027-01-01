@@ -149,24 +149,38 @@ export async function connectNav(
     }
   }
   const creds = { ...credentials, taxNumber: credentials.taxNumber.replace(/\D/g, "").slice(0, 8) };
-  if (await activeNav(accountId)) {
+  // One that stopped is replaced by the new technical user; one that works is left alone.
+  const old = await activeNav(accountId);
+  if (old && old.status !== "failed") {
     throw new NavServiceError(NAV_SERVICE_WORDS.alreadyConnected, 409);
   }
   const blob = sealNavCredentials(accountId, creds, deps.master);
   const c = connectorFor(accountId, blob, deps);
   const auth = await c.authorize();
   if (!auth.ok) throw new NavServiceError(NAV_WORDS.rejected, 400);
-  const [row] = await db
-    .insert(connections)
-    .values({
-      account_id: accountId,
-      provider: NAV_CONNECTOR,
-      purpose: "measure",
-      status: "connected",
-      encrypted_secret: blob,
-      granted_scopes: [...NAV_OPERATIONS],
-    })
-    .returning({ id: connections.id });
+  const [row] = await db.transaction(async (tx) => {
+    if (old) {
+      await tx
+        .update(connections)
+        .set({
+          status: "disconnected",
+          encrypted_secret: null,
+          disconnected_at: new Date().toISOString(),
+        })
+        .where(eq(connections.id, old.id));
+    }
+    return tx
+      .insert(connections)
+      .values({
+        account_id: accountId,
+        provider: NAV_CONNECTOR,
+        purpose: "measure",
+        status: "connected",
+        encrypted_secret: blob,
+        granted_scopes: [...NAV_OPERATIONS],
+      })
+      .returning({ id: connections.id });
+  });
   return { connection_id: row!.id, taxpayer_name: c.taxpayer()?.name ?? null };
 }
 
@@ -189,7 +203,9 @@ function toObservation(e: NormalisedEvent): Observation {
 export async function syncNav(
   connectionId: string,
   deps: NavDeps = {},
-): Promise<{ observations: number } | { failed: true; message_hu: string }> {
+  /** `asked`: the owner pressed for it, so a failure is kept and shown, and not counted. */
+  opts: { asked?: boolean } = {},
+): Promise<{ observations: number } | { failed: true; message_hu: string; message_en: string }> {
   const [row] = await db.select().from(connections).where(eq(connections.id, connectionId));
   if (
     !row ||
@@ -206,32 +222,57 @@ export async function syncNav(
         .toISOString()
         .slice(0, 10);
   const c = connectorFor(row.account_id, row.encrypted_secret, deps, row);
+  // Disconnected while NAV was being read: it stays disconnected.
+  const still = and(eq(connections.id, row.id), ne(connections.status, "disconnected"));
   try {
     const events = await c.pull(since);
     const n = await upsertObservations(row.id, NAV_CONNECTOR, events.map(toObservation));
     await db
       .update(connections)
       .set({ last_sync_at: now.toISOString(), failure_count: 0, last_error: null })
-      .where(eq(connections.id, row.id));
+      .where(still);
     return { observations: n };
   } catch (error) {
     if (!(error instanceof NavConnectorError)) throw error;
-    const failures = row.failure_count + 1;
-    const failed = failures >= NAV_MAX_FAILURES || error.hu === NAV_WORDS.rejected.hu;
+    const failures = row.failure_count + (opts.asked ? 0 : 1);
+    const failed =
+      (!opts.asked && failures >= NAV_MAX_FAILURES) || error.hu === NAV_WORDS.rejected.hu;
     const message = failed ? NAV_SERVICE_WORDS.degraded.hu : error.hu;
-    await db
+    const message_en = failed ? NAV_SERVICE_WORDS.degraded.en : error.message;
+    const [kept] = await db
       .update(connections)
       .set({
         failure_count: failures,
         last_error: message,
         ...(failed ? { status: "failed" as const } : {}),
       })
-      .where(eq(connections.id, row.id));
+      .where(still)
+      .returning({ id: connections.id });
     // The v1 spec §11.2: what depended on NAV drops to station 1, the owner told.
-    if (failed)
+    if (failed && kept)
       await demoteOnConnectorFailure({ accountId: row.account_id, provider: NAV_CONNECTOR });
-    return { failed: true, message_hu: message };
+    return { failed: true, message_hu: message, message_en };
   }
+}
+
+/** Pure: a stored NAV sentence, which is kept in Hungarian, in English; as it came when it is neither. */
+export function navSaidInEnglish(stored: string): string {
+  const words = [...Object.values(NAV_WORDS), ...Object.values(NAV_SERVICE_WORDS)];
+  return words.find((w) => w.hu === stored)?.en ?? stored;
+}
+
+/** What the NAV page opens on: this business's NAV connection, or null when it has none. */
+export async function navStanding(
+  accountId: string,
+): Promise<{ stopped: boolean; error_hu: string | null; error_en: string | null } | null> {
+  const row = await activeNav(accountId);
+  if (!row) return null;
+  const stored = row.last_error;
+  return {
+    stopped: row.status === "failed",
+    error_hu: stored,
+    error_en: stored === null ? null : navSaidInEnglish(stored),
+  };
 }
 
 /**

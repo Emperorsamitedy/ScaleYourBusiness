@@ -251,6 +251,11 @@ export async function gbpRequest(
         throw new GbpRequestError("auth", "Google no longer accepts ScaleX's access.", 400);
       }
     }
+    // A 401 there is about ScaleX's own client, never the owner's access: no new sign-in helps.
+    if (id === "token" && res.status === 401) {
+      console.log(JSON.stringify({ event: "gbp_request_failed", endpoint: id, status: 401 }));
+      throw new GbpRequestError("refused", "Google refused the request.", 401);
+    }
     last = failureFor(res.status, read);
     console.log(JSON.stringify({ event: "gbp_request_failed", endpoint: id, status: res.status }));
     if (last.kind !== "quota" && last.kind !== "unavailable") throw last;

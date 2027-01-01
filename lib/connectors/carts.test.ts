@@ -448,6 +448,7 @@ describe("the connection records its cart reads", () => {
       too_many: false,
       shopper: "not_granted",
       consent_differs: null,
+      stock: { ok_at: NOW.toISOString(), failed_at: null, too_many: false },
     });
     endless = true;
     const later = new Date(NOW.getTime() + 86_400_000);
@@ -458,6 +459,8 @@ describe("the connection records its cart reads", () => {
       too_many: true,
       shopper: "not_granted",
       consent_differs: null,
+      // The stock read went well both times: neither read's state hides the other's.
+      stock: { ok_at: later.toISOString(), failed_at: null, too_many: false },
     });
   });
 

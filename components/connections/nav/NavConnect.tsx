@@ -13,8 +13,22 @@ type State =
   | { kind: "revoked"; message: string }
   | { kind: "error"; message: string };
 
-export function NavConnect({ hu }: { hu: boolean }) {
-  const [state, setState] = useState<State>({ kind: "idle" });
+export function NavConnect({
+  hu,
+  saved,
+}: {
+  hu: boolean;
+  /** NAV is connected already, or was until it stopped, and what its last read said. */
+  saved: { stopped: boolean; error: string | null } | null;
+}) {
+  const [state, setState] = useState<State>(
+    saved === null
+      ? { kind: "idle" }
+      : saved.stopped
+        ? // It stopped: why, and the form for a new technical user.
+          { kind: "error", message: saved.error ?? "" }
+        : { kind: "connected", name: null, ...(saved.error !== null && { error: saved.error }) },
+  );
   const t = (huText: string, en: string) => (hu ? huText : en);
   const failed = t("Valami hiba történt.", "Something went wrong.");
   const unreachable = t(
@@ -58,7 +72,10 @@ export function NavConnect({ hu }: { hu: boolean }) {
     const res = await fetch("/api/connections/nav", { method: "DELETE" }).catch(() => null);
     if (res === null || !res.ok) {
       // Still connected: say it didn't work, never that it was revoked.
-      setState({ kind: "connected", name, error: res === null ? unreachable : failed });
+      const error = res === null ? unreachable : failed;
+      setState(
+        saved?.stopped ? { kind: "error", message: error } : { kind: "connected", name, error },
+      );
       return;
     }
     const json = (await res.json().catch(() => ({}))) as {
@@ -72,11 +89,17 @@ export function NavConnect({ hu }: { hu: boolean }) {
     return (
       <div role="status">
         <p className="auth-copy">
-          {t(
-            "Kapcsolódva. A NAV szerint ez a vállalkozás:",
-            "Connected. NAV knows this business as:",
-          )}{" "}
-          <b>{state.name ?? t("(név nélkül)", "(no name given)")}</b>
+          {state.name === null ? (
+            t("Összekapcsolva.", "Connected.")
+          ) : (
+            <>
+              {t(
+                "Összekapcsolva. A NAV szerint ez a vállalkozás:",
+                "Connected. NAV knows this business as:",
+              )}{" "}
+              <b>{state.name}</b>
+            </>
+          )}
         </p>
         <button type="button" className="next" onClick={() => void revoke(state.name)}>
           {t("Kapcsolat megszüntetése", "Disconnect")}
@@ -123,7 +146,7 @@ export function NavConnect({ hu }: { hu: boolean }) {
           "The exchange key isn't needed: ScaleX never asks for it.",
         )}
       </p>
-      {state.kind === "error" && (
+      {state.kind === "error" && state.message !== "" && (
         <p className="auth-copy" role="alert">
           {state.message}
         </p>
@@ -133,6 +156,16 @@ export function NavConnect({ hu }: { hu: boolean }) {
           ? t("Ellenőrzés a NAV-nál…", "Checking with NAV…")
           : t("Kapcsolódás", "Connect")}
       </button>
+      {saved?.stopped && (
+        <button
+          type="button"
+          className="ghost"
+          disabled={state.kind === "sending"}
+          onClick={() => void revoke(null)}
+        >
+          {t("Kapcsolat megszüntetése", "Disconnect")}
+        </button>
+      )}
     </form>
   );
 }

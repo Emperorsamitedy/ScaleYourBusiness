@@ -11,8 +11,8 @@ import { enumCode } from "../core/enum-value";
 import type { NamedPlatform } from "./named-tools";
 import { readWanted } from "./wanted-read";
 
-/** The platforms of the list: those a business can name, and Google's reviews. */
-export type ListedPlatform = NamedPlatform | "google_business_reviews";
+/** The platforms of the list. */
+export type ListedPlatform = NamedPlatform;
 
 type Kind = "shop" | "local" | "trade" | "service" | "other";
 

@@ -19,6 +19,7 @@ import { assistantMannerOf, requestAssistantName } from "../../lib/assistant/nam
 import { AUTH_COOKIE } from "../../lib/auth/access";
 import { roleAllows, roleOf } from "../../lib/auth/roles";
 import { currentSession } from "../../lib/auth/service";
+import { placeOf } from "../../lib/connectors/named-tools";
 import { profileKind } from "../../lib/ideas/keep";
 import { pickerContext } from "../../lib/i18n/server";
 import { ENTRY_COOKIE, ENTRY_SITE_COOKIE, isEntryToken } from "../../lib/journey/entry-wires";
@@ -72,6 +73,12 @@ export default async function StartPage() {
   const ways = interviewWays(journey);
   // The platforms named in the answers, listed under the connect step (lib/connectors/wanted).
   const wanted = journey.wanted;
+  const places = Object.fromEntries(
+    wanted.flatMap((w) => {
+      const place = placeOf(w);
+      return place === null ? [] : [[w.id, place]];
+    }),
+  );
   const mayConnect =
     access.session !== null && roleAllows(roleOf(access) ?? "viewer", "connections.manage");
   // They gave the free check their website: reading it comes first for that hour.
@@ -166,7 +173,7 @@ export default async function StartPage() {
                 {/* Done, it stays only while something was put aside, so that can be taken back. */}
                 {step === "connect" &&
                   (open ? wanted.length > 0 : wanted.some((w) => w.state === "not_needed")) && (
-                    <WantedList platforms={wanted} mayChange={mayConnect} />
+                    <WantedList platforms={wanted} places={places} mayChange={mayConnect} />
                   )}
                 {status === "done" && (
                   <p className="gs-change">

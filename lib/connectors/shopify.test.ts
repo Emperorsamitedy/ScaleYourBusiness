@@ -44,6 +44,7 @@ import type { FakeShopify, FakeShopifyOptions } from "./providers/shopify-fake";
 import {
   FAKE_SHOPIFY_CREDENTIAL,
   FAKE_SHOPIFY_SECRET,
+  FAKE_TOKEN,
   fakeShopify,
   shopOrder,
   shopifyJson,
@@ -171,7 +172,7 @@ describe("P2-14 — the credential and the address guard", () => {
 });
 
 describe("P2-14 — connecting reads the real scopes", () => {
-  it("exchanges the client credentials, then reads the installation's scopes", async () => {
+  it("exchanges the client credentials, reads the installation's scopes, then one order", async () => {
     const { fake, provider } = shopify();
     const result = await provider.connect(FAKE_SHOPIFY_SECRET);
 
@@ -179,10 +180,74 @@ describe("P2-14 — connecting reads the real scopes", () => {
     expect(fake.calls.map((c) => c.url.pathname)).toEqual([
       "/admin/oauth/access_token",
       `/admin/api/${SHOPIFY_API_VERSION}/graphql.json`,
+      `/admin/api/${SHOPIFY_API_VERSION}/graphql.json`,
     ]);
     const form = new URLSearchParams(fake.calls[0]?.init.body);
     expect(form.get("grant_type")).toBe("client_credentials");
     expect(fake.calls[1]?.query).toBe(SHOPIFY_QUERIES.access_scopes);
+    // An empty shop has none to give, and that is a read that worked.
+    expect(fake.calls[2]?.query).toBe(SHOPIFY_QUERIES.orders);
+    expect(JSON.parse(fake.calls[2]!.init.body)).toMatchObject({
+      variables: { first: 1, lineItems: 1 },
+    });
+  });
+
+  it("an app that may not read orders yet isn't connected: the refusal says what to press", async () => {
+    const notYet = {
+      data: null,
+      errors: [
+        {
+          message:
+            "This app is not approved to access the Order object. See https://shopify.dev/docs/apps/launch/protected-customer-data for more details.",
+          extensions: { code: "ACCESS_DENIED" },
+        },
+      ],
+    };
+    const respond = (call: { query: string | null }) =>
+      call.query?.startsWith("query Orders") ? shopifyJson(200, notYet) : null;
+    const pasted = await shopify({ respond })
+      .provider.connect(FAKE_SHOPIFY_SECRET)
+      .catch((e: unknown) => e);
+    expect(refusedAt((pasted as Error).message)).toBe("customer_data");
+    // A sign-in can't be typed again: it is kept, with the same sentence as what it waits for.
+    const held = JSON.stringify({
+      via: "one_button",
+      access_token: FAKE_TOKEN,
+      refresh_token: "r",
+      obtained_at: "2026-12-01T00:00:00Z",
+      expires_at: "2099-01-01T00:00:00Z",
+      shop: "ember-oak.myshopify.com",
+      scope: "read_orders,read_products",
+    });
+    expect(await shopify({ respond }).provider.connect(held)).toEqual({
+      granted_scopes: ["read_orders", "read_products"],
+      waiting: (pasted as Error).message,
+    });
+  });
+
+  it("an app that may do more than read is not used to read anything", async () => {
+    const { fake, provider } = shopify({
+      scopes: ["read_orders", "read_products", "write_orders"],
+    });
+    await provider.connect(FAKE_SHOPIFY_SECRET);
+    expect(fake.calls.some((c) => c.query === SHOPIFY_QUERIES.orders)).toBe(false);
+  });
+
+  it("says what the app may do now, with a new token each time", async () => {
+    const scopes = ["read_orders", "read_products"];
+    const { fake, provider } = shopify({ scopes });
+    expect(await provider.scopesHeld!(FAKE_SHOPIFY_SECRET)).toEqual(scopes);
+    scopes.push("write_products");
+    expect(await provider.scopesHeld!(FAKE_SHOPIFY_SECRET)).toContain("write_products");
+    expect(fake.calls.filter((c) => c.url.pathname.endsWith("access_token"))).toHaveLength(2);
+    // Said on a connection that stands: the press after it is Read now.
+    expect(parseServer(shopifyExtraScopes(["write_products"], true))).toEqual({
+      key: "said.source.shopifyExtraNow",
+      values: { provider: "shopify", extra: "write_products" },
+    });
+    expect(refusedAt(`ProviderError: ${shopifyExtraScopes(["write_products"], true)}`)).toBe(
+      "permissions",
+    );
   });
 
   it("reports read_all_orders when Shopify granted it", async () => {
@@ -653,6 +718,20 @@ describe("P2-16 — history and sync", () => {
     expect(fake.calls.filter((c) => c.url.pathname === "/admin/oauth/access_token")).toHaveLength(
       1,
     );
+  });
+});
+
+describe("a permission given after connecting (TASKS-TEDI 159)", () => {
+  it("is seen at once by a read that forgot the kept token, and not before", async () => {
+    const scopes = ["read_orders", "read_products"];
+    const { provider } = shopify({ scopes });
+    const shopper = async () =>
+      (await provider.readAbandonedCheckouts!(FAKE_SHOPIFY_SECRET, NOW, 60)).shopper;
+    await provider.connect(FAKE_SHOPIFY_SECRET);
+    scopes.push("read_customers");
+    expect(await shopper()).toBe("not_granted");
+    provider.forget!(FAKE_SHOPIFY_SECRET);
+    expect(await shopper()).toBe("read");
   });
 });
 

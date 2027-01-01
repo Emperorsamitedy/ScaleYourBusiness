@@ -6,6 +6,9 @@
 //   POST /api/studio {action:"brief", campaign?, goal_id?} Sonnet writes one brief (capped)
 //   POST /api/studio {action:"trend_brief", trend:{name, format, first_seen, sound}}
 //                                                            D102: a trend-bridge brief (capped, the same way)
+//   POST /api/studio {action:"market", again?}             TASKS-TEDI 160: what is moving in short
+//                                                            video for this trade and its countries
+//                                                            (lib/research/market, its own cap)
 //   POST /api/studio {action:"trending_audio"}             TB-4: what's trending on Instagram now,
 //                                                            read on demand, never stored
 //   POST /api/studio {action:"make", brief_id, hook_index, slot_item_id?}  a shot-list PROPOSAL
@@ -57,6 +60,7 @@ import { contentWatchUntil } from "../../../lib/content/watch";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { ModelRefusalError } from "../../../lib/llm/answer";
 import { ProposalError } from "../../../lib/proposals/service";
+import { marketView, readMarketFor } from "../../../lib/research/market";
 import { nicheView, readNicheAds } from "../../../lib/research/niche";
 import { requireRole } from "../../../lib/auth/roles";
 import { requestLocale } from "../../../lib/i18n/server";
@@ -99,7 +103,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
   if (!access) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const now = new Date();
-    const [niche, briefs, goals, spend, watchingUntil, video, slot] = await Promise.all([
+    const [niche, briefs, goals, spend, watchingUntil, video, slot, moving] = await Promise.all([
       nicheView(access.profile_id, now),
       listBriefs(access.profile_id),
       listGoals(access.profile_id),
@@ -107,6 +111,17 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       contentWatchUntil(access.profile_id, now),
       studioVideoView(access.profile_id, generationSetup(), now),
       openSlot(access.profile_id, request.nextUrl.searchParams.get("slot"), now),
+      // One part of the screen: a read that fails must not take the briefs with it.
+      marketView(access.profile_id, now).catch((error: unknown) => {
+        console.error(
+          JSON.stringify({
+            event: "market_view_failed",
+            account_id: access.account_id,
+            ...logSafeError(error),
+          }),
+        );
+        return null;
+      }),
     ]);
     // What a brief was written from is stored in English and by key: named for the reader here.
     const locale = await requestLocale();
@@ -131,6 +146,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       video,
       // D110: the calendar's video slot the owner came from, while it is still open.
       slot,
+      // TASKS-TEDI 160: what is moving in short video, from the last read.
+      moving,
     });
   } catch (error) {
     return onError(error, access.account_id);
@@ -143,6 +160,7 @@ const STUDIO_ROLE: Record<string, RoleAction> = {
   brief: "content.draft",
   trend_brief: "content.draft",
   trending_audio: "content.draft",
+  market: "content.draft",
   make: "proposals.generate",
   propose_video: "proposals.generate",
   generate_video: "content.draft",
@@ -286,6 +304,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       });
       return NextResponse.json({ brief_id: row.id, attempts: row.attempts });
     }
+    if (body.action === "market") {
+      if (!(await matchingSession())) {
+        return NextResponse.json(
+          { error: "looking this up needs you signed in: it spends real model calls" },
+          { status: 401 },
+        );
+      }
+      const outcomes = await readMarketFor({
+        profileId: access.profile_id,
+        accountId: access.account_id,
+        again: body.again === true,
+      });
+      return NextResponse.json({
+        moving: await marketView(access.profile_id),
+        wait: outcomes.flatMap((o) => (o.status === "wait" ? [o.why] : []))[0] ?? null,
+        failed: outcomes.some((o) => o.status === "failed"),
+        read: outcomes.some((o) => o.status === "read"),
+      });
+    }
     if (body.action === "trending_audio") {
       return NextResponse.json(await trendingSounds(access.account_id));
     }
@@ -307,7 +344,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     return NextResponse.json(
       {
         error:
-          'action must be "research", "brief", "trend_brief", "trending_audio", "make", "propose_video", "generate_video", "collect_video" or "pick"',
+          'action must be "research", "brief", "trend_brief", "trending_audio", "market", "make", "propose_video", "generate_video", "collect_video" or "pick"',
       },
       { status: 422 },
     );

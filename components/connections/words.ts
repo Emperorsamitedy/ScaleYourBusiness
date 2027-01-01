@@ -152,3 +152,13 @@ export function dateOrderExample(order: "dmy" | "mdy", locale: AppLocale): strin
     timeZone: "UTC",
   });
 }
+
+/**
+ * What disconnecting leaves to do at the platform itself: ScaleX deletes the
+ * key it holds, and the app or key the owner made there stays. Empty where
+ * nothing of theirs is left.
+ */
+export function leftThere(t: CnTr, c: { provider: string; one_button?: boolean }): string {
+  const own = c.one_button !== true && (c.provider === "stripe" || c.provider === "woocommerce");
+  return c.provider === "shopify" || own ? t(`settings.there.${c.provider}`) : "";
+}

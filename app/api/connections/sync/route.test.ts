@@ -31,6 +31,8 @@ import {
   FIXTURE_PAGE_DAYS,
   FIXTURE_SECRET,
 } from "../../../../lib/connectors/providers/fixture";
+import { NAV_CONNECTOR } from "../../../../lib/connectors/nav/id";
+import { NAV_SERVICE_WORDS } from "../../../../lib/connectors/nav/service";
 import { connect } from "../../../../lib/connectors/service";
 import type { SyncLine } from "../../../../lib/connectors/sync-stream";
 import { SYNC_STREAM_TYPE, readSyncStream } from "../../../../lib/connectors/sync-stream";
@@ -153,6 +155,36 @@ describe("a read's progress, asked for as lines", () => {
         /^(observations,pages,step,type|error,kind,observations,ok,pages,skipped,type)$/,
       );
     }
+  }, 60_000);
+
+  it("starts a source that stopped again, with the key it has", async () => {
+    const b = await business();
+    signIn(b.token);
+    await db
+      .update(connections)
+      .set({ status: "failed", failure_count: 5, last_error: "ProviderError: fixture: down" })
+      .where(eq(connections.id, b.connection_id));
+    expect(await (await ask(b.connection_id, false)).json()).toMatchObject({
+      ok: true,
+      skipped: null,
+    });
+    const [row] = await db.select().from(connections).where(eq(connections.id, b.connection_id));
+    expect(row).toMatchObject({ status: "connected", last_error: null });
+  }, 60_000);
+
+  it("a press on NAV goes to NAV's own reader, never to the shops'", async () => {
+    const b = await business();
+    signIn(b.token);
+    await db
+      .update(connections)
+      .set({ provider: NAV_CONNECTOR })
+      .where(eq(connections.id, b.connection_id));
+    // Its reader needs ScaleX's own NAV identity, which no test has.
+    const res = await ask(b.connection_id, false);
+    expect(res.status).toBe(503);
+    expect(((await res.json()) as { error: string }).error).toBe(
+      NAV_SERVICE_WORDS.notConfigured.en,
+    );
   }, 60_000);
 
   it("answers a plain request exactly as before", async () => {

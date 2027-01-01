@@ -7,6 +7,8 @@
 
 export type WantedState =
   | "connected"
+  /** Its connection stopped, or was refused something its owner can put right. */
+  | "needs_fixing"
   | "to_connect"
   /** ScaleX can't connect it today. */
   | "not_yet"
@@ -94,36 +96,12 @@ export interface WantedInput {
   named: readonly NamedBy[];
   /** The rows of /connections that are connected and working. */
   connected: ReadonlySet<string>;
+  /** Those that wait for the owner to put them right. */
+  broken: ReadonlySet<string>;
   /** The rows that can be connected here today. */
   open: ReadonlySet<string>;
   /** Those the owner said they don't need. */
   notNeeded: ReadonlySet<string>;
-}
-
-/** What a sign-in that can act holds, by the row it is on /connections. */
-const SIGN_IN_ROW: Readonly<Record<string, WantedId>> = {
-  google_business_reviews: "google_business_reviews",
-  google_ads: "google_ads",
-  tiktok_ads: "tiktok_ads",
-  tiktok_publish: "tiktok",
-  instagram_publish: "instagram",
-  instagram_service: "instagram",
-  facebook_service: "facebook",
-  meta_publish: "facebook",
-};
-
-/** Pure: the rows that connections working now stand for. Meta's Instagram is asked apart. */
-export function connectedRows(
-  held: readonly { provider: string; purpose: string }[],
-): Set<WantedId> {
-  const out = new Set<WantedId>();
-  for (const c of held) {
-    if (c.purpose === "execute") {
-      const row = Object.hasOwn(SIGN_IN_ROW, c.provider) ? SIGN_IN_ROW[c.provider] : undefined;
-      if (row !== undefined) out.add(row);
-    } else if (isWantedId(c.provider)) out.add(c.provider);
-  }
-  return out;
 }
 
 /** What named it first counts: the question about marketing, then the rest in this order. */
@@ -143,17 +121,20 @@ export function wantedPlatforms(input: WantedInput): WantedPlatform[] {
     if (because === undefined) return [];
     const state: WantedState = input.connected.has(id)
       ? "connected"
-      : input.notNeeded.has(id)
-        ? "not_needed"
-        : input.open.has(id)
-          ? "to_connect"
-          : "not_yet";
+      : input.broken.has(id)
+        ? "needs_fixing"
+        : input.notNeeded.has(id)
+          ? "not_needed"
+          : input.open.has(id)
+            ? "to_connect"
+            : "not_yet";
     return [{ id, label: WANTED_NAMES[id], why: because, state }];
   });
 }
 
 /**
- * Pure: how many of them are connected, of those that can be. What can't be
+ * Pure: how many of them are connected, of those that can be. One that needs
+ * fixing is still to do, so it isn't counted as connected. What can't be
  * connected yet, and what the owner doesn't need, count in neither figure. With
  * nothing left to count it is done only when the owner is who said so.
  */
@@ -164,7 +145,7 @@ export function wantedDone(list: readonly WantedPlatform[]): {
 } {
   const of = (s: WantedState) => list.filter((p) => p.state === s).length;
   const connected = of("connected");
-  const total = connected + of("to_connect");
+  const total = connected + of("needs_fixing") + of("to_connect");
   return {
     connected,
     total,

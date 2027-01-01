@@ -37,6 +37,7 @@ import type { PublicExecutionConnection } from "./connections";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   connectForExecution,
   disconnectExecution,
   expectedExecutionScopes,
@@ -89,7 +90,7 @@ export const INSTAGRAM_REVOKE_NOTE =
 
 /** Which way to connect: both routes are shown, and this one is stated as the trade it is. */
 export const INSTAGRAM_VS_FACEBOOK =
-  "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through Facebook, ScaleX can take a post down again.";
+  "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through your own Facebook sign-in with Meta, ScaleX can take a post down again.";
 
 /* ── configuration ─────────────────────────────────────────────────── */
 
@@ -318,8 +319,8 @@ export async function startInstagramLogin(args: {
     );
   }
   const live = await activeExecutionConnection(args.accountId, INSTAGRAM_PROVIDER);
-  // A paused connection is reconnected through this same door (connectForExecution).
-  if (live && live.status !== "paused") {
+  // One that stopped is reconnected through this same door (connectForExecution).
+  if (!canSignInAgain(live)) {
     throw new InstagramLoginError(
       "already_connected",
       "Instagram is already signed in. Disconnect it first.",

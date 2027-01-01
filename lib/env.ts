@@ -313,7 +313,7 @@ export const TIKTOK_ADS_KEYS = [
   "TIKTOK_ADS_REDIRECT_URI",
 ] as const;
 
-/** Which of the three are missing: what the /connections card names, exactly. */
+/** Which of the three are missing: what /ops names, exactly. */
 export function tiktokAdsMissing(
   source: EnvSource = process.env,
 ): (typeof TIKTOK_ADS_KEYS)[number][] {
@@ -324,7 +324,7 @@ export function tiktokAdsMissing(
  * TikTok Ads is offered only when all three are set. TikTok matches the
  * redirect against the URLs registered on the app, so it is never derived
  * from the request: a guessed one would end at TikTok's refusal. Null
- * otherwise — the card names what is missing and every route refuses.
+ * otherwise — /ops names what is missing and every route refuses.
  */
 export function tiktokAdsEnv(): TikTokAdsEnv | null {
   if (tiktokAdsMissing().length > 0) return null;
@@ -551,11 +551,21 @@ export function googleAdsMissing(source: EnvSource = process.env): GoogleAdsMiss
 }
 
 /**
+ * Whether an owner's own Google Ads account can be connected today: set up, and
+ * past Google's test-only level, which refuses every real account. The team can
+ * still connect a test account; nobody is told to.
+ */
+export function googleAdsOpen(source: EnvSource = process.env): boolean {
+  const env = googleAdsEnv(source);
+  return env !== null && env.access_level !== "test";
+}
+
+/**
  * P2-20 / P3-22: Google Ads is offered only with an OAuth client (its own,
  * or the shared GOOGLE_CLIENT_ID/SECRET) AND a stated access level — the
  * access level is what the connection card tells the owner, so it is never
- * guessed. Null otherwise: the card names what is missing, and the daily
- * read and every Google Ads change refuse.
+ * guessed. Null otherwise: the card says it isn't available yet, /ops names
+ * what is missing, and the daily read and every Google Ads change refuse.
  */
 export function googleAdsEnv(source: EnvSource = process.env): GoogleAdsEnv | null {
   const client = googleAdsClient(source);

@@ -229,8 +229,10 @@ export async function runServicePostReadback(
 
 /**
  * The daily job's whole visit: the figures, then the accounts whose removal
- * the service still has to confirm, then renders nobody needs any more. Each
- * on its own, so one that stops leaves the others done.
+ * the service still has to confirm, then those a sign-in left there that
+ * connected nothing, then posts waiting for a sign-in the business replaced,
+ * then renders nobody needs any more. Each on its own, so one that stops
+ * leaves the others done.
  */
 export async function runPostingServiceDaily(
   now = new Date(),
@@ -262,6 +264,16 @@ export async function runPostingServiceDaily(
   await step("removals", async () => {
     const { finishServiceRemovals } = await import("../execution/posting-service-login");
     return finishServiceRemovals({ now, ...opts });
+  });
+  await step("leftovers", async () => {
+    const { removeLeftovers } = await import("../execution/posting-service-login");
+    return removeLeftovers({ now, ...opts });
+  });
+  await step("asked_again", async () => {
+    const { askAgainWhereReplaced } = await import("./posting-service-publish");
+    return askAgainWhereReplaced(
+      opts.accountIds === undefined ? {} : { accountIds: opts.accountIds },
+    );
   });
   if (opts.accountIds === undefined) {
     await step("media", async () => {

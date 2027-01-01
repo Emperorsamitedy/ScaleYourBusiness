@@ -20,10 +20,10 @@ const GOES = "WhatsApp goes to •••123";
 const SAVED = "Your WhatsApp number is •••123.";
 
 function card(
-  over: Partial<SummaryView> & { opted_in?: boolean; missing?: string[]; yours?: boolean } = {},
+  over: Partial<SummaryView> & { opted_in?: boolean; can_send?: boolean; yours?: boolean } = {},
   unsaved = false,
 ): string {
-  const { opted_in = false, missing = [], yours = true, ...rest } = over;
+  const { opted_in = false, can_send = true, yours = true, ...rest } = over;
   const summary: SummaryView = {
     enabled: true,
     owner: true,
@@ -34,7 +34,7 @@ function card(
     channel: "email",
     warnings: true,
     whatsapp: {
-      missing,
+      can_send,
       opted_in,
       number: opted_in ? "•••123" : null,
       opted_in_at: opted_in ? "2026-12-20T10:00:00Z" : null,
@@ -66,12 +66,12 @@ describe("the WhatsApp part of the summary card (TASKS-TEDI 32)", () => {
     expect(ready).not.toContain(W.notSetUp);
 
     for (const channel of ["email", "whatsapp", "both"] as const) {
-      const html = card({ channel, missing: ["TWILIO_ACCOUNT_SID"] });
+      const html = card({ channel, can_send: false });
       expect(html, channel).toContain(W.notSetUp);
       expect(html, channel).not.toContain(W.only);
       expect(html, channel).not.toContain(W.needsYes);
     }
-    expect(card({ missing: ["TWILIO_ACCOUNT_SID"], yours: false })).toContain(W.notSetUp);
+    expect(card({ can_send: false, yours: false })).toContain(W.notSetUp);
   });
 
   it("says WhatsApp goes to the number only when it does", () => {
@@ -82,7 +82,7 @@ describe("the WhatsApp part of the summary card (TASKS-TEDI 32)", () => {
     expect(emailOnly).not.toContain(GOES);
     expect(emailOnly).toContain(`${SAVED} ${W.notChosen}`);
 
-    const cantSend = card({ opted_in: true, channel: "both", missing: ["TWILIO_ACCOUNT_SID"] });
+    const cantSend = card({ opted_in: true, channel: "both", can_send: false });
     expect(cantSend).not.toContain(GOES);
     expect(cantSend).toContain(`${SAVED} ${W.notSetUp}`);
 

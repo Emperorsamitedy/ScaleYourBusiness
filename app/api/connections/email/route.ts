@@ -36,6 +36,7 @@ import { realWritesOffSentence } from "../../../../lib/execution/engine";
 import { db } from "../../../../db";
 import { businessProfiles } from "../../../../db/schema";
 import { asc, eq } from "drizzle-orm";
+import { campaignEmailReady } from "../../../../lib/crm/campaign-send";
 import { readCurrentField } from "../../../../lib/profile/field-store";
 import { BUSINESS_NAME_KEY } from "../../../../lib/crm/support-settings";
 import { requireRole } from "../../../../lib/auth/roles";
@@ -88,6 +89,8 @@ export async function GET(): Promise<NextResponse> {
       row?.sender_name && row.reply_to ? senderIdentity(row.sender_name, row.reply_to) : null;
     return NextResponse.json({
       label: spec.label,
+      // Whether this server can send it; what is missing is /ops' to say.
+      configured: campaignEmailReady(),
       // Verbatim from the registry. Granted: filled with the sender on record.
       // Not yet: the template, which the screen fills as the owner types,
       // with the same function the consent hash uses (lib/execution/email-sender).
@@ -113,6 +116,12 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   if (!session) return unauthorised();
   const denied = requireRole(session, "write_access.manage");
   if (denied) return denied;
+  if (!campaignEmailReady()) {
+    return NextResponse.json(
+      { error: "Campaign email isn't available in ScaleX yet. Nothing was changed." },
+      { status: 503 },
+    );
+  }
   try {
     const body = (await request.json().catch(() => null)) as {
       sender_name?: unknown;

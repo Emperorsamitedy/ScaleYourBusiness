@@ -1,14 +1,14 @@
 // What the bell lists (docs/DASHBOARD-OVERHAUL.md B3): the things that need
 // the owner, read off the menu's own counts (/api/nav) and nothing else.
 // Pure, so the rule is tested: a zero is never listed, and the order is
-// the order of urgency (a decision, a connection that stopped reading, a
+// the order of urgency (a decision, a connection that needs fixing, a
 // customer waiting, the marketing plan). After them come the questions still open and the
 // accounts to connect, which can wait and so never turn the light red.
 
 import type { NavCounts } from "../../app/api/nav/route";
 
 export interface AttentionItem {
-  key: "decisions" | "paused" | "support" | "plan";
+  key: "decisions" | "fixing" | "support" | "plan";
   count: number;
   href: string;
 }
@@ -22,7 +22,7 @@ export function attentionItems(
   if (!counts) return [];
   const all: AttentionItem[] = [
     { key: "decisions", count: counts.pending ?? 0, href: "/proposals" },
-    { key: "paused", count: counts.needs_reconnect ?? 0, href: "/connections" },
+    { key: "fixing", count: counts.needs_reconnect ?? 0, href: "/connections" },
     { key: "support", count: counts.support_open ?? 0, href: "/support" },
     { key: "plan", count: counts.plan_waiting ?? 0, href: "/plan" },
   ];

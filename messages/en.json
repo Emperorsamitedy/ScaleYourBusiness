@@ -97,7 +97,7 @@
       "charts": "Charts"
     },
     "count": {
-      "paused": "{count} paused",
+      "fixing": "{count} to fix",
       "questions": "{count, plural, one {# question still open} other {# questions still open}}"
     },
     "role": {
@@ -122,7 +122,7 @@
       "count": "{count, plural, =0 {Notifications. Nothing needs you} one {Notifications. # thing needs you} other {Notifications. # things need you}}",
       "decisions": "{count, plural, one {# decision waiting} other {# decisions waiting}}",
       "allDecisions": "{count, plural, one {See the decision waiting} other {See all # decisions waiting}}",
-      "paused": "{count, plural, one {# connection paused} other {# connections paused}}",
+      "fixing": "{count, plural, one {# connection needs fixing} other {# connections need fixing}}",
       "support": "{count, plural, one {# support ticket open} other {# support tickets open}}",
       "empty": "Nothing needs you.",
       "reading": "Reading…",
@@ -422,7 +422,7 @@
       "removeFailed": "That file wasn’t removed. Try again.",
       "off": "Files can’t be added here yet. Skip this one: it stays open for later.",
       "signIn": "Files are kept in your account. Skip this for now, and add them once your business is saved to an account.",
-      "statement": "This looks like a bank statement. ScaleX can read it under <a>Connections</a>.",
+      "statement": "This looks like a bank statement. ScaleX can read it under <a>Connected platforms</a>.",
       "stock": "This looks like a stock list. ScaleX can read it under <a>Stock</a>.",
       "again": "Try again",
       "why": {
@@ -758,7 +758,7 @@
       "on": "As of",
       "close": "Close",
       "sheet": "Open the fact sheet",
-      "connections": "Open connections"
+      "connections": "Open Connected platforms"
     }
   },
   "voice": {
@@ -1679,7 +1679,7 @@
       "thinRule": "Too few days to judge: Lex has fewer than {min} of the last {of} days, so it can’t tell what’s usual yet.",
       "driftRule": "Going up or down: outside its usual range for {days} days or more in a row. Lex notes it but changes nothing while it watches.",
       "connect": "Connect your payments, till, online shop, analytics or ads, and Lex reads their figures for the whole business every day. <a>Connected platforms</a>",
-      "noDaily": "No daily figures yet. They arrive with the next sync.",
+      "noDaily": "No daily figures yet. They arrive with the next read.",
       "col": {
         "from": "Read from",
         "days": "Days read",
@@ -1850,6 +1850,13 @@
     "goals": {
       "title": "Your goals",
       "from": "Judged from {date}"
+    },
+    "install": {
+      "title": "ScaleX as an app",
+      "line": "It opens from its own icon, without an address bar.",
+      "button": "Install",
+      "iphone": "In Safari, tap Share, then “Add to Home Screen”.",
+      "android": "Open your browser's menu and add ScaleX to the home screen."
     }
   },
   "signals": {
@@ -2361,29 +2368,34 @@
       "readOnly": "{labels}: I only read."
     },
     "status": {
-      "connected": "connected",
-      "paused": "paused",
-      "failed": "failed",
-      "disconnected": "disconnected"
+      "connected": "Connected",
+      "notConnected": "Not connected",
+      "needsFixing": "Needs fixing",
+      "unavailable": "Not available yet",
+      "readFailed": "Last read failed",
+      "notRead": "Not read yet",
+      "notReading": "Not reading yet",
+      "highest": "Highest access given",
+      "more": "Give more access"
     },
     "banner": {
       "see": "You can see what’s connected.",
       "seeAndRead": "You can see what’s connected, and read any of it again now.",
-      "readAgainGroup": "Read again now",
+      "readAgainGroup": "Read now",
       "readingOne": "Reading {label}…",
-      "readAgain": "Read {label} again now"
+      "readAgain": "Read {label} now"
     },
     "sync": {
-      "didntRun": "The sync didn't run.",
-      "locked": "A sync is already running for {label}.",
+      "didntRun": "Nothing was read.",
+      "locked": "{label} is already being read.",
       "reading": "Reading {label}. {count, plural, =0 {Nothing in yet.} one {# daily figure so far.} other {# daily figures so far.}}",
       "working": "{label} is read. Working out what changed.",
-      "done": "{label} synced. {count, plural, one {# daily figure read.} other {# daily figures read.}}",
-      "failed": "{label} didn't sync. {reason}",
+      "done": "{label} is read. {count, plural, one {# daily figure read.} other {# daily figures read.}}",
+      "failed": "{label} wasn't read. {reason}",
       "noReason": "No reason was given."
     },
     "pageSetup": {
-      "label": "Before write access",
+      "label": "No Page yet?",
       "title": {
         "todo": "No Facebook Page or professional Instagram account yet?",
         "done": "Your Page is connected",
@@ -2404,8 +2416,8 @@
         "open": "Open Instagram's own guide"
       },
       "step3": {
-        "title": "Come back and give ScaleX write access",
-        "lede": "Use the publishing card on this screen. ScaleX then reads which Pages Meta shows it and whether your Page has an Instagram account connected. It never sees your password."
+        "title": "Come back and connect it, in this same row",
+        "lede": "ScaleX then reads which Pages Meta shows it and whether your Page has an Instagram account connected. It never sees your password."
       },
       "newTab": "(opens in a new tab)",
       "row": {
@@ -2546,18 +2558,20 @@
       "yoursCount": "{connected, number} of {total, number} connected",
       "yoursDone": "All connected",
       "unread": "I couldn't check this one. Try again later.",
-      "files": "Your own files"
+      "files": "Your own files",
+      "testOnly": "For now, only Google's test ad accounts can be connected",
+      "meanwhile": {
+        "google_business_reviews": "Until then, forward Google's review emails or paste a review on Reviews",
+        "google_ads": "Until then, ScaleX uses the ad spend from your answers",
+        "tiktok_ads": "Until then, ScaleX uses the ad spend from your answers"
+      },
+      "whatsapp": "Get your weekly summary on WhatsApp"
     },
     "change": {
       "title": "Let ScaleX make changes",
       "titleBoth": "Let ScaleX read and make changes",
-      "rest": "Allow the rest",
       "also": "may make changes, with your yes",
-      "only": "may make changes, isn't reading yet",
-      "nothingMore": "Nothing more to allow",
-      "readsNothingMore": "Only reads, nothing to add",
-      "optionalLeft": "{count, plural, one {# optional permission} other {# optional permissions}} not allowed yet",
-      "optionalHow": "Not allowed yet. To allow more, disconnect and connect again:",
+      "optionalHow": "To give more access, disconnect and connect again with this added:",
       "through": "Instagram is connected together with your Facebook Page.",
       "openFacebook": "Open Facebook",
       "does": {
@@ -2601,15 +2615,14 @@
       "checked": "checked",
       "checkedReported": "{label} reported exactly these permissions, and I checked them: nothing here can change anything on your side.",
       "checkedProbed": "These reads were tested and work. {label} can't tell any app what else the key allows.",
-      "lastSync": "last sync",
+      "lastSync": "last read",
       "never": "never",
       "history": "history",
       "carts": "carts",
-      "cartsRead": "I read the checkouts left unfinished, with what was in them, under the same read_orders.",
-      "cartsCustomers": "With read_customers I also read each cart's shopper email and their email marketing setting. Carts keep only a scrambled copy. Shoppers Shopify lists as subscribed become contacts, with their email, which you can erase.",
-      "cartsNoCustomers": "Shopify only says who left a cart to an app that may read your customers. Add the optional read_customers and I match carts to your contacts; without it none is matched.",
-      "syncing": "Syncing…",
-      "syncNow": "Sync now",
+      "cartsRead": "I read the checkouts left unfinished, with what was in them.",
+      "cartsCustomers": "I also read each cart's shopper email and their email marketing setting. Carts keep only a scrambled copy. Shoppers Shopify lists as subscribed become contacts, with their email, which you can erase.",
+      "syncing": "Reading…",
+      "syncNow": "Read now",
       "hideMatching": "Hide matching",
       "matchProducts": "Match products",
       "matchChannels": "Match channels",
@@ -2618,11 +2631,30 @@
       "keepIt": "Keep it",
       "disconnect": "Disconnect",
       "disconnected": "{label} is disconnected. ScaleX's access is deleted. The figures already read stay.",
-      "disconnectFailed": "That didn't disconnect."
+      "disconnectFailed": "That didn't disconnect.",
+      "tryAgain": "Try again",
+      "stockRead": "stock last read",
+      "stockTooMany": "There are more products than ScaleX can read at once.",
+      "stockUnfinished": "The last try didn’t finish. ScaleX tries again by itself.",
+      "disconnectedNav": "NAV is disconnected. ScaleX’s access is deleted. Now delete the technical user in Online Számla too.",
+      "whoLeft": {
+        "title": "Who left a cart",
+        "version": "In Shopify's Dev Dashboard, open your app, then <b>Versions</b> and <b>Create version</b>. Add <b>read_customers</b>, so it can see your customers, and press <b>Release</b>.",
+        "accept": "Open the app once in your shop's admin and accept the change.",
+        "email": "In the app's <b>Settings</b>, press <b>Manage</b> beside the protected data. Choose <b>Email</b>, then press <b>Request access</b>.",
+        "read": "Press <b>Read now</b> here.",
+        "withheld": "Shopify hasn't allowed shoppers' emails yet. In your app's <b>Settings</b>, press <b>Manage</b> beside the protected data and choose <b>Email</b>. Then press <b>Read now</b> here.",
+        "oneButton": "With this sign-in Shopify doesn't say who left a cart. To add that, disconnect, then connect with your own app's key."
+      },
+      "there": {
+        "shopify": "In Shopify, also uninstall the app ScaleX reads with. If you have a second one for changes, leave it.",
+        "stripe": "In Stripe, also delete the key you made for ScaleX.",
+        "woocommerce": "In WooCommerce, also delete the key you made for ScaleX."
+      }
     },
     "history": {
-      "notSynced": "Not synced yet. The first sync reads the last {days, plural, one {# day} other {# days}}.",
-      "never": "Never synced.",
+      "notSynced": "Not read yet. The first read covers the last {days, plural, one {# day} other {# days}}.",
+      "never": "Never read.",
       "upToDate": "Up to date through {day}, covering the last {days, plural, one {# day} other {# days}}.",
       "readThrough": "Read through {day}, {share} of the last {days, plural, one {# day} other {# days}}."
     },
@@ -2847,7 +2879,8 @@
       },
       "stripe": {
         "key": {
-          "label": "Restricted key"
+          "label": "Restricted key",
+          "placeholder": "rk_live_…"
         }
       },
       "shopify": {
@@ -2978,18 +3011,11 @@
         "google_business_reviews": "Google Business Profile",
         "shopify_write": "Shopify store changes"
       },
-      "status": {
-        "connected": "connected",
-        "paused": "paused",
-        "failed": "failed",
-        "disconnected": "disconnected"
-      },
       "notGranted": "Not allowed yet",
       "grant": "Allow",
       "allows": "What this allows",
       "close": "Close",
       "reconnect": "Reconnect",
-      "disconnect": "Disconnect",
       "disconnecting": "Disconnecting…",
       "cancel": "Cancel",
       "checking": "Checking…",
@@ -3193,26 +3219,23 @@
         "note": "Meta limits how many calls ScaleX may make on this ad account each hour, by tier. That is enough for one business, not a customer base. ScaleX waits for the next run whenever Meta reports {share} of the limit used. Higher limits need Meta's review, which ScaleX applies for once {calls, plural, one {# successful call} other {# successful calls}} in {days, plural, one {# day} other {# days}} exist."
       },
       "onRecord": "The wording on record, in English",
-      "earlier": "Given when this permission covered less. To allow the rest, disconnect, then grant it again."
+      "earlier": "Given when this permission covered less. To allow the rest, disconnect, then allow it again.",
+      "pausedDefaultShop": "Shopify stopped accepting this connection. Reconnect it and ScaleX picks up where it left off.",
+      "stops": {
+        "meta_publish": "ScaleX stops posting to your Page and its Instagram, and makes no new ads for it. Posts already there stay.",
+        "meta_ads": "ScaleX stops changing your ads. Ads already running keep running.",
+        "shopify_write": "ScaleX stops changing your shop. Changes already made stay."
+      }
     },
     "email": {
       "aria": "Campaign email",
       "label": "Campaign email",
-      "status": {
-        "connected": "connected",
-        "paused": "paused",
-        "failed": "failed",
-        "disconnected": "disconnected"
-      },
-      "notGranted": "Not granted",
-      "grant": "Allow",
+      "grant": "Connect",
       "close": "Close",
-      "disconnect": "Disconnect",
-      "disconnecting": "Disconnecting…",
       "unreachable": "I couldn't reach the server. Try again.",
       "connectFailed": "That didn't connect.",
       "disconnectFailed": "That didn't disconnect.",
-      "granted": "Campaign email is granted, and your consent is on record.",
+      "granted": "Campaign email is connected, and your consent is on record.",
       "disconnected": "Campaign email is disconnected. Nothing more will send.",
       "fact": {
         "sentAs": "sent as",
@@ -3230,17 +3253,17 @@
       "repliesTo": "Replies go to (an address you read)",
       "typeToConfirm": "To confirm, type <b>{phrase}</b>",
       "recording": "Recording…",
-      "allow": "Allow campaign email",
+      "allow": "Connect campaign email",
       "nothingSent": "Granting records your consent. Nothing is sent until you approve a campaign and then the email itself, and every recipient is checked again at the moment it goes.",
       "how": {
         "body": "You give ScaleX no password or key for this. Each campaign goes only to customers who explicitly agreed to hear from you, each one checked again at the moment it goes, and every email carries its own unsubscribe link, honoured at once and for good."
       },
-      "realSendsOff": "{label} is switched off until the two-week unattended test completes. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
+      "realSendsOff": "{label} is switched off for now. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
       "sharedSender": "For now, campaigns and ScaleX's own sign-in emails go out from the same sending address. If a campaign drew many spam complaints, sign-in emails could be slowed too.",
       "senderBelow": "the name and address you give below"
     },
     "google": {
-      "label": "Google Business Profile reviews",
+      "label": "Google Business Profile",
       "status": {
         "connected": "connected",
         "paused": "paused",
@@ -3254,22 +3277,22 @@
       "keepIt": "Keep it",
       "unreachable": "I couldn't reach the server. Try again.",
       "connectFailed": "That didn't connect.",
-      "revokeFailed": "That didn't revoke.",
+      "revokeFailed": "That didn't disconnect.",
       "connected": "Google Business Profile is connected, and your consent is on record.",
       "signedInPick": "Signed in with Google. Pick the location ScaleX should read.",
       "youCancelled": "You cancelled on Google's screen. Nothing was connected.",
       "nothingConnected": "Nothing was connected.",
-      "revoked": "Revoked. ScaleX's access to Google is deleted, and reading has stopped.",
+      "revoked": "Disconnected. ScaleX's access to Google is deleted, and reading has stopped.",
       "fact": {
         "location": "location",
         "lastRead": "last read",
-        "notYet": "not yet: ScaleX reads once a day"
+        "notYet": "Not read yet"
       },
       "revokeAsk": "ScaleX stops reading your Google reviews.",
-      "revoking": "Revoking…",
-      "yesRevoke": "Yes, revoke",
-      "revoke": "Revoke",
-      "revokeNote": "Revoking deletes ScaleX's access here at once, and ScaleX stops reading. Reviews already read stay on Reviews until you remove them or their year is up. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.",
+      "revoking": "Disconnecting…",
+      "yesRevoke": "Yes, disconnect",
+      "revoke": "Disconnect",
+      "revokeNote": "Disconnecting deletes ScaleX's access here at once, and ScaleX stops reading. Reviews already read stay on Reviews until you remove them or their year is up. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.",
       "pickTitle": "Pick the location ScaleX reads",
       "recording": "Recording…",
       "readLocation": "Read this location's reviews",
@@ -3284,7 +3307,7 @@
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to Google.",
         "unavailable": "Reading reviews from Google isn't set up yet.",
         "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
-        "already_connected": "Google Business Profile is already connected. Revoke it first to connect another.",
+        "already_connected": "Google Business Profile is already connected. Disconnect it first to connect another.",
         "start_again": "That Google sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That Google sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "google_error": "Google sign-in didn't finish. Nothing was connected.",
@@ -3298,7 +3321,7 @@
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "Google sign-in didn't finish. Nothing was connected."
       },
-      "earlier": "Given for reading only. To allow replies and opening hours too, revoke, then connect again."
+      "earlier": "Given for reading only. To allow replies and opening hours too, disconnect, then connect again."
     },
     "import": {
       "unreachable": "I couldn't reach the server. Try again.",
@@ -3337,7 +3360,7 @@
       "label": "Import bookings · read once, nothing written back",
       "title": "Your appointments, from any booking system",
       "lastImport": "Last import {day} · {platform}",
-      "lede": "Fresha, Mindbody, Booksy, SimplyBook.me, Timely and most others can’t be connected, but they all export your appointments. Export them as CSV and give me the file. I read the date, what happened, the service, the staff member and the price. I keep a one-way code for each client so I can tell who came back. I never keep their names, emails or phone numbers. If you use Square Appointments, connect Square above with its two appointment permissions instead.",
+      "lede": "Fresha, Mindbody, Booksy, SimplyBook.me, Timely and most others can’t be connected, but they all export your appointments. Export them as CSV and give me the file. I read the date, what happened, the service, the staff member and the price. I keep a one-way code for each client so I can tell who came back. I never keep their names, emails or phone numbers.",
       "measuresSub": "{source} · {from} to {to}",
       "source": {
         "import": "Your bookings export",
@@ -3411,7 +3434,8 @@
       },
       "unknownStatuses": "Statuses I didn’t know: {list}. I don’t guess what they mean.",
       "unknownStatus": "“{word}” ({count})",
-      "listSep": ", "
+      "listSep": ", ",
+      "square": "Square Appointments can be connected instead: <a>go to Square</a>."
     },
     "tiktok": {
       "label": "TikTok posting",
@@ -3422,16 +3446,15 @@
         "disconnected": "disconnected"
       },
       "notGranted": "Not connected",
-      "notSetUpYet": "Not available yet",
       "connect": "Connect",
       "close": "Close",
       "keepIt": "Keep it",
       "unreachable": "I couldn't reach the server. Try again.",
-      "revokeFailed": "That didn't revoke.",
+      "revokeFailed": "That didn't disconnect.",
       "connected": "TikTok posting is connected, and your consent is on record.",
       "youCancelled": "You cancelled on TikTok's screen. Nothing was connected.",
-      "revoked": "Revoked. ScaleX's access to TikTok is deleted here, and TikTok was asked to revoke it too.",
-      "revokedHereOnly": "Revoked here. TikTok didn't confirm it revoked ScaleX's access too, so check in the TikTok app.",
+      "revoked": "Disconnected. ScaleX's access to TikTok is deleted here, and TikTok was asked to remove it too.",
+      "revokedHereOnly": "Disconnected here. TikTok didn't confirm it removed ScaleX's access too, so check in the TikTok app.",
       "fact": {
         "account": "TikTok account",
         "whoSees": "who can see posts",
@@ -3444,10 +3467,10 @@
         "privateAccount": "TikTok also blocks every post from ScaleX unless the TikTok account itself is set to private. To test before the audit, connect a spare account, not your store’s own, so your store’s account stays public."
       },
       "revokeAsk": "ScaleX stops posting to TikTok. Posts already there stay.",
-      "revoking": "Revoking…",
-      "yesRevoke": "Yes, revoke",
-      "revoke": "Revoke",
-      "revokeNote": "Revoking deletes ScaleX's access here at once and asks TikTok to revoke it too. Posts already on TikTok stay there. To check on TikTok's side, open Settings and privacy, then Security and permissions, then Apps and services permissions.",
+      "revoking": "Disconnecting…",
+      "yesRevoke": "Yes, disconnect",
+      "revoke": "Disconnect",
+      "revokeNote": "Disconnecting deletes ScaleX's access here at once and asks TikTok to remove it too. Posts already on TikTok stay there. To check on TikTok's side, open Settings and privacy, then Security and permissions, then Apps and services permissions.",
       "tiktokScreen": "TikTok then shows its own screen and asks about posting videos, your basic profile and your public videos. Allow them, and come back here.",
       "typeToConfirm": "To confirm, type <b>{phrase}</b>",
       "opening": "Opening TikTok…",
@@ -3459,7 +3482,7 @@
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok posting isn't set up yet.",
         "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
-        "already_connected": "TikTok posting is already connected. Revoke it first to connect another account.",
+        "already_connected": "TikTok posting is already connected. Disconnect it first to connect another account.",
         "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "tiktok_error": "TikTok sign-in didn't finish. Nothing was connected.",
@@ -3468,21 +3491,22 @@
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "TikTok sign-in didn't finish. Nothing was connected."
       },
-      "readback": "To see how your public posts do, the same sign-in also reads:"
+      "readback": "To see how your public posts do, the same sign-in also reads:",
+      "postsForNow": "Until TikTok has checked ScaleX, videos you approve post only to an account set to private, and only you see them."
     },
     "tiktokAds": {
-      "label": "TikTok ad management",
-      "connected": "TikTok is connected, and your consent is on record.",
+      "label": "TikTok Ads",
+      "connected": "TikTok Ads is connected, and your consent is on record.",
       "youCancelled": "You cancelled on TikTok's page. Nothing was connected.",
-      "revoked": "Revoked. ScaleX's access to TikTok is deleted here, and reading and changes have stopped.",
+      "revoked": "Disconnected. ScaleX's access to TikTok is deleted here, and reading and changes have stopped.",
       "whyOne": "TikTok gives an app one list of permissions, so reading your campaigns and changing them come together. ScaleX holds both as this one consent: it reads once a day, and changes a campaign only after you approve a proposal.",
       "fact": {
         "adAccounts": "ad accounts",
         "lastRead": "last read",
-        "notYet": "not yet: ScaleX reads once a day"
+        "notYet": "Not read yet"
       },
       "revokeAsk": "ScaleX stops reading your TikTok campaigns and can't change them.",
-      "revokeNote": "Revoking deletes ScaleX's access here at once. Figures already read stay. To remove ScaleX on TikTok's side too, take ScaleX's app off the authorized apps of your TikTok ad account.",
+      "revokeNote": "Disconnecting deletes ScaleX's access here at once. Figures already read stay. To remove ScaleX on TikTok's side too, take ScaleX's app off the authorized apps of your TikTok ad account.",
       "tiktokScreen": "TikTok then shows ScaleX's app with these permissions and emails you a code to confirm it's you. Allow it, and come back here.",
       "typeToConfirm": "To confirm, type <b>{phrase}</b>",
       "opening": "Opening TikTok…",
@@ -3499,17 +3523,17 @@
       "close": "Close",
       "keepIt": "Keep it",
       "unreachable": "I couldn't reach the server. Try again.",
-      "revokeFailed": "That didn't revoke.",
-      "revoking": "Revoking…",
-      "yesRevoke": "Yes, revoke",
-      "revoke": "Revoke",
+      "revokeFailed": "That didn't disconnect.",
+      "revoking": "Disconnecting…",
+      "yesRevoke": "Yes, disconnect",
+      "revoke": "Disconnect",
       "reason": {
         "start_here": "Start the TikTok sign-in from ScaleX's Connected platforms screen, with the button there. Nothing was sent to TikTok.",
         "signed_out": "Sign in to ScaleX first, then connect TikTok again.",
         "owner_only": "Only an owner can grant or take back this permission. Nothing was sent to TikTok.",
         "unavailable": "TikTok Ads isn't set up yet.",
         "phrase": "The confirmation word didn't match. Type it as shown, then start again.",
-        "already_connected": "TikTok is already connected. Revoke it first to connect again.",
+        "already_connected": "TikTok Ads is already connected. Disconnect it first to connect again.",
         "start_again": "That TikTok sign-in expired or was already used. Start again from Connected platforms.",
         "foreign": "That TikTok sign-in was started from a different ScaleX account. Sign in to ScaleX as that account, or start again.",
         "tiktok_error": "TikTok sign-in didn't finish. Nothing was connected.",
@@ -3521,11 +3545,16 @@
         "tiktok_refused": "TikTok refused the sign-in. Nothing was connected.",
         "internal": "Something went wrong on our side. Nothing was connected.",
         "generic": "TikTok sign-in didn't finish. Nothing was connected."
-      }
+      },
+      "signedInPick": "Signed in with TikTok. Pick the ad accounts ScaleX should read.",
+      "pickTitle": "Pick the ad accounts of this business",
+      "pickMost": "Up to {max}.",
+      "connectPicked": "Connect these",
+      "onlyThese": "ScaleX reads only these."
     },
     "googleAds": {
       "label": "Google Ads",
-      "whatItCanDo": "Google's permission can also change your campaigns, budgets and ads. ScaleX reads your spend and results with it once a day, and changes something only through a proposal you approve. You can revoke it any time.",
+      "whatItCanDo": "Google's permission can also change your campaigns, budgets and ads. ScaleX reads your spend and results with it once a day, and changes something only through a proposal you approve. You can disconnect it any time.",
       "accessLevel": {
         "test": "Test accounts only. Google hasn't approved ScaleX for real ad accounts yet, so a real one is refused until it does."
       },
@@ -3533,10 +3562,10 @@
         "account": "ad account"
       },
       "revokeAsk": "ScaleX stops reading your Google Ads, and can't change anything there.",
-      "revokeNote": "Revoking deletes ScaleX's access here at once. Spend already read stays in your numbers. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.",
+      "revokeNote": "Disconnecting deletes ScaleX's access here at once. Spend already read stays in your numbers. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.",
       "connected": "Google Ads is connected, and your consent is on record.",
       "signedInPick": "Signed in with Google. Pick the ad account ScaleX should read.",
-      "revoked": "Revoked. ScaleX's access to Google Ads is deleted: nothing is read or changed.",
+      "revoked": "Disconnected. ScaleX's access to Google Ads is deleted: nothing is read or changed.",
       "pickTitle": "Pick the ad account",
       "managerNote": "a manager account: ScaleX connects the ad account itself",
       "connectAccount": "Connect this ad account",
@@ -3544,7 +3573,7 @@
       "nothingWritten": "Connecting records your consent and reads your spend once a day. Nothing changes on Google Ads until you approve a proposal.",
       "reason": {
         "unavailable": "Google Ads isn't set up yet.",
-        "already_connected": "Google Ads is already connected. Revoke it first to connect another account.",
+        "already_connected": "Google Ads is already connected. Disconnect it first to connect another account.",
         "scope": "Google didn't grant exactly the one permission ScaleX asks for. On Google's screen, allow the Google Ads permission, then try again.",
         "no_accounts": "Google showed ScaleX no Google Ads account for that Google account. Sign in with the account that has access to your ads, then try again.",
         "managers_only": "That Google account reaches only manager accounts. ScaleX connects the ad account itself: give your Google account access to it, then try again.",
@@ -3588,7 +3617,7 @@
         "undo": "taking a post down",
         "noUndo": "only in the Instagram app"
       },
-      "trade": "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through Facebook, ScaleX can take a post down again.",
+      "trade": "Signing in with Instagram needs no Facebook Page, but Instagram doesn't let ScaleX delete a post made this way. Through your own Facebook sign-in with Meta, ScaleX can take a post down again.",
       "disconnectAsk": "ScaleX stops posting to Instagram this way. Posts already there stay.",
       "disconnecting": "Disconnecting…",
       "yesDisconnect": "Yes, disconnect",
@@ -3619,7 +3648,8 @@
         "s2": "Choose <b>Switch to professional account</b>, then <b>Business</b>. A private account becomes public.",
         "s3": "While ScaleX’s Meta app is in testing, the ScaleX team first adds your account as an Instagram tester. Accept the invite in Instagram’s settings.",
         "s4": "Choose <b>Sign in with Instagram and allow posting</b>, then sign in and allow posting on Instagram’s own page. ScaleX never sees the password."
-      }
+      },
+      "noResults": "ScaleX doesn't read the results of posts made this way."
     },
     "group": {
       "connected": "Connected"
@@ -3763,7 +3793,7 @@
     },
     "keyKind": {
       "right": "This is the right kind of key.",
-      "test": "This key is from Stripe’s sandbox, so it shows only test sales.",
+      "test": "This key is from Stripe’s sandbox, where payments are made up. Make one in your live account.",
       "back": "Go back to step {step}",
       "is": {
         "stripe_full": "This is Stripe’s full-access key, which can move money. ScaleX doesn’t take it.",
@@ -3792,7 +3822,6 @@
       }
     },
     "fix": {
-      "needs": "needs fixing",
       "step": "Step {step} puts this right.",
       "show": "Show me step {step}",
       "newKey": "Disconnect and enter a new key"
@@ -3811,9 +3840,9 @@
         "instagram": "From now on, posts you approve go out by themselves.",
         "own_app_meta_publish": "From now on, posts you approve go out by themselves.",
         "tiktok_publish": "From now on, videos you approve go out by themselves.",
-        "tiktok_ads": "Your spend and results are read within a day, then once a day.",
-        "google_ads": "Your spend and results are read within a day, then once a day.",
-        "google_business_reviews": "Your reviews are read within a day, then once a day.",
+        "tiktok_ads": "Your spend and results are being read now, then once a day.",
+        "google_ads": "Your spend and results are being read now, then once a day.",
+        "google_business_reviews": "Your reviews are being read now, then once a day.",
         "own_app_meta_ads": "From now on, the ad changes you approve are made for you.",
         "own_app_shopify_write": "From now on, the shop changes you approve are made for you.",
         "instagram_service": "From now on, posts you approve go out by themselves.",
@@ -4414,7 +4443,7 @@
         "balance": {
           "name": "Let it read one thing",
           "expect": "A long list where every line stands at <b>None</b>, with a search box above it.",
-          "do": "Search for balance, and set the line about balance transactions to <b>Read</b>. Leave the rest.",
+          "do": "Search for balance, and set the line called <b>Balance</b> to <b>Read</b>. Leave the rest.",
           "missing": {
             "says": "ScaleX later says a read permission is missing.",
             "do": "In Stripe’s list, press the three dots beside the key, then <b>Edit key</b>, and set this line to <b>Read</b>. The key stays the same."
@@ -4533,8 +4562,8 @@
             "do": "Then you have it already. Go on to the next step."
           },
           "refused": {
-            "says": "ScaleX is connected, but reads no orders: Shopify says the app isn’t cleared for them.",
-            "do": "Do this step now, then press <b>Sync now</b> in ScaleX."
+            "says": "ScaleX says the app isn’t allowed to read orders yet.",
+            "do": "Do this step now, then press <b>Connect Shopify</b> again in ScaleX. If Shopify is connected already, press <b>Read now</b>."
           },
           "where": "<b>Select</b> is beside <b>Customer data</b>. <b>Request access</b> is at the top right.",
           "then": "You have it at once. There is no wait."
@@ -4585,7 +4614,7 @@
         },
         "done": {
           "refused": {
-            "do": "Go back to the step <b>Ask for access to orders</b> and do it, then press <b>Sync now</b> in ScaleX."
+            "do": "Go back to the step <b>Ask for access to orders</b> and do it, then press <b>Connect Shopify</b> again."
           }
         }
       },
@@ -5013,7 +5042,7 @@
       },
       "read": {
         "waiting": "{platform} didn’t answer. ScaleX tries again by itself.",
-        "stopped": "{platform} stopped answering, so reading stopped. Connect it again.",
+        "stopped": "{platform} stopped answering, so reading stopped. Press Try again.",
         "retry": "{platform} didn’t answer. Press the button again in a minute.",
         "lacks": "{platform}: a permission to read is missing. Add it, then try again.",
         "over": "{platform}: this may do more than read. Take the extra permissions off, then try again.",
@@ -5037,7 +5066,16 @@
         "instagram_basic": "See your Instagram account",
         "instagram_content_publish": "Post to Instagram",
         "instagram_manage_contents": "Delete Instagram posts",
-        "instagram_manage_insights": "Read Instagram’s figures"
+        "instagram_manage_insights": "Read Instagram’s figures",
+        "read_balance_transactions": "Read payments and refunds",
+        "all_orders": "Read older orders",
+        "analytics_readonly": "Read who visits your website",
+        "webmasters_readonly": "Read how people find you on Google",
+        "PAYMENTS_READ": "Read payments",
+        "MERCHANT_PROFILE_READ": "Read your list of locations",
+        "APPOINTMENTS_READ": "Read bookings",
+        "APPOINTMENTS_ALL_READ": "Read everyone's bookings",
+        "ORDERS_READ": "Read orders"
       }
     },
     "googleData": {
@@ -5116,7 +5154,8 @@
         "busy": "{label} didn’t answer. Press the button again in a few minutes.",
         "refused": "{label} didn’t accept the sign-in. Press the button again.",
         "unfinished": "It wasn’t finished at {label}. Nothing was connected. Press the button again.",
-        "internal": "That didn’t connect. Press the button again."
+        "internal": "That didn’t connect. Press the button again.",
+        "sandbox": "That was Stripe’s sandbox, where payments are made up. Switch to your live account in Stripe, then press the button again."
       }
     },
     "showLex": {
@@ -5159,8 +5198,14 @@
         "noDown": "only in the {platform} app"
       },
       "disconnectAsk": "ScaleX stops posting to {platform}. Posts already there stay.",
-      "disconnected": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
-      "disconnecting": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is.",
+      "disconnected": {
+        "instagram": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
+      },
+      "disconnecting": {
+        "instagram": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
+      },
       "portfolio": "My Page belongs to a business portfolio at Meta",
       "otherWay": "Connect without Zernio",
       "leftover": "Zernio still has a sign-in for {platform}. Posts now go through your own sign-in.",
@@ -5185,8 +5230,24 @@
         },
         "later": "Zernio can't take the sign-in right now. Nothing was connected. Try again in a few minutes.",
         "internal": "Something went wrong on our side. Nothing was connected.",
-        "generic": "The sign-in didn't finish. Nothing was connected."
-      }
+        "generic": "The sign-in didn't finish. Nothing was connected.",
+        "team": "ScaleX has to fix this on its side. We've been told.",
+        "other_account": {
+          "named": "That is a different {platform} account. Sign in as {who}. To change accounts, disconnect first.",
+          "plain": "That is a different {platform} account. Sign in with the one you used before. To change accounts, disconnect first."
+        }
+      },
+      "notWorking": "Posting to {platform} isn''t working right now. ScaleX has to fix this on its side.",
+      "leftoverWaiting": "{count, plural, one {# approved post still waits for this sign-in. If you disconnect it, ScaleX asks you to approve it again.} other {# approved posts still wait for this sign-in. If you disconnect it, ScaleX asks you to approve them again.}}",
+      "leftoverDown": "{count, plural, one {# post on your Page was sent through Zernio. After you disconnect, you can only delete it on Facebook.} other {# posts on your Page were sent through Zernio. After you disconnect, you can only delete them on Facebook.}}",
+      "askedAgain": "{count, plural, one {# post needs approving again.} other {# posts need approving again.}}"
+    },
+    "signInRead": {
+      "reading": "Reading now. The first time takes a few minutes.",
+      "done": "Read just now.",
+      "failed": "That read didn't work. Press the button to try again.",
+      "still": "Still reading. Look again in a few minutes.",
+      "again": "Try again"
     }
   },
   "landing": {
@@ -5786,7 +5847,7 @@
         "shopper": {
           "title": "Let Lex see who left a cart",
           "body": "The store connection doesn’t share shoppers’ details yet.",
-          "go": "Open connections"
+          "go": "Open Connected platforms"
         },
         "consent": {
           "title": "Ask for a yes at checkout",
@@ -6811,7 +6872,7 @@
       "connected": "ScaleX reads your reviews once a day and adds new ones here. A review you also forwarded is listed once.",
       "lastRead": "Last read {day}.",
       "before": "Before it can work",
-      "whatItCanDo": "Google's permission can also post replies to your reviews and edit your Business Profile listing. ScaleX reads your reviews with it, and posts a reply or changes your opening hours only after you approve that exact change. You can revoke it any time.",
+      "whatItCanDo": "Google's permission can also post replies to your reviews and edit your Business Profile listing. ScaleX reads your reviews with it, and posts a reply or changes your opening hours only after you approve that exact change. You can disconnect it any time.",
       "notSetUp": "Not set up yet. Google lets apps read Business Profile reviews only after it approves them, and ScaleX's approval isn't in place yet. Until then, forward Google's review emails or paste a review.",
       "needs": {
         "approval": "ScaleX's approval from Google to use the Business Profile APIs (Google's own review of ScaleX).",
@@ -7277,7 +7338,7 @@
       },
       "why": {
         "email_not_set_up": "Email isn't set up on ScaleX's sending domain yet.",
-        "real_writes_off": "Real sending is switched off until the two-week unattended test completes."
+        "real_writes_off": "Real sending is switched off for now."
       },
       "notSentAfter": "Download it and send it yourself.",
       "heldAfter": "It isn't marked done: it goes out on its own once sending is on. Meanwhile you can download it, send it yourself, then mark it as sent by hand.",
@@ -7365,6 +7426,10 @@
       "loses": "loses {amount}",
       "others": "The same ways would free at most {amount} from the {name}.",
       "yourself": "You change prices and set up pairs yourself. Lex never does."
+    },
+    "readProblem": {
+      "tooMany": "{label} has more products than ScaleX can read at once, so its stock here isn’t up to date.",
+      "unfinished": "The last stock read from {label} didn’t finish. ScaleX tries again by itself."
     }
   },
   "chat": {
@@ -7374,6 +7439,22 @@
     },
     "yourBusiness": "your business",
     "loading": "Opening the conversation…",
+    "connection": {
+      "connected": "{name} is connected.",
+      "connectedRead": "{name} is connected. Last read {date}.",
+      "needsFixing": "{name} needs fixing.",
+      "notRead": "I may change things on {name}, but I can't read it yet.",
+      "notConnected": "{name} isn't connected.",
+      "unavailable": "{name} isn't available yet.",
+      "none": "Nothing is connected yet.",
+      "all": "Connected: {names}.",
+      "allFixing": "Needs fixing: {names}.",
+      "allNotRead": "Not reading yet: {names}.",
+      "howConnect": "Connecting it needs your own login, so this one is yours to do. It takes a minute.",
+      "howFix": "Open its row and press Fix.",
+      "howChange": "Open its row to change or disconnect it.",
+      "howAll": "Open Connected platforms to connect or disconnect one."
+    },
     "signedOut": {
       "title": "You’re not signed in",
       "copy": "Sign in to ask Lex. The answers come from your own figures.",
@@ -7441,7 +7522,7 @@
       "carriedOwner": "Approving one records your decision; carrying it out stays with you.",
       "carriedMixed": "Once approved, ScaleX carries some of these out and the rest stay with you; each one says which.",
       "emailStep": "The email itself still waits for your yes on {screen}, where you read exactly what it says.",
-      "realWritesOff": "Changes to outside accounts stay switched off until the two-week unattended test finishes, so an approved one waits until then.",
+      "realWritesOff": "Changes to outside accounts are switched off for now. An approved one waits until they are switched on.",
       "stopHint": "If that's not what you meant, press the emergency stop on Waiting for you and nothing runs.",
       "held": "{count, plural, one {# more was held back by one of your standing rules and won't run.} other {# more were held back by your standing rules and won't run.}}",
       "nothing": "{screen} has nothing new to propose right now; its screen shows why.",
@@ -7647,7 +7728,7 @@
     },
     "publish": {
       "approvedOn": "Approved. It goes out at its posting time.",
-      "approvedOff": "Approved, and waiting for publishing to be switched on. Nothing is sent to Meta until then.",
+      "approvedOff": "Approved, and waiting for publishing to be switched on. Nothing is posted until then.",
       "goingOut": "Going out to {platform} now.",
       "live": "Live on {platform}.",
       "withdrawn": "Withdrawn: deleted from {platform}. Its record stays here.",
@@ -7772,7 +7853,8 @@
       "keep": "Keep it",
       "button": "Withdraw",
       "done": "Withdrawn from {platform}.",
-      "noDelete": "Instagram doesn't let ScaleX delete a post made this way. To take it down, delete it in the Instagram app."
+      "noDelete": "Instagram doesn't let ScaleX delete a post made this way. To take it down, delete it in the Instagram app.",
+      "confirmAsk": "Withdraw it? ScaleX asks {platform} to take the post down. The record stays here; the post can''t be put back."
     },
     "action": {
       "decide": "Decide in the queue",
@@ -7780,8 +7862,8 @@
       "connections": "Connected platforms"
     },
     "fine": {
-      "on": "Each post goes out at its time, only after its own yes in the queue. The emergency stop halts it, and Withdraw deletes it.",
-      "off": "Publishing is off. Approved posts wait here with their dates, and nothing is sent to Meta."
+      "on": "Each post goes out at its time, only after its own yes in the queue. The emergency stop halts it. Some posts can be withdrawn later; each approval says which.",
+      "off": "Publishing is off. Approved posts wait here with their dates. Nothing is posted until it is switched on."
     },
     "goals": {
       "title": "Post goals",
@@ -8023,6 +8105,10 @@
       "get_noticed": "reach",
       "build_trust": "trust",
       "ask_for_the_sale": "sale"
+    },
+    "moving": {
+      "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
+      "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
     }
   },
   "customers": {
@@ -8334,6 +8420,7 @@
       "post": "Your post",
       "competitor": "Competitor",
       "ad": "Ad from your trade",
+      "market": "Seen in your market",
       "trend": "Trend",
       "cited": "{source} ({numbers})"
     },
@@ -8367,7 +8454,7 @@
       "yourCountry": "your country",
       "notReadCopy": "I look in Meta’s public Ad Library for the ads that businesses like yours have run the longest.",
       "lastTry": "Last try, {day}: {reason}.",
-      "ranked": "By running time, not results · {day}",
+      "ranked": "By running time, not results · read {days, plural, =0 {today} one {# day ago} other {# days ago}}, {day}",
       "searched": "Searched for {terms}, ads that reached {country}. {ads, plural, one {# ad} other {# ads}} read in {requests, plural, one {# request} other {# requests}} from Meta’s public Ad Library. Openings, offers and calls to action are picked out automatically, and left blank when none was found.",
       "quotedTerm": "“{term}”",
       "competitorsOnly": "your competitors only",
@@ -8412,7 +8499,8 @@
       "write": "Write video ideas",
       "used": "This month’s ideas are used. New ones open next month.",
       "attempts": "{count, plural, one {# attempt} other {# attempts}}",
-      "sources": "Sources ({count, plural, one {#} other {#}})",
+      "sources": "What it’s based on ({count, plural, one {#} other {#}})",
+      "rules": "Guided by {count, plural, one {# marketing rule} other {# marketing rules}} from studies and the platforms.",
       "who": "Who it’s for",
       "offer": "The offer",
       "script": "Script · about {seconds} s",
@@ -8462,7 +8550,7 @@
       "audio": {
         "show": "See what’s trending on Instagram",
         "loading": "Reading…",
-        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost.",
+        "lede": "Trending music on Instagram right now, the tracks cleared for ads first. Only those can stay in a video you boost. The list is not specific to your country or trade.",
         "cleared": "Cleared for ads",
         "notCleared": "Not cleared for ads",
         "unknown": "Ads not known",
@@ -8472,6 +8560,58 @@
         "notConnected": "To see this list, connect Instagram for publishing first.",
         "refused": "Instagram didn’t answer: {why}"
       }
+    },
+    "moving": {
+      "title": "What’s moving now",
+      "read": "Read {day}",
+      "look": "Look now",
+      "again": "Look again",
+      "looking": "Looking…",
+      "minute": "This takes about a minute.",
+      "againFrom": "You can look again from {when}.",
+      "use": "Use this",
+      "undated": "no date",
+      "firstSeen": "first seen {day}",
+      "kind": {
+        "format": "Format",
+        "topic": "Topic",
+        "hook": "Opening",
+        "moment": "Moment"
+      },
+      "scope": {
+        "trade": "your trade",
+        "general": "short videos in general"
+      },
+      "direction": {
+        "rising": "Rising",
+        "fading": "Fading",
+        "seen": "Seen, direction not known"
+      },
+      "note": {
+        "first": "See which video formats, topics and openings other websites write about right now.",
+        "nothing": "The last look found nothing solid enough to show.",
+        "older": "The last look found nothing new. These are from the look before it.",
+        "general": "Nothing for your trade this time. These are about short videos more widely.",
+        "found": "What other websites write about, with a link to each."
+      },
+      "notice": {
+        "today": "Already read today. You can look again tomorrow.",
+        "running": "A look is already under way. Open this page again in a minute.",
+        "tries": "That was today’s last try. Look again tomorrow.",
+        "budget": "Today’s looks are used up. Look again tomorrow.",
+        "error": "The last look didn’t work. Press the button to try again."
+      },
+      "missing": {
+        "trade": "Say what kind of business you have in <a>your profile</a> first.",
+        "country": "Say which countries you sell to in <a>your profile</a> first."
+      },
+      "own": "Best among your own posts on {platform}: {format}.",
+      "format": {
+        "reel": "videos",
+        "photo": "photos",
+        "text": "text posts"
+      },
+      "tiktok": "To look for yourself, open <a>TikTok Creative Center</a>."
     },
     "patterns": {
       "problem": "Problem",
@@ -8540,7 +8680,9 @@
       "prices": "prices {text}",
       "strong": "strong at {text}",
       "weak": "weak at {text}",
-      "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}"
+      "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}",
+      "dated": "{day}: {text}",
+      "market": "{state, select, rising {On the rise} fading {Fading} other {Seen}}, {day}: {text}"
     }
   },
   "site": {
@@ -9192,8 +9334,6 @@
       "titleOn": "Answering calls on {number}",
       "what": "The line says first that it is ScaleX's automated assistant. It uses only the answers you approved, and never books, promises or refunds anything. When it doesn't know, it takes a message or puts the caller through to you. Callers hear that the call is transcribed before anything is, and no audio is kept.",
       "whatRecorded": "The line says first that it is ScaleX's automated assistant. It uses only the answers you approved, and never books, promises or refunds anything. When it doesn't know, it takes a message or puts the caller through to you. Callers hear that the call is recorded and transcribed before any of it is.",
-      "needsKeys": "To answer calls, ScaleX needs a Twilio account and a Twilio number. Add these settings on the server, then come back here:",
-      "setUp": "In Twilio, set this number's “A call comes in” webhook to the first address and its call status callback to the second, both as HTTP POST.",
       "turnOn": "Answer calls on {number}",
       "turnOff": "Stop answering",
       "handoverLabel": "Put callers who ask for a person through to",
@@ -9228,12 +9368,12 @@
         "explain": "When recording is on, callers are told the call is recorded before any audio is kept. Each recording is kept for {days, plural, one {# day} other {# days}}, then deleted for good, and erasing a call or a contact erases its recording too. Only an owner can listen to them.",
         "stopsOnTransfer": "When a call is put through to you, recording stops first, so whoever answers is never recorded.",
         "changed": "Last switched {when}.",
-        "needsSetup": "Recording can't be switched on on this server yet. It needs these settings:",
         "turnOn": "Record calls",
         "turnOff": "Stop recording calls",
         "listen": "Recording of the call",
         "kept": "Recorded · kept until {date}",
-        "notKept": "Recorded · the recording isn't available"
+        "notKept": "Recorded · the recording isn't available",
+        "notYet": "Recording calls isn't available yet."
       },
       "notice": {
         "on": "The phone line is answering.",
@@ -9254,7 +9394,7 @@
         "signIn": "Sign in to change the phone line.",
         "action": "That isn't something the phone line can do."
       },
-      "notSetUp": "Not set up yet."
+      "notSetUp": "Not available yet. ScaleX can't take calls for you here."
     },
     "viz": {
       "byStanding": "Tickets by where they stand",
@@ -9808,7 +9948,9 @@
       "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers.",
       "summaryEmail": "The week''s summary was sent to you by email.",
       "summaryWhatsapp": "The week''s summary was sent to you on WhatsApp.",
-      "summaryBoth": "The week''s summary was sent to you by email and on WhatsApp."
+      "summaryBoth": "The week''s summary was sent to you by email and on WhatsApp.",
+      "askedAgainOne": "{count} post for {platform} needs approving again: the sign-in it was approved for isn''t used any more.",
+      "askedAgain": "{count} posts for {platform} need approving again: the sign-in they were approved for isn''t used any more."
     },
     "found": {
       "none": "no prices on them",
@@ -9838,7 +9980,11 @@
       "resumedChange": "{label} is reconnected. {count} ad change goes out on the next run, through every check again.",
       "pausedPosts": "{label} paused itself. {why} {count} posts are waiting for the reconnect.",
       "resumedPosts": "{label} is reconnected. {count} posts are back in the queue and go out on the next run, through every check again.",
-      "resumedChanges": "{label} is reconnected. {count} ad changes go out on the next run, through every check again."
+      "resumedChanges": "{label} is reconnected. {count} ad changes go out on the next run, through every check again.",
+      "resumedShopChange": "{label} is reconnected. {count} shop change goes out on the next run, through every check again.",
+      "resumedShopChanges": "{label} is reconnected. {count} shop changes go out on the next run, through every check again.",
+      "resumed": "{label} is reconnected.",
+      "resumedOnePost": "{label} is reconnected. {count} post is back in the queue and goes out on the next run, through every check again."
     }
   },
   "queueWords": {
@@ -10813,7 +10959,7 @@
     "noEmailWhy": {
       "read": "The checkout had no customer email: a draft order, or one made by an app.",
       "notGranted": "Shopify only says who left a cart to an app that may read your customers. Add read_customers to the app in Shopify's Dev Dashboard, release it, and connect again.",
-      "refused": "The app has read_customers, but Shopify still withheld customer details. In the app's Dev Dashboard, allow access to customer data (email), release it, and the next sync matches carts.",
+      "refused": "The app has read_customers, but Shopify still withheld customer details. In the app's Dev Dashboard, allow access to customer data (email), release it, and the next read matches carts.",
       "unknown": "Shopify only says who left a cart to an app that may read your customers (read_customers)."
     },
     "checkout": {
@@ -11576,7 +11722,7 @@
   "reviewsWords": {
     "googleRead": {
       "ok": "Read without trouble.",
-      "auth": "Google no longer accepts ScaleX's access, so reviews aren't being read. Revoke it here and connect again.",
+      "auth": "Google no longer accepts ScaleX's access, so reviews aren't being read. Connect it again on Connected platforms.",
       "permission": "Google says ScaleX isn't allowed to read this Business Profile any more. Check that your Google account still manages it.",
       "quota": "Google asked ScaleX to slow down. ScaleX tries again on its next daily read.",
       "unavailable": "Google didn't answer. ScaleX tries again on its next daily read.",
@@ -12224,8 +12370,10 @@
         "unreadable": "the stored Google access couldn't be read",
         "noSuchBusiness": "no such business on this account",
         "neverWrites": "ScaleX never writes to Google Business Profile: this permission is used only to read reviews.",
-        "authLost": "Google no longer accepts ScaleX's access. Revoke it and connect again to keep reading reviews.",
-        "didntFinish": "Google didn't finish: {reason}"
+        "authLost": "Google no longer accepts ScaleX's access. Connect it again to keep reading reviews.",
+        "didntFinish": "Google didn't finish: {reason}",
+        "accessEnded": "Google no longer accepts ScaleX's access.",
+        "notManaged": "Google didn't let ScaleX read your reviews. Check that your Google account still manages this business."
       },
       "metaCred": {
         "oneLine": "{provider}: paste the access token all on one line",
@@ -12276,7 +12424,7 @@
         "busy": "{provider}: still rate limited or unavailable after {attempts} attempts",
         "stripeFullAccess": "that is a full-access secret key, which can move money. Create another secret key in Stripe with custom permissions instead",
         "stripePublishable": "that is a publishable key, which cannot read payments. Create a secret key in Stripe with custom permissions instead",
-        "stripeNotRestricted": "that doesn't look like a Stripe key with custom permissions. They start with rk_test_ or rk_live_",
+        "stripeNotRestricted": "that doesn't look like a Stripe key with custom permissions. They start with rk_live_",
         "stripeRejected": "{provider}: that key was not accepted. It may be mistyped, revoked, or expired",
         "keyMissing": "{provider}: the key is missing a read permission",
         "stripeMissingSaid": "{provider}: the key is missing a read permission. Stripe says: {message}",
@@ -12340,7 +12488,11 @@
         "accessEnded": "{provider}: the permission you gave ScaleX has ended. Connect it again and sign in",
         "renewalUnavailable": "{provider}: ScaleX couldn't renew its access just now",
         "gaSignedInCantRead": "{provider}: the Google account you signed in with can't read property {property} any more",
-        "scSignedInCantRead": "{provider}: the Google account you signed in with can't read {site} any more"
+        "scSignedInCantRead": "{provider}: the Google account you signed in with can't read {site} any more",
+        "stripeSandbox": "{provider}: that key is from Stripe's sandbox, where payments are made up. Switch Stripe to your live account and create the key there",
+        "shopifyExtraNow": "{provider}: the app may do more than ScaleX allows. In its Versions, remove {extra} from Scopes, choose Release, then press Read now",
+        "wooWebPage": "{provider}: the store answered with a web page, not with orders. Check the address and that the site is open. In WordPress, under Settings, then Permalinks, choose anything but Plain",
+        "wooMoved": "{provider}: the store sends ScaleX on to {address}. Enter that as the store address"
       },
       "posting": {
         "tiktokAuth": "TikTok no longer accepts ScaleX''s sign-in. Reconnect TikTok on Connected platforms.",
@@ -12375,6 +12527,161 @@
         "shopItems": "ScaleX may create a bundle you approved and mark down an item you approved, by at most half and never below its cost. Each one can be undone from ScaleX.",
         "shopPages": "ScaleX may change the words on one of your store's pages after you approve the exact change, and checks the page still loads afterwards.",
         "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything."
+      },
+      "tiktokAds": {
+        "auth": "TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.",
+        "permission": "TikTok says ScaleX's access can't do that on this ad account. Disconnect TikTok Ads, then connect it again and allow everything listed."
+      },
+      "emailNotReady": "Campaign email isn't available in ScaleX yet. Nothing was changed.",
+      "shop": {
+        "notAccepted": "Shopify didn't accept ScaleX's store-changes app. Check the app is installed on the store, then reconnect it on Connected platforms. Nothing was changed.",
+        "stopped": "Shopify stopped accepting ScaleX's store-changes app. Reconnect it on Connected platforms; nothing was changed."
+      },
+      "bank": {
+        "tooLarge": "that file is too large for one import: split it",
+        "currency": "say which currency the account is in (three letters)",
+        "rows": "the file needs a header row and one row",
+        "tooManyRows": "one import takes up to {max} rows: split the file",
+        "noDate": "no date column found: the header needs a date (date, booking date)",
+        "noBalance": "no balance column found: the statement needs the running balance after each row (balance, running balance). A file of amounts alone can't say what was in the account.",
+        "bothOrders": "the dates in this file are written both day-first and month-first",
+        "decimalAmbiguous": "amounts like {amount} could be one thousand two hundred or one point two: say whether the dot or the comma separates thousands",
+        "decimalBoth": "the amounts in this file are written both ways ({comma} and {dot}), so I can't read them",
+        "decimalContradicts": "you said which mark separates thousands, but the file has amounts that only read the other way",
+        "dates": "dates like {sample} can be read two ways: say whether the day or the month comes first",
+        "nothingRead": "no row in the file could be read: nothing was imported",
+        "notInOrder": "the rows aren't in date order, so I can't tell which balance closed each day: export the statement sorted by date",
+        "disagree": "the rows of that one day disagree and the file can't say which came last: nothing was imported",
+        "throughDay": "the day the statement runs to must be a day, like {sample}",
+        "rowsAfter": "the statement has rows after the day you said it runs to",
+        "future": "a statement can't run past today",
+        "tooManyDays": "one import covers up to {max} days: split the statement",
+        "notRecorded": "the import could not be recorded",
+        "noProfile": "this account has no business profile yet",
+        "needed": "the file and its currency are needed",
+        "signIn": "importing needs you signed in",
+        "mySide": "something went wrong on my side"
+      },
+      "tail": {
+        "sent": "Nothing was sent.",
+        "sentTikTok": "Nothing was sent to TikTok.",
+        "published": "Nothing was published.",
+        "created": "Nothing was created.",
+        "again": "It needs approving again.",
+        "sentAgain": "Nothing was sent; it needs approving again.",
+        "createdAgain": "Nothing was created; it needs approving again.",
+        "sentNext": "Nothing was sent; it goes out on the next run.",
+        "next": "It goes out on the next run.",
+        "onlyMe": "Choose \"Only me\" on Content and approve it again.",
+        "onPage": "Delete it on the Page."
+      },
+      "post": {
+        "stopped": "The run stopped before anything was sent.",
+        "stoppedMeta": "The run stopped before anything was sent to Meta.",
+        "stopOn": "The emergency stop came on before this went out. Nothing was published; it goes out after you resume.",
+        "stopChange": "The emergency stop came on before this change was sent. Nothing was changed; it goes ahead after you resume.",
+        "mayPage": "I may have posted this: check the Page. Meta didn''t confirm it, and I won''t post it again.",
+        "mayInstagram": "I may have posted this: check the Instagram account. Meta didn''t confirm it, and I won''t post it again.",
+        "mayPageService": "I may have posted this: check the Page. The posting service didn''t confirm it, and I won''t post it again.",
+        "mayInstagramService": "I may have posted this: check the Instagram account. The posting service didn''t confirm it, and I won''t post it again.",
+        "mayTikTok": "I may have posted this: check TikTok. TikTok didn''t confirm it, and I won''t post it again.",
+        "stillGoing": "{platform} is still working on this post. ScaleX reads it again on its next run and doesn''t post it twice.",
+        "stillTikTok": "TikTok is still processing this post. I''ll check again on the next run, and I won''t post it again.",
+        "busy": "The posting service isn''t taking posts right now. Nothing was sent; it goes out on a later run.",
+        "team": "This post is waiting. ScaleX has to fix something on its side first. We''ve been told, and it goes out after that.",
+        "takenBack": "ScaleX took this back before it went out, because you pressed stop or disconnected {platform}. It isn''t on {platform}. To post it, plan it again.",
+        "takenBackShort": "This was taken back before it went out. It isn''t on {platform}.",
+        "neverReached": "The post never reached the posting service.",
+        "otherAccount": "You approved this for a different {platform} account than the one connected now.",
+        "restricted": "{platform} has limited this account, so it takes no posts from any app. Open {platform} to see why, then plan this again.",
+        "duplicate": "The same words are already on {platform}, or on their way there, so this wasn''t sent. Change the words and approve it again.",
+        "notTaken": "{platform}''s posting service didn''t take this post as it stands. Nothing was sent. Change the picture, the video or the words, then approve it again.",
+        "failedContent": "{platform} didn''t take the picture, the video or the words as they are. It isn''t posted. Change them, then approve it again.",
+        "failedRules": "{platform} turned this post down under its own rules. It isn''t posted.",
+        "failedRejected": "{platform} turned this post down. It isn''t posted. Change the picture, the video or the words, then approve it again.",
+        "failedAccount": "{platform} says something about the account has to be put right first. It isn''t posted. Open {platform} to see what it asks, then plan this again.",
+        "failedLimit": "{platform} takes no more posts from this account for now. It isn''t posted. Plan it for another day.",
+        "failedNoAnswer": "{platform} didn''t answer the posting service in time. It isn''t posted. Plan it again.",
+        "notConnected": "{platform} isn''t connected. Sign in on Connected platforms; nothing was sent.",
+        "waitsSignIn": "{platform} waits for a new sign-in. Sign in again on Connected platforms; nothing was sent.",
+        "linkBeside": "The link for this post isn''t in its words, and it can''t be sent beside them this way. Nothing was sent. Put the link in the words and approve it again.",
+        "needsMedia": "Instagram needs a picture or a video, and this item has none.",
+        "needsVideo": "TikTok needs a video, and this item has none.",
+        "captionLong": "{platform} captions stop at {max} characters, and this one is longer.",
+        "postLong": "{platform} posts stop at {max} characters, and this one is longer.",
+        "fileKind": "{platform} doesn''t take this kind of file.",
+        "fileType": "Instagram can''t take this file type.",
+        "png": "Instagram takes JPEG images only, and this one is a PNG.",
+        "howMany": "Instagram takes one to ten images or videos.",
+        "notAsApproved": "What would go out isn''t what you approved: the caption or the media changed after you approved it.",
+        "notAsApprovedTikTok": "What would go out isn''t what you approved: the caption, the video or the TikTok settings changed after you approved it.",
+        "container": "Instagram didn''t create a container for the post.",
+        "process": "Instagram couldn''t process the media ({state}).",
+        "processSlow": "Instagram was still processing the media when ScaleX stopped waiting.",
+        "reelOpen": "Facebook didn''t open an upload for the Reel.",
+        "reelTake": "Facebook didn''t take the Reel''s upload.",
+        "pageToken": "No Page token could be had for Page {page}. Reconnect Meta publishing on Connected platforms.",
+        "usedPage": "Meta says this Page has used {percent}% of its limit for now.",
+        "usedAccount": "Meta says this account has used {percent}% of its limit for now.",
+        "perDay": "Instagram''s limit of {max} posts a day through the API is used up for this account.",
+        "metaNoAnswer": "Meta kept failing to answer, so nothing was published.",
+        "metaSlow": "Meta kept asking ScaleX to slow down, so nothing was published.",
+        "ourSide": "Something went wrong on ScaleX''s side before anything was sent.",
+        "pausedPost": "I couldn''t post: the connection expired. Reconnect and I''ll pick up where I left off.",
+        "pausedAd": "I couldn''t change the ad: the connection expired. Reconnect and I''ll pick up where I left off.",
+        "instagramNotSignedIn": "Instagram isn''t signed in. Sign in with Instagram on Connected platforms; nothing was sent.",
+        "metaNotConnected": "Meta publishing isn''t connected. Connect it on Connected platforms; nothing was sent.",
+        "tiktokNotConnected": "TikTok posting isn''t connected. Connect it on Connected platforms; nothing was sent.",
+        "noDelete": "Instagram doesn''t let ScaleX delete a post made this way: delete it in the Instagram app.",
+        "cantTakeDown": "ScaleX can''t take this post down from Instagram. Delete it in the Instagram app.",
+        "pageSignInGone": "ScaleX can''t take this post down any more: the sign-in it went out with was disconnected. Delete it on the Page.",
+        "noDeleteTikTok": "TikTok doesn''t let apps delete a post, so ScaleX can''t take this down. Delete it in the TikTok app if you want it gone.",
+        "noId": "ScaleX has no id for this post at the posting service.",
+        "goneAtService": "The posting service no longer has this post.",
+        "notDown": "Facebook didn''t take this post down.",
+        "downUnknown": "Facebook hasn''t said yet whether the post is down. Press Withdraw again to see.",
+        "downNoAnswer": "The posting service didn''t answer, so the post is still up. Press Withdraw again, or delete it on the Page.",
+        "checkPage": "Meta didn''t confirm the deletion: check the Page.",
+        "checkInstagram": "Meta didn''t confirm the deletion: check the Instagram account.",
+        "late": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
+        "noSettings": "Choose who can see this on TikTok first, on Content.",
+        "tiktokSlow": "TikTok asked ScaleX to slow down.",
+        "tiktokDay": "TikTok''s daily limit on posts for this account is used up.",
+        "tiktokDayReached": "TikTok''s daily limit on posts for this account was reached.",
+        "tiktokApp": "TikTok''s daily limit on accounts ScaleX''s app may post for is used up.",
+        "tiktokBanned": "TikTok says this account can''t post right now.",
+        "tiktokPrivate": "TikTok only lets ScaleX post privately (only you can see it) until it has audited ScaleX''s app.",
+        "tiktokPrivacy": "TikTok no longer offers the privacy you chose for this account. Choose it again on Content.",
+        "tiktokInvalid": "TikTok refused the request as it was sent.",
+        "tiktokNoAnswer": "TikTok didn''t answer properly.",
+        "tiktokRefused": "TikTok refused with {reason}.",
+        "tiktokFormat": "TikTok couldn''t read the video''s format.",
+        "tiktokLength": "The video is longer or shorter than TikTok allows for this account.",
+        "tiktokFrames": "TikTok doesn''t take the video''s frame rate.",
+        "tiktokSize": "TikTok doesn''t take the video''s picture size.",
+        "tiktokInternal": "TikTok had a problem of its own.",
+        "tiktokFetch": "TikTok couldn''t fetch the video.",
+        "cancelled": "The post was cancelled.",
+        "tiktokTaken": "The TikTok account took ScaleX''s access away while it was posting.",
+        "tiktokCaption": "TikTok flagged the caption.",
+        "tiktokFlagged": "TikTok flagged the post.",
+        "tiktokFailed": "TikTok said it failed.",
+        "tiktokFailedWhy": "TikTok said it failed ({reason}).",
+        "tiktokStart": "TikTok didn''t answer when ScaleX started the post.",
+        "tiktokPlace": "TikTok''s answer had no place to upload to.",
+        "tiktokUploads": "TikTok kept refusing the upload.",
+        "tiktokUpload": "TikTok refused the upload (status {status}).",
+        "noTikTokVideo": "This item has no video TikTok can take.",
+        "videoUnread": "ScaleX couldn''t read the video from its own storage, or it is larger than ScaleX uploads to TikTok.",
+        "videoEmpty": "The video is empty.",
+        "adNeedsPage": "An ad runs as your Facebook Page, and none is connected. Connect Facebook on Connected platforms first.",
+        "adPageNeedsFixing": "An ad runs as your Facebook Page, and that connection needs fixing. Fix Facebook on Connected platforms first.",
+        "adOwnSignIn": "An ad needs one post on your Facebook Page first. Publish one with ScaleX, or connect Facebook without Zernio on Connected platforms.",
+        "adPageRefused": "Meta didn''t let this ad run as your Facebook Page. Nothing was created. On Connected platforms, open Facebook, press Connect without Zernio and sign in there. Then make the ad again.",
+        "adOtherPage": "Facebook is connected to a different Page or Instagram account than the one you approved this ad for.",
+        "instagramNeedsFixing": "Instagram''s sign-in needs fixing. Sign in again on Connected platforms; nothing was sent.",
+        "metaNeedsFixing": "Meta publishing needs fixing. Reconnect it on Connected platforms; nothing was sent.",
+        "tiktokIs": "The TikTok connection needs fixing. Reconnect it on Connected platforms; nothing was sent."
       }
     },
     "bookings": {
@@ -12533,7 +12840,7 @@
       "no_mode_decision": "There's no decision yet on how I work with your business, so nothing sends.",
       "watching": "I'm watching your business, not changing it, so nothing sends until the watch ends.",
       "labelled_undoable": "This campaign was approved as something that could be undone, and a sent email can't be recalled. Decline it in the queue and propose it again.",
-      "not_connected": "Campaign email isn't connected. Grant it on Connected platforms first.",
+      "not_connected": "Campaign email isn't connected. Connect it on Connected platforms first.",
       "outbound_off": "Your own answer on customer consent was \"no consent\", so outbound email is off until your data says otherwise.",
       "email_not_set_up": "Email isn't set up yet: ScaleX's sending key or its public web address is missing, so there's nowhere for an unsubscribe link to point.",
       "no_draft": "There's no email drafted for this campaign yet.",
@@ -12543,7 +12850,7 @@
       "law_review_missing": "Nobody has reviewed the email-law rules against current law yet, so no campaign sends.",
       "law_review_stale": "The email-law rules changed after their last review ({date}), so that review no longer covers them and no campaign sends until they are reviewed again.",
       "first_campaign_unreviewed": "This is your first campaign, so a person at ScaleX reads it before it goes out. Campaigns share ScaleX's sending address, and this keeps it trusted for everyone. It sends once that review is recorded.",
-      "real_sends_off": "{label} is switched off until the two-week unattended test completes. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
+      "real_sends_off": "{label} is switched off for now. Nothing was sent; this stays approved. It goes out on the first run after it is switched on.",
       "real_sends_label": "Campaign email",
       "list_lapsed": "This list is more than a week old, so it isn't sent. Anyone still due is on today's list.",
       "ladder_off": "Lex only watches campaign email for now. Raise it on What Lex may do first."
@@ -14173,9 +14480,10 @@
       "window": "{minutes} min",
       "windowGroup": "Window",
       "notConnected": "Connect Google Analytics to see visitors here.",
-      "paused": "Google Analytics is paused",
+      "paused": "Google Analytics needs fixing",
       "unavailable": "Google Analytics didn't answer just now. Trying again in half a minute.",
       "connect": "Connect",
+      "fix": "Fix",
       "summary": "{now} on your site now; {base} at {time}.",
       "caption": "People on your site, minute by minute",
       "colTime": "Time",
@@ -14210,7 +14518,7 @@
     },
     "needs": {
       "empty": "Nothing needs you.",
-      "paused": "{count, plural, one {# connection is paused.} other {# connections are paused.}}",
+      "fixing": "{count, plural, one {# connection needs fixing.} other {# connections need fixing.}}",
       "all": "{count, plural, one {See # decision} other {See all # decisions}}"
     },
     "feed": {
@@ -14864,6 +15172,24 @@
     "lede": "Lex drafts the work. You approve it.",
     "waiting": "{count, plural, one {# waiting for you} other {# waiting for you}}",
     "unanswered": "{count, plural, one {# waiting for an answer} other {# waiting for an answer}}",
+    "missing": {
+      "title": "Missing something?",
+      "line": "Say what you need. The answer comes here, with a price if it costs extra.",
+      "label": "What should ScaleX do?",
+      "send": "Send",
+      "sent": "Sent. The answer will be here.",
+      "full": "Your earlier requests still wait for an answer. Send this one after that.",
+      "failed": "That didn't go through. Try again.",
+      "looking": "Waiting for our answer",
+      "once": "{price} once",
+      "month": "{price} a month",
+      "yes": "Yes, build it",
+      "no": "No, thanks",
+      "ownerOnly": "An owner of the business can say yes.",
+      "agreed": "Agreed. Nothing has been charged.",
+      "declined": "Turned down",
+      "unread": "What you asked for before couldn't be read."
+    },
     "tools": {
       "plan": {
         "line": "Who first, with what, where and for how much, for the next four weeks.",
@@ -15006,12 +15332,7 @@
       "connect": "Change what’s connected",
       "mode": "Change how Lex works"
     },
-    "steps": "Set-up steps",
-    "wanted": {
-      "connected": "Connected",
-      "to_connect": "Not connected",
-      "not_yet": "ScaleX can't connect this one yet"
-    }
+    "steps": "Set-up steps"
   },
   "warningStop": {
     "meta": "Warning emails · ScaleX",

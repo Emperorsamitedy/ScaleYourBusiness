@@ -280,7 +280,7 @@ export const CHANGE_CATALOGUE: readonly CatalogueEntry[] = [
     signed_in: true,
     role_action: "connections.manage",
     cues: [
-      /\b(connect|disconnect|reconnect|unplug|plug in|link|unlink|hook up)\b[^.?!]{0,30}\b(stripe|shopify|square|woo\s?commerce|google analytics|ga4|analytics|search console|meta|facebook|instagram|till|account|shop)\b/i,
+      /\b(connect|disconnect|reconnect|unplug|plug in|link|unlink|hook up)\b[^.?!]{0,30}\b(stripe|shopify|square|woo\s?commerce|google analytics|ga4|analytics|search console|meta|facebook|instagram|tik\s?tok|google (?:ads|business|my business)|till|account|shop)\b/i,
       /\b(connections?|connected platforms?)\b/i,
     ],
     note: "Connecting an account needs your own login with that provider, so this one is yours to do: it takes a minute.",

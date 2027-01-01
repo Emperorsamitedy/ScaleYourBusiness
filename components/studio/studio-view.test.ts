@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { trFor } from "../../lib/i18n/server-tr";
 import { WAITING_FOR_LABEL } from "../../lib/content/candidates";
 import { adLibraryCoverage } from "../../lib/research/ad-library";
+import type { MarketSeen } from "../../lib/research/market";
 import { NICHE_CAVEATS } from "../../lib/research/niche";
 import de from "../../messages/de-DE.json";
 import en from "../../messages/en.json";
@@ -17,7 +18,10 @@ import {
   anyMaking,
   canPick,
   candidateStateWord,
+  countryWord,
   forBrief,
+  movingGroups,
+  movingNote,
   parseTerms,
   researchNotice,
   runningWords,
@@ -33,6 +37,39 @@ import {
   nicheWhy,
   videoWhy,
 } from "./studio-view";
+
+describe("what is moving now (TASKS-TEDI 160)", () => {
+  const item = (id: string, direction: MarketSeen["direction"], scope: MarketSeen["scope"]) =>
+    ({ id, direction, scope }) as MarketSeen;
+
+  it("groups rising, fading, then the rest, and leaves an empty group out", () => {
+    const items = [item("1", "seen", "trade"), item("2", "rising", "general")];
+    expect(movingGroups(items).map((g) => g.direction)).toEqual(["rising", "seen"]);
+    expect(movingGroups([])).toEqual([]);
+  });
+
+  it("says when nothing was looked for, nothing was found, and nothing was for the trade", () => {
+    const read_at = "2026-12-28T07:20:00Z";
+    const old = { nothing_new: false };
+    expect(movingNote({ ...old, read_at: null, items: [] })).toBe("first");
+    expect(movingNote({ ...old, read_at, items: [] })).toBe("nothing");
+    expect(movingNote({ ...old, read_at, items: [item("1", "seen", "general")] })).toBe("general");
+    expect(movingNote({ ...old, read_at, items: [item("1", "seen", "trade")] })).toBe("found");
+    expect(movingNote({ nothing_new: true, read_at, items: [item("1", "seen", "trade")] })).toBe(
+      "older",
+    );
+    expect(countryWord("HU")).toBe("Hungary");
+  });
+
+  it("promises nothing: no viral, proven or guaranteed, in any language", () => {
+    const promise =
+      /viral|virál|vírus|вирус|proven|bewährt|bizonyított|guarant|garant|гарант|爆款|病毒/i;
+    expect(promise.test("Viral in Hungary")).toBe(true);
+    for (const [locale, m] of Object.entries({ en, hu, de, es, fr, ru, zh })) {
+      expect(JSON.stringify([m.studio.moving, m.content.moving]), locale).not.toMatch(promise);
+    }
+  });
+});
 
 describe("the creative studio's words", () => {
   it("opens on the question, and heads the ads with how they are ranked, never as results", () => {

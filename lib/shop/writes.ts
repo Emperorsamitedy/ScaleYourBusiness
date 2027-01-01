@@ -21,6 +21,7 @@ import { businessProfiles, executions, watchActivity } from "../../db/schema";
 import { parseShopifyCredential } from "../connectors/providers/shopify";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import type { DispatchPlan } from "../execution/due";
+import { pauseExecutionConnection } from "../execution/pause";
 import type { ShopifyWriteBackend } from "../execution/providers/shopify";
 import type { ProposalRow } from "../proposals/service";
 import { CLEARANCE } from "../stock/options";
@@ -69,6 +70,15 @@ export function dbShopifyWriteBackend(): ShopifyWriteBackend {
       await db
         .insert(watchActivity)
         .values({ profile_id: profileId, kind: "shop_changed", detail, meta });
+    },
+
+    async paused(accountId, reason) {
+      await pauseExecutionConnection({
+        accountId,
+        provider: "shopify_write",
+        failure: { owner_sentence: reason, code: null },
+        source: "shop_change",
+      });
     },
   };
 }

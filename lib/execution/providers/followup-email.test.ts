@@ -178,7 +178,7 @@ describe("P5-16b — the provider", () => {
     const refusal = await p.preflight!("send_followup", params, ctx());
     expect(refusal?.code).toBe("deferred");
     expect(refusal?.message.startsWith(FOLLOWUP_HELD)).toBe(true);
-    expect(refusal?.message).toMatch(/two-week unattended test/);
+    expect(refusal?.message).toContain("Real sending is switched off for now.");
     await expect(p.execute("send_followup", params, ctx())).rejects.toThrow(/Nothing was sent/);
     expect(backend.rows).toEqual([]);
   });

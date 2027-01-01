@@ -545,6 +545,19 @@
   white-space: normal;
   overflow-wrap: break-word;
 }
+/* A long name keeps its words whole; the words beside it go under it instead
+   (German: "Verbundene Plattformen" with "3 zu beheben"). */
+:is(.sx-rail, .sx-side) .sx-item:has(> .is-needed) {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+:is(.sx-rail, .sx-side) .sx-item:has(> .is-needed) > .sx-item-label {
+  flex: 1 1 0;
+  min-width: min-content;
+}
+:is(.sx-rail, .sx-side) .sx-item > .is-needed {
+  margin-left: auto;
+}
 .sx-item-count {
   flex: none;
   font-family: var(--f-fig);
@@ -767,6 +780,9 @@
     font-size: 14px;
     border: 1px solid var(--desk-rule);
     border-radius: var(--r-pill);
+  }
+  .sx-side .sx-item:has(> .is-needed) {
+    flex-wrap: nowrap;
   }
   .sx-side .sx-item-label {
     padding: 0;

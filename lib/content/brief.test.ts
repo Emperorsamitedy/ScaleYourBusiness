@@ -32,8 +32,9 @@ import {
   proposals,
   users,
   utterances,
+  watchActivity,
 } from "../../db/schema";
-import { addCompetitor } from "../competitors/service";
+import { WATCH_KIND_CHANGE, addCompetitor } from "../competitors/service";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
@@ -74,6 +75,7 @@ import {
   statedIn,
   writeBrief,
 } from "./brief";
+import { marketLine } from "./market-source";
 import { borrowedIndex } from "./overlap";
 import { produceFromProposal } from "./produce";
 import { openSlot } from "./slot";
@@ -297,6 +299,59 @@ describe("D110 — a real idea, and hooks that differ", () => {
     b.hooks[0] = { ...b.hooks[0]!, cites: ["A1"] };
     expect(reasonsOf(checkBrief(b, SOURCES, BORROWED, []))).toEqual([
       "hook 1 rests only on another business: cite at least one F, D, V or P source",
+    ]);
+  });
+
+  it("TEDI 160: a market line can shape an idea, never carry a claim, a wording or a hook of its own", () => {
+    const line = "short kitchen films with the sound of frying up close";
+    const market = (state: "rising" | "fading"): BriefSource[] => [
+      ...SOURCES,
+      {
+        id: "M1",
+        kind: "market",
+        ref: "market:x",
+        text: marketLine({
+          id: "x",
+          line: `${line}, 40% more`,
+          name: "x",
+          how: line,
+          state,
+          read_on: "2026-12-28",
+        }),
+      },
+    ];
+    const index = borrowedIndex([{ ref: "market:x", text: line }]);
+    const citing = (cites: string[], more: object = {}) => {
+      const b = valid();
+      b.hooks[0] = { ...b.hooks[0]!, cites, ...more };
+      return b;
+    };
+    // Beside the business's own fact it passes; alone it carries nothing.
+    expect(checkBrief(citing(["M1", "F1"]), market("rising"), index, []).ok).toBe(true);
+    expect(reasonsOf(checkBrief(citing(["M1"]), market("rising"), index, []))).toEqual([
+      "hook 1 rests only on another business: cite at least one F, D, V or P source",
+    ]);
+    expect(reasonsOf(checkBrief(citing(["M1", "F1"]), market("fading"), index, []))).toEqual([
+      "hook 1 builds on M1, which is fading: find another idea",
+    ]);
+    const inShot = valid();
+    const [first, ...others] = inShot.hooks[0]!.shots;
+    inShot.hooks[0] = {
+      ...inShot.hooks[0]!,
+      shots: [{ ...first!, cites: ["M1", "F1"] }, ...others],
+    };
+    expect(reasonsOf(checkBrief(inShot, market("fading"), index, []))).toEqual([
+      "shot 1 of hook 1 builds on M1, which is fading: find another idea",
+    ]);
+    // Its figure is not the business's, and its words are not the owner's.
+    expect(statedIn(market("rising"), new Set(["M1", "F1"]))).toEqual(["offers.x.name = Mug"]);
+    const figure = citing(["M1", "F1"], { caption: "Now 40% more. Come and see." });
+    expect(reasonsOf(checkBrief(figure, market("rising"), index, [])).join()).toMatch(
+      /says "40%", which no source it cites states/,
+    );
+    const words = citing(["M1", "F1"], { caption: `We love ${line}.` });
+    expect(reasonsOf(checkBrief(words, market("rising"), index, []))).toEqual([
+      `the caption of hook 1 repeats "${line}" from a line about the market (M1): say it in the owner's own words`,
     ]);
   });
 
@@ -579,6 +634,103 @@ describe("P3-51 — the model sees only what it is given", () => {
     expect(user).toMatch(/gives no results figures/);
     // The full bodies do feed the copy check.
     expect(g.borrowed.some((b) => b.text.includes("Watch one take shape"))).toBe(true);
+  });
+});
+
+describe("TASKS-TEDI 160 — what a brief knows besides the business", () => {
+  it("sees the day, what is coming, competitors' changes, the market and the rules that fit", async () => {
+    const s = await studio();
+    const [rival] = await db
+      .select({ id: competitors.id })
+      .from(competitors)
+      .where(eq(competitors.profile_id, s.profile_id));
+    const now = new Date("2026-12-20T10:00:00.000Z");
+    const change = (at: string, detail: string, competitor_id: string) => ({
+      profile_id: s.profile_id,
+      at,
+      kind: WATCH_KIND_CHANGE,
+      detail,
+      meta: { competitor_id },
+    });
+    await db
+      .insert(watchActivity)
+      .values([
+        change("2026-12-18T08:00:00.000Z", "Saltmarsh Pottery lowered its bowl to €20.", rival!.id),
+        change("2026-08-01T08:00:00.000Z", "Saltmarsh Pottery added a jug.", rival!.id),
+        change("2026-12-19T08:00:00.000Z", "Somebody else added a vase.", crypto.randomUUID()),
+      ]);
+    const item = (id: string, state: "rising" | "fading") => ({
+      id,
+      state,
+      line: `line ${id}`,
+      name: id,
+      how: `how ${id} goes`,
+      read_on: "2026-12-19",
+    });
+    const g = await gatherBriefSources(
+      s.profile_id,
+      {},
+      {
+        limitLlm: noLimits,
+        now,
+        market: async () => [item("old", "fading"), item("new", "rising")],
+      },
+    );
+    const user = renderBriefPrompt(g);
+    expect(user).toContain("TODAY: 2026-12-20");
+    expect(user).toContain("2026-12-25: Christmas Day (public holiday, IE)");
+    // The dated change of a competitor they track; not an old one, nor a stranger's.
+    expect(user).toMatch(/\[C\d+\] Seen 2026-12-18: Saltmarsh Pottery lowered its bowl to €20\./);
+    expect(user).not.toContain("added a jug");
+    expect(user).not.toContain("added a vase");
+    expect(user).toMatch(/\[M1\] Rising, read 2026-12-19: line new\n\[M2\] Fading/);
+    // What the thing is and what happens in it; never ScaleX's own words around them.
+    expect(g.borrowed).toContainEqual({
+      ref: "market:new",
+      text: "new. how new goes",
+      name: "new",
+    });
+    expect(user).toContain("WHAT IS KNOWN TO WORK");
+    expect(g.rules!.map((r) => r.id)).toContain("idea-exact-thing");
+    // None of the guidance is a source.
+    expect(g.sources.some((x) => x.text.includes("Christmas"))).toBe(false);
+  });
+
+  it("is written all the same when the market can't be read, and keeps which rules guided it", async () => {
+    const s = await studio();
+    const failed = vi.spyOn(console, "error").mockImplementation(() => {});
+    const llm = scriptedLlm([(u) => goodBrief(u)]);
+    const row = await writeBrief({
+      profileId: s.profile_id,
+      accountId: s.account_id,
+      campaign: {},
+      llm,
+      usage: freeUsage,
+      limitLlm: noLimits,
+      market: async () => {
+        throw new Error("no market today");
+      },
+    });
+    expect(failed.mock.calls.flat().join()).toContain("brief_extra_unread");
+    failed.mockRestore();
+    expect(llm.seen[0]).not.toContain("M — WHAT IS MOVING");
+    expect(briefReadOf(row).rules).toBeGreaterThan(5);
+    // A brief from before has none.
+    const before = { ...row.brief };
+    delete before["rules"];
+    expect(briefReadOf({ ...row, brief: before }).rules).toBe(0);
+  });
+
+  it("says how old the niche's ads are", () => {
+    const g = {
+      sources: SOURCES,
+      boundaries: [],
+      campaign: "Mugs",
+      today: "2026-12-20",
+      niche_read_on: "2026-12-01",
+    };
+    expect(renderBriefPrompt(g)).toContain("Read on 2026-12-01, 19 days ago.");
+    expect(renderBriefPrompt({ ...g, niche_read_on: null })).not.toContain("days ago");
   });
 });
 

@@ -15,8 +15,13 @@
 //      connected: the service is asked how the sign-in ended, and the account
 //      has to be in this business's own profile, opened for posting and
 //      figures and nothing else.
+//      A return that connects nothing takes the account off the service again.
 //   3. disconnect: the consent ends here at once; the account is then removed
 //      at the service, and asked for again daily until it says so.
+//   4. daily: every business that started a sign-in is looked at once more, and
+//      an account at the service that no connection here holds is removed. The
+//      service keeps its window open for hours, so one can end after ScaleX
+//      stopped waiting for it.
 //
 // Meta's window is opened by the service, so the app named in it is the
 // service's. The key, and who the team is there, never reach a screen or a log.
@@ -27,6 +32,7 @@ import { db } from "../../db";
 import { businessProfiles, connectAttempts, connections, decisionLog } from "../../db/schema";
 import { derivedKey } from "../core/derived-key";
 import { logSafeError } from "../core/log-safe";
+import { clearMark, marksUnder, setMark } from "../core/marks";
 import { secretMatches } from "../core/secret-compare";
 import type { PostingServiceEnv } from "../env";
 import {
@@ -49,6 +55,7 @@ import {
   accountTrouble,
   postingServiceClient,
 } from "../posting-service/client";
+import { teamTroubleOver, tellTeam } from "../posting-service/team";
 import type { ExecutionConnectionRow, PublicExecutionConnection } from "./connections";
 import {
   ExecutionConnectionError,
@@ -58,13 +65,14 @@ import {
   executionSecret,
 } from "./connections";
 import { CONSENT_WORD, consentWordMatches } from "./consent-word";
+import { NO_READBACK, lastReadbacks } from "./last-readbacks";
 import { proposeWaiting } from "./instagram-login";
 import { phraseHash } from "./meta-login";
 import { resumeAfterReconnect } from "./pause";
 import type { PostingServiceProviderId } from "./posting-service-route";
 import { SERVICE_PROVIDER } from "./posting-service-route";
 import type { PostingServiceCredential } from "./providers/posting-service";
-import { parsePostingServiceCredential } from "./providers/posting-service";
+import { parsePostingServiceCredential, serviceTargetId } from "./providers/posting-service";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
 export const POSTING_SERVICE_PATH = "/api/connections/posting-service";
@@ -103,8 +111,12 @@ export const POSTING_SERVICE_REASONS = [
   "no_pages",
   /** Part of what posting needs was refused, or more was given than asked. */
   "permissions",
+  /** Signed in again, but to another account than the one that is connected. */
+  "other_account",
   /** The platform or the service didn't connect the account. */
   "refused",
+  /** The service's plan, bill or key: only ScaleX's team can put it right. */
+  "team",
   /** The service can't be reached, or can't take sign-ins now. */
   "later",
   "internal",
@@ -197,6 +209,13 @@ interface Target {
   replaces: string | null;
 }
 
+/** A press whose state came back: whose it was, and what it opened at the service. */
+interface SpentPress {
+  account_id: string;
+  platform: ServicePlatform;
+  target: Target | null;
+}
+
 const nonceHash = (nonce: string): string => createHash("sha256").update(nonce).digest("hex");
 
 function mac(row: Pick<AttemptRow, "id" | "account_id" | "provider" | "nonce_hash">, body: string) {
@@ -241,6 +260,10 @@ async function claimPress(args: {
   userId: string | null;
   nonce: string | null | undefined;
   now: Date;
+  /** False when the person who came back may not give this permission. */
+  mayGrant: boolean;
+  /** The press is spent from here on, also when what follows refuses it. */
+  spent: (press: SpentPress) => void;
 }): Promise<{ platform: ServicePlatform; press: Press; target: Target }> {
   const [id, body, sig, ...rest] = (args.state ?? "").split(".");
   if (!id || !body || !sig || rest.length > 0 || !UUID.test(id)) {
@@ -262,11 +285,14 @@ async function claimPress(args: {
   if (taken === null) throw new PostingServiceLoginError("start_again", 400);
   const platform = SERVICE_PLATFORMS.find((p) => SERVICE_PROVIDER[p] === taken.provider);
   if (platform === undefined) throw new PostingServiceLoginError("start_again", 400);
+  const target = readTarget(taken.target);
+  args.spent({ account_id: taken.account_id, platform, target });
   if (args.accountId === null) throw new PostingServiceLoginError("signed_out", 401);
   const press = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as Press;
   if (taken.account_id !== args.accountId || press.user_id !== args.userId) {
     throw new PostingServiceLoginError("foreign", 403);
   }
+  if (!args.mayGrant) throw new PostingServiceLoginError("owner_only", 403);
   if (!args.nonce || !secretMatches(nonceHash(args.nonce), taken.nonce_hash)) {
     throw new PostingServiceLoginError("start_again", 400);
   }
@@ -274,7 +300,6 @@ async function claimPress(args: {
     throw new PostingServiceLoginError("start_again", 400);
   }
   if (press.word !== phraseHash(CONSENT_WORD)) throw new PostingServiceLoginError("word");
-  const target = readTarget(taken.target);
   if (target === null) throw new PostingServiceLoginError("start_again", 400);
   return { platform, press, target };
 }
@@ -303,12 +328,14 @@ export async function serviceProfileFor(
 export function reasonFor(error: unknown): PostingServiceReason {
   if (error instanceof PostingServiceLoginError) return error.reason;
   if (error instanceof PostingServiceError) {
+    if (error.kind === "team") return "team";
     return error.kind === "refused" || error.kind === "not_found" ? "refused" : "later";
   }
   return "internal";
 }
 
-async function ownSignIn(accountId: string, platform: ServicePlatform): Promise<boolean> {
+/** The business's own Meta or Instagram sign-in posts there: it always comes first. */
+export async function hasOwnSignIn(accountId: string, platform: ServicePlatform): Promise<boolean> {
   const { instagramLoginAssets, metaAssets } = await import("../content/publish");
   const meta = await metaAssets(accountId).catch(() => null);
   if (platform === "facebook") return meta !== null;
@@ -336,8 +363,24 @@ export async function postingServiceOpenFor(accountId: string): Promise<boolean>
   return postingServiceOpenToEveryone() || (await accountHasTestStore(accountId));
 }
 
+/** A sign-in was opened for this business, and when: what the daily look for leftovers goes by. */
+const STARTED = "posting_service_started:";
+
 /** Step 1, before any redirect. Returns the address to send the browser to and its cookie. */
-export async function startPostingServiceLogin(args: {
+export async function startPostingServiceLogin(
+  args: Parameters<typeof openSignIn>[0],
+): Promise<{ url: string; nonce: string }> {
+  try {
+    return await openSignIn(args);
+  } catch (error) {
+    if (error instanceof PostingServiceError && error.kind === "team") {
+      await tellTeam(args.accountId, error, args.now);
+    }
+    throw error;
+  }
+}
+
+async function openSignIn(args: {
   accountId: string;
   profileId: string;
   userId: string;
@@ -364,7 +407,8 @@ export async function startPostingServiceLogin(args: {
   const live = await activeExecutionConnection(accountId, provider);
   if (live && live.status !== "paused")
     throw new PostingServiceLoginError("already_connected", 409);
-  if (await ownSignIn(accountId, platform)) throw new PostingServiceLoginError("own_sign_in", 409);
+  if (await hasOwnSignIn(accountId, platform))
+    throw new PostingServiceLoginError("own_sign_in", 409);
 
   const serviceProfile = await serviceProfileFor(accountId, client);
   const nonce = randomBytes(24).toString("base64url");
@@ -403,6 +447,8 @@ export async function startPostingServiceLogin(args: {
     });
   let connection: ServiceConnection;
   try {
+    // Before the window opens: whatever becomes of it, the daily job looks.
+    await setMark(`${STARTED}${accountId}`, now);
     try {
       connection = await begin(replaces);
     } catch (error) {
@@ -491,12 +537,15 @@ export async function completePostingServiceLogin(args: {
   userId: string | null;
   query: { state: string | null; error: string | null; missing_permissions: string | null };
   nonceCookie: string | null | undefined;
+  /** False = this person may not give the permission: the press is spent and connects nothing. */
+  mayGrant?: boolean;
   client?: PostingServiceClient;
   now?: Date;
 }): Promise<PostingServiceOutcome> {
   const client = args.client ?? postingServiceClient;
   const now = args.now ?? new Date();
   let platform: ServicePlatform | null = null;
+  const press = { spent: null as SpentPress | null };
   const done = (outcome: PostingServiceOutcome): PostingServiceOutcome => {
     log("posting_service_callback", args.accountId, {
       platform: outcome.platform,
@@ -512,6 +561,10 @@ export async function completePostingServiceLogin(args: {
       userId: args.userId,
       nonce: args.nonceCookie,
       now,
+      mayGrant: args.mayGrant !== false,
+      spent: (p) => {
+        press.spent = p;
+      },
     });
     platform = claimed.platform;
     const accountId = args.accountId as string;
@@ -521,6 +574,14 @@ export async function completePostingServiceLogin(args: {
       const code = read.error_code ?? args.query.error;
       if (code === "oauth_denied") return done({ kind: "cancelled", platform });
       if (code === "no_facebook_pages") throw new PostingServiceLoginError("no_pages");
+      if (code === "payment_required" || code === "usage_limit_reached") {
+        await tellTeam(accountId, { status: 402, code, request: "connection_read" }, now);
+        throw new PostingServiceLoginError("team");
+      }
+      // Its words for a sign-in that ended on another account than the one asked for.
+      if (code === "reconnect_account_mismatch" || code === "account_mismatch") {
+        throw new PostingServiceLoginError("other_account");
+      }
       if (read.status === "expired") throw new PostingServiceLoginError("start_again");
       if (read.status === "failed") throw new PostingServiceLoginError("refused");
       throw new PostingServiceLoginError("not_finished");
@@ -535,9 +596,19 @@ export async function completePostingServiceLogin(args: {
       partly_refused: args.query.missing_permissions !== null,
       client,
     });
+    await teamTroubleOver().catch((error: unknown) =>
+      logFailure("posting_service_team_mark_failed", accountId, error),
+    );
     return done({ kind: "connected", platform, connection, proposed });
   } catch (error) {
     const reason = reasonFor(error);
+    if (error instanceof PostingServiceError && error.kind === "team") {
+      await tellTeam(args.accountId, error, now);
+    }
+    // Refused here, but it may be signed in there. The daily job is behind this one.
+    if (press.spent !== null && reason !== "later" && reason !== "team") {
+      await removeSignedIn(press.spent, client);
+    }
     if (reason === "internal" || reason === "later") {
       logFailure("posting_service_callback_failed", args.accountId, error);
     }
@@ -569,64 +640,62 @@ async function consentToPostingService(args: {
   const accounts = (await client.accounts(target.profile_id, platform)).filter(
     (a) => a.profile_id === target.profile_id && args.read.account_ids.includes(a.id),
   );
+  // Refused after the platform said yes: completePostingServiceLogin takes it off the service again.
+  const account = accounts[0];
+  if (!account || accounts.length !== 1 || args.read.account_ids.length !== 1) {
+    throw new PostingServiceLoginError("refused");
+  }
+  if (args.partly_refused || !areasMatch(account.areas, target.portfolio)) {
+    throw new PostingServiceLoginError("permissions");
+  }
+  if (accountTrouble(account) !== null) throw new PostingServiceLoginError("refused");
+  const cred = credentialOf(account, platform, target.profile_id);
+  const before = await activeExecutionConnection(accountId, provider);
+  const connection = await connectForExecution({
+    accountId,
+    provider,
+    secret: JSON.stringify(cred),
+    // Proven above: the service names the account and what it was opened for.
+    verify: async () => ({ granted_scopes: scopesOf(provider) }),
+  });
   try {
-    const account = accounts[0];
-    if (!account || accounts.length !== 1 || args.read.account_ids.length !== 1) {
-      throw new PostingServiceLoginError("refused");
-    }
-    if (args.partly_refused || !areasMatch(account.areas, target.portfolio)) {
-      throw new PostingServiceLoginError("permissions");
-    }
-    if (accountTrouble(account) !== null) throw new PostingServiceLoginError("refused");
-    const cred = credentialOf(account, platform, target.profile_id);
-    const before = await activeExecutionConnection(accountId, provider);
-    const connection = await connectForExecution({
-      accountId,
-      provider,
-      secret: JSON.stringify(cred),
-      // Proven above: the service names the account and what it was opened for.
-      verify: async () => ({ granted_scopes: scopesOf(provider) }),
+    await db.insert(decisionLog).values({
+      profile_id: profile.id,
+      actor: "owner",
+      kind: "consent",
+      ref_id: connection.id,
+      payload_hash: consentHash({
+        account_id: accountId,
+        connection_id: connection.id,
+        provider,
+        cred,
+      }),
+      user_id: args.userId,
     });
-    try {
-      await db.insert(decisionLog).values({
-        profile_id: profile.id,
-        actor: "owner",
-        kind: "consent",
-        ref_id: connection.id,
-        payload_hash: consentHash({
-          account_id: accountId,
-          connection_id: connection.id,
-          provider,
-          cred,
-        }),
-        user_id: args.userId,
-      });
-    } catch (error) {
-      // No consent on record means no access.
-      await disconnectExecution(accountId, connection.id);
-      throw error;
-    }
-    log("execution_consent", accountId, { provider, connection_id: connection.id });
-    if (target.replaces !== null && target.replaces !== account.id) {
-      // On the retired row, so the daily job asks until the service confirms it.
-      if (before !== null) await noteRemoval(before.id, target.replaces);
-      await removeUnheld(accountId, [target.replaces], client);
-    }
-    try {
-      await resumeAfterReconnect({ accountId, provider, announce: true });
-    } catch (error) {
-      logFailure("consent_resume_failed", accountId, error);
-    }
-    return { connection, proposed: await proposeWaiting(profile.id, accountId, provider) };
   } catch (error) {
-    // Refused after the platform said yes: nothing stays signed in at the service either.
-    await removeUnheld(
-      accountId,
-      accounts.map((a) => a.id),
-      client,
-    );
+    // No consent on record means no access.
+    await disconnectExecution(accountId, connection.id);
     throw error;
   }
+  log("execution_consent", accountId, { provider, connection_id: connection.id });
+  if (target.replaces !== null && target.replaces !== account.id) {
+    // On the retired row, so the daily job asks until the service confirms it.
+    if (before !== null) await noteRemoval(before.id, target.replaces);
+    await removeUnheld(accountId, [target.replaces], client);
+  }
+  try {
+    // Another Page or account than before: what was approved for the old one is asked again.
+    const { putBackForApproval } = await import("../content/posting-service-publish");
+    await putBackForApproval({ accountId, platform, keep: serviceTargetId(cred) });
+  } catch (error) {
+    logFailure("posting_service_put_back_failed", accountId, error);
+  }
+  try {
+    await resumeAfterReconnect({ accountId, provider, announce: true });
+  } catch (error) {
+    logFailure("consent_resume_failed", accountId, error);
+  }
+  return { connection, proposed: await proposeWaiting(profile.id, accountId, provider) };
 }
 
 function credentialOf(
@@ -650,12 +719,19 @@ function credentialOf(
 
 /* ── taking an account off the service ─────────────────────────────── */
 
-/** The accounts at the service that live connections of this ScaleX account hold. */
-async function heldAccountIds(accountId: string): Promise<Set<string>> {
+/**
+ * The accounts at the service that this business's connections hold, one that
+ * waits for a new sign-in included. Null when a stored one can't be read:
+ * then nobody can say what is in use, and nothing is removed.
+ */
+async function heldAccountIds(accountId: string): Promise<Set<string> | null> {
   const out = new Set<string>();
   for (const platform of SERVICE_PLATFORMS) {
-    const held = heldIds(await activeExecutionConnection(accountId, SERVICE_PROVIDER[platform]));
-    if (held) out.add(held.account_id);
+    const row = await activeExecutionConnection(accountId, SERVICE_PROVIDER[platform]);
+    if (row === null) continue;
+    const held = heldIds(row);
+    if (held === null) return null;
+    out.add(held.account_id);
   }
   return out;
 }
@@ -666,6 +742,7 @@ async function removeUnheld(
   client: PostingServiceClient,
 ): Promise<void> {
   const held = await heldAccountIds(accountId);
+  if (held === null) return;
   for (const id of ids) {
     if (held.has(id)) continue;
     try {
@@ -674,6 +751,30 @@ async function removeUnheld(
     } catch (error) {
       logFailure("posting_service_remove_failed", accountId, error);
     }
+  }
+}
+
+/**
+ * A return that connected nothing: what it signed in at the service, in this
+ * business's own profile, is taken off it again. Never throws; what is missed
+ * here the daily job removes (removeLeftovers).
+ */
+async function removeSignedIn(press: SpentPress, client: PostingServiceClient): Promise<void> {
+  const { account_id, platform, target } = press;
+  if (target === null) return;
+  try {
+    const read = await client.connectionRead(target.connection_id);
+    if (read.status !== "connected" || read.account_ids.length === 0) return;
+    const mine = (await client.accounts(target.profile_id, platform)).filter(
+      (a) => a.profile_id === target.profile_id && read.account_ids.includes(a.id),
+    );
+    await removeUnheld(
+      account_id,
+      mine.map((a) => a.id),
+      client,
+    );
+  } catch (error) {
+    logFailure("posting_service_remove_failed", account_id, error);
   }
 }
 
@@ -719,6 +820,8 @@ export async function disconnectPostingService(args: {
   platform: ServicePlatform;
   connection: PublicExecutionConnection;
   removed: boolean;
+  /** Posts approved for this sign-in that now wait to be approved again. */
+  asked_again: number;
 }> {
   const client = args.client ?? postingServiceClient;
   const sleep = args.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
@@ -742,6 +845,16 @@ export async function disconnectPostingService(args: {
     } catch (error) {
       logFailure("posting_service_take_back_failed", args.accountId, error);
     }
+    // The business posts through its own sign-in now: what waited for this one is asked again.
+    let askedAgain = 0;
+    try {
+      if (await hasOwnSignIn(args.accountId, platform)) {
+        const { askAgain } = await import("../content/posting-service-publish");
+        askedAgain = await askAgain(args.accountId, platform);
+      }
+    } catch (error) {
+      logFailure("posting_service_put_back_failed", args.accountId, error);
+    }
     let removed = held === null;
     if (held !== null) {
       try {
@@ -758,7 +871,7 @@ export async function disconnectPostingService(args: {
       connection_id: row.id,
       removed_at_service: removed,
     });
-    return { platform, connection, removed };
+    return { platform, connection, removed, asked_again: askedAgain };
   }
   throw new ExecutionConnectionError("connection not found", 404);
 }
@@ -791,7 +904,9 @@ export async function finishServiceRemovals(
     const id = (row.cursor ?? "").slice(REMOVE.length);
     try {
       // Signed in again since: the account is in use, and its removal is off.
-      const inUse = (await heldAccountIds(row.account_id)).has(id);
+      const held = await heldAccountIds(row.account_id);
+      if (held === null) continue;
+      const inUse = held.has(id);
       if (!inUse && !(await removeAtService(id, `remove-${row.id}-${day}`, client, sleep))) {
         continue;
       }
@@ -802,6 +917,62 @@ export async function finishServiceRemovals(
     }
   }
   return { asked: rows.length, removed };
+}
+
+/** The service keeps its sign-in window open this long, so a sign-in can end this late. */
+export const SIGN_IN_OPEN_MS = 3 * 3_600_000;
+
+/**
+ * The daily job: accounts left at the service by a sign-in that connected
+ * nothing here. It looks only in the profile of a business that started a
+ * sign-in, never at every profile under the key, and not while one it started
+ * can still end. An account held by a connection, also one that waits for a
+ * new sign-in, stays. Once a business is clean it isn't looked at again until
+ * its next sign-in.
+ */
+export async function removeLeftovers(
+  opts: {
+    client?: PostingServiceClient;
+    sleep?: (ms: number) => Promise<void>;
+    accountIds?: readonly string[];
+    now?: Date;
+  } = {},
+): Promise<{ looked: number; removed: number }> {
+  const client = opts.client ?? postingServiceClient;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
+  const now = opts.now ?? new Date();
+  const day = now.toISOString().slice(0, 10);
+  const started = (await marksUnder(STARTED))
+    .map((m) => ({ ...m, account_id: m.name.slice(STARTED.length) }))
+    .filter((m) => now.getTime() - m.at.getTime() > SIGN_IN_OPEN_MS)
+    .filter((m) => opts.accountIds === undefined || opts.accountIds.includes(m.account_id));
+  let removed = 0;
+  for (const { name, at, account_id } of started) {
+    try {
+      const held = await heldAccountIds(account_id);
+      if (held === null) continue;
+      const profile = await client.profileFind(account_id);
+      let clean = true;
+      for (const platform of profile === null ? [] : SERVICE_PLATFORMS) {
+        for (const a of await client.accounts(profile!.id, platform)) {
+          if (a.profile_id !== profile!.id || held.has(a.id)) continue;
+          // A sign-in begun, or ended, since this run read its list: its account isn't left over.
+          const mark = (await marksUnder(name)).find((m) => m.name === name);
+          const now_held = await heldAccountIds(account_id);
+          if (mark?.at.getTime() !== at.getTime() || now_held === null || now_held.has(a.id)) {
+            clean = false;
+            continue;
+          }
+          if (await removeAtService(a.id, `remove-${a.id}-${day}`, client, sleep)) removed += 1;
+          else clean = false;
+        }
+      }
+      if (clean) await clearMark(name, at);
+    } catch (error) {
+      logFailure("posting_service_leftovers_failed", account_id, error);
+    }
+  }
+  return { looked: started.length, removed };
 }
 
 /* ── what the screens read ─────────────────────────────────────────── */
@@ -815,8 +986,10 @@ export interface PostingCard {
    * not_connected   nothing posts there yet
    * connected       posts can go out, by `route`
    * sign_in_again   the platform asked for a new sign-in; approved posts wait
+   * not_working     signed in, but the service can't be used on this server: nothing
+   *                 goes out and nobody can sign in, only disconnect
    */
-  state: "not_connected" | "connected" | "sign_in_again";
+  state: "not_connected" | "connected" | "sign_in_again" | "not_working";
   /**
    * The connection a post takes. "own" is the business's own Meta or Instagram
    * sign-in, which always comes first; "service" is this one. Null = neither.
@@ -827,12 +1000,17 @@ export interface PostingCard {
   /** This route's connection, for disconnecting it. Null when it has none. */
   connection_id: string | null;
   connected_at: string | null;
+  /** When its posts' figures were last read, and whether the newest read failed. */
+  last_read?: string | null;
+  last_read_failed?: boolean;
   /** Why it asks for a new sign-in, in English, or null. */
   trouble: string | null;
   /** What to do next. "none" also when the business's own sign-in posts there. */
   next: "sign_in" | "sign_in_again" | "none";
   /** Whether ScaleX can ask for a post made this way to be taken down. */
   can_take_down: boolean;
+  /** Beside the business's own sign-in: what disconnecting this one would end. */
+  leftover?: { waiting: number; can_come_down: number } | null;
   /** The permission asked for, line by line, from the consent registry. */
   consent: { scope: string; why: string }[];
 }
@@ -846,11 +1024,13 @@ export interface PostingServiceView {
 }
 
 /**
- * What is connected, as whom, by which route, and what to do next. Null without the
- * service's key, and for a business it isn't open to that has nothing connected there.
+ * What is connected, as whom, by which route, and what to do next. Null for a
+ * business that has nothing connected there while the service isn't open to it,
+ * or its key isn't set. A connection that is held always has its card, so it
+ * can always be disconnected.
  */
 export async function postingServiceView(accountId: string): Promise<PostingServiceView | null> {
-  if (postingServiceEnv() === null) return null;
+  const usable = postingServiceEnv() !== null;
   if (!(await postingServiceOpenFor(accountId))) {
     const held = await Promise.all(
       SERVICE_PLATFORMS.map((p) => activeExecutionConnection(accountId, SERVICE_PROVIDER[p])),
@@ -861,16 +1041,25 @@ export async function postingServiceView(accountId: string): Promise<PostingServ
   for (const platform of SERVICE_PLATFORMS) {
     const provider = SERVICE_PROVIDER[platform];
     const row = await activeExecutionConnection(accountId, provider);
-    const own = await ownSignIn(accountId, platform);
+    // Without the key nothing new is offered: only what is held has a card.
+    if (!usable && row === null) continue;
+    const own = await hasOwnSignIn(accountId, platform);
     const held = heldIds(row);
     const paused = row !== null && row.status !== "connected";
-    const state =
-      own || (row !== null && !paused) ? "connected" : paused ? "sign_in_again" : "not_connected";
+    const state = own
+      ? "connected"
+      : row === null
+        ? "not_connected"
+        : !usable
+          ? "not_working"
+          : paused
+            ? "sign_in_again"
+            : "connected";
     cards.push({
       platform,
       name: platform === "instagram" ? "Instagram" : "Facebook",
       state,
-      route: own ? "own" : row !== null && !paused ? "service" : null,
+      route: own ? "own" : state === "connected" ? "service" : null,
       as:
         held && !own
           ? { name: held.display_name, handle: held.username, url: held.profile_url }
@@ -879,9 +1068,17 @@ export async function postingServiceView(accountId: string): Promise<PostingServ
             : null,
       connection_id: row?.id ?? null,
       connected_at: row?.created_at ?? null,
-      trouble: !own && paused ? row.last_error : null,
-      next: own || state === "connected" ? "none" : paused ? "sign_in_again" : "sign_in",
+      ...(row === null ? NO_READBACK : await readOf(row.id)),
+      // Without the key a new sign-in wouldn't help, so none is asked for.
+      trouble: state === "sign_in_again" && row !== null ? row.last_error : null,
+      next:
+        state === "sign_in_again"
+          ? "sign_in_again"
+          : state === "not_connected"
+            ? "sign_in"
+            : "none",
       can_take_down: EXECUTION_SCOPE_REGISTRY[provider].operations.every((o) => o.reversible),
+      leftover: own && row !== null ? await leftoverPosts(accountId, platform) : null,
       consent: EXECUTION_SCOPE_REGISTRY[provider].consent.map((c) => ({
         scope: c.scope,
         why: c.why,
@@ -889,6 +1086,15 @@ export async function postingServiceView(accountId: string): Promise<PostingServ
     });
   }
   return { cards, confirm_word: CONSENT_WORD, real_posting_on: sessionDRealWritesOn() };
+}
+
+const readOf = async (id: string) => (await lastReadbacks([id])).get(id) ?? NO_READBACK;
+async function leftoverPosts(
+  accountId: string,
+  platform: ServicePlatform,
+): Promise<{ waiting: number; can_come_down: number }> {
+  const { leftoverPostsOf } = await import("../content/posting-service-publish");
+  return leftoverPostsOf(accountId, platform);
 }
 
 /** The own sign-in's handle, where its credential holds one (Instagram's does). */

@@ -47,16 +47,16 @@ interface Turn {
 }
 
 interface Phone {
-  missing: string[];
+  /** Whether this server can answer calls at all; what is missing is /ops' to say. */
+  configured: boolean;
   number: string | null;
-  voice_url: string;
-  status_url: string;
   line: { phone_number: string; enabled: boolean; handover_number: string | null } | null;
   recording: {
     on: boolean;
     changed_at: string | null;
     keep_days: number;
-    missing: string[];
+    /** Whether it can be switched on here. */
+    available: boolean;
     can_play: boolean;
   };
   /** Decision 2: transcripts, messages and full numbers are for owners and managers. */
@@ -147,13 +147,11 @@ export function PhoneLine() {
             {notice}
           </p>
         )}
-        {phone.missing.length > 0 ? (
+        {!phone.configured ? (
           <>
             <p className="sp-prose">{tr("phone.notSetUp")}</p>
             <Fold>
               <p>{phone.recording.on ? tr("phone.whatRecorded") : tr("phone.what")}</p>
-              <p>{tr("phone.needsKeys")}</p>
-              <pre className="sp-snippet">{phone.missing.join("\n")}</pre>
             </Fold>
           </>
         ) : (
@@ -172,8 +170,6 @@ export function PhoneLine() {
             )}
             <Fold>
               <p>{phone.recording.on ? tr("phone.whatRecorded") : tr("phone.what")}</p>
-              <p>{tr("phone.setUp")}</p>
-              <pre className="sp-snippet">{`${phone.voice_url}\n${phone.status_url}`}</pre>
             </Fold>
             {answering && (
               <>
@@ -227,11 +223,8 @@ export function PhoneLine() {
                     </p>
                   )}
                 </Fold>
-                {!phone.recording.on && phone.recording.missing.length > 0 ? (
-                  <>
-                    <p className="sp-fine">{tr("phone.recording.needsSetup")}</p>
-                    <pre className="sp-snippet">{phone.recording.missing.join("\n")}</pre>
-                  </>
+                {!phone.recording.on && !phone.recording.available ? (
+                  <p className="sp-fine">{tr("phone.recording.notYet")}</p>
                 ) : (
                   <button
                     type="button"

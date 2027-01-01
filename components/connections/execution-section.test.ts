@@ -74,7 +74,7 @@ describe("the write-access card of each permission", () => {
       expect(html).not.toContain(T.nothingSent);
     }
     const shopOn = section("shopify_write", ["shopify_write"]);
-    expect(shopOn).toContain(T.status.connected);
+    expect(shopOn).toContain(en.connections.status.connected);
     expect(shopOn).not.toContain(T.notGranted);
   });
 
@@ -117,7 +117,7 @@ describe("the write-access card of each permission", () => {
     expect(html).toContain(T.notGranted);
     expect(html).toContain(T.nothingSent);
     expect(html).not.toContain(T.nothingSentShop);
-    expect(section("meta_publish", ["meta_publish"])).toContain(T.status.connected);
+    expect(section("meta_publish", ["meta_publish"])).toContain(en.connections.status.connected);
   });
 
   it("each Meta card is one permission, with Meta's own access level on both", () => {

@@ -3,7 +3,8 @@
 //   GET     /api/connections/google-business   the consent screen: what the permission can do,
 //                                              what SYB does with it, whether it's set up, the
 //                                              connection, how the last read went, and — while a
-//                                              sign-in waits for its pick — the locations to pick
+//                                              sign-in waits for its pick — the locations to pick,
+//                                              or a reason code where Google's list didn't come
 //   DELETE  /api/connections/google-business   { id }: revoke (the access is deleted here at once)
 //                                              { pending: true }: forget a sign-in waiting for its pick
 //
@@ -23,6 +24,7 @@ import { googleBusinessEnv } from "../../../../lib/env";
 import {
   ExecutionConnectionError,
   activeExecutionConnection,
+  canSignInAgain,
   toPublicExecutionConnection,
 } from "../../../../lib/execution/connections";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
@@ -39,7 +41,9 @@ import {
   googleFlowOrigin,
   googleLoginConfig,
   listPendingLocations,
+  reasonForGoogleFailure,
 } from "../../../../lib/google-business/login";
+import type { GoogleReason } from "../../../../lib/google-business/reasons";
 import { googleReadWords } from "../../../../lib/google-business/reasons";
 import {
   GOOGLE_NEEDS,
@@ -86,9 +90,10 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       .where(eq(reviewSettings.profile_id, access.profile_id));
     // A sign-in waiting for its pick: the locations, re-read from Google.
     let pick: { id: string; title: string }[] | null = null;
+    let pick_error: GoogleReason | null = null;
     const store = await cookies();
     const pending = store.get(GOOGLE_PENDING_COOKIE)?.value ?? null;
-    if (row === null && pending) {
+    if (canSignInAgain(row) && pending) {
       try {
         pick = (
           await listPendingLocations({
@@ -98,8 +103,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
             config,
           })
         ).map((l) => ({ id: `${l.account}/${l.location}`, title: l.title }));
-      } catch {
-        pick = null;
+        // Nothing to pick from is a list that didn't come, not an empty choice.
+        if (pick.length === 0) {
+          pick = null;
+          pick_error = "google_busy";
+        }
+      } catch (error) {
+        pick_error = reasonForGoogleFailure(error);
       }
     }
     const spec = EXECUTION_SCOPE_REGISTRY[GOOGLE_PROVIDER];
@@ -119,9 +129,15 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       location_title: row ? (settings?.title ?? null) : null,
       last_read:
         row && settings?.read_at
-          ? { at: settings.read_at, words: googleReadWords(settings.outcome) }
+          ? {
+              // The last try, how it went, and when a read last worked.
+              at: settings.read_at,
+              words: googleReadWords(settings.outcome),
+              worked_at: row.last_sync_at ?? (settings.outcome === "ok" ? settings.read_at : null),
+            }
           : null,
       pick,
+      pick_error,
     });
   } catch (error) {
     return onError(error, session.account_id);

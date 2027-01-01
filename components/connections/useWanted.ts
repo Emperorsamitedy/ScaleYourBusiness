@@ -19,17 +19,25 @@ export function platformsIn(payload: unknown): WantedPlatform[] | null {
 export function useWanted(): {
   /** Null until it was asked for once. */
   wanted: readonly WantedPlatform[] | null;
+  /** The weekly summary can go out on WhatsApp here. */
+  whatsapp: boolean;
   load: () => Promise<void>;
   /** Says whether one is needed; resolves false when that wasn't kept. */
   say: (id: string, needed: boolean) => Promise<boolean>;
 } {
   const [wanted, setWanted] = useState<readonly WantedPlatform[] | null>(null);
 
+  const [whatsapp, setWhatsapp] = useState(false);
+
   const load = useCallback(async () => {
     let got: WantedPlatform[] | null = null;
     try {
       const res = await fetch(API);
-      if (res.ok) got = platformsIn(await res.json());
+      if (res.ok) {
+        const payload = (await res.json()) as { whatsapp?: unknown } | null;
+        got = platformsIn(payload);
+        setWhatsapp(payload?.whatsapp === true);
+      }
     } catch {
       // Said below: what was known stays.
     }
@@ -52,5 +60,5 @@ export function useWanted(): {
     }
   }, []);
 
-  return { wanted, load, say };
+  return { wanted, whatsapp, load, say };
 }

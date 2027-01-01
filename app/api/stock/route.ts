@@ -218,7 +218,13 @@ export interface PoBlock {
 export interface StockView {
   applies: boolean;
   today?: string;
-  sources?: { label: string; as_of: string | null; items: number }[];
+  sources?: {
+    label: string;
+    as_of: string | null;
+    items: number;
+    /** Why the last stock read gave no newer count (lib/stock/load.ts). */
+    problem?: "too_many" | "unfinished" | null;
+  }[];
   counted?: number;
   slow?: StockItemView[];
   totals?: { currency: string; cash_tied_minor: number; items: number; unknown_cost: number }[];
@@ -475,7 +481,12 @@ export async function GET(): Promise<NextResponse> {
     const body: StockView = {
       applies: true,
       today: view.today,
-      sources: view.sources.map((s) => ({ label: s.label, as_of: s.as_of, items: s.items })),
+      sources: view.sources.map((s) => ({
+        label: s.label,
+        as_of: s.as_of,
+        items: s.items,
+        problem: s.problem,
+      })),
       counted: view.items.length,
       slow,
       totals: [...totals.entries()]

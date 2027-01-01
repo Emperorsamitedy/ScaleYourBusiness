@@ -13,6 +13,13 @@ import type { ConnectId, OwnAppId } from "./openings";
 import { permissionsIn, readCase, scopeFix, scopeRefusal } from "./refusal-cases";
 import { useCn, useSaid } from "./useCn";
 
+/** A permission's key in the catalogue: a dot in Google's addresses would read as a level there. */
+export const PERM_KEY: Readonly<Record<string, string>> = {
+  read_all_orders: "all_orders",
+  "https://www.googleapis.com/auth/analytics.readonly": "analytics_readonly",
+  "https://www.googleapis.com/auth/webmasters.readonly": "webmasters_readonly",
+};
+
 /** Permissions in plain words, with the platform's own name for each: it is what its list shows. */
 export function Permissions({
   title,
@@ -27,12 +34,15 @@ export function Permissions({
     <>
       {title !== null && <p className="cn-refused-of">{title}</p>}
       <ul className="cn-refused-list">
-        {scopes.map((s) => (
-          <li key={s}>
-            {t.has(`perm.${s}`) && <span>{t(`perm.${s}`)}</span>}
-            <span className="cn-scope">{s}</span>
-          </li>
-        ))}
+        {scopes.map((s) => {
+          const key = `perm.${Object.hasOwn(PERM_KEY, s) ? PERM_KEY[s] : s}`;
+          return (
+            <li key={s}>
+              {t.has(key) && <span>{t(key)}</span>}
+              <span className="cn-scope">{s}</span>
+            </li>
+          );
+        })}
       </ul>
     </>
   );

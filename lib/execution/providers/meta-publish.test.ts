@@ -561,7 +561,7 @@ describe("THE REAL-WRITE GATE (Session D, D2 done-when)", () => {
     expect(off.refused).toBe(1);
     expect(off.executed).toBe(0);
     expect(off.outcomes[0]?.detail).toMatch(
-      /^real_writes_off: Meta publishing \(Facebook Page and Instagram\) is switched off until the two-week unattended test completes\. Nothing was sent; this stays approved/,
+      /^real_writes_off: Meta publishing \(Facebook Page and Instagram\) is switched off for now\. Nothing was sent; this stays approved/,
     );
     expect(graph.calls).toHaveLength(0); // not even a read
     const untouched = await itemRow(item_id);
@@ -752,7 +752,9 @@ describe("P3-21b — Facebook", () => {
     const { graph, run } = harness();
     const out = await run(b);
     expect(out.refused).toBe(1);
-    expect(out.outcomes[0]?.detail).toMatch(/now points at 1000000009\. Nothing was sent/);
+    expect(out.outcomes[0]?.detail).toMatch(
+      /different Facebook account than the one connected now\. Nothing was sent/,
+    );
     expect(graph.calls).toHaveLength(0);
     expect((await itemRow(item_id)).status).toBe("queued");
   });

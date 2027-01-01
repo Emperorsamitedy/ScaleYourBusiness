@@ -163,6 +163,12 @@ describe("headline", () => {
     expect(headline([on, off], [])).toBe("1 connected. I can't change anything.");
     expect(headline([bad, bad], [])).toBe("2 need fixing. I can't change anything.");
   });
+  it("one with only its permission to change things isn't counted as connected", () => {
+    const only = { ...on, reading: false };
+    expect(headline([on, only], [])).toMatch(/^1 connected\./);
+    expect(headline([{ ...on, reading: true }], [])).toMatch(/^1 connected\./);
+    expect(headline([only], [])).toMatch(/^Nothing is connected yet\./);
+  });
   it("says when nothing is connected", () => {
     expect(headline([off], [])).toBe("Nothing is connected yet. I can't change anything.");
     expect(headline([on], [])).not.toContain("Nothing is connected");
@@ -188,6 +194,16 @@ describe("headline", () => {
     );
     expect(headline([on], [earlier, { status: "connected", label: "Facebook" }])).toBe(
       "1 connected. Facebook: I may make changes, with your yes each time. Google Business Profile: I only read.",
+    );
+    // Three and more are a list, not a row of "and"s.
+    const three = ["Facebook", "Instagram", "Google Business Profile"];
+    expect(
+      headline(
+        [on],
+        three.map((label) => ({ status: "connected" as const, label })),
+      ),
+    ).toBe(
+      "1 connected. Facebook, Instagram and Google Business Profile: I may make changes, with your yes each time.",
     );
     // Ads given under earlier wording may still pause and change budgets.
     expect(

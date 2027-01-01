@@ -11,9 +11,11 @@ import { forecastCash } from "../cash/model";
 import { costLines } from "../cash/inputs";
 import { clearedSentence, tightReasons, tightWeek } from "../cash/warnings";
 import { changeSentence } from "../competitors/changes";
+import { askedAgainLine } from "../content/posting-service-publish";
 import { INSTAGRAM_SIGN_IN_LAPSED } from "../content/publishing";
 import { classifyTikTokError } from "../execution/providers/tiktok";
 import { serviceSignInEnded } from "../execution/providers/posting-service";
+import { resumedLine } from "../execution/pause";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { dayList } from "../hours/findings";
 import { WEEKDAYS } from "../hours/schedule";
@@ -263,12 +265,43 @@ describe("a connection that paused itself, or is back", () => {
       "3 posts are back in the queue and go",
       "1 ad change goes",
       "3 ad changes go",
+      "1 shop change goes",
+      "3 shop changes go",
     ]) {
       const line = `${label} is reconnected. ${what} out on the next run, through every check again.`;
       for (const l of OTHERS) {
         expect(lineIn({ kind: "connection_resumed", detail: line }, l), l).not.toMatch(
           /reconnected|queue|next run|TikTok posting/,
         );
+      }
+    }
+  });
+  it("back with nothing, one or more waiting, as it is written now", () => {
+    for (const line of [
+      resumedLine(label, "post", 0),
+      resumedLine(label, "post", 1),
+      resumedLine(label, "post", 4),
+      resumedLine(label, "ad change", 1),
+      resumedLine(label, "ad change", 4),
+      resumedLine(label, "shop change", 1),
+      resumedLine(label, "shop change", 4),
+    ]) {
+      for (const l of OTHERS) {
+        expect(
+          lineIn({ kind: "connection_resumed", detail: line }, l),
+          `${l}: ${line}`,
+        ).not.toMatch(/reconnected|queue|next run|TikTok posting/);
+      }
+    }
+  });
+  it("posts that need approving again, one or more", () => {
+    for (const count of [1, 4]) {
+      const line = askedAgainLine("facebook", count);
+      for (const l of OTHERS) {
+        const said = lineIn({ kind: "publish_asked_again", detail: line }, l);
+        expect(said, l).toContain("Facebook");
+        expect(said, l).toContain(String(count));
+        expect(said, l).not.toMatch(/approving|sign-in|used any more/);
       }
     }
   });

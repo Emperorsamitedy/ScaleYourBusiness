@@ -54,6 +54,7 @@ const brief = (over: Partial<BriefRead["audience"]> = {}): BriefRead => ({
   ],
   disclosure: "Brief prepared with AI assistance.",
   style: null,
+  rules: 0,
 });
 
 describe("Session K — an item's creative brief reaches the fallback and the ad", () => {

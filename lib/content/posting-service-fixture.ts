@@ -19,6 +19,7 @@ import {
   metricObservations,
   modeDecisions,
   proposals,
+  rateLimits,
   users,
   watchActivity,
 } from "../../db/schema";
@@ -85,6 +86,12 @@ export async function cleanUpServiceBusinesses(): Promise<void> {
   }
   await db.delete(connections).where(inArray(connections.account_id, accountIds));
   await db.delete(connectAttempts).where(inArray(connectAttempts.account_id, accountIds));
+  await db.delete(rateLimits).where(
+    inArray(
+      rateLimits.key,
+      accountIds.map((id) => `mark:posting_service_started:${id}`),
+    ),
+  );
   await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
   await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));
   await db.delete(channels).where(inArray(channels.profile_id, ids));

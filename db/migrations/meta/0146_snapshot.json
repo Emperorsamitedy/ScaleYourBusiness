@@ -1,5 +1,5 @@
 {
-  "id": "870a2998-2a4c-4b04-a4e6-8b6dc2d093fb",
+  "id": "ad20b31e-1c14-486a-a812-5214a9ca704b",
   "prevId": "fe8ed973-3eec-4021-97b7-b5003401f360",
   "version": "7",
   "dialect": "postgresql",
@@ -11388,6 +11388,132 @@
       },
       "isRLSEnabled": false
     },
+    "public.market_reads": {
+      "name": "market_reads",
+      "schema": "",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "uuid",
+          "primaryKey": true,
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        "trade": {
+          "name": "trade",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "country": {
+          "name": "country",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "language": {
+          "name": "language",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "status": {
+          "name": "status",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'reading'"
+        },
+        "reason": {
+          "name": "reason",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "read_at": {
+          "name": "read_at",
+          "type": "timestamp with time zone",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "now()"
+        },
+        "searches": {
+          "name": "searches",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 0
+        },
+        "items": {
+          "name": "items",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'[]'::jsonb"
+        },
+        "left_out": {
+          "name": "left_out",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": true,
+          "default": "'{}'::jsonb"
+        }
+      },
+      "indexes": {
+        "market_reads_newest": {
+          "name": "market_reads_newest",
+          "columns": [
+            {
+              "expression": "trade",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "country",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "language",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            },
+            {
+              "expression": "read_at",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {
+        "market_reads_status": {
+          "name": "market_reads_status",
+          "value": "\"market_reads\".\"status\" IN ('reading', 'read', 'failed')"
+        },
+        "market_reads_reason": {
+          "name": "market_reads_reason",
+          "value": "(\"market_reads\".\"status\" = 'failed') = (\"market_reads\".\"reason\" IS NOT NULL)"
+        },
+        "market_reads_country": {
+          "name": "market_reads_country",
+          "value": "\"market_reads\".\"country\" ~ '^[A-Z]{2}$'"
+        }
+      },
+      "isRLSEnabled": false
+    },
     "public.marketing_plans": {
       "name": "marketing_plans",
       "schema": "",
@@ -16800,128 +16926,6 @@
       "uniqueConstraints": {},
       "policies": {},
       "checkConstraints": {},
-      "isRLSEnabled": false
-    },
-    "public.report_runs": {
-      "name": "report_runs",
-      "schema": "",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "uuid",
-          "primaryKey": true,
-          "notNull": true,
-          "default": "gen_random_uuid()"
-        },
-        "profile_id": {
-          "name": "profile_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": true
-        },
-        "started_at": {
-          "name": "started_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "step": {
-          "name": "step",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'reading'"
-        },
-        "step_at": {
-          "name": "step_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "now()"
-        },
-        "finished_at": {
-          "name": "finished_at",
-          "type": "timestamp with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "outcome": {
-          "name": "outcome",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "report_id": {
-          "name": "report_id",
-          "type": "uuid",
-          "primaryKey": false,
-          "notNull": false
-        }
-      },
-      "indexes": {
-        "report_runs_open": {
-          "name": "report_runs_open",
-          "columns": [
-            {
-              "expression": "profile_id",
-              "isExpression": false,
-              "asc": true,
-              "nulls": "last"
-            }
-          ],
-          "isUnique": true,
-          "where": "\"report_runs\".\"finished_at\" IS NULL",
-          "concurrently": false,
-          "method": "btree",
-          "with": {}
-        }
-      },
-      "foreignKeys": {
-        "report_runs_profile_id_business_profiles_id_fk": {
-          "name": "report_runs_profile_id_business_profiles_id_fk",
-          "tableFrom": "report_runs",
-          "tableTo": "business_profiles",
-          "columnsFrom": [
-            "profile_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        },
-        "report_runs_report_id_diagnosis_reports_id_fk": {
-          "name": "report_runs_report_id_diagnosis_reports_id_fk",
-          "tableFrom": "report_runs",
-          "tableTo": "diagnosis_reports",
-          "columnsFrom": [
-            "report_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "policies": {},
-      "checkConstraints": {
-        "report_runs_step": {
-          "name": "report_runs_step",
-          "value": "\"report_runs\".\"step\" IN ('reading', 'findings', 'recommendations', 'writing')"
-        },
-        "report_runs_outcome": {
-          "name": "report_runs_outcome",
-          "value": "\"report_runs\".\"outcome\" IN ('done', 'failed', 'stopped')"
-        },
-        "report_runs_ended": {
-          "name": "report_runs_ended",
-          "value": "(\"report_runs\".\"finished_at\" IS NULL) = (\"report_runs\".\"outcome\" IS NULL) AND (\"report_runs\".\"report_id\" IS NULL OR \"report_runs\".\"outcome\" = 'done')"
-        }
-      },
       "isRLSEnabled": false
     },
     "public.report_shares": {

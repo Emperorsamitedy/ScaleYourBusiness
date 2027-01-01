@@ -32,7 +32,7 @@
 // derived from the profile.
 
 import { randomBytes } from "node:crypto";
-import { and, eq, inArray, lt, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, lt, notExists, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   adBuilds,
@@ -49,6 +49,8 @@ import { isOwnersAnswer } from "../core/source-ref";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
 import { consentLines, hashConsentPayload } from "../execution/consent";
+import { SERVICE_PROVIDER } from "../execution/posting-service-route";
+import { parsePostingServiceCredential } from "../execution/providers/posting-service";
 import { EXECUTION_SETUP } from "../execution/setup";
 import type { AdRunParams } from "../execution/providers/meta";
 import {
@@ -165,22 +167,77 @@ export async function adConsentCurrent(accountId: string): Promise<boolean> {
 export const RECONSENT_FOR_ADS =
   "your Meta ad connection was agreed before ScaleX could create ads: reconnect it on Connected platforms to agree to the new wording";
 
-/** The Page (and Instagram account) an ad runs as: the publish connection's ids, never its token. */
+/** No Page is connected at all, by either way. */
+export const AD_NEEDS_PAGE =
+  "An ad runs as your Facebook Page, and none is connected. Connect Facebook on Connected platforms first. Nothing was created.";
+/** A Page is connected, and its sign-in stopped working. */
+export const AD_PAGE_NEEDS_FIXING =
+  "An ad runs as your Facebook Page, and that connection needs fixing. Fix Facebook on Connected platforms first. Nothing was created.";
+/** The Page is connected through the posting service, and its number at Meta is known only from a post that went out there. */
+export const AD_NEEDS_FIRST_POST =
+  "An ad needs one post on your Facebook Page first. Publish one with ScaleX, or connect Facebook without Zernio on Connected platforms. Nothing was created.";
+
+/** Pure: the Page in a Facebook post's own id, which is documented as pageId_postId; null for anything else. */
+export function pageOfPostId(platformPostId: string | null): string | null {
+  return /^(\d{5,})_\d+$/.exec(platformPostId ?? "")?.[1] ?? null;
+}
+
+/**
+ * The Page the posting service posts to, as Meta numbers it. The id the
+ * service stores for a connected account isn't documented to be Meta's own, so
+ * it is never used: the Page is read from the newest post that went out
+ * through the account that is connected now (specs/posting-service-v1.md).
+ */
+async function servicePageId(accountId: string, serviceAccountId: string): Promise<string | null> {
+  const posts = await db
+    .select({ id: contentItems.platform_post_id })
+    .from(contentItems)
+    .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
+    .where(
+      and(
+        eq(businessProfiles.account_id, accountId),
+        eq(contentItems.platform, "facebook"),
+        inArray(contentItems.status, ["published", "withdrawn"]),
+        sql`${contentItems.publish_attempt}->'request'->>'account_id' = ${serviceAccountId}`,
+      ),
+    )
+    .orderBy(desc(contentItems.published_at))
+    .limit(20);
+  for (const post of posts) {
+    const page = pageOfPostId(post.id);
+    if (page !== null) return page;
+  }
+  return null;
+}
+
+/**
+ * The Page (and Instagram account) an ad runs as: ids only, never a token.
+ * Meta's own sign-in names both and comes first. Without one, a Page held
+ * through the posting service will do once its number at Meta is known; Meta
+ * is then asked whether the ad account may use it before anything is created
+ * (`via`, lib/execution/providers/meta.ts buildAd). Its Instagram isn't sent:
+ * nothing documents that the id is the one an ad needs.
+ */
 export async function adIdentityFor(
   accountId: string,
-): Promise<{ page_id: string; ig_user_id: string | null } | { refused: string }> {
+): Promise<
+  { page_id: string; ig_user_id: string | null; via?: "posting_service" } | { refused: string }
+> {
   const row = await activeExecutionConnection(accountId, "meta_publish");
-  if (!row || row.status !== "connected") {
-    return {
-      refused:
-        "An ad runs as your Facebook Page, and ScaleX reads which Page from the Meta publishing connection: connect it on Connected platforms. Nothing was created.",
-    };
+  if (row?.status === "connected") {
+    const cred = parseMetaExecutionCredential(executionSecret(row), "meta_publish");
+    if (cred.page_id === null) return { refused: AD_NEEDS_PAGE };
+    return { page_id: cred.page_id, ig_user_id: cred.ig_user_id };
   }
-  const cred = parseMetaExecutionCredential(executionSecret(row), "meta_publish");
-  if (cred.page_id === null) {
-    return { refused: "The Meta publishing connection names no Page. Nothing was created." };
+  const service = await activeExecutionConnection(accountId, SERVICE_PROVIDER.facebook);
+  if (service?.status !== "connected") {
+    return { refused: row !== null || service !== null ? AD_PAGE_NEEDS_FIXING : AD_NEEDS_PAGE };
   }
-  return { page_id: cred.page_id, ig_user_id: cred.ig_user_id };
+  const { account_id } = parsePostingServiceCredential(executionSecret(service));
+  const page_id = await servicePageId(accountId, account_id);
+  return page_id === null
+    ? { refused: AD_NEEDS_FIRST_POST }
+    : { page_id, ig_user_id: null, via: "posting_service" };
 }
 
 async function watchSkip(profileId: string, now: Date): Promise<string | null> {
@@ -194,6 +251,16 @@ async function watchSkip(profileId: string, now: Date): Promise<string | null> {
 
 /** Live proposal states: one of these on the same item means it is already proposed. */
 const LIVE_STATES = ["pending", "approved", "blocked", "executed"] as const;
+
+/**
+ * The proposal's one run was refused before anything was sent to be made: it
+ * never runs again, so the item may be proposed as an ad again. A build with
+ * its campaign sent, answered or not, is never one of these.
+ */
+const endedWithNothingMade = and(
+  eq(adBuilds.status, "failed"),
+  sql`${adBuilds.steps} -> 'campaign' IS NULL`,
+);
 
 export interface AdRunArgs {
   item_id: string;
@@ -234,6 +301,12 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
         eq(proposals.profile_id, profileId),
         eq(proposals.originating_finding, ref),
         inArray(proposals.status, [...LIVE_STATES]),
+        notExists(
+          db
+            .select({ id: adBuilds.id })
+            .from(adBuilds)
+            .where(and(eq(adBuilds.proposal_id, proposals.id), endedWithNothingMade)),
+        ),
       ),
     )
     .limit(1);
@@ -620,6 +693,8 @@ export interface AdItemState {
     last_error: string | null;
     campaign_id: string | null;
     ad_id: string | null;
+    /** It was refused before anything was made, so the ad can be proposed again. */
+    again: boolean;
   } | null;
   go_live: { id: string; status: string } | null;
 }
@@ -665,9 +740,18 @@ export async function adItemStates(
     const mine = props
       .filter((p) => p.ref === `ads:run:${item.id}`)
       .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
-    const build = builds
+    const last = builds
       .filter((b) => b.item_id === item.id)
       .sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+    const again =
+      last?.status === "failed" && !("campaign" in ((last.steps ?? {}) as Record<string, unknown>));
+    // Proposed again since: where the new one stands is what counts.
+    const replaced =
+      again &&
+      mine !== undefined &&
+      mine.id !== last?.proposal_id &&
+      (LIVE_STATES as readonly string[]).includes(mine.status);
+    const build = replaced ? undefined : last;
     const live = build?.go_live_proposal_id
       ? lives.find((l) => l.id === build.go_live_proposal_id)
       : undefined;
@@ -681,6 +765,7 @@ export async function adItemStates(
             last_error: build.last_error,
             campaign_id: build.campaign_id,
             ad_id: build.ad_id,
+            again,
           }
         : null,
       go_live: live ? { id: live.id, status: live.status } : null,

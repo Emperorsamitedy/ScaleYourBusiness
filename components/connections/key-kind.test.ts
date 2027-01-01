@@ -174,7 +174,20 @@ describe("a pasted key", () => {
     ).toEqual(wrong("shopify_id", "copy_key"));
   });
 
-  it("from Stripe's sandbox works, and is said to be a test", () => {
+  it("a WooCommerce address is taken as people type it, and one ScaleX can't open is not", () => {
+    for (const typed of [
+      "shop.example.com",
+      "http://shop.example.com/shop",
+      "https://a.example/x",
+    ]) {
+      expect(checkKey("woocommerce", "site_url", typed), typed).toBeNull();
+    }
+    for (const typed of ["https://localhost", "192.168.1.4", "my shop"]) {
+      expect(checkKey("woocommerce", "site_url", typed)?.state, typed).toBe("wrong");
+    }
+  });
+
+  it("from Stripe's sandbox is said to be one, with the step that makes a live one", () => {
     expect(checkKey("stripe", "key", made("rk", "test", TAIL))).toMatchObject({ state: "test" });
   });
 

@@ -20,7 +20,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { Observation, Provider, PullPage } from "./provider";
-import { ProviderError } from "./provider";
+import { PassingError, ProviderError } from "./provider";
+import { refusedAt } from "../../components/connections/fix";
+import { parseServer } from "../../components/connections/server-words";
 import type { StripeRequestInit } from "./providers/stripe";
 import {
   STRIPE_API_VERSION,
@@ -94,7 +96,7 @@ describe("P2-07 — only restricted keys", () => {
     expect(() => classifyStripeKey("sk_live_abc")).toThrow(/full-access secret key/);
     expect(() => classifyStripeKey("sk_test_abc")).toThrow(/full-access secret key/);
     expect(() => classifyStripeKey("pk_test_abc")).toThrow(/publishable key/);
-    expect(() => classifyStripeKey("hunter2")).toThrow(/rk_test_ or rk_live_/);
+    expect(() => classifyStripeKey("hunter2")).toThrow(/They start with rk_live_/);
   });
 
   it("refuses a full-access key before sending a single request", async () => {
@@ -103,6 +105,38 @@ describe("P2-07 — only restricted keys", () => {
     await expect(stripe.connect("sk_live_51Dangerous")).rejects.toThrow(ProviderError);
     await expect(stripe.pull("sk_live_51Dangerous", null, NOW)).rejects.toThrow(ProviderError);
     expect(fake.calls).toHaveLength(0);
+  });
+});
+
+describe("a sandbox key, whose payments are made up", () => {
+  it("connects in development and is refused in production, before any request", async () => {
+    const fake = fakeStripe([]);
+    const real = createStripeProvider({ fetch: fake.fetch, testKeys: false });
+    const error = await errorOf(real.connect(FAKE_STRIPE_KEY));
+    expect(parseServer(error.message)?.key).toBe("said.source.stripeSandbox");
+    expect(refusedAt(error.message)).toBe("start");
+    expect(fake.calls).toHaveLength(0);
+    await expect(stripeWith(fake).connect(FAKE_STRIPE_KEY)).resolves.toBeDefined();
+  });
+
+  it("one already connected goes on reading", async () => {
+    const fake = fakeStripe([]);
+    const real = createStripeProvider({ fetch: fake.fetch, testKeys: false });
+    await expect(real.pull(FAKE_STRIPE_KEY, null, NOW)).resolves.toBeDefined();
+  });
+});
+
+describe("an answer that isn't one", () => {
+  const page = { status: 200, json: () => Promise.reject(new SyntaxError("a page")) };
+
+  it("is asked for again, and is trouble that passes when it stays", async () => {
+    const once = fakeStripe([], (_call, n) => (n === 1 ? page : null));
+    await expect(stripeWith(once).connect(FAKE_STRIPE_KEY)).resolves.toBeDefined();
+    const always = fakeStripe([], () => page);
+    const error = await errorOf(stripeWith(always).connect(FAKE_STRIPE_KEY));
+    expect(error).toBeInstanceOf(PassingError);
+    expect(parseServer(error.message)?.key).toBe("said.source.busy");
+    expect(always.calls).toHaveLength(STRIPE_MAX_ATTEMPTS);
   });
 });
 

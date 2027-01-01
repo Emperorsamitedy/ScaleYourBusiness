@@ -31,7 +31,7 @@ import {
   FIXTURE_SECRET,
   fixtureObservations,
 } from "./providers/fixture";
-import { decryptSecret } from "./secrets";
+import { decryptSecret, encryptSecret } from "./secrets";
 import {
   ConnectorError,
   ObservationError,
@@ -345,11 +345,36 @@ describe("toPublicConnection", () => {
       "label",
       "last_error",
       "last_sync_at",
+      "one_button",
       "provider",
       "purpose",
       "scope_verification",
       "status",
+      "stock_read",
     ]);
+  });
+
+  it("says whether one button made it, and never what it holds", () => {
+    const of = (encrypted_secret: string | null) =>
+      toPublicConnection({
+        provider: "stripe",
+        granted_scopes: [],
+        cart_read: null,
+        encrypted_secret,
+      } as unknown as typeof connections.$inferSelect);
+    const held = {
+      via: "one_button",
+      access_token: "tok_made_up",
+      refresh_token: "ref_made_up",
+      obtained_at: "2026-12-01T00:00:00Z",
+      expires_at: "2026-12-02T00:00:00Z",
+    };
+    const button = of(encryptSecret(JSON.stringify(held)));
+    expect(button.one_button).toBe(true);
+    expect(JSON.stringify(button)).not.toMatch(/made_up/);
+    expect(of(encryptSecret("rk_a_pasted_key")).one_button).toBe(false);
+    // Wiped, missing or not readable with this key: not said to be.
+    for (const gone of [null, "", "not encrypted"]) expect(of(gone).one_button).toBe(false);
   });
 
   it("says what a Shopify app may read now, as its last cart read found it (TASKS-TEDI 145)", () => {

@@ -148,7 +148,8 @@ MISSING.
   nothing more to reuse `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET`. Optional:
   `GOOGLE_ADS_DEVELOPER_TOKEN`, `GOOGLE_ADS_LOGIN_CUSTOMER_ID`,
   `GOOGLE_ADS_REDIRECT_URI`. Without the required ones the Google Ads card
-  names exactly what is missing. The steps on Google's side are below.
+  says only that it isn't available yet; `/ops` names what is missing. While
+  the level is `test`, owners aren't told to connect it. The steps on Google's side are below.
 - Media storage: `BLOB_READ_WRITE_TOKEN`.
 - Files people give in the interview (question 14.1):
   `PRIVATE_BLOB_READ_WRITE_TOKEN`. It is the token of a **second** Blob store,
@@ -213,7 +214,7 @@ MISSING.
   5. Copy the App ID and Secret from Basic Information into
      `TIKTOK_ADS_APP_ID` and `TIKTOK_ADS_SECRET`, and the redirect URL into
      `TIKTOK_ADS_REDIRECT_URI`. Then connect from `/connections`. Reading
-     starts with the next connector-sync cron; changes stay off with
+     starts right after connecting; changes stay off with
      `SESSION_D_REAL_WRITES` (see Leave off). Facts: `specs/tiktok-ads-api-v1.md`.
 - One-button connecting (read-only; TASKS-TEDI 120, facts in
   `specs/one-button-connect-v1.md`). Each platform stands on its own; until its

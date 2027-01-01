@@ -57,7 +57,15 @@ import { GoogleAdsSection } from "./GoogleAdsSection";
 import { BankStatementSection } from "./BankStatementSection";
 import { BookingsImportSection } from "./BookingsImportSection";
 import { PageSetupSection } from "./PageSetupSection";
-import { KeyNote, WithSteps, stepLink, useKeyCheck, useSteps } from "./ConnectSteps";
+import {
+  KeyNote,
+  StepsView,
+  WithSteps,
+  stepLink,
+  useFixStep,
+  useKeyCheck,
+  useSteps,
+} from "./ConnectSteps";
 import { FilePick } from "./FilePick";
 import type { GoogleDataFailed } from "./GoogleData";
 import { GoogleData, googleDataCardIn, isGoogleDataCard } from "./GoogleData";
@@ -65,7 +73,7 @@ import type { OneButtonResult } from "../../lib/connectors/oauth/platforms";
 import { isOneButtonPlatform } from "../../lib/connectors/oauth/platforms";
 import { OneButton, oneButtonSaid, useOneButtonReturn } from "./OneButton";
 import type { FixStep } from "./fix";
-import { needsFixing, needsNewKey, refusedAt, stepAt } from "./fix";
+import { canTryAgain, needsFixing, needsNewKey, refusedAt, stepAt } from "./fix";
 import { Guide } from "./guide";
 import { guideFor } from "./guide-data";
 import { KEY_FILE_MAX_BYTES, isGoogleKeyFile } from "./key-file";
@@ -107,12 +115,14 @@ import type {
   SyncFailedLine,
   SyncProgressLine,
 } from "../../lib/connectors/sync-stream";
+import { GOOGLE_READ_OUTCOMES } from "../../lib/google-business/reasons";
 import { notOnSale } from "../../lib/connectors/item-status";
+import { NAV_CONNECTOR } from "../../lib/connectors/nav/id";
 import { SYNC_STREAM_TYPE, readSyncStream } from "../../lib/connectors/sync-stream";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { bold, useCn, useSaid } from "./useCn";
 import type { CnTr, GuideEntry } from "./words";
-import { guideLine, joinSentences, moment, percent, storedDay } from "./words";
+import { guideLine, joinSentences, leftThere, moment, percent, sentence, storedDay } from "./words";
 import { Retry } from "../sheet/Retry";
 
 import type { Connection, CredentialField, ProviderOption, View } from "./types";
@@ -167,11 +177,6 @@ function when(iso: string | null, t: CnTr, locale: AppLocale): string {
   return moment(iso, locale);
 }
 
-/** A connection's status word: connected, paused, failed or disconnected. */
-export function statusWord(t: CnTr, status: string): string {
-  return t.has(`status.${status}`) ? t(`status.${status}`) : status;
-}
-
 async function send(
   url: string,
   method: "POST" | "PUT" | "DELETE",
@@ -187,7 +192,7 @@ async function send(
 }
 
 /**
- * "Sync now", with the read's progress as it arrives (a line per page: see
+ * "Read now", with the read's progress as it arrives (a line per page: see
  * lib/connectors/sync-stream). A plain answer, which is what a refusal is,
  * reads as it always did. A stream that ends without its last line is a read
  * whose outcome is not known here: the caller says the server wasn't reached.
@@ -223,6 +228,23 @@ function checkedLine(c: Connection, t: CnTr): string {
     ? t("settings.checkedReported", { label: c.label })
     : t("settings.checkedProbed", { label: c.label });
 }
+
+/** When the shop's stock was last read, and why there is no later one. */
+function stockLine(
+  read: NonNullable<Connection["stock_read"]>,
+  t: CnTr,
+  locale: AppLocale,
+): string {
+  const at = when(read.ok_at, t, locale);
+  if (read.failed_at === null) return at;
+  const why = t(read.too_many ? "settings.stockTooMany" : "settings.stockUnfinished");
+  return joinSentences([sentence(at, locale), why], locale);
+}
+
+/** Whether pressing reads it: it is connected, or stopped and can start again. */
+const readable = (c: Connection): boolean =>
+  c.status === "connected" ||
+  canTryAgain(c.status, c.last_error === null ? null : refusedAt(c.last_error));
 
 /* ── matching (P2-15, P2-18) ── */
 
@@ -490,11 +512,48 @@ function ReadProgress({ progress }: { progress: ReadState }) {
   );
 }
 
+/** Pure: whether Google Business Profile's last read ended otherwise than well. */
+const readFailed = (words: string | null): boolean =>
+  words !== null && words !== GOOGLE_READ_OUTCOMES.ok;
+
+/**
+ * Shopify says who left a cart only to an app that may read customers, and
+ * only once Email is asked for there too (TASKS-TEDI 159): how to give it to
+ * the owner's own app. Nothing here has to be connected again.
+ */
+function WhoLeftACart({ withheld, missing }: { withheld: boolean; missing: boolean }) {
+  const { t } = useCn();
+  const steps = useSteps();
+  const { step, show } = useFixStep("shopify", withheld ? "customer_data" : null, steps.show);
+  if (!withheld && !missing) return null;
+  return (
+    <div className="cn-more">
+      <p className="cn-more-of">{t("settings.whoLeft.title")}</p>
+      {withheld ? (
+        <p>{t.rich("settings.whoLeft.withheld", bold)}</p>
+      ) : (
+        <Guide
+          steps={(["version", "accept", "email", "read"] as const).map((s) => ({
+            words: t.rich(`settings.whoLeft.${s}`, bold),
+          }))}
+        />
+      )}
+      {step !== null && (
+        <button type="button" className="prop-btn" onClick={show}>
+          {t("fix.show", { step: step.n })}
+        </button>
+      )}
+      {steps.open && <StepsView id="shopify" asked={steps.asked} written={null} />}
+    </div>
+  );
+}
+
 function SourceSettings({
   connection: c,
   provider,
   busy,
   confirming,
+  replacing,
   progress,
   note,
   onSync,
@@ -508,6 +567,8 @@ function SourceSettings({
   provider: ProviderOption | null;
   busy: boolean;
   confirming: boolean;
+  /** Asked for to put another key in its place. */
+  replacing: boolean;
   /** This source's read, when it was asked for here and is under way. */
   progress: ReadState | null;
   /** How the last read asked for here ended. */
@@ -522,8 +583,8 @@ function SourceSettings({
   const { t, locale } = useCn();
   const [matching, setMatching] = useState(false);
   const point = c.last_error === null ? null : refusedAt(c.last_error);
-  // Shopify's one is explained with its carts, below.
-  const left = provider === null || c.provider === "shopify" ? [] : optionalLeft(provider, c);
+  const left = provider === null ? [] : optionalLeft(provider, c);
+  const there = replacing ? "" : leftThere(t, c);
 
   return (
     <div className="cn-detail">
@@ -544,31 +605,45 @@ function SourceSettings({
         <dd>{when(c.last_sync_at, t, locale)}</dd>
         <dt>{t("settings.history")}</dt>
         <dd>{historyLine(c, t, locale)}</dd>
+        {c.stock_read && (
+          <>
+            <dt>{t("settings.stockRead")}</dt>
+            <dd>{stockLine(c.stock_read, t, locale)}</dd>
+          </>
+        )}
       </dl>
       <Fold summary={t("opening.reads")} className="cn-proof">
         <p>{t("settings.readOnly")}</p>
         <Permissions title={null} scopes={c.granted_scopes} />
         <p>{checkedLine(c, t)}</p>
-        {provider !== null && left.length > 0 && (
-          <>
-            <p>{t("change.optionalHow")}</p>
-            <GuideList provider={provider} only={left} />
-          </>
-        )}
         {c.provider === "shopify" && (
           <p>
             {joinSentences(
               [
                 t("settings.cartsRead"),
-                c.granted_scopes.includes("read_customers")
-                  ? t("settings.cartsCustomers")
-                  : t("settings.cartsNoCustomers"),
+                c.one_button === true
+                  ? t("settings.whoLeft.oneButton")
+                  : c.granted_scopes.includes("read_customers") && c.customer_data_withheld !== true
+                    ? t("settings.cartsCustomers")
+                    : "",
               ],
               locale,
             )}
           </p>
         )}
       </Fold>
+      {c.status === "connected" && c.provider === "shopify" && (
+        <WhoLeftACart withheld={c.customer_data_withheld === true} missing={left.length > 0} />
+      )}
+      {c.status === "connected" &&
+        c.provider !== "shopify" &&
+        provider !== null &&
+        left.length > 0 && (
+          <div className="cn-more">
+            <p>{t("change.optionalHow")}</p>
+            <GuideList provider={provider} only={left} />
+          </div>
+        )}
 
       <div className="cn-acts">
         {c.status === "connected" && !confirming && (
@@ -576,7 +651,17 @@ function SourceSettings({
             {busy ? t("settings.syncing") : t("settings.syncNow")}
           </button>
         )}
-        {provider !== null && needsNewKey(c.status, point) && !confirming && (
+        {canTryAgain(c.status, point) && !confirming && (
+          <button
+            type="button"
+            className={provider !== null && needsNewKey(point) ? "ghost" : "next"}
+            disabled={busy}
+            onClick={onSync}
+          >
+            {busy ? t("settings.syncing") : t("settings.tryAgain")}
+          </button>
+        )}
+        {provider !== null && needsNewKey(point) && !confirming && (
           <button type="button" className="next" disabled={busy} onClick={onNewKey}>
             {t(
               provider.one_button === null && !isGoogleDataCard(provider.id)
@@ -602,7 +687,9 @@ function SourceSettings({
         )}
         {confirming ? (
           <>
-            <span className="cn-confirm">{t("settings.disconnectAsk", { label: c.label })}</span>
+            <span className="cn-confirm">
+              {joinSentences([t("settings.disconnectAsk", { label: c.label }), there], locale)}
+            </span>
             <button type="button" className="ghost" disabled={busy} onClick={onDisconnect}>
               {t("settings.yesDisconnect")}
             </button>
@@ -881,6 +968,17 @@ function bringIntoSight(id: string): void {
   document.getElementById(id)?.scrollIntoView({ block: "start" });
 }
 
+/** What a row just opened for: the link that was pressed goes, so the keyboard goes on from there. */
+function goOnFrom(selector: string): void {
+  requestAnimationFrame(() => {
+    const at = document.querySelector<HTMLElement>(selector);
+    if (at === null) return;
+    if (at.tabIndex < 0) at.tabIndex = -1;
+    at.scrollIntoView({ block: "nearest" });
+    at.focus({ preventScroll: true });
+  });
+}
+
 /** A link to this page followed while it is open: what was in the address when it opened isn't one. */
 function LaterAddress({ onArrive }: { onArrive: (search: string) => void }) {
   const search = useSearchParams().toString();
@@ -927,7 +1025,7 @@ export function ConnectionsScreen() {
     setGoTo(land);
   }, []);
   // TASKS-TEDI 140: the platforms the owner's answers name.
-  const { wanted, load: loadWanted, say: sayNeeded } = useWanted();
+  const { wanted, whatsapp, load: loadWanted, say: sayNeeded } = useWanted();
   // P4-15: campaign email, its own consent.
   const [email, setEmail] = useState<EmailView | null>(null);
   // I-45a: Google Business Profile, its own consent, used only to read reviews.
@@ -1230,7 +1328,10 @@ export function ConnectionsScreen() {
   const cameBack = useOneButtonReturn(ready, (back) => {
     const made = live.find((c) => c.provider === back.platform);
     if (made === undefined) setOpen(back.platform);
-    else if (back.kind === "connected") void syncNow(made, "top", true);
+    // Connected, and the platform still wants a yes before it can be read: its row says which.
+    else if (back.kind === "connected" && needsFixing(made.status, made.last_error)) {
+      setOpen(back.platform);
+    } else if (back.kind === "connected") void syncNow(made, "top", true);
     else setNotice(oneButtonSaid(t, back, made.label));
   });
 
@@ -1240,7 +1341,15 @@ export function ConnectionsScreen() {
       const { ok, payload } = await send("/api/connections", "DELETE", { id: c.id });
       setNotice(
         ok
-          ? t("settings.disconnected", { label: c.label })
+          ? c.provider === NAV_CONNECTOR
+            ? t("settings.disconnectedNav")
+            : joinSentences(
+                [
+                  t("settings.disconnected", { label: c.label }),
+                  renewing === null ? leftThere(t, c) : "",
+                ],
+                locale,
+              )
           : errorText(payload, t("settings.disconnectFailed"), said),
       );
       setConfirming(null);
@@ -1388,12 +1497,31 @@ export function ConnectionsScreen() {
       posting: posting?.cards ?? [],
       instagram,
       tiktok,
-      google: google === null ? null : { ...google, last_read: google.last_read?.at ?? null },
-      gads: gads === null ? null : { ...gads, last_read: gads.last_read?.at ?? null },
+      metaRead:
+        exec?.connections.find(
+          (c) => c.provider === "meta_publish" && c.status !== "disconnected",
+        ) ?? null,
+      google:
+        google === null
+          ? null
+          : {
+              ...google,
+              last_read: google.last_read?.worked_at ?? null,
+              read_failed: readFailed(google.last_read?.words ?? null),
+            },
+      gads:
+        gads === null
+          ? null
+          : {
+              ...gads,
+              last_read: gads.last_read?.at ?? null,
+              read_failed: gads.last_read !== null && gads.last_read.error !== null,
+            },
       ttads,
       email,
       shown,
       wanted: named,
+      whatsapp,
     },
     t,
     locale,
@@ -1509,6 +1637,7 @@ export function ConnectionsScreen() {
                 provider={provider}
                 busy={busy === c.id}
                 confirming={confirming === c.id}
+                replacing={renewing !== null}
                 progress={progress?.id === c.id && progress.from === "row" ? progress : null}
                 note={rowNote?.id === c.id ? rowNote.text : null}
                 onSync={() => void syncNow(c, "row")}
@@ -1613,6 +1742,11 @@ export function ConnectionsScreen() {
     );
   };
 
+  // Square's own bookings are read by connecting it, where that can be done now.
+  const squareOffered =
+    live.some((c) => c.provider === "square") ||
+    view.providers.some((p) => p.id === "square" && p.one_button !== null);
+
   // One list with its headings between the rows, so a row that moves to another
   // heading keeps what it says and what was typed in it.
   const list: ReactNode[] = [];
@@ -1634,6 +1768,7 @@ export function ConnectionsScreen() {
     );
     for (const r of parts[part]) {
       const isOpen = open === r.id;
+      const give = couldGive(r, more);
       list.push(
         <Fragment key={r.id}>
           <PlatformRow
@@ -1642,7 +1777,7 @@ export function ConnectionsScreen() {
             lead={r === lead && connectWhy === null && (open === null || isOpen)}
             open={isOpen}
             need={needOf(r.id)}
-            give={couldGive(r, more)}
+            give={give}
             access={accessOf(r, {
               may: role.access !== null && connectWhy === null && consentWhy === null,
               writes: exec === null ? null : held,
@@ -1651,7 +1786,11 @@ export function ConnectionsScreen() {
             onPress={() => press(r)}
             onGive={() => {
               openRow(r.id);
-              if (r.card !== null) setGoTo({ row: null, card: r.card, form: true, bring: "card" });
+              if (give !== null && r.card !== null) {
+                setGoTo({ row: null, card: r.card, form: true, bring: "card" });
+              } else {
+                goOnFrom(`#cn-row-${r.id} .cn-more`);
+              }
             }}
             onNeed={connectWhy === null ? (needed) => void need(r, needed) : null}
           />
@@ -1691,23 +1830,21 @@ export function ConnectionsScreen() {
           )}
         </p>
       )}
-      {connectWhy !== null && syncWhy === null && live.some((c) => c.status === "connected") && (
+      {connectWhy !== null && syncWhy === null && live.some(readable) && (
         <div className="cn-acts" aria-label={t("banner.readAgainGroup")}>
-          {live
-            .filter((c) => c.status === "connected")
-            .map((c) => (
-              <button
-                key={c.id}
-                type="button"
-                className="ghost"
-                disabled={busy !== null}
-                onClick={() => void syncNow(c, "top")}
-              >
-                {busy === c.id
-                  ? t("banner.readingOne", { label: c.label })
-                  : t("banner.readAgain", { label: c.label })}
-              </button>
-            ))}
+          {live.filter(readable).map((c) => (
+            <button
+              key={c.id}
+              type="button"
+              className="ghost"
+              disabled={busy !== null}
+              onClick={() => void syncNow(c, "top")}
+            >
+              {busy === c.id
+                ? t("banner.readingOne", { label: c.label })
+                : t("banner.readAgain", { label: c.label })}
+            </button>
+          ))}
         </div>
       )}
 
@@ -1759,7 +1896,17 @@ export function ConnectionsScreen() {
         </h2>
         <fieldset className="role-lock" disabled={connectWhy !== null}>
           <div className="cn-pairs">
-            <BookingsImportSection />
+            <BookingsImportSection
+              onSquare={
+                squareOffered
+                  ? () => {
+                      openRow("square");
+                      setGoTo({ row: "square", card: null, form: false, bring: "row" });
+                      goOnFrom("#cn-src-square .cn-act button");
+                    }
+                  : null
+              }
+            />
             <BankStatementSection />
           </div>
         </fieldset>

@@ -38,6 +38,15 @@ const SOURCES: Readonly<Record<string, ExecuteReadSource>> = {
 /** Every execute provider the sync runner reads from. Pinned in execute-reads.test.ts. */
 export const EXECUTE_READ_PROVIDERS: readonly string[] = Object.keys(SOURCES);
 
+/**
+ * Whether a sign-in's platform refused the access itself (taken back, or
+ * ended): asking again changes nothing until the owner signs in again. The
+ * fenced clients say it by kind, never by their words.
+ */
+export function signInRefused(error: unknown): boolean {
+  return error instanceof Error && (error as { kind?: unknown }).kind === "auth";
+}
+
 const overrides = new Map<string, ExecuteReadSource>();
 
 /** The read source for an execute connection's provider, or null: such rows are never pulled. */

@@ -29,7 +29,7 @@
 
 import { HourlyBuckets } from "../hourly";
 import type { Observation, Provider, PullPage } from "../provider";
-import { ProviderError } from "../provider";
+import { PassingError, ProviderError, READ_TIMEOUT_MS } from "../provider";
 import { heldAccess } from "../oauth/held";
 
 /** Pinned, so a Stripe release cannot reshape what we parse. */
@@ -76,6 +76,8 @@ export type StripeFetch = (url: string, init: StripeRequestInit) => Promise<Stri
 export interface StripeProviderOptions {
   fetch?: StripeFetch;
   sleep?: (ms: number) => Promise<void>;
+  /** Whether a sandbox key may connect: in development only, because its payments are made up. */
+  testKeys?: boolean;
 }
 
 /** The fields of a balance transaction this connector relies on. */
@@ -111,7 +113,7 @@ export function classifyStripeKey(secret: string): StripeKeyKind {
     );
   }
   throw new ProviderError(
-    "that doesn't look like a Stripe key with custom permissions. They start with rk_test_ or rk_live_",
+    "that doesn't look like a Stripe key with custom permissions. They start with rk_live_",
   );
 }
 
@@ -193,7 +195,20 @@ async function stripeGet(
       continue;
     }
 
-    if (response.status === 200) return response.json();
+    if (response.status === 200) {
+      try {
+        return await response.json();
+      } catch {
+        // A page instead of an answer, or one cut short: Stripe's own trouble, and it passes.
+        if (attempt >= STRIPE_MAX_ATTEMPTS) {
+          throw new PassingError(
+            `stripe: still rate limited or unavailable after ${attempt} attempts`,
+          );
+        }
+        await options.sleep(backoffMs(attempt));
+        continue;
+      }
+    }
 
     const body = await response.json().catch(() => null);
     const message = stripeMessage(body);
@@ -345,19 +360,22 @@ export function aggregateDays(
 
 /* ── the provider ── */
 
-const defaultFetch: StripeFetch = async (url, init) => {
+/** The live fetch every Stripe read goes through. Exported for its tests. */
+export const stripeLiveFetch: StripeFetch = async (url, init) => {
   const response = await fetch(url, {
     method: init.method,
     headers: init.headers,
     cache: "no-store",
+    signal: AbortSignal.timeout(READ_TIMEOUT_MS),
   });
   return { status: response.status, json: () => response.json() as Promise<unknown> };
 };
 
 export function createStripeProvider(options: StripeProviderOptions = {}): Provider {
   const resolved: Required<StripeProviderOptions> = {
-    fetch: options.fetch ?? defaultFetch,
+    fetch: options.fetch ?? stripeLiveFetch,
     sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
+    testKeys: options.testKeys ?? process.env.NODE_ENV !== "production",
   };
 
   return {
@@ -367,6 +385,11 @@ export function createStripeProvider(options: StripeProviderOptions = {}): Provi
 
     async connect(secret) {
       const key = bearerOf(secret);
+      if (key.startsWith("rk_test_") && !resolved.testKeys) {
+        throw new ProviderError(
+          "stripe: that key is from Stripe's sandbox, where payments are made up. Switch Stripe to your live account and create the key there",
+        );
+      }
       // Prove the one read we need. limit=1: a credential check, not a sync.
       parseList(
         await stripeGet(resolved, key, STRIPE_READ_ENDPOINTS.read_balance_transactions, {

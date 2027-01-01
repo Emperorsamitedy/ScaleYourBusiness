@@ -6,7 +6,7 @@
 
 /** Said beside the consent, in one breath. */
 export const GOOGLE_WHAT_IT_CAN_DO =
-  "Google's permission can also post replies to your reviews and edit your Business Profile listing. ScaleX reads your reviews with it, and posts a reply or changes your opening hours only after you approve that exact change. You can revoke it any time.";
+  "Google's permission can also post replies to your reviews and edit your Business Profile listing. ScaleX reads your reviews with it, and posts a reply or changes your opening hours only after you approve that exact change. You can disconnect it any time.";
 
 /** Said while the connection is off for want of SYB's setup. */
 export const GOOGLE_NOT_SET_UP =
@@ -23,9 +23,9 @@ export const GOOGLE_NEEDS: readonly string[] = [
 export const GOOGLE_NOTHING_WRITTEN =
   "Connecting records your consent and reads your reviews once a day. ScaleX posts a reply or changes your opening hours only after you approve that exact change, and changes nothing else on your listing.";
 
-/** Said beside revoke. */
+/** Said beside disconnect. */
 export const GOOGLE_REVOKE_NOTE =
-  "Revoking deletes ScaleX's access here at once, and ScaleX stops reading. Reviews already read stay on Reviews until you remove them or their year is up. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.";
+  "Disconnecting deletes ScaleX's access here at once, and ScaleX stops reading. Reviews already read stay on Reviews until you remove them or their year is up. To remove ScaleX on Google's side too, open your Google Account's Security page, then Third-party connections.";
 
 /** Said when a connection's consent predates the write lines (I-45a lifted). */
 export const GOOGLE_RECONSENT =

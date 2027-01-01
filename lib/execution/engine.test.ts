@@ -393,7 +393,9 @@ describe("Session D — the real-write gate (guard 6a) and the provider's pre-fl
       sleep: noSleep,
     }).catch((e: unknown) => e as ExecutionRefused);
     expect(refused).toMatchObject({ code: "real_writes_off" });
-    expect((refused as Error).message).toMatch(/switched off until the two-week unattended test/);
+    expect((refused as Error).message).toMatch(
+      /is switched off for now\. Nothing was sent; this stays approved/,
+    );
     expect(touched).toBe(0);
     expect(await db.select().from(executions).where(eq(executions.proposal_id, p.id))).toEqual([]);
     const [prop] = await db.select().from(proposals).where(eq(proposals.id, p.id));

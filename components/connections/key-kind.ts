@@ -5,6 +5,7 @@
 // (key-kind.test.ts holds it to the connectors' own checks), and nothing at all
 // when the shape can't tell. Pure.
 
+import { shopAddress } from "../../lib/connectors/oauth/shop-address";
 import type { FixPoint } from "./fix";
 import { isGoogleKeyFile } from "./key-file";
 import type { ConnectId } from "./openings";
@@ -108,10 +109,10 @@ function isShop(v: string): boolean {
   return /^[a-z0-9][a-z0-9-]{0,60}(\.myshopify(\.com)?)?$/.test(host);
 }
 
-const isUrl = (v: string, secureOnly: boolean): boolean => {
+const isUrl = (v: string): boolean => {
   try {
     const url = new URL(v);
-    return url.protocol === "https:" || (!secureOnly && url.protocol === "http:");
+    return url.protocol === "https:" || url.protocol === "http:";
   } catch {
     return false;
   }
@@ -145,7 +146,8 @@ const BOXES: Readonly<Partial<Record<ConnectId, Readonly<Record<string, Box>>>>>
   "own_app.shopify_write": SHOP,
   woocommerce: {
     site_url: {
-      takes: (v) => isUrl(v, true),
+      // Typed without its beginning, or copied from a page of the shop: connecting makes it whole.
+      takes: (v) => shopAddress(v) !== null,
       point: "address",
       otherwise: "not_address",
       same: "address",
@@ -166,7 +168,7 @@ const BOXES: Readonly<Partial<Record<ConnectId, Readonly<Record<string, Box>>>>>
   },
   search_console: {
     site_url: {
-      takes: (v) => /^sc-domain:[a-z0-9.-]+\.[a-z]{2,}$/i.test(v) || isUrl(v, false),
+      takes: (v) => /^sc-domain:[a-z0-9.-]+\.[a-z]{2,}$/i.test(v) || isUrl(v),
       point: "address",
       otherwise: "not_address",
       same: "address",
