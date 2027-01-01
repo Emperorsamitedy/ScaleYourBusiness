@@ -490,15 +490,6 @@ A teammate tried ScaleX by hand like a new user and could not connect any of the
       owner's own slow line Home finished loading in about 5 seconds on a first visit, and about 20 seconds before. Not
       measured on a phone. The currency follows the country, and long words don't break in tiles
 
-- [ ] 192. The clip editor: a real editing workspace for a business's own clips, which Lex works too (owner, 2027-01-01)
-  - [x] A finished video carries nothing private from the phone's file: no place, phone, owner, filming time, clock
-        track or chapter names. Uploads open only as MP4 or MOV, from our own disk (`lib/content/edit.ts`,
-        `lib/content/footage.ts`). Tested on made clips tagged as Android and iPhone tag theirs, not on a real phone's clip
-  - [ ] The workspace: clips, preview, a timeline with several tracks, graphs, colour with scopes, sound, words.
-        A working preview was shown to the owner on 2027-01-01; the first, simpler screens were turned down
-  - [ ] Lex edits with the same commands as a person, each step shown and undone alone
-  - [ ] The finished file is made on the server and looks like the preview
-
 ## Waiting on them
 
 - The sidebar video of 23 December and an Instagram reel came without words: ask what they show

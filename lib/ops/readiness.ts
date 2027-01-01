@@ -202,7 +202,7 @@ const LINKS = {
     label: "TikTok for Developers → Manage apps → the ScaleX app",
     href: "https://developers.tiktok.com/",
   },
-  vercelCrons: { label: "Vercel → Settings → Cron Jobs", href: "https://vercel.com/dashboard" },
+  githubActions: { label: "GitHub → Actions → Execute due", href: "https://github.com/" },
   postingService: {
     label: "Zernio",
     href: "https://zernio.com/",
@@ -1896,9 +1896,9 @@ export const POSTING_RUN_LATE_MINUTES = 3 * 60;
 /** Pure: whether approved posts really go out at their hour, by when the run last ended. */
 function postingRunItem(facts: ReadinessFacts): ReadinessItem {
   const name = "hourly posting run";
-  const link = LINKS.vercelCrons;
+  const link = LINKS.githubActions;
   const fix =
-    "Until it runs, approved posts wait. Check the execute-due entries under Cron Jobs in Vercel, and that CRON_SECRET is set there.";
+    "Until it runs, an approved post can go out up to a day late. Check the Execute due workflow on GitHub, and that SYB_APP_URL and CRON_SECRET are set in the repository's secrets.";
   if (facts.posting_run == null) {
     return item(name, "check", "I couldn't read when it last ran.", link);
   }

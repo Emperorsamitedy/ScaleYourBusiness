@@ -155,8 +155,16 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
       // be taken down by the service's own call for a post ScaleX made.
       instagram_service: {
         label: "Instagram posting (through a posting service)",
-        write_scopes: ["posting_service.publish_instagram"],
-        readback_scopes: ["posting_service.read_instagram_figures"],
+        write_scopes: [
+          "posting_service.publish_instagram",
+          "posting_service.answer_instagram_comments",
+          "posting_service.answer_instagram_messages",
+        ],
+        readback_scopes: [
+          "posting_service.read_instagram_figures",
+          "posting_service.read_instagram_comments",
+          "posting_service.read_instagram_messages",
+        ],
         operations: [
           {
             op: "publish_ig_media",
@@ -176,12 +184,45 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
             grant: "posting_service.publish_instagram",
             why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
           },
+          {
+            scope: "posting_service.answer_instagram_comments",
+            grant: "posting_service.answer_instagram_comments",
+            why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.answer_instagram_messages",
+            grant: "posting_service.answer_instagram_messages",
+            why: "ScaleX may answer messages people send you, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.read_instagram_figures",
+            grant: "posting_service.read_instagram_figures",
+            why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+          },
+          {
+            scope: "posting_service.read_instagram_comments",
+            grant: "posting_service.read_instagram_comments",
+            why: "ScaleX reads the comments under your posts.",
+          },
+          {
+            scope: "posting_service.read_instagram_messages",
+            grant: "posting_service.read_instagram_messages",
+            why: "ScaleX reads the messages people send you.",
+          },
         ],
       },
       facebook_service: {
         label: "Facebook posting (through a posting service)",
-        write_scopes: ["posting_service.publish_facebook"],
-        readback_scopes: ["posting_service.read_facebook_figures"],
+        write_scopes: [
+          "posting_service.publish_facebook",
+          "posting_service.answer_facebook_comments",
+          "posting_service.answer_facebook_messages",
+        ],
+        readback_scopes: [
+          "posting_service.read_facebook_figures",
+          "posting_service.read_facebook_comments",
+          "posting_service.read_facebook_messages",
+        ],
         operations: [
           {
             op: "publish_page_post",
@@ -213,13 +254,46 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
             grant: "posting_service.publish_facebook",
             why: "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
           },
+          {
+            scope: "posting_service.answer_facebook_comments",
+            grant: "posting_service.answer_facebook_comments",
+            why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.answer_facebook_messages",
+            grant: "posting_service.answer_facebook_messages",
+            why: "ScaleX may answer messages people send you, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.read_facebook_figures",
+            grant: "posting_service.read_facebook_figures",
+            why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+          },
+          {
+            scope: "posting_service.read_facebook_comments",
+            grant: "posting_service.read_facebook_comments",
+            why: "ScaleX reads the comments under your posts.",
+          },
+          {
+            scope: "posting_service.read_facebook_messages",
+            grant: "posting_service.read_facebook_messages",
+            why: "ScaleX reads the messages people send you.",
+          },
         ],
       },
       // 2027-01-01: TikTok through the same service. Videos only, public, no delete.
       tiktok_service: {
         label: "TikTok posting (through a posting service)",
-        write_scopes: ["posting_service.publish_tiktok"],
-        readback_scopes: ["posting_service.read_tiktok_figures"],
+        write_scopes: [
+          "posting_service.publish_tiktok",
+          "posting_service.answer_tiktok_comments",
+          "posting_service.answer_tiktok_messages",
+        ],
+        readback_scopes: [
+          "posting_service.read_tiktok_figures",
+          "posting_service.read_tiktok_comments",
+          "posting_service.read_tiktok_messages",
+        ],
         operations: [
           {
             op: "publish_tiktok_video",
@@ -238,6 +312,64 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
             scope: "posting_service.publish_tiktok",
             grant: "posting_service.publish_tiktok",
             why: "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
+          },
+          {
+            scope: "posting_service.answer_tiktok_comments",
+            grant: "posting_service.answer_tiktok_comments",
+            why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.answer_tiktok_messages",
+            grant: "posting_service.answer_tiktok_messages",
+            why: "ScaleX may answer messages people send you, each one only after you say yes.",
+          },
+          {
+            scope: "posting_service.read_tiktok_figures",
+            grant: "posting_service.read_tiktok_figures",
+            why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+          },
+          {
+            scope: "posting_service.read_tiktok_comments",
+            grant: "posting_service.read_tiktok_comments",
+            why: "ScaleX reads the comments under your posts.",
+          },
+          {
+            scope: "posting_service.read_tiktok_messages",
+            grant: "posting_service.read_tiktok_messages",
+            why: "ScaleX reads the messages people send you.",
+          },
+        ],
+      },
+      // TASKS-TEDI 190: answering comments and messages; only the sent message can't be undone.
+      service_inbox: {
+        label: "Answering comments and messages",
+        write_scopes: ["service_inbox.answer"],
+        readback_scopes: [],
+        operations: [
+          {
+            op: "reply_to_comment",
+            description:
+              "Post the answer you approved, word for word, under one comment; undo removes that answer and nothing else.",
+            reversible: true,
+          },
+          {
+            op: "hide_comment",
+            description:
+              "Hide one comment from everyone but the person who wrote it; undo shows it again.",
+            reversible: true,
+          },
+          {
+            op: "send_message",
+            description:
+              "Send the answer you approved, word for word, to someone who wrote to you; a sent message can't be taken back.",
+            reversible: false,
+          },
+        ],
+        consent: [
+          {
+            scope: "service_inbox.answer",
+            grant: "your approval of each answer",
+            why: "ScaleX may answer a comment or a message only where you allowed it when you connected Instagram, Facebook or TikTok, and only after you say yes to that answer.",
           },
         ],
       },
@@ -896,9 +1028,37 @@ describe("P3-08 — the pinned allowlist (rule 13)", () => {
     for (const spec of Object.values(EXECUTION_SCOPE_REGISTRY)) {
       // P4-15: a scope may carry more than one line (email_campaign's promise
       // and its restraint), so the comparison is over the SET of scopes named.
-      const consented = [...new Set(spec.consent.map((c) => c.scope as string))].sort();
-      expect(consented).toEqual([...spec.write_scopes].sort());
+      // TASKS-TEDI 189: a read scope may have its line too (the posting service's
+      // do, one for each thing the owner agrees to), never one outside the entry.
+      const consented = new Set(spec.consent.map((c) => c.scope as string));
+      const reads: readonly string[] = spec.readback_scopes;
+      expect([...consented].filter((s) => !reads.includes(s)).sort()).toEqual(
+        [...spec.write_scopes].sort(),
+      );
     }
+  });
+
+  it("TASKS-TEDI 189: each of the posting service's scopes has its own line, reads and answers apart", () => {
+    for (const p of ["instagram", "facebook", "tiktok"] as const) {
+      const spec = EXECUTION_SCOPE_REGISTRY[`${p}_service`];
+      const all = [...spec.write_scopes, ...spec.readback_scopes] as string[];
+      expect([...new Set(spec.consent.map((c) => c.scope as string))].sort()).toEqual(all.sort());
+      for (const s of spec.write_scopes) expect(isWriteCapable(s), s).toBe(true);
+      for (const s of spec.readback_scopes) expect(isWriteCapable(s), s).toBe(false);
+      for (const s of all) expect(s).not.toMatch(/_ads|review|webhook/);
+    }
+  });
+
+  it("TASKS-TEDI 190: answering is one capability, and only the sent message can't be undone", () => {
+    expect(
+      EXECUTION_SCOPE_REGISTRY.service_inbox.operations.map((o) => [o.op, o.reversible]),
+    ).toEqual([
+      ["reply_to_comment", true],
+      ["hide_comment", true],
+      ["send_message", false],
+    ]);
+    expect(isWriteCapable("service_inbox.answer")).toBe(true);
+    expect(isWriteCapable("posting_service.read_facebook_messages")).toBe(false);
   });
 
   it("P4-15: sending is write-shaped by the measurement audit's own vocabulary", () => {

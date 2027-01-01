@@ -6785,7 +6785,7 @@
       "adds": "Al enviarlo, ScaleX añade su nombre, la dirección de su negocio si consta y un enlace para darse de baja. La etiqueta de IA ya está en el texto. Antes se vuelve a comprobar su consentimiento. Las respuestas le llegan a usted.",
       "sentOn": "Enviado el {date}.",
       "waiting": "Aprobado. Sale en cuanto se active el envío.",
-      "ready": "Aprobado. Sale en la próxima ejecución, en menos de dos horas.",
+      "ready": "Aprobado. Sale en la próxima ejecución, dentro de la hora.",
       "unconfirmed": "El servicio de correo nunca lo confirmó, así que ScaleX no lo volverá a enviar. Revise sus enviados o pregúnteles.",
       "notSent": "No enviado: {why}",
       "sentNow": "Enviado.",
