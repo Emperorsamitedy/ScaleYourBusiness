@@ -6785,7 +6785,7 @@
       "adds": "When it's sent, ScaleX adds their first name, your business address if it's on file, and an unsubscribe link. The AI label is already in the text. Their consent is checked again first. Replies come to you.",
       "sentOn": "Sent {date}.",
       "waiting": "Approved. It goes out as soon as sending is switched on.",
-      "ready": "Approved. It goes out on the next run, within two hours.",
+      "ready": "Approved. It goes out on the next run, within the hour.",
       "unconfirmed": "The email service never confirmed this one, so ScaleX won't send it again. Check your sent mail, or ask them.",
       "notSent": "Not sent: {why}",
       "sentNow": "Sent.",

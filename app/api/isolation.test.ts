@@ -60,6 +60,7 @@ export const PUBLIC: Record<string, string> = {
   "cron/ledger-head/route.ts": "Vercel cron, CRON_SECRET (the v1 spec §3.5's daily chain head)",
   "cron/push-held/route.ts": "Vercel cron, CRON_SECRET (idea 53's held phone alerts)",
   "cron/render-footage/route.ts": "Vercel cron, CRON_SECRET",
+  "cron/social-read/route.ts": "Vercel cron, CRON_SECRET (the accounts ScaleX posts to, daily)",
   "cron/weekly-watch/route.ts": "Vercel cron, CRON_SECRET",
   "debug-sentry/route.ts": "throws on purpose, SENTRY_TEST_KEY",
   "email/events/route.ts": "Resend webhook, Svix-signed",

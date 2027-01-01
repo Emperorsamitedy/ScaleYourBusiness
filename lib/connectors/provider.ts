@@ -81,6 +81,19 @@ export const METRIC_KEYS = [
   /** HW-4: one Instagram post's shares (sends) to date, the same way. */
   "content.shares.daily",
   /**
+   * TASKS-TEDI 189: the social account itself, one value a day, dims
+   * {platform}. Only what the platform gives by day is ever written: no reach
+   * on TikTok, no views on Instagram, and a Page's reach counts the people of
+   * each day, so days are never added up. follower_share is who follows, in
+   * percent of the total, dims {platform, breakdown, bucket}, once a week:
+   * groups only, never a person.
+   */
+  "account.followers.daily",
+  "account.reach.daily",
+  "account.views.daily",
+  "account.profile_views.daily",
+  "account.follower_share.daily",
+  /**
    * Bookings (specs/bookings.md): appointments per day by what happened to
    * them, from Square's Bookings read or an owner's bookings export. Counted
    * on the day the appointment was for. cancelled_late is emitted only by a
@@ -201,6 +214,9 @@ export interface ObservationDimensions {
   product_ref?: string;
   /** The analytics platform's channel name ("Paid Social"); mapped like product_ref (P2-18). */
   channel_ref?: string;
+  /** Who follows a social account (TASKS-TEDI 189): "age", "gender", "country" or "city", and the group in it. */
+  breakdown?: string;
+  bucket?: string;
   /** "00".."23" — the UTC hour of an *.hourly figure; period_date is then the UTC date (P2-27). */
   hour_utc?: string;
   /** A site path ("/menu") — the landing page of landing_* figures (P2-34). */

@@ -20,6 +20,10 @@ import {
   modeDecisions,
   proposals,
   rateLimits,
+  ownPosts,
+  socialErasures,
+  socialPosts,
+  socialThreads,
   users,
   watchActivity,
 } from "../../db/schema";
@@ -27,7 +31,7 @@ import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
-import { connectForExecution, expectedExecutionScopes } from "../execution/connections";
+import { connectForExecution } from "../execution/connections";
 import type { DueRunOptions } from "../execution/due";
 import { runDueExecutions } from "../execution/due";
 import { SERVICE_PROVIDER } from "../execution/posting-service-route";
@@ -35,9 +39,11 @@ import type { PostingServiceCredential } from "../execution/providers/posting-se
 import { createPostingServiceProvider } from "../execution/providers/posting-service";
 import { labelledForTest } from "../growth/test-support";
 import { bootstrapIntake } from "../intake/service";
-import type { ServicePlatform } from "../posting-service/client";
+import type { ServiceArea, ServicePlatform } from "../posting-service/client";
 import type { FakePostingService } from "../posting-service/fake";
 import { writeField } from "../profile/field-store";
+import { saveSocialAccount } from "../social/accounts";
+import { scopesForAreas } from "../social/areas";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { approveProposal, createProposal } from "../proposals/service";
 import { memoryMediaStore } from "./media";
@@ -85,6 +91,10 @@ export async function cleanUpServiceBusinesses(): Promise<void> {
     await db.delete(connectorSyncs).where(inArray(connectorSyncs.connection_id, cids));
   }
   await db.delete(connections).where(inArray(connections.account_id, accountIds));
+  await db.delete(ownPosts).where(inArray(ownPosts.account_id, accountIds));
+  await db.delete(socialPosts).where(inArray(socialPosts.account_id, accountIds));
+  await db.delete(socialThreads).where(inArray(socialThreads.account_id, accountIds));
+  await db.delete(socialErasures).where(inArray(socialErasures.account_id, accountIds));
   await db.delete(connectAttempts).where(inArray(connectAttempts.account_id, accountIds));
   await db.delete(rateLimits).where(
     inArray(
@@ -118,7 +128,12 @@ async function owner(profileId: string, key: string, value: unknown): Promise<vo
 
 export async function serviceBusiness(
   service: FakePostingService,
-  opts: { connect?: readonly ServicePlatform[]; mode?: "instant" | "watching" } = {},
+  opts: {
+    connect?: readonly ServicePlatform[];
+    mode?: "instant" | "watching";
+    /** What the connections were given; posting and figures only, as before TASKS-TEDI 189. */
+    areas?: readonly ServiceArea[];
+  } = {},
 ) {
   const s = await bootstrapIntake();
   created.push(s);
@@ -154,8 +169,18 @@ export async function serviceBusiness(
     .returning({ id: users.id });
 
   /** Connected as the sign-in would leave it, without walking through the sign-in. */
-  const connect = async (platform: ServicePlatform) => {
-    const account = service.account({ platform, profileId: `prof-${s.account_id}` });
+  const connect = async (
+    platform: ServicePlatform,
+    areas: readonly ServiceArea[] = opts.areas ?? ["posting", "analytics"],
+  ) => {
+    const profile = { id: `prof-${s.account_id}`, externalId: s.account_id };
+    // The business's own profile there, which a later sign-in finds again.
+    if (!service.profiles.some((p) => p.id === profile.id)) service.profiles.push(profile);
+    const account = service.account({
+      platform,
+      profileId: profile.id,
+      areas: [...areas],
+    });
     const cred: PostingServiceCredential = {
       v: 1,
       service: "zernio",
@@ -166,13 +191,24 @@ export async function serviceBusiness(
       username: account.username,
       display_name: null,
       profile_url: null,
-      areas: ["posting", "analytics"],
+      areas: [...areas],
     };
     const row = await connectForExecution({
       accountId: s.account_id,
       provider: SERVICE_PROVIDER[platform],
       secret: JSON.stringify(cred),
-      verify: async () => ({ granted_scopes: expectedExecutionScopes(SERVICE_PROVIDER[platform]) }),
+      verify: async () => ({ granted_scopes: scopesForAreas(platform, areas) }),
+      stored: async (tx, row) => {
+        await saveSocialAccount(tx, {
+          connectionId: row.id,
+          accountId: s.account_id,
+          profileId: s.profile_id,
+          cred,
+          asked: areas,
+          refused: [],
+          now: new Date(),
+        });
+      },
     });
     return { account, connection_id: row.id };
   };

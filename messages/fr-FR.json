@@ -6785,7 +6785,7 @@
       "adds": "À l’envoi, ScaleX ajoute son prénom, l’adresse de votre entreprise si elle est enregistrée, et un lien de désinscription. La mention IA figure déjà dans le texte. Son consentement est revérifié avant. Les réponses vous parviennent.",
       "sentOn": "Envoyé le {date}.",
       "waiting": "Validé. Il part dès que l’envoi est activé.",
-      "ready": "Validé. Il part au prochain passage, dans les deux heures.",
+      "ready": "Validé. Il part au prochain passage, dans l'heure.",
       "unconfirmed": "Le service d'e-mail ne l'a jamais confirmé, donc ScaleX ne le renverra pas. Vérifiez vos e-mails envoyés ou demandez-leur.",
       "notSent": "Non envoyé : {why}",
       "sentNow": "Envoyé.",

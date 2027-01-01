@@ -6785,7 +6785,7 @@
       "adds": "Küldéskor a ScaleX hozzáadja a keresztnevét, a vállalkozása címét, ha meg van adva, és egy leiratkozási linket. Az MI-jelölés már benne van a szövegben. A hozzájárulását előtte újra ellenőrizzük. A válaszok Önhöz érkeznek.",
       "sentOn": "Elküldve: {date}.",
       "waiting": "Jóváhagyva. Amint a küldés be van kapcsolva, elmegy.",
-      "ready": "Jóváhagyva. A következő futáskor megy ki, két órán belül.",
+      "ready": "Jóváhagyva. A következő futáskor megy ki, egy órán belül.",
       "unconfirmed": "Az e-mail-szolgáltatás ezt nem igazolta vissza, ezért a ScaleX nem küldi el újra. Nézze meg az elküldött leveleit, vagy kérdezzen rá.",
       "notSent": "Nem ment el: {why}",
       "sentNow": "Elküldve.",

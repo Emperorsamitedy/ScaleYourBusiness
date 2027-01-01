@@ -6785,7 +6785,7 @@
       "adds": "Beim Versand ergänzt ScaleX den Vornamen, die Adresse Ihres Unternehmens, falls hinterlegt, und einen Abmeldelink. Der KI-Hinweis steht schon im Text. Die Einwilligung wird vorher erneut geprüft. Antworten gehen an Sie.",
       "sentOn": "Gesendet am {date}.",
       "waiting": "Freigegeben. Sie geht raus, sobald der Versand eingeschaltet ist.",
-      "ready": "Freigegeben. Sie geht beim nächsten Durchlauf raus, innerhalb von zwei Stunden.",
+      "ready": "Freigegeben. Sie geht beim nächsten Durchlauf raus, innerhalb der Stunde.",
       "unconfirmed": "Der E-Mail-Dienst hat diese nie bestätigt, deshalb sendet ScaleX sie nicht noch einmal. Prüfen Sie Ihre gesendeten E-Mails oder fragen Sie nach.",
       "notSent": "Nicht gesendet: {why}",
       "sentNow": "Gesendet.",
