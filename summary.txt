@@ -1,0 +1,14 @@
+1ac05c25d0fb8a76e378758b7c2c54d79ec1f95c
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
