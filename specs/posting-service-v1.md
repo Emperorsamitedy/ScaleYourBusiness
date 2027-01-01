@@ -7,15 +7,16 @@ It needs a developer stuff and I don't really have that right now."). A
 business connects its Instagram professional account and its Facebook Page
 through Zernio's app by ordinary sign-in on Meta's own screen. ScaleX's existing
 engine then publishes approved posts there and reads back the link and the
-figures.
+figures. TikTok was added on 2027-01-01, the same way: a business signs in on
+TikTok's own screen and needs no developer account (see "TikTok").
 
 Each fact is `verified: true` when the page named beside it says it, and
 `verified: false` when the pages are silent or the thing can only be seen in
 use. True means "documented", not "seen working": no account was made and no
 call was sent. For every `false` row the code handles both cases.
 
-This route sits **beside** ScaleX's own Meta sign-ins (`meta_publish` and
-`instagram_publish`), never in place of them. A business that has one of those
+This route sits **beside** ScaleX's own sign-ins (`meta_publish`,
+`instagram_publish` and `tiktok_publish`), never in place of them. A business that has one of those
 keeps it, and it is preferred. The approval, the emergency stop,
 `SESSION_D_REAL_WRITES`, watching mode, the Trust Ladder, ComplianceGate and the
 Proof Ledger all come before the first call below.
@@ -32,6 +33,7 @@ never the network.
 - Connecting: `/guides/connecting-accounts`, `/v2/connections/*`, `/v2/accounts/*`
 - Publishing: `/guides/media-uploads`, `/guides/post-lifecycle`, `/v2/posts/*`, `/v2/jobs/get-job`, `/platforms/instagram/*`, `/platforms/facebook/*`
 - Figures: `/v2/metrics/get-post-metrics`, `/platforms/instagram/analytics`, `/platforms/facebook/analytics`
+- TikTok, read 2027-01-01: `/platforms/tiktok`, `/platforms/tiktok/fields`, `/platforms/tiktok/posts`, `/platforms/tiktok/analytics`, `/v2/accounts/get-publishing-limits`, and again `/v2/posts/get-post`, `/v2/posts/create-post-platform-deletion`, `/guides/connecting-accounts`
 - Webhooks, prices, privacy: `/webhooks`, `/pricing/*`, `/security/zero-content-retention`
 - OpenAPI file, version `2.20261228.143354`: https://zernio.com/openapi-v2.yaml
 - Company pages: https://zernio.com/instagram/app-review, `/tos`, `/dpa`, `/subprocessors`, `/privacy-policy`, and https://trust.zernio.com
@@ -56,6 +58,7 @@ Everything is under `https://api.zernio.com/v2`.
 | 12 | `POST /posts/{postId}/platform-deletions` | take down a post ScaleX published, Facebook only |
 | 13 | `DELETE /posts/{postId}` | stop a post ScaleX sent that is not live yet |
 | 14 | `GET /jobs/{jobId}` | how 11 and 12 ended |
+| 15 | `GET /accounts/{accountId}/publishing-limits?mediaType=video` | TikTok only: the account's name, and whether its owner turned comments, duets or stitches off |
 
 Left out on purpose: messages, comments, ads, reviews, webhooks, editing a live
 post, Zernio's own retry call, and media upload (not needed while the media has
@@ -352,6 +355,61 @@ held. Once it is disconnected, Withdraw says to delete the post on the Page.
 | Zernio keeps its own record of finished posts and their media, with no end date | https://docs.zernio.com/v2/accounts/delete-account | true |
 | `GET /jobs/{jobId}`: `status` `queued`, `running`, `succeeded` or `failed`, with `errors` | https://docs.zernio.com/v2/jobs/get-job | true |
 
+## TikTok
+
+Videos only. One approved video is one post, for everyone to see.
+
+### Signing in
+
+| Fact | source | verified |
+| --- | --- | --- |
+| The same call as for Instagram with `"platform": "tiktok"` and `scopes` `posting` and `analytics`. There is no choosing step | https://docs.zernio.com/platforms/tiktok | true |
+| TikTok's screen also asks for the profile and the list of videos, whatever `scopes` says | https://docs.zernio.com/platforms/tiktok | true |
+| `error=missing_tiktok_permissions`: something on TikTok's list was left off. The owner is asked to tick everything | https://docs.zernio.com/guides/connecting-accounts | true (the docs describe it for an account that moves from an older app; ScaleX answers it the same way in every case) |
+| `error=oauth_denied` with `platform_error=server_error`: TikTok refused and gave no reason. The docs say to try again. ScaleX says "try again later", not "you cancelled" | https://docs.zernio.com/guides/connecting-accounts | true |
+| The address of TikTok's own sign-in page | — | false. No page names it. ScaleX opens `authUrl` only on `zernio.com`, `facebook.com`, `instagram.com` and `tiktok.com` and their subdomains. The first real sign-in shows it: if `authUrl` is somewhere else, the press is refused and nothing is opened |
+
+### Publishing
+
+```json
+{
+  "platform": "tiktok",
+  "accountId": "<account id>",
+  "platformOptions": {
+    "privacyLevel": "PUBLIC_TO_EVERYONE",
+    "allowComment": false,
+    "allowDuet": false,
+    "allowStitch": false,
+    "contentPreviewConfirmed": true,
+    "expressConsentGiven": true,
+    "videoMadeWithAi": true,
+    "commercialContentType": "brand_organic"
+  }
+}
+```
+
+| Fact | source | verified |
+| --- | --- | --- |
+| A video post is public and nothing else: any other `privacyLevel` is a 400. The proposal says "Everyone can see it on TikTok". A post whose settings say fewer people is not sent, and is never widened | https://docs.zernio.com/platforms/tiktok | true |
+| One video a post, MP4, MOV or WebM, 3 seconds to 10 minutes, 4 GB. Words up to 2,200 characters | https://docs.zernio.com/platforms/tiktok | true |
+| A toggle that is left out is sent as allowed, and the docs ask that none is chosen for the person. ScaleX always says all three, and they are off until the owner turns them on | https://docs.zernio.com/platforms/tiktok/posts | true |
+| One the creator turned off in the TikTok app is sent as off, whatever the post says | https://docs.zernio.com/platforms/tiktok/fields | true |
+| `contentPreviewConfirmed` and `expressConsentGiven` count as true when left out. ScaleX says them, and only after the recorded approval | https://docs.zernio.com/platforms/tiktok | true |
+| **The AI label** is `videoMadeWithAi`. It comes from where the video came from: anything not known to be the business's own footage is labelled | https://docs.zernio.com/platforms/tiktok/fields | true (the field) |
+| `commercialContentType` is `none`, `brand_organic` ("your brand") or `brand_content` (paid by someone else). ScaleX sends one of the first two. It is "your brand" unless the owner turns it off, because a post ScaleX makes promotes the business | https://docs.zernio.com/platforms/tiktok/fields | true (the field; the choice is ScaleX's) |
+| 15 videos in any 24 hours for one account, and 6 a minute. Over that the post is **held and goes out by itself**: the entry stays `pending` with `deferral.reason` `tiktok_daily_cap` or `tiktok_minute_cap`. ScaleX shows it as waiting, and the emergency stop takes it back (call 13) | https://docs.zernio.com/platforms/tiktok/posts | true |
+| TikTok's own daily limit on an account can be reached sooner, by posts made elsewhere. That fails the post | https://docs.zernio.com/platforms/tiktok/posts | true |
+| A failed TikTok post is not tried again by Zernio | https://docs.zernio.com/platforms/tiktok/posts | true |
+| The link can be missing for minutes after the post is published, and `publicPostUnconfirmed: true` says TikTok has given no public id yet. ScaleX counts it as published and fills in the link on the daily read | https://docs.zernio.com/platforms/tiktok/posts | true |
+| **Taking a post down: not possible.** The call answers 400. The proposal says so before approval, and the owner deletes it in the TikTok app | https://docs.zernio.com/v2/posts/create-post-platform-deletion | true |
+
+### Figures
+
+| Fact | source | verified |
+| --- | --- | --- |
+| `views`, `likes`, `comments` and `shares` are always there. ScaleX keeps the views, and the other three added up, as its own TikTok sign-in does | https://docs.zernio.com/platforms/tiktok/analytics | true |
+| Reach, saves and watch time come 24 to 48 hours after publishing and read 0 until then. ScaleX doesn't store them, so a 0 nobody measured never counts | https://docs.zernio.com/platforms/tiktok/analytics | true |
+
 ## Costs
 
 | Fact | source | verified |
@@ -360,6 +418,7 @@ held. Once it is disconnected, Withdraw says to delete the post on the Page.
 | Then per account and month: 6 US dollars for the 3rd to 10th, 3 for the 11th to 100th, 1 from the 101st. Counted by the day; VAT is added | https://docs.zernio.com/pricing/social | true |
 | Posts are not charged for | https://docs.zernio.com/pricing/social | true |
 | A card is needed before the third account: 402 `payment_required`. The owner is told that ScaleX has to fix it and has been told; /ops shows the refusal until a sign-in works again | https://docs.zernio.com/pricing/payment-method-required | true |
+| One business with Instagram, a Page and TikTok is 3 accounts, so the third sign-in of the whole workspace needs a card on file | https://docs.zernio.com/pricing/payment-method-required | true (it follows from the rows above) |
 | An example: 5 businesses with both accounts is 10 accounts, 8 of them paid: 48 dollars a month before VAT | — | worked out from the rows above |
 
 ## The company and the data
@@ -387,6 +446,7 @@ held. Once it is disconnected, Withdraw says to delete the post on the Page.
 10. A test mode for Instagram and Facebook: none found.
 11. Whether Meta's tokens are encrypted when stored.
 12. Whether the dashboard's key form can limit a key to the three areas ScaleX needs.
+13. The address of TikTok's sign-in page.
 
-Numbers 1, 2 and 3 are settled by the first real sign-in, 4 to 7 by the first
+Number 13 is settled by the first real TikTok sign-in. Numbers 1, 2 and 3 are settled by the first real sign-in, 4 to 7 by the first
 real post, each after its own recorded approval.

@@ -2173,6 +2173,7 @@
       "noTime": "Die Freigabe erfasst Ihr Ja mit Ihrem Namen. Es ist kein Zeitpunkt festgelegt, deshalb führe ich ihn nicht von selbst aus."
     },
     "lapsed": "Sie haben das freigegeben, aber es ist verfallen, bevor es ausgeführt werden konnte. Nichts wurde ausgeführt.",
+    "practised": "Das war nur eine Übung: Ich habe es geprüft und nichts gesendet.",
     "card": {
       "when": "{day}, {clock}",
       "earlier": "früher",
@@ -2664,7 +2665,8 @@
         "google_ads": "Kampagnen lesen. Pausieren und Budgets ändern, wenn Sie es freigeben",
         "email_campaign": "Kampagnen-E-Mails senden, die Sie freigeben",
         "instagram_service": "Veröffentlichen, was Sie freigeben. Lesen, wie jeder Beitrag lief",
-        "facebook_service": "Veröffentlichen, was Sie freigeben. Lesen, wie jeder Beitrag lief"
+        "facebook_service": "Veröffentlichen, was Sie freigeben. Lesen, wie jeder Beitrag lief",
+        "tiktok_service": "Videos veröffentlichen, die Sie freigeben. Lesen, wie jedes lief"
       },
       "may": {
         "meta_ads": "Darf Anzeigen erstellen und pausieren und Budgets ändern, jedes Mal mit Ihrer Freigabe",
@@ -2677,7 +2679,8 @@
         "google_ads": "Liest Ihre Kampagnen. Darf sie pausieren und Budgets ändern, jedes Mal mit Ihrer Freigabe",
         "email_campaign": "Darf Kampagnen-E-Mails senden, jedes Mal mit Ihrer Freigabe",
         "instagram_service": "Darf veröffentlichen, jedes Mal mit Ihrer Freigabe. Liest, wie jeder Beitrag lief",
-        "facebook_service": "Darf veröffentlichen, jedes Mal mit Ihrer Freigabe. Liest, wie jeder Beitrag lief"
+        "facebook_service": "Darf veröffentlichen, jedes Mal mit Ihrer Freigabe. Liest, wie jeder Beitrag lief",
+        "tiktok_service": "Darf Videos veröffentlichen, jedes Mal mit Ihrer Freigabe. Liest, wie jedes lief"
       }
     },
     "need": {
@@ -3069,6 +3072,10 @@
         },
         "facebook_service": {
           "a": "ScaleX darf auf Ihrer Facebook-Seite Beiträge veröffentlichen und Facebook bitten, sie wieder zu entfernen."
+        },
+        "tiktok_service": {
+          "a": "ScaleX darf die Videos, die Sie freigeben, auf Ihrem TikTok-Konto veröffentlichen. Alle können sie sehen.",
+          "b": "ScaleX kann diese Beiträge nicht löschen. Das können nur Sie, in der TikTok-App."
         }
       },
       "limit": {
@@ -3868,6 +3875,10 @@
       "facebook_service": {
         "gives": "Beiträge, die Sie freigeben, erscheinen auf Ihrer Facebook-Seite, ohne dass Sie sie öffnen.",
         "ready": "einen Facebook-Login mit voller Kontrolle über Ihre Seite."
+      },
+      "tiktok_service": {
+        "gives": "Videos, die Sie freigeben, erscheinen auf TikTok, ohne dass Sie sie hochladen.",
+        "ready": "den TikTok-Login, unter dem die Videos erscheinen sollen."
       }
     },
     "keyKind": {
@@ -3925,7 +3936,8 @@
         "own_app_meta_ads": "Ab jetzt werden Änderungen an Anzeigen, die Sie freigeben, für Sie ausgeführt.",
         "own_app_shopify_write": "Ab jetzt werden Änderungen im Shop, die Sie freigeben, für Sie ausgeführt.",
         "instagram_service": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus.",
-        "facebook_service": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus."
+        "facebook_service": "Ab jetzt gehen Beiträge, die Sie freigeben, von selbst hinaus.",
+        "tiktok_service": "Ab jetzt gehen Videos, die Sie freigeben, von selbst hinaus."
       }
     },
     "guides": {
@@ -5089,6 +5101,11 @@
             "expect": "Die Seite des Dienstes mit den Facebook-Seiten, die Sie angehakt haben.",
             "do": "Wählen Sie die Seite Ihres Geschäfts und bestätigen Sie."
           }
+        },
+        "tt": {
+          "permissions": {
+            "expect": "Der Name des Dienstes, Name und Bild Ihres Kontos und worum er bittet."
+          }
         }
       }
     },
@@ -5259,15 +5276,16 @@
     "posting": {
       "connect": {
         "instagram": "Instagram verbinden",
-        "facebook": "Facebook-Seite verbinden"
+        "facebook": "Facebook-Seite verbinden",
+        "tiktok": "TikTok verbinden"
       },
       "who": {
         "instagram": "Die Anmeldung läuft auf Instagrams eigener Seite. ScaleX veröffentlicht über Zernio, einen Dienst, der mit Instagram arbeitet. Deshalb steht dort der Name dieses Dienstes.",
-        "facebook": "Die Anmeldung läuft auf Facebooks eigener Seite. ScaleX veröffentlicht über Zernio, einen Dienst, der mit Facebook arbeitet. Dort heißt er Social Media Connector."
+        "facebook": "Die Anmeldung läuft auf Facebooks eigener Seite. ScaleX veröffentlicht über Zernio, einen Dienst, der mit Facebook arbeitet. Dort heißt er Social Media Connector.",
+        "tiktok": "Die Anmeldung läuft auf TikToks eigener Seite. ScaleX veröffentlicht über Zernio, einen Dienst, der mit TikTok arbeitet. Deshalb steht dort der Name dieses Dienstes."
       },
       "connectedAs": "{platform} ist verbunden als {who}.",
       "connected": "{platform} ist verbunden.",
-      "waits": "Freigegebene Beiträge warten, bis das Veröffentlichen in ScaleX eingeschaltet ist.",
       "cancelled": "Sie haben auf der Seite von {platform} abgebrochen. Es wurde nichts verbunden.",
       "fact": {
         "as": "verbunden als",
@@ -5279,17 +5297,21 @@
       "disconnectAsk": "ScaleX postet nicht mehr auf {platform}. Bereits gepostete Beiträge bleiben.",
       "disconnected": {
         "instagram": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps.",
-        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps."
+        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps.",
+        "tiktok": "Getrennt. ScaleX postet nicht mehr auf {platform}. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps."
       },
       "disconnecting": {
         "instagram": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps.",
-        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps."
+        "facebook": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie Social Media Connector aus der Liste der Apps.",
+        "tiktok": "Getrennt. ScaleX postet nicht mehr auf {platform}. Zernio hat noch nicht bestätigt, dass das Konto dort entfernt ist. ScaleX fragt jeden Tag nach, bis es so weit ist. Um den Zugriff auch dort zu entfernen, öffnen Sie die Einstellungen von {platform} und nehmen Sie den Dienst aus der Liste der Apps."
       },
-      "portfolio": "Meine Seite gehört zu einem Unternehmensportfolio bei Meta",
+      "portfolio": "Meine Seite gehört zu einem Unternehmensportfolio bei Meta. Nicht sicher? Lassen Sie es leer.",
       "otherWay": "Ohne Zernio verbinden",
+      "missing": "Tippen Sie oben <b>{word}</b> ein, dann geht diese Schaltfläche.",
+      "makePage": "Seite auf Facebook erstellen",
       "leftover": "Bei Zernio besteht noch eine Anmeldung für {platform}. Beiträge gehen jetzt über Ihre eigene Anmeldung.",
       "reason": {
-        "start_here": "Beginnen Sie mit der Schaltfläche in der Zeile von Instagram oder Facebook. Es wurde nichts gesendet.",
+        "start_here": "Beginnen Sie mit der Schaltfläche zum Verbinden in der Zeile der Plattform. Es wurde nichts gesendet.",
         "signed_out": "Sie waren bei ScaleX abgemeldet. Es wurde nichts verbunden. Mit der Schaltfläche beginnen Sie neu.",
         "owner_only": "Nur Inhaber können diese Erlaubnis geben oder zurücknehmen. Es wurde nichts gesendet.",
         "word": "Das Wort stimmte nicht. Geben Sie es wie gezeigt ein und drücken Sie die Schaltfläche noch einmal.",
@@ -5299,18 +5321,20 @@
         "foreign": "Diese Anmeldung hat jemand anderes begonnen, oder sie gehört zu einem anderen Unternehmen. Beginnen Sie hier neu.",
         "not_finished": {
           "instagram": "Die Anmeldung hörte vor dem Ende auf. Hat Instagram ein professionelles Konto verlangt, stellen Sie Ihres zuerst um und beginnen Sie dann neu.",
-          "facebook": "Die Anmeldung hörte vor dem Ende auf. Beginnen Sie neu und wählen Sie ganz am Ende Ihre Facebook-Seite."
+          "facebook": "Die Anmeldung hörte vor dem Ende auf. Beginnen Sie neu und wählen Sie ganz am Ende Ihre Facebook-Seite.",
+          "tiktok": "Die Anmeldung hörte vor dem Ende auf. Beginnen Sie neu und gehen Sie weiter, bis Sie wieder in ScaleX sind."
         },
-        "no_pages": "Facebook hat keine Seite gezeigt, die Sie nutzen können. Gehört Ihre zu einem Unternehmensportfolio bei Meta, haken Sie das unten an und beginnen Sie neu. Noch keine Seite? Die Anleitung in dieser Zeile sagt, was Sie eingeben.",
+        "no_pages": "Facebook hat keine Seite gezeigt, die Sie nutzen können. Noch keine Seite? Erstellen Sie eine unter facebook.com/pages/create und melden Sie sich dann noch einmal an. Gehört Ihre zu einem Unternehmensportfolio bei Meta, haken Sie das unten an.",
         "permissions": "Etwas, das ScaleX braucht, war ausgeschaltet. Beginnen Sie neu und lassen Sie alles eingeschaltet.",
         "refused": {
           "instagram": "Instagram hat dieses Konto nicht verbunden. Es muss ein professionelles sein: Prüfen Sie Ihres und beginnen Sie dann neu.",
-          "facebook": "Facebook hat die Seite nicht verbunden. Anmelden muss sich jemand mit voller Kontrolle über sie. Beginnen Sie dann neu."
+          "facebook": "Facebook hat die Seite nicht verbunden. Anmelden muss sich jemand mit voller Kontrolle über sie. Beginnen Sie dann neu.",
+          "tiktok": "TikTok hat dieses Konto nicht verbunden. Beginnen Sie neu und melden Sie sich mit dem Konto an, auf dem Ihre Videos erscheinen sollen."
         },
-        "later": "Zernio nimmt gerade keine Anmeldung an. Es wurde nichts verbunden. Versuchen Sie es in ein paar Minuten noch einmal.",
-        "internal": "Bei uns ist etwas schiefgegangen. Es wurde nichts verbunden.",
-        "generic": "Die Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden.",
-        "team": "Das muss ScaleX auf der eigenen Seite beheben. Wir wissen Bescheid.",
+        "later": "Die Anmeldung geht gerade nicht. Es wurde nichts verbunden. Versuchen Sie es in ein paar Minuten noch einmal.",
+        "internal": "Bei uns ist etwas schiefgegangen. Es wurde nichts verbunden. Versuchen Sie es noch einmal.",
+        "generic": "Die Anmeldung wurde nicht abgeschlossen. Es wurde nichts verbunden. Versuchen Sie es noch einmal.",
+        "team": "Es wurde nichts verbunden. Das muss ScaleX auf der eigenen Seite beheben, und wir wissen Bescheid. Versuchen Sie es später noch einmal.",
         "other_account": {
           "named": "Das ist ein anderes {platform}-Konto. Melden Sie sich als {who} an. Um das Konto zu wechseln, trennen Sie zuerst.",
           "plain": "Das ist ein anderes {platform}-Konto. Melden Sie sich mit dem bisherigen an. Um das Konto zu wechseln, trennen Sie zuerst."
@@ -5651,7 +5675,14 @@
       "meta": "Datenschutzhinweis — ScaleX",
       "title": "Datenschutzhinweis",
       "speakingHead": "Eine Antwort sprechen",
-      "speaking": "Wenn Sie auf „Sprechen“ drücken, wandelt Ihr Browser Ihre Sprache in Text um. Wo der Browser das auf Ihrem Gerät kann, bleibt der Ton dort. Andernfalls übernimmt das der Hersteller Ihres Browsers: bei Chrome Google. ScaleX erhält den Ton nie und speichert keinen. Gespeichert werden nur die Worte, die Sie erfassen, fragen oder senden möchten, genau so, als hätten Sie sie getippt, und durch bloßes Sprechen wird nichts erfasst."
+      "speaking": "Wenn Sie auf „Sprechen“ drücken, wandelt Ihr Browser Ihre Sprache in Text um. Wo der Browser das auf Ihrem Gerät kann, bleibt der Ton dort. Andernfalls übernimmt das der Hersteller Ihres Browsers: bei Chrome Google. ScaleX erhält den Ton nie und speichert keinen. Gespeichert werden nur die Worte, die Sie erfassen, fragen oder senden möchten, genau so, als hätten Sie sie getippt, und durch bloßes Sprechen wird nichts erfasst.",
+      "postingHead": "Instagram, Facebook und TikTok",
+      "postingWho": "Wenn Sie eines davon über unseren Veröffentlichungsdienst verbinden, verbindet ein Unternehmen namens Zernio (ZERNIO SOFTWARE SL, in Spanien) Ihr Konto und veröffentlicht die Beiträge, die Sie freigeben. Wenn nicht, erfährt Zernio nichts über Sie.",
+      "postingWhat": "Zernio erhält die Beiträge, Bilder und Videos, die Sie freigeben, Name und ID des verbundenen Kontos, den Zugriff, den Instagram, Facebook oder TikTok ihm gibt, eine ID-Nummer für Ihr Unternehmen und die Zahlen jedes Beitrags, etwa Aufrufe und Likes. Damit veröffentlicht es Ihre Beiträge und schickt uns die Zahlen.",
+      "postingWhere": "Nach eigenen Angaben hat Zernio seine Hauptdatenbank in London und speichert Medien in Westeuropa. Einige der Unternehmen, mit denen es arbeitet, sitzen anderswo, etwa in den USA.",
+      "postingEnd": "Um das zu beenden, drücken Sie auf der Seite „Verbundene Plattformen“ auf „Trennen“. Zernio löscht dann den Zugriff und die Zahlen des Kontos und behält einen Nachweis der schon veröffentlichten Beiträge. Sie können den Zugriff auch in den Einstellungen von Instagram, Facebook oder TikTok entfernen. Schon veröffentlichte Beiträge bleiben stehen.",
+      "postingPolicy": "Datenschutzerklärung von Zernio",
+      "postingHelpers": "Die Unternehmen, mit denen Zernio arbeitet"
     },
     "notFound": {
       "title": "Seite nicht gefunden",
@@ -7826,6 +7857,7 @@
       "posted": "veröffentlicht",
       "postedOn": "veröffentlicht {day}",
       "failed": "fehlgeschlagen",
+      "practised": "Übung",
       "withdrawn": "zurückgezogen"
     },
     "platform": {
@@ -10060,6 +10092,7 @@
       "shopBundle": "Bundle „{title}“ in Shopify angelegt, für {price}: der volle Preis der beiden Artikel.",
       "shopMarkdown": "„{title}“ in Shopify um {share} % reduziert; der alte Preis steht als Vergleichspreis dabei.",
       "lapsedPost": "Das habe ich nicht veröffentlicht: Es war am {day} fällig. Schlagen Sie es erneut vor, wenn es noch passt.",
+      "lapsedPractice": "Das war nur eine Übung: Ich habe es geprüft und nichts gesendet.",
       "lapsedChange": "Diese Änderung habe ich nicht vorgenommen: Sie haben sie am {day} freigegeben, und die Zahlen dahinter sind inzwischen mehr als {max} Tage alt. Es wurde nichts geändert; sie muss mit frischen Zahlen neu vorgeschlagen werden.",
       "summaryEmail": "Die Zusammenfassung der Woche wurde Ihnen per E-Mail gesendet.",
       "summaryWhatsapp": "Die Zusammenfassung der Woche wurde Ihnen auf WhatsApp gesendet.",
@@ -10181,7 +10214,8 @@
       "fromPrices": "Ihre Preise und Kosten",
       "condition": "eine Werberendite (ROAS) von {even} bei {margin} % Marge",
       "conditionNotKnown": "nicht bekannt, solange Ihre Marge nicht erfasst ist",
-      "saleCosts": "Die {margin} % sind Ihre Marge von {before} % abzüglich der {costs} %, die Kartengebühren, Verpackung und Versand von einem Verkauf nehmen."
+      "saleCosts": "Die {margin} % sind Ihre Marge von {before} % abzüglich der {costs} %, die Kartengebühren, Verpackung und Versand von einem Verkauf nehmen.",
+      "tiktokPublic": "Auf TikTok können es alle sehen"
     },
     "duration": {
       "s": "{s} s",
@@ -12662,7 +12696,8 @@
       "tiktok_publish": "TikTok-Veröffentlichung",
       "instagram_publish": "Instagram-Veröffentlichung (mit Instagram angemeldet)",
       "instagram_service": "Instagram-Veröffentlichung (über einen Veröffentlichungsdienst)",
-      "facebook_service": "Facebook-Veröffentlichung (über einen Veröffentlichungsdienst)"
+      "facebook_service": "Facebook-Veröffentlichung (über einen Veröffentlichungsdienst)",
+      "tiktok_service": "TikTok-Veröffentlichung (über einen Veröffentlichungsdienst)"
     },
     "part": {
       "extra": "{scopes} erteilt, die in der Einwilligung nicht genannt sind (eine Berechtigung zu viel ist ein Ablehnungsgrund, kein Bonus)",
@@ -12864,6 +12899,7 @@
         "instagramNoDelete": "Instagram erlaubt ScaleX nicht, einen so veröffentlichten Beitrag zu löschen, deshalb kann ScaleX ihn nicht entfernen: Löschen Sie den Beitrag dafür in der Instagram-App.",
         "serviceInstagram": "ScaleX darf in dem Instagram-Konto, mit dem Sie sich anmelden, Bilder und Videos veröffentlichen, jedes erst nach Ihrer Freigabe. Sie gehen über Zernio hinaus, einen Veröffentlichungsdienst, der mit Instagram arbeitet.",
         "serviceFacebook": "ScaleX darf auf der von Ihnen gewählten Facebook-Seite Beiträge, Bilder und Videos veröffentlichen, jeden Beitrag erst nach Ihrer Freigabe. Sie gehen über Zernio hinaus, einen Veröffentlichungsdienst, der mit Facebook arbeitet.",
+        "serviceTikTok": "ScaleX darf Videos auf dem TikTok-Konto veröffentlichen, mit dem Sie sich anmelden, jedes erst nach Ihrer Freigabe. Alle können sie sehen. Sie gehen über Zernio hinaus, einen Dienst, der mit TikTok arbeitet.",
         "serviceFacebookDown": "ScaleX darf Facebook bitten, einen von ScaleX veröffentlichten Beitrag zu entfernen, und nichts, was andere veröffentlicht haben.",
         "metaAds": "ScaleX darf Kampagnen pausieren, fortsetzen oder ihr Tagesbudget ändern und aus Beiträgen, die Sie freigeben, neue Kampagnen, Anzeigengruppen, Creatives und Anzeigen im pausierten Zustand erstellen. ScaleX rührt Abrechnung und Zahlungsmethoden niemals an.",
         "tiktokAdsRead": "ScaleX liest einmal am Tag die täglichen Ausgaben jeder Kampagne und die Website-Käufe, die TikTok ihr zuordnet.",
@@ -12997,6 +13033,7 @@
         "checkPage": "Meta hat das Löschen nicht bestätigt: Sehen Sie auf der Seite nach.",
         "checkInstagram": "Meta hat das Löschen nicht bestätigt: Sehen Sie im Instagram-Konto nach.",
         "late": "Das habe ich nicht veröffentlicht: Es war am {day} fällig. Schlagen Sie es erneut vor, wenn es noch passt.",
+        "practised": "Das war nur eine Übung: Ich habe es geprüft und nichts gesendet.",
         "noSettings": "Wählen Sie zuerst unter „Inhalte“, wer das auf TikTok sehen darf.",
         "tiktokSlow": "TikTok hat ScaleX gebeten, langsamer zu machen.",
         "tiktokDay": "Das TikTok-Tageslimit für Beiträge dieses Kontos ist ausgeschöpft.",
@@ -13005,6 +13042,8 @@
         "tiktokBanned": "TikTok sagt, dass dieses Konto derzeit nichts veröffentlichen darf.",
         "tiktokPrivate": "Bis TikTok die App von ScaleX geprüft hat, darf ScaleX nur privat veröffentlichen (nur Sie sehen es).",
         "tiktokPrivacy": "TikTok bietet die gewählte Sichtbarkeit für dieses Konto nicht mehr an. Wählen Sie sie unter „Inhalte“ neu.",
+        "tiktokServiceDay": "TikTok nimmt pro Konto 15 Videos am Tag an, und dieses Konto hat sie aufgebraucht. Dieses geht von selbst hinaus, sobald wieder Platz ist.",
+        "tiktokServicePublic": "TikTok-Beiträge, die so hinausgehen, können alle sehen, und dieser war auf weniger Personen eingestellt. Es wurde nichts gesendet. Wählen Sie unter „Inhalte“ neu und geben Sie ihn dann frei.",
         "tiktokInvalid": "TikTok hat die Anfrage so abgelehnt.",
         "tiktokNoAnswer": "TikTok hat nicht richtig geantwortet.",
         "tiktokRefused": "TikTok hat abgelehnt ({reason}).",
@@ -13479,6 +13518,7 @@
       "instagram_publish": "Instagram-Beiträge (angemeldet mit Instagram)",
       "instagram_service": "Instagram-Beiträge (über einen Veröffentlichungsdienst)",
       "facebook_service": "Facebook-Beiträge (über einen Veröffentlichungsdienst)",
+      "tiktok_service": "TikTok-Beiträge (über einen Veröffentlichungsdienst)",
       "meta_ads": "Facebook- und Instagram-Anzeigen",
       "tiktok_ads": "TikTok-Anzeigen",
       "google_ads": "Google Ads",
@@ -17153,5 +17193,28 @@
     "leave": "So lassen",
     "remove": "Zurücknehmen",
     "removeNamed": "Zurücknehmen: {words}"
+  },
+  "outlookWords": {
+    "approved": "Freigegeben. {why}",
+    "hold": {
+      "first_month": "Bis zum {day} übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
+      "sole_trader": "Bei Einzelunternehmen und nicht angemeldeten Unternehmen übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
+      "plan": "In Ihrem Plan übt ScaleX nur: Es prüft diesen Beitrag und sendet ihn nicht.",
+      "set": "ScaleX darf hier noch nicht veröffentlichen, deshalb wird dieser Beitrag nicht gesendet.",
+      "no_decision": "Legen Sie zuerst fest, wie Lex arbeitet. Bis dahin wird dieser Beitrag nicht gesendet.",
+      "watching": "Lex beobachtet Ihr Unternehmen noch, deshalb wird dieser Beitrag noch nicht gesendet.",
+      "switched_off": "Das Veröffentlichen ist in ScaleX noch nicht eingeschaltet, deshalb wartet dieser Beitrag.",
+      "stopped": "Alles ist gestoppt, deshalb wird dieser Beitrag erst gesendet, wenn Sie es wieder starten."
+    },
+    "posts": {
+      "first_month": "Bis zum {day} übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
+      "sole_trader": "Bei Einzelunternehmen und nicht angemeldeten Unternehmen übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
+      "plan": "In Ihrem Plan übt ScaleX nur: Es prüft die Beiträge, die Sie freigeben, und sendet sie nicht.",
+      "set": "ScaleX darf hier noch nicht veröffentlichen, deshalb werden freigegebene Beiträge nicht gesendet.",
+      "no_decision": "Legen Sie zuerst fest, wie Lex arbeitet. Bis dahin werden freigegebene Beiträge nicht gesendet.",
+      "watching": "Lex beobachtet Ihr Unternehmen noch, deshalb werden freigegebene Beiträge noch nicht gesendet.",
+      "stopped": "Alles ist gestoppt, deshalb werden freigegebene Beiträge erst gesendet, wenn Sie es wieder starten.",
+      "switched_off": "Freigegebene Beiträge warten, bis das Veröffentlichen in ScaleX eingeschaltet ist."
+    }
   }
 }

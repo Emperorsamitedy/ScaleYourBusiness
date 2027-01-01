@@ -56,7 +56,7 @@ import type { RowState } from "../connectors/standing";
 import { EMAIL_ROW } from "../connectors/standing";
 import { readStandings } from "../connectors/standing-read";
 import { WANTED_NAMES, isWantedId } from "../connectors/wanted";
-import { openPlatforms } from "../connectors/wanted-read";
+import { openPlatforms, openToService } from "../connectors/wanted-read";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
 import type { Field } from "../core/field";
@@ -1272,7 +1272,10 @@ const connectionHandler: Handler = {
             row.id,
           );
         case "not_connected":
-          if (row.id === EMAIL_ROW || (isWantedId(row.id) && openPlatforms().has(row.id))) {
+          if (
+            row.id === EMAIL_ROW ||
+            (isWantedId(row.id) && openPlatforms(await openToService(ctx.accountId)).has(row.id))
+          ) {
             return answer(
               tr("connection.notConnected", { name }),
               "howConnect",

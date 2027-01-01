@@ -132,6 +132,17 @@ describe("P3-21d/e — the publishing queue's words", () => {
     );
   });
 
+  it("a post that will only be practised says that, and a practice run isn't a failure", () => {
+    const at = (over: Partial<QueueItem>) => ({ ...item(over), platform: null });
+    const held = "Approved. Until 31 January ScaleX only practises.";
+    expect(publishLine(at({ status: "queued", held }), true)).toBe(held);
+    expect(publishLine(at({ status: "queued" }), true)).toMatch(/goes out at its posting time/);
+    const ran = at({ status: "failed", last_error: "late", held: "A run.", practised: true });
+    expect(publishLine(ran, true)).toBe("A run.");
+    expect(stateWord(ran, (d) => d)).toEqual({ word: "practice run", tone: "low" });
+    expect(stateWord(at({ status: "failed" }), (d) => d).word).toBe("failed");
+  });
+
   it("Withdraw isn't offered where Instagram has no delete, and is everywhere else", () => {
     const sent = { service_post_id: "post_1" };
     expect(noWithdraw({ platform: "instagram", publish_attempt: sent })).toBe(true);
