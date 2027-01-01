@@ -12,7 +12,7 @@ import { compareScenarios, defaultChoice } from "../../lib/cash/scenarios";
 import { tightWeek } from "../../lib/cash/warnings";
 import { shortAhead } from "../../lib/graphs/cash";
 import {
-  PLANNING_NOTE,
+  planningNote,
   billsLine,
   cashChartModel,
   diffWords,
@@ -53,9 +53,9 @@ const ready = forecastCash(tightInputs) as CashReady;
 
 describe("P5-10 — always on the screen", () => {
   it("the note says planning aid, not financial advice, and that nothing moves money", () => {
-    expect(PLANNING_NOTE).toMatch(/planning aid/i);
-    expect(PLANNING_NOTE).toMatch(/not financial advice/);
-    expect(PLANNING_NOTE).toMatch(/never moves, pays or collects money/);
+    expect(planningNote()).toMatch(/planning aid/i);
+    expect(planningNote()).toMatch(/not financial advice/);
+    expect(planningNote()).toMatch(/never moves, pays or collects money/);
   });
 
   it("a sources line in every state: ready, too little, nothing measured", () => {

@@ -1,9 +1,13 @@
 import { siteOrigin } from "@/lib/site-origin";
+import { AppWords } from "../components/locale/Words";
 import { AppFrame } from "../components/nav/AppFrame";
+import { requestAssistantName } from "../lib/assistant/name-store";
+import { pickWords } from "../lib/i18n/page-words";
+import type { Words } from "../lib/i18n/page-words";
+import list from "../lib/i18n/page-words.json";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
+import { getLocale, getMessages, getTimeZone } from "next-intl/server";
 import { Archivo, IBM_Plex_Mono, Zilla_Slab } from "next/font/google";
 import "./globals.css";
 import "./sheet.css";
@@ -44,14 +48,26 @@ export const metadata: Metadata = {
 
 // L-1: the language comes from the language cookie through the status gate
 // (i18n/request.ts); every screen below reads its words from that catalogue.
+// This layout is not drawn again from page to page, so it sends the frame's
+// words alone; each folder's own layout sends that page's (lib/i18n/page-words.ts).
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const locale = await getLocale();
+  const [locale, timeZone, all, assistant] = await Promise.all([
+    getLocale(),
+    getTimeZone(),
+    getMessages(),
+    requestAssistantName(),
+  ]);
   return (
     <html lang={locale} className={`${zilla.variable} ${archivo.variable} ${plexMono.variable}`}>
       <body>
-        <NextIntlClientProvider>
+        <AppWords
+          locale={locale}
+          stamp={`${locale} ${assistant}`}
+          timeZone={timeZone}
+          words={pickWords(all as Words, list.always)}
+        >
           <AppFrame>{children}</AppFrame>
-        </NextIntlClientProvider>
+        </AppWords>
       </body>
     </html>
   );
