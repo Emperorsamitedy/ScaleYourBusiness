@@ -14,6 +14,9 @@ import { discoverCompetitors } from "../../../../lib/research/discovery";
 import { requireRole } from "../../../../lib/auth/roles";
 import type { Access } from "../../../../lib/auth/access";
 
+// Up to three web searches and the thinking between them (DISCOVERY_TIMEOUT_MS).
+export const maxDuration = 180;
+
 async function resolveSession(): Promise<Access | null> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
   return resolveAccess();

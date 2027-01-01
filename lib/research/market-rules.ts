@@ -31,6 +31,8 @@ export const MARKET_RULES = {
   /** Older than this, a page says nothing about what goes on now. */
   old_page_days: 90,
   max_how_chars: 220,
+  /** This many words in a row are the page's own wording; five are how anyone says "a room going from bare to". */
+  borrowed_words: 7,
   max_sources: 4,
 } as const;
 
@@ -283,6 +285,14 @@ const ITEM_START =
   /^[^\p{L}\n]*(?:ITEM\b[^\n]*(?:\s*\n[^\p{L}\n]*KIND[*_ \t]*:)?|KIND[*_ \t]*:)/gmu;
 const itemStarts = (whole: string): number[] => [...whole.matchAll(ITEM_START)].map((m) => m.index);
 
+const QUOTE_MARKS = /["“”„«»]/g;
+
+/** Pure: a name as a heading: no quote marks, also none left open, and a capital when it has none at all. */
+function cleanName(raw: string): string {
+  const name = raw.replace(QUOTE_MARKS, "").replace(/\s+/g, " ").trim();
+  return name === name.toLowerCase() ? name.charAt(0).toUpperCase() + name.slice(1) : name;
+}
+
 /**
  * Pure: the answer's items, each with the quotes the search attached to its
  * own lines. The answer comes in pieces of text, a quoted piece carrying its
@@ -309,7 +319,7 @@ export function readClaims(
     }
     return {
       kind: (fields["KIND"] ?? "").toLowerCase(),
-      name: (fields["NAME"] ?? "").replace(/^["“„«]|["”“»]$/g, "").trim(),
+      name: cleanName(fields["NAME"] ?? ""),
       where: (fields["WHERE"] ?? "").toLowerCase(),
       scope: (fields["SCOPE"] ?? "").toLowerCase(),
       first_seen: fields["SEEN"] ?? "",
@@ -430,7 +440,10 @@ export function directionIn(text: string): "rising" | "fading" | null {
 
 /** Pure: a text without the thing's own name: "Rising dough" says nothing about where it goes. */
 const besides = (name: string, text: string): string =>
-  text.replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"), " ");
+  // The name has lost its quote marks, so the text does too: a "fading light" shot isn't fading.
+  text
+    .replace(QUOTE_MARKS, "")
+    .replace(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu"), " ");
 
 /** Pure: whether a day is written in a text, as a date or in words in any of the app's languages. */
 export function dayStands(day: string, text: string): boolean {
@@ -585,7 +598,9 @@ export function checkClaim(
   const figures = new Set(all.match(FIGURE) ?? []);
   if ([...`${name} ${how}`.matchAll(FIGURE)].some((m) => !figures.has(m[0]))) return no("figure");
   const quotes = standing.map((s) => ({ ref: s.url, text: s.text }));
-  if (findBorrowings(how, borrowedIndex(quotes)).length > 0) return no("copied");
+  // A sentence shorter than the run is the page's own when all of it is.
+  const n = Math.min(MARKET_RULES.borrowed_words, overlapWords(how).length);
+  if (findBorrowings(how, borrowedIndex(quotes, n), n).length > 0) return no("copied");
 
   const seen = claim.first_seen.slice(0, 10);
   const firstSeen =

@@ -460,7 +460,7 @@ describe("security review 2026-10-17 — the widget can't be talked into answers
         }),
       ),
     );
-    // €0.02 reserved per message against a €0.05 conversation cap: two fit at once.
+    // €0.025 reserved per message against a €0.05 conversation cap: two fit at once.
     expect(maxInFlight).toBeLessThanOrEqual(2);
     expect(calls).toBeLessThan(5);
   });

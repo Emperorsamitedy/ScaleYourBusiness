@@ -55,12 +55,13 @@ Every item is one of: format, topic, hook (an opening), moment. The model points
 2. The page's quoted text or its title must name the thing. A page that doesn't is dropped; an item with no page left is
    dropped.
 3. No link or name of a site it stands on, no @handle (the trend form's own rules), no promise word, no figure that isn't in the quoted text, no run of
-   five words taken from it.
+   seven words taken from it, and no shorter sentence that is the page's own whole.
 4. `first_seen` is kept only when the quoted text gives that day.
 5. "Your trade" only when a page speaks of the trade; "country" only when a page names it or stands on its addresses.
    Otherwise it is general.
 6. A page that names it is no older than 90 days, or gives no date; an undated one is shown as undated, and the brief is
    told the newest page's date.
+   Nothing of a holiday that is over is asked of the model only; no code checks it.
 7. At most 8 items a read. How many were left out, and why, is stored (`left_out`).
 
 An empty list is an answer, and the screen says so. What an earlier look found stays on the screen until it is 14 days
@@ -89,7 +90,8 @@ only when it names the thing.
 - Its own workload, `market_read`, outside competitor research: at most EUR 1 in 24 hours across every business. Reads
   under way are counted before they end, and one that died or got no answer counts as a whole one
   ($0.18 each); one the service refused with a status counts as nothing.
-- Measured on two real reads (31 December 2026): EUR 0.11 and EUR 0.15, 32 and 50 seconds.
+- Measured on three real reads (31 December 2026), at medium effort: EUR 0.11 to EUR 0.16, 32 to 72 seconds. Two of them
+  ran out of room, so it runs at low effort since, which found as many ideas side by side.
 - `/api/cron/market-read`, Mondays 07:20 UTC, for operating businesses that made a brief or a post in the last 30 days, the
   longest without a try first.
 

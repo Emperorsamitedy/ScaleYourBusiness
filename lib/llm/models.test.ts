@@ -8,7 +8,7 @@ import {
   ModelSettingError,
   OPUS_5_5_EFFORT,
   opusShape,
-  SONNET_5_5_ANSWER,
+  SONNET_ANSWER,
   sonnetAnswerShape,
   sonnetModel,
   thinkingOff,
@@ -56,20 +56,20 @@ describe("request shapes", () => {
     expect(thinkingOff("claude-sonnet-5-5")).toStrictEqual({ type: "between_tools" });
   });
 
-  it("a Sonnet answer site is untouched on Sonnet 5 and gets effort + room on 5.5", () => {
-    expect(sonnetAnswerShape("chat", 400, "claude-sonnet-5")).toStrictEqual({
-      model: "claude-sonnet-5",
-      max_tokens: 400,
-      effort: {},
-    });
-    const next = sonnetAnswerShape("chat", 400, "claude-sonnet-5-5");
-    expect(next.model).toBe("claude-sonnet-5-5");
-    expect(next.effort).toStrictEqual({ effort: SONNET_5_5_ANSWER.chat.effort });
-    expect(next.max_tokens).toBeGreaterThan(400);
+  it("a Sonnet answer site says its effort and has room to think, on either model", () => {
+    for (const model of ["claude-sonnet-5", "claude-sonnet-5-5"] as const) {
+      expect(sonnetAnswerShape("chat", model)).toStrictEqual({
+        model,
+        max_tokens: 1_200,
+        effort: { effort: "low" },
+      });
+    }
+    // A brief's answer alone may take 6,000 (D110).
+    expect(sonnetAnswerShape("creative_brief").max_tokens).toBeGreaterThanOrEqual(12_000);
   });
 
-  it("every 5.5 Sonnet effort is high or below, where Sonnet 5.5 accepts it", () => {
-    for (const shape of Object.values(SONNET_5_5_ANSWER)) {
+  it("every Sonnet effort is high or below, where Sonnet 5.5 accepts it", () => {
+    for (const shape of Object.values(SONNET_ANSWER)) {
       expect(["low", "medium", "high"]).toContain(shape.effort);
     }
   });
