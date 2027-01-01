@@ -1,0 +1,37 @@
+{
+  "content": {
+    "stored": {
+      "label": {
+        "post": "Written with AI assistance.",
+        "shotList": "Shot list prepared with AI assistance.",
+        "brief": "Brief prepared with AI assistance.",
+        "edit": "AI-assisted edit of real footage. No AI-generated imagery.",
+        "image": "AI-generated image. Not a real photo.",
+        "video": "AI-generated video. Not real footage."
+      },
+      "why": "Why: {why}",
+      "shot": {
+        "title": "Shot list: {what}",
+        "say": "What to say (in your own way):",
+        "phone": "Film on a phone; the cutting room trims, captions and crops it for {channel}.",
+        "demo": "A problem-and-demo video about {what}: the problem in the first {seconds} seconds, then {what} solving it, filmed for real, in the owner's voice.",
+        "trend": "A trend-bridge video about {what}: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into {what}, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.",
+        "s1": "Open on {what} in someone's hands, mid-use. No logo card, no intro.",
+        "w1": "The first second decides the scroll; the product working is the strongest opener you own.",
+        "s2": "You, to camera, one sentence: the problem this solves, in the words you used in your intake.",
+        "w2": "It says who this is for in your own words, not a script's.",
+        "s3": "Close-up detail of {what}: texture, mechanism, the part a customer touches first.",
+        "w3": "Detail shots read as honesty; stock-looking footage reads as an ad.",
+        "s4": "Fifteen seconds of the making/doing: workshop, prep, screen, whatever the real work looks like.",
+        "w4": "Process footage is the cheapest trust you can film, and it cannot be faked by competitors.",
+        "s5": "The before/after or the result: the state a customer is in once it worked.",
+        "w5": "Outcomes sell; features explain.",
+        "w5goal": "It shows the outcome your stated goal points at: \"{goal}\".",
+        "s6": "A real customer moment if you have one: unboxing, first use, a message you were sent (with permission).",
+        "w6": "One real reaction outperforms any script; skip it rather than stage it.",
+        "s7": "You again, one closing line: what to do next, said once, plainly.",
+        "w7": "A single clear ask; stacked asks cancel each other."
+      }
+    }
+  }
+}

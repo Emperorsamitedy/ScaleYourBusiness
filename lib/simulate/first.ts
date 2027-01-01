@@ -25,7 +25,7 @@ import {
 } from "./pricing";
 import { RESPONSE_BANDS } from "./pricing-bands";
 import type { SimText } from "./words";
-import { englishSimText } from "./words";
+import { UNSAID, englishSimText } from "./words";
 
 export const FIRST = {
   /** A price gain under this share of today's profit is not worth a new price tag. */
@@ -184,7 +184,7 @@ export function firstItem(x: PricingInputs): PriceItemRaw | null {
   let best: (Found & { item: PriceItemRaw }) | null = null;
   for (const item of x.items) {
     if (item.currency.toUpperCase() !== x.currency.toUpperCase()) continue;
-    const p = bestPrice(item, x.archetype);
+    const p = bestPrice(item, x.archetype, UNSAID);
     if (!p || (p.status !== "sure" && p.status !== "maybe")) continue;
     const found = { item, profit: p.profit, surety: p.status };
     if (best === null || beats(found, best)) best = found;

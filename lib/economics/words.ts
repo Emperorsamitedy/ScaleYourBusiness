@@ -10,11 +10,15 @@
 // codes, an offer's name and the formula's figures carried over. Anything
 // else prints as stored. Pure and safe in the browser.
 
+import { knowEnglish } from "../i18n/english";
+import econWords from "../i18n/english/econWords.json";
 import { num } from "../../components/sheet/num";
 import type { AppLocale } from "../i18n/locales";
 import { readStored } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
+
+knowEnglish(econWords);
 
 export type EconPart = "what" | "why" | "formula";
 
