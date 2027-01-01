@@ -9,10 +9,11 @@
 
 import type { EnumValue } from "../core/enum-value";
 import { ALL_CODE, MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
+import { bareOther, ownWordsOf } from "../core/own-words";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
 import { isoDate, isoPartialDate } from "../core/iso";
 import { takesOwnWords } from "../intake/closed-lists";
-import { ownAnswer, saysAnything } from "../intake/own-answer";
+import { ownAnswer, ownOptionWords, saysAnything } from "../intake/own-answer";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 export type WireValue = unknown;
@@ -54,6 +55,8 @@ const fail = (
   values?: Record<string, string | number>,
 ): CoerceResult => (values ? { ok: false, reason, code, values } : { ok: false, reason, code });
 
+const saysMore = (choice: EnumValue): boolean => !bareOther(choice);
+
 /**
  * One choice off the wire: a code of the vocabulary, or the person's own words
  * ({ code: "other", label_raw }), which need no "other" on the list but do
@@ -66,7 +69,8 @@ function coerceChoice(
 ): { ok: true; value: EnumValue } | Extract<CoerceResult, { ok: false }> {
   const refused = (reason: string, code: CoerceCode, values?: Record<string, number>) =>
     fail(reason, code, values) as Extract<CoerceResult, { ok: false }>;
-  const own = ownWordsIn(wire);
+  // An option made of words they typed under another choice is those words.
+  const own = ownWordsIn(wire) ?? (typeof wire === "string" ? ownOptionWords(wire) : null);
   if (own !== null) {
     if (!takesOwnWords(spec)) {
       return refused("own words can't answer this choice", "unknown_option");
@@ -195,7 +199,8 @@ export function coerceParsedValue(
         if (!one.ok) return one;
         values.push(one.value);
       }
-      return { ok: true, value: values };
+      // "Other" ticked and said in words is the words alone (data-model §3.4).
+      return { ok: true, value: ownWordsOf(values) === null ? values : values.filter(saysMore) };
     }
     case "entity_list":
     case "file":

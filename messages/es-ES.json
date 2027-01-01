@@ -495,7 +495,11 @@
       "estimate": "Es una estimación",
       "estimated": "Marcado como estimación",
       "which": "¿Qué quería decir?",
-      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales."
+      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales.",
+      "range": "Eso es un intervalo. ¿Qué cifra única se acerca más?",
+      "other_period": "Eso es para otro período. ¿Cuánto es para el que se pregunta aquí?",
+      "condition": "Eso depende de algo. ¿Cuánto es la mayoría de las veces?",
+      "unread": "Ahora mismo no puedo leer palabras. Escríbalo en dígitos."
     },
     "typed": {
       "reading": "Leyendo su respuesta…",
@@ -516,6 +520,16 @@
       "names": "Ha mencionado estos nombres. Marque los que también quiera en su lista. Sus palabras se guardan en cualquier caso."
     },
     "own": {
+      "nearest": "Lo más parecido de la lista: {value}",
+      "nearestYours": "Sus palabras: {words}.",
+      "nearestYes": "Eso es",
+      "nearestChange": "Cambiar",
+      "nearestChangeLabel": "Cambiar lo más parecido",
+      "nearestNo": "No del todo",
+      "nearestPick": "¿Qué se parece más a «{words}»?",
+      "nearestOpen": "Lo más parecido de la lista: sin elegir",
+      "nearestChoose": "Elegir",
+      "nearestNone": "Anotado. Sus propias palabras se quedan como están.",
       "placeholder": "O escriba su propia respuesta",
       "choose": "Escribir mi propia respuesta",
       "keep": "Conservar mis palabras",
@@ -525,7 +539,10 @@
       "takeOrChoose": "Pulse «{take}» si es lo que quiere decir, o elija una respuesta arriba.",
       "takeOrKeep": "De esto depende lo que le pregunte después. Pulse «{take}» o «{keep}».",
       "yesOrNo": "No sé si eso es un sí o un no. Escriba uno de los dos o elija arriba.",
-      "notListed": "No encuentro eso en esta lista. Elija algo de ella o pulse «{leave}».",
+      "notListed": "No encuentro eso en esta lista, y de la respuesta depende lo que le pregunte después. Elija algo de ella o pulse «{leave}».",
+      "notListedFigures": "No encuentro eso en esta lista, y de la respuesta dependen las cifras. Elija algo de ella o pulse «{leave}».",
+      "closest": "Necesito una respuesta de esta lista, porque de ella depende lo que le pregunte después. Lo más parecido a sus palabras:",
+      "closestFigures": "Necesito una respuesta de esta lista, porque de ella dependen las cifras. Lo más parecido a sus palabras:",
       "tooLong": "Es demasiado largo. Use como máximo {limit} caracteres.",
       "unread": "Ahora mismo no puedo leerlo. Elija una opción arriba o pulse «{next}» otra vez para conservar sus palabras.",
       "unreadAgain": "Ahora mismo no puedo leerlo. Elija una opción arriba o pulse «{next}» para volver a intentarlo.",
@@ -1087,11 +1104,14 @@
         "lost": "Sus anuncios costaron {amount} más de lo que ganaron{losing, plural, =0 {} one {, # de {total} pierde dinero} many {, # de {total} pierden dinero} other {, # de {total} pierden dinero}}",
         "losing": "Anuncios: {losing, plural, one {# de {total} pierde dinero} many {# de {total} pierden dinero} other {# de {total} pierden dinero}}",
         "unknown": "Si sus anuncios compensan depende de su margen",
+        "uncounted": "Si sus anuncios compensan depende de un coste que aún no puedo contar",
         "even": "Ninguno de sus anuncios pierde dinero",
         "answer": "Decirle su margen a Lex",
+        "answerCost": "Decirle ese coste a Lex",
         "next": "Probar un cambio sobre el papel",
         "source": "{platform}, del {from} al {to}, ventas según las cuenta la plataforma.",
         "breaksEven": "se paga sola con {back}",
+        "breaksEvenFrom": "se paga sola con {back} como mínimo",
         "spentBack": "{spent} gastados, {back} de vuelta",
         "rowLost": "{amount} perdidos",
         "rowEarned": "{amount} ganados",
@@ -1100,7 +1120,8 @@
           "more": "Admite más",
           "leave": "Déjelo como está",
           "early": "Es pronto para saberlo",
-          "unknown": "Necesita su margen"
+          "unknown": "Necesita su margen",
+          "uncounted": "Falta un coste de cada venta"
         },
         "axis": "Ventas por cada {spent} gastados"
       }
@@ -1256,7 +1277,8 @@
       "print": "Imprimir / PDF"
     },
     "fact": {
-      "notInSnapshot": "no figura en esta instantánea"
+      "notInSnapshot": "no figura en esta instantánea",
+      "withheld": "en palabras del propietario, no se comparte"
     },
     "panel": {
       "prior": "Informe anterior: {date}",
@@ -1463,6 +1485,8 @@
       "lede": "Una copia de solo lectura del informe tal como está hoy, sin sus respuestas a las recomendaciones ni acceso a su cuenta. Puede revocarla cuando quiera.",
       "lasts": "Duración",
       "days": "{days, plural, one {# día} many {# días} other {# días}}",
+      "quotes": "Lo que he encontrado puede citar textualmente lo que usted escribió, así que lea el informe antes de crear un enlace.",
+      "readFirst": "Leerlo antes",
       "make": "Crear enlace",
       "newLink": "El nuevo enlace",
       "copied": "Copiado",
@@ -5725,6 +5749,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "¿Es correcto?",
+      "change": "Cambiarlo"
+    },
     "meta": {
       "title": "Comparado con negocios similares · ScaleX"
     },
@@ -5798,7 +5826,8 @@
         "staff_cost_per_employee": "Sueldo al año por cada empleado"
       },
       "totals": "Las cifras de Eurostat son totales de todos esos negocios, incluidos los grandes, no las de uno típico."
-    }
+    },
+    "fromWords": "Leído de sus propias palabras"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6101,8 @@
       "weekOption": "Semana {n} · {day}",
       "twelfth": "{item} (una doceava parte)",
       "signedRange": "{low} a {high}",
-      "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana"
+      "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana",
+      "part": "{item} (una parte)"
     },
     "how": "Cómo funciona",
     "details": "Detalles",
@@ -6146,7 +6176,8 @@
         "assumed": "Lo que Lex supone"
       },
       "updateBalance": "Actualizar saldo",
-      "setMinimum": "Fijar un mínimo"
+      "setMinimum": "Fijar un mínimo",
+      "part": "{item} (una parte)"
     }
   },
   "competitors": {
@@ -6316,7 +6347,8 @@
       "notSaved": "No se ha guardado.",
       "savedNoBaseline": "Guardado. Todavía no hay valor de partida: {note}.",
       "horizon": "Sin fecha, vale el plazo del objetivo.",
-      "track": "Seguir este objetivo"
+      "track": "Seguir este objetivo",
+      "horizonWords": "Usted escribió «{words}». ¿Qué día es?"
     },
     "review": {
       "head": "Revisión de alertas · {day}",
@@ -7247,7 +7279,8 @@
         "volume": "unas {volume} {kind, select, service {reservas cada {days} días} other {ventas al mes}}",
         "volumeUnknown": "{kind, select, service {reservas} other {ventas}} desconocidas",
         "cost": "cuesta {cost} entregarlo",
-        "costUnknown": "coste de entrega desconocido"
+        "costUnknown": "coste de entrega desconocido",
+        "soldWords": "contado como aún a la venta; escribió «{words}»"
       },
       "perOrder": "No incluido en el coste de una unidad: {list}. {count, plural, one {Lo paga} many {Los paga} other {Los paga}} por pedido, no por unidad, y un pedido puede incluir varias unidades. Donde una venta es un pedido, una subida puede perder algunas ventas más de las indicadas, y una bajada necesita algunas más.",
       "first": {
@@ -7264,7 +7297,8 @@
         "assumed": "Cómo reaccionan sus clientes a un precio nuevo es una suposición mía para un negocio como el suyo. Nadie lo ha medido todavía.",
         "most": "De todo lo que vende, aquí es donde más puede ganar con un precio nuevo.",
         "compare": "Compararlo con otros precios"
-      }
+      },
+      "unreadCost": "{also, select, yes {Tampoco incluido} other {No incluido}} en el coste de una unidad: {list}. No sé con qué frecuencia {count, plural, one {lo paga} many {los paga} other {los paga}}."
     },
     "adsMeasured": "{name} · medida en {days} de los últimos {window} días",
     "basis": {
@@ -7746,7 +7780,8 @@
           "moved": "Esto ha cambiado desde que se lo mostré, así que no ha salido nada. Así está ahora.",
           "cantRead": "Ahora mismo no puedo mostrarlo entero, así que no ha salido nada."
         }
-      }
+      },
+      "yourRules": "{count, plural, one {Su propia regla, que no puedo comprobar: {rules}. Valórela usted antes de decir que sí.} many {Sus propias reglas, que no puedo comprobar: {rules}. Valórelas usted antes de decir que sí.} other {Sus propias reglas, que no puedo comprobar: {rules}. Valórelas usted antes de decir que sí.}}"
     }
   },
   "mode": {
@@ -8253,6 +8288,8 @@
       "ask_for_the_sale": "venta"
     },
     "moving": {
+      "any": "{count, plural, one {# idea de vídeo está en alza entre los pequeños negocios esta semana} many {# de ideas de vídeo están en alza entre los pequeños negocios esta semana} other {# ideas de vídeo están en alza entre los pequeños negocios esta semana}}",
+      "near": "{count, plural, one {# idea de vídeo está en alza en un sector parecido al suyo esta semana} many {# de ideas de vídeo están en alza en un sector parecido al suyo esta semana} other {# ideas de vídeo están en alza en un sector parecido al suyo esta semana}}",
       "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
       "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
     }
@@ -8727,6 +8764,8 @@
         "moment": "Momento"
       },
       "scope": {
+        "any": "pequeños negocios",
+        "near": "un sector parecido al suyo",
         "trade": "su sector",
         "general": "vídeos cortos en general"
       },
@@ -9152,6 +9191,7 @@
       "unknown": "Aún no se sabe"
     },
     "basis": {
+      "ownWords": "Lo escribió como lugar donde vende: «{quote}»",
       "connected": "Conectado para publicar.",
       "salesChannel": "Uno de sus canales de venta funciona ahí.",
       "platforms": "Dijo que vende ahí.",
@@ -9943,7 +9983,12 @@
       "noPrice": "ninguna oferta tiene todavía un precio registrado",
       "mixedCurrency": "el precio y el coste están en monedas distintas",
       "noCost": "no hay ningún coste de entrega registrado, así que el margen es desconocido, no supuesto",
-      "offerCurrency": "algunas ofertas tienen el precio en una moneda distinta de la de sus costes, y no convierto entre monedas"
+      "offerCurrency": "algunas ofertas tienen el precio en una moneda distinta de la de sus costes, y no convierto entre monedas",
+      "fixedRange": "ha escrito más de un número de veces para {cost}, así que no puedo pasarlo a meses",
+      "fixedCondition": "la frecuencia con la que paga {cost} depende de otra cosa, así que no puedo pasarlo a meses",
+      "fixedUnreadable": "no sé con qué frecuencia paga {cost}, así que no puedo pasarlo a meses",
+      "breakEvenWords": "no sé con qué frecuencia paga {costs}, así que el punto de equilibrio saldría demasiado bajo",
+      "fixedNotCounted": "algunos costes fijos no tienen importe, no tienen una frecuencia que pueda contar o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo"
     },
     "formula": {
       "offerMargin": "(precio − coste de entrega) ÷ precio × {hundred}",
@@ -9960,7 +10005,8 @@
       "aov": "ingresos mensuales ÷ pedidos mensuales",
       "cpa": "gasto en anuncios ÷ (pedidos × ({one} − tasa de repetición))",
       "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)",
-      "blendedTakings": "Σ(margen de la oferta × precio × unidades vendidas) ÷ Σ(precio × unidades vendidas)"
+      "blendedTakings": "Σ(margen de la oferta × precio × unidades vendidas) ÷ Σ(precio × unidades vendidas)",
+      "fixedRead": "Σ(coste fijo ÷ meses de su periodicidad), con la frecuencia leída de sus propias palabras: {rows}"
     },
     "live": {
       "label": "Lo que le queda de cada venta",
@@ -9994,10 +10040,10 @@
     "margin_mismatch": "Me dijo que su margen bruto ronda el {stated} %. Los precios y costes de sus ofertas dan aproximadamente un {computed} %.",
     "product_costs_nothing": "Me dijo que {which, select, several {{product} y otros productos no le cuestan} unnamed {un producto no le cuesta} other {{product} no le cuesta}} nada. Entonces cada venta cuenta como ganancia pura. Si paga por cada unidad, dígame cuánto.",
     "revenue_vs_offers": "Me dijo que sus ingresos rondan los {stated} al mes. Los precios de sus ofertas multiplicados por sus volúmenes suman aproximadamente {sum}.",
-    "costs_exceed_revenue": "Sus costes mensuales suman aproximadamente {total}, más que los {revenue} de ingresos que entran, y eso con los ingresos marcados como en crecimiento.",
+    "costs_exceed_revenue": "Sus costes mensuales suman {least, select, yes {al menos} other {unos}} {total}, más que los {revenue} que entran, mientras {said, select, words {dice de sus ingresos: «{words}»} other {los ingresos figuran como en crecimiento}}.",
     "inventory_without_supplier": "Sus productos tienen existencias en almacén, pero todavía no tengo registrado ningún proveedor.",
     "channel_without_revenue": "Marcó un canal de venta principal, pero todavía no tiene ninguna cifra de ingresos.",
-    "key_person_undocumented": "El servicio depende mucho de una sola persona y todavía no existen procedimientos por escrito.",
+    "key_person_undocumented": "{said, select, words {Sobre quién podría hacerse cargo del trabajo dijo: «{words}». Todavía no hay procedimientos escritos.} other {El servicio depende mucho de una sola persona y todavía no existen procedimientos por escrito.}}",
     "stage_vs_revenue": "Describió el negocio como una idea. También me dijo que ya entran ingresos.",
     "launched_without_sales_answer": "Me dijo que el negocio ya se ha lanzado. Su respuesta sobre los ingresos todavía dice que no se ha lanzado.",
     "stale_financials": "La cifra de ingresos más reciente que tengo se observó hace {days, plural, one {# día} many {# días} other {# días}}.",
@@ -10224,6 +10270,8 @@
       "condition": "un retorno de la inversión publicitaria de {even}, con un margen del {margin} %",
       "conditionNotKnown": "no se conoce hasta que su margen esté registrado",
       "saleCosts": "El {margin} % es su margen del {before} % menos el {costs} % que se llevan de cada venta las comisiones de tarjeta, el embalaje y el envío.",
+      "uncounted": "Aún falta contar un coste de cada venta, así que el margen real es menor.",
+      "uncountedNamed": "Aún sin contar: {names}. Cada venta cuesta más que esto, así que el margen real es menor.",
       "tiktokPublic": "En TikTok puede verlo todo el mundo"
     },
     "duration": {
@@ -10783,7 +10831,10 @@
       "noFrequency": "{label} no tiene frecuencia, así que no puedo situarlo en una semana.",
       "bufferCurrency": "Su colchón está en {buffer} y su efectivo en {cash}, así que trazo la línea en cero en lugar de convertir.",
       "debt": "Tiene {amount} de deuda, pero en su lista de costes no figura ningún pago, así que no se cuenta ninguno. Sí se contaría un pago anotado como cuota de préstamo.",
-      "otherSeries": "Se excluyen sus {noun} en {currency}: el dinero en dos monedas nunca se suma."
+      "otherSeries": "Se excluyen sus {noun} en {currency}: el dinero en dos monedas nunca se suma.",
+      "words": "{label}: ha escrito «{words}». {reason, select, range {Es más de un número de veces} condition {Depende de otra cosa} other {No sé cada cuánto es}}, así que no se cuenta.",
+      "debtMaybe": "Tiene una deuda de {amount}. No sé si esto la devuelve: {names}. Está contado con sus costes fijos.",
+      "debtMissed": "Tiene una deuda de {amount}. {how, select, missed {En su lista de costes hay una devolución} other {En su lista de costes hay algo que puede ser una devolución}}, pero no puedo contarla: {names}."
     },
     "needs": {
       "offersCost": "lo que le cuesta entregar cada oferta",
@@ -10793,7 +10844,8 @@
       "cashIn": "su efectivo de hoy en {currency}",
       "provider": "qué proveedor de pagos le abona sus ventas",
       "buffer": "lo mínimo que querría tener en la cuenta en todo momento",
-      "debt": "cuánto devuelve de su deuda y con qué frecuencia"
+      "debt": "cuánto devuelve de su deuda y con qué frecuencia",
+      "howOften": "con qué frecuencia paga {label}"
     },
     "refusal": {
       "addUp": "Sumar lo que sale en las fechas que indicó: unos {amount} al mes en costes fijos.",
@@ -10825,7 +10877,12 @@
       "annual": "Un coste anual sin fecha de vencimiento se aparta de doceava parte en doceava parte el día {day, selectordinal, one {#} many {#} other {#}} de cada mes, en lugar de suponerlo en una sola semana.",
       "perSale": "Los costes por venta se pagan en la semana de la venta.",
       "statement": "El efectivo de hoy es el saldo de cierre de su extracto bancario del {day}. Lo que haya entrado o salido desde entonces no se cuenta.",
-      "nothingElse": "No cambia nada más: ningún coste, pago ni gasto puntual aparte de los que indicó. Los impuestos solo cuentan si figuran en su lista de costes."
+      "nothingElse": "No cambia nada más: ningún coste, pago ni gasto puntual aparte de los que indicó. Los impuestos solo cuentan si figuran en su lista de costes.",
+      "everyWeek": "Leído de sus propias palabras como pago semanal, así que está en cada semana: {names}.",
+      "byWeek": "La frecuencia se lee de sus propias palabras y los días no se conocen, así que se aparta una parte cada semana: {names}.",
+      "byMonth": "La frecuencia se lee de sus propias palabras y los días no se conocen, así que se aparta la parte de un mes al empezar cada mes: {names}.",
+      "asDebt": "Contado como devolución de deuda, como usted dijo: {names}.",
+      "stillSold": "Contado como aún a la venta, porque sus palabras no lo dejan claro: {names}."
     },
     "source": {
       "label": {
@@ -10852,7 +10909,9 @@
       "debtNoRepayment": "ningún pago en la lista",
       "lineBuffer": "lo mínimo que quiere tener en la cuenta, tal como me indicó",
       "lineUnknown": "no tiene claro cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
-      "lineNone": "no indicó un mínimo, así que la línea es una cuenta vacía"
+      "lineNone": "no indicó un mínimo, así que la línea es una cuenta vacía",
+      "debtMaybe": "puede ser una devolución, contada con sus costes fijos: {names}",
+      "debtMissed": "{how, select, missed {hay una devolución en la lista} other {hay algo en la lista que puede ser una devolución}}, pero no puedo contarla: {names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10936,12 @@
       "days": "{count, plural, one {# día} many {# días} other {# días}}",
       "sameDayTo": "{count, plural, one {del mismo día a # día} many {del mismo día a # días} other {del mismo día a # días}}",
       "range": "{low} a {high, plural, one {# día} many {# días} other {# días}}",
-      "newAccount": "me dijo que cobra a través de {provider}, y el negocio es nuevo: los primeros pagos de una cuenta nueva pueden retenerse para las comprobaciones del proveedor, así que cuento con {days}, {source}"
+      "newAccount": "me dijo que cobra a través de {provider}, y el negocio es nuevo: los primeros pagos de una cuenta nueva pueden retenerse para las comprobaciones del proveedor, así que cuento con {days}, {source}",
+      "words": "me dijo que le pagan a través de «{words}»; no conozco sus días de pago habituales, así que dejo un margen amplio de {days}",
+      "wordsNamed": "me dijo que le pagan a través de «{words}», así que tomo el plazo habitual más amplio ({names}){room, select, yes {, con margen para cualquier otro} other {}}{held, select, yes {, y por si se retienen los primeros pagos de una cuenta nueva} other {}}: {days}, {source}",
+      "wordsEvery": "me dijo que le pagan a través de «{words}»; me guío por la frecuencia que indica: {days}",
+      "methodWords": "escribió «{words}» como forma de pago{read, select, yes {} other { y no sé cuánto tarda}}, así que cuento desde el mismo día hasta {days, plural, one {# día} many {# de días} other {# días}}",
+      "alsoWords": "{why}; también escribió «{words}» como forma de pago{read, select, yes {} other { y no sé cuánto tarda}}, así que dejo más margen: {days}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, trimestral)",
@@ -10948,7 +11012,8 @@
       "summary": "Su saldo {weeks, plural, one {en la próxima semana} many {en las próximas # semanas} other {en las próximas # semanas}}, de {start} hoy a {end}.",
       "summaryAbove": "{line, select, buffer {Se mantiene por encima de su colchón de {amount}.} other {Se mantiene por encima de cero.}}",
       "summaryUnder": "{line, select, buffer {El extremo prudente baja de su colchón de {amount} la semana del {day}.} other {El extremo prudente baja de cero la semana del {day}.}}"
-    }
+    },
+    "named": "{label} («{words}»)"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11066,9 @@
       "phraseUnnamed": "su proveedor tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} en entregar",
       "phraseAssumed": "una entrega tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} (supuesto)",
       "line": "plazo de entrega: {why}",
-      "yourSupplier": "Su proveedor"
+      "yourSupplier": "Su proveedor",
+      "words": "dijo que {supplier} suministra «{words}», y no sé si eso incluye este artículo",
+      "wordsOnly": "dijo que {supplier} suministra «{words}», y no sé si eso incluye este artículo. Si lo incluye, elíjalo en la lista de ese proveedor y se {count, plural, one {usará {days} día} many {usarán {days} días} other {usarán {days} días}}"
     },
     "reorder": {
       "arithmetic": "{rate} al día (hasta {high}) durante {count, plural, one {{days} día} many {{days} días} other {{days} días}} = {mid}, + {safety} de margen de seguridad (el extremo rápido del rango) = {before}{moq}.",
@@ -11257,7 +11324,9 @@
         "formulaDefault": "precio menos coste de entrega",
         "stated": "tal como me lo indicó (su margen bruto)",
         "needs": "su margen bruto, o lo que le cuesta entregar cada producto; así se puede calcular el beneficio",
-        "lessSaleCosts": "{source}, menos el {costs} de cada venta que se llevan las comisiones de tarjeta, el embalaje y el envío"
+        "lessSaleCosts": "{source}, menos el {costs} de cada venta que se llevan las comisiones de tarjeta, el embalaje y el envío",
+        "uncounted": "{source}; aún falta contar un coste de cada venta, así que el margen real es menor",
+        "uncountedNamed": "{source}; aún sin contar: {names}, así que el margen real es menor"
       },
       "aov": {
         "measured": "ingresos ÷ pedidos en {count, plural, one {# día medido} many {# días medidos} other {# días medidos}} de los últimos {window}, mitad central",
@@ -11382,6 +11451,8 @@
       "contentNotAdded": "Todavía sin medir: las publicaciones de un calendario se valoran una a una, y todavía no las sumo para compararlas con el rango previsto del calendario."
     },
     "pricing": {
+      "bandPlaced": "{why} (el tipo que usted dijo que más se parece a «{words}»)",
+      "bandOwn": "no tengo una banda propia para «{words}», así que la banda es la más amplia que uso",
       "refuse": {
         "zero": "un precio nuevo tiene que ser mayor que cero",
         "notAChange": "eso no es un cambio de precio",
@@ -11473,6 +11544,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "La frecuencia, leída de sus propias palabras y pasada a meses: {sums}.",
+      "asPay": "Contado como sueldos, como usted dijo: {names}.",
+      "maybeLoan": "Contado como gasto corriente: {names}. Si devuelve un préstamo, no va aquí y el margen es mayor.",
+      "maybePay": "Contado como gasto corriente: {names}. Si es el sueldo de su equipo, aquí está contado dos veces.",
+      "stillSold": "Contado como aún a la venta, porque sus palabras no lo dejan claro: {names}."
+    },
+    "nearest": "Escribió «{words}». Comparado con {group}, el grupo más cercano a lo que escribió.",
     "group": {
       "G47": "tiendas",
       "G479": "tiendas online y de venta por correo",
@@ -11618,9 +11697,14 @@
       "noAmount": "{label}: no tiene importe.",
       "perPiece": "{label}: es por unidad, y su lista de ofertas no dice cuántas vende al mes.",
       "perOrder": "{label}: es por pedido, y no sé cuántos pedidos recibe al mes.",
+      "payPerSale": "{label}: se paga por unidad o por pedido, así que no está en la paga del año.",
       "loan": "{label}: es la cuota de un préstamo, y el ratio de Eurostat es anterior a los intereses y no cuenta el propio préstamo.",
       "noConvert": "{label}: está en {currency}, y no convierto sus propios costes.",
-      "noFrequency": "{label}: no tiene frecuencia, así que no puedo pasarlo a meses."
+      "noFrequency": "{label}: no tiene frecuencia, así que no puedo pasarlo a meses.",
+      "words": "{label}: ha escrito «{words}». {reason, select, range {Es más de un número de veces} condition {Depende de otra cosa} other {No sé cada cuánto es}}, así que no puedo pasarlo a meses.",
+      "maybeInGrossMargin": "{label}: puede que ya esté dentro del margen bruto que indicó.",
+      "person": "Sin coste mensual, y no sé quién está en su nómina: {names}.",
+      "unsureStaff": "Ni en los sueldos ni en el número de personas, porque no sé si están en su nómina: {names}."
     },
     "need": {
       "revenue": "sus ingresos mensuales",
@@ -11636,9 +11720,12 @@
       "teamSize": "cuántas personas trabajan en el negocio, contándole a usted",
       "team": "quién trabaja en el negocio",
       "type": "qué tipo de negocio es",
-      "country": "en qué país opera el negocio"
+      "country": "en qué país opera el negocio",
+      "isPay": "si esto son sueldos: {names}",
+      "onPayroll": "quién está en su nómina: {names}"
     },
     "why": {
+      "ownWords": "Eurostat no tiene un grupo para «{words}», así que no hay con qué compararlo.",
       "unpricedEmployees": "{count, plural, one {Una persona empleada de su lista de equipo no tiene coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} many {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} other {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.}}",
       "unknownStaff": "No sé si alguien aparte de usted cobra un sueldo, y los sueldos son una parte demasiado grande de un margen como para excluirlos.",
       "needsRevenue": "Necesita sus ingresos mensuales.",
@@ -11655,8 +11742,13 @@
       "noGroup": "No tengo ningún grupo de Eurostat para este tipo de negocio.",
       "noCountry": "No sé en qué país está el negocio.",
       "unknownCountry": "No sé qué país es «{country}».",
-      "outsideEu": "Las cifras de Eurostat cubren los {count} países de la UE, y {country} no es uno de ellos."
-    }
+      "outsideEu": "Las cifras de Eurostat cubren los {count} países de la UE, y {country} no es uno de ellos.",
+      "maybePay": "No sé si esto es el sueldo de su equipo: {names}. Contado junto con los sueldos de su equipo, podría restarse dos veces.",
+      "unsureStaff": "No sé quién de estas personas está en su nómina: {names}. Los sueldos son una parte demasiado grande del margen para dejarlos fuera.",
+      "noSureEmployees": "No sé si alguna de estas personas está en su nómina: {names}."
+    },
+    "named": "{label} («{words}»)",
+    "unnamedPerson": "Alguien de su lista del equipo"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11780,7 @@
       "default": "un cambio en el sitio web a través de la cola de aprobación, o una respuesta en su asistente de soporte"
     },
     "arithmetic": {
+      "nearest": "Se buscó porque «{words}» se parece más a: {kind}",
       "notFound": "no se encuentra en su sitio; {details}",
       "asked": "{count, plural, one {se preguntó {n} vez en su chat de soporte} many {se preguntó {n} veces en su chat de soporte} other {se preguntó {n} veces en su chat de soporte}}",
       "askedUnanswered": "{count, plural, one {se preguntó {n} vez en su chat de soporte, sin respuesta: {unanswered}} many {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}} other {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}}}",
@@ -13168,7 +13261,8 @@
         "declined": "{count, plural, one {ha rechazado la publicación # vez; ya no la propongo} many {ha rechazado la publicación # veces; ya no la propongo} other {ha rechazado la publicación # veces; ya no la propongo}}",
         "passed": "su fecha ({date}) ya ha pasado",
         "connectTikTok": "conecte la publicación en TikTok en Plataformas conectadas para publicar esto en TikTok",
-        "tiktokNeedsVideo": "TikTok necesita un vídeo, y este elemento aún no tiene ninguno"
+        "tiktokNeedsVideo": "TikTok necesita un vídeo, y este elemento aún no tiene ninguno",
+        "severalPlatforms": "«{channel}» nombra más de una plataforma: ponga cada una como un canal propio en su ficha de datos para publicar esto"
       },
       "zoneReason": {
         "noCountry": "no se ha indicado ningún país",
@@ -13453,7 +13547,9 @@
         "what": "Qué",
         "amount": "Importe",
         "prepare": "Preparar",
-        "quarterly": "Trimestral"
+        "quarterly": "Trimestral",
+        "undated": "Sin fecha asignada: {items}",
+        "undatedItem": "{label}, {amount}, «{words}»"
       }
     }
   },
@@ -13663,6 +13759,9 @@
     }
   },
   "peers": {
+    "nearest": "Agrupado por el tipo que usted dijo que más se parece a «{words}».",
+    "sayNearest": "Elegir el más parecido",
+    "ownWords": "Todavía no puedo agrupar «{words}» con otros negocios. Dígame qué tipo de la lista se parece más.",
     "title": "Frente a otros negocios de ScaleX como el suyo",
     "metric": {
       "average_order_value": "Valor medio del pedido",
@@ -15945,10 +16044,16 @@
       "last_channel_twice": "Aquí dos pruebas seguidas quedaron demasiado igualadas, así que este canal se para.",
       "last_ad_twice": "Dos anuncios seguidos de esta oferta quedaron demasiado igualados, así que no se gasta en anuncios para ella.",
       "pages_published": "Ya {posts, plural, one {salió # publicación} many {salieron # publicaciones} other {salieron # publicaciones}} desde aquí, así que hay algo que ver.",
-      "pages_empty": "Usted dijo que aún no se publica nada, así que primero van contenidos y pruebas.",
+      "pages_empty": "Usted dijo que ahora no publica nada, así que primero van contenidos y pruebas.",
       "pages_posting": "Usted dijo que ya publica, así que hay algo que ver.",
       "pages_new": "Aún no hay ventas, así que sus páginas también se consideran nuevas. Es una suposición nuestra.",
-      "money_nothing_to_see": "Un anuncio lleva a la gente a ver su página, así que primero van las publicaciones y las pruebas."
+      "money_nothing_to_see": "Un anuncio lleva a la gente a ver su página, así que primero van las publicaciones y las pruebas.",
+      "channel_near_social_organic": "Usted escribió «{words}». Se planifica como redes sociales sin anuncios, lo más parecido que tenemos.",
+      "channel_near_email": "Usted escribió «{words}». Se planifica como correo electrónico, lo más parecido que tenemos.",
+      "channel_near_website": "Usted escribió «{words}». Se planifica como un sitio web, lo más parecido que tenemos.",
+      "channel_near_direct_message": "Usted escribió «{words}». Se planifica como mensajes directos, lo más parecido que tenemos.",
+      "offer_sale_words": "Usted escribió sobre ello: «{words}». Compruebe que lo vende ahora.",
+      "offer_held": "{offer} espera, porque usted escribió: «{words}»."
     },
     "over": "Estas cuatro semanas han terminado. El próximo plan parte de lo que mostraron.",
     "result": {
@@ -16070,7 +16175,8 @@
         "out": "Publicadas",
         "planned": "Previstas"
       }
-    }
+    },
+    "holdsBack": "Usted dijo que esto le frena: «{words}». Compruebe que este plan encaja con ello."
   },
   "graphs": {
     "common": {
@@ -16560,7 +16666,8 @@
         "off": "sus anuncios llevan más de dos semanas parados.",
         "clear": "necesita una relación más clara entre gasto y ventas. Cada semana de anuncios la afina.",
         "margin": "necesita su margen: lo que queda de una venta tras sus costes.",
-        "noMargin": "con su margen, una venta no deja nada para pagar anuncios. Revise sus precios y costes."
+        "noMargin": "con su margen, una venta no deja nada para pagar anuncios. Revise sus precios y costes.",
+        "saleCosts": "necesita todos los costes de una venta. Uno de los suyos aún no se puede contar."
       },
       "nameOn": "Gasto en anuncios: {platform}"
     },
@@ -17209,6 +17316,7 @@
     "hold": {
       "first_month": "Hasta el {day} ScaleX solo practica: revisa esta publicación y no la envía.",
       "sole_trader": "Con autónomos y negocios sin registrar ScaleX solo practica: revisa esta publicación y no la envía.",
+      "legal_form": "Su forma jurídica está en sus propias palabras, así que voy con cuidado: ScaleX solo practica, revisa esta publicación y no la envía. Elija la forma más parecida en su ficha de datos.",
       "plan": "En su plan ScaleX solo practica: revisa esta publicación y no la envía.",
       "set": "ScaleX todavía no puede publicar aquí, así que esta publicación no se envía.",
       "no_decision": "Elija primero cómo trabaja Lex. Hasta entonces esta publicación no se envía.",
@@ -17219,6 +17327,7 @@
     "posts": {
       "first_month": "Hasta el {day} ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
       "sole_trader": "Con autónomos y negocios sin registrar ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
+      "legal_form": "Su forma jurídica está en sus propias palabras, así que voy con cuidado: ScaleX solo practica, revisa las publicaciones que usted aprueba y no las envía. Elija la forma más parecida en su ficha de datos.",
       "plan": "En su plan ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
       "set": "ScaleX todavía no puede publicar aquí, así que las publicaciones aprobadas no se envían.",
       "no_decision": "Elija primero cómo trabaja Lex. Hasta entonces las publicaciones aprobadas no se envían.",

@@ -8,8 +8,10 @@ import {
   CHART_PROFILE_OF,
   SELLS_ARCHETYPE,
   archetypeFor,
+  chartFor,
   chartProfile,
 } from "./profiles";
+import { chose, said } from "../profile/choices.fixtures";
 
 const bank = JSON.parse(readFileSync("specs/question-bank-v1.json", "utf8")) as {
   vocabularies: Record<string, string[]>;
@@ -105,5 +107,28 @@ describe("archetypeFor", () => {
     expect(archetypeFor(null, ["services"])).toBe("default");
     // A named type is never overridden by what it sells.
     expect(archetypeFor("salon_beauty", ["physical_products"])).toBe("appointments");
+  });
+});
+
+describe("chartFor", () => {
+  const TYPE = "identity.business_type";
+  it("puts the nearest kind's series first and hides none of the default's", () => {
+    const { archetype, row } = chartFor(chose(TYPE, "dog grooming van", "salon_beauty"));
+    expect(archetype).toBe("default");
+    expect(row.price[0]?.metric).toBe("booking_revenue.daily");
+    expect(row.components[0]).toBe("no_shows");
+    expect([...row.components].sort()).toEqual([...CHART_ARCHETYPES.default.components].sort());
+    expect(row.volume).toHaveLength(CHART_ARCHETYPES.default.volume.length);
+  });
+  it("takes the kind once the owner placed their words", () => {
+    const placed = chose(TYPE, "dog grooming van", "salon_beauty", { confirmed: true });
+    expect(chartFor(placed)).toEqual({
+      archetype: "appointments",
+      row: CHART_ARCHETYPES.appointments,
+    });
+  });
+  it("is the default row with nothing near, and the picked kind's own row", () => {
+    expect(chartFor(chose(TYPE, "dog grooming van")).row).toBe(CHART_ARCHETYPES.default);
+    expect(chartFor({ [TYPE]: said({ code: "cafe" }) }).row).toBe(CHART_ARCHETYPES.hospitality);
   });
 });

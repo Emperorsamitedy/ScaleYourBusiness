@@ -327,7 +327,11 @@ export async function proposeClearance(
         continue;
       }
       limits ??= (await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm)).limits;
-      const verdict = checkHardLimits(limits, option.kind);
+      const verdict = checkHardLimits(
+        limits,
+        option.kind,
+        option.key === "markdown" ? { percent: CLEARANCE.markdown_share * 100 } : {},
+      );
       const row = await createOnce({
         profile_id: profileId,
         module: option.key === "content" ? "content" : STOCK_MODULE,
