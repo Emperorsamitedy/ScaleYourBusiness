@@ -1,0 +1,24 @@
+c39cd8eb7dbeb4c8fb36fd231ca678e4440f6fb3
+FAILED 10
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 10
+256:KeyError: 'id'
+367: FAIL  messages/catalogue.test.ts > the catalogues (rule 1: no English left behind) > has every plural form each language needs, wherever a message uses a plural
+368:AssertionError: es-ES chat.lex.yourRules: expected [ 'count:many' ] to deeply equal []
+388: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+389:AssertionError: expected [ Array(1) ] to deeply equal []
+410: Test Files  1 failed | 85 passed (86)
+411:      Tests  2 failed | 1046 passed (1048)
+416:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the catalogues (rule 1%3A no English left behind) > has every plural form each language needs%2C wherever a message uses a plural,line=163,column=79::AssertionError: es-ES chat.lex.yourRules: expected [ 'count:many' ] to deeply equal []%0A%0A- Expected%0A+ Received%0
+418:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Array(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "ru-RU contentWords.p
