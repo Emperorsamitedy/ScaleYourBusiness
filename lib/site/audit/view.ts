@@ -61,7 +61,7 @@ export const NEVER_LINES = [
 ] as const;
 
 export const NOT_BUILT =
-  "Measured only. Judging the design from screenshots (site-audit §2, the vision layer) isn't built: no screenshot is taken and no model is asked.";
+  "Measured only. Judging the design from screenshots (site-audit §2, the vision layer) isn't built: no model is asked.";
 
 export const REFUSAL_WORDS: Readonly<Record<NeverFollow, string>> = {
   login_or_account: "a login or account page: the audit never signs in",

@@ -71,13 +71,13 @@ interface SiteFinding {
 
 ### As built — Phase 5 Session C (P5-11..13, 2026-10-27)
 
-Tier 1's **measured layer** is built without running a browser of our own (TASKS-PHASE5.md, step 90): Google's public PageSpeed Insights API v5 loads the pages and measures them, and SYB reads the pages' HTML through the GET-only, SSRF-guarded fetcher. The **judged layer** (screenshots and a vision model) is not built, so every finding is `kind: "measured"`. Code: `lib/site/audit/`. Rule 30 governs it: the audit never logs in, never submits a form, never adds to a cart (cart action links are refused even though they are links) and never opens checkout. Checkout is counted from the outside.
+Tier 1's **measured layer** is built without running a browser of our own (TASKS-PHASE5.md, step 90): Google's public PageSpeed Insights API v5 loads the pages and measures them, and SYB reads the pages' HTML through the GET-only, SSRF-guarded fetcher. The **judged layer** (a vision model reasoning over screenshots) is not built, so every finding is `kind: "measured"`. Code: `lib/site/audit/`. Rule 30 governs it: the audit never logs in, never submits a form, never adds to a cart (cart action links are refused even though they are links) and never opens checkout. Checkout is counted from the outside.
 
 What changed against the schema above, deliberately:
 
 - `AuditedPage.role` gains `"booking"`. A booking link to a hosted service (Fresha, Booksy, Calendly, …) counts as the booking entry and is never fetched.
-- `AuditedPage` has no screenshots and no `dom_snapshot`. Its metrics are the PageSpeed result per strategy: field data (CrUX p75 LCP, CLS, INP, with `origin_fallback`) kept apart from lab data (LCP, CLS, Total Blocking Time as INP's stand-in, page bytes, performance score, contrast and tap-target failures). Each result carries its provenance: source, API, `measured_at`, Lighthouse version, final URL, and whether a key or the shared quota was used.
-- `SiteFinding.evidence.screenshot` is `null`. The evidence gains `unit`, `basis` (`field` | `field_origin` | `lab` | `page_read`), `strategy`, `source` and `measured_at`.
+- `AuditedPage` has no `dom_snapshot` and no screenshot of the whole page; the one page a finding about buttons or text names keeps a few cut-outs (below, 2027-01-01). Its metrics are the PageSpeed result per strategy: field data (CrUX p75 LCP, CLS, INP, with `origin_fallback`) kept apart from lab data (LCP, CLS, Total Blocking Time as INP's stand-in, page bytes, performance score, contrast and tap-target failures). Each result carries its provenance: source, API, `measured_at`, Lighthouse version, final URL, and whether a key or the shared quota was used.
+- `SiteFinding.evidence.screenshot` is `null`: what can be shown is kept with the page. The evidence gains `unit`, `basis` (`field` | `field_origin` | `lab` | `page_read`), `strategy`, `source` and `measured_at`.
 - `SiteFinding` gains `code`, `threshold` (the stated line it crossed, in words, with whose it is) and `euro`: a monthly range with its formula, window, sources and ASSUMED lines, or `{computed: false, why}`. Only the slow-mobile-load finding carries a computed figure, and only from the owner's own visits, orders and revenue (rule 25).
 - Severity comes from `SITE_THRESHOLDS` (`lib/site/audit/findings.ts`), tested at the boundaries. The vitals use Google's bands. Page weight, failures, clicks and form fields use SYB's own stated lines.
 - Into the report: up to four findings of medium and above become `DiagnosisFinding`s (`kind: "measured"`). They cite the `presence.site_audit` fact, which names the audit it came from. A report built from a snapshot therefore reproduces its site findings.
@@ -89,6 +89,15 @@ Stored in `site_audits` (migration 0064), one row per run, with the PageSpeed ca
 - **A link that answers a robot with a refusal is not broken.** A link counts as broken when nothing answers at its address, or the answer is an error such as 404 or 500. 401, 403, 405, 406, 407, 429 and 999 only say that the page doesn't open for a program: a sign-in page does that, and opens for a person (`REFUSES_PROGRAMS`, `lib/site/audit/links.ts`).
 - **One finding for one problem.** The heavy page, the slow page and the page that stands still are one finding, said once with what to do. A broken link stands first. What the diagnosis already says of the website isn't said again beside it (`withSiteFindings`).
 - **No units an owner doesn't use.** Megabytes and milliseconds stay in the measurements; a finding says what a visitor notices and what to do (`lib/site/audit/plain.ts`).
+
+### Which buttons it means (2027-01-01, TASKS-TEDI 176)
+
+"3 buttons are too small to tap" left the owner looking for them. The finding now shows them, cut out of the page as a phone shows it and outlined in red, with what they say ("Menu", "Add to cart").
+
+- **No browser of ours, no extra call, no cost.** The PageSpeed answer already fetched for the phone test holds a picture of the whole page and the place of every failing element on it (`lighthouseResult.fullPageScreenshot`, documented in Google's discovery document for v5 as "Screenshot data of the full page, along with node rects relevant to the audit results"). Rule 30 is untouched. Not seen on a live answer yet: the development machine has no key.
+- **Only what a finding needs is kept** (`lib/site/audit/pictures.ts`): up to three cut-outs for the small buttons and three for the text that is hard to read, each at most 60 KB, for the one page the finding names. The picture of the whole page is never stored, and no cut-out goes to a model.
+- **Where the picture can't be had** (Google sent none, or the picture library isn't installed) the names are still said. A check made before this date shows neither until the website is checked again.
+- A button with no words of its own carries a technical address as its label; that is never shown as a name.
 
 ---
 

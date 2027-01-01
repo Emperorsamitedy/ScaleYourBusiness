@@ -4,8 +4,9 @@
 // or a count SYB made by reading pages, held against a threshold stated in
 // SITE_THRESHOLDS — never a judgement. The spec's "judged" layer (a vision
 // model reasoning over screenshots) is out of scope for this session: no
-// browser is run, no screenshot exists, and no model is called, so
-// `evidence.screenshot` is null on every finding.
+// browser of ours is run and no model is called, so `evidence.screenshot` is
+// null on every finding. Where the buttons or the text a finding means stand
+// is shown from Google's own picture, kept with the page (pictures.ts).
 //
 // THE € FIGURE (rule 25). Only the slow-mobile-load finding carries one,
 // and only when the owner's OWN traffic and conversion exist — measured
@@ -69,7 +70,7 @@ export interface SiteFinding {
   title: LocalizedText;
   detail: LocalizedText;
   evidence: {
-    /** No browser is run in Tier 1 as built, so there is no screenshot. */
+    /** Always null: what a finding can show is kept with its page (pictures.ts). */
     screenshot: null;
     metric?: string;
     value?: number;

@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "Su web aún no se ha revisado"
       },
-      "notBuilt": "Solo mediciones. Juzgar el diseño a partir de capturas de pantalla (site-audit §{section}, la capa de visión) no está implementado: no se hace ninguna captura ni se consulta a ningún modelo.",
+      "notBuilt": "Solo mediciones. Juzgar el diseño a partir de capturas de pantalla (site-audit §{section}, la capa de visión) no está implementado: no se consulta a ningún modelo.",
       "footFix": "Cada arreglo espera su aprobación. Lex nunca cambia la página de pago; le explica cómo hacerlo.",
       "never": {
         "reads": "Lee las páginas públicas como un visitante, con el mismo lector protegido que cualquier otra lectura del sitio.",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "Dónde: {list}.",
           "links": "{count, plural, one {El enlace lleva a {list}.} many {Los enlaces llevan a {list}.} other {Los enlaces llevan a {list}.}}"
+        },
+        "shot": {
+          "all": "Marcado en rojo, tal como se ve en el móvil.",
+          "some": "{shown} de {count} están marcados en rojo, tal como se ven en el móvil.",
+          "names": "Son estos: {list}.",
+          "altTap": "{count, plural, one {Parte de su página en el móvil, con # botón o enlace marcado en rojo} many {Parte de su página en el móvil, con # botones o enlaces marcados en rojo} other {Parte de su página en el móvil, con # botones o enlaces marcados en rojo}}",
+          "altText": "Parte de su página en el móvil, con el texto que se lee mal marcado en rojo",
+          "name": "«{name}»"
         }
       }
     },

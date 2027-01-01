@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "Your website hasn’t been checked yet"
       },
-      "notBuilt": "Measured only. Judging the design from screenshots (site-audit §{section}, the vision layer) isn't built: no screenshot is taken and no model is asked.",
+      "notBuilt": "Measured only. Judging the design from screenshots (site-audit §{section}, the vision layer) isn't built: no model is asked.",
       "footFix": "Each fix waits for your approval. Lex never changes the checkout; it tells you how to.",
       "never": {
         "reads": "Reads public pages like a visitor, through the same guarded fetcher as every other site read.",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "Where: {list}.",
           "links": "{count, plural, one {The link goes to {list}.} other {The links go to {list}.}}"
+        },
+        "shot": {
+          "all": "Outlined in red, as a phone shows it.",
+          "some": "{shown} of {count} are outlined in red, as a phone shows them.",
+          "names": "Which ones: {list}.",
+          "altTap": "{count, plural, one {Part of your page on a phone, with # button or link outlined in red} other {Part of your page on a phone, with # buttons or links outlined in red}}",
+          "altText": "Part of your page on a phone, with the text that is hard to read outlined in red",
+          "name": "“{name}”"
         }
       }
     },

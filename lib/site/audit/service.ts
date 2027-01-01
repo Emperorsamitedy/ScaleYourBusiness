@@ -48,6 +48,7 @@ import { isBroken } from "./links";
 import { toDiagnosisFindings } from "./plain";
 import type { PageSpeedFetch, PageSpeedResult, Strategy } from "./pagespeed";
 import { PAGESPEED_CAPS, PageSpeedError, createPageSpeedClient } from "./pagespeed";
+import { picturesToKeep } from "./pictures";
 import type { AuditedPageView, SiteAuditView } from "./view";
 import { NEVER_LINES, NOT_BUILT } from "./view";
 import type { BrokenLink, PurchasePath, WalkResult } from "./walk";
@@ -354,6 +355,14 @@ async function runLocked(
     measured_at: now.toISOString(),
   });
 
+  // Pictures stay only with the page a finding names (TASKS-TEDI 176).
+  const measuredOn = (url: string, strategy: Strategy): PageSpeedResult | null => {
+    const found = speed.results.find((r) => r.page_url === url && r.strategy === strategy);
+    if (!found) return null;
+    const { pictures, ...measured } = found;
+    const kept = picturesToKeep(pictures, url, findings);
+    return kept ? { ...measured, pictures: kept } : measured;
+  };
   const pages: AuditedPageView[] = walk.pages.map((p) => ({
     url: p.url,
     role: p.role,
@@ -363,8 +372,8 @@ async function runLocked(
     error: p.error,
     price_first_screen: p.price_first_screen,
     forms: p.forms,
-    mobile: speed.results.find((r) => r.page_url === p.url && r.strategy === "mobile") ?? null,
-    desktop: speed.results.find((r) => r.page_url === p.url && r.strategy === "desktop") ?? null,
+    mobile: measuredOn(p.url, "mobile"),
+    desktop: measuredOn(p.url, "desktop"),
     speed_error:
       speed.errors.get(`mobile:${p.url}`) ?? speed.errors.get(`desktop:${p.url}`) ?? null,
   }));

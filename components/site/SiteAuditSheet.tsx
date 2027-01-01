@@ -25,6 +25,9 @@
 // exists, and the stored technical wording kept under "Details". The pages
 // Google loaded and what the audit left alone fold under "Details" too, and
 // the note on what isn't built (a fact about ScaleX, not the site) is gone.
+//
+// 2027-01-01 (TASKS-TEDI 176): a finding about buttons or text shows which
+// ones it means, outlined on a cut-out of the page as a phone shows it.
 
 import { Fragment } from "react";
 import type { SiteAuditView } from "../../lib/site/audit/view";
@@ -38,6 +41,7 @@ import {
   basisOf,
   dayWord,
   euroLine,
+  marksFor,
   measuredValue,
   neverLine,
   pagePath,
@@ -116,12 +120,30 @@ export function SiteAuditSheet({
             const prio = PRIORITY[fix.severity];
             const where = plainWhere(fix, t, locale);
             const cost = fix.parts.map((f) => f.euro).find((e) => e.computed);
+            const marks = marksFor(audit, fix.parts[0], t, locale);
             return (
               <li key={fix.key} className="st-fix">
                 <span className={`st-prio ${prio}`}>{tr(`plain.prio.${prio}`)}</span>
                 <div className="st-fix-body">
                   <h3>{plainTitle(fix, t)}</h3>
                   <p>{plainWhy(fix, t)}</p>
+                  {marks && (
+                    <div className="st-shots">
+                      {marks.caption !== null && <p>{marks.caption}</p>}
+                      {marks.shots.map((s) => (
+                        // A cut-out of the page, a few thousand bytes held in the row itself.
+                        <img
+                          key={s.src}
+                          src={s.src}
+                          width={s.width}
+                          height={s.height}
+                          alt={s.alt}
+                          loading="lazy"
+                        />
+                      ))}
+                      {marks.names !== null && <p>{marks.names}</p>}
+                    </div>
+                  )}
                   {cost && (
                     <p className="st-cost">
                       <b>{tr("plain.cost", { range: euroLine(cost, t, locale) })}</b>

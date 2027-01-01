@@ -8,6 +8,7 @@
 
 import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
+import sharp from "sharp";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { db } from "../../../db";
 import {
@@ -174,6 +175,45 @@ describe("P5-11 — a run, stored with its provenance", () => {
     expect(fact?.note).toMatch(/nothing was submitted/);
 
     expect((await latestSiteAudit(b.profile_id, now))?.id).toBe(audit.id);
+  });
+
+  it("keeps the pictures of the one page a finding names (TASKS-TEDI 176)", async () => {
+    const b = await business(`audit-${crypto.randomUUID().slice(0, 8)}.example`);
+    const png = await sharp({
+      create: { width: 412, height: 900, channels: 3, background: "#ffffff" },
+    })
+      .png()
+      .toBuffer();
+    const small = (count: number) => ({
+      ...slowPhone,
+      contrast_failures: 0,
+      tap_target_failures: count,
+      picture: { data: `data:image/png;base64,${png.toString("base64")}`, width: 412, height: 900 },
+      tap_targets: [{ label: "Menu", left: 40, top: 300, width: 24, height: 24 }],
+    });
+    const psi = fakePageSpeed({
+      pages: { [`${b.origin}/`]: { mobile: small(3) } },
+      fallback: small(1),
+    });
+    const now = new Date("2027-01-01T09:00:00Z");
+    const outcome = await runSiteAudit({
+      profileId: b.profile_id,
+      fetcher: b.fetcher,
+      pagespeedFetch: psi.fetch,
+      apiKey: FAKE_PAGESPEED_KEY,
+      now,
+    });
+    expect(outcome.status).toBe("read");
+    const stored = await latestSiteAudit(b.profile_id, now);
+    const home = stored?.pages.find((p) => p.role === "home");
+    expect(home?.mobile?.pictures?.tap_targets).toMatchObject({
+      names: ["Menu"],
+      shots: [{ width: 412, marks: 1 }],
+    });
+    const rest = stored?.pages.filter((p) => p.role !== "home" && p.mobile) ?? [];
+    expect(rest.length).toBeGreaterThan(0);
+    expect(rest.every((p) => p.mobile?.pictures === undefined)).toBe(true);
+    expect(home?.desktop?.pictures).toBeUndefined();
   });
 
   it("caps PageSpeed calls per site per week, counted from what was spent, and says so", async () => {

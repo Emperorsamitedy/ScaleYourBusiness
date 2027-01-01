@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "您的网站还没有检查过"
       },
-      "notBuilt": "仅限测量。根据截图评判设计（site-audit §{section}，视觉层）尚未构建：不会截图，也不会询问模型。",
+      "notBuilt": "仅限测量。根据截图评判设计（site-audit §{section}，视觉层）尚未构建：不会询问模型。",
       "footFix": "每项修复都需您批准。Lex 从不更改结账页面，只会告诉您如何操作。",
       "never": {
         "reads": "像访客一样读取公开页面，使用与其他所有网站读取相同的受保护抓取程序。",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "位置：{list}。",
           "links": "{count, plural, other {链接指向：{list}。}}"
+        },
+        "shot": {
+          "all": "红框标出的就是，画面为手机上看到的样子。",
+          "some": "红框标出了 {count} 处中的 {shown} 处，画面为手机上看到的样子。",
+          "names": "具体是：{list}。",
+          "altTap": "{count, plural, other {您的页面在手机上的一部分，红框标出 # 个按钮或链接}}",
+          "altText": "您的页面在手机上的一部分，红框标出难以看清的文字",
+          "name": "“{name}”"
         }
       }
     },

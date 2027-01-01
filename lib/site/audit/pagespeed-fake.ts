@@ -24,6 +24,10 @@ export interface FakePageSpeedPage {
   performance: number; // 0–1
   contrast_failures?: number;
   tap_target_failures?: number;
+  /** Google's picture of the whole page, a data address with its size in the page's own pixels. */
+  picture?: { data: string; width: number; height: number };
+  /** Where the failing buttons stand on it, and what they say; the rest have no place. */
+  tap_targets?: { label: string; left: number; top: number; width: number; height: number }[];
   /** CrUX field numbers; absent means "not enough visitors". */
   field?: { lcp_ms: number; cls: number; inp_ms: number; origin_fallback?: boolean };
 }
@@ -69,13 +73,23 @@ function category(value: number, good: number, poor: number): "FAST" | "AVERAGE"
   return value <= good ? "FAST" : value <= poor ? "AVERAGE" : "SLOW";
 }
 
-function binaryAudit(failing: number | undefined): Record<string, unknown> {
+function binaryAudit(
+  failing: number | undefined,
+  places: FakePageSpeedPage["tap_targets"] = [],
+): Record<string, unknown> {
   if (failing === undefined) return { score: null };
   if (failing === 0) return { score: 1, details: { items: [] } };
   return {
     score: 0,
     details: {
-      items: Array.from({ length: failing }, (_, i) => ({ node: { snippet: `<a id="n${i}">` } })),
+      items: Array.from({ length: failing }, (_, i) => ({
+        node: {
+          snippet: `<a id="n${i}">`,
+          selector: `a#n${i}`,
+          lhId: `1-${i}-A`,
+          nodeLabel: places[i]?.label ?? `a#n${i}`,
+        },
+      })),
     },
   };
 }
@@ -105,8 +119,21 @@ export function pagespeedBody(
         "total-blocking-time": { numericValue: p.tbt_ms },
         "total-byte-weight": { numericValue: p.page_bytes },
         "color-contrast": binaryAudit(p.contrast_failures),
-        "target-size": binaryAudit(p.tap_target_failures),
+        "target-size": binaryAudit(p.tap_target_failures, p.tap_targets),
       },
+      ...(p.picture
+        ? {
+            fullPageScreenshot: {
+              screenshot: p.picture,
+              nodes: Object.fromEntries(
+                (p.tap_targets ?? []).map(({ left, top, width, height }, i) => [
+                  `1-${i}-A`,
+                  { left, top, width, height, right: left + width, bottom: top + height },
+                ]),
+              ),
+            },
+          }
+        : {}),
     },
   };
   if (p.field) {

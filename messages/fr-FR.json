@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "Votre site n’a pas encore été vérifié"
       },
-      "notBuilt": "Mesures uniquement. L’évaluation du design à partir de captures d’écran (site-audit §{section}, la couche visuelle) n’est pas construite : aucune capture n’est prise et aucun modèle n’est interrogé.",
+      "notBuilt": "Mesures uniquement. L’évaluation du design à partir de captures d’écran (site-audit §{section}, la couche visuelle) n’est pas construite : aucun modèle n’est interrogé.",
       "footFix": "Chaque correction attend votre validation. Lex ne modifie jamais la page de paiement, mais vous explique comment faire.",
       "never": {
         "reads": "Lit les pages publiques comme un visiteur, au moyen du même outil de récupération protégé que toutes les autres lectures de site.",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "Où : {list}.",
           "links": "{count, plural, one {Le lien mène à {list}.} many {Les liens mènent à {list}.} other {Les liens mènent à {list}.}}"
+        },
+        "shot": {
+          "all": "Entouré en rouge, tel qu’on le voit sur mobile.",
+          "some": "{shown} sur {count} sont entourés en rouge, tels qu’on les voit sur mobile.",
+          "names": "Il s’agit de : {list}.",
+          "altTap": "{count, plural, one {Une partie de votre page sur mobile, avec # bouton ou lien entouré en rouge} many {Une partie de votre page sur mobile, avec # boutons ou liens entourés en rouge} other {Une partie de votre page sur mobile, avec # boutons ou liens entourés en rouge}}",
+          "altText": "Une partie de votre page sur mobile, avec le texte difficile à lire entouré en rouge",
+          "name": "« {name} »"
         }
       }
     },

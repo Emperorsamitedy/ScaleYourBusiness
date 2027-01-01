@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "Ihre Website wurde noch nicht geprüft"
       },
-      "notBuilt": "Nur gemessen. Die Beurteilung des Designs anhand von Bildschirmfotos (site-audit §{section}, die visuelle Ebene) ist nicht gebaut: Es wird kein Bildschirmfoto gemacht und kein Modell gefragt.",
+      "notBuilt": "Nur gemessen. Die Beurteilung des Designs anhand von Bildschirmfotos (site-audit §{section}, die visuelle Ebene) ist nicht gebaut: Es wird kein Modell gefragt.",
       "footFix": "Jede Behebung wartet auf Ihre Freigabe. Lex ändert die Kasse nie, sondern sagt Ihnen, wie es geht.",
       "never": {
         "reads": "Liest öffentliche Seiten wie ein Besucher, über denselben abgesicherten Abrufdienst wie jedes andere Lesen der Website.",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "Wo: {list}.",
           "links": "{count, plural, one {Der Link führt zu {list}.} other {Die Links führen zu {list}.}}"
+        },
+        "shot": {
+          "all": "Rot umrandet, so wie es ein Handy zeigt.",
+          "some": "{shown} von {count} sind rot umrandet, so wie ein Handy sie zeigt.",
+          "names": "Gemeint sind: {list}.",
+          "altTap": "{count, plural, one {Ein Teil Ihrer Seite auf dem Handy, # Schaltfläche oder Link rot umrandet} other {Ein Teil Ihrer Seite auf dem Handy, # Schaltflächen oder Links rot umrandet}}",
+          "altText": "Ein Teil Ihrer Seite auf dem Handy, der schwer lesbare Text rot umrandet",
+          "name": "„{name}“"
         }
       }
     },

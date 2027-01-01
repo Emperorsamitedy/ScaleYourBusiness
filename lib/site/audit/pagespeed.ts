@@ -26,10 +26,16 @@
 //     (`lighthouseResult`). Lab has no INP: interaction needs a real user.
 //     Total Blocking Time is shown in its place, named as the stand-in.
 //
+// PICTURES. The same answer holds a picture of the page as Google's test
+// phone saw it and where each failing button stands on it; pictures.ts cuts
+// out the few a finding means (TASKS-TEDI 176). Nothing more is asked for.
+//
 // PROVISIONAL. Field and audit names follow the API as remembered and are
 // on the verify-at-build list in TASKS-PHASE5.md, Session C.
 
 import { siteEnglish } from "../say";
+import type { SitePictures } from "./pictures";
+import { sitePictures } from "./pictures";
 
 export const PAGESPEED_ORIGIN = "https://www.googleapis.com";
 export const PAGESPEED_PATH = "/pagespeedonline/v5/runPagespeed";
@@ -139,6 +145,8 @@ export interface PageSpeedResult {
   /** Field data where Google has it; null when the page and site have too few visitors. */
   field: FieldData | null;
   lab: LabData;
+  /** What failed, cut out of Google's own picture of the page: the phone test only. */
+  pictures?: SitePictures;
   provenance: {
     source: typeof PAGESPEED_SOURCE;
     api: "v5 runPagespeed";
@@ -330,7 +338,12 @@ export function createPageSpeedClient(options: PageSpeedClientOptions): PageSpee
           continue;
         }
         const body = await response.json().catch(() => null);
-        if (response.status === 200) return parsePageSpeed(body, pageUrl, strategy, keyed, askedAt);
+        if (response.status === 200) {
+          const result = parsePageSpeed(body, pageUrl, strategy, keyed, askedAt);
+          // The two findings that name buttons or text are the phone's (findings.ts).
+          const pictures = strategy === "mobile" ? await sitePictures(body) : null;
+          return pictures ? { ...result, pictures } : result;
+        }
         const message = String(obj(obj(body)?.["error"])?.["message"] ?? "");
         if (response.status === 429) {
           if (attempt < PAGESPEED_CAPS.max_attempts) {

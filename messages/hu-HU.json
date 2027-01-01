@@ -8876,7 +8876,7 @@
       "notRun": {
         "title": "A weboldala még nincs ellenőrizve"
       },
-      "notBuilt": "Csak mérés. A dizájn képernyőképek alapján történő megítélése (site-audit, {section}. szakasz, a vizuális réteg) nincs megépítve: nem készül képernyőkép, és nem kérdezek modellt.",
+      "notBuilt": "Csak mérés. A dizájn képernyőképek alapján történő megítélése (site-audit, {section}. szakasz, a vizuális réteg) nincs megépítve: nem kérdezek modellt.",
       "footFix": "Minden javítás az Ön jóváhagyására vár. Lex a fizetési oldalt soha nem módosítja, hanem leírja, hogyan teheti meg.",
       "never": {
         "reads": "A nyilvános oldalakat látogatóként olvassa, ugyanazzal a védett letöltővel, mint minden más weboldal-olvasás.",
@@ -8980,6 +8980,14 @@
         "where": {
           "pages": "Hol: {list}.",
           "links": "{count, plural, one {A link ide visz: {list}.} other {A linkek ide visznek: {list}.}}"
+        },
+        "shot": {
+          "all": "Pirossal bekeretezve, ahogy egy telefon mutatja.",
+          "some": "Pirossal bekeretezve {shown} a {count} közül, ahogy egy telefon mutatja.",
+          "names": "Ezek azok: {list}.",
+          "altTap": "{count, plural, one {Az oldala egy része telefonon, # gomb vagy link pirossal bekeretezve} other {Az oldala egy része telefonon, # gomb vagy link pirossal bekeretezve}}",
+          "altText": "Az oldala egy része telefonon, a nehezen olvasható szöveg pirossal bekeretezve",
+          "name": "„{name}”"
         }
       }
     },
