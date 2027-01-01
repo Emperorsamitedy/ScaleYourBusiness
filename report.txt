@@ -1,0 +1,1 @@
+with max-width: text to 272.5 of tile 290.0, 2 lines; without: text to 369.7 of tile 290.0, 1 lines
