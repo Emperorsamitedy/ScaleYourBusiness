@@ -72,7 +72,7 @@ export async function ladderOverview(
   const ceiling = await stationCeiling(profileId);
   const rows: LadderRow[] = [];
   // The in-repo fixtures exist for tests; an owner never sees them.
-  // Where the posting service isn't open its two ways to post don't exist (TASKS-TEDI 144).
+  // Where the posting service isn't open its ways to post (Instagram, Facebook, TikTok) don't exist (TASKS-TEDI 144).
   const service =
     postingServiceEnv() !== null &&
     (postingServiceOpenToEveryone() || (await isTestStore(profileId)));

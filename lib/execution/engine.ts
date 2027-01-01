@@ -441,13 +441,15 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // is sent — not even a read. Before the real-write gate, so approvals that
   // waited out the gate, a long stop or a reconnect lapse the same way.
   if (args.provider.staleApproval) {
-    const sentence = await args.provider.staleApproval(args.op, args.params, ctx, {
+    const late = await args.provider.staleApproval(args.op, args.params, ctx, {
       decided_at: proposal.decided_at,
       execute_not_before: proposal.execute_not_before,
       action: proposal.action,
       now: now(),
     });
-    if (sentence !== null) {
+    if (late !== null) {
+      // One that was only practised was never going to be sent: it says that, not that it ran late.
+      const sentence = (await practisedOf([proposal.id])).size > 0 ? PRACTICE_RUN : late;
       if (await lapseApproval(proposal, sentence, ctx.account_id, now())) {
         await args.provider.lapsed?.(args.op, args.params, ctx, sentence);
       }

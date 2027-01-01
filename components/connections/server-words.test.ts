@@ -32,6 +32,7 @@ const PERMISSIONS_SHOWN = {
   instagram_publish: 1,
   instagram_service: 1,
   facebook_service: 1,
+  tiktok_service: 1,
   meta_ads: 1,
   tiktok_ads: 1,
   email_campaign: 1,

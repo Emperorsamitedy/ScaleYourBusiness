@@ -76,7 +76,7 @@ export async function loadPresenceFacts(
       facebook: meta !== null || (service?.facebook ?? null) !== null,
       instagram:
         (meta !== null && meta.ig_user_id !== null) || (service?.instagram ?? null) !== null,
-      tiktok: tiktok !== null,
+      tiktok: tiktok !== null || (service?.tiktok ?? null) !== null,
     },
     hosted: hosted !== undefined,
     not_said: await platformsNotSaid(profileId),
