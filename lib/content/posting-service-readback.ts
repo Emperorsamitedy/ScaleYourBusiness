@@ -37,18 +37,25 @@ import { POST_INSIGHTS, postObservations } from "./insights";
 /**
  * Pure: the service's figures in ScaleX's own terms. Interactions are what the
  * platform's own sign-in would give: on Instagram likes, comments, shares and
- * saves together; on a Page the reactions, with shares not counted there.
+ * saves together; on a Page the reactions, with shares not counted there; on
+ * TikTok the views, and likes, comments and shares together. TikTok's reach and
+ * saves are left out: the service shows them as 0 until a day or two after the
+ * post, and a 0 nobody measured isn't a figure (rule 5).
  */
 export function serviceFigures(
   platform: ServicePlatform,
   figures: Readonly<Record<string, number>>,
 ): PostFigures {
   const n = (name: string): number | null => figures[name] ?? null;
-  const parts =
-    platform === "instagram" ? [n("likes"), n("comments"), n("shares"), n("saves")] : [n("likes")];
+  const counted: Readonly<Record<ServicePlatform, readonly string[]>> = {
+    instagram: ["likes", "comments", "shares", "saves"],
+    facebook: ["likes"],
+    tiktok: ["likes", "comments", "shares"],
+  };
+  const parts = counted[platform].map(n);
   return {
     views: n("views"),
-    reach: n("reach"),
+    reach: platform === "tiktok" ? null : n("reach"),
     interactions: parts.every((p) => p === null)
       ? null
       : parts.reduce<number>((sum, p) => sum + (p ?? 0), 0),
@@ -124,6 +131,10 @@ async function readOne(
       return id ? [[id, it] as const] : [];
     }),
   );
+  // TikTok gives a video its link some minutes after it is up, sometimes later.
+  const noLink = new Set(
+    platform === "tiktok" ? items.filter((it) => it.platform_url === null).map((it) => it.id) : [],
+  );
   const obs: Observation[] = [];
   for (const figures of await client.figures([...byServiceId.keys()])) {
     const item = figures.post_id === null ? undefined : byServiceId.get(figures.post_id);
@@ -135,16 +146,39 @@ async function readOne(
         .update(contentItems)
         .set({ platform_post_id: id, platform_url: item.platform_url ?? figures.url })
         .where(eq(contentItems.id, item.id));
+      if (figures.url !== null) noLink.delete(item.id);
     }
     obs.push(...serviceObservations(platform, id, figures));
   }
-  return {
-    posts: byServiceId.size,
-    observations: await upsertObservations(row.id, row.provider, obs),
-  };
+  // Kept before the links are asked for: a link that can't be read costs no figures.
+  const observations = await upsertObservations(row.id, row.provider, obs);
+  for (const [serviceId, item] of byServiceId) {
+    if (!noLink.has(item.id)) continue;
+    const post = await client.postRead(serviceId).catch((error: unknown) => {
+      console.error(
+        JSON.stringify({
+          event: "posting_service_link_failed",
+          account_id: row.account_id,
+          item_id: item.id,
+          ...logSafeError(error),
+        }),
+      );
+      return null;
+    });
+    const leg = post?.legs.find((l) => l.account_id === cred.account_id);
+    if (!leg?.url || leg.unconfirmed) continue;
+    await db
+      .update(contentItems)
+      .set({
+        platform_url: leg.url,
+        ...(leg.platform_post_id ? { platform_post_id: leg.platform_post_id } : {}),
+      })
+      .where(eq(contentItems.id, item.id));
+  }
+  return { posts: byServiceId.size, observations };
 }
 
-/** Every connected Instagram and Page on this route. Nothing at all without the service's key. */
+/** Every connected Instagram, Page and TikTok account on this route. Nothing at all without the service's key. */
 export async function runServicePostReadback(
   now = new Date(),
   opts: { client?: PostingServiceClient; accountIds?: readonly string[] } = {},

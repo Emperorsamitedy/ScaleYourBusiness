@@ -388,6 +388,16 @@ describe("what is about to leave", () => {
     expect(exactRows(null)).toEqual([]);
   });
 
+  it("a TikTok post's settings stand under its words, with the music terms", () => {
+    const rows = exactRows({ ...EMAIL, settings: "Comments off.", terms: "The music terms." });
+    expect(rows).toContainEqual({
+      part: "settings",
+      text: "Comments off.",
+      terms: "The music terms.",
+    });
+    expect(exactRows(EMAIL).some((r) => r.part === "settings")).toBe(false);
+  });
+
   it("says an order has no price, never zero", () => {
     const none: ShowExact = { ...EMAIL, amount: { kind: "not_stated" } };
     expect(exactRows(none)).toContainEqual({ part: "amount", totals: null });

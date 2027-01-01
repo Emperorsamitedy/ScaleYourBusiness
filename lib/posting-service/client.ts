@@ -1,8 +1,8 @@
 // The posting service's one client — TASKS-TEDI 144 (specs/posting-service-v1.md).
 //
-// Zernio posts to Instagram and to Facebook Pages through its own app,
-// which it says already holds Meta's permissions, so a business signs in on Meta's own screen and needs no
-// developer account. ScaleX's engine stays in front of every call: this file
+// Zernio posts to Instagram, Facebook Pages and TikTok through its own apps,
+// which it says already hold the platforms' permissions, so a business signs in
+// on the platform's own screen and needs no developer account. ScaleX's engine stays in front of every call: this file
 // only speaks to the service. It decides nothing about approvals.
 //
 // The fence: POSTING_SERVICE_REQUESTS is every request ScaleX makes to it.
@@ -22,7 +22,7 @@ import { postingServiceEnv } from "../env";
 
 export const POSTING_SERVICE_ORIGIN = "https://api.zernio.com";
 /** The page a person is sent to for the sign-in is on this host or a subdomain of these. */
-export const SIGN_IN_HOSTS = ["zernio.com", "facebook.com", "instagram.com"] as const;
+export const SIGN_IN_HOSTS = ["zernio.com", "facebook.com", "instagram.com", "tiktok.com"] as const;
 export const POSTING_SERVICE_TIMEOUT_MS = 20_000;
 /** Tries of one repeatable request, the first included. */
 export const POSTING_SERVICE_MAX_ATTEMPTS = 3;
@@ -34,7 +34,7 @@ export const POSTING_SERVICE_AREAS = ["posting", "analytics"] as const;
 /** Facebook only, and only when the owner's Page sits in a business portfolio: lists those Pages too. */
 export const PORTFOLIO_AREA = "portfolio";
 
-export type ServicePlatform = "instagram" | "facebook";
+export type ServicePlatform = "instagram" | "facebook" | "tiktok";
 
 /**
  * Every request ScaleX makes to the posting service. `keyed` = the service
@@ -52,6 +52,13 @@ export const POSTING_SERVICE_REQUESTS = {
     repeatable: true,
   },
   accounts: { method: "GET", path: "/v2/accounts", keyed: false, repeatable: true },
+  /** TikTok only: whose account it is, and what its owner turned off there. */
+  publishing_limits: {
+    method: "GET",
+    path: "/v2/accounts/{account_id}/publishing-limits",
+    keyed: false,
+    repeatable: true,
+  },
   post_create: { method: "POST", path: "/v2/posts", keyed: true, repeatable: true },
   post_read: { method: "GET", path: "/v2/posts/{post_id}", keyed: false, repeatable: true },
   post_find: { method: "GET", path: "/v2/posts", keyed: false, repeatable: true },
@@ -335,7 +342,7 @@ function connectionOf(body: Json, which: PostingServiceRequest): ServiceConnecti
   };
 }
 
-/** Pure: the sign-in address, only when it is https on the service's or Meta's own hosts. */
+/** Pure: the sign-in address, only when it is https on the service's, Meta's or TikTok's own hosts. */
 export function signInUrl(value: unknown): string | null {
   const s = https(value);
   if (s === null) return null;
@@ -350,6 +357,8 @@ export interface ServiceLeg {
   status: string;
   platform_post_id: string | null;
   url: string | null;
+  /** TikTok took it and has given no public id yet: nobody has seen it there. */
+  unconfirmed: boolean;
   published_at: string | null;
   /** auth_expired | user_content | platform_error | …, and null without an error. */
   error_category: string | null;
@@ -357,6 +366,8 @@ export interface ServiceLeg {
   retries: number;
   /** account_inactive | account_parked: held at the service until the account is back. */
   hold: string | null;
+  /** tiktok_daily_cap | tiktok_minute_cap: it waits for room there and goes out by itself. */
+  deferral: string | null;
   removed_at: string | null;
 }
 
@@ -378,16 +389,19 @@ function postOf(row: Json): ServicePost | null {
     legs: listOf(row["platforms"]).map((leg) => {
       const error = isObject(leg["error"]) ? leg["error"] : null;
       const hold = isObject(leg["hold"]) ? text(leg["hold"]["reason"]) : null;
+      const deferral = isObject(leg["deferral"]) ? text(leg["deferral"]["reason"]) : null;
       return {
         account_id: text(leg["accountId"]),
         platform: text(leg["platform"]),
         status: text(leg["status"]) ?? "pending",
         platform_post_id: text(leg["platformPostId"]),
         url: https(leg["platformPostUrl"]),
+        unconfirmed: leg["publicPostUnconfirmed"] === true,
         published_at: text(leg["publishedAt"]),
         error_category: error ? (text(error["category"]) ?? "unknown") : null,
         retries: count(leg["publishRetries"]) ?? 0,
         hold,
+        deferral,
         removed_at: text(leg["removedFromPlatformAt"]),
       };
     }),
@@ -448,7 +462,42 @@ function figuresOf(row: Json): ServicePostFigures {
   };
 }
 
+/** What a TikTok account can do with a video now, as its owner set it in the TikTok app. */
+export interface ServiceTikTokLimits {
+  nickname: string | null;
+  comment_disabled: boolean;
+  duet_disabled: boolean;
+  stitch_disabled: boolean;
+  max_video_duration_sec: number | null;
+}
+
+function limitsOf(body: Json): ServiceTikTokLimits {
+  const creator = isObject(body["creator"]) ? body["creator"] : {};
+  const limits = isObject(body["postingLimits"]) ? body["postingLimits"] : {};
+  const toggles = isObject(limits["interactionSettings"]) ? limits["interactionSettings"] : {};
+  const off = (name: string): boolean => {
+    const t = toggles[name];
+    return isObject(t) && t["enabled"] === false;
+  };
+  return {
+    nickname: text(creator["nickname"]),
+    comment_disabled: off("allow_comment"),
+    duet_disabled: off("allow_duet"),
+    stitch_disabled: off("allow_stitch"),
+    max_video_duration_sec: count(limits["maxVideoDurationSec"]),
+  };
+}
+
 /* ── what is sent ──────────────────────────────────────────────────── */
+
+/** A TikTok post's own settings, as approved. Who can see it isn't one: on this route everyone can. */
+export interface ServiceTikTokSettings {
+  allow_comment: boolean;
+  allow_duet: boolean;
+  allow_stitch: boolean;
+  /** "Your brand": the post promotes the business itself. */
+  brand_organic: boolean;
+}
 
 export interface NewServicePost {
   platform: ServicePlatform;
@@ -458,8 +507,33 @@ export interface NewServicePost {
   media: { type: "image" | "video"; url: string } | null;
   /** The media is made with AI: labelled through the platform's own field. */
   media_is_ai: boolean;
+  /** TikTok only, and always there for it. */
+  tiktok?: ServiceTikTokSettings;
   /** ScaleX's own id for this post, to find it again. */
   external_id: string;
+}
+
+/**
+ * TikTok's options. Each is said, none left to the service's default: a toggle
+ * left out is sent as allowed, and an AI label left out as "not AI". The two
+ * confirmations say what the recorded approval is: the owner saw it and agreed.
+ * That holds because every card that takes the yes shows the settings, the piece
+ * and TikTok's music terms (components/proposals/TikTokSeen.tsx), and a yes that
+ * doesn't name what it showed is refused (lib/proposals/service).
+ */
+function tiktokOptions(p: NewServicePost): Json {
+  const s = p.tiktok;
+  if (s === undefined) return {};
+  return {
+    privacyLevel: "PUBLIC_TO_EVERYONE",
+    allowComment: s.allow_comment,
+    allowDuet: s.allow_duet,
+    allowStitch: s.allow_stitch,
+    contentPreviewConfirmed: true,
+    expressConsentGiven: true,
+    videoMadeWithAi: p.media_is_ai,
+    commercialContentType: s.brand_organic ? "brand_organic" : "none",
+  };
 }
 
 /** Pure: the exact body of a post. Only fields the service documents: another one is refused there. */
@@ -471,12 +545,47 @@ export function newPostBody(p: NewServicePost): Json {
       {
         platform: p.platform,
         accountId: p.account_id,
-        platformOptions: { isAiGenerated: p.media_is_ai },
+        platformOptions:
+          p.platform === "tiktok" ? tiktokOptions(p) : { isAiGenerated: p.media_is_ai },
       },
     ],
     publishNow: true,
     externalId: p.external_id,
   };
+}
+
+const TIKTOK_SWITCHES = ["allowComment", "allowDuet", "allowStitch"] as const;
+const TIKTOK_OPTIONS: readonly string[] = [
+  "privacyLevel",
+  ...TIKTOK_SWITCHES,
+  "contentPreviewConfirmed",
+  "expressConsentGiven",
+  "videoMadeWithAi",
+  "commercialContentType",
+];
+
+/** Pure: why TikTok's options may not go, or null. One video, public, every setting said. */
+function tiktokViolation(body: Json, options: Json): string | null {
+  const media = body["mediaItems"];
+  if (!Array.isArray(media) || media.length !== 1 || listOf(media)[0]?.["type"] !== "video") {
+    return "a TikTok post is one video";
+  }
+  if (typeof options["videoMadeWithAi"] !== "boolean") {
+    return "it doesn't say whether the media is made with AI";
+  }
+  if (options["privacyLevel"] !== "PUBLIC_TO_EVERYONE") return "it isn't public";
+  if (TIKTOK_SWITCHES.some((k) => typeof options[k] !== "boolean")) {
+    return "it doesn't say who may comment, duet or stitch";
+  }
+  if (options["contentPreviewConfirmed"] !== true || options["expressConsentGiven"] !== true) {
+    return "it doesn't say the owner saw it and agreed";
+  }
+  if (!["none", "brand_organic"].includes(String(options["commercialContentType"]))) {
+    return "it doesn't say whether it promotes the business";
+  }
+  return Object.keys(options).every((k) => TIKTOK_OPTIONS.includes(k))
+    ? null
+    : "it carries another option";
 }
 
 /** Pure: why a post body may not go, or null (rule 17, one post to one account, no other field). */
@@ -493,10 +602,16 @@ export function servicePostViolation(body: unknown): string | null {
     return "it doesn't name exactly one account";
   }
   const target = targets[0];
-  if (target["platform"] !== "instagram" && target["platform"] !== "facebook") {
+  const platform = target["platform"];
+  if (platform !== "instagram" && platform !== "facebook" && platform !== "tiktok") {
     return "it names another platform";
   }
   const options = target["platformOptions"];
+  if (platform === "tiktok") {
+    const wrong = tiktokViolation(body, isObject(options) ? options : {});
+    if (wrong !== null) return wrong;
+    return text(body["externalId"]) === null ? "it has no id of ours" : null;
+  }
   if (!isObject(options) || typeof options["isAiGenerated"] !== "boolean") {
     return "it doesn't say whether the media is made with AI";
   }
@@ -519,6 +634,8 @@ export interface PostingServiceClient {
   }): Promise<ServiceConnection>;
   connectionRead(connectionId: string): Promise<ServiceConnection>;
   accounts(profileId: string, platform: ServicePlatform): Promise<ServiceAccount[]>;
+  /** A TikTok account only. Read live from TikTok by the service. */
+  tiktokLimits(accountId: string): Promise<ServiceTikTokLimits>;
   /** The same key and body again answers with the first post, never a second one. */
   postCreate(post: NewServicePost, key: string): Promise<ServicePost>;
   /** Null when there is no such post. */
@@ -734,6 +851,15 @@ export function createPostingServiceClient(
         .map(accountOf)
         .filter((a): a is ServiceAccount => a !== null && a.platform === platform)
         .filter((a) => a.profile_id === null || a.profile_id === profileId);
+    },
+
+    async tiktokLimits(accountId) {
+      return limitsOf(
+        await call("publishing_limits", {
+          path: { account_id: accountId },
+          query: { mediaType: "video" },
+        }),
+      );
     },
 
     async postCreate(post, key) {

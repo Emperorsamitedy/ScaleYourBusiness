@@ -935,3 +935,14 @@ optgroup {
   border-style: solid;
   opacity: 0.5;
 }
+/* What a yes to a TikTok post covers, beside the button that gives it. */
+.tt-seen {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.tt-seen p {
+  margin: 0;
+}
