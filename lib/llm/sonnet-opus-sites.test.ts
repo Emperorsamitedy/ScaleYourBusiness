@@ -171,6 +171,10 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: the default models and whole r
       messages: [{ role: "user", content: "u" }],
     });
     expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5", workload: "creative_brief" });
+    // Held to a shape when one is given.
+    fake.replies.push(thinksThen(text("{}")));
+    await liveBriefLlm({ ...args, schema: { type: "object" } });
+    expect(lastSent().output_config).toStrictEqual({ effort: "low", format: schemaFormat });
     // D110: an answer that ran out of room says so.
     fake.replies.push({ ...thinksThen(text("{")), stop_reason: "max_tokens" });
     expect((await liveBriefLlm(args)).cut_off).toBe(true);
