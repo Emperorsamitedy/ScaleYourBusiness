@@ -7,6 +7,9 @@
 // reader's locale. An ad's page name, hook and offer are content, shown
 // as they are.
 
+import { knowEnglish } from "../../lib/i18n/english";
+import studioNiche from "../../lib/i18n/english/studio.niche.json";
+import studioVideoRefusal from "../../lib/i18n/english/studio.video.refusal.json";
 import { dayMonth } from "../../lib/i18n/format";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -16,6 +19,8 @@ import { englishTr } from "../../lib/i18n/tr";
 import type { MarketMovingView, MarketSeen } from "../../lib/research/market";
 import type { MarketDirection } from "../../lib/research/market-rules";
 import { num } from "../sheet/num";
+
+knowEnglish(studioNiche, studioVideoRefusal);
 
 const EN = (): Tr => englishTr("studio");
 

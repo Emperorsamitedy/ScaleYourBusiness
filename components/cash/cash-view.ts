@@ -44,7 +44,7 @@ const SENTENCES = (): SentenceWords => ({ ...cashEnglish(), sheet: englishTr("sh
 const basisWord = (b: Basis, w: SentenceWords) => basisName(b, w.sheet);
 
 /** Always on the screen, whatever state it is in (rule 26). The screen says it in the reader's language. */
-export const PLANNING_NOTE = englishTr("cash")("planningNote");
+export const planningNote = (tr: Tr = englishTr("cash")): string => tr("planningNote");
 
 /** A whole percent, "12%" — in another language its own way ("12 %"). */
 export function percentText(whole: number, locale: AppLocale = "en"): string {

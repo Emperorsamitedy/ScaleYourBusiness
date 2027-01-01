@@ -15,6 +15,8 @@
 // The catalogue's English is word for word what the writers write
 // (lib/i18n/l4a-words.test.ts, lib/watch/line.test.ts). Pure and safe in the browser.
 
+import { knowEnglish } from "../i18n/english";
+import watchWords from "../i18n/english/watchWords.json";
 import { intlMoney, intlNumber, dayMonthYear } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
@@ -29,6 +31,8 @@ import {
 import { listSep } from "../i18n/punctuation";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
+
+knowEnglish(watchWords);
 
 export interface WatchWords {
   /** A translator over "watchWords". */
