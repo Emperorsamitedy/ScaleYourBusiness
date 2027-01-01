@@ -1,0 +1,40 @@
+├ ƒ /settings/alerts
+├ ƒ /settings/data
+├ ƒ /settings/language
+├ ƒ /settings/mandates
+├ ƒ /settings/team
+├ ƒ /shadow
+├ ƒ /shared/[token]
+├ ƒ /shared/shadow/[token]
+├ ƒ /signup
+├ ƒ /simulate
+├ ƒ /site
+├ ƒ /site/outside
+├ ○ /sitemap.xml
+├ ƒ /start
+├ ƒ /statement
+├ ƒ /stock
+├ ƒ /studio
+├ ƒ /summary/stop/[token]
+├ ƒ /support
+├ ƒ /support/test
+├ ƒ /t/[slug]
+├ ƒ /team
+├ ƒ /terms
+├ ƒ /u/[token]
+├ ƒ /warnings/stop/[token]
+└ ƒ /watch
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+✓ Finished writing to filesystem cache in 10.7s
+de-DE.json: 0 characters of it in the browser's code (at most 15000)
+en.json: 5980 characters of it in the browser's code (at most 15000)
+es-ES.json: 0 characters of it in the browser's code (at most 15000)
+fr-FR.json: 0 characters of it in the browser's code (at most 15000)
+hu-HU.json: 0 characters of it in the browser's code (at most 15000)
+ru-RU.json: 0 characters of it in the browser's code (at most 15000)
+zh-Hans.json: 0 characters of it in the browser's code (at most 15000)
