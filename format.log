@@ -1,0 +1,10 @@
+Checking formatting...
+[warn] lib/connectors/standing.ts
+[warn] lib/content/posting-service-readback.ts
+[warn] lib/content/publish.ts
+[warn] lib/execution/due.ts
+[warn] lib/execution/posting-service-route.ts
+[warn] lib/execution/providers/posting-service.ts
+[warn] lib/growth/brief.ts
+[warn] lib/simulate/inputs.ts
+[warn] Code style issues found in 8 files. Run Prettier with --write to fix.

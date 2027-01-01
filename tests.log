@@ -1,0 +1,11 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ components/voice/MicButton.test.ts (7 tests) 43ms
+ ✓ app/privacy/page.test.ts (9 tests) 33ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  15:04:33
+   Duration  4.43s (transform 2.24s, setup 0ms, import 3.87s, tests 76ms, environment 0ms)
+

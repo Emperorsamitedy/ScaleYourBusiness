@@ -1,0 +1,23 @@
+4df5cd196c5a8b445810662aab4a77e9adb37aad
+FAILED format
+ok lint
+ok migrate
+ok tests
+FAILED types
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+=== format
+2:[warn] lib/connectors/standing.ts
+3:[warn] lib/content/posting-service-readback.ts
+4:[warn] lib/content/publish.ts
+5:[warn] lib/execution/due.ts
+6:[warn] lib/execution/posting-service-route.ts
+7:[warn] lib/execution/providers/posting-service.ts
+8:[warn] lib/growth/brief.ts
+9:[warn] lib/simulate/inputs.ts
+10:[warn] Code style issues found in 8 files. Run Prettier with --write to fix.
+=== types
+5:components/connections/rows.test.ts(208,35): error TS2741: Property 'tiktok' is missing in type '{ instagram: boolean; facebook: boolean; }' but required in type 'Readonly<Record<ServicePlatform, boolean>>'.
+6:lib/content/posting-service-fixture.ts(158,39): error TS2322: Type 'ServicePlatform' is not assignable to type '"instagram" | "facebook"'.
+8:lib/content/posting-service-publish.test.ts(125,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'PostingServiceAssets'.
+9:lib/content/posting-service-publish.test.ts(159,20): error TS2741: Property 'tiktok' is missing in type '{ instagram: null; facebook: string; }' but required in type 'PostingServiceAssets'.

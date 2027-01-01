@@ -1,0 +1,9 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/connections/rows.test.ts(208,35): error TS2741: Property 'tiktok' is missing in type '{ instagram: boolean; facebook: boolean; }' but required in type 'Readonly<Record<ServicePlatform, boolean>>'.
+lib/content/posting-service-fixture.ts(158,39): error TS2322: Type 'ServicePlatform' is not assignable to type '"instagram" | "facebook"'.
+  Type '"tiktok"' is not assignable to type '"instagram" | "facebook"'.
+lib/content/posting-service-publish.test.ts(125,7): error TS2741: Property 'tiktok' is missing in type '{ instagram: string; facebook: string; }' but required in type 'PostingServiceAssets'.
+lib/content/posting-service-publish.test.ts(159,20): error TS2741: Property 'tiktok' is missing in type '{ instagram: null; facebook: string; }' but required in type 'PostingServiceAssets'.
