@@ -1,0 +1,59 @@
+a064ae8eecd46b0873026230bc3b72e9dc4f1b67
+FAILED 10
+FAILED 7
+FAILED 8
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 9
+ok build
+ok lint
+ok types
+=== 10
+220:KeyError: 'id'
+342: FAIL  lib/intake/next-question-cache.test.ts > reading the intake state does not re-run the interviewer > keeps the pick while a question opened by its link is on the screen
+343:AssertionError: expected '1.1b' to be '5.3f' // Object.is equality
+359: Test Files  1 failed | 82 passed (83)
+360:      Tests  1 failed | 1006 passed (1007)
+365:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/next-question-cache.test.ts,title=lib/intake/next-question-cache.test.ts > reading the intake state does not re-run the interviewer > keeps the pick while a question opened by its link is on the screen,line=70,column=35::AssertionError: expected '1.1b' to be '5.3f' // Object.is equality%0A%0AExpected: "5.3f"%0AReceiv
+=== 7
+436: FAIL  lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list, says so in the log, and doesn't call again for it
+437:AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+449: Test Files  1 failed | 82 passed (83)
+450:      Tests  1 failed | 1034 passed (1035)
+455:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/again.test.ts,title=lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list%2C says so in the log%2C and doesn't call again for it,line=124,column=30::AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times%0A ❯ lib/intake/again.test.ts:124:30%0A%0A
+=== 8
+533:{"event":"connector_sync","account_id":"17ae4b99-c860-49c7-a589-beb19741fc46","connection_id":"1c2307ad-443e-4311-a2ba-685d9d88ea1a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+539:{"event":"connector_sync","account_id":"17ae4b99-c860-49c7-a589-beb19741fc46","connection_id":"1c2307ad-443e-4311-a2ba-685d9d88ea1a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+545:{"event":"connector_sync","account_id":"17ae4b99-c860-49c7-a589-beb19741fc46","connection_id":"1c2307ad-443e-4311-a2ba-685d9d88ea1a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+551:{"event":"connector_sync","account_id":"17ae4b99-c860-49c7-a589-beb19741fc46","connection_id":"1c2307ad-443e-4311-a2ba-685d9d88ea1a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+557:{"event":"connector_sync","account_id":"17ae4b99-c860-49c7-a589-beb19741fc46","connection_id":"1c2307ad-443e-4311-a2ba-685d9d88ea1a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":145,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+563:{"event":"connector_sync","account_id":"8f1cb694-71e9-42d5-9d2a-d18868a3061d","connection_id":"1f1b92de-2068-4902-bb19-ffdfb2dbfc68","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+569:{"event":"connector_sync","account_id":"8f1cb694-71e9-42d5-9d2a-d18868a3061d","connection_id":"1f1b92de-2068-4902-bb19-ffdfb2dbfc68","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+575:{"event":"connector_sync","account_id":"8f1cb694-71e9-42d5-9d2a-d18868a3061d","connection_id":"1f1b92de-2068-4902-bb19-ffdfb2dbfc68","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+581:{"event":"connector_sync","account_id":"8f1cb694-71e9-42d5-9d2a-d18868a3061d","connection_id":"1f1b92de-2068-4902-bb19-ffdfb2dbfc68","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+587:{"event":"connector_sync","account_id":"8f1cb694-71e9-42d5-9d2a-d18868a3061d","connection_id":"1f1b92de-2068-4902-bb19-ffdfb2dbfc68","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":104,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+593:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+599:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+605:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+611:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+617:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+623:{"event":"connector_sync","account_id":"1f8809b3-1de4-4de6-856d-6e2287fb7360","connection_id":"9868ef91-0fd7-4ab3-b8e4-986a84030f07","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+629:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+635:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+641:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+647:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+653:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+659:{"event":"connector_sync","account_id":"59077f36-0f98-450d-a550-dc03bb64028e","connection_id":"afd199f2-d976-4817-9f5b-bc6dee1fea32","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+665:{"event":"connector_sync","account_id":"7c4d783b-90d7-424b-a188-b950c651eed2","connection_id":"3cd5513f-0281-423a-82c2-acb868b06cba","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":103,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+677:{"event":"connector_sync","account_id":"826a16d3-ddae-4b9e-b894-10a81fa3e1fc","connection_id":"e0fc62d3-9234-40fd-af8c-6d43762d1d79","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+689:{"event":"connector_sync","account_id":"cf45a1fc-f68a-4cd7-bb2c-07aa40297287","connection_id":"34ab2e86-ec3c-4b54-8ce0-4fc0b366ca7a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+695:{"event":"connector_sync","account_id":"cf45a1fc-f68a-4cd7-bb2c-07aa40297287","connection_id":"34ab2e86-ec3c-4b54-8ce0-4fc0b366ca7a","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+962: FAIL  lib/content/brief.test.ts > D110 — a real idea, and hooks that differ > TEDI 160: what the owner picked is built on, or nothing is kept
+963:TypeError: Cannot convert undefined or null to object
+977: Test Files  1 failed | 82 passed (83)
+978:      Tests  1 failed | 970 passed (971)
+983:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/style/rules.ts,title=lib/content/brief.test.ts > D110 — a real idea%2C and hooks that differ > TEDI 160%3A what the owner picked is built on%2C or nothing is kept,line=211,column=13::TypeError: Cannot convert undefined or null to object%0A ❯ hasTaste lib/style/rules.ts:211:13%0A ❯ heldToStyle lib/content/brief.ts:1555:23%0A

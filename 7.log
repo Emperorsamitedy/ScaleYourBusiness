@@ -1,0 +1,455 @@
+$ npm run db:migrate
+
+> syb@0.15.0 db:migrate
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[✓] migrations applied successfully!$ npm test -- --shard=7/10
+
+> syb@0.15.0 test
+> vitest run --shard=7/10
+
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/proposals/title-words.test.ts (90 tests) 351ms
+stdout | lib/bookings/store.test.ts > the import > reads the export, stores no identity, and counts what it left out
+{"event":"bookings_imported","account_id":"73cde1cf-98dd-4916-bf82-1d4e565606ba","batch_id":"79224a57-de74-41e2-bf80-47b5deceadcc","kind":"bookings","platform":"fresha","rows_read":398,"added":397,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > measured facts supersede the owner's words, which stay in history and show in the report
+{"event":"bookings_imported","account_id":"58feff69-9aa9-48f7-a083-f14294d3a287","batch_id":"aff54975-8d22-411a-ad27-63f924f3c306","kind":"bookings","platform":"fresha","rows_read":398,"added":397,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > utilisation only once the owner has stated a weekly capacity
+{"event":"bookings_imported","account_id":"0872ada7-28b3-4eb8-b35c-6e2cc6bfe612","batch_id":"aa5121ce-1500-4a14-9866-04a72c3cf56f","kind":"bookings","platform":"fresha","rows_read":398,"added":397,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > re-importing an overlapping export never double-counts
+{"event":"bookings_imported","account_id":"77c92172-b0f4-4d10-9f4f-fed48378ef1d","batch_id":"165ec47c-f0bb-4318-978a-f3007a468f39","kind":"bookings","platform":"fresha","rows_read":242,"added":241,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > re-importing an overlapping export never double-counts
+{"event":"bookings_imported","account_id":"77c92172-b0f4-4d10-9f4f-fed48378ef1d","batch_id":"543e475a-e5dd-4fa2-b404-6a9ecc29c684","kind":"bookings","platform":"fresha","rows_read":398,"added":156,"updated":1,"unchanged":240,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > the import source is never pulled and never listed as a connection
+{"event":"bookings_imported","account_id":"7650a9a4-9cb2-47c2-befa-8baa4b9ef1a9","batch_id":"42467eef-72ab-4fea-bb04-dc9cc18d148d","kind":"bookings","platform":"fresha","rows_read":42,"added":41,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > the import > erasing a customer clears the client key their email made
+{"event":"bookings_imported","account_id":"7f8f54ad-cfe6-4217-8845-36764559bb6e","batch_id":"b7f82fa4-7274-4e78-875c-f40b8d61df2a","kind":"bookings","platform":"fresha","rows_read":42,"added":41,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > Square bookings through the sync > stores Square's bookings with the customer id hashed, and measures them
+{"event":"connector_sync_started","account_id":"6fcd9a17-36fa-4091-8ea1-72ab65ea978f","connection_id":"2df70452-7dcf-438b-816e-a63e1696fdc0","provider":"square","kind":"backfill"}
+
+stdout | lib/bookings/store.test.ts > Square bookings through the sync > stores Square's bookings with the customer id hashed, and measures them
+{"event":"connector_sync","account_id":"6fcd9a17-36fa-4091-8ea1-72ab65ea978f","connection_id":"2df70452-7dcf-438b-816e-a63e1696fdc0","provider":"square","kind":"backfill","ok":true,"pages":13,"observations":1460,"duration_ms":304,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","service.appointments_completed_28d:written","service.no_show_rate_28d:written","service.no_show_rate:written","service.late_cancellation_rate_28d:refused","revenue.repeat_customer_rate:written","service.booking_revenue_28d:refused","service.utilisation_28d:refused"]}
+
+stdout | lib/bookings/store.test.ts > Square bookings through the sync > stores Square's bookings with the customer id hashed, and measures them
+{"event":"connector_sync_started","account_id":"6fcd9a17-36fa-4091-8ea1-72ab65ea978f","connection_id":"2df70452-7dcf-438b-816e-a63e1696fdc0","provider":"square","kind":"incremental"}
+
+stdout | lib/bookings/store.test.ts > Square bookings through the sync > stores Square's bookings with the customer id hashed, and measures them
+{"event":"connector_sync","account_id":"6fcd9a17-36fa-4091-8ea1-72ab65ea978f","connection_id":"2df70452-7dcf-438b-816e-a63e1696fdc0","provider":"square","kind":"incremental","ok":true,"pages":1,"observations":8,"duration_ms":28,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","service.appointments_completed_28d:unchanged","service.no_show_rate_28d:unchanged","service.no_show_rate:unchanged","service.late_cancellation_rate_28d:refused","revenue.repeat_customer_rate:unchanged","service.booking_revenue_28d:refused","service.utilisation_28d:refused"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > erase, then re-import the usual export: the client's rows stay unlinked
+{"event":"bookings_imported","account_id":"60a08e7f-b466-441b-acd4-430108fbb72a","batch_id":"8f124008-f333-47d7-8854-0bde915bb783","kind":"bookings","platform":"fresha","rows_read":42,"added":41,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > erase, then re-import the usual export: the client's rows stay unlinked
+{"event":"contact_erased","account_id":"60a08e7f-b466-441b-acd4-430108fbb72a","contact_id":"70327dbf-7b5f-4366-a8aa-a81f7647b8da","conversations_erased":0,"email_tickets_erased":0,"recordings_erased":0,"recordings_pending":0}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > erase, then re-import the usual export: the client's rows stay unlinked
+{"event":"bookings_imported","account_id":"60a08e7f-b466-441b-acd4-430108fbb72a","batch_id":"b30fd6ad-2248-4fae-8e62-0c716cd610c1","kind":"bookings","platform":"fresha","rows_read":42,"added":0,"updated":0,"unchanged":41,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > an unsubscribed address is never linked by an import
+{"event":"bookings_imported","account_id":"d2d3bfee-7a38-46cf-81e9-1a221ab72085","batch_id":"e298227e-f3b5-4436-8fec-5cf5f0856ea7","kind":"bookings","platform":"fresha","rows_read":42,"added":41,"updated":0,"unchanged":0,"skipped":{"not_closed_out":1},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > a phone-keyed export without references: erased stays erased, and the row keys never move
+{"event":"bookings_imported","account_id":"e88094a3-494c-4e58-a6d0-f8ea21b5b789","batch_id":"165170b8-e7ae-4813-a0f5-5409c86fb61f","kind":"bookings","platform":"generic","rows_read":3,"added":3,"updated":0,"unchanged":0,"skipped":{},"columns":["client_phone","date","service","status","time"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > a phone-keyed export without references: erased stays erased, and the row keys never move
+{"event":"bookings_imported","account_id":"e88094a3-494c-4e58-a6d0-f8ea21b5b789","batch_id":"ce6bda67-a6f8-47d1-a698-edc189fa23f8","kind":"bookings","platform":"generic","rows_read":3,"added":0,"updated":0,"unchanged":3,"skipped":{},"columns":["client_phone","date","service","status","time"]}
+
+stdout | lib/bookings/store.test.ts > erasure survives a re-import (review 2026-10-23, #3, #11) > migration 0053 re-keys old content refs exactly as the reader now keys them
+{"event":"bookings_imported","account_id":"c2fdcd03-03d8-498d-959a-99b9d752d591","batch_id":"d488d9c5-02c5-442d-bfc5-61b075c1e46c","kind":"bookings","platform":"generic","rows_read":3,"added":3,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","service","staff","status","time"]}
+
+ ✓ lib/bookings/store.test.ts (13 tests) 3167ms
+     ✓ reads the export, stores no identity, and counts what it left out  408ms
+     ✓ utilisation only once the owner has stated a weekly capacity  578ms
+     ✓ re-importing an overlapping export never double-counts  702ms
+     ✓ stores Square's bookings with the customer id hashed, and measures them  352ms
+stdout | lib/care/care.test.ts > P3-40b — internal accounts stay out of customer evidence > the ops funnel and cost view leave the internal account out
+{"at":"2027-01-01T11:55:16.228Z","event":"llm_call","workload":"interviewer","account_id":"6557aa90-54f4-4102-885d-cba16e7776d8","model":"claude-sonnet-5","duration_ms":1000,"input_tokens":100,"output_tokens":10,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.01}
+
+ ✓ lib/care/care.test.ts (20 tests) 727ms
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > another business's order, or an id that isn't one, is no such order (404)
+{"event":"purchase_order_proposed","account_id":"3392e050-65e0-4313-973a-a46156c2f1fd","profile_id":"cbd85c5c-7fb7-4786-81c3-5eb6c64b219f","proposal_id":"f956e554-8c94-4521-84db-42f72d9344ea","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > another business's order, or an id that isn't one, is no such order (404)
+{"event":"purchase_order_send","account_id":"3392e050-65e0-4313-973a-a46156c2f1fd","execution_id":"4b8fd777-cf55-4ba1-8f7a-921ae463ac1e","attempt":1,"proposal_id":"f956e554-8c94-4521-84db-42f72d9344ea","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > another business's order, or an id that isn't one, is no such order (404)
+{"event":"execution_attempt","account_id":"3392e050-65e0-4313-973a-a46156c2f1fd","execution_id":"4b8fd777-cf55-4ba1-8f7a-921ae463ac1e","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > an order still waiting, or approved and held, isn't sent: decline it instead
+{"event":"purchase_order_proposed","account_id":"47928801-f583-4fc1-97b4-d22266339146","profile_id":"1bfe67e1-a9b6-46f0-861f-8b287bd4f864","proposal_id":"1c1c5620-3100-4bcf-b875-214b1ae62c8d","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > an order the owner sent by hand isn't ScaleX's to cancel by email
+{"event":"purchase_order_proposed","account_id":"ea549f16-0d05-42cd-b94e-20517e5e73e4","profile_id":"b0aa5342-becc-454c-a622-9c73c311269f","proposal_id":"135a47e4-9f2a-4178-8ac1-5922a976c8f2","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 only an order ScaleX emailed can be cancelled > an order the owner sent by hand isn't ScaleX's to cancel by email
+{"event":"purchase_order_sent_by_hand","account_id":"ea549f16-0d05-42cd-b94e-20517e5e73e4","profile_id":"b0aa5342-becc-454c-a622-9c73c311269f","proposal_id":"135a47e4-9f2a-4178-8ac1-5922a976c8f2"}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"purchase_order_proposed","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","profile_id":"3ece751f-38bd-44c4-ba81-a1e4feb50fb1","proposal_id":"2a61402f-da27-41e3-84f7-4a61e9241367","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"purchase_order_send","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","execution_id":"a88eeac1-5e37-4da8-9dda-5230eb129545","attempt":1,"proposal_id":"2a61402f-da27-41e3-84f7-4a61e9241367","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"execution_attempt","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","execution_id":"a88eeac1-5e37-4da8-9dda-5230eb129545","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"purchase_order_cancellation_proposed","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","profile_id":"3ece751f-38bd-44c4-ba81-a1e4feb50fb1","proposal_id":"19a70bc7-7190-4eb4-a8a9-7d2382f6126d","po_proposal_id":"2a61402f-da27-41e3-84f7-4a61e9241367","blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"execute_due","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","profile_id":"3ece751f-38bd-44c4-ba81-a1e4feb50fb1","proposal_id":"19a70bc7-7190-4eb4-a8a9-7d2382f6126d","module":"stock","result":"refused","detail":"deferred: Waiting for email to be set up. Email isn't set up on ScaleX's sending domain yet. Real sending is switched off for now. Nothing was sent: the cancellation stays approved and goes out on the first run after sending is switched on. If it can't wait, tell the supplier yourself."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"purchase_order_send","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","execution_id":"4d9ce588-6e9c-4f44-9816-0837367074ab","attempt":1,"proposal_id":"19a70bc7-7190-4eb4-a8a9-7d2382f6126d","outcome":"sent","op":"send_purchase_order_cancellation","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"execution_attempt","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","execution_id":"4d9ce588-6e9c-4f44-9816-0837367074ab","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"execute_due","account_id":"98216ebe-1f6e-48fc-9a40-a92b2f486954","profile_id":"3ece751f-38bd-44c4-ba81-a1e4feb50fb1","proposal_id":"19a70bc7-7190-4eb4-a8a9-7d2382f6126d","module":"stock","result":"executed","detail":"purchase_order.send_purchase_order_cancellation"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"purchase_order_proposed","account_id":"db193f90-1f01-439e-8f75-5832c262371c","profile_id":"73a262af-e32b-45be-801a-1077a4286689","proposal_id":"2c4e075a-0ade-468a-bfbb-1b00ec42380d","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"purchase_order_send","account_id":"db193f90-1f01-439e-8f75-5832c262371c","execution_id":"e8f381ac-d1fc-4cdd-be47-2da5962fe890","attempt":1,"proposal_id":"2c4e075a-0ade-468a-bfbb-1b00ec42380d","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"execution_attempt","account_id":"db193f90-1f01-439e-8f75-5832c262371c","execution_id":"e8f381ac-d1fc-4cdd-be47-2da5962fe890","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"purchase_order_cancellation_proposed","account_id":"db193f90-1f01-439e-8f75-5832c262371c","profile_id":"73a262af-e32b-45be-801a-1077a4286689","proposal_id":"d2251417-dfe1-48fd-b787-db79e6e4ab33","po_proposal_id":"2c4e075a-0ade-468a-bfbb-1b00ec42380d","blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"purchase_order_send","account_id":"db193f90-1f01-439e-8f75-5832c262371c","execution_id":"a7714157-73be-42e3-aeb3-e3f91900cd0b","attempt":1,"proposal_id":"d2251417-dfe1-48fd-b787-db79e6e4ab33","outcome":"sent","op":"send_purchase_order_cancellation","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > the emergency stop holds it, and it goes after the resume
+{"event":"execution_attempt","account_id":"db193f90-1f01-439e-8f75-5832c262371c","execution_id":"a7714157-73be-42e3-aeb3-e3f91900cd0b","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_proposed","account_id":"5cc15f6d-38e5-4843-a005-f307d4d7b437","profile_id":"5ec2d26d-eb6e-4654-b45b-0d340d6a5e57","proposal_id":"5a9895f7-cbfc-4daf-a0a3-9e28b8de0a8d","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_send","account_id":"5cc15f6d-38e5-4843-a005-f307d4d7b437","execution_id":"38123134-eaf8-4cb5-931b-f10cdb96f711","attempt":1,"proposal_id":"5a9895f7-cbfc-4daf-a0a3-9e28b8de0a8d","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"execution_attempt","account_id":"5cc15f6d-38e5-4843-a005-f307d4d7b437","execution_id":"38123134-eaf8-4cb5-931b-f10cdb96f711","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_cancellation_proposed","account_id":"5cc15f6d-38e5-4843-a005-f307d4d7b437","profile_id":"5ec2d26d-eb6e-4654-b45b-0d340d6a5e57","proposal_id":"341a7afe-d509-475b-8044-3b2556ddca60","po_proposal_id":"5a9895f7-cbfc-4daf-a0a3-9e28b8de0a8d","blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_proposed","account_id":"46b44cc0-6277-41a9-9eeb-b48984acce16","profile_id":"97c8a994-0e23-467e-95a4-6f7ff214136b","proposal_id":"d67ad3b2-0a2a-4fae-a6a8-2a7090ae6079","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_send","account_id":"46b44cc0-6277-41a9-9eeb-b48984acce16","execution_id":"bf4c0299-6cf2-4225-b968-e527f83e74f4","attempt":1,"proposal_id":"d67ad3b2-0a2a-4fae-a6a8-2a7090ae6079","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"execution_attempt","account_id":"46b44cc0-6277-41a9-9eeb-b48984acce16","execution_id":"bf4c0299-6cf2-4225-b968-e527f83e74f4","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_cancellation_proposed","account_id":"46b44cc0-6277-41a9-9eeb-b48984acce16","profile_id":"97c8a994-0e23-467e-95a4-6f7ff214136b","proposal_id":"1ee0dfee-487b-4767-8132-9acf41bc95c0","po_proposal_id":"d67ad3b2-0a2a-4fae-a6a8-2a7090ae6079","blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > a cancellation changed after its approval, or one with no recorded yes, doesn't go out
+{"event":"purchase_order_cancellation_proposed","account_id":"46b44cc0-6277-41a9-9eeb-b48984acce16","profile_id":"97c8a994-0e23-467e-95a4-6f7ff214136b","proposal_id":"dd1f0499-bda1-4f3e-80e2-04fad656e61b","po_proposal_id":"d67ad3b2-0a2a-4fae-a6a8-2a7090ae6079","blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > Send now names no cancellation for another business's proposal or the order itself
+{"event":"purchase_order_proposed","account_id":"cc590a51-0f24-4961-8675-4aa79d796b7b","profile_id":"18dbca0f-e1d4-493a-9709-a0508867d689","proposal_id":"291b4d78-c448-4afb-a1e1-d5178b4b92b1","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > Send now names no cancellation for another business's proposal or the order itself
+{"event":"purchase_order_send","account_id":"cc590a51-0f24-4961-8675-4aa79d796b7b","execution_id":"baae2a06-2018-4e20-ac90-dff58abcd756","attempt":1,"proposal_id":"291b4d78-c448-4afb-a1e1-d5178b4b92b1","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > Send now names no cancellation for another business's proposal or the order itself
+{"event":"execution_attempt","account_id":"cc590a51-0f24-4961-8675-4aa79d796b7b","execution_id":"baae2a06-2018-4e20-ac90-dff58abcd756","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order-cancel.test.ts > LX-O3 a sent order's cancellation, through the queue and the engine > Send now names no cancellation for another business's proposal or the order itself
+{"event":"purchase_order_cancellation_proposed","account_id":"cc590a51-0f24-4961-8675-4aa79d796b7b","profile_id":"18dbca0f-e1d4-493a-9709-a0508867d689","proposal_id":"43a93341-4c3d-4bd5-88e7-8c6613228dba","po_proposal_id":"291b4d78-c448-4afb-a1e1-d5178b4b92b1","blocked":false}
+
+ ✓ lib/purchasing/purchase-order-cancel.test.ts (7 tests) 2446ms
+     ✓ another business's order, or an id that isn't one, is no such order (404)  546ms
+     ✓ is proposed pending and irreversible, waits for its yes, is held while sending is off, then goes out once  350ms
+     ✓ the emergency stop holds it, and it goes after the resume  311ms
+     ✓ a cancellation changed after its approval, or one with no recorded yes, doesn't go out  414ms
+ ✓ lib/charts/opportunity.test.ts (37 tests) 64ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"3003aff7-72d8-4c23-8133-9fe7a51ffc1f","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"50ee0885-40c2-4e71-88d1-fc3cc8548262","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"cca2c5a0-0d69-4481-9f4b-382699b24e59","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 469ms
+ ✓ lib/simulate/model.test.ts (31 tests) 88ms
+ ✓ lib/site-products/parse.test.ts (46 tests) 1821ms
+ ✓ lib/simulate/pricing.test.ts (37 tests) 43ms
+ ✓ lib/report/service.test.ts (10 tests) 3289ms
+     ✓ allows 10 fresh generations a day, then refuses the 11th with a 429  926ms
+ ✓ lib/support/structure.test.ts (14 tests) 84ms
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"forecasts_recorded_stock","account_id":"dc2f16b0-7446-4cb7-bac6-a4db0015bc9a","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"dc2f16b0-7446-4cb7-bac6-a4db0015bc9a","profile_id":"22642255-70de-4833-b03b-8be46bbbb366","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"dc2f16b0-7446-4cb7-bac6-a4db0015bc9a","profile_id":"22642255-70de-4833-b03b-8be46bbbb366","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"dc2f16b0-7446-4cb7-bac6-a4db0015bc9a","profile_id":"22642255-70de-4833-b03b-8be46bbbb366","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"forecasts_recorded_stock","account_id":"d8476b08-c05f-41d0-bc97-cd2060f1cb41","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"d8476b08-c05f-41d0-bc97-cd2060f1cb41","profile_id":"e75c2605-5854-4927-af63-48cf0aea920f","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"d8476b08-c05f-41d0-bc97-cd2060f1cb41","profile_id":"e75c2605-5854-4927-af63-48cf0aea920f","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"d8476b08-c05f-41d0-bc97-cd2060f1cb41","profile_id":"e75c2605-5854-4927-af63-48cf0aea920f","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"1bc3cd7f-a86d-4933-9fe7-ff10a0a61852","account_id":"64a5960e-3304-487a-a78a-708bca4f80ee","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"1bc3cd7f-a86d-4933-9fe7-ff10a0a61852","account_id":"64a5960e-3304-487a-a78a-708bca4f80ee","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"execute_due","account_id":"64a5960e-3304-487a-a78a-708bca4f80ee","profile_id":"1bc3cd7f-a86d-4933-9fe7-ff10a0a61852","proposal_id":"b43aed45-0388-4bac-85cb-24229f0851ae","module":"stock","result":"unroutable","detail":"no executor knows how to run a \"stock\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > the owner's manual limits ride along; a limit on another kind doesn't block it
+{"event":"stock_reorder_notes","profile_id":"92825da9-2f6e-40f9-92ff-6068ad4dfd22","account_id":"c5fff95b-e125-4654-980c-6e23b493182e","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > three declined reorder notes silence the kind, saying why
+{"event":"stock_reorder_notes","profile_id":"b11747e4-5f5b-4058-b021-15be3e696099","account_id":"43430154-d998-47b7-a237-ca30e5e77b00","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"forecasts_recorded_stock","account_id":"e91e7d74-5dcd-4a67-a424-ac804c33cdec","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"stock_warnings","account_id":"e91e7d74-5dcd-4a67-a424-ac804c33cdec","profile_id":"d7f62317-aec0-4302-9ebf-08c044c30d1f","warnings":1,"written":1}
+
+ ✓ lib/stock/reorder.test.ts (8 tests) 1417ms
+ ✓ lib/content/winners.test.ts (19 tests) 695ms
+     ✓ judges each published video at 48 hours, finds the pattern it opened with, and says what won  464ms
+ ❯ lib/intake/again.test.ts (11 tests | 1 failed) 7638ms
+     × asks the next question on the list, says so in the log, and doesn't call again for it 98ms
+     ✓ counts answers, skips and "I don't know"s apart, and asks none of them by itself  307ms
+     ✓ asks every one once, never returns to the card between them, and ends, across a reload  2469ms
+     ✓ skipping past an "I don't know" again leaves it one: the profile loses nothing (rule 5)  2144ms
+     ✓ an answer on the second pass supersedes the "I don't know", which stays in history 243ms
+     ✓ rows for a list first answered "I don't know" are taken, and it is not asked again 240ms
+     ✓ the route starts it, hands back the moment, and carries it from answer to answer  306ms
+     ✓ a first interview is untouched: the usual question comes first, with or without it 38ms
+     ✓ skipping the last question of a chosen part leaves the part, not the same question again 106ms
+     ✓ reads start as now, and a past moment as itself 1ms
+     ✓ fails: nothing, words, a number and a future date are no walk 0ms
+stderr | lib/uploads/files.db.test.ts > nothing is left behind > a delete the store refused is tried again, and an abandoned upload is cleared
+{"event":"file_delete_failed","error_name":"Error","error_message":"down"}
+
+ ✓ lib/uploads/files.db.test.ts (16 tests) 2529ms
+stdout | app/api/locale/route.test.ts > PUT /api/locale/business — the business's language and currency > lets the owner choose any ISO 4217 currency, and records that it was chosen
+{"event":"business_locale_changed","account_id":"2e8f479a-ecbb-44a7-876a-4eede316c873","language":null,"currency":"JPY"}
+
+stdout | app/api/locale/route.test.ts > PUT /api/locale/business — the business's language and currency > sets the business's language for its customers, behind the same gate
+{"event":"business_locale_changed","account_id":"24dee1f2-22bb-41d9-abaa-1887abf9530f","language":"fr-FR","currency":null}
+
+stdout | app/api/locale/route.test.ts > PUT /api/locale/business — the business's language and currency > acts as the owner for an intake nobody owns yet, on that intake only
+{"event":"business_locale_changed","account_id":"56204408-fe00-4cd0-b61a-aa744ca76dde","language":"en","currency":"GBP"}
+
+ ✓ app/api/locale/route.test.ts (19 tests) 363ms
+ ✓ components/stock/stock-view.test.ts (23 tests) 36ms
+ ✓ components/connections/server-words.test.ts (15 tests) 148ms
+ ✓ lib/ads/break-even.test.ts (14 tests) 363ms
+ ✓ lib/team/words.test.ts (10 tests) 97ms
+ ✓ lib/push/plan.test.ts (31 tests) 168ms
+ ✓ lib/intake/record-view.test.ts (21 tests) 24ms
+ ✓ lib/google-ads/client.test.ts (18 tests) 41ms
+ ✓ lib/assistant/intent.test.ts (18 tests) 32ms
+ ✓ lib/review-desk/post.test.ts (5 tests) 440ms
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > retries a rate limit, at most three attempts in all
+{"event":"tiktok_call_failed","account_id":null,"request":"report","attempt":1,"kind":"rate_limit","code":40100}
+
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > retries a rate limit, at most three attempts in all
+{"event":"tiktok_call_failed","account_id":null,"request":"report","attempt":2,"kind":"rate_limit","code":40100}
+
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > retries a rate limit, at most three attempts in all
+{"event":"tiktok_call_failed","account_id":null,"request":"report","attempt":3,"kind":"rate_limit","code":40100}
+
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > succeeds after one rate limit (the passing case)
+{"event":"tiktok_call_failed","account_id":null,"request":"report","attempt":1,"kind":"rate_limit","code":40133}
+
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > never retries the OAuth exchange: an auth code works once
+{"event":"tiktok_call_failed","account_id":null,"request":"access_token","attempt":1,"kind":"unavailable","code":50000}
+
+stdout | lib/tiktok/api.test.ts > TikTok Ads — how a call goes out > does not retry an auth failure
+{"event":"tiktok_call_failed","account_id":null,"request":"report","attempt":1,"kind":"auth","code":40105}
+
+ ✓ lib/tiktok/api.test.ts (16 tests) 165ms
+ ✓ lib/execution/instagram-login.test.ts (19 tests) 19ms
+ ✓ lib/figures/figure.test.ts (15 tests) 264ms
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > sends once: name filled, address and unsubscribe added, headers and key set
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"sent"}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a refused consent sends nothing and says why
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"refused","codes":["suppressed"]}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > an unconfirmed send is never sent again, nor a row a dead run left sending
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"unknown"}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a service-level refusal releases the row and holds the run; a 4xx about the email fails it
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"service_refused","status":429}
+
+stdout | lib/execution/providers/followup-email.test.ts > P5-16b — the provider > a service-level refusal releases the row and holds the run; a 4xx about the email fails it
+{"event":"followup_send","account_id":"a","execution_id":"e","attempt":1,"proposal_id":"7d1f0a52-6a1e-4c55-9d8e-2f0a1c3b4d5e","outcome":"refused","status":422}
+
+ ✓ lib/execution/providers/followup-email.test.ts (11 tests) 20ms
+ ✓ lib/intake/leftover/findings.test.ts (21 tests) 43ms
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"d4bad4f6-2927-4ed8-82bd-1db5b3ce4bb7","profile_id":"0af75f1a-b0ba-4849-ad91-03367a0ebf28","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"d4bad4f6-2927-4ed8-82bd-1db5b3ce4bb7","profile_id":"0af75f1a-b0ba-4849-ad91-03367a0ebf28","ref":"presence:meta","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > gets one proposal per thing to build, each logged, each saying it only records a yes
+{"event":"presence_proposal","account_id":"d4bad4f6-2927-4ed8-82bd-1db5b3ce4bb7","profile_id":"0af75f1a-b0ba-4849-ad91-03367a0ebf28","ref":"presence:tiktok","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > a business with no website and no pages > proposes one target when asked for one
+{"event":"presence_proposal","account_id":"ed4f1d21-69f8-48b2-926c-29121642c9a9","profile_id":"84fc454f-94bf-4006-a157-e34788071009","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > what is not proposed > a declined one is not proposed again
+{"event":"presence_proposal","account_id":"a71db73b-a424-4c4d-8408-0cf3653af272","profile_id":"aab969af-8734-41b4-b829-dd6d807d7387","ref":"presence:website","status":"pending"}
+
+stdout | lib/presence/propose.test.ts > the owner's own rule (rule 14) > blocks it, and the block is kept in view with the owner's words
+{"event":"presence_proposal","account_id":"05511591-69f6-4da3-b399-abbc206c8582","profile_id":"9f56499f-c003-4fba-ba3b-f1c2b59d9306","ref":"presence:tiktok","status":"blocked"}
+
+ ✓ lib/presence/propose.test.ts (7 tests) 618ms
+ ✓ lib/warnings/sweep.test.ts (12 tests) 543ms
+stdout | app/api/push/route.test.ts > POST /api/push, quiet hours > saves two whole hours for the session's own business
+{"event":"push_quiet_hours","account_id":"acc-1","from":1,"until":6}
+
+stdout | app/api/push/route.test.ts > POST /api/push, quiet hours > refuses hours that leave less than two open: what waited could miss the one left
+{"event":"push_quiet_hours","account_id":"acc-1","from":8,"until":6}
+
+stdout | app/api/push/route.test.ts > POST /api/push > switches a device on for the signed-in owner, tied to this sign-in
+{"event":"push_device_on","account_id":"acc-1","subscription_id":"dev-1","device_label":"iPhone"}
+
+stdout | app/api/push/route.test.ts > POST /api/push > removes a device by id, within the owner's account
+{"event":"push_device_off","account_id":"acc-1","subscription_id":"0f8fad5b-d9cb-469f-a165-70867728950e"}
+
+stdout | app/api/push/route.test.ts > POST /api/push > idea 52: a viewer can't switch alerts on or send a test, but can remove their own phone
+{"event":"push_device_off","account_id":"acc-1","subscription_id":"0f8fad5b-d9cb-469f-a165-70867728950e"}
+
+ ✓ app/api/push/route.test.ts (17 tests) 594ms
+     ✓ gives a signed-in owner the public key and the devices, never an endpoint  562ms
+ ✓ lib/llm/verify-models.test.ts (21 tests) 14ms
+ ✓ lib/presence/detect.test.ts (17 tests) 27ms
+ ✓ lib/charts/candles.test.ts (16 tests) 23ms
+ ✓ lib/core/field.test.ts (27 tests) 12ms
+ ✓ lib/intake/own-things.db.test.ts (7 tests) 2346ms
+ ✓ lib/content/hooks.test.ts (13 tests) 19ms
+stdout | app/api/chat/route.test.ts > what Lex shows > a press carries what was on screen and who pressed it, and answers with the row
+{"event":"assistant_change_confirmed","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+stdout | app/api/chat/route.test.ts > what Lex shows > an old page's press has no stamp, and nothing is made up for it
+{"event":"assistant_change_confirmed","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+stdout | app/api/chat/route.test.ts > what Lex shows > undo is its own action, and neither does anything without a row
+{"event":"assistant_change_undone","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+ ✓ app/api/chat/route.test.ts (10 tests) 62ms
+ ✓ lib/interviewer/language-cache.test.ts (9 tests) 2245ms
+ ✓ app/api/nav/route.test.ts (5 tests) 1953ms
+ ✓ app/api/phone/voice/route.test.ts (7 tests) 342ms
+ ✓ components/crm/campaign-view.test.ts (10 tests) 31ms
+stdout | lib/push/no-connector.test.ts > a real send, end to end > makes one request, to the push service, and touches no connection
+{"event":"push_plan","account_id":"e3687de6-35ad-450f-86db-e4ff1d40e08b","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/no-connector.test.ts > a real send, end to end > makes one request, to the push service, and touches no connection
+{"event":"push_sent","account_id":"e3687de6-35ad-450f-86db-e4ff1d40e08b","subscription_id":"bf31cb77-f5d1-4239-b2a6-b20e15fd88ec","device_label":"Android","purpose":"proposals","service":"web-push","status":201}
+
+ ✓ lib/push/no-connector.test.ts (3 tests) 300ms
+ ✓ lib/forecasts/cash.test.ts (7 tests) 25ms
+ ✓ lib/segments/segment.test.ts (11 tests) 335ms
+ ✓ lib/cash/warnings.test.ts (10 tests) 544ms
+     ✓ lands under What I noticed, and adds nothing to Waiting for you  489ms
+ ✓ lib/competitors/extract.test.ts (14 tests) 22ms
+ ✓ lib/marketing/chance.test.ts (9 tests) 92ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 9ms
+ ✓ lib/intake/amount-input.test.ts (10 tests) 40ms
+ ✓ lib/pages/places.test.ts (10 tests) 14ms
+ ✓ lib/connectors/scopes.test.ts (13 tests) 10ms
+ ✓ components/crm/words.test.ts (6 tests) 33ms
+ ✓ lib/payments/iban.test.ts (10 tests) 22ms
+ ✓ lib/download/words.test.ts (7 tests) 34ms
+ ✓ lib/summary/next.test.ts (6 tests) 35ms
+ ✓ components/chat/chat-view.test.ts (8 tests) 23ms
+ ✓ lib/connectors/first.test.ts (6 tests) 165ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 8ms
+ ✓ lib/connectors/coverage.test.ts (8 tests) 7ms
+ ✓ lib/competitors/changes.test.ts (6 tests) 24ms
+ ✓ lib/site/tidy.test.ts (7 tests) 34ms
+ ✓ lib/graphs/moves.test.ts (7 tests) 7ms
+ ✓ components/watch/settings-columns.test.ts (3 tests) 64ms
+ ✓ lib/support-desk/owner-route.test.ts (3 tests) 1074ms
+     ✓ a cross-site POST, or one with no provenance at all, is refused with 403 before any read  1052ms
+ ✓ lib/auth/landing.test.ts (6 tests) 5ms
+ ✓ lib/push/quiet-hours.test.ts (5 tests) 18ms
+ ✓ lib/proposals/evidence.test.ts (5 tests) 7ms
+ ✓ lib/content/context.test.ts (3 tests) 5ms
+ ✓ lib/voice/policy.test.ts (3 tests) 6ms
+ ✓ components/ladder/shadow-viz.test.ts (4 tests) 13ms
+ ✓ lib/journey/entry-site.test.ts (2 tests) 291ms
+ ✓ components/entry/missing.test.ts (2 tests) 103ms
+ ✓ lib/report/changed-since.test.ts (3 tests) 5ms
+ ✓ components/sheet/paper.test.ts (3 tests) 4ms
+ ✓ lib/site/clip.test.ts (3 tests) 5ms
+ ✓ components/connections/permissions.test.ts (2 tests) 69ms
+ ✓ lib/chat/longer.test.ts (4 tests) 6ms
+ ✓ lib/execution/providers/index.test.ts (2 tests) 7ms
+ ✓ lib/bank/english-labels.test.ts (2 tests) 21ms
+ ✓ lib/intake/look-up/offered.test.ts (3 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list, says so in the log, and doesn't call again for it
+AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times
+ ❯ lib/intake/again.test.ts:124:30
+    122|     expect(state.question).not.toBeNull();
+    123|     // Somebody waits at the screen: one call, and not for long.
+    124|     expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+       |                              ^
+    125|     expect(pickNextQuestion.mock.calls[0]![0].patience_ms).toBeLessTha…
+    126|     expect(logged.mock.calls.flat().join()).toContain("interviewer_una…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 82 passed (83)
+      Tests  1 failed | 1034 passed (1035)
+   Start at  11:55:05
+   Duration  106.46s (transform 7.99s, setup 0ms, import 54.20s, tests 39.38s, environment 9ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/again.test.ts,title=lib/intake/again.test.ts > when the interviewer can't be reached > asks the next question on the list%2C says so in the log%2C and doesn't call again for it,line=124,column=30::AssertionError: expected "vi.fn()" to be called 1 times, but got 0 times%0A ❯ lib/intake/again.test.ts:124:30%0A%0A
