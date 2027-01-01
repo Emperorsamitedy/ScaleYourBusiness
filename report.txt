@@ -1,0 +1,7 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+plan-375 /plan h812 fits 
+plan-1440 /plan h900 fits 
+legal-375-row: self.__next_f.push([1,"1:\"$Sreact.fragment\"\n6:\"$Sreact.suspense\"\n7:\"/_next/static/chunks/42km2abewqrk0.js\"\n8:\" 
+legal-1440-row: self.__next_f.push([1,"1:\"$Sreact.fragment\"\n6:\"$Sreact.suspense\"\n7:\"/_next/static/chunks/42km2abewqrk0.js\"\n8:\" 

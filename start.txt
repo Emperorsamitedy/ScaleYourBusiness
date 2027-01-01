@@ -1,0 +1,8 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3361
+- Network:       http://10.0.143.130:3361
+✓ Ready in 93ms
+✓ Running next.config.ts took 45ms
+{"event":"account_switched","account_id":"4589f81b-d137-4518-a574-cace84202d91","from":"fe90fb8a-121b-4691-8ac0-0ffe61c99786"}
+{"event":"competitor_lookup_failed","account_id":"4589f81b-d137-4518-a574-cace84202d91","error_name":"MissingEnvError","error_message":"Missing required environment variable ANTHROPIC_API_KEY — copy .env.example to .env and fill it in"}
+{"event":"competitor_lookup_failed","account_id":"4589f81b-d137-4518-a574-cace84202d91","error_name":"MissingEnvError","error_message":"Missing required environment variable ANTHROPIC_API_KEY — copy .env.example to .env and fill it in"}
