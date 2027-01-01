@@ -1,0 +1,7 @@
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/zz-cleakc.test.ts
+  19:63  error  Unexpected control character(s) in regular expression: \x1b  no-control-regex
+  34:9   error  'stripped' is assigned a value but never used                @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+

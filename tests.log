@@ -1,0 +1,88 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/zz-cleakc.test.ts > measures
+CLEAKC versions ffmpeg version 7.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2000-2024 the FFmpeg developers ffprobe version 4.0.2-static https://johnvansickle.com/ffmpeg/  Copyright (c) 2007-2018 the FFmpeg developers
+
+stdout | lib/content/zz-cleakc.test.ts > measures
+CLEAKC MUTATION no map flags 
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > cuts, crops to vertical, captions, and burns the disclosure into metadata
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: burns the line into the top third, clear of the platform's buttons
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: keeps eight long Hungarian words in the top third
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: a Chinese line needs a Chinese font on the server; other languages never do
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: says so instead of a blank strip where there is none
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: breaks a Chinese line instead of cutting its ends off
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > square crop frames 1080×1080
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > refuses to score with any track not in the licensed manifest — which is empty, on record
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > refuses an edit with no segments
+ × lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > android: no place, device, date, owner or chapter in the cut, only our label 
+ × lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > iphone: no place, device, date, owner or chapter in the cut, only our label 2
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > without that rule the same cut carries the place and the chapter out 98ms
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > a cut that fails doesn't say the place in its error 52ms
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > a playlist named .mov is never followed, neither when measured nor when cut 7
+ ↓ lib/content/edit.test.ts > P3-18 — environment honesty > states whether ffmpeg is available rather than assuming
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed | 10 skipped (15)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > android: no place, device, date, owner or chapter in the cut, only ou
++ ×c
+ FAIL  lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > iphone: no place, device, date, owner or chapter in the cut, only our
++ ×c
+
+stdout | lib/content/zz-cleakc.test.ts > measures
+CLEAKC REAL
+ ✓ lib/content/footage.test.ts > P3-52 — the pure parts > cuts every clip from its start, at most its share of a minute, and refuses under 3 s 3ms
+ ✓ lib/content/footage.test.ts > P3-52 — the pure parts > knows a video container by its bytes, not its name, and cleans the file's name 0ms
+ ✓ lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > grants one server-chosen pathname for the owner's shot list, typed and capped[32
+ ✓ lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > stops at the clip count 47ms
+ ✓ lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > believes an upload only from the store's own answer 34ms
+ ✓ lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > refuses bytes that aren't video, whatever the name, and keeps the rest 2
+ ✓ lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > a cut needs clips and a caption, and only one runs at a time 34ms[2
+ ✓ lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > without FFmpeg the cut waits — no attempt spent, the sentence says why 4
+ ✓ lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an ffconcat list named .mov fails by name, without retrying 31ms
+ ✓ lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an HLS playlist named .mov fails by name, without retrying 41ms
+ ✓ lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > a web page named .mov fails by name, without retrying 44ms
+ ✓ lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an almost empty file named .mov fails by name, without retrying 51ms
+ ✓ lib/content/footage.test.ts > D110 — the hook survives into the cut > cuts in the owner's order, and only in an exact reordering of the uploaded clips 0ms
+ ✓ lib/content/footage.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it 
+ ✓ lib/content/footage.test.ts > D110 — the hook survives into the cut > a brief from before captions gives its hook line, and a list with no shots has no sheet 0m
+ ✓ lib/content/footage.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released
+ ✓ lib/content/footage.test.ts > P3-52 — end to end through the cutting room > the place, phone, date and owner in a clip reach neither the video, the records nor the log[
+ ✓ lib/content/footage.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying 48ms
+ ✓ lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists 88ms
+ ✓ lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated 68ms[2
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > cuts, crops to vertical, captions, and burns the disclosure into metadata 1131ms
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: burns the line into the top third, clear of the platform's buttons 488ms
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: keeps eight long Hungarian words in the top third 478ms
+stdout | lib/content/edit.test.ts > P3-18 — the cutting room > square crop frames 1080×1080
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: a Chinese line needs a Chinese font on the server; other languages never do 1ms
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: says so instead of a blank strip where there is none 54ms
+ ↓ lib/content/edit.test.ts > P3-18 — the cutting room > D110: breaks a Chinese line instead of cutting its ends off
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > square crop frames 1080×1080 437ms
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > refuses to score with any track not in the licensed manifest — which is empty, on record 65ms
+ ✓ lib/content/edit.test.ts > P3-18 — the cutting room > refuses an edit with no segments 0ms
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > android: no place, device, date, owner or chapter in the cut, only our label 
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > iphone: no place, device, date, owner or chapter in the cut, only our label 2
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > without that rule the same cut carries the place and the chapter out 84ms
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > a cut that fails doesn't say the place in its error 51ms
+ ✓ lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > a playlist named .mov is never followed, neither when measured nor when cut 6
+ ✓ lib/content/edit.test.ts > P3-18 — environment honesty > states whether ffmpeg is available rather than assuming 0ms
+ ✓ lib/content/media.test.ts > P3-20c — paths and types > the render path is unguessable and scoped to profile and item 2ms
+ ✓ lib/content/media.test.ts > P3-20c — paths and types > only the media types the platforms accept get a content type 1ms
+ ✓ lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it 49ms[39
+ ✓ lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two 12ms
+ ✓ lib/content/media.test.ts > P3-20c — attach and release > refuses an unknown item, a foreign profile, an empty file and a type the platforms reject 21ms[3
+ ✓ lib/content/media.test.ts > P3-20c — attach and release > a rendered fixture clip from the cutting room's own test-clip generator lands as video/mp4 60ms[
+ ✓ lib/content/media.test.ts > review 2026-10-23, Session D #10 — every Blob call gives up > put, del and list each carry an AbortSignal, and answer normally when the store
+ ✓ lib/content/media.test.ts > review 2026-10-23, Session D #10 — every Blob call gives up > a store that never answers is given up on, instead of holding the run 63[
+ Test Files  3 passed (3)
+      Tests  42 passed | 1 skipped (43)
+
+ ✓ lib/content/zz-cleakc.test.ts (1 test) 18956ms
+   ✓ measures  18954ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:12:12
+   Duration  19.26s (transform 53ms, setup 0ms, import 65ms, tests 18.96s, environment 0ms)
+
