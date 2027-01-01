@@ -66,6 +66,7 @@ export type PausableProvider = Extract<
   | "instagram_publish"
   | "instagram_service"
   | "facebook_service"
+  | "tiktok_service"
   | "shopify_write"
 >;
 
@@ -77,6 +78,7 @@ const PAUSABLE: readonly PausableProvider[] = [
   "instagram_publish",
   "instagram_service",
   "facebook_service",
+  "tiktok_service",
   // The store-changes app: uninstalled, or its secret changed (lib/shop/writes.ts).
   "shopify_write",
 ];
@@ -92,6 +94,7 @@ const PUBLISH_PLATFORMS: Readonly<Partial<Record<PausableProvider, readonly stri
   instagram_publish: ["instagram"],
   instagram_service: ["instagram"],
   facebook_service: ["facebook"],
+  tiktok_service: ["tiktok"],
 };
 
 /** What met the refusal: Meta's classified failure, or TikTok's sentence and code. */

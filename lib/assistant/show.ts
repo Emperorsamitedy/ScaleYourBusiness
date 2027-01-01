@@ -50,7 +50,7 @@ export type PressVerb =
   "change" | "stop" | "resume" | "send" | "post" | "order" | "publish" | "prepare";
 
 /** One part of what is about to leave, shown before the press. */
-export type ExactPart = "to" | "where" | "when" | "subject" | "text" | "amount";
+export type ExactPart = "to" | "where" | "when" | "subject" | "text" | "settings" | "amount";
 
 export interface ShowRule {
   leaves: Leaves;
@@ -303,6 +303,10 @@ export interface ShowExact {
   when: string | null;
   subject: string | null;
   text: string | null;
+  /** How a TikTok post goes out: who sees it, and what people may do with it. */
+  settings?: string;
+  /** TikTok's music terms, which posting agrees to; its words link to them. */
+  terms?: string;
   amount: ExactAmount | null;
 }
 

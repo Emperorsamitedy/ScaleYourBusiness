@@ -136,7 +136,7 @@ describe("the press", () => {
     await signIn(b);
     expect(reasonOf(await press(GOOD, "cross-site"))).toBe("start_here");
     expect(reasonOf(await press({ ...GOOD, confirmation: "yes" }))).toBe("word");
-    expect(reasonOf(await press({ ...GOOD, platform: "tiktok" }))).toBe("start_here");
+    expect(reasonOf(await press({ ...GOOD, platform: "x" }))).toBe("start_here");
     expect(service.calls).toHaveLength(0);
   });
 
@@ -166,7 +166,7 @@ describe("the press", () => {
 
     const view = await (await base.GET()).text();
     expect(JSON.parse(view)).toMatchObject({
-      cards: [{ state: "connected", route: "service" }, {}],
+      cards: [{ state: "connected", route: "service" }, {}, {}],
     });
     const seen = [
       page,
@@ -220,10 +220,12 @@ describe("without the key", () => {
 });
 
 describe("a business the service isn't open to", () => {
-  it("finds no such route, and nothing is asked of the service", async () => {
+  it("is sent back with the reason, and nothing is asked of the service", async () => {
     put("POSTING_SERVICE_OPEN_TO", undefined);
     await signIn(await serviceBusiness(service));
-    expect((await press(GOOD)).status).toBe(404);
+    const sent = await press(GOOD);
+    expect(sent.status).toBe(303);
+    expect(new URL(sent.headers.get("location")!).searchParams.get("reason")).toBe("not_open");
     expect((await base.GET()).status).toBe(404);
     expect(service.sent("POST", "/connections")).toHaveLength(0);
   });
