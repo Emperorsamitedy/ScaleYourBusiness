@@ -31,6 +31,7 @@ import {
   tiktokServiceExecutor,
 } from "./posting-service";
 import { presenceSiteExecutor } from "./presence-site";
+import { serviceInboxExecutor } from "./service-inbox";
 
 const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   fixture: fixtureExecutor,
@@ -45,6 +46,8 @@ const PROVIDERS: Readonly<Record<ExecutionProviderId, ExecutionProvider>> = {
   facebook_service: facebookServiceExecutor,
   // 2027-01-01: TikTok through the same service, with its own TikTok app (irreversible).
   tiktok_service: tiktokServiceExecutor,
+  // TASKS-TEDI 190: an approved answer to a comment or message on one of those three.
+  service_inbox: serviceInboxExecutor,
   meta_ads: metaAdsExecutor,
   email_campaign: emailCampaignExecutor,
   // I-45a: read-only use of a write-capable consent — refuses every op.

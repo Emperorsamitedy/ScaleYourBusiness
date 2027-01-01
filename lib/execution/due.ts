@@ -65,6 +65,13 @@
 //     googleReplyPlanFor routes a reviews review_reply proposal to
 //     { google_business_reviews, reply_to_review, {the approved words} },
 //     built from the approved row. Approving it schedules it for now
+//   - an answer to a comment or a message, or hiding a comment (TASKS-TEDI
+//     190): lib/support-desk/social-send's socialReplyPlanFor routes a
+//     replies social_reply / social_hide proposal to { service_inbox,
+//     reply_to_comment | send_message | hide_comment, ScaleX's own row ids }.
+//     It is sent on the yes itself; what comes here is one that waited (the
+//     stop, sending off, the service busy), and only while there is still
+//     time to answer. One that may have gone is never taken up again
 //   - an hours trial on a Google listing (I-45a lifted 2026-11-16):
 //     lib/hours/trials' hoursPlanFor routes an hours proposal that carries a
 //     google_change (made while the Google connection could write) to
@@ -106,9 +113,8 @@
 // way as the rest.
 //
 // Scheduling precision is the hosting decision recorded in
-// TASKS-PHASE3.md: Vercel Hobby takes each entry once a day with ±59 minutes
-// of slack, so vercel.json has one for every hour of the day; Pro could run
-// it every minute. The runner is the same either way.
+// TASKS-PHASE3.md: Vercel Hobby runs this once a day with ±59 minutes
+// of slack; Pro runs it every minute. The runner is the same either way.
 
 import { logSafeError } from "../core/log-safe";
 import { and, eq, isNotNull, isNull, lte, or } from "drizzle-orm";
@@ -127,6 +133,7 @@ import { purchaseOrderPlanFor } from "../purchasing/send";
 import { poCancellationPlanFor } from "../purchasing/cancel";
 import { followUpPlanFor } from "../pipeline/followup-send";
 import { googleReplyPlanFor } from "../review-desk/post";
+import { socialReplyPlanFor } from "../support-desk/social-send";
 import { hoursPlanFor } from "../hours/trials";
 import { shopPlanFor } from "../shop/writes";
 import { presencePlanFor } from "../presence/publish";
@@ -248,39 +255,6 @@ function errorText(error: unknown): string {
   return logSafeError(error).error_message;
 }
 
-/** What makes an approval due. Asked for the list, and again right before each one runs. */
-function dueNow(at: string) {
-  return and(
-    eq(proposals.status, "approved"),
-    isNotNull(proposals.execute_not_before),
-    lte(proposals.execute_not_before, at),
-    // Never run before — or failed only because it was held (P3-24b/c).
-    or(
-      isNull(executions.id),
-      and(
-        eq(executions.status, "failed"),
-        isNotNull(executions.held_for),
-        // A hold that named a wait is left alone until then (review 2026-10-23, #16).
-        or(isNull(executions.held_until), lte(executions.held_until, at)),
-      ),
-    ),
-  );
-}
-
-/**
- * Is it still due? The list is read once and a long campaign can take a while,
- * so another run may have taken this one meanwhile. One that it left failed
- * must not be tried again from our older list: it may have gone through.
- */
-async function stillDue(proposalId: string, at: string): Promise<boolean> {
-  const rows = await db
-    .select({ id: proposals.id })
-    .from(proposals)
-    .leftJoin(executions, eq(executions.proposal_id, proposals.id))
-    .where(and(eq(proposals.id, proposalId), dueNow(at)));
-  return rows.length > 0;
-}
-
 /** The cron's body: sweep expiry, then run everything that is due. Never throws for one proposal. */
 export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRunSummary> {
   const now = opts.now ?? (() => new Date());
@@ -327,7 +301,21 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     },
   });
 
-  const conditions = [dueNow(now().toISOString())];
+  const conditions = [
+    eq(proposals.status, "approved"),
+    isNotNull(proposals.execute_not_before),
+    lte(proposals.execute_not_before, now().toISOString()),
+    // Never run before — or failed only because it was held (P3-24b/c).
+    or(
+      isNull(executions.id),
+      and(
+        eq(executions.status, "failed"),
+        isNotNull(executions.held_for),
+        // A hold that named a wait is left alone until then (review 2026-10-23, #16).
+        or(isNull(executions.held_until), lte(executions.held_until, now().toISOString())),
+      ),
+    ),
+  ];
   if (opts.profileId) conditions.push(eq(proposals.profile_id, opts.profileId));
 
   const rows = await db
@@ -340,7 +328,6 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
   summary.due = rows.length;
 
   for (const { proposal, account_id } of rows) {
-    if (!(await stillDue(proposal.id, now().toISOString()))) continue;
     const outcome = await runOne(proposal, account_id, opts);
     summary.outcomes.push(outcome);
     summary[outcome.result] += 1;
@@ -414,6 +401,7 @@ export async function planFor(
     poCancellationPlanFor(proposal) ??
     followUpPlanFor(proposal) ??
     googleReplyPlanFor(proposal) ??
+    socialReplyPlanFor(proposal) ??
     hoursPlanFor(proposal) ??
     presencePlanFor(proposal);
   if (plan) return { plan };

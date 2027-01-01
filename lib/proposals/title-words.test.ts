@@ -237,6 +237,14 @@ const TITLES: readonly [string, string, string][] = [
     "Email purchase order PO-0007 to Midland Clay: 3 items, €1,240.00 at the prices on file for 2 lines, 1 line to be priced by the supplier",
     "PO-0007 számú megrendelés elküldése e-mailben, címzett: Midland Clay. 3 termék, 1240,00 EUR a nyilvántartott árakon (2 tétel), a beszállító árazza be: 1 tétel",
   ],
+  ["answerComment", "Answer a comment on Instagram", "Válasz egy hozzászólásra itt: Instagram"],
+  ["answerMessage", "Answer a message on Facebook", "Válasz egy üzenetre itt: Facebook"],
+  ["hideComment", "Hide a comment on TikTok", "Egy hozzászólás elrejtése itt: TikTok"],
+  [
+    "showComment",
+    "Show a comment on Instagram again",
+    "Egy hozzászólás újbóli megjelenítése itt: Instagram",
+  ],
   [
     "replyStars",
     "Post your reply to a 2-star review on Google",
@@ -468,6 +476,12 @@ const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
   "lib/presence/propose.ts": ["website", "pageSetup", "tiktokSetup"],
   "lib/stock/propose.ts": ["pair", "markdown", "sellOff", "emailAbout"],
   "lib/proposals/generate.ts": ["investigate"],
+  "lib/support-desk/social-send.ts": [
+    "answerComment",
+    "answerMessage",
+    "hideComment",
+    "showComment",
+  ],
 };
 
 describe("the catalogue's English is what the code writes", () => {

@@ -680,8 +680,34 @@ function callSites(name: string): string[] {
 }
 
 describe("P4-10 — THE BUILD GATES: one way out, behind the owner", () => {
-  it("sendApprovedReply is called from exactly one place: the owner's support route", () => {
-    expect(callSites("sendApprovedReply")).toEqual(["app/api/support/route.ts"]);
+  // Added deliberately by TASKS-TEDI 190: a signed-in owner's yes to Lex for
+  // one comment or message. Its own two callers are held right below.
+  it("sendApprovedReply is called from the owner's support route and from Lex's yes, and nowhere else", () => {
+    expect(callSites("sendApprovedReply").sort()).toEqual([
+      "app/api/support/route.ts",
+      "lib/support-desk/social-answer.ts",
+    ]);
+  });
+
+  it("Lex's yes has two callers: the sentence with the showing off, and the press", () => {
+    expect(callSites("answerOnYes").sort()).toEqual([
+      "lib/assistant/sentence-actions.ts",
+      "lib/assistant/showing.ts",
+    ]);
+    const src = readFileSync(path.join(ROOT, "lib/support-desk/social-answer.ts"), "utf8");
+    const fn = src.slice(src.indexOf("export async function answerOnYes("));
+    // The recorded yes first, then the send.
+    expect(fn.indexOf("approveReply(")).toBeGreaterThan(0);
+    expect(fn.indexOf("sendApprovedReply(")).toBeGreaterThan(fn.indexOf("approveReply("));
+  });
+
+  it("an answer on a platform goes out only through the engine's one provider", () => {
+    expect(callSites("sendSocialReply")).toEqual(["lib/support-desk/replies.ts"]);
+    for (const call of ["commentReply", "messageSend", "commentHide", "commentRemoveOwn"]) {
+      expect([...new Set(callSites(`client.${call}`))], call).toEqual([
+        "lib/execution/providers/service-inbox.ts",
+      ]);
+    }
   });
 
   it("the Resend send helper is called only by sendApprovedReply", () => {

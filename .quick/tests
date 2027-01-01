@@ -1,0 +1,13 @@
+lib/support
+lib/support-desk
+lib/crm
+lib/i18n
+lib/assistant
+lib/chat
+lib/execution
+components/support
+components/chat
+app/api/isolation.test.ts
+app/api/social
+app/api/cron/social-sweep
+app/api/support

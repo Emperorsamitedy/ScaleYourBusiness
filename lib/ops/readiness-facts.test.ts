@@ -84,6 +84,14 @@ describe("readReadinessFacts — what the database says", () => {
     }
   });
 
+  it("counts reading and answering through the posting service, and names nobody", async () => {
+    const facts = await readReadinessFacts(known);
+    expect(facts.social).not.toBeNull();
+    for (const [key, n] of Object.entries(facts.social!)) {
+      expect(n === null || (Number.isInteger(n) && n >= 0), key).toBe(true);
+    }
+  });
+
   it("the facts passed in are carried through untouched", async () => {
     const facts = await readReadinessFacts({
       law_review: { state: "stale", words: "It changed." },

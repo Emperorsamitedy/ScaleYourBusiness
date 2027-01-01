@@ -1375,6 +1375,31 @@ Uploaded files (TASKS-TEDI 49, migration 0137): question 14.1 writes `assets.upl
 
 Products read from the business's own site (TASKS-TEDI 50, migration 0137): `product_reads` keeps one reading (`source` site or the shop connector, `url`, `products` as `{ items, beyond, rest, unsure }`, `read_at`, `used_at`, `running_until` while it is under way) while the owner looks it over. It is not a fact. "Add these" writes the ticked ones as `offers` rows in one transaction: a value left as read has source `web_research` with the product's page (or the shop's `connector`), `observed_at` the time of reading; a value the owner changed is `owner_input`. A reading can be added from once, within a day. The rules are in `specs/recon-v1.md`, "The product list".
 
+### Accounts on Instagram, Facebook and TikTok (TASKS-TEDI 189, 190; migration 0150)
+
+What is read from an account connected through the posting service, and what people write there. None of it is a `Field<T>`: figures are observations, and words are content.
+
+- `social_accounts`: one row per connection. `areas` is what was really given (`{ posting, analytics, comments, messaging }`, each `granted`, `missing`, `not_requested` or `unknown`), read from the service every day. `history_state` says whether past posts are `waiting`, `reading` or `done`, `history_from` the day of the oldest. `account_key` is the platform account, so a new sign-in to the same account keeps its history.
+- `own_posts`: posts the business made by hand. They stand apart from `content_items` and never count as ScaleX's work: no funnel, result or weekly summary reads them.
+- `social_posts`: which posts have comments and how far each was read. No words.
+- `social_threads` and `social_messages`: a comment with its replies, or one conversation. Each message keeps its own writer, since several people can write under one comment. `set_aside` says why a thread needs no answer. A thread has at most one open `support_tickets` row (`channel` `social`, reason `commented` or `messaged`).
+- `social_events`: that an event came, by its id, and how it ended. No words, no names.
+- `social_erasures`: keyed hashes of who and what was erased, so it isn't filed again, and what is still to be erased at the service.
+
+Names, words and the platform's ids for people sit in these rows only, like `support_email_messages`, so they can be erased (rule 22). Everything that can't be erased holds ScaleX's own row ids. How long each is kept is `SOCIAL_KEEP` in `lib/social/keep.ts`.
+
+Metric keys, all with the dimension `platform`, so no business-wide sum takes them in:
+
+| Key | Instagram | Facebook | TikTok |
+| --- | --- | --- | --- |
+| `account.followers.daily` | yes, from the day of connecting | yes | yes |
+| `account.reach.daily` | yes | yes | never |
+| `account.views.daily` | never | yes | yes |
+| `account.profile_views.daily` | never | never | yes |
+| `account.follower_share.daily` | with `breakdown` and `bucket`, in percent, once a week | the same | the same |
+
+A missing figure is a gap, never zero. Who follows is kept as shares of the total only, never as a person.
+
 ## 12. Open decisions
 
 These need your input before implementation.

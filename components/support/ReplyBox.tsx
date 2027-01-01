@@ -13,12 +13,18 @@
 // the email — so the server writes it (lib/support-desk/disclosure) in the
 // business's language; the reply and a send's outcome note are
 // content and the server's words.
+//
+// TASKS-TEDI 190: the same box answers a comment or a message. Where ScaleX
+// doesn't send it (answers held, or the platform's time is over) there is no
+// approve button: the words are copied, and the app is one press away.
 
 import { useEffect, useRef, useState } from "react";
 import type { Tr } from "../../lib/i18n/tr";
 import { useTr } from "../sheet/useTr";
 import { MicButton } from "../voice/MicButton";
-import { replyStateWord } from "./support-view";
+import type { Act, SocialDetail } from "./SocialThread";
+import { OpenInApp } from "./SocialThread";
+import { PLATFORM_NAMES, answerByWords, replyStateWord, toCopy } from "./support-view";
 
 export interface Reply {
   id: string;
@@ -32,16 +38,12 @@ export interface Reply {
   created_at: string;
 }
 
-type Act = (
-  payload: Record<string, unknown>,
-  notice: string | ((json: Record<string, unknown>) => string),
-) => Promise<void>;
-
 export function ReplyBox({
   ticketId,
   replies,
   reachable,
   disclosure,
+  social = null,
   busy,
   act,
 }: {
@@ -51,14 +53,17 @@ export function ReplyBox({
   reachable: boolean;
   /** The line added when a drafted reply is sent. Null before the widget is switched on. */
   disclosure: string | null;
+  /** The comment or message this answers; null for an email or a chat. */
+  social?: SocialDetail | null;
   busy: boolean;
   act: Act;
 }) {
-  const { tr } = useTr("support");
+  const { tr, locale } = useTr("support");
   const live = replies.find((r) => ["drafted", "approved", "sending"].includes(r.status)) ?? null;
   const lastFailed = [...replies].reverse().find((r) => r.status === "failed") ?? null;
   const [texts, setTexts] = useState<Record<string, string>>({});
   const [writing, setWriting] = useState(false);
+  const [copied, setCopied] = useState<string | null>(null);
   const key = live?.id ?? `new:${ticketId}`;
   const text = texts[key] ?? live?.body ?? (writing ? (lastFailed?.body ?? "") : "");
   // Kept in step on every write, so the microphone (idea 50) can tell the
@@ -78,20 +83,38 @@ export function ReplyBox({
         <p className="sp-box-label">
           <span className="word alarm">{tr("reply.noWay")}</span>
         </p>
-        <p className="sp-fine">{tr("reply.noAddress")}</p>
+        <p className="sp-fine">
+          {social ? (social.problem ?? social.held) : tr("reply.noAddress")}
+        </p>
       </div>
     );
   }
 
   const state = live ? replyStateWord(live.status, tr) : null;
+  /** Why it can't go from here; then it is copied instead. */
+  const byHand = social ? (social.held ?? social.problem) : null;
+  const answerBy =
+    social && byHand === null ? answerByWords(social.answer_until, new Date(), tr, locale) : null;
+  // Written before the newest words of theirs: worth another look.
+  const behind =
+    live?.status === "drafted" &&
+    social !== null &&
+    social.last_in_at !== null &&
+    Date.parse(social.last_in_at) > Date.parse(live.created_at);
 
   return (
     <div className="sp-box sp-reply">
       <p className="sp-box-label">
-        <span className="cs-label">{tr("reply.label")}</span>
+        <span className="cs-label">
+          {social
+            ? tr("reply.labelOn", { platform: PLATFORM_NAMES[social.platform] })
+            : tr("reply.label")}
+        </span>
         {state && <span className={`word ${state.tone}`}>{state.word}</span>}
       </p>
 
+      {byHand !== null && <p className="sp-fine">{byHand}</p>}
+      {answerBy !== null && <p className="sp-fine">{answerBy}</p>}
       {lastFailed && !live && <p className="sp-fine sp-note">{lastFailed.outcome_note}</p>}
 
       {!live && !writing && (
@@ -113,12 +136,14 @@ export function ReplyBox({
           <button type="button" className="act" disabled={busy} onClick={() => setWriting(true)}>
             {tr("reply.writeMyself")}
           </button>
+          {social && <OpenInApp s={social} />}
           <span className="sp-fine">{tr("reply.draftUses")}</span>
         </div>
       )}
 
       {(live?.status === "drafted" || (!live && writing)) && (
         <>
+          {behind && <p className="sp-fine sp-note">{tr("reply.behind")}</p>}
           <label className="cs-label" htmlFor={`sp-r-${key}`}>
             {live?.ai_drafted ? tr("reply.aiLabel") : tr("reply.yourReply")}
           </label>
@@ -136,29 +161,62 @@ export function ReplyBox({
             after={tr("reply.speakAfter")}
             disabled={busy}
           />
-          {live?.ai_drafted && disclosure !== null && (
-            <p className="sp-fine sp-disclosure">{tr("reply.disclosure", { line: disclosure })}</p>
+          {live?.ai_drafted && (social?.disclosure ?? disclosure) !== null && (
+            <p className="sp-fine sp-disclosure">
+              {tr(byHand === null ? "reply.disclosure" : "reply.disclosureCopied", {
+                line: social?.disclosure ?? disclosure ?? "",
+              })}
+            </p>
           )}
           <div className="sp-row sp-apart">
-            <button
-              type="button"
-              className="act"
-              disabled={busy || text.trim() === ""}
-              onClick={async () => {
-                if (live) {
-                  await act({ action: "approve_reply", reply_id: live.id, body: text }, (j) =>
-                    sentNotice(j, tr),
+            {byHand !== null && social ? (
+              <>
+                <button
+                  type="button"
+                  className="act"
+                  disabled={text.trim() === ""}
+                  onClick={() => {
+                    const whole = toCopy(text, live?.ai_drafted === true, social);
+                    const written =
+                      navigator.clipboard?.writeText(whole) ?? Promise.reject(new Error("none"));
+                    written
+                      .then(() => setCopied(text))
+                      // No clipboard here: the words are in the box to select.
+                      .catch(() => setCopied(null));
+                  }}
+                >
+                  {copied === text && text !== "" ? tr("reply.copied") : tr("reply.copy")}
+                </button>
+                <OpenInApp s={social} />
+              </>
+            ) : (
+              <button
+                type="button"
+                className="act"
+                disabled={busy || text.trim() === ""}
+                onClick={async () => {
+                  if (live) {
+                    await act(
+                      {
+                        action: "approve_reply",
+                        reply_id: live.id,
+                        body: text,
+                        // Their newest line on this screen: the yes is to an answer to that.
+                        ...(social ? { seen: social.last_in_id } : {}),
+                      },
+                      (j) => sentNotice(j, tr),
+                    );
+                    return;
+                  }
+                  await act({ action: "save_reply", ticket_id: ticketId, body: text }, () =>
+                    tr("notice.savedReply"),
                   );
-                  return;
-                }
-                await act({ action: "save_reply", ticket_id: ticketId, body: text }, () =>
-                  tr("notice.savedReply"),
-                );
-                setWriting(false);
-              }}
-            >
-              {live ? tr("reply.approveSend") : tr("reply.save")}
-            </button>
+                  setWriting(false);
+                }}
+              >
+                {live ? tr("reply.approveSend") : tr("reply.save")}
+              </button>
+            )}
             {live ? (
               <button
                 type="button"
@@ -181,7 +239,7 @@ export function ReplyBox({
               </button>
             )}
           </div>
-          <p className="sp-fine">{tr("reply.untilApprove")}</p>
+          {byHand === null && <p className="sp-fine">{tr("reply.untilApprove")}</p>}
         </>
       )}
 
@@ -202,6 +260,21 @@ export function ReplyBox({
                 {tr("reply.sendNow")}
               </button>
               <span className="sp-fine">{tr("reply.approvedExact")}</span>
+            </div>
+          )}
+          {live.status === "sending" && social && (
+            <div className="sp-row">
+              <OpenInApp s={social} />
+              <button
+                type="button"
+                className="act"
+                disabled={busy}
+                onClick={() =>
+                  void act({ action: "not_there", reply_id: live.id }, tr("notice.notThere"))
+                }
+              >
+                {tr("reply.notThere")}
+              </button>
             </div>
           )}
         </>
