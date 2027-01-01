@@ -1,0 +1,79 @@
+4a0b5e4085e37f9962d6b912d4b26878dd6e3717
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  4 failed | 65 passed (69)
+      Tests  13 failed | 1071 passed (1084)
+=== tests
+272: ❯ lib/support-desk/social-sweep.test.ts (15 tests | 2 failed) 1178ms
+406: ❯ lib/support-desk/social-erase.test.ts (11 tests | 1 failed) 7419ms
+470: ❯ lib/support-desk/social-answer.test.ts (10 tests | 1 failed) 1360ms
+612: ❯ lib/ladder/answer-holds.test.ts (10 tests | 9 failed) 1409ms
+706: FAIL  lib/support-desk/social-erase.test.ts [ lib/support-desk/social-erase.test.ts ]
+707:Error: Failed query: delete from "accounts" where "accounts"."id" in ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+709: ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+710: ❯ cleanUpServiceBusinesses lib/content/posting-service-fixture.ts:110:3
+717: ❯ cleanUpSocial lib/support-desk/social-fixture.ts:66:3
+720: ❯ node_modules/pg-pool/index.js:45:11
+721: ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+722: ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+723: ❯ cleanUpServiceBusinesses lib/content/posting-service-fixture.ts:110:3
+724: ❯ cleanUpSocial lib/support-desk/social-fixture.ts:66:3
+727:Serialized Error: { length: 400, severity: 'ERROR', code: '23503', detail: 'Key (id)=(3bae764f-5291-4d87-9ec6-a1bcdca2f871) is still referenced from table "contact_suppressions".', hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, sche
+733: FAIL  lib/ladder/answer-holds.test.ts > the setting > with nothing holding the business, an answer goes out under both
+734:AssertionError: like_posts: expected 'stale' to be 'sent' // Object.is equality
+739: ❯ lib/ladder/answer-holds.test.ts:124:57
+749: FAIL  lib/ladder/answer-holds.test.ts > each of the five > the first month
+750:AssertionError: expected { like_posts: 'stale', …(1) } to deeply equal { like_posts: 'shadow', …(1) }
+752:- Expected
+753:+ Received
+756:-   "like_emails": "sent",
+757:-   "like_posts": "shadow",
+758:+   "like_emails": "stale",
+759:+   "like_posts": "stale",
+762: ❯ lib/ladder/answer-holds.test.ts:136:34
+772: FAIL  lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+773:AssertionError: expected { like_posts: 'stale', …(1) } to deeply equal { like_posts: 'shadow', …(1) }
+775:- Expected
+776:+ Received
+779:-   "like_emails": "sent",
+780:-   "like_posts": "shadow",
+781:+   "like_emails": "stale",
+782:+   "like_posts": "stale",
+785: ❯ lib/ladder/answer-holds.test.ts:157:34
+795: FAIL  lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+796:AssertionError: expected { like_posts: 'stale', …(1) } to deeply equal { like_posts: 'shadow', …(1) }
+798:- Expected
+799:+ Received
+802:-   "like_emails": "sent",
+803:-   "like_posts": "shadow",
+804:+   "like_emails": "stale",
+805:+   "like_posts": "stale",
+808: ❯ lib/ladder/answer-holds.test.ts:175:34
+818: FAIL  lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+819:AssertionError: expected { like_posts: 'stale', …(1) } to deeply equal { like_posts: 'watching', …(1) }
+821:- Expected
+822:+ Received
+825:-   "like_emails": "sent",
+826:-   "like_posts": "watching",
+827:+   "like_emails": "stale",
+828:+   "like_posts": "stale",
+831: ❯ lib/ladder/answer-holds.test.ts:179:56
+841: FAIL  lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+842:AssertionError: expected { like_posts: 'stale', …(1) } to deeply equal { Object (like_posts, like_emails) }
+844:- Expected
+845:+ Received
+848:-   "like_emails": "sent",
+849:-   "like_posts": "no_mode_decision",
+850:+   "like_emails": "stale",
+851:+   "like_posts": "stale",
+854: ❯ lib/ladder/answer-holds.test.ts:191:34
+864: FAIL  lib/ladder/answer-holds.test.ts > what no setting lifts > a station the owner set lower
+865:AssertionError: expected 'stale' to be 'shadow' // Object.is equality
+870: ❯ lib/ladder/answer-holds.test.ts:211:31
+880: FAIL  lib/ladder/answer-holds.test.ts > what no setting lifts > the emergency stop, and real writes being off
+881:AssertionError: expected 'stale' to be 'real_writes_off' // Object.is equality
+886: ❯ lib/ladder/answer-holds.test.ts:219:31
+896: FAIL  lib/ladder/answer-holds.test.ts > what no setting lifts > the consent: posting was allowed, answering wasn't
