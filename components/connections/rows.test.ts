@@ -10,7 +10,7 @@ import type { HeldConnection, Raise } from "../../lib/execution/raises";
 import { raises } from "../../lib/execution/raises";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
 import type { PostingPlatform } from "./posting";
-import { SERVICE_ID } from "./posting";
+import { POSTING_NAME, SERVICE_ID } from "./posting";
 import type { WriteCardId } from "./raise";
 import { WRITE_CARDS, WRITE_CARD_IDS } from "./raise";
 import type { ListInput, ListRow } from "./rows";
@@ -22,6 +22,7 @@ import {
   landingLater,
   leadRow,
   listRows,
+  offersOwnWay,
   pageParts,
   showsChanges,
   standingCard,
@@ -102,7 +103,7 @@ const ids = (rows: readonly { id: string }[]) => rows.map((r) => r.id);
 const isService = (id: string) => (Object.values(SERVICE_ID) as string[]).includes(id);
 const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): PostingCard => ({
   platform,
-  name: platform === "instagram" ? "Instagram" : "Facebook",
+  name: POSTING_NAME[platform],
   state: "not_connected",
   route: null,
   as: null,
@@ -203,7 +204,7 @@ describe("Instagram and a Facebook Page through the posting service (TASKS-TEDI 
   });
 
   it("an address naming either way in opens the one that stands", () => {
-    const none = { instagram: false, facebook: false };
+    const none = { instagram: false, facebook: false, tiktok: false };
     const at = (id: WriteCardId, ownHeld = none, posting: PostingCard[] = both) =>
       standingCard(id, { posting, ownHeld });
     expect(at("meta_publish")).toBe("facebook_service");
@@ -220,6 +221,68 @@ describe("Instagram and a Facebook Page through the posting service (TASKS-TEDI 
       form: false,
       bring: "card",
     });
+  });
+});
+
+describe("TikTok through the posting service", () => {
+  const none = { configured: false, connection: null, audited: false };
+  const unaudited = { ...off, audited: false };
+
+  it("reads like Instagram's row, also where ScaleX has no TikTok app of its own", () => {
+    for (const tiktok of [none, null, unaudited]) {
+      const rows = list({ tiktok, posting: [card("tiktok")] });
+      expect(row(rows, "tiktok")).toMatchObject({
+        card: "tiktok_service",
+        connect: "posting.connect.tiktok",
+        gives: "panel.social.postsAndReads",
+        available: true,
+        unread: false,
+        held: false,
+      });
+    }
+    // Without the service it stays as it was.
+    expect(row(list({ tiktok: none }), "tiktok")).toMatchObject({
+      available: false,
+      gives: "panel.tiktok.soon",
+    });
+    expect(row(list({ tiktok: unaudited }), "tiktok").gives).toContain("panel.tiktok.private");
+  });
+
+  it("connected, stopped, or with the business's own sign-in, which comes first", () => {
+    const at = (over: Partial<PostingCard>, more: Partial<ListInput> = {}) =>
+      row(list({ tiktok: none, posting: [card("tiktok", over)], ...more }), "tiktok");
+    expect(at(on)).toMatchObject({ held: true, broken: false, card: "tiktok_service" });
+    expect(at({ ...on, state: "sign_in_again", route: null })).toMatchObject({
+      held: true,
+      broken: true,
+    });
+    const own = { status: "connected" as const, last_error: null };
+    const first = at({ route: "own" }, { tiktok: { ...off, audited: true, connection: own } });
+    expect(first).toMatchObject({ held: true, card: "tiktok_publish", connect: null });
+  });
+
+  it("an address naming either way in opens the one that stands", () => {
+    const ownHeld = { instagram: false, facebook: false, tiktok: false };
+    const posting = [card("tiktok")];
+    expect(standingCard("tiktok_publish", { posting, ownHeld })).toBe("tiktok_service");
+    expect(standingCard("tiktok_service", { posting: [], ownHeld })).toBe("tiktok_publish");
+    expect(landing("?posting=connected&platform=tiktok")).toMatchObject({
+      row: "tiktok",
+      card: "tiktok_service",
+    });
+  });
+});
+
+describe("the business's own sign-in beside the posting service's", () => {
+  const no = { aside: true, held: false, used: false, open: false };
+
+  it("is offered only where it lets an ordinary person in, or is theirs already", () => {
+    expect(offersOwnWay(no)).toBe(false);
+    for (const one of ["held", "used", "open"] as const) {
+      expect(offersOwnWay({ ...no, [one]: true }), one).toBe(true);
+    }
+    // With nothing beside it, it is the only way there is.
+    expect(offersOwnWay({ ...no, aside: false })).toBe(true);
   });
 });
 
@@ -241,7 +304,7 @@ describe("one row for each platform", () => {
 
   it("every permission stands in the row of its own platform", () => {
     const rows = list();
-    const through = list({ posting: [card("instagram"), card("facebook")] });
+    const through = list({ posting: [card("instagram"), card("facebook"), card("tiktok")] });
     for (const id of WRITE_CARD_IDS) {
       const at = isService(id) ? through : rows;
       expect(row(at, WRITE_CARDS[id].row).card, id).toBe(id);

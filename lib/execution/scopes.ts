@@ -302,6 +302,36 @@ export const EXECUTION_SCOPE_REGISTRY = {
     ],
   },
   /**
+   * 2027-01-01: TikTok through the same service and its own TikTok app, so a
+   * business signs in the ordinary way. Videos only, and only public ones on
+   * this route. TikTok has no delete there either, so the op is IRREVERSIBLE.
+   */
+  tiktok_service: {
+    label: "TikTok posting (through a posting service)",
+    write_scopes: ["posting_service.publish_tiktok"],
+    readback_scopes: ["posting_service.read_tiktok_figures"],
+    operations: [
+      {
+        op: "publish_tiktok_video",
+        description:
+          "Publish an approved video, for everyone to see, to the TikTok account you signed in with, through the posting service.",
+        reversible: false,
+      },
+    ],
+    consent: [
+      {
+        scope: "posting_service.publish_tiktok",
+        grant: "posting_service.publish_tiktok",
+        why: "ScaleX may publish videos to the TikTok account you sign in with, each one only after you approve it. Everyone can see them. They go out through Zernio, a posting service that works with TikTok.",
+      },
+      {
+        scope: "posting_service.publish_tiktok",
+        grant: "posting_service.publish_tiktok",
+        why: "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
+      },
+    ],
+  },
+  /**
    * Meta ad management (P3-20f). Creating anything is irreversible: Meta's
    * DELETED and ARCHIVED states are both permanent, so a campaign, ad set,
    * creative or ad once created cannot be un-created (P3-54 adds the last
