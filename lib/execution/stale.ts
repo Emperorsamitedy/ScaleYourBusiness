@@ -9,10 +9,10 @@
 // re-run at execution; the premise doesn't. So:
 //
 //   a publish more than PUBLISH_STALE_AFTER_MS past its time is not posted
-//     late. The due runner has a run in every hour (±59 min on Hobby —
-//     TASKS-PHASE3.md, P3-20e), so a post's first chance comes within about
-//     two hours. 30 hours stays: a day without runs, or a stop lifted the
-//     next morning, still lets it go out, and nothing older does.
+//     late. The due runner fires once a day (05:00 UTC, ±59 min on Hobby —
+//     TASKS-PHASE3.md, P3-20e), so a post's first chance can come up to
+//     about 26 hours after its time; 30 hours lets that one run post it and
+//     refuses anything that has missed a further day.
 //   an ad change approved more than AD_APPROVAL_MAX_AGE_DAYS ago is not
 //     made. Fourteen days is the same span an ad proposal lives undecided
 //     (ADS.expiry_days, pinned equal in a test): the measured days behind it

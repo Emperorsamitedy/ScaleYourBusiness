@@ -8,7 +8,8 @@
 export interface MoneyWeek {
   start: string;
   balance: { low: number; high: number };
-  due?: readonly { amount_minor: number; on: string }[];
+  /** `cadence` "weekly": paid some day of the week, or a part of it; `on` is only the week's start. */
+  due?: readonly { amount_minor: number; on: string; cadence?: string }[];
 }
 
 export interface MoneyForecast {
@@ -68,12 +69,14 @@ const dayOf = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`);
 /**
  * Pure: the bills of the weeks drawn, one pin per day they fall due, summed.
  * A week runs from its start to the end point drawn for it, so a bill due on
- * its nth day stands n sevenths of the way along.
+ * its nth day stands n sevenths of the way along. A cost counted week by week
+ * has no day, so it has no pin; the balances count it.
  */
 export function moneyPins(f: MoneyForecast, weeks: number): MoneyPin[] {
   const pins = new Map<string, MoneyPin>();
   f.weeks.slice(0, weeks).forEach((w, i) => {
     for (const d of w.due ?? []) {
+      if (d.cadence === "weekly") continue;
       const day = d.on.slice(0, 10);
       const into = Math.min(7, Math.max(0, (dayOf(day) - dayOf(w.start)) / DAY_MS + 1));
       const kept = pins.get(day);

@@ -495,7 +495,11 @@
       "estimate": "这是估计值",
       "estimated": "已标记为估计值",
       "which": "您指的是哪一个？",
-      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。"
+      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。",
+      "range": "这是一个范围。哪一个数字最接近？",
+      "other_period": "这是另一个时间段的数字。按这里问的时间段是多少？",
+      "condition": "这要看情况。大多数时候是多少？",
+      "unread": "现在读不了文字。请输入数字。"
     },
     "typed": {
       "reading": "正在读取您的回答…",
@@ -516,6 +520,16 @@
       "names": "您提到了这些名称。请勾选也要放进列表的名称。无论是否勾选，您的原话都会保留。"
     },
     "own": {
+      "nearest": "列表中最接近的：{value}",
+      "nearestYours": "您的原话：{words}。",
+      "nearestYes": "没错",
+      "nearestChange": "更改",
+      "nearestChangeLabel": "更改最接近的选项",
+      "nearestNo": "不太对",
+      "nearestPick": "哪一项最接近“{words}”？",
+      "nearestOpen": "列表中最接近的：未选择",
+      "nearestChoose": "选择",
+      "nearestNone": "已记下。您的原话保持不变。",
       "placeholder": "或写下您自己的回答",
       "choose": "自己写回答",
       "keep": "保留我的原话",
@@ -525,7 +539,10 @@
       "takeOrChoose": "如果是这个意思，请按“{take}”，或在上面选择回答。",
       "takeOrKeep": "接下来问什么取决于这个答案。请按“{take}”或“{keep}”。",
       "yesOrNo": "我看不出这是“是”还是“否”。请写其中一个，或在上面选择。",
-      "notListed": "这个列表里没有找到它。请从中选择，或选“{leave}”。",
+      "notListed": "这个列表里没有找到它，而接下来问什么取决于这个答案。请从中选择，或选“{leave}”。",
+      "notListedFigures": "这个列表里没有找到它，而数字取决于这个答案。请从中选择，或选“{leave}”。",
+      "closest": "这里需要从列表中选一个，因为接下来问什么取决于它。最接近您原话的是：",
+      "closestFigures": "这里需要从列表中选一个，因为数字取决于它。最接近您原话的是：",
       "tooLong": "太长了。最多 {limit} 个字符。",
       "unread": "现在读不了这段话。请在上面选择，或再按一次“{next}”保留您的原话。",
       "unreadAgain": "现在读不了这段话。请在上面选择，或按“{next}”再试一次。",
@@ -826,7 +843,8 @@
       "print": "打印 / PDF"
     },
     "fact": {
-      "notInSnapshot": "不在此快照中"
+      "notInSnapshot": "不在此快照中",
+      "withheld": "所有者自己的话，未共享"
     },
     "panel": {
       "prior": "上一份报告：{date}",
@@ -1033,6 +1051,8 @@
       "lede": "今天的只读副本，不含您对建议的答复，也无法进入您的账户。您可随时撤销。",
       "lasts": "有效期",
       "days": "{days, plural, other {# 天}}",
+      "quotes": "报告中的发现可能会逐字引用您写的内容，请先阅读报告，再生成链接。",
+      "readFirst": "先读报告",
       "make": "生成链接",
       "newLink": "新链接",
       "copied": "已复制",
@@ -1395,11 +1415,14 @@
         "lost": "您的广告花费比收益多{amount}{losing, plural, =0 {} other {，{total}个中有#个在亏钱}}",
         "losing": "广告：{losing, plural, other {{total}个中有#个在亏钱}}",
         "unknown": "广告是否划算取决于您的利润率",
+        "uncounted": "广告是否划算取决于一项我还无法计入的成本",
         "even": "您的广告没有一个在亏钱",
         "answer": "把利润率告诉 Lex",
+        "answerCost": "把这项成本告诉 Lex",
         "next": "先在纸上试一个改动",
         "source": "{platform}，{from}至{to}，销售按平台的统计。",
         "breaksEven": "达到{back}回本",
+        "breaksEvenFrom": "至少达到{back}才回本",
         "spentBack": "花费{spent}，带回{back}",
         "rowLost": "亏损{amount}",
         "rowEarned": "赚得{amount}",
@@ -1408,7 +1431,8 @@
           "more": "可以多投",
           "leave": "保持不变",
           "early": "现在下结论还太早",
-          "unknown": "需要您的利润率"
+          "unknown": "需要您的利润率",
+          "uncounted": "缺少一项销售成本"
         },
         "axis": "每花{spent}带来的销售"
       }
@@ -5725,6 +5749,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "对吗？",
+      "change": "更改"
+    },
     "meta": {
       "title": "与同类企业比较 · ScaleX"
     },
@@ -5798,7 +5826,8 @@
         "staff_cost_per_employee": "每名员工每年的工资"
       },
       "totals": "他们的数字是所有这类企业的合计，包括大企业，并非一家典型企业。"
-    }
+    },
+    "fromWords": "取自您自己的话"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6101,8 @@
       "weekOption": "第 {n} 周 · {day}",
       "twelfth": "{item}（十二分之一）",
       "signedRange": "{low} 至 {high}",
-      "chartLabel": "接下来 {weeks} 周 · 每周末的余额"
+      "chartLabel": "接下来 {weeks} 周 · 每周末的余额",
+      "part": "{item}（一部分）"
     },
     "how": "运作方式",
     "details": "详情",
@@ -6146,7 +6176,8 @@
         "assumed": "Lex 的假设"
       },
       "updateBalance": "更新余额",
-      "setMinimum": "设定最低余额"
+      "setMinimum": "设定最低余额",
+      "part": "{item}（一部分）"
     }
   },
   "competitors": {
@@ -6316,7 +6347,8 @@
       "notSaved": "未能保存。",
       "savedNoBaseline": "已保存。还没有起始值：{note}。",
       "horizon": "不填日期则沿用目标自身的期限。",
-      "track": "跟踪这个目标"
+      "track": "跟踪这个目标",
+      "horizonWords": "您写的是“{words}”。具体是哪一天？"
     },
     "review": {
       "head": "警报复查 · {day}",
@@ -6785,7 +6817,7 @@
       "adds": "发送时，ScaleX 会加入对方的名字、已登记的企业地址以及退订链接。AI 标注已在正文中。发送前会再次核对对方的同意。回复会发给您。",
       "sentOn": "已于 {date} 发送。",
       "waiting": "已批准。发送功能开启后即发出。",
-      "ready": "已批准。将在下一轮发送，两小时内发出。",
+      "ready": "已批准。将在下一轮发送，一小时内发出。",
       "unconfirmed": "邮件服务始终未确认这封邮件，因此 ScaleX 不会再次发送。请查看您的已发送邮件，或直接询问对方。",
       "notSent": "未发送：{why}",
       "sentNow": "已发送。",
@@ -7247,7 +7279,8 @@
         "volume": "{kind, select, service {每 {days} 天约 {volume} 次预约} other {每月约 {volume} 笔销售}}",
         "volumeUnknown": "{kind, select, service {预约数} other {销量}}未知",
         "cost": "交付成本 {cost}",
-        "costUnknown": "交付成本未知"
+        "costUnknown": "交付成本未知",
+        "soldWords": "按仍在销售计算；您写的是“{words}”"
       },
       "perOrder": "单件成本中未包括：{list}。{count, plural, other {这些费用}}按订单而不是按件支付，而一个订单可以包含多件。如果一笔销售就是一个订单，涨价可能比显示的多少掉几笔销售，降价则需要多卖几笔。",
       "first": {
@@ -7264,7 +7297,8 @@
         "assumed": "客户对新价格的反应，是我按您这类企业做的假设，还没有人实际测量过。",
         "most": "在您出售的所有项目中，这一项改价最有可能多赚。",
         "compare": "与其他价格比较"
-      }
+      },
+      "unreadCost": "{also, select, yes {同样未计入} other {未计入}}单件成本：{list}。我看不出{count, plural, other {多久付一次}}。"
     },
     "adsMeasured": "{name} · 最近 {window} 天中有 {days} 天有测量数据",
     "basis": {
@@ -7746,7 +7780,8 @@
           "moved": "我给您看过之后，内容有变，所以什么都没有发出。现在是这样的。",
           "cantRead": "我暂时无法完整展示这一项，所以什么都没有发出。"
         }
-      }
+      },
+      "yourRules": "{count, plural, other {您自己的规则，我无法核对：{rules}。请在同意之前自己权衡。}}"
     }
   },
   "mode": {
@@ -8253,6 +8288,8 @@
       "ask_for_the_sale": "成交"
     },
     "moving": {
+      "any": "{count, plural, other {本周小型企业中有 # 个视频创意正在上升}}",
+      "near": "{count, plural, other {本周与您相近的行业有 # 个视频创意正在上升}}",
       "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
       "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
     }
@@ -8727,6 +8764,8 @@
         "moment": "时机"
       },
       "scope": {
+        "any": "小型企业",
+        "near": "与您相近的行业",
         "trade": "您的行业",
         "general": "短视频整体"
       },
@@ -9152,6 +9191,7 @@
       "unknown": "尚不清楚"
     },
     "basis": {
+      "ownWords": "您写的销售渠道：“{quote}”",
       "connected": "已连接用于发布。",
       "salesChannel": "您的一个销售渠道在这里运作。",
       "platforms": "您说过您在那里销售。",
@@ -9943,7 +9983,12 @@
       "noPrice": "还没有任何产品记录了价格",
       "mixedCurrency": "价格和成本使用的是不同的货币",
       "noCost": "没有记录交付成本，因此利润率是未知的，而不是假定的",
-      "offerCurrency": "部分产品或服务的定价货币与您的成本货币不同，而我不做货币换算"
+      "offerCurrency": "部分产品或服务的定价货币与您的成本货币不同，而我不做货币换算",
+      "fixedRange": "您为 {cost} 写了不止一个次数，所以我无法把它折算为每月",
+      "fixedCondition": "{cost} 多久付一次取决于其他情况，所以我无法把它折算为每月",
+      "fixedUnreadable": "我看不出 {cost} 多久付一次，所以无法把它折算为每月",
+      "breakEvenWords": "我看不出 {costs} 多久付一次，因此算出的盈亏平衡点会偏低",
+      "fixedNotCounted": "部分固定成本没有金额、没有可以计算的频率或使用其他货币，因此算出的盈亏平衡点会偏低"
     },
     "formula": {
       "offerMargin": "(价格 − 交付成本) ÷ 价格 × {hundred}",
@@ -9960,7 +10005,8 @@
       "aov": "月营收 ÷ 月订单数",
       "cpa": "广告支出 ÷ (订单数 × ({one} − 复购率))",
       "roas": "月营收 ÷ 月广告支出（综合计算：全部营收除以全部广告支出，不做归因）",
-      "blendedTakings": "Σ(产品利润率 × 价格 × 销量) ÷ Σ(价格 × 销量)"
+      "blendedTakings": "Σ(产品利润率 × 价格 × 销量) ÷ Σ(价格 × 销量)",
+      "fixedRead": "Σ(固定成本 ÷ 支付周期月数)，频率取自您自己的话：{rows}"
     },
     "live": {
       "label": "每笔销售您能留下多少",
@@ -9994,10 +10040,10 @@
     "margin_mismatch": "您告诉我您的毛利率约为 {stated}%。根据您的产品价格和成本计算，约为 {computed}%。",
     "product_costs_nothing": "您告诉我{which, select, several {{product} 等产品} unnamed {某个产品} other {{product} }}不花成本。这样每笔销售都会算作纯利润。如果每件都要花钱，请告诉我是多少。",
     "revenue_vs_offers": "您告诉我每月营收约为 {stated}。您各产品的价格乘以销量，加起来约为 {sum}。",
-    "costs_exceed_revenue": "您的每月成本加起来约为 {total}，超过了进账的 {revenue}，而营收却被标记为正在增长。",
+    "costs_exceed_revenue": "您的每月成本合计{least, select, yes {至少} other {约}} {total}，超过营收 {revenue}，而{said, select, words {您这样说您的营收：“{words}”} other {营收标为增长中}}。",
     "inventory_without_supplier": "您的产品持有存货，但我还没有记录任何供应商。",
     "channel_without_revenue": "您标记了一个主要销售渠道，但它还没有营收数字。",
-    "key_person_undocumented": "这项服务高度依赖某一个人，而且还没有任何书面流程。",
+    "key_person_undocumented": "{said, select, words {关于谁能接手这项工作，您说：“{words}”。目前还没有书面流程。} other {这项服务高度依赖某一个人，而且还没有任何书面流程。}}",
     "stage_vs_revenue": "您把这家企业描述为还处于想法阶段。您也告诉我已经有营收进账。",
     "launched_without_sales_answer": "您告诉我企业已经开业。但您关于收入进账的回答仍然显示尚未开业。",
     "stale_financials": "我掌握的最新营收数字是在 {days, plural, other {# 天}}前观测到的。",
@@ -10224,6 +10270,8 @@
       "condition": "广告支出回报率达到 {even}（利润率为 {margin}%）",
       "conditionNotKnown": "在记录您的利润率之前无法得知",
       "saleCosts": "{margin}% 是您 {before}% 的利润率减去每笔销售中刷卡费、包装和配送占去的 {costs}%。",
+      "uncounted": "每笔销售还有一项成本未计入，因此实际利润率更低。",
+      "uncountedNamed": "尚未计入：{names}。每笔销售的成本比这更高，因此实际利润率更低。",
       "tiktokPublic": "TikTok 上所有人都能看到"
     },
     "duration": {
@@ -10783,7 +10831,10 @@
       "noFrequency": "{label} 没有频率，所以我无法把它放进某一周。",
       "bufferCurrency": "您的缓冲金额以 {buffer} 计，现金以 {cash} 计，所以我把这条线画在零，而不做换算。",
       "debt": "您有 {amount} 的债务，但您的成本清单上没有任何还款，因此未计入。列在贷款还款下的还款会被计入。",
-      "otherSeries": "您以 {currency} 计的{noun}未计入：两种货币的金额从不相加。"
+      "otherSeries": "您以 {currency} 计的{noun}未计入：两种货币的金额从不相加。",
+      "words": "{label}：您写的是“{words}”。{reason, select, range {这不止一个次数} condition {这取决于其他情况} other {我看不出这是多久一次}}，所以没有计入。",
+      "debtMaybe": "您有 {amount} 的债务。我看不出这是否是还款：{names}。它已计入您的固定成本。",
+      "debtMissed": "您有 {amount} 的债务。{how, select, missed {您的成本清单上有还款} other {您的成本清单上有可能是还款的项目}}，但我无法计入：{names}。"
     },
     "needs": {
       "offersCost": "每项产品或服务的交付成本",
@@ -10793,7 +10844,8 @@
       "cashIn": "您今天以 {currency} 计的现金",
       "provider": "由哪家支付服务商把您的销售款结算给您",
       "buffer": "您希望账户里任何时候至少保留的金额",
-      "debt": "您每次偿还多少债务、多久还一次"
+      "debt": "您每次偿还多少债务、多久还一次",
+      "howOften": "{label} 多久付一次"
     },
     "refusal": {
       "addUp": "把您给出日期上的支出加起来：每月固定成本约 {amount}。",
@@ -10825,7 +10877,12 @@
       "annual": "没有到期日的年度成本，在每月 {day, selectordinal, other {# 日}}预留十二分之一，而不是凭猜测放进某一周。",
       "perSale": "按销售计的成本在销售发生的当周支付。",
       "statement": "今天的现金是您银行对账单在 {day} 的期末余额。此后的进账和出账未计入。",
-      "nothingElse": "其他一切不变：除了您列出的，没有其他成本、付款或一次性支出。税费只有列在您的成本清单上时才计入。"
+      "nothingElse": "其他一切不变：除了您列出的，没有其他成本、付款或一次性支出。税费只有列在您的成本清单上时才计入。",
+      "everyWeek": "按您自己的话，这是每周支付的，因此计入每一周：{names}。",
+      "byWeek": "频率取自您自己的话，具体日期不清楚，因此每周预留一部分：{names}。",
+      "byMonth": "频率取自您自己的话，具体日期不清楚，因此每月月初预留一个月的份额：{names}。",
+      "asDebt": "按您所说，计为偿还债务：{names}。",
+      "stillSold": "按仍在销售计入，因为从您的话里看不出来：{names}。"
     },
     "source": {
       "label": {
@@ -10852,7 +10909,9 @@
       "debtNoRepayment": "未列出还款",
       "lineBuffer": "按您告诉我的，您希望账户里至少保留的金额",
       "lineUnknown": "您不确定希望账户里至少保留多少，所以这条线是账户余额为零",
-      "lineNone": "您没有给出最低金额，所以这条线是账户余额为零"
+      "lineNone": "您没有给出最低金额，所以这条线是账户余额为零",
+      "debtMaybe": "可能是还款，已计入您的固定成本：{names}",
+      "debtMissed": "{how, select, missed {已列出还款} other {列出了可能是还款的项目}}，但我无法计入：{names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10936,12 @@
       "days": "{count, plural, other {# 天}}",
       "sameDayTo": "当天至{count, plural, other { # 天}}",
       "range": "{low}-{high, plural, other {# 天}}",
-      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}"
+      "newAccount": "您说过通过 {provider} 收款，而且企业是新的：新账户的首批付款可能因服务商审核而被暂扣，所以我按 {days} 计算，{source}",
+      "words": "您说您通过“{words}”收款，我不清楚它通常的付款天数，所以留得宽一些：{days}",
+      "wordsNamed": "您说您通过“{words}”收款，所以我取通常天数中最宽的范围（{names}）{room, select, yes {，并为其他服务商留出余地} other {}}{held, select, yes {，也考虑到新账户的首批付款可能被暂扣} other {}}：{days}，{source}",
+      "wordsEvery": "您说您通过“{words}”收款，我按您说的频率计算：{days}",
+      "methodWords": "您写的付款方式是“{words}”{read, select, yes {} other {，我看不出需要多久}}，所以按当天到 {days, plural, other {# 天}}计算",
+      "alsoWords": "{why}；您还写了付款方式“{words}”{read, select, yes {} other {，我看不出需要多久}}，所以我留得宽一些：{days}"
     },
     "tight": {
       "quarterly": "{label}（{amount}，按季度）",
@@ -10948,7 +11012,8 @@
       "summary": "您未来{weeks, plural, other { # 周}}的余额，从今天的 {start} 到 {end}。",
       "summaryAbove": "{line, select, buffer {始终保持在您 {amount} 的缓冲金额之上。} other {始终保持在零之上。}}",
       "summaryUnder": "{line, select, buffer {谨慎端在 {day} 当周跌破您 {amount} 的缓冲金额。} other {谨慎端在 {day} 当周跌破零。}}"
-    }
+    },
+    "named": "{label}（“{words}”）"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11066,9 @@
       "phraseUnnamed": "您的供应商需要{count, plural, other { {days} 天}}",
       "phraseAssumed": "一次交货需要{count, plural, other { {days} 天}}（假设）",
       "line": "交货时间：{why}",
-      "yourSupplier": "您的供应商"
+      "yourSupplier": "您的供应商",
+      "words": "您说 {supplier} 供应“{words}”，我看不出是否包括这件商品",
+      "wordsOnly": "您说 {supplier} 供应“{words}”，我看不出是否包括这件商品。如果包括，请在该供应商的列表里选中它，就会按 {count, plural, other {{days} 天}}计算"
     },
     "reorder": {
       "arithmetic": "每天 {rate}（最高 {high}）×{count, plural, other { {days} 天}} = {mid}，+ {safety} 安全余量（区间的快端）= {before}{moq}。",
@@ -11257,7 +11324,9 @@
         "formulaDefault": "价格减去交付成本",
         "stated": "按您告诉我的（您的毛利率）",
         "needs": "您的毛利率，或每件产品的交付成本，然后就能算出利润",
-        "lessSaleCosts": "{source}，减去每笔销售中刷卡费、包装和配送占去的 {costs}"
+        "lessSaleCosts": "{source}，减去每笔销售中刷卡费、包装和配送占去的 {costs}",
+        "uncounted": "{source}；每笔销售还有一项成本未计入，因此实际利润率更低",
+        "uncountedNamed": "{source}；尚未计入：{names}，因此实际利润率更低"
       },
       "aov": {
         "measured": "最近 {window} 中{count, plural, other { # 个已测量日}}的营收 ÷ 订单数，取中间一半",
@@ -11382,6 +11451,8 @@
       "contentNotAdded": "尚未测量：日历中的帖子是逐篇评估的，我还不会把它们加总起来与日历的预测区间对照。"
     },
     "pricing": {
+      "bandPlaced": "{why}（您所说最接近“{words}”的类型）",
+      "bandOwn": "我没有专门针对“{words}”的区间，所以取我使用的最宽范围",
       "refuse": {
         "zero": "新价格必须大于零",
         "notAChange": "这不是一次价格调整",
@@ -11473,6 +11544,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "频率取自您自己的话，并折算为每月：{sums}。",
+      "asPay": "按您所说，计为员工工资：{names}。",
+      "maybeLoan": "计为日常开支：{names}。如果这是偿还贷款，就不该算在这里，利润率会更高。",
+      "maybePay": "计为日常开支：{names}。如果这是团队工资，这里就算了两次。",
+      "stillSold": "按仍在销售计入，因为从您的话里看不出来：{names}。"
+    },
+    "nearest": "您写的是“{words}”。与{group}对比，这是最接近您所写内容的组别。",
     "group": {
       "G47": "零售店",
       "G479": "网店和邮购商店",
@@ -11618,9 +11697,14 @@
       "noAmount": "{label}：没有金额。",
       "perPiece": "{label}：它按件计，而您的产品和服务清单没有写明每月卖出多少。",
       "perOrder": "{label}：它按订单计，而我不知道您每月接多少订单。",
+      "payPerSale": "{label}：按件或按订单支付，所以没有算进全年薪酬。",
       "loan": "{label}：这是贷款还款，而 Eurostat 的比率未扣除利息，也不计入贷款本身。",
       "noConvert": "{label}：它以 {currency} 计，而我不换算您自己的成本。",
-      "noFrequency": "{label}：没有频率，所以我无法把它折算为每月。"
+      "noFrequency": "{label}：没有频率，所以我无法把它折算为每月。",
+      "words": "{label}：您写的是“{words}”。{reason, select, range {这不止一个次数} condition {这取决于其他情况} other {我看不出这是多久一次}}，所以我无法把它折算为每月。",
+      "maybeInGrossMargin": "{label}：可能已包含在您给出的毛利率里。",
+      "person": "没有给出每月成本，我也看不出谁是您的员工：{names}。",
+      "unsureStaff": "既未计入工资也未计入人数，因为我看不出他们是不是您的员工：{names}。"
     },
     "need": {
       "revenue": "您的月营收",
@@ -11636,9 +11720,12 @@
       "teamSize": "在企业工作的人数，包括您自己",
       "team": "谁在企业工作",
       "type": "这是什么类型的企业",
-      "country": "企业在哪个国家经营"
+      "country": "企业在哪个国家经营",
+      "isPay": "这是不是员工工资：{names}",
+      "onPayroll": "谁是您的员工：{names}"
     },
     "why": {
+      "ownWords": "欧盟统计局没有“{words}”这一组别，所以没有可对比的数据。",
       "unpricedEmployees": "{count, plural, other {您团队名单上有 {n} 名员工没有以 {currency} 计的月成本，而人员工资在利润率中占比太大，不能略去。}}",
       "unknownStaff": "我不知道除您之外是否还有人领工资，而人员工资在利润率中占比太大，不能略去。",
       "needsRevenue": "它需要您的月营收。",
@@ -11655,8 +11742,13 @@
       "noGroup": "我没有适用于这类企业的 Eurostat 组别。",
       "noCountry": "我不知道企业位于哪个国家。",
       "unknownCountry": "我无法判断“{country}”是哪个国家。",
-      "outsideEu": "Eurostat 的数字覆盖欧盟 {count} 个国家，而{country}不在其中。"
-    }
+      "outsideEu": "Eurostat 的数字覆盖欧盟 {count} 个国家，而{country}不在其中。",
+      "maybePay": "我看不出这是不是您团队的工资：{names}。和团队名单上的工资一起算，可能会扣两次。",
+      "unsureStaff": "我看不出其中谁是您的员工：{names}。员工工资占利润率的比重太大，不能略去。",
+      "noSureEmployees": "我看不出其中有没有您的员工：{names}。"
+    },
+    "named": "{label}（“{words}”）",
+    "unnamedPerson": "您团队名单上的某个人"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11780,7 @@
       "default": "通过批准队列进行的一项网站更改，或您的客户支持助手中的一条回答"
     },
     "arithmetic": {
+      "nearest": "之所以查找，是因为“{words}”最接近：{kind}",
       "notFound": "在您的网站上未找到；{details}",
       "asked": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次}}",
       "askedUnanswered": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次，其中 {unanswered} 次未获回答}}",
@@ -13168,7 +13261,8 @@
         "declined": "{count, plural, other {您已拒绝发布 # 次，我已不再提议}}",
         "passed": "其日期（{date}）已过",
         "connectTikTok": "请在“已连接的平台”中开通发布到 TikTok，才能将此内容发布到 TikTok",
-        "tiktokNeedsVideo": "TikTok 需要一段视频，而此内容还没有"
+        "tiktokNeedsVideo": "TikTok 需要一段视频，而此内容还没有",
+        "severalPlatforms": "“{channel}”包含不止一个平台：要发布这条内容，请在事实表里把它们分别填成单独的渠道"
       },
       "zoneReason": {
         "noCountry": "未填写国家",
@@ -13453,7 +13547,9 @@
         "what": "项目",
         "amount": "金额",
         "prepare": "准备",
-        "quarterly": "每季度"
+        "quarterly": "每季度",
+        "undated": "没有排到具体日期：{items}",
+        "undatedItem": "{label}，{amount}，“{words}”"
       }
     }
   },
@@ -13663,6 +13759,9 @@
     }
   },
   "peers": {
+    "nearest": "按您所说最接近“{words}”的类型分组。",
+    "sayNearest": "选择最接近的",
+    "ownWords": "我还不能把“{words}”与其他企业归为一组。请告诉我列表中哪一类最接近。",
     "title": "与 ScaleX 上和您类似的其他企业相比",
     "metric": {
       "average_order_value": "客单价",
@@ -15945,10 +16044,16 @@
       "last_channel_twice": "这里连续两次测试都难以判定，因此停止这个渠道。",
       "last_ad_twice": "这个产品连续两次广告都难以判定，因此不再为它投放广告。",
       "pages_published": "这里已经发布了 {posts, number} 条帖子，所以有内容可看。",
-      "pages_empty": "您说目前还没有发布任何内容，所以先做可看的内容和证明。",
+      "pages_empty": "您说目前没有发布内容，所以先做可看的内容和证明。",
       "pages_posting": "您说您已经在发帖，所以有内容可看。",
       "pages_new": "目前还没有销售，所以您的页面也视为新的。这是我们的假设。",
-      "money_nothing_to_see": "广告会把人带到您的页面，所以先发布帖子和证明。"
+      "money_nothing_to_see": "广告会把人带到您的页面，所以先发布帖子和证明。",
+      "channel_near_social_organic": "您写的是“{words}”。我们按不投广告的社交媒体来安排，这是最接近的一项。",
+      "channel_near_email": "您写的是“{words}”。我们按邮件来安排，这是最接近的一项。",
+      "channel_near_website": "您写的是“{words}”。我们按网站来安排，这是最接近的一项。",
+      "channel_near_direct_message": "您写的是“{words}”。我们按私信来安排，这是最接近的一项。",
+      "offer_sale_words": "您这样写过它：“{words}”。请确认您现在在卖。",
+      "offer_held": "{offer}先放一放，因为您写的是：“{words}”。"
     },
     "over": "这四周已经结束。下一个计划会以这次的结果为基础。",
     "result": {
@@ -16070,7 +16175,8 @@
         "out": "已发布",
         "planned": "计划"
       }
-    }
+    },
+    "holdsBack": "您说这一点拖住了您：“{words}”。请看看这份计划是否合适。"
   },
   "graphs": {
     "common": {
@@ -16560,7 +16666,8 @@
         "off": "您的广告已经停了两个多星期。",
         "clear": "还需要更清楚的花费与销售关系。每多一周广告就更准。",
         "margin": "需要您的利润率：一笔销售扣除成本后剩下多少。",
-        "noMargin": "按您的利润率，一笔销售剩不下钱付广告费。请检查价格和成本。"
+        "noMargin": "按您的利润率，一笔销售剩不下钱付广告费。请检查价格和成本。",
+        "saleCosts": "需要一笔销售的全部成本。您有一项还无法计入。"
       },
       "nameOn": "广告花费：{platform}"
     },
@@ -17209,6 +17316,7 @@
     "hold": {
       "first_month": "{day}之前，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
       "sole_trader": "对于个体工商户或未注册的企业，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
+      "legal_form": "您用自己的话填写了法律形式，所以我会谨慎：ScaleX 只做演练，会检查这个帖子，但不会发送。请在事实表中选择最接近的形式。",
       "plan": "在您的方案中，ScaleX 只做演练：它会检查这个帖子，但不会发送。",
       "set": "ScaleX 目前还不能在这里发布，因此这个帖子不会发送。",
       "no_decision": "请先选择 Lex 的工作方式。在此之前，这个帖子不会发送。",
@@ -17219,6 +17327,7 @@
     "posts": {
       "first_month": "{day}之前，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
       "sole_trader": "对于个体工商户或未注册的企业，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
+      "legal_form": "您用自己的话填写了法律形式，所以我会谨慎：ScaleX 只做演练，会检查您批准的帖子，但不会发送。请在事实表中选择最接近的形式。",
       "plan": "在您的方案中，ScaleX 只做演练：它会检查您批准的帖子，但不会发送。",
       "set": "ScaleX 目前还不能在这里发布，因此您批准的帖子不会发送。",
       "no_decision": "请先选择 Lex 的工作方式。在此之前，您批准的帖子不会发送。",

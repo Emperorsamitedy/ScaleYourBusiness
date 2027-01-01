@@ -28,7 +28,12 @@
       "noPrice": "no offer has a price recorded yet",
       "mixedCurrency": "price and cost are in different currencies",
       "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed",
-      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies"
+      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies",
+      "fixedRange": "you wrote more than one number of times for {cost}, so I can't make it a month",
+      "fixedCondition": "how often you pay {cost} depends on something else, so I can't make it a month",
+      "fixedUnreadable": "I can't tell how often you pay {cost}, so I can't make it a month",
+      "breakEvenWords": "I can't tell how often you pay {costs}, so break-even would come out too low",
+      "fixedNotCounted": "some fixed costs have no amount, no frequency I can count, or are in another currency, so break-even would come out too low"
     },
     "formula": {
       "offerMargin": "(price − cost_to_deliver) ÷ price × {hundred}",
@@ -45,7 +50,8 @@
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)",
-      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)"
+      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)",
+      "fixedRead": "Σ(fixed cost ÷ cadence months), with how often read from your own words: {rows}"
     },
     "live": {
       "label": "What you keep from each sale",
