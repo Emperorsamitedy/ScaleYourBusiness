@@ -164,6 +164,9 @@ interface ContentItem {
   last_error: string | null;
   /** P3-24b: set when the item waits for a paused connection to be reconnected. */
   paused_connection_id?: string | null;
+  /** TASKS-TEDI 182: why it won't go out as things stand, or that it was a practice run. */
+  held?: string | null;
+  practised?: boolean;
 }
 
 /** HW-5: the winner rule's call on one published video (lib/content/winners). */
@@ -1158,7 +1161,7 @@ export function ContentScreen() {
                   }}
                 />
               )}
-              {open.status === "failed" && open.last_error && (
+              {open.status === "failed" && open.last_error && !open.practised && (
                 <p className="ct-why">
                   <span className="word alarm">{tr("state.failed")}</span> {open.last_error}
                 </p>

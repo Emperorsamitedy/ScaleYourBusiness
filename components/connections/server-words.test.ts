@@ -6,6 +6,7 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { PRACTICE_RUN } from "../../lib/execution/practice-words";
 import { AD_NEEDS_FIRST_POST, AD_NEEDS_PAGE, AD_PAGE_NEEDS_FIXING } from "../../lib/ads/adcreate";
 import { INSTAGRAM_NO_UNDO, PAGE_SIGN_IN_GONE } from "../../lib/content/publishing";
 import { AD_PAGE_REFUSED } from "../../lib/execution/providers/meta";
@@ -32,6 +33,7 @@ const PERMISSIONS_SHOWN = {
   instagram_publish: 1,
   instagram_service: 1,
   facebook_service: 1,
+  tiktok_service: 1,
   meta_ads: 1,
   tiktok_ads: 1,
   email_campaign: 1,
@@ -162,6 +164,7 @@ describe("why a post or an ad didn't go out", () => {
     "lib/execution/providers/posting-service.ts",
     "lib/execution/providers/tiktok.ts",
     "lib/execution/stale.ts",
+    "lib/execution/practice-words.ts",
   ]
     .map(source)
     .join("\n");
@@ -195,6 +198,7 @@ describe("why a post or an ad didn't go out", () => {
       "TikTok flagged the caption. Nothing was published.",
       "You approved this for a different Facebook account than the one connected now. Nothing was sent; it needs approving again.",
       "I didn't post this: it was due on 29 December; propose it again if it still fits.",
+      PRACTICE_RUN,
     ];
     for (const locale of LOCALES) {
       if (locale === "en") continue;
