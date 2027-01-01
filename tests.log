@@ -1,0 +1,360 @@
+
+{"event":"execution_attempt","account_id":"7712f2e4-22c4-4e15-b181-32c692149106","execution_id":"9d3b6291-01ee-4b6a-904b-9582000d569a","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the business's own footage isn't labelled as AI
+{"event":"execute_due","account_id":"7712f2e4-22c4-4e15-b181-32c692149106","profile_id":"b55650d2-22ff-4c1c-920f-d2893cb102c7","proposal_id":"0b509691-1925-4845-b86e-15efcbd7b2d8","module":"content","result":"executed","detail":"tiktok_service.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execution_connected","account_id":"d9243230-1fdc-45ad-942b-91923961026e","provider":"tiktok_service","connection_id":"521b7cc5-b019-493f-8766-a34c6a4065e3"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"content_publish","route":"posting_service","account_id":"d9243230-1fdc-45ad-942b-91923961026e","platform":"tiktok","item_id":"7bc2f640-a9ea-45d0-b489-91a61561aa02","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execution_attempt","account_id":"d9243230-1fdc-45ad-942b-91923961026e","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":1,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"content_publish","route":"posting_service","account_id":"d9243230-1fdc-45ad-942b-91923961026e","platform":"tiktok","item_id":"7bc2f640-a9ea-45d0-b489-91a61561aa02","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execution_attempt","account_id":"d9243230-1fdc-45ad-942b-91923961026e","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":2,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"content_publish","route":"posting_service","account_id":"d9243230-1fdc-45ad-942b-91923961026e","platform":"tiktok","item_id":"7bc2f640-a9ea-45d0-b489-91a61561aa02","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execution_attempt","account_id":"d9243230-1fdc-45ad-942b-91923961026e","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","attempt":3,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execute_due","account_id":"d9243230-1fdc-45ad-942b-91923961026e","profile_id":"c54f672c-0535-435a-bfd3-181db75d56aa","proposal_id":"ef622083-1d82-41a1-8eee-345c058cdaa6","module":"content","result":"failed","detail":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"content_publish","route":"posting_service","account_id":"d9243230-1fdc-45ad-942b-91923961026e","platform":"tiktok","item_id":"7bc2f640-a9ea-45d0-b489-91a61561aa02","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"content_reconciled","account_id":"d9243230-1fdc-45ad-942b-91923961026e","item_id":"7bc2f640-a9ea-45d0-b489-91a61561aa02","execution_id":"00d12f7b-d99a-45f8-816a-343fff297ae0","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the day's room used up: it waits, says so, and goes out without a second post
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":1,"published":1,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_connected","account_id":"f019afac-c769-452f-819b-40f6925f413e","provider":"tiktok_service","connection_id":"a407298b-d094-44c8-affb-a85052f8b73e"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f019afac-c769-452f-819b-40f6925f413e","platform":"tiktok","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":1,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_attempt","account_id":"f019afac-c769-452f-819b-40f6925f413e","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":1,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f019afac-c769-452f-819b-40f6925f413e","platform":"tiktok","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_attempt","account_id":"f019afac-c769-452f-819b-40f6925f413e","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":2,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f019afac-c769-452f-819b-40f6925f413e","platform":"tiktok","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_attempt","account_id":"f019afac-c769-452f-819b-40f6925f413e","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","attempt":3,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execute_due","account_id":"f019afac-c769-452f-819b-40f6925f413e","profile_id":"c84a51ea-4853-4efb-8449-61de9186df3b","proposal_id":"c93ecf89-ae05-4d39-813a-3e09aebf85c6","module":"content","result":"failed","detail":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stderr | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_media_release_failed","account_id":"f019afac-c769-452f-819b-40f6925f413e","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","error_name":"MissingEnvError","error_message":"Missing required environment variable BLOB_READ_WRITE_TOKEN — copy .env.example to .env and fill it in"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f019afac-c769-452f-819b-40f6925f413e","platform":"tiktok","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_reconciled","account_id":"f019afac-c769-452f-819b-40f6925f413e","item_id":"14766d43-f852-4a45-a0c2-c44a8c76c7d7","execution_id":"b1388425-aece-4c56-9553-0f949af8369a","outcome":"not_sent"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"execution_connected","account_id":"b515c33c-8c67-41bf-a6ca-29893e4d97ab","provider":"tiktok_service","connection_id":"a91d2ebc-aaa3-4615-9bd9-e203c65e209b"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"content_publish","route":"posting_service","account_id":"b515c33c-8c67-41bf-a6ca-29893e4d97ab","platform":"tiktok","item_id":"d6088966-5fc1-4da2-b1fe-2b25aacd6ec4","execution_id":null,"attempt":null,"phase":"preflight","outcome":"refused"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"execute_due","account_id":"b515c33c-8c67-41bf-a6ca-29893e4d97ab","profile_id":"97dd1dff-4ab0-4fda-b074-d4f829f45cf2","proposal_id":"16c34d64-d7bb-4d65-83f6-2a2a4b504d2f","module":"content","result":"refused","detail":"preflight_refused: What would go out isn't what you approved: the caption, the video or the TikTok settings changed after you approved it. Nothing was sent; it needs approving again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"execution_connected","account_id":"d6577b68-5be2-49f8-aab0-2ed268639c55","provider":"tiktok_service","connection_id":"7e17267f-d7e6-4a97-a8d3-164b696e34c8"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"content_publish","route":"posting_service","account_id":"d6577b68-5be2-49f8-aab0-2ed268639c55","platform":"tiktok","item_id":"329184b4-cc43-4e4e-acfa-fd15c483353c","execution_id":null,"attempt":null,"phase":"preflight","outcome":"refused"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"execute_due","account_id":"d6577b68-5be2-49f8-aab0-2ed268639c55","profile_id":"586f7631-ec78-49bc-9c6b-1739b5a5be26","proposal_id":"52daf74b-e240-48e9-aa34-2e2d29ec7686","module":"content","result":"refused","detail":"preflight_refused: TikTok posts made this way can be seen by everyone, and this one was set to fewer people. Nothing was sent. Choose again on Content, then approve it."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"execution_connected","account_id":"9ac61687-d58b-4730-876c-714e2302c231","provider":"tiktok_service","connection_id":"89edb47a-d0ec-48c7-8a32-db1114fab2c6"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"posting_service_put_back","account_id":"9ac61687-d58b-4730-876c-714e2302c231","platform":"tiktok","items":1,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"posting_service_put_back","account_id":"9ac61687-d58b-4730-876c-714e2302c231","platform":"tiktok","items":1,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > is counted as connected for posting when the profiles are looked at
+{"event":"execution_connected","account_id":"dd99331d-7996-4c41-b454-266e1eb2155f","provider":"tiktok_service","connection_id":"2d76c995-bd4e-49df-acde-0097365640d6"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > a picture can't go: TikTok takes videos
+{"event":"execution_connected","account_id":"64d5fbaf-de75-4287-b01e-cf073f22f496","provider":"tiktok_service","connection_id":"a4d0a444-4b24-401f-85c6-54028fbf14fb"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"execution_connected","account_id":"0097899c-ef8a-40f0-9cdf-7ad472ae0c17","provider":"instagram_service","connection_id":"2e8fbc8d-8299-4f57-8b6d-96f4a5ed956d"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"posting_service_put_back","account_id":"0097899c-ef8a-40f0-9cdf-7ad472ae0c17","platform":"instagram","items":2,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"execution_connected","account_id":"a2929ed8-a10b-4df7-8049-6b5bf0bdbb81","provider":"instagram_service","connection_id":"deeef05d-3b6d-4b35-b467-12efa1d3ff2c"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"execution_connected","account_id":"a2929ed8-a10b-4df7-8049-6b5bf0bdbb81","provider":"facebook_service","connection_id":"909cece4-9ce8-4dbc-a5b6-5f06d87c548d"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"posting_service_put_back","account_id":"a2929ed8-a10b-4df7-8049-6b5bf0bdbb81","platform":"instagram","items":1,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"posting_service_put_back","account_id":"a2929ed8-a10b-4df7-8049-6b5bf0bdbb81","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > a run that had read it as approved can't send it once it is put back
+{"event":"execution_connected","account_id":"b5c72053-0943-4507-a84e-c75bddf10689","provider":"instagram_service","connection_id":"6c89e7f9-534a-4112-bd4c-9a02a80d3ca4"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > a run that had read it as approved can't send it once it is put back
+{"event":"posting_service_put_back","account_id":"b5c72053-0943-4507-a84e-c75bddf10689","platform":"instagram","items":1,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_connected","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","provider":"instagram_service","connection_id":"b66bf34e-4262-4d98-a1fe-eafd7c6be9fb"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"content_publish","route":"posting_service","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","platform":"instagram","item_id":"c241c201-faa8-4fd1-bede-808cdae61375","execution_id":"34e7f139-3b0c-4db6-85fe-251b5793d40d","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_attempt","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","execution_id":"34e7f139-3b0c-4db6-85fe-251b5793d40d","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execute_due","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","profile_id":"b428f35a-5638-4caf-80db-5c92f028e801","proposal_id":"b164bb01-58ad-4a96-bdd7-7577c3da051b","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"content_publish","route":"posting_service","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","platform":"instagram","item_id":"b7f89834-0d88-4125-87c1-40ec1d364f53","execution_id":"5e246b77-0e19-4197-b7e8-37d1141393de","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_attempt","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","execution_id":"5e246b77-0e19-4197-b7e8-37d1141393de","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execute_due","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","profile_id":"b428f35a-5638-4caf-80db-5c92f028e801","proposal_id":"bb40bb9d-6b6c-4a9b-a19b-3477d2085fb2","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+{"event":"execute_due_run","expired":0,"due":2,"executed":2,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"post_readback","provider":"instagram_service","account_id":"8b262a32-8f9c-4cf4-a680-39f2725af0c0","connection_id":"b66bf34e-4262-4d98-a1fe-eafd7c6be9fb","ok":true,"posts":2,"observations":4,"duration_ms":7,"error":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"execution_connected","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","provider":"tiktok_service","connection_id":"b63a66e4-f80d-4e6c-9540-f3c7def71f62"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"content_publish","route":"posting_service","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","platform":"tiktok","item_id":"c9a3f5d6-9294-4278-ad66-6ad61c010151","execution_id":"50803d07-73c9-416b-b541-26d52cff5e23","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"execution_attempt","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","execution_id":"50803d07-73c9-416b-b541-26d52cff5e23","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"execute_due","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","profile_id":"76e55cea-970a-46ba-93a7-c4cfee19e916","proposal_id":"328e11b9-25e0-46f9-90d1-abd13ac52d97","module":"content","result":"executed","detail":"tiktok_service.publish_tiktok_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stderr | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"posting_service_link_failed","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","item_id":"c9a3f5d6-9294-4278-ad66-6ad61c010151","error_name":"Error","error_message":"no answer"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > a link that can't be read costs no figures
+{"event":"post_readback","provider":"tiktok_service","account_id":"85245a28-6dfe-4d3a-8874-9cca4eed35d9","connection_id":"b63a66e4-f80d-4e6c-9540-f3c7def71f62","ok":true,"posts":1,"observations":2,"duration_ms":3,"error":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"execution_connected","account_id":"ae0de541-d077-4002-8e93-fdba4b70eea4","provider":"facebook_service","connection_id":"d089d0cf-ce3b-4128-b7f1-05921380c641"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"execution_connection_paused","account_id":"ae0de541-d077-4002-8e93-fdba4b70eea4","provider":"facebook_service","connection_id":"d089d0cf-ce3b-4128-b7f1-05921380c641","source":"readback","transitioned":true,"items_held":0,"code":null,"subcode":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"post_readback","provider":"facebook_service","account_id":"ae0de541-d077-4002-8e93-fdba4b70eea4","connection_id":"d089d0cf-ce3b-4128-b7f1-05921380c641","ok":true,"posts":0,"observations":0,"duration_ms":7,"error":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > without the key the daily job does nothing
+{"event":"execution_connected","account_id":"c6f1e49e-ac8c-42f5-9de9-2a7a9b07f668","provider":"facebook_service","connection_id":"868cbbb8-add0-4943-b374-123da31682ed"}
+
+stdout | lib/content/posting-service-publish.test.ts > a business's own Meta connection keeps its posts to itself
+{"event":"execution_connected","account_id":"cf1a6e9e-4775-498b-ab19-cee7d373d523","provider":"instagram_service","connection_id":"d5b9dc1c-e59b-48a9-a9d7-55c917c89cae"}
+
+stdout | lib/content/posting-service-publish.test.ts > a business's own Meta connection keeps its posts to itself
+{"event":"execution_connected","account_id":"cf1a6e9e-4775-498b-ab19-cee7d373d523","provider":"meta_publish","connection_id":"edbf6887-b5e7-4656-985d-c5afcec804b6"}
+
+ ✓ lib/content/posting-service-publish.test.ts (51 tests) 10622ms
+     ✓ own footage goes out without the AI label, a picture and plain words go to a Page  460ms
+     ✓ while ScaleX is only watching, nothing goes out  308ms
+     ✓ the stop: nothing goes out, and one waiting at the service is taken back there  1020ms
+     ✓ one that has left for Instagram by the time of the stop is left alone and read back  375ms
+     ✓ a lost answer and then a refusal: looked up, because the first may be up  762ms
+     ✓ media the platform doesn't take: nothing is up, it is off the service, and the reason is said  313ms
+     ✓ the stop takes back one that waits for room  1028ms
+stderr | lib/assistant/showing.test.ts > when it doesn't go through > an error after the yes was recorded is never read as nothing done
+{"event":"lex_press_failed","account_id":"acc","change_id":"row-1","error_name":"Error","error_message":"the connection dropped"}
+
+ ✓ lib/assistant/showing.test.ts (78 tests) 124ms
+ ✓ lib/assistant/changes.test.ts (22 tests) 4271ms
+     ✓ more than one change named, as the model counts it, is asked about — no chaining  345ms
+     ✓ writes exactly one superseding fact on the click, sourced to the message  355ms
+     ✓ an action out in the world stays the request tier's proposal, with no execution  335ms
+ ✓ app/api/connections/one-button.test.ts (62 tests) 3631ms
+     ✓ the button: only from our own page, only by an owner, only when set up, and once  319ms
+ ✓ components/proposals/queue-model.test.ts (47 tests) 43ms
+ ✓ lib/research/market.test.ts (17 tests) 1200ms
+ ✓ components/content/content-view.test.ts (36 tests) 32ms
+ ✓ app/api/connections/google-data/routes.test.ts (27 tests) 1141ms
+     ✓ access taken away at Google stops the reading at the next read  365ms
+ ✓ lib/research/market-rules.test.ts (33 tests) 97ms
+ ✓ lib/research/social-check.test.ts (18 tests) 924ms
+ ✓ lib/research/ad-rules-check.test.ts (17 tests) 817ms
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-01T16:05:01.137Z","event":"llm_call","workload":"research_search","account_id":"6813b63b-c232-4ec1-90ff-7dccfaa927f6","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.009337999999999999}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-01T16:05:01.144Z","event":"llm_call","workload":"research_extract","account_id":"6813b63b-c232-4ec1-90ff-7dccfaa927f6","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.000138}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-01T16:05:01.145Z","event":"llm_call","workload":"research_discovery","account_id":"6813b63b-c232-4ec1-90ff-7dccfaa927f6","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.027738}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-01T16:05:01.154Z","event":"llm_call","workload":"market_read","account_id":"f7ba2ac0-2a83-4049-93dc-941763bdc329","model":"claude-haiku-5-5","duration_ms":4,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.036938}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-01T16:05:01.167Z","event":"llm_call","workload":"market_read","account_id":"f7ba2ac0-2a83-4049-93dc-941763bdc329","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.018538}
+
+stderr | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"event":"llm_refusal","account_id":"f7ba2ac0-2a83-4049-93dc-941763bdc329","workload":"market_read","model":"claude-haiku-5-5","category":"unspecified"}
+
+ ✓ lib/research/metering.test.ts (10 tests) 841ms
+     ✓ runs one search per business at a time: a second click is refused, not paid  354ms
+ ✓ lib/research/competitor.test.ts (11 tests) 721ms
+stdout | lib/research/niche.test.ts > P3-50 — the read > reads where the business sells, not where it is registered, and says how old the read is
+{"event":"niche_read","account_id":"d108c4bd-0e2f-414b-b9fc-ad11fe14eda4","profile_id":"25e6f4d5-323a-4210-a222-62fc6508b569","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reads the niche and the listed competitors, minimised, inside the cap
+{"event":"niche_read","account_id":"2008a3f3-60f6-4942-a242-faddaa5cb865","profile_id":"90bb2087-267d-4f84-8f07-7c971a153074","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reuses a fresh read instead of asking again, and allows a new one once a day
+{"event":"niche_read","account_id":"2ad62754-ee2d-4054-9182-da3640505d71","profile_id":"3620cc84-e5bd-4afa-8884-8131079d866c","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reuses a fresh read instead of asking again, and allows a new one once a day
+{"event":"niche_read","account_id":"2ad62754-ee2d-4054-9182-da3640505d71","profile_id":"3620cc84-e5bd-4afa-8884-8131079d866c","requests":7,"ads":5}
+
+stderr | lib/research/niche.test.ts > P3-50 — the read > stores a failure with its reason, shows it, and makes no further requests
+{"event":"niche_read_failed","account_id":"71a8162c-5ccc-438a-89a8-3edbb3a7266c","profile_id":"f5f98beb-be4d-4280-bdec-e90a55006185","requests":2,"error_name":"AdLibraryError","error_message":"Meta refused ScaleX's access to the Ad Library. The account behind it must have confirmed its identity with Meta"}
+
+ ✓ lib/research/niche.test.ts (9 tests) 626ms
+ ✓ lib/research/social-profiles.test.ts (17 tests) 20ms
+ ✓ lib/assistant/intent.test.ts (18 tests) 24ms
+ ✓ lib/assistant/show.test.ts (29 tests) 53ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 71ms
+ ✓ app/api/connections/posting-service/routes.test.ts (7 tests) 768ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 19ms
+ ✓ lib/research/ad-library.test.ts (16 tests) 17ms
+ ✓ lib/research/pending.test.ts (10 tests) 1820ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 19ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 23ms
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > sends each page as it lands and ends with the summary
+{"event":"connector_sync_started","account_id":"30e769ab-fb4a-4266-9dd2-133273cd463c","connection_id":"e90bd067-5602-4626-bdb0-4cc127180bc1","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > sends each page as it lands and ends with the summary
+{"event":"connector_sync","account_id":"30e769ab-fb4a-4266-9dd2-133273cd463c","connection_id":"e90bd067-5602-4626-bdb0-4cc127180bc1","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":272,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > starts a source that stopped again, with the key it has
+{"event":"connector_sync_started","account_id":"0adf9272-33fd-4330-9961-ff084489bf2e","connection_id":"2c4b98b5-e49d-4365-a134-991a6d8b671d","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > starts a source that stopped again, with the key it has
+{"event":"connector_sync","account_id":"0adf9272-33fd-4330-9961-ff084489bf2e","connection_id":"2c4b98b5-e49d-4365-a134-991a6d8b671d","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":612,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > answers a plain request exactly as before
+{"event":"connector_sync_started","account_id":"41536b63-5dfa-4111-8ccb-5fe5484eab29","connection_id":"0791bad3-a7e2-463d-a7a8-c3201e25ecb3","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > answers a plain request exactly as before
+{"event":"connector_sync","account_id":"41536b63-5dfa-4111-8ccb-5fe5484eab29","connection_id":"0791bad3-a7e2-463d-a7a8-c3201e25ecb3","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":142,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+ ✓ app/api/connections/sync/route.test.ts (5 tests) 1369ms
+     ✓ sends each page as it lands and ends with the summary  327ms
+     ✓ starts a source that stopped again, with the key it has  630ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 665ms
+     ✓ renames an item on approval  333ms
+ ✓ lib/research/discovery.test.ts (9 tests) 338ms
+ ✓ app/api/connections/google-business/routes.test.ts (6 tests) 181ms
+ ✓ lib/research/social-connected.test.ts (12 tests) 12ms
+ ✓ lib/research/ad-rules.test.ts (15 tests) 16ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 436ms
+ ✓ components/proposals/card-model.test.ts (14 tests) 28ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 398ms
+ ✓ lib/research/live.test.ts (12 tests) 317ms
+     ✓ gives up at the timeout instead of waiting — rule 2 on the wire  302ms
+ ✓ app/api/connections/read/route.test.ts (5 tests) 801ms
+     ✓ reads the account's own connection now, for a manager too  345ms
+ ✓ lib/assistant/name.test.ts (30 tests) 296ms
+ ✓ app/api/connections/show-lex/route.test.ts (5 tests) 254ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"38fd443e-6a80-4ee7-beca-67abbcae7367","platform":"instagram","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"a6d6c1bd-0e93-4406-8198-63f98103bdc6","platform":"facebook","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+{"event":"posting_service_start","account_id":"8cd3917c-68fa-4597-9886-4c362f23d648","platform":"tiktok","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"0e32b037-3402-4fb1-9247-10197504b018","platform":"instagram","outcome":"redirected"}
+
+ ✓ app/api/connections/posting-service/new-business.test.ts (8 tests) 437ms
+ ✓ lib/research/niche-ads.test.ts (9 tests) 75ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 62ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 44ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 23ms
+ ✓ components/content/words.test.ts (5 tests) 20ms
+ ✓ lib/assistant/on-word.test.ts (9 tests) 86ms
+ ✓ app/api/connections/tiktok/finish/route.test.ts (2 tests) 90ms
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+ ✓ app/api/connections/meta/start/route.test.ts (3 tests) 13ms
+ ✓ components/content/tiktok-form.test.ts (3 tests) 40ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 8ms
+ ✓ lib/assistant/wire.test.ts (5 tests) 10ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 8ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 203ms
+ ✓ lib/research/sell-to.test.ts (3 tests) 43ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+
+ Test Files  53 passed (53)
+      Tests  827 passed (827)
+   Start at  16:04:18
+   Duration  84.12s (transform 8.71s, setup 0ms, import 43.02s, tests 34.20s, environment 4ms)
+
