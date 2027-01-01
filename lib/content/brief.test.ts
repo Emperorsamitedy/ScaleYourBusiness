@@ -63,6 +63,7 @@ import {
   BRIEF_CAPS,
   BRIEF_TIME,
   briefSchema,
+  heldToStyle,
   BriefError,
   briefCapRefusal,
   briefReadOf,
@@ -385,6 +386,45 @@ describe("D110 — a real idea, and hooks that differ", () => {
     // Nothing to use: none was read, or all of it fades.
     expect(check(said("none", 0), [...SOURCES]).ok).toBe(true);
     expect(check(said("none", 0), moving("Fading")).ok).toBe(true);
+  });
+
+  it("TEDI 160: what the owner picked is built on, or nothing is kept", () => {
+    const sources: BriefSource[] = [
+      ...SOURCES,
+      { id: "M1", kind: "market", ref: "market:x", text: "Seen, read 2026-12-28: a format" },
+      { id: "M2", kind: "market", ref: "market:y", text: "Rising, read 2026-12-28: another" },
+    ];
+    const check = (raw: object) =>
+      checkBrief(raw, sources, BORROWED, [], undefined, [], null, "M1");
+    const said = (source: string, hook: number, why = "") => ({
+      ...valid(),
+      market: { source, hook, why },
+    });
+    // Turning it down, or building on another one, is no answer here.
+    for (const raw of [valid(), said("none", 0, "its holiday is over"), said("M2", 1)])
+      expect(reasonsOf(check(raw)).join()).toMatch(
+        /takes its form from M1, which the owner picked/,
+      );
+    const out = check(said("M1", 2));
+    expect(out.ok && out.brief.hooks[1]!.cites.some((c) => c.id === "M1")).toBe(true);
+    // The only one built on it was dropped for a fault: what is left isn't what they asked for.
+    const four = (fault: object) => {
+      const b = answerFrom(POTTERY_HOOKS.slice(0, 4), POTTERY, IDS);
+      b.hooks[1] = { ...b.hooks[1]!, ...fault };
+      return { ...b, market: { source: "M1", hook: 2, why: "" } };
+    };
+    expect(check(four({})).ok).toBe(true);
+    expect(reasonsOf(check(four({ script: "Too short." }))).join()).toMatch(/M1, which the owner/);
+    // Or for a word they never want said: the other three would pass without it.
+    const word = four({ caption: "Cheap and cheerful. Come and see." });
+    const style = { id: "s", lines: {}, say: [], never_say: ["cheap"], never_show: [] };
+    expect(heldToStyle(check(word), word, style).ok).toBe(true);
+    expect(reasonsOf(heldToStyle(check(word), word, style, "M1"))).toEqual([
+      'hook 2 says "cheap", a word the owner never wants: leave it out',
+    ]);
+    expect(briefSchema(false, ["M1", "M2"], "M1")).toMatchObject({
+      properties: { market: { properties: { source: { enum: ["M1"] } } } },
+    });
   });
 
   it("holds the answer to a shape with every field the check reads", () => {
@@ -791,6 +831,77 @@ describe("TASKS-TEDI 160 — what a brief knows besides the business", () => {
     const before = { ...row.brief };
     delete before["rules"];
     expect(briefReadOf({ ...row, brief: before }).rules).toBe(0);
+  });
+
+  it("builds on what the owner pressed Use this on, and says so when it is gone", async () => {
+    const s = await studio();
+    const item = (id: string, state: "seen" | "fading") => ({
+      id,
+      state,
+      line: `line ${id}`,
+      name: `Form ${id}`,
+      how: `A walk round it, showing the size a photo misses ${id}`,
+      read_on: "2026-12-19",
+    });
+    const asked: (string | null | undefined)[] = [];
+    const write = (market_id: string, llm: BriefLlm, who = s) =>
+      writeBrief({
+        profileId: who.profile_id,
+        accountId: who.account_id,
+        campaign: { market_id },
+        llm,
+        usage: freeUsage,
+        limitLlm: noLimits,
+        market: async (_, __, picked) => {
+          asked.push(picked);
+          return [item("one", "seen"), item("two", "seen"), item("old", "fading")];
+        },
+      });
+    const llm = scriptedLlm([
+      (u) =>
+        JSON.stringify({ ...JSON.parse(goodBrief(u)), market: { source: "M1", hook: 1, why: "" } }),
+    ]);
+    const row = await write("two", llm);
+    expect(asked).toEqual(["two"]);
+    expect(llm.seen[0]).toContain("THE OWNER PICKED M1");
+    expect(llm.seen[0]).toMatch(/\[M1\] Seen, read 2026-12-19: line two\n\[M2\] Seen/);
+    // Nobody said what it is about: it is named after what they picked, and rests on it.
+    expect(row.campaign).toBe("Form two");
+    expect(JSON.stringify(row.brief["hooks"])).toContain("market:two");
+    // Its name may be said; what its line says of it is another's claim, and is refused.
+    const answer = (u: string, caption?: string) => {
+      const b = JSON.parse(goodBrief(u)) as { hooks: { caption: string }[] };
+      if (caption) b.hooks[0]!.caption = caption;
+      return JSON.stringify({ ...b, market: { source: "M1", hook: 1, why: "" } });
+    };
+    const copies = scriptedLlm([
+      (u) => answer(u, "The size a photo misses. Come and see."),
+      (u) => answer(u),
+    ]);
+    await write("two", copies, await studio());
+    expect(copies.seen).toHaveLength(2);
+    expect(copies.seen[1]).toContain(
+      'repeats "the size a photo misses" from a line about the market',
+    );
+    const calls = scriptedLlm([(u) => goodBrief(u)]);
+    for (const gone of ["three", "old"])
+      await expect(write(gone, calls)).rejects.toThrow(/has changed since you picked/);
+    const failed = vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(
+      writeBrief({
+        profileId: s.profile_id,
+        accountId: s.account_id,
+        campaign: { market_id: "two" },
+        llm: calls,
+        usage: freeUsage,
+        limitLlm: noLimits,
+        market: async () => {
+          throw new Error("no market today");
+        },
+      }),
+    ).rejects.toThrow(/couldn't be read just now/);
+    failed.mockRestore();
+    expect(calls.seen).toEqual([]);
   });
 
   it("says how old the niche's ads are", () => {

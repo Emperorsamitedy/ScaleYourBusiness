@@ -35,6 +35,8 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { logSafeError } from "../core/log-safe";
+import { withinRateLimit } from "../core/rate-limit";
 import type { Money } from "../core/money";
 import { presentAmount } from "../i18n/format";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -191,6 +193,52 @@ export class IntakeError extends Error {
     super(message);
     this.name = "IntakeError";
   }
+}
+
+/** How long an owner waits for the interviewer before the list's next question is asked instead. */
+const INTERVIEWER_PATIENCE_MS = 12_000;
+/** After a call that failed, nobody on this server waits for another one for this long. */
+const INTERVIEWER_REST_MS = 60_000;
+let interviewerRestsUntil = 0;
+/**
+ * Each pick is a paid call, and the interview is open to anyone without signing
+ * in: counted per business and for everyone. Past either, the list's order stands.
+ */
+export const PICKS_PER_DAY = 200;
+export const PICKS_ALL_PER_DAY = 800;
+
+/** The interviewer's pick, or null when the list's next question is to be asked: it never stops the interview. */
+async function interviewersPick(
+  args: Parameters<typeof pickNextQuestion>[0],
+): Promise<ApplicableQuestion | null> {
+  // Nobody has said anything yet: there is no answer for a question to follow from.
+  if (args.asked.length === 0 || Date.now() < interviewerRestsUntil) return null;
+  try {
+    if (
+      !(await withinRateLimit(`interviewer:${args.profileId}`, PICKS_PER_DAY, 86_400_000)) ||
+      !(await withinRateLimit("interviewer:all", PICKS_ALL_PER_DAY, 86_400_000))
+    ) {
+      console.warn(JSON.stringify({ event: "interviewer_capped", account_id: args.accountId }));
+      return null;
+    }
+    const picked = await pickNextQuestion({ ...args, patience_ms: INTERVIEWER_PATIENCE_MS });
+    return picked?.question ?? null;
+  } catch (error) {
+    interviewerRestsUntil = Date.now() + INTERVIEWER_REST_MS;
+    console.error(
+      JSON.stringify({
+        event: "interviewer_unavailable",
+        account_id: args.accountId,
+        ...logSafeError(error),
+      }),
+    );
+    return null;
+  }
+}
+
+/** Test hook: a failure in one test rests the interviewer for the next one too. */
+export function wakeInterviewer(): void {
+  interviewerRestsUntil = 0;
 }
 
 export function interviewerMode(): "llm" | "deterministic" {
@@ -1221,13 +1269,15 @@ export async function getIntakeState(
     if (cached) {
       chosen = cached;
     } else {
-      const picked = await pickNextQuestion({
-        accountId,
-        profileId,
-        asked: askedEntries(applicable, view),
-        locale: words.locale,
-      });
-      if (picked) chosen = picked.question;
+      // With no pick, the next question on the list is asked, and kept like a
+      // pick, so reading the screen again doesn't call again for it.
+      chosen =
+        (await interviewersPick({
+          accountId,
+          profileId,
+          asked: askedEntries(applicable, view),
+          locale: words.locale,
+        })) ?? chosen;
     }
   }
   if (!chosen) throw new IntakeError("no candidate despite open tier", 500);
@@ -1238,7 +1288,13 @@ export async function getIntakeState(
         ? rowField
         : await rowFieldOf(profileId, pick.row, applicable, view, currency, words)
       : null;
-  if (!asked && chosen.id !== profileRow?.next_question_id) {
+  // Only what the list could ask next is kept: a question opened by its link is
+  // not, or each reload would put it over the pick and pay for a new one.
+  if (
+    !asked &&
+    chosen.id !== profileRow?.next_question_id &&
+    ordered.some((q) => q.id === chosen.id)
+  ) {
     await db
       .update(businessProfiles)
       .set({ next_question_id: chosen.id })

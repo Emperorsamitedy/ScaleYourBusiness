@@ -1,0 +1,33 @@
+[
+ {
+  "name": "pick",
+  "path": "/studio",
+  "lang": "en",
+  "solo": true,
+  "acts": [
+   {
+    "as": "use",
+    "do": "const b=[...document.querySelectorAll('#st-moving button.st-link')].at(-1); b.click(); await wait(900); return document.activeElement?.outerHTML.slice(0,160)+' | '+document.querySelector('#st-built-on')?.innerText"
+   },
+   {
+    "as": "off",
+    "do": "document.querySelector('#st-built-on button').click(); await wait(500); return String(document.querySelector('#st-built-on'))+' '+document.activeElement?.tagName"
+   }
+  ]
+ },
+ {
+  "name": "pickhu",
+  "path": "/studio",
+  "lang": "hu-HU",
+  "solo": true,
+  "widths": [
+   375
+  ],
+  "acts": [
+   {
+    "as": "use",
+    "do": "const b=[...document.querySelectorAll('#st-moving button.st-link')].at(-1); b.click(); await wait(900); return document.activeElement?.outerHTML.slice(0,160)+' | '+document.querySelector('#st-built-on')?.innerText"
+   }
+  ]
+ }
+]
