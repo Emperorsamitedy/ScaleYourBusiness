@@ -1158,7 +1158,7 @@ export function ContentScreen() {
                   }}
                 />
               )}
-              {open.status === "failed" && open.last_error && (
+              {open.status === "failed" && open.last_error && !open.practised && (
                 <p className="ct-why">
                   <span className="word alarm">{tr("state.failed")}</span> {open.last_error}
                 </p>

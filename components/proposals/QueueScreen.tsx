@@ -49,6 +49,7 @@ import {
   adFacts,
   effectSpan,
   type Decision,
+  type PostOutlook,
   type ReasonChip,
   type Stamp,
   activeChip,
@@ -182,6 +183,8 @@ interface Queue {
   business?: string | null;
   facts?: Record<string, BasisInput>;
   disagreements?: Disagreement[];
+  /** TASKS-TEDI 182: the posts that won't go out once approved, and why. */
+  outlook?: Record<string, PostOutlook>;
 }
 
 interface DecideResult {
@@ -1187,7 +1190,14 @@ export function QueueScreen() {
           {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
-            {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
+            {approvalNote({
+              runAt,
+              outlook: q.outlook?.[p.id],
+              sending: p.action.detail?.sending,
+              tr,
+              locale,
+              qw,
+            })}
             {halted && ` ${t("decide.halted")}`}
           </p>
           {decideWhy && (
@@ -1369,7 +1379,14 @@ export function QueueScreen() {
           {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
-            {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
+            {approvalNote({
+              runAt,
+              outlook: q.outlook?.[p.id],
+              sending: p.action.detail?.sending,
+              tr,
+              locale,
+              qw,
+            })}
             {halted && ` ${t("decide.halted")}`}
           </p>
           {decideWhy && (
