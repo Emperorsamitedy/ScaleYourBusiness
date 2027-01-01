@@ -11,7 +11,14 @@ import { MAX_OWN_WORDS, tidyWords } from "../../lib/core/enum-value";
 import type { OwnStep } from "../../lib/intake/own-answer";
 import { UNSURE, afterReading, ownStep, unsureOffer } from "../../lib/intake/own-answer";
 import type { OwnRead } from "../intake/understand";
-import { offerOf, ownOutcome, ownReadFrom, understand, unreadWords } from "../intake/understand";
+import {
+  offerOf,
+  ownOutcome,
+  ownReadFrom,
+  understand,
+  unreadWords,
+  withNearest,
+} from "../intake/understand";
 import { useTr } from "../sheet/useTr";
 import type { Choice } from "./interview-model";
 import { withOwnWords } from "./interview-model";
@@ -31,6 +38,7 @@ export function OwnChoice({
   onLookUp,
   onNothing,
   onAnswer,
+  boxRef,
 }: {
   type: "single_select" | "multi_select" | "boolean";
   choices: readonly Choice[];
@@ -53,6 +61,8 @@ export function OwnChoice({
   /** Next on nothing, or on words that say nothing: the hint to show, or null. */
   onNothing: () => string | null;
   onAnswer: (wire: unknown, said: string) => void;
+  /** The box itself: pressing "Other" leads here. */
+  boxRef?: React.Ref<HTMLInputElement>;
 }) {
   const { tr: it, locale } = useTr("intake");
   const [text, setText] = useState("");
@@ -79,7 +89,7 @@ export function OwnChoice({
 
   const send = (ids: readonly string[], words: string | null): void => {
     const sent = withOwnWords(several, choices, ids, words);
-    onAnswer(sent.wire, sent.said);
+    onAnswer(withNearest(asks.questionId, asks.field, sent.wire), sent.said);
   };
 
   const change = (next: string): void => {
@@ -155,6 +165,7 @@ export function OwnChoice({
         }}
       >
         <input
+          ref={boxRef}
           className="lxi-field"
           type="text"
           autoComplete="off"

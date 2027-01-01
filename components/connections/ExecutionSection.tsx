@@ -51,7 +51,7 @@ import { Refusal, WriteRefusal } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { CnTr } from "./words";
-import { connectedLine, percent, storedDay } from "./words";
+import { joinSentences, percent, storedDay } from "./words";
 import { ADS_TIER_FIGURES, accessWords, tierNote, tierWords } from "./write-words";
 
 interface ConsentEntry {
@@ -83,10 +83,6 @@ export interface ExecProvider {
   confirm_phrase: string | null;
   credential_fields: Field[];
   own_app_steps: string[];
-  /** Whether what the owner approves here is carried out today; false when something holds it. */
-  goes_ahead: boolean;
-  /** Why approved posts aren't sent, in the reader's words; only on the card that posts. */
-  held: string | null;
 }
 
 export interface ExecConnection {
@@ -482,12 +478,7 @@ function MetaPicker({
         return;
       }
       await onDone(
-        connectedLine(
-          t("pick.connected", { label }),
-          tc(nowKey(ownAppId(card))),
-          provider.goes_ahead,
-          locale,
-        ),
+        joinSentences([t("pick.connected", { label }), tc(nowKey(ownAppId(card)))], locale),
       );
     } catch {
       setError(t("unreachable"));
@@ -658,9 +649,7 @@ function ConsentForm({
       }
       setValues({});
       setTyped("");
-      await onDone(
-        connectedLine(t("connected", { label }), tc(nowKey(id)), provider.goes_ahead, locale),
-      );
+      await onDone(joinSentences([t("connected", { label }), tc(nowKey(id))], locale));
     } catch {
       setError(t("unreachable"));
     } finally {
@@ -939,7 +928,6 @@ export function ExecutionSection({
                 }}
               />
             )}
-            {c?.status === "connected" && p.held && <p className="cn-note">{p.held}</p>}
             {grantable && picking && (
               <MetaPicker
                 provider={p}

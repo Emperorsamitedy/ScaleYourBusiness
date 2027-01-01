@@ -34,12 +34,6 @@ vi.mock("../assistant/name-store", () => ({
 vi.mock("../profile/factsheet", () => ({
   buildFactSheet: async () => ({ snapshot_id: "s", sections: [], entities: [] }),
 }));
-// The TikTok posts whose owner must see them first (lib/content/tiktok-publish).
-const toSee = vi.hoisted(() => ({ now: async (): Promise<Record<string, object>> => ({}) }));
-vi.mock("../content/tiktok-publish", async (original) => ({
-  ...(await original<object>()),
-  tiktokSeen: () => toSee.now(),
-}));
 vi.mock("../mode/service", () => ({ modeInForce: async () => null }));
 // The live email runner, with its module behind it: written is not sent.
 const email = { body: "Hello Anna, is the quote still useful?", disclosure: "" };
@@ -235,7 +229,6 @@ const INSIDE = ACTION_RUNNERS.filter(
 
 beforeEach(() => {
   sent.length = 0;
-  toSee.now = async () => ({});
 });
 
 describe("with the showing on", () => {
@@ -410,33 +403,5 @@ describe("a customer's words", () => {
 
   it("the check itself finds a second user when there is one", () => {
     expect(using("roleAllows").length).toBeGreaterThan(1);
-  });
-});
-
-describe("a TikTok post sent through the service, with the showing off", () => {
-  const off = () => world({ lexShowsOn: async () => false });
-
-  it("waits for the press: TikTok is told its owner saw it", async () => {
-    toSee.now = async () => ({ "p-1": {} });
-    const w = off();
-    const out = await ask(w, SENTENCES.publish_post);
-    expect(w.approved).toEqual([]);
-    expect(sent).toEqual([]);
-    expect(w.kept).toEqual([
-      expect.objectContaining({ runner: "publish_post", status: "prepared" }),
-    ]);
-    expect(out.showing[0]!.state).toBe("waiting");
-  });
-
-  it("every other post still goes on the words; one that can't be read waits", async () => {
-    const other = off();
-    await ask(other, SENTENCES.publish_post);
-    expect(other.approved).toEqual(["p-1"]);
-    toSee.now = async () => {
-      throw new Error("the connection dropped");
-    };
-    const unread = off();
-    await ask(unread, SENTENCES.publish_post);
-    expect(unread.approved).toEqual([]);
   });
 });

@@ -29,6 +29,7 @@ import type { AreaRecord, IntakeUnlock, RecordFact } from "@/lib/intake/types";
 import { basisOf } from "../report/basis";
 import { areaName, basisWord, changeable, factLabel, factValue, sourceWord } from "./record";
 import { InPlaceLink } from "../ui/InPlaceLink";
+import { NearestLine } from "./Nearest";
 import { useIntakeWords } from "./words";
 
 function ChangeRow({
@@ -107,6 +108,7 @@ export function RecordSheet({
   flagged,
   onReopen,
   onAsk,
+  onNearest,
 }: {
   area: AreaRecord;
   unlocks: readonly IntakeUnlock[];
@@ -116,6 +118,8 @@ export function RecordSheet({
   flagged: ReadonlySet<string>;
   onReopen: (questionId: string, reason: string) => void;
   onAsk: (questionId: string) => void;
+  /** They said what an answer in their own words is closest to. */
+  onNearest: () => void;
 }) {
   const [open, setOpen] = useState<string | null>(null);
   const t = useTranslations("intake.record");
@@ -191,6 +195,14 @@ export function RecordSheet({
                     )}
                   </span>
                 </div>
+                {fact.nearest && (
+                  <NearestLine
+                    key={`${fact.nearest.text}:${fact.nearest.basis}`}
+                    nearest={fact.nearest}
+                    readOnly={fact.can_change !== true}
+                    onSaid={onNearest}
+                  />
+                )}
                 {isOpen && canChange && (
                   <ul className="ix-change-wrap">
                     <ChangeRow

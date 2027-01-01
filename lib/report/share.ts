@@ -33,6 +33,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { decisionLog, diagnosisReports, reportShares } from "../../db/schema";
 import { secretMatches } from "../core/secret-compare";
+import { besideWhich } from "../core/own-words";
 import type { FactHistory } from "../profile/factsheet";
 import { reportForProfile } from "./service";
 import type { ReportView } from "./service";
@@ -362,6 +363,15 @@ export interface SharedReport {
   shared_at: string;
 }
 
+/**
+ * Pure: whether a fact is the owner's own writing and not an option they
+ * picked. It can hold a partner's trouble or a supplier's phone number, and was
+ * written for ScaleX, so a shared link leaves it out. What it is nearest to
+ * isn't put in its place either: that isn't what they said.
+ */
+const inOwnWords = (key: string, f: { in_words?: true; choice?: unknown }): boolean =>
+  f.in_words === true || f.choice !== undefined || besideWhich(key) !== null;
+
 /** Every string in a value, however deep — what the report itself refers to. */
 function stringsIn(value: unknown, out: Set<string>): void {
   if (typeof value === "string") out.add(value);
@@ -402,14 +412,15 @@ export function sharedView(report: ReportView, sharedAt: string): SharedReport {
 
   const factMap: ReportView["fact_map"] = {};
   for (const [key, fact] of Object.entries(report.fact_map)) {
-    // Words written for the owner's own list can hold a supplier's phone number or prices.
-    if (visible(key) && !fact.in_words) factMap[key] = fact;
+    if (visible(key) && !inOwnWords(key, fact)) factMap[key] = fact;
   }
   const cutoff = new Date(sharedAt).getTime();
   const history: FactHistory = {};
   for (const [key, lines] of Object.entries(report.history)) {
     if (!visible(key)) continue;
-    const kept = lines.filter((h) => !h.in_words && new Date(h.superseded_at).getTime() <= cutoff);
+    const kept = lines.filter(
+      (h) => !inOwnWords(key, h) && new Date(h.superseded_at).getTime() <= cutoff,
+    );
     if (kept.length > 0) history[key] = kept;
   }
 

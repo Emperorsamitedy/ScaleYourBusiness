@@ -22,6 +22,7 @@ import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
 import { FROM_EARLIER_METHOD } from "../../lib/intake/leftover/types";
+import type { NearestShown } from "../../lib/intake/nearest-view";
 import type { FoundCheck } from "../../lib/intake/types";
 import { unnamedKind } from "../../lib/intake/unnamed-row";
 import type { QuestionCounts } from "../../lib/profile/open-questions";
@@ -43,6 +44,8 @@ export const ENGLISH_FS = (): FsWords => ({
 /* ── the API's shapes (lib/profile/factsheet.ts) ── */
 
 export interface FactRow extends BasisInput {
+  /** What the owner's own words are closest to on the list, shown under them (data-model §3.4). */
+  nearest?: NearestShown;
   key: string;
   value: string | null;
   status: string;

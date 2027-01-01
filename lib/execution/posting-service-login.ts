@@ -1,9 +1,9 @@
-// Signing in to Instagram, a Facebook Page and TikTok through the posting service —
+// Signing in to Instagram and a Facebook Page through the posting service —
 // TASKS-TEDI 144, rule 13.
 //
 // Permission to post is its own consent, one per platform, in the store every
 // other write consent is in (connectForExecution, the decision log). What is
-// different is who holds the platform's token: the service does. ScaleX keeps ids.
+// different is who holds Meta's token: the service does. ScaleX keeps ids.
 //
 //   1. start: the owner types the word on ScaleX's screen. The business's own
 //      profile at the service is found or made, a sign-in is opened there for
@@ -23,7 +23,7 @@
 //      service keeps its window open for hours, so one can end after ScaleX
 //      stopped waiting for it.
 //
-// The platform's window is opened by the service, so the app named in it is the
+// Meta's window is opened by the service, so the app named in it is the
 // service's. The key, and who the team is there, never reach a screen or a log.
 
 import { createHash, createHmac, randomBytes } from "node:crypto";
@@ -35,8 +35,12 @@ import { logSafeError } from "../core/log-safe";
 import { clearMark, marksUnder, setMark } from "../core/marks";
 import { secretMatches } from "../core/secret-compare";
 import type { PostingServiceEnv } from "../env";
-import { appUrl, postingServiceEnv, postingServiceOpenToEveryone } from "../env";
-import type { AppLocale } from "../i18n/locales";
+import {
+  appUrl,
+  postingServiceEnv,
+  postingServiceOpenToEveryone,
+  sessionDRealWritesOn,
+} from "../env";
 import { accountHasTestStore } from "../ladder/test-store";
 import type {
   PostingServiceClient,
@@ -80,10 +84,10 @@ export const STATE_PARAM = "sx_state";
 /** Long enough to find a password and pick a Page, no longer. */
 export const POSTING_SERVICE_TTL_MS = 30 * 60 * 1000;
 
-export const SERVICE_PLATFORMS: readonly ServicePlatform[] = ["instagram", "facebook", "tiktok"];
+export const SERVICE_PLATFORMS: readonly ServicePlatform[] = ["instagram", "facebook"];
 
 export function isServicePlatform(v: unknown): v is ServicePlatform {
-  return v === "instagram" || v === "facebook" || v === "tiktok";
+  return v === "instagram" || v === "facebook";
 }
 
 /** Why a sign-in came back without connecting: a closed set the address may carry. */
@@ -95,7 +99,7 @@ export const POSTING_SERVICE_REASONS = [
   /** The word typed wasn't the one asked for. */
   "word",
   "already_connected",
-  /** The business's own Meta, Instagram or TikTok sign-in already posts there. */
+  /** The business's own Meta or Instagram sign-in already posts there. */
   "own_sign_in",
   /** Expired, used already, or another browser's. */
   "start_again",
@@ -109,8 +113,6 @@ export const POSTING_SERVICE_REASONS = [
   "permissions",
   /** Signed in again, but to another account than the one that is connected. */
   "other_account",
-  /** ScaleX's sign-in there isn't open to this business. */
-  "not_open",
   /** The platform or the service didn't connect the account. */
   "refused",
   /** The service's plan, bill or key: only ScaleX's team can put it right. */
@@ -332,10 +334,9 @@ export function reasonFor(error: unknown): PostingServiceReason {
   return "internal";
 }
 
-/** The business's own Meta, Instagram or TikTok sign-in posts there: it always comes first. */
+/** The business's own Meta or Instagram sign-in posts there: it always comes first. */
 export async function hasOwnSignIn(accountId: string, platform: ServicePlatform): Promise<boolean> {
-  const { instagramLoginAssets, metaAssets, tiktokAssets } = await import("../content/publish");
-  if (platform === "tiktok") return (await tiktokAssets(accountId).catch(() => null)) !== null;
+  const { instagramLoginAssets, metaAssets } = await import("../content/publish");
   const meta = await metaAssets(accountId).catch(() => null);
   if (platform === "facebook") return meta !== null;
   if (meta !== null && meta.ig_user_id !== null) return true;
@@ -397,7 +398,7 @@ async function openSignIn(args: {
   const now = args.now ?? new Date();
   if (!(await postingServiceOpenFor(accountId))) {
     log("posting_service_start", accountId, { platform, outcome: "closed" });
-    throw new PostingServiceLoginError("not_open", 403);
+    throw new PostingServiceLoginError("refused", 403);
   }
   if (typeof args.confirmation !== "string" || !consentWordMatches(args.confirmation)) {
     log("posting_service_start", accountId, { platform, outcome: "word" });
@@ -496,12 +497,6 @@ export function areasMatch(areas: readonly string[] | null, portfolio: boolean):
   );
 }
 
-/** Pure: the service's list of what was refused names something posting needs. Comments, messages and ads aren't. */
-export function neededRefused(missing: string | null): boolean {
-  const refused = (missing ?? "").toLowerCase().split(/[\s,]+/);
-  return POSTING_SERVICE_AREAS.some((a) => refused.includes(a));
-}
-
 /** The consent's own scope names, from the areas the sign-in was opened for. */
 function scopesOf(provider: PostingServiceProviderId): string[] {
   const spec = EXECUTION_SCOPE_REGISTRY[provider];
@@ -540,13 +535,7 @@ function consentHash(p: {
 export async function completePostingServiceLogin(args: {
   accountId: string | null;
   userId: string | null;
-  query: {
-    state: string | null;
-    error: string | null;
-    missing_permissions: string | null;
-    /** The platform's own word beside a refusal. It only picks the sentence. */
-    platform_error?: string | null;
-  };
+  query: { state: string | null; error: string | null; missing_permissions: string | null };
   nonceCookie: string | null | undefined;
   /** False = this person may not give the permission: the press is spent and connects nothing. */
   mayGrant?: boolean;
@@ -583,17 +572,7 @@ export async function completePostingServiceLogin(args: {
     const read = await client.connectionRead(claimed.target.connection_id);
     if (read.status !== "connected") {
       const code = read.error_code ?? args.query.error;
-      // TikTok turned the sign-in down without saying why: nobody cancelled, so "try again".
-      if (
-        platform === "tiktok" &&
-        code === "oauth_denied" &&
-        args.query.platform_error === "server_error"
-      ) {
-        throw new PostingServiceLoginError("later", 502);
-      }
       if (code === "oauth_denied") return done({ kind: "cancelled", platform });
-      // Something on TikTok's list was left unticked.
-      if (code === "missing_tiktok_permissions") throw new PostingServiceLoginError("permissions");
       if (code === "no_facebook_pages") throw new PostingServiceLoginError("no_pages");
       if (code === "payment_required" || code === "usage_limit_reached") {
         await tellTeam(accountId, { status: 402, code, request: "connection_read" }, now);
@@ -614,7 +593,7 @@ export async function completePostingServiceLogin(args: {
       platform,
       target: claimed.target,
       read,
-      partly_refused: neededRefused(args.query.missing_permissions),
+      partly_refused: args.query.missing_permissions !== null,
       client,
     });
     await teamTroubleOver().catch((error: unknown) =>
@@ -998,13 +977,11 @@ export async function removeLeftovers(
 
 /* ── what the screens read ─────────────────────────────────────────── */
 
-const CARD_NAME = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } as const;
-
 /** One platform's card. Codes and data only: the screen has the words. */
 export interface PostingCard {
   platform: ServicePlatform;
   /** The platform's own name, the same in every language. */
-  name: "Instagram" | "Facebook" | "TikTok";
+  name: "Instagram" | "Facebook";
   /**
    * not_connected   nothing posts there yet
    * connected       posts can go out, by `route`
@@ -1014,8 +991,8 @@ export interface PostingCard {
    */
   state: "not_connected" | "connected" | "sign_in_again" | "not_working";
   /**
-   * The connection a post takes. "own" is the business's own Meta, Instagram
-   * or TikTok sign-in, which always comes first; "service" is this one. Null = neither.
+   * The connection a post takes. "own" is the business's own Meta or Instagram
+   * sign-in, which always comes first; "service" is this one. Null = neither.
    */
   route: "own" | "service" | null;
   /** Whose account it is, as far as ScaleX was told. Null when nothing is connected. */
@@ -1034,8 +1011,6 @@ export interface PostingCard {
   can_take_down: boolean;
   /** Beside the business's own sign-in: what disconnecting this one would end. */
   leftover?: { waiting: number; can_come_down: number } | null;
-  /** Why posts approved for it aren't sent today, in the reader's words; null when they go out. */
-  held?: string | null;
   /** The permission asked for, line by line, from the consent registry. */
   consent: { scope: string; why: string }[];
 }
@@ -1044,6 +1019,8 @@ export interface PostingServiceView {
   cards: PostingCard[];
   /** The word to type, in English; consentWord(locale) has it in the reader's language. */
   confirm_word: string;
+  /** False = approved posts wait: posting for real is switched off on this server. */
+  real_posting_on: boolean;
 }
 
 /**
@@ -1052,14 +1029,9 @@ export interface PostingServiceView {
  * or its key isn't set. A connection that is held always has its card, so it
  * can always be disconnected.
  */
-export async function postingServiceView(
-  accountId: string,
-  /** The business on screen and its reader's language: without them no card says what holds its posts. */
-  reader: { profileId: string; locale: AppLocale } | null = null,
-): Promise<PostingServiceView | null> {
-  // Without the key, or closed to this business, nobody can sign in here.
-  const usable = postingServiceEnv() !== null && (await postingServiceOpenFor(accountId));
-  if (!usable) {
+export async function postingServiceView(accountId: string): Promise<PostingServiceView | null> {
+  const usable = postingServiceEnv() !== null;
+  if (!(await postingServiceOpenFor(accountId))) {
     const held = await Promise.all(
       SERVICE_PLATFORMS.map((p) => activeExecutionConnection(accountId, SERVICE_PROVIDER[p])),
     );
@@ -1069,7 +1041,7 @@ export async function postingServiceView(
   for (const platform of SERVICE_PLATFORMS) {
     const provider = SERVICE_PROVIDER[platform];
     const row = await activeExecutionConnection(accountId, provider);
-    // Nothing new is offered then: only what is held has a card, to disconnect it.
+    // Without the key nothing new is offered: only what is held has a card.
     if (!usable && row === null) continue;
     const own = await hasOwnSignIn(accountId, platform);
     const held = heldIds(row);
@@ -1078,14 +1050,14 @@ export async function postingServiceView(
       ? "connected"
       : row === null
         ? "not_connected"
-        : postingServiceEnv() === null || (paused && !usable)
+        : !usable
           ? "not_working"
           : paused
             ? "sign_in_again"
             : "connected";
     cards.push({
       platform,
-      name: CARD_NAME[platform],
+      name: platform === "instagram" ? "Instagram" : "Facebook",
       state,
       route: own ? "own" : state === "connected" ? "service" : null,
       as:
@@ -1097,7 +1069,7 @@ export async function postingServiceView(
       connection_id: row?.id ?? null,
       connected_at: row?.created_at ?? null,
       ...(row === null ? NO_READBACK : await readOf(row.id)),
-      // Where a new sign-in can't be made, none is asked for.
+      // Without the key a new sign-in wouldn't help, so none is asked for.
       trouble: state === "sign_in_again" && row !== null ? row.last_error : null,
       next:
         state === "sign_in_again"
@@ -1107,29 +1079,16 @@ export async function postingServiceView(
             : "none",
       can_take_down: EXECUTION_SCOPE_REGISTRY[provider].operations.every((o) => o.reversible),
       leftover: own && row !== null ? await leftoverPosts(accountId, platform) : null,
-      held:
-        reader && state === "connected" && !own
-          ? await heldWords(accountId, provider, reader)
-          : null,
       consent: EXECUTION_SCOPE_REGISTRY[provider].consent.map((c) => ({
         scope: c.scope,
         why: c.why,
       })),
     });
   }
-  return { cards, confirm_word: CONSENT_WORD };
+  return { cards, confirm_word: CONSENT_WORD, real_posting_on: sessionDRealWritesOn() };
 }
 
 const readOf = async (id: string) => (await lastReadbacks([id])).get(id) ?? NO_READBACK;
-/** What holds this business's approved posts there today (TASKS-TEDI 182), or null. */
-async function heldWords(
-  accountId: string,
-  provider: PostingServiceProviderId,
-  reader: { profileId: string; locale: AppLocale },
-): Promise<string | null> {
-  const { postsHeld } = await import("./outlook");
-  return postsHeld({ profileId: reader.profileId, accountId, capability: provider }, reader.locale);
-}
 async function leftoverPosts(
   accountId: string,
   platform: ServicePlatform,
@@ -1138,20 +1097,9 @@ async function leftoverPosts(
   return leftoverPostsOf(accountId, platform);
 }
 
-/** The own sign-in's name, where its credential holds one (Instagram's and TikTok's do). */
+/** The own sign-in's handle, where its credential holds one (Instagram's does). */
 async function ownName(accountId: string, platform: ServicePlatform): Promise<PostingCard["as"]> {
   const nobody = { name: null, handle: null, url: null };
-  if (platform === "tiktok") {
-    const { TIKTOK_PROVIDER, parseTikTokCredential } = await import("./providers/tiktok");
-    const row = await activeExecutionConnection(accountId, TIKTOK_PROVIDER);
-    if (!row || row.status !== "connected") return nobody;
-    try {
-      const { nickname, username } = parseTikTokCredential(executionSecret(row));
-      return { ...nobody, name: nickname, handle: username };
-    } catch {
-      return nobody;
-    }
-  }
   if (platform !== "instagram") return nobody;
   const { INSTAGRAM_PROVIDER, parseInstagramCredential } = await import("./providers/instagram");
   const row = await activeExecutionConnection(accountId, INSTAGRAM_PROVIDER);

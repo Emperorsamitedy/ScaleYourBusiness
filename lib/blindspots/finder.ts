@@ -37,6 +37,7 @@ import type { LlmCallRecord } from "../llm/cost-log";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { ownerLanguageLine, withLanguage } from "../llm/language";
 import { ownerLanguage } from "../llm/language-of";
+import { loadFactWords } from "../bank/words";
 import type { AppLocale } from "../i18n/locales";
 import { num } from "../../components/sheet/num";
 import type { Words } from "../i18n/request-words";
@@ -49,7 +50,7 @@ import {
   BUSINESS_TYPE_KEY,
   SITE_CHECKS_KEY,
   checkLabel,
-  checksFor,
+  readCheckPlan,
 } from "./checks";
 import type { CodeDemand, Demand } from "./demand";
 import { readDemand } from "./demand";
@@ -170,6 +171,12 @@ export function rankBlindspots(
     demand: Map<string, CodeDemand>;
     competitorShows: Map<string, number>;
     competitorsChecked: number;
+    /**
+     * Looked for only because of the kind the owner's words are nearest to
+     * (checks.ts), which nobody confirmed: listed when this business's own
+     * customers asked for it, and the line says why it was looked for.
+     */
+    soft?: { codes: readonly string[]; kind: string; words: string };
   },
   w: Words = ENGLISH(),
 ): { blindspots: Blindspot[]; hard_to_find: BlindspotReport["hard_to_find"] } {
@@ -191,9 +198,12 @@ export function rankBlindspots(
       }
       continue;
     }
-    if (args.shown === null) continue; // the site wasn't checked: no claim either way
+    // The site wasn't checked, or not for this (the kind changed since): no claim either way.
+    if (args.shown === null || !Object.hasOwn(args.shown, code)) continue;
     const sources = sourcesOf(d, showing);
-    if (sources === 0) continue;
+    const soft = args.soft?.codes.includes(code) ? args.soft : null;
+    if (sources === 0 || (soft && sourcesOf(d, 0) === 0)) continue;
+    const arithmetic = arithmeticOf(d, showing, args.competitorsChecked, w);
     blindspots.push({
       code,
       label: checkLabel(code, w.tr),
@@ -201,7 +211,9 @@ export function rankBlindspots(
       competitors_showing: showing,
       competitors_checked: args.competitorsChecked,
       sources,
-      arithmetic: arithmeticOf(d, showing, args.competitorsChecked, w),
+      arithmetic: soft
+        ? `${arithmetic}. ${w.tr("arithmetic.nearest", { kind: soft.kind, words: soft.words })}`
+        : arithmetic,
       fix: fixWords(code, w),
     });
   }
@@ -220,13 +232,6 @@ export function rankBlindspots(
   return { blindspots, hard_to_find: hard };
 }
 
-async function businessTypeOf(profileId: string): Promise<string | null> {
-  const type = await readCurrentField<{ code?: string } | string>(profileId, BUSINESS_TYPE_KEY);
-  return typeof type?.value === "string"
-    ? type.value
-    : ((type?.value as { code?: string } | null)?.code ?? null);
-}
-
 /** The blindspot report from what is stored today, in `w`'s language. No model call, no fetch. */
 export async function buildBlindspots(
   profileId: string,
@@ -236,7 +241,13 @@ export async function buildBlindspots(
   const to = shiftDay(now.toISOString().slice(0, 10), -1);
   const from = shiftDay(to, -(FINDER.window_days - 1));
   const site = (await readCurrentField<SiteChecks>(profileId, SITE_CHECKS_KEY))?.value ?? null;
-  const codes = checksFor(site?.business_type ?? (await businessTypeOf(profileId)));
+  // The answer as it is now: a site read before it changed says nothing about what is new in it.
+  const { codes, soft, kind } = await readCheckPlan(profileId);
+  const kindLabel =
+    soft.length > 0 && kind
+      ? ((await loadFactWords(w.locale)).value(BUSINESS_TYPE_KEY, kind.code) ??
+        kind.code.replace(/_/g, " "))
+      : "";
   const demand = await readDemand(profileId, codes, from, to);
 
   const rows = await db
@@ -264,6 +275,9 @@ export async function buildBlindspots(
       demand: demand.by_code,
       competitorShows,
       competitorsChecked: checked,
+      ...(kind?.words && soft.length > 0
+        ? { soft: { codes: soft, kind: kindLabel, words: kind.words } }
+        : {}),
     },
     w,
   );
@@ -426,13 +440,7 @@ export async function groupDemandTopics(
   }
   const to = shiftDay(now.toISOString().slice(0, 10), -1);
   const from = shiftDay(to, -(FINDER.window_days - 1));
-  const site = (await readCurrentField<SiteChecks>(profileId, SITE_CHECKS_KEY))?.value ?? null;
-  const demand = await readDemand(
-    profileId,
-    checksFor(site?.business_type ?? (await businessTypeOf(profileId))),
-    from,
-    to,
-  );
+  const demand = await readDemand(profileId, (await readCheckPlan(profileId)).codes, from, to);
   const items = demand.unmatched
     .filter((u): u is { source: "site" | "google"; text: string; count: number } => u.text !== null)
     .slice(0, FINDER.group_max_items);

@@ -43,7 +43,6 @@ export const POINTS: Readonly<Record<ConnectId, Readonly<Partial<Record<FixPoint
   // A personal account is asked to change while signing in, so that is its written step.
   instagram_service: { account: "sign_in", sign_in: "sign_in", permissions: "allow" },
   facebook_service: { sign_in: "sign_in", permissions: "allow" },
-  tiktok_service: { sign_in: "sign_in", permissions: "allow" },
   tiktok_publish: { sign_in: "sign_in", permissions: "allow" },
   tiktok_ads: { sign_in: "sign_in", permissions: "allow" },
   google_ads: { sign_in: "sign_in", permissions: "allow" },

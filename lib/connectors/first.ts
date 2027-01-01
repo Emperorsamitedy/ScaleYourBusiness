@@ -3,11 +3,9 @@
 // kind learns the most from. A table, no model. The connections screen lists
 // what isn't connected yet in this order, with its first few on top.
 
-import { and, eq, inArray, isNull } from "drizzle-orm";
-import { db } from "../../db";
-import { fieldRecords } from "../../db/schema";
 import { TYPE_KEY } from "../benchmarks/load";
-import { enumCode } from "../core/enum-value";
+import { kindFor } from "../core/own-words";
+import { readChoices } from "../profile/choices";
 import type { NamedPlatform } from "./named-tools";
 import { readWanted } from "./wanted-read";
 
@@ -102,23 +100,13 @@ export async function connectFirst(
 ): Promise<ListedPlatform[]> {
   if (profileId === null) return connectOrder(null, []);
   try {
-    const [types, named] = await Promise.all([
-      db
-        .select({ value: fieldRecords.value })
-        .from(fieldRecords)
-        .where(
-          and(
-            eq(fieldRecords.profile_id, profileId),
-            eq(fieldRecords.field_key, TYPE_KEY),
-            isNull(fieldRecords.superseded_at),
-            inArray(fieldRecords.status, ["answered", "inferred"]),
-          ),
-        )
-        .limit(1),
+    const [facts, named] = await Promise.all([
+      readChoices(profileId, [TYPE_KEY]),
       readWanted(accountId, profileId),
     ]);
     return connectOrder(
-      enumCode(types[0]?.value),
+      // An order is all it decides, so the nearest to their own words will do.
+      kindFor(TYPE_KEY, facts)?.code ?? null,
       named.filter((n) => n.state !== "not_needed").map((n) => n.id),
     );
   } catch (error) {

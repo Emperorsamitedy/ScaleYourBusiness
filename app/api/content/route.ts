@@ -28,9 +28,6 @@ import { db } from "../../../db";
 import { proposals } from "../../../db/schema";
 import { sessionDRealWritesOn } from "../../../lib/env";
 import { ExecutionRefused } from "../../../lib/execution/engine";
-import { holdWords, postHolds } from "../../../lib/execution/outlook";
-import { practisedOf } from "../../../lib/execution/practice";
-import { PRACTICE_RUN } from "../../../lib/execution/practice-words";
 import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
@@ -55,7 +52,6 @@ import { PLATFORMS } from "../../../lib/connectors/named-tools";
 import { evidenceWords } from "../../../lib/content/source-words";
 import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
-import type { AppLocale } from "../../../lib/i18n/locales";
 import { trFor } from "../../../lib/i18n/server-tr";
 import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
@@ -107,55 +103,6 @@ function onError(error: unknown, say: Say = (text) => text): NextResponse {
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
-/**
- * TASKS-TEDI 182: per approved post, why it won't go out as things stand, or
- * that it was only a practice run. One extra line: a read that fails is
- * logged, and the post shows what it showed before.
- */
-async function postOutlook(
-  accountId: string,
-  items: Awaited<ReturnType<typeof contentQueue>>,
-  locale: AppLocale,
-  say: Say,
-): Promise<Map<string, { held: string; practised: boolean }>> {
-  const out = new Map<string, { held: string; practised: boolean }>();
-  const waiting = items.filter(
-    (i) => i.publish_proposal_id !== null && (i.status === "queued" || i.status === "failed"),
-  );
-  if (waiting.length === 0) return out;
-  try {
-    const ids = waiting.map((i) => i.publish_proposal_id as string);
-    const [practised, rows] = await Promise.all([
-      practisedOf(ids),
-      db.select().from(proposals).where(inArray(proposals.id, ids)),
-    ]);
-    const holds = await postHolds(
-      accountId,
-      rows.filter((p) => p.status === "approved" && !practised.has(p.id)),
-      "due",
-    );
-    const tr = trFor(locale, "outlookWords");
-    for (const i of waiting) {
-      const id = i.publish_proposal_id as string;
-      const hold = holds.get(id);
-      if (practised.has(id)) out.set(i.id, { held: say(PRACTICE_RUN), practised: true });
-      else if (i.status === "queued" && hold) {
-        const held = tr("approved", { why: holdWords(hold, tr, locale) });
-        out.set(i.id, { held, practised: false });
-      }
-    }
-  } catch (error) {
-    console.error(
-      JSON.stringify({
-        event: "post_outlook_failed",
-        account_id: accountId,
-        ...logSafeError(error),
-      }),
-    );
-  }
-  return out;
-}
-
 function isShotListAction(action: unknown): boolean {
   const shots = (action as { detail?: { shots?: unknown } } | null)?.detail?.shots;
   return Array.isArray(shots) && shots.length > 0;
@@ -192,7 +139,6 @@ export async function GET(): Promise<NextResponse> {
     }
     const canWithdraw = await withdrawable(profileId);
     const ads = await adItemStates(profileId, items);
-    const outlook = await postOutlook(access.account_id, items, locale, say);
     return NextResponse.json({
       // Why a post failed or waits is stored in English and said in the reader's language here.
       items: items.map((i) => ({
@@ -200,8 +146,6 @@ export async function GET(): Promise<NextResponse> {
         last_error: i.last_error === null ? null : say(i.last_error),
         // False = its run kept no undo, so Withdraw isn't offered (a published post only).
         can_withdraw: canWithdraw.has(i.id),
-        // TASKS-TEDI 182: what really happens at its time, when that isn't "it goes out".
-        ...outlook.get(i.id),
       })),
       // D110: per drafted shot list, what to film and what the cutting room starts with.
       film: await filmSheets(profileId, items),

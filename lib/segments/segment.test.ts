@@ -22,7 +22,7 @@ import { bootstrapIntake } from "../intake/service";
 import { authorize, setStation, stationOf } from "../ladder/ladder";
 import { writeField } from "../profile/field-store";
 import { segmentOf } from "./read";
-import { deriveSegment, routeAfterFreeResult, tierAllowed } from "./segment";
+import { ceilingFor, deriveSegment, routeAfterFreeResult, tierAllowed } from "./segment";
 
 const created: { account_id: string; profile_id: string }[] = [];
 
@@ -89,6 +89,17 @@ describe("§C — derived from legal form, then staff", () => {
       basis: "the business's size isn't known yet",
     });
     expect(deriveSegment({ legal_form: null, team_size: 3, size_band: null }).segment).toBeNull();
+  });
+
+  it("counts “none of these” as the owner saying it is no sole-trader form", () => {
+    const wrote = (none_near: boolean) =>
+      deriveSegment({
+        ...{ legal_form: "other", team_size: 4, size_band: null },
+        legal_words: { words: "a village trust", kind: null, none_near },
+      });
+    expect(wrote(true).segment).toBe("small_corp");
+    expect(wrote(false)).toMatchObject({ segment: null, unsure: true });
+    expect([ceilingFor(wrote(true)), ceilingFor(wrote(false))]).toEqual([4, 2]);
   });
 
   it("qualifies at the end of the free result, never at its gate", () => {

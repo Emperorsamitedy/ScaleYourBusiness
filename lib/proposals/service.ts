@@ -17,7 +17,6 @@ import { contentItems, decisionLog, proposals } from "../../db/schema";
 import { applyCalendarEdit, calendarEditOf } from "../content/calendar";
 import type { MediaStore } from "../content/media";
 import { releaseUnpublishedMedia } from "../content/media";
-import { POSTING_SERVICE_ROUTE } from "../execution/posting-service-route";
 import { approvedPublishHash } from "../execution/providers/meta";
 import { approvedTikTokHash, parseTikTokSettings } from "../execution/providers/tiktok";
 import { enqueuePush, schedulePushFlush } from "../push/flush";
@@ -25,13 +24,10 @@ import type { ScenarioBlock } from "../diagnosis/recommendations";
 
 export class ProposalError extends Error {
   readonly status: number;
-  /** Its words under "proposals", where a screen says them in the reader's language. */
-  readonly key: string | null;
-  constructor(message: string, status = 400, key: string | null = null) {
+  constructor(message: string, status = 400) {
     super(message);
     this.name = "ProposalError";
     this.status = status;
-    this.key = key;
   }
 }
 
@@ -159,15 +155,8 @@ export async function approveProposal(args: {
   profileId?: string;
   /** v1 spec §7.1: a firm member approving under a mandate is logged as the partner. */
   actor?: "owner" | "partner";
-  /**
-   * A yes from a screen: the hash of the TikTok post that was on it (lib/content
-   * /tiktok-card), or null when it showed none. Left out by the callers that
-   * show the post themselves.
-   */
-  seen?: string | null;
 }): Promise<ProposalRow> {
   return decide({
-    ...(args.seen !== undefined ? { seen: args.seen } : {}),
     proposalId: args.proposalId,
     userId: args.userId,
     ...(args.actor ? { actor: args.actor } : {}),
@@ -299,7 +288,6 @@ async function decide(args: {
   executeNotBefore?: string | null;
   profileId?: string;
   actor?: "owner" | "partner";
-  seen?: string | null;
 }): Promise<ProposalRow> {
   const now = new Date().toISOString();
   return db.transaction(async (tx) => {
@@ -356,7 +344,7 @@ async function decide(args: {
     // path can refuse anything else.
     const act = row.action as {
       kind?: unknown;
-      detail?: { item_id?: unknown; platform?: unknown; route?: unknown };
+      detail?: { item_id?: unknown; platform?: unknown };
     } | null;
     let contentSha256: string | null = null;
     if (
@@ -390,19 +378,6 @@ async function decide(args: {
           );
         }
         contentSha256 = tiktok ? approvedTikTokHash(item) : approvedPublishHash(item);
-        // The service is told the owner saw this post: a yes to anything else is none.
-        if (
-          tiktok &&
-          act.detail?.route === POSTING_SERVICE_ROUTE &&
-          args.seen !== undefined &&
-          args.seen !== contentSha256
-        ) {
-          throw new ProposalError(
-            "This TikTok post has changed. Nothing was approved. Open it again to see it as it is now.",
-            409,
-            "tiktok.changed",
-          );
-        }
         await tx
           .update(contentItems)
           .set({ status: "queued", publish_approved_sha256: contentSha256 })

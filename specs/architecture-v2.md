@@ -259,7 +259,10 @@ screenshot slots for the NAV guide.
 - **D41 — revenue doesn't decide the segment.** A revenue band would need
   thresholds per currency, and comparing across currencies is forbidden. A
   business whose legal form or size isn't known has no segment (and no cap)
-  until it is — it isn't guessed into one.
+  until it is — it isn't guessed into one. A legal form in the owner's own
+  words isn't a company because its code is "other": until they say which one
+  on the list it is, nothing goes above station 2, and one nearest to a
+  sole-trader form is held as micro_sole. No plan is refused on a nearest.
 - **D42 — a currency's presentation is data.** `presentation: home` renders
   with the currency's own symbol and separators everywhere (HUF: "35 413 Ft"
   whoever reads it); `reader` uses the reader's language with the table's

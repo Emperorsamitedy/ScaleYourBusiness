@@ -41,8 +41,6 @@ import { RangeBar } from "../sheet/RangeBar";
 import { useTr } from "../sheet/useTr";
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
-import type { TikTokSeen } from "../../lib/content/tiktok-card";
-import { TikTokSeenLines, seenBody } from "./TikTokSeen";
 import type { Basis, BasisInput } from "../report/basis";
 import { BASES, basisName } from "../report/basis";
 import {
@@ -51,7 +49,6 @@ import {
   adFacts,
   effectSpan,
   type Decision,
-  type PostOutlook,
   type ReasonChip,
   type Stamp,
   activeChip,
@@ -185,10 +182,6 @@ interface Queue {
   business?: string | null;
   facts?: Record<string, BasisInput>;
   disagreements?: Disagreement[];
-  /** TASKS-TEDI 182: the posts that won't go out once approved, and why. */
-  outlook?: Record<string, PostOutlook>;
-  /** What a yes to each TikTok post covers, as the piece stands now. */
-  tiktok?: Record<string, TikTokSeen>;
 }
 
 interface DecideResult {
@@ -425,7 +418,6 @@ export function QueueScreen() {
         decision,
         ...(decision === "reject" ? { reason: opts.reason } : {}),
         ...(decision === "request_changes" ? { changes: opts.changes } : {}),
-        ...(decision === "approve" ? seenBody(ids, ready.queue.tiktok) : {}),
         ...(decision === "approve" && opts.executeNotBefore
           ? { execute_not_before: opts.executeNotBefore }
           : {}),
@@ -1124,7 +1116,6 @@ export function QueueScreen() {
           <h3 className="q-mlabel">{t("m.changes")}</h3>
           {changeBlock(p, true)}
           {adBlock(p)}
-          <TikTokSeenLines seen={queue?.tiktok?.[p.id]} />
         </section>
         <section className="q-msec">
           <h3 className="q-mlabel">
@@ -1196,14 +1187,7 @@ export function QueueScreen() {
           {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
-            {approvalNote({
-              runAt,
-              outlook: q.outlook?.[p.id],
-              sending: p.action.detail?.sending,
-              tr,
-              locale,
-              qw,
-            })}
+            {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
             {halted && ` ${t("decide.halted")}`}
           </p>
           {decideWhy && (
@@ -1306,7 +1290,6 @@ export function QueueScreen() {
           {changeBlock(p, false)}
           {p.action.detail?.rationale && <p className="q-prose">{p.action.detail.rationale}</p>}
           {adBlock(p)}
-          <TikTokSeenLines seen={queue?.tiktok?.[p.id]} />
         </section>
 
         <section className="q-sec" aria-labelledby={`s2-${p.id}`}>
@@ -1386,14 +1369,7 @@ export function QueueScreen() {
           {panels[p.id] === "decline" && reasonBox(p.id)}
           {panels[p.id] === "changes" && changesBox(p.id)}
           <p className="q-approve-note">
-            {approvalNote({
-              runAt,
-              outlook: q.outlook?.[p.id],
-              sending: p.action.detail?.sending,
-              tr,
-              locale,
-              qw,
-            })}
+            {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
             {halted && ` ${t("decide.halted")}`}
           </p>
           {decideWhy && (

@@ -12,10 +12,16 @@
 // (4.2a: cash, a bank transfer, an invoice) is paid the same day. With no
 // provider answer the range is the widest: a sale may take a week to land.
 //
+// A provider in the owner's own words is shown by those words, with the wide
+// range of one whose schedule isn't here; a listed provider the words name
+// widens it further, and is never put in the place of the one they wrote. A
+// way of paying in their own words isn't known to be a direct one.
+//
 // L-4b: the words (why, the day range) in the reader's language through
 // optional words (lib/cash/words.ts), English by default; a provider's
 // name comes from the catalogue by its code, brand names kept.
 
+import { OTHER_CODE } from "../core/enum-value";
 import type { Words } from "./words";
 import { cashEnglish, countText } from "./words";
 
@@ -92,36 +98,67 @@ export function payoutFor(
     series_provider: string | null;
     /** D108: the business started within NEW_ACCOUNT_DAYS (1.5b), so first payouts may be held. */
     new_account?: boolean;
+    /**
+     * 4.2b in the owner's own words, the listed providers those words name, and
+     * the one the owner said they stand for.
+     */
+    provider_words?: string | null;
+    provider_named?: readonly string[];
+    provider_placed?: string | null;
+    /** A way of paying (4.2a) in their own words. */
+    method_words?: string | null;
   },
   words: Words = cashEnglish(),
 ): PayoutChoice {
   const { tr } = words;
   const source = tr("payout.source");
   if (args.methods !== null && args.methods.length > 0) {
-    const through = args.methods.some((m) => PROVIDER_METHODS.has(m));
+    const through = args.methods.some((m) => PROVIDER_METHODS.has(m) || m === OTHER_CODE);
     if (!through) {
       return { days: PAYOUT_DIRECT, code: null, why: tr("payout.direct") };
     }
   }
-  const stated = args.provider !== null ? PAYOUT_DAYS[args.provider] : undefined;
-  if (stated && args.provider !== null && args.new_account === true && stated.new_high) {
+  const own = args.provider_words ?? null;
+  const named = (args.provider_named ?? []).flatMap((code) => PAYOUT_DAYS[code] ?? []);
+  if (own !== null && named.length > 0) {
+    // Others may stand beside the ones it names, so the wide range is never narrowed.
+    const placed = PAYOUT_DAYS[args.provider_placed ?? OTHER_CODE] ?? PAYOUT_DAYS[OTHER_CODE]!;
+    const all = [placed, ...named];
+    const high = (d: PayoutDays) => (args.new_account === true ? (d.new_high ?? d.high) : d.high);
+    const days = {
+      low: Math.min(...all.map((d) => d.low)),
+      high: Math.max(...all.map(high)),
+      label: own,
+    };
+    return {
+      days,
+      code: OTHER_CODE,
+      why: tr("payout.words", { words: own, days: dayRange(days, words) }),
+    };
+  }
+  // Words the owner has placed on the list are that provider, called by their
+  // words. Words that name none say less than a measured series does.
+  const placed = own === null ? args.provider : (args.provider_placed ?? null);
+  const stated = placed === null ? undefined : PAYOUT_DAYS[placed];
+  const provider = own ?? tr(`payout.provider.${placed ?? OTHER_CODE}`);
+  if (stated && placed !== null && args.new_account === true && stated.new_high) {
     const days = { ...stated, high: stated.new_high };
     return {
       days,
-      code: args.provider,
+      code: placed,
       why: tr("payout.newAccount", {
-        provider: tr(`payout.provider.${args.provider}`),
+        provider,
         days: dayRange(days, words),
         source,
       }),
     };
   }
-  if (stated && args.provider !== null) {
+  if (stated && placed !== null) {
     return {
       days: stated,
-      code: args.provider,
+      code: placed,
       why: tr("payout.stated", {
-        provider: tr(`payout.provider.${args.provider}`),
+        provider,
         days: dayRange(stated, words),
         source,
       }),
@@ -141,10 +178,22 @@ export function payoutFor(
       }),
     };
   }
+  if (own !== null) {
+    const days = { ...PAYOUT_DAYS[OTHER_CODE]!, label: own };
+    return {
+      days,
+      code: OTHER_CODE,
+      why: tr("payout.words", { words: own, days: dayRange(days, words) }),
+    };
+  }
+  const method = args.method_words ?? null;
   return {
     days: PAYOUT_UNKNOWN,
     code: null,
-    why: tr("payout.unknown", { days: PAYOUT_UNKNOWN.high }),
+    why:
+      method === null
+        ? tr("payout.unknown", { days: PAYOUT_UNKNOWN.high })
+        : tr("payout.methodWords", { words: method, days: PAYOUT_UNKNOWN.high }),
   };
 }
 

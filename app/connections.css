@@ -325,27 +325,6 @@
 .cn-with-box > :first-child {
   margin-top: 0;
 }
-/* A sign-in through the posting service: one thing to do at a time, top to bottom. */
-.cn-with.cn-one .cn-with-in {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-.cn-with.cn-one .cn-with-box {
-  position: static;
-  max-width: 560px;
-}
-.cn-with.cn-one .cn-with-steps > :is(.gq, .cn-ready) {
-  margin-top: 0;
-}
-.cn-with.cn-one .cn-with-steps:empty {
-  display: none;
-}
-.cn-with.cn-one .gq-said {
-  margin: 6px 0 0;
-}
-.cn-with.cn-one .cn-with-in > .cn-how {
-  justify-self: start;
-}
 .cn-gain {
   margin: 0;
   max-width: var(--measure);
