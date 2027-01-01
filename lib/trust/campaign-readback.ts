@@ -165,6 +165,10 @@ export function judgeNewAd(args: {
   const best = earnedBp(after, margin.high_bp);
   const verdict: CampaignVerdict =
     worst >= HELPED_BP ? "helped" : best <= BACKFIRED_BP ? "backfired" : "did_nothing";
+  // A cost of each sale isn't counted: a loss is still one, and nothing else can be told.
+  if (margin.uncounted !== undefined && verdict !== "backfired") {
+    return { ...base, verdict: "unmeasured", delta_pct: null, arithmetic: `${returned}: ${uncounted(margin.uncounted)}` };
+  }
   const [judgedBp, earned] =
     verdict === "backfired" ? [margin.high_bp, best] : [margin.low_bp, worst];
   const even = breakEvenReturn(judgedBp);
@@ -182,6 +186,9 @@ export function judgeNewAd(args: {
       ` (thresholds: helped at +${AD_READBACK.helped_at * 100}%, backfired at ${AD_READBACK.backfired_at * 100}%; ${note})`,
   };
 }
+
+const uncounted = (names: string): string =>
+  `a cost of each sale isn't counted yet${names === "" ? "" : ` (${names})`}, so I can't tell whether that pays for it`;
 
 /** Pure: the verdict from the two windows. */
 export function judgeCampaign(args: {
@@ -222,6 +229,7 @@ export function judgeCampaign(args: {
   // In basis points, null for "up from none" (hard rule 1: integers, one exact division).
   let deltaBp: number | null;
   let afterLine: string;
+  let untold = false;
   // Integer cross-products, one division: a boundary like +5% lands exactly.
   if (after.spend_minor === 0) {
     const margin = args.margin ?? null;
@@ -233,6 +241,8 @@ export function judgeCampaign(args: {
     const lostAtLow = -earnedBp(before, low);
     const judgedBp = lostAtHigh >= HELPED_BP ? high : low;
     deltaBp = lostAtHigh >= HELPED_BP ? lostAtHigh : lostAtLow < HELPED_BP ? lostAtLow : 0;
+    // What it lost is at least this; whether it earned anything can't be told.
+    untold = margin?.uncounted !== undefined && deltaBp < HELPED_BP;
     const even = breakEvenReturn(judgedBp);
     const at = margin === null ? "" : ` at a ${marginPoints(judgedBp)}% margin`;
     afterLine =
@@ -265,6 +275,14 @@ export function judgeCampaign(args: {
       : deltaBp <= BACKFIRED_BP
         ? "backfired"
         : "did_nothing";
+  if (untold) {
+    return {
+      ...base,
+      verdict: "unmeasured",
+      delta_pct: null,
+      arithmetic: `${beforeLine}; ${afterLine}: ${uncounted(args.margin?.uncounted ?? "")}`,
+    };
+  }
   const delta_pct = deltaBp === null ? null : pctOf(deltaBp);
   return {
     ...base,

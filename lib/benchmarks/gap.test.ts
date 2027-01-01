@@ -176,3 +176,24 @@ describe("the gap as a report finding", () => {
     expect(gapFinding(g, new Set(["costs.gross_margin"]))).toBeNull();
   });
 });
+
+describe("a group read from the owner's own words", () => {
+  const at = (basis: "nearest" | "confirmed") =>
+    run(
+      inputs(8_000, {
+        own_kind: {
+          words: "supper club",
+          kind: { code: "restaurant", basis, words: "supper club", near: null },
+        },
+      }),
+      snap([sectorAt(30)]),
+    );
+  it("is no finding until they say it is theirs", () => {
+    expect(at("nearest")).toBeNull();
+  });
+  it("is one once they do, and the finding names their words", () => {
+    const g = at("confirmed");
+    expect(g?.points).toBe(LARGE_GAP.margin_points);
+    expect(gapBasis(g!)).toContain('nearest to what you wrote: "supper club"');
+  });
+});

@@ -41,6 +41,7 @@ import {
   inFileWord,
   moneyText,
   dueBills,
+  undatedBills,
   newFileRows,
   refusalWords,
   soonest,
@@ -82,10 +83,13 @@ function Frame({
  */
 function DueCard({
   bills,
+  undated,
   onPrepare,
   locale,
 }: {
   bills: DueBill[];
+  /** Costs whose own words for how often put no day on them: named, never given one. */
+  undated: ReturnType<typeof undatedBills>;
   onPrepare: (b: DueBill) => void;
   locale: AppLocale;
 }) {
@@ -95,7 +99,8 @@ function DueCard({
   const none = [...new Set(bills.flatMap((b) => (b.label === null ? [b.id] : [])))];
   return (
     <SheetCard title={p("due.title")}>
-      <div className="py-due-wrap">
+      {bills.length > 0 && (
+        <div className="py-due-wrap">
         <table className="rt rt-stack py-due">
           <thead>
             <tr>
@@ -135,10 +140,28 @@ function DueCard({
             ))}
           </tbody>
         </table>
-      </div>
-      <Fold>
-        <p>{p("due.meta")}</p>
-      </Fold>
+        </div>
+      )}
+      {undated.length > 0 && (
+        <p className="py-fine">
+          {p("due.undated", {
+            items: undated
+              .map((c) =>
+                p("due.undatedItem", {
+                  label: c.label ?? nameless("kind.cost_fixed"),
+                  amount: moneyText(c.amount, locale),
+                  words: c.cadence_words,
+                }),
+              )
+              .join("; "),
+          })}
+        </p>
+      )}
+      {bills.length > 0 && (
+        <Fold>
+          <p>{p("due.meta")}</p>
+        </Fold>
+      )}
     </SheetCard>
   );
 }
@@ -813,6 +836,10 @@ export function PaymentsScreen() {
     view.payments.length === 0 && view.can_prepare
       ? dueBills(view.things.fixed_costs, view.today)
       : [];
+  const undated =
+    view.payments.length === 0 && view.can_prepare
+      ? undatedBills(view.things.fixed_costs)
+      : [];
   const first = soonest(bills);
   // The form opens from the head's button; with nothing else to show it is the screen.
   const showForm = preset !== null || (bills.length === 0 && view.payments.length === 0);
@@ -841,8 +868,8 @@ export function PaymentsScreen() {
         ) : undefined
       }
     >
-      {bills.length > 0 && (
-        <DueCard bills={bills} onPrepare={(b) => openForm(b)} locale={plain.locale} />
+      {(bills.length > 0 || undated.length > 0) && (
+        <DueCard bills={bills} undated={undated} onPrepare={(b) => openForm(b)} locale={plain.locale} />
       )}
       {note && (
         <p className="py-note" role="status">

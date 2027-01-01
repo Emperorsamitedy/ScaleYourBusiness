@@ -33,8 +33,10 @@ import { isoDateTime } from "../core/iso";
 import { logSafeError } from "../core/log-safe";
 import type { SourceRef } from "../core/source-ref";
 import { ownerConfidence } from "../intake/basis";
+import { SELLS_KEY, offerKindFrom } from "../intake/offer-kind";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "../parser/coerce";
+import { readChoices } from "../profile/choices";
 import { fieldToRow } from "../profile/field-codec";
 import { hashFieldPayload, runFieldValidation, writeField } from "../profile/field-store";
 import { siteHost } from "./parse";
@@ -392,16 +394,6 @@ export async function readMoreProducts(args: {
 
 type OfferKind = (typeof offers.$inferInsert)["kind"];
 
-/** identity.sells → the kind of product row, as the interview files it. */
-const KIND_OF: Readonly<Record<string, OfferKind>> = {
-  physical_products: "physical",
-  services: "service",
-  software: "digital",
-  digital_products: "digital",
-  subscriptions: "subscription",
-  marketplace_access: "marketplace_access",
-};
-
 export interface AddedProducts {
   /** The whole list now: what was on it, then what was added. */
   entity_ids: string[];
@@ -483,19 +475,7 @@ export async function addReadProducts(args: {
         note: null,
       });
 
-    const [sells] = await tx
-      .select({ value: fieldRecords.value })
-      .from(fieldRecords)
-      .where(
-        and(
-          eq(fieldRecords.profile_id, profileId),
-          eq(fieldRecords.field_key, "identity.sells"),
-          isNull(fieldRecords.superseded_at),
-        ),
-      );
-    const codes = Array.isArray(sells?.value) ? (sells.value as { code?: string }[]) : [];
-    const kinds = codes.map((c) => KIND_OF[c.code ?? ""]).filter((k) => k !== undefined);
-    const kind: OfferKind = kinds.includes("physical") ? "physical" : (kinds[0] ?? "physical");
+    const kind = offerKindFrom(await readChoices(profileId, [SELLS_KEY], tx));
 
     const ids: string[] = [];
     const detail: string[] = [];

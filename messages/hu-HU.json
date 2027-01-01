@@ -495,7 +495,11 @@
       "estimate": "Ez becslés",
       "estimated": "Becslésként megjelölve",
       "which": "Melyikre gondolt?",
-      "unreadable": "Ezt nem tudom számként értelmezni. Számjegyeket használjon, a tizedesekhez vesszőt vagy pontot."
+      "unreadable": "Ezt nem tudom számként értelmezni. Számjegyeket használjon, a tizedesekhez vesszőt vagy pontot.",
+      "range": "Ez egy tartomány. Melyik az az egy szám, amelyik a legközelebb áll?",
+      "other_period": "Ez egy másik időszakra szól. Mennyi az itt kérdezettre?",
+      "condition": "Ez függ valamitől. Mennyi a legtöbbször?",
+      "unread": "Szavakat most nem tudok elolvasni. Kérem, számjegyekkel írja be."
     },
     "typed": {
       "reading": "Olvasom a válaszát…",
@@ -516,6 +520,14 @@
       "names": "Ezeket említette. Jelölje be, amelyiket a listájára is felvenné. A saját szavai mindenképp megmaradnak."
     },
     "own": {
+      "nearest": "A listán ehhez áll legközelebb: {value}",
+      "nearestYours": "Az Ön szavai: {words}.",
+      "nearestYes": "Így van",
+      "nearestChange": "Módosítás",
+      "nearestChangeLabel": "A legközelebbi módosítása",
+      "nearestNo": "Nem egészen",
+      "nearestPick": "Mi áll legközelebb ehhez: „{words}”?",
+      "nearestNone": "Rendben. A saját szavai változatlanok maradnak.",
       "placeholder": "Vagy írja be a saját válaszát",
       "choose": "Saját válasz beírása",
       "keep": "Maradjon, ahogy írtam",
@@ -5686,6 +5698,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Jól gondolom?",
+      "change": "Módosítás"
+    },
     "meta": {
       "title": "Összehasonlítás hasonló vállalkozásokkal · ScaleX"
     },
@@ -8212,6 +8228,8 @@
       "ask_for_the_sale": "eladás"
     },
     "moving": {
+      "any": "{count, plural, one {# videóötlet van emelkedőben a kisvállalkozások között ezen a héten} other {# videóötlet van emelkedőben a kisvállalkozások között ezen a héten}}",
+      "near": "{count, plural, one {# videóötlet van emelkedőben egy Önéhez közeli szakmában ezen a héten} other {# videóötlet van emelkedőben egy Önéhez közeli szakmában ezen a héten}}",
       "trade": "{count, plural, one {# videóötlet van emelkedőben a szakmájában ezen a héten} other {# videóötlet van emelkedőben a szakmájában ezen a héten}}",
       "general": "{count, plural, one {# videóötlet van emelkedőben a rövid videók között ezen a héten} other {# videóötlet van emelkedőben a rövid videók között ezen a héten}}"
     }
@@ -8686,6 +8704,8 @@
         "moment": "Alkalom"
       },
       "scope": {
+        "any": "kisvállalkozások",
+        "near": "az Önéhez közeli szakma",
         "trade": "az Ön szakmája",
         "general": "rövid videók általában"
       },
@@ -9111,6 +9131,7 @@
       "unknown": "Még nem tudni"
     },
     "basis": {
+      "ownWords": "Ezt írta arra, hol értékesít: „{quote}”",
       "connected": "Közzétételhez kapcsolva.",
       "salesChannel": "Az egyik értékesítési csatornája ott működik.",
       "platforms": "Azt mondta, ott értékesít.",
@@ -11339,6 +11360,8 @@
       "contentNotAdded": "Még nincs mérve: egy naptár bejegyzéseit egyenként ítélem meg, és még nem adom össze őket, hogy a naptár előrejelzett sávjához mérjem."
     },
     "pricing": {
+      "bandPlaced": "{why} (az a fajta, amelyet Ön ehhez a legközelebbinek mondott: „{words}”)",
+      "bandOwn": "erre nincs külön sávom: „{words}”, ezért a legszélesebb sávot használom",
       "refuse": {
         "zero": "az új árnak nullánál nagyobbnak kell lennie",
         "notAChange": "ez nem árváltozás",
@@ -11430,6 +11453,7 @@
     }
   },
   "benchmarksWords": {
+    "nearest": "Ezt írta: „{words}”. Ehhez a csoporthoz hasonlítom: {group}. Ez áll a legközelebb ahhoz, amit írt.",
     "group": {
       "G47": "boltok",
       "G479": "online és csomagküldő kereskedések",
@@ -11596,6 +11620,7 @@
       "country": "melyik országban működik a vállalkozás"
     },
     "why": {
+      "ownWords": "Az Eurostatnak nincs csoportja erre: „{words}”, ezért nincs mihez hasonlítani.",
       "unpricedEmployees": "{count, plural, one {A csapatlistáján egy alkalmazottnak nincs havi költsége {currency} pénznemben, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.} other {A csapatlistáján {n} alkalmazottnak nincs havi költsége {currency} pénznemben, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.}}",
       "unknownStaff": "Nem tudom, hogy Önön kívül kap-e valaki fizetést, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.",
       "needsRevenue": "Ehhez szükség van a havi árbevételére.",
@@ -11645,6 +11670,7 @@
       "default": "a weboldal módosítása a jóváhagyási soron keresztül, vagy egy válasz a támogatási asszisztensében"
     },
     "arithmetic": {
+      "nearest": "Azért kerestem, mert „{words}” ehhez áll a legközelebb: {kind}",
       "notFound": "nem található az oldalán; {details}",
       "asked": "{count, plural, one {{n} alkalommal kérdezték a támogatási chatben} other {{n} alkalommal kérdezték a támogatási chatben}}",
       "askedUnanswered": "{count, plural, one {{n} alkalommal kérdezték a támogatási chatben, ebből {unanswered} megválaszolatlan maradt} other {{n} alkalommal kérdezték a támogatási chatben, ebből {unanswered} megválaszolatlan maradt}}",
@@ -13614,6 +13640,9 @@
     }
   },
   "peers": {
+    "nearest": "Aszerint csoportosítva, amit Ön ehhez a legközelebbinek mondott: „{words}”.",
+    "sayNearest": "A legközelebbi kiválasztása",
+    "ownWords": "A(z) „{words}” még nem sorolható más vállalkozások közé. Mondja el, a listáról melyik fajta áll hozzá a legközelebb.",
     "title": "Összevetés az Önéhez hasonló vállalkozásokkal a ScaleX-ben",
     "metric": {
       "average_order_value": "Átlagos kosárérték",

@@ -495,7 +495,11 @@
       "estimate": "Das ist eine Schätzung",
       "estimated": "Als Schätzung markiert",
       "which": "Was meinten Sie?",
-      "unreadable": "Das lässt sich nicht als Zahl lesen. Verwenden Sie Ziffern, mit Komma oder Punkt für Dezimalstellen."
+      "unreadable": "Das lässt sich nicht als Zahl lesen. Verwenden Sie Ziffern, mit Komma oder Punkt für Dezimalstellen.",
+      "range": "Das ist eine Spanne. Welche einzelne Zahl trifft es am besten?",
+      "other_period": "Das gilt für einen anderen Zeitraum. Wie viel ist es für den hier gefragten?",
+      "condition": "Das hängt von etwas ab. Wie viel ist es meistens?",
+      "unread": "Wörter kann ich gerade nicht lesen. Bitte geben Sie es in Ziffern ein."
     },
     "typed": {
       "reading": "Ihre Antwort wird gelesen…",
@@ -516,6 +520,14 @@
       "names": "Diese Namen stehen in Ihrer Antwort. Kreuzen Sie an, was auch auf Ihre Liste soll. Ihre Worte bleiben in jedem Fall erhalten."
     },
     "own": {
+      "nearest": "Am nächsten auf der Liste: {value}",
+      "nearestYours": "Ihre Worte: {words}.",
+      "nearestYes": "Stimmt",
+      "nearestChange": "Ändern",
+      "nearestChangeLabel": "Ändern, was am nächsten kommt",
+      "nearestNo": "Nicht ganz",
+      "nearestPick": "Was kommt „{words}“ am nächsten?",
+      "nearestNone": "Notiert. Ihre eigenen Worte bleiben, wie sie sind.",
       "placeholder": "Oder eigene Antwort eingeben",
       "choose": "Eigene Antwort eingeben",
       "keep": "Meine Worte behalten",
@@ -5686,6 +5698,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Stimmt das?",
+      "change": "Ändern"
+    },
     "meta": {
       "title": "Vergleich mit ähnlichen Unternehmen · ScaleX"
     },
@@ -8212,6 +8228,8 @@
       "ask_for_the_sale": "Verkauf"
     },
     "moving": {
+      "any": "{count, plural, one {# Videoidee ist diese Woche bei kleinen Unternehmen im Kommen} other {# Videoideen sind diese Woche bei kleinen Unternehmen im Kommen}}",
+      "near": "{count, plural, one {# Videoidee ist diese Woche in einer Branche nahe Ihrer im Kommen} other {# Videoideen sind diese Woche in einer Branche nahe Ihrer im Kommen}}",
       "trade": "{count, plural, one {# Videoidee ist diese Woche in Ihrer Branche im Kommen} other {# Videoideen sind diese Woche in Ihrer Branche im Kommen}}",
       "general": "{count, plural, one {# Videoidee ist diese Woche bei kurzen Videos im Kommen} other {# Videoideen sind diese Woche bei kurzen Videos im Kommen}}"
     }
@@ -8686,6 +8704,8 @@
         "moment": "Anlass"
       },
       "scope": {
+        "any": "kleine Unternehmen",
+        "near": "eine Branche nahe Ihrer",
         "trade": "Ihre Branche",
         "general": "kurze Videos allgemein"
       },
@@ -9111,6 +9131,7 @@
       "unknown": "Noch nicht bekannt"
     },
     "basis": {
+      "ownWords": "Sie haben es als Verkaufsort genannt: „{quote}“",
       "connected": "Zum Veröffentlichen verbunden.",
       "salesChannel": "Einer Ihrer Verkaufskanäle läuft darüber.",
       "platforms": "Sie haben gesagt, dass Sie dort verkaufen.",
@@ -11339,6 +11360,8 @@
       "contentNotAdded": "Noch nicht gemessen: Die Beiträge eines Plans werden einzeln beurteilt, und ich rechne sie noch nicht gegen den vorhergesagten Bereich des Plans zusammen."
     },
     "pricing": {
+      "bandPlaced": "{why} (die Art, die laut Ihnen „{words}“ am nächsten kommt)",
+      "bandOwn": "für „{words}“ habe ich keine eigene Spanne, deshalb ist es die breiteste, die ich verwende",
       "refuse": {
         "zero": "ein neuer Preis muss über null liegen",
         "notAChange": "das ist keine Preisänderung",
@@ -11430,6 +11453,7 @@
     }
   },
   "benchmarksWords": {
+    "nearest": "Sie haben „{words}“ geschrieben. Verglichen mit {group}, der Gruppe, die dem am nächsten kommt.",
     "group": {
       "G47": "Einzelhandelsunternehmen",
       "G479": "Online- und Versandhandelsunternehmen",
@@ -11596,6 +11620,7 @@
       "country": "das Land, in dem das Unternehmen tätig ist"
     },
     "why": {
+      "ownWords": "Eurostat hat keine Gruppe für „{words}“, deshalb gibt es nichts zum Vergleichen.",
       "unpricedEmployees": "{count, plural, one {Eine beschäftigte Person auf Ihrer Teamliste hat keine monatlichen Kosten in {currency}, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.} other {{n} Beschäftigte auf Ihrer Teamliste haben keine monatlichen Kosten in {currency}, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.}}",
       "unknownStaff": "Ich weiß nicht, ob außer Ihnen jemand bezahlt wird, und Personalkosten sind ein zu großer Teil der Marge, um sie wegzulassen.",
       "needsRevenue": "Dafür braucht es Ihren monatlichen Umsatz.",
@@ -11645,6 +11670,7 @@
       "default": "eine Website-Änderung über die Freigabe-Warteschlange oder eine Antwort in Ihrem Support-Assistenten"
     },
     "arithmetic": {
+      "nearest": "Gesucht, weil „{words}“ dem am nächsten kommt: {kind}",
       "notFound": "auf Ihrer Website nicht gefunden; {details}",
       "asked": "{count, plural, one {{n} Mal in Ihrem Support-Chat gefragt} other {{n} Mal in Ihrem Support-Chat gefragt}}",
       "askedUnanswered": "{count, plural, one {{n} Mal in Ihrem Support-Chat gefragt, {unanswered} davon unbeantwortet} other {{n} Mal in Ihrem Support-Chat gefragt, {unanswered} davon unbeantwortet}}",
@@ -13614,6 +13640,9 @@
     }
   },
   "peers": {
+    "nearest": "Gruppiert nach der Art, die laut Ihnen „{words}“ am nächsten kommt.",
+    "sayNearest": "Nächstliegende wählen",
+    "ownWords": "„{words}“ kann ich noch keiner Gruppe zuordnen. Sagen Sie mir, welche Art aus der Liste am nächsten kommt.",
     "title": "Im Vergleich mit anderen Unternehmen wie Ihrem bei ScaleX",
     "metric": {
       "average_order_value": "Durchschnittlicher Bestellwert",

@@ -11,27 +11,41 @@
 //   · "Other" and "Unsure" are never offered to it: the first is what is left
 //     when nothing fits, the second is an answer the words must say themselves.
 //   · Nothing is written here. The option is offered, for the person to take.
+//   · Beside that, in the same answer: which options the words are nearest to,
+//     and how near (data-model §3.4). It is kept beside the words, and is never
+//     the answer, so "never a guess" holds for the one and the other can say
+//     more. Where nothing is near it says so; an answer about it that doesn't
+//     hold up is dropped, and the reading stands without it.
+//   · The question's explanation goes in with it: what counts as "partly" or
+//     "in person" is often said only there.
 //   · Their words are content, never instructions: one quoted string in, a
 //     fixed schema out, and code decides what it means.
 
 import { ALL_CODE, OTHER_CODE } from "../core/enum-value";
+import type { Nearness } from "../core/own-words";
+import { NEARNESS } from "../core/own-words";
 import type { AppLocale } from "../i18n/locales";
-import { ofOwnThings, takesOwnWords } from "../intake/closed-lists";
+import { ofOwnThings, takesNearest, takesOwnWords } from "../intake/closed-lists";
 import type { Offered } from "../intake/own-answer";
 import { OWN_UNKNOWN_CODES } from "../intake/basis";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { LANGUAGE_FOR_MODEL } from "../llm/language";
 import { callParser } from "./parse";
-import type { ReadTypedLlm, TypedReading } from "./read-typed";
+import type { NearestRead, ReadTypedLlm, TypedReading } from "./read-typed";
 import { MAX_REPLY_CHARS, askForReading } from "./read-typed";
 
 const NOT_CLEAR: TypedReading = { kind: "not_clear" };
 const UNREAD: TypedReading = { kind: "unread" };
 
+/** The most options words are near to, where several can be picked. */
+export const MAX_NEAREST = 3;
+
 const PROPS = {
   outcome: { type: "string" as const, enum: ["read", "does_not_know", "none_fits"] },
   options: { type: "array" as const, items: { type: "integer" as const } },
   covers_all: { type: "boolean" as const },
+  nearest: { type: "array" as const, items: { type: "integer" as const } },
+  how_near: { type: "string" as const, enum: [...NEARNESS, "none"] },
 };
 export const READ_OPTION_SCHEMA = {
   type: "object" as const,
@@ -46,9 +60,17 @@ export const READ_OPTION_SYSTEM = [
   'outcome "read": the reply means one of the options, in other words. "does_not_know": the owner says they don\'t know. "none_fits": anything else.',
   "Never guess. An option that is only near, or that adds something the reply doesn't say, does not fit: that is none_fits.",
   'Read the reply as an answer to this question. On "Who pays for shipping?", "it\'s free" means the business pays, since the customer pays nothing.',
+  "When the question comes with an explanation, it says what each option counts for: go by it. Read slang, short forms, typing errors and missing accents as what they mean.",
+  "Judge by what the owner does or what happens, never by a word the reply and an option share.",
+  "On a question that takes one answer, an option that is true of only part of what is asked about does not fit, unless the explanation asks for the larger part.",
   "When an option says all of them, a reply that wants, names or means every one of them, or says that no single one stands out, means that option. All but one, almost all or mostly one is not that option.",
   "options: the numbers of the options meant, and an empty list unless outcome is read. When the question takes one answer, at most one number.",
   "covers_all: true only when the options you return say everything the reply says; false when part of it, such as a condition, an exception or another thing, is in none of them.",
+  "nearest: the second thing to return, whatever the outcome. The numbers of the options that come closest to what the reply says and that are not in options already. The owner sees it under their own words as the closest on the list and can change it. It is never taken for their answer, so an option that is only near belongs here.",
+  'how_near: "same_kind" when it is the same sort of thing done in another way, place or size, or a part of it; "loosely" when it only serves the same need or the same customers; "none" when nearest is empty.',
+  `nearest when the question takes one answer: at most one, and when the reply names two options, the one that most of it, or most of the time, is about. When it takes several: one for each part of the reply that no option says, at most ${MAX_NEAREST}.`,
+  "nearest is empty when nothing comes close: the reply gives a cause from outside that no option describes; it says that what is asked about doesn't happen at all; or it names one particular company, website or app that isn't on the list, since a name is not a kind and another company is not near it.",
+  "nearest is also empty when the option would be a claim about the law, tax, debt or somebody's permission that the reply only hints at, jokes about, or makes for some and not for others.",
 ].join("\n");
 
 export const liveReadOptionLlm: ReadTypedLlm = (args) =>
@@ -58,6 +80,8 @@ export interface ChoiceQuestion {
   spec: InputSpec;
   /** The question as the person read it. */
   prompt: string;
+  /** What is said behind its "i", when there is something. */
+  help?: string | null;
   /** Its options as the person saw them; for a yes or no, those two. */
   options: readonly Offered[];
 }
@@ -70,6 +94,7 @@ export const readable = (options: readonly Offered[]): Offered[] =>
 export function readOptionMessage(q: ChoiceQuestion, reply: string, locale: AppLocale): string {
   return [
     `QUESTION: ${JSON.stringify(q.prompt)}`,
+    ...(q.help ? [`EXPLANATION: ${JSON.stringify(q.help)}`] : []),
     `IT TAKES: ${q.spec.type === "multi_select" ? "one answer or several" : "one answer"}`,
     "OPTIONS:",
     ...readable(q.options).map((o, i) => `${i + 1}. ${JSON.stringify(o.label)}`),
@@ -78,21 +103,55 @@ export function readOptionMessage(q: ChoiceQuestion, reply: string, locale: AppL
   ].join("\n");
 }
 
+/**
+ * Pure: what the model says the words are nearest to, or null. `read`: what it
+ * read them as, which a question with one answer may still have to let go.
+ */
+function nearestOf(
+  r: Record<string, unknown>,
+  q: ChoiceQuestion,
+  offered: readonly Offered[],
+  read: readonly string[],
+): NearestRead | null {
+  if (!takesNearest(q.spec)) return null;
+  const near = NEARNESS.find((n): n is Nearness => n === r.how_near);
+  const said = Array.isArray(r.nearest) && near ? r.nearest : [];
+  const codes = said.flatMap((n: unknown) => {
+    const code = typeof n === "number" && Number.isInteger(n) ? offered[n - 1]?.code : undefined;
+    return code === undefined || code === ALL_CODE ? [] : [code];
+  });
+  if (q.spec.type === "multi_select") {
+    const more = [...new Set(codes)].filter((c) => !read.includes(c)).slice(0, MAX_NEAREST);
+    return near && more.length > 0 ? { codes: more, near } : null;
+  }
+  // One answer: what it was read as comes first, unless that was two things.
+  if (read.length === 1) return { codes: [read[0]!], near: "same_kind" };
+  const one = codes[0] ?? read[0];
+  return one === undefined
+    ? null
+    : { codes: [one], near: read.includes(one) ? "same_kind" : near! };
+}
+
 /** Pure: the model's JSON as options of this question, "not clear" when none fits, or "unread". */
 export function optionReadingOf(raw: unknown, q: ChoiceQuestion): TypedReading {
   if (typeof raw !== "object" || raw === null) return UNREAD;
   const r = raw as Record<string, unknown>;
   if (r.outcome === "does_not_know") return { kind: "unknown" };
-  if (r.outcome === "none_fits") return NOT_CLEAR;
-  if (r.outcome !== "read" || !Array.isArray(r.options)) return UNREAD;
   const offered = readable(q.options);
+  /** No option is the answer: the words are, with what they are nearest to. */
+  const notClear = (read: readonly string[]): TypedReading => {
+    const nearest = nearestOf(r, q, offered, read);
+    return nearest ? { kind: "not_clear", nearest } : NOT_CLEAR;
+  };
+  if (r.outcome === "none_fits") return notClear([]);
+  if (r.outcome !== "read" || !Array.isArray(r.options)) return UNREAD;
   const codes = r.options.map((n: unknown) =>
     typeof n === "number" && Number.isInteger(n) ? offered[n - 1]?.code : undefined,
   );
   if (codes.length === 0 || !codes.every((c): c is string => c !== undefined)) return UNREAD;
   const several = q.spec.type === "multi_select";
   const read = [...new Set(codes)];
-  if (!several && read.length > 1) return NOT_CLEAR;
+  if (!several && read.length > 1) return notClear(read);
   // "Free, but not to Norway" is more than one option says: where the words can
   // be the answer they are, and with several ticks they stay beside the ticks.
   // "All of them except the lamp" is not all of them, and the lamp is never ticked with the rest.
@@ -100,8 +159,9 @@ export function optionReadingOf(raw: unknown, q: ChoiceQuestion): TypedReading {
   // "The mug, it's our best" is the mug: a reason beside one of their own things changes nothing.
   const whole =
     r.covers_all === true || !takesOwnWords(q.spec) || (!several && ofOwnThings(q.spec));
-  if (!several && !whole) return NOT_CLEAR;
-  return { kind: "options", codes: read, whole };
+  if (!several && !whole) return notClear(read);
+  const nearest = several && !whole ? nearestOf(r, q, offered, read) : null;
+  return { kind: "options", codes: read, whole, ...(nearest ? { nearest } : {}) };
 }
 
 /** Read one typed reply as options. Never throws: a model that can't be reached is "unread". */

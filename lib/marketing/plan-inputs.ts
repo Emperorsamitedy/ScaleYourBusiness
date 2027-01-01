@@ -16,7 +16,7 @@ import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import { isIsoCurrency } from "../core/money";
 import { isOwnersAnswer } from "../core/source-ref";
-import { computeEconomics, perSaleMinor } from "../economics/unit-economics";
+import { computeEconomics, perSaleMinor, uncountedSaleCosts } from "../economics/unit-economics";
 import type { SnapshotView } from "../profile/snapshot";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { storedPlan } from "./stored";
@@ -150,7 +150,9 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
     view.entities.filter((e) => e.spine === spine).sort((a, b) => a.id.localeCompare(b.id));
   const living = (spine: string) => new Set(alive(spine).map((e) => e.id));
 
-  const perSale = computeEconomics(view, profile.currency).costs_per_sale?.value ?? null;
+  const economics = computeEconomics(view, profile.currency);
+  const perSale = economics.costs_per_sale?.value ?? null;
+  const uncounted = uncountedSaleCosts(economics) !== null;
   const offers = alive("offers").map((e): OfferInput => {
     const of = `offers.${e.id}`;
     const price = known(`${of}.price`, amount);
@@ -166,6 +168,7 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
         perSale && price && price.value.currency === perSale.per_item.currency
           ? perSaleMinor(perSale, price.value.amount_minor)
           : 0,
+      ...(uncounted ? { sale_costs_uncounted: true as const } : {}),
       volume: known(`${of}.volume_period`, count),
       main_customer: known(`${of}.main_customer_segment`, words),
     };

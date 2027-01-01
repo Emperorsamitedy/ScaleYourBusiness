@@ -433,3 +433,21 @@ describe("the offers on a profile snapshot", () => {
     ]);
   });
 });
+
+describe("the band for a kind in the owner's own words", () => {
+  const why = (archetype: "default" | "appointments", own?: { words: string; placed: boolean }) =>
+    simulatePrice(mug(), rise10, archetype, undefined, own).inputs.find((i) => i.key === "response")
+      ?.source;
+  it("names the words when it is the widest, and whose kind it is once placed", () => {
+    expect(why("default", { words: "dog grooming van", placed: false })).toMatch(
+      /no band for “dog grooming van”.*widest/,
+    );
+    expect(why("appointments", { words: "dog grooming van", placed: true })).toMatch(
+      /clients who book.*nearest to “dog grooming van”/,
+    );
+  });
+  it("says what it always said for an option, or no answer", () => {
+    expect(why("default")).toMatch(/isn't on your profile/);
+    expect(why("appointments")).not.toMatch(/nearest/);
+  });
+});

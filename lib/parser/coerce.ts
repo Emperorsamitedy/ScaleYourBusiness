@@ -9,6 +9,7 @@
 
 import type { EnumValue } from "../core/enum-value";
 import { ALL_CODE, MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
+import { bareOther, ownWordsOf } from "../core/own-words";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
 import { isoDate, isoPartialDate } from "../core/iso";
 import { takesOwnWords } from "../intake/closed-lists";
@@ -53,6 +54,8 @@ const fail = (
   code: CoerceCode,
   values?: Record<string, string | number>,
 ): CoerceResult => (values ? { ok: false, reason, code, values } : { ok: false, reason, code });
+
+const saysMore = (choice: EnumValue): boolean => !bareOther(choice);
 
 /**
  * One choice off the wire: a code of the vocabulary, or the person's own words
@@ -195,7 +198,8 @@ export function coerceParsedValue(
         if (!one.ok) return one;
         values.push(one.value);
       }
-      return { ok: true, value: values };
+      // "Other" ticked and said in words is the words alone (data-model §3.4).
+      return { ok: true, value: ownWordsOf(values) === null ? values : values.filter(saysMore) };
     }
     case "entity_list":
     case "file":

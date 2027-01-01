@@ -144,6 +144,27 @@ describe("own words on their way in", () => {
     });
   });
 
+  it("with 'other' ticked too are the words alone; ticked with none it stays", () => {
+    const codes = ["customer_pays", "other"];
+    const said = (wire: unknown) => coerceParsedValue(MANY, wire, codes, "EUR");
+    expect(said(["customer_pays", "other", ownAnswer("by bike")])).toEqual({
+      ok: true,
+      value: [{ code: "customer_pays" }, { code: "other", label_raw: "by bike" }],
+    });
+    expect(said(["customer_pays", "other"])).toEqual({
+      ok: true,
+      value: [{ code: "customer_pays" }, { code: "other" }],
+    });
+  });
+
+  it("lose what they were read as nearest to: that is kept beside the answer, never in it", () => {
+    const nearest = { codes: ["customer_pays"], near: "loosely" };
+    expect(take(ONE, { ...ownAnswer("by bike"), nearest })).toEqual({
+      ok: true,
+      value: { code: "other", label_raw: "by bike" },
+    });
+  });
+
   it("are kept beside the person's own things, and refused when empty and when too long", () => {
     const records: InputSpec = { type: "single_select", vocabulary_id: "__offers__" };
     expect(take(records, ownAnswer("the gift sets"))).toMatchObject({

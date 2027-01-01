@@ -72,6 +72,11 @@ export const decidesNext = (field: string): boolean => DECIDING.has(field);
 export const ofOwnThings = (spec: { vocabulary_id?: string }): boolean =>
   /^__\w+__$/.test(spec.vocabulary_id ?? "");
 
+/** Pure: whether what own words are nearest to is kept beside them: the bank says so (rule 4). */
+export const takesNearest = (
+  spec: Pick<InputSpec, "type" | "vocabulary_id" | "nearest">,
+): boolean => spec.nearest === true && takesOwnWords(spec) && !ofOwnThings(spec);
+
 /** Pure: whether this choice can hold words of the person's own. A yes or no can't. */
 export function takesOwnWords(spec: Pick<InputSpec, "type" | "vocabulary_id">): boolean {
   return (

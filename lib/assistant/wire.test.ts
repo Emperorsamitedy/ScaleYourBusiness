@@ -56,6 +56,21 @@ describe("money in chat goes through the one exact reader", () => {
   });
 });
 
+describe("a choice in chat is an option by its name, and never by a word inside", () => {
+  const list: InputSpec = { type: "single_select", vocabulary_id: "business_type" };
+  const wire = (said: string) =>
+    wireFor(list, said, ["bar", "cafe", "salon_beauty"], "EUR", "2026-12-25");
+  it("takes the option's name or code", () => {
+    expect(wire("a bar")).toBe("bar");
+    expect(wire("salon beauty")).toBe("salon_beauty");
+  });
+  it("finds none in longer words", () => {
+    expect(wire("barista training school")).toBeNull();
+    expect(wire("a bar for dogs")).toBeNull();
+    expect(wire("not a cafe any more")).toBeNull();
+  });
+});
+
 describe("percent questions are the bank's 0–100 numbers", () => {
   it("knows one by its bounds", () => {
     expect(isPercentSpec({ type: "number", min: 0, max: 100 })).toBe(true);

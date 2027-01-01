@@ -57,7 +57,11 @@ export function believableToday(said: unknown, now: Date = new Date()): string {
 }
 
 /** What a reply was typed for: a choice brings its options, in the person's language and in English. */
-type Asked = TypedQuestion & { options: IntakeOption[]; english: IntakeOption[] };
+type Asked = TypedQuestion & {
+  help: string | null;
+  options: IntakeOption[];
+  english: IntakeOption[];
+};
 
 /** A yes or no as the two options it is. */
 const YES_NO = (locale: AppLocale): IntakeOption[] => {
@@ -92,6 +96,7 @@ async function questionOf(
     return {
       spec,
       prompt: words.prompt(question.id, english),
+      help: words.help(question.id, (question.help_text as { en?: string } | null)?.en ?? null),
       currency,
       ...(await choices(spec, question.id)),
     };
@@ -106,6 +111,7 @@ async function questionOf(
   return {
     spec: found.input,
     prompt: found.prompt,
+    help: found.help ?? null,
     currency,
     options: optionsOffered(options, offered),
     english: optionsOffered(english, offered),

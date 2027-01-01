@@ -105,6 +105,12 @@ import { coerceParsedValue } from "../parser/coerce";
 import { isDynamicVocabulary } from "../profile/dynamic-vocab";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
+import { settleBesideKey, wordsHome } from "../intake/nearest";
+import type { NearestRead, ReadTypedLlm } from "../parser/read-typed";
+import { besideWhich, twinKey, wordsFor } from "../core/own-words";
+import { englishLabel } from "../bank/english-labels";
+import { ownAnswer } from "../intake/own-answer";
+import { choiceSaid } from "./own-words";
 import { buildFactSheet, repr } from "../profile/factsheet";
 import { readCurrentField, runFieldValidation, writeField } from "../profile/field-store";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../profile/size-band";
@@ -141,6 +147,8 @@ export const CONFIRMED_CONVERSATION = 0.7;
 export interface ChangeSeams {
   scheduleLlm?: ScheduleLlm;
   limitLlm?: LimitLlm;
+  /** Reads what own words for a choice are nearest to (./own-words). */
+  optionLlm?: ReadTypedLlm;
 }
 
 interface Ctx {
@@ -243,10 +251,13 @@ async function currentRecord(
 /** The one fact write: superseding, conversation-sourced, naming the owner's message. */
 async function writeConversationFact(
   ctx: Ctx,
-  key: string,
-  value: unknown,
+  named: string,
+  said: unknown,
   tx: DbTx,
-): Promise<string> {
+  /** What own words were read as nearest to, when the draft has it (lib/intake/nearest). */
+  nearest: NearestRead | null,
+): Promise<{ id: string; key: string }> {
+  const { key, value } = await wordsHome(ctx.profileId, named, said, tx);
   const at = isoDateTime(new Date().toISOString());
   const recordId = await writeField(
     ctx.profileId,
@@ -262,6 +273,7 @@ async function writeConversationFact(
     }),
     { tx },
   );
+  await settleBesideKey({ profileId: ctx.profileId, key, value, sent: nearest, tx });
   // The owner's message now wrote something: say so on it (§2.2).
   await tx
     .update(utterances)
@@ -270,7 +282,7 @@ async function writeConversationFact(
       extracted_fields: sql`${utterances.extracted_fields} || ${JSON.stringify([key])}::jsonb`,
     })
     .where(eq(utterances.id, ctx.ownerUtteranceId));
-  return recordId;
+  return { id: recordId, key };
 }
 
 function factBasis(rec: { id: string } | null): string {
@@ -456,13 +468,14 @@ async function factBasisNow(ctx: Ctx, row: AssistantChangeRow) {
 
 function applyFact(words: string) {
   return async (ctx: Ctx, row: AssistantChangeRow, tx: DbTx): Promise<Applied> => {
-    const key = String(row.payload.key ?? "");
-    if (key === "") throw new ChangeError("the drafted change names no fact", 500);
-    const recordId = await writeConversationFact(ctx, key, row.payload.value, tx);
+    const named = String(row.payload.key ?? "");
+    if (named === "") throw new ChangeError("the drafted change names no fact", 500);
+    const nearest = (row.payload.nearest as NearestRead | undefined) ?? null;
+    const { id, key } = await writeConversationFact(ctx, named, row.payload.value, tx, nearest);
     return {
       status: "applied",
       result_text: words,
-      result_ref: `field_record:${recordId}`,
+      result_ref: `field_record:${id}`,
       validate: [key],
     };
   };
@@ -478,7 +491,11 @@ function keyLabel(key: string): string {
 }
 
 function optionLabel(spec: InputSpec, code: string): string {
-  return spec.option_labels?.[code]?.en ?? code.replace(/_/g, " ");
+  return (
+    spec.option_labels?.[code]?.en ??
+    (spec.vocabulary_id ? englishLabel(spec.vocabulary_id, code) : undefined) ??
+    code.replace(/_/g, " ")
+  );
 }
 
 const CURRENCY_WORDS: readonly [RegExp, string][] = [
@@ -578,15 +595,13 @@ export function wireFor(
       return /\d{4}-\d{2}-\d{2}/.exec(text)?.[0] ?? null;
     }
     case "single_select": {
+      // By its name or not at all: no option is looked for inside the words (./own-words reads those).
       const t = text.toLowerCase().replace(/^(a|an|the)\s+/, "");
-      const exact = codes.find(
-        (c) => c === t || optionLabel(spec, c).toLowerCase() === t || c.replace(/_/g, " ") === t,
+      return (
+        codes.find(
+          (c) => c === t || optionLabel(spec, c).toLowerCase() === t || c.replace(/_/g, " ") === t,
+        ) ?? null
       );
-      if (exact) return exact;
-      const contained = codes.filter(
-        (c) => t.includes(optionLabel(spec, c).toLowerCase()) || t.includes(c.replace(/_/g, " ")),
-      );
-      return contained.length === 1 ? contained[0] : null;
     }
     default:
       return null;
@@ -663,8 +678,20 @@ async function prepareFact(
   const zone =
     spec.type === "date" ? (await currentRecord(ctx.profileId, TIMEZONE_KEY))?.field.value : null;
   const today = todayInZone(typeof zone === "string" ? zone : null);
-  const wire = wireFor(spec, rawValue, codes, currentCurrency, today);
+  let wire = wireFor(spec, rawValue, codes, currentCurrency, today);
   if (isAskBack(wire)) return asked(entry, wire.ask, slot);
+  let nearest: NearestRead | null = null;
+  let near: string | null = null;
+  if (spec.type === "single_select" && wire === null) {
+    const said = await choiceSaid({
+      ...{ accountId: ctx.accountId, profileId: ctx.profileId, question, value: rawValue },
+      ...{ message: ctx.ownerText, locale: ctx.locale ?? "en" },
+      ...(ctx.seams.optionLlm ? { llm: ctx.seams.optionLlm } : {}),
+    });
+    if (said.kind === "ask") return asked(entry, `Your ${label} ${said.why}`, slot);
+    if (said.kind === "words") ({ nearest, near } = said);
+    wire = said.kind === "option" ? said.code : ownAnswer(said.words);
+  }
   // A share asked as a percent, answered as a fraction: "0.35" is 35 %, or a
   // typo for 0.35 % — ask, never store 0.35 points (review 2026-10-23, #13).
   if (
@@ -706,7 +733,7 @@ async function prepareFact(
       : (repr(value) ?? String(value));
   const current =
     rec && spec.type === "single_select" && typeof rec.field.value === "object" && rec.field.value
-      ? (ownWordsIn(rec.field.value) ??
+      ? ((await wordsOn(ctx.profileId, key, rec.field)) ??
         optionLabel(spec, String((rec.field.value as { code?: unknown }).code ?? now)))
       : now;
   if (rec && isOwnersAnswer(rec.field) && isEqualValue(rec.field.value, value)) {
@@ -715,12 +742,23 @@ async function prepareFact(
   return prepared(entry, {
     nowLine: `Your ${label} is ${current} now.`,
     summary: `Set your ${label} to ${proposed}`,
+    ...(near ? { extra: `Your words stay as they are. Closest on the list: ${near}.` } : {}),
     current,
     proposed,
-    payload: { key, value, question_id: question.id },
+    payload: { key, value, question_id: question.id, ...(nearest ? { nearest } : {}) },
     basis: factBasis(rec),
     slot,
   });
+}
+
+/** The owner's own words for a choice, the ones an old "Other" kept apart included. */
+async function wordsOn(
+  profileId: string,
+  key: string,
+  field: Field<unknown>,
+): Promise<string | null> {
+  const twin = (await currentRecord(profileId, twinKey(key)))?.field;
+  return wordsFor(key, (k) => (k === key ? field : twin));
 }
 
 /** Score the profile's facts against the owner's name for one; the best unique match wins. */
@@ -742,9 +780,10 @@ async function matchFact(
     .filter((s) => s.score > 0)
     .sort((a, b) => b.score - a.score);
   if (scored.length === 0) return null;
-  const top = scored[0] as { key: string; score: number };
-  const tied = scored.filter((s) => s.score === top.score);
-  return tied.length === 1 ? { key: top.key } : { ambiguous: tied.slice(0, 3).map((t) => t.key) };
+  // What is kept beside an answer is changed by changing the answer: it is never the one offered.
+  const best = scored.filter((s) => s.score === scored[0]!.score);
+  const tied = [...new Set(best.map((s) => besideWhich(s.key) ?? s.key))];
+  return tied.length === 1 ? { key: tied[0]! } : { ambiguous: tied.slice(0, 3) };
 }
 
 const factHandler: Handler = {
@@ -804,9 +843,13 @@ const sizeHandler: Handler = {
       currentRecord(ctx.profileId, TEAM_SIZE_KEY),
     ]);
     const resolved = resolveSizeBand(stated?.field ?? null, team?.field ?? null);
-    const nowWords = resolved
-      ? `${BAND_WORDS[resolved.band]}${resolved.via === "inferred" ? " (worked out from your headcount)" : ""}`
-      : "not stated";
+    const own = ownWordsIn(stated?.field.value);
+    const nowWords =
+      own !== null
+        ? quote(own)
+        : resolved
+          ? `${BAND_WORDS[resolved.band]}${resolved.via === "inferred" ? " (worked out from your headcount)" : ""}`
+          : "not stated";
     if (!band) {
       return asked(
         entry,

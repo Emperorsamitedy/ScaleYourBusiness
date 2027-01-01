@@ -495,7 +495,11 @@
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
-      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals."
+      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals.",
+      "range": "That’s a range. Which one figure is closest?",
+      "other_period": "That’s for another period. What is it for the one asked here?",
+      "condition": "That depends on something. What is it most of the time?",
+      "unread": "I can’t read words right now. Please type it in digits."
     },
     "typed": {
       "reading": "Reading your answer…",
@@ -516,6 +520,14 @@
       "names": "You named these. Tick any you also want on your list. Your own words are kept either way."
     },
     "own": {
+      "nearest": "Closest on the list: {value}",
+      "nearestYours": "Your words: {words}.",
+      "nearestYes": "That’s right",
+      "nearestChange": "Change",
+      "nearestChangeLabel": "Change what it’s closest to",
+      "nearestNo": "Not quite",
+      "nearestPick": "Which is closest to “{words}”?",
+      "nearestNone": "Noted. Your own words stay as they are.",
       "placeholder": "Or type your own answer",
       "choose": "Type your own answer",
       "keep": "Keep my words",
@@ -5686,6 +5698,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Is that right?",
+      "change": "Change it"
+    },
     "meta": {
       "title": "Compared with similar businesses · ScaleX"
     },
@@ -8212,6 +8228,8 @@
       "ask_for_the_sale": "sale"
     },
     "moving": {
+      "any": "{count, plural, one {# video idea is rising among small businesses this week} other {# video ideas are rising among small businesses this week}}",
+      "near": "{count, plural, one {# video idea is rising in a trade near yours this week} other {# video ideas are rising in a trade near yours this week}}",
       "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
       "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
     }
@@ -8686,6 +8704,8 @@
         "moment": "Moment"
       },
       "scope": {
+        "any": "small businesses",
+        "near": "a trade near yours",
         "trade": "your trade",
         "general": "short videos in general"
       },
@@ -9111,6 +9131,7 @@
       "unknown": "Not known yet"
     },
     "basis": {
+      "ownWords": "You wrote it for where you sell: “{quote}”",
       "connected": "Connected for publishing.",
       "salesChannel": "One of your sales channels runs on it.",
       "platforms": "You said you sell there.",
@@ -11339,6 +11360,8 @@
       "contentNotAdded": "Not measured yet: a calendar's posts are judged one by one, and I don't yet add them up against the calendar's predicted range."
     },
     "pricing": {
+      "bandPlaced": "{why} (the kind you said is nearest to “{words}”)",
+      "bandOwn": "I have no band for “{words}” on its own, so the band is the widest I use",
       "refuse": {
         "zero": "a new price has to be above zero",
         "notAChange": "that isn't a price change",
@@ -11430,6 +11453,7 @@
     }
   },
   "benchmarksWords": {
+    "nearest": "You wrote “{words}”. Compared with {group}, the nearest group to what you wrote.",
     "group": {
       "G47": "shops",
       "G479": "online and mail-order shops",
@@ -11596,6 +11620,7 @@
       "country": "which country the business operates in"
     },
     "why": {
+      "ownWords": "Eurostat has no group for “{words}”, so there is nothing to compare it with.",
       "unpricedEmployees": "{count, plural, one {One employee on your team list has no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.} other {{n} employees on your team list have no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.}}",
       "unknownStaff": "I don't know whether anyone besides you is paid, and staff pay is too big a part of a margin to leave out.",
       "needsRevenue": "It needs your monthly revenue.",
@@ -11645,6 +11670,7 @@
       "default": "a website change through the approval queue, or an answer in your support assistant"
     },
     "arithmetic": {
+      "nearest": "Looked for because “{words}” is nearest to: {kind}",
       "notFound": "not found on your site; {details}",
       "asked": "{count, plural, one {asked {n} time(s) in your support chat} other {asked {n} time(s) in your support chat}}",
       "askedUnanswered": "{count, plural, one {asked {n} time(s) in your support chat, {unanswered} left unanswered} other {asked {n} time(s) in your support chat, {unanswered} left unanswered}}",
@@ -13614,6 +13640,9 @@
     }
   },
   "peers": {
+    "nearest": "Grouped by the kind you said is nearest to “{words}”.",
+    "sayNearest": "Choose the nearest",
+    "ownWords": "I can’t group “{words}” with other businesses yet. Tell me which kind on the list is nearest.",
     "title": "Against other ScaleX businesses like yours",
     "metric": {
       "average_order_value": "Average order value",

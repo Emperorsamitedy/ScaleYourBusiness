@@ -402,10 +402,10 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     product may be made up
   - 1 January 2027: "Use this" builds the next video ideas on that item. Before, it filled the trend form, which needs
     a first day that most pages don't give
-- [ ] #tedi, 1 January 2027, two small ones on /ops
+- [x] #tedi, 1 January 2027, two small ones on /ops
   - Done: the team's own test shops are marked as test stores (seen on both shops' own pages)
   - `INTERVIEWER_MODE=llm` was set in production on 1 January 2027 on the owner's yes, and takes effect with the first
-    deploy after it. OPEN until a real interview has been seen asking the model. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
+    deploy after it. Seen working in production the same day: the first pick cost EUR 0.034, the next EUR 0.004, each under 2 seconds. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
     by its link doesn't pay for a new pick on each reload, and picks are capped for each business and for everyone
     (`interviewersPick`, `lib/intake/service.ts`)
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
@@ -458,6 +458,29 @@ What was wrong, the words and the layout first. Ticked when done:
       companies can have said "try again" instead of why. Opened on Stripe's real test page the same day: the code field
       is there. Left without paying, "Plan and billing" showed the plan as chosen; now it says there is none
       (`liveSubscriptionOf`). Still to try there: paying a plan with a code
+
+## Their own words count everywhere (1 January 2027)
+
+An answer typed in one's own words was kept, and then most of the app read it as "other" and did nothing with it. One
+record holds the words; what they come closest to is kept beside them as a guess the owner can confirm, change or
+remove (data-model §3.4). Built in this order; ticked when seen working:
+
+- [ ] 183. The core: one reader (`lib/core/own-words.ts`), bank 1.17.0, one function after every write of a choice
+      (`lib/intake/nearest.ts`), the nearest from the reading that is made anyway, "Closest on the list" under the words
+      on the record, on the fact sheet and right after answering, how often read by plain code (`lib/core/interval.ts`).
+      Built and tested; the new reading has not been tried on a live model (48 cases in
+      `lib/parser/read-option-cases.ts` are waiting for one)
+- [ ] 184. Readers of the kind of business, its legal form, stage and what it sells use `wordsFor` and `kindFor`. First:
+      the ad rules check, which read the words from the old `*_other` records and so sees none for a new answer
+      (`WORD_KEYS`, `lib/research/ad-rules-check.ts`). A nearest may add caution there and never clears anything
+- [ ] 185. Money: a cost's category and how often, restocking and how often customers buy, read with `readInterval`; what
+      it refuses is asked about by its reason. Nothing decided on a nearest that isn't confirmed
+- [ ] 186. The report and Lex: the words in quotes in every prompt; a figure drawn from a nearest says so; Lex sends the
+      nearest with a change it drafts (`payload.nearest`, `lib/assistant/changes.ts`); the report's own list of facts
+      leaves the records beside an answer out (`factMap`, `lib/report/service.ts`)
+- [ ] 187. Marketing: audience, channels, platforms and goals in own words reach the plan, the posts and the videos
+- [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
+      decide with the owner, since each costs a model call
 
 ## Waiting on them
 

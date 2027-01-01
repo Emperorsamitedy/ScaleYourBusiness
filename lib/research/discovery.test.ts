@@ -114,6 +114,25 @@ describe("the query is built from the owner's own facts", () => {
     ]);
   });
 
+  it("names the kind of business and every option sold, beside their own words", async () => {
+    const own = (label_raw: string) => ({ code: "other", label_raw });
+    await ownerSays("identity.business_type", own("mobile dog grooming"));
+    await ownerSays("identity.sells", [{ code: "services" }, own("grooming vouchers")]);
+    const { llm, prompts } = stubLlm(JSON.stringify(CANDIDATES));
+    const result = await discoverCompetitors({ accountId, profileId, llm });
+    expect(prompts[0]).toContain("- kind of business: mobile dog grooming");
+    expect(prompts[0]).toMatch(/- what it sells: .*ervices.*, grooming vouchers/);
+    expect(result.based_on.sells).toContain("grooming vouchers");
+  });
+
+  it("says no kind and nothing sold where nobody gave one", async () => {
+    await ownerSays("identity.description", "Dog grooming at your door");
+    const { llm, prompts } = stubLlm(JSON.stringify(CANDIDATES));
+    await discoverCompetitors({ accountId, profileId, llm });
+    expect(prompts[0]).not.toContain("kind of business");
+    expect(prompts[0]).not.toContain("what it sells");
+  });
+
   it("refuses, naming the gap, when the profile cannot support a search", async () => {
     const { llm } = stubLlm(JSON.stringify(CANDIDATES));
     await expect(discoverCompetitors({ accountId, profileId, llm })).rejects.toThrow(

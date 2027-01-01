@@ -392,6 +392,131 @@ describe("a fact — prepared from 'change my X to Y', refused when it moved", (
   });
 });
 
+describe("a choice changed in the owner's own words (data-model §3.4)", () => {
+  const KIND = "identity.business_type";
+  const NONE = { options: [], covers_all: false, nearest: [], how_near: "none" };
+  /** Each reading in turn; the option is found by its words in the list the model is shown. */
+  const reads = (...says: { outcome: string; option?: string; near?: string }[]) => {
+    const asked: string[] = [];
+    const optionLlm: NonNullable<ChatSeams["optionLlm"]> = async ({ user }) => {
+      const say = says[asked.length]!;
+      asked.push(user);
+      const at = (w: string) => Number(new RegExp(`^(\\d+)\\. "[^"]*${w}`, "im").exec(user)![1]);
+      const text = JSON.stringify({
+        ...{ ...NONE, outcome: say.outcome },
+        ...(say.option ? { options: [at(say.option)], covers_all: true } : {}),
+        ...(say.near ? { nearest: [at(say.near)], how_near: "same_kind" } : {}),
+      });
+      return { text, calls: [] };
+    };
+    return { asked, seams: { intentLlm: noModel, optionLlm } as ChatSeams };
+  };
+  const confirm = (s: { profile_id: string; account_id: string }, changeId: string) =>
+    confirmChange({
+      ...{ profileId: s.profile_id, accountId: s.account_id, changeId, signedIn: false },
+      role: "owner",
+    });
+  const current = async (profileId: string, key: string) =>
+    (await readFieldHistory<unknown>(profileId, key)).find((h) => h.superseded_at === null)?.field;
+
+  it("keeps the words as the answer, says what is nearest, and writes both on the click", async () => {
+    const s = await fresh();
+    await ownerFact(s.profile_id, KIND, { code: "cafe" });
+    const { asked, seams } = reads({ outcome: "none_fits", near: "salon" });
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Change my business type to mobile dog grooming with a bar",
+      seams,
+    );
+    expect(asked).toHaveLength(1);
+    expect(out.change).toMatchObject({ status: "prepared", kind: "fact_value" });
+    expect(out.change?.proposed_text).toBe("mobile dog grooming with a bar");
+    expect(out.reply.text).toContain("Closest on the list");
+    expect(await readFieldHistory(s.profile_id, KIND)).toHaveLength(1);
+
+    await confirm(s, out.change!.id);
+    expect((await current(s.profile_id, KIND))?.value).toEqual({
+      ...{ code: "other", label_raw: "mobile dog grooming with a bar" },
+    });
+    expect(await current(s.profile_id, `${KIND}_nearest`)).toMatchObject({ status: "inferred" });
+  });
+
+  it("asks when the words read as an option that decides what comes next, and a yes takes it", async () => {
+    const s = await fresh();
+    const LEGAL = "legal.entity_type";
+    await ownerFact(s.profile_id, LEGAL, { code: "sole_trader" });
+    const none = { outcome: "read", option: "not registered" };
+    const { seams } = reads(none, none);
+    const say = (text: string) => postMessage(s.profile_id, s.account_id, text, seams);
+    const first = await say("Change my legal entity type to nothing filed yet");
+    expect(first.change?.status).toBe("asked");
+    expect(first.reply.text).toContain("how I read “nothing filed yet”");
+    const second = await say("yes");
+    expect(second.change?.status).toBe("prepared");
+    await confirm(s, second.change!.id);
+    expect((await current(s.profile_id, LEGAL))?.value).toMatchObject({ code: "not_registered" });
+  });
+
+  it("keeps the words on a no, and where the option decides nothing they are never swapped", async () => {
+    const s = await fresh();
+    await ownerFact(s.profile_id, "legal.entity_type", { code: "sole_trader" });
+    await ownerFact(s.profile_id, KIND, { code: "cafe" });
+    const none = { outcome: "read", option: "not registered" };
+    const { seams } = reads(none, none, { outcome: "read", option: "salon" });
+    const say = (text: string) => postMessage(s.profile_id, s.account_id, text, seams);
+    await say("Change my legal entity type to nothing filed yet");
+    const kept = await say("no");
+    expect(kept.change).toMatchObject({ status: "prepared", proposed_text: "nothing filed yet" });
+    const hair = await say("Change my business type to hair studio");
+    expect(hair.change).toMatchObject({ status: "prepared", proposed_text: "hair studio" });
+  });
+
+  it("an option by its name needs no reading, and 'not sure' is never the answer", async () => {
+    const s = await fresh();
+    await ownerFact(s.profile_id, KIND, { code: "cafe" });
+    const { asked, seams } = reads();
+    const say = (text: string) => postMessage(s.profile_id, s.account_id, text, seams);
+    expect((await say("Change my business type to restaurant")).change?.status).toBe("prepared");
+    expect((await say("Change my business type to not sure")).change?.status).toBe("asked");
+    const long = await say(`Change my business type to ${"dogs, cats, ".repeat(20)}`);
+    expect(long.change?.status).toBe("asked");
+    expect(long.reply.text).toContain("at most 200 characters");
+    expect(asked).toHaveLength(0);
+  });
+
+  it("names the options of a list that can't hold words", async () => {
+    const s = await fresh();
+    await ownerFact(s.profile_id, "revenue.generates_revenue", { code: "yes" });
+    const { asked, seams } = reads();
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Change my generates revenue to every other summer",
+      seams,
+    );
+    expect(out.change?.status).toBe("asked");
+    expect(out.reply.text).toContain("is one of these:");
+    expect(asked).toHaveLength(0);
+  });
+
+  it("never offers the record the words of an older answer were kept in", async () => {
+    const s = await fresh();
+    await ownerFact(s.profile_id, KIND, { code: "other" });
+    await ownerFact(s.profile_id, `${KIND}_other`, "dog hotel");
+    const { seams } = reads({ outcome: "none_fits" });
+    const out = await postMessage(
+      s.profile_id,
+      s.account_id,
+      "Change my business type other to cat hotel",
+      seams,
+    );
+    expect(out.change).toMatchObject({ status: "prepared", current_text: "dog hotel" });
+    await confirm(s, out.change!.id);
+    expect((await current(s.profile_id, KIND))?.value).toMatchObject({ label_raw: "cat hotel" });
+  });
+});
+
 describe("a standing rule and a goal", () => {
   it("a limit is drafted, and only the click appends it", async () => {
     const s = await fresh();

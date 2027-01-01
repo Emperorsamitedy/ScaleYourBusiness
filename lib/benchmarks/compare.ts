@@ -48,8 +48,11 @@ import type { AppLocale } from "../i18n/locales";
 import { intlTag } from "../i18n/locales";
 import type { Words } from "../i18n/request-words";
 import type { CostLine, CountFact, MoneyFact, OfferLine } from "../cash/model";
-import { enumCode } from "../core/enum-value";
+import { OTHER_CODE, enumCode } from "../core/enum-value";
 import { minorUnitExponent, perUnit, scaleMinor, scaleMinorBy } from "../core/money";
+import type { Kind } from "../core/own-words";
+import { isOwnersKind } from "../core/own-words";
+import { monthlyMinor, monthlySum, oftenOf } from "../economics/how-often";
 import type { SizeBand } from "../core/size-features";
 import type { MappedType, SizePick } from "./map";
 import {
@@ -61,6 +64,7 @@ import {
   groupWords,
   insideGrossMargin,
   geoFor,
+  isMapped,
   parentGroup,
   sizeClassesFor,
   sizeWords,
@@ -82,6 +86,8 @@ export const BENCH = {
 /** Where each missing input is asked (/intake?ask=<question id>). */
 export const BENCH_ASK = {
   type: "/intake?ask=1.2",
+  /** Under the answer in their own words, where the nearest option is confirmed or changed. */
+  nearest: "/profile#fact-identity.business_type",
   country: "/intake?ask=1.1b",
   team_size: "/intake?ask=1.6",
   revenue: "/intake?ask=4.1a",
@@ -100,7 +106,12 @@ export interface Need {
 /** One person or role from 9.2: how they're engaged and what they cost a month. */
 export interface StaffLine {
   key: string;
+  /** The list's option: picked, or where the owner placed their own words. */
   engagement: string | null;
+  /** What they wrote, when it wasn't an option. */
+  engagement_words?: string;
+  /** Who or which role (9.2), as they named it. */
+  name?: string;
   cost: MoneyFact | null;
 }
 
@@ -109,6 +120,8 @@ export interface BenchInputs {
   as_of: string;
   /** identity.business_type's value (an EnumValue or a code), or null unanswered. */
   business_type: unknown;
+  /** What they wrote for it, when it isn't an option of the list, and what that is nearest to. */
+  own_kind?: { words: string; kind: Kind | null } | null;
   /** legal.country as the owner typed it, and its ISO alpha-2 code if it could be read. */
   country: { raw: string; iso: string | null } | null;
   /** identity.team_size: persons, the owner included. */
@@ -179,6 +192,10 @@ export interface ComparedLine extends LineBase {
   inputs: OwnInput[];
   /** Costs not counted, each with why. */
   left_out: string[];
+  /** What was read from their own words, and how it was counted. */
+  notes?: string[];
+  /** A cost here may belong elsewhere (counted twice, or a loan): the figure is shown, and no verdict rests on it. */
+  unsure?: true;
   /** Questions that would make the owner's figure fuller, though it stands without them. */
   needs: Need[];
   cell: CellUsed;
@@ -201,6 +218,8 @@ export interface RefusedLine extends LineBase {
 export type BenchLine = ComparedLine | MissingLine | RefusedLine;
 
 export interface BenchHead {
+  /** The group was picked from the owner's own words: what they wrote, said in `line`. */
+  nearest: { words: string; confirmed: boolean; line: string } | null;
   /** "online and mail-order shops" */
   group: string;
   nace: string;
@@ -216,7 +235,7 @@ export interface BenchHead {
 
 export type BenchResult =
   | { status: "no_type"; why: string; needs: Need[] }
-  | { status: "unmapped"; type_code: string; why: string }
+  | { status: "unmapped"; type_code: string; why: string; needs?: Need[] }
   | { status: "no_country"; why: string; needs: Need[] }
   | { status: "outside_eu"; country: string; why: string }
   | {
@@ -463,8 +482,34 @@ function conversionWords(currency: string, rate: number, year: number, w: Words)
 
 /* ── the owner's side ── */
 
-const isEmployee = (s: StaffLine) => enumCode(s.engagement) === "employee";
-const MONTHS: Record<string, number> = { monthly: 1, quarterly: 3, annual: 12 };
+/** On the payroll, not on it, or not known: not answered, or own words nobody has placed. */
+function onPayroll(s: StaffLine): "yes" | "no" | "unsure" {
+  const code = enumCode(s.engagement);
+  return code === "employee" ? "yes" : code === null || code === OTHER_CODE ? "unsure" : "no";
+}
+const isEmployee = (s: StaffLine) => onPayroll(s) === "yes";
+/** People with a cost who may be on the payroll or not, as they are asked about. */
+const unsureStaff = (staff: readonly StaffLine[]) =>
+  staff.filter((s) => s.cost !== null && onPayroll(s) === "unsure");
+const staffNames = (staff: readonly StaffLine[], w: Words): string =>
+  staff
+    .map((s) => {
+      const label = s.name ?? w.tr("unnamedPerson");
+      return s.engagement_words === undefined
+        ? label
+        : w.tr("named", { label, words: s.engagement_words });
+    })
+    .join(", ");
+
+/** A cost as it is named, with the owner's words for its kind when its name isn't them. */
+const costName = (c: CostLine, w: Words): string =>
+  c.category_words === undefined || c.category_words === c.label
+    ? c.label
+    : w.tr("named", { label: c.label, words: c.category_words });
+const isPay = (c: CostLine) => costTreatment(enumCode(c.category)) === "staff";
+/** Their own words for its kind, and the owner hasn't placed them on the list. */
+const isUnplaced = (c: CostLine) =>
+  c.category_words !== undefined && enumCode(c.category) === OTHER_CODE;
 
 function moneyInput(label: string, f: MoneyFact, w: Words): OwnInput {
   return {
@@ -484,11 +529,33 @@ function staffPay(
   | { minor: number; from: string[]; inputs: OwnInput[]; source: "costs" | "team" | "none" }
   | { needs: Need[]; why: string } {
   // A commission given only as a share of each sale is not the payroll.
-  const salaries = x.costs.filter(
-    (c) => costTreatment(enumCode(c.category)) === "staff" && (c.amount || !c.share_pct),
-  );
+  const salaries = x.costs.filter((c) => isPay(c) && (c.amount || !c.share_pct));
   if (salaries.length > 0) return { minor: 0, from: [], inputs: [], source: "costs" }; // counted with the running costs
+  // A cost whose own words come nearest to pay would be taken off twice beside
+  // a team list's pay, or be the pay that seems missing: theirs to say.
+  const maybePay = x.costs.filter(
+    (c) => isUnplaced(c) && c.category_near === "salaries" && c.amount !== null,
+  );
+  const alone = x.team_size !== null && x.team_size.value <= 1;
+  if (
+    maybePay.length > 0 &&
+    (x.staff === null ? !alone : x.staff.some((s) => s.cost && isEmployee(s)))
+  ) {
+    const names = maybePay.map((c) => costName(c, w)).join(", ");
+    return {
+      why: w.tr("why.maybePay", { names }),
+      needs: [{ what: w.tr("need.isPay", { names }), href: BENCH_ASK.costs }],
+    };
+  }
   if (x.staff !== null) {
+    const unsure = unsureStaff(x.staff);
+    if (unsure.length > 0) {
+      const names = staffNames(unsure, w);
+      return {
+        why: w.tr("why.unsureStaff", { names }),
+        needs: [{ what: w.tr("need.onPayroll", { names }), href: BENCH_ASK.staff }],
+      };
+    }
     const employees = x.staff.filter(isEmployee);
     const unpriced = employees.filter((e) => !e.cost || e.cost.currency !== currency);
     if (unpriced.length > 0) {
@@ -522,8 +589,7 @@ function staffPay(
       source: employees.length > 0 ? "team" : "none",
     };
   }
-  if (x.team_size && x.team_size.value <= 1)
-    return { minor: 0, from: [], inputs: [], source: "none" };
+  if (alone) return { minor: 0, from: [], inputs: [], source: "none" };
   return {
     why: w.tr("why.unknownStaff"),
     needs: [{ what: w.tr("need.whoAndCost"), href: BENCH_ASK.staff }],
@@ -541,6 +607,8 @@ export function ownMargin(
       derived_from: string[];
       inputs: OwnInput[];
       left_out: string[];
+      notes: string[];
+      unsure: boolean;
       needs: Need[];
     }
   | { needs: Need[]; why: string } {
@@ -558,6 +626,8 @@ export function ownMargin(
   const inputs: OwnInput[] = [moneyInput(tr("input.revenue"), r, w)];
   const leftOut: string[] = [];
   const needs: Need[] = [];
+  const notes: string[] = [];
+  const names = (list: readonly CostLine[]) => list.map((c) => costName(c, w)).join(", ");
 
   // Cost of sales: the offers' own costs to deliver at their volumes, else the stated gross margin.
   const sold = x.offers.filter((o) => same(o.price) && o.volume_month && o.volume_month.value > 0);
@@ -619,8 +689,18 @@ export function ownMargin(
 
   // Review 2026-10-30: a stated gross margin already took these off; never twice.
   const alreadyIn = (c: CostLine): boolean => {
-    if (!fromGrossMargin || !insideGrossMargin(enumCode(c.category))) return false;
-    const line = tr("leftOut.inGrossMargin", { label: c.label });
+    if (!fromGrossMargin) return false;
+    const inside = insideGrossMargin(enumCode(c.category));
+    // Own words nobody has placed, for a cost of each sale: it may be in there
+    // already, unless they come nearest to one that isn't.
+    const maybe =
+      c.list === "variable" &&
+      isUnplaced(c) &&
+      (c.category_near === undefined || insideGrossMargin(c.category_near));
+    if (!inside && !maybe) return false;
+    const line = tr(inside ? "leftOut.inGrossMargin" : "leftOut.maybeInGrossMargin", {
+      label: costName(c, w),
+    });
     if (!leftOut.includes(line)) leftOut.push(line);
     return true;
   };
@@ -628,14 +708,15 @@ export function ownMargin(
   // as an unpriced employee does: staff pay is too big a part to leave out.
   const staffMissed: string[] = [];
   const missed = (c: CostLine) => {
-    if (costTreatment(enumCode(c.category)) === "staff") staffMissed.push(c.label);
+    if (isPay(c)) staffMissed.push(c.label);
   };
 
   // Per-sale costs from 5.2: a share of the sales, per piece × units sold, per order × orders.
   let perSale = 0;
   for (const c of x.costs) {
-    const cadence = enumCode(c.cadence);
-    const perSaleCadence = cadence === "per_unit" || cadence === "per_job";
+    const often = oftenOf(c);
+    const perSaleCadence = often.is === "per_sale";
+    const perPiece = often.is === "per_sale" && often.per === "per_unit";
     const share = c.share_pct ?? 0;
     if (!perSaleCadence && share <= 0) continue;
     if (alreadyIn(c)) continue;
@@ -659,14 +740,12 @@ export function ownMargin(
       missed(c);
       continue;
     }
-    const count = cadence === "per_unit" ? units : (x.orders_month?.value ?? null);
+    const count = perPiece ? units : (x.orders_month?.value ?? null);
     if (count === null) {
       missed(c);
-      leftOut.push(
-        tr(cadence === "per_unit" ? "leftOut.perPiece" : "leftOut.perOrder", { label: c.label }),
-      );
+      leftOut.push(tr(perPiece ? "leftOut.perPiece" : "leftOut.perOrder", { label: c.label }));
       needs.push(
-        cadence === "per_unit"
+        perPiece
           ? { what: tr("need.offerVolumes"), href: BENCH_ASK.offers }
           : { what: tr("need.orders"), href: BENCH_ASK.orders },
       );
@@ -674,17 +753,20 @@ export function ownMargin(
     }
     perSale += scaleMinor(amount.amount_minor, count);
     derived.push(`${c.key}.amount`, `${c.key}.cadence`);
-    if (cadence === "per_job") derived.push("revenue.order_count_monthly");
+    if (!perPiece) derived.push("revenue.order_count_monthly");
   }
 
   // Running costs: everything dated on 5.1 and 5.2, monthly; loan repayments left out by name.
   let running = 0;
+  /** Counted here, though its own words may mean something taken off elsewhere. */
+  const unplaced: CostLine[] = [];
+  const sums: string[] = [];
   for (const c of x.costs) {
-    const cadence = enumCode(c.cadence);
-    if (cadence === "per_unit" || cadence === "per_job") continue;
+    const often = oftenOf(c);
+    if (often.is === "per_sale") continue;
     if (alreadyIn(c)) continue;
     if (costTreatment(enumCode(c.category)) === "financing") {
-      leftOut.push(tr("leftOut.loan", { label: c.label }));
+      leftOut.push(tr("leftOut.loan", { label: costName(c, w) }));
       continue;
     }
     if (!c.amount && c.share_pct) continue; // counted above, with the per-sale costs
@@ -699,14 +781,27 @@ export function ownMargin(
       missed(c);
       continue;
     }
-    const months = cadence === null ? undefined : MONTHS[cadence];
-    if (months === undefined) {
-      leftOut.push(tr("leftOut.noFrequency", { label: c.label }));
+    if (often.is !== "dated") {
+      leftOut.push(
+        often.is === "unread"
+          ? tr("leftOut.words", { label: c.label, words: often.words, reason: often.reason })
+          : tr("leftOut.noFrequency", { label: c.label }),
+      );
       needs.push({ what: tr("need.howOften", { label: c.label }), href: BENCH_ASK.costs });
       missed(c);
       continue;
     }
-    running += perUnit(c.amount.amount_minor, months);
+    const month = monthlyMinor(c.amount.amount_minor, often.interval);
+    running += month;
+    if (often.words !== null) {
+      const sum = monthlySum(
+        money(c.amount.amount_minor, cur, w),
+        often.interval,
+        money(month, cur, w),
+      );
+      sums.push(`${tr("named", { label: c.label, words: often.words })}: ${sum}`);
+    }
+    if (isUnplaced(c)) unplaced.push(c);
     derived.push(`${c.key}.amount`, `${c.key}.cadence`);
   }
 
@@ -724,6 +819,29 @@ export function ownMargin(
   const staff = staffPay(x, cur, w);
   if ("needs" in staff) return { why: staff.why, needs: staff.needs };
   derived.push(...staff.from);
+
+  // Rule 6: what was read from their own words, and how it was counted.
+  if (sums.length > 0) notes.push(tr("note.monthly", { sums: sums.join("; ") }));
+  const asPay = x.costs.filter((c) => c.category_words !== undefined && isPay(c) && c.amount);
+  if (asPay.length > 0) notes.push(tr("note.asPay", { names: names(asPay) }));
+  const maybeLoan = unplaced.filter((c) => c.category_near === "loan_payments");
+  if (maybeLoan.length > 0) notes.push(tr("note.maybeLoan", { names: names(maybeLoan) }));
+  const maybeTwice =
+    staff.source === "team" ? unplaced.filter((c) => c.category_near === undefined) : [];
+  if (maybeTwice.length > 0) notes.push(tr("note.maybePay", { names: names(maybeTwice) }));
+  const open = x.offers.filter((o) => sold.includes(o) && o.sold_words !== undefined);
+  if (costed && open.length > 0) {
+    notes.push(
+      tr("note.stillSold", {
+        names: open.map((o) => tr("named", { label: o.name, words: o.sold_words! })).join(", "),
+      }),
+    );
+  }
+  // Someone who may be on the payroll, and nothing said of what they cost.
+  const noCost = (x.staff ?? []).filter((s) => s.cost === null && onPayroll(s) === "unsure");
+  if (staff.source !== "costs" && noCost.length > 0) {
+    leftOut.push(tr("leftOut.person", { names: staffNames(noCost, w) }));
+  }
 
   if (perSale > 0)
     inputs.push({
@@ -764,6 +882,8 @@ export function ownMargin(
     derived_from: [...new Set(derived)],
     inputs,
     left_out: leftOut,
+    notes,
+    unsure: maybeLoan.length > 0 || maybeTwice.length > 0,
     needs: dedupe(needs),
   };
 }
@@ -831,6 +951,8 @@ function marginLine(
     derived_from: own.derived_from,
     inputs: own.inputs,
     left_out: own.left_out,
+    ...(own.notes.length > 0 ? { notes: own.notes } : {}),
+    ...(own.unsure ? { unsure: true as const } : {}),
     needs: own.needs,
     cell: pick.cell,
     conversion: null,
@@ -931,6 +1053,20 @@ function staffLine(
     };
   }
   const employees = x.staff.filter(isEmployee);
+  // Named whether or not they have a cost: they are in neither the sum nor the count.
+  const unsure = x.staff.filter((s) => onPayroll(s) === "unsure");
+  const who = staffNames(unsure, w);
+  const askWho: Need[] =
+    unsure.length > 0
+      ? [{ what: tr("need.onPayroll", { names: who }), href: BENCH_ASK.staff }]
+      : [];
+  if (employees.length === 0 && unsure.length > 0)
+    return {
+      ...common,
+      status: "missing",
+      why: tr("why.noSureEmployees", { names: who }),
+      needs: askWho,
+    };
   if (employees.length === 0)
     return {
       ...common,
@@ -952,18 +1088,16 @@ function staffLine(
         source: tr("input.teamList"),
       },
     ];
-  } else if (cur !== null) {
-    const salaries = x.costs.filter(
-      (c) =>
-        costTreatment(enumCode(c.category)) === "staff" &&
-        c.amount?.currency === cur &&
-        MONTHS[enumCode(c.cadence) ?? ""] !== undefined,
-    );
-    if (salaries.length > 0) {
-      monthly = salaries.reduce(
-        (n, c) => n + perUnit(c.amount!.amount_minor, MONTHS[enumCode(c.cadence)!]!),
-        0,
-      );
+  } else if (cur !== null && unsure.length === 0) {
+    // With someone unsure, the costs list's pay may be theirs too, and the head count isn't.
+    const salaries = x.costs.filter((c) => isPay(c) && c.amount?.currency === cur);
+    const monthlies = salaries.flatMap((c) => {
+      const often = oftenOf(c);
+      return often.is === "dated" ? [monthlyMinor(c.amount!.amount_minor, often.interval)] : [];
+    });
+    // One pay line that can't be made monthly would make the average too low.
+    if (salaries.length > 0 && monthlies.length === salaries.length) {
+      monthly = monthlies.reduce((n, m) => n + m, 0);
       from = salaries.flatMap((c) => [`${c.key}.amount`, `${c.key}.cadence`]);
       inputs = [
         {
@@ -980,7 +1114,7 @@ function staffLine(
       ...common,
       status: "missing",
       why: tr("why.needsStaffCost"),
-      needs: [{ what: tr("need.employeeCost"), href: BENCH_ASK.staff }],
+      needs: [{ what: tr("need.employeeCost"), href: BENCH_ASK.staff }, ...askWho],
     };
   }
   const own = perUnit(monthly * BENCH.months_a_year, employees.length);
@@ -1025,8 +1159,8 @@ function staffLine(
         source: tr("input.employeesSource"),
       },
     ],
-    left_out: [],
-    needs: [],
+    left_out: unsure.length > 0 ? [tr("leftOut.unsureStaff", { names: who })] : [],
+    needs: askWho,
     cell: pick.cell,
     conversion: conversionWords(cur, conv.rate, pick.cell.year, w),
   };
@@ -1041,7 +1175,8 @@ export function compareWithSimilar(
   pw?: PurchasesWords,
 ): BenchResult {
   const { tr } = w;
-  const code = enumCode(x.business_type);
+  const own = x.own_kind ?? null;
+  const code = own?.kind?.code ?? enumCode(x.business_type);
   if (code === null) {
     return {
       status: "no_type",
@@ -1050,6 +1185,15 @@ export function compareWithSimilar(
     };
   }
   const entry = typeEntry(code);
+  // Their own words, and nothing on the list is near, or what is near has no group either.
+  if (own !== null && !isMapped(entry)) {
+    return {
+      status: "unmapped",
+      type_code: code,
+      why: tr("why.ownWords", { words: own.words }),
+      needs: [{ what: tr("need.type"), href: BENCH_ASK.nearest }],
+    };
+  }
   if (entry === null)
     return {
       status: "unmapped",
@@ -1085,8 +1229,17 @@ export function compareWithSimilar(
   }
   const size = sizeClassesFor(x.team_size?.value ?? null, x.size_band);
   const first = publishedSizes(s, geo.geo, entry.nace, size.codes)[0] ?? ALL_SIZES.code;
+  const group = groupWords(entry.nace, entry.group, w);
   const head: BenchHead = {
-    group: groupWords(entry.nace, entry.group, w),
+    nearest:
+      own === null
+        ? null
+        : {
+            words: own.words,
+            confirmed: isOwnersKind(own.kind),
+            line: tr("nearest", { words: own.words, group }),
+          },
+    group,
     nace: entry.nace,
     covers: coversWords(entry.nace, entry.covers, w),
     geo: geo.geo,

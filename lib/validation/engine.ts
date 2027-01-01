@@ -13,10 +13,12 @@
 // index allows the same rule to fire again later.
 
 import { logSafeError } from "../core/log-safe";
+import { kindFor } from "../core/own-words";
 import { isOwnersAnswer } from "../core/source-ref";
 import { and, eq, inArray, isNotNull, isNull, like, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { costItems, fieldRecords, offers, suppliers, validationFindings } from "../../db/schema";
+import { readOwnersChoices } from "../profile/choices";
 import { listKeysOf, rowsStillNamed } from "../profile/named-rows";
 import type { RuleContext } from "./rules";
 import { RULES, RULES_VERSION } from "./rules";
@@ -83,6 +85,9 @@ function contextFor(profileId: string): RuleContext {
         );
       const row = rows[0];
       return isOwnersAnswer(row) ? row.value : null;
+    },
+    async kind(key) {
+      return kindFor(key, await readOwnersChoices(profileId, [key]));
     },
     async observedAt(key) {
       const rows = await db

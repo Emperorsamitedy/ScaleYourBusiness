@@ -495,7 +495,11 @@
       "estimate": "这是估计值",
       "estimated": "已标记为估计值",
       "which": "您指的是哪一个？",
-      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。"
+      "unreadable": "这看起来不像数字。请使用数字，小数可用逗号或小数点。",
+      "range": "这是一个范围。哪一个数字最接近？",
+      "other_period": "这是另一个时间段的数字。按这里问的时间段是多少？",
+      "condition": "这要看情况。大多数时候是多少？",
+      "unread": "现在读不了文字。请输入数字。"
     },
     "typed": {
       "reading": "正在读取您的回答…",
@@ -516,6 +520,14 @@
       "names": "您提到了这些名称。请勾选也要放进列表的名称。无论是否勾选，您的原话都会保留。"
     },
     "own": {
+      "nearest": "列表中最接近的：{value}",
+      "nearestYours": "您的原话：{words}。",
+      "nearestYes": "没错",
+      "nearestChange": "更改",
+      "nearestChangeLabel": "更改最接近的选项",
+      "nearestNo": "不太对",
+      "nearestPick": "哪一项最接近“{words}”？",
+      "nearestNone": "已记下。您的原话保持不变。",
       "placeholder": "或写下您自己的回答",
       "choose": "自己写回答",
       "keep": "保留我的原话",
@@ -5686,6 +5698,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "对吗？",
+      "change": "更改"
+    },
     "meta": {
       "title": "与同类企业比较 · ScaleX"
     },
@@ -8212,6 +8228,8 @@
       "ask_for_the_sale": "成交"
     },
     "moving": {
+      "any": "{count, plural, other {本周小型企业中有 # 个视频创意正在上升}}",
+      "near": "{count, plural, other {本周与您相近的行业有 # 个视频创意正在上升}}",
       "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
       "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
     }
@@ -8686,6 +8704,8 @@
         "moment": "时机"
       },
       "scope": {
+        "any": "小型企业",
+        "near": "与您相近的行业",
         "trade": "您的行业",
         "general": "短视频整体"
       },
@@ -9111,6 +9131,7 @@
       "unknown": "尚不清楚"
     },
     "basis": {
+      "ownWords": "您写的销售渠道：“{quote}”",
       "connected": "已连接用于发布。",
       "salesChannel": "您的一个销售渠道在这里运作。",
       "platforms": "您说过您在那里销售。",
@@ -11339,6 +11360,8 @@
       "contentNotAdded": "尚未测量：日历中的帖子是逐篇评估的，我还不会把它们加总起来与日历的预测区间对照。"
     },
     "pricing": {
+      "bandPlaced": "{why}（您所说最接近“{words}”的类型）",
+      "bandOwn": "我没有专门针对“{words}”的区间，所以取我使用的最宽范围",
       "refuse": {
         "zero": "新价格必须大于零",
         "notAChange": "这不是一次价格调整",
@@ -11430,6 +11453,7 @@
     }
   },
   "benchmarksWords": {
+    "nearest": "您写的是“{words}”。与{group}对比，这是最接近您所写内容的组别。",
     "group": {
       "G47": "零售店",
       "G479": "网店和邮购商店",
@@ -11596,6 +11620,7 @@
       "country": "企业在哪个国家经营"
     },
     "why": {
+      "ownWords": "欧盟统计局没有“{words}”这一组别，所以没有可对比的数据。",
       "unpricedEmployees": "{count, plural, other {您团队名单上有 {n} 名员工没有以 {currency} 计的月成本，而人员工资在利润率中占比太大，不能略去。}}",
       "unknownStaff": "我不知道除您之外是否还有人领工资，而人员工资在利润率中占比太大，不能略去。",
       "needsRevenue": "它需要您的月营收。",
@@ -11645,6 +11670,7 @@
       "default": "通过批准队列进行的一项网站更改，或您的客户支持助手中的一条回答"
     },
     "arithmetic": {
+      "nearest": "之所以查找，是因为“{words}”最接近：{kind}",
       "notFound": "在您的网站上未找到；{details}",
       "asked": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次}}",
       "askedUnanswered": "{count, plural, other {在您的客户支持聊天中被问过 {n} 次，其中 {unanswered} 次未获回答}}",
@@ -13614,6 +13640,9 @@
     }
   },
   "peers": {
+    "nearest": "按您所说最接近“{words}”的类型分组。",
+    "sayNearest": "选择最接近的",
+    "ownWords": "我还不能把“{words}”与其他企业归为一组。请告诉我列表中哪一类最接近。",
     "title": "与 ScaleX 上和您类似的其他企业相比",
     "metric": {
       "average_order_value": "客单价",

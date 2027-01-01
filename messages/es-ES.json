@@ -495,7 +495,11 @@
       "estimate": "Es una estimación",
       "estimated": "Marcado como estimación",
       "which": "¿Qué quería decir?",
-      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales."
+      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales.",
+      "range": "Eso es un intervalo. ¿Qué cifra única se acerca más?",
+      "other_period": "Eso es para otro período. ¿Cuánto es para el que se pregunta aquí?",
+      "condition": "Eso depende de algo. ¿Cuánto es la mayoría de las veces?",
+      "unread": "Ahora mismo no puedo leer palabras. Escríbalo en dígitos."
     },
     "typed": {
       "reading": "Leyendo su respuesta…",
@@ -516,6 +520,14 @@
       "names": "Ha mencionado estos nombres. Marque los que también quiera en su lista. Sus palabras se guardan en cualquier caso."
     },
     "own": {
+      "nearest": "Lo más parecido de la lista: {value}",
+      "nearestYours": "Sus palabras: {words}.",
+      "nearestYes": "Eso es",
+      "nearestChange": "Cambiar",
+      "nearestChangeLabel": "Cambiar lo más parecido",
+      "nearestNo": "No del todo",
+      "nearestPick": "¿Qué se parece más a «{words}»?",
+      "nearestNone": "Anotado. Sus propias palabras se quedan como están.",
       "placeholder": "O escriba su propia respuesta",
       "choose": "Escribir mi propia respuesta",
       "keep": "Conservar mis palabras",
@@ -5686,6 +5698,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "¿Es correcto?",
+      "change": "Cambiarlo"
+    },
     "meta": {
       "title": "Comparado con negocios similares · ScaleX"
     },
@@ -8212,6 +8228,8 @@
       "ask_for_the_sale": "venta"
     },
     "moving": {
+      "any": "{count, plural, one {# idea de vídeo está en alza entre los pequeños negocios esta semana} many {# de ideas de vídeo están en alza entre los pequeños negocios esta semana} other {# ideas de vídeo están en alza entre los pequeños negocios esta semana}}",
+      "near": "{count, plural, one {# idea de vídeo está en alza en un sector parecido al suyo esta semana} many {# de ideas de vídeo están en alza en un sector parecido al suyo esta semana} other {# ideas de vídeo están en alza en un sector parecido al suyo esta semana}}",
       "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
       "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
     }
@@ -8686,6 +8704,8 @@
         "moment": "Momento"
       },
       "scope": {
+        "any": "pequeños negocios",
+        "near": "un sector parecido al suyo",
         "trade": "su sector",
         "general": "vídeos cortos en general"
       },
@@ -9111,6 +9131,7 @@
       "unknown": "Aún no se sabe"
     },
     "basis": {
+      "ownWords": "Lo escribió como lugar donde vende: «{quote}»",
       "connected": "Conectado para publicar.",
       "salesChannel": "Uno de sus canales de venta funciona ahí.",
       "platforms": "Dijo que vende ahí.",
@@ -11339,6 +11360,8 @@
       "contentNotAdded": "Todavía sin medir: las publicaciones de un calendario se valoran una a una, y todavía no las sumo para compararlas con el rango previsto del calendario."
     },
     "pricing": {
+      "bandPlaced": "{why} (el tipo que usted dijo que más se parece a «{words}»)",
+      "bandOwn": "no tengo una banda propia para «{words}», así que la banda es la más amplia que uso",
       "refuse": {
         "zero": "un precio nuevo tiene que ser mayor que cero",
         "notAChange": "eso no es un cambio de precio",
@@ -11430,6 +11453,7 @@
     }
   },
   "benchmarksWords": {
+    "nearest": "Escribió «{words}». Comparado con {group}, el grupo más cercano a lo que escribió.",
     "group": {
       "G47": "tiendas",
       "G479": "tiendas online y de venta por correo",
@@ -11596,6 +11620,7 @@
       "country": "en qué país opera el negocio"
     },
     "why": {
+      "ownWords": "Eurostat no tiene un grupo para «{words}», así que no hay con qué compararlo.",
       "unpricedEmployees": "{count, plural, one {Una persona empleada de su lista de equipo no tiene coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} many {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} other {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.}}",
       "unknownStaff": "No sé si alguien aparte de usted cobra un sueldo, y los sueldos son una parte demasiado grande de un margen como para excluirlos.",
       "needsRevenue": "Necesita sus ingresos mensuales.",
@@ -11645,6 +11670,7 @@
       "default": "un cambio en el sitio web a través de la cola de aprobación, o una respuesta en su asistente de soporte"
     },
     "arithmetic": {
+      "nearest": "Se buscó porque «{words}» se parece más a: {kind}",
       "notFound": "no se encuentra en su sitio; {details}",
       "asked": "{count, plural, one {se preguntó {n} vez en su chat de soporte} many {se preguntó {n} veces en su chat de soporte} other {se preguntó {n} veces en su chat de soporte}}",
       "askedUnanswered": "{count, plural, one {se preguntó {n} vez en su chat de soporte, sin respuesta: {unanswered}} many {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}} other {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}}}",
@@ -13614,6 +13640,9 @@
     }
   },
   "peers": {
+    "nearest": "Agrupado por el tipo que usted dijo que más se parece a «{words}».",
+    "sayNearest": "Elegir el más parecido",
+    "ownWords": "Todavía no puedo agrupar «{words}» con otros negocios. Dígame qué tipo de la lista se parece más.",
     "title": "Frente a otros negocios de ScaleX como el suyo",
     "metric": {
       "average_order_value": "Valor medio del pedido",

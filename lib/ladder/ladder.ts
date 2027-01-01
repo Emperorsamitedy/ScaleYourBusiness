@@ -31,7 +31,7 @@ import {
 } from "../../db/schema";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
-import { segmentStationCeiling } from "../segments/segment";
+import { ceilingFor } from "../segments/segment";
 import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
@@ -113,9 +113,7 @@ async function tierCeiling(profileId: string): Promise<Station> {
  * test store (./test-store.ts) is not held by its segment; its tier still holds.
  */
 export async function stationCeiling(profileId: string): Promise<Station> {
-  const segment = (await isTestStore(profileId))
-    ? 4
-    : segmentStationCeiling((await segmentOf(profileId)).segment);
+  const segment = (await isTestStore(profileId)) ? 4 : ceilingFor(await segmentOf(profileId));
   const tier = await tierCeiling(profileId);
   return (segment < tier ? segment : tier) as Station;
 }
@@ -229,7 +227,10 @@ export async function setStationUnchecked(args: {
 }
 
 async function ceilingWords(profileId: string, ceiling: number): Promise<string> {
-  const segment = (await segmentOf(profileId)).segment;
+  const { segment, unsure, basis } = await segmentOf(profileId);
+  if (unsure) {
+    return `capabilities stay at station ${ceiling} or below until you say which legal form on the list is nearest (${basis})`;
+  }
   return `a ${segment === "micro_sole" ? "sole trader's" : "business's"} capabilities stay at station ${ceiling} or below`;
 }
 
