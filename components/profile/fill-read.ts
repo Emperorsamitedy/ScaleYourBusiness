@@ -3,7 +3,7 @@
 // for its box, to be checked and saved on the next press.
 
 import type { Filled } from "../intake/understand";
-import { filledFrom, understand } from "../intake/understand";
+import { filledFrom, unclearKey, understand } from "../intake/understand";
 import { isAppLocale } from "../../lib/i18n/locales";
 import type { FillableField, FillableRow } from "./fill-table";
 
@@ -11,7 +11,8 @@ export type FillRead =
   | { kind: "filled"; filled: Filled }
   /** "Not sure": a gap the table already shows, so there is nothing to save. */
   | { kind: "unknown" }
-  | { kind: "not_clear" };
+  /** `say`: the line that tells them why (components/intake/understand unclearKey). */
+  | { kind: "not_clear"; say: ReturnType<typeof unclearKey> };
 
 export async function readFillWords(
   row: Pick<FillableRow, "question_id">,
@@ -26,5 +27,7 @@ export async function readFillWords(
     currency: picked ?? field.currency,
     locale: isAppLocale(locale) ? locale : "en",
   });
-  return filled === null ? { kind: "not_clear" } : { kind: "filled", filled };
+  return filled === null
+    ? { kind: "not_clear", say: unclearKey(reading) }
+    : { kind: "filled", filled };
 }

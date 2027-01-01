@@ -220,10 +220,12 @@ function FactLine({ f }: { f: FactInfo | undefined }): ReactNode {
   const { t, locale } = useWords();
   const source = useSourceWords();
   if (!f) return <>{t("fact.notInSnapshot")}</>;
+  if (f.withheld && f.value === null) return <>{t("fact.withheld")}</>;
   return (
     <>
       {source(f)}
       {f.observed_at !== undefined && <> · {fmtDate(f.observed_at, locale)}</>}
+      {f.withheld && <> · {t("fact.withheld")}</>}
     </>
   );
 }
@@ -433,7 +435,9 @@ function Working({ report, row }: { report: ReportView; row: MeasureRow }) {
                           ? t("fact.notInSnapshot")
                           : t("why.missing")
                         : f
-                          ? source(f)
+                          ? f.withheld
+                            ? t("fact.withheld")
+                            : source(f)
                           : i.source}
                     </span>
                   </div>

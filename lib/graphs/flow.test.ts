@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { TODAY, baseInputs, cost, daily, eur, offer } from "../cash/fixtures";
 import { forecastCash, type CashInputs, type CashReady } from "../cash/model";
+import { howOften } from "../economics/how-often";
 import { flowFigure, shareOut, type FlowFigure, type FlowInputs } from "./flow";
 import type { NotYet } from "./model";
 
@@ -273,5 +274,23 @@ describe("where your money goes", () => {
     expect(shareOut(100, [1, 1, 1])).toEqual([34, 33, 33]);
     expect(shareOut(0, [1, 2])).toEqual([0, 0]);
     expect(shareOut(7, [0, 0])).toEqual([0, 0]);
+  });
+});
+
+describe("a bill in the owner's own words", () => {
+  const often = (words: string) => howOften({ code: "other", label_raw: words });
+  const cleaner = (words: string) =>
+    cost("Cleaner", 60, "monthly", { category: "other", cadence: null, often: often(words) });
+  const costs = (words: string) => [
+    cost("Shop", 3000, "monthly", { category: "rent" }),
+    cleaner(words),
+  ];
+
+  it("is a band of its own name, by the interval read from them", () => {
+    const f = ready(run({ costs: costs("every week") }));
+    expect(f.costs.find((b) => b.name === "Cleaner")?.amount_minor).toBe(26_000);
+  });
+  it("that can't be read keeps the figure back", () => {
+    expect(run({ costs: costs("now and then") })).toMatchObject({ reason: "bill" });
   });
 });

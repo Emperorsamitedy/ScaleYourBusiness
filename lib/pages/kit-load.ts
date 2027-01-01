@@ -14,8 +14,10 @@ import { loadFactWords } from "../bank/words";
 import { listChannels } from "../content/plan";
 import { metaAssets, postingServiceAssets } from "../content/publish";
 import { contentWatchUntil } from "../content/watch";
-import { enumCode, ownWordsIn } from "../core/enum-value";
+import type { Facts } from "../core/own-words";
+import { kindFor, wordsFor } from "../core/own-words";
 import type { AppLocale } from "../i18n/locales";
+import { readChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import type { KitFacts, PageKit } from "./kit";
 import { KIT_FIELDS, pageKit } from "./kit";
@@ -31,27 +33,38 @@ async function held(profileId: string, key: string): Promise<unknown> {
 
 const text = (v: unknown): string | null => (typeof v === "string" && v.trim() !== "" ? v : null);
 
+/**
+ * The kind of business in words, for a page customers read: what the owner
+ * wrote, or the option they picked by its name. "Other" with nothing written
+ * says nothing, so it is a gap. What their words are nearest to is never said:
+ * it isn't what they wrote.
+ */
+export async function businessTypeWords(
+  facts: Facts,
+  field: string,
+  locale: AppLocale,
+): Promise<string | null> {
+  const own = wordsFor(field, facts);
+  if (own !== null) return own;
+  const kind = kindFor(field, facts);
+  if (kind === null) return null;
+  const [words, english] = await Promise.all([loadFactWords(locale), loadFactWords("en")]);
+  return (
+    words.value(field, kind.code) ?? english.value(field, kind.code) ?? kind.code.replace(/_/g, " ")
+  );
+}
+
 export async function loadKitFacts(profileId: string, locale: AppLocale): Promise<KitFacts> {
   const [name, description, type, website] = await Promise.all([
     held(profileId, KIT_FIELDS.name.field),
     held(profileId, KIT_FIELDS.description.field),
-    held(profileId, KIT_FIELDS.business_type.field),
+    readChoices(profileId, [KIT_FIELDS.business_type.field]),
     held(profileId, KIT_FIELDS.website.field),
   ]);
-  const code = enumCode(type);
-  let typeWords: string | null = null;
-  if (code !== null) {
-    const [words, english] = await Promise.all([loadFactWords(locale), loadFactWords("en")]);
-    typeWords =
-      ownWordsIn(type) ??
-      words.value(KIT_FIELDS.business_type.field, code) ??
-      english.value(KIT_FIELDS.business_type.field, code) ??
-      code.replace(/_/g, " ");
-  }
   return {
     name: text(name),
     description: text(description),
-    business_type: typeWords,
+    business_type: await businessTypeWords(type, KIT_FIELDS.business_type.field, locale),
     website: text(website),
   };
 }

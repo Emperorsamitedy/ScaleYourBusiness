@@ -1,0 +1,9 @@
+lib/assistant
+lib/chat
+lib/intake
+components/intake
+components/chat
+lib/i18n
+lib/profile
+scripts/lint-bank-nearest.test.ts
+app/api
