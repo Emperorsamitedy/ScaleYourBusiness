@@ -1183,7 +1183,7 @@
 }
 
 /* step 4: the rule after the wordmark goes, the tools sit closer, and the
-   business's name gives up a few more letters */
+   business's name gives up the empty space beside it and a few more letters */
 .sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) {
   gap: 6px;
   padding-left: 14px;
@@ -1193,7 +1193,8 @@
   display: none;
 }
 .sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) .sx-biz {
-  max-width: 88px;
+  max-width: 76px;
+  padding: 0 4px;
 }
 
 /* step 5: the open place is its icon too. Its name is in the page's own head
@@ -1245,6 +1246,6 @@
   display: none;
 }
 .sx-top[data-fit="7"] .es-mast-stop {
-  gap: 6px;
+  gap: 5px;
   padding: 0 10px;
 }
