@@ -1,0 +1,42 @@
+57288e86fe745adc71b8f66e43ef22523d937461
+ok bank
+FAILED format
+ok lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  2 failed | 118 passed (120)
+      Tests  3 failed | 1557 passed (1560)
+=== format
+2:[warn] lib/assistant/yes-or-no.ts
+3:[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+=== tests
+153: ❯ lib/assistant/changes.test.ts (28 tests | 2 failed) 6195ms
+182: ❯ messages/catalogue.test.ts (22 tests | 1 failed) 27573ms
+836: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+837:AssertionError: expected [ Array(1) ] to deeply equal []
+839:- Expected
+840:+ Received
+842:- []
+843:+ [
+844:+   "de-DE peers.ownWords: \"business\" needs unternehmen",
+845:+ ]
+847: ❯ messages/catalogue.test.ts:653:20
+857: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > asks when the words read as an option that decides what comes next, and a yes takes it
+858:AssertionError: expected 'asked' to be 'prepared' // Object.is equality
+863: ❯ lib/assistant/changes.test.ts:456:35
+873: FAIL  lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > keeps the words on a no, and where the option decides nothing they are never swapped
+874:AssertionError: expected { …(16) } to match object { status: 'prepared', …(1) }
+877:- Expected
+878:+ Received
+881:-   "proposed_text": "nothing filed yet",
+882:-   "status": "prepared",
+883:+   "proposed_text": null,
+884:+   "status": "asked",
+887: ❯ lib/assistant/changes.test.ts:470:25
+904:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Ar
+906:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.test.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > asks when the words read as an option that decides what comes next%2C and a yes takes it,line=456,c
+908:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/assistant/changes.test.ts,title=lib/assistant/changes.test.ts > a choice changed in the owner's own words (data-model §3.4) > keeps the words on a no%2C and where the option decides nothing they are never swapped,line=470,col
+=== types
+5:lib/assistant/own-words.ts(123,29): error TS2339: Property 'rest' does not exist on type 'YesOrNo'.
+7:lib/assistant/own-words.ts(124,53): error TS2339: Property 'opens' does not exist on type 'YesOrNo'.

@@ -1,0 +1,8 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/assistant/own-words.ts(123,29): error TS2339: Property 'rest' does not exist on type 'YesOrNo'.
+  Property 'rest' does not exist on type '{ says: "yes" | "no"; }'.
+lib/assistant/own-words.ts(124,53): error TS2339: Property 'opens' does not exist on type 'YesOrNo'.
+  Property 'opens' does not exist on type '{ says: "yes" | "no"; }'.
