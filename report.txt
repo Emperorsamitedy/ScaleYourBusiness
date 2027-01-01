@@ -1,0 +1,7 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+mqueue-375 /proposals h2061 fits 
+mqueue-1280 /proposals h2046 fits 
+mhome-1280 /home h2907 fits 
+mhome-375 /home h4507 fits 
