@@ -1,0 +1,21 @@
+6e3eef202f643d021b36c060ba21273dcbb0c3bf
+FAILED 10
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 10
+219:KeyError: 'id'
+359: FAIL  lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator
+360:AssertionError: expected [ Array(1) ] to deeply equal []
+381: Test Files  1 failed | 82 passed (83)
+382:      Tests  1 failed | 1014 passed (1015)
+387:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator,line=120,column=20::AssertionError: expected [ Array(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "lib/profile/gap-words.ts:37 gapBuysText(priority, count
