@@ -46,6 +46,7 @@ import {
   POSTING_NAME,
   SERVICE_ID,
   clearPostingReturn,
+  isPostingPlatform,
   postingReasonKey,
   readPostingReturn,
 } from "./posting";
@@ -95,6 +96,7 @@ import {
   landingLater,
   leadRow,
   listRows,
+  offersOwnWay,
   optionalLeft,
   pageParts,
   showsChanges,
@@ -1034,7 +1036,7 @@ export function ConnectionsScreen() {
   const [tiktok, setTiktok] = useState<TikTokPostingView | null>(null);
   // 2026-12-15: Instagram posting through Instagram's own sign-in, its own consent.
   const [instagram, setInstagram] = useState<InstagramLoginView | null>(null);
-  // TASKS-TEDI 144: both platforms through the posting service; null where this server hasn't got it.
+  // TASKS-TEDI 144: the three platforms through the posting service; null where this server hasn't got it.
   const [posting, setPosting] = useState<PostingServiceView | null>(null);
   const [postingDone, setPostingDone] = useState(false);
   // Whether Meta's connection has an Instagram account with its Page (the set-up guide's own read).
@@ -1082,6 +1084,7 @@ export function ConnectionsScreen() {
             ownHeld: {
               instagram: holds("instagram_publish") || (holds("meta_publish") && pageHasInstagram),
               facebook: holds("meta_publish"),
+              tiktok: holds("tiktok_publish"),
             },
           });
     if (card !== null && !cardDrawn(card)) return;
@@ -1255,6 +1258,7 @@ export function ConnectionsScreen() {
           instagram_publish: instagram,
           instagram_service: posting === null ? null : { configured: true },
           facebook_service: posting === null ? null : { configured: true },
+          tiktok_service: posting === null ? null : { configured: true },
           tiktok_publish: tiktok,
           tiktok_ads: ttads,
           google_business_reviews: google,
@@ -1429,7 +1433,6 @@ export function ConnectionsScreen() {
     return card === null || posting === null ? null : (
       <PostingServiceSection
         card={card}
-        realPostingOn={posting.real_posting_on}
         came={posted?.platform === platform ? posted : null}
         onChanged={() => changed(SERVICE_ID[platform], loadPosting, loadPage)}
       />
@@ -1447,9 +1450,13 @@ export function ConnectionsScreen() {
     ),
     instagram_service: serviceCard("instagram"),
     facebook_service: serviceCard("facebook"),
+    tiktok_service: serviceCard("tiktok"),
     // 2026-11-08: TikTok posting — the videos you approve, private until TikTok's audit.
     tiktok_publish: tiktok !== null && (
-      <TikTokPostingSection view={tiktok} onChanged={() => changed("tiktok_publish", loadTiktok)} />
+      <TikTokPostingSection
+        view={tiktok}
+        onChanged={() => changed("tiktok_publish", loadTiktok, loadPosting)}
+      />
     ),
     // TikTok Ads — reading and acting are one TikTok permission list, so one consent.
     tiktok_ads: ttads !== null && (
@@ -1590,16 +1597,27 @@ export function ConnectionsScreen() {
   };
 
   /**
-   * Instagram's and Facebook's own rows hold two ways in: the posting service's
-   * sign-in, and the business's own. The one in use, or the easier one while
+   * Instagram's, Facebook's and TikTok's rows hold two ways in: the posting
+   * service's sign-in, and the business's own. The one in use, or the easier one while
    * there is none, stands first.
    */
   const waysIn = (platform: PostingPlatform, standing: WriteCardId): ReactNode => {
     const own = OWN_CARD[platform];
     const aside = standing === SERVICE_ID[platform];
-    // Instagram's own sign-in only where ScaleX's app for it is set up.
-    const offered =
-      !aside || platform === "facebook" || instagram?.configured === true || instagram?.connection;
+    // ScaleX's own app is open to everyone once the platform has said so, for Meta's two at once.
+    const publicMeta = exec?.access.level === "advanced";
+    const open = {
+      instagram: publicMeta && instagram?.configured === true,
+      facebook: publicMeta,
+      tiktok: tiktok?.configured === true && tiktok.audited,
+    };
+    const offered = offersOwnWay({
+      aside,
+      // For ads: Meta may refuse one run as a Page signed in only through the service, and ScaleX then sends the owner here.
+      held: writeStatus.has(own) || (platform === "facebook" && writeStatus.has("meta_ads")),
+      used: ownWay.has(own),
+      open: open[platform],
+    });
     return (
       <>
         {aside && cards[standing]}
@@ -1716,7 +1734,7 @@ export function ConnectionsScreen() {
               </p>
             )}
             <fieldset className="role-lock" disabled={consentWhy !== null}>
-              {r.id === "instagram" || r.id === "facebook" ? waysIn(r.id, r.card) : cards[r.card]}
+              {isPostingPlatform(r.id) ? waysIn(r.id, r.card) : cards[r.card]}
             </fieldset>
           </div>
         )}

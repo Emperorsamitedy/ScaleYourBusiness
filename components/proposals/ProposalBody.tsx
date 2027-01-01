@@ -22,7 +22,7 @@ import { useTr } from "../sheet/useTr";
 import type { CardLimit, CardProposal } from "./card-model";
 import { cardState, gainLine, limitLines, splitSummary, undoLine, worstCase } from "./card-model";
 import { ChangeList } from "./ChangeList";
-import type { ReasonChip } from "./queue-model";
+import type { PostOutlook, ReasonChip } from "./queue-model";
 import {
   REASON_CHIPS,
   activeChip,
@@ -55,6 +55,8 @@ export interface CardData {
   signed_in: boolean;
   /** Idea 52: why this role can't decide here, or null when it may. */
   decide_why?: string | null;
+  /** TASKS-TEDI 182: why this post won't go out once approved, or null. */
+  outlook?: PostOutlook | null;
 }
 
 export type Answer = "approve" | "reject";
@@ -325,7 +327,14 @@ export function ProposalAnswers({
       )}
       {!declining && (
         <p className="q-approve-note">
-          {approvalNote({ runAt, sending: p.action.detail?.sending, tr, locale, qw })}
+          {approvalNote({
+            runAt,
+            outlook: data.outlook,
+            sending: p.action.detail?.sending,
+            tr,
+            locale,
+            qw,
+          })}
           {halted && ` ${t("decide.halted")}`}
         </p>
       )}

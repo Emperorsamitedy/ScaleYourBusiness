@@ -18,6 +18,7 @@ import { and, eq, inArray, isNull } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
 import { db } from "../../../db";
 import { fieldRecords, proposals } from "../../../db/schema";
+import { queueOutlook } from "../../../lib/execution/outlook";
 import { readEvidence, sourceFieldsOf } from "../../../lib/proposals/evidence";
 import { generateProposals } from "../../../lib/proposals/generate";
 import { proposePresence } from "../../../lib/presence/propose";
@@ -66,7 +67,8 @@ function onError(error: unknown): NextResponse {
 export async function GET(): Promise<NextResponse> {
   const access = await resolveAccess();
   const profileId = access?.profile_id ?? null;
-  if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
+  if (!access || !profileId)
+    return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const queue = await proposalQueue(profileId);
     // The evidence lines' basis and any open disagreement, for the fields
@@ -88,6 +90,8 @@ export async function GET(): Promise<NextResponse> {
       business,
       facts: evidence.facts,
       disagreements: evidence.disagreements,
+      // TASKS-TEDI 182: the posts that won't go out once approved, and why.
+      outlook: await queueOutlook(access.account_id, queue.pending, locale),
     });
   } catch (error) {
     return onError(error);

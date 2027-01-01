@@ -402,10 +402,10 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     product may be made up
   - 1 January 2027: "Use this" builds the next video ideas on that item. Before, it filled the trend form, which needs
     a first day that most pages don't give
-- [ ] #tedi, 1 January 2027, two small ones on /ops
+- [x] #tedi, 1 January 2027, two small ones on /ops
   - Done: the team's own test shops are marked as test stores (seen on both shops' own pages)
   - `INTERVIEWER_MODE=llm` was set in production on 1 January 2027 on the owner's yes, and takes effect with the first
-    deploy after it. OPEN until a real interview has been seen asking the model. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
+    deploy after it. Seen working in production the same day: the first pick cost EUR 0.034, the next EUR 0.004, each under 2 seconds. The code is ready for it: a failed or slow model call can't stop an interview, a question opened
     by its link doesn't pay for a new pick on each reload, and picks are capped for each business and for everyone
     (`interviewersPick`, `lib/intake/service.ts`)
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
@@ -458,6 +458,27 @@ What was wrong, the words and the layout first. Ticked when done:
       companies can have said "try again" instead of why. Opened on Stripe's real test page the same day: the code field
       is there. Left without paying, "Plan and billing" showed the plan as chosen; now it says there is none
       (`liveSubscriptionOf`). Still to try there: paying a plan with a code
+
+## Connecting Instagram, Facebook and TikTok as any new user (1 January 2027)
+
+A teammate tried ScaleX by hand like a new user and could not connect any of the three. Ticked when done:
+
+- [ ] 182. Instagram, Facebook and TikTok connect through the same posting service (144), for every business
+  - [ ] TikTok through the service, beside Instagram and Facebook: the same sign-in, permission, posting, figures and
+        disconnect. A business's own TikTok sign-in comes first
+  - [ ] The privacy page names Zernio, what it gets and how to end it, in seven languages (`app/privacy/page.tsx`)
+  - [ ] A business that signed up a moment ago can open each sign-in: no interview, report or plan needed
+        (`app/api/connections/posting-service/new-business.test.ts`)
+  - [ ] /ops says whether it is open to test stores or to everyone, and that a third account needs a card at Zernio
+  - [ ] The card is in at Zernio (the owner)
+  - [ ] `POSTING_SERVICE_OPEN_TO=everyone` in production (the owner's yes)
+  - [ ] Seen live: a new account that isn't a test store connects each of the three
+  - [ ] Seen live: one approved post goes out on each, and its figures come back. Only a stand-in for the service so far
+  - [ ] An approved post that won't go out says why, before and after the yes: the first month and its last day, a sole
+        trader, the plan, no decision on how Lex works, the watch, or posting switched off (`lib/execution/outlook.ts`
+        asks the engine's own questions; no rule changed). After its time it says it was a practice run, not that it was
+        late. The connection's row says the same
+        instead of "posts you approve go out by themselves". In seven languages; not yet seen on screen
 
 ## Waiting on them
 
