@@ -1,4 +1,4 @@
-// Signing in to Instagram and a Facebook Page through the posting service
+// Signing in to Instagram, a Facebook Page and TikTok through the posting service
 // (TASKS-TEDI 144), against a fake of the service and the real database.
 //
 // What these hold, each with a passing and a failing case:
@@ -111,6 +111,7 @@ const comeBack = (
     state?: string | null;
     error?: string;
     missing?: string;
+    platformError?: string;
     now?: Date;
     mayGrant?: boolean;
   } = {},
@@ -122,6 +123,7 @@ const comeBack = (
       state: over.state === undefined ? stateSent() : over.state,
       error: over.error ?? null,
       missing_permissions: over.missing ?? null,
+      ...(over.platformError === undefined ? {} : { platform_error: over.platformError }),
     },
     nonceCookie: nonce,
     client: service.client,
@@ -336,6 +338,86 @@ describe("the return", () => {
     expect(lines.length).toBeGreaterThan(0);
     expect(lines.join("\n")).not.toContain(FAKE_KEY);
     expect(lines.join("\n")).not.toContain(nonce);
+  });
+});
+
+/** TikTok's own sign-in, as its callback leaves it. */
+const ownTikTok = (b: ServiceBusiness) =>
+  connectForExecution({
+    accountId: b.account_id,
+    provider: "tiktok_publish",
+    secret: JSON.stringify({
+      v: 1,
+      open_id: "own-open-id",
+      access_token: "t",
+      refresh_token: "r",
+      access_expires_at: Date.now() + 3_600_000,
+      refresh_expires_at: Date.now() + 86_400_000,
+      scopes: ["video.publish"],
+      username: "corner_shop",
+      nickname: "Corner shop",
+    }),
+    verify: async () => ({ granted_scopes: expectedExecutionScopes("tiktok_publish") }),
+  });
+
+describe("TikTok", () => {
+  it("there and back: opened for posting and figures, ids only, a consent, drafts proposed", async () => {
+    const b = await serviceBusiness(service);
+    const waiting = await b.draft("tiktok");
+    const { nonce } = await press(b, "tiktok");
+    expect(service.sent("POST", "/connections")[0]!.body).toMatchObject({
+      platform: "tiktok",
+      scopes: ["posting", "analytics"],
+    });
+    const account = service.finishSignIn();
+    expect(await comeBack(b, nonce)).toMatchObject({ kind: "connected", platform: "tiktok" });
+    const [held] = await live(b.account_id);
+    expect(held!.provider).toBe("tiktok_service");
+    expect(JSON.parse(executionSecret(held!))).toMatchObject({
+      platform: "tiktok",
+      account_id: account.id,
+    });
+    expect((await itemRow(waiting.id)).publish_proposal_id).not.toBeNull();
+  });
+
+  it("isn't offered beside the business's own TikTok sign-in", async () => {
+    const b = await serviceBusiness(service);
+    await ownTikTok(b);
+    await expect(press(b, "tiktok")).rejects.toMatchObject({ reason: "own_sign_in" });
+    expect(service.calls).toHaveLength(0);
+  });
+
+  it("each way it ends badly has its own next step", async () => {
+    const ended = async (error: string, platformError?: string) => {
+      const b = await serviceBusiness(service);
+      const { nonce } = await press(b, "tiktok");
+      service.endSignIn("failed", error);
+      const out = await comeBack(b, nonce, {
+        error,
+        ...(platformError === undefined ? {} : { platformError }),
+      });
+      expect(await live(b.account_id)).toHaveLength(0);
+      return out;
+    };
+    expect(await ended("missing_tiktok_permissions")).toMatchObject({ reason: "permissions" });
+    expect(await ended("oauth_denied")).toMatchObject({ kind: "cancelled", platform: "tiktok" });
+    // TikTok refused without a reason: nobody cancelled.
+    expect(await ended("oauth_denied", "server_error")).toMatchObject({ reason: "later" });
+    expect(await ended("oauth_denied", "access_denied")).toMatchObject({ kind: "cancelled" });
+    expect(await ended("reconnect_account_mismatch")).toMatchObject({ reason: "other_account" });
+    expect(await ended("payment_required")).toMatchObject({ reason: "team" });
+  });
+
+  it("disconnect: posting ends here and the account is removed there", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    await disconnectPostingService({
+      accountId: b.account_id,
+      connectionId: b.connected.tiktok!.connection_id,
+      client: service.client,
+      sleep: noSleep,
+    });
+    expect(await live(b.account_id)).toHaveLength(0);
+    expect(service.accounts).toHaveLength(0);
   });
 });
 
@@ -682,7 +764,7 @@ describe("disconnect", () => {
 });
 
 describe("what the screens read", () => {
-  it("both platforms: what is connected, as whom, by which route, what next", async () => {
+  it("every platform: what is connected, as whom, by which route, what next", async () => {
     const b = await serviceBusiness(service, { connect: ["instagram"] });
     const view = await postingServiceView(b.account_id);
     expect(view).toMatchObject({
@@ -706,6 +788,16 @@ describe("what the screens read", () => {
           connection_id: null,
           next: "sign_in",
           can_take_down: true,
+        },
+        {
+          platform: "tiktok",
+          name: "TikTok",
+          state: "not_connected",
+          route: null,
+          as: null,
+          connection_id: null,
+          next: "sign_in",
+          can_take_down: false,
         },
       ],
     });
@@ -756,9 +848,19 @@ describe("what the screens read", () => {
       }),
       verify: async () => ({ granted_scopes: expectedExecutionScopes("meta_publish") }),
     });
-    for (const card of (await postingServiceView(b.account_id))!.cards) {
-      expect(card).toMatchObject({ state: "connected", route: "own", next: "none" });
+    const card = async (p: ServicePlatform) =>
+      (await postingServiceView(b.account_id))!.cards.find((c) => c.platform === p);
+    for (const p of ["instagram", "facebook"] as const) {
+      expect(await card(p)).toMatchObject({ state: "connected", route: "own", next: "none" });
     }
+    // Meta's says nothing about TikTok; TikTok's own does.
+    expect(await card("tiktok")).toMatchObject({ state: "not_connected", route: null });
+    await ownTikTok(b);
+    expect(await card("tiktok")).toMatchObject({
+      state: "connected",
+      route: "own",
+      as: { name: "Corner shop", handle: "corner_shop" },
+    });
   });
 
   it("closed to everyone but a marked test store, and one already connected keeps its card", async () => {
@@ -776,7 +878,7 @@ describe("what the screens read", () => {
         test_store_reason: "t",
       })
       .where(eq(businessProfiles.id, b.profile_id));
-    expect((await postingServiceView(b.account_id))!.cards).toHaveLength(2);
+    expect((await postingServiceView(b.account_id))!.cards).toHaveLength(3);
     expect((await press(b, "instagram")).url).toBeTruthy();
 
     const held = await serviceBusiness(service, { connect: ["instagram"] });

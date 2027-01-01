@@ -1,6 +1,6 @@
 // POST /api/connections/posting-service/start — the sign-in, step 1 (TASKS-TEDI 144).
 //
-// The card's form posts { platform: "instagram" | "facebook", confirmation,
+// The card's form posts { platform: "instagram" | "facebook" | "tiktok", confirmation,
 // portfolio? }. The signed-in owner must have typed the word on ScaleX's
 // screen. Then a single-use cookie, and the browser goes to the sign-in the
 // posting service opened. Every refusal goes back to /connections with a

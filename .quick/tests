@@ -1,0 +1,10 @@
+components/connections
+components/content
+components/ladder
+components/proposals
+lib/i18n
+lib/connectors/wanted.test.ts
+lib/connectors/named-tools.test.ts
+lib/connectors/standing.test.ts
+lib/ads/break-even.test.ts
+app/privacy
