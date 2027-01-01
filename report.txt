@@ -1,0 +1,46 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+plan-375-said: Goal
+
+Grow online revenue to €50,000 a month
+
+Your own goal, the first one marketing can help with.
+Who first
+
+Stockists 
+plan-1440-said: Goal
+
+Grow online revenue to €50,000 a month
+
+Your own goal, the first one marketing can help with.
+Who first
+
+Stockists 
+legal-375-row: Legal & tax1 changed this monthLegal & tax: every fact with its value, where it came from and the date it holds fromFact 
+legal-1440-row: Legal & tax
+1 changed this month
+Legal & tax: every fact with its value, where it came from and the date it holds from
+F 
+home-1440-rule: Decide by 15 Jan
+
+Find out what a repeat customer is worth
+
+Your rule: “Never sell below what a piece costs me to make,  
+home-375-rule: Decide by 15 Jan
+
+Find out what a repeat customer is worth
+
+Your rule: “Never sell below what a piece costs me to make,  
+decisions-1440-rule: Evidence
+The page runs on Shopify
+Assumed
+The page took 240 ms to load when this was proposed
+Assumed
+
+Breakeven Nothing 
+decisions-375-rule: Expected · estimated
+
+The page shows the new text. Nothing else changes.
+
+Your rule: “Never sell below what a piece cost 
