@@ -211,3 +211,22 @@ describe("what can be proposed", () => {
     expect(addressIn("ул. Ленина, д.5")).toBeNull();
   });
 });
+
+describe("what they wrote for where they sell", () => {
+  const wrote = (text: string) =>
+    detectPresence(facts({ own_words: [{ field: "presence.platforms", text }] }));
+  it("shows a page it names, in their words", () => {
+    const states = wrote("DMs on our Instagram");
+    expect(byKind(states, "instagram")).toEqual({
+      kind: "instagram",
+      state: "present",
+      basis: { field: "presence.platforms", how: "own_words", quote: "DMs on our Instagram" },
+    });
+    expect(byKind(states, "facebook").state).toBe("unknown");
+  });
+  it("shows a website by its address, never by somebody else's", () => {
+    expect(byKind(wrote("annaswool.example"), "website").state).toBe("present");
+    expect(byKind(wrote("etsy.com/shop/annaswool"), "website").state).toBe("unknown");
+    expect(byKind(wrote("the Saturday market"), "website").state).toBe("unknown");
+  });
+});

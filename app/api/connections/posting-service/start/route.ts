@@ -1,6 +1,6 @@
 // POST /api/connections/posting-service/start — the sign-in, step 1 (TASKS-TEDI 144).
 //
-// The card's form posts { platform: "instagram" | "facebook" | "tiktok", confirmation,
+// The card's form posts { platform: "instagram" | "facebook", confirmation,
 // portfolio? }. The signed-in owner must have typed the word on ScaleX's
 // screen. Then a single-use cookie, and the browser goes to the sign-in the
 // posting service opened. Every refusal goes back to /connections with a
@@ -59,9 +59,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   // Write access is the owner's own consent (rule 13).
   if (requireRole(session, "write_access.manage")) return back(request, platform, "owner_only");
   if (platform === null) return back(request, null, "start_here");
-  if (!(await postingServiceOpenFor(session.account_id))) {
-    return back(request, platform, "not_open");
-  }
+  if (!(await postingServiceOpenFor(session.account_id))) return absent();
   const origin = postingServiceOrigin(env, new URL(request.url).origin);
   try {
     const { url, nonce } = await startPostingServiceLogin({

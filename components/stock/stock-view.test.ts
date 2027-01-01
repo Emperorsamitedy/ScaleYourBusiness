@@ -116,6 +116,13 @@ describe("who sees it - data, not an if on business type", () => {
     expect(evaluate(STOCK_APPLIES, ctx({}))).toBe(false);
   });
 
+  it("goods their own words come closest to show it; a service they come closest to doesn't", () => {
+    const near = (code: string) =>
+      ctx({ "identity.sells": sells("other"), "identity.sells_nearest": sells(code) });
+    expect(evaluate(STOCK_APPLIES, near("physical_products"))).toBe(true);
+    expect(evaluate(STOCK_APPLIES, near("services"))).toBe(false);
+  });
+
   it('an owner who said they hold no stock (1.4.1.2 "no") doesn\'t see it', () => {
     expect(
       evaluate(

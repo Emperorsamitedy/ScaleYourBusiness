@@ -432,4 +432,43 @@ describe("the offers on a profile snapshot", () => {
       { label: "Courier label per parcel", amount_minor: 740, currency: "EUR" },
     ]);
   });
+  it("names a per-order cost by the owner's words for its kind, and shows one it can't read with them", () => {
+    const own = (label_raw: string) => f({ code: "other", label_raw });
+    const amount = f({ amount_minor: 60, currency: "EUR" });
+    const facts = new Map<string, unknown>([
+      ["costs.x.category", own("thank-you card")],
+      ["costs.x.amount", amount],
+      ["costs.x.cadence", f("per_job")],
+      ["costs.z.category", own("ribbon")],
+      ["costs.z.amount", amount],
+      ["costs.z.cadence", own("each gift box")],
+      // By the month in their own words: not one of these.
+      ["costs.y.amount", amount],
+      ["costs.y.cadence", own("twice a year")],
+    ]);
+    const entities = ["x", "y", "z"].map((id) => ({ spine: "cost_items", id, kind: "variable" }));
+    const words = { ...view, facts, entities } as unknown as typeof view;
+    expect(perOrderCosts(words)).toEqual([
+      { label: "thank-you card", amount_minor: 60, currency: "EUR" },
+      { label: "ribbon", amount_minor: 60, currency: "EUR", words: "each gift box" },
+    ]);
+  });
+});
+
+describe("the band for a kind in the owner's own words", () => {
+  const why = (archetype: "default" | "appointments", own?: { words: string; placed: boolean }) =>
+    simulatePrice(mug(), rise10, archetype, undefined, own).inputs.find((i) => i.key === "response")
+      ?.source;
+  it("names the words when it is the widest, and whose kind it is once placed", () => {
+    expect(why("default", { words: "dog grooming van", placed: false })).toMatch(
+      /no band for “dog grooming van”.*widest/,
+    );
+    expect(why("appointments", { words: "dog grooming van", placed: true })).toMatch(
+      /clients who book.*nearest to “dog grooming van”/,
+    );
+  });
+  it("says what it always said for an option, or no answer", () => {
+    expect(why("default")).toMatch(/isn't on your profile/);
+    expect(why("appointments")).not.toMatch(/nearest/);
+  });
 });

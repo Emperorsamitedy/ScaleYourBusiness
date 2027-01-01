@@ -17,8 +17,6 @@
 //     word moves it through the ladder's own changeStation / request +
 //     confirm, with every eligibility check the screen runs (D21).
 
-import { TIKTOK_MUSIC_TERMS, tiktokSettingsLine } from "../content/tiktok-card";
-import { trFor } from "../i18n/server-tr";
 import { addressIn } from "../presence/detect";
 import type { ProposalRow } from "../proposals/service";
 import type { ActionRunOutcome, RunAction, RunContext, Say } from "./run-action";
@@ -195,25 +193,6 @@ export function pickPost(
   return pool.length === 0 ? null : "tie";
 }
 
-/** What a yes to a TikTok post through the posting service covers: its words, settings and music terms. */
-async function tiktokShown(
-  ctx: RunContext,
-  created: readonly ProposalRow[],
-  items: readonly { id: string; body: string; disclosure: string }[],
-): Promise<string[]> {
-  const { tiktokSeen } = await import("../content/tiktok-publish");
-  const { publishCaption } = await import("../execution/providers/meta");
-  const seen = Object.values(await tiktokSeen(ctx.profileId, created));
-  return seen.flatMap((s) => {
-    const item = items.find((i) => i.id === s.item_id);
-    return [
-      ...(item ? [publishCaption(item)] : []),
-      tiktokSettingsLine(s.settings, trFor(ctx.locale, "proposals")),
-      `${trFor(ctx.locale, "content")("tiktok.declaration")} ${TIKTOK_MUSIC_TERMS}`,
-    ];
-  });
-}
-
 const publishPost: RunAction = async (ctx) => {
   const { contentQueue } = await import("../content/produce");
   const items = await contentQueue(ctx.profileId);
@@ -251,10 +230,7 @@ const publishPost: RunAction = async (ctx) => {
   return {
     created: run.created,
     blocked: [],
-    show: [
-      `“${post.title}” → ${post.platform ?? "?"}, ${post.scheduled_for ?? ""}`.trim(),
-      ...(await tiktokShown(ctx, run.created, items)),
-    ],
+    show: [`“${post.title}” → ${post.platform ?? "?"}, ${post.scheduled_for ?? ""}`.trim()],
   };
 };
 

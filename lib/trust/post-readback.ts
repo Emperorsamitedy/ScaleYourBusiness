@@ -163,7 +163,7 @@ const METRIC_FIGURE: Readonly<Record<string, keyof PostFigures>> = {
 export const POST_READER: Readonly<Record<string, readonly string[]>> = {
   facebook: ["meta_publish", "facebook_service"],
   instagram: ["meta_publish", "instagram_service"],
-  tiktok: ["tiktok_publish", "tiktok_service"],
+  tiktok: ["tiktok_publish"],
 };
 
 /**

@@ -18,8 +18,6 @@ import { and, eq, inArray, isNull } from "drizzle-orm";
 import { type NextRequest, NextResponse } from "next/server";
 import { db } from "../../../db";
 import { fieldRecords, proposals } from "../../../db/schema";
-import { tiktokSeen } from "../../../lib/content/tiktok-publish";
-import { queueOutlook } from "../../../lib/execution/outlook";
 import { readEvidence, sourceFieldsOf } from "../../../lib/proposals/evidence";
 import { generateProposals } from "../../../lib/proposals/generate";
 import { proposePresence } from "../../../lib/presence/propose";
@@ -68,8 +66,7 @@ function onError(error: unknown): NextResponse {
 export async function GET(): Promise<NextResponse> {
   const access = await resolveAccess();
   const profileId = access?.profile_id ?? null;
-  if (!access || !profileId)
-    return NextResponse.json({ error: "no intake session" }, { status: 401 });
+  if (!profileId) return NextResponse.json({ error: "no intake session" }, { status: 401 });
   try {
     const queue = await proposalQueue(profileId);
     // The evidence lines' basis and any open disagreement, for the fields
@@ -91,10 +88,6 @@ export async function GET(): Promise<NextResponse> {
       business,
       facts: evidence.facts,
       disagreements: evidence.disagreements,
-      // TASKS-TEDI 182: the posts that won't go out once approved, and why.
-      outlook: await queueOutlook(access.account_id, queue.pending, locale),
-      // What a yes to a TikTok post covers, as the piece stands now.
-      tiktok: await tiktokSeen(profileId, queue.pending),
     });
   } catch (error) {
     return onError(error);
@@ -147,8 +140,6 @@ interface DecideBody {
   /** request_changes: the owner's words on what should be different. */
   changes?: unknown;
   execute_not_before?: unknown;
-  /** approve: by proposal id, the hash of the TikTok post that was on screen (`tiktok` in GET). */
-  seen?: unknown;
 }
 
 export async function PUT(request: NextRequest): Promise<NextResponse> {
@@ -204,10 +195,6 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
       ? new Date(body.execute_not_before).toISOString()
       : null;
 
-  const seen = (typeof body.seen === "object" && body.seen !== null ? body.seen : {}) as Record<
-    string,
-    unknown
-  >;
   const decided: string[] = [];
   const failed: { id: string; error: string }[] = [];
   // P6-05 (rule 26 amended): a payment is the owner's to decide. A manager
@@ -246,7 +233,6 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
           userId: session.user_id,
           executeNotBefore,
           profileId,
-          seen: typeof seen[id] === "string" ? seen[id] : null,
         });
       } else if (body.decision === "request_changes") {
         await requestChanges({
@@ -267,12 +253,7 @@ export async function PUT(request: NextRequest): Promise<NextResponse> {
     } catch (error) {
       failed.push({
         id,
-        error:
-          error instanceof ProposalError
-            ? error.key === null
-              ? error.message
-              : trFor(languageOf(session), "proposals")(error.key)
-            : "something went wrong",
+        error: error instanceof ProposalError ? error.message : "something went wrong",
       });
     }
   }

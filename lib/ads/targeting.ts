@@ -24,6 +24,8 @@
 // refuses those outright rather than half-run them. Which business falls in
 // which category is data (rule 4), read from the profile and the item.
 
+import type { Kind } from "../core/own-words";
+
 export const SPECIAL_AD_CATEGORIES = [
   "HOUSING",
   "EMPLOYMENT",
@@ -88,6 +90,39 @@ export const CATEGORY_WORDS: readonly { category: SpecialAdCategory; pattern: Re
   },
 ];
 
+/**
+ * The same for what the owner wrote when asked what kind of business it is and
+ * what it sells, in the app's other six languages. Kept apart from the words
+ * above: these name a trade, and are read in those two answers only.
+ */
+export const TRADE_WORDS: readonly { category: SpecialAdCategory; pattern: RegExp }[] = [
+  {
+    category: "HOUSING",
+    pattern:
+      /ingatlan|albérlet|lakáskiadás|immobili|makler|wohnungsvermiet|vermietung von wohnung|inmobiliari|alquiler de (?:pisos|viviendas|casas)|agence immobili|location d['’]appartements?|недвижим|риелтор|риэлтор|аренд\p{L}* (?:квартир|жиль)|房产|房屋|租房|中介房/iu,
+  },
+  {
+    category: "EMPLOYMENT",
+    pattern:
+      /staffing|employment agenc|temp agenc|headhunt|munkaerő|fejvadász|munkaközvetít|personalvermitt|zeitarbeit|arbeitsvermitt|agencia de empleo|selección de personal|trabajo temporal|recrutement|intérim|подбор\p{L}* персонал|кадров\p{L}* агент|рекрут|招聘|猎头|人力资源/iu,
+  },
+  {
+    category: "FINANCIAL_PRODUCTS_SERVICES",
+    pattern:
+      /pawn ?(?:shop|brok)|hitel(?!es)|kölcsön|biztosítás|zálogház|kredit|darlehen|versicherung|pfandhaus|préstamo|hipotec|seguros|crédito|prêts?(?!\p{L}|-)|crédit|assurance|courtier en|кредит|займ|ипотек|страхов|ломбард|贷款|保险|信贷|典当/iu,
+  },
+  {
+    category: "ISSUES_ELECTIONS_POLITICS",
+    pattern:
+      /politik|választási|wahlkampf|campaña electoral|polític|campagne électorale|politique|политич|избирательн|政治|竞选/iu,
+  },
+  {
+    category: "ONLINE_GAMBLING_AND_GAMING",
+    pattern:
+      /szerencsejáték|fogadóiroda|kaszinó|glücksspiel|wettbüro|sportwetten|spielhalle|kasino|apuestas|paris sportifs|jeux d['’]argent|казино|букмекер|азартн|赌场|博彩|彩票/iu,
+  },
+];
+
 export interface CategoryVerdict {
   /** The categories the ad is created with — [] for an ordinary ad. */
   categories: SpecialAdCategory[];
@@ -99,13 +134,33 @@ export interface CategoryVerdict {
 
 /** Pure: which special ad categories an ad falls in, from the profile and the item. */
 export function specialCategories(args: {
-  business_type: string | null;
+  /**
+   * The kind of business, picked or what the owner's own words come closest
+   * to. A mere nearest counts here: it only ever adds a category.
+   */
+  kind: Pick<Kind, "code" | "words"> | null;
+  /** What the owner wrote of their own about the kind of business and what it sells. */
+  own_words: readonly string[];
   restrictions_text: string | null;
   item_text: string;
 }): CategoryVerdict {
   const found = new Map<SpecialAdCategory, string>();
-  const byType = args.business_type ? BUSINESS_TYPE_CATEGORY[args.business_type] : undefined;
-  if (byType) found.set(byType, `your business is ${args.business_type!.replace(/_/g, " ")}`);
+  const byType = args.kind ? BUSINESS_TYPE_CATEGORY[args.kind.code] : undefined;
+  if (args.kind && byType) {
+    const type = args.kind.code.replace(/_/g, " ");
+    found.set(
+      byType,
+      args.kind.words === null
+        ? `your business is ${type}`
+        : `you wrote "${args.kind.words}", and the nearest kind of business is ${type}`,
+    );
+  }
+  for (const { category, pattern } of [...CATEGORY_WORDS, ...TRADE_WORDS]) {
+    const said = args.own_words.find((w) => pattern.test(w));
+    if (said !== undefined && !found.has(category)) {
+      found.set(category, `you wrote "${said}" about your business`);
+    }
+  }
   for (const { category, pattern } of CATEGORY_WORDS) {
     if (found.has(category)) continue;
     const m =

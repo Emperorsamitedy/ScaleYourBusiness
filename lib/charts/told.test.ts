@@ -239,3 +239,21 @@ describe("ads against break-even", () => {
     expect(row.call).toBe("leave");
   });
 });
+
+describe("an ad whose sales have a cost that isn't counted", () => {
+  const margin: AdMargin = { low_bp: 5_000, high_bp: 5_000, uncounted: "Gift box" } as AdMargin;
+  const row = (value_minor: number, m: AdMargin) =>
+    adRow({
+      ...{ campaign_ref: "1", campaign_name: "Mugs", currency: "EUR", measured_days: 14 },
+      ...{ spend_minor: 10_000, value_minor, roas: value_minor / 10_000, losing: false },
+      margin: m,
+    } as Parameters<typeof adRow>[0]);
+  it("states no profit and asks for the cost, and still states a loss", () => {
+    expect(row(90_000, margin)).toMatchObject({ call: "uncounted", earned_minor: null });
+    expect(row(10_000, margin)).toMatchObject({ call: "pause", earned_minor: -5_000 });
+  });
+  it("with every cost counted, states the profit", () => {
+    const { uncounted: _, ...known } = margin;
+    expect(row(90_000, known)).toMatchObject({ earned_minor: 35_000 });
+  });
+});

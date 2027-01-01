@@ -83,7 +83,11 @@ export function cashDoc(args: {
             ],
             rows: bills.map((d) => [
               dateCell(d.on),
-              textCell(d.set_aside ? plain("twelfth", { item: d.label }) : d.label),
+              textCell(
+                d.set_aside
+                  ? plain(d.cadence === "annual" ? "twelfth" : "part", { item: d.label })
+                  : d.label,
+              ),
               amount(d.amount_minor),
             ]),
           },

@@ -38,6 +38,7 @@ import {
 import type { Money } from "../core/money";
 import { isIsoCurrency, money } from "../core/money";
 import { enumCode, ownWordsIn } from "../core/enum-value";
+import { howOften, sameAsListed } from "../economics/how-often";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
@@ -239,6 +240,8 @@ export interface PayableThings {
     amount: Money | null;
     /** How often it falls due, as the owner gave it (monthly, quarterly, annual …); null when not given. */
     cadence: string | null;
+    /** How often in the owner's own words, when they mean none of the list's: no day can be put on it. */
+    cadence_words?: string;
   }[];
 }
 
@@ -246,6 +249,17 @@ export interface PayableThings {
 function codeOf(v: unknown): string | null {
   const first = Array.isArray(v) ? v[0] : v;
   return enumCode(first);
+}
+
+/** How often a cost is due: the list's option, or words that mean exactly that; else the words. */
+function cadenceOf(v: unknown): { cadence: string | null; cadence_words?: string } {
+  const often = howOften(v);
+  if (often.is === "unread") return { cadence: null, cadence_words: often.words };
+  if (often.is === "dated" && often.words !== null) {
+    const same = sameAsListed(often.interval);
+    return same === null ? { cadence: null, cadence_words: often.words } : { cadence: same };
+  }
+  return { cadence: codeOf(v) };
 }
 
 /** A cost by its own label, else by what it is for: the owner's words, or the list's code. */
@@ -296,7 +310,7 @@ export async function payableThings(profileId: string): Promise<PayableThings> {
         id: c.id,
         ...(await costCalled(profileId, c.id)),
         amount: moneyOf(await currentValue(profileId, `costs.${c.id}.amount`)),
-        cadence: codeOf(await currentValue(profileId, `costs.${c.id}.cadence`)),
+        ...cadenceOf(await currentValue(profileId, `costs.${c.id}.cadence`)),
       })),
     ),
   };

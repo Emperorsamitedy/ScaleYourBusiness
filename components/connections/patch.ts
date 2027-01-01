@@ -106,13 +106,7 @@ export interface SocialRow {
   /** The platform's own name, the same in every language. */
   label: string;
   /** The connection that holds it, or would: Meta's one covers a Page and its Instagram. */
-  via:
-    | "meta_publish"
-    | "instagram"
-    | "tiktok"
-    | "instagram_service"
-    | "facebook_service"
-    | "tiktok_service";
+  via: "meta_publish" | "instagram" | "tiktok" | "instagram_service" | "facebook_service";
   /** Null when it isn't connected. */
   status: CountedConnection["status"] | null;
   /** Meta's connection and the posting service's read how a post did (lib/content/insights.ts). */
@@ -131,8 +125,8 @@ export function socialRows(held: {
   instagram: { configured: boolean; status: CountedConnection["status"] | null } | null;
   /** TikTok posting; null while it is unknown. */
   tiktok: { configured: boolean; status: CountedConnection["status"] | null } | null;
-  /** The posting service's own; null or absent where this server hasn't got it. */
-  service?: Readonly<Record<PostingCard["platform"], PostingCard | null>> | null;
+  /** The posting service's two; null or absent where this server hasn't got it. */
+  service?: { instagram: PostingCard | null; facebook: PostingCard | null } | null;
 }): SocialRow[] {
   const on = (s: CountedConnection["status"] | null) => (s === "disconnected" ? null : s);
   const meta = on(held.meta);
@@ -144,10 +138,10 @@ export function socialRows(held: {
   const service = (
     card: PostingCard | null,
     ownHeld: boolean,
-    via: "instagram_service" | "facebook_service" | "tiktok_service",
-  ): Pick<SocialRow, "via" | "status" | "reads" | "available"> | null =>
+    via: "instagram_service" | "facebook_service",
+  ): Pick<SocialRow, "via" | "status" | "reads"> | null =>
     card !== null && serviceStands(card, ownHeld)
-      ? { via, status: serviceStatus(card), reads: true, available: true }
+      ? { via, status: serviceStatus(card), reads: true }
       : null;
   return [
     {
@@ -179,7 +173,6 @@ export function socialRows(held: {
       status: tiktok,
       reads: false,
       available: tiktok !== null || held.tiktok?.configured !== false,
-      ...service(held.service?.tiktok ?? null, tiktok !== null, "tiktok_service"),
     },
   ];
 }

@@ -1,0 +1,15 @@
+lib/profile
+lib/intake/offer-kind.test.ts
+lib/research/ad-rules-check.test.ts
+lib/ads
+lib/segments
+lib/launch
+lib/benchmarks
+lib/peers
+lib/blindspots
+lib/presence
+lib/charts
+lib/simulate
+lib/cash
+lib/site-products
+lib/i18n

@@ -495,7 +495,11 @@
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
-      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals."
+      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals.",
+      "range": "That’s a range. Which one figure is closest?",
+      "other_period": "That’s for another period. What is it for the one asked here?",
+      "condition": "That depends on something. What is it most of the time?",
+      "unread": "I can’t read words right now. Please type it in digits."
     },
     "typed": {
       "reading": "Reading your answer…",
@@ -516,6 +520,14 @@
       "names": "You named these. Tick any you also want on your list. Your own words are kept either way."
     },
     "own": {
+      "nearest": "Closest on the list: {value}",
+      "nearestYours": "Your words: {words}.",
+      "nearestYes": "That’s right",
+      "nearestChange": "Change",
+      "nearestChangeLabel": "Change what it’s closest to",
+      "nearestNo": "Not quite",
+      "nearestPick": "Which is closest to “{words}”?",
+      "nearestNone": "Noted. Your own words stay as they are.",
       "placeholder": "Or type your own answer",
       "choose": "Type your own answer",
       "keep": "Keep my words",
@@ -1408,7 +1420,8 @@
           "more": "Could take more",
           "leave": "Leave it as it is",
           "early": "Too early to say",
-          "unknown": "Needs your margin"
+          "unknown": "Needs your margin",
+          "uncounted": "Needs a cost of each sale"
         },
         "axis": "Sales for every {spent} spent"
       }
@@ -1988,13 +2001,6 @@
       "title": "Proposals · ScaleX",
       "one": "Proposal · ScaleX"
     },
-    "tiktok": {
-      "settings": "Everyone can see it. Comments {comments, select, on {on} other {off}}, duets {duets, select, on {on} other {off}}, stitches {stitches, select, on {on} other {off}}.",
-      "brand": "TikTok labels it as promoting your own business.",
-      "change": "Change this",
-      "open": "See the video and its words",
-      "changed": "This TikTok post has changed. Nothing was approved. Open it again to see it as it is now."
-    },
     "module": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} diagnosis {report} conversation {from a conversation} site {website} crm {customers} content {posts} ads {ads} alert_review {goals} benchmarks {similar businesses} bundles {bundles} hours {trading hours} payments {payments} pipeline {business deals} presence {website and pages} reviews {reviews} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Reading the queue…",
     "notRecorded": "that decision wasn't recorded",
@@ -2180,7 +2186,6 @@
       "noTime": "Approving records your yes with your name. No time is set for it, so I won't carry it out on my own."
     },
     "lapsed": "You approved this, but it lapsed before it could run. Nothing ran.",
-    "practised": "This was a practice run: I checked it and sent nothing.",
     "card": {
       "when": "{day}, {clock}",
       "earlier": "earlier",
@@ -2672,8 +2677,7 @@
         "google_ads": "Read your campaigns. Pause them and change budgets, as you approve",
         "email_campaign": "Send the campaign emails you approve",
         "instagram_service": "Post what you approve. Read how each post did",
-        "facebook_service": "Post what you approve. Read how each post did",
-        "tiktok_service": "Post the videos you approve. Read how each one did"
+        "facebook_service": "Post what you approve. Read how each post did"
       },
       "may": {
         "meta_ads": "May create and pause ads and change budgets, with your yes each time",
@@ -2686,8 +2690,7 @@
         "google_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
         "email_campaign": "May send campaign emails, with your yes each time",
         "instagram_service": "May post, with your yes each time. Reads how each post did",
-        "facebook_service": "May post, with your yes each time. Reads how each post did",
-        "tiktok_service": "May post videos, with your yes each time. Reads how each one did"
+        "facebook_service": "May post, with your yes each time. Reads how each post did"
       }
     },
     "need": {
@@ -3079,10 +3082,6 @@
         },
         "facebook_service": {
           "a": "ScaleX may post to your Facebook Page, and ask Facebook to take those posts down."
-        },
-        "tiktok_service": {
-          "a": "ScaleX may post the videos you approve to your TikTok account. Everyone can see them.",
-          "b": "ScaleX can't delete those posts. Only you can, in the TikTok app."
         }
       },
       "limit": {
@@ -3882,10 +3881,6 @@
       "facebook_service": {
         "gives": "Posts you approve go out on your Facebook Page without you opening it.",
         "ready": "a Facebook login with full control of your Page."
-      },
-      "tiktok_service": {
-        "gives": "Videos you approve go out on TikTok without you uploading them.",
-        "ready": "the TikTok login the videos go to."
       }
     },
     "keyKind": {
@@ -3943,8 +3938,7 @@
         "own_app_meta_ads": "From now on, the ad changes you approve are made for you.",
         "own_app_shopify_write": "From now on, the shop changes you approve are made for you.",
         "instagram_service": "From now on, posts you approve go out by themselves.",
-        "facebook_service": "From now on, posts you approve go out by themselves.",
-        "tiktok_service": "From now on, videos you approve go out by themselves."
+        "facebook_service": "From now on, posts you approve go out by themselves."
       }
     },
     "guides": {
@@ -5108,11 +5102,6 @@
             "expect": "The posting service’s page, with the Pages you ticked.",
             "do": "Choose your shop’s Page and confirm it."
           }
-        },
-        "tt": {
-          "permissions": {
-            "expect": "The posting service’s name, your account’s name and picture, and what it asks for."
-          }
         }
       }
     },
@@ -5283,16 +5272,15 @@
     "posting": {
       "connect": {
         "instagram": "Connect Instagram",
-        "facebook": "Connect Facebook Page",
-        "tiktok": "Connect TikTok"
+        "facebook": "Connect Facebook Page"
       },
       "who": {
         "instagram": "You sign in on Instagram's own page. ScaleX posts through Zernio, a posting service that works with Instagram, so that page names the service.",
-        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector.",
-        "tiktok": "You sign in on TikTok's own page. ScaleX posts through Zernio, a posting service that works with TikTok, so that page names the service."
+        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector."
       },
       "connectedAs": "{platform} is connected as {who}.",
       "connected": "{platform} is connected.",
+      "waits": "Approved posts wait until posting is switched on in ScaleX.",
       "cancelled": "You stopped on {platform}'s page. Nothing was connected.",
       "fact": {
         "as": "connected as",
@@ -5304,21 +5292,17 @@
       "disconnectAsk": "ScaleX stops posting to {platform}. Posts already there stay.",
       "disconnected": {
         "instagram": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
-        "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
-        "tiktok": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
       },
       "disconnecting": {
         "instagram": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
-        "facebook": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
-        "tiktok": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
+        "facebook": "Disconnected. ScaleX no longer posts to {platform}. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps."
       },
-      "portfolio": "My Page belongs to a business portfolio at Meta. Not sure? Leave this empty.",
+      "portfolio": "My Page belongs to a business portfolio at Meta",
       "otherWay": "Connect without Zernio",
-      "missing": "Type <b>{word}</b> in the box above, then this button works.",
-      "makePage": "Make a Page on Facebook",
       "leftover": "Zernio still has a sign-in for {platform}. Posts now go through your own sign-in.",
       "reason": {
-        "start_here": "Start with the Connect button in the platform's row. Nothing was sent.",
+        "start_here": "Start with the button in the row of Instagram or Facebook. Nothing was sent.",
         "signed_out": "You were signed out of ScaleX. Nothing was connected. Press the button to start again.",
         "owner_only": "Only an owner can give or take back this permission. Nothing was sent.",
         "word": "The word didn't match. Type it as shown, then press the button again.",
@@ -5328,21 +5312,18 @@
         "foreign": "That sign-in was started by another person or for another business. Start again from here.",
         "not_finished": {
           "instagram": "The sign-in stopped before the end. If Instagram asked for a professional account, switch yours first, then start again.",
-          "facebook": "The sign-in stopped before the end. Start again and choose your Page on the last page.",
-          "tiktok": "The sign-in stopped before the end. Start again and go on until you are back in ScaleX."
+          "facebook": "The sign-in stopped before the end. Start again and choose your Page on the last page."
         },
-        "no_pages": "Facebook showed no Page you can use. No Page yet? Make one at facebook.com/pages/create, then sign in again. If yours belongs to a business portfolio at Meta, tick that below.",
+        "no_pages": "Facebook showed no Page you can use. If yours belongs to a business portfolio at Meta, tick that below and start again. No Page yet? The set-up guide in this row has what to type.",
         "permissions": "Something ScaleX needs was switched off. Start again and leave everything on.",
         "refused": {
           "instagram": "Instagram didn't connect this account. It must be a professional one: check yours, then start again.",
-          "facebook": "Facebook didn't connect the Page. Sign in as someone with full control of it, then start again.",
-          "tiktok": "TikTok didn't connect this account. Start again and sign in with the account your videos go to."
+          "facebook": "Facebook didn't connect the Page. Sign in as someone with full control of it, then start again."
         },
-        "later": "The sign-in can't be done right now. Nothing was connected. Try again in a few minutes.",
-        "internal": "Something went wrong on our side. Nothing was connected. Try again.",
-        "generic": "The sign-in didn't finish. Nothing was connected. Try again.",
-        "not_open": "Signing in here isn't open to your business. Nothing was connected. Use the other sign-in in the platform's row.",
-        "team": "Nothing was connected. ScaleX has to fix this on its side, and we've been told. Try again later.",
+        "later": "Zernio can't take the sign-in right now. Nothing was connected. Try again in a few minutes.",
+        "internal": "Something went wrong on our side. Nothing was connected.",
+        "generic": "The sign-in didn't finish. Nothing was connected.",
+        "team": "ScaleX has to fix this on its side. We've been told.",
         "other_account": {
           "named": "That is a different {platform} account. Sign in as {who}. To change accounts, disconnect first.",
           "plain": "That is a different {platform} account. Sign in with the one you used before. To change accounts, disconnect first."
@@ -5683,14 +5664,7 @@
       "meta": "Privacy notice — ScaleX",
       "title": "Privacy notice",
       "speakingHead": "Speaking an answer",
-      "speaking": "When you press Speak, your browser turns your speech into text. Where the browser can do that on your device, the audio stays on it. Otherwise your browser’s maker does it: in Chrome, Google. ScaleX never receives the audio and stores none. Only the words you choose to record, ask or send are saved, exactly as if you had typed them, and nothing is recorded by speaking alone.",
-      "postingHead": "Instagram, Facebook and TikTok",
-      "postingWho": "If you connect one of these through our posting service, a company called Zernio (ZERNIO SOFTWARE SL, in Spain) connects your account and publishes the posts you approve. If you don’t, Zernio gets nothing about you.",
-      "postingWhat": "Zernio gets the posts, pictures and videos you approve, the name and id of the account you connect, the access that Instagram, Facebook or TikTok gives it, an id number for your business, and each post’s figures, like views and likes. It uses them to publish your posts and to send us the figures.",
-      "postingWhere": "Zernio says its main database is in London and its media is stored in Western Europe. Some of the companies it works with are elsewhere, such as the United States.",
-      "postingEnd": "To end it, press Disconnect on Connected platforms. Zernio then deletes the access and the account’s figures, and keeps the posts already published, with their pictures and videos. You can also remove its access in your Instagram, Facebook or TikTok settings. Posts already up stay up.",
-      "postingPolicy": "Zernio’s privacy policy",
-      "postingHelpers": "The companies Zernio works with"
+      "speaking": "When you press Speak, your browser turns your speech into text. Where the browser can do that on your device, the audio stays on it. Otherwise your browser’s maker does it: in Chrome, Google. ScaleX never receives the audio and stores none. Only the words you choose to record, ask or send are saved, exactly as if you had typed them, and nothing is recorded by speaking alone."
     },
     "notFound": {
       "title": "Page not found",
@@ -5725,6 +5699,10 @@
     }
   },
   "benchmarks": {
+    "nearest": {
+      "check": "Is that right?",
+      "change": "Change it"
+    },
     "meta": {
       "title": "Compared with similar businesses · ScaleX"
     },
@@ -5798,7 +5776,8 @@
         "staff_cost_per_employee": "Pay a year for each employee"
       },
       "totals": "Theirs are totals across all those businesses, big ones included, not a typical one."
-    }
+    },
+    "fromWords": "Read from your own words"
   },
   "blindspots": {
     "meta": {
@@ -6072,7 +6051,8 @@
       "weekOption": "Week {n} · {day}",
       "twelfth": "{item} (a twelfth)",
       "signedRange": "{low} to {high}",
-      "chartLabel": "The next {weeks} weeks · balance at each week's end"
+      "chartLabel": "The next {weeks} weeks · balance at each week's end",
+      "part": "{item} (a part)"
     },
     "how": "How this works",
     "details": "Details",
@@ -6146,7 +6126,8 @@
         "assumed": "What Lex assumes"
       },
       "updateBalance": "Update balance",
-      "setMinimum": "Set a minimum"
+      "setMinimum": "Set a minimum",
+      "part": "{item} (a part)"
     }
   },
   "competitors": {
@@ -7247,7 +7228,8 @@
         "volume": "~{volume} {kind, select, service {bookings every {days} days} other {sales a month}}",
         "volumeUnknown": "{kind, select, service {bookings} other {sales}} not known",
         "cost": "costs {cost} to deliver",
-        "costUnknown": "cost to deliver not known"
+        "costUnknown": "cost to deliver not known",
+        "soldWords": "on sale now: “{words}”"
       },
       "perOrder": "Not in the cost of one: {list}. You pay {count, plural, one {it} other {them}} per order, not per piece, and an order can hold several pieces. Where one sale is one order, a rise can lose a few more sales than shown, and a cut needs a few more.",
       "first": {
@@ -7264,7 +7246,8 @@
         "assumed": "How your customers react to a new price is my assumption for a business like yours. Nobody has measured it yet.",
         "most": "Of everything you sell, this has the most to gain from a new price.",
         "compare": "Compare it with other prices"
-      }
+      },
+      "unreadCost": "Also not in the cost of one: {list}. I can't tell how often you pay {count, plural, one {it} other {them}}."
     },
     "adsMeasured": "{name} · measured on {days} of the last {window} days",
     "basis": {
@@ -7865,7 +7848,6 @@
       "posted": "posted",
       "postedOn": "posted {day}",
       "failed": "failed",
-      "practised": "practice run",
       "withdrawn": "withdrawn"
     },
     "platform": {
@@ -7876,7 +7858,6 @@
       "approvedOff": "Approved, and waiting for publishing to be switched on. Nothing is posted until then.",
       "goingOut": "Going out to {platform} now.",
       "live": "Live on {platform}.",
-      "taken": "TikTok took it. Check it in the TikTok app.",
       "withdrawn": "Withdrawn: deleted from {platform}. Its record stays here.",
       "propose": "Propose publishing",
       "proposed": "It’s in your queue, waiting for your yes to publish.",
@@ -8253,6 +8234,8 @@
       "ask_for_the_sale": "sale"
     },
     "moving": {
+      "any": "{count, plural, one {# video idea is rising among small businesses this week} other {# video ideas are rising among small businesses this week}}",
+      "near": "{count, plural, one {# video idea is rising in a trade near yours this week} other {# video ideas are rising in a trade near yours this week}}",
       "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
       "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
     }
@@ -8727,6 +8710,8 @@
         "moment": "Moment"
       },
       "scope": {
+        "any": "small businesses",
+        "near": "a trade near yours",
         "trade": "your trade",
         "general": "short videos in general"
       },
@@ -9152,6 +9137,7 @@
       "unknown": "Not known yet"
     },
     "basis": {
+      "ownWords": "You wrote it for where you sell: “{quote}”",
       "connected": "Connected for publishing.",
       "salesChannel": "One of your sales channels runs on it.",
       "platforms": "You said you sell there.",
@@ -9943,7 +9929,12 @@
       "noPrice": "no offer has a price recorded yet",
       "mixedCurrency": "price and cost are in different currencies",
       "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed",
-      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies"
+      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies",
+      "fixedRange": "you wrote more than one number of times for {cost}, so I can't make it a month",
+      "fixedCondition": "how often you pay {cost} depends on something else, so I can't make it a month",
+      "fixedUnreadable": "I can't tell how often you pay {cost}, so I can't make it a month",
+      "breakEvenWords": "I can't tell how often you pay {costs}, so break-even would come out too low",
+      "fixedNotCounted": "some fixed costs have no amount, no frequency I can count, or are in another currency, so break-even would come out too low"
     },
     "formula": {
       "offerMargin": "(price − cost_to_deliver) ÷ price × {hundred}",
@@ -9960,7 +9951,8 @@
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)",
-      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)"
+      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)",
+      "fixedRead": "Σ(fixed cost ÷ cadence months), with how often read from your own words: {rows}"
     },
     "live": {
       "label": "What you keep from each sale",
@@ -9994,10 +9986,10 @@
     "margin_mismatch": "You told me your gross margin is about {stated}%. Your offer prices and costs work out to about {computed}%.",
     "product_costs_nothing": "You told me {which, select, several {{product} and other products cost} unnamed {a product costs} other {{product} costs}} you nothing. Then every sale counts as pure profit. If you pay for each one, tell me how much.",
     "revenue_vs_offers": "You told me revenue is about {stated} a month. Your offers' prices times volumes add up to about {sum}.",
-    "costs_exceed_revenue": "Your monthly costs add up to about {total}, more than the {revenue} coming in, while revenue is marked as growing.",
+    "costs_exceed_revenue": "Your monthly costs add up to {least, select, yes {at least} other {about}} {total}, more than the {revenue} coming in, while {said, select, words {you say of your revenue: “{words}”} other {revenue is marked as growing}}.",
     "inventory_without_supplier": "Your products hold inventory, but I have no supplier recorded yet.",
     "channel_without_revenue": "You marked a primary sales channel, but it has no revenue figure yet.",
-    "key_person_undocumented": "The service depends heavily on one person, and no written procedures exist yet.",
+    "key_person_undocumented": "{said, select, words {You said of who could take over the work: “{words}”. No written procedures exist yet.} other {The service depends heavily on one person, and no written procedures exist yet.}}",
     "stage_vs_revenue": "You described the business as an idea. You also told me revenue is already coming in.",
     "launched_without_sales_answer": "You told me the business has launched. Your answer about money coming in still says it hasn't.",
     "stale_financials": "The newest revenue figure I have was observed {days, plural, one {# day} other {# days}} ago.",
@@ -10101,7 +10093,6 @@
       "shopBundle": "Created the bundle \"{title}\" in Shopify at {price}, the two items'' full price.",
       "shopMarkdown": "Marked \"{title}\" down by {share}% in Shopify; the old price shows as the compare-at price.",
       "lapsedPost": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
-      "lapsedPractice": "This was a practice run: I checked it and sent nothing.",
       "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers.",
       "summaryEmail": "The week''s summary was sent to you by email.",
       "summaryWhatsapp": "The week''s summary was sent to you on WhatsApp.",
@@ -10224,7 +10215,8 @@
       "condition": "a return of {even} on ad spend, at a {margin}% margin",
       "conditionNotKnown": "not known until your margin is on record",
       "saleCosts": "The {margin}% is your {before}% margin less the {costs}% that card fees, packing and delivery take of a sale.",
-      "tiktokPublic": "Everyone can see it on TikTok"
+      "uncounted": "A cost of each sale isn't counted yet, so the real margin is lower.",
+      "uncountedNamed": "Not counted yet: {names}. Each sale costs more than this, so the real margin is lower."
     },
     "duration": {
       "s": "{s} s",
@@ -10783,7 +10775,9 @@
       "noFrequency": "{label} has no frequency, so I can't place it in a week.",
       "bufferCurrency": "Your buffer is in {buffer} and your cash in {cash}, so I draw the line at zero instead of converting.",
       "debt": "You carry {amount} of debt, but no repayment is on your costs list, so none is counted. A repayment listed under loan payments would be.",
-      "otherSeries": "Your {noun} in {currency} is left out: money in two currencies is never added together."
+      "otherSeries": "Your {noun} in {currency} is left out: money in two currencies is never added together.",
+      "words": "{label}: you wrote “{words}”. {reason, select, range {That is more than one number of times} condition {That depends on something else} other {I can't tell how often that is}}, so it isn't counted.",
+      "debtMaybe": "You carry {amount} of debt. I can't tell if this repays it: {names}. It is counted with your fixed costs."
     },
     "needs": {
       "offersCost": "what each offer costs you to deliver",
@@ -10793,7 +10787,8 @@
       "cashIn": "your cash today in {currency}",
       "provider": "which payment provider pays your sales out",
       "buffer": "the least you'd want in the account at any time",
-      "debt": "what you repay on your debt, and how often"
+      "debt": "what you repay on your debt, and how often",
+      "howOften": "how often you pay {label}"
     },
     "refusal": {
       "addUp": "Add up what goes out on the dates you gave: about {amount} a month in fixed costs.",
@@ -10825,7 +10820,12 @@
       "annual": "A yearly cost with no due date is set aside a twelfth at a time on each {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}, rather than guessed into one week.",
       "perSale": "Per-sale costs are paid in the week of the sale.",
       "statement": "Cash today is your bank statement's closing balance on {day}. What came in or went out since then isn't counted.",
-      "nothingElse": "Nothing else changes: no cost, payment or one-off beyond what you listed. Tax counts only where it is on your costs list."
+      "nothingElse": "Nothing else changes: no cost, payment or one-off beyond what you listed. Tax counts only where it is on your costs list.",
+      "everyWeek": "Read from your own words as paid every week, so it is in each week: {names}.",
+      "byWeek": "How often is read from your own words, and the days aren't known, so a part is set aside each week: {names}.",
+      "byMonth": "How often is read from your own words, and the days aren't known, so a month's part is set aside at the start of each month: {names}.",
+      "asDebt": "Counted as debt repayments, as you said: {names}.",
+      "stillSold": "Counted as still on sale, because I can't tell from your words: {names}."
     },
     "source": {
       "label": {
@@ -10852,7 +10852,8 @@
       "debtNoRepayment": "no repayment listed",
       "lineBuffer": "the least you want in the account, as you told me",
       "lineUnknown": "you're not sure of the least you'd want in the account, so the line is an empty account",
-      "lineNone": "you gave no minimum, so the line is an empty account"
+      "lineNone": "you gave no minimum, so the line is an empty account",
+      "debtMaybe": "may be a repayment, counted with your fixed costs: {names}"
     },
     "payout": {
       "provider": {
@@ -10877,7 +10878,9 @@
       "days": "{count, plural, one {# day} other {# days}}",
       "sameDayTo": "the same day to {count, plural, one {# day} other {# days}}",
       "range": "{low} to {high, plural, one {# day} other {# days}}",
-      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}"
+      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}",
+      "words": "you told me you're paid through “{words}”, and I don't know its usual payout days, so I allow a wide {days}",
+      "methodWords": "you wrote “{words}” as a way of paying, and I can't tell how long that takes, so I allow anything from the same day to {days, plural, one {# day} other {# days}}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, quarterly)",
@@ -10948,7 +10951,8 @@
       "summary": "Your balance over the next {weeks, plural, one {# week} other {# weeks}}, from {start} today to {end}.",
       "summaryAbove": "{line, select, buffer {It stays above your {amount} buffer.} other {It stays above zero.}}",
       "summaryUnder": "{line, select, buffer {The cautious end dips under your {amount} buffer in the week of {day}.} other {The cautious end dips under zero in the week of {day}.}}"
-    }
+    },
+    "named": "{label} (“{words}”)"
   },
   "stockWords": {
     "why": {
@@ -11001,7 +11005,9 @@
       "phraseUnnamed": "your supplier takes {count, plural, one {{days} day} other {{days} days}}",
       "phraseAssumed": "a delivery takes {count, plural, one {{days} day} other {{days} days}} (assumed)",
       "line": "delivery time: {why}",
-      "yourSupplier": "Your supplier"
+      "yourSupplier": "Your supplier",
+      "words": "you said {supplier} supplies “{words}”, and I can't tell if that includes this item",
+      "wordsOnly": "you said {supplier} supplies “{words}”, and I can't tell if that includes this item. If it does, pick it on that supplier's list and {count, plural, one {{days} day is} other {{days} days are}} used"
     },
     "reorder": {
       "arithmetic": "{rate} a day (up to {high}) over {count, plural, one {{days} day} other {{days} days}} = {mid}, + {safety} safety margin (the fast end of the range) = {before}{moq}.",
@@ -11257,7 +11263,9 @@
         "formulaDefault": "price minus cost to deliver",
         "stated": "as you told me (your gross margin)",
         "needs": "your gross margin, or what each product costs you to deliver, then profit can be worked out",
-        "lessSaleCosts": "{source}, less the {costs} of each sale that card fees, packing and delivery take"
+        "lessSaleCosts": "{source}, less the {costs} of each sale that card fees, packing and delivery take",
+        "uncounted": "{source}; a cost of each sale isn't counted yet, so the real margin is lower",
+        "uncountedNamed": "{source}; not counted yet: {names}, so the real margin is lower"
       },
       "aov": {
         "measured": "revenue ÷ orders on {count, plural, one {# measured day} other {# measured days}} of the last {window}, middle half",
@@ -11382,6 +11390,8 @@
       "contentNotAdded": "Not measured yet: a calendar's posts are judged one by one, and I don't yet add them up against the calendar's predicted range."
     },
     "pricing": {
+      "bandPlaced": "{why} (the kind you said is nearest to “{words}”)",
+      "bandOwn": "I have no band for “{words}” on its own, so the band is the widest I use",
       "refuse": {
         "zero": "a new price has to be above zero",
         "notAChange": "that isn't a price change",
@@ -11473,6 +11483,14 @@
     }
   },
   "benchmarksWords": {
+    "note": {
+      "monthly": "How often, read from your own words and made monthly: {sums}.",
+      "asPay": "Counted as staff pay, as you said: {names}.",
+      "maybeLoan": "Counted as a running cost: {names}. If it repays a loan, it doesn't belong here and the margin is higher.",
+      "maybePay": "Counted as a running cost: {names}. If it is pay for your team, it is counted twice here.",
+      "stillSold": "Counted as still on sale, because I can't tell from your words: {names}."
+    },
+    "nearest": "You wrote “{words}”. Compared with {group}, the nearest group to what you wrote.",
     "group": {
       "G47": "shops",
       "G479": "online and mail-order shops",
@@ -11620,7 +11638,11 @@
       "perOrder": "{label}: it's per order, and I don't know how many orders you take a month.",
       "loan": "{label}: a loan repayment, and Eurostat's rate is before interest and doesn't count the loan itself.",
       "noConvert": "{label}: it's in {currency}, and I don't convert your own costs.",
-      "noFrequency": "{label}: it has no frequency, so I can't make it a month."
+      "noFrequency": "{label}: it has no frequency, so I can't make it a month.",
+      "words": "{label}: you wrote “{words}”. {reason, select, range {That is more than one number of times} condition {That depends on something else} other {I can't tell how often that is}}, so I can't make it a month.",
+      "maybeInGrossMargin": "{label}: it may already be inside the gross margin you gave.",
+      "person": "No monthly cost is given, and I can't tell who is on your payroll: {names}.",
+      "unsureStaff": "Not in the pay or the head count, because I can't tell if they are on your payroll: {names}."
     },
     "need": {
       "revenue": "your monthly revenue",
@@ -11636,9 +11658,12 @@
       "teamSize": "how many people work in the business, you included",
       "team": "who works in the business",
       "type": "what type of business this is",
-      "country": "which country the business operates in"
+      "country": "which country the business operates in",
+      "isPay": "whether this is staff pay: {names}",
+      "onPayroll": "who is on your payroll: {names}"
     },
     "why": {
+      "ownWords": "Eurostat has no group for “{words}”, so there is nothing to compare it with.",
       "unpricedEmployees": "{count, plural, one {One employee on your team list has no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.} other {{n} employees on your team list have no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.}}",
       "unknownStaff": "I don't know whether anyone besides you is paid, and staff pay is too big a part of a margin to leave out.",
       "needsRevenue": "It needs your monthly revenue.",
@@ -11655,8 +11680,13 @@
       "noGroup": "I have no Eurostat group for this kind of business.",
       "noCountry": "I don't know which country the business is in.",
       "unknownCountry": "I can't tell which country \"{country}\" is.",
-      "outsideEu": "Eurostat's figures cover the {count} EU countries, and {country} isn't one of them."
-    }
+      "outsideEu": "Eurostat's figures cover the {count} EU countries, and {country} isn't one of them.",
+      "maybePay": "I can't tell if this is pay for the people on your team: {names}. Counted with your team's pay, it could be taken off twice.",
+      "unsureStaff": "I can't tell who of these is on your payroll: {names}. Staff pay is too big a part of a margin to leave out.",
+      "noSureEmployees": "I can't tell if anyone here is on your payroll: {names}."
+    },
+    "named": "{label} (“{words}”)",
+    "unnamedPerson": "Someone on your team list"
   },
   "blindspotsWords": {
     "check": {
@@ -11688,6 +11718,7 @@
       "default": "a website change through the approval queue, or an answer in your support assistant"
     },
     "arithmetic": {
+      "nearest": "Looked for because “{words}” is nearest to: {kind}",
       "notFound": "not found on your site; {details}",
       "asked": "{count, plural, one {asked {n} time(s) in your support chat} other {asked {n} time(s) in your support chat}}",
       "askedUnanswered": "{count, plural, one {asked {n} time(s) in your support chat, {unanswered} left unanswered} other {asked {n} time(s) in your support chat, {unanswered} left unanswered}}",
@@ -12466,8 +12497,7 @@
       "tiktok_publish": "TikTok posting",
       "instagram_publish": "Instagram posting (signed in with Instagram)",
       "instagram_service": "Instagram posting (through a posting service)",
-      "facebook_service": "Facebook posting (through a posting service)",
-      "tiktok_service": "TikTok posting (through a posting service)"
+      "facebook_service": "Facebook posting (through a posting service)"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -12669,7 +12699,6 @@
         "instagramNoDelete": "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
         "serviceInstagram": "ScaleX may publish pictures and videos to the Instagram account you sign in with, each one only after you approve it. They go out through Zernio, a posting service that works with Instagram.",
         "serviceFacebook": "ScaleX may publish posts, pictures and videos to the Facebook Page you choose, each one only after you approve it. They go out through Zernio, a posting service that works with Facebook.",
-        "serviceTikTok": "ScaleX may publish videos to the TikTok account you sign in with, each one only after you approve it. Everyone can see them. They go out through Zernio, a posting service that works with TikTok.",
         "serviceFacebookDown": "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
         "metaAds": "ScaleX may pause, resume or change the daily budget of campaigns, and create new campaigns, ad sets, creatives and ads paused, from posts you approve. ScaleX will never touch billing or payment methods.",
         "tiktokAdsRead": "ScaleX reads each campaign's daily spend and the website purchases TikTok attributes to it, once a day.",
@@ -12803,7 +12832,6 @@
         "checkPage": "Meta didn''t confirm the deletion: check the Page.",
         "checkInstagram": "Meta didn''t confirm the deletion: check the Instagram account.",
         "late": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
-        "practised": "This was a practice run: I checked it and sent nothing.",
         "noSettings": "Choose who can see this on TikTok first, on Content.",
         "tiktokSlow": "TikTok asked ScaleX to slow down.",
         "tiktokDay": "TikTok''s daily limit on posts for this account is used up.",
@@ -12812,8 +12840,6 @@
         "tiktokBanned": "TikTok says this account can''t post right now.",
         "tiktokPrivate": "TikTok only lets ScaleX post privately (only you can see it) until it has audited ScaleX''s app.",
         "tiktokPrivacy": "TikTok no longer offers the privacy you chose for this account. Choose it again on Content.",
-        "tiktokServiceDay": "This account has reached TikTok's limit of videos for one day. This one goes out by itself when there is room.",
-        "tiktokServicePublic": "TikTok posts made this way can be seen by everyone, and this one was set to fewer people. Nothing was sent. Choose again on Content, then approve it.",
         "tiktokInvalid": "TikTok refused the request as it was sent.",
         "tiktokNoAnswer": "TikTok didn''t answer properly.",
         "tiktokRefused": "TikTok refused with {reason}.",
@@ -13453,7 +13479,9 @@
         "what": "What",
         "amount": "Amount",
         "prepare": "Prepare",
-        "quarterly": "Quarterly"
+        "quarterly": "Quarterly",
+        "undated": "No day is known for these: {items}",
+        "undatedItem": "{label}, {amount}, “{words}”"
       }
     }
   },
@@ -13527,7 +13555,6 @@
       "instagram_publish": "Instagram posts (signed in with Instagram)",
       "instagram_service": "Instagram posts (through a posting service)",
       "facebook_service": "Facebook posts (through a posting service)",
-      "tiktok_service": "TikTok posts (through a posting service)",
       "meta_ads": "Facebook and Instagram ads",
       "tiktok_ads": "TikTok ads",
       "google_ads": "Google Ads",
@@ -13663,6 +13690,9 @@
     }
   },
   "peers": {
+    "nearest": "Grouped by the kind you said is nearest to “{words}”.",
+    "sayNearest": "Choose the nearest",
+    "ownWords": "I can’t group “{words}” with other businesses yet. Tell me which kind on the list is nearest.",
     "title": "Against other ScaleX businesses like yours",
     "metric": {
       "average_order_value": "Average order value",
@@ -16560,7 +16590,8 @@
         "off": "your ads have been off for more than two weeks.",
         "clear": "needs a clearer link between ad spend and sales. Each week of ads sharpens it.",
         "margin": "needs your margin: what’s left of a sale after its costs.",
-        "noMargin": "at your margin, a sale leaves nothing to pay for ads. Check your prices and costs."
+        "noMargin": "at your margin, a sale leaves nothing to pay for ads. Check your prices and costs.",
+        "saleCosts": "needs every cost of a sale. One of yours can't be counted yet."
       },
       "nameOn": "Ad spend, {platform}"
     },
@@ -17163,7 +17194,6 @@
       "when": "When",
       "subject": "Subject",
       "text": "Text",
-      "settings": "On TikTok",
       "amount": "Amount"
     },
     "amount": {
@@ -17203,28 +17233,5 @@
     "leave": "Leave it",
     "remove": "Take back",
     "removeNamed": "Take back: {words}"
-  },
-  "outlookWords": {
-    "approved": "Approved. {why}",
-    "hold": {
-      "first_month": "Until {day} ScaleX only practises: it checks this post and doesn't send it.",
-      "sole_trader": "For a sole trader or an unregistered business ScaleX only practises: it checks this post and doesn't send it.",
-      "plan": "On your plan ScaleX only practises: it checks this post and doesn't send it.",
-      "set": "ScaleX isn't allowed to post here yet, so this post isn't sent.",
-      "no_decision": "Choose how Lex works first. Until then this post isn't sent.",
-      "watching": "Lex is still watching your business, so this post isn't sent yet.",
-      "switched_off": "Posting isn't switched on in ScaleX yet, so this post waits.",
-      "stopped": "Everything is stopped, so this post isn't sent until you start it again."
-    },
-    "posts": {
-      "first_month": "Until {day} ScaleX only practises: it checks the posts you approve and doesn't send them.",
-      "sole_trader": "For a sole trader or an unregistered business ScaleX only practises: it checks the posts you approve and doesn't send them.",
-      "plan": "On your plan ScaleX only practises: it checks the posts you approve and doesn't send them.",
-      "set": "ScaleX isn't allowed to post here yet, so the posts you approve aren't sent.",
-      "no_decision": "Choose how Lex works first. Until then the posts you approve aren't sent.",
-      "watching": "Lex is still watching your business, so the posts you approve aren't sent yet.",
-      "stopped": "Everything is stopped, so the posts you approve aren't sent until you start it again.",
-      "switched_off": "Approved posts wait until posting is switched on in ScaleX."
-    }
   }
 }

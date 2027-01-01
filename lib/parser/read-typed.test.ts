@@ -82,6 +82,23 @@ describe("what the model says, as a reading", () => {
     });
   });
 
+  it("says why a figure isn't one, where it can be said, and never picks one", () => {
+    for (const why of ["range", "other_period", "condition"] as const) {
+      expect(
+        readingOf(out({ outcome: "not_clear", why_not_clear: why, number: 50 }), REVENUE),
+      ).toEqual({ kind: "not_clear", why });
+      // A figure that was read has no reason beside it.
+      expect(readingOf(out({ why_not_clear: why, number: 50 }), REVENUE)).toMatchObject({
+        decimal: "50",
+      });
+    }
+    for (const why of ["other", "", "because", undefined]) {
+      expect(readingOf(out({ outcome: "not_clear", why_not_clear: why }), REVENUE)).toEqual({
+        kind: "not_clear",
+      });
+    }
+  });
+
   it("is not clear for everything else, never a guess", () => {
     const bad: [unknown, TypedQuestion][] = [
       [out({ outcome: "not_clear", number: 5 }), REVENUE],

@@ -8,23 +8,48 @@ import { eq } from "drizzle-orm";
 import { NextResponse } from "next/server";
 import { db } from "../../../db";
 import { businessProfiles } from "../../../db/schema";
+import type { FactRow } from "../../../lib/profile/factsheet";
 import { buildFactSheet } from "../../../lib/profile/factsheet";
-import { entityTextValue, factWords, labelHistory } from "../../../lib/bank/fact-words";
+import type { FactWords } from "../../../lib/bank/fact-words";
+import {
+  entityTextValue,
+  factWords,
+  labelHistory,
+  valueWordsOf,
+} from "../../../lib/bank/fact-words";
 import { loadBankWords } from "../../../lib/bank/words";
 import { requestLocale } from "../../../lib/i18n/server";
 import { foundChecks } from "../../../lib/intake/look-up/view";
 
 type Sheet = Awaited<ReturnType<typeof buildFactSheet>>;
 
+/** What own words are closest to, as the options read in the person's language. */
+function nearestWorded(sheet: Sheet, fw: FactWords): Sheet {
+  const worded = (f: FactRow): FactRow => {
+    const near = f.nearest;
+    if (!near) return f;
+    const text = near.codes.map((code) => fw.value(near.key, { code })).filter((x) => x !== null);
+    return text.length < near.codes.length
+      ? f
+      : { ...f, nearest: { ...near, text: text.join(", ") } };
+  };
+  return {
+    ...sheet,
+    sections: sheet.sections.map((s) => ({ ...s, facts: s.facts.map(worded) })),
+    entities: sheet.entities.map((g) => ({ ...g, facts: g.facts.map(worded) })),
+  };
+}
+
 /**
  * L-3a: the sheet's labels, coded values and open questions in the
  * reader's language, from the bank's overlay (lib/bank/fact-words). The
  * values stay as recorded (rule 4); English adds only a coded answer's words.
  */
-async function inLanguage(sheet: Sheet): Promise<Sheet> {
+async function inLanguage(built: Sheet): Promise<Sheet> {
   const locale = await requestLocale();
   const words = await loadBankWords(locale);
   const fw = factWords(words);
+  const sheet = nearestWorded(built, fw);
   // An earlier value reads as the current one does ("Was 2019", never "Was 2,019").
   const history = labelHistory(sheet.history, fw);
   if (locale === "en") {
@@ -35,13 +60,13 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
       history,
       sections: sheet.sections.map((s) => ({
         ...s,
-        facts: s.facts.map((f) => ({ ...f, value_words: fw.textValue(f.key, f.value) })),
+        facts: s.facts.map((f) => ({ ...f, value_words: valueWordsOf(fw, f.key, f) })),
       })),
       entities: sheet.entities.map((g) => ({
         ...g,
         facts: g.facts.map((f) => ({
           ...f,
-          value_words: entityTextValue(fw, g.spine, f.key, f.value),
+          value_words: entityTextValue(fw, g.spine, f.key, f),
         })),
       })),
     };
@@ -54,7 +79,7 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
       facts: s.facts.map((f) => ({
         ...f,
         label: fw.label(f.key),
-        value_words: fw.textValue(f.key, f.value),
+        value_words: valueWordsOf(fw, f.key, f),
       })),
     })),
     entities: sheet.entities.map((g) => ({
@@ -62,7 +87,7 @@ async function inLanguage(sheet: Sheet): Promise<Sheet> {
       facts: g.facts.map((f) => ({
         ...f,
         label: fw.field(g.spine, f.key),
-        value_words: entityTextValue(fw, g.spine, f.key, f.value),
+        value_words: entityTextValue(fw, g.spine, f.key, f),
       })),
     })),
     gaps: sheet.gaps.map((g) => ({ ...g, prompt: words.prompt(g.question_id, g.prompt) })),

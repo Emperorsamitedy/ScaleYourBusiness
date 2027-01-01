@@ -43,8 +43,8 @@ import {
   proposals,
 } from "../../db/schema";
 import { careState } from "../care/day-zero";
-import { enumCode } from "../core/enum-value";
 import { format, money, roundMinorTo } from "../core/money";
+import { kindFor, wordsFor } from "../core/own-words";
 import { isOwnersAnswer } from "../core/source-ref";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
@@ -59,6 +59,7 @@ import {
   publishCaption,
 } from "../execution/providers/meta";
 import { countryCode } from "../hours/timezone";
+import { readOwnersChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import {
@@ -120,12 +121,6 @@ async function textField(profileId: string, key: string): Promise<string | null>
   const f = await readCurrentField<unknown>(profileId, key);
   if (!isOwnersAnswer(f)) return null;
   return typeof f.value === "string" && f.value.trim() !== "" ? f.value.trim() : null;
-}
-
-async function codeField(profileId: string, key: string): Promise<string | null> {
-  const f = await readCurrentField<unknown>(profileId, key);
-  if (!isOwnersAnswer(f)) return null;
-  return enumCode(f.value) ?? null;
 }
 
 /**
@@ -382,15 +377,18 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   }
 
   // Who it's for: special categories first (no bypass), then the audience.
-  const [businessType, restrictions, countryRaw, website, legalName] = await Promise.all([
-    codeField(profileId, "identity.business_type"),
+  const TYPE = "identity.business_type";
+  const SELLS = "identity.sells";
+  const [choices, restrictions, countryRaw, website, legalName] = await Promise.all([
+    readOwnersChoices(profileId, [TYPE, SELLS]),
     textField(profileId, "legal.advertising_restrictions"),
     textField(profileId, "legal.country"),
     textField(profileId, "presence.website_url"),
     textField(profileId, "identity.legal_name"),
   ]);
   const verdict = specialCategories({
-    business_type: businessType,
+    kind: kindFor(TYPE, choices),
+    own_words: [wordsFor(TYPE, choices), wordsFor(SELLS, choices)].filter((w) => w !== null),
     restrictions_text: restrictions,
     item_text: `${item.title}\n${item.body}`,
   });

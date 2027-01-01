@@ -8,12 +8,14 @@
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { channels, offers, presenceSites } from "../../db/schema";
-import { loadFactWords } from "../bank/words";
 import { metaAssets, postingServiceAssets, tiktokAssets } from "../content/publish";
-import { enumCode, ownWordsIn } from "../core/enum-value";
+import { enumCode } from "../core/enum-value";
 import type { Money } from "../core/money";
+import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
 import type { AppLocale } from "../i18n/locales";
 import { platformsNotSaid } from "../own-pages/store";
+import { businessTypeWords } from "../pages/kit-load";
+import { readChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import type { FactRead, PresenceFacts, PresenceState } from "./detect";
 import { PRESENCE_FIELDS, detectPresence } from "./detect";
@@ -59,12 +61,18 @@ export async function loadPresenceFacts(
     .where(and(eq(presenceSites.profile_id, profileId), isNull(presenceSites.taken_down_at)));
   const channelList = await Promise.all(
     spine.map(async (c) => {
-      const [t, p] = await Promise.all([
-        readCurrentField<unknown>(profileId, `channels.${c.id}.type`),
-        readCurrentField<unknown>(profileId, `channels.${c.id}.platform`),
-      ]);
-      return { type: enumCode(t?.value), platform: enumCode(p?.value) };
+      const keys = [`channels.${c.id}.type`, `channels.${c.id}.platform`] as const;
+      const row = await readChoices(profileId, keys);
+      return {
+        type: enumCode(row.get(keys[0])?.value),
+        platform: enumCode(row.get(keys[1])?.value),
+        words: keys.flatMap((k) => wordsFor(k, row) ?? []),
+      };
     }),
+  );
+  const shops = wordsFor(
+    PRESENCE_FIELDS.platforms.field,
+    await readChoices(profileId, [PRESENCE_FIELDS.platforms.field]),
   );
   return {
     type,
@@ -72,11 +80,17 @@ export async function loadPresenceFacts(
     platforms,
     social,
     channels: channelList,
+    own_words: [
+      ...channelList.flatMap((c) =>
+        c.words.map((text) => ({ field: PRESENCE_FIELDS.channels.field, text })),
+      ),
+      ...(shops === null ? [] : [{ field: PRESENCE_FIELDS.platforms.field, text: shops }]),
+    ],
     connected: {
       facebook: meta !== null || (service?.facebook ?? null) !== null,
       instagram:
         (meta !== null && meta.ig_user_id !== null) || (service?.instagram ?? null) !== null,
-      tiktok: tiktok !== null || (service?.tiktok ?? null) !== null,
+      tiktok: tiktok !== null,
     },
     hosted: hosted !== undefined,
     not_said: await platformsNotSaid(profileId),
@@ -89,7 +103,7 @@ export async function loadSiteFacts(profileId: string, locale: AppLocale): Promi
     await Promise.all([
       fact(profileId, SITE_FIELDS.name.field),
       fact(profileId, SITE_FIELDS.description.field),
-      fact(profileId, SITE_FIELDS.business_type.field),
+      readChoices(profileId, [SITE_FIELDS.business_type.field]),
       fact(profileId, SITE_FIELDS.opening_hours.field),
       fact(profileId, SITE_FIELDS.address.field),
       db
@@ -101,16 +115,8 @@ export async function loadSiteFacts(profileId: string, locale: AppLocale): Promi
       fact(profileId, "presence.timezone"),
       fact(profileId, PRESENCE_FIELDS.social.field),
     ]);
-  const code = enumCode(held(type));
-  let typeWords: string | null = null;
-  if (code !== null) {
-    const [words, english] = await Promise.all([loadFactWords(locale), loadFactWords("en")]);
-    typeWords =
-      ownWordsIn(held(type)) ??
-      words.value(SITE_FIELDS.business_type.field, code) ??
-      english.value(SITE_FIELDS.business_type.field, code) ??
-      code.replace(/_/g, " ");
-  }
+  const kind = kindFor(SITE_FIELDS.business_type.field, type);
+  const placed: boolean = isOwnersKind(kind);
   const offerList = await Promise.all(
     spine.map(async (o) => {
       const [n, d, p] = await Promise.all([
@@ -130,8 +136,10 @@ export async function loadSiteFacts(profileId: string, locale: AppLocale): Promi
   return {
     name: text(held(name)),
     description: text(held(description)),
-    business_type: typeWords,
-    business_type_code: code,
+    business_type: await businessTypeWords(type, SITE_FIELDS.business_type.field, locale),
+    // schema.org tells search engines what it is, so only what the owner said; a colour may follow the nearest.
+    business_type_code: placed ? (kind?.code ?? null) : null,
+    accent_code: placed ? null : (kind?.code ?? null),
     opening_hours: text(held(hours)),
     schedule: (held(schedule) as SiteFacts["schedule"]) ?? null,
     timezone: text(held(timezone)),

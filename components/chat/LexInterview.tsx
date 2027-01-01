@@ -24,6 +24,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ASSISTANT } from "../../lib/core/assistant";
+import { OTHER_CODE } from "../../lib/core/enum-value";
+import type { NearestShown } from "../../lib/intake/nearest-view";
 import { intlTag } from "../../lib/i18n/locales";
 import { QUESTIONS_LEFT } from "../../lib/journey/stage";
 import type {
@@ -44,16 +46,18 @@ import {
   areaStatusWord,
   channelNo,
   closingOf,
+  justNear,
   leftInArea,
 } from "../intake/record";
 import { Explain } from "../intake/Explain";
 import { FoundAnswer, decideFoundAnswer } from "../intake/FoundAnswer";
+import { NearestLine } from "../intake/Nearest";
 import { WhereToLook } from "../intake/WhereToLook";
 import { FileUpload } from "../intake/FileUpload";
 import type { PickedProducts } from "../intake/SiteProducts";
 import { SiteProducts } from "../intake/SiteProducts";
 import { FindChoice } from "../intake/controls/Find";
-import { filledFrom, suggestAnswer, understand } from "../intake/understand";
+import { filledFrom, suggestAnswer, unclearKey, understand } from "../intake/understand";
 import type { Filled } from "../intake/understand";
 import { choiceWords } from "../intake/reconcile-words";
 import { INTAKE_ERROR_CODES } from "../intake/words";
@@ -165,6 +169,7 @@ function Answerer({
   const [reading, setReading] = useState(false);
   const [suggested, setSuggested] = useState<string | null>(null);
   /** A date that reads more than one way, as shown: what was typed, its likeliest reading, the rest. */
+  const ownBox = useRef<HTMLInputElement>(null);
   const [ways, setWays] = useState<{ said: string; date: string; others: string[] } | null>(null);
   /** The reading in the box, until the person changes it. */
   const mine = filled !== null && filled.text === typed ? filled : null;
@@ -191,7 +196,7 @@ function Answerer({
     if (out.kind === "unknown") return notSure();
     const next = filledFrom(out, said, { currency: asks.currency, locale });
     if (next === null) {
-      setHint(kind === "date" ? it("typed.notDate", { example }) : it("amount.unreadable"));
+      setHint(kind === "date" ? it("typed.notDate", { example }) : it(unclearKey(out)));
       return;
     }
     setFilled(next);
@@ -274,8 +279,11 @@ function Answerer({
       </div>
     ) : null;
 
+  /** "Other" means "in my own words": it leads to their box, and records nothing by itself. */
+  const isOther = (id: string): boolean => id === OTHER_CODE && ownWords;
   const own = (type === "single_select" || type === "multi_select" || type === "boolean") && (
     <OwnChoice
+      boxRef={ownBox}
       type={type}
       choices={choices}
       picked={picked}
@@ -309,7 +317,9 @@ function Answerer({
                   className={picked.includes(c.id) ? "ak-chip on" : "ak-chip"}
                   aria-pressed={picked.includes(c.id) || undefined}
                   disabled={busy}
-                  onClick={() => onAnswer(c.wire, c.label, false)}
+                  onClick={() =>
+                    isOther(c.id) ? ownBox.current?.focus() : onAnswer(c.wire, c.label, false)
+                  }
                 >
                   {c.label}
                 </button>
@@ -338,7 +348,9 @@ function Answerer({
                     aria-pressed={on}
                     disabled={busy}
                     onClick={() =>
-                      setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]))
+                      isOther(c.id) && !on
+                        ? ownBox.current?.focus()
+                        : setPicked((p) => (on ? p.filter((x) => x !== c.id) : [...p, c.id]))
                     }
                   >
                     {c.label}
@@ -845,6 +857,8 @@ export function LexInterview({
   const { tr: nav } = useTr("nav");
   const { tr: journey } = useTr("journey");
   const [state, setState] = useState<IntakeState | null>(null);
+  /** What own words in the answer just given are closest to, said once. */
+  const [near, setNear] = useState<NearestShown[]>([]);
   const [failed, setFailed] = useState<string | null>(null);
   /** Raised by "Try again" when the interview could not be opened: it is read once more. */
   const [attempt, setAttempt] = useState(0);
@@ -996,6 +1010,7 @@ export function LexInterview({
       "error.record",
       (next) => {
         keep(q, said, action.kind !== "skip");
+        setNear(justNear(state?.record.facts ?? [], next.state.record.facts));
         adopt(next.state, focus);
       },
     );
@@ -1032,6 +1047,7 @@ export function LexInterview({
       (next) => {
         drafts.current.delete(q.id);
         keep(q, said, true, next.left_out, next.kept_list);
+        setNear(justNear(state?.record.facts ?? [], next.state.record.facts));
         adopt(next.state, focus);
       },
     );
@@ -1223,6 +1239,9 @@ export function LexInterview({
         />
       )}
 
+      {near.map((n) => (
+        <NearestLine key={`${n.key}:${n.words}`} look="chat" nearest={n} showWords />
+      ))}
       {question && kind && (
         <div className="lxi-card" aria-busy={busy}>
           <p className="ak-who">

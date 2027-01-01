@@ -5,7 +5,7 @@
 //
 // No network, no key. Nothing in the app imports it.
 
-import type { ServiceFetch, ServicePlatform, ServiceRequestInit, ServiceResponse } from "./client";
+import type { ServiceFetch, ServiceRequestInit, ServiceResponse } from "./client";
 import { createPostingServiceClient } from "./client";
 
 export const FAKE_KEY = "zk-test-not-a-real-key";
@@ -19,10 +19,6 @@ export interface FakeLeg {
   status: string;
   category?: string;
   hold?: string;
-  /** TikTok's room is used up: it waits at the service. */
-  deferral?: string;
-  /** Published, and the platform has given no link yet. */
-  noUrl?: boolean;
   retries?: number;
 }
 
@@ -39,7 +35,7 @@ export interface FakePost {
 
 export interface FakeAccount {
   id: string;
-  platform: ServicePlatform;
+  platform: "instagram" | "facebook";
   profileId: string;
   platformUserId: string;
   username: string;
@@ -75,11 +71,6 @@ export function fakePostingService() {
     /** Everything answers this instead, when set. */
     down: null as { status: number; code: string | null } | null,
     takeDown: "succeeded" as "succeeded" | "failed",
-    /** What TikTok lets the account do with a video. */
-    limits: { allow_comment: true, allow_duet: true, allow_stitch: true } as Record<
-      string,
-      boolean
-    >,
     /** What an account removal's job says. */
     removal: "succeeded" as "succeeded" | "running",
   };
@@ -123,12 +114,9 @@ export function fakePostingService() {
           platform: target["platform"],
           status: p.down ? "cancelled" : p.leg.status,
           platformPostId: live ? `live-${p.id}` : null,
-          platformPostUrl:
-            live && !p.leg.noUrl ? `https://www.${String(target["platform"])}.com/p/${p.id}` : null,
+          platformPostUrl: live ? `https://www.${String(target["platform"])}.com/p/${p.id}` : null,
           publishRetries: p.leg.retries ?? 0,
           ...(p.leg.category ? { error: { category: p.leg.category } } : {}),
-          ...(p.leg.noUrl ? { publicPostUnconfirmed: true } : {}),
-          deferral: p.leg.deferral ? { reason: p.leg.deferral, queuePosition: 1 } : null,
           ...(p.leg.hold ? { hold: { reason: p.leg.hold } } : {}),
         },
       ],
@@ -212,23 +200,6 @@ export function fakePostingService() {
         ...(state.removal === "succeeded" ? { result: { purged: true } } : {}),
       });
     }
-    if (/^GET \/accounts\/[^/]+\/publishing-limits$/.test(at)) {
-      const a = accounts.find((x) => x.id === u.pathname.split("/").at(-2));
-      if (!a) return refuse(404, "resource_not_found");
-      if (a.platform !== "tiktok") return refuse(400, "invalid_request");
-      return answer(200, {
-        platform: "tiktok",
-        canPostMore: true,
-        creator: { nickname: "Corner shop", avatarUrl: null, isVerified: false },
-        privacyLevels: [{ value: "PUBLIC_TO_EVERYONE", label: "Everyone" }],
-        postingLimits: {
-          maxVideoDurationSec: 600,
-          interactionSettings: Object.fromEntries(
-            Object.entries(state.limits).map(([k, enabled]) => [k, { enabled }]),
-          ),
-        },
-      });
-    }
     if (at === "POST /posts") {
       const held = key === undefined ? undefined : byKey.get(key);
       const step = state.creates.shift() ?? "ok";
@@ -259,7 +230,7 @@ export function fakePostingService() {
     if (/^POST \/posts\/[^/]+\/platform-deletions$/.test(at)) {
       const post = posts.find((p) => p.id === u.pathname.split("/").at(-2));
       if (!post) return refuse(404, "resource_not_found");
-      if (body?.["platform"] !== "facebook") return refuse(400, "invalid_request");
+      if (body?.["platform"] === "instagram") return refuse(400, "invalid_request");
       if (state.takeDown === "succeeded") post.down = true;
       return answer(202, { id: "job_down", type: "platform_deletion", status: state.takeDown });
     }
@@ -294,11 +265,7 @@ export function fakePostingService() {
   function account(over: Partial<FakeAccount> & Pick<FakeAccount, "platform" | "profileId">) {
     const row: FakeAccount = {
       id: id("acc"),
-      platformUserId: {
-        instagram: "17841400000000001",
-        facebook: "100000000000001",
-        tiktok: "open-id-of-a-test",
-      }[over.platform],
+      platformUserId: over.platform === "instagram" ? "17841400000000001" : "100000000000001",
       username: "corner_shop",
       areas: ["posting", "analytics"],
       needsReconnection: false,

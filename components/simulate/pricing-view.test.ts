@@ -150,6 +150,15 @@ describe("the words around it", () => {
     expect(line).not.toMatch(/dollar/);
     expect(perOrderLine(inputs([item()]), item({ kind: "service" }))).toBeNull();
   });
+  it("says a cost isn't in it when its own words don't say how often, and names an offer's own words", () => {
+    const ribbon = { label: "Ribbon", amount_minor: 60, currency: "EUR", words: "each gift box" };
+    const x = { ...inputs([item()]), per_order_costs: [ribbon] };
+    const line = perOrderLine(x, item())!;
+    expect(line).toContain("Ribbon");
+    expect(line).toContain("I can't tell how often you pay it.");
+    expect(itemLine(item({ sold_words: "on and off" }))).toContain("on sale now: “on and off”");
+    expect(itemLine(item())).not.toContain("on sale now");
+  });
   it("the whiskers draw price changes on one axis through zero", () => {
     const cmp = comparePrices(item(), defaultChanges(), "shop");
     const chart = whiskerChart(cmp.results);

@@ -31,7 +31,7 @@ import {
 } from "../../db/schema";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
-import { segmentStationCeiling } from "../segments/segment";
+import { ceilingFor } from "../segments/segment";
 import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
@@ -113,21 +113,10 @@ async function tierCeiling(profileId: string): Promise<Station> {
  * test store (./test-store.ts) is not held by its segment; its tier still holds.
  */
 export async function stationCeiling(profileId: string): Promise<Station> {
-  const { segment, tier } = await ceilingsOf(profileId);
-  return segment < tier ? segment : tier;
+  const segment = (await isTestStore(profileId)) ? 4 : ceilingFor(await segmentOf(profileId));
+  const tier = await tierCeiling(profileId);
+  return (segment < tier ? segment : tier) as Station;
 }
-
-async function ceilingsOf(profileId: string): Promise<{ segment: Station; tier: Station }> {
-  const segment = (await isTestStore(profileId))
-    ? 4
-    : segmentStationCeiling((await segmentOf(profileId)).segment);
-  return { segment, tier: await tierCeiling(profileId) };
-}
-
-/** Why a capability stands where it only practises, or not even that; null from station 3 up. */
-export type StandingHold =
-  | { reason: "sole_trader" | "plan" | "set"; until: null }
-  | { reason: "first_month"; until: string };
 
 export async function stationOf(
   profileId: string,
@@ -135,16 +124,6 @@ export async function stationOf(
   executor: DbOrTx = db,
   now: Date = new Date(),
 ): Promise<Station> {
-  return (await standingOf(profileId, capability, executor, now)).station;
-}
-
-/** The station, and what keeps it below asking first: said to the owner (lib/execution/outlook.ts). */
-export async function standingOf(
-  profileId: string,
-  capability: string,
-  executor: DbOrTx = db,
-  now: Date = new Date(),
-): Promise<{ station: Station; held: StandingHold | null }> {
   const [row] = await executor
     .select({ station: capabilityStations.station })
     .from(capabilityStations)
@@ -155,7 +134,6 @@ export async function standingOf(
       ),
     );
   let raw: Station;
-  let why: StandingHold = { reason: "set", until: null };
   if (row && isStation(row.station)) {
     raw = row.station;
   } else {
@@ -172,18 +150,11 @@ export async function standingOf(
       p?.shadow_until != null &&
       Date.parse(p.shadow_until) > now.getTime();
     raw = inShadow ? 2 : DEFAULT_STATION;
-    if (inShadow) why = { reason: "first_month", until: p?.shadow_until as string };
   }
   // The multi-market spec §C and the tier (D49): ceilings hold whatever is
   // stored — no path, the owner's, a partner's or the engine's, passes them.
-  const { segment, tier } = await ceilingsOf(profileId);
-  const ceiling = segment < tier ? segment : tier;
-  const station = raw > ceiling ? ceiling : raw;
-  if (station > 2) return { station, held: null };
-  // What lasts is said before what ends: a sole trader's first month ends and nothing changes.
-  if (raw >= 2 && segment <= 2) why = { reason: "sole_trader", until: null };
-  else if (raw >= 2 && tier <= 2) why = { reason: "plan", until: null };
-  return { station, held: why };
+  const ceiling = await stationCeiling(profileId);
+  return (raw > ceiling ? ceiling : raw) as Station;
 }
 
 /** TrustLadder.authorize — step 1 of every agent action. */
@@ -256,7 +227,10 @@ export async function setStationUnchecked(args: {
 }
 
 async function ceilingWords(profileId: string, ceiling: number): Promise<string> {
-  const segment = (await segmentOf(profileId)).segment;
+  const { segment, unsure, basis } = await segmentOf(profileId);
+  if (unsure) {
+    return `capabilities stay at station ${ceiling} or below until you say which legal form on the list is nearest (${basis})`;
+  }
   return `a ${segment === "micro_sole" ? "sole trader's" : "business's"} capabilities stay at station ${ceiling} or below`;
 }
 

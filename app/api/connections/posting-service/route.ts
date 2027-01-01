@@ -22,7 +22,6 @@ import {
   disconnectPostingService,
   postingServiceView,
 } from "../../../../lib/execution/posting-service-login";
-import { requestLocale } from "../../../../lib/i18n/server";
 
 const absent = (): NextResponse => NextResponse.json({ error: "not found" }, { status: 404 });
 
@@ -41,16 +40,12 @@ function onError(error: unknown, accountId: string): NextResponse {
 }
 
 export async function GET(): Promise<NextResponse> {
-  const access = await resolveAccess();
-  const session = access?.session ?? null;
-  if (!access || !session) {
+  const session = (await resolveAccess())?.session ?? null;
+  if (!session) {
     return NextResponse.json({ error: "sign in to manage connections" }, { status: 401 });
   }
   try {
-    const view = await postingServiceView(session.account_id, {
-      profileId: access.profile_id,
-      locale: await requestLocale(),
-    });
+    const view = await postingServiceView(session.account_id);
     return view ? NextResponse.json(view) : absent();
   } catch (error) {
     return onError(error, session.account_id);

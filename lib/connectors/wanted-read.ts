@@ -20,10 +20,7 @@ import { WANTED_FIELDS, stillUsed, wantedIn } from "./wanted-names";
 export const NEEDED_SWITCH = "connect_needed:";
 
 /** The rows of /connections that can be connected here today, as that screen offers them. */
-export function openPlatforms(
-  /** The posting service is open to this business: TikTok connects there. */
-  postingService = false,
-): ReadonlySet<WantedId> {
+export function openPlatforms(): ReadonlySet<WantedId> {
   const open = new Set<WantedId>([
     "instagram",
     "facebook",
@@ -36,17 +33,11 @@ export function openPlatforms(
   ]);
   // Square's own key can change things, so only its sign-in is taken (rule 9).
   if (oneButtonOffer("square") !== null) open.add("square");
-  if (postingService || tiktokPostingEnv() !== null) open.add("tiktok");
+  if (tiktokPostingEnv() !== null) open.add("tiktok");
   if (tiktokAdsEnv() !== null) open.add("tiktok_ads");
   if (googleAdsOpen()) open.add("google_ads");
   if (googleBusinessEnv() !== null) open.add("google_business_reviews");
   return open;
-}
-
-/** Whether the posting service takes this business's sign-ins. */
-export async function openToService(accountId: string): Promise<boolean> {
-  const { postingServiceOpenFor } = await import("../execution/posting-service-login");
-  return postingServiceOpenFor(accountId);
 }
 
 /** The platforms this business named, each once, and where each stands. */
@@ -56,7 +47,7 @@ export async function readWanted(
   /** Where every platform stands, when the caller has read it already. */
   standing: PlatformStanding[] | Promise<PlatformStanding[]> = readStandings(accountId),
 ): Promise<WantedPlatform[]> {
-  const [answers, spine, rows, off, service] = await Promise.all([
+  const [answers, spine, rows, off] = await Promise.all([
     db
       .select({ field: fieldRecords.field_key, value: fieldRecords.value })
       .from(fieldRecords)
@@ -81,7 +72,6 @@ export async function readWanted(
     db.select({ id: channels.id }).from(channels).where(eq(channels.profile_id, profileId)),
     standing,
     notNeeded(accountId),
-    openToService(accountId),
   ]);
   // A channel taken off the list keeps its history; it is no longer in use.
   const live = new Set(spine.map((c) => `channels.${c.id}.platform`));
@@ -93,7 +83,7 @@ export async function readWanted(
       .flatMap((a) => wantedIn(a.field, a.value)),
     connected: at("connected"),
     broken: at("needs_fixing"),
-    open: openPlatforms(service),
+    open: openPlatforms(),
     notNeeded: off,
   });
 }

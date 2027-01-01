@@ -19,8 +19,6 @@ import "../../app/home.css";
 import { effectRange, rangeWords } from "../proposals/queue-model";
 import type { ScenarioOutcomeLike } from "../proposals/queue-model";
 import { useTr } from "../sheet/useTr";
-import type { PostOutlook } from "../proposals/queue-model";
-import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import { intlTag } from "../../lib/i18n/locales";
 
 interface Pending extends DecisionLike {
@@ -31,15 +29,7 @@ interface Pending extends DecisionLike {
   expires_at?: string | null;
 }
 
-type Found =
-  | { state: "reading" }
-  | {
-      state: "waiting";
-      proposal: Pending;
-      tiktok?: TikTokSeen | undefined;
-      outlook?: PostOutlook | undefined;
-    }
-  | { state: "other" };
+type Found = { state: "reading" } | { state: "waiting"; proposal: Pending } | { state: "other" };
 
 export function InPlaceDecision({ id }: { id: string }) {
   const { tr, locale } = useTr("chat");
@@ -57,28 +47,11 @@ export function InPlaceDecision({ id }: { id: string }) {
     let alive = true;
     setFound({ state: "reading" });
     fetch("/api/proposals", { cache: "no-store" })
-      .then(async (r) =>
-        r.ok
-          ? ((await r.json()) as {
-              pending?: Pending[];
-              tiktok?: Record<string, TikTokSeen>;
-              outlook?: Record<string, PostOutlook>;
-            })
-          : null,
-      )
+      .then(async (r) => (r.ok ? ((await r.json()) as { pending?: Pending[] }) : null))
       .then((queue) => {
         if (!alive) return;
         const proposal = queue?.pending?.find((p) => p.id === id);
-        setFound(
-          proposal
-            ? {
-                state: "waiting",
-                proposal,
-                tiktok: queue?.tiktok?.[id],
-                outlook: queue?.outlook?.[id],
-              }
-            : { state: "other" },
-        );
+        setFound(proposal ? { state: "waiting", proposal } : { state: "other" });
       })
       .catch(() => {
         if (alive) setFound({ state: "other" });
@@ -115,8 +88,6 @@ export function InPlaceDecision({ id }: { id: string }) {
         range={r ? rangeWords(r, locale) : null}
         by={by}
         signedIn={access ? access.signed_in === true : null}
-        tiktok={found.tiktok}
-        outlook={found.outlook}
         onDecided={refresh}
         {...(openReview
           ? { onReview: (which: string) => openReview(which, () => setRead((n) => n + 1)) }
