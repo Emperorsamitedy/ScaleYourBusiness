@@ -19,6 +19,9 @@ import type { LlmCallRecord } from "../llm/cost-log";
 const fake = vi.hoisted(() => ({
   seen: new Set<string>(),
   prefixes: [] as string[],
+  options: [] as { timeout?: number; maxRetries?: number; signal?: AbortSignal }[],
+  /** Answers with a question nobody offered, after this many milliseconds. */
+  strays: null as number | null,
 }));
 
 /** The cacheable prefix of a request: the system blocks through the last breakpoint. */
@@ -31,17 +34,25 @@ function prefixOf(params: { system?: { text: string; cache_control?: unknown }[]
 vi.mock("../llm/client", () => ({
   anthropicClient: () => ({
     messages: {
-      create: async (params: {
-        system?: { text: string; cache_control?: unknown }[];
-        messages: { content: string }[];
-      }) => {
+      create: async (
+        params: {
+          system?: { text: string; cache_control?: unknown }[];
+          messages: { content: string }[];
+        },
+        options: (typeof fake.options)[number] = {},
+      ) => {
+        fake.options.push(options);
+        if (fake.strays !== null) vi.setSystemTime(Date.now() + fake.strays);
         const prefix = prefixOf(params);
         fake.prefixes.push(prefix);
         const tokens = Math.ceil(prefix.length / 4);
         const hit = fake.seen.has(prefix);
         fake.seen.add(prefix);
         const user = params.messages[0]?.content ?? "";
-        const id = /CANDIDATES \(choose exactly one\): ([^,\n]+)/.exec(user)?.[1]?.trim() ?? "";
+        const id =
+          fake.strays !== null
+            ? "99.9"
+            : (/CANDIDATES \(choose exactly one\): ([^,\n]+)/.exec(user)?.[1]?.trim() ?? "");
         return {
           content: [
             { type: "text", text: JSON.stringify({ next_question_id: id, selection_reason: "r" }) },
@@ -87,6 +98,8 @@ beforeAll(async () => {
 beforeEach(() => {
   fake.seen.clear();
   fake.prefixes.length = 0;
+  fake.options.length = 0;
+  fake.strays = null;
   resetInterviewerBankCache();
 });
 
@@ -146,6 +159,39 @@ async function twoTurns(locale: (typeof LOCALES)[number]) {
   if (!t2) throw new Error("turn 2 returned no question");
   return { t1: t1.calls[0]!, t2: t2.calls[0]!, picked: t2.question.id };
 }
+
+describe("somebody waiting at the screen", () => {
+  const pick = async (patience_ms: number) => {
+    const ids = await profile();
+    return pickNextQuestion({
+      accountId: ids.account,
+      profileId: ids.profile,
+      asked: [],
+      patience_ms,
+    });
+  };
+
+  it("bounds the whole wait: no retry, and no second call with too little of it left", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      fake.strays = 5_000;
+      // Two answers that were no candidate: the second call got what the first had left.
+      expect((await pick(12_000))!.selection_reason).toContain("fallback");
+      expect(fake.options.map((o) => o.maxRetries)).toEqual([0, 0]);
+      expect(fake.options.every((o) => o.signal instanceof AbortSignal)).toBe(true);
+      expect(fake.options[0]!.timeout).toBeLessThanOrEqual(12_000);
+      expect(fake.options[1]!.timeout).toBeLessThanOrEqual(7_000);
+      fake.options.length = 0;
+      fake.strays = 10_000;
+      expect((await pick(12_000))!.selection_reason).toContain("fallback");
+      expect(fake.options).toHaveLength(1);
+    } finally {
+      logged.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});
 
 describe("rule 8, per language: turn two reads the cache", () => {
   for (const locale of LOCALES) {
