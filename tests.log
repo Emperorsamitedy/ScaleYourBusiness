@@ -1,0 +1,373 @@
+bb6c16a0","attempt":1,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","platform":"tiktok","item_id":"2d5ccc3b-a941-4660-a3bb-4c386131120a","execution_id":"91c096a8-ff8e-4884-adb3-82bebb6c16a0","attempt":2,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_attempt","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","execution_id":"91c096a8-ff8e-4884-adb3-82bebb6c16a0","attempt":2,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","platform":"tiktok","item_id":"2d5ccc3b-a941-4660-a3bb-4c386131120a","execution_id":"91c096a8-ff8e-4884-adb3-82bebb6c16a0","attempt":3,"phase":"publish","outcome":"uncertain"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execution_attempt","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","execution_id":"91c096a8-ff8e-4884-adb3-82bebb6c16a0","attempt":3,"ok":false,"error":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room.","usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"execute_due","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","profile_id":"8c2321ed-e64b-4873-ad47-61b8b49a157c","proposal_id":"b51cfd03-415e-4ae9-921a-5799e24233b8","module":"content","result":"failed","detail":"TikTok takes 15 videos a day from one account, and this account has used them. This one goes out by itself when there is room."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stderr | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_media_release_failed","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","item_id":"2d5ccc3b-a941-4660-a3bb-4c386131120a","error_name":"MissingEnvError","error_message":"Missing required environment variable BLOB_READ_WRITE_TOKEN — copy .env.example to .env and fill it in"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_publish","route":"posting_service","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","platform":"tiktok","item_id":"2d5ccc3b-a941-4660-a3bb-4c386131120a","execution_id":null,"attempt":null,"phase":"reconcile","outcome":"not_sent"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > the stop takes back one that waits for room
+{"event":"content_reconciled","account_id":"f8b40cdd-7c2a-4619-9795-0f3fc9df5568","item_id":"2d5ccc3b-a941-4660-a3bb-4c386131120a","execution_id":"91c096a8-ff8e-4884-adb3-82bebb6c16a0","outcome":"not_sent"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"execution_connected","account_id":"0028ac5f-603f-479f-9dab-fc5b094ef6e8","provider":"tiktok_service","connection_id":"2b6a50d4-236d-47ae-97b0-9ce0311427ce"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"content_publish","route":"posting_service","account_id":"0028ac5f-603f-479f-9dab-fc5b094ef6e8","platform":"tiktok","item_id":"0dd374f0-b8c7-46c1-a0a6-6bc72b516d46","execution_id":null,"attempt":null,"phase":"preflight","outcome":"refused"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > not approved, changed after approval, or set to fewer people: nothing goes out
+{"event":"execute_due","account_id":"0028ac5f-603f-479f-9dab-fc5b094ef6e8","profile_id":"cc9d20a1-1cf7-472e-b825-7e9371b1c959","proposal_id":"1371f1a5-54f9-45a5-a61e-88e46f8419c5","module":"content","result":"refused","detail":"preflight_refused: What would go out isn't what you approved: the caption, the video or the TikTok settings changed after you approved it. Nothing was sent; it needs approving again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"execution_connected","account_id":"41506dad-f67b-4331-ad00-0e5777a25c25","provider":"tiktok_service","connection_id":"881dc083-17f3-4723-9d3b-53bfb864d39a"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"content_publish","route":"posting_service","account_id":"41506dad-f67b-4331-ad00-0e5777a25c25","platform":"tiktok","item_id":"79cec970-469e-4d0c-9d3c-82cca4fd0e53","execution_id":null,"attempt":null,"phase":"preflight","outcome":"refused"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > approved for fewer people: it is never widened, and the owner is told what to do
+{"event":"execute_due","account_id":"41506dad-f67b-4331-ad00-0e5777a25c25","profile_id":"a6c8326a-65ae-4f8b-a452-2eea2268f88b","proposal_id":"8e2ad501-f1bd-4097-add3-5b0d75414b98","module":"content","result":"refused","detail":"preflight_refused: TikTok posts made this way can be seen by everyone, and this one was set to fewer people. Nothing was sent. Choose again on Content, then approve it."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"execution_connected","account_id":"51a1594f-4c8f-44a4-9f0a-a100aaf49544","provider":"tiktok_service","connection_id":"abf50268-0988-4340-84dd-8658b4fe98d2"}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"posting_service_put_back","account_id":"51a1594f-4c8f-44a4-9f0a-a100aaf49544","platform":"tiktok","items":1,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"posting_service_put_back","account_id":"51a1594f-4c8f-44a4-9f0a-a100aaf49544","platform":"tiktok","items":1,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > put back for approval by its account, like the others
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > TikTok > a picture can't go: TikTok takes videos
+{"event":"execution_connected","account_id":"e22fe891-8024-492f-b5d8-9cb39e07c026","provider":"tiktok_service","connection_id":"577a90ad-087e-4041-8796-c11fadd3ed1a"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"execution_connected","account_id":"1341ff05-147b-41a7-a6ec-60bfd135db5b","provider":"instagram_service","connection_id":"d0a9a5da-a9ba-491c-9164-1010ddbf161d"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"posting_service_put_back","account_id":"1341ff05-147b-41a7-a6ec-60bfd135db5b","platform":"instagram","items":2,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > is a draft again, its approval ended, and the log says so
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"execution_connected","account_id":"9a287cea-184f-4eef-9ee2-297101d89ec6","provider":"instagram_service","connection_id":"32a98f6b-65e7-4596-8f55-6f911174d6ef"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"execution_connected","account_id":"9a287cea-184f-4eef-9ee2-297101d89ec6","provider":"facebook_service","connection_id":"bb31c198-a620-4adf-96e9-5f2062b37d72"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"posting_service_put_back","account_id":"9a287cea-184f-4eef-9ee2-297101d89ec6","platform":"instagram","items":1,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > another platform's, the same account's, and one that may be live are left alone
+{"event":"posting_service_put_back","account_id":"9a287cea-184f-4eef-9ee2-297101d89ec6","platform":"instagram","items":0,"approved":0}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > a run that had read it as approved can't send it once it is put back
+{"event":"execution_connected","account_id":"ef443af0-99cb-4623-aa12-866a28ffd030","provider":"instagram_service","connection_id":"815a6a43-6fe8-4c5a-bceb-01f5b33fe054"}
+
+stdout | lib/content/posting-service-publish.test.ts > approved for a sign-in posts no longer take > a run that had read it as approved can't send it once it is put back
+{"event":"posting_service_put_back","account_id":"ef443af0-99cb-4623-aa12-866a28ffd030","platform":"instagram","items":1,"approved":1}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_connected","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","provider":"instagram_service","connection_id":"9cd02339-03f4-444e-8091-2c59653fcfa1"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"content_publish","route":"posting_service","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","platform":"instagram","item_id":"a49135e5-b3a1-4098-bda8-7dc19038ef93","execution_id":"1baed648-add1-4829-9981-93f96f1060da","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_attempt","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","execution_id":"1baed648-add1-4829-9981-93f96f1060da","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execute_due","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","profile_id":"f87a0bca-1b80-417d-9b24-f55b2d771cd8","proposal_id":"23865cd3-b924-485a-9a9c-b61c97b1a558","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"content_publish","route":"posting_service","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","platform":"instagram","item_id":"602f2faf-c505-4b01-a531-a79d21bc2d5c","execution_id":"0e1a3e10-0df0-423d-ad04-f51e3e8d51fc","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execution_attempt","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","execution_id":"0e1a3e10-0df0-423d-ad04-f51e3e8d51fc","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"execute_due","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","profile_id":"f87a0bca-1b80-417d-9b24-f55b2d771cd8","proposal_id":"7dbace91-feed-421f-bd30-c8aefc1c314a","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+{"event":"execute_due_run","expired":0,"due":2,"executed":2,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > land where every other post's do, dated when they were read; one not read writes nothing
+{"event":"post_readback","provider":"instagram_service","account_id":"9f93ebee-3695-42e8-9d9f-be5b8e7c4768","connection_id":"9cd02339-03f4-444e-8091-2c59653fcfa1","ok":true,"posts":2,"observations":4,"duration_ms":3,"error":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"execution_connected","account_id":"b85d2107-4d27-4f66-ade5-6da38c17c357","provider":"facebook_service","connection_id":"5cd9b83c-e104-4a43-aa0e-642a8e45001a"}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"execution_connection_paused","account_id":"b85d2107-4d27-4f66-ade5-6da38c17c357","provider":"facebook_service","connection_id":"5cd9b83c-e104-4a43-aa0e-642a8e45001a","source":"readback","transitioned":true,"items_held":0,"code":null,"subcode":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > an account signed out there pauses on the daily job, before a post finds out
+{"event":"post_readback","provider":"facebook_service","account_id":"b85d2107-4d27-4f66-ade5-6da38c17c357","connection_id":"5cd9b83c-e104-4a43-aa0e-642a8e45001a","ok":true,"posts":0,"observations":0,"duration_ms":5,"error":null}
+
+stdout | lib/content/posting-service-publish.test.ts > the figures > without the key the daily job does nothing
+{"event":"execution_connected","account_id":"4418773d-4df3-4c5d-aa6d-48fdd64d5a77","provider":"facebook_service","connection_id":"3852810c-b2a0-4d65-a81b-ac5c1cae86f0"}
+
+stdout | lib/content/posting-service-publish.test.ts > a business's own Meta connection keeps its posts to itself
+{"event":"execution_connected","account_id":"57fce6a6-0f7d-4bd7-a431-d2eb7bd47995","provider":"instagram_service","connection_id":"64a62e4b-ff4e-4449-a38a-eb4fb995e0ac"}
+
+stdout | lib/content/posting-service-publish.test.ts > a business's own Meta connection keeps its posts to itself
+{"event":"execution_connected","account_id":"57fce6a6-0f7d-4bd7-a431-d2eb7bd47995","provider":"meta_publish","connection_id":"120617ab-024d-4915-afe1-1cbe776efd59"}
+
+ ✓ lib/content/posting-service-publish.test.ts (46 tests) 6221ms
+     ✓ without the service's key there is no such route, connected or not  376ms
+     ✓ says before approval that an Instagram post can't be taken down, and a Page's can be asked down  709ms
+     ✓ one approved video goes out once, as approved, with its link; a second run sends nothing  765ms
+     ✓ own footage goes out without the AI label, a picture and plain words go to a Page  553ms
+     ✓ the stop: nothing goes out, and one waiting at the service is taken back there  322ms
+ ✓ components/proposals/queue-model.test.ts (47 tests) 41ms
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"test_store_marked","account_id":"48ef9c5c-1420-44ce-b09c-9b8dd1ac0943","profile_id":"f2710ba0-1a22-4b4d-b573-964776ef7a90","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"execution_attempt","account_id":"48ef9c5c-1420-44ce-b09c-9b8dd1ac0943","execution_id":"321a803b-4fcd-4777-947e-05f37326a56c","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_marked","account_id":"c201a1b8-5708-49a3-8c61-3a2e63bc7c9b","profile_id":"62a912a3-6068-4e67-aba4-2cc6c6d0560f","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_unmarked","account_id":"c201a1b8-5708-49a3-8c61-3a2e63bc7c9b","profile_id":"62a912a3-6068-4e67-aba4-2cc6c6d0560f","actor":"Sam","reason":null}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > executes an approved proposal, flips it to executed, and a second call changes nothing
+{"event":"execution_attempt","account_id":"ff8a5cd3-e364-4257-988d-6d84a2b72738","execution_id":"40c6da58-1d36-45be-921b-f37a4ad039e1","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > EXACTLY ONCE under a concurrent race — the unique index arbitrates
+{"event":"execution_attempt","account_id":"861f7904-2c70-4355-bac1-ec65dfc8e879","execution_id":"333aad3d-80c4-463f-9ac2-60a152e12186","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"9e8afca4-d4ea-4da2-87a3-a6ea117359f9","execution_id":"6719bb95-acf8-42d5-8e7d-42bd76f06d49","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"9e8afca4-d4ea-4da2-87a3-a6ea117359f9","execution_id":"6719bb95-acf8-42d5-8e7d-42bd76f06d49","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"9e8afca4-d4ea-4da2-87a3-a6ea117359f9","execution_id":"6719bb95-acf8-42d5-8e7d-42bd76f06d49","attempt":3,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"a1066c3f-a42e-44d8-b412-2821bd1a06b3","execution_id":"7973d8f6-6a68-4635-8b42-3961d03828ce","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"a1066c3f-a42e-44d8-b412-2821bd1a06b3","execution_id":"7973d8f6-6a68-4635-8b42-3961d03828ce","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"a1066c3f-a42e-44d8-b412-2821bd1a06b3","execution_id":"7973d8f6-6a68-4635-8b42-3961d03828ce","attempt":3,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"a1066c3f-a42e-44d8-b412-2821bd1a06b3","execution_id":"7973d8f6-6a68-4635-8b42-3961d03828ce","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"10226f5d-620b-4034-8aa4-78bdb56f9ef4","execution_id":"f113d7e3-5fba-492e-b9a6-25428d56fb8c","attempt":1,"ok":false,"error":"a refusal another attempt would only repeat"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"10226f5d-620b-4034-8aa4-78bdb56f9ef4","execution_id":"bd8cda17-592d-4343-ae77-b5b1a096ef94","attempt":1,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"10226f5d-620b-4034-8aa4-78bdb56f9ef4","execution_id":"bd8cda17-592d-4343-ae77-b5b1a096ef94","attempt":2,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"10226f5d-620b-4034-8aa4-78bdb56f9ef4","execution_id":"bd8cda17-592d-4343-ae77-b5b1a096ef94","attempt":3,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_refused","account_id":"132d9e9c-d235-4511-af7d-92dabcf7d059","proposal_id":"53b644f1-8151-4313-b851-b2612c51bad7","provider":"fixture","op":"set_value","code":"real_writes_off"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"132d9e9c-d235-4511-af7d-92dabcf7d059","execution_id":"9796a8a1-c7af-4992-9aef-b61887effa09","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_connected","account_id":"132d9e9c-d235-4511-af7d-92dabcf7d059","provider":"fixture","connection_id":"18dfef13-6755-4c3e-86c5-1fe622a8e251"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"132d9e9c-d235-4511-af7d-92dabcf7d059","execution_id":"4282933a-c093-4d88-8dc8-dd1676329b18","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > a pre-flight refusal leaves no execution row and the proposal approved; null goes ahead
+{"event":"execution_attempt","account_id":"612708cf-e799-4878-b8a1-678ac834d05d","execution_id":"f6136bea-be10-49c4-ba17-e03cd7515ff3","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"442785ec-b598-4687-ae7c-de71a39697ed","execution_id":"9ddbce21-b8fe-46db-83b2-3e4155a5dbd6","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"442785ec-b598-4687-ae7c-de71a39697ed","execution_id":"4fcbbdf4-1166-4fb8-a027-3502495f845b","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > P3-20a: undo resolves the provider from the execution row itself, and refuses a mismatched one
+{"event":"execution_attempt","account_id":"475474a5-5891-46c5-a139-ad302a6bb429","execution_id":"633b3870-f1ea-4d0b-a8c3-b95269e4194a","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > an op with no undo must have been labelled 'hard' before approval — else it never runs
+{"event":"execution_attempt","account_id":"2e9ec08c-e0c7-4dda-aeb0-8baf8aed5e5c","execution_id":"9fc6e5e2-4cfa-40ac-8f63-c28b1ef789b6","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted before start: nothing moves until resume
+{"event":"execution_attempt","account_id":"3b7349f4-efa3-4566-946a-de005e6fac71","execution_id":"bd802f2d-1d1f-4a8a-b4bb-df08bb605d3a","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted MID-FLIGHT: the stop lands between attempts and the loop dies
+{"event":"execution_attempt","account_id":"3f964e9a-2cc0-4356-922f-f6c8af80c437","execution_id":"ed04e955-37be-4aad-b8d8-eaf485595248","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+ ✓ lib/execution/engine.test.ts (22 tests) 1272ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 133ms
+ ✓ components/content/content-view.test.ts (35 tests) 30ms
+ ✓ lib/watch/line.test.ts (26 tests) 112ms
+ ✓ components/connections/server-words.test.ts (15 tests) 117ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"c43ccd7a-b01f-45d7-b55f-ad4868d92bb9","provider":"facebook_service","connection_id":"a29e6d99-fa3f-4daa-85b0-043b7ba1522a"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"7288316a-6449-475f-a11a-260993f42e18","provider":"facebook_service","connection_id":"084fc488-04b0-487a-85b0-459b23a38255"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"53e6afe5-1f13-4c86-a5e5-f50c4e874271","provider":"facebook_service","connection_id":"414ea650-251e-415e-b245-a3acb6ab3fdc"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"8b6677c5-d905-4d96-97b7-fb44e524e34b","provider":"facebook_service","connection_id":"75b218ce-cbe1-49ea-bbd1-abf7c49fa760"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"7f7713d1-9e90-4a7e-9500-b5317fad9827","provider":"facebook_service","connection_id":"6f5c19d0-490c-4e89-93aa-7dc2c5310239"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"a0b026df-68ad-4ab0-904c-bc8da83625b7","provider":"facebook_service","connection_id":"23af7339-aafc-4d57-ba93-25723f55779a"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"4df839b6-df57-4feb-968c-b13d844bb5b8","provider":"facebook_service","connection_id":"c5ee623d-db83-4f9f-a2a1-3d71f0d6a199"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"02ebb799-3581-4973-b581-a7fbad65ebfb","provider":"facebook_service","connection_id":"6b4d9930-58b5-41ee-974c-e89e3473a13e"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"19daa275-2bb0-4f6b-b4ae-fb7ecf8a0d70","provider":"facebook_service","connection_id":"ab21b5fd-5cf2-4fbe-9424-638fd269cf6a"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"a332ecbb-5e9b-4024-b41e-c7fb47b5cf65","provider":"facebook_service","connection_id":"4a0e5927-73af-4bb9-bda7-fd8d0a8aa753"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"e6544e1c-ec24-4b21-9899-782b2475403a","provider":"facebook_service","connection_id":"6670e3d4-4567-45d0-a0c0-0836e34393fa"}
+
+ ❯ lib/execution/outlook.test.ts (12 tests | 3 failed) 1352ms
+     ✓ goes out for a business with nothing holding it 107ms
+     ✓ the first month: practised until its last day, and a post due after it goes out 82ms
+     ✓ a marked test store in its first month: goes out, a sole trader's too 67ms
+     ✓ a sole trader: practised, in the first month and after it; a company's goes out 53ms
+     × the Watch plan: practised; the Act plan's goes out 64ms
+     ✓ a platform held lower by itself: not sent, and only there 98ms
+     ✓ no decision on how Lex works: not sent 58ms
+     ✓ while Lex watches: not sent, except one approved by asking Lex 45ms
+     ✓ real posts switched off, and everything stopped: not sent until they are back 128ms
+     × before the yes, after it, and after its time: practised, never late 248ms
+     × past its first month it reads as it always did, and goes out 245ms
+     ✓ every reason has its words in every language, the day in the reader's 11ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"fabdc001-69c6-4c96-8492-7bad5aa05134","profile_id":"86cb3a82-e9c6-4ee8-af5c-c1bbc2695b5a","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"ceca14fa-e7af-4d95-a9d1-87611ddab588","profile_id":"4ca0e710-3f27-482d-958a-2fd3cbe8ae3f","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"ebb375bd-c65f-4896-b1d6-3367f5fed4ef","profile_id":"3f23beef-053e-40d8-b01f-6525cef802e0","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"bab1411d-9d12-4647-ab13-041ad4efec0a","profile_id":"649e3c46-62a8-47af-89dc-9cb02822dcb6","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"bab1411d-9d12-4647-ab13-041ad4efec0a","profile_id":"649e3c46-62a8-47af-89dc-9cb02822dcb6","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"f6de4dce-ec09-42d9-ae8e-4a5ae3dabe5a","profile_id":"74fbfa1e-5bdd-40f0-b7bc-6c2a240c9f9f","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"f45d44b3-815a-495a-ae0b-bc56a0086f3b","profile_id":"65bd9134-0dba-420d-a76f-82219826b00e","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"f45d44b3-815a-495a-ae0b-bc56a0086f3b","profile_id":"65bd9134-0dba-420d-a76f-82219826b00e","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"a7001f71-c4fe-4320-9246-f3766ccebc7e","profile_id":"41b59cd6-6439-4f22-96c0-7562e2ec7796","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 400ms
+ ✓ lib/ladder/ladder.test.ts (8 tests) 621ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 51ms
+ ✓ lib/ladder/overview.test.ts (2 tests) 552ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+Error: Failed query: update "subscriptions" set "tier" = $1 where "subscriptions"."id" = $2
+params: act,d821c71b-0e60-48bf-9735-f0f747e38247
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+ ❯ lib/execution/outlook.test.ts:148:5
+    146|       .returning({ id: subscriptions.id });
+    147|     expect(await ask(b)).toEqual({ reason: "plan", until: null });
+    148|     await db.update(subscriptions).set({ tier: "act" }).where(eq(subsc…
+       |     ^
+    149|     expect(await ask(b)).toBeNull();
+    150|   });
+
+Caused by: error: a subscription's price is locked at signup for its lifetime
+ ❯ node_modules/pg-pool/index.js:45:11
+ ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+ ❯ lib/execution/outlook.test.ts:148:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 185, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function subscriptions_price_locked() line 8 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+AssertionError: expected undefined to deeply equal {}
+
+- Expected:
+{}
+
++ Received:
+undefined
+
+ ❯ lib/execution/outlook.test.ts:213:37
+    211|     const waiting = await b.draft("facebook");
+    212|     const proposal = (await b.propose(waiting.id)).created[0]!;
+    213|     expect((await queue()).outlook).toEqual({});
+       |                                     ^
+    214|
+    215|     await profile(b, { shadow_until: days(30).toISOString() });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+TypeError: Cannot read properties of undefined (reading 'find')
+ ❯ lib/execution/outlook.test.ts:246:36
+    244|     await profile(b, { shadow_until: days(-1).toISOString() });
+    245|     const { item_id, proposal_id } = await b.approved("facebook");
+    246|     expect((await content()).items.find((i) => i.id === item_id)?.held…
+       |                                    ^
+    247|     await b.run();
+    248|     expect((await practisedOf([proposal_id])).size).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 12 passed (13)
+      Tests  3 failed | 309 passed (312)
+   Start at  15:22:24
+   Duration  40.10s (transform 7.17s, setup 0ms, import 21.00s, tests 17.34s, environment 1ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan%3A practised; the Act plan's goes out,line=148,column=5::Error: Failed query: update "subscriptions" set "tier" = $1 where "subscriptions"."id" = $2%0Aparams: act,d821c71b-0e60-48bf-9735-f0f747e38247%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10%0A ❯ lib/execution/outlook.test.ts:148:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { query: 'update "subscriptions" set "tier" = $1 where "subscriptions"."id" = $2', params: [ 'act', 'd821c71b-0e60-48bf-9735-f0f747e38247' ] }%0ACaused by: Caused by: error: a subscription's price is locked at signup for its lifetime%0A ❯ node_modules/pg-pool/index.js:45:11%0A ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16%0A ❯ lib/execution/outlook.test.ts:148:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { length: 185, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function subscriptions_price_locked() line 8 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > before the yes%2C after it%2C and after its time%3A practised%2C never late,line=213,column=37::AssertionError: expected undefined to deeply equal {}%0A%0A- Expected:%0A{}%0A%0A+ Received:%0Aundefined%0A%0A ❯ lib/execution/outlook.test.ts:213:37%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did%2C and goes out,line=246,column=36::TypeError: Cannot read properties of undefined (reading 'find')%0A ❯ lib/execution/outlook.test.ts:246:36%0A%0A

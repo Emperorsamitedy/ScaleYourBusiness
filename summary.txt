@@ -1,0 +1,35 @@
+6f4a506edca49abd5eaf7264a0461c0319599780
+ok format
+ok lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  1 failed | 12 passed (13)
+      Tests  3 failed | 309 passed (312)
+=== tests
+1823: ❯ lib/execution/outlook.test.ts (12 tests | 3 failed) 1352ms
+1870: FAIL  lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+1871:Error: Failed query: update "subscriptions" set "tier" = $1 where "subscriptions"."id" = $2
+1873: ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+1874: ❯ lib/execution/outlook.test.ts:148:5
+1883: ❯ node_modules/pg-pool/index.js:45:11
+1884: ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+1885: ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+1886: ❯ lib/execution/outlook.test.ts:148:5
+1889:Serialized Error: { length: 185, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function subscriptions_price_locked() line 8 at RAISE', schema: undefined, table: undefined, dataTy
+1892: FAIL  lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+1893:AssertionError: expected undefined to deeply equal {}
+1895:- Expected:
+1898:+ Received:
+1901: ❯ lib/execution/outlook.test.ts:213:37
+1911: FAIL  lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+1912:TypeError: Cannot read properties of undefined (reading 'find')
+1913: ❯ lib/execution/outlook.test.ts:246:36
+1930:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan%3A practised; the Act plan's goes out,line=148,column=5::Error: Failed query: update "subscriptions" set "tier
+1932:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > before the yes%2C after it%2C and after its time%3A practised%2C never late,line=213,column=37::AssertionError: expected undefined to dee
+1934:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/outlook.test.ts,title=lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did%2C and goes out,line=246,column=36::TypeError: Cannot read properties of undefined (readin
+=== types
+5:components/content/ContentScreen.tsx(1161,69): error TS2339: Property 'practised' does not exist on type 'ContentItem'.
+6:components/proposals/ProposalBody.tsx(330,25): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | null | undefined; sending: unknown; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { tr: Tr; locale: AppLocale; }; }' is not assign
+10:components/proposals/QueueScreen.tsx(1193,27): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | undefined; sending: string | undefined; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { ...; }; }' is not assignable to parameter
+14:components/proposals/QueueScreen.tsx(1382,27): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | undefined; sending: string | undefined; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { ...; }; }' is not assignable to parameter

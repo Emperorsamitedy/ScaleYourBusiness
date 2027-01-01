@@ -1,0 +1,17 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/content/ContentScreen.tsx(1161,69): error TS2339: Property 'practised' does not exist on type 'ContentItem'.
+components/proposals/ProposalBody.tsx(330,25): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | null | undefined; sending: unknown; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { tr: Tr; locale: AppLocale; }; }' is not assignable to parameter of type '{ runAt: string | null; outlook?: PostOutlook | null; sending?: unknown; timeZone?: string; tr?: Tr; locale?: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw?: QueueWords; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'outlook' are incompatible.
+    Type 'PostOutlook | null | undefined' is not assignable to type 'PostOutlook | null'.
+      Type 'undefined' is not assignable to type 'PostOutlook | null'.
+components/proposals/QueueScreen.tsx(1193,27): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | undefined; sending: string | undefined; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { ...; }; }' is not assignable to parameter of type '{ runAt: string | null; outlook?: PostOutlook | null; sending?: unknown; timeZone?: string; tr?: Tr; locale?: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw?: QueueWords; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'outlook' are incompatible.
+    Type 'PostOutlook | undefined' is not assignable to type 'PostOutlook | null'.
+      Type 'undefined' is not assignable to type 'PostOutlook | null'.
+components/proposals/QueueScreen.tsx(1382,27): error TS2379: Argument of type '{ runAt: string | null; outlook: PostOutlook | undefined; sending: string | undefined; tr: Tr; locale: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw: { ...; }; }' is not assignable to parameter of type '{ runAt: string | null; outlook?: PostOutlook | null; sending?: unknown; timeZone?: string; tr?: Tr; locale?: "en" | "es-ES" | "de-DE" | "fr-FR" | "hu-HU" | "ru-RU" | "zh-Hans"; qw?: QueueWords; }' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'outlook' are incompatible.
+    Type 'PostOutlook | undefined' is not assignable to type 'PostOutlook | null'.
+      Type 'undefined' is not assignable to type 'PostOutlook | null'.
