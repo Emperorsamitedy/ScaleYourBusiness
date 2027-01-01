@@ -44,6 +44,9 @@ describe("missingEntityFields", () => {
   it("never offers an offer's kind, which lives on its spine row", () => {
     const missing = missingEntityFields("offer", OFFER, new Set());
     expect(missing.map((m) => m.key)).not.toContain("kind");
+    // Unless that row was filed without knowing it.
+    const open = missingEntityFields("offer", OFFER, new Set(["name"]), false, true);
+    expect(open.map((m) => m.key)).toContain("kind");
     // The same key on another schema is an ordinary field.
     expect(missingEntityFields("channel", [f("kind", "single_select")], new Set())).toHaveLength(1);
   });

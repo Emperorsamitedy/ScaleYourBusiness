@@ -222,6 +222,22 @@ describe("§D.3 — case studies travel by mechanism, backed by verified gains",
     expect(JSON.stringify(view)).not.toMatch(/120|amount/);
   });
 
+  it("names a sector only the owner said: a kind in their own words waits for it", async () => {
+    const s = await contributor();
+    const gain = await gainFor(s, "gain");
+    const make = () =>
+      createCaseStudy({
+        profileId: s.profile_id,
+        mechanism: "Cut food waste by changing Tuesday staffing",
+        ledgerEntryIds: [gain.id],
+      });
+    await put(s.profile_id, "identity.business_type", { code: "other", label_raw: "bike café" });
+    await expect(make()).rejects.toThrow(/nearest to "bike café"/);
+    // The owner's own pick for those words.
+    await put(s.profile_id, "identity.business_type_nearest", { code: "cafe" });
+    expect((await make()).nace).toBe("I56");
+  });
+
   it("the database refuses one without a mechanism or backing, even written directly", async () => {
     const s = created[0]!;
     const error = await db
