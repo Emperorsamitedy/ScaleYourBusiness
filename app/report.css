@@ -606,6 +606,16 @@
 .rq-rec > .rp-decline {
   grid-column: 1 / -1;
 }
+.rq-rec .rp-decline .field {
+  border: 1px solid var(--rule);
+  border-radius: var(--r-ctl, 0);
+  background: var(--paper);
+  color: var(--sheet-ink);
+}
+.rq-rec .rp-decline .field::placeholder {
+  color: var(--sheet-ink-2);
+  opacity: 1;
+}
 
 @media (max-width: 1100px) {
   .rq-top {

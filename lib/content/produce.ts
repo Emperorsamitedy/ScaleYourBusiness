@@ -29,6 +29,7 @@ import type { DraftLessons } from "./lessons";
 import { lessonsForChannel } from "./lessons-load";
 import { businessLanguage } from "../llm/language-of";
 import { emailRules, postRules } from "../marketing/knowledge-load";
+import { waysOfWorking } from "../notes/store";
 import { readMarketingAnswers } from "./marketing-answers";
 import type { PublishRun } from "./publish";
 import { isPublishProposal, proposePublishing } from "./publish";
@@ -135,7 +136,8 @@ export async function produceFromProposal(
 
   // D110: each draft sees how the plan's earlier posts, or emails, open.
   const openings: Record<"post" | "email", string[]> = { post: [], email: [] };
-  // M-4: what the owner said about their marketing, read once for the whole plan.
+  // How they said they do things, and (M-4) about their marketing: read once for the whole plan.
+  const ways = await waysOfWorking(proposal.profile_id);
   const answers = (action.detail?.items ?? []).some((i) => i.format !== "short_video")
     ? await readMarketingAnswers(proposal.profile_id)
     : [];
@@ -175,6 +177,7 @@ export async function produceFromProposal(
       ...(lessons ? { lessons } : {}),
       openings: openings[kind],
       answers,
+      ways,
       style,
       rules:
         kind === "email"

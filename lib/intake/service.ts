@@ -691,11 +691,16 @@ export async function ensureProfile(
   return { profile_id: raced.id, created: false };
 }
 
-async function askedEntries(
-  applicable: readonly ApplicableQuestion[],
-  view: RecordsView,
-): Promise<{ question_id: string; answer_repr: string }[]> {
-  const entries: { question_id: string; answer_repr: string }[] = [];
+/**
+ * What was asked and answered, in the order it was answered: the interviewer
+ * follows on from the last of these (TASKS-TEDI 175). In the bank's order it
+ * followed on from whichever question stands last in the bank.
+ */
+export function askedEntries(
+  applicable: readonly Pick<ApplicableQuestion, "id" | "writes_to">[],
+  view: Pick<RecordsView, "byKey">,
+): { question_id: string; answer_repr: string }[] {
+  const entries: { question_id: string; answer_repr: string; at: string }[] = [];
   for (const q of applicable) {
     const record = view.byKey.get(q.writes_to);
     if (!record) continue;
@@ -703,12 +708,15 @@ async function askedEntries(
       entries.push({
         question_id: q.id,
         answer_repr: isOwnersAnswer(record)
-          ? JSON.stringify(record.value)?.slice(0, 60)
+          ? JSON.stringify(record.value)?.slice(0, 160)
           : record.status,
+        at: record.recorded_at,
       });
     }
   }
-  return entries;
+  return entries
+    .sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+    .map(({ question_id, answer_repr }) => ({ question_id, answer_repr }));
 }
 
 /**
@@ -1216,7 +1224,7 @@ export async function getIntakeState(
       const picked = await pickNextQuestion({
         accountId,
         profileId,
-        asked: await askedEntries(applicable, view),
+        asked: askedEntries(applicable, view),
         locale: words.locale,
       });
       if (picked) chosen = picked.question;

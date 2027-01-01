@@ -4,7 +4,13 @@
 // has to find one line again.
 
 import type { LedgerFilter, LedgerRow, LedgerWords } from "../../components/trust/ledger";
-import { factRow, filterRows, proposalRows, reportRow } from "../../components/trust/ledger";
+import {
+  factRow,
+  filterRows,
+  proposalRows,
+  reportRow,
+  solutionRows,
+} from "../../components/trust/ledger";
 import { keyWords } from "../../components/report/figures";
 import { loadFactWords } from "../bank/words";
 import { dateCell, textCell } from "../download/cells";
@@ -15,6 +21,7 @@ import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { proposalIn } from "../proposals/title-words";
 import { reportLines } from "../report/runs";
+import { solutionLines } from "../solutions/lines";
 import { factChanges } from "./fact-changes";
 import { buildTrustView } from "./scorecard";
 
@@ -25,11 +32,12 @@ export async function historyRows(
   w: LedgerWords,
 ): Promise<LedgerRow[]> {
   const { locale } = w;
-  const [view, facts, factWords, reports] = await Promise.all([
+  const [view, facts, factWords, reports, solutions] = await Promise.all([
     buildTrustView(profileId, now),
     factChanges(profileId),
     loadFactWords(locale),
     reportLines(profileId, now),
+    solutionLines(profileId),
   ]);
   const rows = view.history.flatMap(({ proposal, outcome }) => {
     const p = proposalIn(proposal, locale);
@@ -46,6 +54,7 @@ export async function historyRows(
     rows.push(factRow({ ...f, label }, w));
   }
   for (const r of reports) rows.push(reportRow(r, w));
+  for (const s of solutions) rows.push(...solutionRows(s, w));
   return rows;
 }
 

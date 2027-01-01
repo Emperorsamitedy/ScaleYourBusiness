@@ -628,8 +628,41 @@
   outline: 2px solid var(--desk-ink);
   outline-offset: 4px;
 }
-:root:has(.lx-pop) .sx-fab {
+:root:has(.lx-pop) .sx-fab,
+:root:has(.lx-pop) .sx-note {
   display: none;
+}
+/* Telling ScaleX something (components/nav/NoteFab.tsx): under the face in its
+   lane, above it on a phone. */
+.sx-note {
+  position: fixed;
+  right: 20px;
+  top: calc(50% + 34px);
+  z-index: 44;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--desk-rule);
+  border-radius: var(--r-pill);
+  background: var(--desk);
+  color: var(--desk-ink);
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 0.22s var(--sx-ease),
+    opacity 0.22s var(--sx-ease);
+}
+.sx-note:hover {
+  transform: translateY(-2px);
+}
+.sx-note:active {
+  transform: scale(0.94);
+}
+.sx-note:focus-visible {
+  outline: 2px solid var(--desk-ink);
+  outline-offset: 3px;
 }
 /* The face floats in a lane of its own down the right edge, so it never sits
    over a link at the end of a row. When Lex is open the lane is Lex's. */
@@ -1006,12 +1039,21 @@
     translate: none;
     transition: opacity 0.22s var(--sx-ease);
   }
-  .sx-fab:hover {
+  .sx-note {
+    top: auto;
+    right: 15px;
+    bottom: calc(144px + env(safe-area-inset-bottom));
+    width: 44px;
+    height: 44px;
+  }
+  .sx-fab:hover,
+  .sx-note:hover {
     transform: none;
   }
   /* A phone has no lane to keep for the face, so it steps off the page while
      someone reads down it (components/nav/useStepAside.ts). */
-  .sx-fab[data-aside]:not(:focus-visible) {
+  .sx-fab[data-aside]:not(:focus-visible),
+  .sx-note[data-aside]:not(:focus-visible) {
     opacity: 0;
     pointer-events: none;
   }
@@ -1034,6 +1076,7 @@
   .sx-place,
   .sx-item,
   .sx-fab,
+  .sx-note,
   .sx-bar-item {
     transition: none;
   }
@@ -1052,7 +1095,8 @@
   .sx-rail,
   .sx-side,
   .sx-bar,
-  .sx-fab {
+  .sx-fab,
+  .sx-note {
     display: none;
   }
 }
@@ -1185,7 +1229,7 @@
 /* step 4: the rule after the wordmark goes, the tools sit closer, and the
    business's name gives up the empty space beside it and a few more letters */
 .sx-top:is([data-fit="4"], [data-fit="5"], [data-fit="6"], [data-fit="7"]) {
-  gap: 6px;
+  gap: 5px;
   padding-left: 14px;
   padding-right: 14px;
 }
@@ -1246,6 +1290,6 @@
   display: none;
 }
 .sx-top[data-fit="7"] .es-mast-stop {
-  gap: 5px;
+  gap: 6px;
   padding: 0 10px;
 }

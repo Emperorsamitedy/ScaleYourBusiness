@@ -136,7 +136,12 @@
       "putAway": "No recordarme más {name}",
       "summary": "Su resumen semanal se envió el {date}",
       "summaryNew": "Se ha enviado su resumen semanal",
-      "plan": "{count, plural, one {El plan de marketing le espera} many {# planes de marketing le esperan} other {# planes de marketing le esperan}}"
+      "plan": "{count, plural, one {El plan de marketing le espera} many {# planes de marketing le esperan} other {# planes de marketing le esperan}}",
+      "solving": "{count, plural, one {# hallazgo para seguir} many {# hallazgos para seguir} other {# hallazgos para seguir}}",
+      "solvingAsking": "Una pregunta para usted: {title}",
+      "solvingReady": "Su plan está listo para empezar: {title}",
+      "latest": "Lo último que pasó",
+      "history": "Verlo todo en el Historial"
     },
     "place": {
       "decisions": "Decisiones"
@@ -1196,7 +1201,11 @@
         "supersededYou": "Usted cambió una cifra",
         "supersededMany": "{count, plural, one {# cifra actualizada} many {# cifras actualizadas} other {# cifras actualizadas}}",
         "report": "Informe escrito",
-        "reportWriting": "Informe en curso"
+        "reportWriting": "Informe en curso",
+        "chosen": "Usted eligió cómo resolverlo",
+        "began": "Usted empezó un plan",
+        "solved": "Resuelto",
+        "aside": "Usted lo dejó a un lado"
       },
       "more": "y {count, plural, one {# más} many {# más} other {# más}}",
       "kept": "Las cifras anteriores se conservan.",
@@ -1224,6 +1233,18 @@
           "waiting": "Pendiente"
         },
         "waiting": "{count, plural, one {# aún pendiente} many {# aún pendientes} other {# aún pendientes}}"
+      }
+    },
+    "needs": {
+      "of": "{at} de {total}",
+      "open": "Abrirlo",
+      "next": "Siguiente",
+      "kind": {
+        "decisions": "Espera su sí o su no",
+        "solving": "Usted empezó a resolver esto",
+        "fixing": "Algo dejó de leerse",
+        "support": "Alguien espera una respuesta",
+        "plan": "Su plan de marketing"
       }
     }
   },
@@ -1383,7 +1404,8 @@
       "measured": "medido",
       "measuredTitle": "Medido en su sitio web, no juzgado",
       "summary": "Resumen",
-      "facts": "De dónde sale esto"
+      "facts": "De dónde sale esto",
+      "change": "Cambiar"
     },
     "recs": {
       "none": "Aún no hay recomendación: los números no la respaldan",
@@ -1475,7 +1497,64 @@
       "update": "Actualizar informe",
       "share": "Compartir"
     },
-    "more": "{count, plural, one {Ver # más} many {Ver # más} other {Ver # más}}"
+    "more": "{count, plural, one {Ver # más} many {Ver # más} other {Ver # más}}",
+    "solve": {
+      "refused": {
+        "gone": "Esto ha avanzado desde que lo abrió. Así está ahora.",
+        "nothing": "Elija al menos una, o escriba su propia idea.",
+        "long": "Es demasiado largo. Dígalo más corto.",
+        "unanswered": "Responda a cada pregunta, o pulse «No lo sé».",
+        "busy": "Por hoy es suficiente. Siga mañana.",
+        "no_answer": "No llegó respuesta. Sus palabras siguen aquí: pulse otra vez.",
+        "no_ai": "ScaleX no puede pensar con usted ahora mismo. Inténtelo más tarde.",
+        "full": "ScaleX ya recuerda todo lo que puede. Retire algo primero.",
+        "failed": "No ha funcionado. Inténtelo de nuevo.",
+        "unreachable": "Parece que no hay internet. Sus palabras siguen aquí."
+      },
+      "pick": {
+        "title": "Cómo resolverlo. Elija todas las que le gusten.",
+        "numbers": "Los números, o decir que no",
+        "thinking": "ScaleX está pensando cómo resolverlo…",
+        "own": "Su propia idea, o por qué no",
+        "ownExample": "Por ejemplo: publicar me parece bien, pero aún no quiero pagar anuncios",
+        "go": "Seguir con esto",
+        "going": "Pensando…",
+        "keep": "Dejarlo como estaba"
+      },
+      "ask": {
+        "title": "{count, plural, one {Antes, una pregunta} many {Antes, # preguntas} other {Antes, # preguntas}}",
+        "unsure": "No lo sé",
+        "ownLabel": "Su respuesta, con sus palabras",
+        "own": "o dígalo a su manera",
+        "go": "Hacer el plan",
+        "going": "Haciendo el plan…"
+      },
+      "back": "Cambiar lo que elegí",
+      "plan": {
+        "scalex": "Esto lo hace ScaleX",
+        "you": "Esto lo hace usted",
+        "waits": "Está hecho. Mírelo",
+        "cant": "ScaleX no pudo empezar esto:",
+        "retry": "Intentarlo de nuevo",
+        "open": "Abrir donde se hace",
+        "done": "Resuelto. Todos los pasos están hechos.",
+        "started": "En marcha. Marque lo que ya ha hecho.",
+        "ready": "Su plan está listo.",
+        "starting": "Empezando…",
+        "start": "Empezar este plan",
+        "drop": "Dejar este plan",
+        "safe": "Con esto no se publica ni se gasta nada. ScaleX le vuelve a preguntar antes de ambas cosas."
+      },
+      "picked": "Usted eligió:",
+      "another": "Resolverlo de otra forma",
+      "elsewhere": "En marcha desde un informe anterior",
+      "tag": {
+        "asking": "una pregunta para usted",
+        "ready": "plan listo",
+        "started": "en marcha",
+        "done": "resuelto"
+      }
+    }
   },
   "factsheet": {
     "meta": {
@@ -10281,7 +10360,8 @@
     },
     "ref": {
       "fact": "dato {id}",
-      "report": "informe {id}"
+      "report": "informe {id}",
+      "solution": "solución {id}"
     },
     "rate": {
       "some": "{approved} aprobadas de {concluded} concluidas ({declined} rechazadas, {lapsed} caducadas; {withheld} retenidas por sus límites, no contadas) = {rate} %",
@@ -17033,5 +17113,37 @@
       "unpriced": "{count, plural, one {# línea no tiene precio} many {# de líneas no tienen precio} other {# líneas no tienen precio}}"
     },
     "rest": "{count, plural, one {# más después de este} many {# más después de este} other {# más después de este}}"
+  },
+  "notes": {
+    "label": {
+      "note": "Algo que le contó a ScaleX",
+      "way": "Su forma de trabajar"
+    },
+    "title": "Cuéntele algo a ScaleX",
+    "kinds": "¿Qué es?",
+    "kind": {
+      "note": "Un dato o una idea",
+      "way": "Cómo trabajo yo"
+    },
+    "ask": {
+      "note": "Algo que recordó, o una idea nueva",
+      "way": "Cómo le gusta hacerlo",
+      "about": "Lo que ScaleX deba saber sobre esto"
+    },
+    "example": {
+      "note": "Por ejemplo: la escuela de al lado vuelve a abrir en septiembre",
+      "way": "Por ejemplo: primero de diez a veinte vídeos gratis, luego anuncios con los mejores",
+      "about": "Por ejemplo: lo probamos el verano pasado y trajo tres clientes"
+    },
+    "remembered": "¿Se acordó de algo? Cuénteselo a ScaleX",
+    "keep": "Recordar esto",
+    "kept": "Guardado. ScaleX lo tendrá en cuenta desde ahora.",
+    "told": "{count, plural, one {# cosa que le contó a ScaleX} many {# cosas que le contó a ScaleX} other {# cosas que le contó a ScaleX}}",
+    "change": "Cambiar",
+    "changeNamed": "Cambiar: {words}",
+    "save": "Guardar",
+    "leave": "Dejarlo así",
+    "remove": "Retirar",
+    "removeNamed": "Retirar: {words}"
   }
 }

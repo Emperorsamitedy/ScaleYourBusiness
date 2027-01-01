@@ -8,6 +8,7 @@ import {
   parseTs,
   proposalRows,
   reportRow,
+  solutionRows,
 } from "./ledger";
 
 const NOW = Date.parse("2026-10-17T14:00:00Z");
@@ -45,6 +46,33 @@ describe("reportRow", () => {
     expect(running).toMatchObject({ title: "Your report, version 2", note: "43%", percent: 43 });
     expect(filterRows([written, running], "everything")).toHaveLength(2);
     expect(filterRows([written, running], "decisions")).toEqual([]);
+  });
+});
+
+// TASKS-TEDI 173: what was picked, started and solved is followed in History.
+describe("solutionRows", () => {
+  const solution = {
+    id: "cccccccc-1",
+    title: "Nobody sees your work",
+    plan: "Post a short video every week",
+    status: "done" as const,
+    created_at: "2026-10-17 12:00:00+00",
+    started_at: "2026-10-17 12:05:00+00",
+    updated_at: "2026-10-20 09:00:00+00",
+  };
+  it("says the choice, the start and the end, each at its own moment", () => {
+    const rows = solutionRows(solution);
+    expect(rows.map((r) => r.kind)).toEqual(["chosen", "began", "solved"]);
+    expect(rows[0]).toMatchObject({ title: solution.title, href: "/report?solve=cccccccc-1" });
+    expect(rows[1]!.title).toBe(solution.plan);
+    expect(filterRows(rows, "decisions")).toHaveLength(3);
+  });
+  it("waits for the person until it is started, and one put aside opens nothing", () => {
+    const asking = { ...solution, status: "asking" as const, plan: null, started_at: null };
+    expect(solutionRows(asking)).toMatchObject([{ kind: "chosen", waiting: true }]);
+    const aside = solutionRows({ ...asking, status: "dropped" });
+    expect(aside.map((r) => r.kind)).toEqual(["chosen", "aside"]);
+    expect(aside.some((r) => r.href !== undefined || r.waiting)).toBe(false);
   });
 });
 

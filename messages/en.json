@@ -136,7 +136,12 @@
       "putAway": "Stop reminding me about {name}",
       "summary": "Your weekly summary was sent on {date}",
       "summaryNew": "Your weekly summary was sent",
-      "plan": "{count, plural, one {Marketing plan is waiting for you} other {# marketing plans are waiting for you}}"
+      "plan": "{count, plural, one {Marketing plan is waiting for you} other {# marketing plans are waiting for you}}",
+      "solving": "{count, plural, one {# finding to go on with} other {# findings to go on with}}",
+      "solvingAsking": "A question for you: {title}",
+      "solvingReady": "Your plan is ready to start: {title}",
+      "latest": "What happened last",
+      "history": "See all of it in History"
     },
     "place": {
       "decisions": "Decisions"
@@ -969,7 +974,8 @@
       "measured": "measured",
       "measuredTitle": "Measured on your site, not judged",
       "summary": "Summary",
-      "facts": "Where this comes from"
+      "facts": "Where this comes from",
+      "change": "Change"
     },
     "recs": {
       "none": "No recommendation yet: the numbers don’t back one",
@@ -1061,7 +1067,64 @@
       "update": "Update report",
       "share": "Share"
     },
-    "more": "{count, plural, one {Show # more} other {Show # more}}"
+    "more": "{count, plural, one {Show # more} other {Show # more}}",
+    "solve": {
+      "refused": {
+        "gone": "This has moved on since you opened it. Here is how it stands now.",
+        "nothing": "Pick at least one, or write your own idea.",
+        "long": "That is too long. Say it shorter.",
+        "unanswered": "Answer each question, or press “Not sure”.",
+        "busy": "That is enough for today. Go on tomorrow.",
+        "no_answer": "No answer came back. Your words are still here: press again.",
+        "no_ai": "ScaleX can’t think along right now. Try again later.",
+        "full": "ScaleX remembers as much as it can. Take something back first.",
+        "failed": "That didn’t work. Try again.",
+        "unreachable": "You seem to be offline. Your words are still here."
+      },
+      "pick": {
+        "title": "How to solve it. Pick every one you like.",
+        "numbers": "The numbers, or say no",
+        "thinking": "ScaleX is thinking of ways to solve this…",
+        "own": "Your own idea, or why not",
+        "ownExample": "For example: posting is fine, but I don’t want to pay for ads yet",
+        "go": "Go on with this",
+        "going": "Thinking…",
+        "keep": "Leave it as it was"
+      },
+      "ask": {
+        "title": "{count, plural, one {One question first} other {# questions first}}",
+        "unsure": "Not sure",
+        "ownLabel": "Your answer, in your own words",
+        "own": "or say it your way",
+        "go": "Make the plan",
+        "going": "Making the plan…"
+      },
+      "back": "Change what I picked",
+      "plan": {
+        "scalex": "ScaleX does this",
+        "you": "You do this",
+        "waits": "It’s made. Look at it",
+        "cant": "ScaleX couldn’t start this:",
+        "retry": "Try again",
+        "open": "Open where you do it",
+        "done": "Solved. Every step is done.",
+        "started": "Under way. Tick what you have done.",
+        "ready": "Your plan is ready.",
+        "starting": "Starting…",
+        "start": "Start this plan",
+        "drop": "Stop this plan",
+        "safe": "This posts nothing and spends nothing. ScaleX asks you again before either."
+      },
+      "picked": "You picked:",
+      "another": "Solve it another way",
+      "elsewhere": "Under way from an earlier report",
+      "tag": {
+        "asking": "a question for you",
+        "ready": "plan ready",
+        "started": "under way",
+        "done": "solved"
+      }
+    }
   },
   "charts": {
     "panel": {
@@ -2310,7 +2373,11 @@
         "supersededYou": "You changed a figure",
         "supersededMany": "{count, plural, one {# figure updated} other {# figures updated}}",
         "report": "Report written",
-        "reportWriting": "Report being written"
+        "reportWriting": "Report being written",
+        "chosen": "You chose how to solve it",
+        "began": "You started a plan",
+        "solved": "Solved",
+        "aside": "You put it aside"
       },
       "more": "and {count, plural, one {# more} other {# more}}",
       "kept": "The old figures are kept.",
@@ -2338,6 +2405,18 @@
           "waiting": "Waiting"
         },
         "waiting": "{count, plural, one {# still waiting} other {# still waiting}}"
+      }
+    },
+    "needs": {
+      "of": "{at} of {total}",
+      "open": "Open it",
+      "next": "Next one",
+      "kind": {
+        "decisions": "Waiting for your yes or no",
+        "solving": "You started solving this",
+        "fixing": "Something stopped reading",
+        "support": "Somebody waits for an answer",
+        "plan": "Your marketing plan"
       }
     }
   },
@@ -10281,7 +10360,8 @@
     },
     "ref": {
       "fact": "fact {id}",
-      "report": "report {id}"
+      "report": "report {id}",
+      "solution": "solution {id}"
     },
     "rate": {
       "some": "{approved} approved of {concluded} concluded ({declined} declined, {lapsed} lapsed; {withheld} withheld by your limits, not counted) = {rate}%",
@@ -17033,5 +17113,37 @@
       "unpriced": "{count, plural, one {# line has no price} other {# lines have no price}}"
     },
     "rest": "{count, plural, one {# more after this} other {# more after this}}"
+  },
+  "notes": {
+    "label": {
+      "note": "Something you told ScaleX",
+      "way": "How you do things"
+    },
+    "title": "Tell ScaleX something",
+    "kinds": "What is it?",
+    "kind": {
+      "note": "A fact or an idea",
+      "way": "How I do things"
+    },
+    "ask": {
+      "note": "Something you remembered, or a new idea",
+      "way": "How you like to do it",
+      "about": "Anything ScaleX should know about this"
+    },
+    "example": {
+      "note": "For example: the school next door opens again in September",
+      "way": "For example: first ten to twenty free videos, then ads on the best few",
+      "about": "For example: we tried this last summer and it brought three customers"
+    },
+    "remembered": "Remembered something? Tell ScaleX",
+    "keep": "Remember this",
+    "kept": "Kept. ScaleX uses it from now on.",
+    "told": "{count, plural, one {# thing you told ScaleX} other {# things you told ScaleX}}",
+    "change": "Change",
+    "changeNamed": "Change: {words}",
+    "save": "Save",
+    "leave": "Leave it",
+    "remove": "Take back",
+    "removeNamed": "Take back: {words}"
   }
 }

@@ -18,6 +18,8 @@ import type { FactChange } from "../../lib/trust/fact-changes";
 import { factChanges } from "../../lib/trust/fact-changes";
 import type { ReportLine } from "../../lib/report/runs";
 import { reportLines } from "../../lib/report/runs";
+import type { SolutionLine } from "../../lib/solutions/lines";
+import { solutionLines } from "../../lib/solutions/lines";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("history.meta");
@@ -28,10 +30,14 @@ export default async function HistoryPage() {
   let facts: FactChange[] | null = null;
   let track: TrackView | null = null;
   let reports: ReportLine[] = [];
+  let solutions: SolutionLine[] = [];
   const access = await resolveAccess().catch(() => null);
   if (access) {
     try {
-      reports = await reportLines(access.profile_id);
+      [reports, solutions] = await Promise.all([
+        reportLines(access.profile_id),
+        solutionLines(access.profile_id),
+      ]);
     } catch (error) {
       console.error(
         JSON.stringify({
@@ -78,5 +84,5 @@ export default async function HistoryPage() {
       );
     }
   }
-  return <HistoryScreen facts={facts} track={track} reports={reports} />;
+  return <HistoryScreen facts={facts} track={track} reports={reports} solutions={solutions} />;
 }

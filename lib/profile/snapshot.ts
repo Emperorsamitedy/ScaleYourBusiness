@@ -31,6 +31,7 @@ import {
   suppliers,
 } from "../../db/schema";
 import type { Field } from "../core/field";
+import { isNoteKey } from "../notes/keys";
 import type { FieldRecordRow } from "./field-codec";
 import { rowToField } from "./field-codec";
 import { rowsStillNamed } from "./named-rows";
@@ -282,6 +283,8 @@ export async function readSnapshot(snapshotId: string): Promise<SnapshotView> {
         ),
       );
     for (const row of rows) {
+      // A note taken back is gone from the business; its words stay in history (lib/notes).
+      if (row.status === "not_applicable" && isNoteKey(row.field_key)) continue;
       facts.set(row.field_key, rowToField<unknown>(row as unknown as FieldRecordRow));
     }
   }

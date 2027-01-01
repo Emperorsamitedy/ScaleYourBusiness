@@ -39,7 +39,12 @@ export type LedgerKind =
   | "ran"
   | "measured"
   | "superseded"
-  | "report";
+  | "report"
+  // A finding being solved (lib/solutions): chosen, started, done, put aside.
+  | "chosen"
+  | "began"
+  | "solved"
+  | "aside";
 
 /** The tabs, in the order the screen shows them. */
 export const LEDGER_FILTERS = ["everything", "decisions", "ran", "measured", "facts"] as const;
@@ -453,9 +458,67 @@ export function reportRow(r: LedgerReport, w: LedgerWords = LW()): LedgerRow {
   };
 }
 
+/** A finding being solved, with its moments (lib/solutions/lines). */
+export interface LedgerSolution {
+  id: string;
+  title: string;
+  plan: string | null;
+  status: "asking" | "ready" | "started" | "done" | "dropped";
+  created_at: string;
+  started_at: string | null;
+  updated_at: string;
+}
+
+/** Where a finding being solved opens: the report, at that finding. */
+export const solvingHref = (id: string): string => `/report?solve=${id}`;
+
+/** Every line one of them has put on the record: the choice, the start, and how it ended. */
+export function solutionRows(s: LedgerSolution, w: LedgerWords = LW()): LedgerRow[] {
+  const { tr } = w;
+  const waiting = s.status === "asking" || s.status === "ready";
+  const line = (
+    kind: LedgerKind,
+    at: string,
+    title: string,
+    more: Partial<LedgerRow> = {},
+  ): LedgerRow => ({
+    key: `solution:${s.id}:${kind}`,
+    kind,
+    at: parseTs(at),
+    timed: true,
+    title,
+    ref: tr("ref.solution", { id: s.id.slice(0, 8) }),
+    detail: null,
+    actor: tr("actor.you"),
+    note: "",
+    tone: null,
+    ...(s.status === "dropped" ? {} : { href: solvingHref(s.id) }),
+    ...more,
+  });
+  return [
+    line("chosen", s.created_at, s.title, {
+      note: waiting ? tr("note.waiting") : "",
+      waiting,
+    }),
+    ...(s.started_at !== null ? [line("began", s.started_at, s.plan ?? s.title)] : []),
+    ...(s.status === "done" ? [line("solved", s.updated_at, s.plan ?? s.title)] : []),
+    ...(s.status === "dropped" ? [line("aside", s.updated_at, s.title)] : []),
+  ];
+}
+
 const IN_FILTER: Record<LedgerFilter, readonly LedgerKind[] | null> = {
   everything: null,
-  decisions: ["proposed", "withheld", "approved", "declined", "expired"],
+  decisions: [
+    "proposed",
+    "withheld",
+    "approved",
+    "declined",
+    "expired",
+    "chosen",
+    "began",
+    "solved",
+    "aside",
+  ],
   ran: ["ran"],
   measured: ["measured"],
   facts: ["superseded"],

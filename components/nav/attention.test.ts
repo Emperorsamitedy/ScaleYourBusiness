@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attentionCount, attentionItems, bellList, needAt } from "./attention";
+import { attentionCount, attentionItems, bellList, needAt, needSteps } from "./attention";
 
 describe("what the bell lists", () => {
   it("lists what needs the owner, the most urgent first, each with where it lives", () => {
@@ -57,6 +57,20 @@ describe("the bell's whole list", () => {
     expect(bellList({ ...quiet, pending: 3 }).decisions).toEqual([]);
   });
 
+  // TASKS-TEDI 173: a finding being solved waits for an answer or for the start.
+  it("names each finding being solved that waits for them, counts it and is red for it", () => {
+    const solving = [
+      { id: "s1", title: "Nobody sees your work", status: "asking" as const },
+      { id: "s2", title: "Post a short video every week", status: "ready" as const },
+    ];
+    const list = bellList({ ...quiet, pending: 1, solving });
+    expect(list.needs.map((i) => i.key)).toEqual(["decisions", "solving"]);
+    expect(list.solving).toEqual(solving);
+    expect(list).toMatchObject({ total: 3, urgent: true });
+    expect(needAt({ ...quiet, solving }, "/report")).toMatchObject({ key: "solving", count: 2 });
+    expect(bellList({ ...quiet, solving: [] })).toMatchObject({ needs: [], solving: [], total: 0 });
+  });
+
   it("is not red for questions and reminders alone: they can wait", () => {
     const list = bellList({ ...quiet, open_questions: 7, to_connect: [shopify] });
     expect(list.total).toBe(8);
@@ -76,6 +90,7 @@ describe("the bell's whole list", () => {
     const empty = {
       needs: [],
       decisions: [],
+      solving: [],
       open: 0,
       questions: [],
       connect: [],
@@ -85,6 +100,35 @@ describe("the bell's whole list", () => {
     };
     expect(bellList({ ...quiet, open_questions: null })).toEqual(empty);
     expect(bellList(null)).toEqual(empty);
+  });
+});
+
+// TASKS-TEDI 178: History puts them in front of the person one at a time.
+describe("what needs them, one by one", () => {
+  it("is each by its own sentence, in the bell's order, and the rest as one step", () => {
+    const steps = needSteps({
+      ...quiet,
+      pending: 5,
+      pending_first: [{ id: "a", title: "Lower the price" }],
+      solving: [{ id: "s", title: "Nobody sees your work", status: "asking" }],
+      support_open: 2,
+    });
+    expect(steps).toEqual([
+      { id: "a", key: "decisions", title: "Lower the price", count: 1, href: "/proposals/a" },
+      { id: "decisions", key: "decisions", title: null, count: 4, href: "/proposals" },
+      {
+        id: "s",
+        key: "solving",
+        title: "Nobody sees your work",
+        count: 1,
+        href: "/report?solve=s",
+      },
+      { id: "support", key: "support", title: null, count: 2, href: "/support" },
+    ]);
+  });
+  it("is nothing when nothing waits, or nothing has been read", () => {
+    expect(needSteps(quiet)).toEqual([]);
+    expect(needSteps(null)).toEqual([]);
   });
 });
 

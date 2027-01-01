@@ -82,14 +82,14 @@ import { diffReports } from "../diagnosis/diff";
 import { registerLeaks } from "../diagnosis/leaks";
 import type { PricedGap } from "../diagnosis/priced-gaps";
 import { priceGaps } from "../diagnosis/priced-gaps";
+import { solutionKey } from "../solutions/types";
 import { runValidationForWrite } from "../validation/engine";
 import type { ReportStep, RunningReport } from "./run-progress";
 import { finishRun, moveRun, runningReport, startRun } from "./runs";
 
 /** A finding's key across versions: its area and its title, normalised. */
 function findingKey(f: { area?: string; title: string; severity: string }): DiffableFinding {
-  const key = `${f.area ?? ""}:${f.title.trim().toLowerCase().replace(/\s+/g, " ")}`;
-  return { key, title: f.title, severity: f.severity };
+  return { key: solutionKey(f), title: f.title, severity: f.severity };
 }
 
 function moneyOrNull(m: unknown): { amount_minor: number; currency: string } | null {

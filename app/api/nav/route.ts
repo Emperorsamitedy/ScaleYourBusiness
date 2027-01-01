@@ -37,6 +37,8 @@ import { titleIn } from "../../../lib/proposals/title-words";
 import type { RunningReport } from "../../../lib/report/run-progress";
 import { runningReport } from "../../../lib/report/runs";
 import { planWaiting } from "../../../lib/marketing/plan-service";
+import type { SolvingLine } from "../../../lib/solutions/lines";
+import { solvingLines } from "../../../lib/solutions/lines";
 import { summarySentLately } from "../../../lib/summary/sent";
 
 /**
@@ -70,6 +72,11 @@ export interface NavCounts {
    * in the reader's language, in the queue's order: the newest first.
    */
   pending_first?: { id: string; title: string }[];
+  /**
+   * Findings being solved that wait for the person (lib/solutions): a question
+   * to answer, or a plan to start. Only for somebody who may answer the report.
+   */
+  solving?: SolvingLine[];
   /** The report being written right now, and how far it is; null when none is. */
   report_running?: RunningReport | null;
   /** Pending proposals per module, for Content / Website / Support. */
@@ -220,6 +227,7 @@ export async function GET(): Promise<NextResponse> {
       planWaits,
       pendingFirst,
       reportRunning,
+      solving,
     ] = await Promise.all([
       db
         .select({ module: proposals.module, n: count() })
@@ -276,6 +284,7 @@ export async function GET(): Promise<NextResponse> {
       planWaiting(profileId),
       firstPending(profileId),
       runningReport(profileId),
+      roleAllows(role, "report.respond") ? solvingLines(profileId) : [],
     ]);
     const memberships = access.session ? await membershipsFor(access.session.email) : [];
     const firstReport = await db
@@ -305,6 +314,7 @@ export async function GET(): Promise<NextResponse> {
       watch,
       pending,
       pending_first: pendingFirst,
+      solving,
       report_running: reportRunning,
       by_module,
       goals: goalRows.length,

@@ -81,6 +81,7 @@ import { ToastProvider, useToast } from "../ui/Toast";
 import { CommandPalette, rememberScreen } from "./CommandPalette";
 import type { PaletteScreen } from "./CommandPalette";
 import { LexHost, inlineComposer } from "./LexPanel";
+import { NoteFab } from "./NoteFab";
 import { Notifications } from "./Notifications";
 import { RouteProgress } from "./RouteProgress";
 import { type AttentionItem, needAt } from "./attention";
@@ -88,6 +89,7 @@ import { Shortcuts } from "./Shortcuts";
 import {
   BusinessNameProvider,
   ConnectRemindersProvider,
+  NavCountsProvider,
   NavRefreshProvider,
   PageAgain,
   RelatedProvider,
@@ -210,7 +212,13 @@ export const GROUPS: readonly Group[] = [
     key: "insights",
     label: "Insights",
     items: [
-      { href: "/report", label: "Report", feature: "nav.report" },
+      {
+        href: "/report",
+        label: "Report",
+        feature: "nav.report",
+        // A finding being solved that waits for them: a question, or a plan to start.
+        count: (c) => n(c.solving?.length ?? 0),
+      },
       { href: "/charts", label: "Charts", feature: "nav.charts" },
       {
         href: "/watch",
@@ -1226,7 +1234,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
                       <BusinessNameProvider value={counts?.business ?? null}>
                         <ConnectRemindersProvider value={reminders}>
                           <RelatedProvider value={near}>
-                            <PageAgain>{children}</PageAgain>
+                            <NavCountsProvider value={counts}>
+                              <PageAgain>{children}</PageAgain>
+                            </NavCountsProvider>
                           </RelatedProvider>
                         </ConnectRemindersProvider>
                       </BusinessNameProvider>
@@ -1261,6 +1271,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                   </button>
                 </nav>
                 <LexFab path={path} stopped={stopped} />
+                {inlineComposer(path) === null && <NoteFab />}
               </div>
               <Sheet open={more} onClose={() => setMore(false)} title={name}>
                 <div className="sx-sheet-list">

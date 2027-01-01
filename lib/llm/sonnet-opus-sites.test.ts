@@ -61,6 +61,7 @@ const { buildSystemBlocks, loadInterviewerBank } = await import("../interviewer/
 const { liveDraftLlm: liveReplyDraftLlm } = await import("../support-desk/draft");
 const { coerceReply, liveReviewReplyLlm } = await import("../review-desk/draft");
 const { coerceAnswer, liveSupportAnswerLlm } = await import("../support/chat");
+const { SolveUnusableError, liveSolveLlm } = await import("../solutions/think");
 const { ModelRefusalError } = await import("./answer");
 
 const usage = {
@@ -307,6 +308,24 @@ describe("SONNET_MODEL=claude-sonnet-5-5", () => {
       expect(fake.logged.at(-1)).toEqual({ model, workload: site.workload });
     });
   }
+
+  // TASKS-TEDI 173: it gives back the text alone.
+  it("solving a finding: its schema, an explicit effort, and a refusal is no answer", async () => {
+    const ask = { ...args, schema: { type: "object" } };
+    fake.replies.push(thinksThen(text('{"questions":[]}')), refusal("bait"));
+    expect(await liveSolveLlm(ask)).toBe('{"questions":[]}');
+    expect(lastSent()).toMatchObject({
+      model: "claude-sonnet-5-5",
+      max_tokens: 5_000,
+      output_config: { effort: "low", format: schemaFormat },
+    });
+    expectClean(lastSent());
+    expect(fake.logged.at(-1)).toEqual({
+      model: "claude-sonnet-5-5",
+      workload: "finding_solution",
+    });
+    await expect(liveSolveLlm(ask)).rejects.toBeInstanceOf(SolveUnusableError);
+  });
 
   it("owner chat answer keeps its cache breakpoint", async () => {
     fake.replies.push(thinksThen(text("a")));

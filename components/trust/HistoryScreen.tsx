@@ -39,6 +39,7 @@ import { keyWords } from "../report/figures";
 import type { TrackView } from "../../lib/forecasts/view";
 import type { FactChange } from "../../lib/trust/fact-change-view";
 import type { ReportLine } from "../../lib/report/runs";
+import type { SolutionLine } from "../../lib/solutions/lines";
 import { RunBar } from "../report/RunBar";
 import { useReportRun } from "../report/useReportRun";
 import type { LedgerFilter, LedgerItem, LedgerOutcome, LedgerProposal, LedgerRow } from "./ledger";
@@ -50,7 +51,9 @@ import {
   proposalRows,
   rateArithmetic,
   reportRow,
+  solutionRows,
 } from "./ledger";
+import { NeedsNow } from "./NeedsNow";
 import { TrackRecord } from "./TrackRecord";
 import { Figures } from "../graphs/Figures";
 import "../../app/history.css";
@@ -123,11 +126,14 @@ export function HistoryScreen({
   facts,
   track = null,
   reports = [],
+  solutions = [],
 }: {
   facts: FactChange[] | null;
   track?: TrackView | null;
   /** Every report of the business, the one being written on top (lib/report/runs). */
   reports?: ReportLine[];
+  /** The findings being solved, with their moments (lib/solutions/lines). */
+  solutions?: SolutionLine[];
 }) {
   const t = useTranslations("history");
   const locale = useAppLocale();
@@ -177,8 +183,9 @@ export function HistoryScreen({
       else if (run !== null)
         rows.push(reportRow({ ...r, percent: run === "done" ? null : run.percent }, lw));
     }
+    for (const s of solutions) rows.push(...solutionRows(s, lw));
     return rows;
-  }, [state, facts, reports, run, lw]);
+  }, [state, facts, reports, solutions, run, lw]);
 
   if (state.phase === "loading") {
     return (
@@ -308,6 +315,8 @@ export function HistoryScreen({
           </dl>
         )}
       </PageHead>
+
+      <NeedsNow />
 
       <div className={track ? "hi-cols" : "hi-one"}>
         <section className="cs hi-sheet" aria-labelledby="hi-record-title">

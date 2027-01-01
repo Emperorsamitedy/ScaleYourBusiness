@@ -7,6 +7,7 @@
 
 import { Fragment, createContext, createElement, useContext } from "react";
 import type { ReactNode } from "react";
+import type { NavCounts } from "../../app/api/nav/route";
 import type { ConnectReminder } from "../../lib/connectors/named-tools";
 
 const RefreshCtx = createContext<() => void>(() => undefined);
@@ -15,6 +16,14 @@ export const NavRefreshProvider = RefreshCtx.Provider;
 /** Re-reads `/api/nav` now; a no-op outside the frame. */
 export function useNavRefresh(): () => void {
   return useContext(RefreshCtx);
+}
+
+const CountsCtx = createContext<NavCounts | null>(null);
+export const NavCountsProvider = CountsCtx.Provider;
+
+/** The menu's counts as the frame last read them; null until then, and outside the frame. */
+export function useNavCounts(): NavCounts | null {
+  return useContext(CountsCtx);
 }
 
 const BusinessCtx = createContext<string | null>(null);

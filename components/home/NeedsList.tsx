@@ -11,7 +11,9 @@
 
 import Link from "next/link";
 import { useTranslations } from "next-intl";
+import type { NavCounts } from "../../app/api/nav/route";
 import type { AppLocale } from "../../lib/i18n/locales";
+import { solvingHref } from "../trust/ledger";
 import { DecisionCard } from "./DecisionCard";
 import type { Answer, DecisionLike } from "./DecisionCard";
 import { moneyRange, shortDay } from "./format";
@@ -29,6 +31,7 @@ export function NeedsList<P extends Waiting>({
   fixing,
   support,
   plan,
+  solving,
   steps,
   open,
   locale,
@@ -46,6 +49,8 @@ export function NeedsList<P extends Waiting>({
   support: number;
   /** The marketing plan waits for a yes, or for its test to be read. */
   plan: number;
+  /** Findings being solved: a question to answer, or a plan to start. */
+  solving: NonNullable<NavCounts["solving"]>;
   steps: readonly NextStep[];
   /** Questions still open, for the step that says how many. */
   open: number;
@@ -55,7 +60,8 @@ export function NeedsList<P extends Waiting>({
 }) {
   const t = useTranslations("home");
   const nav = useTranslations("nav");
-  const quiet = ranked.length === 0 && fixing === 0 && support === 0 && plan === 0;
+  const rows = fixing > 0 || support > 0 || plan > 0 || solving.length > 0;
+  const quiet = ranked.length === 0 && !rows;
   return (
     <>
       {ranked.length > 0 && (
@@ -73,8 +79,20 @@ export function NeedsList<P extends Waiting>({
           ))}
         </div>
       )}
-      {(fixing > 0 || support > 0 || plan > 0) && (
+      {rows && (
         <ul className="home-attn">
+          {solving.map((s) => (
+            <li key={s.id}>
+              <p>
+                {nav(s.status === "asking" ? "bell.solvingAsking" : "bell.solvingReady", {
+                  title: s.title,
+                })}
+              </p>
+              <Link className="home-btn" href={solvingHref(s.id)}>
+                {nav("item.report")}
+              </Link>
+            </li>
+          ))}
           {fixing > 0 && (
             <li>
               <p>{t("needs.fixing", { count: fixing })}</p>
