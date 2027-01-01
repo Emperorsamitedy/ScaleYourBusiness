@@ -1,0 +1,102 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/marketing/plan.test.ts (53 tests) 83ms
+ ✓ lib/proposals/title-words.test.ts (90 tests) 409ms
+ ✓ lib/site/words.test.ts (13 tests) 114ms
+ ✓ lib/home/first-day.test.ts (69 tests) 1587ms
+ ✓ lib/ladder/v1-ladder.test.ts (27 tests) 3123ms
+     ✓ 1 → 2 needs a healthy connector for the capability  312ms
+     ✓ 2 → 3 needs ≥ 5 closed shadow plans, ≥ 60 % gains, net positive, no big loss  514ms
+     ✓ a shadow loss bigger than twice its forecast's low end blocks 2 → 3  593ms
+     ✓ 3 → 4 needs 10 executed actions, 70 % gains, caps, and a separate confirmation  468ms
+ ✓ components/connections/guide/walk.test.ts (41 tests) 335ms
+ ✓ lib/report/share.test.ts (15 tests) 2400ms
+ ✓ components/chat/lex-show-model.test.ts (45 tests) 102ms
+ ✓ lib/billing/lifecycle.test.ts (17 tests) 833ms
+ ✓ lib/watch/line.test.ts (26 tests) 131ms
+ ✓ lib/support/structure.test.ts (14 tests) 83ms
+ ✓ lib/intake/own-answer.test.ts (24 tests) 17ms
+ ✓ components/connections/server-words.test.ts (15 tests) 126ms
+ ✓ components/connections/connect-steps.test.ts (18 tests) 524ms
+ ✓ components/connections/words.test.ts (13 tests) 200ms
+ ✓ lib/marketing/landing-v2.test.ts (30 tests) 82ms
+ ✓ lib/connectors/nav/service.test.ts (8 tests) 843ms
+ ✓ lib/entry/check.test.ts (20 tests) 731ms
+     ✓ every kind of business works out, in every country's own money  330ms
+ ✓ lib/marketing/funnel.test.ts (13 tests) 20ms
+ ✓ lib/social-settings/rules.test.ts (30 tests) 27ms
+ ✓ lib/people/fence.test.ts (12 tests) 161ms
+ ✓ components/graphs/drawn.test.ts (12 tests) 223ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 80ms
+ ✓ lib/pages/fence.test.ts (18 tests) 15ms
+ ✓ lib/intake/own-things.test.ts (15 tests) 24ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"5bd48cfb-0ec5-49fa-86e7-aea214c13b2c","profile_id":"0c0c42b5-6968-4adc-97d3-cd8827249b13","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"6bb7357e-87e2-4835-b383-039cc0bfa3e9","profile_id":"47a1fc9b-6554-4468-a201-9d4e413e7795","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"de151cff-4123-4010-9b35-4c5962fd44c6","profile_id":"7f5dcc3d-b4ca-4da1-a4ce-da9c03c8e9b9","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"3d914e91-4ba2-42b3-a3c0-f8be95a9ab62","profile_id":"148e6997-5f31-4268-b16a-b73de477dd15","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"3d914e91-4ba2-42b3-a3c0-f8be95a9ab62","profile_id":"148e6997-5f31-4268-b16a-b73de477dd15","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"e94e81b6-f1c8-448c-99a8-6d5a66b4b8fa","profile_id":"73aa54cc-08f3-4d60-8605-0c32e45b629a","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"1aaa7e59-7f1d-4953-b977-e8e39e2dff58","profile_id":"6613ec25-333c-42c9-88f7-0469125e57bd","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"1aaa7e59-7f1d-4953-b977-e8e39e2dff58","profile_id":"6613ec25-333c-42c9-88f7-0469125e57bd","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"f7bcc896-c6f3-4136-866b-d975d033f1ea","profile_id":"eb74711c-10c4-407b-a89a-8fda5bb4830c","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 424ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 219ms
+ ✓ lib/research/ad-rules.test.ts (15 tests) 19ms
+ ✓ lib/ladder/ladder.test.ts (8 tests) 742ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 21ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 150ms
+ ✓ components/connections/raise.test.ts (10 tests) 12ms
+ ✓ lib/assistant/name.test.ts (30 tests) 367ms
+ ✓ components/connections/execution-section.test.ts (9 tests) 306ms
+ ✓ lib/segments/segment.test.ts (11 tests) 380ms
+ ✓ lib/unsubscribe/structure.test.ts (7 tests) 6ms
+ ✓ components/graphs/board.test.ts (10 tests) 19ms
+ ✓ components/crm/words.test.ts (6 tests) 33ms
+ ✓ components/home/first-day.test.ts (6 tests) 562ms
+ ✓ components/charts/MarketChart.test.ts (2 tests) 89ms
+ ✓ components/content/words.test.ts (5 tests) 22ms
+ ✓ components/grow/GrowScreen.test.ts (6 tests) 69ms
+ ✓ components/charts/words.test.ts (6 tests) 25ms
+ ✓ lib/tiktok/scopes.test.ts (6 tests) 8ms
+ ✓ components/connections/google-data.test.ts (6 tests) 44ms
+ ✓ components/chat/words.test.ts (4 tests) 23ms
+ ✓ app/pricing/first-payment.test.ts (3 tests) 467ms
+     ✓ a discount code, where nothing else does  457ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 33ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 58ms
+ ✓ components/graphs/chance.test.ts (4 tests) 238ms
+ ✓ components/crm/PeopleToday.test.ts (3 tests) 54ms
+ ✓ components/chat/chat-turn.test.ts (6 tests) 46ms
+ ✓ app/privacy/page.test.ts (9 tests) 15ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 79ms
+ ✓ components/competitors/headline.test.ts (2 tests) 25ms
+ ✓ components/chat/rows-draft.test.ts (2 tests) 40ms
+ ✓ components/content/tiktok-form.test.ts (2 tests) 30ms
+ ✓ lib/journey/entry-site.test.ts (2 tests) 269ms
+ ✓ components/connections/permissions.test.ts (2 tests) 77ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 41ms
+
+ Test Files  60 passed (60)
+      Tests  888 passed (888)
+   Start at  15:35:21
+   Duration  65.94s (transform 10.36s, setup 0ms, import 39.62s, tests 17.28s, environment 6ms)
+
