@@ -1,0 +1,23 @@
+4805197224c0ca988a1916bea5485c0a0c749a1f
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 154 passed (155)
+      Tests  1 failed | 1947 passed (1948)
+=== tests
+36: ❯ messages/catalogue.test.ts (22 tests | 1 failed) 20533ms
+212:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+229:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+349: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+350:AssertionError: expected [ Array(1) ] to deeply equal []
+352:- Expected
+353:+ Received
+355:- []
+356:+ [
+357:+   "de-DE peers.ownWords: \"business\" needs unternehmen",
+358:+ ]
+360: ❯ messages/catalogue.test.ts:653:20
+377:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Ar
