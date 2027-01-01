@@ -1,10 +1,11 @@
 // The TikTok post form on /content — 2026-11-08.
 //
-//   GET  /api/content/tiktok              the connected TikTok account as TikTok describes
+//   GET  /api/content/tiktok?item_id=…    the connected TikTok account as TikTok describes
 //                                         it NOW (creator_info, read live as TikTok requires
 //                                         when the post form renders): nickname, the privacy
 //                                         options SYB offers, which interactions the account
-//                                         has turned off, the longest video it may post
+//                                         has turned off, the longest video it may post.
+//                                         With item_id: the account that post was proposed for
 //   POST /api/content/tiktok {item_id, privacy_level, allow_comment, allow_duet,
 //                             allow_stitch, brand_organic}
 //                                         the owner's choice for one draft whose TikTok
@@ -19,7 +20,11 @@ import { resolveAccess } from "../../../../lib/auth/access";
 import { requireRole } from "../../../../lib/auth/roles";
 import { logSafeError } from "../../../../lib/core/log-safe";
 import { ContentError } from "../../../../lib/content/plan";
-import { saveTikTokSettings, tiktokCreatorView } from "../../../../lib/content/tiktok-publish";
+import {
+  saveTikTokSettings,
+  tiktokCreatorView,
+  tiktokViewForItem,
+} from "../../../../lib/content/tiktok-publish";
 import { ExecutionConnectionError } from "../../../../lib/execution/connections";
 
 function onError(error: unknown, accountId: string): NextResponse {
@@ -36,12 +41,21 @@ function onError(error: unknown, accountId: string): NextResponse {
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });
 }
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: NextRequest): Promise<NextResponse> {
   const access = await resolveAccess();
   const session = access?.session ?? null;
   if (!access || !session) return NextResponse.json({ error: "sign in first" }, { status: 401 });
   try {
-    return NextResponse.json(await tiktokCreatorView(session.account_id));
+    const itemId = request.nextUrl.searchParams.get("item_id");
+    return NextResponse.json(
+      itemId === null
+        ? await tiktokCreatorView(session.account_id)
+        : await tiktokViewForItem({
+            profileId: access.profile_id,
+            accountId: session.account_id,
+            itemId,
+          }),
+    );
   } catch (error) {
     return onError(error, session.account_id);
   }
