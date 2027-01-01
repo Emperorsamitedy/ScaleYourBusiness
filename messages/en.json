@@ -8594,6 +8594,8 @@
       "inLibrary": "In the Ad Library"
     },
     "brief": {
+      "builtOn": "Built on: {name}.",
+      "builtOff": "Remove",
       "label": "Creative brief",
       "earlier": "Earlier briefs:",
       "campaignLabel": "What it’s about, in your words",

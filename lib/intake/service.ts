@@ -35,6 +35,7 @@ import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { logSafeError } from "../core/log-safe";
 import type { Money } from "../core/money";
 import { presentAmount } from "../i18n/format";
 import type { InputSpec } from "../interviewer/harness/answers";
@@ -192,6 +193,9 @@ export class IntakeError extends Error {
     this.name = "IntakeError";
   }
 }
+
+/** How long an owner waits for the interviewer before the list's next question is asked instead. */
+const INTERVIEWER_PATIENCE_MS = 12_000;
 
 export function interviewerMode(): "llm" | "deterministic" {
   return process.env.INTERVIEWER_MODE === "llm" ? "llm" : "deterministic";
@@ -1221,11 +1225,23 @@ export async function getIntakeState(
     if (cached) {
       chosen = cached;
     } else {
+      // A call that fails or takes too long never stops the interview: the next
+      // question on the list is asked, and kept, so it isn't tried again for it.
       const picked = await pickNextQuestion({
         accountId,
         profileId,
         asked: askedEntries(applicable, view),
         locale: words.locale,
+        patience_ms: INTERVIEWER_PATIENCE_MS,
+      }).catch((error: unknown) => {
+        console.error(
+          JSON.stringify({
+            event: "interviewer_unavailable",
+            account_id: accountId,
+            ...logSafeError(error),
+          }),
+        );
+        return null;
       });
       if (picked) chosen = picked.question;
     }

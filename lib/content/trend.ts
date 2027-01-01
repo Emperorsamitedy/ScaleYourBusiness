@@ -474,9 +474,9 @@ export function checkTrendBrief(
 /* ── writing one ── */
 
 /**
- * Pure: the texts a trend brief may not copy. "Use this" puts a market item's
- * own words in the form, and the brief is asked to make exactly that one, so
- * that one item is left out: the one of that name, or else the one the form
+ * Pure: the texts a trend brief may not copy. The form may describe something
+ * under "What's moving now" in that item's own words, and the brief is asked to
+ * make exactly that one, so that one item is left out: the one of that name, or else the one the form
  * shares the longest run of words with. An ad's words, and every other item's,
  * stay another's.
  */

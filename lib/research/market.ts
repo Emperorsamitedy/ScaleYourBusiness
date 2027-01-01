@@ -591,10 +591,17 @@ export interface MarketBriefItem {
  * For the creative brief: at most six lines, dated, from reads at most 14
  * days old. They may shape an idea; they are never a claim about the business.
  */
-export async function marketForBrief(profileId: string, now: Date): Promise<MarketBriefItem[]> {
+export async function marketForBrief(
+  profileId: string,
+  now: Date,
+  /** The one the owner pressed "Use this" on: always among them while it is still there. */
+  picked: string | null = null,
+): Promise<MarketBriefItem[]> {
   const { keys } = await marketKeys(profileId);
   const { items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms);
-  return items.slice(0, MARKET_CAPS.brief_lines).map((i) => ({
+  const first = items.filter((i) => i.id === picked);
+  const others = items.filter((i) => i.id !== picked);
+  return [...first, ...others].slice(0, MARKET_CAPS.brief_lines).map((i) => ({
     id: i.id,
     line: briefLine(i),
     name: i.name,

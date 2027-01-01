@@ -387,6 +387,34 @@ describe("D110 — a real idea, and hooks that differ", () => {
     expect(check(said("none", 0), moving("Fading")).ok).toBe(true);
   });
 
+  it("TEDI 160: what the owner picked is built on, or nothing is kept", () => {
+    const sources: BriefSource[] = [
+      ...SOURCES,
+      { id: "M1", kind: "market", ref: "market:x", text: "Seen, read 2026-12-28: a format" },
+      { id: "M2", kind: "market", ref: "market:y", text: "Rising, read 2026-12-28: another" },
+    ];
+    const check = (raw: object) =>
+      checkBrief(raw, sources, BORROWED, [], undefined, [], null, "M1");
+    const said = (source: string, hook: number, why = "") => ({
+      ...valid(),
+      market: { source, hook, why },
+    });
+    // Turning it down, or building on another one, is no answer here.
+    for (const raw of [valid(), said("none", 0, "its holiday is over"), said("M2", 1)])
+      expect(reasonsOf(check(raw)).join()).toMatch(
+        /takes its form from M1, which the owner picked/,
+      );
+    const out = check(said("M1", 2));
+    expect(out.ok && out.brief.hooks[1]!.cites.some((c) => c.id === "M1")).toBe(true);
+    // The only one built on it was dropped for a fault: what is left isn't what they asked for.
+    const lost = said("M1", 2);
+    lost.hooks[1] = { ...lost.hooks[1]!, script: "Too short." };
+    expect(check(lost).ok).toBe(false);
+    expect(briefSchema(false, ["M1", "M2"], "M1")).toMatchObject({
+      properties: { market: { properties: { source: { enum: ["M1"] } } } },
+    });
+  });
+
   it("holds the answer to a shape with every field the check reads", () => {
     const shape = JSON.stringify(briefSchema(false));
     for (const k of ["ideas", "market", "audience", "offer", "opening", "payoff_at", "seconds"])
@@ -791,6 +819,47 @@ describe("TASKS-TEDI 160 — what a brief knows besides the business", () => {
     const before = { ...row.brief };
     delete before["rules"];
     expect(briefReadOf({ ...row, brief: before }).rules).toBe(0);
+  });
+
+  it("builds on what the owner pressed Use this on, and says so when it is gone", async () => {
+    const s = await studio();
+    const item = (id: string, state: "seen" | "fading") => ({
+      id,
+      state,
+      line: `line ${id}`,
+      name: `Form ${id}`,
+      how: `how ${id} goes`,
+      read_on: "2026-12-19",
+    });
+    const asked: (string | null | undefined)[] = [];
+    const write = (market_id: string, llm = scriptedLlm([(u) => goodBrief(u)])) =>
+      writeBrief({
+        profileId: s.profile_id,
+        accountId: s.account_id,
+        campaign: { market_id },
+        llm,
+        usage: freeUsage,
+        limitLlm: noLimits,
+        market: async (_, __, picked) => {
+          asked.push(picked);
+          return [item("one", "seen"), item("two", "seen"), item("old", "fading")];
+        },
+      });
+    const llm = scriptedLlm([
+      (u) =>
+        JSON.stringify({ ...JSON.parse(goodBrief(u)), market: { source: "M1", hook: 1, why: "" } }),
+    ]);
+    const row = await write("two", llm);
+    expect(asked).toEqual(["two"]);
+    expect(llm.seen[0]).toContain("THE OWNER PICKED M1");
+    expect(llm.seen[0]).toMatch(/\[M1\] Seen, read 2026-12-19: line two\n\[M2\] Seen/);
+    // Nobody said what it is about: it is named after what they picked, and rests on it.
+    expect(row.campaign).toBe("Form two");
+    expect(JSON.stringify(row.brief["hooks"])).toContain("market:two");
+    const calls = scriptedLlm([(u) => goodBrief(u)]);
+    for (const gone of ["three", "old"])
+      await expect(write(gone, calls)).rejects.toThrow(/no longer under What's moving now/);
+    expect(calls.seen).toEqual([]);
   });
 
   it("says how old the niche's ads are", () => {
