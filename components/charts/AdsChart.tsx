@@ -8,6 +8,7 @@
 // the chart and the queue can't disagree about an ad.
 
 import { minorUnitExponent } from "../../lib/core/money";
+import { adsNext, adsTitle } from "../../lib/charts/ads-title";
 import { shortDate } from "../../lib/charts/model";
 import type { AdRow, AdsChartModel } from "../../lib/charts/small";
 import { niceTicks } from "../../lib/charts/ticks";
@@ -40,7 +41,6 @@ export function AdsChart({ model, act = true }: { model: AdsChartModel; act?: bo
   /** The word beside it says which way it went. */
   const amount = (c: AdRow) => whole(Math.abs(c.earned_minor!), c.currency, locale);
 
-  const margin = model.margin;
   const total = model.campaigns.length;
   const even = model.campaigns.find((c) => c.even !== null)?.even ?? null;
   const oneLine = even !== null && model.campaigns.every((c) => c.even === even);
@@ -48,29 +48,23 @@ export function AdsChart({ model, act = true }: { model: AdsChartModel; act?: bo
   const max = most * 1.08;
   const ticks = niceTicks(0, max * PER).filter((v) => v / PER <= max);
 
-  const title =
-    model.total !== null && model.total.earned_minor !== 0
-      ? t(model.total.earned_minor > 0 ? "ads.earned" : "ads.lost", {
-          amount: whole(Math.abs(model.total.earned_minor), model.total.currency, locale),
-          losing: model.losing,
-          total,
-        })
-      : model.losing > 0
-        ? t("ads.losing", { losing: model.losing, total })
-        : margin === null
-          ? t("ads.unknown")
-          : t("ads.even");
+  /** A cost of each sale isn't counted: the line is at least this far along. */
+  const atLeast = model.campaigns.some((c) => c.margin?.uncounted !== undefined);
+
+  const title = t(`ads.${adsTitle(model)}`, {
+    amount:
+      model.total === null
+        ? ""
+        : whole(Math.abs(model.total.earned_minor), model.total.currency, locale),
+    losing: model.losing,
+    total,
+  });
+  const next = adsNext(model);
   return (
     <Told
       name={t("ads.name", { count: model.window.days })}
       title={title}
-      next={
-        !act
-          ? null
-          : margin === null
-            ? { href: "/intake?ask=5.3a", label: t("ads.answer") }
-            : { href: "/simulate", label: t("ads.next") }
-      }
+      next={act ? { href: next.href, label: t(`ads.${next.label}`) } : null}
       source={t("ads.source", {
         platform: model.platforms.map((p) => PLATFORM[p]).join(", "),
         from: shortDate(model.window.from, locale),
@@ -84,7 +78,7 @@ export function AdsChart({ model, act = true }: { model: AdsChartModel; act?: bo
             <span />
             <div className="ta-even">
               <span className={edge(even, max)} style={{ left: pct(even, max) }}>
-                {t("ads.breaksEven", { back: back(even) })}
+                {t(atLeast ? "ads.breaksEvenFrom" : "ads.breaksEven", { back: back(even) })}
               </span>
             </div>
             <span />

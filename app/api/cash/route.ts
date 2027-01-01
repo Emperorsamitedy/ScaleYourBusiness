@@ -150,7 +150,13 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       const item = items.find((i) => i.key === q.price_item) ?? items[0] ?? null;
       if (item)
         effect = priceEffect(
-          simulatePrice(item, { kind: "share", share: step }, pricing.archetype, sim),
+          simulatePrice(
+            item,
+            { kind: "share", share: step },
+            pricing.archetype,
+            sim,
+            pricing.own_kind,
+          ),
           item,
           words,
           words.locale === "en" ? undefined : sim,
