@@ -33,6 +33,8 @@ const ROOT = join(process.cwd(), "app", "api");
 
 /** Routes with no business session at all — each has its own credential, or none to give. */
 export const PUBLIC: Record<string, string> = {
+  "words/route.ts":
+    "the catalogue's own words, the same for everyone; the name this browser's business gave Lex comes through lib/assistant/name-store, which asks the one door",
   "auth/login/route.ts": "asks for a sign-in link; reads no business",
   "auth/logout/route.ts": "ends this browser's session",
   "auth/redeem/route.ts": "redeems a sign-in link",

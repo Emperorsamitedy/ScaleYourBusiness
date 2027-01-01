@@ -4,9 +4,13 @@
 // "reportWords" catalogue. A stored report keeps the English it was made
 // with; the screens read it back here. Pure and safe in the browser.
 
+import { knowEnglish } from "../i18n/english";
+import reportWordsGap from "../i18n/english/reportWords.gap.json";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
+
+knowEnglish(reportWordsGap);
 
 const PRIORITIES = new Set(["core", "important", "deep"]);
 
