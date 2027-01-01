@@ -8594,6 +8594,8 @@
       "inLibrary": "En la Biblioteca de anuncios"
     },
     "brief": {
+      "builtOn": "Basado en: {name}.",
+      "builtOff": "Quitar",
       "label": "Brief creativo",
       "earlier": "Briefs anteriores:",
       "campaignLabel": "De qué trata, con sus palabras",

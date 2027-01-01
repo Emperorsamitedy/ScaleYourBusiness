@@ -8594,6 +8594,8 @@
       "inLibrary": "In der Werbebibliothek"
     },
     "brief": {
+      "builtOn": "Aufgebaut auf: {name}.",
+      "builtOff": "Entfernen",
       "label": "Kreativ-Briefing",
       "earlier": "Frühere Briefings:",
       "campaignLabel": "Worum es geht, in Ihren Worten",

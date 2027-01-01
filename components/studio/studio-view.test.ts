@@ -22,6 +22,7 @@ import {
   forBrief,
   movingGroups,
   movingNote,
+  stillMoving,
   parseTerms,
   researchNotice,
   runningWords,
@@ -68,6 +69,21 @@ describe("what is moving now (TASKS-TEDI 160)", () => {
     for (const [locale, m] of Object.entries({ en, hu, de, es, fr, ru, zh })) {
       expect(JSON.stringify([m.studio.moving, m.content.moving]), locale).not.toMatch(promise);
     }
+  });
+});
+
+describe("what the ideas are built on", () => {
+  it("stays the same thing after a newer read, and goes when it is gone or fades", () => {
+    const at = (id: string, name: string, direction: "rising" | "fading") =>
+      ({ id, name, direction }) as Parameters<typeof stillMoving>[0][number];
+    const picked = { id: "market:a:1", name: "One take" };
+    const same = at("market:a:1", "One take", "rising");
+    const read = at("market:b:0", "one take", "rising");
+    expect(stillMoving([same], picked)).toBe(same);
+    expect(stillMoving([at("market:b:1", "Other", "rising"), read], picked)).toBe(read);
+    expect(stillMoving([at("market:b:0", "One take", "fading")], picked)).toBeNull();
+    expect(stillMoving([], picked)).toBeNull();
+    expect(stillMoving([same], null)).toBeNull();
   });
 });
 

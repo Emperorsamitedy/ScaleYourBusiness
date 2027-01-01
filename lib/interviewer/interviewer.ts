@@ -91,6 +91,8 @@ function cachedSystem(
       system: buildSystemBlocks(bank),
     }));
     bankCache.set(locale, pending);
+    // A bank that couldn't be read is read again next time, never kept as unreadable.
+    pending.catch(() => bankCache.delete(locale));
   }
   return pending;
 }
@@ -109,6 +111,9 @@ export function resetInterviewerBankCache(): void {
  * (the bank, with its cache breakpoint) come first and unchanged on both
  * models: rule 8's prefix does not depend on the model choice.
  */
+/** With less than this left of the owner's wait, a second call isn't begun. */
+const LEAST_CALL_MS = 3_000;
+
 export function interviewerRequest(
   model: SonnetModel,
   system: SystemBlock[],
@@ -199,6 +204,8 @@ export async function pickNextQuestion(args: {
   model?: SonnetModel;
   /** The language the owner reads the interview in (L-2); English when absent. */
   locale?: AppLocale;
+  /** How long the calls may take together, with no retry of a slow one: for somebody waiting at the screen. */
+  patience_ms?: number;
 }): Promise<NextQuestion | null> {
   const model = args.model ?? sonnetModel();
   // The multi-market spec §B.4: at the plan's hard cap the interviewer asks nothing more this month.
@@ -233,8 +240,11 @@ export async function pickNextQuestion(args: {
   const byId = new Map(selection.candidates.map((q) => [q.id, q]));
   const calls: LlmCallRecord[] = [];
   let feedback: string | undefined;
+  const until = Date.now() + (args.patience_ms ?? Infinity);
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const left = until - Date.now();
+    if (attempt > 1 && left < LEAST_CALL_MS) break;
     const userMessage = buildUserMessage({
       profileSummary: state.summary,
       unknownOrSkipped: state.unknownOrSkipped,
@@ -246,6 +256,10 @@ export async function pickNextQuestion(args: {
     const started = Date.now();
     const response = await anthropicClient().messages.create(
       interviewerRequest(model, system, userMessage),
+      // The signal as well: the SDK's own timer stops once the answer begins to arrive.
+      args.patience_ms === undefined
+        ? {}
+        : { timeout: left, maxRetries: 0, signal: AbortSignal.timeout(left) },
     );
 
     const record = buildCallRecord({
@@ -276,8 +290,9 @@ export async function pickNextQuestion(args: {
     try {
       payload = JSON.parse(text) as SelectionPayload;
     } catch {
+      // Its text can repeat what the owner said, and this message is logged: only its length.
       throw new InterviewerError(
-        `model returned non-JSON despite output schema: ${text.slice(0, 200)}`,
+        `model returned non-JSON despite output schema (${text.length} characters)`,
       );
     }
 

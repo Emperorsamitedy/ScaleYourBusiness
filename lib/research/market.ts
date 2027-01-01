@@ -13,7 +13,7 @@
 //      with the same trade, country and language for a week.
 //
 // It has its own line in the cost log and its own cap. It writes nothing to
-// a profile: a person picks an item and confirms it in the trend form.
+// a profile: a person picks an item, and the next video ideas are built on it.
 
 import { and, desc, eq, gte, inArray, lt, ne, not, or, sql } from "drizzle-orm";
 import { db } from "../../db";
@@ -587,14 +587,29 @@ export interface MarketBriefItem {
   read_on: string;
 }
 
+/** Pure: at most `max` of them, the picked one among them wherever it stands: the screen shows more than a brief reads. */
+export function pickedFirst<T extends { id: string }>(
+  items: readonly T[],
+  picked: string | null,
+  max: number,
+): T[] {
+  const first = items.filter((i) => i.id === picked);
+  return [...first, ...items.filter((i) => i.id !== picked)].slice(0, max);
+}
+
 /**
  * For the creative brief: at most six lines, dated, from reads at most 14
  * days old. They may shape an idea; they are never a claim about the business.
  */
-export async function marketForBrief(profileId: string, now: Date): Promise<MarketBriefItem[]> {
+export async function marketForBrief(
+  profileId: string,
+  now: Date,
+  /** The one the owner pressed "Use this" on: always among them while it is still there. */
+  picked: string | null = null,
+): Promise<MarketBriefItem[]> {
   const { keys } = await marketKeys(profileId);
   const { items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms);
-  return items.slice(0, MARKET_CAPS.brief_lines).map((i) => ({
+  return pickedFirst(items, picked, MARKET_CAPS.brief_lines).map((i) => ({
     id: i.id,
     line: briefLine(i),
     name: i.name,

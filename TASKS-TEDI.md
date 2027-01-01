@@ -400,6 +400,13 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     instructions were rewritten and tried in three rounds on the same facts, judged without saying which was which: one
     idea now takes its form from the market, and ScaleX is told that no two may share a joke and that nothing of the
     product may be made up
+  - 1 January 2027: "Use this" builds the next video ideas on that item. Before, it filled the trend form, which needs
+    a first day that most pages don't give
+- [x] #tedi, 1 January 2027, two small ones on /ops
+  - The team's own test shops are marked as test stores (seen on both shops' own pages)
+  - `INTERVIEWER_MODE=llm`: before it was switched on, a failed or slow model call was made unable to stop an
+    interview, a question opened by its link no longer pays for a new pick on each reload, and picks are capped for
+    each business and for everyone (`interviewersPick`, `lib/intake/service.ts`)
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## The testers' list of 30 December (read 31 December 2026)
