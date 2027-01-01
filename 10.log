@@ -1,0 +1,441 @@
+$ npm run db:migrate
+
+> syb@0.15.0 db:migrate
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[✓] migrations applied successfully!$ npm test -- --shard=10/10
+
+> syb@0.15.0 test
+> vitest run --shard=10/10
+
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ messages/catalogue.test.ts (22 tests) 10803ms
+     ✓ parses every message as ICU  1556ms
+     ✓ gives every translation English's placeholders and tags, no more and no fewer  1118ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  1356ms
+     ✓ leaves no longer sentence word for word in English  369ms
+     ✓ formats every message in every language without an error  3189ms
+     ✓ has no digit or currency sign typed into any message  732ms
+     ✓ uses each language's term wherever English uses the glossary's  616ms
+     ✓ has no en dash in any language  585ms
+     ✓ has no em dash either, but for the one Russian needs  500ms
+     ✓ ends no button's label with an arrow (ux-spec §2)  583ms
+ ✓ lib/ads/proposals.test.ts (33 tests) 549ms
+ ✓ app/api/connections/one-button.test.ts (62 tests) 1274ms
+ ✓ lib/crm/today.test.ts (17 tests) 1353ms
+ ✓ lib/content/generate/higgsfield.test.ts (27 tests) 25ms
+ ✓ lib/google-ads/google-ads.test.ts (11 tests) 491ms
+ ✓ components/proposals/queue-model.test.ts (46 tests) 38ms
+ ✓ lib/llm/haiku-sites.test.ts (41 tests) 48ms
+ ✓ lib/care/review.test.ts (11 tests) 877ms
+ ✓ lib/hours/hours.test.ts (17 tests) 270ms
+ ✓ lib/intake/own-answer.db.test.ts (31 tests) 2348ms
+ ✓ lib/research/market-rules.test.ts (33 tests) 91ms
+ ✓ lib/summary/compose.test.ts (28 tests) 31ms
+ ✓ lib/hours/trials.test.ts (10 tests) 2978ms
+     ✓ a Friday opening signal becomes one pending trial; Tuesday's slow first hour does not  500ms
+     ✓ nothing is proposed before care starts or while watching (rule 15)  364ms
+     ✓ an earlier Friday opening that took more than its cost: helped, net of the hour  407ms
+     ✓ an extra hour that only covers its own cost did nothing  409ms
+     ✓ the scorecard judges an approved trial, though nothing 'executed' it  403ms
+     ✓ a running trial is on the profile, its days are left out of the signals, and it clears when it ends  417ms
+     ✓ two trial days are too early; a pending proposal is not judged  384ms
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"contacts_imported","account_id":"2b7d6251-3e0c-4ab8-bbde-27b348b905d2","batch_id":"3318740f-8212-4c05-8fa0-3a2a684b729f","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"6f56ac70-76fd-4665-b978-c3e0652da636","account_id":"2b7d6251-3e0c-4ab8-bbde-27b348b905d2","items":2,"created":9,"blocked":0,"skipped":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"6f56ac70-76fd-4665-b978-c3e0652da636","account_id":"2b7d6251-3e0c-4ab8-bbde-27b348b905d2","items":2,"created":0,"blocked":0,"skipped":9}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > a "we never discount" rule refuses the markdown — born blocked, in the owner's words
+{"event":"stock_proposals","profile_id":"c0360a65-dda4-4cd0-a2c0-6565615990e9","account_id":"16c1046d-d35b-438b-a9ca-3004245434fa","items":2,"created":6,"blocked":2,"skipped":2}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > three declines of a kind silence it, saying why
+{"event":"stock_proposals","profile_id":"ccd0fc7b-48f0-466b-b641-e9517b8729d9","account_id":"e9246c8c-05c8-4e9d-b3ae-2ec5d1813c59","items":2,"created":6,"blocked":0,"skipped":4}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"contacts_imported","account_id":"24d5f812-f7a7-45c6-8abf-6ea5b07a64a4","batch_id":"871acd25-6cf0-46ed-9a9e-fd3439f770bf","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"fe53c638-6987-4fc4-a94c-1f6a66541c9b","account_id":"24d5f812-f7a7-45c6-8abf-6ea5b07a64a4","items":2,"created":3,"blocked":0,"skipped":6}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"fe53c638-6987-4fc4-a94c-1f6a66541c9b","account_id":"24d5f812-f7a7-45c6-8abf-6ea5b07a64a4","items":2,"created":6,"blocked":0,"skipped":3}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > the database refuses a duplicate stock ref outright
+{"event":"stock_proposals","profile_id":"0ea94894-eadc-46e4-b0a5-579ce1148b7a","account_id":"c98e3383-f213-4cb2-ac55-d1e0cc914c81","items":2,"created":8,"blocked":0,"skipped":2}
+
+ ✓ lib/stock/propose.test.ts (8 tests) 887ms
+stdout | lib/bundles/load.test.ts > a salon's visits > groups each client's day into a visit and finds the add-on
+{"event":"bookings_imported","account_id":"bfe7f9d5-0939-4d61-9323-bac84dc737f8","batch_id":"ad6f90d9-e7bc-40ac-a03c-8cfe1579aed0","kind":"bookings","platform":"generic","rows_read":1140,"added":1140,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","service","status","time"]}
+
+stdout | lib/bundles/load.test.ts > a pair, proposed > drafts one proposal with its log entry, once a month, with nothing to execute it
+{"event":"bundle_proposal","profile_id":"7fc7b228-d1e3-4333-a744-910d317da9b9","account_id":"0b1f0fb7-2ca3-4e5a-b96f-7f679331a837","ref":"bundle:24bdbcaf-bf51-493c-9f46-dac63e737904:gid://shopify/Product/4+gid://shopify/Product/5:2026-10","status":"created"}
+
+ ✓ lib/bundles/load.test.ts (9 tests) 585ms
+ ✓ lib/execution/providers/google-ads-exec.test.ts (17 tests) 24ms
+stdout | lib/research/niche.test.ts > P3-50 — the read > reads where the business sells, not where it is registered, and says how old the read is
+{"event":"niche_read","account_id":"912a1486-1305-4d84-9bb6-0a58b05b2dfe","profile_id":"15a20eed-ce90-4bcf-9bc0-5d9b05aef00d","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reads the niche and the listed competitors, minimised, inside the cap
+{"event":"niche_read","account_id":"2cfaa008-ec06-4a9f-bfdb-0897dc2fbff0","profile_id":"bfe7fc7d-084d-41b5-990b-5911c19ce5aa","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reuses a fresh read instead of asking again, and allows a new one once a day
+{"event":"niche_read","account_id":"df8710d9-a16f-4fb8-bead-f10928dd048c","profile_id":"3c85a0cb-bd3e-4049-a5c6-bc7870bf2041","requests":7,"ads":8}
+
+stdout | lib/research/niche.test.ts > P3-50 — the read > reuses a fresh read instead of asking again, and allows a new one once a day
+{"event":"niche_read","account_id":"df8710d9-a16f-4fb8-bead-f10928dd048c","profile_id":"3c85a0cb-bd3e-4049-a5c6-bc7870bf2041","requests":7,"ads":5}
+
+stderr | lib/research/niche.test.ts > P3-50 — the read > stores a failure with its reason, shows it, and makes no further requests
+{"event":"niche_read_failed","account_id":"8d5b8855-7dff-471c-a31e-6b683435eb14","profile_id":"f2415abb-9a95-4524-b8da-bf693b6c04df","requests":2,"error_name":"AdLibraryError","error_message":"Meta refused ScaleX's access to the Ad Library. The account behind it must have confirmed its identity with Meta"}
+
+ ✓ lib/research/niche.test.ts (9 tests) 414ms
+stdout | lib/balance/import.test.ts > importing a statement > writes each day's closing balance under one import connection, and one log entry
+{"event":"balance_imported","account_id":"22ddb658-a9e5-4a96-b654-a450cf4c552d","batch_id":"fb363a29-cf34-4ce5-87b9-6eca68da881d","from":"2026-10-28","through":"2026-10-30","days":3,"skipped":{"date_unreadable":0,"balance_unreadable":0,"day_unclear":0}}
+
+stdout | lib/balance/import.test.ts > importing a statement > writes each day's closing balance under one import connection, and one log entry
+{"event":"balance_imported","account_id":"22ddb658-a9e5-4a96-b654-a450cf4c552d","batch_id":"d2eb06e6-efb6-4469-8231-c8da9f01568e","from":"2026-10-30","through":"2026-10-30","days":1,"skipped":{"date_unreadable":0,"balance_unreadable":0,"day_unclear":0}}
+
+stdout | lib/balance/import.test.ts > D52 — a cleanly parsed statement with 60 days of money in grades the business B > writes cash.money_in.daily and the Diagnosis Grade reads it as a revenue-side source
+{"event":"balance_imported","account_id":"6db6a5f3-2afa-4101-bcfd-63f2bdc7b2c8","batch_id":"cc62608c-2b86-4afc-9d69-7875480d6e0c","from":"2026-08-23","through":"2026-10-31","days":70,"skipped":{"date_unreadable":0,"balance_unreadable":0,"day_unclear":0}}
+
+ ✓ lib/balance/import.test.ts (17 tests) 115ms
+ ✓ lib/partners/nav.test.ts (6 tests) 297ms
+ ✓ app/api/role-wiring.test.ts (8 tests) 11ms
+stderr | lib/site-products/read.test.ts > the model is the last resort > its failure is no products, not an error
+{"event":"site_products_model_failed","error_name":"Error","error_message":"over the allowance"}
+
+ ✓ lib/site-products/read.test.ts (16 tests) 205ms
+stderr | lib/social-settings/settings.db.test.ts > the monthly beat > one business failing is counted and doesn't stop the run
+{"event":"account_settings_read_failed","account_id":"0737afff-0c83-4839-8ced-cdfcfe8bfc64","error_name":"Error","error_message":"down"}
+
+ ✓ lib/social-settings/settings.db.test.ts (12 tests) 477ms
+ ✓ lib/ideas/ideas.test.ts (26 tests) 68ms
+ ✓ components/connections/words.test.ts (13 tests) 173ms
+ ✓ components/report/panel.test.ts (16 tests) 21ms
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > records the approval, sets the floor once, and logs hashes only
+{"event":"followup_proposals","profile_id":"91da158d-e45e-4f95-9dc6-1bac686c39bc","account_id":"b6c9de68-5131-4255-b4ed-1beaf5f0141f","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > records the approval, sets the floor once, and logs hashes only
+{"event":"followup_drafted","account_id":"b6c9de68-5131-4255-b4ed-1beaf5f0141f","deal_id":"7868a5cf-95f6-44f8-b28c-1247232f1836","proposal_id":"606e4606-5d8e-4e5b-b5b4-c190da36abd9"}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > records the approval, sets the floor once, and logs hashes only
+{"event":"followup_email_approved","account_id":"b6c9de68-5131-4255-b4ed-1beaf5f0141f","proposal_id":"606e4606-5d8e-4e5b-b5b4-c190da36abd9","draft_id":"93ab187e-7885-4cd9-bac6-a52744669108"}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > refuses a changed body, a bad subject, and a follow-up labelled undoable
+{"event":"followup_proposals","profile_id":"b435ca64-3d90-426a-a3f3-0708f60be28d","account_id":"70f15f9b-da62-49a1-a33c-3e89d6eed67e","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > refuses a changed body, a bad subject, and a follow-up labelled undoable
+{"event":"followup_drafted","account_id":"70f15f9b-da62-49a1-a33c-3e89d6eed67e","deal_id":"e058bc4b-16c1-4408-abd4-d41a59b35967","proposal_id":"b8302c78-c446-494d-9b5e-c14d5763453a"}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the owner approves the exact email > refuses a follow-up that isn't approved, and another business's
+{"event":"followup_proposals","profile_id":"3d2dfec9-c200-4c36-8f1a-df9608d83e34","account_id":"402d508b-b8cf-4cec-a9a9-7b92b3127a02","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the route and the readiness > names what holds it: the email not approved, then email not set up
+{"event":"followup_proposals","profile_id":"2c065ac6-cb3b-48c4-881b-3e1ea188ff9e","account_id":"7a9d8664-1a67-432e-8d0b-8bbaedade16d","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the route and the readiness > names what holds it: the email not approved, then email not set up
+{"event":"followup_drafted","account_id":"7a9d8664-1a67-432e-8d0b-8bbaedade16d","deal_id":"14e549d2-6cd0-4bb7-ba6d-4a129dec3c1a","proposal_id":"dd3bafb9-a6dd-4120-939f-f2dc54b1dc75"}
+
+stdout | lib/pipeline/followup-send.test.ts > P5-16b — the route and the readiness > names what holds it: the email not approved, then email not set up
+{"event":"followup_email_approved","account_id":"7a9d8664-1a67-432e-8d0b-8bbaedade16d","proposal_id":"dd3bafb9-a6dd-4120-939f-f2dc54b1dc75","draft_id":"a04d80f8-e12d-44ec-aed4-9e8fab8b7ef9"}
+
+ ✓ lib/pipeline/followup-send.test.ts (6 tests) 289ms
+ ✓ lib/execution/providers/google-business.test.ts (16 tests) 48ms
+stdout | lib/forecasts/run.test.ts > the season's weeks, recorded as shown and graded once > grades a closed week from its measured days; a week missing a day waits
+{"event":"forecast_graded","account_id":"d98a3dc1-98b8-410d-954b-aff5bbc7a1dd","forecast_id":"c932d570-2104-4745-a9d5-1aac12f3bd9b","kind":"season_week","verdict":"above"}
+
+stdout | lib/forecasts/run.test.ts > the season's weeks, recorded as shown and graded once > grades a closed week from its measured days; a week missing a day waits
+{"event":"forecast_graded","account_id":"d98a3dc1-98b8-410d-954b-aff5bbc7a1dd","forecast_id":"e5b69e4d-c1bc-4cdb-af07-51384bf8de28","kind":"season_week","verdict":"cant_tell"}
+
+stdout | lib/forecasts/run.test.ts > a stock-out claim resting on an uploaded stock file > is never graded right or wrong: it's can't tell, and says why
+{"event":"forecast_graded","account_id":"d98a3dc1-98b8-410d-954b-aff5bbc7a1dd","forecast_id":"28a7baf4-5cf4-4a1c-9610-01379eabf27e","kind":"stock_out","verdict":"cant_tell"}
+
+stdout | lib/forecasts/run.test.ts > a stock-out claim, graded from the item's later counts > is graded below when the stock ran out sooner than I said
+{"event":"forecast_graded","account_id":"d98a3dc1-98b8-410d-954b-aff5bbc7a1dd","forecast_id":"82e4ae3d-cde4-4cbb-a62f-88681bc48521","kind":"stock_out","verdict":"below"}
+
+ ✓ lib/forecasts/run.test.ts (4 tests) 166ms
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a two-day 20% drop is a notice: an anomaly row with its inputs, and one log line
+{"event":"anomaly_detected","account_id":"4b545cbe-df52-48d1-a4b7-420e24497c7f","connection_id":"aec174ab-be72-4a50-b7d1-eb2a813dd9f4","anomaly_id":"34008619-99f0-4fde-bcda-a99546e7da61","metric_key":"revenue.daily","direction":"drop","deviation":-3.76,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a two-day 20% drop is a notice: an anomaly row with its inputs, and one log line
+{"event":"anomaly_detected","account_id":"4b545cbe-df52-48d1-a4b7-420e24497c7f","connection_id":"aec174ab-be72-4a50-b7d1-eb2a813dd9f4","anomaly_id":"f2ed4e16-8c35-4f43-88eb-f14ab02873a4","metric_key":"orders.daily","direction":"drop","deviation":-4.167,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a week at 60% crosses the 30% week-over-week rule: the watch is interrupted
+{"event":"watch_interrupted","account_id":"2692b3c1-6f9d-485c-9ee1-efdf66758550","connection_id":"187328ad-1eb7-4770-a66b-b064e0a94fbd","anomaly_id":"a0589100-b276-41e0-bfce-f2b312df13be","metric_key":"revenue.daily","direction":"drop","deviation":-6.311,"rule":"revenue_drop_30_wow"}
+
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a week at 60% crosses the 30% week-over-week rule: the watch is interrupted
+{"event":"anomaly_detected","account_id":"2692b3c1-6f9d-485c-9ee1-efdf66758550","connection_id":"187328ad-1eb7-4770-a66b-b064e0a94fbd","anomaly_id":"82de63c2-6afe-4f09-9a9d-72d1310bb417","metric_key":"orders.daily","direction":"drop","deviation":-6.745,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a spike is recorded but never interrupts
+{"event":"anomaly_detected","account_id":"40c5c765-84b8-4bd2-bc42-50f4f8d912f5","connection_id":"adc06eb1-daa1-481d-b0d3-6493cc8b44c6","anomaly_id":"c101956f-aa8b-478d-8efb-d84ae6cead6a","metric_key":"revenue.daily","direction":"spike","deviation":7.415,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-23 / P2-24 — a drop is detected, described, and interrupts when it should > a spike is recorded but never interrupts
+{"event":"anomaly_detected","account_id":"40c5c765-84b8-4bd2-bc42-50f4f8d912f5","connection_id":"adc06eb1-daa1-481d-b0d3-6493cc8b44c6","anomaly_id":"c13e3539-89c6-4a3d-b08c-b31696eeb93a","metric_key":"orders.daily","direction":"spike","deviation":6.295,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > continues quietly, then clears with one line, and the row is kept
+{"event":"anomaly_detected","account_id":"be7eaafb-e454-4747-9deb-2e45668a5cb3","connection_id":"e77884ff-0095-44f4-9ff0-5806ea37d3ef","anomaly_id":"4f47288a-8d51-464b-beb7-26967870b478","metric_key":"revenue.daily","direction":"drop","deviation":-5.79,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > continues quietly, then clears with one line, and the row is kept
+{"event":"anomaly_detected","account_id":"be7eaafb-e454-4747-9deb-2e45668a5cb3","connection_id":"e77884ff-0095-44f4-9ff0-5806ea37d3ef","anomaly_id":"9edfa5ea-8af7-4f57-b7f5-c971b76785dd","metric_key":"orders.daily","direction":"drop","deviation":-5.833,"rule":null}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > continues quietly, then clears with one line, and the row is kept
+{"event":"anomaly_cleared","account_id":"be7eaafb-e454-4747-9deb-2e45668a5cb3","connection_id":"e77884ff-0095-44f4-9ff0-5806ea37d3ef","anomaly_id":"4f47288a-8d51-464b-beb7-26967870b478","metric_key":"revenue.daily"}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > continues quietly, then clears with one line, and the row is kept
+{"event":"anomaly_cleared","account_id":"be7eaafb-e454-4747-9deb-2e45668a5cb3","connection_id":"e77884ff-0095-44f4-9ff0-5806ea37d3ef","anomaly_id":"9edfa5ea-8af7-4f57-b7f5-c971b76785dd","metric_key":"orders.daily"}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > runs as part of every sync, and the smooth fixture year raises nothing
+{"event":"connector_sync_started","account_id":"472c7092-d6e1-4740-a8b0-f53c0b87dea8","connection_id":"20d2f6c3-8ffb-41df-854a-1f662bdaec66","provider":"fixture","kind":"backfill"}
+
+stdout | lib/anomaly/detect.test.ts > P2-24 / P2-25 — the life of an anomaly > runs as part of every sync, and the smooth fixture year raises nothing
+{"event":"connector_sync","account_id":"472c7092-d6e1-4740-a8b0-f53c0b87dea8","connection_id":"20d2f6c3-8ffb-41df-854a-1f662bdaec66","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":129,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+ ✓ lib/anomaly/detect.test.ts (8 tests) 404ms
+ ✓ lib/intake/typed-date.test.ts (17 tests) 40ms
+ ✓ lib/diagnosis/v1-diagnosis.test.ts (9 tests) 97ms
+ ✓ lib/bank/fact-words.test.ts (9 tests) 47ms
+ ✓ lib/llm/pricing.test.ts (17 tests) 6ms
+Traceback (most recent call last):
+  File "/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/lint_bank.py", line 765, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/lint_bank.py", line 725, in main
+    issues, questions, vocabs, schemas = lint(bank)
+                                         ~~~~^^^^^^
+  File "/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/lint_bank.py", line 221, in lint
+    question_ids = {q["id"] for q in questions}
+                    ~^^^^^^
+KeyError: 'id'
+ ✓ lib/bank/loader.test.ts (8 tests) 4023ms
+     ✓ loads the real bank with exact counts and marks it current  883ms
+     ✓ stores one overlay per language under the version, words only  852ms
+     ✓ serves a question's words in the language, and English as the bank itself  825ms
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > a pending proposal within the caps runs, approved by the ladder, never by a person
+{"event":"execution_attempt","account_id":"711095bd-a325-4fcb-915f-f2a4cda9a3c3","execution_id":"93c1b5cb-fd4f-420e-95b9-51b5828d9d2c","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > the daily count comes from what station 4 already did, not from the caller
+{"event":"execution_attempt","account_id":"c2228135-1bd5-46d5-b15a-476865977698","execution_id":"273bdf4a-6d3e-4da0-a0b7-30f258c256a9","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > the daily count comes from what station 4 already did, not from the caller
+{"event":"execution_attempt","account_id":"c2228135-1bd5-46d5-b15a-476865977698","execution_id":"09558c95-1b38-45b2-bbf7-705a377b1e39","attempt":1,"ok":true}
+
+stdout | lib/execution/station4.test.ts > station 4 — acts within the owner's limits, reports after > one still waiting for the owner's press isn't run, and runs as before once it isn't
+{"event":"execution_attempt","account_id":"518ee3ad-d698-4aa0-99ae-26ff779e91b7","execution_id":"1fc31de5-2363-493f-8540-325d4ed7cc07","attempt":1,"ok":true}
+
+ ✓ lib/execution/station4.test.ts (8 tests) 315ms
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+stderr | lib/intake/resume.test.ts > a resume link asks before it switches this browser > a cross-site POST sets nothing; our own page's POST sets the intake cookie
+{"event":"resume_cross_site_refused"}
+
+ ✓ lib/intake/resume.test.ts (17 tests) 193ms
+ ✓ lib/connectors/oauth/oauth.test.ts (27 tests) 14ms
+ ✓ lib/scorer/completeness.test.ts (12 tests) 980ms
+ ✓ lib/benchmarks/purchases.test.ts (10 tests) 33ms
+ ✓ lib/intake/live-reading.test.ts (8 tests) 22ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 369ms
+ ✓ lib/push/warning-plan.test.ts (11 tests) 72ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"70f7e3fe-7c21-437e-bdd8-67e661c33ce4","profile_id":"f6ac9faa-3f8b-4633-b449-38437ae81ead","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"3e26420f-2c9a-4222-9de4-76df302f87e0","profile_id":"05e19786-530c-4455-b872-f286407dd22b","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"04e212b0-79cf-402a-a5bc-b44002775f56","profile_id":"2f968ae8-055a-43cb-a30d-e9cccc6b5c86","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"15c48a22-b3ea-458d-be9c-2fbb92bc253c","profile_id":"d4fb64ef-b7d3-474b-a867-adf30059c4e5","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"15c48a22-b3ea-458d-be9c-2fbb92bc253c","profile_id":"d4fb64ef-b7d3-474b-a867-adf30059c4e5","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"1e3358df-e8bc-42bc-9f70-c6ab658e7ca0","profile_id":"9cd13f8b-c729-4ff6-971e-7a072d42354a","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"3cd6ac4c-6ab9-4acf-9545-b688017ed750","profile_id":"f290a2b6-74a4-4000-8b3a-cc4262606c9e","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"3cd6ac4c-6ab9-4acf-9545-b688017ed750","profile_id":"f290a2b6-74a4-4000-8b3a-cc4262606c9e","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"60d67fe9-9789-42dd-b79f-c4c70c2cdffe","profile_id":"30d3d78b-6239-4719-95f2-87e3bf9d8b5c","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 222ms
+stdout | lib/proposals/ownership.test.ts > ownership clauses — foreign ids are 'no such', own ids still work > undo: another profile's execution id is 'no such execution'
+{"event":"execution_attempt","account_id":"49eae4e2-c220-4587-90fd-be364acf465c","execution_id":"1a0c3511-dd23-42fd-8d80-f976e2eda431","attempt":1,"ok":true}
+
+ ✓ lib/proposals/ownership.test.ts (4 tests) 187ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 14ms
+ ✓ lib/team/load.test.ts (4 tests) 275ms
+ ✓ components/connections/raise.test.ts (10 tests) 9ms
+ ✓ lib/benchmarks/gap.test.ts (14 tests) 14ms
+ ✓ lib/forecasts/grade.test.ts (14 tests) 7ms
+ ✓ lib/crm/rhythm.test.ts (26 tests) 16ms
+stderr | lib/intake/suggest.test.ts > on question 8.2b > tries a broken answer once more, then gives up
+{"event":"suggest_answer_failed","account_id":"a3df0235-5854-40f5-b865-6f9b4bc2bc4a","attempt":1,"error_name":"SyntaxError","error_message":"Unexpected token 'o', \"not json\" is not valid JSON"}
+
+stderr | lib/intake/suggest.test.ts > on question 8.2b > tries a broken answer once more, then gives up
+{"event":"suggest_answer_failed","account_id":"a3df0235-5854-40f5-b865-6f9b4bc2bc4a","attempt":2,"error_name":"SyntaxError","error_message":"Unexpected token 'o', \"not json\" is not valid JSON"}
+
+ ✓ lib/intake/suggest.test.ts (8 tests) 1274ms
+ ✓ components/nav/attention.test.ts (11 tests) 6ms
+ ✓ lib/compliance/phase8.test.ts (4 tests) 133ms
+ ✓ components/ladder/ladder-view.test.ts (16 tests) 7ms
+ ❯ lib/i18n/browser-english.test.ts (21 tests | 4 failed) 15231ms
+     ✓ no browser file holds a catalogue 16ms
+     × a screen always hands a helper its translator 5ms
+     ✓ a module that reads English back brings the part it reads 0ms
+     ✓ authWords is as the catalogue has it 3ms
+     ✓ connectionsWords is as the catalogue has it 4ms
+     ✓ content.stored is as the catalogue has it 4ms
+     × customersWords is as the catalogue has it 9ms
+     ✓ econWords is as the catalogue has it 9ms
+     ✓ hoursWords is as the catalogue has it 5ms
+     ✓ intake.error is as the catalogue has it 1ms
+     ✓ intake.tape.name is as the catalogue has it 1ms
+     ✓ ledgerWords is as the catalogue has it 1ms
+     × pipeline.stageInline is as the catalogue has it 10ms
+     ✓ queueWords is as the catalogue has it 2ms
+     ✓ reportWords.gap is as the catalogue has it 6ms
+     ✓ siteWords is as the catalogue has it 9ms
+     ✓ studio.niche is as the catalogue has it 4ms
+     ✓ studio.video.refusal is as the catalogue has it 4ms
+     × supportWords is as the catalogue has it 10ms
+     ✓ watchWords is as the catalogue has it 5ms
+     ✓ English is silent and told once; a part brought later is heard 27ms
+ ✓ lib/intake/next-question-cache.test.ts (5 tests) 4610ms
+     ✓ doesn't consult it before the first answer: there is nothing to follow from, and anyone can open one  938ms
+     ✓ keeps the pick while a question opened by its link is on the screen  984ms
+     ✓ consults the interviewer once, then serves repeat reads from the stored pick  902ms
+     ✓ re-picks exactly once after an answer, because the stored pick is no longer a candidate  884ms
+     ✓ never consults the interviewer in deterministic mode  853ms
+ ✓ components/intake/Explain.test.ts (8 tests) 36ms
+ ✓ components/ladder/ladder-row.test.ts (6 tests) 37ms
+ ✓ lib/intake/look-up/standing.test.ts (9 tests) 4ms
+ ✓ lib/connectors/oauth-google/websites.test.ts (11 tests) 6ms
+ ✓ lib/core/size-features.test.ts (9 tests) 141ms
+ ✓ lib/llm/models.test.ts (8 tests) 6ms
+ ✓ components/intake/found-answer.test.ts (5 tests) 51ms
+ ✓ components/chat/useChat.test.ts (8 tests) 4ms
+ ✓ components/start/wanted-list.test.ts (5 tests) 51ms
+ ✓ lib/report/runs.test.ts (5 tests) 919ms
+ ✓ lib/diagnosis/statement-download.test.ts (4 tests) 15ms
+ ✓ app/pricing/first-payment.test.ts (3 tests) 357ms
+     ✓ a discount code, where nothing else does  348ms
+ ✓ lib/marketing/result.test.ts (4 tests) 4ms
+ ✓ components/home/made-model.test.ts (5 tests) 4ms
+ ✓ lib/ladder/share-render.test.ts (3 tests) 37ms
+ ✓ lib/voice/lang.test.ts (6 tests) 4ms
+stderr | lib/live/visitors.test.ts > liveVisitors > reports a failed read as unavailable, never as zero people
+{"event":"live_visitors_failed","account_id":"acc-1","error_name":"Error","error_message":"google said no"}
+
+ ✓ lib/live/visitors.test.ts (4 tests) 5ms
+ ✓ components/download/download-buttons.test.ts (3 tests) 71ms
+ ✓ components/chat/rows-draft.test.ts (2 tests) 29ms
+ ✓ lib/proposals/readable.test.ts (3 tests) 4ms
+ ✓ components/connections/read-file.test.ts (3 tests) 3ms
+ ✓ lib/execution/consent-word.test.ts (3 tests) 4ms
+ ✓ lib/execution/pause.test.ts (2 tests) 3ms
+ ✓ components/brand/lex-face.test.ts (4 tests) 4ms
+ ✓ components/ui/Tabs.test.ts (3 tests) 4ms
+ ✓ components/connections/guide/slide.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator
+AssertionError: expected [ …(28) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "components/intake/record.ts:396 gapWord(fact.status)",
++   "components/proposals/queue-model.ts:119 moneyText(v.amount_minor, v.currency)",
++   "components/proposals/queue-model.ts:191 signedMoney(low)",
++   "components/proposals/queue-model.ts:191 signedMoney(high)",
++   "lib/cash/model.ts:366 moneyText(Math.abs(whole) * unit, currency)",
++   "lib/cash/words.ts:27 num(x * 100, 1)",
++   "lib/charts/model.ts:446 moneyText(Math.round(minor), currency)",
++   "components/connections/BookingsImportSection.tsx:157 num(m.value, 1)",
++   "components/studio/studio-view.ts:95 dayText(iso)",
++   "components/patterns/patterns-view.ts:57 dayMoney(minor, currency)",
++   "components/patterns/patterns-view.ts:258 shortDate(day)",
++   "lib/profile/gap-words.ts:37 gapBuysText(priority, count)",
++   "components/reviews/reviews-view.ts:169 setupSteps()",
++   "components/simulate/PricingScreen.tsx:81 num(points, 1)",
++   "components/simulate/pricing-view.ts:34 num(share * 100, 1)",
++   "components/simulate/view.ts:194 orderValueInput(x.aov, UNSAID)",
++   "lib/ads/guard.ts:220 format(money(amount, currency))",
++   "lib/simulate/model.ts:491 num(x * 100, 1)",
++   "lib/simulate/pricing.ts:261 num(x * 100, d)",
++   "lib/simulate/pricing.ts:271 num(v, d)",
++   "lib/simulate/words.ts:64 num(points, 1)",
++   "lib/site/audit/findings.ts:235 format(aov)",
++   "lib/site/audit/findings.ts:291 speedFormula(inputs, figures.currency)",
++   "lib/site/audit/findings.ts:291 speedFormula(inputs, figures.currency)",
++   "lib/site/audit/findings.ts:294 speedAssumed()",
++   "lib/site/audit/findings.ts:294 speedAssumed()",
++   "components/charts/StockHistoryChart.tsx:26 dayMoney(minor, currency)",
++   "components/team/TeamScreen.tsx:67 dayText(day)",
++ ]
+
+ ❯ lib/i18n/browser-english.test.ts:115:20
+    113|
+    114|   it("a screen always hands a helper its translator", () => {
+    115|     expect(silent).toEqual([]);
+       |                    ^
+    116|     expect(atOnce).toEqual([]);
+    117|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  lib/i18n/browser-english.test.ts > English in the browser > customersWords is as the catalogue has it
+ FAIL  lib/i18n/browser-english.test.ts > English in the browser > pipeline.stageInline is as the catalogue has it
+ FAIL  lib/i18n/browser-english.test.ts > English in the browser > supportWords is as the catalogue has it
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/i18n/browser-english.test.ts:127:94
+    125|     expect(existsSync(file)).toBe(true);
+    126|     expect(JSON.parse(readFileSync(file, "utf8"))).toEqual(englishPart…
+    127|     expect(files.some((f) => readFileSync(f, "utf8").includes(`i18n/en…
+       |                                                                                              ^
+    128|       true,
+    129|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 82 passed (83)
+      Tests  4 failed | 1014 passed (1018)
+   Start at  15:47:12
+   Duration  108.50s (transform 5.74s, setup 0ms, import 44.58s, tests 55.38s, environment 8ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator,line=115,column=20::AssertionError: expected [ …(28) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "components/intake/record.ts:396 gapWord(fact.status)",%0A+   "components/proposals/queue-model.ts:119 moneyText(v.amount_minor, v.currency)",%0A+   "components/proposals/queue-model.ts:191 signedMoney(low)",%0A+   "components/proposals/queue-model.ts:191 signedMoney(high)",%0A+   "lib/cash/model.ts:366 moneyText(Math.abs(whole) * unit, currency)",%0A+   "lib/cash/words.ts:27 num(x * 100, 1)",%0A+   "lib/charts/model.ts:446 moneyText(Math.round(minor), currency)",%0A+   "components/connections/BookingsImportSection.tsx:157 num(m.value, 1)",%0A+   "components/studio/studio-view.ts:95 dayText(iso)",%0A+   "components/patterns/patterns-view.ts:57 dayMoney(minor, currency)",%0A+   "components/patterns/patterns-view.ts:258 shortDate(day)",%0A+   "lib/profile/gap-words.ts:37 gapBuysText(priority, count)",%0A+   "components/reviews/reviews-view.ts:169 setupSteps()",%0A+   "components/simulate/PricingScreen.tsx:81 num(points, 1)",%0A+   "components/simulate/pricing-view.ts:34 num(share * 100, 1)",%0A+   "components/simulate/view.ts:194 orderValueInput(x.aov, UNSAID)",%0A+   "lib/ads/guard.ts:220 format(money(amount, currency))",%0A+   "lib/simulate/model.ts:491 num(x * 100, 1)",%0A+   "lib/simulate/pricing.ts:261 num(x * 100, d)",%0A+   "lib/simulate/pricing.ts:271 num(v, d)",%0A+   "lib/simulate/words.ts:64 num(points, 1)",%0A+   "lib/site/audit/findings.ts:235 format(aov)",%0A+   "lib/site/audit/findings.ts:291 speedFormula(inputs, figures.currency)",%0A+   "lib/site/audit/findings.ts:291 speedFormula(inputs, figures.currency)",%0A+   "lib/site/audit/findings.ts:294 speedAssumed()",%0A+   "lib/site/audit/findings.ts:294 speedAssumed()",%0A+   "components/charts/StockHistoryChart.tsx:26 dayMoney(minor, currency)",%0A+   "components/team/TeamScreen.tsx:67 dayText(day)",%0A+ ]%0A%0A ❯ lib/i18n/browser-english.test.ts:115:20%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > customersWords is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > pipeline.stageInline is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > supportWords is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94%0A%0A

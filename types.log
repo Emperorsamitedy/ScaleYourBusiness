@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/simulate/view.ts(194,30): error TS2345: Argument of type 'SimText' is not assignable to parameter of type '"aov" | "aovEach" | undefined'.

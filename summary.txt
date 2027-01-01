@@ -1,0 +1,32 @@
+a48e490b116acc6a30aa201784ea8901e68a094e
+FAILED 10
+FAILED build
+FAILED types
+ok 1
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok lint
+=== 10
+216:KeyError: 'id'
+359: FAIL  lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator
+360:AssertionError: expected [ …(28) ] to deeply equal []
+407: FAIL  lib/i18n/browser-english.test.ts > English in the browser > customersWords is as the catalogue has it
+408: FAIL  lib/i18n/browser-english.test.ts > English in the browser > pipeline.stageInline is as the catalogue has it
+409: FAIL  lib/i18n/browser-english.test.ts > English in the browser > supportWords is as the catalogue has it
+410:AssertionError: expected false to be true // Object.is equality
+429: Test Files  1 failed | 82 passed (83)
+430:      Tests  4 failed | 1014 passed (1018)
+435:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > a screen always hands a helper its translator,line=115,column=20::AssertionError: expected [ …(28) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "components/intake/record.ts:396 gapWord(fact.status)",%0A+
+437:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > customersWords is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94%0A%0A
+439:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > pipeline.stageInline is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94
+441:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/browser-english.test.ts,title=lib/i18n/browser-english.test.ts > English in the browser > supportWords is as the catalogue has it,line=127,column=94::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/i18n/browser-english.test.ts:127:94%0A%0A
+=== build
+26:components/simulate/view.ts(194,30): error TS2345: Argument of type 'SimText' is not assignable to parameter of type '"aov" | "aovEach" | undefined'.
+=== types
+6:components/simulate/view.ts(194,30): error TS2345: Argument of type 'SimText' is not assignable to parameter of type '"aov" | "aovEach" | undefined'.
