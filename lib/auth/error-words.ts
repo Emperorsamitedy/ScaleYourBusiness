@@ -7,9 +7,13 @@
 // reader's language, a provider's name kept; anything else prints as sent.
 // Pure and safe in the browser.
 
+import { knowEnglish } from "../i18n/english";
+import authWords from "../i18n/english/authWords.json";
 import type { AppLocale } from "../i18n/locales";
 import { readStored } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
+
+knowEnglish(authWords);
 
 /** A sign-in refusal in `locale`, given a translator over "authWords". */
 export function authErrorWords(text: string, tr: Tr, locale: AppLocale): string {

@@ -1,0 +1,14 @@
+{
+  "reportWords": {
+    "gap": {
+      "core": "part of the core set: the diagnosis will not run without it",
+      "coreOpens": "part of the core set: the diagnosis will not run without it and opens {count, plural, one {# follow-up} other {# follow-ups}}",
+      "important": "sharpens the findings that touch it",
+      "importantOpens": "sharpens the findings that touch it and opens {count, plural, one {# follow-up} other {# follow-ups}}",
+      "deep": "adds precision once the core picture exists",
+      "deepOpens": "adds precision once the core picture exists and opens {count, plural, one {# follow-up} other {# follow-ups}}",
+      "context": "context, when you feel like it",
+      "contextOpens": "context, when you feel like it and opens {count, plural, one {# follow-up} other {# follow-ups}}"
+    }
+  }
+}

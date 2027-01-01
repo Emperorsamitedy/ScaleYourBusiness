@@ -192,9 +192,12 @@ const PRICE_KEY: Readonly<Record<string, string>> = {
   "booking_revenue.daily": "bookingRevenue",
 };
 
+/** A month needs no words of ours. */
+const nothing = () => "";
+
 /** A month's tick: "Oct" in English, the language's own short month elsewhere. */
 function monthTick(c: Candle, locale: AppLocale): string {
-  if (locale === "en") return periodLabel(c, "month").slice(0, 3);
+  if (locale === "en") return periodLabel(c, "month", "en", nothing).slice(0, 3);
   return new Intl.DateTimeFormat(intlTag(locale), { month: "short", timeZone: "UTC" }).format(
     new Date(`${c.start}T00:00:00Z`),
   );
