@@ -1,0 +1,14 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+Error [ReferenceError]: __name is not defined
+    at evaluate (evaluate at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/light.mts:1:846, <anonymous>:0:92)
+    at ExecutionContext.#evaluate (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/ExecutionContext.ts:484:13)
+    at async ExecutionContext.evaluate (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/ExecutionContext.ts:321:12)
+    at async IsolatedWorld.evaluate (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/IsolatedWorld.ts:207:12)
+    at async CdpFrame.evaluate (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/api/Frame.ts:512:12)
+    at async CdpPage.evaluate (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/api/Page.ts:2638:12)
+    at async <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/light.mts:6:13)
+
+Node.js v22.24.0
