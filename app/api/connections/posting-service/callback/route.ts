@@ -40,6 +40,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       state: q.get(STATE_PARAM),
       error: q.get("error"),
       missing_permissions: q.get("missing_permissions"),
+      platform_error: q.get("platform_error"),
     },
     // Write access is the owner's own consent (rule 13). Anyone else's return
     // still spends the press, and what they signed in is taken off the service.

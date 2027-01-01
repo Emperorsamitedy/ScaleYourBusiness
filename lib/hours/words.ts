@@ -8,9 +8,13 @@
 // over as they are. Anything else prints as written. Pure and safe in the
 // browser.
 
+import { knowEnglish } from "../i18n/english";
+import hoursWords from "../i18n/english/hoursWords.json";
 import type { AppLocale } from "../i18n/locales";
 import { readStored } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
+
+knowEnglish(hoursWords);
 
 /** A coverage or limit line in `locale`, given a translator over "hoursWords". */
 export function hoursLineWords(text: string, tr: Tr, locale: AppLocale): string {

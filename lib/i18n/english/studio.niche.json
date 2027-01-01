@@ -1,0 +1,45 @@
+{
+  "studio": {
+    "niche": {
+      "label": "Longest-running ads in your trade",
+      "notSetUpNote": "Ads from your trade can’t be read here yet. You don’t need them to get video ideas.",
+      "blockedNote": "{why} This is the last read.",
+      "termsLabel": "Search words, two at most",
+      "termsPlaceholder": "e.g. handmade mug, pottery class",
+      "reading": "Reading…",
+      "readAgain": "Search again",
+      "readLibrary": "Find ads",
+      "searches": "I look for these words in the ads themselves, so type them in the ads’ language. I also look for the competitors you listed.",
+      "searchesNamed": "I look for these words in the ads themselves, so type them in the ads’ language. I also look for the competitors you listed ({names}).",
+      "freshFrom": "You can read again from {when}.",
+      "noAds": "I read Meta's Ad Library on {day} for {terms} and found nothing that reached {country}. Try other words.",
+      "yourCompetitors": "your competitors",
+      "yourCountry": "your country",
+      "notReadCopy": "I look in Meta’s public Ad Library for the ads that businesses like yours have run the longest.",
+      "lastTry": "Last try, {day}: {reason}.",
+      "ranked": "By running time, not results · read {days, plural, =0 {today} one {# day ago} other {# days ago}}, {day}",
+      "searched": "Searched for {terms}, ads that reached {country}. {ads, plural, one {# ad} other {# ads}} read in {requests, plural, one {# request} other {# requests}} from Meta’s public Ad Library. Openings, offers and calls to action are picked out automatically, and left blank when none was found.",
+      "quotedTerm": "“{term}”",
+      "competitorsOnly": "your competitors only",
+      "caveat": {
+        "proxy": "Meta's Ad Library shows no results for ordinary business ads: no spend, no reach, no sales. I rank by how long an ad has run and how many versions its business keeps live. Advertisers rarely keep paying for an ad that doesn't work, but it is a proxy, not a measurement.",
+        "coverage": "It covers ads that reached the EU or the UK. A business's ads elsewhere are not in it.",
+        "format": "Format is as far as the Library's fields tell: video or image from the search, and several headlines meaning several cards or versions."
+      },
+      "why": {
+        "country": "I don't know which country the business is in, and Meta's Ad Library only shows ordinary business ads that reached the EU or the UK. Add your country to your fact sheet and I can look.",
+        "outside": "Meta's Ad Library only shows ordinary business ads that reached the EU or the UK. Outside them it shows political and issue ads only, so there is nothing about your niche for me to read.",
+        "nothing": "I have nothing to search for yet: type a word your niche's ads would use, or list a competitor.",
+        "cooldown": "I read the Ad Library for you within the last day; a fresh read is allowed once a day.",
+        "running": "A read of the Ad Library for this business is already running.",
+        "unreadable": "Meta's Ad Library could not be read",
+        "unreachable": "Meta's Ad Library could not be reached",
+        "busy": "Meta's Ad Library is busy or unavailable. Try again later",
+        "refused": "Meta's Ad Library refused the search (status {status})",
+        "accessOld": "Meta didn't accept ScaleX's access to the Ad Library. It may have expired: make a new one",
+        "accessRefused": "Meta refused ScaleX's access to the Ad Library. The account behind it must have confirmed its identity with Meta",
+        "used": "this read's {count} requests are used"
+      }
+    }
+  }
+}

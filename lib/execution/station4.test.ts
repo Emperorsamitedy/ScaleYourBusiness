@@ -194,6 +194,26 @@ describe("station 4 — acts within the owner's limits, reports after", () => {
     });
   });
 
+  it("a TikTok post through the posting service always waits for a person who saw it", async () => {
+    const s = await atStation4();
+    const capability = "tiktok_service";
+    await db
+      .insert(capabilityStations)
+      .values({ profile_id: s.profile_id, capability, station: 4 });
+    await setCaps({ profileId: s.profile_id, capability, caps: CAPS, by: null });
+    const p = await pending(s.profile_id);
+    await expect(
+      executeProposal({
+        proposalId: p.id,
+        provider: { ...fixtureExecutor, id: capability },
+        op: "set_value",
+        params: { key: "k", value: "v" },
+        sleep: async () => undefined,
+      }),
+    ).rejects.toMatchObject({ code: "not_approved" });
+    expect(fixtureExecuteCalls()).toBe(0);
+  });
+
   it("without caps, station 4 acts on nothing", async () => {
     const s = await atStation4();
     await db.delete(capabilityCaps).where(eq(capabilityCaps.profile_id, s.profile_id));

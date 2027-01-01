@@ -1,0 +1,54 @@
+name: Look
+on:
+  push:
+    branches: ["look-*"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: syb, POSTGRES_PASSWORD: syb_ci, POSTGRES_DB: syb }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U syb -d syb" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+      CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      COOKIE_SECRET: test-secret-for-tests-only-0123456789abcdef
+      APP_URL: http://app.localhost:3361
+      INTERVIEWER_MODE: deterministic
+      ZERNIO_API_KEY: made-up-key-for-pictures
+      POSTING_SERVICE_OPEN_TO: everyone
+      GOOGLE_CLIENT_ID: made-up-for-pictures
+      GOOGLE_CLIENT_SECRET: made-up-for-pictures
+      GOOGLE_BUSINESS_API_APPROVED: "yes"
+      GOOGLE_BUSINESS_REDIRECT_URI: http://app.localhost:3361/api/connections/google-business/callback
+      TIKTOK_REDIRECT_URI: http://app.localhost:3361/api/connections/tiktok-posting/callback
+      TIKTOK_CLIENT_KEY: made-up-for-pictures
+      TIKTOK_CLIENT_SECRET: made-up-for-pictures
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts && npm i --no-save --ignore-scripts puppeteer-core
+      - run: |
+          mkdir -p .look/out; set -o pipefail
+          { npm run db:migrate && npm run -s db:seed && npm run -s db:seed-demo; } 2>&1 | tee .look/out/seed.txt
+      - run: |
+          set -o pipefail
+          sed -i 's/^const nextConfig. NextConfig = {/&\n  typescript:{ignoreBuildErrors:true},/' next.config.ts && npm run build 2>&1 | tee build.log
+      - run: |
+          (npx next start -p 3361 > start.log 2>&1 &) ; sleep 6
+          npm run -s db:seed-demo -- --link > link.txt || true
+          npx tsx .look/light.mts 2>&1 | tee .look/out/run.txt
+      - if: always()
+        run: |
+          mkdir -p .look/out; grep -v "^$" start.log | tail -60 > .look/out/start.txt || true; grep -v '^$' build.log | tail -400 > .look/out/build.txt || true
+          cp -r .look/out /tmp/out && cd /tmp/out && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b x && git add -A
+          git -c user.name=look -c user.email=look@users.noreply.github.com commit -qm "pictures"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/pics-${GITHUB_REF_NAME#look-}

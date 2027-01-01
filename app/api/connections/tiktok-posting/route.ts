@@ -22,7 +22,9 @@ import {
   toPublicExecutionConnection,
 } from "../../../../lib/execution/connections";
 import { TIKTOK_PROVIDER, parseTikTokCredential } from "../../../../lib/execution/providers/tiktok";
+import { postsHeld } from "../../../../lib/execution/outlook";
 import { EXECUTION_SCOPE_REGISTRY } from "../../../../lib/execution/scopes";
+import { requestLocale } from "../../../../lib/i18n/server";
 import {
   TIKTOK_ACCESS_WORDS,
   TIKTOK_NEEDS,
@@ -70,6 +72,15 @@ export async function GET(): Promise<NextResponse> {
     return NextResponse.json({
       label: spec.label,
       configured,
+      // TASKS-TEDI 182: why approved posts aren't sent there today, or null when they go out.
+      held: await postsHeld(
+        {
+          profileId: access.profile_id,
+          accountId: session.account_id,
+          capability: TIKTOK_PROVIDER,
+        },
+        await requestLocale(),
+      ),
       not_set_up: configured ? null : TIKTOK_NOT_SET_UP,
       audited: audit === "audited",
       access_words: TIKTOK_ACCESS_WORDS[audit],

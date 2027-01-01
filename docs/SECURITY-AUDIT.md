@@ -292,6 +292,21 @@ The access model, and how it is held.
 - **The decision log records who:** a nullable `user_id` on `decision_log` (no foreign key, like `profile_id`) is filled on approvals, declines, change requests, reply and campaign approvals, chat confirmations, report links and every team kind. Team entries hash ids, a role and a time; no email or token is ever logged or hashed.
 - **Isolation tests** (`app/api/isolation.test.ts`): structurally, every route under `app/api` goes through the door or is a listed public route with its own credential, and no route chooses its business from a request field (only `auth/switch`, which checks the email). With real requests (the real door, only `next/headers`' cookie jar stood in), business A's session holding B's validly signed cookie opens nothing (profile, team, menu); A can't decide B's proposal, remove, re-role or un-invite B's people, or switch into B; a viewer's approve is a 403 with its reason; a manager approves (logged with their user id) but can't connect; a viewer can stop but not resume; a removed member's session opens nothing.
 
+## Added 2027-01-01 — Instagram, Facebook and TikTok through a posting service (TASKS-TEDI 144, 182)
+
+A new company handles customer data: Zernio (ZERNIO SOFTWARE SL, Spain). `specs/posting-service-v1.md` has the facts and where each was read.
+
+- **What goes out:** an id for the business (the account's uuid, no name or email), the text of each approved post and the public address of its picture or video. Nothing goes before an owner presses Connect, and no post goes before its recorded approval.
+- **What it holds:** the access Instagram, Facebook or TikTok gives it, the account's name and id, the posts and their figures. ScaleX holds ids only, sealed under `CONNECTOR_KEY`, never the platform's token.
+- **What comes back:** how the sign-in ended, the account's name and id, each post's link and its figures.
+- **The key:** one, `ZERNIO_API_KEY`, for every business. Server only, never in an answer or a log line. Whoever holds it can post to every connected account, so a leak means a new key at Zernio at once.
+- **The fence:** one client with a fixed list of requests (`POSTING_SERVICE_REQUESTS`); a test fails when another is added. Each business has its own profile there, and an account in another profile is refused.
+- **The sign-in:** owner only, same-origin, the typed word, a signed state that works once, tied to the person, the business and the browser. What was connected is asked of the service, never read from the address.
+- **Ending it:** Disconnect stops posting at once and removes the account at Zernio; the daily job asks again until that is confirmed. Zernio keeps its record of finished posts and their media, with no end date.
+- **Who sees it:** marked test stores, or everyone with `POSTING_SERVICE_OPEN_TO=everyone`. That opens connecting only. The approval, the stop, `SESSION_D_REAL_WRITES`, the watch, the first month and the Trust Ladder are unchanged.
+- **Said to people:** `/privacy` names Zernio, what it gets and how to end it. The rest of the privacy notice and the terms are still to be supplied.
+- **Not verified:** whether Zernio encrypts Meta's and TikTok's tokens when stored. Its privacy policy names other platforms' tokens.
+
 ## Checked and sound
 
 - **Encryption at rest:** AES-256-GCM with a fresh IV every time, and a strict key length.

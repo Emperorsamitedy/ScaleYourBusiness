@@ -1,0 +1,43 @@
+{
+  "authWords": {
+    "error": {
+      "emailNeeded": "an email address is needed",
+      "emailNotSent": "I couldn't send the sign-in email just now. Try again in a minute.",
+      "wrong": "something went wrong on our side",
+      "wrongEmailWorks": "something went wrong on our side: the email link still works",
+      "linkInvalid": "that sign-in link is no longer valid",
+      "signInInvalid": "that sign-in is no longer valid",
+      "accountFailed": "could not create the account",
+      "malformedToken": "the provider returned a malformed token",
+      "noEmail": "{provider} didn't share an email address: use the email link instead",
+      "unverified": "{provider} reports that address as unverified: use the email link instead",
+      "notVerified": "{provider} sign-in couldn't be verified ({why}): use the email link instead",
+      "failed": "{provider} sign-in failed: try again or use the email link",
+      "notConnected": "that sign-in isn't connected yet. Your email works today.",
+      "notConnectedNamed": "{provider} sign-in isn't connected yet. Your email below works today.",
+      "expired": "that sign-in attempt expired: try again",
+      "notEmail": "that doesn't look like an email address",
+      "noProfile": "no such profile",
+      "linkNotValid": "this link isn't valid",
+      "linkExpired": "this link has expired or is no longer valid",
+      "noBusiness": "no such business",
+      "chooseAgain": "choose the business again on our page",
+      "addOnPage": "add the business on our page",
+      "signInFirst": "sign in first",
+      "codeWrong": "that code isn't right, or it has expired: check it, or use the link in the email",
+      "codeTooMany": "too many codes tried for that address: use the link in the email, or try again later",
+      "tooManyLinks": "too many sign-in links requested for that address: try again later",
+      "tooManyNetwork": "too many sign-in requests from this network: try again later",
+      "inviteClosed": "that invite is no longer open: ask for a new one",
+      "inviteOther": "This invite is for {invited}, and you're signed in as {signedIn}. Sign out first, then open the invite again.",
+      "joinFailed": "could not join just now"
+    },
+    "why": {
+      "otherApp": "issued for another app",
+      "issuer": "wrong issuer",
+      "emailUnverified": "email not verified",
+      "orgEmail": "the organisation's email isn't verified as its own",
+      "unknown": "unknown provider"
+    }
+  }
+}

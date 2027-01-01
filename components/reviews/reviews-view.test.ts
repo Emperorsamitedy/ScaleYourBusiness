@@ -12,7 +12,7 @@ import type { ReviewItem } from "../../lib/review-desk/view";
 import { PLATFORM_LABELS } from "../../lib/reviews/parse";
 import {
   GOOGLE_NEED_KEYS,
-  SETUP_STEPS,
+  setupSteps,
   asideLine,
   dayLabel,
   gmailConfirmationLine,
@@ -111,12 +111,12 @@ describe("the list's words", () => {
     );
   });
   it("setup steps exist for Google and Trustpilot, in plain words", () => {
-    expect(SETUP_STEPS.map((s) => s.platform)).toEqual(["Google", "Trustpilot"]);
-    for (const s of SETUP_STEPS) {
+    expect(setupSteps().map((s) => s.platform)).toEqual(["Google", "Trustpilot"]);
+    for (const s of setupSteps()) {
       for (const step of s.steps) expect(step).not.toMatch(/MX|webhook|API|DNS/);
     }
     // Review 2026-10-30: Gmail's confirmation step is spelled out.
-    expect(SETUP_STEPS[0]!.steps.join(" ")).toMatch(/Gmail sends a confirmation code/);
+    expect(setupSteps()[0]!.steps.join(" ")).toMatch(/Gmail sends a confirmation code/);
   });
 
   it("Gmail's confirmation, said plainly; nothing when none came", () => {

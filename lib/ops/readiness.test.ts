@@ -1003,6 +1003,26 @@ describe("the posting service (TASKS-TEDI 144)", () => {
     expect(status(GOOD, "ZERNIO_API_KEY")).toBe("off");
   });
 
+  it("says who it is open to, for the three platforms, and that a third account needs a card", () => {
+    const says = (open?: string) =>
+      find(
+        { ...GOOD, ZERNIO_API_KEY: "k", ...(open ? { POSTING_SERVICE_OPEN_TO: open } : {}) },
+        "ZERNIO_API_KEY",
+      ).says;
+    expect(says("everyone")).toContain("open to everyone");
+    expect(says("everyone")).not.toContain("test stores");
+    // Anything but the one word reads as closed.
+    for (const closed of [says(), says("yes")]) {
+      expect(closed).toContain("marked test stores only");
+      expect(closed).toContain("POSTING_SERVICE_OPEN_TO=everyone");
+    }
+    for (const said of [says(), says("everyone")]) {
+      expect(said).toMatch(/Instagram, a Facebook Page and TikTok/);
+      expect(said).toMatch(/payment card before a third/);
+    }
+    expect(find(GOOD, "ZERNIO_API_KEY").says).not.toMatch(/payment card/);
+  });
+
   it("what it refused for ScaleX's own side is there until a sign-in works, and nothing otherwise", () => {
     const facts: ReadinessFacts = {
       ...FACTS,
