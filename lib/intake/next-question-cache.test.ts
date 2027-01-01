@@ -51,10 +51,31 @@ afterAll(async () => {
 });
 
 describe("reading the intake state does not re-run the interviewer", () => {
+  it("doesn't consult it before the first answer: there is nothing to follow from, and anyone can open one", async () => {
+    const s = await freshSession();
+    expect((await getIntakeState(s.account_id, s.profile_id)).question?.id).toBe("1.1");
+    await getIntakeState(s.account_id, s.profile_id);
+    expect(pickNextQuestion).not.toHaveBeenCalled();
+  });
+
+  it("keeps the pick while a question opened by its link is on the screen", async () => {
+    const s = await freshSession();
+    await submitAnswer(s.account_id, s.profile_id, "1.1", { kind: "value", wire: "Cache Guard" });
+    const own = (await getIntakeState(s.account_id, s.profile_id)).question!.id;
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    // Each reload of such a link reads the interview without it first, then with it.
+    for (let i = 0; i < 3; i += 1) {
+      expect((await getIntakeState(s.account_id, s.profile_id)).question?.id).toBe(own);
+      const opened = await getIntakeState(s.account_id, s.profile_id, "5.3f");
+      expect(opened.question?.id).toBe("5.3f");
+    }
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+  });
+
   it("consults the interviewer once, then serves repeat reads from the stored pick", async () => {
     const s = await freshSession();
 
-    await getIntakeState(s.account_id, s.profile_id);
+    await submitAnswer(s.account_id, s.profile_id, "1.1", { kind: "value", wire: "Cache Guard" });
     expect(pickNextQuestion).toHaveBeenCalledTimes(1);
 
     // A refresh, a poll, a second tab. None of these are new information.
@@ -68,17 +89,17 @@ describe("reading the intake state does not re-run the interviewer", () => {
     const s = await freshSession();
 
     const first = await getIntakeState(s.account_id, s.profile_id);
-    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    expect(pickNextQuestion).not.toHaveBeenCalled();
     const asked = first.question?.id;
     expect(asked).toBeTruthy();
 
-    // submitAnswer returns fresh state, which is one legitimate re-pick.
+    // submitAnswer returns fresh state, which is one legitimate pick.
     await submitAnswer(s.account_id, s.profile_id, asked as string, {
       kind: "value",
       wire: "Cache Guard Co",
     });
     const afterAnswer = pickNextQuestion.mock.calls.length;
-    expect(afterAnswer).toBe(2);
+    expect(afterAnswer).toBe(1);
 
     // ...and reads after it are free again.
     await getIntakeState(s.account_id, s.profile_id);

@@ -32,8 +32,14 @@ const { isoDateTime } = await import("../core/iso");
 const { writeField } = await import("../profile/field-store");
 const { applicableQuestions } = await import("../resolver/applicability");
 const { INTAKE_COOKIE, signProfileCookie } = await import("../auth/access");
-const { bootstrapIntake, getIntakeState, parseAgain, submitAnswer, submitEntities } =
-  await import("./service");
+const {
+  bootstrapIntake,
+  getIntakeState,
+  parseAgain,
+  submitAnswer,
+  submitEntities,
+  wakeInterviewer,
+} = await import("./service");
 const { GET, PUT } = await import("../../app/api/intake/route");
 
 const created: { account_id: string; profile_id: string }[] = [];
@@ -43,6 +49,7 @@ beforeAll(async () => {
 });
 beforeEach(() => {
   vi.stubEnv("INTERVIEWER_MODE", "llm");
+  wakeInterviewer();
   pickNextQuestion.mockReset();
   pickNextQuestion.mockResolvedValue(null);
 });
@@ -84,6 +91,53 @@ async function finished() {
   const open = new Set((await applicableQuestions(s.profile_id)).map((q) => q.id));
   return { ...s, gaps: gaps.filter((g) => open.has(g.id)) };
 }
+
+/** An interview with one answer given: from there the interviewer picks. */
+async function begun() {
+  const s = await bootstrapIntake();
+  created.push(s);
+  const at = isoDateTime(new Date().toISOString());
+  await writeField(
+    s.profile_id,
+    createField<unknown>({
+      id: fieldId("identity.trading_name"),
+      value: "Fernhill Ceramics",
+      status: "answered",
+      confidence: 0.75,
+      source: { kind: "owner_input" },
+      observed_at: at,
+      recorded_at: at,
+    }),
+  );
+  return s;
+}
+
+describe("when the interviewer can't be reached", () => {
+  it("asks the next question on the list, says so in the log, and doesn't call again for it", async () => {
+    const s = await begun();
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    pickNextQuestion.mockRejectedValue(new Error("Request timed out."));
+    const state = await getIntakeState(s.account_id, s.profile_id);
+    expect(state.done).toBe(false);
+    expect(state.question).not.toBeNull();
+    // Somebody waits at the screen: one call, and not for long.
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    expect(pickNextQuestion.mock.calls[0]![0].patience_ms).toBeLessThanOrEqual(15_000);
+    expect(logged.mock.calls.flat().join()).toContain("interviewer_unavailable");
+    logged.mockRestore();
+    const again = await getIntakeState(s.account_id, s.profile_id);
+    expect(again.question!.id).toBe(state.question!.id);
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    // Nobody waits on a model that just failed somebody else; a minute later it is asked again.
+    const other = await begun();
+    expect((await getIntakeState(other.account_id, other.profile_id)).question).not.toBeNull();
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    wakeInterviewer();
+    const third = await begun();
+    await getIntakeState(third.account_id, third.profile_id);
+    expect(pickNextQuestion).toHaveBeenCalledTimes(2);
+  });
+});
 
 describe("the finished card", () => {
   it('counts answers, skips and "I don\'t know"s apart, and asks none of them by itself', async () => {

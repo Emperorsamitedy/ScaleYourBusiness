@@ -400,6 +400,13 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
     instructions were rewritten and tried in three rounds on the same facts, judged without saying which was which: one
     idea now takes its form from the market, and ScaleX is told that no two may share a joke and that nothing of the
     product may be made up
+  - 1 January 2027: "Use this" builds the next video ideas on that item. Before, it filled the trend form, which needs
+    a first day that most pages don't give
+- [x] #tedi, 1 January 2027, two small ones on /ops
+  - The team's own test shops are marked as test stores (seen on both shops' own pages)
+  - `INTERVIEWER_MODE=llm`: before it was switched on, a failed or slow model call was made unable to stop an
+    interview, a question opened by its link no longer pays for a new pick on each reload, and picks are capped for
+    each business and for everyone (`interviewersPick`, `lib/intake/service.ts`)
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## The testers' list of 30 December (read 31 December 2026)
@@ -436,8 +443,7 @@ What was wrong, the words and the layout first. Ticked when done:
       and report; the next question is picked from the answers where `INTERVIEWER_MODE=llm` is set)
 - [x] 176. The website check shows a picture of the buttons it means (2027-01-01: cut out of Google's own answer,
       `lib/site/audit/pictures.ts`; not seen on a live answer yet)
-- [ ] 177. The website check opens the cart and the checkout: NOT YET (Samuel, 2027-01-01: "dont build the cart part
-      yet"). Rule 30 says the check never acts like a buyer, so it waits for a yes
+- [ ] 177. The website check opens the cart and the checkout: NEEDS A DECISION, rule 30 says it never acts like a buyer
 - [x] 178. The bell as a small History, and in History what needs them one by one (2027-01-01: `lib/trust/latest.ts`,
       `components/trust/NeedsNow.tsx`)
 - [x] 179. Simulations say what to do first, the numbers behind a press, and look for the most profit (2027-01-01:
@@ -447,9 +453,7 @@ What was wrong, the words and the layout first. Ticked when done:
 - [x] 181. The discount code on a plan too, not only on the report (2027-01-01; `lib/billing/subscribe.ts`, D111).
       Three things in its way went with it: the plan's payment page named its ways to pay, which Stripe refuses since
       September 2026; the paid diagnosis never came off the first month ("eur" against "EUR"); and a plan only
-      companies can have said "try again" instead of why. Opened on Stripe's real test page the same day: the code field
-      is there. Left without paying, "Plan and billing" showed the plan as chosen; now it says there is none
-      (`liveSubscriptionOf`). Still to try there: paying a plan with a code
+      companies can have said "try again" instead of why. Not tried on the real Stripe yet: one of them has to press it
 
 ## Waiting on them
 

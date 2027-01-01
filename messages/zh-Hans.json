@@ -8594,6 +8594,8 @@
       "inLibrary": "在广告资料库中"
     },
     "brief": {
+      "builtOn": "基于：{name}。",
+      "builtOff": "移除",
       "label": "创意简报",
       "earlier": "之前的简报：",
       "campaignLabel": "用您的话说说主题",

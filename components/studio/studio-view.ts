@@ -114,6 +114,22 @@ export function movingGroups(
     .filter((g) => g.items.length > 0);
 }
 
+/**
+ * What "Use this" was pressed on, as the list has it now: a newer read gives the
+ * same thing another id. Null when the list no longer has it, or it fades.
+ */
+export function stillMoving(
+  items: readonly MarketSeen[],
+  picked: Pick<MarketSeen, "id" | "name"> | null,
+): MarketSeen | null {
+  if (!picked) return null;
+  const left = items.filter((i) => i.direction !== "fading");
+  const name = picked.name.toLowerCase();
+  return (
+    left.find((i) => i.id === picked.id) ?? left.find((i) => i.name.toLowerCase() === name) ?? null
+  );
+}
+
 /** The one sentence over the list: nothing looked for, nothing found, nothing new, nothing for the trade, or what it is. */
 export function movingNote(
   m: Pick<MarketMovingView, "read_at" | "items" | "nothing_new">,
