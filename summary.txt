@@ -1,0 +1,33 @@
+f64a5130641d000c539c1aa269b71c90b7a4691b
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 295 passed (296)
+      Tests  1 failed | 3666 passed | 31 skipped (3698)
+=== tests
+1431:{"event":"post_readback","account_id":"bc810413-2228-4331-ab73-29a24f09210a","connection_id":"a885a742-f793-4ad0-9847-d480293b46bc","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":7,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expir
+5402:{"event":"post_readback","account_id":"89054ca5-d3f6-49e9-b26d-c0c7d996488d","connection_id":"5d0b6da3-5af0-4c14-b886-cfd5036acec2","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":12,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+5409:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5423:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5437:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5453:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5467:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5483:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5497:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5511:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5525:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5541:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5555:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5569:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5585:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+5602: ❯ lib/research/social-check.test.ts (18 tests | 1 failed) 541ms
+6050:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+6131:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+6304: FAIL  lib/research/social-check.test.ts > a profile the posting service holds (TASKS-TEDI 144) > isn't said to need connecting: it is connected, for posting
+6305:AssertionError: tiktok: expected undefined to be true // Object.is equality
+6307:- Expected:
+6310:+ Received:
+6313: ❯ lib/research/social-check.test.ts:120:39
+6330:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/research/social-check.test.ts,title=lib/research/social-check.test.ts > a profile the posting service holds (TASKS-TEDI 144) > isn't said to need connecting%3A it is connected%2C for posting,line=120,column=39::AssertionErro
