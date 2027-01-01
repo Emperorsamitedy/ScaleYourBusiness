@@ -423,6 +423,7 @@ describe("what other parts take from it", () => {
     expect(line).toMatchObject({ name: "Coach POV" });
     expect(marketLine(line!)).toMatch(/^rising, read 2037-03-02: /i);
     expect(await marketForBrief(b.profile_id, later(14.1))).toEqual([]);
+    expect(await marketForBrief(b.profile_id, later(13), line!.id)).toEqual([line]);
     expect((await marketView(b.profile_id, later(13))).items).toHaveLength(1);
     expect(await marketView(b.profile_id, later(14.1))).toMatchObject({ items: [], read_at: null });
     // One line for /content, from this week's read only.

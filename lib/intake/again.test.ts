@@ -85,6 +85,26 @@ async function finished() {
   return { ...s, gaps: gaps.filter((g) => open.has(g.id)) };
 }
 
+describe("when the interviewer can't be reached", () => {
+  it("asks the next question on the list, says so in the log, and doesn't call again for it", async () => {
+    const s = await bootstrapIntake();
+    created.push(s);
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    pickNextQuestion.mockRejectedValue(new Error("Request timed out."));
+    const state = await getIntakeState(s.account_id, s.profile_id);
+    expect(state.done).toBe(false);
+    expect(state.question).not.toBeNull();
+    // Somebody waits at the screen: one call, and not for long.
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+    expect(pickNextQuestion.mock.calls[0]![0].patience_ms).toBeLessThanOrEqual(15_000);
+    expect(logged.mock.calls.flat().join()).toContain("interviewer_unavailable");
+    logged.mockRestore();
+    const again = await getIntakeState(s.account_id, s.profile_id);
+    expect(again.question!.id).toBe(state.question!.id);
+    expect(pickNextQuestion).toHaveBeenCalledTimes(1);
+  });
+});
+
 describe("the finished card", () => {
   it('counts answers, skips and "I don\'t know"s apart, and asks none of them by itself', async () => {
     const s = await finished();

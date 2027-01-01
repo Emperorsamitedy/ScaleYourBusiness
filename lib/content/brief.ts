@@ -317,6 +317,8 @@ export interface BriefCampaign {
   /** The owner's name for the campaign; the goal's statement when absent. */
   label?: string | null;
   goal_id?: string | null;
+  /** What is moving now that the owner pressed "Use this" on (lib/research/market): its id. */
+  market_id?: string | null;
 }
 
 export interface GatheredSources {
@@ -354,6 +356,8 @@ export interface GatheredSources {
   niche_read_on?: string | null;
   /** What is known to work that fits this business (lib/marketing/knowledge): guidance, never a source. */
   rules?: MarketingRule[];
+  /** The M source the owner pressed "Use this" on; null when they picked none. */
+  picked?: string | null;
 }
 
 /** What a brief is told when the business's videos have taught nothing yet, or a trend's brief can't use it. */
@@ -425,6 +429,9 @@ async function refusedVideos(profileId: string): Promise<GatheredSources["refuse
 }
 
 /** Everything a brief may say, numbered. Deterministic: selection, not inference. */
+const PICK_GONE =
+  "what you picked is no longer under What's moving now: pick another one, or take it off and write without it";
+
 export async function gatherBriefSources(
   profileId: string,
   campaign: BriefCampaign,
@@ -468,7 +475,7 @@ export async function gatherBriefSources(
   const goals = await listGoals(profileId);
   const goal = campaign.goal_id ? goals.find((g) => g.goal_id === campaign.goal_id) : undefined;
   if (campaign.goal_id && !goal) throw new ContentError("no such goal on this business", 404);
-  const label = campaign.label?.trim() || goal?.statement || "The business, generally";
+  const pickedId = campaign.market_id?.trim() || null;
   if (goal?.statement)
     add("fact", `goals.${goal.goal_id}.statement`, `Campaign goal: ${goal.statement}`);
 
@@ -662,12 +669,19 @@ export async function gatherBriefSources(
 
   // What moves in the market: it can shape an idea, and its words are not the owner's.
   const market = marketToShow(
-    await orNone("market", () => (opts.market ?? liveMarket)(profileId, now)),
+    await orNone("market", () => (opts.market ?? liveMarket)(profileId, now, pickedId)),
+    pickedId,
   );
   for (const m of market) {
     add("market", `market:${m.id}`, marketLine(m));
+    // The one they picked is asked for by name, so its own words are no fault.
+    if (m.id === pickedId) continue;
     borrowed.push({ ref: `market:${m.id}`, text: `${m.name}. ${m.how}`, name: m.name });
   }
+  const pickedItem = market.find((m) => m.id === pickedId && m.state !== "fading");
+  if (pickedId && !pickedItem) throw new BriefError(PICK_GONE);
+  const label =
+    campaign.label?.trim() || goal?.statement || pickedItem?.name || "The business, generally";
 
   const coverage = adLibraryCoverage(country);
   const sellTo = await sellToCountries(profileId);
@@ -680,6 +694,7 @@ export async function gatherBriefSources(
     boundaries: card.boundaries,
     ways: await waysOfWorking(profileId),
     campaign: label,
+    picked: sources.find((s) => s.ref === `market:${pickedId}`)?.id ?? null,
     goal_id: goal?.goal_id ?? null,
     niche_read_id: read?.id ?? null,
     countries,
@@ -756,11 +771,13 @@ const movingIds = (sources: readonly BriefSource[]): string[] =>
 
 /**
  * The shape the model is held to, so no answer is lost to a stray quote mark.
- * `styled` adds the style field; `moving` are the M sources it may name.
+ * `styled` adds the style field; `moving` are the M sources it may name, and
+ * `picked` is the one it has to, when the owner picked one.
  */
 export function briefSchema(
   styled: boolean,
   moving: readonly string[] = [],
+  picked: string | null = null,
 ): Record<string, unknown> {
   const text = { type: "string" };
   const list = { type: "array", items: text };
@@ -775,7 +792,7 @@ export function briefSchema(
     ...(styled ? { style: { type: "array", items: { type: "string", enum: STYLE_LINES } } } : {}),
     ideas: list,
     market: object({
-      source: { type: "string", enum: [...moving, "none"] },
+      source: { type: "string", enum: picked ? [picked] : [...moving, "none"] },
       hook: { type: "integer" },
       why: text,
     }),
@@ -833,12 +850,19 @@ export function renderBriefPrompt(
         | "coming"
         | "niche_read_on"
         | "rules"
+        | "picked"
         | "ways"
       >
     >,
 ): string {
   const lines = [`CAMPAIGN: ${g.campaign}`, ...(g.today ? [`TODAY: ${g.today}`] : []), ""];
   const names = (ids: readonly HookPatternId[]) => ids.join(", ");
+  if (g.picked) {
+    lines.push(
+      `THE OWNER PICKED ${g.picked} from what is moving now: two of the hooks take its form, each with an idea of its own, film this business that way and cite it. "market" names the stronger of the two; "none" is no answer.`,
+      "",
+    );
+  }
   if (
     g.lessons &&
     (hookPrefer(g.lessons).length > 0 || usableAvoid(g.lessons).length > 0 || g.carry_on)
@@ -1212,6 +1236,8 @@ export function checkBrief(
   earlier: readonly EarlierHook[] = [],
   /** The P source of the video one hook continues (GatheredSources.carry_on). */
   carryOn: string | null = null,
+  /** The M source the owner picked (GatheredSources.picked): a hook has to take its form. */
+  picked: string | null = null,
 ): BriefCheck {
   // What is wrong with the part being read: the whole answer's, or one hook's.
   let reasons: string[] = [];
@@ -1289,7 +1315,7 @@ export function checkBrief(
   const used = obj(top["market"]);
   const usedId = typeof used?.["source"] === "string" ? used["source"].trim() : "";
   const usedBy = moving.includes(usedId) ? Number(used?.["hook"]) - 1 : -1;
-  if (used && moving.length > 0) {
+  if (!picked && used && moving.length > 0) {
     const why = typeof used["why"] === "string" ? used["why"].trim() : "";
     const turnedDown = /^none\b/i.test(usedId) && why !== "";
     if (obj(rawHooks[usedBy]) === null && !turnedDown) {
@@ -1482,6 +1508,12 @@ export function checkBrief(
     );
   }
 
+  if (picked && !hooks.some((h) => h.cites.some((c) => c.id === picked))) {
+    whole.push(
+      `no hook that holds up takes its form from ${picked}, which the owner picked: build two on it, cite it in both, and name the stronger one in "market"`,
+    );
+  }
+
   if (whole.length > 0 || hooks.length < BRIEF_RULES.min_hooks) {
     return { ok: false, reasons: [...new Set([...whole, ...faults])] };
   }
@@ -1617,7 +1649,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
     gathered,
     system: briefSystem(args.locale ?? "en", await businessLanguage(args.profileId)),
     user: renderBriefPrompt(gathered),
-    schema: briefSchema(hasTaste(gathered.style), movingIds(gathered.sources)),
+    schema: briefSchema(hasTaste(gathered.style), movingIds(gathered.sources), gathered.picked),
     check: (raw) =>
       checkBrief(
         raw,
@@ -1627,6 +1659,7 @@ export async function writeBrief(args: WriteBriefArgs): Promise<BriefRow> {
         gathered.lessons,
         gathered.earlier,
         gathered.carry_on?.id ?? null,
+        gathered.picked,
       ),
     llm,
     usage,

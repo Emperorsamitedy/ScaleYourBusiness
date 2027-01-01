@@ -8594,6 +8594,8 @@
       "inLibrary": "Dans la Bibliothèque publicitaire"
     },
     "brief": {
+      "builtOn": "Basé sur : {name}.",
+      "builtOff": "Retirer",
       "label": "Brief créatif",
       "earlier": "Briefs précédents :",
       "campaignLabel": "Le sujet, avec vos mots",

@@ -199,6 +199,8 @@ export async function pickNextQuestion(args: {
   model?: SonnetModel;
   /** The language the owner reads the interview in (L-2); English when absent. */
   locale?: AppLocale;
+  /** How long one call may take, with no second try: for somebody waiting at the screen. */
+  patience_ms?: number;
 }): Promise<NextQuestion | null> {
   const model = args.model ?? sonnetModel();
   // The multi-market spec §B.4: at the plan's hard cap the interviewer asks nothing more this month.
@@ -246,6 +248,7 @@ export async function pickNextQuestion(args: {
     const started = Date.now();
     const response = await anthropicClient().messages.create(
       interviewerRequest(model, system, userMessage),
+      args.patience_ms === undefined ? {} : { timeout: args.patience_ms, maxRetries: 0 },
     );
 
     const record = buildCallRecord({
