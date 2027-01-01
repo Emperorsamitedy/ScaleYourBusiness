@@ -1,0 +1,8 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+components/benchmarks/BenchmarksScreen.tsx(383,43): error TS2304: Cannot find name 'BENCH_ASK'.
+lib/blindspots/checks.ts(102,31): error TS2339: Property 'code' does not exist on type 'never'.
+lib/presence/load.ts(141,53): error TS2339: Property 'code' does not exist on type 'never'.
+lib/segments/segment.ts(72,59): error TS2339: Property 'code' does not exist on type 'never'.

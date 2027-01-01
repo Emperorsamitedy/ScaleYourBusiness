@@ -1,0 +1,51 @@
+d803dcba6e02389fdd20acb5f0187bb32f599719
+ok bank
+FAILED format
+FAILED lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  2 failed | 96 passed (98)
+      Tests  2 failed | 1220 passed (1222)
+=== format
+2:[warn] components/payments/PaymentsScreen.tsx
+3:[warn] lib/cash/load.ts
+4:[warn] lib/cash/model.ts
+5:[warn] lib/economics/unit-economics.ts
+6:[warn] lib/simulate/inputs.ts
+7:[warn] lib/stock/cover.ts
+8:[warn] lib/trust/campaign-readback.ts
+9:[warn] Code style issues found in 7 files. Run Prettier with --write to fix.
+=== lint
+3:  34:10  error  'readCurrentField' is defined but never used  @typescript-eslint/no-unused-vars
+6:  395:6  error  'OfferKind' is defined but never used  @typescript-eslint/no-unused-vars
+=== tests
+31: ❯ messages/catalogue.test.ts (22 tests | 1 failed) 13337ms
+110: ❯ lib/profile/kind-readers.test.ts (15 tests | 1 failed) 479ms
+216: FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+217:AssertionError: expected [ Array(1) ] to deeply equal []
+219:- Expected
+220:+ Received
+222:- []
+223:+ [
+224:+   "de-DE peers.ownWords: \"business\" needs unternehmen",
+225:+ ]
+227: ❯ messages/catalogue.test.ts:653:20
+237: FAIL  lib/profile/kind-readers.test.ts > other businesses' figures > places nobody by a mere nearest, and says their words
+238:AssertionError: expected { metric: 'gross_margin', …(1) } to match object { status: 'unplaced', …(2) }
+241:- Expected
+242:+ Received
+245:-   "kind_words": "bike café",
+246:-   "missing": [
+247:-     "business_type",
+248:-   ],
+249:-   "status": "unplaced",
+250:+   "status": "not_measured",
+253: ❯ lib/profile/kind-readers.test.ts:148:17
+270:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Ar
+272:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/profile/kind-readers.test.ts,title=lib/profile/kind-readers.test.ts > other businesses' figures > places nobody by a mere nearest%2C and says their words,line=148,column=17::AssertionError: expected { metric: 'gross_margin', 
+=== types
+5:components/benchmarks/BenchmarksScreen.tsx(383,43): error TS2304: Cannot find name 'BENCH_ASK'.
+6:lib/blindspots/checks.ts(102,31): error TS2339: Property 'code' does not exist on type 'never'.
+7:lib/presence/load.ts(141,53): error TS2339: Property 'code' does not exist on type 'never'.
+8:lib/segments/segment.ts(72,59): error TS2339: Property 'code' does not exist on type 'never'.

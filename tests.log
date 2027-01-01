@@ -1,0 +1,272 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/chat/chat.test.ts (38 tests) 6488ms
+     ✓ an ask gets a grounded answer, both turns land on the thread with intents  790ms
+     ✓ gets answers to questions  398ms
+     ✓ the system prompt goes out as one block with a cache breakpoint, byte-identical across turns  443ms
+     ✓ Lex knows ScaleX: the guide rides in front, the same for every turn, and the owner's screen goes with the question  528ms
+     ✓ L-5: the asker's language rides beside it, and the cached system is the same in every language  443ms
+     ✓ comes with a few sourced rules; any other question goes out as it was asked  340ms
+ ✓ lib/assistant/changes.test.ts (28 tests) 6673ms
+     ✓ asks which day, reads the answer, quotes the current value, writes nothing until confirmed  462ms
+     ✓ more than one change named, as the model counts it, is asked about — no chaining  316ms
+     ✓ a value that moved between the draft and the click is not overwritten  390ms
+     ✓ a value that isn't one is a question, not a guess  528ms
+     ✓ holds a percent to the bank's 0–100 and asks back on a fraction (review 2026-10-23, #13)  912ms
+     ✓ keeps the words as the answer, says what is nearest, and writes both on the click  310ms
+ ✓ lib/intake/service.test.ts (23 tests) 8459ms
+     ✓ refuses unknown where the bank forbids it, honours it elsewhere  335ms
+     ✓ estimate toggle lowers confidence and shows in provenance  801ms
+     ✓ serves the skipped question via ask, even once done, and accepts the answer  2153ms
+     ✓ records unknown, not skipped, for the fixed-cost list (P0-88)  375ms
+     ✓ an unknown field key is a 422, not silent data loss  1010ms
+     ✓ a bad value in row 3 writes NOTHING and leaves the question askable  764ms
+     ✓ writes 5 product rows: spines, per-entity records, collapsing chip  757ms
+ ✓ lib/intake/leftover/service.test.ts (22 tests) 6325ms
+     ✓ shows what the facts say, and records nothing by checking  517ms
+     ✓ leaves a question out everywhere at once, keeps the skip, and puts it back  441ms
+     ✓ brings a left-out question back when its fact changes, not when it is said again  352ms
+     ✓ keeps what it found when a yes opens more questions, and checks nothing new till few are open  507ms
+ ❯ messages/catalogue.test.ts (22 tests | 1 failed) 13337ms
+     ✓ has a catalogue per language, with English's keys exactly 85ms
+     ✓ parses every message as ICU  2087ms
+     ✓ gives every translation English's placeholders and tags, no more and no fewer  1319ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  1598ms
+     ✓ catches a missing Russian plural form (the check itself) 1ms
+     ✓ leaves no longer sentence word for word in English  436ms
+     ✓ formats every message in every language without an error  4087ms
+     ✓ has no digit or currency sign typed into any message  852ms
+     ✓ names every menu group and item as GROUPS does 1ms
+     ✓ says the role lines, counts and role words as the code's English does 6ms
+     ✓ formats the translated counts with the translator 6ms
+     ✓ holds L-3a's English to the code's own words 6ms
+     ✓ gives Russian its three counting forms 11ms
+     ✓ names a term and its stems in every language, and a register for each 5ms
+     ✓ finds whole English words only 2ms
+     × uses each language's term wherever English uses the glossary's 725ms
+     ✓ allows another word only where English uses the term in another sense, and never stale 5ms
+     ✓ would catch a translation that uses another word for a term (the check itself) 2ms
+     ✓ has no en dash in any language  726ms
+     ✓ has no em dash either, but for the one Russian needs  616ms
+     ✓ gives no English message the dash where Russian keeps one 99ms
+     ✓ ends no button's label with an arrow (ux-spec §2)  661ms
+stderr | lib/assistant/showing.test.ts > when it doesn't go through > an error after the yes was recorded is never read as nothing done
+{"event":"lex_press_failed","account_id":"acc","change_id":"row-1","error_name":"Error","error_message":"the connection dropped"}
+
+ ✓ lib/assistant/showing.test.ts (77 tests) 107ms
+ ✓ lib/llm/haiku-sites.test.ts (41 tests) 49ms
+ ✓ lib/llm/sonnet-opus-sites.test.ts (32 tests) 5819ms
+     ✓ claude-sonnet-5: reads the pick behind thinking and logs the model used  1175ms
+     ✓ claude-sonnet-5-5: reads the pick behind thinking and logs the model used  1161ms
+     ✓ a refusal is an InterviewerError, never parsed  1139ms
+     ✓ an explicit model argument wins over the env (the recalibration harness)  1063ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 122ms
+ ✓ components/profile/model.test.ts (38 tests) 24ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"363c358b-e6a7-40ea-b58c-138f1dfa700a","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"f5eda083-a70f-4d93-b1e8-f8aa8c486fdf","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"d1f771ce-444d-4361-b94a-78a88b60163a","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 602ms
+ ✓ lib/report/share.test.ts (15 tests) 1535ms
+ ✓ lib/report/service.test.ts (10 tests) 2904ms
+     ✓ produces summary, economics, findings, recommendations and gaps in one report  347ms
+     ✓ allows 10 fresh generations a day, then refuses the 11th with a 429  837ms
+ ✓ components/profile/fill-table.test.ts (34 tests) 372ms
+     ✓ covers every kind of row, in all seven languages  357ms
+ ✓ lib/diagnosis/recommendations.test.ts (17 tests) 1302ms
+ ✓ lib/llm/language.test.ts (16 tests) 162ms
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"Error","error_message":"overloaded"}
+
+stderr | lib/parser/read-option.test.ts > one reply read > never throws: a model that is down is tried so many times and no more
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"overloaded"}
+
+ ✓ lib/parser/read-option.test.ts (20 tests) 34ms
+ ✓ lib/profile/open-questions.test.ts (14 tests) 2492ms
+     ✓ are the same number, before any answer and after each kind of one  320ms
+     ✓ agree with the interview's own closing count once it has nothing left to ask  483ms
+     ✓ agree while a connection measures questions nobody was asked, and once it is gone  318ms
+ ✓ components/intake/understand.test.ts (22 tests) 86ms
+ ✓ lib/profile/factsheet.test.ts (14 tests) 1485ms
+ ✓ lib/assistant/intent.test.ts (18 tests) 24ms
+ ✓ lib/assistant/show.test.ts (29 tests) 40ms
+ ✓ lib/intake/nearest.db.test.ts (12 tests) 2035ms
+ ✓ lib/intake/leftover/findings.test.ts (22 tests) 28ms
+ ✓ lib/intake/in-words.db.test.ts (15 tests) 2635ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 70ms
+ ✓ lib/profile/money-export.test.ts (12 tests) 1737ms
+     ✓ no cookie at all: 401  304ms
+ ✓ lib/diagnosis/recalibrate.test.ts (15 tests) 10ms
+ ✓ lib/intake/change.db.test.ts (11 tests) 2236ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 18ms
+ ✓ lib/parser/parse.test.ts (10 tests) 1190ms
+ ✓ lib/bank/fact-words.test.ts (11 tests) 51ms
+ ❯ lib/profile/kind-readers.test.ts (15 tests | 1 failed) 479ms
+     ✓ reads what was written for the kind and for what it sells 54ms
+     ✓ still reads words an older answer kept in a record beside it 10ms
+     ✓ adds the rules for goods from a mere nearest, and takes the kind only once it is said 27ms
+     ✓ isn't a company because its code is other, and holds the ladder at 2 39ms
+     ✓ is held like a sole trader when that is the nearest 10ms
+     ✓ is a company once they say so, or say none of the list is near 11ms
+     × places nobody by a mere nearest, and says their words 28ms
+     ✓ places it once the owner said which one it is 26ms
+     ✓ looks for the nearest trade's ideas and says whose they are 27ms
+     ✓ searches the ads by their own words, never by the nearest 5ms
+     ✓ orders the platforms by the nearest, and by nothing when none is 19ms
+     ✓ checks the site for the nearest's things softly 3ms
+     ✓ are what they wrote, and the nearest gives only a colour 34ms
+     ✓ are left out for Other with nothing written 23ms
+     ✓ carry what was written for where it sells to the search for its pages 15ms
+ ✓ lib/diagnosis/v1-diagnosis.test.ts (9 tests) 151ms
+ ✓ lib/research/discovery.test.ts (11 tests) 292ms
+stderr | lib/diagnosis/recalibrate-run.test.ts > recalibrate:diagnosis on a stored snapshot > counts a refusal as a refusal, with the cost the app logged
+{"event":"llm_refusal","account_id":"00000000-0000-4000-8000-0000000c0ffe","workload":"diagnosis","model":"claude-opus-5-5","category":"bio"}
+
+ ✓ lib/diagnosis/recalibrate-run.test.ts (5 tests) 1305ms
+ ✓ lib/llm/verify-models.test.ts (21 tests) 11ms
+ ✓ lib/llm/pricing.test.ts (17 tests) 8ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 20ms
+ ✓ lib/interviewer/language-cache.test.ts (10 tests) 1788ms
+ ✓ lib/diagnosis/findings.test.ts (11 tests) 1272ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 15ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 25ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 365ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 1544ms
+ ✓ lib/profile/money-download.test.ts (12 tests) 28ms
+ ✓ lib/profile/display-value.test.ts (16 tests) 8ms
+ ✓ lib/llm/verify-run.test.ts (5 tests) 79ms
+ ✓ lib/intake/own-things.db.test.ts (7 tests) 1861ms
+ ✓ lib/profile/snapshot.test.ts (9 tests) 307ms
+ ✓ lib/profile/round-trip.test.ts (3 tests) 117ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 363ms
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"timeout"}
+
+stderr | lib/parser/read-typed.test.ts > the call > takes a refusal as the answer, without asking again
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"ParserError","error_message":"declined"}
+
+ ✓ lib/parser/read-typed.test.ts (10 tests) 11ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 299ms
+ ✓ lib/profile/factsheet-size.test.ts (7 tests) 1399ms
+ ✓ lib/assistant/name.test.ts (30 tests) 288ms
+ ✓ lib/mode/service.test.ts (6 tests) 1326ms
+     ✓ decideForProfile on a fresh profile is deferred, and no row is written  1128ms
+ ✓ lib/profile/field-store.test.ts (5 tests) 163ms
+ ✓ lib/interviewer/harness/answers.test.ts (6 tests) 1225ms
+ ✓ lib/mode/decide.test.ts (19 tests) 6ms
+ ✓ lib/intake/leftover/readers.test.ts (2 tests) 396ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 43ms
+ ✓ lib/profile/decision-log.test.ts (5 tests) 181ms
+ ✓ lib/intake/leftover/model.test.ts (7 tests) 10ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 55ms
+ ✓ lib/profile/dynamic-vocab.test.ts (4 tests) 139ms
+ ✓ lib/profile/size-band.test.ts (10 tests) 7ms
+ ✓ lib/llm/models.test.ts (8 tests) 7ms
+ ✓ lib/diagnosis/statement-bars.test.ts (8 tests) 11ms
+ ✓ lib/profile/asked-at.test.ts (4 tests) 122ms
+ ✓ lib/assistant/on-word.test.ts (9 tests) 84ms
+ ✓ lib/profile/margin.test.ts (8 tests) 5ms
+ ✓ lib/diagnosis/own-words.test.ts (7 tests) 6ms
+ ✓ lib/assistant/wire.test.ts (7 tests) 8ms
+ ✓ lib/profile/named-rows.test.ts (8 tests) 6ms
+ ✓ lib/report/runs.test.ts (5 tests) 1106ms
+ ✓ lib/interviewer/prompt.test.ts (5 tests) 1094ms
+ ✓ lib/diagnosis/statement-download.test.ts (4 tests) 17ms
+ ✓ lib/report/own-words.test.ts (5 tests) 6ms
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":2,"error_name":"Error","error_message":"down"}
+
+ ✓ lib/parser/read-names.test.ts (6 tests) 7ms
+ ✓ lib/interviewer/select.test.ts (6 tests) 4ms
+ ✓ lib/intake/asked-entries.test.ts (3 tests) 4ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 8ms
+ ✓ lib/llm/answer.test.ts (4 tests) 5ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 212ms
+ ✓ lib/mode/inputs.test.ts (8 tests) 5ms
+ ✓ lib/interviewer/repr.test.ts (3 tests) 4ms
+ ✓ lib/llm/own-words.test.ts (5 tests) 4ms
+ ✓ lib/profile/offer.test.ts (5 tests) 4ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 15ms
+ ✓ lib/report/changed-since.test.ts (3 tests) 4ms
+ ✓ lib/diagnosis/monthly.test.ts (2 tests) 29ms
+ ✓ lib/profile/menu-band.test.ts (3 tests) 5ms
+ ✓ lib/i18n/range.test.ts (4 tests) 4ms
+ ✓ lib/profile/sections.test.ts (5 tests) 4ms
+ ✓ lib/intake/offer-kind.test.ts (3 tests) 3ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  messages/catalogue.test.ts > the glossary (rule 2: one term, one translation) > uses each language's term wherever English uses the glossary's
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "de-DE peers.ownWords: \"business\" needs unternehmen",
++ ]
+
+ ❯ messages/catalogue.test.ts:653:20
+    651|       }
+    652|     }
+    653|     expect(misses).toEqual([]);
+       |                    ^
+    654|     // The check has teeth: the shell's English uses glossary terms in…
+    655|     // (Six languages' worth; one language alone, CATALOGUE_LOCALE, is…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/profile/kind-readers.test.ts > other businesses' figures > places nobody by a mere nearest, and says their words
+AssertionError: expected { metric: 'gross_margin', …(1) } to match object { status: 'unplaced', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "kind_words": "bike café",
+-   "missing": [
+-     "business_type",
+-   ],
+-   "status": "unplaced",
++   "status": "not_measured",
+  }
+
+ ❯ lib/profile/kind-readers.test.ts:148:17
+    146|     const s = await business(facts, { [TYPE]: nearest({ code: "cafe" }…
+    147|     for (const b of await peerBenchmarks(s.profile_id)) {
+    148|       expect(b).toMatchObject({
+       |                 ^
+    149|         status: "unplaced",
+    150|         missing: ["business_type"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 96 passed (98)
+      Tests  2 failed | 1220 passed (1222)
+   Start at  17:44:25
+   Duration  162.67s (transform 10.39s, setup 0ms, import 63.69s, tests 86.83s, environment 8ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > the glossary (rule 2%3A one term%2C one translation) > uses each language's term wherever English uses the glossary's,line=653,column=20::AssertionError: expected [ Array(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "de-DE peers.ownWords: \"business\" needs unternehmen",%0A+ ]%0A%0A ❯ messages/catalogue.test.ts:653:20%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/profile/kind-readers.test.ts,title=lib/profile/kind-readers.test.ts > other businesses' figures > places nobody by a mere nearest%2C and says their words,line=148,column=17::AssertionError: expected { metric: 'gross_margin', …(1) } to match object { status: 'unplaced', …(2) }%0A(1 matching property omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "kind_words": "bike café",%0A-   "missing": [%0A-     "business_type",%0A-   ],%0A-   "status": "unplaced",%0A+   "status": "not_measured",%0A  }%0A%0A ❯ lib/profile/kind-readers.test.ts:148:17%0A%0A

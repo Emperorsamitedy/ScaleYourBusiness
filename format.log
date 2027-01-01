@@ -1,0 +1,9 @@
+Checking formatting...
+[warn] components/payments/PaymentsScreen.tsx
+[warn] lib/cash/load.ts
+[warn] lib/cash/model.ts
+[warn] lib/economics/unit-economics.ts
+[warn] lib/simulate/inputs.ts
+[warn] lib/stock/cover.ts
+[warn] lib/trust/campaign-readback.ts
+[warn] Code style issues found in 7 files. Run Prettier with --write to fix.

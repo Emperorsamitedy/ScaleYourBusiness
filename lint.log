@@ -1,0 +1,9 @@
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/research/competitor.ts
+  34:10  error  'readCurrentField' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/site-products/products.ts
+  395:6  error  'OfferKind' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 2 problems (2 errors, 0 warnings)
+
