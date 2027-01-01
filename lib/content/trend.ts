@@ -192,6 +192,8 @@ Hard rules:
 - Use ONLY what the sources say. Never invent numbers, prices, discounts, claims, testimonials, awards or urgency.
 - A fact marked (estimate) was worked out, not stated: never say it as a fact.
 - A fact marked (background) helps you choose. Never tell a viewer any of it, nor a figure from it.
+- What a shot shows of the product is a claim too: how it is put up, charged, opened or worn, what sets it off, how far or how strongly it works, and what comes with it, is shown or said only when an F source says so. When a customer puts it up themselves and no source says how, it is already in its place.
+- The voice is the business's own, or it speaks to the viewer. Never a customer telling what the product did for them, unless an F source quotes one, word for word: nobody else gave that testimonial.
 - Every part cites the sources it rests on, by id. Only the ids listed may be cited.
 - RECREATE the trend's format with the business's own or AI footage. Never use, describe or imitate a specific creator's video, face, voice, name or words. Name no real person, creator, account or brand other than the business. No links, no @handles.
 - The bridge is honest: it says what in the trend the product answers, and cites the T source AND at least one F source about the product.
