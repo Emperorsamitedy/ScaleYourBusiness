@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { IntakeArea, IntakeRecord, RecordFact } from "@/lib/intake/types";
 import { beat, parseCssMs } from "./motion";
@@ -19,6 +20,7 @@ import {
   measuredOnly,
   minutesFor,
   moneyReference,
+  longestWordEm,
   optionColumns,
   parseRecordedAt,
   previousQuestion,
@@ -542,6 +544,23 @@ describe("option tiles", () => {
     expect(optionColumns(8)).toBe(4);
     expect(optionColumns(33)).toBe(4);
     expect(optionColumns(0)).toBe(1);
+  });
+
+  it("a tile is as wide as the longest word of its question, so none is cut in two", () => {
+    expect(longestWordEm(["Construction", "Food or drink"])).toBeGreaterThan(6);
+    // The longest word counts, not the longest name.
+    expect(longestWordEm(["a b c d e f g h i j"])).toBeLessThan(1);
+    expect(longestWordEm(["Friseur- oder Kosmetiksalon"])).toBe(longestWordEm(["Kosmetiksalon"]));
+    expect(longestWordEm(["Строительство"])).toBeGreaterThan(longestWordEm(["Дом"]));
+    // Chinese may turn to a new line after any character.
+    expect(longestWordEm(["只是默认同意"])).toBe(1);
+    expect(longestWordEm([])).toBe(0);
+    const css = readFileSync("app/intake.css", "utf8");
+    const label = /\.ix-opt-label \{[^}]*overflow-wrap[^}]*\}/.exec(css)?.[0];
+    expect(label).toContain("overflow-wrap: break-word");
+    expect(css).toMatch(/\.ix-opts \{[^}]*var\(--tile-word/);
+    // No other rule sets the row's columns back to a fixed number.
+    expect(css.match(/\.ix-opts[^{]*\{[^}]*grid-template-columns/g)).toHaveLength(1);
   });
 
   it("a long list narrows to what holds every word typed, without case or accents", () => {

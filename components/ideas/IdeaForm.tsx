@@ -9,6 +9,8 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { shownCurrency } from "../../lib/fx/shown";
 import type { IdeaAnswers, IdeaResult } from "../../lib/ideas/check";
+import { useTakeUp } from "../forms/useTakeUp";
+import type { Shown } from "../forms/useTakeUp";
 import { ShareLink } from "../ladder/ShareLink";
 import { useTr } from "../sheet/useTr";
 import { KeepIdea } from "./IdeaActions";
@@ -67,6 +69,23 @@ const NEEDED_RECRUITMENT: readonly Key[] = ["sector", "country", "customer", "re
 
 const whole = (v: string) => Number.parseInt(v, 10);
 
+/**
+ * Pure: the answers with what the form already showed before the page worked.
+ * A country picked then brings its money, unless the money was picked too.
+ */
+export function ideaShown<T extends typeof EMPTY>(
+  now: T,
+  shown: Shown,
+  currencyByCountry: Readonly<Record<string, string>>,
+): T {
+  const next = { ...now };
+  for (const k of Object.keys(EMPTY) as Key[]) if (shown[k]) next[k] = shown[k];
+  if (next.country !== now.country && next.currency === now.currency) {
+    next.currency = currencyByCountry[next.country] ?? "EUR";
+  }
+  return next;
+}
+
 export function IdeaForm(p: IdeaFormProps) {
   const { tr, locale } = useTr("ideas");
   // The reader's own money until a country is picked: forints in Hungarian.
@@ -91,6 +110,14 @@ export function IdeaForm(p: IdeaFormProps) {
   const [missing, setMissing] = useState<readonly Key[]>([]);
   const recruitment = a.revenue_model === "recruitment";
   const model = a.revenue_model && !recruitment ? a.revenue_model : "one_off";
+
+  const describe = useTakeUp<HTMLElement>((shown) => {
+    if (shown.text) setText(shown.text);
+  });
+  const form = useTakeUp<HTMLFormElement>((shown) => {
+    setA((was) => ideaShown(was, shown, p.currencyByCountry));
+    if (shown.unknown === "yes") setUnknown(true);
+  });
 
   const set = (k: Key) => (e: { target: { value: string } }) => {
     setFromText((prev) => {
@@ -240,7 +267,7 @@ export function IdeaForm(p: IdeaFormProps) {
         {label}
         {mark(k)}
       </span>
-      <select value={a[k]} onChange={set(k)} required>
+      <select data-take={k} value={a[k]} onChange={set(k)} required>
         {k !== "currency" && <option value="">{tr("pick")}</option>}
         {options.map((o) => (
           <option key={o.value} value={o.value}>
@@ -261,6 +288,7 @@ export function IdeaForm(p: IdeaFormProps) {
         inputMode="numeric"
         min={min}
         step={1}
+        data-take={k}
         value={a[k]}
         onChange={set(k)}
         required
@@ -271,11 +299,12 @@ export function IdeaForm(p: IdeaFormProps) {
 
   return (
     <>
-      <section className="card entry-col">
+      <section className="card entry-col" ref={describe}>
         <label className="entry-q">
           <span>{tr("describe.label")}</span>
           <textarea
             ref={describeBox}
+            data-take="text"
             rows={4}
             maxLength={2000}
             value={text}
@@ -304,7 +333,7 @@ export function IdeaForm(p: IdeaFormProps) {
           </p>
         )}
       </section>
-      <form className="card entry-col idea-form" onSubmit={submit}>
+      <form ref={form} className="card entry-col idea-form" onSubmit={submit}>
         {select("sector", tr("q.sector"), p.sectors)}
         {select("country", tr("q.country"), p.countries)}
         {(p.citiesByCountry[a.country]?.length ?? 0) > 0 && (
@@ -364,6 +393,7 @@ export function IdeaForm(p: IdeaFormProps) {
                 inputMode="numeric"
                 min={1}
                 step={1}
+                data-take="customers_month"
                 value={unknown ? "" : a.customers_month}
                 onChange={set("customers_month")}
                 disabled={unknown}
@@ -372,6 +402,7 @@ export function IdeaForm(p: IdeaFormProps) {
               <span className="idea-check">
                 <input
                   type="checkbox"
+                  data-take="unknown"
                   checked={unknown}
                   onChange={(e) => setUnknown(e.target.checked)}
                   id="idea-unknown"
@@ -393,6 +424,7 @@ export function IdeaForm(p: IdeaFormProps) {
                 min={1}
                 max={500}
                 step={1}
+                data-take="team"
                 value={a.team}
                 onChange={set("team")}
                 required
