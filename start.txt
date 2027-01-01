@@ -1,0 +1,8 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3361
+- Network:       http://10.1.0.85:3361
+✓ Ready in 168ms
+✓ Running next.config.ts took 89ms
+{"event":"account_switched","account_id":"5b6855fc-2b32-4afd-b8af-c5002faa1df4","from":"19caefd1-e03d-4898-92ec-a70e1011bd22"}
+{"event":"posting_service_refused","request":"publishing_limits","attempt":1,"http_status":401,"code":"invalid_credentials","kind":"team"}
+{"event":"posting_service_refused","request":"publishing_limits","attempt":1,"http_status":401,"code":"invalid_credentials","kind":"team"}

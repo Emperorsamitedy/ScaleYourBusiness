@@ -1,0 +1,19 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+lhome-1280 /home h2907 fits 
+lhome-375 /home h4507 fits 
+lqueue-375 /proposals h2061 fits 
+lqueue-1280 /proposals h2046 fits 
+lcontent-375 /content h4290 fits 
+lcontent-1280 /content h2919 fits 
+lconn-375 /connections h3994 fits 
+lconn-1280 /connections h2478 fits 
+lchat-1280 /chat h900 fits 
+lchat-375 /chat h812 fits 
+lstudio-375 /studio h4439 fits 
+lstudio-1280 /studio h3106 fits 
+lmarket-375 /marketing h812 fits ERR Failed to load resource: the server responded with a status of 404 (Not Found)
+lmarket-1280 /marketing h900 fits ERR Failed to load resource: the server responded with a status of 404 (Not Found)
+lreport-1280 /report h2498 fits ERR Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+lreport-375 /report h4001 fits ERR Failed to load resource: the server responded with a status of 503 (Service Unavailable)
