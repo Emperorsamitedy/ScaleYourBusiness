@@ -9,6 +9,7 @@ import {
   approvableOnWord,
   lexActsOnFrom,
   mayApproveOnWord,
+  rulesToWeigh,
   waitsForPress,
 } from "./on-word";
 import { ruleToRemove } from "./rule-remove";
@@ -32,6 +33,19 @@ describe("a proposal waiting for the press", () => {
       throw new Error("the connection dropped");
     };
     expect(await waitsForPress("p-1")).toBe(true);
+  });
+});
+
+// TASKS-TEDI 187: a limit in the owner's words that code can't check.
+describe("the rules only the owner can weigh", () => {
+  it("are the ones the proposal carries, in their words", () => {
+    expect(rulesToWeigh({ detail: { manual_limits: ["never spam people", " "] } })).toEqual([
+      "never spam people",
+    ]);
+  });
+  it("are none when it carries none", () => {
+    for (const action of [null, {}, { detail: { manual_limits: [] } }, { detail: null }])
+      expect(rulesToWeigh(action)).toEqual([]);
   });
 });
 

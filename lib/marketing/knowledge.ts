@@ -52,7 +52,14 @@ export interface MarketingRule {
 export const MARKETING_RULES: readonly MarketingRule[] = file.rules as MarketingRule[];
 
 /** What is known about the business; a missing or empty list is "not known". */
-export type MarketingFacts = Partial<Record<RuleFact, readonly string[]>>;
+export type MarketingFacts = Partial<Record<RuleFact, readonly string[]>> & {
+  /**
+   * What the owner's own words are nearest to, while they haven't said so
+   * themselves; an empty list when nothing is near. It can bring a rule in, and
+   * clears none: words that aren't on the list may be just who it is not for.
+   */
+  near?: Partial<Record<RuleFact, readonly string[]>>;
+};
 
 /** A hard cap per use, however many fit: the prompts these go into are paid by the word. */
 export const RULE_CAPS = { rules: 14, tokens: 700 } as const;
@@ -60,13 +67,21 @@ export const RULE_CAPS = { rules: 14, tokens: 700 } as const;
 /** Pure: does this rule hold for this business? */
 export function ruleFits(rule: MarketingRule, facts: MarketingFacts): boolean {
   const known = (f: RuleFact) => facts[f] ?? [];
+  const near = (f: RuleFact) => facts.near?.[f] ?? [];
   const asked = RULE_FACTS.every(
-    (f) => rule.when[f] === undefined || rule.when[f].some((v) => known(f).includes(v)),
+    (f) =>
+      rule.when[f] === undefined ||
+      rule.when[f].some((v) => known(f).includes(v) || near(f).includes(v)),
   );
   // Not known is not cleared: a rule that is wrong for some trades waits for the trade.
   const cleared = RULE_FACTS.every((f) => {
     const never = rule.never_for?.[f];
-    return never === undefined || (known(f).length > 0 && !never.some((v) => known(f).includes(v)));
+    return (
+      never === undefined ||
+      (known(f).length > 0 &&
+        facts.near?.[f] === undefined &&
+        !never.some((v) => known(f).includes(v)))
+    );
   });
   return asked && cleared;
 }

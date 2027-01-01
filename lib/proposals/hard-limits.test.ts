@@ -16,6 +16,7 @@ import { readCurrentField, readFieldHistory, writeField } from "../profile/field
 import { bootstrapIntake } from "../intake/service";
 import type { HardLimit, LimitLlm } from "./hard-limits";
 import {
+  atMostPercent,
   BOUNDARIES_KEY,
   checkHardLimits,
   coerceLimits,
@@ -124,6 +125,108 @@ describe("P3-03 — the deterministic check (rule 14)", () => {
     for (const kind of ["discount_or_promotion", "cold_outreach"] as const) {
       expect(checkHardLimits(manualOnly, kind).verdict).toBe("pass");
     }
+  });
+});
+
+describe("TEDI 187 — a limit's own number or platform", () => {
+  const one = (code: HardLimit["code"], quote: string): HardLimit[] => [
+    { code, quote, enforcement: "auto" },
+  ];
+
+  it("reads the most they allow, and no figure that isn't plainly that", () => {
+    expect(atMostPercent("Never discount more than 20%")).toBe(20);
+    expect(atMostPercent("Soha ne adjunk 20%-nál több kedvezményt")).toBe(20);
+    expect(atMostPercent("Nie mehr als 12,5 Prozent Rabatt")).toBe(12.5);
+    expect(atMostPercent("折扣不要超过20%")).toBe(20);
+    for (const unclear of ["never discount below 20%", "never over 10% or 20%", "never discount"])
+      expect(atMostPercent(unclear), unclear).toBeNull();
+  });
+
+  it("blocks a deeper cut, lets a smaller one by, and shows the rule when it isn't known", () => {
+    const limits = one("no_discounts", "Never discount more than 20%");
+    const at = (percent?: number) =>
+      checkHardLimits(limits, "discount_or_promotion", percent === undefined ? {} : { percent });
+    expect(at(25).verdict).toBe("blocked");
+    expect(at(20)).toEqual({ verdict: "pass", manual: [] });
+    expect(at()).toEqual({ verdict: "pass", manual: limits });
+    // With no number in it, never means never.
+    const never = one("no_discounts", "we never discount");
+    expect(checkHardLimits(never, "discount_or_promotion", { percent: 5 }).verdict).toBe("blocked");
+  });
+
+  it("holds a ruled-out platform to posts and ads there, and leaves the others alone", () => {
+    const tiktok = one("no_new_platforms", "I never want to be on TikTok");
+    const post = (platform: string) =>
+      checkHardLimits(tiktok, "content_publishing", { platforms: [platform] }).verdict;
+    expect([post("tiktok"), post("instagram")]).toEqual(["blocked", "pass"]);
+    const facebook = one("no_paid_ads", "no Facebook ads");
+    const ad = (...platforms: string[]) =>
+      checkHardLimits(facebook, "paid_ads_start_or_increase", { platforms }).verdict;
+    expect([ad("facebook", "instagram"), ad("google")]).toEqual(["blocked", "pass"]);
+    expect(checkHardLimits(facebook, "paid_ads_start_or_increase")).toEqual({
+      verdict: "pass",
+      manual: facebook,
+    });
+  });
+
+  it("blocks every ad when the platform is only an example, a reason or a second thought", () => {
+    const start = "paid_ads_start_or_increase" as const;
+    for (const quote of [
+      "We never pay for ads, not even on Facebook",
+      "We never pay for ads not even on Facebook",
+      "No ads ever. Facebook took our money",
+      "Never run paid ads, I lost money on Google",
+      "No ads at all on Facebook",
+      "no ads or Facebook",
+      "Keine Werbung, auch nicht auf Facebook",
+      "Nunca anuncios, ni siquiera en Facebook",
+      "Jamais de publicité, même pas sur Facebook",
+      "Soha semmilyen hirdetés, még a Facebookon sem",
+      "Никакой рекламы, даже в Facebook",
+      "我们从不打广告，连抖音也不",
+    ]) {
+      const limits = one("no_paid_ads", quote);
+      for (const platforms of [["google"], ["tiktok"], ["facebook"], undefined])
+        expect(
+          checkHardLimits(limits, start, platforms ? { platforms } : {}).verdict,
+          `${quote}: ${String(platforms)}`,
+        ).toBe("blocked");
+    }
+    for (const quote of [
+      "no Facebook ads",
+      "We never pay for ads on Facebook.",
+      "I don't want ads on Facebook or Instagram",
+      "Keine Werbung auf Facebook",
+      "No quiero anuncios en Facebook",
+      "Pas de publicité sur Facebook",
+      "Soha ne hirdessünk a Facebookon",
+      "Никакой рекламы в Facebook",
+      "不要在Facebook上做广告",
+    ])
+      expect(
+        checkHardLimits(one("no_paid_ads", quote), start, { platforms: ["google"] }),
+        quote,
+      ).toEqual({ verdict: "pass", manual: [] });
+  });
+
+  it("shows a ruled-out platform with more said about it beside posts elsewhere", () => {
+    const more = one("no_new_platforms", "Never TikTok, or anything like it");
+    const post = (platform: string) =>
+      checkHardLimits(more, "content_publishing", { platforms: [platform] });
+    expect(post("tiktok").verdict).toBe("blocked");
+    expect(post("instagram")).toEqual({ verdict: "pass", manual: more });
+    expect(checkHardLimits(more, "channel_expansion", { platforms: ["pinterest"] }).verdict).toBe(
+      "blocked",
+    );
+  });
+
+  it("does not take the platform they do want for the one they ruled out", () => {
+    const only = one("no_new_platforms", "nothing but Instagram, ever");
+    expect(checkHardLimits(only, "channel_expansion").verdict).toBe("blocked");
+    expect(checkHardLimits(only, "content_publishing", { platforms: ["instagram"] })).toEqual({
+      verdict: "pass",
+      manual: only,
+    });
   });
 });
 

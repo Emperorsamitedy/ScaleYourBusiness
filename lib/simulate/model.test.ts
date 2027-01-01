@@ -117,6 +117,12 @@ describe("the margin input", () => {
     });
     expect(kept.range!.low).toBeCloseTo(0.424, 10);
     expect(kept.source).toMatch(/, less the 18\.4\s?% of each sale that card fees/);
+    expect(kept.source).not.toContain("not counted yet");
+    const short = marginInput({
+      ...{ computed_pct: 60.8, computed_formula: "f", stated_pct: null, stated_basis: null },
+      sale_costs_uncounted: "Gift box",
+    });
+    expect(short.source).toContain("not counted yet: Gift box, so the real margin is lower");
     const gap = marginInput({
       computed_pct: null,
       computed_formula: null,

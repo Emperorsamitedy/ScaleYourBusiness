@@ -158,7 +158,11 @@ export async function proposeShotList(
   ];
 
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
-  const verdict = checkHardLimits(limits, "content_publishing");
+  const verdict = checkHardLimits(
+    limits,
+    "content_publishing",
+    videoChannel?.platform ? { platforms: [videoChannel.platform] } : {},
+  );
   const performed = await performanceEvidence(profileId);
 
   return createProposal({

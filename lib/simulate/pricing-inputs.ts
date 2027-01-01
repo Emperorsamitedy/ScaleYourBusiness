@@ -20,7 +20,9 @@ import { BOOKING_WINDOW_DAYS, shiftDate } from "../bookings/measures";
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import { CAPACITY_KEY } from "../bookings/store";
 import { SELLS_KEY, TYPE_KEY } from "../charts/load";
-import { archetypeFor } from "../charts/profiles";
+import { chartFor } from "../charts/profiles";
+import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
+import { readOwnersChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import type { PricingInputs } from "./pricing";
@@ -100,15 +102,13 @@ export async function gatherPricingInputs(
   if (!profile) throw new Error("no such business");
 
   const view = await readSnapshot((await ensureSnapshot(profileId)).id);
-  const [type, sells, capacity] = await Promise.all([
-    readCurrentField<unknown>(profileId, TYPE_KEY),
-    readCurrentField<unknown>(profileId, SELLS_KEY),
+  const [choices, capacity] = await Promise.all([
+    readOwnersChoices(profileId, [TYPE_KEY, SELLS_KEY]),
     readCurrentField<unknown>(profileId, CAPACITY_KEY),
   ]);
-  const archetype = archetypeFor(
-    isOwnersAnswer(type) ? type.value : null,
-    isOwnersAnswer(sells) ? sells.value : null,
-  );
+  // A band is a figure, so own words nobody placed keep the widest one.
+  const { archetype } = chartFor(choices);
+  const kindWords = wordsFor(TYPE_KEY, choices);
 
   const offers = offerItems(view, words);
   const bookings = await bookingRows(profile.account_id, words);
@@ -140,6 +140,10 @@ export async function gatherPricingInputs(
     as_of: now.toISOString().slice(0, 10),
     currency: profile.currency,
     archetype,
+    own_kind:
+      kindWords === null
+        ? null
+        : { words: kindWords, placed: isOwnersKind(kindFor(TYPE_KEY, choices)) },
     items: [...services, ...offers.filter((o) => !served.has(o.name.trim().toLowerCase()))],
     per_order_costs: perOrderCosts(view, words),
   };
