@@ -31,6 +31,7 @@ import {
   downgradeToWatch,
   firstPaymentOffer,
   handleBillingEvent,
+  liveSubscriptionOf,
   runDormantCheck,
   startSubscription,
 } from "./subscribe";
@@ -120,9 +121,12 @@ const event = (type: string, object: Record<string, unknown>) => ({
   data: { object },
 });
 
-async function subscribe(
+type PlanTier = "watch" | "act" | "autonomous";
+
+/** Stripe's page for a plan, opened and not paid. */
+async function open(
   s: { profile_id: string },
-  tier: "watch" | "act" | "autonomous",
+  tier: PlanTier = "watch",
   interval: "month" | "year" = "month",
 ) {
   const stripe = stubStripe();
@@ -135,13 +139,18 @@ async function subscribe(
     appUrl: "https://app.test",
     stripe: stripe.call,
   });
+  return { ...started, stripe };
+}
+
+/** Stripe's word that the plan was paid and runs. */
+async function pay(subscription_id: string) {
   const stripeSub = `sub_${randomUUID()}`;
   await handleBillingEvent(
     event("checkout.session.completed", {
       mode: "subscription",
       customer: "cus_1",
       subscription: stripeSub,
-      metadata: { subscription_id: started.subscription_id },
+      metadata: { subscription_id },
     }),
   );
   await handleBillingEvent(
@@ -150,10 +159,15 @@ async function subscribe(
       status: "active",
       customer: "cus_1",
       current_period_end: 1_800_000_000,
-      metadata: { subscription_id: started.subscription_id },
+      metadata: { subscription_id },
     }),
   );
-  return { ...started, stripeSub, stripe };
+  return stripeSub;
+}
+
+async function subscribe(s: { profile_id: string }, tier: PlanTier, interval?: "month" | "year") {
+  const opened = await open(s, tier, interval);
+  return { ...opened, stripeSub: await pay(opened.subscription_id) };
 }
 
 describe("§8.3 — tiers from the price book; annual at 20 % off", () => {
@@ -326,21 +340,11 @@ describe("a discount code on a plan, one discount a payment", () => {
     expect(await firstPaymentOffer(s.profile_id, "EUR")).toBeNull();
     process.env.STRIPE_SECRET_KEY = "sk_test_stub";
     // Stripe's page opened and left: nothing is running, so it still counts.
-    const start = () =>
-      startSubscription({
-        profileId: s.profile_id,
-        tier: "watch",
-        interval: "month",
-        billingCountry: "PT",
-        vatCountry: "PT",
-        appUrl: "https://app.test",
-        stripe: stubStripe().call,
-      });
-    await start();
+    await open(s);
     expect(await firstPaymentOffer(s.profile_id, "EUR")).toMatchObject({ kind: "credit" });
     await subscribe(s, "watch");
     expect(await firstPaymentOffer(s.profile_id, "EUR")).toBeNull();
-    await expect(start()).rejects.toMatchObject({ status: 409, reason: "has_plan" });
+    await expect(open(s)).rejects.toMatchObject({ status: 409, reason: "has_plan" });
   });
 });
 
@@ -431,6 +435,25 @@ describe("§8.5 — the lifecycle: once each, dunning, cancellation, dormant", (
       "items[0][price_data][unit_amount]": "4900",
     });
     expect(await stationCeiling(s.profile_id)).toBe(2);
+  });
+
+  it("of two payment pages open side by side, the one that was paid is the plan", async () => {
+    const s = await business();
+    const first = await open(s);
+    const second = await open(s, "act");
+    // Nothing is paid: a page that was only opened is no plan to change.
+    expect((await liveSubscriptionOf(s.profile_id))?.id).toBe(second.subscription_id);
+    await expect(cancelSubscription(s.profile_id, null, stubStripe().call)).rejects.toMatchObject({
+      status: 404,
+    });
+    // The older page is paid, and the newer one never stands in front of it:
+    // no second plan can be started, and this one can be cancelled.
+    const stripeSub = await pay(first.subscription_id);
+    expect((await liveSubscriptionOf(s.profile_id))?.id).toBe(first.subscription_id);
+    await expect(open(s)).rejects.toMatchObject({ status: 409, reason: "has_plan" });
+    const stripe = stubStripe();
+    await cancelSubscription(s.profile_id, null, stripe.call);
+    expect(stripe.calls[0]?.path).toBe(`subscriptions/${stripeSub}`);
   });
 
   it("a cancel ends at the period's end", async () => {
