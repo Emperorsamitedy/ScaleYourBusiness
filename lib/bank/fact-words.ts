@@ -182,6 +182,20 @@ function picksOfText(inputs: readonly RawInput[], text: string): Pick[] | null {
   return picks.some((p) => "code" in p) ? picks : null;
 }
 
+/** A fact as a screen is given it: its text, and the choice it came from where that holds own words. */
+export interface WordedFact {
+  value: string | null;
+  /**
+   * The stored answer, where it holds the person's own words. Read back from
+   * the text, words like "hard" would be taken for the option of that name.
+   */
+  choice?: unknown;
+}
+
+/** Pure: a fact's value in words: from the stored choice where there is one, else from its text. */
+export const valueWordsOf = (fw: FactWords, key: string, f: WordedFact): string | null =>
+  f.choice === undefined ? fw.textValue(key, f.value) : fw.value(key, f.choice);
+
 /** An entity field's input, by its full key ("offers.<id>.price_model"). */
 function entityInputOf(key: string): RawInput | null {
   const m = ENTITY_KEY.exec(key);
@@ -351,7 +365,7 @@ export function factWords(words: BankWords): FactWords {
  * words of a listed code (specs/vocabulary-labels-en.json); a map with
  * none is returned as it was, byte for byte.
  */
-export function labelFactMap<T extends { value: string | null }>(
+export function labelFactMap<T extends WordedFact>(
   map: Record<string, T>,
   fw: FactWords,
 ): Record<string, T & { label?: string | null; value_words?: string | null }> {
@@ -362,7 +376,7 @@ export function labelFactMap<T extends { value: string | null }>(
     // and a map with none to name is returned exactly as it came.
     let named = false;
     for (const [key, f] of Object.entries(map)) {
-      const words = fw.textValue(key, f.value);
+      const words = valueWordsOf(fw, key, f);
       out[key] = words === null ? f : { ...f, value_words: words };
       named ||= words !== null;
     }
@@ -374,21 +388,21 @@ export function labelFactMap<T extends { value: string | null }>(
     out[key] = {
       ...f,
       label: fw.label(key, name ?? null),
-      value_words: fw.textValue(key, f.value),
+      value_words: valueWordsOf(fw, key, f),
     };
   }
   return out;
 }
 
 /** Pure: the earlier values of a fact sheet (`history`) worded as its current ones are. */
-export function labelHistory<T extends { key: string; value: string | null }>(
+export function labelHistory<T extends WordedFact & { key: string }>(
   history: Record<string, T[]>,
   fw: FactWords,
 ): Record<string, (T & { value_words: string | null })[]> {
   return Object.fromEntries(
     Object.entries(history).map(([key, list]) => [
       key,
-      list.map((f) => ({ ...f, value_words: fw.textValue(f.key, f.value) })),
+      list.map((f) => ({ ...f, value_words: valueWordsOf(fw, f.key, f) })),
     ]),
   );
 }
@@ -398,10 +412,10 @@ export function entityTextValue(
   fw: FactWords,
   spine: string,
   field: string,
-  text: string | null,
+  fact: WordedFact,
 ): string | null {
   // A made-up entity key in the collection's shape reaches the same field lookup.
   const collection =
     [...schemaOfCollection.entries()].find(([, s]) => s === schemaOf(spine))?.[0] ?? spine;
-  return fw.textValue(`${collection}.00000000-0000-0000-0000-000000000000.${field}`, text);
+  return valueWordsOf(fw, `${collection}.00000000-0000-0000-0000-000000000000.${field}`, fact);
 }

@@ -1292,6 +1292,7 @@ async function sayYes(
     role,
     utteranceId: args.utteranceId,
     proposals: [proposal],
+    shown: true,
     onRefused: (_id, error) => {
       why = wordsOf(error);
     },

@@ -30,7 +30,8 @@ import {
   suppliers,
 } from "../../db/schema";
 import type { EnumValue } from "../core/enum-value";
-import { ALL_CODE, ownWordsIn } from "../core/enum-value";
+import { ALL_CODE, MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "../core/enum-value";
+import { answerWithWords, kindsFor, ownWordsListed, withSaid } from "../core/own-words";
 import { createField } from "../core/field";
 import type { FieldStatus } from "../core/field-status";
 import { fieldId } from "../core/ids";
@@ -41,6 +42,7 @@ import type { Money } from "../core/money";
 import { presentAmount } from "../i18n/format";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { pickNextQuestion } from "../interviewer/interviewer";
+import { ASKED_CHARS, answerRepr } from "../interviewer/repr";
 import { selectCandidates } from "../interviewer/select";
 import { currencyForCountry } from "../core/country-currency";
 import { isIsoCurrency } from "../core/currencies";
@@ -50,11 +52,13 @@ import { trFor } from "../i18n/server-tr";
 import { findingWords } from "../validation/words";
 import type { CoerceCode } from "../parser/coerce";
 import { coerceParsedValue } from "../parser/coerce";
+import type { NearestRead } from "../parser/read-typed";
 import type { BankWords } from "../bank/words";
 import { ENGLISH_WORDS, loadBankWords } from "../bank/words";
 import { factWords } from "../bank/fact-words";
+import { ownersFacts, readChoices } from "../profile/choices";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../profile/dynamic-vocab";
-import { readCurrentField, readFieldHistory, writeField } from "../profile/field-store";
+import { readFieldHistory, writeField } from "../profile/field-store";
 import {
   MAX_IN_WORDS,
   inWordsOf,
@@ -81,6 +85,7 @@ import type { ApplicableQuestion } from "../resolver/applicability";
 import { withinBudget } from "../interviewer/budget";
 import { applyFirstInterview, measuredMetricsFor } from "../interviewer/first-interview";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
+import { UNPLACED_KIND, kindNotAsked, offerKinds } from "./offer-kind";
 import type { AreaQuestion, ResponseKind } from "./areas";
 import { computeAreas, naturalIdCompare, responseKindOf } from "./areas";
 import type { CurrentRow } from "./record-view";
@@ -140,8 +145,9 @@ import {
 } from "./basis";
 import { fillRowName, givenAnotherWay, namingFirst, recordedForFill } from "./fill-fields";
 import { unnamedLine, unnamedRow, type UnnamedRow } from "./unnamed-row";
-import { decidesNext, takesOwnWords } from "./closed-lists";
-import { ownWordsAmong } from "./own-answer";
+import { decidesNext, takesNearestAt, takesOwnWords } from "./closed-lists";
+import { forgetBeside, nearestSent, settleBeside, wordsGoTo } from "./nearest";
+import { MAX_SAID, isChoice, ownOption, ownOptionWords, saysAnything } from "./own-answer";
 import { PRESENCE_FIELDS } from "../presence/detect";
 import { canSuggest } from "./suggest";
 import type {
@@ -277,7 +283,16 @@ const SPINES = [
 export interface RecordsView {
   responded: Set<string>;
   skippedKeys: Set<string>;
-  byKey: Map<string, { status: FieldStatus; value: unknown; source: unknown; recorded_at: string }>;
+  byKey: Map<
+    string,
+    {
+      status: FieldStatus;
+      value: unknown;
+      source: unknown;
+      recorded_at: string;
+      note: string | null;
+    }
+  >;
   /** The current records in full, for the record sheet. */
   rows: CurrentRow[];
   /** The same rows as Field codec rows, for the live economics view. */
@@ -334,6 +349,7 @@ export async function loadRecords(profileId: string): Promise<RecordsView> {
       value: r.value,
       source: r.source,
       recorded_at: r.recorded_at,
+      note: r.note,
     });
     const kind = responseKindOf(r.status, displaySourceKind(r.source));
     if (kind !== null) responseKinds.set(r.field_key, kind);
@@ -540,7 +556,36 @@ export async function optionsFor(
       questionId,
     ),
   }));
-  return optionsOffered(all, spec.options);
+  const offered = optionsOffered(all, spec.options);
+  if (!spec.words_from) return offered;
+  // What they typed under the other choice is one of the things asked about here.
+  const typed = ownWordsListed(
+    answerWithWords(spec.words_from, ownersFacts(await readChoices(profileId, [spec.words_from]))),
+  ).map(ownOption);
+  const last = offered.findIndex((o) => o.code === OTHER_CODE);
+  return last < 0
+    ? [...offered, ...typed]
+    : [...offered.slice(0, last), ...typed, ...offered.slice(last)];
+}
+
+/**
+ * What an answer's words are nearest to, as sent with it. Words taken over from
+ * another choice (the bank's `words_from`) come with what they are nearest to
+ * there, where that is plain: they are one thing, and near one option.
+ */
+export async function nearestTold(
+  profileId: string,
+  spec: InputSpec,
+  action: AnswerAction,
+): Promise<NearestRead | null> {
+  if (action.kind !== "value") return null;
+  const words = typeof action.wire === "string" ? ownOptionWords(action.wire) : null;
+  if (words === null || !spec.words_from) return nearestSent(action.wire);
+  const facts = ownersFacts(await readChoices(profileId, [spec.words_from]));
+  const typed = ownWordsListed(answerWithWords(spec.words_from, facts));
+  const [near, ...more] = kindsFor(spec.words_from, facts).filter((k) => k.basis !== "stated");
+  if (!near || more.length > 0 || typed.length !== 1 || typed[0] !== words) return null;
+  return { codes: [near.code], near: near.near ?? "same_kind" };
 }
 
 /**
@@ -756,7 +801,7 @@ export function askedEntries(
       entries.push({
         question_id: q.id,
         answer_repr: isOwnersAnswer(record)
-          ? JSON.stringify(record.value)?.slice(0, 160)
+          ? answerRepr(q.writes_to, record.value, view.byKey, ASKED_CHARS)
           : record.status,
         at: record.recorded_at,
       });
@@ -1157,6 +1202,7 @@ export async function getIntakeState(
   const listed = listFacts({
     rows: view.rows,
     canChange: (key) => changes.has(key),
+    takesNearest: takesNearestAt,
     fileKeys: new Set(applicable.filter(takesFiles).map((q) => q.writes_to)),
     questionIdByKey,
     liveRows: new Set(
@@ -1446,6 +1492,7 @@ export async function reconcileFinding(
         note: `reconcile: ${finding.rule_id}`,
       }),
     );
+    await forgetBeside(profileId, q.writes_to);
     reopened.push(q.id);
   }
   // One field of a saved row: that field alone is asked again, by its own key.
@@ -1465,6 +1512,7 @@ export async function reconcileFinding(
         note: `reconcile: ${finding.rule_id}`,
       }),
     );
+    await forgetBeside(profileId, key);
     reopened.push(key);
   }
   return {
@@ -1503,6 +1551,19 @@ export interface Settled {
   basis: AnswerBasis;
   note: string | null;
   display: string;
+}
+
+/** What was typed beside the option picked, as it is kept: only where the option can't hold it. */
+function saidOf(spec: InputSpec, raw: unknown): string | null {
+  if (typeof raw !== "string" || !isChoice(spec.type) || takesOwnWords(spec)) return null;
+  const words = tidyWords(raw);
+  if (!saysAnything(words)) return null;
+  if (words.length > MAX_SAID) {
+    throw new IntakeError(`at most ${MAX_SAID} characters`, 422, "words_too_long", {
+      limit: MAX_SAID,
+    });
+  }
+  return words;
 }
 
 /** Pure: a typed value, "I don't know" or a skip, as the record it becomes. */
@@ -1564,8 +1625,9 @@ export function settle(
     throw new IntakeError(coerced.reason, 422, coerced.code, coerced.values ?? {});
   }
   const display = displayOf(spec, coerced.value, options);
+  const words = saidOf(spec, action.said);
   const from = (note: string | null): string | null =>
-    [note, readFrom].filter(Boolean).join("; ") || null;
+    withSaid([note, readFrom].filter(Boolean).join("; ") || null, words);
   if (
     (spec.type === "single_select" || spec.allow_unknown !== false) &&
     valueSaysUnknown(spec.type, coerced.value)
@@ -1581,47 +1643,28 @@ export function settle(
 }
 
 /**
- * Words given in place of an option already answer the question that asks for
- * them after "Other" ("What would you call it?"), where the bank has one: it is
- * the text question that writes the same key with "_other" after it. It is
- * answered with the same words, so the same thing is never asked twice. An
- * answer it already has stays, unless these words are new.
+ * Pure: an answer as it is recorded, and where. The words of an "Other" are kept
+ * in the choice itself (data-model §3.4), so the question that asks for them
+ * after a bare "Other" ("What would you call it?") answers the choice.
  */
-export async function alsoSaid(
-  profileId: string,
-  question: Pick<ApplicableQuestion, "id" | "writes_to">,
-  settled: Pick<Settled, "status" | "value">,
-  /** What the choice held before this answer. */
-  before: unknown,
-): Promise<void> {
-  const said = settled.status === "answered" ? ownWordsAmong(settled.value) : null;
-  if (said === null) return;
-  const next = (await applicableQuestions(profileId)).find(
-    (q) =>
-      q.writes_to === `${question.writes_to}_other` &&
-      ["text", "long_text"].includes((q.input as InputSpec).type),
-  );
-  if (!next) return;
-  if (
-    said === ownWordsAmong(before) &&
-    (await readCurrentField(profileId, next.writes_to))?.status === "answered"
-  ) {
-    return;
+export function whereItGoes(
+  question: ApplicableQuestion,
+  settled: Settled,
+  applicable: readonly ApplicableQuestion[],
+  view: Pick<RecordsView, "byKey">,
+): { question: ApplicableQuestion; settled: Settled } {
+  const into =
+    settled.status === "answered" && typeof settled.value === "string"
+      ? wordsGoTo(question, applicable, (key) => view.byKey.get(key))
+      : null;
+  if (into === null) return { question, settled };
+  const words = tidyWords(settled.value as string);
+  if (words.length > MAX_OWN_WORDS) {
+    throw new IntakeError(`at most ${MAX_OWN_WORDS} characters`, 422, "words_too_long", {
+      limit: MAX_OWN_WORDS,
+    });
   }
-  const at = isoDateTime(new Date().toISOString());
-  await writeField(
-    profileId,
-    createField<unknown>({
-      id: fieldId(next.writes_to),
-      value: said,
-      status: "answered",
-      confidence: ownerConfidence("answered"),
-      source: { kind: "owner_input" },
-      observed_at: at,
-      recorded_at: at,
-      note: `the owner's own words for ${question.id}`,
-    }),
-  );
+  return { question: into.question, settled: { ...settled, value: into.value(words) } };
 }
 
 /** Whose sentence it is, when ScaleX suggested it and the owner kept it as it stands (rule 2). */
@@ -1770,6 +1813,7 @@ export async function submitAnswer(
         note: `reopened: ${reason}`,
       }),
     );
+    await forgetBeside(profileId, target.writes_to);
     return {
       chip: {
         question_id: target.id,
@@ -1836,23 +1880,23 @@ export async function recordAnswer(
   // Answered questions still 409 here: changing an answer goes through reopen, with a
   // reason, so the supersession trail says why. Files are the exception: the
   // saved ones are the answer, whatever the browser says (settleFiles).
-  const question =
+  const asked =
     selection.candidates.find((q) => q.id === questionId) ??
     applicable.find(
       (q) =>
         q.id === questionId && (mayAnswer(view, q) || (action.kind === "value" && takesFiles(q))),
     );
-  if (!question) {
+  if (!asked) {
     throw new IntakeError(`question ${questionId} is not currently askable`, 409, "not_askable");
   }
-  const spec = question.input as InputSpec;
-  if (action.kind === "look_up" && !canLookUp(question)) {
-    throw new IntakeError(`${question.id} is not looked up`, 422, "needs_answer");
+  const spec = asked.input as InputSpec;
+  if (action.kind === "look_up" && !canLookUp(asked)) {
+    throw new IntakeError(`${asked.id} is not looked up`, 422, "needs_answer");
   }
-  const options = await optionsFor(profileId, spec, words, question.id);
+  const options = await optionsFor(profileId, spec, words, asked.id);
   const at = isoDateTime(new Date().toISOString());
 
-  const settled =
+  const said =
     spec.type === "file" && action.kind === "value"
       ? await settleFiles(profileId)
       : settle(
@@ -1860,9 +1904,10 @@ export async function recordAnswer(
           action,
           options,
           currency,
-          view.byKey.get(question.writes_to)?.status,
+          view.byKey.get(asked.writes_to)?.status,
           opts.note ?? suggestedNote(spec, action),
         );
+  const { question, settled } = whereItGoes(asked, said, applicable, view);
   const { value, basis, note, display } = settled;
   const derived = settled.status === "answered" ? opts.derived : undefined;
   const status: FieldStatus = derived ? "inferred" : settled.status;
@@ -1904,7 +1949,16 @@ export async function recordAnswer(
     );
   }
 
-  await alsoSaid(profileId, question, settled, view.byKey.get(question.writes_to)?.value);
+  const into = question.input as InputSpec;
+  const offered = into === spec ? options : await optionsFor(profileId, into, words, question.id);
+  await settleBeside({
+    profileId,
+    key: question.writes_to,
+    spec: into,
+    offered: offered.map((o) => o.code),
+    value,
+    sent: await nearestTold(profileId, into, action),
+  });
 
   if (question.writes_to === "legal.country" && status === "answered") {
     await followCountry(accountId, value, currency);
@@ -2083,27 +2137,14 @@ export async function submitEntityCount(
   let ids: string[];
   if (spec.entity_schema === "offer") {
     const view = await loadRecords(profileId);
-    const sells = (view.byKey.get("identity.sells")?.value as { code: string }[] | undefined) ?? [];
-    const kindOf: Record<
-      string,
-      "physical" | "service" | "digital" | "subscription" | "marketplace_access"
-    > = {
-      physical_products: "physical",
-      services: "service",
-      software: "digital",
-      digital_products: "digital",
-      subscriptions: "subscription",
-      marketplace_access: "marketplace_access",
-    };
-    const kinds = Array.from(
-      { length: count },
-      (_, i) => kindOf[sells[i % Math.max(1, sells.length)]?.code ?? ""] ?? "physical",
-    );
+    const sold = offerKinds(view.byKey);
+    const kinds = Array.from({ length: count }, (_, i) => sold[i % sold.length] ?? UNPLACED_KIND);
     const rows = await db
       .insert(offers)
       .values(kinds.map((kind) => ({ profile_id: profileId, kind })))
       .returning({ id: offers.id });
     ids = rows.map((r) => r.id);
+    if (sold.length === 0) for (const id of ids) await writeField(profileId, kindNotAsked(id));
   } else {
     const table = ENTITY_TABLES[spec.entity_schema];
     if (!table) {
@@ -2285,6 +2326,14 @@ async function submitRowField(
       note: settled.note,
     }),
   );
+  await settleBeside({
+    profileId,
+    key,
+    spec: row.field.input,
+    offered: row.field.options.map((o) => o.code),
+    value: settled.value,
+    sent: action.kind === "value" ? nearestSent(action.wire) : null,
+  });
   if (key.startsWith("offers.") && row.field.key === "kind" && settled.status === "answered") {
     await setOfferKind(key.split(".")[1]!, (settled.value as { code: string }).code);
   }
@@ -2459,6 +2508,7 @@ export async function fillableEntityRows(
           fields,
           recorded,
           view.byKey.get(`${entity}.share_of_sale`)?.value === 0,
+          view.byKey.get(`${entity}.kind`)?.status === "unasked",
         ),
       ).filter((f) => list.prefix !== "competitors" || !NOT_ASKED_COMPETITOR_FIELDS.has(f.key));
       const state = list.prefix === "competitors" ? lookUps.get(id) : undefined;
@@ -2526,7 +2576,8 @@ export async function fillEntityField(
     fillRowName(fields, (k) => view.byKey.get(`${entity}.${k}`)?.value),
   );
   const zeroShare = view.byKey.get(`${entity}.share_of_sale`)?.value === 0;
-  if (missingEntityFields(list.schema, [field], recorded, zeroShare).length === 0) {
+  const kindOpen = view.byKey.get(`${entity}.kind`)?.status === "unasked";
+  if (missingEntityFields(list.schema, [field], recorded, zeroShare, kindOpen).length === 0) {
     throw new IntakeError(`${key} already holds an answer`, 409, "not_askable");
   }
   const cell = readCell(wire);
@@ -2565,5 +2616,16 @@ export async function fillEntityField(
       note: saysUnknown ? "owner chose unsure" : basisNote(basis),
     }),
   );
+  await settleBeside({
+    profileId,
+    key,
+    spec: field.input,
+    offered: field.options.map((o) => o.code),
+    value: saysUnknown ? null : coerced.value,
+    sent: nearestSent(cell.wire),
+  });
+  if (prefix === "offers" && fieldKey === "kind" && status === "answered") {
+    await setOfferKind(id, (coerced.value as { code: string }).code);
+  }
   return { field_key: key };
 }

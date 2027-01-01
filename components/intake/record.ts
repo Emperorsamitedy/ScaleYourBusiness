@@ -21,6 +21,7 @@ import type {
   RecordFact,
 } from "@/lib/intake/types";
 import { toDecimalString } from "@/lib/core/money";
+import type { NearestShown } from "@/lib/intake/nearest-view";
 import { basisOf, gapWord } from "../report/basis";
 import { keyWords } from "../report/figures";
 import { moneyText, num } from "../sheet/num";
@@ -539,6 +540,21 @@ export const changeable = (fact: RecordFact): boolean =>
  */
 export const showFromStart = (at: { above: boolean; stays: boolean; asked: boolean }): boolean =>
   at.above && (at.stays || at.asked);
+
+/**
+ * What the answer just given is closest to, in its own words: of the facts
+ * newer than any on the record before it, those ScaleX placed and nobody has
+ * confirmed yet.
+ */
+export function justNear(
+  before: readonly RecordFact[],
+  now: readonly RecordFact[],
+): NearestShown[] {
+  const last = before.reduce((at, f) => (f.recorded_at > at ? f.recorded_at : at), "");
+  return now.flatMap((f) =>
+    f.recorded_at > last && f.nearest?.basis === "nearest" && f.can_change ? [f.nearest] : [],
+  );
+}
 
 /* ── the tape ── */
 

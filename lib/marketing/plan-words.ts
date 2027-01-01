@@ -17,6 +17,32 @@ const PLATFORM_WORDS: Readonly<Record<string, readonly RegExp[]>> = {
   whatsapp: [latin("whatsapp"), /вотсап|ватсап/iu],
   messenger: [latin("messenger")],
 };
+/** Places people sell or talk in that no list of ours has: read only to tell that two answers name the same one. */
+const OTHER_PLACES: readonly (readonly RegExp[])[] = [
+  [latin("telegram"), /телеграм|电报/iu],
+  [latin("snap\\s?chat"), /снапчат/iu],
+  [latin("nextdoor")],
+  [latin("viber"), /вайбер/iu],
+  [latin("discord"), /дискорд/iu],
+  [latin("reddit"), /реддит/iu],
+  [latin("twitter"), /твиттер|推特/iu],
+  [latin("vkontakte"), /вконтакте/iu],
+  [latin("we\\s?chat"), /微信/u],
+  [/小红书/u],
+  [latin("vinted")],
+  [latin("etsy")],
+  [latin("ebay")],
+  [latin("amazon")],
+];
+/** Beside a platform's name, these make it something other than the business's own page there. */
+const NOT_ITS_PAGE = [
+  latin(
+    String.raw`groups?(?!\p{L})|gruppen?(?!\p{L})|grup[oe]s?(?!\p{L})|groupes?(?!\p{L})|\p{L}*csoport\p{L}*|market\s?place|piactér\p{L}*|shops?(?!\p{L})|ads?(?!\p{L})|advert\p{L}*|werbung|anzeigen?|anuncios?|publicidad|publicités?|hirdet\p{L}*`,
+  ),
+  /\p{L}*gruppen?(?!\p{L})/iu,
+  /групп|реклам|маркетплейс|群|广告/iu,
+];
+
 /** Google Maps is a listing, not the website, so it doesn't count as finding the site. */
 const WEBSITE_WORDS = [
   latin(
@@ -40,13 +66,62 @@ const denies = (text: string): boolean => NOT_WORDS.some((re) => re.test(text));
 const CLAUSES =
   /[.,;:!?\n。，；！？、]|(?<!\p{L})(?:but|aber|sondern|hanem|pero|sino|mais|но)(?!\p{L})/iu;
 
+/** The platforms some words name and don't rule out, in the order of our own list. */
+function platformsNamed(words: string): string[] {
+  const clauses = words.split(CLAUSES).filter((c) => !denies(c));
+  return Object.entries(PLATFORM_WORDS).flatMap(([code, res]) =>
+    clauses.some((c) => res.some((re) => re.test(c))) ? [code] : [],
+  );
+}
+
+/**
+ * Pure: the platforms a channel's own words name as the business's page there:
+ * "Insta reels" is Instagram. That is reading a name, never a likeness, so a
+ * platform that isn't on our list names none. Nor does a group, a shop or an
+ * ad on one: nothing may be posted to the page because of those words.
+ */
+export const pagesNamed = (words: string | null): string[] =>
+  words === null || NOT_ITS_PAGE.some((re) => re.test(words)) ? [] : platformsNamed(words);
+
+/** Pure: what a limit's words name ("never on TikTok", "no Facebook ads"), whatever stands beside it. */
+export function platformsRuledOut(words: string): string[] {
+  const google = [latin(String.raw`google(?!\s*(?:maps|térkép|reviews?))`), /гугл|谷歌/iu];
+  return [
+    ...Object.entries(PLATFORM_WORDS).flatMap(([code, res]) =>
+      res.some((re) => re.test(words)) ? [code] : [],
+    ),
+    ...(google.some((re) => re.test(words)) ? ["google"] : []),
+    // Meta is both of its platforms.
+    ...(/(?<!\p{L})meta(?!\p{L})/iu.test(words) ? ["facebook", "instagram"] : []),
+  ];
+}
+
+const escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** What a channel in the owner's own words is looked for by: a place it names, else those words themselves. */
+function wordsOfOwn(own: string): readonly RegExp[] {
+  const places = OTHER_PLACES.filter((res) => res.some((re) => re.test(own)));
+  if (places.length > 0) return places.flat();
+  const said = own.trim().replace(/\s+/g, " ");
+  // Chinese is written without a space between words.
+  const edge = /\p{Script=Han}/u.test(said)
+    ? ["", ""]
+    : [String.raw`(?<!\p{L})`, String.raw`(?!\p{L})`];
+  return [new RegExp(`${edge[0]}${escaped(said)}${edge[1]}`, "iu")];
+}
+
 /** Pure: where in the owner's words the channel is named (0 first), or null when it isn't. */
 export function foundAt(
   text: string | null,
-  channel: { type: string | null; platform: string | null },
+  channel: {
+    type: string | null;
+    platform: string | null;
+    /** The channel in the owner's own words, when it is none of our list. */
+    words?: string | null;
+  },
 ): number | null {
   if (text === null) return null;
-  const words =
+  const listed =
     channel.type === "email"
       ? EMAIL_WORDS
       : channel.type === "website"
@@ -54,7 +129,9 @@ export function foundAt(
         : channel.platform !== null
           ? PLATFORM_WORDS[channel.platform]
           : undefined;
-  if (!words) return null;
+  const own = channel.words?.trim() ?? "";
+  const words = [...(listed ?? []), ...(own === "" ? [] : wordsOfOwn(own))];
+  if (words.length === 0) return null;
   let start = 0;
   for (const clause of text.split(CLAUSES)) {
     if (!denies(clause)) {
@@ -91,9 +168,38 @@ const AD_WORDS = [
   /реклам|广告/iu,
 ];
 
-/** Pure: whether "never try this again" (13.3c) names advertising. */
-export const adsRuledOut = (text: string | null): boolean =>
-  text !== null && AD_WORDS.some((re) => re.test(text));
+/** Said of a thing that went well: a part of the answer that says so rules nothing out. */
+const WENT_WELL = [
+  latin(
+    String.raw`fine|good(?!\p{L})|great|ok(?:ay)?(?!\p{L})|worked|paid\s+off|gut(?!\p{L})|funktioniert\p{L}*|in\s+ordnung|hat\s+geklappt|jó(?!\p{L})|jól(?!\p{L})|bevált\p{L}*|működött|rendben|bien(?!\p{L})|buen[oa]s?(?!\p{L})|funcion(?:ó|aron|aba\p{L}*)|(?:a|ont)\s+(?:bien\s+)?(?:marché|fonctionné)`,
+  ),
+  /хорош|нормальн|сработал|помогл|很好|有效|不错|还行/iu,
+];
+/** A part that only goes on about the one before it: "Google ads, they were fine". */
+const GOES_ON =
+  /^\s*(?:they|those|these|it|that|die|das|sie|es|el?l[oa]s|ils|elles|ça|azok?|ez(?:ek)?|они|это|它们?|这些?|那些?)(?!\p{L})/iu;
+
+/**
+ * Pure: whether "never try this again" (13.3c) names advertising. Each part is
+ * read by itself: "Flyers. Google ads were fine" rules out flyers. With ads
+ * both ruled out and spoken well of, it isn't said that they were ruled out.
+ */
+export function adsRuledOut(text: string | null): boolean {
+  if (text === null) return false;
+  const parts = text.split(CLAUSES);
+  // "不错" is praise and holds a no of its own.
+  const well = (part: string | undefined): boolean =>
+    part !== undefined &&
+    WENT_WELL.some((re) => re.test(part)) &&
+    !denies(part.replaceAll("不错", ""));
+  const named = parts.flatMap((part, i) =>
+    AD_WORDS.some((re) => re.test(part)) ? [{ part, next: parts[i + 1] }] : [],
+  );
+  return (
+    named.length > 0 &&
+    !named.some((n) => well(n.part) || (GOES_ON.test(n.next ?? "") && well(n.next)))
+  );
+}
 
 /** Pure: a refund policy that names its days and refuses nothing is a promise that can be told. */
 export const promisesReturns = (policy: string | null): boolean =>
