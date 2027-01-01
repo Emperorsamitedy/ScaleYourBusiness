@@ -41,8 +41,9 @@ if (process.env.VERCEL_ENV === "production") {
 } else {
   console.log(`VERCEL_ENV=${process.env.VERCEL_ENV ?? "unset"}: no database step`);
 }
-// The words each page carries, read from this very code: a list that was not
-// made again after a change must not go live (lib/i18n/page-words.ts).
+// The words each page carries, made again from this very code, so an old list
+// never goes live; it stops here only when no layout sends a page its words
+// (lib/i18n/page-words.ts).
 run("npx tsx scripts/page-words.ts");
 run("npx next build");
 run("node scripts/check-client-words.mjs");
