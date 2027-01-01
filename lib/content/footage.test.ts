@@ -14,7 +14,7 @@ import path from "node:path";
 import { promisify } from "node:util";
 import { eq, inArray } from "drizzle-orm";
 import { path as ffprobePath } from "ffprobe-static";
-import { afterAll, describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
 import {
   accounts,
@@ -408,6 +408,42 @@ describe("P3-52 — through the route, to the local store (development)", () => 
   });
 });
 
+describe("A clip is looked at before FFmpeg opens it", () => {
+  // Straight to Blob, only the type the browser named was ever checked.
+  it.each([
+    ["an ffconcat list", "ffconcat version 1.0\nfile /etc/hostname\n"],
+    ["an HLS playlist", "#EXTM3U\n#EXTINF:1,\nhttp://127.0.0.1:9/a.ts\n"],
+    ["a web page", "<html><body>not a video</body></html>"],
+    ["an almost empty file", "ftyp"],
+  ])("%s named .mov fails by name, without retrying", async (_what, content) => {
+    const b = await business();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const clip = await storeClipDirect({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      name: "IMG_7.mov",
+      contentType: "video/quicktime",
+      body: new Uint8Array([...MP4_HEAD, 9]),
+      store,
+    });
+    // What really lies in storage is something else.
+    await store.put(clip.pathname, new TextEncoder().encode(content), "video/quicktime");
+    const r = await requestRender({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      userId: b.user_id,
+      caption: "x",
+    });
+    const out = await runRender(r.id, { store, ffmpeg: () => true });
+    expect(out.status).toBe("failed");
+    // This sentence is the check's own; a file ffprobe had opened gets the other one.
+    expect(out.note).toBe(
+      `The cut failed: "IMG_7.mov" isn't an MP4 or MOV video, whatever its name says.`,
+    );
+  });
+});
+
 describe("D110 — the hook survives into the cut", () => {
   it("cuts in the owner's order, and only in an exact reordering of the uploaded clips", () => {
     expect(clipOrder(["a", "b", "c"], undefined)).toEqual(["a", "b", "c"]);
@@ -619,6 +655,65 @@ describe.skipIf(!ffmpegAvailable())("P3-52 — end to end through the cutting ro
     // Nothing left for the sweep to do for this one.
     const sweep = await sweepRenders({ store });
     expect(sweep.ran.find((x) => x.render_id === r.id)).toBeUndefined();
+  }, 120_000);
+
+  it("the place, phone, date and owner in a clip reach neither the video, the records nor the log", async () => {
+    const b = await business();
+    const sl = await b.shotList();
+    const store = memoryMediaStore();
+    const plain = path.join(TMP, "plain.mp4");
+    const phone = path.join(TMP, "phone.mov");
+    await makeTestClip(plain, 3);
+    await run((await import("ffmpeg-static")).default as unknown as string, [
+      ...["-v", "error", "-y", "-i", plain, "-c", "copy"],
+      ...["-metadata", "location=+47.4979+019.0402/", "-metadata", "model=Example Phone 9"],
+      ...["-metadata", "date=2026-12-24", "-metadata", "artist=Example Owner", phone],
+    ]);
+    const secrets = ["47.4979", "Example Phone 9", "2026-12-24", "Example Owner"];
+    const body = await fs.readFile(phone);
+    for (const secret of secrets) expect(body.toString("latin1")).toContain(secret);
+
+    await storeClipDirect({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      name: "IMG_8.mov",
+      contentType: "video/quicktime",
+      body: new Uint8Array(body),
+      store,
+    });
+    const r = await requestRender({
+      profileId: b.profile_id,
+      itemId: sl.id,
+      userId: b.user_id,
+      caption: "Soup.",
+    });
+    const log = vi.spyOn(console, "log");
+    const out = await runRender(r.id, { store, limitLlm: limitsLlm });
+    const logged = JSON.stringify(log.mock.calls);
+    log.mockRestore();
+    expect(out.status).toBe("rendered");
+    expect(logged).toContain("footage_rendered");
+
+    const [video] = await db
+      .select()
+      .from(contentItems)
+      .where(eq(contentItems.id, out.item_id as string));
+    const [row] = await db.select().from(footageRenders).where(eq(footageRenders.id, r.id));
+    const clips = await db.select().from(footageClips).where(eq(footageClips.item_id, sl.id));
+    const file = path.join(TMP, "phone-out.mp4");
+    await fs.writeFile(file, store.read(video!.media_path as string)!);
+    const { stdout } = await run(ffprobePath, [
+      ...["-v", "error", "-print_format", "json"],
+      ...["-show_format", "-show_streams", "-show_chapters", file],
+    ]);
+    const everything = [
+      (await fs.readFile(file)).toString("latin1"),
+      stdout,
+      JSON.stringify([video, row, clips]),
+      logged,
+    ].join("\n");
+    for (const secret of secrets) expect(everything).not.toContain(secret);
+    expect(stdout).toContain(disclosureLabel("video"));
   }, 120_000);
 
   it("footage that can't be read fails by name, without retrying", async () => {
