@@ -14,6 +14,7 @@ import { MANNERS, type Manner } from "../../lib/assistant/manner";
 import { NAME_MAX, parseAssistantName } from "../../lib/assistant/name";
 import { ASSISTANT } from "../../lib/core/assistant";
 import { useRole } from "../auth/RoleContext";
+import { useTakeUp } from "../forms/useTakeUp";
 import { SheetCard } from "../sheet/PageHead";
 import "../../app/assistant-form.css";
 
@@ -66,15 +67,23 @@ export function AssistantForm({ name, manner }: { name: string; manner: Manner }
     setState(answer?.ok ? "saved" : "failed");
   };
 
+  // Typed or picked before the page worked.
+  const form = useTakeUp<HTMLFormElement>((shown) => {
+    if (shown.name !== undefined && shown.name !== name) setValue(shown.name);
+    const picked = MANNERS.find((m) => m === shown.manner);
+    if (picked && picked !== manner) void pick(picked);
+  });
+
   const note = notYours ?? (refused ? t(`why.${refused}`, { max: NAME_MAX }) : null);
 
   return (
-    <form className="af" onSubmit={(e) => void save(e)}>
+    <form ref={form} className="af" onSubmit={(e) => void save(e)}>
       <div className="af-field">
         <label htmlFor="assistant-name">{t("label")}</label>
         <div className="af-row">
           <input
             id="assistant-name"
+            data-take="name"
             type="text"
             autoComplete="off"
             spellCheck={false}
@@ -108,6 +117,7 @@ export function AssistantForm({ name, manner }: { name: string; manner: Manner }
               <input
                 type="radio"
                 name="assistant-manner"
+                data-take="manner"
                 value={m}
                 checked={talk === m}
                 onChange={() => void pick(m)}
