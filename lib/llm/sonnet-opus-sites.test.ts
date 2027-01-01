@@ -171,6 +171,22 @@ describe("SONNET_MODEL and DIAGNOSIS_MODEL unset: the default models and whole r
       messages: [{ role: "user", content: "u" }],
     });
     expect(fake.logged.at(-1)).toEqual({ model: "claude-sonnet-5", workload: "creative_brief" });
+    // Held to a shape when one is given.
+    fake.replies.push(thinksThen(text("{}")));
+    await liveBriefLlm({ ...args, schema: { type: "object" } });
+    expect(lastSent().output_config).toStrictEqual({ effort: "low", format: schemaFormat });
+    // A shape the API won't take costs the shape, not the ideas; any other failure is passed on.
+    const refused = (status: number) => () =>
+      Promise.reject(Object.assign(new Error("no"), { status }));
+    fake.replies.push(refused(400), thinksThen(text("{}")));
+    expect((await liveBriefLlm({ ...args, schema: { type: "object" } })).text).toBe("{}");
+    expect(lastSent().output_config).toStrictEqual({ effort: "low" });
+    fake.replies.push(refused(400));
+    await expect(liveBriefLlm(args)).rejects.toMatchObject({ status: 400 });
+    fake.replies.push(refused(529));
+    await expect(liveBriefLlm({ ...args, schema: { type: "object" } })).rejects.toMatchObject({
+      status: 529,
+    });
     // D110: an answer that ran out of room says so.
     fake.replies.push({ ...thinksThen(text("{")), stop_reason: "max_tokens" });
     expect((await liveBriefLlm(args)).cut_off).toBe(true);

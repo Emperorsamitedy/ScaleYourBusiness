@@ -396,6 +396,10 @@ Asked in the channels from 29 to 31 December. The connections come first (#dev-t
   - Tried on a real shop on 31 December 2026: "online shop" found nothing, so a shop is looked up by what it sells, and
     it found four, two of them about its products. Its video ideas ran out of room three times, as the model's thinking
     counts in the limit: every part that writes now says how hard to think and has room for it
+  - The first ideas that came through used nothing of what was moving, and one showed a glue strip no fact mentions. The
+    instructions were rewritten and tried in three rounds on the same facts, judged without saying which was which: one
+    idea now takes its form from the market, and ScaleX is told that no two may share a joke and that nothing of the
+    product may be made up
 - [x] 161. What ScaleX works from, in a few plain sentences: written for them to post
 
 ## Waiting on them
