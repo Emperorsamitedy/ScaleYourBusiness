@@ -57,7 +57,8 @@ export function sendingWords(text: string, w: QueueWords = QW()): string {
 
 /**
  * Pure: an ad proposal's stored break-even sentence (lib/ads/break-even) in the
- * reader's language, its figures in the reader's writing; anything else as stored.
+ * reader's language, its figures in the reader's writing, and that a TikTok post
+ * is for everyone (lib/content/publish TIKTOK_PUBLIC); anything else as stored.
  */
 export function adWhyWords(text: string, w: QueueWords = QW()): string {
   if (w.locale === "en") return text;

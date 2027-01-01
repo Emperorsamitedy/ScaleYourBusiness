@@ -1844,7 +1844,11 @@ function tiktokPostingGroup(env: ReadinessEnv): ReadinessGroup {
   };
 }
 
-/** TASKS-TEDI 144: Instagram and a Page without a Meta app of the business's or ScaleX's own. */
+/** The service's own limit, over all businesses together: past two accounts it refuses a sign-in. */
+const CARD_BEFORE_THIRD =
+  "Two connected accounts are free there, counted over every business together: it needs a payment card before a third.";
+
+/** TASKS-TEDI 144: Instagram, a Page and TikTok without an app of the business's or ScaleX's own. */
 function postingServiceGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup {
   const name = "ZERNIO_API_KEY";
   // postingServiceEnv is what the card, the engine and the daily job ask.
@@ -1854,20 +1858,20 @@ function postingServiceGroup(env: ReadinessEnv, facts: ReadinessFacts): Readines
           name,
           "ready",
           postingServiceOpenToEveryone(env)
-            ? "It is set and open to every business, so anyone can sign in to Instagram and a Facebook Page through the posting service. Real posts still wait for SESSION_D_REAL_WRITES."
-            : "It is set, for marked test stores only: they can sign in to Instagram and a Facebook Page through the posting service. Set POSTING_SERVICE_OPEN_TO=everyone once the privacy page names the service. Real posts still wait for SESSION_D_REAL_WRITES. The first sign-in shows whether the service takes the key.",
+            ? `It is set and open to everyone: any business can sign in to Instagram, a Facebook Page and TikTok through the posting service. ${CARD_BEFORE_THIRD} Real posts still wait for SESSION_D_REAL_WRITES.`
+            : `It is set and open to marked test stores only: they can sign in to Instagram, a Facebook Page and TikTok through the posting service. The privacy page names it, so POSTING_SERVICE_OPEN_TO=everyone opens it to every business. ${CARD_BEFORE_THIRD} Real posts still wait for SESSION_D_REAL_WRITES. The first sign-in shows whether the service takes the key.`,
           LINKS.postingService,
         )
       : item(
           name,
           "off",
-          "It isn't set, so nothing about the posting service is shown to anyone. Make a key in the service's dashboard to post to Instagram and Facebook without Meta's own review.",
+          "It isn't set, so nothing about the posting service is shown to anyone. Make a key in the service's dashboard to post to Instagram, Facebook and TikTok without an app of our own at Meta or TikTok.",
           LINKS.postingService,
         );
   return {
     key: "posting_service",
     step: "Posting service · TEDI 144",
-    title: "Instagram and Facebook through a posting service",
+    title: "Instagram, Facebook and TikTok through a posting service",
     items: [
       key,
       ...(facts.posting_trouble ?? []).map(({ trouble, days_ago }) => {

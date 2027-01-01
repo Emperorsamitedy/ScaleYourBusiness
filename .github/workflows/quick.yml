@@ -1,0 +1,44 @@
+name: Quick
+on:
+  push:
+    branches: ["quick-*"]
+permissions:
+  contents: write
+concurrency:
+  group: quick-${{ github.ref_name }}
+  cancel-in-progress: true
+env:
+  DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+  CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: syb, POSTGRES_PASSWORD: syb_ci, POSTGRES_DB: syb }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U syb -d syb" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci --ignore-scripts; echo "FFMPEG_INSTALL_SKIPPED=1" >> "$GITHUB_ENV"
+      - env:
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          mkdir -p /tmp/o; O=/tmp/o; st(){ n=$1; shift; "$@" > $O/$n.log 2>&1 && echo "ok $n" > $O/$n.state || echo "FAILED $n" > $O/$n.state; }
+          mapfile -t CH < <(tr -d '\r' < .quick/changed | while read -r f; do [ -f "$f" ] && echo "$f"; done)
+          mapfile -t TS < <(printf '%s\n' "${CH[@]}" | grep -E '\.(ts|tsx|mjs)$' || true)
+          mapfile -t TE < <(tr -d '\r' < .quick/tests | grep . || true)
+          st types npm run typecheck &
+          { st format npx prettier --check "${CH[@]}" --ignore-unknown; [ ${#TS[@]} = 0 ] || st lint npx eslint "${TS[@]}"; } &
+          { st migrate npm run db:migrate; [ ${#TE[@]} = 0 ] || st tests npx vitest run "${TE[@]}"; } &
+          grep -q question-bank .quick/changed && st bank python3 scripts/lint_bank.py
+          wait; cd $O; sed -i 's/\x1b\[[0-9;]*m//g' *.log
+          { echo "$GITHUB_SHA"; cat *.state; [ -f tests.log ] && grep -E "Test Files|Tests  " tests.log
+            for s in $(grep -l FAILED *.state); do n=${s%.state}; echo "=== $n"; grep -nE "error TS|FAIL |AssertionError|  error  |\[warn\]|Error:|^\s*[-+] |❯" $n.log | cut -c1-300 | head -70; done; } > summary.txt
+          for l in *.log; do tail -c 40000 "$l" > t && mv t "$l"; done
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json; git init -q -b x && git add -A && git -c user.name=cloud -c user.email=cloud@users.noreply.github.com commit -qm results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/resq-${GITHUB_REF_NAME#quick-}
