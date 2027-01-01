@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/content/brief.test.ts(1062,21): error TS2304: Cannot find name 'business'.
