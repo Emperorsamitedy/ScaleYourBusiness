@@ -46,7 +46,62 @@ export interface FakeAccount {
   areas: string[] | null;
   needsReconnection: boolean;
   platformStatus: string;
+  /** What the person really gave, per area; left out = what was asked. Null = the service doesn't say. */
+  granted?: Record<string, string> | null;
 }
+
+/** A post of the account as the service lists it, made there or by hand. */
+export interface FakeAccountPost {
+  accountId: string;
+  /** The service's own id: only for a post made through it. */
+  postId?: string | null;
+  externalPostId?: string | null;
+  platformPostId: string | null;
+  publishedAt: string;
+  lastSyncedAt?: string | null;
+  isAd?: boolean;
+  /** Left out = the service doesn't say. */
+  isOwner?: boolean | null;
+  metrics?: Json;
+  /** The `post` object: content, mediaType, mediaItems, videoDurationSeconds. */
+  post?: Json;
+}
+
+export interface FakeComment {
+  id: string;
+  accountId: string;
+  postId: string;
+  parentId: string | null;
+  message: string;
+  createdTime: string;
+  from: { id?: string; name?: string; username?: string; isOwner?: boolean };
+  isHidden: boolean;
+}
+
+export interface FakeMessage {
+  id: string;
+  direction: "incoming" | "outgoing";
+  message: string | null;
+  sentAt: string;
+  sentVia?: string;
+  senderId?: string;
+  senderName?: string;
+  attachments?: Json[];
+  isDeleted?: boolean;
+}
+
+export interface FakeConversation {
+  id: string;
+  accountId: string;
+  participantId: string;
+  participantName: string | null;
+  updatedAt: string;
+  threadControl?: string;
+  messages: FakeMessage[];
+}
+
+/** How one try of an answer goes. "lost" = it is up, but the service's answer never comes. */
+export type AnswerStep = "ok" | "lost" | { status: number; code: string | null };
 
 export interface FakeCall {
   method: string;
@@ -67,7 +122,28 @@ export function fakePostingService() {
   const byKey = new Map<string, FakePost>();
   const figures = new Map<string, Json>();
   const calls: FakeCall[] = [];
+  const accountPosts: FakeAccountPost[] = [];
+  /** accountId → one row a day, as /metrics/accounts and /metrics/insights answer. */
+  const followers = new Map<string, { date: string; followers: number | null }[]>();
+  const insights = new Map<string, { date: string; metrics: Json }[]>();
+  const groups = new Map<string, { breakdown: string; dimension: string; value: number }[]>();
+  const comments: FakeComment[] = [];
+  const conversations: FakeConversation[] = [];
+  const contacts: string[] = [];
   const state = {
+    /** One step per reply or message, then "ok". */
+    answers: [] as AnswerStep[],
+    /** One path answers this instead: to fail a single kind of call. */
+    downAt: null as { at: RegExp; status: number; code: string | null } | null,
+    /** Accounts a list can't read just now. */
+    failedAccounts: [] as string[],
+    /** Rows a page holds, whatever was asked for: to test pages with few rows. */
+    page: 100,
+    /** Where the next reading of conversations starts. */
+    nextUpdatedSince: "2027-01-01T00:00:00.000Z",
+    /** What a fetch of the newest posts ends as. */
+    sync: "succeeded" as "succeeded" | "running" | "failed",
+    demographicUnit: "count" as "count" | "share" | "percent",
     /** One step per create try, then "ok". */
     creates: [] as CreateStep[],
     /** How a new post moves: the answer to the create, then to each read. */
@@ -84,7 +160,9 @@ export function fakePostingService() {
     removal: "succeeded" as "succeeded" | "running",
   };
   let n = 0;
-  const id = (what: string) => `${what}_${(n += 1)}`;
+  // The service never gives two businesses the same id, and neither do two fakes on one database.
+  const own = crypto.randomUUID().slice(0, 8);
+  const id = (what: string) => `${what}_${own}_${(n += 1)}`;
 
   const answer = (status: number, body: unknown): ServiceResponse => ({
     status,
@@ -147,6 +225,7 @@ export function fakePostingService() {
       body,
     });
     if (state.down) return refuse(state.down.status, state.down.code);
+    if (state.downAt?.at.test(u.pathname)) return refuse(state.downAt.status, state.downAt.code);
     const key = init.headers["idempotency-key"];
     const at = `${init.method} ${u.pathname.replace(/^\/v2/, "")}`;
     const last = u.pathname.split("/").at(-1) as string;
@@ -276,9 +355,248 @@ export function fakePostingService() {
       return answer(200, { deleted: true });
     }
     if (/^GET \/jobs\/[^/]+$/.test(at)) {
+      if (last === "job_sync") return answer(200, { id: last, status: state.sync });
       return last === "job_remove"
         ? answer(200, { id: last, status: state.removal })
         : answer(200, { id: last, status: state.takeDown });
+    }
+    if (/^(GET \/accounts\/[^/]+\/health|POST \/accounts\/[^/]+\/health-checks)$/.test(at)) {
+      const a = accounts.find((x) => x.id === u.pathname.split("/").at(-2));
+      if (!a) return refuse(404, "account_not_found");
+      const asked = a.areas;
+      const scopeAreas =
+        a.granted !== undefined
+          ? a.granted
+          : asked === null
+            ? null
+            : Object.fromEntries(
+                ["posting", "analytics", "comments", "messaging", "ads"].map((x) => [
+                  x,
+                  asked.includes(x) ? "granted" : "not_requested",
+                ]),
+              );
+      return answer(200, {
+        id: a.id,
+        platform: a.platform,
+        status: a.needsReconnection ? "error" : "healthy",
+        ...(init.method === "GET"
+          ? { scopeAreas, needsReconnect: a.needsReconnection }
+          : {
+              tokenStatus: { valid: !a.needsReconnection },
+              permissions: { canPost: !a.needsReconnection, scopeAreas },
+            }),
+        issues: [],
+      });
+    }
+    if (/^POST \/accounts\/[^/]+\/external-posts\/syncs$/.test(at)) {
+      if (!accounts.some((x) => x.id === u.pathname.split("/").at(-3))) {
+        return refuse(404, "account_not_found");
+      }
+      return answer(202, { id: "job_sync", type: "external_posts_sync", status: "queued" });
+    }
+    /** Rows of a list, one page at a time; the cursor is only the place to go on. */
+    const paged = (rows: readonly Json[], more: Json = {}) => {
+      const from = Number((u.searchParams.get("cursor") ?? "at-0").replace("at-", ""));
+      const size = Math.min(Number(u.searchParams.get("limit") ?? "50"), state.page);
+      const next = from + size < rows.length ? `at-${from + size}` : null;
+      return answer(200, {
+        data: rows.slice(from, from + size),
+        pagination: { nextCursor: next, hasMore: next !== null },
+        meta: { failedAccounts: state.failedAccounts.map((accountId) => ({ accountId })) },
+        ...more,
+      });
+    };
+    const of = u.searchParams.get("accountId");
+    const within = (day: string) =>
+      day.slice(0, 10) >= (u.searchParams.get("fromDate") ?? "0000") &&
+      day.slice(0, 10) <= (u.searchParams.get("toDate") ?? "9999");
+    if (at === "GET /metrics/posts" && of !== null) {
+      return paged(
+        accountPosts
+          .filter((p) => p.accountId === of && within(p.publishedAt))
+          .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
+          .map((p) => ({
+            postId: p.postId ?? null,
+            externalPostId: p.externalPostId ?? null,
+            accountId: p.accountId,
+            platformPostId: p.platformPostId,
+            platformPostUrl: p.platformPostId ? `https://posts.test/${p.platformPostId}` : null,
+            publishedAt: p.publishedAt,
+            lastSyncedAt: p.lastSyncedAt === undefined ? p.publishedAt : p.lastSyncedAt,
+            syncStatus: p.lastSyncedAt === null ? "pending" : "synced",
+            isAd: p.isAd ?? false,
+            isOwner: p.isOwner ?? null,
+            metrics: p.metrics ?? {},
+            post: p.post ?? { content: "Made by hand", mediaType: "image", mediaItems: [] },
+          })),
+      );
+    }
+    if (at === "GET /metrics/accounts") {
+      return paged(
+        (followers.get(of ?? "") ?? [])
+          .filter((r) => within(r.date))
+          .map((r) => ({ date: r.date, accountId: of, metrics: { followers: r.followers } })),
+      );
+    }
+    if (at === "GET /metrics/insights") {
+      const platform = accounts.find((a) => a.id === of)?.platform;
+      if (u.searchParams.get("groupBy") === "demographic") {
+        const asked = (u.searchParams.get("breakdown") ?? "").split(",");
+        const rows = groups.get(of ?? "");
+        if (!rows) return refuse(400, `${platform}_insufficient_followers`);
+        return answer(200, {
+          data: rows
+            .filter((r) => asked.includes(r.breakdown))
+            .map((r) => ({
+              date: "2027-01-01",
+              breakdown: r.breakdown,
+              dimension: r.dimension,
+              metrics: { follower_demographics: r.value },
+            })),
+          meta: { accountId: of, units: { follower_demographics: state.demographicUnit } },
+        });
+      }
+      const asked = (u.searchParams.get("metrics") ?? "").split(",");
+      return answer(200, {
+        data: (insights.get(of ?? "") ?? [])
+          .filter((r) => within(r.date))
+          .map((r) => ({
+            date: r.date,
+            metrics: Object.fromEntries(
+              Object.entries(r.metrics).filter(([name]) => asked.includes(name)),
+            ),
+          })),
+        meta: { accountId: of },
+      });
+    }
+    const commentRow = (c: FakeComment): Json => {
+      const answers = comments.filter((x) => x.parentId === c.id);
+      return {
+        id: c.id,
+        platformCommentId: c.id.split(":").at(-1),
+        message: c.message,
+        createdTime: c.createdTime,
+        from: c.from,
+        isHidden: c.isHidden,
+        canReply: true,
+        canHide: true,
+        parentId: c.parentId,
+        replies: answers.map(commentRow),
+        repliesHasMore: false,
+      };
+    };
+    if (at === "GET /comments/posts") {
+      const own = comments.filter((c) => c.accountId === of);
+      return paged(
+        [...new Set(own.map((c) => c.postId))].map((post) => ({
+          id: post,
+          accountId: of,
+          content: "A post with comments",
+          createdTime: "2026-12-30T10:00:00.000Z",
+          permalink: `https://posts.test/${post}`,
+          commentCount: own.filter((c) => c.postId === post && c.parentId === null).length,
+        })),
+      );
+    }
+    if (at === "GET /comments") {
+      const post = u.searchParams.get("postId");
+      const parent = u.searchParams.get("parentCommentId");
+      return paged(
+        comments
+          .filter((c) => c.accountId === of && c.postId === post && c.parentId === parent)
+          .map(commentRow),
+        { meta: { lastUpdated: "2027-01-01T09:55:00.000Z" } },
+      );
+    }
+    if (/^POST \/comments\/[^/]+\/replies$/.test(at)) {
+      const parent = decodeURIComponent(u.pathname.split("/").at(-2) as string);
+      const to = comments.find((c) => c.id === parent);
+      if (!to) return refuse(404, "comment_not_found");
+      const step = state.answers.shift() ?? "ok";
+      if (typeof step === "object") return refuse(step.status, step.code);
+      const made = {
+        ...to,
+        id: `${to.accountId}:${to.postId}:${id("reply")}`,
+        parentId: to.id,
+        message: String(body?.["text"]),
+        createdTime: new Date().toISOString(),
+        from: { isOwner: true },
+        isHidden: false,
+      };
+      comments.push(made);
+      if (step === "lost") throw new Error("socket hang up");
+      return answer(201, { id: made.id, platformCommentId: made.id.split(":").at(-1) });
+    }
+    if (/^(PATCH|DELETE) \/comments\/[^/]+$/.test(at)) {
+      const i = comments.findIndex((c) => c.id === decodeURIComponent(last));
+      const c = comments[i];
+      if (!c) return refuse(404, "comment_not_found");
+      if (init.method === "DELETE") comments.splice(i, 1);
+      else c.isHidden = body?.["hidden"] === true;
+      return answer(200, { id: c.id });
+    }
+    if (at === "GET /conversations") {
+      const since = u.searchParams.get("updatedSince");
+      return paged(
+        conversations
+          .filter((c) => c.accountId === of && (since === null || c.updatedAt >= since))
+          .sort((a, b) =>
+            since === null
+              ? b.updatedAt.localeCompare(a.updatedAt)
+              : a.updatedAt.localeCompare(b.updatedAt),
+          )
+          .map((c) => ({
+            id: c.id,
+            accountId: c.accountId,
+            participantId: c.participantId,
+            participantName: c.participantName,
+            lastMessage: c.messages.at(-1)?.message ?? null,
+            updatedAt: c.updatedAt,
+            updatedTime: c.updatedAt,
+            ...(c.threadControl ? { threadControl: c.threadControl } : {}),
+          })),
+        since === null ? {} : { sync: { nextUpdatedSince: state.nextUpdatedSince } },
+      );
+    }
+    if (/^GET \/conversations\/[^/]+\/messages$/.test(at)) {
+      const c = conversations.find(
+        (x) => x.id === u.pathname.split("/").at(-2) && (of === null || x.accountId === of),
+      );
+      if (!c) return refuse(404, "conversation_not_found");
+      return paged(
+        [...c.messages]
+          .sort((a, b) => b.sentAt.localeCompare(a.sentAt))
+          .map((m) => ({ ...m, conversationId: c.id, accountId: c.accountId })),
+      );
+    }
+    if (at === "POST /messages") {
+      const c = conversations.find((x) => x.id === body?.["conversationId"]);
+      if (!c) return refuse(404, "conversation_not_found");
+      const step = state.answers.shift() ?? "ok";
+      if (typeof step === "object") return refuse(step.status, step.code);
+      const made: FakeMessage = {
+        id: id("mid"),
+        direction: "outgoing",
+        message: String(body?.["message"]),
+        sentAt: new Date().toISOString(),
+        sentVia: "api",
+      };
+      c.messages.push(made);
+      c.updatedAt = made.sentAt;
+      if (step === "lost") throw new Error("socket hang up");
+      return answer(200, { conversationId: c.id, messageId: made.id });
+    }
+    if (/^DELETE \/conversations\/[^/]+$/.test(at)) {
+      const i = conversations.findIndex((c) => c.id === last && c.accountId === of);
+      if (i === -1) return refuse(404, "conversation_not_found");
+      const [gone] = conversations.splice(i, 1);
+      return answer(200, { id: last, deleted: true, deletedMessages: gone?.messages.length });
+    }
+    if (/^DELETE \/contacts\/[^/]+$/.test(at)) {
+      const i = contacts.indexOf(last);
+      if (i === -1) return refuse(404, "resource_not_found");
+      contacts.splice(i, 1);
+      return answer(200, { id: last, deleted: true });
     }
     if (at === "GET /metrics/posts") {
       const ids = (u.searchParams.get("postId") ?? "").split(",");
@@ -313,11 +631,21 @@ export function fakePostingService() {
   function finishSignIn(over: Partial<FakeAccount> = {}) {
     const c = [...connections.values()].at(-1);
     if (!c) throw new Error("no sign-in was started");
-    const row = account({
-      platform: c.body["platform"] as FakeAccount["platform"],
-      profileId: String(c.body["profileId"]),
-      ...over,
-    });
+    // Signing in to the account that asked for it again keeps its id there; another one is new.
+    const again = accounts.find(
+      (a) =>
+        a.id === c.body["reconnectAccountId"] &&
+        (over.platformUserId === undefined || over.platformUserId === a.platformUserId),
+    );
+    const areas = (c.body["scopes"] as string[]) ?? null;
+    const row = again
+      ? Object.assign(again, { areas, needsReconnection: false }, over)
+      : account({
+          platform: c.body["platform"] as FakeAccount["platform"],
+          profileId: String(c.body["profileId"]),
+          areas,
+          ...over,
+        });
     c.status = "connected";
     c.accountIds = [row.id];
     return row;
@@ -344,6 +672,13 @@ export function fakePostingService() {
     connections,
     posts,
     figures,
+    accountPosts,
+    followers,
+    insights,
+    groups,
+    comments,
+    conversations,
+    contacts,
     state,
     account,
     finishSignIn,

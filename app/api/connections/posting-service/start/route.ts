@@ -1,7 +1,8 @@
 // POST /api/connections/posting-service/start — the sign-in, step 1 (TASKS-TEDI 144).
 //
 // The card's form posts { platform: "instagram" | "facebook" | "tiktok", confirmation,
-// portfolio? }. The signed-in owner must have typed the word on ScaleX's
+// portfolio?, more? }; `more` is "Give more access" on a connection that works.
+// The signed-in owner must have typed the word on ScaleX's
 // screen. Then a single-use cookie, and the browser goes to the sign-in the
 // posting service opened. Every refusal goes back to /connections with a
 // closed code. A GET only leads back to the button.
@@ -71,6 +72,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       platform,
       confirmation: form?.get("confirmation") ?? null,
       portfolio: form?.get("portfolio") !== null,
+      more: (form?.get("more") ?? null) !== null,
       origin,
     });
     const response = leaveFor(url);

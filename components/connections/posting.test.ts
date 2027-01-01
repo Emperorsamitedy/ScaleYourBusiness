@@ -22,7 +22,12 @@ import {
   postingWho,
   readPostingReturn,
 } from "./posting";
-import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingServiceSection";
+import {
+  OwnSignInNote,
+  OwnWay,
+  PostingLeftover,
+  PostingServiceSection,
+} from "./PostingServiceSection";
 
 const C = en.connections;
 const P = C.posting;
@@ -74,6 +79,31 @@ const wrap = (child: ReturnType<typeof createElement>): string =>
   ).replace(/&#x27;/g, "'");
 const draw = (of: PostingCard, came: PostingReturn | null = null): string =>
   wrap(createElement(PostingServiceSection, { card: of, came, onChanged }));
+const GIVEN = {
+  posting: "granted",
+  analytics: "granted",
+  comments: "granted",
+  messaging: "granted",
+} as const;
+/** Connected with everything given, or with the messages kept back. */
+const whole = (over: Partial<PostingCard> = {}): PostingCard =>
+  held("instagram", {
+    areas: GIVEN,
+    can_ask: ["posting", "analytics", "comments", "messaging"],
+    more: null,
+    ...over,
+  });
+const less = (over: Partial<PostingCard> = {}): PostingCard =>
+  whole({
+    areas: { ...GIVEN, messaging: "missing" },
+    more: {
+      areas: ["messaging"],
+      consent: EXECUTION_SCOPE_REGISTRY.instagram_service.consent
+        .filter((c) => c.scope.endsWith("_messages"))
+        .map((c) => ({ scope: c.scope, why: c.why })),
+    },
+    ...over,
+  });
 const back = (over: Partial<PostingReturn>): PostingReturn => ({
   kind: "error",
   platform: "instagram",
@@ -324,6 +354,16 @@ describe("the business's own sign-in beside it", () => {
     expect(way(false, false)).not.toContain("hidden");
   });
 
+  it("the business's own sign-in says where comments and messages come from, only where they can", () => {
+    const note = (over: Partial<PostingCard>) =>
+      wrap(createElement(OwnSignInNote, { card: card("instagram", over) }));
+    expect(note({ route: "own", can_ask: ["posting", "comments"] })).toContain(
+      "only when you sign in through Zernio",
+    );
+    expect(note({ route: "own", can_ask: ["posting", "analytics"] })).toBe("");
+    expect(note({ route: "service", can_ask: ["comments"] })).toBe("");
+  });
+
   it("a sign-in the service still holds can be ended there", () => {
     const left = (of: PostingCard) => wrap(createElement(PostingLeftover, { card: of, onChanged }));
     const html = left(held("facebook", { route: "own" }));
@@ -337,5 +377,41 @@ describe("the business's own sign-in beside it", () => {
     );
     expect(some).toContain("1 approved post still waits for this sign-in.");
     expect(some).toContain("2 posts on your Page were sent through Zernio.");
+  });
+});
+
+describe("more access while it works (TASKS-TEDI 191)", () => {
+  it("is offered where something is left, and asks for that alone", () => {
+    // At rest the button; the form itself once it is open, as after a sign-in that was stopped.
+    expect(draw(less())).toContain(C.status.more);
+    expect(draw(less())).not.toContain('name="more"');
+    const html = draw(less(), back({ kind: "cancelled" }));
+    expect(html).toContain('name="more"');
+    expect(html).toContain("ScaleX reads the messages people send you.");
+    expect(html).not.toContain("ScaleX reads the comments under your posts.");
+    expect(html).toContain("Not given. ScaleX can't see messages.");
+  });
+
+  it("is not where everything was given, or the service isn't working", () => {
+    expect(draw(whole())).not.toContain(C.status.more);
+    const stopped = back({ kind: "cancelled" });
+    expect(draw(whole(), stopped)).not.toContain('name="more"');
+    expect(draw(less({ state: "not_working" }), stopped)).not.toContain('name="more"');
+  });
+
+  it("the account can be read at once, and not when its sign-in stopped", () => {
+    expect(draw(whole())).toContain(C.settings.syncNow);
+    expect(draw(whole({ state: "sign_in_again", next: "sign_in" }))).not.toContain(
+      C.settings.syncNow,
+    );
+  });
+
+  it("when it isn't finished, it says what there was still works", () => {
+    const stopped = back({ kind: "cancelled", reason: null });
+    expect(draw(less(), stopped)).toContain("Nothing changed.");
+    expect(draw(card("instagram"), stopped)).toContain("Nothing was connected.");
+    const failed = back({ reason: "permissions" });
+    expect(draw(less(), failed)).toContain(P.stillWorks);
+    expect(draw(card("instagram"), failed)).not.toContain(P.stillWorks);
   });
 });

@@ -26,6 +26,7 @@ import { pieceLink, siteLink } from "./links";
 import { PROOF_KEY } from "./marketing-answers";
 import { offerEvidence, offerWhy } from "./offer-choice";
 import { loadOfferChoice } from "./offer-choice-load";
+import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
 import { enumCode, ownWordsIn } from "../core/enum-value";
 import { isOwnersAnswer } from "../core/source-ref";
@@ -464,6 +465,7 @@ export async function proposeContentPlan(
   const verdict = checkHardLimits(limits, "content_publishing");
   // P3-23c: what performed before, when enough has been measured per post.
   const performed = await performanceEvidence(profileId);
+  const byHand = await ownEvidence(profileId);
 
   const planScenario: ScenarioBlock = {
     assumptions: [
@@ -479,6 +481,7 @@ export async function proposeContentPlan(
         : []),
       ...(args.occasion ? [args.occasion.assumption] : []),
       ...(performed ? [evidenceAssumption(performed)] : []),
+      ...(byHand ? [evidenceAssumption(byHand)] : []),
       {
         statement: `${plannable.length} plannable channel(s) on the profile`,
         value: null,

@@ -236,15 +236,26 @@ export const EXECUTION_SCOPE_REGISTRY = {
    * TASKS-TEDI 144, the owner 2026-12-28 ("I need a way around this meta
    * stuff"): Instagram and a Facebook Page through a posting service that
    * says it holds Meta's permissions (Zernio, specs/posting-service-v1.md). One consent each,
-   * one account or Page each. The scope names are ScaleX's own: the service
-   * asks Meta for what its areas "posting" and "analytics" need, and the
-   * sign-in is refused when the account was opened with any other area.
+   * one account or Page each. The scope names are ScaleX's own, one for each
+   * thing the owner agrees to: the service asks Meta for what its areas
+   * posting, analytics, comments and messaging need (TASKS-TEDI 189), the
+   * sign-in is refused when the account was opened with anything beyond what
+   * was asked, and the consent records only the lines of the areas asked for
+   * (areasFor, ./posting-service-login).
    * Instagram has no delete through it; Facebook has one, for posts ScaleX made.
    */
   instagram_service: {
     label: "Instagram posting (through a posting service)",
-    write_scopes: ["posting_service.publish_instagram"],
-    readback_scopes: ["posting_service.read_instagram_figures"],
+    write_scopes: [
+      "posting_service.publish_instagram",
+      "posting_service.answer_instagram_comments",
+      "posting_service.answer_instagram_messages",
+    ],
+    readback_scopes: [
+      "posting_service.read_instagram_figures",
+      "posting_service.read_instagram_comments",
+      "posting_service.read_instagram_messages",
+    ],
     operations: [
       {
         op: "publish_ig_media",
@@ -264,12 +275,45 @@ export const EXECUTION_SCOPE_REGISTRY = {
         grant: "posting_service.publish_instagram",
         why: "Instagram doesn't let ScaleX delete a post made this way, so ScaleX can't take one down: to remove a post, delete it in the Instagram app.",
       },
+      {
+        scope: "posting_service.answer_instagram_comments",
+        grant: "posting_service.answer_instagram_comments",
+        why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.answer_instagram_messages",
+        grant: "posting_service.answer_instagram_messages",
+        why: "ScaleX may answer messages people send you, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.read_instagram_figures",
+        grant: "posting_service.read_instagram_figures",
+        why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+      },
+      {
+        scope: "posting_service.read_instagram_comments",
+        grant: "posting_service.read_instagram_comments",
+        why: "ScaleX reads the comments under your posts.",
+      },
+      {
+        scope: "posting_service.read_instagram_messages",
+        grant: "posting_service.read_instagram_messages",
+        why: "ScaleX reads the messages people send you.",
+      },
     ],
   },
   facebook_service: {
     label: "Facebook posting (through a posting service)",
-    write_scopes: ["posting_service.publish_facebook"],
-    readback_scopes: ["posting_service.read_facebook_figures"],
+    write_scopes: [
+      "posting_service.publish_facebook",
+      "posting_service.answer_facebook_comments",
+      "posting_service.answer_facebook_messages",
+    ],
+    readback_scopes: [
+      "posting_service.read_facebook_figures",
+      "posting_service.read_facebook_comments",
+      "posting_service.read_facebook_messages",
+    ],
     operations: [
       {
         op: "publish_page_post",
@@ -299,6 +343,31 @@ export const EXECUTION_SCOPE_REGISTRY = {
         grant: "posting_service.publish_facebook",
         why: "ScaleX may ask Facebook to take down a post it published there, and nothing that anyone else posted.",
       },
+      {
+        scope: "posting_service.answer_facebook_comments",
+        grant: "posting_service.answer_facebook_comments",
+        why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.answer_facebook_messages",
+        grant: "posting_service.answer_facebook_messages",
+        why: "ScaleX may answer messages people send you, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.read_facebook_figures",
+        grant: "posting_service.read_facebook_figures",
+        why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+      },
+      {
+        scope: "posting_service.read_facebook_comments",
+        grant: "posting_service.read_facebook_comments",
+        why: "ScaleX reads the comments under your posts.",
+      },
+      {
+        scope: "posting_service.read_facebook_messages",
+        grant: "posting_service.read_facebook_messages",
+        why: "ScaleX reads the messages people send you.",
+      },
     ],
   },
   /**
@@ -308,8 +377,16 @@ export const EXECUTION_SCOPE_REGISTRY = {
    */
   tiktok_service: {
     label: "TikTok posting (through a posting service)",
-    write_scopes: ["posting_service.publish_tiktok"],
-    readback_scopes: ["posting_service.read_tiktok_figures"],
+    write_scopes: [
+      "posting_service.publish_tiktok",
+      "posting_service.answer_tiktok_comments",
+      "posting_service.answer_tiktok_messages",
+    ],
+    readback_scopes: [
+      "posting_service.read_tiktok_figures",
+      "posting_service.read_tiktok_comments",
+      "posting_service.read_tiktok_messages",
+    ],
     operations: [
       {
         op: "publish_tiktok_video",
@@ -328,6 +405,71 @@ export const EXECUTION_SCOPE_REGISTRY = {
         scope: "posting_service.publish_tiktok",
         grant: "posting_service.publish_tiktok",
         why: "TikTok doesn't let apps delete a post, so ScaleX can't take one down: to remove a post, delete it in the TikTok app.",
+      },
+      {
+        scope: "posting_service.answer_tiktok_comments",
+        grant: "posting_service.answer_tiktok_comments",
+        why: "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.answer_tiktok_messages",
+        grant: "posting_service.answer_tiktok_messages",
+        why: "ScaleX may answer messages people send you, each one only after you say yes.",
+      },
+      {
+        scope: "posting_service.read_tiktok_figures",
+        grant: "posting_service.read_tiktok_figures",
+        why: "ScaleX reads your posts and their figures, also the ones you made yourself, and your follower numbers.",
+      },
+      {
+        scope: "posting_service.read_tiktok_comments",
+        grant: "posting_service.read_tiktok_comments",
+        why: "ScaleX reads the comments under your posts.",
+      },
+      {
+        scope: "posting_service.read_tiktok_messages",
+        grant: "posting_service.read_tiktok_messages",
+        why: "ScaleX reads the messages people send you.",
+      },
+    ],
+  },
+  /**
+   * TASKS-TEDI 190: answering what people write under the posts and in the
+   * messages of those three accounts. Its own capability, apart from posting,
+   * so the two are raised, lowered and stopped apart. It has no sign-in: what
+   * the business allowed is the platform's own consent above, and the
+   * compliance gate looks for that one (ExecutionProvider.consentFrom).
+   * A sent message can't be taken back, so that op is IRREVERSIBLE.
+   */
+  service_inbox: {
+    label: "Answering comments and messages",
+    write_scopes: ["service_inbox.answer"],
+    readback_scopes: [],
+    operations: [
+      {
+        op: "reply_to_comment",
+        description:
+          "Post the answer you approved, word for word, under one comment; undo removes that answer and nothing else.",
+        reversible: true,
+      },
+      {
+        op: "hide_comment",
+        description:
+          "Hide one comment from everyone but the person who wrote it; undo shows it again.",
+        reversible: true,
+      },
+      {
+        op: "send_message",
+        description:
+          "Send the answer you approved, word for word, to someone who wrote to you; a sent message can't be taken back.",
+        reversible: false,
+      },
+    ],
+    consent: [
+      {
+        scope: "service_inbox.answer",
+        grant: "your approval of each answer",
+        why: "ScaleX may answer a comment or a message only where you allowed it when you connected Instagram, Facebook or TikTok, and only after you say yes to that answer.",
       },
     ],
   },
@@ -919,5 +1061,7 @@ export function auditExecutionRegistry(
 // Local default so this module has no import cycle; the test wires in
 // the real isWriteCapable from lib/connectors/scopes and both must agree.
 function requireWriteVocabulary(scope: string): boolean {
-  return /write|publish|create|update|manage|edit|delete|modify|send|\/auth\/adwords$/i.test(scope);
+  return /write|publish|create|update|manage|edit|delete|modify|send|answer|\/auth\/adwords$/i.test(
+    scope,
+  );
 }
