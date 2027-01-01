@@ -80,7 +80,8 @@ reviews through the consent that already exists.
 What it means for ScaleX: the account exists before ScaleX can post, made by
 the owner in TikTok's own app. Until ScaleX's app passes TikTok's audit, a
 post it makes is seen by the owner only (`specs/tiktok-posting-api-v1.md`
-holds the rest).
+holds the rest). A post through the posting service uses that service's app,
+not ScaleX's, and is public (`specs/posting-service-v1.md`).
 
 ## The website
 

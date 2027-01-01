@@ -1,6 +1,6 @@
 "use client";
 
-// Instagram or a Facebook Page signed in through the posting service (Zernio),
+// Instagram, a Facebook Page or TikTok signed in through the posting service (Zernio),
 // in the platform's own row on /connections — TASKS-TEDI 144, rule 13.
 //
 // The same shape as Instagram's own sign-in beside it: what ScaleX may post
@@ -35,16 +35,28 @@ import { Refusal } from "./Refusal";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences } from "./words";
 
-/** The titles of the two: links lead to them (raise.ts). */
+/** The titles of the three: links lead to them (raise.ts). */
 const TITLE = {
   instagram: "cn-posting-instagram-title",
   facebook: "cn-posting-facebook-title",
+  tiktok: "cn-posting-tiktok-title",
 } as const satisfies Record<PostingPlatform, string>;
 
 const CONSENT = {
   instagram: "instagram",
   facebook: "facebook_service",
+  tiktok: "tiktok_service",
 } as const satisfies Record<PostingPlatform, ConsentId>;
+
+/** The button that leaves for the platform's page, and what it says while it does. */
+const SIGN_IN = {
+  instagram: { rest: "instagram.signIn", leaving: "instagram.opening" },
+  facebook: { rest: "write.facebook.signInPick.page", leaving: "write.facebook.opening" },
+  tiktok: { rest: "tiktok.signIn", leaving: "tiktok.opening" },
+} as const satisfies Record<PostingPlatform, { rest: string; leaving: string }>;
+
+/** Where Facebook makes a new Page. */
+const NEW_PAGE = "https://www.facebook.com/pages/create";
 
 interface Said {
   ok: boolean;
@@ -253,6 +265,7 @@ export function PostingServiceSection({
       fix: postingReasonPoint(came.reason, platform),
     };
   });
+  const noPage = came?.kind === "error" && came.reason === "no_pages" && platform === "facebook";
   // Stopped on the way: the form is there again, so trying once more is one press.
   const [open, setOpen] = useState(came !== null && came.kind !== "connected");
   const [typed, setTyped] = useState("");
@@ -303,7 +316,8 @@ export function PostingServiceSection({
       />
     </label>
   );
-  const instagram = platform === "instagram";
+  const typedRight = consentWordMatches(typed);
+  const missing = `cn-posting-${platform}-missing`;
   return (
     <div className="cn-write cn-email-wrap">
       <section className="cn-change" aria-labelledby={TITLE[platform]}>
@@ -331,6 +345,18 @@ export function PostingServiceSection({
             {back !== null && outcome === null && (
               <Outcome said={back}>
                 {grantable && <FixNote id={id} point={back.fix} onStep={showStep} />}
+                {grantable && noPage && (
+                  <p className="cn-fix">
+                    <a
+                      className="prop-btn"
+                      href={NEW_PAGE}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {t("makePage")}
+                    </a>
+                  </p>
+                )}
               </Outcome>
             )}
             {outcome !== null && <Outcome said={outcome} take />}
@@ -381,7 +407,7 @@ export function PostingServiceSection({
             )}
             {granting && (
               <div className="cn-wp-detail" id={`cn-grant-posting-${platform}`}>
-                <WithSteps id={id} steps={steps}>
+                <WithSteps id={id} steps={steps} gain={false} column ask={came === null}>
                   <p className="cn-change-line">{t(`who.${platform}`)}</p>
                   {consent}
                   <form
@@ -391,7 +417,7 @@ export function PostingServiceSection({
                     onSubmit={() => setLeaving(true)}
                   >
                     <input type="hidden" name="platform" value={platform} />
-                    {!instagram && (
+                    {platform === "facebook" && (
                       <label className="cn-check">
                         <input type="checkbox" name="portfolio" value="yes" />
                         <span>{t("portfolio")}</span>
@@ -401,12 +427,16 @@ export function PostingServiceSection({
                     <button
                       className="next"
                       type="submit"
-                      disabled={leaving || !consentWordMatches(typed)}
+                      disabled={leaving || !typedRight}
+                      aria-describedby={typedRight ? undefined : missing}
                     >
-                      {instagram
-                        ? ti(leaving ? "opening" : "signIn")
-                        : tw(leaving ? "facebook.opening" : "facebook.signInPick.page")}
+                      {tc(SIGN_IN[platform][leaving ? "leaving" : "rest"])}
                     </button>
+                    {!typedRight && (
+                      <p className="cn-key-note" id={missing}>
+                        {t.rich("missing", { ...bold, word: consentWord(locale) })}
+                      </p>
+                    )}
                   </form>
                 </WithSteps>
               </div>
