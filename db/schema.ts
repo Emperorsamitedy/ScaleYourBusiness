@@ -1377,8 +1377,8 @@ export const connectAttempts = pgTable(
       .references(() => accounts.id, { onDelete: "cascade" }),
     /**
      * A ProviderId with a one-button way: "square", "stripe", "shopify",
-     * "woocommerce"; or "instagram_service"/"facebook_service", the sign-ins
-     * through the posting service (TASKS-TEDI 144).
+     * "woocommerce"; or "instagram_service"/"facebook_service"/"tiktok_service",
+     * the sign-ins through the posting service (TASKS-TEDI 144).
      */
     provider: text("provider").notNull(),
     nonce_hash: text("nonce_hash").notNull(),

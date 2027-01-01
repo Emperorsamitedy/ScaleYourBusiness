@@ -134,7 +134,7 @@ export async function serviceBusiness(
     review_at: new Date(Date.now() + 42 * 86_400_000).toISOString(),
   });
   const channelOf: Partial<Record<ServicePlatform, string>> = {};
-  for (const platform of ["instagram", "facebook"] as const) {
+  for (const platform of ["instagram", "facebook", "tiktok"] as const) {
     const [ch] = await db
       .insert(channels)
       .values({ profile_id: s.profile_id })
@@ -269,6 +269,7 @@ export async function serviceBusiness(
       providers: {
         instagram_service: provider("instagram"),
         facebook_service: provider("facebook"),
+        tiktok_service: provider("tiktok"),
       },
       ...over,
     });
