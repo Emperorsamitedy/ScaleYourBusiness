@@ -97,10 +97,11 @@ only when it names the thing.
 
 ## Where it is shown
 
-- `/studio`, under the trend form. "Use this" fills that form; the person confirms it, and the first day stays blank when
-  no page gives it. A fading item has no "Use this": the form takes nothing older than a week. A read over 14 days old
-  isn't shown.
+- `/studio`, under the video ideas form. "Use this" builds the next ideas on that item: the form names it, and after the
+  press there at least one idea takes its form and cites it, or nothing is kept. Until 1 January 2027 it filled the
+  trend form, which asks for a first day within the last week: most pages give none, so the button led nowhere. A
+  fading item has no "Use this". A read over 14 days old isn't shown.
 - `/content`: one line, only when something is rising by a page of this week.
-- `marketForBrief(profileId, now)`: at most six dated lines from reads at most 14 days old.
+- `marketForBrief(profileId, now, picked?)`: at most six dated lines from reads at most 14 days old, the picked one first.
 
 It writes nothing to a profile.

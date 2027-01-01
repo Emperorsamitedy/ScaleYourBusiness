@@ -32,6 +32,7 @@ import {
   MARKET_WORKLOAD,
   MarketReadError,
   marketForBrief,
+  pickedFirst,
   marketKeys,
   marketSummary,
   marketUser,
@@ -423,7 +424,13 @@ describe("what other parts take from it", () => {
     expect(line).toMatchObject({ name: "Coach POV" });
     expect(marketLine(line!)).toMatch(/^rising, read 2037-03-02: /i);
     expect(await marketForBrief(b.profile_id, later(14.1))).toEqual([]);
-    expect((await marketView(b.profile_id, later(13))).items).toHaveLength(1);
+    // The screen and the brief name it alike, and one shown below the sixth still gets in.
+    const shown = (await marketView(b.profile_id, later(13))).items;
+    expect(shown.map((i) => i.id)).toEqual([line!.id]);
+    const ten = Array.from({ length: 10 }, (_, i) => ({ id: String(i) }));
+    const ids = (picked: string | null) => pickedFirst(ten, picked, 6).map((i) => i.id);
+    expect(ids("8")).toEqual(["8", "0", "1", "2", "3", "4"]);
+    expect(ids("gone")).toEqual(ids(null));
     expect(await marketView(b.profile_id, later(14.1))).toMatchObject({ items: [], read_at: null });
     // One line for /content, from this week's read only.
     expect(await marketSummary(b.profile_id, later(6))).toEqual({ rising: 1, where: "trade" });
