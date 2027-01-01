@@ -1,0 +1,19 @@
+signed in at /home
+js /: 19 files, raw 1232720, on the wire 395573
+js /login: 18 files, raw 1196187, on the wire 384613
+js /intake: 19 files, raw 1255857, on the wire 403470
+js /pricing: 18 files, raw 1181548, on the wire 380176
+js /idea: 18 files, raw 1219759, on the wire 390944
+js /start: 18 files, raw 1191115, on the wire 383021
+js /grow: 18 files, raw 1190444, on the wire 382853
+js /home: 22 files, raw 1308324, on the wire 426459
+js /customers: 19 files, raw 1223854, on the wire 394167
+js /support: 19 files, raw 1230966, on the wire 394078
+js /connections: 19 files, raw 1445630, on the wire 451008
+typed customers, late words held: opened true, held 1, asked 1; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+typed support, late words held: opened true, held 1, asked 1; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+typed customers, late words failing first: opened true, held 1, asked 2; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+typed support, late words failing first: opened true, held 1, asked 2; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+switch in flight: page hu-HU, held 1, failed 0, Lex says "Lex Kérdés erről: Fernhill Ceramics Küldés Mi vár rám ma? Miért változtak az eladások ezen a héten? Mit javíts"
+switch failed after: page hu-HU, held 0, failed 2, Lex says "Lex Kérdés erről: Fernhill Ceramics Küldés Mi vár rám ma? Miért változtak az eladások ezen a héten? Mit javíts"
+missing: asked for all 0; button "" then ""; field "First second"; told nothing
