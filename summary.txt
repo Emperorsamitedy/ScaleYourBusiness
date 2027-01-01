@@ -1,0 +1,56 @@
+75aad802edc781c60e6af154a5eea3e4465a2ef7
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  4 failed | 100 passed (104)
+      Tests  5 failed | 1740 passed (1745)
+=== tests
+1673:{"event":"post_readback","account_id":"9a77230e-730e-4036-8bd2-293e4ae7e070","connection_id":"94d0b17c-d436-47af-9b45-33bbd60e3464","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":23,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+4971: ❯ lib/execution/providers/service-inbox.test.ts (34 tests | 1 failed) 4036ms
+5681: ❯ lib/support-desk/social-sweep.test.ts (15 tests | 2 failed) 740ms
+5986: ❯ lib/support-desk/social-erase.test.ts (11 tests | 1 failed) 6922ms
+6109: ❯ lib/support-desk/social-answer.test.ts (10 tests | 1 failed) 909ms
+6285: FAIL  lib/support-desk/social-erase.test.ts [ lib/support-desk/social-erase.test.ts ]
+6286:Error: Failed query: delete from "accounts" where "accounts"."id" in ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
+6288: ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+6289: ❯ cleanUpServiceBusinesses lib/content/posting-service-fixture.ts:110:3
+6296: ❯ cleanUpSocial lib/support-desk/social-fixture.ts:66:3
+6299: ❯ node_modules/pg-pool/index.js:45:11
+6300: ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+6301: ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+6302: ❯ cleanUpServiceBusinesses lib/content/posting-service-fixture.ts:110:3
+6303: ❯ cleanUpSocial lib/support-desk/social-fixture.ts:66:3
+6306:Serialized Error: { length: 400, severity: 'ERROR', code: '23503', detail: 'Key (id)=(b34a09a2-36ce-44f4-9ed9-cc4349aa59af) is still referenced from table "contact_suppressions".', hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: undefined, sch
+6312: FAIL  lib/support-desk/social-answer.test.ts > which one is meant > takes the newest that waits, of that kind, and says so when there is none
+6313:AssertionError: expected undefined to deeply equal [ { key: 'lex.do.socialNone' } ]
+6315:- Expected:
+6322:+ Received:
+6325: ❯ lib/support-desk/social-answer.test.ts:76:61
+6335: FAIL  lib/support-desk/social-erase.test.ts > no trace > after erasing, nothing anywhere holds a word, a name, a handle or an id of theirs
+6336:AssertionError: Markerova: expected '[[{"id":"8b0d994d-1250-4fc9-a7cf-9b77…' not to contain 'Markerova'
+6341: ❯ lib/support-desk/social-erase.test.ts:108:32
+6351: FAIL  lib/support-desk/social-sweep.test.ts > comments > a post with hundreds of comments is read to its end over two runs, none missing
+6352:ExecutionConnectionError: refusing to connect Facebook posting (through a posting service) for execution: missing "posting_service.read_facebook_figures" which the consent requires
+6353: ❯ verifyExecutionScopes lib/execution/verify.ts:77:9
+6360: ❯ connectForExecution lib/execution/connections.ts:157:3
+6361: ❯ connect lib/content/posting-service-fixture.ts:199:17
+6362: ❯ serviceBusiness lib/content/posting-service-fixture.ts:219:68
+6363: ❯ socialBusiness lib/support-desk/social-fixture.ts:90:30
+6364: ❯ lib/support-desk/social-sweep.test.ts:67:15
+6368: FAIL  lib/support-desk/social-sweep.test.ts > messages > an answer typed in the app is found, and closes the ticket
+6369:AssertionError: expected 'open' to be 'answered' // Object.is equality
+6374: ❯ lib/support-desk/social-sweep.test.ts:205:44
+6384: FAIL  lib/execution/providers/service-inbox.test.ts > what stops it > the window closed between the yes and the send
+6385:ProposalError: this proposal has expired: it needs re-proposing, not deciding
+6386: ❯ lib/proposals/service.ts:345:15
+6393: ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18
+6394: ❯ sendSocialReply lib/support-desk/social-send.ts:234:5
+6395: ❯ lib/execution/providers/service-inbox.test.ts:424:17
+6406:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/support-desk/social-answer.test.ts,title=lib/support-desk/social-answer.test.ts > which one is meant > takes the newest that waits%2C of that kind%2C and says so when there is none,line=76,column=61::AssertionError: expected
+6408:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/posting-service-fixture.ts,title=lib/support-desk/social-erase.test.ts,line=110,column=3::Error: Failed query: delete from "accounts" where "accounts"."id" in ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)%0Apar
+6410:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/support-desk/social-erase.test.ts,title=lib/support-desk/social-erase.test.ts > no trace > after erasing%2C nothing anywhere holds a word%2C a name%2C a handle or an id of theirs,line=108,column=32::AssertionError: Markerova
+6412:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/verify.ts,title=lib/support-desk/social-sweep.test.ts > comments > a post with hundreds of comments is read to its end over two runs%2C none missing,line=77,column=9::ExecutionConnectionError: refusing to connect F
+6414:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/support-desk/social-sweep.test.ts,title=lib/support-desk/social-sweep.test.ts > messages > an answer typed in the app is found%2C and closes the ticket,line=205,column=44::AssertionError: expected 'open' to be 'answered' // 
+6416:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/service.ts,title=lib/execution/providers/service-inbox.test.ts > what stops it > the window closed between the yes and the send,line=345,column=15::ProposalError: this proposal has expired: it needs re-proposing, n
