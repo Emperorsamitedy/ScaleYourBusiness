@@ -1275,7 +1275,9 @@ select.ax-input {
 .ax-plan-acts .billing-action {
   display: flex;
   flex-direction: column;
+  gap: 8px;
   font-size: 13px;
+  line-height: 1.45;
 }
 .ax-plan-lines {
   margin: 0;
