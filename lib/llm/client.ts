@@ -25,5 +25,5 @@ export function anthropicClient(): Anthropic {
   return client;
 }
 
-// Which Sonnet the interviewer (and every Sonnet site) runs on is read in
+// Which Sonnet the interviewer (and every Sonnet site but video ideas) runs on is read in
 // one place, lib/llm/models.ts — SONNET_MODEL, unset = claude-sonnet-5.

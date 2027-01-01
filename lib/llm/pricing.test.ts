@@ -94,17 +94,13 @@ describe("the 5.5 Sonnet and Opus (M-2 prep)", () => {
   };
   const mtok = (over: Partial<Record<keyof typeof zero, number>>) => ({ ...zero, ...over });
 
-  it("prices claude-sonnet-5-5 like Sonnet 5: $2/$10, writes $2.50, reads $0.20", () => {
-    expect(costEur("claude-sonnet-5-5", mtok({ input_tokens: 1e6 }))).toBeCloseTo(2 * 0.92, 9);
-    expect(costEur("claude-sonnet-5-5", mtok({ output_tokens: 1e6 }))).toBeCloseTo(10 * 0.92, 9);
-    expect(costEur("claude-sonnet-5-5", mtok({ cache_creation_input_tokens: 1e6 }))).toBeCloseTo(
-      2.5 * 0.92,
-      9,
-    );
-    expect(costEur("claude-sonnet-5-5", mtok({ cache_read_input_tokens: 1e6 }))).toBeCloseTo(
-      0.2 * 0.92,
-      9,
-    );
+  it("prices claude-sonnet-5-5 and 5-6 at $2/$10, writes $2.50, reads $0.10 (0.05×)", () => {
+    for (const model of ["claude-sonnet-5-5", "claude-sonnet-5-6"]) {
+      expect(costEur(model, mtok({ input_tokens: 1e6 }))).toBeCloseTo(2 * 0.92, 9);
+      expect(costEur(model, mtok({ output_tokens: 1e6 }))).toBeCloseTo(10 * 0.92, 9);
+      expect(costEur(model, mtok({ cache_creation_input_tokens: 1e6 }))).toBeCloseTo(2.5 * 0.92, 9);
+      expect(costEur(model, mtok({ cache_read_input_tokens: 1e6 }))).toBeCloseTo(0.1 * 0.92, 9);
+    }
   });
 
   it("prices claude-opus-5-5 at $4/$20, writes $5, reads $0.20 (0.05×, not 0.1×)", () => {
