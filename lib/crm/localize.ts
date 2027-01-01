@@ -11,6 +11,8 @@
 // words (the execution engine's, the proposal queue's), an older wording.
 // English readers get exactly what the API always sent.
 
+import { knowEnglish } from "../i18n/english";
+import customersWords from "../i18n/english/customersWords.json";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { dayMonth } from "../i18n/format";
@@ -20,6 +22,8 @@ import type { CampaignSummaryKind } from "./segment-proposals";
 import { campaignSummary, earlierWinbackSummary } from "./segment-proposals";
 import { sayer } from "./say";
 import { CUSTOMERS_WORDS, customersEnglish } from "./words";
+
+knowEnglish(customersWords);
 
 const EN = customersEnglish();
 

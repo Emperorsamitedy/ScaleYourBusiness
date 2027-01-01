@@ -1,0 +1,50 @@
+{
+  "ledgerWords": {
+    "actor": { "syb": "ScaleX", "you": "you", "noAnswer": "no answer", "measured": "measured" },
+    "note": {
+      "withheld": "withheld by your limit",
+      "waiting": "waiting for you",
+      "lapsedApproved": "lapsed after approval · never ran",
+      "lapsed": "lapsed · never ran",
+      "runs": "runs {clock}",
+      "done": "done",
+      "writing": "{percent}%",
+      "kept": "kept in record",
+      "delta": "{delta}% · {verdict}"
+    },
+    "verdict": {
+      "helped": "helped",
+      "did_nothing": "did nothing",
+      "backfired": "backfired",
+      "too_early": "too early to say",
+      "unmeasured": "unmeasured"
+    },
+    "judgedOn": {
+      "post": "Judged on the post's own figures against your earlier posts",
+      "campaign": "Judged on the campaign's own return on ad spend",
+      "email": "Judged on who bought again after the email, against the customers it couldn't go to",
+      "detail": "{judged}: {arithmetic}"
+    },
+    "reason": "reason: {reason}",
+    "change": {
+      "updated": "{label}: updated",
+      "same": "{label}: re-recorded, same value",
+      "moved": "{label}: {from} → {to}",
+      "notKnown": "not known"
+    },
+    "ref": { "fact": "fact {id}", "report": "report {id}", "solution": "solution {id}" },
+    "rate": {
+      "some": "{approved} approved of {concluded} concluded ({declined} declined, {lapsed} lapsed; {withheld} withheld by your limits, not counted) = {rate}%",
+      "none": "nothing concluded yet: the rate exists after your first decisions"
+    },
+    "arith": {
+      "neverRan": "never executed: nothing to measure",
+      "noSeries": "no measured revenue series: connect a source and the verdict becomes possible",
+      "noBaseline": "no measured days before the action: no baseline to compare against",
+      "tooEarly": "{days} measured day(s) since {day}: the verdict needs {need}",
+      "revenue": "daily revenue averaged {after} over the {afterDays} measured day(s) after {day}, against {before} over the {beforeDays} before: {delta}% (thresholds: helped at +{helped}%, backfired at {backfired}%)",
+      "notOnRecord": "the published item is not on record: nothing to measure"
+    },
+    "report": { "first": "Your first report", "version": "Your report, version {version}" }
+  }
+}

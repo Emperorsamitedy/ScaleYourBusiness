@@ -11,11 +11,15 @@
 // Owner-facing only. What a customer reads — the widget, the AI disclosure,
 // a drafted reply — speaks the business's language and is L-5/L-6.
 
+import { knowEnglish } from "../i18n/english";
+import supportWords from "../i18n/english/supportWords.json";
 import { intlMoney } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
 import { sayer } from "../crm/say";
+
+knowEnglish(supportWords);
 
 /** The namespace of the desk's server-built sentences. */
 export const SUPPORT_WORDS = "supportWords";

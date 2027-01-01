@@ -1,0 +1,64 @@
+{
+  "supportWords": {
+    "error": {
+      "crossSite": "this request didn't come from our page",
+      "signIn": "changing what the assistant says, or its key, needs you signed in",
+      "server": "something went wrong on our side",
+      "hours": "hours must be a number or null",
+      "required": "{field} is required",
+      "requiredBoth": "{first} and {second} are required",
+      "action": "action must be {actions}",
+      "nothingNew": "nothing new to propose: every answer the profile supports is already public or already in your queue",
+      "bothRequired": "a question and an answer are both required",
+      "tooLong": "keep the question under {question} characters and the answer under {answer}",
+      "noProposal": "no such proposal",
+      "notKnowledge": "this proposal is not a knowledge proposal",
+      "notApproved": "only an approved proposal publishes: this one is {status}",
+      "noEntries": "the proposal carried no entries",
+      "noEntry": "no such public entry",
+      "noProfile": "no such profile",
+      "replyHours": "a reply time is a whole number of hours, from {min} to {max}",
+      "noConversation": "no such conversation",
+      "noTicket": "no such ticket",
+      "answerLong": "keep the answer under {max} characters",
+      "noOpenTicket": "no such open ticket",
+      "notRecorded": "the escalation could not be recorded",
+      "faqDeclined": "the grouping model declined these questions; nothing was proposed",
+      "noReply": "no such reply",
+      "liveReply": "there's already a reply on this ticket: finish or decline it first",
+      "noAddressDraft": "there's no address to reply to on this ticket, so there is nothing to draft",
+      "notEnabled": "support isn't enabled for this business",
+      "writeFirst": "write the reply first",
+      "replyLong": "keep a reply under {max} characters",
+      "already": "this reply is already {status}",
+      "changedEditing": "this reply changed while you were editing it",
+      "noAddress": "there's no address to reply to on this ticket",
+      "notSaved": "the reply could not be saved",
+      "draftNotSaved": "the draft could not be saved",
+      "decided": "this reply was decided a moment ago"
+    },
+    "draft": {
+      "cant": "I can't draft this from your approved answers: write it yourself.",
+      "budget": "This month's support budget ({budget}) is spent, so I won't draft: write it yourself.",
+      "times": "I've drafted this ticket {count} times already: write this one yourself.",
+      "unreachable": "I couldn't reach the drafting model just now: write it yourself, or try again later."
+    },
+    "note": {
+      "notSetUp": "Not sent: email isn't set up yet.",
+      "stopped": "Not sent: everything is stopped (the emergency stop is on). It stays approved; it sends when you resume and send it.",
+      "maybeSent": "I may have sent this: the email service didn't confirm either way. I won't send it again by myself. Check your sent mail, or ask the customer, before you write again.",
+      "noAddress": "Not sent: there's no address to reply to on this ticket.",
+      "suppressed": "Not sent: the gate refused it, suppressed ({reason}).",
+      "refused": "Not sent: the gate refused it, {reason}.",
+      "notEnabled": "Not sent: support isn't enabled for this business.",
+      "textChanged": "Not sent: the text no longer matches what you approved.",
+      "serviceRefused": "Not sent: the email service refused it ({what}). Nothing went out: write it again to retry."
+    },
+    "summary": {
+      "facts": "{count, plural, one {Publish {n} answer the customer assistant may give} other {Publish {n} answers the customer assistant may give}}",
+      "custom": "Publish an answer you wrote: \"{question}\"",
+      "faq": "{count, plural, one {Publish {n} answer customers keep asking for, in your own words} other {Publish {n} answers customers keep asking for, in your own words}}",
+      "fallback": "knowledge proposal"
+    }
+  }
+}

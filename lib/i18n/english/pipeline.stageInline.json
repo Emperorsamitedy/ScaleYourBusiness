@@ -1,0 +1,11 @@
+{
+  "pipeline": {
+    "stageInline": {
+      "lead": "lead",
+      "qualified": "qualified",
+      "proposal_sent": "proposal sent",
+      "won": "won",
+      "lost": "lost"
+    }
+  }
+}
