@@ -1,0 +1,19 @@
+signed in at /home
+js /: 19 files, raw 1232718, on the wire 395571
+js /login: 18 files, raw 1196185, on the wire 384611
+js /intake: 19 files, raw 1255855, on the wire 403468
+js /pricing: 18 files, raw 1181546, on the wire 380174
+js /idea: 18 files, raw 1219757, on the wire 390942
+js /start: 18 files, raw 1191113, on the wire 383019
+js /grow: 18 files, raw 1190442, on the wire 382851
+js /home: 22 files, raw 1308322, on the wire 426457
+js /customers: 19 files, raw 1223852, on the wire 394165
+js /support: 19 files, raw 1230964, on the wire 394076
+js /connections: 19 files, raw 1445628, on the wire 451006
+typed customers held FAILED Node is either not clickable or not an Element
+typed support, late words held: opened true, held 1, asked 1; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+typed customers failing first FAILED Node is either not clickable or not an Element
+typed support, late words failing first: opened true, held 1, asked 2; field "One line, half written" KEPT, after opening Lex KEPT; page read again 0 times; Lex works true; errors none
+switch in flight: page hu-HU, held 1, failed 0, Lex says "Lex Kérdés erről: Fernhill Ceramics Küldés Mi vár rám ma? Miért változtak az eladások ezen a héten? Mit javíts"
+switch failed after: page hu-HU, held 0, failed 2, Lex says "Lex Kérdés erről: Fernhill Ceramics Küldés Mi vár rám ma? Miért változtak az eladások ezen a héten? Mit javíts"
+missing FAILED Node is either not clickable or not an Element
