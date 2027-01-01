@@ -1,0 +1,324 @@
+> syb@0.15.0 build
+> next build && node scripts/check-client-words.mjs
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 101ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+  Creating an optimized production build ...
+✓ Compiled successfully in 39.7s
+  Skipping validation of types
+  Finished TypeScript config validation in 5ms ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/235) ...
+  Generating static pages using 3 workers (58/235) 
+  Generating static pages using 3 workers (117/235) 
+  Generating static pages using 3 workers (176/235) 
+✓ Generating static pages using 3 workers (235/235) in 1548ms
+  Finalizing page optimization ...
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/assistant
+├ ƒ /api/auth/business
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/oauth/[provider]/callback
+├ ƒ /api/auth/oauth/[provider]/start
+├ ƒ /api/auth/redeem
+├ ƒ /api/auth/redeem-code
+├ ƒ /api/auth/switch
+├ ƒ /api/bank-statement
+├ ƒ /api/benchmarks
+├ ƒ /api/billing
+├ ƒ /api/blindspots
+├ ƒ /api/bookings
+├ ƒ /api/business/erasure
+├ ƒ /api/care
+├ ƒ /api/carts
+├ ƒ /api/cash
+├ ƒ /api/cash/download
+├ ƒ /api/charts
+├ ƒ /api/chat
+├ ƒ /api/checkout
+├ ƒ /api/competitors
+├ ƒ /api/competitors/[id]
+├ ƒ /api/competitors/[id]/match
+├ ƒ /api/competitors/[id]/read
+├ ƒ /api/connections
+├ ƒ /api/connections/email
+├ ƒ /api/connections/execute
+├ ƒ /api/connections/google-ads
+├ ƒ /api/connections/google-ads/callback
+├ ƒ /api/connections/google-ads/finish
+├ ƒ /api/connections/google-ads/start
+├ ƒ /api/connections/google-business
+├ ƒ /api/connections/google-business/callback
+├ ƒ /api/connections/google-business/finish
+├ ƒ /api/connections/google-business/start
+├ ƒ /api/connections/google-data
+├ ƒ /api/connections/google-data/callback
+├ ƒ /api/connections/google-data/finish
+├ ƒ /api/connections/google-data/start
+├ ƒ /api/connections/instagram
+├ ƒ /api/connections/instagram/callback
+├ ƒ /api/connections/instagram/start
+├ ƒ /api/connections/mapping
+├ ƒ /api/connections/meta/callback
+├ ƒ /api/connections/meta/candidates
+├ ƒ /api/connections/meta/finish
+├ ƒ /api/connections/meta/start
+├ ƒ /api/connections/nav
+├ ƒ /api/connections/posting-service
+├ ƒ /api/connections/posting-service/callback
+├ ƒ /api/connections/posting-service/start
+├ ƒ /api/connections/read
+├ ƒ /api/connections/shopify/callback
+├ ƒ /api/connections/shopify/open
+├ ƒ /api/connections/shopify/start
+├ ƒ /api/connections/show-lex
+├ ƒ /api/connections/square/callback
+├ ƒ /api/connections/square/start
+├ ƒ /api/connections/stripe/callback
+├ ƒ /api/connections/stripe/start
+├ ƒ /api/connections/sync
+├ ƒ /api/connections/tiktok
+├ ƒ /api/connections/tiktok-posting
+├ ƒ /api/connections/tiktok-posting/callback
+├ ƒ /api/connections/tiktok-posting/start
+├ ƒ /api/connections/tiktok/callback
+├ ƒ /api/connections/tiktok/finish
+├ ƒ /api/connections/tiktok/start
+├ ƒ /api/connections/wanted
+├ ƒ /api/connections/woocommerce/callback
+├ ƒ /api/connections/woocommerce/keys
+├ ƒ /api/connections/woocommerce/start
+├ ƒ /api/content
+├ ƒ /api/content/media
+├ ƒ /api/content/tiktok
+├ ƒ /api/crm
+├ ƒ /api/crm/today
+├ ƒ /api/cron/close-measurements
+├ ƒ /api/cron/collect-video
+├ ƒ /api/cron/competitor-read
+├ ƒ /api/cron/connector-sync
+├ ƒ /api/cron/count-towns
+├ ƒ /api/cron/customers-today
+├ ƒ /api/cron/daily-warnings
+├ ƒ /api/cron/execute-due
+├ ƒ /api/cron/faq-cluster
+├ ƒ /api/cron/fx-rates
+├ ƒ /api/cron/ledger-head
+├ ƒ /api/cron/market-read
+├ ƒ /api/cron/push-held
+├ ƒ /api/cron/render-footage
+├ ƒ /api/cron/weekly-watch
+├ ƒ /api/debug-sentry
+├ ƒ /api/email/events
+├ ƒ /api/entry
+├ ƒ /api/entry/carry
+├ ƒ /api/entry/keep
+├ ƒ /api/entry/save
+├ ƒ /api/entry/site
+├ ƒ /api/goals
+├ ƒ /api/graphs
+├ ƒ /api/growth
+├ ƒ /api/growth/assets
+├ ƒ /api/hours
+├ ƒ /api/idea
+├ ƒ /api/idea/describe
+├ ƒ /api/idea/interest
+├ ƒ /api/idea/keep
+├ ƒ /api/idea/launch
+├ ƒ /api/idea/result
+├ ƒ /api/idea/testpage
+├ ƒ /api/intake
+├ ƒ /api/intake/events
+├ ƒ /api/intake/files
+├ ƒ /api/intake/files/[id]
+├ ƒ /api/intake/fill
+├ ƒ /api/intake/leftover
+├ ƒ /api/intake/look-up
+├ ƒ /api/intake/products
+├ ƒ /api/intake/recon
+├ ƒ /api/intake/recon/confirm
+├ ƒ /api/intake/reconcile
+├ ƒ /api/intake/resume
+├ ƒ /api/intake/suggest
+├ ƒ /api/intake/understand
+├ ƒ /api/ladder
+├ ƒ /api/ledger/verify
+├ ƒ /api/live/visitors
+├ ƒ /api/locale
+├ ƒ /api/locale/business
+├ ƒ /api/mandate/[token]
+├ ƒ /api/mandates
+├ ƒ /api/marketing-plan
+├ ƒ /api/members
+├ ƒ /api/members/join
+├ ƒ /api/mode
+├ ƒ /api/modules
+├ ƒ /api/nav
+├ ƒ /api/nav/reminders
+├ ƒ /api/notes
+├ ƒ /api/ops
+├ ƒ /api/ops/campaign-review
+├ ƒ /api/ops/compliance-matrix
+├ ƒ /api/ops/feature-request
+├ ƒ /api/ops/law-review
+├ ƒ /api/ops/test-store
+├ ƒ /api/outside
+├ ƒ /api/own-pages
+├ ƒ /api/page-setup
+├ ƒ /api/partner
+├ ƒ /api/patterns
+├ ƒ /api/payments
+├ ƒ /api/payments/file
+├ ƒ /api/peers/consent
+├ ƒ /api/phone/recording
+├ ƒ /api/phone/voice
+├ ƒ /api/pipeline
+├ ƒ /api/presence
+├ ƒ /api/profile
+├ ƒ /api/profile/export
+├ ƒ /api/proposals
+├ ƒ /api/proposals/[id]
+├ ƒ /api/proposals/margin-review
+├ ƒ /api/push
+├ ƒ /api/report
+├ ƒ /api/report/respond
+├ ƒ /api/report/run
+├ ƒ /api/report/share
+├ ƒ /api/report/solve
+├ ƒ /api/requests
+├ ƒ /api/research/competitor
+├ ƒ /api/research/discover
+├ ƒ /api/reviews
+├ ƒ /api/simulate
+├ ƒ /api/simulate/pricing
+├ ƒ /api/site
+├ ƒ /api/site/audit
+├ ƒ /api/social-settings
+├ ƒ /api/statement/download
+├ ƒ /api/stock
+├ ƒ /api/stock/download
+├ ƒ /api/stock/po/[id]
+├ ƒ /api/stop
+├ ƒ /api/stripe/webhook
+├ ƒ /api/studio
+├ ƒ /api/style
+├ ƒ /api/summary
+├ ƒ /api/summary/stop/[token]
+├ ƒ /api/summary/whatsapp
+├ ƒ /api/support
+├ ƒ /api/support/inbound
+├ ƒ /api/support/phone
+├ ƒ /api/support/phone/recording
+├ ƒ /api/support/public
+├ ƒ /api/team
+├ ƒ /api/team/people
+├ ƒ /api/trust
+├ ƒ /api/trust/download
+├ ƒ /api/trust/latest
+├ ƒ /api/u/[token]
+├ ƒ /api/warnings/stop/[token]
+├ ƒ /api/watch
+├ ƒ /api/words
+├ ○ /apple-icon
+├ ƒ /benchmarks
+├ ƒ /billing
+├ ƒ /blindspots
+├ ƒ /carts
+├ ƒ /cash
+├ ƒ /charts
+├ ƒ /chat
+├ ƒ /check
+├ ƒ /competitors
+├ ƒ /connections
+├ ƒ /connections/nav
+├ ƒ /content
+├ ƒ /customers
+├ ƒ /e/[token]
+├ ƒ /grow
+├ ƒ /growth
+├ ƒ /history
+├ ƒ /home
+├ ƒ /hours
+├ ƒ /i/[token]
+├   /icon/[__metadata_id__]
+│ ├ ● /icon/32
+│ ├ ● /icon/192
+│ └ ● /icon/512
+├ ƒ /idea
+├ ƒ /idea/mine
+├ ƒ /intake
+├ ƒ /intake/recon
+├ ƒ /invite
+├ ƒ /ladder
+├ ƒ /landing-v1
+├ ƒ /landing-v2
+├ ƒ /login
+├ ƒ /login/choose
+├ ƒ /login/confirm
+├ ƒ /mandate/[token]
+├ ○ /manifest.webmanifest
+├ ƒ /mode
+├ ƒ /ops
+├ ƒ /partner
+├ ƒ /partner/clients/[id]
+├ ƒ /partner/clients/[id]/report
+├ ƒ /partner/import
+├ ƒ /partner/nav
+├ ƒ /patterns
+├ ƒ /payments
+├ ƒ /pipeline
+├ ƒ /plan
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /profile
+├ ƒ /progress
+├ ƒ /proposals
+├ ƒ /proposals/[id]
+├ ƒ /register
+├ ƒ /report
+├ ƒ /resume
+├ ƒ /resume/[token]
+├ ƒ /reviews
+├ ○ /robots.txt
+├ ƒ /s/[slug]
+├ ƒ /settings
+├ ƒ /settings/alerts
+├ ƒ /settings/data
+├ ƒ /settings/language
+├ ƒ /settings/mandates
+├ ƒ /settings/team
+├ ƒ /shadow
+├ ƒ /shared/[token]
+├ ƒ /shared/shadow/[token]
+├ ƒ /signup
+├ ƒ /simulate
+├ ƒ /site
+├ ƒ /site/outside
+├ ○ /sitemap.xml
+├ ƒ /start
+├ ƒ /statement
+├ ƒ /stock
+├ ƒ /studio
+├ ƒ /summary/stop/[token]
+├ ƒ /support
+├ ƒ /support/test
+├ ƒ /t/[slug]
+├ ƒ /team
+├ ƒ /terms
+├ ƒ /u/[token]
+├ ƒ /warnings/stop/[token]
+└ ƒ /watch
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+✓ Finished writing to filesystem cache in 10.6s
+de-DE.json: 0 characters of it in the browser's code (at most 15000)
+en.json: 9132 characters of it in the browser's code (at most 15000)
+es-ES.json: 0 characters of it in the browser's code (at most 15000)
+fr-FR.json: 0 characters of it in the browser's code (at most 15000)
+hu-HU.json: 0 characters of it in the browser's code (at most 15000)
+ru-RU.json: 0 characters of it in the browser's code (at most 15000)
+zh-Hans.json: 0 characters of it in the browser's code (at most 15000)

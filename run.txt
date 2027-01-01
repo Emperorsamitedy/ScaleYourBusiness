@@ -1,0 +1,224 @@
+signed in at /home
+size en / 200 raw 117917 gz 25779 br 23056
+size en /login 200 raw 48219 gz 12247 br 12121
+size en /signup 200 raw 52131 gz 13080 br 12898
+size en /intake 200 raw 69590 gz 18095 br 18117
+size en /pricing 200 raw 48071 gz 10957 br 10591
+size en /idea 200 raw 84082 gz 22075 br 21372
+size en /check 200 raw 73007 gz 18239 br 17903
+size de-DE / 200 raw 122467 gz 27582 br 24599
+size de-DE /login 200 raw 51162 gz 13348 br 13215
+size de-DE /signup 200 raw 55163 gz 14195 br 14137
+size de-DE /intake 200 raw 75364 gz 20056 br 20226
+size de-DE /pricing 200 raw 50220 gz 11948 br 11511
+size de-DE /idea 200 raw 90560 gz 24255 br 23688
+size de-DE /check 200 raw 78239 gz 20079 br 19617
+size ru-RU / 200 raw 142195 gz 30525 br 27427
+size ru-RU /login 200 raw 61787 gz 14944 br 14928
+size ru-RU /signup 200 raw 66430 gz 15833 br 15725
+size ru-RU /intake 200 raw 98403 gz 22882 br 23270
+size ru-RU /pricing 200 raw 59487 gz 13337 br 12808
+size ru-RU /idea 200 raw 112534 gz 27495 br 26830
+size ru-RU /check 200 raw 96077 gz 22542 br 22215
+size first-step /intake raw 88410 gz 23187
+size en /start 200 raw 67544 gz 14602 br 14446
+size en /grow 200 raw 63359 gz 14157 br 14144
+size en /home 200 raw 138155 gz 34606 br 34946
+size en /chat 200 raw 137905 gz 36642 br 37127
+size en /connections 200 raw 256117 gz 60967 br 61608
+size en /studio 200 raw 127428 gz 33525 br 33709
+size /api/words?of=later 200 raw 80236 gz 25198 br 25878
+size /api/words?of=all 200 raw 768671 gz 224973 br 223365
+held /intake shows HUF de-DE, Continue on; errors Failed to load resource: the server responded with a status of 401 (Unauthorized)
+held /intake after Continue: lang de-DE, question Wie heißt das Unternehmen?
+held /login sends {"email":"someone@example.com"}; errors Failed to load resource: the server responded with a status of 401 (Unauthorized) / Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+held /idea money (HUF); errors Failed to load resource: the server responded with a status of 401 (Unauthorized)
+tiles en question "What type of business is this?" 33
+tiles en 1211: 33 tiles, 3 across of 621px, tile 201.766px, longest 7.39em; cut: none; wider false
+tiles en 1440: 33 tiles, 4 across of 758px, tile 183.5px, longest 7.39em; cut: none; wider false
+tiles en 1024: 33 tiles, 3 across of 510px, tile 164.578px, longest 7.39em; cut: none; wider false
+tiles en 768: 33 tiles, 4 across of 656px, tile 158px, longest 7.39em; cut: none; wider false
+tiles en 375: 33 tiles, 2 across of 315px, tile 153.5px, longest 7.39em; cut: none; wider false
+tiles en 320: 33 tiles, 1 across of 260px, tile 260px, longest 7.39em; cut: none; wider false
+tiles en ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+tiles de-DE question "Um welche Art von Unternehmen handelt es sich?" 33
+tiles de-DE 1211: 33 tiles, 2 across of 621px, tile 306.656px, longest 11.08em; cut: none; wider false
+tiles de-DE 1440: 33 tiles, 3 across of 758px, tile 247.328px, longest 11.08em; cut: none; wider false
+tiles de-DE 1024: 33 tiles, 2 across of 510px, tile 250.859px, longest 11.08em; cut: none; wider false
+tiles de-DE 768: 33 tiles, 3 across of 656px, tile 213.328px, longest 11.08em; cut: none; wider false
+tiles de-DE 375: 33 tiles, 1 across of 315px, tile 315px, longest 11.08em; cut: none; wider false
+tiles de-DE 320: 33 tiles, 1 across of 260px, tile 260px, longest 11.08em; cut: none; wider false
+tiles de-DE ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words de-DE 361: nearest to too wide Immobilien 0.99, Beispiel 0.99, Beides 0.99, Domain 0.99; middle 0.98
+tiles hu-HU question "Milyen típusú vállalkozásról van szó?" 33
+tiles hu-HU 1211: 33 tiles, 3 across of 621px, tile 201.766px, longest 9.68em; cut: none; wider false
+tiles hu-HU 1440: 33 tiles, 3 across of 758px, tile 247.328px, longest 9.68em; cut: none; wider false
+tiles hu-HU 1024: 33 tiles, 2 across of 510px, tile 250.859px, longest 9.68em; cut: none; wider false
+tiles hu-HU 768: 33 tiles, 3 across of 656px, tile 213.328px, longest 9.68em; cut: none; wider false
+tiles hu-HU 375: 33 tiles, 1 across of 315px, tile 315px, longest 9.68em; cut: none; wider false
+tiles hu-HU 320: 33 tiles, 1 across of 260px, tile 260px, longest 9.68em; cut: none; wider false
+tiles hu-HU ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words hu-HU 405: nearest to too wide piacok 0.99, Licenc 0.99, weboldal 0.99, Google 0.99; middle 0.98
+tiles ru-RU question "Какой у вас вид бизнеса?" 33
+tiles ru-RU 1211: 33 tiles, 2 across of 621px, tile 306.656px, longest 11.98em; cut: none; wider false
+tiles ru-RU 1440: 33 tiles, 3 across of 758px, tile 247.328px, longest 11.98em; cut: none; wider false
+tiles ru-RU 1024: 33 tiles, 2 across of 510px, tile 250.859px, longest 11.98em; cut: none; wider false
+tiles ru-RU 768: 33 tiles, 2 across of 656px, tile 324px, longest 11.98em; cut: none; wider false
+tiles ru-RU 375: 33 tiles, 1 across of 315px, tile 315px, longest 11.98em; cut: none; wider false
+tiles ru-RU 320: 33 tiles, 1 across of 260px, tile 260px, longest 11.98em; cut: none; wider false
+tiles ru-RU ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words ru-RU 412: nearest to too wide Google 0.99, Mollie 0.99, WhatsApp 0.99, WooCommerce 0.98; middle 0.88
+tiles fr-FR question "De quel type d’entreprise s’agit-il ?" 33
+tiles fr-FR 1211: 33 tiles, 4 across of 621px, tile 149.328px, longest 6.8em; cut: none; wider false
+tiles fr-FR 1440: 33 tiles, 4 across of 758px, tile 183.5px, longest 6.8em; cut: none; wider false
+tiles fr-FR 1024: 33 tiles, 3 across of 510px, tile 164.578px, longest 6.8em; cut: none; wider false
+tiles fr-FR 768: 33 tiles, 4 across of 656px, tile 158px, longest 6.8em; cut: none; wider false
+tiles fr-FR 375: 33 tiles, 2 across of 315px, tile 153.5px, longest 6.8em; cut: none; wider false
+tiles fr-FR 320: 33 tiles, 1 across of 260px, tile 260px, longest 6.8em; cut: none; wider false
+tiles fr-FR ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words fr-FR 380: nearest to too wide mobile 0.99, commande 0.99, commandes 0.99, commerce 0.99; middle 0.98
+tiles es-ES question "¿Qué tipo de negocio es?" 33
+tiles es-ES 1211: 33 tiles, 4 across of 621px, tile 149.328px, longest 6.25em; cut: none; wider false
+tiles es-ES 1440: 33 tiles, 4 across of 758px, tile 183.5px, longest 6.25em; cut: none; wider false
+tiles es-ES 1024: 33 tiles, 3 across of 510px, tile 164.578px, longest 6.25em; cut: none; wider false
+tiles es-ES 768: 33 tiles, 4 across of 656px, tile 158px, longest 6.25em; cut: none; wider false
+tiles es-ES 375: 33 tiles, 2 across of 315px, tile 153.5px, longest 6.25em; cut: none; wider false
+tiles es-ES 320: 33 tiles, 1 across of 260px, tile 260px, longest 6.25em; cut: none; wider false
+tiles es-ES ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words es-ES 367: nearest to too wide dominio 0.99, ejemplo 0.99, comercio 0.99, Acceso 0.99; middle 0.98
+tiles zh-Hans question "这是一家什么类型的企业？" 33
+tiles zh-Hans 1211: 33 tiles, 4 across of 621px, tile 149.328px, longest 2.54em; cut: none; wider false
+tiles zh-Hans 1440: 33 tiles, 4 across of 758px, tile 183.5px, longest 2.54em; cut: none; wider false
+tiles zh-Hans 1024: 33 tiles, 4 across of 510px, tile 121.422px, longest 2.54em; cut: none; wider false
+tiles zh-Hans 768: 33 tiles, 4 across of 656px, tile 158px, longest 2.54em; cut: none; wider false
+tiles zh-Hans 375: 33 tiles, 2 across of 315px, tile 153.5px, longest 2.54em; cut: none; wider false
+tiles zh-Hans 320: 33 tiles, 2 across of 260px, tile 126px, longest 2.54em; cut: none; wider false
+tiles zh-Hans ERR Failed to load resource: the server responded with a status of 401 (Unauthorized)
+words zh-Hans 21: nearest to too wide Google 0.99, Mollie 0.99, WhatsApp 0.99, WooCommerce 0.98; middle 0.98
+login en 1440 Failed to load resource: the server responded with a status of 401 (Unauthorized)
+login en 375 Failed to load resource: the server responded with a status of 401 (Unauthorized)
+login de-DE 1440 Failed to load resource: the server responded with a status of 401 (Unauthorized)
+login de-DE 375 Failed to load resource: the server responded with a status of 401 (Unauthorized)
+moves to /login same true "Welcome back Sign in to see your business’s numbers. Work email Email "
+moves to / same true "For businesses of every size Manage your business’s online presence wi"
+moves to / same true "For businesses of every size Manage your business’s online presence wi"
+moves to / same true "For businesses of every size Manage your business’s online presence wi"
+moves to /check same true "See where your business stands Your sales beside similar businesses. N"
+moves errors Failed to load resource: the server responded with a status of 401 (Unauthorized) / Failed to load resource: the server responded with a status of 401 (Unauthorized) / Failed to load resource: the server responded with a status of 401 (Unauthorized) / Failed to load resource: the server responded with a status of 401 (Unauthorized)
+front page to Hungarian: hu-HU Kezelje vállalkozása online jelenlétét a ScaleX-szel.
+page en /start -> /start ok
+page en /home -> /home ok
+page en /proposals -> /proposals ok
+page en /ladder -> /ladder ok
+page en /report -> /report ok (other: Failed to load resource: the server responded with a status of 503 (Service Unavailable))
+page en /watch -> /watch ok
+page en /charts -> /charts ok
+page en /progress -> /progress ok
+page en /cash -> /cash ok
+page en /hours -> /hours ok
+page en /team -> /team ok
+page en /patterns -> /patterns ok
+page en /payments -> /payments ok
+page en /stock -> /stock ok
+page en /blindspots -> /blindspots ok
+page en /competitors -> /competitors ok
+page en /benchmarks -> /benchmarks ok
+page en /grow -> /grow ok
+page en /plan -> /plan ok
+page en /content -> /content ok
+page en /studio -> /studio ok
+page en /growth -> /growth ok
+page en /site -> /site ok (other: Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and t)
+page en /site/outside -> /site/outside ok
+page en /simulate -> /simulate ok
+page en /customers -> /customers ok
+page en /reviews -> /reviews ok
+page en /carts -> /carts ok
+page en /pipeline -> /pipeline ok
+page en /support -> /support ok
+page en /support/test -> /support/test ok
+page en /profile -> /profile ok
+page en /connections -> /connections ok
+page en /statement -> /statement ok
+page en /history -> /history ok
+page en /mode -> /mode ok
+page en /partner -> /partner ok
+page en /billing -> /billing ok
+page en /settings -> /settings ok
+page en /settings/language -> /settings/language ok
+page en /settings/team -> /settings/team ok
+page en /settings/mandates -> /settings/mandates ok
+page en /settings/data -> /settings/data ok
+page en /chat -> /chat ok
+page en /shadow -> /shadow ok
+page en /intake -> /intake ok
+page en /intake/recon -> /intake/recon ok
+page en /idea -> /idea ok
+page en /check -> /check ok
+page en /landing-v1 -> /landing-v1 ok
+page en /pricing -> /pricing ok
+page hu-HU /home -> /home ok
+page hu-HU /start -> /start ok
+page hu-HU /proposals -> /proposals ok
+page hu-HU /ladder -> /ladder ok
+page hu-HU /report -> /report ok (other: Failed to load resource: the server responded with a status of 503 (Service Unavailable))
+page hu-HU /watch -> /watch ok
+page hu-HU /charts -> /charts ok
+page hu-HU /progress -> /progress ok
+page hu-HU /cash -> /cash ok
+page hu-HU /hours -> /hours ok
+page hu-HU /team -> /team ok
+page hu-HU /patterns -> /patterns ok
+page hu-HU /payments -> /payments ok
+page hu-HU /blindspots -> /blindspots ok
+page hu-HU /stock -> /stock ok
+page hu-HU /competitors -> /competitors ok
+page hu-HU /benchmarks -> /benchmarks ok
+page hu-HU /grow -> /grow ok
+page hu-HU /plan -> /plan ok
+page hu-HU /content -> /content ok
+page hu-HU /studio -> /studio ok
+page hu-HU /growth -> /growth ok
+page hu-HU /site -> /site ok (other: Blocked script execution in 'about:srcdoc' because the document's frame is sandboxed and t)
+page hu-HU /site/outside -> /site/outside ok
+page hu-HU /simulate -> /simulate ok
+page hu-HU /customers -> /customers ok
+page hu-HU /reviews -> /reviews ok
+page hu-HU /carts -> /carts ok
+page hu-HU /pipeline -> /pipeline ok
+page hu-HU /support -> /support ok
+page hu-HU /support/test -> /support/test ok
+page hu-HU /profile -> /profile ok
+page hu-HU /connections -> /connections ok
+page hu-HU /statement -> /statement ok
+page hu-HU /history -> /history ok
+page hu-HU /mode -> /mode ok
+page hu-HU /partner -> /partner ok
+page hu-HU /billing -> /billing ok
+page hu-HU /settings -> /settings ok
+page hu-HU /settings/language -> /settings/language ok
+page hu-HU /settings/team -> /settings/team ok
+page hu-HU /settings/mandates -> /settings/mandates ok
+page hu-HU /settings/data -> /settings/data ok
+page hu-HU /chat -> /chat ok
+page hu-HU /shadow -> /shadow ok
+page hu-HU /intake -> /intake ok
+page hu-HU /intake/recon -> /intake/recon ok
+page hu-HU /idea -> /idea ok
+page hu-HU /check -> /check ok
+page hu-HU /pricing -> /pricing ok
+page hu-HU /landing-v1 -> /landing-v1 ok
+frame to /grow same true "Bring in more customers"
+frame to /content same true "No posts yet"
+frame to /profile same true "What Lex knows about Fernhill Ceramics"
+frame to /connections same true "3 connected. I can't change anything."
+frame to /proposals same true "Needs a decision · 3"
+frame to /report same true "€229 to €2,113 more profit a month"
+frame to /home same true "Cash is tight until the week of 8 Jan"
+frame Lex open: Lex Ask about Fernhill Ceramics Ask What needs me today? Why did sales change this week? What should I fix first? What n | box null
+frame Lex in Hungarian: hu-HU Kezdőlap | null | Lex Kérdés erről: Fernhill Ceramics Küldés Mi vár rám ma? Miért változtak az eladások ezen a héten? 
+frame asked of=later, of=later; errors Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+frame note: Tell ScaleX something A fact or an idea How I do things Something you remembered, or a new idea Remember this
+frame named (200): button "Ask Nova", Lex's own: Nova
+frame words not reached: I couldn't reach the server. Try again. Try again
+frame asked again: true
