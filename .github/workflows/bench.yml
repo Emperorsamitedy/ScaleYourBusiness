@@ -1,0 +1,25 @@
+name: Speed
+on:
+  push:
+    branches: ["bench-*"]
+permissions:
+  contents: write
+jobs:
+  speed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          mkdir -p /tmp/o; lscpu | grep -E "Model name|^CPU.s.:" > /tmp/o/machine.txt; google-chrome --version >> /tmp/o/machine.txt
+          node bench.mjs > /tmp/o/out.txt 2>&1 || true
+          sudo apt-get install -y -q ffmpeg > /dev/null 2>&1 || true
+          T(){ /usr/bin/time -f "$1 %e s, cpu %U s" -a -o /tmp/o/ffmpeg.txt "${@:2}" > /dev/null 2>> /tmp/o/fferr.txt; }
+          ffmpeg -v error -y -f lavfi -i "mandelbrot=s=1080x1920:r=30,noise=alls=12:allf=t" -t 10 -c:v libx264 -preset fast -pix_fmt yuv420p /tmp/a.mp4
+          T "read 300 frames" ffmpeg -v error -i /tmp/a.mp4 -f rawvideo -pix_fmt rgba -y /dev/null
+          ffmpeg -v error -y -i /tmp/a.mp4 -t 5 -f rawvideo -pix_fmt rgba /tmp/r.raw
+          for p in veryfast fast medium; do T "write 150 frames, $p" ffmpeg -v error -y -f rawvideo -pix_fmt rgba -s 1080x1920 -r 30 -i /tmp/r.raw -c:v libx264 -preset $p -crf 19 -pix_fmt yuv420p /tmp/b.mp4; done
+          cd /tmp/o; echo '{"git":{"deploymentEnabled":false}}' > vercel.json; git init -q -b x && git add -A && git -c user.name=cloud -c user.email=cloud@users.noreply.github.com commit -qm results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/res-${GITHUB_REF_NAME}

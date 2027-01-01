@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ScaleX clip editor</title>
+<meta name="claude:search" content="A full video editor in the browser for ScaleX. Many tracks, trimming tools, graphs for every setting, effects, transitions, titles, captions, sounds made in the page, a sound desk, colour nodes with wheels, curves and scopes, real export, and Lex, who works every tool. Green and dark. Also called a video timeline, NLE or clip editor.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="editor.css"></head>
+<body><div id="app" data-work="edit">
+<header id="top"><span class="logo" role="img" aria-label="ScaleX">Scale<svg viewBox="0 0 100 100" aria-hidden="true"><g stroke="#fff" stroke-width="17" stroke-linecap="round"><path d="M10 10 30 30M70 70 90 90"/></g><path d="M10 90 66 34" stroke="#00A86B" stroke-width="17" stroke-linecap="round"/><path d="M94 6 61 14 86 39z" fill="#00A86B"/></svg></span>
+<nav id="menus" aria-label="Menus"><button data-menu="File">File</button><button data-menu="Edit">Edit</button><button data-menu="Clip">Clip</button><button data-menu="Mark">Mark</button><button data-menu="View">View</button><button data-menu="Help">Help</button></nav>
+<input id="name" value="Travel pouch, gate video" aria-label="Name of the video">
+<div id="works" role="tablist" aria-label="Work on"><button role="tab" data-work-go="edit">Edit</button><button role="tab" data-work-go="colour">Colour</button><button role="tab" data-work-go="sound">Sound</button><button role="tab" data-work-go="export">Export</button></div>
+<div class="grow"></div><button class="ic" id="undo" data-run="edit.undo" aria-label="Undo"></button><button class="ic" id="redo" data-run="edit.redo" aria-label="Redo"></button><button id="finder" data-run="help.find"></button>
+<select id="ratio" aria-label="Shape of the video"><option>9:16</option><option>4:5</option><option>1:1</option><option>16:9</option><option>4:3</option><option>21:9</option></select><button class="go" data-work-go="export" id="to-export">Export</button></header>
+<nav id="rail" aria-label="Library"></nav><aside id="left"></aside>
+<main id="stage">
+ <section class="mon" id="mon-src" aria-label="Clip viewer"><h3><span id="src-name">Clip</span><output id="src-range"></output></h3><div class="pic"><video id="source" playsinline></video></div><canvas id="src-bar" aria-label="Part of the clip to use"></canvas><div class="ctl"><button class="ic" data-act="src-play" id="src-play" aria-label="Play this part"></button><button data-act="src-in" title="Start here (Shift+I)">In</button><button data-act="src-out" title="End here (Shift+O)">Out</button><span class="grow"></span><button data-act="src-insert">Insert</button><button data-act="src-over">Overwrite</button><button data-act="src-lay">Lay over</button></div></section>
+ <section class="mon" id="mon-pro" aria-label="Video viewer"><h3><span id="pro-name">Your video</span><select id="fine" aria-label="Picture quality while editing"><option value="1">Full</option><option value="0.5">Half</option><option value="0.3">Quarter</option></select><button class="ic" data-act="guides" id="guides" aria-label="Guides"></button><button class="ic" data-act="big" id="big" aria-label="Fill the screen"></button></h3><div class="pic"><div id="frame"><canvas id="screen" width="540" height="960"></canvas><canvas id="over"></canvas></div><p id="load" role="status">Opening the clips</p></div><div class="ctl"><output id="now">00:00:00</output><div class="keys"><button class="ic" id="first" data-run="play.start" aria-label="Go to the start"></button><button class="ic" id="back" data-run="play.back" aria-label="One frame back"></button><button class="ic big" id="play" data-run="play.toggle" aria-label="Play"></button><button class="ic" id="fwd" data-run="play.on" aria-label="One frame on"></button><button class="ic" id="last" data-run="play.end" aria-label="Go to the end"></button><button class="ic" id="loopb" data-run="play.loop" aria-label="Loop the chosen part"></button></div><output id="all">00:00:00</output></div></section>
+</main>
+<section id="deck"></section>
+<aside id="side"><div class="tabs" role="tablist" id="rtabs"></div><div id="right"></div></aside>
+<div id="tools" role="toolbar" aria-label="Timeline tools"></div>
+<section id="time"><div class="heads" id="heads"></div><canvas id="tl" tabindex="0" role="application" aria-label="Timeline"></canvas><div id="vu" aria-hidden="true"></div></section>
+<section id="page"></section>
+<nav id="bar" aria-label="Editor tools"></nav><div id="sheet"></div></div>
+<p id="note" role="status" hidden></p><input type="file" id="file" multiple hidden><dialog id="dlg"></dialog>
+<script src="icons.js"></script><script src="core.js"></script><script src="gpu.js"></script><script src="player.js"></script><script src="ui.js"></script><script src="media.js"></script><script src="timeline.js"></script><script src="library.js"></script><script src="settings.js"></script><script src="fx.js"></script><script src="grade.js"></script></body></html>
