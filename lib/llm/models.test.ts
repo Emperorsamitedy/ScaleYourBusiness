@@ -64,6 +64,16 @@ describe("request shapes", () => {
         effort: { effort: "low" },
       });
     }
+    // Video ideas have a model of their own, whatever the switch says; nothing else does.
+    expect(sonnetAnswerShape("creative_brief").model).toBe("claude-sonnet-5-6");
+    for (const site of [
+      "chat",
+      "content",
+      "support_answer",
+      "support_draft",
+      "review_reply",
+    ] as const)
+      expect(sonnetAnswerShape(site).model).toBe(sonnetModel());
     // A brief's answer alone may take 6,000 (D110).
     expect(sonnetAnswerShape("creative_brief").max_tokens).toBeGreaterThanOrEqual(12_000);
   });

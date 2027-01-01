@@ -720,7 +720,7 @@ Start with the idea, not the slogan:
 
 Hard rules:
 - Use ONLY what the sources say. Never invent numbers, prices, discounts, claims, testimonials, awards or urgency. If no F source states a price or a discount, there is none. A made-up moment may be funny or odd; what it says about the product may not be made up.
-- What a shot shows of the product is a claim too. How it is put up, charged, opened or worn, what sets it off, how far or how strongly it works, and what comes with it, is shown or said only when an F source says so. When a customer puts it up themselves and no source says how, it is already in its place: no glue, tape, screws or magnet, and no shot of putting it up. Work the owner does for customers may be shown being done, as the sources describe it.
+- What a shot shows of the product is a claim too. How it is put up, charged, opened or worn, what sets it off, how far or how strongly it works, and what comes with it, is shown or said only when an F source says so. When a customer puts it up themselves and no source says how, it is already in its place: no glue, tape, screws or magnet, and no shot of putting it up. Work the owner does for customers may be shown being done, as the sources describe it. The same goes for the business: no orders being packed, stock on shelves, queue, staff or happy customer that no F source states.
 - The voice is the business's own, showing what it sells or does, or it speaks to the viewer. Never a customer telling what it did for them ("every night I used to…", "I bought this and…"), unless an F source quotes one, word for word: nobody else gave that testimonial.
 - A fact marked (estimate), before its "=", was worked out, not stated: never say it as a fact.
 - A fact marked (background), before its "=", helps you choose the idea, the product and the ask. Never tell a viewer any of it, nor a figure from it.
@@ -1005,8 +1005,10 @@ export const liveBriefLlm: BriefLlm = async ({ system, user, accountId, timeout_
   // A refusal throws: no brief is made from a decline (its cost is logged).
   const { text, refusal } = readAnswer(response, record);
   if (refusal !== null) throw new ModelRefusalError(record, refusal);
+  // An answer held to a shape stands whole in the last text block; an earlier one may be a false start.
+  const whole = schema ? response.content.findLast((b) => b.type === "text")?.text : undefined;
   return {
-    text,
+    text: whole ?? text,
     cost_eur: record.cost_eur,
     model: shape.model,
     ...(response.stop_reason === "max_tokens" ? { cut_off: true } : {}),
@@ -1174,7 +1176,13 @@ export function hookPrefer(lessons: HookLessons): HookPatternId[] {
 }
 
 export type BriefCheck =
-  | { ok: true; brief: BriefContent; /** Hooks left out because of a fault. */ dropped?: number }
+  | {
+      ok: true;
+      brief: BriefContent;
+      /** Hooks left out because of a fault, and what was wrong with them. */
+      dropped?: number;
+      faults?: string[];
+    }
   | { ok: false; reasons: string[] };
 
 /**
@@ -1474,7 +1482,7 @@ export function checkBrief(
       offer: { text: offerText, cites: offerCites },
       hooks,
     },
-    ...(dropped > 0 ? { dropped } : {}),
+    ...(dropped > 0 ? { dropped, faults } : {}),
   };
 }
 
@@ -1516,7 +1524,15 @@ export function heldToStyle(
       hooks,
       style: followedOf(style, pickLines(style, named), hooks.map(publicWords).join("\n")),
     },
-    ...((checked.dropped ?? 0) + lost > 0 ? { dropped: (checked.dropped ?? 0) + lost } : {}),
+    ...((checked.dropped ?? 0) + lost > 0
+      ? {
+          dropped: (checked.dropped ?? 0) + lost,
+          faults: [
+            ...(checked.faults ?? []),
+            ...(lost > 0 ? ["a hook says a word the owner never wants"] : []),
+          ],
+        }
+      : {}),
   };
 }
 
@@ -1689,7 +1705,7 @@ export async function writeCheckedBrief(args: {
               profile_id: args.profileId,
               attempt,
               reasons: checked.reasons.length,
-              why: checked.reasons.slice(0, 6).map(reasonForLog),
+              why: [...new Set(checked.reasons.map(reasonForLog))].slice(0, 8),
               ...(answer.cut_off ? { cut_off: true } : {}),
             }),
           );
@@ -1723,6 +1739,9 @@ export async function writeCheckedBrief(args: {
             profile_id: args.profileId,
             attempts: attempt,
             hooks_dropped: checked.dropped ?? 0,
+            ...(checked.faults
+              ? { why: [...new Set(checked.faults.map(reasonForLog))].slice(0, 8) }
+              : {}),
             // Whether an idea takes its form from what is moving now (TASKS-TEDI 160).
             ...(checked.brief.kind === "trend_bridge"
               ? {}
