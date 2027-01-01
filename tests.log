@@ -1,0 +1,356 @@
+nection_id":"fb7268c8-5d42-4cd5-9b10-93b96093eb4a"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > the business's own sign-in is named as the route, and nothing is asked
+{"event":"execution_connected","account_id":"3a0a8868-1ff7-4b40-b32a-abaf56c3a14a","provider":"tiktok_publish","connection_id":"dd3dd13a-0199-4308-ad1f-a8f4c21f9cf8"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"a01e3623-6837-4cc2-9681-d99f6c83f895","platform":"instagram","outcome":"closed"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"posting_service_start","account_id":"a01e3623-6837-4cc2-9681-d99f6c83f895","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > closed to everyone but a marked test store, and one already connected keeps its card
+{"event":"execution_connected","account_id":"892142b8-58f8-40ef-8d19-2584cbd9a355","provider":"instagram_service","connection_id":"6d309c50-4ec4-4985-aede-bfebbb9bc4f0"}
+
+stdout | lib/execution/posting-service-login.test.ts > what the screens read > without the key only what is held has a card, to disconnect it, and nobody can sign in
+{"event":"execution_connected","account_id":"a034e61c-a92a-45f8-86a4-27b1baed9d35","provider":"instagram_service","connection_id":"94923fe5-f74d-40b2-8cf8-fed346da505d"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"cdd3300b-62bb-4a28-a33c-1f13ede657b7","platform":"instagram","outcome":"redirected"}
+
+stdout | lib/execution/posting-service-login.test.ts > a press nobody came back from is cleared like every other
+{"event":"posting_service_start","account_id":"cdd3300b-62bb-4a28-a33c-1f13ede657b7","platform":"instagram","outcome":"redirected"}
+
+ ✓ lib/execution/posting-service-login.test.ts (41 tests) 4865ms
+     ✓ each way it ends badly has its own next step  305ms
+     ✓ a paused connection comes back with its posts, and they go out once  344ms
+     ✓ closed to everyone but a marked test store, and one already connected keeps its card  428ms
+ ✓ components/nav/AppFrame.test.ts (46 tests) 232ms
+stderr | components/marketing-plan/PlanScreen.test.ts > reading the test > asks one number, with the days it is for, only when it is due
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+
+stderr | components/marketing-plan/PlanScreen.test.ts > reading the test > says the result, who counted it, and marks it on the test's line
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+
+stderr | components/marketing-plan/PlanScreen.test.ts > reading the test > says the lines in the words they were approved with, or by what chance can do
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+
+stderr | components/marketing-plan/PlanScreen.test.ts > reading the test > tells a second result too close to call from one that fell short
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+
+stderr | components/marketing-plan/PlanScreen.test.ts > reading the test > offers the next plan once the four weeks are over
+IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/sheet/useTr.ts:34:55
+    at Chosen (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/marketing-plan/PlanView.tsx:162:9)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.'
+}
+
+ ✓ components/marketing-plan/PlanScreen.test.ts (30 tests) 362ms
+ ✓ components/profile/fill-table.test.ts (34 tests) 330ms
+     ✓ covers every kind of row, in all seven languages  313ms
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > goes out for a business with nothing holding it
+{"event":"execution_connected","account_id":"3ea83242-cfa6-4125-8fe9-47bd5efc3e28","provider":"facebook_service","connection_id":"06a75d50-b28e-4b34-924e-385a141b45d6"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the first month: practised until its last day, and a post due after it goes out
+{"event":"execution_connected","account_id":"c41c6803-31a9-44d0-8c57-2db75be0f0ad","provider":"facebook_service","connection_id":"a882005e-3d10-42c3-8c15-bf2319b7967c"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a marked test store in its first month: goes out, a sole trader's too
+{"event":"execution_connected","account_id":"c6cfd13c-267a-471e-8ce4-9dce218970de","provider":"facebook_service","connection_id":"ef6e9f34-9143-4d3b-a37d-be49d962bd95"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a sole trader: practised, in the first month and after it; a company's goes out
+{"event":"execution_connected","account_id":"2913547d-e554-487e-bb0c-fd1698b7d0d3","provider":"facebook_service","connection_id":"af4ec654-4cef-4d34-9b96-9b565cf1737b"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"3a89115d-5988-42b2-b609-50eadb752f0b","provider":"facebook_service","connection_id":"e9034188-6318-458f-99f3-6917372e4422"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > the Watch plan: practised; the Act plan's goes out
+{"event":"execution_connected","account_id":"3872387e-4281-4832-935e-2013daba6dc1","provider":"facebook_service","connection_id":"0281d12d-8878-4e3b-9019-930317c67f08"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > a platform held lower by itself: not sent, and only there
+{"event":"execution_connected","account_id":"341be82a-c61a-4fcf-ae4c-e47d132da3e2","provider":"facebook_service","connection_id":"61b23d0a-834d-4015-8dc4-f0c955bb6d9e"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > no decision on how Lex works: not sent
+{"event":"execution_connected","account_id":"cd1a558c-0e84-4051-9e52-de62a88c938c","provider":"facebook_service","connection_id":"547eb52f-fd1c-42cd-b9b4-1b6d401b3c82"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > while Lex watches: not sent, except one approved by asking Lex
+{"event":"execution_connected","account_id":"e26b26cc-1865-495b-a396-b471de064bfd","provider":"facebook_service","connection_id":"0b6de2bc-553d-4f7d-b77b-95eb8f068fe3"}
+
+stdout | lib/execution/outlook.test.ts > what happens to an approved post > real posts switched off, and everything stopped: not sent until they are back
+{"event":"execution_connected","account_id":"20145806-4ec3-4be1-aafb-c8c69751e70e","provider":"facebook_service","connection_id":"4a500550-3122-4ab0-b736-022bc404e53a"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execution_connected","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","provider":"facebook_service","connection_id":"4c8e766f-5734-4980-bd13-db260da1e267"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","profile_id":"0324e7ee-59ec-4c30-9f34-0de8aa7e69e0","proposal_id":"c698f730-d128-467f-8dcb-4708d9e3ee03","module":"content","result":"refused","detail":"shadow: Facebook posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"approval_lapsed","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","proposal_id":"c698f730-d128-467f-8dcb-4708d9e3ee03","flipped":true}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_media_released","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","item_id":"2e8b974d-ef58-4626-a52b-236d479eafb4","store":"memory"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"content_publish","route":"posting_service","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","platform":"facebook","item_id":"2e8b974d-ef58-4626-a52b-236d479eafb4","execution_id":null,"attempt":null,"phase":"stale","outcome":"lapsed"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > before the yes, after it, and after its time: practised, never late
+{"event":"execute_due","account_id":"2d247e03-8397-4aaf-828a-4384b8d2ae01","profile_id":"0324e7ee-59ec-4c30-9f34-0de8aa7e69e0","proposal_id":"c698f730-d128-467f-8dcb-4708d9e3ee03","module":"content","result":"refused","detail":"stale: This was a practice run: I checked it and sent nothing."}
+{"event":"execute_due_run","expired":10,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_connected","account_id":"07ea4b9c-5717-4a71-a748-02da3e0dafd7","provider":"facebook_service","connection_id":"5e739d28-6a02-4eac-bf42-991a0e14ef16"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"content_publish","route":"posting_service","account_id":"07ea4b9c-5717-4a71-a748-02da3e0dafd7","platform":"facebook","item_id":"af57675d-261b-46ec-adfd-b8442dd14956","execution_id":"4085a8fd-a2a0-413a-b7eb-5be77efa42e2","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execution_attempt","account_id":"07ea4b9c-5717-4a71-a748-02da3e0dafd7","execution_id":"4085a8fd-a2a0-413a-b7eb-5be77efa42e2","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > past its first month it reads as it always did, and goes out
+{"event":"execute_due","account_id":"07ea4b9c-5717-4a71-a748-02da3e0dafd7","profile_id":"a086a0ee-5248-4850-9bed-4a1629b07ea8","proposal_id":"96c4c91f-fd17-4ecc-b2e4-d00cba15ba50","module":"content","result":"executed","detail":"facebook_service.publish_page_video"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/outlook.test.ts > what the owner reads > the connection's own row: what holds the posts there, and nothing once they go out
+{"event":"execution_connected","account_id":"3409d915-328b-4ff9-b1f1-be527c8a7a0e","provider":"facebook_service","connection_id":"904cd99f-6c9c-42eb-9f6e-22ff9cdac338"}
+
+ ✓ lib/execution/outlook.test.ts (13 tests) 3085ms
+     ✓ goes out for a business with nothing holding it  841ms
+     ✓ the first month: practised until its last day, and a post due after it goes out  505ms
+     ✓ before the yes, after it, and after its time: practised, never late  544ms
+ ✓ components/studio/studio-view.test.ts (19 tests) 20ms
+ ✓ components/marketing/LandingV2.test.ts (53 tests) 739ms
+ ✓ components/marketing/words.test.ts (8 tests) 34ms
+stderr | components/intake/in-words.test.ts > the box for the person's own words > comes first, with the rows one press away
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:43:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:203:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/in-words.test.ts (11 tests) 83ms
+ ✓ components/ideas/render.test.ts (22 tests) 566ms
+ ✓ components/ladder/ladder-view.test.ts (16 tests) 6ms
+ ✓ components/intake/Explain.test.ts (8 tests) 33ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 56ms
+ ✓ components/watch/summary-card.test.ts (7 tests) 100ms
+ ✓ components/pages/own-pages.test.ts (12 tests) 68ms
+stderr | components/intake/own-answer-view.test.ts > the field for an answer of one's own > is under a yes or no, one choice and several, before 'Not sure'
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:43:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:203:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/own-answer-view.test.ts (6 tests) 79ms
+ ✓ components/site/marks.test.ts (6 tests) 299ms
+ ✓ components/intake/found-answer.test.ts (5 tests) 53ms
+ ✓ components/site/words.test.ts (4 tests) 21ms
+ ✓ components/start/wanted-list.test.ts (5 tests) 53ms
+ ✓ components/watch/quiet-hours.test.ts (5 tests) 81ms
+ ✓ components/nav/reminders.test.ts (5 tests) 56ms
+ ✓ components/intake/leftover-panel.test.ts (4 tests) 47ms
+ ✓ components/voice/MicButton.test.ts (7 tests) 18ms
+ ✓ components/report/field-names.test.ts (7 tests) 13ms
+ ✓ components/watch/settings-columns.test.ts (3 tests) 50ms
+ ✓ components/team/words.test.ts (3 tests) 18ms
+ ✓ components/intake/live-reading.test.ts (3 tests) 43ms
+ ✓ components/simulate/words.test.ts (3 tests) 13ms
+ ✓ components/pipeline/words.test.ts (2 tests) 5ms
+
+ Test Files  30 passed (30)
+      Tests  396 passed (396)
+   Start at  15:39:16
+   Duration  33.28s (transform 7.68s, setup 0ms, import 18.33s, tests 11.43s, environment 3ms)
+
