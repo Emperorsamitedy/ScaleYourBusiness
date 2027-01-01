@@ -115,6 +115,7 @@ export interface InstagramLoginAssets {
 export interface PostingServiceAssets {
   instagram: string | null;
   facebook: string | null;
+  tiktok: string | null;
 }
 
 /** Item kinds that are published as posts. Shot lists are filmed; emails are sent elsewhere. */

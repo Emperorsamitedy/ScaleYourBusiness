@@ -34,7 +34,7 @@ export const POSTING_SERVICE_AREAS = ["posting", "analytics"] as const;
 /** Facebook only, and only when the owner's Page sits in a business portfolio: lists those Pages too. */
 export const PORTFOLIO_AREA = "portfolio";
 
-export type ServicePlatform = "instagram" | "facebook";
+export type ServicePlatform = "instagram" | "facebook" | "tiktok";
 
 /**
  * Every request ScaleX makes to the posting service. `keyed` = the service

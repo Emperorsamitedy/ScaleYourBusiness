@@ -1,4 +1,4 @@
-// Instagram and a Facebook Page through the posting service, as /connections
+// Instagram, a Facebook Page and TikTok through the posting service, as /connections
 // shows them (TASKS-TEDI 144): which card stands in a platform's row, whose
 // account it is, how a sign-in came back and where that is put right. Pure,
 // so it is tested; the server's side is lib/execution/posting-service-login.ts,
@@ -13,19 +13,26 @@ export type PostingPlatform = PostingCard["platform"];
 export const SERVICE_ID = {
   instagram: "instagram_service",
   facebook: "facebook_service",
+  tiktok: "tiktok_service",
 } as const satisfies Record<PostingPlatform, string>;
 
 export const POSTING_NAME: Readonly<Record<PostingPlatform, string>> = {
   instagram: "Instagram",
   facebook: "Facebook",
+  tiktok: "TikTok",
 };
+
+/** The platforms whose row can hold the service's sign-in and the business's own. */
+export function isPostingPlatform(id: string | null): id is PostingPlatform {
+  return id !== null && Object.hasOwn(SERVICE_ID, id);
+}
 
 /** The service's own name, the same in every language. */
 export const POSTING_SERVICE_NAME = "Zernio";
 
 /**
  * Whether the service's sign-in stands in the platform's row. The business's
- * own Meta or Instagram sign-in always comes first, also one that stopped and
+ * own sign-in on the platform always comes first, also one that stopped and
  * waits for its owner, unless posts already go through the service.
  */
 export function serviceStands(card: PostingCard | null, ownHeld: boolean): boolean {
@@ -39,12 +46,12 @@ export function serviceStatus(card: PostingCard): "connected" | "paused" | null 
   return card.connection_id === null ? null : "connected";
 }
 
-/** Whose account it is, as people say it there: @name on Instagram, the Page's name on Facebook. */
+/** Whose account it is, as people say it there: @name on Instagram and TikTok, the Page's name on Facebook. */
 export function postingWho(card: Pick<PostingCard, "platform" | "as">): string | null {
   const { as } = card;
   if (as === null) return null;
   const handle = as.handle === null ? null : `@${as.handle.replace(/^@/, "")}`;
-  return card.platform === "instagram" ? (handle ?? as.name) : (as.name ?? handle);
+  return card.platform === "facebook" ? (as.name ?? handle) : (handle ?? as.name);
 }
 
 /** The account's own page, where the service gave an address that can be opened. */
@@ -68,7 +75,7 @@ export function readPostingReturn(search: string): PostingReturn | null {
   const platform = q.get("platform");
   return {
     kind,
-    platform: platform === "instagram" || platform === "facebook" ? platform : null,
+    platform: isPostingPlatform(platform) ? platform : null,
     reason: q.get("reason"),
   };
 }
@@ -132,7 +139,6 @@ export function postingReasonPoint(
     case "not_finished":
     case "refused":
       return platform === "instagram" ? "account" : "permissions";
-    case "no_pages":
     case "permissions":
       return "permissions";
     default:
