@@ -297,7 +297,7 @@ describe("the funnel of a business", () => {
         platform_post_id: id,
         published_at: "2027-01-10T10:00:00Z",
       });
-    // Published by the Instagram sign-in, whose posts nothing reads.
+    // Published by the Instagram sign-in, which gives no views.
     await connect(b.account_id, "instagram_publish", "execute");
     await post("instagram", "ig-9");
     expect((await read(b)).stages[0]).toMatchObject({ count: null, why: "not_read" });

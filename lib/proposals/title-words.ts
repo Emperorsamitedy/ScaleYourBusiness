@@ -11,7 +11,8 @@
 // What each writer writes is pinned to the catalogue's English in
 // title-words.test.ts. Server only: it holds every catalogue.
 
-import { platformName } from "../content/shown-words";
+import { planSentence } from "../content/plan-lines";
+import { UNNAMED_OFFER, platformName } from "../content/shown-words";
 import { sayer } from "../crm/say";
 import { dayMonthYear, intlNumber } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
@@ -78,6 +79,9 @@ const moneyList = (raw: string, locale: AppLocale) =>
     .map((m) => moneyAgain(m, locale))
     .join(" + ");
 
+/** "Your main offer" inside a sentence. */
+const midSentence = (said: string) => said.charAt(0).toLowerCase() + said.slice(1);
+
 function value(
   name: string,
   raw: string,
@@ -124,13 +128,14 @@ function value(
     case "title":
     case "photo":
     case "hook":
-    case "offer":
     case "who":
     case "supplier":
     case "number":
     case "platform":
     case "zone":
       return raw;
+    case "offer":
+      return raw === UNNAMED_OFFER ? midSentence(words(locale, "queueWords")("plan.offer")) : raw;
     case "channel":
       return platformName(raw) ?? raw;
     default:
@@ -268,7 +273,7 @@ interface Said {
 
 /**
  * A proposal as a screen reads it: its title in `locale`, and for a website
- * change or a win-back email the sentences ScaleX wrote about it. Everything else, and any words
+ * change, a win-back email or a content plan the sentences ScaleX wrote about it. Everything else, and any words
  * of a person's or a model's, as stored. For the read routes only: nothing
  * said here is ever written back.
  */
@@ -282,6 +287,23 @@ export function proposalIn<P extends Said>(proposal: P, locale: AppLocale): P {
       const crm = words(locale, "customersWords");
       const say = (line: string) => campaignCases.say(line, crm, locale);
       other.scenario = sayNamed(proposal.scenario, CASE_LINES, say) as P["scenario"];
+    }
+    if (proposal.module === "content") {
+      // Also in English: what a plan before 2027 said of itself is said in today's words.
+      const queue = words(locale, "queueWords");
+      const say = (line: string) => planSentence(line, queue);
+      const detail = record(action.detail);
+      if (typeof detail.rationale === "string") {
+        other.action = {
+          ...action,
+          summary: title,
+          detail: { ...detail, rationale: say(detail.rationale) },
+        } as P["action"];
+      }
+      if (proposal.scenario !== undefined)
+        other.scenario = sayNamed(proposal.scenario, CASE_LINES, say) as P["scenario"];
+      if (proposal.reversibility !== undefined)
+        other.reversibility = sayNamed(proposal.reversibility, WAY_BACK, say) as P["reversibility"];
     }
     return other;
   }
@@ -329,9 +351,14 @@ export function titleIn(
       : whole;
   // A platform is stored by its code ("cut for instagram"): said by its name.
   if (locale === "en") {
-    return summary.replace(/(, cut for )([a-z][a-z_ ]*)$/, (_, cut: string, channel: string) =>
-      cut.concat(platformName(channel) ?? channel),
-    );
+    return summary
+      .replace(/(, cut for )([a-z][a-z_ ]*)$/, (_, cut: string, channel: string) =>
+        cut.concat(platformName(channel) ?? channel),
+      )
+      .replace(
+        /^(A shot list for )the flagship(?=: )/,
+        (_, lead: string) => lead + midSentence(words("en", "queueWords")("plan.offer")),
+      );
   }
   for (const said of [
     campaigns.say(summary, words(locale, "customersWords"), locale),

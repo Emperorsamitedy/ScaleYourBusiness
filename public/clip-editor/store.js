@@ -708,6 +708,14 @@ function refuse(f, kind, dur) {
     return T("This project holds {1} files, and that is the most", Store.limits.files);
   return null;
 }
+/** What a person said about a file, and what the editor found out by reading it. */
+const saidOf = (m) => ({
+  name: m.name,
+  bin: m.bin,
+  rating: m.rating || 0,
+  ai: !!m.ai,
+  tags: [...m.tags, ...marksOf(m)],
+});
 /** Hands a file to the server: it gets its name there at once, then its bytes go up, two files at a time.
     have: the name of its copy on this device, when there is one already. asked: it may be there already, so ask first. */
 async function sendFile(m, blob, have, asked = false) {
@@ -724,9 +732,7 @@ async function sendFile(m, blob, have, asked = false) {
       blob,
       type: typeOf(blob),
       kind: m.kind,
-      name: m.name,
-      bin: m.bin,
-      tags: [...m.tags, ...marksOf(m)],
+      ...saidOf(m),
       added: m.added,
     });
   else noteShelf(m);
@@ -742,9 +748,7 @@ const noteShelf = (m) =>
     page: DRAFT,
     file_id: unnamed(m) ? null : m.id,
     looked: !!m.looked,
-    name: m.name,
-    bin: m.bin,
-    tags: [...m.tags, ...marksOf(m)],
+    ...saidOf(m),
   });
 /** It is at the server, or it won't go: the copy here can go. */
 const offShelf = (m) => {
@@ -821,8 +825,11 @@ function named(m, id) {
       map.set(id, map.get(old));
       map.delete(old);
     }
-  const set = { tags: [...m.tags, ...marksOf(m)], bin: m.bin };
-  if (set.tags.length) ask(Store.api + "/files", "POST", { action: "set", file_id: id, set });
+  ask(Store.api + "/files", "POST", {
+    action: "set",
+    file_id: id,
+    set: { ...saidOf(m), name: m.name || undefined },
+  });
   changed();
   soon(300);
 }
@@ -932,7 +939,8 @@ function arrived(m, f) {
   m.up = null;
   m.blob = null;
   offShelf(m);
-  if (f?.id) fileIn(f);
+  // The answer may be older than what was said about the file on its way.
+  if (f?.id) fileIn({ ...f, ...saidOf(m), ai: m.ai || f.ai_marked });
   changed();
   soon(300);
   watchFiles();
@@ -1061,6 +1069,8 @@ function fileIn(f) {
   m.rating = f.rating || 0;
   m.colour = f.colour || undefined;
   m.note = f.shows || undefined;
+  m.ai = !!f.ai;
+  m.aiMarked = !!f.ai_marked;
   m.status = f.status;
   for (const t of tags) {
     if (t === "~music") m.music = true;
@@ -1243,9 +1253,10 @@ function watchFiles(force) {
 /** Rating, tags, folder, name, colour: kept with the file. */
 function setFile(m, set) {
   noteShelf(m);
+  if (m.of && "ai" in set) setFile(src(m.of), { ai: set.ai });
   if (m.of || m.local || m.refused) return soon();
   const out = {};
-  for (const k of ["rating", "bin", "name", "colour"]) if (k in set) out[k] = set[k];
+  for (const k of ["rating", "bin", "name", "colour", "ai"]) if (k in set) out[k] = set[k];
   if ("note" in set) out.note = set.note;
   if ("tags" in set) out.tags = [...m.tags, ...marksOf(m)];
   ask(Store.api + "/files", "POST", { action: "set", file_id: m.id, set: out }).then(
@@ -1301,6 +1312,16 @@ function partOf(of, from, to, name, id = "part-" + newId()) {
     get dur() {
       return m.dur;
     },
+    // Who made it is said of the whole file.
+    get ai() {
+      return m.ai;
+    },
+    set ai(v) {
+      m.ai = v;
+    },
+    get aiMarked() {
+      return m.aiMarked;
+    },
     id,
     of: m.id,
     name,
@@ -1336,8 +1357,9 @@ act("again", (el) => {
         if (n.dur && q.kind !== "text") fitFile(q);
       } else if (q.style?.pic === m.id) q.style.pic = n.id;
     keep();
-    Object.assign(n, { name: m.name, rating: m.rating, tags: m.tags });
-    setFile(n, { name: m.name, rating: m.rating, tags: m.tags });
+    const said = { name: m.name, rating: m.rating, tags: m.tags, ai: !!m.ai };
+    Object.assign(n, said);
+    setFile(n, said);
     media.splice(media.indexOf(m), 1);
     removeFile(m);
     note(T("{1} is back in its place", fileName(m)));
@@ -1758,7 +1780,8 @@ function wake(f, known) {
     wave: null,
     bin: f.bin,
     tags: (f.tags || []).filter((t) => !t.startsWith("~")),
-    rating: 0,
+    rating: f.rating || 0,
+    ai: !!f.ai,
     added: f.added,
     // Not looked at yet when the page was closed: then reading it decides.
     music: f.tags?.includes("~music") || (f.looked ? false : undefined),

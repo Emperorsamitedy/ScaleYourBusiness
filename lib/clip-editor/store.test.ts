@@ -13,6 +13,8 @@ interface File1 {
   status: string;
   name: string;
   tags?: string[];
+  ai?: boolean;
+  rating?: number;
 }
 
 /** One project at ScaleX, and what it says when it has no room. */
@@ -172,6 +174,107 @@ describe("a page closed in the middle of an upload", () => {
     await save(again);
     expect(server.doc.items.map((i) => i.src)).toEqual(now.files);
     expect([...server.files.keys()]).toEqual(now.files);
+  });
+});
+
+describe("a clip a person marks as made by AI", () => {
+  const mark = (stage: Stage, id = "media[0].id") =>
+    stage.run(`run("media.set", { src: ${id}, set: { ai: true } })`);
+  const menuOf = (stage: Stage, id: string) =>
+    stage.run<string>(`(() => {
+      ACT["clip-menu"]({ dataset: { id: ${id} }, getBoundingClientRect: () => ({ right: 9, bottom: 9 }) });
+      return menu.innerHTML;
+    })()`);
+  const card = (stage: Stage, id: string) => stage.run<string>(`clipCard(src(${id}))`);
+
+  it("keeps the mark when the server hadn't named it yet", async () => {
+    const stage = await open();
+    pickClip(stage, "one.mp4");
+    mark(stage);
+    stage.run(`run("media.set", { src: media[0].id, set: { rating: 4, name: "The kiln" } })`);
+    await settle();
+    expect(server.files.get("file-1")).toMatchObject({ ai: true, rating: 4, name: "The kiln" });
+    // An answer that was on its way before the mark reached the server.
+    stage.run(
+      `arrived(media[0], ${JSON.stringify({ ...server.file("file-1", "one.mp4", "uploaded"), ai: false })})`,
+    );
+    expect(stage.run("[media[0].ai, media[0].rating, media[0].name].join()")).toBe(
+      "true,4,The kiln",
+    );
+  });
+
+  it("keeps it when the page is closed before the clip has a name there", async () => {
+    server.refusals = [[503, "There is no room right now."]];
+    const first = await open();
+    pickClip(first, "one.mp4");
+    await settle();
+    mark(first);
+    await settle();
+    first.close();
+    const again = await open();
+    expect(again.run("media[0].ai")).toBe(true);
+    expect(server.files.get("file-1")?.ai).toBe(true);
+  });
+
+  it("keeps it when the clip gets a new place to go to", async () => {
+    const first = await open();
+    pickClip(first, "one.mp4");
+    await settle();
+    mark(first);
+    await settle();
+    first.close();
+    const again = await open();
+    expect(again.run("media[0].id")).toBe("file-2");
+    expect(again.run("media[0].ai")).toBe(true);
+    expect(server.files.get("file-2")?.ai).toBe(true);
+  });
+
+  it("is marked whole from a part of it, and shows it on both", async () => {
+    server.files.set("whole", server.file("whole", "one.mp4", "ready"));
+    const stage = await open();
+    const part = `media.find((m) => m.of).id`;
+    stage.run(`partOf("whole", 1, 3, "The best bit")`);
+    expect(card(stage, part)).not.toContain("Made by AI");
+    expect(menuOf(stage, part)).toContain("Mark as made by AI");
+    stage.run(`ACT["clip-ai"]({ dataset: { id: ${part} } })`);
+    await settle();
+    expect(server.files.get("whole")?.ai).toBe(true);
+    for (const id of [part, `"whole"`]) {
+      expect(card(stage, id)).toContain("Made by AI");
+      expect(menuOf(stage, id)).toContain("Remove the AI mark");
+    }
+    stage.run(`src("whole").aiMarked = true`);
+    expect(menuOf(stage, part)).not.toContain("clip-ai");
+  });
+
+  it("keeps it when the file is added again", async () => {
+    server.files.set("old", {
+      ...server.file("old", "one.mp4", "released"),
+      ai: true,
+      rating: 4,
+    });
+    const stage = await open();
+    await stage.run<Promise<unknown>>(`(async () => {
+      const make = document.createElement;
+      let input;
+      document.createElement = (tag) => (input = make(tag));
+      importFile = async () => {
+        const m = { id: newId(), name: "again", kind: "video", dur: 8, url: "blob:x", best: [],
+          wave: null, strip: null, bin: FOLDER.video, tags: [], rating: 0, added: 1 };
+        media.unshift(m);
+        sendFile(m, new Blob(["bytes"], { type: "video/mp4" }));
+        return m;
+      };
+      ACT.again({ dataset: { id: "old" } });
+      document.createElement = make;
+      input.files = [{}];
+      await input.onchange();
+    })()`);
+    await settle();
+    expect(stage.run("media.map((m) => [m.id, m.ai, m.rating].join()).join()")).toBe(
+      "file-1,true,4",
+    );
+    expect(server.files.get("file-1")).toMatchObject({ ai: true, rating: 4, name: "one.mp4" });
   });
 });
 

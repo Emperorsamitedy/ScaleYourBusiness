@@ -3,7 +3,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
-import { exifTurn, pictureFacts, saysMachineMade, withoutNotes } from "./picture";
+import { saysMachineMade } from "./machine-made";
+import { exifTurn, pictureFacts, withoutNotes } from "./picture";
 import { copySize, planVideo } from "./read";
 import {
   CLIP_LIMITS,
@@ -224,6 +225,9 @@ describe("what a photo says about itself", () => {
     const mark = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia";
     expect(saysMachineMade(jpeg([0xe1, Buffer.from(mark)], [0xc0, frame]))).toBe(true);
     expect(saysMachineMade(photo)).toBe(false);
+    // Our own label in a clip ScaleX made or finished; "edited" alone says nothing of who made the clips.
+    expect(saysMachineMade(Buffer.from("x AI-generated video. Not real footage. y"))).toBe(true);
+    expect(saysMachineMade(Buffer.from("x Edited with AI assistance. y"))).toBe(false);
   });
 });
 

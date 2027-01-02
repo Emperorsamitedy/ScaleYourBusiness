@@ -29,13 +29,16 @@ import { connections, connectorSyncs, metricObservations } from "../../db/schema
 import { detectAnomalies } from "../anomaly/detect";
 import { metaError } from "../connectors/providers/meta-fake";
 import { SCOPE_REGISTRY, verifyGrantedScopes } from "../connectors/scopes";
+import { encryptSecret } from "../connectors/secrets";
 import { canonicalDimensions } from "../connectors/service";
 import { runConnectorSync } from "../connectors/sync";
+import { expectedExecutionScopes } from "../execution/connections";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import type {
   MetaExecFetch,
   MetaExecRequestInit,
   MetaExecResponse,
+  PostInsightsTarget,
 } from "../execution/providers/meta";
 import { META_EXEC_REQUESTS, createMetaExecution } from "../execution/providers/meta";
 import { createProposal } from "../proposals/service";
@@ -254,6 +257,48 @@ describe("P3-23a — the reads, through the readback scopes only", () => {
     ]);
     // No interactions row: Meta gave none, and unavailable is not zero (rule 5).
     expect(rows.some((r) => r.metric_key === "content.interactions.daily")).toBe(false);
+  });
+
+  it("Instagram's own sign-in reads its posts, and stands back where the Facebook sign-in does", async () => {
+    const b = await fxBusiness();
+    await fxPublishedItem(b, {
+      platform: "instagram",
+      post_id: "17900000000000077",
+      published_at: daysAgo(1),
+    });
+    const [own] = await db
+      .insert(connections)
+      .values({
+        account_id: b.account_id,
+        provider: "instagram_publish",
+        purpose: "execute",
+        status: "connected",
+        encrypted_secret: encryptSecret(
+          JSON.stringify({
+            v: 1,
+            access_token: "IGFakeReadToken",
+            ig_user_id: "17800000000000042",
+            username: "harbour.example",
+            scopes: [...expectedExecutionScopes("instagram_publish")],
+            issued_at: NOW.getTime(),
+            expires_at: NOW.getTime() + 59 * 86_400_000,
+          }),
+        ),
+        granted_scopes: [...expectedExecutionScopes("instagram_publish")],
+      })
+      .returning({ id: connections.id });
+    const readback = {
+      read: async (_: unknown, posts: readonly PostInsightsTarget[]) =>
+        posts.map((post) => ({
+          post,
+          insights: { figures: { views: null, reach: null, interactions: 4, shares: null } },
+        })),
+    };
+    const alone = await syncPostInsights(own!.id, NOW, { readback });
+    expect(alone).toMatchObject({ ok: true, posts: 1, observations: 1 });
+    await fxExecuteConnection(b.account_id);
+    const beside = await syncPostInsights(own!.id, NOW, { readback });
+    expect(beside).toMatchObject({ ok: true, posts: 0, observations: 0 });
   });
 
   it("only posts within the horizon and still published are read", async () => {

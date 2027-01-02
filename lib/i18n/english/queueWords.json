@@ -60,7 +60,7 @@
       "link": "Link"
     },
     "span": { "over": "over {days} days", "month": "a month" },
-    "evidence": { "noSource": "no source on record" },
+    "evidence": { "noSource": "no source on record", "account": "your connected account" },
     "adWhy": {
       "loses": "Break-even is a return of {even} at a {margin}% margin ({whole} ÷ {margin}). This campaign returned {roas}, so it loses money.",
       "more": "Break-even is a return of {even} at a {margin}% margin ({whole} ÷ {margin}). This campaign returned {roas}. ScaleX's own line for spending more is {from}.",
@@ -165,6 +165,60 @@
       "line": "{count} line",
       "items": "{count} items",
       "lines": "{count} lines"
+    },
+    "plan": {
+      "business": "Your business",
+      "offer": "Your main offer",
+      "kind": { "video": "Video", "post": "Post", "email": "Email" },
+      "place": {
+        "website": "your website",
+        "shop": "your web shop",
+        "email": "email",
+        "messages": "direct messages",
+        "social": "social media",
+        "market": "a local marketplace",
+        "person": "in person",
+        "other": "another channel"
+      },
+      "about": {
+        "demo": "{what}, shown for real",
+        "trend": "{what}, built on a rising trend",
+        "proof": "{what}: the proof you have",
+        "problem": "{what}: the problem it solves",
+        "hesitation": "{what}: what makes people hesitate",
+        "questions": "{what}: what customers ask most",
+        "different": "{what}: what makes you different",
+        "sale": "{what}: how to order",
+        "noticed": "{what}: an introduction",
+        "trust": "{what}: why to trust it",
+        "intro": "Who you are and why you started",
+        "find": "How to find you and when you are open"
+      },
+      "rests": {
+        "connected": "Connected to ScaleX: {places}",
+        "named": "You said you post on: {places}",
+        "sells": "You sell through: {places}",
+        "planned": "Planned for: {places}",
+        "follows": "It follows the marketing plan you approved: {count} pieces a week on {places}",
+        "followsOne": "It follows the marketing plan you approved: one piece a week on {places}",
+        "beside": "Some of those pieces go where you also post: {places}",
+        "near": "\"{words}\" is planned like {places}, the nearest to what you wrote: you can change that on your fact sheet"
+      },
+      "case": {
+        "base": "Regular posts where you already post, at a pace you can keep.",
+        "downside": "It costs the time you spend reading drafts. A draft you decline costs nothing more.",
+        "upside": "Each post's own figures show which ones to make more of.",
+        "breakeven": "no spend: the cost is your time, and every draft waits for your yes",
+        "undo": "Drafts can be deleted. Nothing has been published.",
+        "why": "What it is about: {what}. Every piece has one job and serves a goal you set. Nothing is published where you don't already post.",
+        "whyNoGoal": "What it is about: {what}. Every piece has one job. No goal you set is one that posts can move, so no piece claims to serve one. Nothing is published where you don't already post."
+      },
+      "focus": {
+        "earns": "{what} earns the most each month: what is left of a sale after its cost, times how many you sell",
+        "plan": "{what} is what the marketing plan you approved puts forward",
+        "best": "{what} is the best seller you named",
+        "first": "{what} is the first offer on your fact sheet: prices, costs and how many you sell would show which one earns the most"
+      }
     }
   }
 }

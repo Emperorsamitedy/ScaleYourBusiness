@@ -60,6 +60,33 @@ describe("clips that aren't here", () => {
   });
 });
 
+describe("the question whether AI made a clip", () => {
+  const ASKS = "Did AI make one of your clips?";
+  const queue = (job = "") => {
+    stage.run(
+      `EX.jobs = [{ id: "j", name: "a video", state: "done", o: { ...EXP_BASE }, plan: { total: 6 }, files: [{ video: true, ext: "mp4" }], was: snap(), size: 1, took: 1, ${job} }]`,
+    );
+    return stage.run<string>("PANELS.export.html()");
+  };
+  const ai = (id: string, on: boolean) => stage.run(`src("${id}").ai = ${on}`);
+
+  it("stands above a finished video until a clip in it is marked", () => {
+    expect(queue()).toContain(ASKS);
+    ai(PHOTO, true);
+    expect(queue()).not.toContain(ASKS);
+    ai(PHOTO, false);
+    expect(queue(`used: { href: "/content" }`)).not.toContain(ASKS);
+  });
+
+  it("looks at the clips in that video, not at the others", () => {
+    stage.run(`run("item.remove", { ids: [S.items.find((i) => i.src === "${PHOTO}").id] })`);
+    ai(PHOTO, true);
+    expect(queue()).toContain(ASKS);
+    ai(VIDEO, true);
+    expect(queue()).not.toContain(ASKS);
+  });
+});
+
 describe("large copies", () => {
   it("leave the page when no file needs them", () => {
     stage.run(`src("${VIDEO}").fullUrl = "blob:full"; src("${PHOTO}").fullEl = {}; freeFull()`);
