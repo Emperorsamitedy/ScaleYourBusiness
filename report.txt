@@ -1,0 +1,278 @@
+08:16:34 == no WebCodecs
+08:17:21 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:17:31 on opening it says undefined | This browser can't do everything here
+
+It can't make the finished video file.
+
+It can't pack sound, so a finished video would have none.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Put your first clip here
+
+Drop videos, photos or music anywhere on this page, or choose them.
+
+Choose files
+Camera
+Screen
+Voice
+08:17:58 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a 
+08:18:01   console export Error: This browser can't pack sound. Choose WAV, or a video without sound
+    at expMake (http://app.localhost:3361/clip-editor/export.js:3285:15)
+    at async expDo (http://app.localhost:3361/clip-editor/export.js:3959:5)
+08:18:01   export nocodecs {"state":"failed","stage":"Mixing the sound","k":0,"err":"This browser can't pack sound. Choose WAV, or a video without sound","warn":"","rate":16,"files":[],"wall_s":3,"ram_top":1930}
+08:18:01 made null
+08:18:01 then undefined | This browser can't do everything here
+
+It can't make the finished video file.
+
+It can't pack sound, so a finished video would have none.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:18:01 == no WebGL2
+08:18:02 signed in at about:blank 159.0.8154.112
+08:18:04 on opening it says undefined | This browser can't do everything here
+
+It can't show or make the picture of your video: WebGL2 is missing or switched off.
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Put your first clip here
+
+Drop videos, photos or music anywhere on this page, or choose them.
+
+Choose files
+Camera
+Screen
+Voice
+08:18:22 after a clip undefined | This browser can't do everything here
+
+It can't show or make the picture of your video: WebGL2 is missing or switched off.
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:18:23   console export Error: This browser has no WebGL2, and the export needs it
+    at expBench (http://app.localhost:3361/clip-editor/export.js:1092:18)
+    at expOut (http://app.localhost:3361/clip-editor/export.js:1493:31)
+    at expFrames (http://app.localhost:3361/clip
+08:18:24   export nogl {"state":"failed","stage":"Making the picture","k":0,"err":"This browser has no WebGL2, and the export needs it","warn":"The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound","loud":-14.000000000606446,"codec":"H.264 high, level 4.0","heard":"Opus","rate":16,"files":[],"wall_s":2,"ram_top":1718}
+08:18:24 made null
+08:18:24 saved saved
+08:18:24 == graphics lost
+08:18:25 signed in at about:blank 159.0.8154.112
+08:18:57 light before 127
+08:18:59 lost 127 The picture stopped for a moment. Your project is safe, and it comes back by itself | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:19:04 back 127 undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order [2,[]]
+08:19:36   console export Error: The graphics chip stopped while the file was made. Nothing is lost: start it again
+    at expThere (http://app.localhost:3361/clip-editor/export.js:1577:9)
+    at expDraw (http://app.localhost:3361/clip-editor/export.js:1586:5)
+    at expFrames (
+08:19:36 export when it is lost [["failed","The graphics chip stopped while the file was made. Nothing is lost: start it again","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound",0.15733333333333333,[]]]
+08:19:38   console WebGL: INVALID_OPERATION: restoreContext: context restoration not allowed
+08:23:33   export afterlost {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound","fps":0.8697542944118286,"loud":-14.000000000186674,"peak":3835848,"codec":"H.264 high, level 3.1","heard":"Opus","took":235.52589999999998,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",2533308,6]],"wall_s":237,"ram_top":2354}
+08:23:34 the next file {"frames":180,"black":0,"black_at":[],"repeated":0,"repeated_at":[],"sound_after_picture_ms":{"start":null,"middle":null,"end":null},"sound_s":6.0135,"flashes":0,"loud":"I:         -14.0 LRA:         0.0 Peak:       -8.6","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 3177 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr,","Stream #0:1[0x2](und): Audio: opus (Opus / 0x7375704F), 48000 Hz, stereo, fltp, 193 kb/s (default)"],"mb":2.53}
+08:23:34 == connection and crash
+08:23:34 signed in at about:blank 159.0.8154.112
+08:24:10   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:24:12   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:24:13 offline ["Offline, kept here","offline","There is no connection"] undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:24:14   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:24:15   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:24:18   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:24:19 a file put in offline [["photo48",null,"wait",null],["wide1","ready",null,null],["tall1","ready",null,null]]
+08:24:23 line back ["saved",3]
+08:24:29   THE PAGE CRASHED
+08:24:31 after a crash [4,true,"saved"] undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: 
+08:24:33   THE PAGE CRASHED
+08:24:37 half a second after a change false
+08:24:37 == files that don't open
+08:24:38 signed in at about:blank 159.0.8154.112
+08:24:42 broken.mp4 says at once undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["broken","Getting it ready","",false]]
+08:24:46 broken.mp4 in the end {"s":6.2,"files":[["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:24:46   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:46   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:46   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:47   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:47   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:48   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:48 phone.mov says at once undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["phone","Getting it ready","",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:24:48   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:49   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:50   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:50   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:51   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:52   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:53   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:54   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:55   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:56   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:56 phone.mov in the end {"s":10.047,"files":[["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:24:57   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:58   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:24:58 toolong.mp4 says at once toolong is too long. 3 minutes is the most | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["phone",null,"",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:24:59   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:00   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:01   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:03   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:04   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:05   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:07   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:08   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:10   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:11   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:13   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:15   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:25:17   console Failed to load resource: net::ERR_FILE_NOT_FOUND
+08:26:56   files not all ready waited 120000 ms for media.length>=3 && media.every(m=>m.refused||m.lost||(!m.up
+08:26:57 toolong.mp4 in the end {"s":121.595,"files":[["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:27:00 photo48.jpg says at once undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["photo48",null,"",false],["phone",null,"",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:27:03 photo48.jpg in the end {"s":6.047,"files":[["photo48","ready",0,4096,3072,"",""],["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined | This browser can't do everything here
+
+It packs sound as Opus and not as AAC. Some apps play such a file without sound.
+
+What you make is kept in your project. Open the same page in an up-to-date Chrome or Edge to do the rest.
+
+Go on here | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:27:11 photo of 48 MP 282.0999999999767 {"from":0,"moved":5.87,"wall":6.13,"draws_s":41.6,"whole_pictures_s":28.5,"with_holes":0,"draw_ms":0.2,"draw_ms_95":6.9,"gap_ms_95":32.1,"gap_max":87.6,"timeline_ms":0.5,"paint_ms":null} {"players":2,"open_videos":1,"videos_made":8,"gpu_mb":[51],"js_mb":21,"sound_mb":0,"errors":[]}
+08:27:11 == memory runs out
+08:27:11 signed in at about:blank 159.0.8154.112
