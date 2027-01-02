@@ -14,16 +14,6 @@ import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm"
 import { db } from "../../db";
 import { businessProfiles, fieldRecords } from "../../db/schema";
 import { ownWordsIn } from "../core/enum-value";
-import {
-  answerWithWords,
-  besideWhich,
-  ownWordsOf,
-  saidBeside,
-  standsBeside,
-} from "../core/own-words";
-import { takesNearestAt } from "../intake/closed-lists";
-import type { NearestOpen, NearestShown } from "../intake/nearest-view";
-import { nearestLine } from "../intake/nearest-view";
 import { PRIORITY_WEIGHTS, computeCompleteness } from "../scorer/completeness";
 import type { ApplicableQuestion } from "../resolver/applicability";
 import { applicableQuestions, buildConditionContext } from "../resolver/applicability";
@@ -31,7 +21,6 @@ import { englishLabels } from "../bank/english-labels";
 import { displaySourceKind } from "../connectors/measured";
 import type { Field } from "../core/field";
 import { toDecimalString } from "../core/money";
-import { isOwnersAnswer } from "../core/source-ref";
 import { moneyDigits } from "../core/currency-table";
 import { measuredMetricsFor } from "../interviewer/first-interview";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "./size-band";
@@ -73,12 +62,6 @@ export interface FactRow {
   note: string | null;
   /** Its question was left out (data-model §6.4): the gap stays recorded and is not one to fill. */
   left_out?: true;
-  /** What the owner's own words are closest to on the list, shown under them (data-model §3.4). */
-  nearest?: NearestShown | NearestOpen;
-  /** What the owner typed beside the option picked, where the option can't hold it. */
-  said?: string;
-  /** The stored answer, where it holds the owner's own words: they are never read as an option's. */
-  choice?: unknown;
 }
 
 /**
@@ -98,8 +81,6 @@ export interface SupersededFact {
   note: string | null;
   /** A list told in the person's own words: never shown to a reader of a shared report. */
   in_words?: true;
-  /** The stored answer, where it holds the person's own words: nor is this, and it is no option's name. */
-  choice?: unknown;
 }
 
 /** field_key → its superseded records, newest first. */
@@ -387,28 +368,10 @@ export function displayValue(value: unknown, names: EntityNames = NO_NAMES): str
   return (
     scheduleWords(value) ??
     goalWords(value) ??
-    limitWords(value) ??
     siteCheckWords(value) ??
     fileCountWords(value) ??
     repr(named(value, names))
   );
-}
-
-/**
- * The owner's hard limits (goals.hard_limits, lib/proposals/hard-limits): what
- * they wrote, never the code each was sorted under ("other, other"). Null for
- * any other value.
- */
-export function limitWords(value: unknown): string | null {
-  if (!Array.isArray(value) || value.length === 0) return null;
-  const quotes: string[] = [];
-  for (const v of value as unknown[]) {
-    const l = v as { quote?: unknown; enforcement?: unknown } | null;
-    if (typeof l !== "object" || l === null || !("enforcement" in l)) return null;
-    if (typeof l.quote !== "string" || l.quote.trim() === "") return null;
-    quotes.push(l.quote.trim());
-  }
-  return quotes.join(" · ");
 }
 
 /**
@@ -504,17 +467,12 @@ export function sourceDetail(source: unknown): string | null {
 
 export { datesInWords, noteWords };
 
-/** Pure: a stored answer that holds the owner's own words, to travel beside its text. */
-export const ownChoice = (value: unknown): { choice?: unknown } =>
-  ownWordsOf(value) === null ? {} : { choice: value };
-
 function toRow(
   key: string,
   field: Field<unknown>,
   labels: OptionLabels = new Map(),
   names: EntityNames = NO_NAMES,
 ): FactRow {
-  const { said, note } = saidBeside(field.note);
   return {
     key,
     value: datesInWords(labelledValue(key, field.value, labels, names)),
@@ -525,9 +483,7 @@ function toRow(
     source_detail: noteWords(sourceDetail(field.source)),
     observed_at: field.observed_at,
     recorded_at: field.recorded_at,
-    note: noteWords(note),
-    ...(said === null ? {} : { said }),
-    ...ownChoice(field.value),
+    note: noteWords(field.note ?? null),
   };
 }
 
@@ -552,8 +508,7 @@ const isoOf = (t: string): string => {
 
 /** Pure: a stored row as a history line. Null for a row that is still current. */
 export function toSupersededFact(row: SupersededRowInput): SupersededFact | null {
-  // What stands beside an answer changes with it, and is no fact of its own (data-model §3.4).
-  if (row.superseded_at === null || besideWhich(row.field_key) !== null) return null;
+  if (row.superseded_at === null) return null;
   return {
     key: row.field_key,
     value: datesInWords(displayValue(row.value)),
@@ -563,9 +518,8 @@ export function toSupersededFact(row: SupersededRowInput): SupersededFact | null
     observed_at: isoOf(row.observed_at),
     recorded_at: isoOf(row.recorded_at),
     superseded_at: isoOf(row.superseded_at),
-    note: noteWords(saidBeside(row.note).note),
+    note: noteWords(row.note),
     ...(inWordsOf(row.value) === null ? {} : { in_words: true as const }),
-    ...ownChoice(row.value),
   };
 }
 
@@ -733,8 +687,7 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   for (const list of Object.values(history)) {
     for (const h of list) {
       const words = labels.get(h.key);
-      // The owner's own words are no option's name, though they may read like one.
-      if (words === undefined || h.value === null || h.choice !== undefined) continue;
+      if (words === undefined || h.value === null) continue;
       const code = Object.keys(words).find((c) => c.replace(/_/g, " ") === h.value);
       if (code !== undefined) h.value = words[code] ?? h.value;
     }
@@ -746,30 +699,15 @@ export async function buildFactSheet(profileId: string): Promise<FactSheet> {
   // the owner can put it in their own words. Never stored (size-band.ts).
   const facts = new Map(view.facts);
   const sized = resolveSizeBand(facts.get(SIZE_BAND_KEY), facts.get(TEAM_SIZE_KEY));
-  // Said in the owner's own words, it is said: no band stands in for it.
-  if (sized?.via === "inferred" && ownWordsOf(facts.get(SIZE_BAND_KEY)?.value) === null) {
-    facts.set(SIZE_BAND_KEY, sized.field);
-  }
+  if (sized?.via === "inferred") facts.set(SIZE_BAND_KEY, sized.field);
 
   const sections = new Map<ProfileSection, FactRow[]>();
   const entities = new Map<string, EntityGroup>();
   const provenance = new Map<string, number>();
 
   const names = entityNamesOf(facts);
-  const asked = new Set(applicable.map((q) => q.writes_to));
   for (const [key, field] of facts) {
-    // Kept beside an answer in the owner's own words: shown with it, never as a fact of its own.
-    if (standsBeside(key, (k) => facts.has(k))) continue;
-    const answer = field.value === null ? field : { ...field, value: answerWithWords(key, facts) };
-    const row = toRow(key, answer, labels, names);
-    const near = nearestLine(
-      key,
-      facts,
-      (code) => labelledValue(key, { code }, labels, names) ?? code,
-      // Only what can be opened to say it: their own answer, to a question that still applies.
-      takesNearestAt(key) && isOwnersAnswer(field) && (ENTITY_KEY.test(key) || asked.has(key)),
-    );
-    if (near) row.nearest = near;
+    const row = toRow(key, field, labels, names);
     if (ctx.left_out?.has(key)) row.left_out = true;
     provenance.set(row.source_kind, (provenance.get(row.source_kind) ?? 0) + 1);
 

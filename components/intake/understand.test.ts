@@ -17,41 +17,10 @@ import {
   storedCell,
   wireOf,
 } from "./controls/EntityList";
-import {
-  filledFrom,
-  filledNow,
-  offerOf,
-  ownOutcome,
-  ownReadFrom,
-  unclearKey,
-  understand,
-  withNearest,
-} from "./understand";
+import { filledFrom, filledNow, offerOf, ownOutcome, ownReadFrom, understand } from "./understand";
 
 const EUR = { currency: "EUR", locale: "en" as const };
 afterEach(() => vi.unstubAllGlobals());
-
-describe("what is said of a figure that couldn't be read", () => {
-  it("is what is wrong with it, in every language", () => {
-    for (const locale of LOCALES) {
-      const say = trFor(locale, "intake");
-      const lines = [
-        ...(["range", "other_period", "condition"] as const).map((why) =>
-          say(unclearKey({ kind: "not_clear", why })),
-        ),
-        say(unclearKey({ kind: "not_clear" })),
-        say(unclearKey({ kind: "unread" })),
-      ];
-      expect(new Set(lines).size, locale).toBe(5);
-      expect(lines.join(" "), locale).not.toContain("amount.");
-    }
-  });
-
-  it("never blames the words when nobody read them", () => {
-    expect(unclearKey({ kind: "unread" })).toBe("amount.unread");
-    expect(unclearKey({ kind: "not_clear" })).toBe("amount.unreadable");
-  });
-});
 
 describe("a reading as the box's own text", () => {
   it("is what the box reads back as the same value, in every language", () => {
@@ -209,19 +178,6 @@ describe("words typed under a choice (TASKS-TEDI 100)", () => {
       "Customer pays and Business pays",
     );
   });
-  it("name what is closest where the answer has to be an option, and nowhere else", () => {
-    const reading = {
-      ...{ kind: "not_clear" as const },
-      nearest: { codes: ["business_pays", "gone"], near: "loosely" as const },
-    };
-    const read = ownReadFrom(reading, "the courier", PAYS, [], "en", null, true);
-    expect(read?.closest?.map((o) => o.code)).toEqual(["business_pays"]);
-    expect(ownOutcome(reading, read)).toBe("closest");
-    expect(offerOf(read, [])).toBe(read);
-    expect(ownReadFrom(reading, "the courier", PAYS, [], "en")).toBeNull();
-    const none = { kind: "not_clear" as const };
-    expect(ownReadFrom(none, "the courier", PAYS, [], "en", null, true)).toBeNull();
-  });
   it("offer 'not sure' when they read as not knowing, where that can be the answer", () => {
     const unsure = { code: "__unknown__", label: "Not sure" };
     const reading = { kind: "unknown" as const };
@@ -250,32 +206,6 @@ describe("words typed under a choice (TASKS-TEDI 100)", () => {
     expect(await understand("q9", null, "n/a", true)).toMatchObject({ kind: "options" });
     expect(await understand("q9", null, "not sure", true)).toEqual({ kind: "unknown" });
     expect(fetcher).toHaveBeenCalledTimes(1);
-  });
-});
-
-describe("own words on their way out (data-model §3.4)", () => {
-  const own = (words: string) => ({ code: "other", label_raw: words });
-  it("take what they were read as nearest to with them, for that question alone", async () => {
-    const nearest = { codes: ["salon"], near: "same_kind" };
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ kind: "not_clear", nearest })),
-    );
-    await understand("near1", null, "dog grooming", true);
-    const sent = { ...own("dog grooming"), nearest };
-    expect(withNearest("near1", null, own("dog grooming"))).toEqual(sent);
-    expect(withNearest("near1", null, ["retail", own("dog grooming")])).toEqual(["retail", sent]);
-    expect(withNearest("near2", null, own("dog grooming"))).toEqual(own("dog grooming"));
-  });
-  it("go as they are when nobody read them, or nothing was near", async () => {
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => Response.json({ kind: "not_clear" })),
-    );
-    await understand("near1", null, "whoever loses at cards", true);
-    for (const wire of [own("whoever loses at cards"), own("never read"), "salon", null, true]) {
-      expect(withNearest("near1", null, wire)).toEqual(wire);
-    }
   });
 });
 

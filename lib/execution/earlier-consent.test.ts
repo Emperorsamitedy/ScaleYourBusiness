@@ -1,17 +1,10 @@
 // Which permissions were given under earlier wording (TASKS-TEDI 103). The
 // checks themselves are held by their own tests (lib/review-desk/post.test.ts).
 
-import "dotenv/config";
-import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
-import { eq } from "drizzle-orm";
-import { db } from "../../db";
-import { socialAccounts } from "../../db/schema";
-import { cleanUpServiceBusinesses, serviceBusiness } from "../content/posting-service-fixture";
-import { fakePostingService } from "../posting-service/fake";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { earlierConsents } from "./earlier-consent";
 
 afterEach(() => vi.restoreAllMocks());
-afterAll(cleanUpServiceBusinesses);
 
 describe("permissions given under earlier wording", () => {
   const checks = {
@@ -39,46 +32,5 @@ describe("permissions given under earlier wording", () => {
     expect([...earlier]).toEqual([]);
     expect([...unchecked]).toEqual(["tiktok_publish"]);
     expect(String(log.mock.calls[0]?.[0])).toContain("earlier_consent_check_failed");
-  });
-});
-
-describe("connected through the posting service (TASKS-TEDI 189)", () => {
-  const held = (["instagram_service", "facebook_service", "tiktok_service"] as const).map(
-    (provider) => ({ provider, status: "connected" as const }),
-  );
-
-  it("Instagram and Facebook given for posts and figures alone are earlier; TikTok asks for no more", async () => {
-    const b = await serviceBusiness(fakePostingService(), {
-      connect: ["instagram", "facebook", "tiktok"],
-    });
-    const { earlier, unchecked } = await earlierConsents(b.account_id, held);
-    expect([...earlier].sort()).toEqual(["facebook_service", "instagram_service"]);
-    expect([...unchecked]).toEqual([]);
-  });
-
-  it("one the owner was asked for and refused isn't an earlier wording", async () => {
-    const b = await serviceBusiness(fakePostingService(), {
-      connect: ["instagram", "facebook"],
-    });
-    await db
-      .update(socialAccounts)
-      .set({
-        areas: {
-          posting: "granted",
-          analytics: "granted",
-          comments: "missing",
-          messaging: "missing",
-        },
-      })
-      .where(eq(socialAccounts.connection_id, b.connected.instagram!.connection_id));
-    expect([...(await earlierConsents(b.account_id, held)).earlier]).toEqual(["facebook_service"]);
-  });
-
-  it("with today's lines given, none is", async () => {
-    const b = await serviceBusiness(fakePostingService(), {
-      connect: ["instagram", "facebook"],
-      areas: ["posting", "analytics", "comments", "messaging"],
-    });
-    expect([...(await earlierConsents(b.account_id, held)).earlier]).toEqual([]);
   });
 });

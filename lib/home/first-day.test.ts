@@ -548,15 +548,6 @@ describe("5. the one thing to connect", () => {
 
   it("is chosen from their answers", () => {
     expect(to(kind("barber")).title.key).toBe("connect.calendar.title");
-    // In their own words: what they come closest to sets the order, and only the answer is named.
-    const wrote = (near?: string) => ({
-      ...kind("other"),
-      ...(near ? { "identity.business_type_nearest": { code: near } } : {}),
-    });
-    const groomer = to(wrote("salon_beauty"));
-    expect(groomer.title.key).toBe("connect.calendar.title");
-    expect(JSON.stringify(groomer.basis)).not.toContain("_nearest");
-    expect(to(wrote()).title.key).toBe("connect.bank.title");
     expect(to({ ...kind("barber"), "service.uses_booking": false }).title.key).toBe(
       "connect.bank.title",
     );
