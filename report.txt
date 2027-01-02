@@ -1,0 +1,14 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+conn-375 /connections h4080 fits 
+conn-1280 /connections h2478 fits 
+msgs-1280-comment: none 
+msgs-375-comment: none 
+msgs-1280-message: Iris Vale 
+msgs-375-message: Iris Vale 
+connhu-1280 /connections h2555 fits 
+connhu-375 /connections h4315 fits 
+msgshu-1280-comment: none 
+msgshu-375-comment: none 
+privacy-1280 /privacy h1220 fits 
