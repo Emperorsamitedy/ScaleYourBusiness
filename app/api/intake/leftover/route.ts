@@ -28,7 +28,7 @@ import type { LeftoverView } from "../../../../lib/intake/leftover/types";
 import { IntakeError } from "../../../../lib/intake/service";
 
 /** Two attempts at 25 seconds each, and the reads around them. */
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 function serverError(error: unknown, accountId: string): NextResponse {
   console.error(

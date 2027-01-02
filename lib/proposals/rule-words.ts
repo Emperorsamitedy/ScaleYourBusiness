@@ -107,7 +107,7 @@ const LANGUAGES: readonly Words[] = [
     pay: "pay, paid, paying, spend, spend money",
     buy: "buy, buying",
     post: "posts",
-    postDo: "post, posting",
+    postDo: "post, posting, publish, publishing, upload, uploading",
     price: "price, prices",
     raise: "raise, raising, increase, increases, increasing, hike, hikes",
     lower: "lower, lowering, cut, cutting, reduce, reducing, drop, dropping",
@@ -143,7 +143,8 @@ const LANGUAGES: readonly Words[] = [
       "hirdess, hirdessunk, hirdessetek, hirdetunk, hirdetek, hirdetni, hirdessen, reklamozz, reklamozzunk, reklamozunk, reklamozni",
     pay: "fizess, fizessunk, fizetunk, fizetek, fizetni, kolts, koltsunk, koltunk, koltok, kolteni",
     post: "poszt~, bejegyzes~",
-    postDo: "posztolj, posztoljunk, posztoljatok, posztolunk, posztolok, posztolni, posztoljon",
+    postDo:
+      "posztolj, posztoljunk, posztoljatok, posztolunk, posztolok, posztolni, posztoljon, posztoljanak, tegyel ki, tegyunk ki, tegyetek ki, tegyen ki, tegyenek ki, teszunk ki, kitenni, tegyel ki semmit, tegyunk ki semmit, tegyetek ki semmit, tegyen ki semmit, tegyenek ki semmit",
     price: "ar~",
     raise: "emelj, emeljunk, emeljetek, emeld, emeljuk, emelunk, emelni, emeles~",
     lower: "csokkents, csokkentsunk, csokkentsd, csokkentsuk, csokkentunk, csokkenteni",
@@ -633,6 +634,32 @@ function bansOf(tokens: readonly Token[]): Rule | null {
   return placed > 0 && placed < things.length
     ? null
     : { kind: "bans", bans, loose: read.some((r) => r!.loose) };
+}
+
+/**
+ * Pure: the platforms a text keeps the business's own posts off; "social" is
+ * all of them (TASKS-TEDI 198). A note may hold more than the rule, so each of
+ * its sentences is read too. `bare` is for an answer where a name alone says it
+ * ("what won't you try again?" "TikTok"). What isn't read whole rules out nothing.
+ */
+export function postsKeptOff(typed: string, bare = false): string[] {
+  const sentences = [typed, ...typed.split(/(?<=[.!])\s+|[\n;]/u)];
+  const off = sentences.flatMap((said) => {
+    const rule = readRule(said);
+    if (rule?.kind !== "bans") return [];
+    return rule.bans
+      .filter((b) => b.what === "post" || b.what === "there")
+      .flatMap((b) => (b.where === null || b.where === "social" ? ["social"] : b.where));
+  });
+  const alone = !bare
+    ? []
+    : typed.split(/[,.;!?\n]/u).flatMap((part) => {
+        const words = marked(namesSpelledOut(part)).split(/\s+/u).filter(Boolean);
+        return words.every((w) => isMark(w) || /^(?:and|or|és|vagy|&)$/iu.test(w))
+          ? words.filter(isMark).map(codeOf)
+          : [];
+      });
+  return [...new Set([...off, ...alone])];
 }
 
 /** Pure: what a rule says, when every word of it was read and it says one plain thing; else null. */

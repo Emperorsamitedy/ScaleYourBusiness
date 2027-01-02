@@ -30,13 +30,15 @@ import {
   chipLabel,
   consequence,
   heldAt,
+  linesShown,
 } from "../proposals/queue-model";
-import type { PostOutlook } from "../proposals/queue-model";
+import type { ChangeLine, PostOutlook } from "../proposals/queue-model";
 import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import { TikTokSeenLines, seenBody } from "../proposals/TikTokSeen";
 import { rulesQuoted } from "../../lib/proposals/rules-to-weigh";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
+import { Fold } from "../sheet/Fold";
 
 /**
  * Only a finding to look into is shortened, with its figures one press away.
@@ -63,6 +65,21 @@ const postTimeOf = (detail: unknown): string | null => {
   const at = (detail as { publish_at?: unknown } | null | undefined)?.publish_at;
   return typeof at === "string" ? at : null;
 };
+
+/** What a yes adds, one under the other. */
+const NewLines = ({ lines }: { lines: readonly ChangeLine[] }) => (
+  <dl className="hd-words hd-new">
+    {lines.map((l, i) => (
+      <div key={`${i}:${l.line}`}>
+        <dt>{l.line}</dt>
+        <dd>
+          {l.after}
+          {l.sub && <span className="hd-new-sub">{l.sub}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
 
 export interface DecisionLike {
   id: string;
@@ -118,6 +135,8 @@ export function DecisionCard({
   const lines = changeLines(p.action, undefined, qw);
   const rules = rulesQuoted(p.action);
   const added = lines?.every((l) => l.before === NOTHING_BEFORE) ? lines : null;
+  const shown = linesShown(p.action);
+  const rest = added?.slice(shown) ?? [];
 
   const decide = async (answer: Answer) => {
     if (busy) return;
@@ -177,18 +196,11 @@ export function DecisionCard({
           <dd>{words.replace}</dd>
         </dl>
       )}
-      {added && (
-        <dl className="hd-words hd-new">
-          {added.map((l, i) => (
-            <div key={`${i}:${l.line}`}>
-              <dt>{l.line}</dt>
-              <dd>
-                {l.after}
-                {l.sub && <span className="hd-new-sub">{l.sub}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
+      {added && <NewLines lines={added.slice(0, shown)} />}
+      {rest.length > 0 && (
+        <Fold summary={t("change.showRest", { count: rest.length })}>
+          <NewLines lines={rest} />
+        </Fold>
       )}
       <TikTokSeenLines seen={tiktok} />
       {range && <p className="hd-amt fig">{range}</p>}

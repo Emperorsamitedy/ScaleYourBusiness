@@ -1037,6 +1037,13 @@
       "when": 1798870862642,
       "tag": "0151_clip_editor",
       "breakpoints": true
+    },
+    {
+      "idx": 152,
+      "version": "7",
+      "when": 1798887812547,
+      "tag": "0152_footage_has_ai",
+      "breakpoints": true
     }
   ]
 }
