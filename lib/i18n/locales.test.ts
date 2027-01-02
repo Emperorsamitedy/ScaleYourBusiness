@@ -2,6 +2,7 @@
 // allowlist, and the formatting edge (rule 3) — pure, every rule with a
 // passing and a failing case.
 
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { moneyExact, moneyFig, moneyText, num, delta } from "../../components/sheet/num";
 import { dateWords as benchDate } from "../../components/benchmarks/view";
@@ -15,10 +16,12 @@ import { shortDate } from "../charts/model";
 import { format, money } from "../core/money";
 import { ISO_4217_CODES, isIsoCurrency } from "../core/currencies";
 import {
+  ALL_LOCALES,
   DEFAULT_LOCALE,
   LANGUAGE_NAMES,
   LANGUAGE_STATUS,
   LOCALES,
+  PARKED_LOCALES,
   isAppLocale,
   languageOpenTo,
   languageStatus,
@@ -31,42 +34,58 @@ import { currencyOptions, languageOptions, readPendingChoices } from "./picker";
 import { isLanguageReviewer, parseReviewAllowlist } from "./review";
 
 describe("the languages and their status", () => {
-  it("speaks the seven the owner chose, English first and the default", () => {
-    expect(LOCALES).toEqual(["en", "es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"]);
+  it("works in English and Hungarian, English first and the default (the owner, 2027-01-02)", () => {
+    expect(LOCALES).toEqual(["en", "hu-HU"]);
     expect(DEFAULT_LOCALE).toBe("en");
-    for (const l of LOCALES) expect(LANGUAGE_NAMES[l].length).toBeGreaterThan(0);
+    for (const l of LOCALES) expect(LANGUAGE_STATUS[l], l).toBe("live");
+    for (const l of ALL_LOCALES) expect(LANGUAGE_NAMES[l].length).toBeGreaterThan(0);
   });
 
-  it("has every language live (the owner's override of 2026-11-08, before native review)", () => {
-    for (const l of LOCALES) expect(LANGUAGE_STATUS[l], l).toBe("live");
+  it("keeps the other five parked: their words are there, and nobody can use them", () => {
+    expect(PARKED_LOCALES).toEqual(["es-ES", "de-DE", "fr-FR", "ru-RU", "zh-Hans"]);
+    for (const l of PARKED_LOCALES) {
+      expect(LANGUAGE_STATUS[l], l).toBe("parked");
+      expect(isAppLocale(l), l).toBe(false);
+      // Not even a named reviewer: a choice stored before reads as English.
+      expect(languageOpenTo(l, true), l).toBe(false);
+      expect(resolveLanguage(l, true), l).toBe("en");
+      expect(readPendingChoices(l, undefined).language, l).toBeNull();
+      // Kept for the day they come back.
+      for (const file of [`messages/${l}.json`, `specs/question-bank-v1.${l}.json`]) {
+        expect(
+          Object.keys(JSON.parse(readFileSync(file, "utf8")) as object).length,
+          file,
+        ).toBeGreaterThan(3);
+      }
+    }
   });
 
   it("knows its own locales and nothing else", () => {
-    expect(isAppLocale("zh-Hans")).toBe(true);
+    expect(isAppLocale("hu-HU")).toBe(true);
     for (const v of ["zh", "zh-CN", "de", "EN", "", null, 3]) expect(isAppLocale(v)).toBe(false);
   });
 
-  it("offers every customer all seven languages now that all are live", () => {
+  it("offers every customer the two languages in use, a reviewer no more", () => {
     expect(offeredLanguages(false)).toEqual([...LOCALES]);
     expect(offeredLanguages(true)).toEqual([...LOCALES]);
-    expect(languageOpenTo("de-DE", false)).toBe(true);
+    expect(languageOpenTo("hu-HU", false)).toBe(true);
     expect(languageOpenTo("en", false)).toBe(true);
   });
 
   it("falls back to English for anything that isn't one of its languages", () => {
-    expect(resolveLanguage("ru-RU", true)).toBe("ru-RU");
-    expect(resolveLanguage("ru-RU", false)).toBe("ru-RU");
+    expect(resolveLanguage("hu-HU", true)).toBe("hu-HU");
+    expect(resolveLanguage("hu-HU", false)).toBe("hu-HU");
     expect(resolveLanguage("klingon", true)).toBe("en");
     expect(resolveLanguage(undefined, true)).toBe("en");
   });
 
   it("marks review languages in the picker, so a reviewer knows what is unchecked", () => {
     expect(languageOptions(offeredLanguages(true)).filter((o) => o.checking)).toHaveLength(0);
-    process.env.LANGUAGES_IN_REVIEW = "ru-RU, zh-Hans,en";
+    process.env.LANGUAGES_IN_REVIEW = "hu-HU,en";
     try {
-      // The owner's lever: two sent back to review; English never is.
-      expect(languageOptions(offeredLanguages(true)).filter((o) => o.checking)).toHaveLength(2);
-      expect(offeredLanguages(false)).toEqual(["en", "es-ES", "de-DE", "fr-FR", "hu-HU"]);
+      // The owner's lever: one sent back to review; English never is.
+      expect(languageOptions(offeredLanguages(true)).filter((o) => o.checking)).toHaveLength(1);
+      expect(offeredLanguages(false)).toEqual(["en"]);
     } finally {
       delete process.env.LANGUAGES_IN_REVIEW;
     }
@@ -74,25 +93,26 @@ describe("the languages and their status", () => {
   });
 
   it("reads LANGUAGES_IN_REVIEW as typed by hand: case, spaces and _ forgiven, unknown codes ignored", () => {
-    process.env.LANGUAGES_IN_REVIEW = " zh-hans ,RU_ru,klingon,, EN ";
+    process.env.LANGUAGES_IN_REVIEW = " HU_hu ,RU_ru,klingon,, EN ";
     try {
-      expect(languageStatus("zh-Hans")).toBe("review");
-      expect(languageStatus("ru-RU")).toBe("review");
-      expect(languageStatus("de-DE")).toBe("live");
+      expect(languageStatus("hu-HU")).toBe("review");
+      // A parked language stays parked: the lever opens nothing.
+      expect(languageStatus("ru-RU")).toBe("parked");
       // English is the source: never sent back, whatever is typed.
       expect(languageStatus("en")).toBe("live");
-      expect(offeredLanguages(false)).toEqual(["en", "es-ES", "de-DE", "fr-FR", "hu-HU"]);
-      expect(resolveLanguage("zh-Hans", false)).toBe("en");
+      expect(offeredLanguages(false)).toEqual(["en"]);
+      expect(offeredLanguages(true)).toEqual(["en", "hu-HU"]);
+      expect(resolveLanguage("hu-HU", false)).toBe("en");
     } finally {
       delete process.env.LANGUAGES_IN_REVIEW;
     }
-    expect(languageStatus("zh-Hans")).toBe("live");
+    expect(languageStatus("hu-HU")).toBe("live");
   });
 
   it("languagesInReview: only languages ScaleX speaks, never English, in the table's order", () => {
     expect(languagesInReview("")).toEqual([]);
     expect(languagesInReview(undefined)).toEqual([]);
-    expect(languagesInReview("zh-Hans, ru-RU,en,klingon")).toEqual(["ru-RU", "zh-Hans"]);
+    expect(languagesInReview("zh-Hans, hu-hu,en,klingon")).toEqual(["hu-HU"]);
   });
 });
 
@@ -120,8 +140,8 @@ describe("the reviewer allowlist (LANGUAGE_REVIEW_ACCOUNTS)", () => {
 
 describe("the first step's choices in cookies", () => {
   it("takes only real languages and ISO 4217 currencies", () => {
-    expect(readPendingChoices("de-DE", "EUR")).toEqual({
-      language: "de-DE",
+    expect(readPendingChoices("hu-HU", "EUR")).toEqual({
+      language: "hu-HU",
       currency: "EUR",
       chosen: true,
     });

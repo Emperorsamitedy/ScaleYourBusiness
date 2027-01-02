@@ -17,7 +17,7 @@
 
 import neighboursFile from "../../specs/benchmark-neighbours-v1.json";
 import type { AppLocale } from "../i18n/locales";
-import { LOCALES } from "../i18n/locales";
+import { ALL_LOCALES } from "../i18n/locales";
 
 export type Rung = "national" | "regional" | "official" | "none";
 
@@ -121,7 +121,7 @@ function countryList(codes: readonly string[], locale: AppLocale): string {
 /** The origin in words, in every app language. */
 export function originLabels(origin: Origin): Record<AppLocale, string> {
   const out = {} as Record<AppLocale, string>;
-  for (const locale of LOCALES) {
+  for (const locale of ALL_LOCALES) {
     out[locale] = WORDS[locale][origin.rung]
       .replace("{countries}", countryList(origin.countries ?? [], locale))
       .replace("{source}", origin.source ?? "")

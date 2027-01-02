@@ -56,10 +56,10 @@ import { trFor } from "./server-tr";
 import { englishPatterns, matchStored, readStored, storedPattern } from "./stored";
 import { englishTr } from "./tr";
 
-// These hold the review gate itself. All six languages went live on
-// 2026-11-08 (the owner's override), so the gate is tested the way the
-// owner would use it: with LANGUAGES_IN_REVIEW sending them back.
-const IN_REVIEW = "es-ES,de-DE,fr-FR,hu-HU,ru-RU,zh-Hans";
+// These hold the review gate itself. Hungarian is live, so the gate is
+// tested the way the owner would use it: with LANGUAGES_IN_REVIEW sending
+// it back. The five parked languages are closed to everyone (locales.test).
+const IN_REVIEW = "hu-HU";
 beforeAll(() => {
   process.env.LANGUAGES_IN_REVIEW = IN_REVIEW;
 });
@@ -138,15 +138,17 @@ describe("role refusals (roleWords)", () => {
     const before = process.env.LANGUAGE_REVIEW_ACCOUNTS;
     process.env.LANGUAGE_REVIEW_ACCOUNTS = "rev@example.com";
     try {
-      expect(languageOf(session("de-DE"))).toBe("de-DE");
-      const res = requireRole(session("de-DE"), "connections.manage");
+      expect(languageOf(session("hu-HU"))).toBe("hu-HU");
+      // A parked language is open to nobody, a named reviewer included.
+      expect(languageOf(session("de-DE"))).toBe("en");
+      const res = requireRole(session("hu-HU"), "connections.manage");
       expect(((await res?.json()) as { error: string }).error).toBe(
-        "Nur ein Inhaber kann Konten verbinden oder trennen.",
+        trFor("hu-HU", "roleWords")("refusal.connections_manage"),
       );
       expect(languageOf(session(null))).toBe("en");
       process.env.LANGUAGE_REVIEW_ACCOUNTS = "";
       // A review language is English for anyone who isn't a named reviewer.
-      expect(languageOf(session("de-DE"))).toBe("en");
+      expect(languageOf(session("hu-HU"))).toBe("en");
     } finally {
       process.env.LANGUAGE_REVIEW_ACCOUNTS = before;
     }
