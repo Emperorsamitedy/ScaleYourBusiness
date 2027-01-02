@@ -1,0 +1,15 @@
+08:19:05 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:19:17 empty opens in 5375 ms {"all":1406,"page":339,"graphics":201}
+08:24:32 18 files in ok (315.1s) {"s":315.113,"files":[["bars","ready",12,720,576,"",""],["tri","ready",12,1080,1920,"",""],["cell","ready",12,1080,1920,"",""],["four5","ready",12,1080,1350,"",""],["wide60","ready",10,1920,1080,"",""],["long2","ready",170,720,1280,"",""],["long1","ready",178,1280,720,"",""],["life","ready",12,1080,1920,"",""],["odd2","ready",12,1084,1080,"",""],["odd1","ready",12,854,476,"",""],["silent","ready",12,1080,1920,"",""],["tall60","ready",12,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["flash","ready",100,1080,1920,"",""],["wide60","issued",0,null,null,"","Not here yet. It's being sent from another device"]]}
+08:24:32 with files {"all":2257,"page":1008,"graphics":214} {"players":0,"open_videos":0,"videos_made":48,"gpu_mb":[0],"js_mb":94,"sound_mb":86,"errors":[]}
+08:24:34 big project ok (1.1s) {"items":135,"tracks":7,"length":90,"bad":[],"bytes":120970}
+08:24:41 built {"all":2305,"page":1049,"graphics":218} {"players":1,"open_videos":1,"videos_made":49,"gpu_mb":[3],"js_mb":104,"sound_mb":90,"errors":[]}
+08:24:53 open it ok (12.1s) {"ready_ms":853,"first_picture_ms_after":1740.1999999999534,"empty":{"all":2215,"page":994,"graphics":184},"ram":{"all":2321,"page":1074,"graphics":208},"els":{"players":12,"open_videos":11,"videos_made":27,"gpu_mb":[3],"js_mb":127,"sound_mb":32,"errors":[]}}
+08:25:12 seek 30 places ok (19.1s) {"median":312,"p90":1079,"max":1808,"all":[197,302,288,966,370,224,196,256,357,829,377,336,418,141,120,270,383,251,140,1079,294,386,362,312,163,1137,156,628,270,1808]}
+08:25:28 play ok (16.5s) {"from":0,"moved":14.98,"wall":15.49,"draws_s":4.3,"whole_pictures_s":3.8,"with_holes":7,"draw_ms":10.9,"draw_ms_95":48.5,"gap_ms_95":557,"gap_max":839,"timeline_ms":3.8,"paint_ms":7.4}
+08:25:45 play ok (16.7s) {"from":30,"moved":15.32,"wall":15.47,"draws_s":9.5,"whole_pictures_s":9.4,"with_holes":2,"draw_ms":10.5,"draw_ms_95":33.2,"gap_ms_95":158.6,"gap_max":407.5,"timeline_ms":2.4,"paint_ms":18.4}
+08:26:01 play ok (16.0s) {"from":62,"moved":15.01,"wall":15.17,"draws_s":6.2,"whole_pictures_s":6.1,"with_holes":2,"draw_ms":11.9,"draw_ms_95":107.9,"gap_ms_95":356.4,"gap_max":544.1,"timeline_ms":2.6,"paint_ms":8.4}
+08:26:01 after playing {"all":2911,"page":1553,"graphics":306} {"players":18,"open_videos":14,"videos_made":107,"gpu_mb":[48],"js_mb":187,"sound_mb":210,"errors":[]}
+08:26:08 drag on the timeline ok (6.7s) {"moves":57,"lag_ms_median":15,"lag_ms_95":30,"moved":2.9719480519480506}
+08:26:24 trim on the main track ok (16.0s) {"shorter":0.7333333333333325,"timeline_ms":1.6,"paint_ms":15.6}
+08:27:17 open and close 5 projects ok (51.8s) [[953,3210,2587],[1186,3268,2592],[888,3221,2585],[1464,3255,2587],[756,3252,2590]]
