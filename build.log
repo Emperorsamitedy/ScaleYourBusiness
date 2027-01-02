@@ -1,0 +1,463 @@
+
+> syb@0.15.0 db:migrate
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[✓] migrations applied successfully!npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+Vercel CLI 65.16.0
+WARNING! Build not running on Vercel. System environment variables will not be available.
+Running "install" command: `npm ci || npm ci --ignore-scripts`...
+npm warn deprecated @esbuild-kit/esm-loader@2.6.5: Merged into tsx: https://tsx.hirok.io
+npm warn deprecated @esbuild-kit/core-utils@3.3.2: Merged into tsx: https://tsx.hirok.io
+npm warn deprecated @opentelemetry/sdk-trace-base@2.12.0: Use @opentelemetry/sdk-trace package
+
+added 403 packages, and audited 404 packages in 29s
+
+84 packages are looking for funding
+  run `npm fund` for details
+
+23 vulnerabilities (18 moderate, 4 high, 1 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn install-scripts 2 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   @parcel/watcher@2.6.0 (install: node scripts/build-from-source.js)
+npm warn install-scripts   @swc/core@1.16.21 (postinstall: node postinstall.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+Detected Next.js version: 16.4.5
+Running "node scripts/vercel-build.mjs"
+VERCEL_ENV=unset: no database step
+
+> npx tsx scripts/page-words.ts
+always 13026, later 81998
+/ 10313
+/benchmarks 3553
+/blindspots 3553
+/carts 13444
+/cash 48441
+/charts 26845
+/chat 81378
+/check 14225
+/competitors 5215
+/connections 186664
+/content 33412
+/customers 28442
+/e 5346
+/grow 3291
+/history 28956
+/home 71055
+/hours 29602
+/i 6847
+/idea 20168
+/intake 26537
+/intake/recon 1566
+/invite 2505
+/ladder 3763
+/landing-v1 8147
+/login 5346
+/mode 3704
+/patterns 30686
+/payments 9931
+/pipeline 13433
+/plan 16579
+/profile 51444
+/progress 30884
+/proposals 32138
+/report 38737
+/reviews 9663
+/settings 24757
+/shared 39162
+/signup 5346
+/simulate 54798
+/site 49971
+/start 2511
+/stock 46707
+/studio 60980
+/support 18864
+/t 122
+/team 6426
+/watch 21331
+
+> npx next build
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 75ms
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 50s
+  Running TypeScript ...
+  Finished TypeScript in 85s ...
+  Collecting page data using 3 workers ...
+  Generating static pages using 3 workers (0/240) ...
+  Generating static pages using 3 workers (60/240) 
+  Generating static pages using 3 workers (120/240) 
+  Generating static pages using 3 workers (180/240) 
+✓ Generating static pages using 3 workers (240/240) in 849ms
+Turbopack build encountered 1 warning:
+./lib/clips/picture.ts:224:49
+Warning: Dynamic filesystem access causes tracing of the whole project
+  222 | ...
+  223 | ...made of [full, small, poster]) {
+> 224 | ...writeFile(made, withoutNotes(await fs.readFile(made)));
+      |                                       ^^^^^^^^^^^^^^^^^
+  225 | ...
+  226 | ...= pictureFacts(await fs.readFile(full), ext === "png" ? "image/png" : "image/jpeg");
+  227 | ... !== fw || made.h !== fh) throw new Error("the picture's copy has the wrong size");
+
+Static analysis determined that this filesystem access causes the whole project to be traced and included in the output.
+This is usually unintentional and leads to all source files (including the public folder) to be deployed as part of the server code.
+This can slow down deployments or lead to failures when size limits are exceeded.
+To resolve this, you can
+- make sure the path is statically scoped to some subfolder, for example path.join(process.cwd(), 'data', bar), or
+- only use them in development, or
+- opt out by adding an ignore comment to the highlighted call: fs.readFile(/*turbopackIgnore: true*/ ...), or
+- remove them.
+
+Import trace:
+  App Route:
+    ./lib/clips/picture.ts
+    ./lib/clips/reader.ts
+    ./app/api/cron/render-footage/route.ts
+
+
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /api/assistant
+├ ƒ /api/auth/business
+├ ƒ /api/auth/login
+├ ƒ /api/auth/logout
+├ ƒ /api/auth/oauth/[provider]/callback
+├ ƒ /api/auth/oauth/[provider]/start
+├ ƒ /api/auth/redeem
+├ ƒ /api/auth/redeem-code
+├ ƒ /api/auth/switch
+├ ƒ /api/bank-statement
+├ ƒ /api/benchmarks
+├ ƒ /api/billing
+├ ƒ /api/blindspots
+├ ƒ /api/bookings
+├ ƒ /api/business/erasure
+├ ƒ /api/care
+├ ƒ /api/carts
+├ ƒ /api/cash
+├ ƒ /api/cash/download
+├ ƒ /api/charts
+├ ƒ /api/chat
+├ ƒ /api/checkout
+├ ƒ /api/clips
+├ ƒ /api/clips/[id]
+├ ƒ /api/clips/[id]/files
+├ ƒ /api/clips/[id]/files/[file]
+├ ƒ /api/clips/[id]/finish
+├ ƒ /api/clips/[id]/versions
+├ ƒ /api/competitors
+├ ƒ /api/competitors/[id]
+├ ƒ /api/competitors/[id]/match
+├ ƒ /api/competitors/[id]/read
+├ ƒ /api/connections
+├ ƒ /api/connections/email
+├ ƒ /api/connections/execute
+├ ƒ /api/connections/google-ads
+├ ƒ /api/connections/google-ads/callback
+├ ƒ /api/connections/google-ads/finish
+├ ƒ /api/connections/google-ads/start
+├ ƒ /api/connections/google-business
+├ ƒ /api/connections/google-business/callback
+├ ƒ /api/connections/google-business/finish
+├ ƒ /api/connections/google-business/start
+├ ƒ /api/connections/google-data
+├ ƒ /api/connections/google-data/callback
+├ ƒ /api/connections/google-data/finish
+├ ƒ /api/connections/google-data/start
+├ ƒ /api/connections/instagram
+├ ƒ /api/connections/instagram/callback
+├ ƒ /api/connections/instagram/start
+├ ƒ /api/connections/mapping
+├ ƒ /api/connections/meta/callback
+├ ƒ /api/connections/meta/candidates
+├ ƒ /api/connections/meta/finish
+├ ƒ /api/connections/meta/start
+├ ƒ /api/connections/nav
+├ ƒ /api/connections/posting-service
+├ ƒ /api/connections/posting-service/callback
+├ ƒ /api/connections/posting-service/start
+├ ƒ /api/connections/read
+├ ƒ /api/connections/shopify/callback
+├ ƒ /api/connections/shopify/open
+├ ƒ /api/connections/shopify/start
+├ ƒ /api/connections/show-lex
+├ ƒ /api/connections/square/callback
+├ ƒ /api/connections/square/start
+├ ƒ /api/connections/stripe/callback
+├ ƒ /api/connections/stripe/start
+├ ƒ /api/connections/sync
+├ ƒ /api/connections/tiktok
+├ ƒ /api/connections/tiktok-posting
+├ ƒ /api/connections/tiktok-posting/callback
+├ ƒ /api/connections/tiktok-posting/start
+├ ƒ /api/connections/tiktok/callback
+├ ƒ /api/connections/tiktok/finish
+├ ƒ /api/connections/tiktok/start
+├ ƒ /api/connections/wanted
+├ ƒ /api/connections/woocommerce/callback
+├ ƒ /api/connections/woocommerce/keys
+├ ƒ /api/connections/woocommerce/start
+├ ƒ /api/content
+├ ƒ /api/content/media
+├ ƒ /api/content/tiktok
+├ ƒ /api/crm
+├ ƒ /api/crm/today
+├ ƒ /api/cron/close-measurements
+├ ƒ /api/cron/collect-video
+├ ƒ /api/cron/competitor-read
+├ ƒ /api/cron/connector-sync
+├ ƒ /api/cron/count-towns
+├ ƒ /api/cron/customers-today
+├ ƒ /api/cron/daily-warnings
+├ ƒ /api/cron/execute-due
+├ ƒ /api/cron/faq-cluster
+├ ƒ /api/cron/fx-rates
+├ ƒ /api/cron/ledger-head
+├ ƒ /api/cron/market-read
+├ ƒ /api/cron/push-held
+├ ƒ /api/cron/render-footage
+├ ƒ /api/cron/social-read
+├ ƒ /api/cron/social-sweep
+├ ƒ /api/cron/weekly-watch
+├ ƒ /api/debug-sentry
+├ ƒ /api/email/events
+├ ƒ /api/entry
+├ ƒ /api/entry/carry
+├ ƒ /api/entry/keep
+├ ƒ /api/entry/save
+├ ƒ /api/entry/site
+├ ƒ /api/goals
+├ ƒ /api/graphs
+├ ƒ /api/growth
+├ ƒ /api/growth/assets
+├ ƒ /api/hours
+├ ƒ /api/idea
+├ ƒ /api/idea/describe
+├ ƒ /api/idea/interest
+├ ƒ /api/idea/keep
+├ ƒ /api/idea/launch
+├ ƒ /api/idea/result
+├ ƒ /api/idea/testpage
+├ ƒ /api/intake
+├ ƒ /api/intake/events
+├ ƒ /api/intake/files
+├ ƒ /api/intake/files/[id]
+├ ƒ /api/intake/fill
+├ ƒ /api/intake/leftover
+├ ƒ /api/intake/look-up
+├ ƒ /api/intake/nearest
+├ ƒ /api/intake/products
+├ ƒ /api/intake/recon
+├ ƒ /api/intake/recon/confirm
+├ ƒ /api/intake/reconcile
+├ ƒ /api/intake/resume
+├ ƒ /api/intake/suggest
+├ ƒ /api/intake/understand
+├ ƒ /api/ladder
+├ ƒ /api/ledger/verify
+├ ƒ /api/live/visitors
+├ ƒ /api/locale
+├ ƒ /api/locale/business
+├ ƒ /api/mandate/[token]
+├ ƒ /api/mandates
+├ ƒ /api/marketing-plan
+├ ƒ /api/members
+├ ƒ /api/members/join
+├ ƒ /api/mode
+├ ƒ /api/modules
+├ ƒ /api/nav
+├ ƒ /api/nav/reminders
+├ ƒ /api/notes
+├ ƒ /api/ops
+├ ƒ /api/ops/campaign-review
+├ ƒ /api/ops/compliance-matrix
+├ ƒ /api/ops/feature-request
+├ ƒ /api/ops/law-review
+├ ƒ /api/ops/test-store
+├ ƒ /api/outside
+├ ƒ /api/own-pages
+├ ƒ /api/page-setup
+├ ƒ /api/partner
+├ ƒ /api/patterns
+├ ƒ /api/payments
+├ ƒ /api/payments/file
+├ ƒ /api/peers/consent
+├ ƒ /api/phone/recording
+├ ƒ /api/phone/voice
+├ ƒ /api/pipeline
+├ ƒ /api/presence
+├ ƒ /api/profile
+├ ƒ /api/profile/export
+├ ƒ /api/proposals
+├ ƒ /api/proposals/[id]
+├ ƒ /api/proposals/margin-review
+├ ƒ /api/push
+├ ƒ /api/report
+├ ƒ /api/report/respond
+├ ƒ /api/report/run
+├ ƒ /api/report/share
+├ ƒ /api/report/solve
+├ ƒ /api/requests
+├ ƒ /api/research/competitor
+├ ƒ /api/research/discover
+├ ƒ /api/reviews
+├ ƒ /api/simulate
+├ ƒ /api/simulate/pricing
+├ ƒ /api/site
+├ ƒ /api/site/audit
+├ ƒ /api/social-settings
+├ ƒ /api/social/inbound
+├ ƒ /api/statement/download
+├ ƒ /api/stock
+├ ƒ /api/stock/download
+├ ƒ /api/stock/po/[id]
+├ ƒ /api/stop
+├ ƒ /api/stripe/webhook
+├ ƒ /api/studio
+├ ƒ /api/style
+├ ƒ /api/summary
+├ ƒ /api/summary/stop/[token]
+├ ƒ /api/summary/whatsapp
+├ ƒ /api/support
+├ ƒ /api/support/inbound
+├ ƒ /api/support/phone
+├ ƒ /api/support/phone/recording
+├ ƒ /api/support/public
+├ ƒ /api/team
+├ ƒ /api/team/people
+├ ƒ /api/trust
+├ ƒ /api/trust/download
+├ ƒ /api/trust/latest
+├ ƒ /api/u/[token]
+├ ƒ /api/warnings/stop/[token]
+├ ƒ /api/watch
+├ ƒ /api/words
+├ ○ /apple-icon
+├ ƒ /benchmarks
+├ ƒ /billing
+├ ƒ /blindspots
+├ ƒ /carts
+├ ƒ /cash
+├ ƒ /charts
+├ ƒ /chat
+├ ƒ /check
+├ ƒ /competitors
+├ ƒ /connections
+├ ƒ /connections/nav
+├ ƒ /content
+├ ƒ /customers
+├ ƒ /e/[token]
+├ ƒ /grow
+├ ƒ /growth
+├ ƒ /history
+├ ƒ /home
+├ ƒ /hours
+├ ƒ /i/[token]
+├   /icon/[__metadata_id__]
+│ ├ ● /icon/32
+│ ├ ● /icon/192
+│ └ ● /icon/512
+├ ƒ /idea
+├ ƒ /idea/mine
+├ ƒ /intake
+├ ƒ /intake/recon
+├ ƒ /invite
+├ ƒ /ladder
+├ ƒ /landing-v1
+├ ƒ /landing-v2
+├ ƒ /login
+├ ƒ /login/choose
+├ ƒ /login/confirm
+├ ƒ /mandate/[token]
+├ ○ /manifest.webmanifest
+├ ƒ /mode
+├ ƒ /ops
+├ ƒ /partner
+├ ƒ /partner/clients/[id]
+├ ƒ /partner/clients/[id]/report
+├ ƒ /partner/import
+├ ƒ /partner/nav
+├ ƒ /patterns
+├ ƒ /payments
+├ ƒ /pipeline
+├ ƒ /plan
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /profile
+├ ƒ /progress
+├ ƒ /proposals
+├ ƒ /proposals/[id]
+├ ƒ /register
+├ ƒ /report
+├ ƒ /resume
+├ ƒ /resume/[token]
+├ ƒ /reviews
+├ ○ /robots.txt
+├ ƒ /s/[slug]
+├ ƒ /settings
+├ ƒ /settings/alerts
+├ ƒ /settings/data
+├ ƒ /settings/language
+├ ƒ /settings/mandates
+├ ƒ /settings/team
+├ ƒ /shadow
+├ ƒ /shared/[token]
+├ ƒ /shared/shadow/[token]
+├ ƒ /signup
+├ ƒ /simulate
+├ ƒ /site
+├ ƒ /site/outside
+├ ○ /sitemap.xml
+├ ƒ /start
+├ ƒ /statement
+├ ƒ /stock
+├ ƒ /studio
+├ ƒ /studio/editor/[id]
+├ ƒ /summary/stop/[token]
+├ ƒ /support
+├ ƒ /support/test
+├ ƒ /t/[slug]
+├ ƒ /team
+├ ƒ /terms
+├ ƒ /u/[token]
+├ ƒ /warnings/stop/[token]
+└ ƒ /watch
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+
+> node scripts/check-client-words.mjs
+de-DE.json: 0 characters of it in the browser's code (at most 15000)
+en.json: 9132 characters of it in the browser's code (at most 15000)
+es-ES.json: 0 characters of it in the browser's code (at most 15000)
+fr-FR.json: 0 characters of it in the browser's code (at most 15000)
+hu-HU.json: 0 characters of it in the browser's code (at most 15000)
+ru-RU.json: 0 characters of it in the browser's code (at most 15000)
+zh-Hans.json: 0 characters of it in the browser's code (at most 15000)
+Traced Next.js server files in: 99.676ms
+Created all serverless functions in: 7.797s
+Collected static files (public/, static/, .next/static): 21.41ms
+Build Completed in .vercel/output [3m]
