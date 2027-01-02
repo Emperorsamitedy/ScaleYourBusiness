@@ -558,10 +558,26 @@ Ticked when built and tested against a stand-in for the posting service; what on
   - [x] A finished video carries nothing private from the phone's file: no place, phone, owner, filming time, clock
         track or chapter names. Uploads open only as MP4 or MOV, from our own disk (`lib/content/edit.ts`,
         `lib/content/footage.ts`). Tested on made clips tagged as Android and iPhone tag theirs, not on a real phone's clip
-  - [ ] The workspace: clips, preview, a timeline with several tracks, graphs, colour with scopes, sound, words.
-        A working preview was shown to the owner on 2027-01-01; the first, simpler screens were turned down
-  - [ ] Lex edits with the same commands as a person, each step shown and undone alone
-  - [ ] The finished file is made on the server and looks like the preview
+  - [ ] The workspace, Lex's editing and videos ScaleX makes by itself: 194 to 197
+- [ ] 194. The ground under the editor: projects, uploads straight to the file store, small copies, saving, versions
+  - [x] Projects, files and saved versions in tables of their own (`0151_clip_editor.sql`, `lib/clips`); every route finds
+        a project by its business first, and a viewer can look only
+  - [x] Clips go up in parts of 32 MB, two at a time, go on after a dropped line, and are checked on the server before use
+  - [x] New clips stop at 70% of the month's free room for uploads and downloads, said in a plain sentence, and /ops shows it
+  - [ ] Seen live with the real file store
+- [ ] 195. The editor itself (`/studio/editor/<id>`), as the owner approved it on 2 January 2027
+  - [x] Clips, sounds, words, captions, shapes, effects, transitions and looks; a timeline with tracks and graphs; colour
+        with scopes; a mixer; 29 ready export settings; "Use in ScaleX" makes a draft post
+  - [x] English and Hungarian
+  - [x] Work is kept when a page is reloaded during an upload, in a second tab, when another device saved meanwhile, and
+        without a connection
+  - [x] Every tool has a test that it does what its name says (`lib/clip-editor/tools.test.ts`)
+  - [ ] Seen live: a clip uploaded, edited, exported and used in a post
+  - [ ] Tried on a real iPhone and a real Android phone: keyboard, memory, sound and picture in Safari
+  - [ ] Later: preview and file differ slightly in four blend modes (pin light, vivid light, colour dodge, subtract)
+- [ ] 196. Lex edits with the same commands as a person, each request shown and undone alone. Built and checked, off until
+      `CLIP_LEX=on`; goes live with its sentence on the privacy page
+- [ ] 197. ScaleX makes a video by itself from the clips, and its owner can open it in the editor
 
 ## Waiting on them
 

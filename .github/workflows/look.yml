@@ -1,0 +1,78 @@
+name: Look
+on:
+  push:
+    branches: ["look-*"]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: syb, POSTGRES_PASSWORD: syb_ci, POSTGRES_DB: syb }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U syb -d syb" --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+      CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      COOKIE_SECRET: test-secret-for-tests-only-0123456789abcdef
+      CRON_SECRET: made-up-for-pictures
+      APP_URL: https://scalex.test
+      INTERVIEWER_MODE: deterministic
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: --max-old-space-size=6144
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci && npm i --no-save --ignore-scripts puppeteer-core
+      - name: clips and a certificate
+        run: |
+          mkdir -p .look/clips .look/out && cd .look/clips && F=$(node -p 'require("ffmpeg-static")')
+          $F -v error -f lavfi -i "testsrc2=s=1080x1920:r=30:d=6" -f lavfi -i "sine=f=330:d=6" -c:v libx264 -preset ultrafast -pix_fmt yuv420p -c:a aac -shortest one.mp4
+          $F -v error -f lavfi -i "testsrc2=s=2160x3840:r=30:d=12,noise=alls=40:allf=t" -f lavfi -i "sine=f=220:d=12" -c:v libx264 -preset ultrafast -b:v 90M -maxrate 90M -bufsize 90M -pix_fmt yuv420p -c:a aac -shortest big.mp4
+          $F -v error -f lavfi -i "smptehdbars=s=1200x1200" -frames:v 1 photo.jpg
+          $F -v error -f lavfi -i "aevalsrc='0.4*sin(2*PI*110*t)*exp(-6*mod(t,0.5))':d=12" song.mp3
+          ls -la
+          openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout ../key.pem -out ../cert.pem -subj "/CN=made-up" -addext "subjectAltName=DNS:scalex.test,DNS:vercel.com,DNS:*.public.blob.vercel-storage.com" -addext "basicConstraints=critical,CA:TRUE" 2>/dev/null
+      - name: the database as it is live, with data, then this branch's migration
+        run: |
+          exec > >(tee .look/out/database.txt) 2>&1; set -e
+          git worktree add -q ../live HEAD~1; ln -s "$PWD/node_modules" ../live/node_modules
+          ( cd ../live && git log -1 --format='live: %h %s' && ls db/migrations/*.sql | tail -1 && npm run -s db:migrate > /dev/null && npm run -s db:seed | tail -2 && npm run -s db:seed-demo | tail -3 )
+          npx tsx .look/states.ts social
+          npx tsx .look/states.ts count > /tmp/before.txt; tail -3 /tmp/before.txt
+          npx drizzle-kit migrate 2>&1 | tail -3
+          npx tsx .look/states.ts count > /tmp/after.txt
+          diff /tmp/before.txt /tmp/after.txt || true
+          npx drizzle-kit migrate 2>&1 | tail -1
+          cp -r db/migrations /tmp/mig; npx drizzle-kit generate 2>&1 | tail -3; git status --short db | head
+          npx tsx .look/states.ts seed
+      - name: the production build
+        run: |
+          exec > >(tail -90 | tee .look/out/build.txt) 2>&1
+          npx tsx scripts/page-words.ts && npx next build && node scripts/check-client-words.mjs
+          for r in "api/clips/[id]/files" "api/clips/[id]/finish" "api/cron/render-footage" "api/studio" "api/content/media" "studio/editor/[id]" "api/clips/[id]"; do [ -f ".next/server/app/$r/route.js.nft.json" ] && node -e '
+            const fs=require("fs"),p=require("path"),d=".next/server/app/"+process.argv[1]+"/";const t=JSON.parse(fs.readFileSync(d+"route.js.nft.json","utf8")).files;let n=0;const by={};for(const f of t){const q=p.join(d,f);try{const s=fs.statSync(q);if(s.isFile()){n+=s.size;const r=p.relative(".",q).split("/");const k=r[0]==="node_modules"?r.slice(0,r[1][0]==="@"?3:2).join("/"):r.slice(0,3).join("/");by[k]=(by[k]||0)+s.size}}catch{}}
+            console.log("TRACE",process.argv[1],t.length,"files",(n/1048576).toFixed(0)+" MiB",Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([k,v])=>k+" "+(v/1048576).toFixed(1)).join(", "))' "$r"; done
+      - name: the store's stand-in and the app
+        run: |
+          echo "127.0.0.9 scalex.test vercel.com teststore.public.blob.vercel-storage.com" | sudo tee -a /etc/hosts > /dev/null
+          sudo iptables -t nat -A OUTPUT -d 127.0.0.9 -p tcp --dport 443 -j REDIRECT --to-port 8443
+          (npx tsx .look/states.ts store > store.log 2>&1 &)
+          export NODE_EXTRA_CA_CERTS=$PWD/.look/cert.pem
+          (BLOB_READ_WRITE_TOKEN=vercel_blob_rw_teststore_madeupmadeup npx next start -p 3000 > start.log 2>&1 &)
+          (npx next start -p 3001 > start-none.log 2>&1 &)
+          (BLOB_READ_WRITE_TOKEN=vercel_blob_rw_teststore_madeupmadeup CLIPS_STORE_UPLOADS=1 npx next start -p 3002 > start-full.log 2>&1 &)
+          sleep 12
+          npm run -s db:seed-demo -- --link > link.txt || true
+          npx tsx .look/states.ts drive 2>&1 | tee .look/out/run.txt
+      - if: always()
+        run: |
+          mkdir -p .look/out; tail -60 start.log > .look/out/start.txt || true; cat start-none.log start-full.log | tail -40 > .look/out/start-other.txt || true; cp store.log .look/out/store.txt || true
+          cp -r .look/out /tmp/out && cd /tmp/out && echo '{"git":{"deploymentEnabled":false}}' > vercel.json && git init -q -b x && git add -A
+          git -c user.name=look -c user.email=look@users.noreply.github.com commit -qm "pictures"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/pics-${GITHUB_REF_NAME#look-}
