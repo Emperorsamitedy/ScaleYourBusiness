@@ -34,12 +34,6 @@ import { toE164 } from "../phone/twilio";
 import { markRecordingsForErasure, purgeRecordings } from "../phone-recording/recordings";
 import { lockSupportWrites } from "../support/support-contact";
 import {
-  eraseAtService,
-  eraseSocialAddress,
-  eraseSocialThread,
-  eraseWriterOf,
-} from "../support-desk/social-erase";
-import {
   businessProfiles,
   campaignComparisons,
   campaignSends,
@@ -51,8 +45,6 @@ import {
   supportEmailMessages,
   supportMessages,
   supportTickets,
-  socialMessages,
-  socialThreads,
 } from "../../db/schema";
 import { readCurrentField } from "../profile/field-store";
 import { enumCode } from "../core/enum-value";
@@ -391,9 +383,6 @@ export async function eraseContact(accountId: string, contactId: string): Promis
     if (contact.email) {
       await eraseCartsFor(accountId, emailHashCandidates(contact.email), tx);
     }
-    // TASKS-TEDI 190: a comment or message in which the address was written, and
-    // everything else that person wrote to the business there.
-    if (contact.email) await eraseSocialAddress(tx, accountId, contact.email, new Date());
     await tx.delete(contacts).where(eq(contacts.id, contactId));
     if (profile) {
       await tx.insert(decisionLog).values({
@@ -413,8 +402,6 @@ export async function eraseContact(accountId: string, contactId: string): Promis
   // P6-08: both copies of their call recordings. What fails stays marked
   // (unplayable) and the daily upkeep finishes it.
   const recordingsGone = await purgeRecordings(recordingIds);
-  // The posting service's own copy, now and once more tomorrow (the hourly check).
-  await eraseAtService({ accountId });
   console.log(
     JSON.stringify({
       event: "contact_erased",
@@ -477,9 +464,7 @@ export async function eraseConversation(accountId: string, conversationId: strin
  * Erase one ticket — the GDPR path for an emailer who never became a
  * contact (a suppressed address, P4-09) or whose ticket alone must go. Its
  * email messages and replies go with it (ON DELETE CASCADE), and so does a
- * widget conversation behind it. A comment thread or a conversation on a
- * platform goes whole, whoever wrote in it. The log records the fact, by id
- * (rule 22).
+ * widget conversation behind it. The log records the fact, by id (rule 22).
  */
 export async function eraseTicket(accountId: string, ticketId: string): Promise<void> {
   const [ticket] = await db
@@ -487,21 +472,11 @@ export async function eraseTicket(accountId: string, ticketId: string): Promise<
       id: supportTickets.id,
       profile_id: supportTickets.profile_id,
       conversation_id: supportTickets.conversation_id,
-      social_thread_id: supportTickets.social_thread_id,
     })
     .from(supportTickets)
     .where(and(eq(supportTickets.id, ticketId), eq(supportTickets.account_id, accountId)));
   if (!ticket) throw new ContactError("no such ticket", 404);
   await db.transaction(async (tx) => {
-    // One at a time with whatever is being filed for the business just now.
-    await lockSupportWrites(tx, accountId);
-    if (ticket.social_thread_id) {
-      const [thread] = await tx
-        .select()
-        .from(socialThreads)
-        .where(eq(socialThreads.id, ticket.social_thread_id));
-      if (thread) await eraseSocialThread(tx, thread, new Date());
-    }
     await tx.delete(supportTickets).where(eq(supportTickets.id, ticketId));
     if (ticket.conversation_id) {
       await tx
@@ -529,55 +504,6 @@ export async function eraseTicket(accountId: string, ticketId: string): Promise<
   console.log(
     JSON.stringify({ event: "ticket_erased", account_id: accountId, ticket_id: ticketId }),
   );
-  if (ticket.social_thread_id) await eraseAtService({ accountId });
-}
-
-/**
- * Erase the person who wrote one comment or message: everything they wrote to
- * this business on that platform, with the business's own answers to it. What
- * other people wrote in the same threads stays (TASKS-TEDI 190). The log
- * records the fact, by ScaleX's own row id (rule 22).
- */
-export async function erasePerson(
-  accountId: string,
-  profileId: string,
-  messageId: string,
-): Promise<void> {
-  const erased = await db.transaction(async (tx) => {
-    await lockSupportWrites(tx, accountId);
-    const [line] = await tx
-      .select({ id: socialMessages.id })
-      .from(socialMessages)
-      .where(
-        and(
-          eq(socialMessages.id, messageId),
-          eq(socialMessages.profile_id, profileId),
-          eq(socialMessages.direction, "in"),
-        ),
-      );
-    const threads = line ? await eraseWriterOf(tx, accountId, line.id, new Date()) : 0;
-    if (threads === 0) return 0;
-    await tx.insert(decisionLog).values({
-      profile_id: profileId,
-      actor: "owner",
-      kind: "erasure",
-      ref_id: messageId,
-      payload_hash: createHash("sha256")
-        .update(JSON.stringify({ account_id: accountId, social_message_id: messageId }))
-        .digest("hex"),
-    });
-    return threads;
-  });
-  if (erased === 0) throw new ContactError("no such ticket", 404);
-  console.log(
-    JSON.stringify({
-      event: "social_person_erased",
-      account_id: accountId,
-      social_message_id: messageId,
-      threads: erased,
-    }),
-  );
-  await eraseAtService({ accountId });
 }
 
 /** The account's contacts, newest first. */

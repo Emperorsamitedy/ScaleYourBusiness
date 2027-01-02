@@ -112,17 +112,17 @@ describe("the deterministic intake in every language", () => {
 
   it("shows the same profile in English to an English reader (the words are presentation)", async () => {
     const s = await fresh();
-    const hu = await getIntakeState(s.account_id, s.profile_id, undefined, undefined, "hu-HU");
+    const de = await getIntakeState(s.account_id, s.profile_id, undefined, undefined, "de-DE");
     const en = await getIntakeState(s.account_id, s.profile_id);
-    expect(hu.question?.id).toBe(en.question?.id);
+    expect(de.question?.id).toBe(en.question?.id);
     expect(en.question?.prompt).toBe("What is the name of the business?");
-    expect(hu.question?.prompt).not.toBe(en.question?.prompt);
+    expect(de.question?.prompt).not.toBe(en.question?.prompt);
   });
 
   it("words an entity list's fields and options in the language", async () => {
     const s = await fresh();
-    const words = overlay("hu-HU");
-    const state = await getIntakeState(s.account_id, s.profile_id, "3.1", undefined, "hu-HU");
+    const words = overlay("fr-FR");
+    const state = await getIntakeState(s.account_id, s.profile_id, "3.1", undefined, "fr-FR");
     expect(state.question?.id).toBe("3.1");
     const price = state.question?.entity_fields?.find((f) => f.key === "price");
     expect(price?.prompt).toBe(words.entity_schemas.offer?.fields.price);
@@ -140,14 +140,14 @@ describe("the deterministic intake in every language", () => {
 
   it("refuses with a code the screen can word, and the English beside it", async () => {
     const s = await fresh();
-    await getIntakeState(s.account_id, s.profile_id, undefined, undefined, "hu-HU");
+    await getIntakeState(s.account_id, s.profile_id, undefined, undefined, "ru-RU");
     const refused = await submitAnswer(
       s.account_id,
       s.profile_id,
       "1.1",
       { kind: "unknown" },
       undefined,
-      "hu-HU",
+      "ru-RU",
     ).catch((e: unknown) => e);
     expect(refused).toBeInstanceOf(IntakeError);
     expect((refused as InstanceType<typeof IntakeError>).code).toBe("needs_answer");

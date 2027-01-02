@@ -232,7 +232,7 @@ describe("P4-06/07 — a stranger's conversation", () => {
   });
 
   it("L-5: the widget answers in the business's own language, named after everything else", async () => {
-    for (const language of ["en", "hu-HU"] as const) {
+    for (const language of ["en", "de-DE", "zh-Hans"] as const) {
       const b = await business();
       await db
         .update(businessProfiles)

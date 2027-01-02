@@ -24,21 +24,3 @@ const LINE: Readonly<Record<AppLocale, (business: string) => string>> = {
 export function replyDisclosure(businessName: string, locale: AppLocale): string {
   return LINE[locale](businessName);
 }
-
-/**
- * Under a public comment there is room for one short line, and the whole one
- * above would name the business in every answer (TASKS-TEDI 190).
- */
-const SHORT: Readonly<Record<AppLocale, string>> = {
-  en: "Written with AI assistance.",
-  "es-ES": "Escrito con ayuda de IA.",
-  "de-DE": "Mit Hilfe von KI geschrieben.",
-  "fr-FR": "Rédigé avec l’aide de l’IA.",
-  "hu-HU": "MI segítségével írva.",
-  "ru-RU": "Написано с помощью ИИ.",
-  "zh-Hans": "在 AI 协助下撰写。",
-};
-
-export function commentDisclosure(locale: AppLocale): string {
-  return SHORT[locale];
-}

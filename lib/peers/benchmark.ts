@@ -16,8 +16,6 @@ import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { fieldRecords } from "../../db/schema";
 import { isIsoCurrency, perUnit } from "../core/money";
-import { wordsFor } from "../core/own-words";
-import { readChoices } from "../profile/choices";
 import type { CohortSpec, Member, PeerMetric, Precision, Widening } from "./cohort";
 import {
   MEASURED_METRICS,
@@ -66,8 +64,6 @@ export type PeerBenchmark =
       p50: number;
       p75: number;
       own: Own | null;
-      /** The kind of business in the owner's own words, when they said which one is nearest to it. */
-      kind_words: string | null;
       cohort: CohortSpec & { businesses: number; month: string; widened: Widening[] };
       /** D90: how far it can be leaned on, said beside the figure. */
       precision: Precision;
@@ -82,13 +78,7 @@ export type PeerBenchmark =
       as_of: string;
     }
   | { metric: PeerMetric; status: "not_measured" }
-  | {
-      metric: PeerMetric;
-      status: "unplaced";
-      missing: ("business_type" | "country")[];
-      /** What they wrote for the kind of business, while nobody said which one is nearest to it. */
-      kind_words: string | null;
-    };
+  | { metric: PeerMetric; status: "unplaced"; missing: ("business_type" | "country")[] };
 
 /** What the owner said, for their own comparison only — never a member value. */
 async function statedOwn(
@@ -168,8 +158,6 @@ export async function peerBenchmarks(
   if (!reader?.nace) missing.push("business_type");
   if (!reader?.country) missing.push("country");
 
-  const TYPE = "identity.business_type";
-  const kindWords = wordsFor(TYPE, await readChoices(profileId, [TYPE]));
   const currency = await readerCurrencyOf(profileId, reader);
   const band = readerBand(reader);
   const others = pool.filter((m) => m.business !== profileId);
@@ -180,7 +168,7 @@ export async function peerBenchmarks(
       continue;
     }
     if (missing.length > 0 || !reader?.nace || !reader.country) {
-      out.push({ metric, status: "unplaced", missing, kind_words: kindWords });
+      out.push({ metric, status: "unplaced", missing });
       continue;
     }
     const measuredOwn = reader.values[metric]?.value ?? null;
@@ -211,7 +199,6 @@ export async function peerBenchmarks(
                 basis: measuredOwn !== null ? "measured" : "stated",
                 percentile: d.own_percentile,
               },
-        kind_words: kindWords,
         cohort: { ...rung.spec, businesses: d.businesses, month, widened: rung.widened },
         precision: precisionOf(d.businesses, rung.widened),
         source: PEER_SOURCE,

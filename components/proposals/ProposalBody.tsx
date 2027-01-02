@@ -76,8 +76,6 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
   const lines = changeLines(p.action, undefined, qw);
   const { title, rest } = splitSummary(p.action.summary);
   const rationale = typeof p.action.detail?.rationale === "string" ? p.action.detail.rationale : "";
-  /** None where the one limit there is holds it back: its own sentence says so. */
-  const checked = limitLines(data.limits, p, tr);
   const noLimits = !data.limits || data.limits.length === 0;
   return (
     <>
@@ -142,19 +140,17 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
               {undo.note && <span className="q-facts-note">{undo.note}</span>}
             </dd>
           </div>
-          {checked.length > 0 && (
-            <div>
-              <dt>{t("card.limits")}</dt>
-              <dd>
-                {checked.map((l) => (
-                  <span key={l} className="q-facts-line">
-                    {l}
-                  </span>
-                ))}
-                {noLimits && <Link href="/intake?ask=13.5">{t("card.setLimit")}</Link>}
-              </dd>
-            </div>
-          )}
+          <div>
+            <dt>{t("card.limits")}</dt>
+            <dd>
+              {limitLines(data.limits, tr).map((l) => (
+                <span key={l} className="q-facts-line">
+                  {l}
+                </span>
+              ))}
+              {noLimits && <Link href="/intake?ask=13.5">{t("card.setLimit")}</Link>}
+            </dd>
+          </div>
         </dl>
         {rationale && (
           <Fold>

@@ -8,20 +8,10 @@
 // The fence: POSTING_SERVICE_REQUESTS is every request ScaleX makes to it.
 // client.test.ts pins the list and scans the repository, so another request,
 // or another file that names the service's address, fails the build. Not here
-// on purpose: ads, reviews, billing, the webhook's settings, edits of a live
-// post, the service's own retry call, and of a comment everything but hiding
-// it and showing it again. Comments and messages are here since TASKS-TEDI
-// 189 and 190: read, answered and erased, each answer only after a recorded
-// yes, which lib/execution holds and this file does not. The calls that take
-// something away (post_stop, post_take_down, comment_remove_own) are given
-// only ids ScaleX stored from its own work; account_remove only an account
-// this business connected here.
-//
-// ONE KEY SERVES EVERY BUSINESS. So each call about an account names it, a
-// comment's id must start with it, and an answer about another account is
-// thrown away as a failure: see `held` and `commentId`. A message is the one
-// thing the service sends without being told the account, so messageSend takes
-// only a conversation this client has just read under that account.
+// on purpose: messages, comments, ads, reviews, webhooks, edits of a live
+// post, the service's own retry call. The two calls that take something away
+// (post_stop, post_take_down) are given only ids ScaleX stored from its own
+// posts; account_remove only an account this business connected here.
 //
 // The team's one key is read from the environment, sent in one header and
 // never logged, returned or put in an error. Errors are decided on `code`,
@@ -39,13 +29,8 @@ export const POSTING_SERVICE_MAX_ATTEMPTS = 3;
 /** The longest wait inside one request; a longer one goes back to the caller. */
 export const POSTING_SERVICE_MAX_WAIT_MS = 15_000;
 
-/** All ScaleX ever asks for. Which of them a sign-in asks: areasFor (lib/execution/posting-service-login). Never ads. */
-export const POSTING_SERVICE_AREAS = ["posting", "analytics", "comments", "messaging"] as const;
-/** Without these two there is no connection. The other two can be refused. */
-export const POSTING_SERVICE_NEEDED = ["posting", "analytics"] as const;
-export type ServiceArea = (typeof POSTING_SERVICE_AREAS)[number];
-/** What the business really gave. "unknown" = the service didn't say, which is never read as given. */
-export type AreaState = "granted" | "missing" | "not_requested" | "unknown";
+/** What a business is asked for, in the service's words: posting, and the figures of the posts. */
+export const POSTING_SERVICE_AREAS = ["posting", "analytics"] as const;
 /** Facebook only, and only when the owner's Page sits in a business portfolio: lists those Pages too. */
 export const PORTFOLIO_AREA = "portfolio";
 
@@ -92,82 +77,9 @@ export const POSTING_SERVICE_REQUESTS = {
     keyed: true,
     repeatable: true,
   },
-  /** What the service last knew of the account: its areas, and whether it is signed in. */
-  account_health: {
-    method: "GET",
-    path: "/v2/accounts/{account_id}/health",
-    keyed: false,
-    repeatable: true,
-  },
-  /** The same, asked of the platform now. */
-  account_check: {
-    method: "POST",
-    path: "/v2/accounts/{account_id}/health-checks",
-    keyed: false,
-    repeatable: true,
-  },
-  /** Fetch the account's newest posts now; answers a job. */
-  external_sync: {
-    method: "POST",
-    path: "/v2/accounts/{account_id}/external-posts/syncs",
-    keyed: true,
-    repeatable: true,
-  },
-  account_figures: { method: "GET", path: "/v2/metrics/accounts", keyed: false, repeatable: true },
-  account_insights: { method: "GET", path: "/v2/metrics/insights", keyed: false, repeatable: true },
-  commented_posts: { method: "GET", path: "/v2/comments/posts", keyed: false, repeatable: true },
-  post_comments: { method: "GET", path: "/v2/comments", keyed: false, repeatable: true },
-  /** Never sent twice: after no answer it may be up already. */
-  comment_reply: {
-    method: "POST",
-    path: "/v2/comments/{comment_id}/replies",
-    keyed: true,
-    repeatable: false,
-  },
-  /** `{hidden}` and nothing else. */
-  comment_hide: {
-    method: "PATCH",
-    path: "/v2/comments/{comment_id}",
-    keyed: false,
-    repeatable: true,
-  },
-  /** Only an id that commentReply gave back. */
-  comment_remove_own: {
-    method: "DELETE",
-    path: "/v2/comments/{comment_id}",
-    keyed: false,
-    repeatable: true,
-  },
-  conversations: { method: "GET", path: "/v2/conversations", keyed: false, repeatable: true },
-  conversation_messages: {
-    method: "GET",
-    path: "/v2/conversations/{conversation_id}/messages",
-    keyed: false,
-    repeatable: true,
-  },
-  /** Never sent twice: the service itself can't say whether a lost one went. */
-  message_send: { method: "POST", path: "/v2/messages", keyed: true, repeatable: false },
-  /** The service's own copy, not the platform's. */
-  conversation_erase: {
-    method: "DELETE",
-    path: "/v2/conversations/{conversation_id}",
-    keyed: false,
-    repeatable: true,
-  },
-  contact_erase: {
-    method: "DELETE",
-    path: "/v2/contacts/{contact_id}",
-    keyed: false,
-    repeatable: true,
-  },
 } as const satisfies Record<
   string,
-  {
-    method: "GET" | "POST" | "PATCH" | "DELETE";
-    path: string;
-    keyed: boolean;
-    repeatable: boolean;
-  }
+  { method: "GET" | "POST" | "DELETE"; path: string; keyed: boolean; repeatable: boolean }
 >;
 
 export type PostingServiceRequest = keyof typeof POSTING_SERVICE_REQUESTS;
@@ -175,7 +87,7 @@ export type PostingServiceRequest = keyof typeof POSTING_SERVICE_REQUESTS;
 /* ── transport ─────────────────────────────────────────────────────── */
 
 export interface ServiceRequestInit {
-  method: "GET" | "POST" | "PATCH" | "DELETE";
+  method: "GET" | "POST" | "DELETE";
   headers: Record<string, string>;
   body?: string;
 }
@@ -220,10 +132,6 @@ const defaultFetch: ServiceFetch = async (url, init) => {
  *   busy          the same request is still being worked on
  *   not_found     no such thing there
  *   live          the post is already up, so it can't be stopped
- *   no_access     the business didn't give this part: posting goes on as before
- *   other_app     another app holds this conversation now
- *   not_possible  this platform can't do it, whoever asks
- *   too_few       not a failure: under 100 followers nobody is told who they are
  *   refused       anything else: the request as sent isn't taken
  */
 export type ServiceFailureKind =
@@ -238,25 +146,7 @@ export type ServiceFailureKind =
   | "busy"
   | "not_found"
   | "live"
-  | "no_access"
-  | "other_app"
-  | "not_possible"
-  | "too_few"
   | "refused";
-
-/** Requests that need more than posting: a part not given there says nothing about the sign-in. */
-const EXTRA_REQUESTS: readonly PostingServiceRequest[] = [
-  "account_figures",
-  "account_insights",
-  "commented_posts",
-  "post_comments",
-  "comment_reply",
-  "comment_hide",
-  "comment_remove_own",
-  "conversations",
-  "conversation_messages",
-  "message_send",
-];
 
 /** Pure: a status and the service's own code → what it means. */
 export function classifyServiceFailure(
@@ -267,22 +157,8 @@ export function classifyServiceFailure(
   switch (code) {
     case "account_reconnect_required":
     case "reconnect_required":
-    case "account_disconnected":
-    case "token_refresh_failed":
-      return "reconnect";
     case "account_scope_missing":
-      return EXTRA_REQUESTS.includes(which) ? "no_access" : "reconnect";
-    case "missing_scope":
-    case "tiktok_insights_scope_missing":
-    case "tiktok_stats_scope_missing":
-      return "no_access";
-    case "not_thread_owner":
-      return "other_app";
-    case "platform_limitation":
-      return "not_possible";
-    case "instagram_insufficient_followers":
-    case "tiktok_insufficient_followers":
-      return "too_few";
+      return "reconnect";
     case "account_parked":
     case "account_read_only":
     case "creator_account_read_only":
@@ -298,7 +174,6 @@ export function classifyServiceFailure(
     case "insufficient_permissions":
     case "payment_required":
     case "usage_limit_reached":
-    case "message_allowance_exceeded":
     case "account_deletion_scheduled":
     case "workspace_deletion_scheduled":
       return "team";
@@ -587,217 +462,6 @@ function figuresOf(row: Json): ServicePostFigures {
   };
 }
 
-/* ── the account itself (TASKS-TEDI 189) ───────────────────────────── */
-
-export interface ServiceHealth {
-  /** Null when the service doesn't know what was given (specs/posting-service-v1.md): never "all". */
-  areas: Record<ServiceArea, AreaState> | null;
-  needs_reconnection: boolean;
-}
-
-/** Pure: the service's word for one area. Anything it hasn't documented is "unknown". */
-export function areaState(value: unknown): AreaState {
-  return value === "granted" || value === "missing" || value === "not_requested"
-    ? value
-    : "unknown";
-}
-
-function healthOf(body: Json): ServiceHealth {
-  const permissions = isObject(body["permissions"]) ? body["permissions"] : {};
-  const areas = body["scopeAreas"] ?? permissions["scopeAreas"];
-  // The stored state says needsReconnect; the live check says the sign-in itself is dead.
-  const signIn = isObject(body["tokenStatus"]) ? body["tokenStatus"] : {};
-  return {
-    areas: isObject(areas)
-      ? (Object.fromEntries(POSTING_SERVICE_AREAS.map((a) => [a, areaState(areas[a])])) as Record<
-          ServiceArea,
-          AreaState
-        >)
-      : null,
-    needs_reconnection:
-      body["needsReconnect"] === true ||
-      body["needsReconnection"] === true ||
-      signIn["valid"] === false,
-  };
-}
-
-/** One post of the account, whoever made it. */
-export interface ServiceAccountPost extends ServicePostFigures {
-  /** The service's id for a post made outside it. */
-  external_post_id: string | null;
-  published_at: string | null;
-  is_ad: boolean;
-  /** False: on the account, but another one's post. Null when the service doesn't say. */
-  by_owner: boolean | null;
-  words: string | null;
-  media_kind: "image" | "video" | "carousel" | "text" | null;
-  video_seconds: number | null;
-}
-
-/** Pure: what kind of post it is, from what the service says of its media. Null when it doesn't say. */
-export function mediaKind(post: Json): ServiceAccountPost["media_kind"] {
-  const items = listOf(post["mediaItems"]);
-  if (items.length > 1) return "carousel";
-  const type = (text(post["mediaType"]) ?? text(items[0]?.["type"]) ?? "").toLowerCase();
-  if (/carousel|album/.test(type)) return "carousel";
-  if (/video|reel/.test(type)) return "video";
-  if (/image|photo/.test(type)) return "image";
-  if (/text|status|link/.test(type)) return "text";
-  return Array.isArray(post["mediaItems"]) && items.length === 0 && type === "" ? "text" : null;
-}
-
-function accountPostOf(row: Json): ServiceAccountPost {
-  const post = isObject(row["post"]) ? row["post"] : {};
-  return {
-    ...figuresOf(row),
-    external_post_id: text(row["externalPostId"]),
-    published_at: text(row["publishedAt"]),
-    is_ad: row["isAd"] === true,
-    by_owner: typeof row["isOwner"] === "boolean" ? row["isOwner"] : null,
-    words: text(post["content"]),
-    media_kind: isObject(row["post"]) ? mediaKind(post) : null,
-    video_seconds: count(post["videoDurationSeconds"]),
-  };
-}
-
-/** One day's figures of the account. A figure the platform didn't give is left out, never 0. */
-export interface ServiceAccountDay {
-  date: string;
-  figures: Readonly<Record<string, number>>;
-}
-
-function daysOf(rows: readonly Json[]): ServiceAccountDay[] {
-  return rows.flatMap((row) => {
-    const date = text(row["date"]);
-    if (date === null || !/^\d{4}-\d{2}-\d{2}/.test(date)) return [];
-    return [{ date: date.slice(0, 10), figures: figuresOf(row).figures }];
-  });
-}
-
-/** One group of followers. Totals only: nobody is named. */
-export interface ServiceFollowerGroup {
-  breakdown: string;
-  bucket: string;
-  value: number;
-  /** count of followers, share (0 to 1) or percent, as the service says; null when it doesn't. */
-  unit: "count" | "share" | "percent" | null;
-}
-
-/* ── comments and messages (TASKS-TEDI 190) ────────────────────────── */
-
-/** Somebody else's name and id: content, and erasable. Never logged, never in an error. */
-export interface ServicePerson {
-  id: string | null;
-  name: string | null;
-  handle: string | null;
-}
-
-export interface ServiceCommentedPost {
-  platform_post_id: string;
-  words: string | null;
-  url: string | null;
-  published_at: string | null;
-  /** On a Page it counts only the top comments. */
-  comments: number;
-  is_ad: boolean;
-}
-
-export interface ServiceComment {
-  /** `{account}:{post}:{comment}`, checked against the account it was asked for. */
-  id: string;
-  /** The service's id of the comment this one answers, when it says so. */
-  parent_id: string | null;
-  words: string | null;
-  sent_at: string | null;
-  person: ServicePerson;
-  /** Written by the business itself. */
-  by_owner: boolean;
-  hidden: boolean;
-  can_reply: boolean;
-  can_hide: boolean;
-  url: string | null;
-  replies: ServiceComment[];
-  /** There are more answers than these: read them with parent_comment_id. */
-  more_replies: boolean;
-}
-
-export interface ServiceConversationRow {
-  id: string;
-  person: ServicePerson;
-  last_words: string | null;
-  updated_at: string | null;
-  /** Another app holds it now, so an answer from here would be refused. */
-  other_app: boolean;
-  url: string | null;
-}
-
-export interface ServiceMessage {
-  id: string;
-  direction: "in" | "out";
-  words: string | null;
-  sent_at: string | null;
-  person: ServicePerson;
-  has_attachment: boolean;
-  /** Sent through the service, not typed in the platform's own app. */
-  sent_via_api: boolean;
-  edited_at: string | null;
-  deleted: boolean;
-}
-
-/**
- * A conversation this client has read under one account. Only
- * conversationMessages makes one, and messageSend takes nothing else.
- */
-export interface HeldConversation {
-  readonly account_id: string;
-  readonly conversation_id: string;
-}
-
-function commentOf(row: Json, accountId: string): ServiceComment | null {
-  const id = text(row["id"]);
-  if (id === null || !COMMENT_ID.test(id) || !id.startsWith(`${accountId}:`)) return null;
-  const from = isObject(row["from"]) ? row["from"] : {};
-  const replies = listOf(row["replies"]);
-  const more = row["repliesHasMore"];
-  return {
-    id,
-    parent_id: text(row["parentId"]),
-    words: text(row["message"]),
-    sent_at: text(row["createdTime"]),
-    person: {
-      id: text(from["id"]),
-      name: text(from["name"]),
-      handle: text(from["username"]),
-    },
-    by_owner: from["isOwner"] === true,
-    hidden: row["isHidden"] === true,
-    can_reply: row["canReply"] !== false,
-    can_hide: row["canHide"] !== false,
-    url: https(row["url"]),
-    replies: replies.flatMap((r) => commentOf(r, accountId) ?? []),
-    // TikTok brings at most three and doesn't say there are more: its own count does.
-    more_replies:
-      typeof more === "boolean" ? more : (count(row["replyCount"]) ?? 0) > replies.length,
-  };
-}
-
-function messageOf(row: Json): ServiceMessage | null {
-  const id = text(row["id"]);
-  const direction = row["direction"];
-  if (id === null || (direction !== "incoming" && direction !== "outgoing")) return null;
-  return {
-    id,
-    direction: direction === "incoming" ? "in" : "out",
-    words: text(row["message"]),
-    sent_at: text(row["sentAt"]) ?? text(row["createdAt"]),
-    person: { id: text(row["senderId"]), name: text(row["senderName"]), handle: null },
-    has_attachment: listOf(row["attachments"]).length > 0,
-    sent_via_api: row["sentVia"] === "api",
-    edited_at: text(row["editedAt"]),
-    deleted: row["isDeleted"] === true,
-  };
-}
-
 /** What a TikTok account can do with a video now, as its owner set it in the TikTok app. */
 export interface ServiceTikTokLimits {
   nickname: string | null;
@@ -964,8 +628,6 @@ export interface PostingServiceClient {
     platform: ServicePlatform;
     profile_id: string;
     redirect_url: string;
-    /** What this sign-in asks for: areasFor decides, never this file. */
-    areas: readonly ServiceArea[];
     portfolio?: boolean;
     /** The account at the service that asked for a new sign-in. */
     reconnect_account_id?: string | null;
@@ -991,95 +653,6 @@ export interface PostingServiceClient {
   figures(postIds: readonly string[]): Promise<ServicePostFigures[]>;
   /** Null when the account is already gone there. */
   accountRemove(accountId: string, key: string): Promise<ServiceJob | null>;
-
-  /** What the service last knew (`ask_platform` false), or what the platform says now. */
-  accountHealth(args: { account_id: string; ask_platform: boolean }): Promise<ServiceHealth>;
-  /** Fetch the newest posts now. The job is read with jobRead. */
-  externalSync(args: { account_id: string; key: string }): Promise<ServiceJob>;
-  /** One page of every post of the account, newest first, with figures and words. Days inclusive, 366 at most. */
-  accountPosts(args: {
-    account_id: string;
-    from: string;
-    to: string;
-    cursor?: string | null;
-  }): Promise<{ posts: ServiceAccountPost[]; next_cursor: string | null }>;
-  /** Followers by day, from the service's own daily count. */
-  accountFollowers(args: {
-    account_id: string;
-    from: string;
-    to: string;
-  }): Promise<{ date: string; followers: number }[]>;
-  /** The account's own figures by day, asked of the platform live. */
-  accountInsights(args: {
-    account_id: string;
-    metrics: readonly string[];
-    from: string;
-    to: string;
-  }): Promise<ServiceAccountDay[]>;
-  /** Who follows, in groups. Throws `too_few` under the platform's 100 followers. */
-  followerGroups(args: {
-    account_id: string;
-    breakdowns: readonly string[];
-  }): Promise<ServiceFollowerGroup[]>;
-
-  /** Posts with comments. `failed` = the service couldn't read the account just now, so nothing is known. */
-  commentedPosts(args: { account_id: string; cursor?: string | null }): Promise<{
-    posts: ServiceCommentedPost[];
-    next_cursor: string | null;
-    failed: boolean;
-  }>;
-  /** One post's comments, or one comment's answers with parent_comment_id. */
-  postComments(args: {
-    account_id: string;
-    platform_post_id: string;
-    parent_comment_id?: string | null;
-    cursor?: string | null;
-  }): Promise<{ comments: ServiceComment[]; next_cursor: string | null; read_at: string | null }>;
-  /**
-   * Sent once. An error with `unanswered` means it may be up: the caller says
-   * so and never tries again. The id that comes back is the only one
-   * commentRemoveOwn may be given.
-   */
-  commentReply(args: {
-    account_id: string;
-    comment_id: string;
-    text: string;
-    key: string;
-  }): Promise<{ id: string }>;
-  commentHide(args: { account_id: string; comment_id: string; hidden: boolean }): Promise<void>;
-  /** "gone" also when it is no longer there. */
-  commentRemoveOwn(args: { account_id: string; comment_id: string }): Promise<"gone">;
-  /** What changed since the service's own last starting point; without one, newest first. */
-  conversations(args: {
-    account_id: string;
-    updated_since?: string | null;
-    cursor?: string | null;
-  }): Promise<{
-    conversations: ServiceConversationRow[];
-    next_cursor: string | null;
-    next_updated_since: string | null;
-    failed: boolean;
-  }>;
-  /** One page of a conversation of this account, newest first. Another account's answers not_found. */
-  conversationMessages(args: {
-    account_id: string;
-    conversation_id: string;
-    cursor?: string | null;
-  }): Promise<{
-    conversation: HeldConversation;
-    messages: ServiceMessage[];
-    next_cursor: string | null;
-  }>;
-  /** Sent once, as commentReply. */
-  messageSend(args: {
-    conversation: HeldConversation;
-    text: string;
-    key: string;
-  }): Promise<{ message_id: string | null }>;
-  /** The service's copy only. "gone" also when it is no longer there. */
-  conversationErase(args: { account_id: string; conversation_id: string }): Promise<"gone">;
-  /** A contact can't be tied to an account there: only an id ScaleX stored from this account's own events. */
-  contactErase(contactId: string): Promise<"gone">;
 }
 
 export interface PostingServiceOptions {
@@ -1093,13 +666,6 @@ export interface PostingServiceOptions {
 export const FIGURES_BATCH = 100;
 
 const ID = /^[A-Za-z0-9_-]{1,128}$/;
-/** `{account}:{post}:{comment}`; encoded whole before it goes into an address. */
-const COMMENT_ID = /^[A-Za-z0-9_.-]{1,128}:[A-Za-z0-9_.-]{1,160}:[A-Za-z0-9_.-]{1,160}$/;
-/** A post's id on the platform: only ever sent as a query. */
-const PLATFORM_POST_ID = /^[A-Za-z0-9_.-]{1,160}$/;
-
-/** Rows a page of posts, comments or messages holds at most, as the service allows. */
-export const SERVICE_PAGE = 100;
 
 function backoffMs(attempt: number): number {
   return Math.min(1000 * 2 ** (attempt - 1), POSTING_SERVICE_MAX_WAIT_MS);
@@ -1149,10 +715,10 @@ export function createPostingServiceClient(
     if (spec.keyed && !args.key) throw new Error(`posting service: ${which} needs its own key`);
     let path: string = spec.path;
     for (const [name, value] of Object.entries(args.path ?? {})) {
-      if (!(name === "comment_id" ? COMMENT_ID : ID).test(value)) {
+      if (!ID.test(value)) {
         throw new PostingServiceError({ request: which, status: 404, code: "resource_not_found" });
       }
-      path = path.replace(`{${name}}`, encodeURIComponent(value));
+      path = path.replace(`{${name}}`, value);
     }
     const query = args.query ? `?${new URLSearchParams(args.query).toString()}` : "";
     const url = `${POSTING_SERVICE_ORIGIN}${path}${query}`;
@@ -1234,64 +800,6 @@ export function createPostingServiceClient(
     return listOf(body["data"]).find((r) => r["externalId"] === externalId) ?? null;
   };
 
-  /** Conversations read here, under their account: what messageSend takes. */
-  const read = new WeakSet<HeldConversation>();
-
-  /** Nothing there under this account: no call goes out with it. */
-  const refuseId = (which: PostingServiceRequest) =>
-    new PostingServiceError({ request: which, status: 404, code: "resource_not_found" });
-
-  /** One key serves every business: an answer about another account is no answer to this question. */
-  const held = (which: PostingServiceRequest, rows: readonly Json[], accountId: string): void => {
-    if (rows.some((r) => r["accountId"] !== accountId)) {
-      throw new PostingServiceError({ request: which, status: 200, code: "other_account" });
-    }
-  };
-
-  /** A list's rows. A 2xx without a list is not "nothing there": it is a failure. */
-  const rowsOf = (which: PostingServiceRequest, body: Json): Json[] => {
-    if (!Array.isArray(body["data"])) {
-      throw new PostingServiceError({ request: which, status: 200, code: "unreadable_answer" });
-    }
-    return listOf(body["data"]);
-  };
-
-  const nextCursor = (body: Json): string | null => {
-    const p = isObject(body["pagination"]) ? body["pagination"] : {};
-    return p["hasMore"] === false ? null : text(p["nextCursor"]);
-  };
-
-  const accountFailed = (body: Json, accountId: string): boolean => {
-    const meta = isObject(body["meta"]) ? body["meta"] : {};
-    return listOf(meta["failedAccounts"]).some((a) => (a["accountId"] ?? a["id"]) === accountId);
-  };
-
-  const commentId = (which: PostingServiceRequest, accountId: string, id: string): string => {
-    if (!COMMENT_ID.test(id) || !id.startsWith(`${accountId}:`)) throw refuseId(which);
-    return id;
-  };
-
-  const accountQuery = (which: PostingServiceRequest, accountId: string) => {
-    if (!ID.test(accountId)) throw refuseId(which);
-    return { accountId };
-  };
-
-  const page = (cursor: string | null | undefined): Record<string, string> => ({
-    limit: String(SERVICE_PAGE),
-    ...(cursor ? { cursor } : {}),
-  });
-
-  /** An erasing of something already gone is done. */
-  const goneWhenMissing = async (work: Promise<Json>): Promise<"gone"> => {
-    try {
-      await work;
-      return "gone";
-    } catch (error) {
-      if (error instanceof PostingServiceError && error.kind === "not_found") return "gone";
-      throw error;
-    }
-  };
-
   return {
     async profileCreate({ external_id, name }) {
       const body = await call("profile_create", {
@@ -1312,14 +820,8 @@ export function createPostingServiceClient(
     },
 
     async connectionStart(args) {
-      const wrong =
-        POSTING_SERVICE_NEEDED.some((a) => !args.areas.includes(a)) ||
-        args.areas.some((a) => !POSTING_SERVICE_AREAS.includes(a));
-      // Leaving the list out, or short, would ask for everything there is, ads too.
-      if (wrong)
-        throw new Error("posting service: a sign-in asks for posting and figures at least");
       const scopes = [
-        ...args.areas,
+        ...POSTING_SERVICE_AREAS,
         ...(args.platform === "facebook" && args.portfolio === true ? [PORTFOLIO_AREA] : []),
       ];
       const body = await call("connection_start", {
@@ -1439,278 +941,6 @@ export function createPostingServiceClient(
         if (error instanceof PostingServiceError && error.kind === "not_found") return null;
         throw error;
       }
-    },
-
-    async accountHealth({ account_id, ask_platform }) {
-      const which = ask_platform ? "account_check" : "account_health";
-      const body = await call(which, { path: { account_id } });
-      if (body["id"] !== account_id) {
-        throw new PostingServiceError({ request: which, status: 200, code: "other_account" });
-      }
-      return healthOf(body);
-    },
-
-    async externalSync({ account_id, key }) {
-      return jobOf(
-        await call("external_sync", { path: { account_id }, json: {}, key }),
-        "external_sync",
-      );
-    },
-
-    async accountPosts({ account_id, from, to, cursor }) {
-      const body = await call("post_figures", {
-        query: {
-          ...accountQuery("post_figures", account_id),
-          origin: "all",
-          include: "post",
-          fromDate: from,
-          toDate: to,
-          ...page(cursor),
-        },
-      });
-      const rows = rowsOf("post_figures", body);
-      held("post_figures", rows, account_id);
-      return { posts: rows.map(accountPostOf), next_cursor: nextCursor(body) };
-    },
-
-    async accountFollowers({ account_id, from, to }) {
-      const body = await call("account_figures", {
-        query: {
-          ...accountQuery("account_figures", account_id),
-          metrics: "followers",
-          granularity: "day",
-          fromDate: from,
-          toDate: to,
-          ...page(null),
-        },
-      });
-      const rows = rowsOf("account_figures", body);
-      held("account_figures", rows, account_id);
-      return daysOf(rows).flatMap((d) =>
-        d.figures["followers"] === undefined
-          ? []
-          : [{ date: d.date, followers: d.figures["followers"] }],
-      );
-    },
-
-    async accountInsights({ account_id, metrics, from, to }) {
-      const body = await call("account_insights", {
-        query: {
-          ...accountQuery("account_insights", account_id),
-          metrics: metrics.join(","),
-          granularity: "day",
-          fromDate: from,
-          toDate: to,
-        },
-      });
-      const meta = isObject(body["meta"]) ? body["meta"] : {};
-      if (text(meta["accountId"]) !== null) held("account_insights", [meta], account_id);
-      return daysOf(rowsOf("account_insights", body));
-    },
-
-    async followerGroups({ account_id, breakdowns }) {
-      const body = await call("account_insights", {
-        query: {
-          ...accountQuery("account_insights", account_id),
-          groupBy: "demographic",
-          breakdown: breakdowns.join(","),
-        },
-      });
-      const meta = isObject(body["meta"]) ? body["meta"] : {};
-      if (text(meta["accountId"]) !== null) held("account_insights", [meta], account_id);
-      const units = isObject(meta["units"]) ? meta["units"] : {};
-      return rowsOf("account_insights", body).flatMap((row) => {
-        const breakdown = text(row["breakdown"]);
-        const bucket = text(row["dimension"]);
-        const { figures } = figuresOf(row);
-        const names = Object.keys(figures);
-        // Followers, never "who reacted": with several figures only the named one is taken.
-        const name = names.includes("follower_demographics")
-          ? "follower_demographics"
-          : names.length === 1
-            ? names[0]
-            : undefined;
-        if (breakdown === null || bucket === null || name === undefined) return [];
-        const unit = units[name];
-        return [
-          {
-            breakdown,
-            bucket,
-            value: figures[name] as number,
-            unit: unit === "count" || unit === "share" || unit === "percent" ? unit : null,
-          },
-        ];
-      });
-    },
-
-    async commentedPosts({ account_id, cursor }) {
-      const body = await call("commented_posts", {
-        query: { ...accountQuery("commented_posts", account_id), ...page(cursor) },
-      });
-      const rows = rowsOf("commented_posts", body);
-      held("commented_posts", rows, account_id);
-      return {
-        posts: rows.flatMap((row) => {
-          const id = text(row["id"]);
-          if (id === null || !PLATFORM_POST_ID.test(id)) return [];
-          return [
-            {
-              platform_post_id: id,
-              words: text(row["content"]),
-              url: https(row["permalink"]),
-              published_at: text(row["createdTime"]),
-              comments: count(row["commentCount"]) ?? 0,
-              is_ad: row["isAd"] === true,
-            },
-          ];
-        }),
-        next_cursor: nextCursor(body),
-        failed: accountFailed(body, account_id),
-      };
-    },
-
-    async postComments({ account_id, platform_post_id, parent_comment_id, cursor }) {
-      if (!PLATFORM_POST_ID.test(platform_post_id)) throw refuseId("post_comments");
-      const body = await call("post_comments", {
-        query: {
-          ...accountQuery("post_comments", account_id),
-          postId: platform_post_id,
-          ...(parent_comment_id
-            ? { parentCommentId: commentId("post_comments", account_id, parent_comment_id) }
-            : {}),
-          ...page(cursor),
-        },
-      });
-      const rows = rowsOf("post_comments", body);
-      // A comment's id begins with the account it belongs to.
-      if (rows.some((r) => !String(r["id"]).startsWith(`${account_id}:`))) {
-        throw new PostingServiceError({
-          request: "post_comments",
-          status: 200,
-          code: "other_account",
-        });
-      }
-      const meta = isObject(body["meta"]) ? body["meta"] : {};
-      return {
-        comments: rows.flatMap((r) => commentOf(r, account_id) ?? []),
-        next_cursor: nextCursor(body),
-        read_at: text(meta["lastUpdated"]),
-      };
-    },
-
-    async commentReply({ account_id, comment_id, text: words, key }) {
-      const body = await call("comment_reply", {
-        path: { comment_id: commentId("comment_reply", account_id, comment_id) },
-        json: { text: words },
-        key,
-      });
-      const id = text(body["id"]);
-      // Taken, but not in a way ScaleX can read: an unknown end, never a success.
-      if (id === null || !COMMENT_ID.test(id) || !id.startsWith(`${account_id}:`)) {
-        throw new PostingServiceError({ request: "comment_reply", status: 0, code: null });
-      }
-      return { id };
-    },
-
-    async commentHide({ account_id, comment_id, hidden }) {
-      await call("comment_hide", {
-        path: { comment_id: commentId("comment_hide", account_id, comment_id) },
-        json: { hidden },
-      });
-    },
-
-    async commentRemoveOwn({ account_id, comment_id }) {
-      const path = { comment_id: commentId("comment_remove_own", account_id, comment_id) };
-      return goneWhenMissing(call("comment_remove_own", { path }));
-    },
-
-    async conversations({ account_id, updated_since, cursor }) {
-      const body = await call("conversations", {
-        query: {
-          ...accountQuery("conversations", account_id),
-          ...(updated_since ? { updatedSince: updated_since } : {}),
-          ...page(cursor),
-        },
-      });
-      const rows = rowsOf("conversations", body);
-      held("conversations", rows, account_id);
-      const sync = isObject(body["sync"]) ? body["sync"] : {};
-      return {
-        conversations: rows.flatMap((row) => {
-          const id = text(row["id"]);
-          if (id === null || !ID.test(id)) return [];
-          const control = text(row["threadControl"]);
-          return [
-            {
-              id,
-              person: {
-                id: text(row["participantId"]),
-                name: text(row["participantName"]),
-                handle: text(row["participantUsername"]),
-              },
-              last_words: text(row["lastMessage"]),
-              updated_at: text(row["updatedAt"]) ?? text(row["updatedTime"]),
-              other_app: control !== null && control !== "app",
-              url: https(row["url"]),
-            },
-          ];
-        }),
-        next_cursor: nextCursor(body),
-        next_updated_since: text(sync["nextUpdatedSince"]),
-        failed: accountFailed(body, account_id),
-      };
-    },
-
-    async conversationMessages({ account_id, conversation_id, cursor }) {
-      const body = await call("conversation_messages", {
-        path: { conversation_id },
-        query: {
-          ...accountQuery("conversation_messages", account_id),
-          sort: "sent-desc",
-          ...page(cursor),
-        },
-      });
-      const rows = rowsOf("conversation_messages", body);
-      held("conversation_messages", rows, account_id);
-      if (rows.some((r) => r["conversationId"] !== conversation_id)) {
-        throw new PostingServiceError({
-          request: "conversation_messages",
-          status: 200,
-          code: "other_conversation",
-        });
-      }
-      const conversation: HeldConversation = Object.freeze({ account_id, conversation_id });
-      read.add(conversation);
-      return {
-        conversation,
-        messages: rows.flatMap((r) => messageOf(r) ?? []),
-        next_cursor: nextCursor(body),
-      };
-    },
-
-    async messageSend({ conversation, text: words, key }) {
-      if (!read.has(conversation)) throw refuseId("message_send");
-      const body = await call("message_send", {
-        json: { conversationId: conversation.conversation_id, message: words },
-        key,
-      });
-      if (body["conversationId"] !== conversation.conversation_id) {
-        throw new PostingServiceError({ request: "message_send", status: 0, code: null });
-      }
-      return { message_id: text(body["messageId"]) };
-    },
-
-    async conversationErase({ account_id, conversation_id }) {
-      return goneWhenMissing(
-        call("conversation_erase", {
-          path: { conversation_id },
-          query: accountQuery("conversation_erase", account_id),
-        }),
-      );
-    },
-
-    async contactErase(contactId) {
-      return goneWhenMissing(call("contact_erase", { path: { contact_id: contactId } }));
     },
   };
 }

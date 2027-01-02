@@ -349,18 +349,3 @@ Each stage is its own PR, tested and merged before the next.
 - [ ] **L-7 Native review, then live.** _2026-11-08: the owner switched all six live before review (TASKS-PHASE6 P6-01); review follows, and `LANGUAGES_IN_REVIEW` sends a language back._ Each language is read by its reviewer, corrections are made, and the language is switched to `live`. This is the owner's step: choosing the reviewers.
 
 **Owner steps:** choose a native reviewer for each of the six languages. L-7 waits on them.
-
-## Two languages for now (the owner, 2027-01-02)
-
-The owner: "From now on, let's just focus on English and Hungarian … let's just keep them … gatekeep it, and then we'll just kind of sync it later after we get some customers". Spanish, German, French, Russian and Chinese are **parked**:
-
-- `lib/i18n/locales.ts` holds the one list. `LOCALES` is English and Hungarian; `PARKED_LOCALES` the other five. `isAppLocale` knows only the first list, so nobody can choose a parked language, a cookie or a stored choice of one reads as English, and a business whose customers' language was one writes to them in English. A named reviewer gets no more than anyone else.
-- Their words stay where they were: `messages/<locale>.json`, `specs/question-bank-v1.<locale>.json`, and the word tables in the code. Nothing there is checked or added to while they are parked; the bank stores Hungarian's overlay only.
-- **New words are written in English and Hungarian only.** A new table in the code needs only `OpenLocale`'s languages.
-- What people type is still understood in every language as before (rules in their own words, country names, dates): that is reading, not showing. `ALL_LOCALES` is for that.
-
-**To bring them back, when the owner says so:**
-
-- [ ] Translate what each `messages/<locale>.json` lacks against `messages/en.json`, and what changed in English since commit `04811456`, the last one where all seven matched (`git diff 04811456 -- messages/en.json specs/question-bank-v1.json`).
-- [ ] The same for the bank overlays (`python scripts/lint_bank.py` names what is missing once the language is in `LOCALES`), the glossary, the code's word tables and the clip editor's `public/clip-editor/words/`.
-- [ ] Move each language from `PARKED_LOCALES` to `LOCALES`, set it `live`, and run every check.
