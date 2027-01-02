@@ -8,7 +8,9 @@ import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 import { resolveAccess } from "../../../../../lib/auth/access";
 import { requireRole } from "../../../../../lib/auth/roles";
+import { scheduleFirstRead } from "../../../../../lib/connectors/sign-in-reads";
 import { postingServiceEnv } from "../../../../../lib/env";
+import { SERVICE_PROVIDER } from "../../../../../lib/execution/posting-service-route";
 import {
   POSTING_SERVICE_NONCE_COOKIE,
   STATE_PARAM,
@@ -18,8 +20,11 @@ import {
   postingServiceReturnUrl,
 } from "../../../../../lib/execution/posting-service-login";
 
-/** The consent offers every waiting draft for publishing before it answers. */
-export const maxDuration = 60;
+/**
+ * The consent offers every waiting draft for publishing before it answers; the
+ * account's first read runs on after that (TASKS-TEDI 189).
+ */
+export const maxDuration = 300;
 
 export async function GET(request: NextRequest): Promise<NextResponse> {
   const env = postingServiceEnv();
@@ -47,11 +52,24 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     mayGrant: session === null || requireRole(session, "write_access.manage") === null,
     nonceCookie: store.get(POSTING_SERVICE_NONCE_COOKIE)?.value ?? null,
   });
+  if (outcome.kind === "connected" && session !== null) {
+    scheduleFirstRead(session.account_id, SERVICE_PROVIDER[outcome.platform]);
+  }
+  // Refused here, and renewed there with less: the platform is asked what is left.
+  if (outcome.kind === "failed" && outcome.look_again !== undefined) {
+    const { account_id, platform } = outcome.look_again;
+    scheduleFirstRead(account_id, SERVICE_PROVIDER[platform]);
+  }
   return go(
     postingServiceReturnUrl(
       origin,
       outcome.kind === "failed"
-        ? { kind: "failed", platform: outcome.platform, reason: outcome.reason }
+        ? {
+            kind: "failed",
+            platform: outcome.platform,
+            reason: outcome.reason,
+            ...(outcome.kept === undefined ? {} : { kept: outcome.kept }),
+          }
         : { kind: outcome.kind, platform: outcome.platform },
     ),
   );

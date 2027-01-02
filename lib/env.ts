@@ -458,6 +458,16 @@ export function postingServiceOpenToEveryone(source: EnvSource = process.env): b
   return source.POSTING_SERVICE_OPEN_TO?.trim().toLowerCase() === "everyone";
 }
 
+/**
+ * The secret the posting service signs its messages to ScaleX with
+ * (TASKS-TEDI 190, /api/social/inbound). Null when it isn't set: then nothing
+ * is taken from that address, and the hourly check alone reads comments and
+ * messages.
+ */
+export function postingServiceWebhookSecret(source: EnvSource = process.env): string | null {
+  return source.ZERNIO_WEBHOOK_SECRET?.trim() || null;
+}
+
 export type TikTokAuditStatus = "unaudited" | "audited";
 
 /**

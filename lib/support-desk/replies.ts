@@ -25,6 +25,10 @@
 //   lib/crm gate). With no RESEND_API_KEY nothing sends and nothing
 //   pretends: the reply stays approved and says "Not sent: email isn't
 //   set up yet".
+//
+//   An answer to a comment or a message (TASKS-TEDI 190) is the same reply
+//   with the same yes, and leaves through the execution engine instead of
+//   email (./social-send). sendApprovedReply stays the one way out.
 
 import { createHash } from "node:crypto";
 import { and, desc, eq, inArray } from "drizzle-orm";
@@ -33,11 +37,13 @@ import {
   contacts,
   decisionLog,
   executionHalts,
+  socialThreads,
   supportEmailMessages,
   supportReplies,
   supportTickets,
 } from "../../db/schema";
 import { canEmailTransactional, isSuppressed } from "../crm/contacts";
+import { ensureSupportSettings } from "../crm/support-settings";
 import { resendApiKey, supportInboundDomain } from "../env";
 import { businessCustomerLocale } from "../i18n/people";
 import type { AppLocale } from "../i18n/locales";
@@ -45,9 +51,16 @@ import type { Words } from "../i18n/recipient";
 import { englishWords, wordsFor } from "../i18n/recipient";
 import { newThreadToken, replyThreadHeaders, threadAddress } from "../support/email-tickets";
 import { settingsForProfile } from "../support/settings";
+import type { SocialPlatform } from "../support/social";
 import type { MailFetch } from "./mailer";
-import { replyDisclosure } from "./disclosure";
+import { commentDisclosure, replyDisclosure } from "./disclosure";
 import { sendSupportEmail } from "./mailer";
+import type { SocialKind } from "./social-rules";
+import { ANSWER_HELD, THREAD_GONE, WROTE_AGAIN, socialReplyProblem } from "./social-rules";
+import type { SendSeams } from "./social-send";
+import { sendSocialReply } from "./social-send";
+import { lastIn } from "./social-thread";
+import { readThread } from "./social-view";
 
 export type ReplyRow = typeof supportReplies.$inferSelect;
 type TicketRow = typeof supportTickets.$inferSelect;
@@ -85,17 +98,63 @@ export function sha256(text: string): string {
   return createHash("sha256").update(text, "utf8").digest("hex");
 }
 
+/** The same for a comment or a message: under a public comment the line is short. */
+export function socialTextToSend(
+  kind: string,
+  body: string,
+  aiDrafted: boolean,
+  businessName: string,
+  locale: AppLocale,
+): string {
+  const words = body.replace(/\r\n?/g, "\n").trim();
+  if (!aiDrafted) return words;
+  return kind === "comment"
+    ? `${words}\n${commentDisclosure(locale)}`
+    : `${words}\n\n${replyDisclosure(businessName, locale)}`;
+}
+
 /* ── who a reply goes to ── */
 
-export interface ReplyTarget {
+export interface SocialTarget {
+  kind: "social";
+  thread_id: string;
+  platform: SocialPlatform;
+  comment_or_message: SocialKind;
+}
+
+export interface EmailTarget {
+  kind: "email";
   address: string;
   contact_id: string | null;
   /** The customer's latest email on the ticket, for threading. Null on a chat ticket. */
   last_inbound: typeof supportEmailMessages.$inferSelect | null;
 }
 
-/** The address a ticket's reply would go to, or null: no way to reach this customer. */
+export type ReplyTarget = EmailTarget | SocialTarget;
+
+/** Where a ticket's reply would go, or null: no way to reach this customer. */
 export async function replyTarget(ticket: TicketRow): Promise<ReplyTarget | null> {
+  if (ticket.channel === "social") {
+    const [thread] = ticket.social_thread_id
+      ? await db
+          .select()
+          .from(socialThreads)
+          .where(
+            and(
+              eq(socialThreads.id, ticket.social_thread_id),
+              eq(socialThreads.profile_id, ticket.profile_id),
+            ),
+          )
+      : [];
+    return thread && thread.gone_at === null
+      ? {
+          kind: "social",
+          thread_id: thread.id,
+          platform: thread.platform as SocialPlatform,
+          comment_or_message: thread.kind as SocialKind,
+        }
+      : null;
+  }
   const [lastInbound] = await db
     .select()
     .from(supportEmailMessages)
@@ -114,6 +173,7 @@ export async function replyTarget(ticket: TicketRow): Promise<ReplyTarget | null
       .where(eq(contacts.id, ticket.contact_id));
     if (contact?.email) {
       return {
+        kind: "email",
         address: contact.email,
         contact_id: ticket.contact_id,
         last_inbound: lastInbound ?? null,
@@ -121,7 +181,12 @@ export async function replyTarget(ticket: TicketRow): Promise<ReplyTarget | null
     }
   }
   if (lastInbound) {
-    return { address: lastInbound.from_address, contact_id: null, last_inbound: lastInbound };
+    return {
+      kind: "email",
+      address: lastInbound.from_address,
+      contact_id: null,
+      last_inbound: lastInbound,
+    };
   }
   return null;
 }
@@ -261,20 +326,34 @@ export async function approveReply(args: {
   replyId: string;
   userId: string;
   body: string;
+  /** A comment or message: the newest line that was on the screen; null = the page didn't say, which is refused. Left out = not checked. */
+  seen?: string | null;
   now?: Date;
 }): Promise<ReplyRow> {
   const reply = await ownedReply(args.profileId, args.replyId);
   if (reply.status !== "drafted")
     throw new ReplyError(`this reply is already ${reply.status}`, 409);
-  const settings = await settingsForProfile(args.profileId);
+  const ticket = await ownedTicket(args.profileId, reply.ticket_id);
+  // A comment needs no chat on the website: only the business's name for the AI line.
+  const settings =
+    ticket.channel === "social"
+      ? await ensureSupportSettings(args.profileId)
+      : await settingsForProfile(args.profileId);
   if (!settings) throw new ReplyError("support isn't enabled for this business", 409);
   const words = cleanBody(args.body);
-  const sent_text = textToSend(
-    words,
-    reply.ai_drafted,
-    settings.business_name,
-    await businessCustomerLocale(args.profileId),
-  );
+  const locale = await businessCustomerLocale(args.profileId);
+  const sent_text =
+    ticket.channel === "social"
+      ? await socialTextFor({
+          ticket,
+          reply,
+          words,
+          businessName: settings.business_name,
+          locale,
+          seen: args.seen,
+          now: args.now ?? new Date(),
+        })
+      : textToSend(words, reply.ai_drafted, settings.business_name, locale);
   const sent_text_sha256 = sha256(sent_text);
   const at = (args.now ?? new Date()).toISOString();
   return db.transaction(async (tx) => {
@@ -309,6 +388,41 @@ export async function approveReply(args: {
     });
     return row;
   });
+}
+
+/** The exact text for a comment or message, or the reason it can't be approved. */
+async function socialTextFor(args: {
+  ticket: TicketRow;
+  reply: ReplyRow;
+  words: string;
+  businessName: string;
+  locale: AppLocale;
+  seen: string | null | undefined;
+  now: Date;
+}): Promise<string> {
+  const view = await readThread(args.ticket.profile_id, args.ticket.social_thread_id, args.now);
+  if (!view || lastIn(view.lines) === null) throw new ReplyError(THREAD_GONE, 409);
+  // The yes is to an answer to what they saw, not to what came in since.
+  if (args.seen !== undefined && lastIn(view.lines)?.id !== args.seen) {
+    throw new ReplyError(WROTE_AGAIN, 409);
+  }
+  const full = socialTextToSend(
+    view.thread.kind,
+    args.words,
+    args.reply.ai_drafted,
+    args.businessName,
+    args.locale,
+  );
+  const problem = socialReplyProblem({
+    thread: view.state,
+    area: view.area,
+    hold: view.hold,
+    words: args.words,
+    full,
+    now: args.now,
+  });
+  if (problem !== null) throw new ReplyError(problem, problem === ANSWER_HELD ? 409 : 422);
+  return full;
 }
 
 export async function declineReply(args: {
@@ -372,7 +486,7 @@ function fromHeader(businessName: string): string {
  * the business's language (L-6: the customer reads the business's language).
  */
 function subjectFor(
-  last: ReplyTarget["last_inbound"],
+  last: EmailTarget["last_inbound"],
   businessName: string,
   w: Words = englishWords("emails.supportReply"),
 ): string {
@@ -395,11 +509,20 @@ export async function sendApprovedReply(args: {
   replyId: string;
   fetchImpl?: MailFetch;
   now?: () => Date;
+  /** Tests: the posting service behind an answer to a comment or a message. */
+  social?: Pick<SendSeams, "provider" | "sleep">;
 }): Promise<SendOutcome> {
   const now = args.now ?? (() => new Date());
   const reply = await ownedReply(args.profileId, args.replyId);
   if (reply.status !== "approved") {
     return { status: reply.status, note: reply.outcome_note };
+  }
+  const ticket = await ownedTicket(args.profileId, reply.ticket_id);
+  if (ticket.channel === "social") {
+    return sendSocialReply(reply, {
+      ...args.social,
+      ...(args.now ? { now: args.now } : {}),
+    });
   }
   const refuse = async (text: string): Promise<SendOutcome> => {
     await note(reply.id, text);
@@ -427,9 +550,9 @@ export async function sendApprovedReply(args: {
   if (!apiKey || !domain) return refuse(NOT_SET_UP);
 
   // 3. Who, and the transactional gate — suppression binds even here.
-  const ticket = await ownedTicket(args.profileId, reply.ticket_id);
   const target = await replyTarget(ticket);
-  if (!target) return refuse("Not sent: there's no address to reply to on this ticket.");
+  if (target?.kind !== "email")
+    return refuse("Not sent: there's no address to reply to on this ticket.");
   if (target.contact_id) {
     const [contact] = await db.select().from(contacts).where(eq(contacts.id, target.contact_id));
     const permission = contact
