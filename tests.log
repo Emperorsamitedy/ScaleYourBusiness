@@ -1,0 +1,378 @@
+-403c47b29ee8","item_id":"681574d9-42cc-4395-b4eb-377efd7ad7a4","store":"memory"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"content_publish","account_id":"2527d847-084f-47d3-b483-403c47b29ee8","platform":"instagram","item_id":"681574d9-42cc-4395-b4eb-377efd7ad7a4","execution_id":"af4f4a96-e203-42f5-a851-9c407e9eb2c7","attempt":1,"op":"publish_ig_media","phase":"publish","outcome":"published"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execution_attempt","account_id":"2527d847-084f-47d3-b483-403c47b29ee8","execution_id":"af4f4a96-e203-42f5-a851-9c407e9eb2c7","attempt":1,"ok":true,"usage_pct":null,"requests":4}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execute_due","account_id":"2527d847-084f-47d3-b483-403c47b29ee8","profile_id":"048cbd77-5a7d-4694-9e70-46d0f1246156","proposal_id":"16b11144-aac2-43c6-85ff-4b49f69d5396","module":"content","result":"executed","detail":"instagram_publish.publish_ig_media"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"post_readback","account_id":"2527d847-084f-47d3-b483-403c47b29ee8","connection_id":"417dede1-2554-4cd0-adb1-0e028317e7ad","ok":true,"posts":1,"observations":1,"unreadable":0,"paused":false,"duration_ms":17,"error":null}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execution_connected","account_id":"044646f1-28ea-4828-8d9c-46a5d71d7b65","provider":"instagram_service","connection_id":"58cc6cd8-45bd-4808-ac46-68896a91af96"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_media_attached","profile_id":"1a3db075-c350-49db-a289-4465d73f6b26","item_id":"cb8ce142-4e59-4ec9-b212-e3ad514f46be","store":"memory","content_type":"video/mp4","bytes":2048}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_media_placed","profile_id":"1a3db075-c350-49db-a289-4465d73f6b26","item_id":"cb8ce142-4e59-4ec9-b212-e3ad514f46be","source_item_id":"47b7ee5d-7060-4045-9f46-15769d883638","origin":"footage","created":true}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_publish","route":"posting_service","account_id":"044646f1-28ea-4828-8d9c-46a5d71d7b65","platform":"instagram","item_id":"cb8ce142-4e59-4ec9-b212-e3ad514f46be","execution_id":"a4a12947-2e79-4eed-b94d-096986be7e84","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execution_attempt","account_id":"044646f1-28ea-4828-8d9c-46a5d71d7b65","execution_id":"a4a12947-2e79-4eed-b94d-096986be7e84","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execute_due","account_id":"044646f1-28ea-4828-8d9c-46a5d71d7b65","profile_id":"1a3db075-c350-49db-a289-4465d73f6b26","proposal_id":"b6afada1-97fe-431e-b051-ae8b162bf39f","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+{"event":"execute_due_run","expired":1,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"post_readback","provider":"instagram_service","account_id":"044646f1-28ea-4828-8d9c-46a5d71d7b65","connection_id":"58cc6cd8-45bd-4808-ac46-68896a91af96","ok":true,"posts":1,"observations":4,"duration_ms":5,"error":null}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > the connected one and the one they named, and it stays no sales channel
+{"event":"execution_connected","account_id":"8c77a48e-ca52-4624-a9cf-5fe28dd9e9ad","provider":"instagram_service","connection_id":"616b2e7a-6fc2-4f78-a3f7-5a68aa2c8bd5"}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > a platform they sell on and connected is planned once, as that channel
+{"event":"execution_connected","account_id":"4a3fe254-89fc-4629-9101-b4a5c2bbf486","provider":"instagram_service","connection_id":"f1f4781c-bfba-4c22-98c0-5dafa3801918"}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > not one they ruled out, don't need, or won't try again
+{"event":"execution_connected","account_id":"7e7b213f-e1ac-44d8-b0c5-0599692e33ea","provider":"instagram_service","connection_id":"fb1576d4-99c3-4622-9b84-ed303452e4de"}
+
+stdout | lib/content/plan-accounts.test.ts > a video with no calendar > is filmed for the connected account; with nothing to sell, there is nothing to film
+{"event":"execution_connected","account_id":"84dbfcba-526c-4b38-8da4-82c79e31cc76","provider":"instagram_service","connection_id":"98f840bd-5ddf-4011-9308-9943f71ba0d0"}
+
+stdout | lib/content/plan-accounts.test.ts > an account that comes and goes > disconnected after the yes: the piece knows its platform and nothing is proposed for it
+{"event":"execution_connected","account_id":"42b7c71a-4468-4a47-abb7-073056ea1ad7","provider":"instagram_service","connection_id":"747e87bc-9333-4974-b42d-ccbd61c26dcd"}
+
+stdout | lib/content/plan-accounts.test.ts > an account that comes and goes > is the business's own: another one's connection is never its place
+{"event":"execution_connected","account_id":"9020cf85-f2f7-4b98-a85f-c9d0504a04be","provider":"instagram_service","connection_id":"252ff6ac-cd18-4384-8052-9f41eef95bad"}
+
+stdout | lib/content/plan-accounts.test.ts > an account that comes and goes > with no channels at all, a connected account is enough, and nothing at all is refused
+{"event":"execution_connected","account_id":"b8f556db-9eae-4504-ba83-03f340328c15","provider":"instagram_service","connection_id":"c5eb7354-7f2b-4be0-879e-a2e6274e8e1a"}
+
+stdout | lib/content/plan-accounts.test.ts > a calendar proposed from the simulator > holds the posts it counted, also once a two-platform channel is told apart
+{"event":"execution_connected","account_id":"831e5bcd-8d26-4d88-b8e5-9f4ba555f3ee","provider":"instagram_service","connection_id":"a710cb5f-0cf0-47bf-8dfb-df0e6188caf6"}
+
+stdout | lib/content/plan-accounts.test.ts > a calendar proposed from the simulator > is made where that channel is the only one
+{"event":"execution_connected","account_id":"d318dbd0-df15-43ac-94b0-05dfae41347b","provider":"instagram_service","connection_id":"4f406240-e578-48a6-9a4e-3e377019030e"}
+
+stdout | lib/content/plan-accounts.test.ts > a calendar while an approved marketing plan runs > keeps to its pace, and the connected account takes its share of it
+{"event":"execution_connected","account_id":"d86e4af5-27f0-455e-a681-4f8fe19b6f17","provider":"instagram_service","connection_id":"712a7d2f-7469-41fc-8163-081b7ee1972a"}
+
+stdout | lib/content/plan-accounts.test.ts > a calendar while an approved marketing plan runs > is followed where its channel was told apart
+{"event":"execution_connected","account_id":"7453fe9f-768a-4dcb-b9a6-f77aa8162d1b","provider":"instagram_service","connection_id":"3b0c4e40-3e14-4a9f-a38a-64a37a647b90"}
+
+ ✓ lib/content/plan-accounts.test.ts (21 tests) 4503ms
+     ✓ by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted  406ms
+ ✓ lib/growth/growth.test.ts (7 tests) 465ms
+ ✓ lib/clips/rules.test.ts (20 tests) 306ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"a001f1e7-d823-4388-b52f-6f4674dbf63c","item_id":"36fae804-5fad-4007-bb7d-681005e57769","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"a001f1e7-d823-4388-b52f-6f4674dbf63c","item_id":"36fae804-5fad-4007-bb7d-681005e57769","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"ecba944e-f671-4c80-9b11-76dd7ce00b19","item_id":"f851184c-8f88-441c-ae92-a89106156e33","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"ecba944e-f671-4c80-9b11-76dd7ce00b19","item_id":"f851184c-8f88-441c-ae92-a89106156e33","store":"memory","content_type":"image/jpeg","bytes":6}
+
+ ✓ lib/content/media.test.ts (8 tests | 1 skipped) 313ms
+stderr | lib/content/shown-words.test.ts > stored lines in the reader's language > reads every disclosure label in every language, and English exactly
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cut` in messages for locale `de-DE`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cut` in messages for locale `de-DE`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cut` in messages for locale `es-ES`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cut` in messages for locale `es-ES`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cut` in messages for locale `fr-FR`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cut` in messages for locale `fr-FR`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cut` in messages for locale `ru-RU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cut` in messages for locale `ru-RU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cut` in messages for locale `zh-Hans`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cut` in messages for locale `zh-Hans`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `de-DE`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `de-DE`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `es-ES`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `es-ES`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `fr-FR`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `fr-FR`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `ru-RU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `ru-RU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `zh-Hans`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:85:17)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `zh-Hans`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `de-DE`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:89:43)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `de-DE`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `es-ES`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:89:43)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `es-ES`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `fr-FR`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:89:43)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `fr-FR`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `ru-RU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:89:43)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `ru-RU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `content.stored.label.cutAi` in messages for locale `zh-Hans`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at tr (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/server-tr.ts:60:27)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:56
+    at readStored (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/stored.ts:174:10)
+    at say (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:84:5)
+    at disclosureWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.ts:89:43)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/shown-words.test.ts:70:22
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `content.stored.label.cutAi` in messages for locale `zh-Hans`.'
+}
+
+ ✓ lib/content/shown-words.test.ts (13 tests) 55ms
+stdout | lib/content/old-label.test.ts
+{"event":"execution_connected","account_id":"3d791d0b-9ea5-4968-8d7d-1a63e55f4ab6","provider":"instagram_service","connection_id":"53eaeeec-5036-4edb-bbf5-636e46ffcaaf"}
+
+ ✓ lib/content/old-label.test.ts (3 tests) 409ms
+ ✓ lib/clips/document.test.ts (8 tests) 21ms
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"execution_connected","account_id":"94acc331-589e-4748-a242-34cac6cf3887","provider":"instagram_service","connection_id":"f54b796a-1233-4ed2-966f-f0b23ec41975"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"content_media_attached","profile_id":"5e38a8cf-8a46-4c49-9a44-20b353086168","item_id":"0b35b7c4-29d7-494d-9df7-e6571ea78e21","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"content_media_placed","profile_id":"5e38a8cf-8a46-4c49-9a44-20b353086168","item_id":"0b35b7c4-29d7-494d-9df7-e6571ea78e21","source_item_id":"1d093b35-a778-41ae-a0c2-6b576eba7cc0","origin":"edited_ai","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"footage_rendered","account_id":"94acc331-589e-4748-a242-34cac6cf3887","render_id":"328d0b58-0eb6-4676-b8c1-7c5be0a3a9c6","item_id":"0b35b7c4-29d7-494d-9df7-e6571ea78e21","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"execution_connected","account_id":"7fc388ad-c394-45b1-8c33-866c64bc277e","provider":"instagram_service","connection_id":"52365caa-6cbd-40bd-bcdc-4ff2c6c3b542"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"content_media_attached","profile_id":"423396c2-05e3-46de-9970-5d5f9c5371a1","item_id":"714e0095-61b1-4832-958b-05e2366f3446","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"content_media_placed","profile_id":"423396c2-05e3-46de-9970-5d5f9c5371a1","item_id":"714e0095-61b1-4832-958b-05e2366f3446","source_item_id":"83d3f872-8dd5-475d-b97c-67002edfb0e2","origin":"edited_ai","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"footage_rendered","account_id":"7fc388ad-c394-45b1-8c33-866c64bc277e","render_id":"22ea5479-b301-4ea3-8404-c413872dc557","item_id":"714e0095-61b1-4832-958b-05e2366f3446","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"execution_connected","account_id":"14a47979-5316-48a0-b02d-498b5d600ed2","provider":"instagram_service","connection_id":"41290a29-7cc0-4a9a-80c6-6cdbccbbab19"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"content_media_attached","profile_id":"b05f09bf-fe7e-48e1-b543-c5a00ef6962f","item_id":"9d117feb-7087-4a03-88c7-459cc10d3486","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"content_media_placed","profile_id":"b05f09bf-fe7e-48e1-b543-c5a00ef6962f","item_id":"9d117feb-7087-4a03-88c7-459cc10d3486","source_item_id":"c75f34b9-af95-411e-b842-28881d299035","origin":"footage","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"footage_rendered","account_id":"14a47979-5316-48a0-b02d-498b5d600ed2","render_id":"ce107b03-5d7f-45e8-bd15-a7752f0dea03","item_id":"9d117feb-7087-4a03-88c7-459cc10d3486","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+ ✓ lib/content/ai-clip-approval.test.ts (3 tests) 697ms
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"execution_connected","account_id":"62ed31ea-9a9f-4533-8849-9b3abe8216e7","provider":"instagram_service","connection_id":"3c17ab0b-e482-47cb-a9f5-6fd182ce8080"}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"content_media_attached","profile_id":"97851117-1fec-4e3d-aaae-dc3540261399","item_id":"660b006d-cc8f-4eb4-abf2-4660b56ba935","store":"memory","content_type":"video/mp4","bytes":64}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"content_media_placed","profile_id":"97851117-1fec-4e3d-aaae-dc3540261399","item_id":"660b006d-cc8f-4eb4-abf2-4660b56ba935","source_item_id":"660b006d-cc8f-4eb4-abf2-4660b56ba935","origin":"footage","created":false}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"clip_finish_placed","profile_id":"97851117-1fec-4e3d-aaae-dc3540261399","project_id":"ebf11c26-db5d-4a59-a693-94b78d4a1825","item_id":"660b006d-cc8f-4eb4-abf2-4660b56ba935","new_draft":true,"ai":false,"seconds":4,"bytes":64,"duration_ms":121}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"execution_connected","account_id":"9e16b00d-62c7-43de-85b0-f5d6dc8d3517","provider":"instagram_service","connection_id":"c97923bd-b7d8-4f3c-ae3d-ed82efb6df8e"}
+
+stderr | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"clip_finish_limits_unread","profile_id":"43855a43-636c-41e3-a994-eabdf1917617","error_name":"Error","error_message":"the model is away"}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"content_media_attached","profile_id":"43855a43-636c-41e3-a994-eabdf1917617","item_id":"4e5e97c3-a73d-461c-af34-709e48248f63","store":"memory","content_type":"video/mp4","bytes":64}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"content_media_placed","profile_id":"43855a43-636c-41e3-a994-eabdf1917617","item_id":"4e5e97c3-a73d-461c-af34-709e48248f63","source_item_id":"4e5e97c3-a73d-461c-af34-709e48248f63","origin":"footage","created":false}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"clip_finish_placed","profile_id":"43855a43-636c-41e3-a994-eabdf1917617","project_id":"df36019d-a633-4fa4-9f16-abc94db1fa3a","item_id":"4e5e97c3-a73d-461c-af34-709e48248f63","new_draft":true,"ai":false,"seconds":4,"bytes":64,"duration_ms":71}
+
+ ✓ lib/clips/finish-place.test.ts (2 tests) 536ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 4ms
+ ✓ lib/clips/tools.test.ts (1 test) 11ms
+
+ Test Files  17 passed (17)
+      Tests  240 passed | 24 skipped (264)
+   Start at  11:35:02
+   Duration  78.51s (transform 8.84s, setup 0ms, import 30.10s, tests 45.95s, environment 1ms)
+
