@@ -42,6 +42,7 @@ import {
   sessionDRealWritesOn,
   postingServiceEnv,
   postingServiceOpenToEveryone,
+  postingServiceWebhookSecret,
   tiktokAdsMissing,
   tiktokAuditStatus,
   tiktokPostingEnv,
@@ -58,6 +59,7 @@ import {
   languagesInReview,
 } from "../i18n/locales";
 import { sendingMode } from "../purchasing/po";
+import type { SocialFacts } from "./social-facts";
 
 export type ReadinessStatus = "ready" | "missing" | "check" | "off";
 
@@ -125,6 +127,8 @@ export interface ReadinessFacts {
   posting_run?: { minutes_ago: number | null } | null;
   /** What the posting service last refused for ScaleX's own side, newest first (lib/posting-service/team.ts). */
   posting_trouble?: { trouble: "billing" | "key"; days_ago: number }[] | null;
+  /** Reading and answering through the posting service, in counts and minutes (./social-facts). */
+  social?: SocialFacts | null;
   /** The multi-market spec's Hungary gates; absent when the database couldn't say. */
   hungary?: {
     /** NAV guide screenshots still missing, by file name. */
@@ -156,11 +160,14 @@ export const GOOGLE_ADS_CALLBACK_PATH = "/api/connections/google-ads/callback";
 export const GOOGLE_DATA_CALLBACK_PATH = "/api/connections/google-data/callback";
 export const TIKTOK_POSTING_CALLBACK_PATH = "/api/connections/tiktok-posting/callback";
 export const TIKTOK_ADS_CALLBACK_PATH = "/api/connections/tiktok/callback";
+/** Where the posting service sends what people write (TASKS-TEDI 190). */
+export const SOCIAL_INBOUND_PATH = "/api/social/inbound";
 
 /** Resend's sandbox sender: delivers only to the Resend account's own owner. */
 export const RESEND_DEFAULT_FROM = "onboarding@resend.dev";
 
 const LINKS = {
+  githubActions: { label: "GitHub → Actions → Social sweep", href: "https://github.com/" },
   resendKeys: { label: "Resend → API keys", href: "https://resend.com/api-keys" },
   resendDomains: { label: "Resend → Domains", href: "https://resend.com/domains" },
   resendWebhooks: { label: "Resend → Webhooks", href: "https://resend.com/webhooks" },
@@ -1855,6 +1862,118 @@ function tiktokPostingGroup(env: ReadinessEnv): ReadinessGroup {
 const CARD_BEFORE_THIRD =
   "Two connected accounts are free there, counted over every business together: it needs a payment card before a third.";
 
+/** The service's own allowances (specs/posting-service-v1.md, F22 and F47). */
+const COMMENT_CALLS_AN_HOUR = 1_800;
+const FREE_MESSAGES_A_MONTH = 10_000;
+const NEAR = 0.8;
+/** How soon the hourly check of comments and messages is late, and the daily reading of the accounts. */
+export const SWEEP_LATE_MINUTES = 3 * 60;
+export const READ_LATE_MINUTES = 30 * 60;
+/** What the webhook has to send; the rest is answered and left alone. */
+export const SOCIAL_EVENTS =
+  "message.received, message.sent, message.edited, message.deleted, message.failed, comment.received, comment.updated, comment.deleted, account.disconnected, account.permissions_changed";
+
+const some = (n: number, unit: string): string => `${n} ${unit}${n === 1 ? "" : "s"} ago`;
+const ago = (minutes: number): string =>
+  minutes < 60
+    ? some(minutes, "minute")
+    : minutes < 48 * 60
+      ? some(Math.floor(minutes / 60), "hour")
+      : some(Math.floor(minutes / (24 * 60)), "day");
+
+/** TASKS-TEDI 191: what is read and answered there, and what it will cost. Counts only. */
+function socialItems(env: ReadinessEnv, facts: ReadinessFacts): ReadinessItem[] {
+  if (postingServiceEnv(env) === null) return [];
+  const link = LINKS.postingService;
+  const origin = appOrigin(env.APP_URL)?.origin ?? null;
+  const secret = postingServiceWebhookSecret(env) !== null;
+  const webhook: ReadinessItem = {
+    ...item(
+      "ZERNIO_WEBHOOK_SECRET",
+      secret ? "ready" : "check",
+      secret
+        ? "It is set: comments and messages arrive within seconds, and the hourly check finds what was missed."
+        : `It isn't set, so comments and messages are only read by the hourly check, and can be an hour or more late. In Zernio, make a webhook to the address below with these events: ${SOCIAL_EVENTS}. Put its secret here. A limited key also needs its engagement, messages and contacts groups on.`,
+      link,
+    ),
+    ...(origin === null ? {} : { paste: [`${origin}${SOCIAL_INBOUND_PATH}`] }),
+  };
+  const s = facts.social ?? null;
+  if (s === null) {
+    return [
+      webhook,
+      item("comments and messages", "check", "I couldn't read how they are coming in.", link),
+    ];
+  }
+  if (s.accounts === 0) {
+    return [
+      webhook,
+      item(
+        "comments and messages",
+        "off",
+        "No account is connected yet, so nothing is read.",
+        null,
+      ),
+    ];
+  }
+  const late = (minutes: number | null, limit: number) => minutes === null || minutes > limit;
+  const sweep_late = late(s.sweep_minutes, SWEEP_LATE_MINUTES);
+  const read_late = late(s.read_minutes, READ_LATE_MINUTES);
+  const when = (minutes: number | null) => (minutes === null ? "never" : ago(minutes));
+  const share = (used: number, of: number): ReadinessStatus =>
+    used >= of * NEAR ? "check" : "ready";
+  return [
+    webhook,
+    s.inbox_accounts === 0
+      ? item(
+          "comments and messages",
+          "off",
+          "No connected account gave its comments or messages, so there is nothing to check hourly.",
+          null,
+        )
+      : item(
+          "comments and messages",
+          sweep_late || s.sweep_behind > 0 ? "check" : "ready",
+          `Last hourly check: ${when(s.sweep_minutes)}. Last one sent by Zernio: ${when(s.event_minutes)}. ${
+            sweep_late
+              ? "The hourly check is late: look at the Social sweep workflow on GitHub."
+              : s.sweep_behind > 0
+                ? `The hourly check runs on time, but connected accounts it couldn't check for hours: ${s.sweep_behind}. Look for social_sweep in the log.`
+                : "The hourly check runs on time."
+          }`,
+          LINKS.githubActions,
+        ),
+    item(
+      "daily read of the accounts",
+      read_late || s.read_behind > 0 ? "check" : "ready",
+      `The daily run for posts, figures and followers last ended: ${when(s.read_minutes)}. Connected accounts not read for over a day: ${s.read_behind}. Accounts with older posts still to read: ${s.history_open}.`,
+      null,
+    ),
+    item(
+      "accounts at Zernio",
+      s.accounts >= 2 ? "check" : "ready",
+      `Connected: ${s.accounts}, over every business. ${
+        s.accounts >= 3
+          ? "From the third on each costs money there every month."
+          : "Two are free; a third is refused until Zernio has a payment card."
+      } Accounts that kept comments or messages back: ${s.less_given}. Waiting for a new sign-in, so not read: ${s.waiting}.`,
+      link,
+    ),
+    item(
+      "comment calls this hour",
+      share(s.comment_calls, COMMENT_CALLS_AN_HOUR),
+      `Used: ${s.comment_calls} of ${COMMENT_CALLS_AN_HOUR}, shared by every business. Past it comments are read in the next hour.`,
+      link,
+    ),
+    item(
+      "messages sent this month",
+      share(s.messages_sent, FREE_MESSAGES_A_MONTH),
+      `Sent from ScaleX: ${s.messages_sent} of ${FREE_MESSAGES_A_MONTH} free ones; erased ones aren't counted. Without a payment card Zernio refuses the next one.`,
+      link,
+    ),
+  ];
+}
+
 /** TASKS-TEDI 144: Instagram, a Page and TikTok without an app of the business's or ScaleX's own. */
 function postingServiceGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup {
   const name = "ZERNIO_API_KEY";
@@ -1893,6 +2012,7 @@ function postingServiceGroup(env: ReadinessEnv, facts: ReadinessFacts): Readines
           LINKS.postingService,
         );
       }),
+      ...socialItems(env, facts),
     ],
   };
 }

@@ -1,13 +1,75 @@
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../../lib/i18n/locales";
+import { trFor } from "../../lib/i18n/server-tr";
+import { hiddenSeenBy } from "../../lib/support-desk/social-rules";
 import {
+  answerByWords,
   clusterBars,
   conversationWord,
+  hideWhoWords,
+  inboxKind,
+  kindsThere,
+  socialWord,
   standingSegs,
   supportHeadline,
+  ticketLine,
+  toCopy,
   waitingBars,
   waitingTitle,
+  webLink,
   whenShort,
+  wroteSince,
 } from "./support-view";
+
+describe("hiding a comment (TASKS-TEDI 190)", () => {
+  it("the screen says before the press what the proposal says after it", () => {
+    for (const p of ["instagram", "facebook", "tiktok"] as const) {
+      expect(hideWhoWords(p)).toBe(hiddenSeenBy(p));
+    }
+  });
+
+  it("names the writer's friends on Facebook and nowhere else, in every language", () => {
+    for (const locale of LOCALES) {
+      const tr = trFor(locale, "support");
+      expect(hideWhoWords("facebook", tr), locale).not.toBe(hideWhoWords("instagram", tr));
+      expect(hideWhoWords("tiktok", tr), locale).toBe(hideWhoWords("instagram", tr));
+      expect(hideWhoWords("facebook", tr), locale).toMatch(
+        /friends|Freunde|amigos|amis|ismerősei|друзья|好友/,
+      );
+      expect(hideWhoWords("instagram", tr), locale).not.toMatch(
+        /friends|Freunde|amigos|amis|ismerősei|друзья|好友/,
+      );
+    }
+  });
+});
+
+describe("they wrote again (TASKS-TEDI 190)", () => {
+  const lines = [
+    { id: "a", at: "2027-01-02T09:00:00Z" },
+    { id: "b", at: "2027-01-02T10:00:00Z" },
+  ];
+  const reply = (status: "drafted" | "approved" | "sent", seen_id: string | null) => ({
+    status,
+    seen_id,
+    created_at: "2027-01-02T09:30:00Z",
+  });
+  const last = (id: string, at: string) => ({ last_in_id: id, last_in_at: at, lines });
+
+  it("after a draft, and after the yes to an answer that hasn't gone", () => {
+    expect(wroteSince(reply("drafted", null), last("b", lines[1]!.at))).toBe(true);
+    expect(wroteSince(reply("approved", "a"), last("b", lines[1]!.at))).toBe(true);
+  });
+
+  it("not when the answer is to their newest, when they took one back, or once it is sent", () => {
+    expect(wroteSince(reply("drafted", null), last("a", lines[0]!.at))).toBe(false);
+    expect(wroteSince(reply("approved", "b"), last("b", lines[1]!.at))).toBe(false);
+    expect(wroteSince(reply("approved", "b"), last("a", lines[0]!.at))).toBe(false);
+    expect(wroteSince(reply("sent", "a"), last("b", lines[1]!.at))).toBe(false);
+    expect(wroteSince(reply("approved", "a"), { last_in_id: null, last_in_at: null, lines })).toBe(
+      false,
+    );
+  });
+});
 
 describe("supportHeadline and waitingTitle", () => {
   it("states the rule only when there is something approved to say", () => {
@@ -200,5 +262,59 @@ describe("the tickets, drawn", () => {
       members: ["a", "b", "c"],
     }));
     expect(clusterBars(ten)).toHaveLength(8);
+  });
+});
+
+describe("comments and messages (TASKS-TEDI 190)", () => {
+  const NOON = new Date("2027-01-02T12:00:00");
+  const in_ = (hours: number) => new Date(NOON.getTime() + hours * 3_600_000).toISOString();
+
+  it("says until when an answer may go, and nothing where there is no end or it is over", () => {
+    expect(answerByWords(in_(2), NOON)).toMatch(/14:00/);
+    expect(answerByWords(in_(2), NOON)).not.toMatch(/tomorrow/i);
+    expect(answerByWords(in_(20), NOON)).toMatch(/tomorrow/i);
+    expect(answerByWords(in_(46), NOON)).toMatch(/Monday/);
+    expect(answerByWords(null, NOON)).toBeNull();
+    expect(answerByWords(in_(-1), NOON)).toBeNull();
+    expect(answerByWords("nonsense", NOON)).toBeNull();
+  });
+
+  it("opens web addresses only", () => {
+    expect(webLink("https://posts.test/1")).toBe("https://posts.test/1");
+    for (const bad of ["javascript:alert(1)", "http://posts.test", "data:x", "", null]) {
+      expect(webLink(bad)).toBeNull();
+    }
+  });
+
+  it("copies a drafted answer with its line about AI, and the owner's own without", () => {
+    const s = { kind: "comment", disclosure: "Written with AI assistance." } as const;
+    expect(toCopy(" Yes. ", true, s)).toBe("Yes.\nWritten with AI assistance.");
+    expect(toCopy(" Yes. ", false, s)).toBe("Yes.");
+  });
+
+  it("narrows the list only when there is something to choose", () => {
+    const comment = { channel: "social", social: { platform: "tiktok", kind: "comment" } } as const;
+    const email = { channel: "email", social: null } as const;
+    expect(inboxKind(comment)).toBe("comment");
+    expect(inboxKind(null)).toBe("chat");
+    expect(kindsThere([comment, comment])).toEqual([]);
+    expect(kindsThere([comment, null, email])).toEqual(["chat", "email", "comment"]);
+  });
+
+  it("names the platform on the row, and a person only when they have a name", () => {
+    const base = {
+      channel: "social" as const,
+      status: "open" as const,
+      has_address: false,
+      summary: "",
+      waiting_since: NOON.toISOString(),
+      social: { platform: "facebook" as const, kind: "message" as const },
+    };
+    const line = ticketLine({ ...base, from: null }, NOON, null);
+    expect(line.channel).toBe(socialWord(base.social));
+    expect(line.channel).toContain("Facebook");
+    expect(line.who).not.toBe("");
+    expect(line.what).not.toBe("");
+    expect(ticketLine({ ...base, from: "Anna" }, NOON, null).who).toBe("Anna");
   });
 });

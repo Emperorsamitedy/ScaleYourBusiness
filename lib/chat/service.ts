@@ -948,7 +948,7 @@ async function handleAction(
   const who: ShownFor = { profileId, accountId, role, userId: word.userId, locale };
   const outside = () => (sessionDRealWritesOn() ? [] : [tr("lex.realWritesOff")]);
 
-  // A review reply has no proposal before the press: the words are kept, and posted by it.
+  // A review reply, or an answer to a comment, has no proposal before the press: it is kept, and the press sends it.
   if (run.reply) {
     const kept = await readyToShow(
       {
@@ -962,7 +962,8 @@ async function handleAction(
       seams.show,
     );
     if (kept === null) {
-      const text = cite(tr("lex.shown.reviewOnScreen", { screen })) + quote(shown);
+      const where = "reply_id" in run.reply ? "lex.do.socialOnScreen" : "lex.shown.reviewOnScreen";
+      const text = cite(tr(where, { screen })) + quote(shown);
       return { reply: await say(profileId, text, 0), proposal_id: null, showing: [] };
     }
     const lines = [tr("lex.shown.wait", { count: 1 }), ...outside()];

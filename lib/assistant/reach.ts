@@ -601,6 +601,18 @@ export const REACH: readonly ReachEntry[] = [
     },
   },
   {
+    // TASKS-TEDI 189: the accounts themselves and the posts the owner made by
+    // hand. What other people wrote there stays under customer_words.
+    id: "own_social",
+    route: "/content",
+    screen: "Posts",
+    read_action: null,
+    load: async ({ profileId, accountId, now }) => {
+      const { ownSocialLines } = await import("../social/figures");
+      return ownSocialLines({ profileId, accountId }, now);
+    },
+  },
+  {
     id: "payments",
     route: "/payments",
     screen: "Payments",

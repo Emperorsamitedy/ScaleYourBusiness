@@ -11,7 +11,7 @@ import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
 import { countryComplianceChanges, countryComplianceMatrix } from "../../db/schema";
 import { PHONE_COUNTRIES_KEY, phoneAnsweringAllowed } from "../phone/countries";
-import { COMPLIANCE_RULES, check } from "./gate";
+import { COMPLIANCE_RULES, answerScope, check } from "./gate";
 import {
   MatrixError,
   countryChanges,
@@ -265,6 +265,59 @@ describe("an external capability needs a live write consent", () => {
       { writeConsent: async () => true },
     );
     expect(verdict).toEqual({ clear: true });
+  });
+
+  it("an answer stands on the platform's own consent, and on the line about answering (rule 13)", async () => {
+    const asked: [string, string | null][] = [];
+    const answer = (op: string, held: boolean) =>
+      check(
+        {
+          ...business(),
+          capability: "service_inbox",
+          consent_capability: "instagram_service",
+          country: "HU",
+          external: true,
+          payload: { op, params: {} },
+        },
+        {
+          writeConsent: async (_account, capability, scope) => {
+            asked.push([capability, scope]);
+            return held;
+          },
+        },
+      );
+    expect((await answer("reply_to_comment", true)).clear).toBe(true);
+    expect((await answer("send_message", false)).clear).toBe(false);
+    expect(asked).toEqual([
+      ["instagram_service", "posting_service.answer_instagram_comments"],
+      ["instagram_service", "posting_service.answer_instagram_messages"],
+    ]);
+    // An op nobody named a line for stands on one nobody can hold.
+    const of = (op: unknown) =>
+      answerScope({
+        ...business(),
+        capability: "service_inbox",
+        consent_capability: "tiktok_service",
+        country: "HU",
+        external: true,
+        payload: { op },
+      });
+    expect(of("like_comment")).toBe("posting_service.answer_tiktok_nothing");
+    expect(of(undefined)).toBe("posting_service.answer_tiktok_nothing");
+  });
+
+  it("nothing changes for a capability with a sign-in of its own", async () => {
+    const asked: [string, string | null][] = [];
+    await check(
+      { ...business(), capability: "meta_ads", country: "HU", external: true },
+      {
+        writeConsent: async (_account, capability, scope) => {
+          asked.push([capability, scope]);
+          return true;
+        },
+      },
+    );
+    expect(asked).toEqual([["meta_ads", null]]);
   });
 
   it("a purchase order's consent is its approval: there is no account to connect", async () => {

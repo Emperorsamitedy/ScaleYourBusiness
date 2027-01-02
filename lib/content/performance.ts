@@ -13,6 +13,10 @@
 // EVIDENCE.min_posts_per_format such posts, a platform at least two such
 // formats, and the weaker format a median above zero (a ratio over nothing
 // is not a ratio); otherwise there is no evidence line at all.
+//
+// The posts the owner made by hand (TASKS-TEDI 189) are a second block, never
+// mixed into the first: settled posts only, compared with each other on
+// today's totals, and the line says whose they are (settledComparison).
 
 import { and, eq, inArray, isNotNull } from "drizzle-orm";
 import { db } from "../../db";
@@ -184,8 +188,83 @@ export async function performanceEvidence(profileId: string): Promise<Performanc
   return candidates[0] ?? null;
 }
 
+export const SETTLED = {
+  /** A post this old gains next to nothing more, so its total of today is its result. */
+  min_age_days: 30,
+  min_posts_per_format: 3,
+  min_posts: 6,
+} as const;
+
+const OWN_WORD = { ...PLATFORM_WORD, tiktok: "TikTok" } as const;
+
+/** Pure: old enough to be compared on its total. */
+export function isSettled(publishedAt: string, now: Date): boolean {
+  return now.getTime() - Date.parse(publishedAt) >= SETTLED.min_age_days * 86_400_000;
+}
+
+export interface SettledPost {
+  platform: keyof typeof OWN_WORD;
+  format: PostFormat;
+  published_at: string;
+  /** To date; null when the platform gave none. */
+  interactions: number | null;
+}
+
+/** What worked among the posts the owner made. Never about a post of ScaleX's. */
+export interface OwnEvidence {
+  line: string;
+  platform: keyof typeof OWN_WORD;
+  metric: "content.interactions.daily";
+  formats: FormatStat[];
+  ratio: number | null;
+  arithmetic: string;
+}
+
+/**
+ * Pure: formats compared among settled posts of one platform, on their totals:
+ * the platform with the most such posts that has a comparison. Null with fewer
+ * than SETTLED.min_posts in all or min_posts_per_format of a format.
+ */
+export function settledComparison(posts: readonly SettledPost[], now: Date): OwnEvidence | null {
+  const found: { posts: number; evidence: OwnEvidence }[] = [];
+  for (const platform of ["instagram", "facebook", "tiktok"] as const) {
+    const values = new Map<PostFormat, number[]>();
+    for (const p of posts) {
+      if (p.platform !== platform || p.interactions === null) continue;
+      if (!isSettled(p.published_at, now)) continue;
+      values.set(p.format, [...(values.get(p.format) ?? []), p.interactions]);
+    }
+    const stats: FormatStat[] = [...values]
+      .filter(([, v]) => v.length >= SETTLED.min_posts_per_format)
+      .map(([format, v]) => ({ format, posts: v.length, median: median(v) as number }))
+      .sort((a, b) => b.median - a.median || b.posts - a.posts);
+    const n = stats.reduce((sum, s) => sum + s.posts, 0);
+    const [top, next] = stats;
+    if (!top || !next || n < SETTLED.min_posts || next.median <= 0) continue;
+    const r = top.median / next.median;
+    const better = r >= EVIDENCE.outperform_at;
+    const tail = `a median of ${fig(top.median)} interactions to date, against ${fig(next.median)}`;
+    const a = `${countWord(top.posts)} ${FORMAT_WORD[top.format]}`;
+    const b = `${countWord(next.posts)} ${FORMAT_WORD[next.format]}`;
+    found.push({
+      posts: n,
+      evidence: {
+        line: better
+          ? `Among the posts you made yourself on ${OWN_WORD[platform]}, your ${a} out-performed your ${b} ${ratioWord(r)}: ${tail}.`
+          : `Among the posts you made yourself on ${OWN_WORD[platform]}, your ${a} and your ${b} did about the same: ${tail}.`,
+        platform,
+        metric: "content.interactions.daily",
+        formats: stats,
+        ratio: better ? Math.round(r * 100) / 100 : null,
+        arithmetic: `${fig(top.median)} ÷ ${fig(next.median)} = ${r.toFixed(2)} (medians of interactions to date, posts at least ${SETTLED.min_age_days} days old; ${top.posts} and ${next.posts} posts)`,
+      },
+    });
+  }
+  return found.sort((a, b) => b.posts - a.posts)[0]?.evidence ?? null;
+}
+
 /** The evidence as a scenario assumption, marked measured (the queue shows its basis). */
-export function evidenceAssumption(e: PerformanceEvidence) {
+export function evidenceAssumption(e: Pick<PerformanceEvidence, "line" | "metric" | "arithmetic">) {
   return {
     statement: e.line,
     value: null,

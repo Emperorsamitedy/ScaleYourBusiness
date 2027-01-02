@@ -79,7 +79,7 @@ export interface ActionRunOutcome {
   /** The first half of `after` alone, for emails: written, and stopped there. */
   draft?: (approvedIds: readonly string[]) => Promise<Drafted>;
   /** A review reply written and not posted. It has no proposal before the press. */
-  reply?: { review_id: string; words: string };
+  reply?: { review_id: string; words: string } | { reply_id: string };
   /** A setting already changed on the words, so the page can show it. */
   made?: { slot: string; line: Say };
 }
