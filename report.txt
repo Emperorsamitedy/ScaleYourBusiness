@@ -1,0 +1,23 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+opens, and the clips go in ok [["voice","audio",6,null,null],["video2","video",5,1280,720],["video","video",12,1080,1920],["song","audio",12,null,null],["skin","image",0,1080,1920],["shaky","video",4,1080,1920],["photo2","image",0,1080,1920],["photo","image",0,1080,1920],["moving","video",4,1080,1920],["cut","image",0,900,900]] 38 s
+this browser can write: {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+  this browser can't write h265
+  FAIL shape 21:9 - 1138x480
+  FAIL exact rate 1 Mbps - 0.59 Mbps
+  FAIL exact rate 3 Mbps - 1.58 Mbps
+  FAIL always the same rate - 1.10 Mbps
+  this browser can't do the same quality in every frame
+  this browser has no way hardware
+every export setting ok  975 s
+ALL 81 fine, 4 not, 1048 s
