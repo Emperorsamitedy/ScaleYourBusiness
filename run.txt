@@ -1,0 +1,72 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+opens, and the clips go in ok [["voice","audio",6,null,null],["video2","video",5,1280,720],["video","video",12,1080,1920],["song","audio",12,null,null],["skin","image",0,1080,1920],["shaky","video",4,1080,1920],["photo2","image",0,1080,1920],["photo","image",0,1080,1920],["moving","video",4,1080,1920],["cut","image",0,900,900]] 36 s
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at loop (http://app.localhost:3361/clip-editor/player.js:163:5)
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL marker.add - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL marker.set - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL marker.clear - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL marker.beats - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL mark.in - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL mark.out - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL mark.clear - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL project.shape - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at resize (http://app.localhost:3361/clip-editor/ui.js:731:17)
+    at <anonymous> (http://app.localhost:3361/clip-editor/boot.js:100:3)
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at resize (http://app.localhost:3361/clip-editor/ui.js:731:17)
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at resize (http://app.localhost:3361/clip-editor/ui.js:731:17)
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at resize (http://app.localhost:3361/clip-editor/ui.js:731:17)
+    at <anonymous> (http://app.localhost:3361/clip-editor/boot.js:100:3)
+  PAGE ERROR TypeError: Cannot read properties of undefined (reading 'y')
+    at drawTimeline (http://app.localhost:3361/clip-editor/timeline.js:161:42)
+    at resize (http://app.localhost:3361/clip-editor/ui.js:731:17)
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL source.insert - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL source.over - the server didn't take it: refused This edit couldn't be read, so it wasn't saved. Undo the last step and try again.
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+every command, and what the server kept ok  37 s
+  console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+  FAIL the picture after a reload - [[888820386,138.53,94.93],[1960350289,141.48,62.95],[1574232207,146.46,60.17],[1022016184,98.38,59.56],[785568048,128.89,55.51]] became [[1841337335,138.55,94.92],[668025787,141.48,62.95],[1600190396,146.42,60.14],[333750898,98.39,59.55],[1552735261,128.85,55.39]]
+the whole lot, saved and opened again in a fresh page ok 206411 letters 20 s
+every key, pressed for real ok 69 keys 7 s
+TimeoutError: Navigation timeout of 120000 ms exceeded
+    at new Deferred (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/util/Deferred.ts:72:28)
+    at Function.create (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/util/Deferred.ts:27:12)
+    at new LifecycleWatcher (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/LifecycleWatcher.ts:148:42)
+    at CdpFrame.waitForNavigation (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/Frame.ts:257:21)
+    at CdpFrame.<anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/util/decorators.ts:63:21)
+    at CdpPage.waitForNavigation (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/api/Page.ts:2067:35)
+    at CdpPage.reload (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/puppeteer-core/src/cdp/Page.ts:1284:12)
+    at drive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/states.ts:99:13)
