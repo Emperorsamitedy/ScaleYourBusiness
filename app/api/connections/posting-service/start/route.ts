@@ -1,7 +1,8 @@
 // POST /api/connections/posting-service/start — the sign-in, step 1 (TASKS-TEDI 144).
 //
 // The card's form posts { platform: "instagram" | "facebook" | "tiktok", confirmation,
-// portfolio? }. The signed-in owner must have typed the word on ScaleX's
+// portfolio?, more? }; `more` is "Give more access" on a connection that works.
+// The signed-in owner must have typed the word on ScaleX's
 // screen. Then a single-use cookie, and the browser goes to the sign-in the
 // posting service opened. Every refusal goes back to /connections with a
 // closed code. A GET only leads back to the button.
@@ -32,10 +33,17 @@ function back(
   request: NextRequest,
   platform: ServicePlatform | null,
   reason: PostingServiceReason,
+  /** Asked for more, and nobody has left for the platform yet: what there was is untouched. */
+  more = false,
 ): NextResponse {
   const origin = postingServiceOrigin(postingServiceEnv(), new URL(request.url).origin);
   return NextResponse.redirect(
-    postingServiceReturnUrl(origin, { kind: "failed", platform, reason }),
+    postingServiceReturnUrl(origin, {
+      kind: "failed",
+      platform,
+      reason,
+      ...(more ? { kept: true } : {}),
+    }),
     303,
   );
 }
@@ -53,6 +61,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const form = await request.formData().catch(() => null);
   const asked = form?.get("platform") ?? null;
   const platform = isServicePlatform(asked) ? asked : null;
+  const more = (form?.get("more") ?? null) !== null;
   const access = await resolveAccess();
   const session = access?.session ?? null;
   if (!access || !session) return back(request, platform, "signed_out");
@@ -71,6 +80,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       platform,
       confirmation: form?.get("confirmation") ?? null,
       portfolio: form?.get("portfolio") !== null,
+      more,
       origin,
     });
     const response = leaveFor(url);
@@ -87,6 +97,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         }),
       );
     }
-    return back(request, platform, reason);
+    return back(request, platform, reason, more);
   }
 }

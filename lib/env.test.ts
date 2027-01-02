@@ -6,6 +6,7 @@ import {
   googleDataEnv,
   higgsfieldEnv,
   mediaProviderSetting,
+  postingServiceWebhookSecret,
   pushServiceSetting,
   sessionDRealWritesOn,
   tiktokAdsMissing,
@@ -131,5 +132,15 @@ describe("an env handed in, as /ops hands one (lib/ops/readiness.ts)", () => {
       "TIKTOK_ADS_SECRET",
       "TIKTOK_ADS_REDIRECT_URI",
     ]);
+  });
+});
+
+describe("the posting service's signing secret (TASKS-TEDI 190)", () => {
+  it("is read trimmed, and is null when it isn't set or is empty", () => {
+    expect(postingServiceWebhookSecret({ ZERNIO_WEBHOOK_SECRET: " whsec-test \n" })).toBe(
+      "whsec-test",
+    );
+    expect(postingServiceWebhookSecret({ ZERNIO_WEBHOOK_SECRET: "  " })).toBeNull();
+    expect(postingServiceWebhookSecret({})).toBeNull();
   });
 });

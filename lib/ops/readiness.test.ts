@@ -1023,6 +1023,93 @@ describe("the posting service (TASKS-TEDI 144)", () => {
     expect(find(GOOD, "ZERNIO_API_KEY").says).not.toMatch(/payment card/);
   });
 
+  describe("reading and answering there (TASKS-TEDI 191)", () => {
+    const KEY = { ...GOOD, ZERNIO_API_KEY: "k" };
+    const WELL: NonNullable<ReadinessFacts["social"]> = {
+      accounts: 1,
+      less_given: 0,
+      inbox_accounts: 1,
+      waiting: 0,
+      history_open: 0,
+      event_minutes: 3,
+      sweep_minutes: 40,
+      read_minutes: 600,
+      sweep_behind: 0,
+      read_behind: 0,
+      comment_calls: 12,
+      messages_sent: 4,
+    };
+    const at = (name: string, over: Partial<typeof WELL> = {}, env: ReadinessEnv = KEY) =>
+      launchReadiness(env, { ...FACTS, social: { ...WELL, ...over } })
+        .groups.flatMap((g) => g.items)
+        .find((i) => i.name === name);
+
+    it("says whether the webhook's secret is there, and what to make when it isn't", () => {
+      const without = at("ZERNIO_WEBHOOK_SECRET")!;
+      expect(without.status).toBe("check");
+      expect(without.says).toContain("comment.received");
+      expect(without.paste?.[0]).toMatch(/\/api\/social\/inbound$/);
+      const secret = { ...KEY, ZERNIO_WEBHOOK_SECRET: "whsec_x" };
+      expect(at("ZERNIO_WEBHOOK_SECRET", {}, secret)!.status).toBe("ready");
+      // Without the service there is nothing to say.
+      expect(at("ZERNIO_WEBHOOK_SECRET", {}, GOOD)).toBeUndefined();
+    });
+
+    it("a check that is late is to be looked at; one on time, and one with nothing to check, isn't", () => {
+      expect(at("comments and messages")!.status).toBe("ready");
+      expect(at("comments and messages", { sweep_minutes: 500 })!.status).toBe("check");
+      expect(at("comments and messages", { sweep_minutes: null })!.status).toBe("check");
+      expect(at("comments and messages", { inbox_accounts: 0 })!.status).toBe("off");
+      expect(at("daily read of the accounts")!.status).toBe("ready");
+      expect(at("daily read of the accounts", { read_minutes: 3000 })!.status).toBe("check");
+    });
+
+    it("a run on time that couldn't get to an account isn't called late, and isn't called ready", () => {
+      const sweep = at("comments and messages", { sweep_behind: 2 })!;
+      expect(sweep.status).toBe("check");
+      expect(sweep.says).toContain("runs on time");
+      expect(sweep.says).toContain("for hours: 2");
+      expect(sweep.says).not.toContain("workflow");
+      expect(at("comments and messages", { sweep_minutes: 500 })!.says).toContain("workflow");
+      const read = at("daily read of the accounts", { read_behind: 1 })!;
+      expect(read.status).toBe("check");
+      expect(read.says).toContain("not read for over a day: 1");
+    });
+
+    it("an account that waits for a new sign-in is counted as that, and blames no run", () => {
+      expect(at("accounts at Zernio", { waiting: 1 })!.says).toContain(
+        "Waiting for a new sign-in, so not read: 1.",
+      );
+      expect(at("comments and messages", { waiting: 1 })!.status).toBe("ready");
+      expect(at("daily read of the accounts", { waiting: 1 })!.status).toBe("ready");
+    });
+
+    it("says what is used of each allowance, and warns before it is gone", () => {
+      const calls = at("comment calls this hour", { comment_calls: 1_500 })!;
+      expect(calls.status).toBe("check");
+      expect(calls.says).toContain("1500 of 1800");
+      expect(at("comment calls this hour")!.status).toBe("ready");
+      expect(at("messages sent this month", { messages_sent: 8_000 })!.status).toBe("check");
+      expect(at("messages sent this month")!.status).toBe("ready");
+    });
+
+    it("warns before the third account, which needs a payment card", () => {
+      expect(at("accounts at Zernio")!.status).toBe("ready");
+      const two = at("accounts at Zernio", { accounts: 2, less_given: 1 })!;
+      expect(two.status).toBe("check");
+      expect(two.says).toContain("payment card");
+      expect(two.says).toContain("kept comments or messages back: 1");
+    });
+
+    it("with nothing connected it is off, and facts that couldn't be read are said", () => {
+      expect(at("comments and messages", { accounts: 0 })!.status).toBe("off");
+      const unread = launchReadiness(KEY, { ...FACTS, social: null })
+        .groups.flatMap((g) => g.items)
+        .find((i) => i.name === "comments and messages")!;
+      expect(unread.status).toBe("check");
+    });
+  });
+
   it("what it refused for ScaleX's own side is there until a sign-in works, and nothing otherwise", () => {
     const facts: ReadinessFacts = {
       ...FACTS,
@@ -1146,6 +1233,7 @@ describe("no secret value appears anywhere in the readiness output", () => {
     "GOOGLE_ADS_CLIENT_SECRET",
     "GOOGLE_ADS_DEVELOPER_TOKEN",
     "ZERNIO_API_KEY",
+    "ZERNIO_WEBHOOK_SECRET",
     "TIKTOK_CLIENT_KEY",
     "TIKTOK_CLIENT_SECRET",
     "TIKTOK_ADS_APP_ID",
@@ -1170,6 +1258,7 @@ describe("no secret value appears anywhere in the readiness output", () => {
     STRIPE_SECRET_KEY: "sk_live_",
     STRIPE_WEBHOOK_SECRET: "whsec_",
     RESEND_WEBHOOK_SECRET: "whsec_",
+    ZERNIO_WEBHOOK_SECRET: "whsec_",
     RESEND_EVENTS_WEBHOOK_SECRET: "whsec_",
     RESEND_API_KEY: "re_",
     ANTHROPIC_API_KEY: "sk-ant-",

@@ -46,6 +46,11 @@ const ENTRY_POINTS = [
   "lib/phone/line.ts",
   "lib/phone/settings.ts",
   "lib/phone/twilio.ts",
+  // TASKS-TEDI 190: anyone can comment under a business's post or write to it
+  // on Instagram, Facebook or TikTok; the posting service passes it on.
+  "app/api/social/inbound/route.ts",
+  "lib/support/social-event.ts",
+  "lib/support/social.ts",
 ];
 
 /** Anything under these may never be reached from the support tier. */
@@ -86,6 +91,12 @@ const FORBIDDEN_PREFIXES = [
   // P6-08: the recordings' storage, sealing and deletes. The line asks Twilio
   // to record (after the notice); only the trusted side touches the audio.
   "lib/phone-recording/",
+  // TASKS-TEDI 190: the client that can answer, hide and erase there, and what
+  // reads the connected accounts. Somebody's comment must never reach them.
+  "lib/posting-service/",
+  "lib/social/",
+  "lib/assistant/",
+  "lib/ladder/",
 ];
 
 /**
@@ -242,6 +253,8 @@ describe("P4-08 — rule 21, held by the module graph", () => {
         file.startsWith("lib/support/") ||
         file.startsWith("app/api/support/public/") ||
         file.startsWith("app/api/support/inbound/") ||
+        // TASKS-TEDI 190: signed comments and messages from the posting service.
+        file.startsWith("app/api/social/inbound/") ||
         // P6-02: the phone line, its webhook and its Twilio helpers.
         file.startsWith("lib/phone/") ||
         file.startsWith("app/api/phone/voice/") ||
@@ -323,6 +336,34 @@ describe("P4-08 — rule 21, held by the module graph", () => {
     // An "@/" path that names nothing is a hole in the walk, and fails loudly.
     const hole = new Map([["lib/support/__planted_hole__.ts", 'import "@/lib/no/such/module";\n']]);
     expect(() => walk(["lib/support/__planted_hole__.ts"], hole)).toThrow(/unresolved import/);
+  });
+
+  it("TEDI 190: comments and messages are filed without a cookie, a model or a call to the platforms", () => {
+    const social = walk([
+      "app/api/social/inbound/route.ts",
+      "lib/support/social-event.ts",
+      "lib/support/social.ts",
+    ]);
+    expect(offenders(social.files)).toEqual([]);
+    expect(
+      [...social.files].filter((f) => f.startsWith("lib/llm/") || f.startsWith("lib/posting")),
+    ).toEqual([]);
+    const route = readFileSync(path.resolve(ROOT, "app/api/social/inbound/route.ts"), "utf8");
+    expect(route).not.toMatch(/cookies\(|resolveAccess|matchingSession/);
+    // The signature is checked before a word of it is read as JSON.
+    const checked = route.indexOf("verifyWebhook({");
+    expect(checked).toBeGreaterThan(0);
+    expect(route.indexOf("JSON.parse(")).toBeGreaterThan(checked);
+    expect(route.indexOf("receiveSocialEvent(id")).toBeGreaterThan(route.indexOf("JSON.parse("));
+    // The gate bites: one import of the service's client is caught, however it is written.
+    const planted = new Map([
+      [
+        "lib/support/__planted_social__.ts",
+        'import { postingServiceClient } from "@/lib/posting-service/client";\nexport const c = postingServiceClient;\n',
+      ],
+    ]);
+    const bad = walk(["lib/support/__planted_social__.ts"], planted);
+    expect(offenders(bad.files)).toContain("lib/posting-service/client.ts");
   });
 
   it("I-45d: review phone alerts are sent from the trusted side — the inbound path reaches nothing in lib/push", () => {
