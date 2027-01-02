@@ -1,0 +1,39 @@
+07:45:15   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:45:15   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:45:36 signed in at http://app.localhost:3361/home 159.0.8154.112
+07:45:43   console [.WebGL-0x19fc0674f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:44   console [.WebGL-0x19fc0674f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:44   console [.WebGL-0x19fc0674f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:45   console [.WebGL-0x19fc0674f600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:50   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:45   files not all ready waited 900000 ms for media.length>=18 && media.every(m=>m.refused||m.lost||(m.st
+08:00:47 files ok (901.7s) {"s":901.681,"files":[["bars","ready",12,720,576,"",""],["tri","ready",12,1080,1920,"",""],["cell","ready",12,1080,1920,"",""],["four5","ready",12,1080,1350,"",""],["wide60","ready",10,1920,1080,"",""],["long2","ready",170,720,1280,"",""],["long1","ready",178,1280,720,"",""],["life","ready",12,1080,1920,"",""],["odd2","ready",12,1084,1080,"",""],["odd1","ready",12,854,476,"",""],["silent","ready",12,1080,1920,"",""],["tall60","ready",12,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["flash","ready",100,1080,1920,"",""],["flash","issued",0,null,null,"","Not here yet. It's being sent from another device"]]}
+08:00:48 big ok (1.1s) {"items":135,"tracks":7,"length":90,"bad":[],"bytes":120970}
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:00:48   console Failed to load resource: the server responded with a status of 409 (Conflict)
+08:01:10   console Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)

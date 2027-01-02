@@ -1,0 +1,27 @@
+07:44:35   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:44:35   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:44:56 signed in at http://app.localhost:3361/home 159.0.8154.112
+07:45:02   console [.WebGL-0x252c099a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:02   console [.WebGL-0x252c099a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:02   console [.WebGL-0x252c099a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:45:02   console [.WebGL-0x252c099a4400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+07:45:08   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:08   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:08   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:08   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:45:43 files ok (38.3s) {"s":38.3,"files":[["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+07:45:45 timeline {"top":483.171875,"h":303.828125,"rows":{"t1":[28,21],"v2":[51,32],"v1":[85,50],"a1":[137,29],"s1":[168,24],"m1":[194,32],"lane":[232,78],"need":[null,null]}}
+07:45:46 drag a text that isn't picked by 60 points: moved 2 s, should be 2.109375 scrolled 0
+07:45:48 again, now picked: moved 1.5 should be 1.40625
+07:45:49 pull the end, finger 0 points inside: shorter by 1.03 moved 0 should be 1.05
+07:45:51 pull the end, finger 6 points inside: shorter by 1.17 moved 0 should be 1.05
+07:45:54 pull the end, finger 10 points inside: shorter by 1.5 moved 0 should be 1.05
+07:45:57 pull the end, finger 14 points inside: shorter by 1.53 moved 0 should be 1.05
+07:45:59 pull the end, finger 18 points inside: shorter by 0 moved -1 should be 1.05
+07:46:01 shot moved before the first one [1,1,5]
+07:46:02 pinch out 28.444444444444443 -> 74.66666666666666 project unchanged true undo steps 8 8
+07:46:03 tap a text, open its panel ok (0.9s) [1,["Timeline 67x56 at 0","Clips 62x56 at 67","Sounds 63x56 at 129","Words 62x56 at 191","Captions 69x56 at 253","Shapes 62x56 at 322","Effects 62x56 at 384","Transitions 79x56 at 446","Looks 62x56 at 525","Settings 65x56 at 587","History 62x56 at 652","Colour 62x56 at 714","Mixer 62x56 at 776","Export 62x56 at 838"]]
+07:46:14 fields and the keyboard ok (10.2s) [["Timeline","no sheet"],["Clips",[["libq",453,481,"16px"]]],["Sounds",[["libq",453,481,"16px"]]],["Words",[["libq",453,481,"16px"]]],["Captions",[["libq",453,481,"16px"]]],["Shapes",[["libq",453,481,"16px"]]],["Effects",[["libq",453,481,"16px"]]],["Transitions",[["libq",453,481,"16px"]]],["Looks",[["libq",453,481,"16px"]]],["Settings",[["libq",453,481,"16px"]]],["History",[["libq",453,481,"16px"]]],["Colour",[["libq",453,481,"16px"]]],["Mixer",[["libq",453,481,"16px"]]],["Export",[["libq",453,481,"16px"]]]]
+07:46:15 with the keyboard up ok (0.9s) no field
+07:46:23 play ok (8.9s) {"from":0,"moved":7.89,"wall":8.09,"draws_s":22.9,"whole_pictures_s":22.1,"with_holes":2,"draw_ms":20.2,"draw_ms_95":24.6,"gap_ms_95":55,"gap_max":85.4,"timeline_ms":0.5,"paint_ms":null}
+07:46:31 end {"players":3,"open_videos":3,"videos_made":8,"gpu_mb":[26,1,8,19],"js_mb":51,"sound_mb":20,"errors":[]} [390,390]
