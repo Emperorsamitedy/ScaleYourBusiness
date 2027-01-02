@@ -1,0 +1,6 @@
+Checking formatting...
+[warn] lib/clips/clips.db.test.ts
+[warn] lib/clips/files.ts
+[warn] lib/clips/finish.ts
+[warn] lib/clips/projects.ts
+[warn] Code style issues found in 4 files. Run Prettier with --write to fix.
