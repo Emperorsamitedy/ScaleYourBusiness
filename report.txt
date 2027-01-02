@@ -1,0 +1,21 @@
+08:52:09 signed in at http://app.localhost:3361/home 159.0.8154.58
+08:52:46 files ok (30.6s) {"s":30.641,"files":[["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+08:52:48 timeline {"top":483.171875,"h":303.828125,"rows":{"t1":[28,21],"v2":[51,32],"v1":[85,50],"a1":[137,29],"s1":[168,24],"m1":[194,32],"lane":[232,78],"need":[null,null]}}
+08:52:49 drag a text that isn't picked by 60 points: moved 2 s, should be 2.109375 scrolled 0
+08:52:51 again, now picked: moved 1.5 should be 1.40625
+08:52:52 pull the end, finger 0 points inside: shorter by 1.03 moved 0 should be 1.05
+08:52:55 pull the end, finger 6 points inside: shorter by 1.17 moved 0 should be 1.05
+08:52:57 pull the end, finger 10 points inside: shorter by 1.5 moved 0 should be 1.05
+08:52:59 pull the end, finger 14 points inside: shorter by 1.53 moved 0 should be 1.05
+08:53:01 pull the end, finger 18 points inside: shorter by 0 moved -1 should be 1.05
+08:53:03 shot moved before the first one [1,1,5]
+08:53:04 pinch out 28.444444444444443 -> 74.66666666666666 project unchanged true undo steps 8 8
+08:53:05 tap a text, open its panel ok (0.9s) [1,["Timeline 67x56 at 0","Clips 62x56 at 67","Sounds 63x56 at 129","Words 62x56 at 191","Captions 69x56 at 253","Shapes 62x56 at 322","Effects 62x56 at 384","Transitions 79x56 at 446","Looks 62x56 at 525","Settings 65x56 at 587","History 62x56 at 652","Colour 62x56 at 714","Mixer 62x56 at 776","Export 62x56 at 838"]]
+08:53:06 picture under Timeline {"rows":[396,396,396,396,396,396,396,396,396,396,396,396,293,396,396,396],"frame":[79.078125,320],"canvas":[79.078125,320,270,480],"y":[0,0,0,null,0.2],"t":6.933333333333334}
+08:53:06 picture under Clips {"rows":[396,396,396,396,396,396,396,396,396,396,396,396,293,396,396,396],"frame":[79.078125,320],"canvas":[79.078125,320,270,480],"y":[0,0,0,null,0.2],"t":6.933333333333334}
+08:53:07 picture under Sounds {"rows":[396,396,396,396,396,396,396,396,396,396,396,396,293,396,396,396],"frame":[79.078125,320],"canvas":[79.078125,320,270,480],"y":[0,0,0,null,0.2],"t":6.933333333333334}
+08:53:10   console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+08:53:13 fields and the keyboard ok (8.0s) [["Timeline","no sheet"],["Clips",[["libq",453,481,"16px"]]],["Sounds",[["Search",370,398,"16px"]]],["Words",[["Search",368,396,"16px"]]],["Captions",[["cap-in",350,454,"16px"],["Search",691,719,"16px"]]],["Shapes",[["Search",368,396,"16px"]]],["Effects",[["Search",324,352,"16px"]]],["Transitions",[["Length, number",372,394,"16px"],["Search",462,490,"16px"]]],["Looks",[["Search",324,352,"16px"]]],["Settings",[["txt-in",373,432,"16px"],["Letter size, number",672,694,"16px"],["Letter spacing, number",824,846,"16px"]]],["History",[]],["Mixer","no sheet"]]
+08:53:26 fields under a keyboard of 336 points ok (12.8s) [["Clips",[1,184,212,"in sight"]],["Sounds",[1,101,129,"in sight"]],["Words",[1,99,127,"in sight"]],["Captions",[2,422,450,"in sight"]],["Shapes",[1,99,127,"in sight"]],["Effects",[1,55,83,"in sight"]],["Transitions",[2,193,221,"in sight"]],["Looks",[1,55,83,"in sight"]],["Settings",[24,272,294,"in sight"]]]
+08:53:35 play ok (9.0s) {"from":0,"moved":7.87,"wall":8.15,"draws_s":33.3,"whole_pictures_s":25.9,"with_holes":3,"draw_ms":15.2,"draw_ms_95":23.5,"gap_ms_95":55.1,"gap_max":101.5,"timeline_ms":0,"paint_ms":null}
+08:53:41 end {"players":3,"open_videos":3,"videos_made":12,"gpu_mb":[26,0,1,8,19],"js_mb":55,"sound_mb":20,"errors":[]} [390,390]
