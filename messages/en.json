@@ -8361,6 +8361,14 @@
       "title": "Your own posts",
       "noWords": "A post without words",
       "noFigures": "no figures yet"
+    },
+    "editor": {
+      "open": "Edit in the clip editor",
+      "again": "Edit this video again",
+      "opening": "Opening",
+      "fine": "Cut, words, music and effects, on this device. The finished video comes back here as a draft.",
+      "fineAgain": "Your edit opens where you left it. The new video takes this one's place, still a draft.",
+      "failed": "The editor didn't open. Try again."
     }
   },
   "customers": {
@@ -8939,6 +8947,32 @@
       "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {On the rise} fading {Fading} other {Seen}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Opening",
+      "failed": "The editor didn't open. Try again."
+    },
+    "clips": {
+      "title": "Edit your own clips",
+      "new": "New video",
+      "what": "Cut your clips, add words, music and effects, then put the video on a post.",
+      "unnamed": "Untitled video",
+      "line": "{seconds} s, changed {day}",
+      "note": {
+        "until": "Its clips are kept until {day}. Opening it keeps them for {days} more days.",
+        "soon": "Open it before {day}, or its clips are deleted. The edit itself stays.",
+        "gone": "Its clips were deleted after {days} days. The edit is kept: add the clips again."
+      },
+      "delete": "Delete",
+      "deleteOf": "Delete {name}",
+      "sure": "Delete {name}, with its clips?",
+      "yes": "Yes, delete",
+      "no": "Keep it",
+      "gone": {
+        "title": "This video isn't here",
+        "text": "It was deleted, or it belongs to another business.",
+        "back": "Back to your videos"
+      }
     }
   },
   "site": {
@@ -10429,6 +10463,7 @@
       "clips": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\": about {money} in all; you pick one, because there's no footage for it",
       "clipsPhoto": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\", starting from your photo \"{photo}\": about {money} in all; you pick one, because there's no footage for it",
       "genImage": "Generate an image for \"{title}\" with AI: about {money}, because there's no footage for it",
+      "editedVideo": "Keep the edited video \"{title}\" as a draft",
       "genClip": "Generate a {seconds}-second clip for \"{title}\" with AI: about {money}, because there's no footage for it",
       "firstPosts": "Your first {pieces} posts on your new Page, next week",
       "publish": "Publish \"{title}\" to {platform} on {date} at {time} ({zone})",
@@ -13402,6 +13437,53 @@
       "tooLong": "Keep this answer under {max} characters, the line about AI included.",
       "noContacts": "A public answer can't carry an email address or a phone number. Take them out.",
       "noNames": "A public answer can't name the person. Take the name out."
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "This has to come from ScaleX's own page.",
+      "signIn": "Sign in to use the editor.",
+      "ours": "Something went wrong on our side. Nothing of yours was lost: try again.",
+      "request": "That request couldn't be read. Reload the page and try again.",
+      "business": "Your business already keeps {gb} GB of clips here. Remove some you no longer need first.",
+      "changedMeanwhile": "Somebody saved this project after you opened it. Nothing was overwritten: reload to see the newer one.",
+      "daily": "That is {count} files in one day. Add more tomorrow.",
+      "document": "This edit couldn't be read, so it wasn't saved. Undo the last step and try again.",
+      "documentSize": "This edit has grown too big to save. Split it into two projects.",
+      "expired": "That took longer than half an hour to send. Send it again.",
+      "fileGone": "That file isn't here any more.",
+      "fileInUse": "This clip is on the timeline. Take it off there first.",
+      "fileLimit": "A project can hold {count} files. Remove one first.",
+      "fileSize": "This file is too big: the most is {mb} MB.",
+      "fileUnknown": "The edit uses a file that isn't in this project, so it wasn't saved.",
+      "finishBusy": "This video is being checked already. Wait a moment.",
+      "finishLength": "The video has to be between {min} and {max} seconds long to be posted.",
+      "finishNotVideo": "This isn't a video the platforms take. Export it again from the editor.",
+      "finishSide": "The picture has to be between {min} and {max} pixels on each side.",
+      "finishSize": "The finished video is too big: the most is {mb} MB. Export it at a lower quality.",
+      "itemGone": "That draft isn't here any more.",
+      "itemTaken": "It is already approved to go out, or out, so its video can't change now.",
+      "noUploads": "Sending files isn't set up on this server yet.",
+      "notArrived": "The file hasn't arrived. Send it again.",
+      "notGranted": "What arrived isn't the file you chose. Send it again.",
+      "notReady": "This server can't read videos right now. Your video is safe on your computer: try again later.",
+      "projectGone": "This project isn't here any more.",
+      "projectLimit": "You have {count} projects. Delete one you no longer need first.",
+      "storeFull": "There is no room for more clips in ScaleX right now. We have been told: try again later.",
+      "throughScaleX": "Files go through ScaleX itself on this server.",
+      "type": "ScaleX can't open this kind of file. Use a video, photo or sound from your phone or computer.",
+      "versionGone": "That version isn't kept any more."
+    },
+    "file": {
+      "unreadable": "This file couldn't be opened. It may be damaged, or not what its name says.",
+      "tooLong": "This is longer than {minutes} minutes, the most ScaleX takes. Cut it shorter first.",
+      "tooShort": "This is too short to use.",
+      "tooWide": "The picture is larger than ScaleX takes.",
+      "noPicture": "There is no picture in this file.",
+      "noSound": "There is no sound in this file.",
+      "codec": "This file was made in a way ScaleX can't read.",
+      "stopped": "Reading this stopped every time we tried. Send it again.",
+      "waiting": "Waiting for a server that can read it."
     }
   },
   "contentWords": {

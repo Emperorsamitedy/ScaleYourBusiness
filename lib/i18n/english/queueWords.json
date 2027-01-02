@@ -109,6 +109,7 @@
       "clips": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\": about {money} in all; you pick one, because there's no footage for it",
       "clipsPhoto": "Generate {count} AI video candidates ({seconds} seconds each) for \"{title}\", starting from your photo \"{photo}\": about {money} in all; you pick one, because there's no footage for it",
       "genImage": "Generate an image for \"{title}\" with AI: about {money}, because there's no footage for it",
+      "editedVideo": "Keep the edited video \"{title}\" as a draft",
       "genClip": "Generate a {seconds}-second clip for \"{title}\" with AI: about {money}, because there's no footage for it",
       "firstPosts": "Your first {pieces} posts on your new Page, next week",
       "publish": "Publish \"{title}\" to {platform} on {date} at {time} ({zone})",
