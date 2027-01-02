@@ -1,0 +1,346 @@
+1b03","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":135}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"351a6fbb-83b0-40ad-99ea-9fa7f8651b03","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"351a6fbb-83b0-40ad-99ea-9fa7f8651b03","source_item_id":"351a6fbb-83b0-40ad-99ea-9fa7f8651b03","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"cae410f3-b9ca-4fcd-9856-8984bcabf17f","item_id":"351a6fbb-83b0-40ad-99ea-9fa7f8651b03","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":84}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"be8e2d62-f0c4-468e-a451-2722af4c72b1","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"be8e2d62-f0c4-468e-a451-2722af4c72b1","source_item_id":"be8e2d62-f0c4-468e-a451-2722af4c72b1","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"cae410f3-b9ca-4fcd-9856-8984bcabf17f","item_id":"be8e2d62-f0c4-468e-a451-2722af4c72b1","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":121}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"599d0a29-c60f-445f-b1ba-23e5db88d6ae","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"599d0a29-c60f-445f-b1ba-23e5db88d6ae","source_item_id":"af3addb5-2949-445a-aed0-bc4199b10c71","origin":"footage","created":true}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"965fdfa4-a242-43d0-a38f-63b9c6abd855","item_id":"599d0a29-c60f-445f-b1ba-23e5db88d6ae","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":98}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"72f09f76-19f0-4598-8da7-cfd13c082418","store":"memory","content_type":"video/mp4","bytes":2227675}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"72f09f76-19f0-4598-8da7-cfd13c082418","source_item_id":"72f09f76-19f0-4598-8da7-cfd13c082418","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"f80bc900-47ff-4c3d-a9f3-99636f5526bb","item_id":"72f09f76-19f0-4598-8da7-cfd13c082418","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":102}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","source_item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"902b53ac-27cc-4336-89a9-dd8d7d4ff0ec","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":134}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","store":"memory","content_type":"video/mp4","bytes":2227577}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","source_item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","origin":"generated_video","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"902b53ac-27cc-4336-89a9-dd8d7d4ff0ec","item_id":"137cee9f-43fa-40fc-a38f-25a26bf0b7fb","new_draft":false,"ai":true,"seconds":4,"bytes":2227571,"duration_ms":83}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_attached","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"ae0c9015-49a9-4b0c-8042-25dc766f7eb2","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","item_id":"ae0c9015-49a9-4b0c-8042-25dc766f7eb2","source_item_id":"ae0c9015-49a9-4b0c-8042-25dc766f7eb2","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"clip_finish_placed","profile_id":"d78888cc-6961-4290-8775-525f407cd6f8","project_id":"890f796c-571f-4281-b638-9decdc230d42","item_id":"ae0c9015-49a9-4b0c-8042-25dc766f7eb2","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":159}
+
+ ✓ lib/clips/real.test.ts (22 tests) 23535ms
+     ✓ a tall phone clip: two copies, a strip, peaks and movement, and nothing private  5884ms
+     ✓ the small copy has a whole picture at least every ten frames  717ms
+     ✓ a wide one stays wide, and without sound says so  1100ms
+     ✓ a silent sound track counts as no sound  337ms
+     ✓ one filmed on its side comes out upright  531ms
+     ✓ bright phone film comes out in normal colours, and as H.264  532ms
+     ✓ an uneven frame rate becomes a steady thirty, and the length stays  567ms
+     ✓ a clip longer than a piece is joined without a gap  1802ms
+     ✓ a reading cut short goes on from its pieces, and the try isn't counted  3012ms
+     ✓ what isn't a clip is refused with a reason, and its bytes go  454ms
+     ✓ the store being away costs a try, and the next one is fine  488ms
+     ✓ music becomes one clean copy with its peaks  594ms
+     ✓ what the browser records (WebM, no length written) is read like any other  1852ms
+     ✓ a photo is made upright and no bigger than 4096, and a see-through one stays so  708ms
+     ✓ a clip a machine made is known for it  575ms
+     ✓ with no item, lands on a new draft; the next one replaces it there  433ms
+     ✓ from a filming list, lands as its video; on a post that is out, not at all  309ms
+     ✓ with a clip made by AI in it, is labelled so; with one only in the library, not  304ms
+     ✓ that isn't one, or that nobody would post, is refused and leaves storage  2473ms
+stdout | lib/clips/lex/turn.db.test.ts > a request > goes round until Lex is done, and every turn is kept as it was said
+{"at":"2027-01-02T08:50:13.629Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > goes round until Lex is done, and every turn is kept as it was said
+{"at":"2027-01-02T08:50:13.657Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > can't be changed afterwards, not even by us
+{"at":"2027-01-02T08:50:13.701Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > holds what was asked and answered before, in words
+{"at":"2027-01-02T08:50:13.778Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > holds what was asked and answered before, in words
+{"at":"2027-01-02T08:50:13.799Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > needs words, and there is one at a time
+{"at":"2027-01-02T08:50:13.857Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is answers to the calls that are open, and nothing else
+{"at":"2027-01-02T08:50:13.877Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is never in a talk that is over, or isn't there
+{"at":"2027-01-02T08:50:13.924Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":3,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is never in another business's project, or another project's talk
+{"at":"2027-01-02T08:50:13.977Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > an order in a clip's name reaches the model inside the mark only
+{"at":"2027-01-02T08:50:14.019Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > an order in a clip's name reaches the model inside the mark only
+{"at":"2027-01-02T08:50:14.036Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > of last month doesn't count, nor of another business
+{"at":"2027-01-02T08:50:14.082Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":3,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > is held while the model answers, and the answer is no longer than what is held
+{"at":"2027-01-02T08:50:14.120Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > and turns run out: the request ends, and says so
+{"at":"2027-01-02T08:50:14.144Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > of a call whose function died stays counted, also after the talk was taken over
+{"at":"2027-01-02T08:50:14.233Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > of a call whose function died stays counted, also after the talk was taken over
+{"at":"2027-01-02T08:50:14.257Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > of a stopped request that is still ending counts against its project
+{"at":"2027-01-02T08:50:14.304Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":13,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > comes to what went in when nothing came back
+{"at":"2027-01-02T08:50:14.346Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":20000,"cache_read_input_tokens":0,"cost_eur":0.046000000000000006}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > comes to all of it after an error nobody foresaw
+{"at":"2027-01-02T08:50:14.356Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":0,"output_tokens":9000,"cache_creation_input_tokens":20000,"cache_read_input_tokens":0,"cost_eur":0.12880000000000003}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > is asked for before every call: the plan's allowance can run out in the middle
+{"at":"2027-01-02T08:50:14.376Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money that is held > stays counted for everybody when the project is deleted, and goes after two months
+{"at":"2027-01-02T08:50:14.403Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a declined request ends in plain words, is paid for, and runs nothing
+{"at":"2027-01-02T08:50:14.440Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a declined request ends in plain words, is paid for, and runs nothing
+{"event":"llm_refusal","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","workload":"clip_edit","model":"claude-sonnet-5-6","category":"cyber"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that broke its shape is thrown away and asked for once more
+{"at":"2027-01-02T08:50:14.471Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that broke its shape is thrown away and asked for once more
+{"at":"2027-01-02T08:50:14.477Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"at":"2027-01-02T08:50:14.503Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"at":"2027-01-02T08:50:14.510Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"event":"clip_lex_error","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","error_name":"Error","error_message":"no whole answer in the time there was"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer cut off by its length runs no call of it
+{"at":"2027-01-02T08:50:14.533Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"at":"2027-01-02T08:50:14.558Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":10,"output_tokens":400,"cache_creation_input_tokens":0,"cache_read_input_tokens":9000,"cost_eur":0.0045264}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"event":"clip_lex_error","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","error_name":"CutCall","error_message":"the answer broke off"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"at":"2027-01-02T08:50:14.576Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that was whole but never arrived is said again, not asked again
+{"at":"2027-01-02T08:50:14.595Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that was whole but never arrived is said again, not asked again
+{"at":"2027-01-02T08:50:14.616Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop, while the model answers, keeps nothing of that answer
+{"at":"2027-01-02T08:50:14.642Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":3,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop, while the model answers, keeps nothing of that answer
+{"at":"2027-01-02T08:50:14.658Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop reaches a call that is still running
+{"at":"2027-01-02T08:50:16.686Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2009,"input_tokens":10,"output_tokens":400,"cache_creation_input_tokens":0,"cache_read_input_tokens":9000,"cost_eur":0.0045264}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a turn that runs out of time ends itself, is paid for, and can be asked again
+{"at":"2027-01-02T08:50:16.747Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":41,"input_tokens":10,"output_tokens":400,"cache_creation_input_tokens":0,"cache_read_input_tokens":9000,"cost_eur":0.0045264}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a turn that runs out of time ends itself, is paid for, and can be asked again
+{"event":"clip_lex_error","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","error_name":"CutCall","error_message":"stopped"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a turn that runs out of time ends itself, is paid for, and can be asked again
+{"at":"2027-01-02T08:50:16.760Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer with nothing in it ends the request, and is never sent back
+{"at":"2027-01-02T08:50:16.778Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer with nothing in it ends the request, and is never sent back
+{"at":"2027-01-02T08:50:16.798Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a talk from before ScaleX was renewed isn't gone on with
+{"at":"2027-01-02T08:50:16.828Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > isn't asked after a small change
+{"at":"2027-01-02T08:50:16.863Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > isn't asked after a small change
+{"at":"2027-01-02T08:50:16.875Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:50:16.895Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:50:16.915Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:50:16.925Z","event":"llm_call","workload":"clip_check","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:16.947Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:16.964Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:16.973Z","event":"llm_call","workload":"clip_check","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:16.989Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":3,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:17.003Z","event":"llm_call","workload":"clip_check","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:50:17.012Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"at":"2027-01-02T08:50:17.041Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"at":"2027-01-02T08:50:17.053Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"at":"2027-01-02T08:50:17.080Z","event":"llm_call","workload":"clip_check","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":0,"output_tokens":5000,"cache_creation_input_tokens":1010,"cache_read_input_tokens":0,"cost_eur":0.048323000000000005}
+
+stderr | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"event":"clip_lex_error","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","error_name":"Error","error_message":"away"}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > are made once, by Haiku, and kept
+{"at":"2027-01-02T08:50:17.112Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > one that fails is left out, and the others stay
+{"at":"2027-01-02T08:50:17.155Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stderr | lib/clips/lex/turn.db.test.ts > the cards of the clips > one that fails is left out, and the others stay
+{"event":"llm_refusal","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","workload":"clip_cards","model":"claude-haiku-5-5","category":"unspecified"}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > one that fails is left out, and the others stay
+{"at":"2027-01-02T08:50:17.160Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > are paid for like every call, also one that failed, and count for the project
+{"at":"2027-01-02T08:50:17.190Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > are paid for like every call, also one that failed, and count for the project
+{"at":"2027-01-02T08:50:17.195Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":0,"output_tokens":0,"cache_creation_input_tokens":798,"cache_read_input_tokens":0,"cost_eur":0.00009177000000000001}
+
+stderr | lib/clips/lex/turn.db.test.ts > the cards of the clips > are paid for like every call, also one that failed, and count for the project
+{"event":"clip_card_failed","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","error_name":"CutCall","error_message":"the answer broke off"}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > go with their clip
+{"at":"2027-01-02T08:50:17.228Z","event":"llm_call","workload":"clip_cards","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > what is forgotten > a talk 30 days after its last word, and not before
+{"at":"2027-01-02T08:50:17.247Z","event":"llm_call","workload":"clip_edit","account_id":"92e04c91-6ff3-4200-b96e-2a24e8dd7a44","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+ ✓ lib/clips/lex/turn.db.test.ts (46 tests) 3944ms
+     ✓ Stop reaches a call that is still running  2030ms
+ ✓ lib/clip-editor/lex-edit.test.ts (50 tests) 2331ms
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+ ✓ lib/clips/clips.db.test.ts (25 tests) 1590ms
+ ✓ lib/clips/lex/lex.test.ts (50 tests) 37ms
+ ✓ lib/clips/rules.test.ts (15 tests) 13ms
+stderr | lib/clip-editor/commands.test.ts > saving and opening again > gives the same project, and the server takes it
+fx.save Error: There are no effects on it
+    at Object.f (fx.js:4380:26)
+    at run (core.js:523:14)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts:226:23)
+    at press (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:29:9)
+    at fill (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:152:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:156:5
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+
+ ✓ lib/clip-editor/commands.test.ts (12 tests) 590ms
+ ✓ app/api/clips/clips.test.ts (5 tests) 486ms
+ ✓ lib/clips/document.test.ts (8 tests) 29ms
+ ✓ lib/clip-editor/lex-tools.test.ts (7 tests) 129ms
+ ✓ lib/clips/lex/model.test.ts (7 tests) 3138ms
+     ✓ that found the API too busy is asked once more, not five times  3008ms
+stdout | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"at":"2027-01-02T08:50:34.209Z","event":"llm_call","workload":"clip_edit","account_id":"411e92c9-54c9-49b5-8b15-a15a1e1621ba","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"at":"2027-01-02T08:50:34.239Z","event":"llm_call","workload":"clip_edit","account_id":"411e92c9-54c9-49b5-8b15-a15a1e1621ba","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"event":"llm_refusal","account_id":"411e92c9-54c9-49b5-8b15-a15a1e1621ba","workload":"clip_edit","model":"claude-sonnet-5-6","category":"unspecified"}
+
+ ✓ app/api/clips/[id]/lex/lex.test.ts (7 tests) 302ms
+ ✓ lib/clip-editor/words.test.ts (8 tests) 3223ms
+     ✓ holds every text the editor can show, and none it no longer does  1768ms
+     ✓ on any panel, menu or list, with anything picked  1411ms
+ ✓ lib/clip-editor/page.test.ts (7 tests) 10ms
+ ✓ lib/clips/craft.test.ts (10 tests) 8ms
+ ✓ app/privacy/page.test.ts (10 tests) 18ms
+ ✓ lib/chat/edit-clips.test.ts (3 tests) 247ms
+
+ Test Files  17 passed (17)
+      Tests  292 passed (292)
+   Start at  08:49:38
+   Duration  62.84s (transform 6.92s, setup 0ms, import 20.44s, tests 39.63s, environment 2ms)
+
