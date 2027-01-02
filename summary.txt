@@ -1,0 +1,48 @@
+8fbca184855b93701d20d40a938f3d1714cfbf5c
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  3 failed | 3 passed (6)
+      Tests  6 failed | 68 passed (74)
+=== tests
+4: ❯ lib/clip-editor/store.test.ts (13 tests | 2 failed) 900ms
+20:fx.save Error: There are no effects on it
+33: ❯ lib/clip-editor/words.test.ts (14 tests | 3 failed) 6409ms
+48: ❯ lib/clip-editor/export.test.ts (7 tests | 1 failed) 513ms
+60: FAIL  lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared, until the person leaves them out
+61:AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/
+63:- Expected:
+66:+ Received:
+69: ❯ lib/clip-editor/export.test.ts:55:20
+79: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here, goes on to the next one, and takes another try
+80:TypeError: Cannot read properties of undefined (reading 'html')
+81: ❯ evalmachine.<anonymous>:1:14
+82: ❯ Object.run lib/clip-editor/stage.ts:319:23
+89: ❯ lib/clip-editor/store.test.ts:263:18
+93: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used
+94:TypeError: Cannot read properties of undefined (reading 'html')
+95: ❯ evalmachine.<anonymous>:1:14
+96: ❯ Object.run lib/clip-editor/stage.ts:319:23
+103: ❯ lib/clip-editor/store.test.ts:278:18
+107: FAIL  lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed, on the video and on the cards of a finished file
+108:AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'
+113: ❯ lib/clip-editor/words.test.ts:112:40
+123: FAIL  lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library, and an example becomes a word once, when it is put in
+124:TypeError: Cannot read properties of undefined (reading 'html')
+125: ❯ evalmachine.<anonymous>:1:14
+126: ❯ Object.run lib/clip-editor/stage.ts:319:23
+133: ❯ lib/clip-editor/words.test.ts:127:18
+137: FAIL  lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page, such as its words
+138:AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/
+140:- Expected:
+143:+ Received:
+2316: ❯ lib/clip-editor/words.test.ts:145:22
+2333:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared%2C until the person leaves them out,line=55,column=20::AssertionError: expected '4|undef
+2335:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here%2C goes on to the next one%2C and takes another try,line=319,column=23::TypeError: Cannot read properties of undefined
+2337:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0
+2339:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed%2C on the video and on the cards of a finished file,line=112,column=40::AssertionError: expected 'UndoWordsU
+2341:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library%2C and an example becomes a word once%2C when it is put in,line=319,column=23::TypeError: Cannot read properti
+2343:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page%2C such as its words,line=145,column=22::AssertionError: expected 'let sndWhite = null; const sn
