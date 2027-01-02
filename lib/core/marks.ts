@@ -15,6 +15,9 @@ const PREFIX = "mark:";
 
 /** When the run that sends approved posts and changes last came to its end. */
 export const EXECUTE_DUE_MARK = "execute_due_run";
+/** When the hourly check of comments and messages, and the daily reading of the accounts, last did. */
+export const SOCIAL_SWEEP_MARK = "social_sweep_run";
+export const SOCIAL_READ_MARK = "social_read_run";
 
 export interface Mark {
   name: string;

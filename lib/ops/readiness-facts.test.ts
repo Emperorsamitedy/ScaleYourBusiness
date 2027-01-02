@@ -6,7 +6,14 @@ import "dotenv/config";
 import { describe, expect, it } from "vitest";
 import journal from "../../db/migrations/meta/_journal.json";
 import { BUNDLED_BANK_VERSION, bundledMigrations, readReadinessFacts } from "./readiness-facts";
-import { EXECUTE_DUE_MARK, clearMark, readMark, setMark } from "../core/marks";
+import {
+  EXECUTE_DUE_MARK,
+  SOCIAL_READ_MARK,
+  SOCIAL_SWEEP_MARK,
+  clearMark,
+  readMark,
+  setMark,
+} from "../core/marks";
 import { teamTroubleOver, tellTeam } from "../posting-service/team";
 import { launchReadiness } from "./readiness";
 
@@ -81,6 +88,39 @@ describe("readReadinessFacts — what the database says", () => {
       await teamTroubleOver();
       await clearMark(EXECUTE_DUE_MARK);
       if (before) await setMark(EXECUTE_DUE_MARK, before);
+    }
+  });
+
+  it("counts reading and answering through the posting service, and names nobody", async () => {
+    const facts = await readReadinessFacts(known);
+    expect(facts.social).not.toBeNull();
+    for (const [key, n] of Object.entries(facts.social!)) {
+      expect(n === null || (Number.isInteger(n) && n >= 0), key).toBe(true);
+    }
+  });
+
+  it("says when each run on those accounts last ended, by its own mark", async () => {
+    const marks = [SOCIAL_SWEEP_MARK, SOCIAL_READ_MARK] as const;
+    const before = await Promise.all(marks.map((m) => readMark(m)));
+    const now = new Date("2026-12-31T12:00:00Z");
+    try {
+      for (const m of marks) await clearMark(m);
+      expect((await readReadinessFacts(known, now)).social).toMatchObject({
+        sweep_minutes: null,
+        read_minutes: null,
+      });
+      await setMark(SOCIAL_SWEEP_MARK, new Date("2026-12-31T11:20:00Z"));
+      await setMark(SOCIAL_READ_MARK, new Date("2026-12-31T05:00:00Z"));
+      expect((await readReadinessFacts(known, now)).social).toMatchObject({
+        sweep_minutes: 40,
+        read_minutes: 420,
+      });
+    } finally {
+      for (const [i, m] of marks.entries()) {
+        await clearMark(m);
+        const was = before[i];
+        if (was) await setMark(m, was);
+      }
     }
   });
 

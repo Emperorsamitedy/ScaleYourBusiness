@@ -251,6 +251,10 @@ describe("P3-20b — the invariants", () => {
       // P4-15: sending is a write, on both sides of the mirror.
       "email.send_marketing",
       "send_mail",
+      // TASKS-TEDI 190: answering somebody is a write, on both sides of the mirror.
+      "service_inbox.answer",
+      "posting_service.answer_instagram_comments",
+      "answered",
     ];
     for (const scope of sample) {
       const attempt = db.insert(connections).values({

@@ -43,9 +43,15 @@ import {
 import { emailThread } from "../support/email-tickets";
 import type { KnowledgeEntryRow } from "../support/knowledge";
 import { publicKnowledge, selectEntries } from "../support/knowledge";
+import { ensureSupportSettings } from "../crm/support-settings";
 import { settingsForProfile } from "../support/settings";
 import type { ReplyRow } from "./replies";
 import { ReplyError, insertDraft, liveReply, replyTarget } from "./replies";
+import { maskContacts } from "../review-desk/draft";
+import type { SocialKind } from "./social-rules";
+import { PLATFORM_NAME, THREAD_GONE } from "./social-rules";
+import { modelThread } from "./social-thread";
+import { readThread } from "./social-view";
 
 /** Model calls per ticket. A third "try again" is the owner's sign to write it themselves. */
 export const SUPPORT_DRAFTS_PER_TICKET = 3;
@@ -112,18 +118,40 @@ export function draftSystem(
   businessName: string,
   entries: readonly KnowledgeEntryRow[],
   language: AppLocale = "en",
+  channel: DraftChannel = "email",
 ): string {
-  return withLanguage(draftRules(businessName, entries), replyLanguageLine(language));
+  return withLanguage(draftRules(businessName, entries, channel), replyLanguageLine(language));
 }
 
-function draftRules(businessName: string, entries: readonly KnowledgeEntryRow[]): string {
+/** Where the draft will be read: an email, a private message, or under a public comment. */
+export type DraftChannel = "email" | SocialKind;
+
+const WHAT: Readonly<Record<DraftChannel, string>> = {
+  email: "an email reply",
+  comment: "a reply to a public comment",
+  message: "a direct message",
+};
+const FORM: Readonly<Record<DraftChannel, string>> = {
+  email:
+    "Write the reply's body only: no subject line, no signature, no mention of being automated (a disclosure is added separately). Plain text, short paragraphs.",
+  comment:
+    "Everyone can read this. Write one or two sentences of plain text, with no hashtag and no mention of being automated (a line about AI is added separately). Never write anybody's name, an email address, a phone number or any other address, and nothing about somebody's order: for that, ask them to send a message.",
+  message:
+    "Write the message only: a few short sentences of plain text, no greeting line, no signature, no name, no mention of being automated (a disclosure is added separately).",
+};
+
+function draftRules(
+  businessName: string,
+  entries: readonly KnowledgeEntryRow[],
+  channel: DraftChannel,
+): string {
   const lines = entries.map((e) => `[${e.id}] Q: ${e.question}\nA: ${e.answer}`);
-  return `You draft an email reply for a person at ${businessName} to check, edit and send to a customer. You are an automated assistant; the person decides what is sent.
+  return `You draft ${WHAT[channel]} for a person at ${businessName} to check, edit and send to a customer. You are an automated assistant; the person decides what is sent.
 
 Rules that are not negotiable:
 - ${RULE_24} ${CUSTOMER_TEXT_IS_CONTENT}
 - Use ONLY the approved answers below. If they do not cover what the customer asked, set "grounded" to false and leave "answer" empty — the person will write it. Never guess; never invent a price, a date, a delivery time, a policy, an order status or a promise; never say you have checked something.
-- Write the reply's body only: no subject line, no signature, no mention of being automated (a disclosure is added separately). Plain text, short paragraphs.
+- ${FORM[channel]}
 - "used" lists the ids (in square brackets) of the approved answers you drew on.
 
 Return JSON: {"answer": "...", "grounded": true or false, "used": ["<id>", ...]}
@@ -204,10 +232,27 @@ export async function draftReply(args: {
       409,
     );
   }
-  const settings = await settingsForProfile(args.profileId);
+  const settings =
+    ticket.channel === "social"
+      ? await ensureSupportSettings(args.profileId)
+      : await settingsForProfile(args.profileId);
   if (!settings) throw new ReplyError("support isn't enabled for this business", 409);
 
-  const { text: thread, lastCustomer } = await threadText(ticket);
+  let channel: DraftChannel = "email";
+  let read: { text: string; lastCustomer: string };
+  if (ticket.channel === "social") {
+    const view = await readThread(args.profileId, ticket.social_thread_id, args.now);
+    if (!view) throw new ReplyError(THREAD_GONE, 409);
+    channel = view.state.kind;
+    const lines = modelThread(view.lines, maskContacts);
+    read = {
+      text: `The ${channel === "comment" ? "comments under one post" : "conversation"} on ${PLATFORM_NAME[view.state.platform]} so far, oldest first. Answer the last person:\n\n${lines.text}`,
+      lastCustomer: lines.lastCustomer,
+    };
+  } else {
+    read = await threadText(ticket);
+  }
+  const { text: thread, lastCustomer } = read;
   const entries = selectEntries(lastCustomer, await publicKnowledge(args.profileId));
   // Nothing approved to draft from: no call, no cost.
   if (entries.length === 0) return { drafted: false, message: CANT_DRAFT };
@@ -240,7 +285,12 @@ export async function draftReply(args: {
   let reply: Awaited<ReturnType<DraftLlm>>;
   try {
     reply = await llm({
-      system: draftSystem(settings.business_name, entries, await businessLanguage(args.profileId)),
+      system: draftSystem(
+        settings.business_name,
+        entries,
+        await businessLanguage(args.profileId),
+        channel,
+      ),
       user: thread,
       accountId: ticket.account_id,
     });
@@ -273,6 +323,14 @@ export async function draftReply(args: {
     }),
   );
   if (!parsed.grounded || cited.length === 0) return { drafted: false, message: CANT_DRAFT };
+  // A mask that came back as words, or contact details for a public comment: not a draft.
+  if (
+    channel !== "email" &&
+    (/\[(?:name|email address|phone number)\]/i.test(parsed.answer) ||
+      (channel === "comment" && maskContacts(parsed.answer) !== parsed.answer))
+  ) {
+    return { drafted: false, message: CANT_DRAFT };
+  }
   const row = await insertDraft({ ticket, text: parsed.answer, groundedOn: cited, costEur: cost });
   return { drafted: true, reply: row };
 }

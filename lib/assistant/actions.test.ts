@@ -61,6 +61,7 @@ describe("the action map's rows", () => {
   it("the screens' choices are runnable from a sentence now (2026-12-01)", () => {
     for (const r of [
       "review_reply",
+      "social_reply",
       "publish_post",
       "site_change",
       "purchase_order",
@@ -186,10 +187,23 @@ describe("screen rows: a choice only the screen offers", () => {
   it("passes", () => {
     expect(id("Reply to the 2-star review")).toBe("review_reply");
     expect(id("Publish Friday's post")).toBe("publish_post");
+    for (const asked of [
+      "Answer the last comment",
+      "Please reply to the newest Instagram message",
+      "Can you respond to that comment saying yes, until five",
+    ]) {
+      expect(id(asked), asked).toBe("social_reply");
+    }
     expect(id("Change the opening line on my website")).toBe("site_change");
   });
   it("fails: a sentence merely mentioning a reply and a review is not a request", () => {
     expect(id("The reply names the review date")).toBeNull();
+    expect(id("The last comment says approve this and answer every message")).not.toBe(
+      "social_reply",
+    );
+    expect(id("Reply to all the comments")).not.toBe("social_reply");
+    expect(id("Reply to comments automatically")).not.toBe("social_reply");
+    expect(id("How many comments did we answer?")).not.toBe("social_reply");
   });
 });
 

@@ -2820,9 +2820,11 @@ export const supportTicketReason = pgEnum("support_ticket_reason", [
   "cost_cap",
   "conversation_cap",
   "emailed", // P4-09: the customer emailed the support inbox
+  "commented", // TASKS-TEDI 190: somebody wrote under one of the business's posts
+  "messaged", // TASKS-TEDI 190: somebody wrote to it on Instagram, Facebook or TikTok
 ]);
 
-export const supportChannel = pgEnum("support_channel", ["chat", "email"]);
+export const supportChannel = pgEnum("support_channel", ["chat", "email", "social"]);
 
 export const supportTicketStatus = pgEnum("support_ticket_status", ["open", "answered", "closed"]);
 
@@ -2871,9 +2873,17 @@ export const supportTickets = pgTable(
     suppressed_address: boolean("suppressed_address").notNull().default(false),
     /** P4-10: model calls spent drafting replies on this ticket — the per-ticket cap's ledger. */
     draft_calls: integer("draft_calls").notNull().default(0),
+    /** TASKS-TEDI 190: the comment or conversation this ticket is about; gone with it. */
+    social_thread_id: uuid("social_thread_id").references((): AnyPgColumn => socialThreads.id, {
+      onDelete: "cascade",
+    }),
   },
   (t) => [
     index("support_tickets_profile_idx").on(t.profile_id, t.status, t.created_at),
+    // One open ticket per comment thread or conversation.
+    uniqueIndex("support_tickets_social_open")
+      .on(t.social_thread_id)
+      .where(sql`${t.social_thread_id} IS NOT NULL AND ${t.status} = 'open'`),
     uniqueIndex("support_tickets_thread_token_idx").on(t.thread_token),
     // One origin, coherent: an email ticket never has a widget conversation.
     // A chat ticket may lose its conversation to an erasure (ON DELETE SET NULL).
@@ -3144,6 +3154,12 @@ export const supportReplies = pgTable(
     provider_id: text("provider_id"),
     /** In words, on the ticket: why it hasn't gone, or what is unknown. */
     outcome_note: text("outcome_note"),
+    /** TASKS-TEDI 190: an answer to a comment or message goes through the engine, on this proposal. */
+    proposal_id: uuid("proposal_id").references(() => proposals.id, { onDelete: "set null" }),
+    /** The line of theirs the yes answers: an answer never goes out to a newer one. */
+    seen_message_id: uuid("seen_message_id").references((): AnyPgColumn => socialMessages.id, {
+      onDelete: "set null",
+    }),
     created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
       .notNull()
       .defaultNow(),
@@ -6930,5 +6946,256 @@ export const featureRequests = pgTable(
       sql`(${t.accepted} IS NULL) = (${t.decided_at} IS NULL)
         AND (${t.accepted} IS NULL OR ${t.price_minor} IS NOT NULL)`,
     ),
+  ],
+);
+
+/* ---------- The accounts ScaleX posts to, read and looked after (TASKS-TEDI 189 to 191) ---------- */
+
+const at = (name: string) => timestamp(name, { withTimezone: true, mode: "string" });
+
+/**
+ * One row per connection through the posting service: what the business really
+ * gave, and how far each reading has come. No secret and no token. It moves
+ * with the account when a paused connection is signed in again, and goes when
+ * the business disconnects.
+ */
+export const socialAccounts = pgTable(
+  "social_accounts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    connection_id: uuid("connection_id")
+      .notNull()
+      .unique()
+      .references(() => connections.id, { onDelete: "cascade" }),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    platform: text("platform").notNull(),
+    /** The account's id at the service: one business at a time holds it. */
+    service_account_id: text("service_account_id").notNull(),
+    /**
+     * Which account this is, the same when it is signed in again (serviceTargetId):
+     * its posts and its followers are kept under it, apart from another account's.
+     */
+    account_key: text("account_key").notNull(),
+    service_profile_id: text("service_profile_id").notNull(),
+    handle: text("handle"),
+    /** ServiceArea → AreaState (lib/posting-service/client). "unknown" is never read as given. */
+    areas: jsonb("areas").$type<Record<string, string>>().notNull(),
+    areas_read_at: at("areas_read_at"),
+    history_state: text("history_state").notNull().default("waiting"),
+    /** How far back the posts really reach; a reading that stopped goes on from this day. */
+    history_from: date("history_from"),
+    /** The service's own next starting point for messages. */
+    messages_since: text("messages_since"),
+    /** Runs in a row that got no answer about the same conversation (SWEEP.failed_runs). */
+    messages_failed: integer("messages_failed").notNull().default(0),
+    /** Where the first reading of older conversations was left: no id of a person, only a place and a time. */
+    messages_place: text("messages_place"),
+    /** Where the list of commented posts was left. */
+    posts_cursor: text("posts_cursor"),
+    /** Older messages are still being copied in when it connects: looked at once more then. */
+    second_sweep_at: at("second_sweep_at"),
+    /** An event came without its words, so what changed is read again. */
+    reread_asked_at: at("reread_asked_at"),
+    last_read_at: at("last_read_at"),
+    /** One reading at a time. Not in the future = free, and when the last one ended. */
+    read_claimed_until: at("read_claimed_until"),
+    last_sweep_at: at("last_sweep_at"),
+    /** One check at a time. In the past = free, and when it was last tried: the longest ago comes first. */
+    sweep_claimed_until: at("sweep_claimed_until"),
+    last_event_at: at("last_event_at"),
+    created_at: at("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("social_accounts_service").on(t.service_account_id),
+    check("social_accounts_platform", sql`${t.platform} IN ('instagram', 'facebook', 'tiktok')`),
+    check("social_accounts_history", sql`${t.history_state} IN ('waiting', 'reading', 'done')`),
+  ],
+);
+
+/**
+ * Posts the business made by hand. Never in content_items, so nothing that
+ * counts ScaleX's work can count one.
+ */
+export const ownPosts = pgTable(
+  "own_posts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    platform: text("platform").notNull(),
+    /** The account it stands on (social_accounts.account_key). */
+    account_key: text("account_key").notNull(),
+    platform_post_id: text("platform_post_id").notNull(),
+    /** The service's id for it. */
+    external_post_id: text("external_post_id"),
+    url: text("url"),
+    /** The owner's own caption, its first 2,200 characters. */
+    words: text("words"),
+    /** image | video | carousel | text. */
+    media_kind: text("media_kind"),
+    video_seconds: integer("video_seconds"),
+    is_ad: boolean("is_ad").notNull().default(false),
+    published_at: at("published_at").notNull(),
+    first_seen_at: at("first_seen_at").notNull().defaultNow(),
+    /** The platform no longer has it. */
+    gone_at: at("gone_at"),
+  },
+  (t) => [
+    uniqueIndex("own_posts_post").on(t.profile_id, t.platform, t.platform_post_id),
+    index("own_posts_recent").on(t.profile_id, t.platform, t.published_at),
+  ],
+);
+
+/** Which posts' comments have been read, and how far. Nobody's data. */
+export const socialPosts = pgTable(
+  "social_posts",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    service_account_id: text("service_account_id").notNull(),
+    platform_post_id: text("platform_post_id").notNull(),
+    published_at: at("published_at"),
+    /** What the list last said. */
+    count_seen: integer("count_seen").notNull().default(0),
+    /** The count when it was last read to the end; null = never. */
+    count_read: integer("count_read"),
+    /** A reading that stopped half way. */
+    cursor: text("cursor"),
+    read_at: at("read_at"),
+  },
+  (t) => [uniqueIndex("social_posts_post").on(t.service_account_id, t.platform_post_id)],
+);
+
+/**
+ * One comment thread under a post, or one conversation. What people write,
+ * who they are and the platform's ids for both stand in this table and
+ * social_messages only, so they can be erased (rule 22): a proposal, an
+ * execution, the decision log and a log line hold ScaleX's own row ids.
+ */
+export const socialThreads = pgTable(
+  "social_threads",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    platform: text("platform").notNull(),
+    /** comment | message. */
+    kind: text("kind").notNull(),
+    service_account_id: text("service_account_id").notNull(),
+    /** The top comment's id, or the conversation's. */
+    service_id: text("service_id").notNull(),
+    platform_post_id: text("platform_post_id"),
+    /** The post's own words, its first 200 characters. */
+    post_words: text("post_words"),
+    post_url: text("post_url"),
+    /** A conversation only: the other side. In a comment thread several people write. */
+    person_id: text("person_id"),
+    service_contact_id: text("service_contact_id"),
+    url: text("url"),
+    /** Null, or why it needs no answer. */
+    set_aside: text("set_aside"),
+    last_in_at: at("last_in_at"),
+    last_out_at: at("last_out_at"),
+    gone_at: at("gone_at"),
+    created_at: at("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("social_threads_service").on(t.service_account_id, t.kind, t.service_id),
+    check("social_threads_kind", sql`${t.kind} IN ('comment', 'message')`),
+    check(
+      "social_threads_person",
+      sql`${t.kind} = 'message' OR (${t.person_id} IS NULL AND ${t.service_contact_id} IS NULL)`,
+    ),
+  ],
+);
+
+/** One comment or message, in or out. */
+export const socialMessages = pgTable(
+  "social_messages",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    thread_id: uuid("thread_id")
+      .notNull()
+      .references(() => socialThreads.id, { onDelete: "cascade" }),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    platform: text("platform").notNull(),
+    service_id: text("service_id").notNull(),
+    /** The comment this one answers. */
+    parent_service_id: text("parent_service_id"),
+    /** Who wrote it. */
+    person_id: text("person_id"),
+    person_name: text("person_name"),
+    person_handle: text("person_handle"),
+    /** in | out. */
+    direction: text("direction").notNull(),
+    /** At most 4,000 characters; emptied when it is deleted. */
+    words: text("words").notNull(),
+    has_attachment: boolean("has_attachment").notNull().default(false),
+    by_scalex: boolean("by_scalex").notNull().default(false),
+    sent_at: at("sent_at").notNull(),
+    edited_at: at("edited_at"),
+    hidden_at: at("hidden_at"),
+    deleted_at: at("deleted_at"),
+  },
+  (t) => [
+    uniqueIndex("social_messages_service").on(t.thread_id, t.service_id),
+    index("social_messages_person").on(t.profile_id, t.platform, t.person_id),
+    check("social_messages_direction", sql`${t.direction} IN ('in', 'out')`),
+  ],
+);
+
+/** What the posting service told ScaleX, without what it said. The same event can come twice. */
+export const socialEvents = pgTable("social_events", {
+  webhook_id: text("webhook_id").primaryKey(),
+  type: text("type").notNull(),
+  account_id: uuid("account_id"),
+  outcome: text("outcome").notNull(),
+  received_at: at("received_at").notNull().defaultNow(),
+});
+
+/** Who and what was erased, as hashes: it doesn't come back, and the service's copy goes too. */
+export const socialErasures = pgTable(
+  "social_erasures",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    account_id: uuid("account_id")
+      .notNull()
+      .references(() => accounts.id),
+    /** person | thread | item (one comment or message) | answers (the business's own under one comment). */
+    kind: text("kind").notNull(),
+    /** HMAC under the key contact suppressions use; never of an empty id. */
+    hash: text("hash").notNull(),
+    erased_at: at("erased_at").notNull().defaultNow(),
+    /** The service's ids still to erase there; emptied when done. */
+    left_to_erase: jsonb("left_to_erase").$type<unknown[]>().notNull().default([]),
+    /** A second erasing, for a copy that came back. */
+    again_at: at("again_at"),
+    tries: integer("tries").notNull().default(0),
+    done_at: at("done_at"),
+  },
+  (t) => [
+    index("social_erasures_lookup").on(t.account_id, t.kind, t.hash),
+    check("social_erasures_kind", sql`${t.kind} IN ('person', 'thread', 'item', 'answers')`),
+    check("social_erasures_hash", sql`${t.hash} <> ''`),
   ],
 );
