@@ -152,6 +152,19 @@ MISSING.
   says only that it isn't available yet; `/ops` names what is missing. While
   the level is `test`, owners aren't told to connect it. The steps on Google's side are below.
 - Media storage: `BLOB_READ_WRITE_TOKEN`.
+- The clip editor (`/studio/editor`, migration 0151) uses the same public store
+  and needs nothing new to start. Optional: `CLIPS_STORE_GB`, how much all
+  businesses' clips together may take. Unset it is 900 MB, because on
+  Vercel's free plan a store that passes its 1 GB (or 10 GB sent, or 2,000
+  uploads, in a month) is closed for 30 days, and with it every picture and
+  video ScaleX made. ScaleX counts only the gigabyte. A file sent in parts
+  counts once for every part, so a 300 MB clip is about 40 uploads. On
+  Pro set it to what you want to pay for: $0.023 a GB a month stored and
+  $0.05 a GB sent (https://vercel.com/docs/vercel-blob/usage-and-pricing,
+  read 2027-01-02). When it is full, people are told there is no room and the
+  log has `clips_store_full`. The cron `/api/cron/render-footage` also clears
+  clips: it reads what was cut short, and deletes what was removed or not
+  opened for 30 days.
 - Files people give in the interview (question 14.1):
   `PRIVATE_BLOB_READ_WRITE_TOKEN`. It is the token of a **second** Blob store,
   made as **Private** (Vercel → Storage → Create → Blob → access: Private; a

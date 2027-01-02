@@ -8255,6 +8255,14 @@
     "moving": {
       "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
       "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
+    },
+    "editor": {
+      "open": "Editar en el editor de clips",
+      "again": "Volver a editar este vídeo",
+      "opening": "Abriendo",
+      "fine": "Cortes, texto, música y efectos, en este dispositivo. El vídeo terminado vuelve aquí como borrador.",
+      "fineAgain": "Su edición se abre donde la dejó. El vídeo nuevo sustituye a este, todavía como borrador.",
+      "failed": "El editor no se ha abierto. Inténtelo de nuevo."
     }
   },
   "customers": {
@@ -8831,6 +8839,32 @@
       "rated": "valoración {rating}/{best}{count, plural, =0 {} one { (# reseña)} many { (# reseñas)} other { (# reseñas)}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {En auge} fading {Pierde fuerza} other {Visto}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Abriendo",
+      "failed": "El editor no se ha abierto. Inténtelo de nuevo."
+    },
+    "clips": {
+      "title": "Edite sus propios clips",
+      "new": "Vídeo nuevo",
+      "what": "Corte sus clips, añada texto, música y efectos, y ponga el vídeo en una publicación.",
+      "unnamed": "Vídeo sin título",
+      "line": "{seconds} s, cambiado el {day}",
+      "note": {
+        "until": "Sus clips se guardan hasta el {day}. Si lo abre, se guardan 30 días más.",
+        "soon": "Ábralo antes del {day} o se borrarán sus clips. La edición se conserva.",
+        "gone": "Sus clips se borraron después de 30 días. La edición se conserva: añada los clips de nuevo."
+      },
+      "delete": "Eliminar",
+      "deleteOf": "Eliminar {name}",
+      "sure": "¿Eliminar {name} con sus clips?",
+      "yes": "Sí, eliminar",
+      "no": "Conservarlo",
+      "gone": {
+        "title": "Este vídeo no está aquí",
+        "text": "Se eliminó o es de otro negocio.",
+        "back": "Volver a sus vídeos"
+      }
     }
   },
   "site": {
@@ -13148,6 +13182,53 @@
         "whichSystem": "indique de qué sistema de reservas procede",
         "ourSide": "algo ha fallado por nuestra parte"
       }
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "Esto tiene que llegar desde la propia página de ScaleX.",
+      "signIn": "Inicie sesión para usar el editor.",
+      "ours": "Algo ha fallado por nuestra parte. No se ha perdido nada suyo: inténtelo de nuevo.",
+      "request": "No se ha podido leer la petición. Recargue la página e inténtelo de nuevo.",
+      "business": "Su negocio ya guarda aquí {gb} GB de clips. Quite primero algunos que ya no necesite.",
+      "changedMeanwhile": "Alguien guardó este proyecto después de que usted lo abriera. No se ha sobrescrito nada: recargue para ver el más reciente.",
+      "daily": "Son {count} archivos en un día. Añada más mañana.",
+      "document": "No se ha podido leer esta edición, así que no se ha guardado. Deshaga el último paso e inténtelo de nuevo.",
+      "documentSize": "Esta edición es demasiado grande para guardarla. Divídala en dos proyectos.",
+      "expired": "El envío ha tardado más de media hora. Envíelo de nuevo.",
+      "fileGone": "Ese archivo ya no está aquí.",
+      "fileInUse": "Este clip está en la línea de tiempo. Quítelo de ahí primero.",
+      "fileLimit": "Un proyecto admite {count} archivos. Quite uno primero.",
+      "fileSize": "Este archivo es demasiado grande: como máximo {mb} MB.",
+      "fileUnknown": "La edición usa un archivo que no es de este proyecto, así que no se ha guardado.",
+      "finishBusy": "Este vídeo ya se está comprobando. Espere un momento.",
+      "finishLength": "Para publicarse, el vídeo tiene que durar entre {min} y {max} segundos.",
+      "finishNotVideo": "Las plataformas no aceptan este vídeo. Expórtelo de nuevo desde el editor.",
+      "finishSide": "La imagen tiene que medir entre {min} y {max} píxeles por lado.",
+      "finishSize": "El vídeo terminado es demasiado grande: como máximo {mb} MB. Expórtelo con menos calidad.",
+      "itemGone": "Ese borrador ya no está aquí.",
+      "itemTaken": "Ya está aprobado para salir, o ya ha salido, así que su vídeo no puede cambiar.",
+      "noUploads": "El envío de archivos aún no está configurado en este servidor.",
+      "notArrived": "El archivo no ha llegado. Envíelo de nuevo.",
+      "notGranted": "Lo que ha llegado no es el archivo que eligió. Envíelo de nuevo.",
+      "notReady": "Este servidor no puede leer vídeos ahora mismo. Su vídeo está a salvo en su ordenador: inténtelo más tarde.",
+      "projectGone": "Este proyecto ya no está aquí.",
+      "projectLimit": "Tiene {count} proyectos. Elimine primero uno que ya no necesite.",
+      "storeFull": "Ahora mismo no queda sitio para más clips en ScaleX. Ya estamos avisados: inténtelo más tarde.",
+      "throughScaleX": "En este servidor los archivos pasan por el propio ScaleX.",
+      "type": "ScaleX no puede abrir este tipo de archivo. Use un vídeo, una foto o un sonido de su móvil u ordenador.",
+      "versionGone": "Esa versión ya no se guarda."
+    },
+    "file": {
+      "unreadable": "No se ha podido abrir este archivo. Puede estar dañado o no ser lo que dice su nombre.",
+      "tooLong": "Dura más de lo que admite ScaleX. Acórtelo primero.",
+      "tooShort": "Es demasiado corto para usarlo.",
+      "tooWide": "La imagen es más grande de lo que admite ScaleX.",
+      "noPicture": "En este archivo no hay imagen.",
+      "noSound": "En este archivo no hay sonido.",
+      "codec": "Este archivo está hecho de una forma que ScaleX no puede leer.",
+      "stopped": "La lectura se ha parado cada vez que lo hemos intentado. Envíelo de nuevo.",
+      "waiting": "Esperando un servidor que pueda leerlo."
     }
   },
   "contentWords": {

@@ -6932,3 +6932,196 @@ export const featureRequests = pgTable(
     ),
   ],
 );
+
+// ---------------------------------------------------------------------------
+// The clip editor (TASKS-TEDI 194, 195): lib/clips.
+//
+// A project is the editor's own document. It is checked before it is kept
+// (lib/clips/document), never trusted. A file is a person's clip, photo or
+// sound: the upload is read into two clean copies and then deleted. Bytes sit
+// in object storage, which a cascade can't reach, so triggers written in
+// 0151 leave every path of a deleted row in clip_removals.
+// ---------------------------------------------------------------------------
+
+export const clipProjects = pgTable(
+  "clip_projects",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    /** The filming list, post or video it was opened from; null for one started empty. */
+    item_id: uuid("item_id").references(() => contentItems.id, { onDelete: "set null" }),
+    title: text("title").notNull(),
+    /** tracks, items, markers, ratio, w, h, fps, back, master, in, out, presets. */
+    doc: jsonb("doc").$type<Record<string, unknown>>().notNull(),
+    /** Goes up by one with every save. A save that names an older one is refused. */
+    version: integer("version").notNull().default(1),
+    /** Worked out from `doc` at each save, for the list: its length, and the file its first shot is from. */
+    frames: integer("frames").notNull().default(0),
+    poster_file_id: uuid("poster_file_id"),
+    created_by: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    updated_at: timestamp("updated_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    /** Its clips leave storage 30 days after this. */
+    opened_at: timestamp("opened_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    index("clip_projects_profile_idx").on(t.profile_id, t.updated_at),
+    // One open project an item: asked again, the same one comes back.
+    uniqueIndex("clip_projects_item_uq")
+      .on(t.item_id)
+      .where(sql`${t.item_id} IS NOT NULL`),
+    check("clip_projects_version", sql`${t.version} >= 1`),
+  ],
+);
+
+export const clipVersions = pgTable(
+  "clip_versions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    project_id: uuid("project_id")
+      .notNull()
+      .references(() => clipProjects.id, { onDelete: "cascade" }),
+    version: integer("version").notNull(),
+    /** Who changed it: a person, or Lex. */
+    by: text("by").notNull(),
+    /** The last step, as the editor names it; or the name a person gave it. */
+    name: text("name").notNull(),
+    /** A person asked for it to be kept: later saves don't push it out. */
+    kept: boolean("kept").notNull().default(false),
+    doc: jsonb("doc").$type<Record<string, unknown>>().notNull(),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [
+    uniqueIndex("clip_versions_uq").on(t.project_id, t.version),
+    check("clip_versions_by", sql`${t.by} IN ('person', 'lex')`),
+  ],
+);
+
+export const clipFiles = pgTable(
+  "clip_files",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    project_id: uuid("project_id")
+      .notNull()
+      .references(() => clipProjects.id, { onDelete: "cascade" }),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    kind: text("kind").notNull(),
+    status: text("status").notNull().default("issued"),
+    /** "vercel_blob" | "local_disk" | "memory". */
+    store: text("store").notNull(),
+    /** The upload: a path ScaleX chose. Its url is null before it lands, and again once it is deleted. */
+    pathname: text("pathname").notNull(),
+    url: text("url"),
+    content_type: text("content_type").notNull(),
+    declared_bytes: integer("declared_bytes").notNull(),
+    bytes: integer("bytes"),
+    label: text("label").notNull(),
+    /** The copy used while editing. */
+    small_pathname: text("small_pathname"),
+    small_url: text("small_url"),
+    small_bytes: integer("small_bytes"),
+    /** The copy the finished video is made from. */
+    full_pathname: text("full_pathname"),
+    full_url: text("full_url"),
+    full_bytes: integer("full_bytes"),
+    strip_pathname: text("strip_pathname"),
+    strip_url: text("strip_url"),
+    strip_bytes: integer("strip_bytes"),
+    poster_pathname: text("poster_pathname"),
+    poster_url: text("poster_url"),
+    poster_bytes: integer("poster_bytes"),
+    /** What was measured (lib/clips/files Facts), and the parts of a reading that isn't done. */
+    facts: jsonb("facts").$type<Record<string, unknown>>().notNull().default({}),
+    /** What the person set: bin, tags, rating, note, colour, ai. */
+    extra: jsonb("extra").$type<Record<string, unknown>>().notNull().default({}),
+    tries: integer("tries").notNull().default(0),
+    /** Why it failed, as a code worded on the way out (clipWords.file). */
+    note: text("note"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    uploaded_at: timestamp("uploaded_at", { withTimezone: true, mode: "string" }),
+    reading_at: timestamp("reading_at", { withTimezone: true, mode: "string" }),
+    ready_at: timestamp("ready_at", { withTimezone: true, mode: "string" }),
+    released_at: timestamp("released_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("clip_files_project_idx").on(t.project_id, t.created_at),
+    index("clip_files_profile_idx").on(t.profile_id, t.status),
+    uniqueIndex("clip_files_pathname_uq").on(t.pathname),
+    check("clip_files_kind", sql`${t.kind} IN ('video', 'image', 'audio')`),
+    check(
+      "clip_files_status",
+      sql`${t.status} IN ('issued', 'uploaded', 'reading', 'ready', 'failed', 'released')`,
+    ),
+    check("clip_files_tries", sql`${t.tries} BETWEEN 0 AND 3`),
+    check("clip_files_failed_says_why", sql`${t.status} <> 'failed' OR ${t.note} IS NOT NULL`),
+    check(
+      "clip_files_ready_has_copies",
+      sql`${t.status} <> 'ready' OR (${t.full_url} IS NOT NULL AND ${t.full_bytes} IS NOT NULL)`,
+    ),
+  ],
+);
+
+export const clipFinishes = pgTable(
+  "clip_finishes",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    project_id: uuid("project_id")
+      .notNull()
+      .references(() => clipProjects.id, { onDelete: "cascade" }),
+    profile_id: uuid("profile_id")
+      .notNull()
+      .references(() => businessProfiles.id, { onDelete: "cascade" }),
+    status: text("status").notNull().default("issued"),
+    /** The version of the project the video was made from. */
+    version: integer("version").notNull(),
+    pathname: text("pathname").notNull(),
+    /** Null before it lands, and again once the post has its own copy. */
+    url: text("url"),
+    bytes: integer("bytes").notNull(),
+    /** The post it landed on. */
+    item_id: uuid("item_id").references(() => contentItems.id, { onDelete: "set null" }),
+    /** Why it failed, as a code. */
+    note: text("note"),
+    created_at: timestamp("created_at", { withTimezone: true, mode: "string" })
+      .notNull()
+      .defaultNow(),
+    /** Set while one request checks and places it, so a second one doesn't. */
+    started_at: timestamp("started_at", { withTimezone: true, mode: "string" }),
+  },
+  (t) => [
+    index("clip_finishes_project_idx").on(t.project_id, t.created_at),
+    index("clip_finishes_profile_idx").on(t.profile_id, t.created_at),
+    uniqueIndex("clip_finishes_pathname_uq").on(t.pathname),
+    check("clip_finishes_status", sql`${t.status} IN ('issued', 'placed', 'failed')`),
+    check("clip_finishes_failed_says_why", sql`${t.status} <> 'failed' OR ${t.note} IS NOT NULL`),
+  ],
+);
+
+/**
+ * Paths whose bytes must leave storage: filled by trigger when a clip_files or
+ * clip_finishes row is deleted, alone or with its project or business, and by
+ * lib/clips when copies are let go. A grant to send can't be taken back, so a
+ * line stays until the grant has run out (purge_after). No business, no name.
+ */
+export const clipRemovals = pgTable("clip_removals", {
+  pathname: text("pathname").primaryKey(),
+  url: text("url"),
+  purge_after: timestamp("purge_after", { withTimezone: true, mode: "string" })
+    .notNull()
+    .defaultNow(),
+  queued_at: timestamp("queued_at", { withTimezone: true, mode: "string" }).notNull().defaultNow(),
+});

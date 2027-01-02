@@ -14,7 +14,6 @@ Language overlays (L-2 of TASKS-LANGUAGES.md) sit beside the bank as
 only words, keyed by the bank's own ids. Every overlay found beside a bank
 is linted with it; the default bank must have one for every language in
 lib/i18n/locales.ts (--require-overlays says the same for another path).
-An overlay of a parked language (PARKED_LOCALES there) is kept and not read.
 """
 import itertools
 import json
@@ -655,11 +654,11 @@ def lint_overlay(english, overlay, locale, bank_version, glossary, issues):
                 )
 
 
-def app_locales(path=LOCALES_TS, name="LOCALES"):
-    """The languages in use, read from lib/i18n/locales.ts (the one list); PARKED_LOCALES: the kept ones."""
+def app_locales(path=LOCALES_TS):
+    """The languages the app speaks, read from lib/i18n/locales.ts (the one list)."""
     if not path.exists():
         return []
-    m = re.search(rf"export const {name} = \[([^\]]*)\]", path.read_text(encoding="utf-8"))
+    m = re.search(r"export const LOCALES = \[([^\]]*)\]", path.read_text(encoding="utf-8"))
     return re.findall(r'"([^"]+)"', m.group(1)) if m else []
 
 
@@ -673,12 +672,12 @@ def overlay_paths(bank_path):
     return found
 
 
-def lint_overlays(bank, bank_path, glossary, locales, parked, require, issues):
+def lint_overlays(bank, bank_path, glossary, locales, require, issues):
     english = translatable(bank)
     found = overlay_paths(bank_path)
     wanted = [l for l in locales if l != "en"]
     for locale, p in found.items():
-        if locale not in wanted and locale not in parked:
+        if locale not in wanted:
             issues["overlay_unknown_locale"].append(p.name)
     if require:
         for locale in wanted:
@@ -699,7 +698,7 @@ def lint_overlays(bank, bank_path, glossary, locales, parked, require, issues):
 
 
 def parse_args(argv):
-    args = {"bank": DEFAULT, "glossary": DEFAULT_GLOSSARY, "locales": None, "parked": [], "require": None}
+    args = {"bank": DEFAULT, "glossary": DEFAULT_GLOSSARY, "locales": None, "require": None}
     rest = list(argv)
     while rest:
         a = rest.pop(0)
@@ -716,7 +715,6 @@ def parse_args(argv):
         args["require"] = args["bank"].resolve() == DEFAULT.resolve()
     if args["locales"] is None:
         args["locales"] = app_locales()
-        args["parked"] = app_locales(name="PARKED_LOCALES")
     return args
 
 
@@ -731,7 +729,7 @@ def main():
         else {"terms": []}
     )
     english, linted = lint_overlays(
-        bank, path, glossary, args["locales"], args["parked"], args["require"], issues
+        bank, path, glossary, args["locales"], args["require"], issues
     )
 
     if issues:

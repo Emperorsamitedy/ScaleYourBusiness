@@ -1023,6 +1023,13 @@
       "when": 1798789920901,
       "tag": "0149_finding_solutions",
       "breakpoints": true
+    },
+    {
+      "idx": 151,
+      "version": "7",
+      "when": 1798870862642,
+      "tag": "0151_clip_editor",
+      "breakpoints": true
     }
   ]
 }

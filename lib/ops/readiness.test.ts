@@ -507,7 +507,7 @@ describe("call recording (P6-08)", () => {
   });
 });
 
-const TEMPLATES = JSON.stringify({ en: `HX${"a1".repeat(16)}`, "hu-HU": `HX${"b2".repeat(16)}` });
+const TEMPLATES = JSON.stringify({ en: `HX${"a1".repeat(16)}`, "de-DE": `HX${"b2".repeat(16)}` });
 const WHATSAPP: ReadinessEnv = {
   ...PHONE,
   TWILIO_WHATSAPP_FROM: "+447700900456",
@@ -520,7 +520,7 @@ describe("WhatsApp summary (P6-07)", () => {
     expect(find(WHATSAPP, "TWILIO_WHATSAPP_FROM").says).toContain("+447700900456");
     const t = find(WHATSAPP, "TWILIO_WHATSAPP_SUMMARY_TEMPLATES");
     expect(t.status).toBe("ready");
-    expect(t.says).toContain("en and hu-HU");
+    expect(t.says).toContain("en and de-DE");
     expect(t.says).toContain("Meta must approve");
     expect(t.says).not.toContain("HX");
   });
@@ -543,7 +543,7 @@ describe("WhatsApp summary (P6-07)", () => {
   it("templates: not JSON, no en, or a non-HX id is MISSING, and never echoed", () => {
     for (const bad of [
       "not json",
-      JSON.stringify({ "hu-HU": `HX${"b2".repeat(16)}` }),
+      JSON.stringify({ "de-DE": `HX${"b2".repeat(16)}` }),
       JSON.stringify({ en: "HXshort" }),
     ]) {
       const t = find(
@@ -849,22 +849,22 @@ describe("TikTok Ads", () => {
 });
 
 describe("languages", () => {
-  it("empty is READY: every language in use live, each named, the parked ones said", () => {
+  it("empty is READY: every language live, each named", () => {
     const l = find(GOOD, "LANGUAGES_IN_REVIEW");
     expect(l.status).toBe("ready");
-    expect(l.says).toContain("every language in use is live: English (en) and Magyar (hu-HU).");
-    expect(l.says).toContain("简体中文 (zh-Hans) are parked");
+    expect(l.says).toContain("every language is live");
+    expect(l.says).toContain("Magyar (hu-HU)");
   });
 
   it("languages sent back are CHECK and named; unknown entries and English are counted, never echoed", () => {
-    const back = find({ ...GOOD, LANGUAGES_IN_REVIEW: "HU_hu" }, "LANGUAGES_IN_REVIEW");
+    const back = find({ ...GOOD, LANGUAGES_IN_REVIEW: "ru-RU, zh-Hans" }, "LANGUAGES_IN_REVIEW");
     expect(back.status).toBe("check");
-    expect(back.says).toContain("Magyar (hu-HU) is sent back to review");
-    const odd = find({ ...GOOD, LANGUAGES_IN_REVIEW: "en,ru-RU" }, "LANGUAGES_IN_REVIEW");
+    expect(back.says).toContain("Русский (ru-RU) and 简体中文 (zh-Hans) are sent back to review");
+    const odd = find({ ...GOOD, LANGUAGES_IN_REVIEW: "en,klingon" }, "LANGUAGES_IN_REVIEW");
     expect(odd.status).toBe("check");
     expect(odd.says).toContain("2 entries aren't");
     expect(odd.says).toContain("English can't be");
-    expect(odd.says).not.toContain("ru-RU");
+    expect(odd.says).not.toContain("klingon");
   });
 });
 
