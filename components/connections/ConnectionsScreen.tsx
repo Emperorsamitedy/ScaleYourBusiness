@@ -40,7 +40,12 @@ import type { TikTokView } from "./TikTokAdsSection";
 import { TikTokAdsSection } from "./TikTokAdsSection";
 import type { InstagramLoginView } from "./InstagramLoginSection";
 import { InstagramLoginSection } from "./InstagramLoginSection";
-import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingServiceSection";
+import {
+  OwnSignInNote,
+  OwnWay,
+  PostingLeftover,
+  PostingServiceSection,
+} from "./PostingServiceSection";
 import type { PostingPlatform, PostingReturn } from "./posting";
 import {
   POSTING_NAME,
@@ -1744,6 +1749,7 @@ export function ConnectionsScreen() {
             </fieldset>
           </div>
         )}
+        {service(r.id)?.route === "own" && <OwnSignInNote card={service(r.id) as PostingCard} />}
         {service(r.id)?.route === "own" && (
           // The service still holds a sign-in the business no longer posts through.
           <fieldset className="role-lock" disabled={consentWhy !== null}>
@@ -1810,7 +1816,8 @@ export function ConnectionsScreen() {
             onPress={() => press(r)}
             onGive={() => {
               openRow(r.id);
-              if (give !== null && r.card !== null) {
+              // The rest of a sign-in through the posting service has a form of its own.
+              if ((give !== null || r.given === "part") && r.card !== null) {
                 setGoTo({ row: null, card: r.card, form: true, bring: "card" });
               } else {
                 goOnFrom(`#cn-row-${r.id} .cn-more`);

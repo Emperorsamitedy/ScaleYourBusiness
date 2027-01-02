@@ -103,7 +103,10 @@ export async function notifyOwnerOfEmailTicket(args: {
     headers: {
       Authorization: `Bearer ${key}`,
       "Content-Type": "application/json",
-      "Idempotency-Key": `syb-owner-notice-${args.ticketId}`,
+      // One key a notice, not a ticket: a comment's ticket opens again, and Resend
+      // answers a key it has seen within a day without sending. The claim above is
+      // what keeps two deliveries from sending two.
+      "Idempotency-Key": `syb-owner-notice-${args.ticketId}-${now.getTime()}`,
     },
     body: JSON.stringify({
       from: process.env.EMAIL_FROM?.trim() || "ScaleX <onboarding@resend.dev>",

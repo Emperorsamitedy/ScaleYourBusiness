@@ -189,6 +189,24 @@ MISSING.
      Real posts also wait for `SESSION_D_REAL_WRITES=on` and
      `BLOB_READ_WRITE_TOKEN`, like Meta's. The daily job reads the figures and
      finishes any removal the service hadn't confirmed.
+  6. Comments and messages (TASKS-TEDI 190): in Zernio, make a webhook to
+     `<APP_URL>/api/social/inbound` with these events: `message.received`,
+     `message.sent`, `message.edited`, `message.deleted`, `message.failed`,
+     `comment.received`, `comment.updated`, `comment.deleted`,
+     `account.disconnected`, `account.permissions_changed`. Put its secret in
+     Production as `ZERNIO_WEBHOOK_SECRET` (it starts `whsec_`), mark it
+     Sensitive and deploy again. Without it everything still works, but only
+     by the hourly check, so a comment can be an hour or more late. A key that
+     was limited when it was made also needs the groups `engagement`,
+     `messages` and `contacts`; a key can't be changed afterwards, so that
+     takes a new one.
+  7. Two runs of their own belong to it: `/api/cron/social-read` once a day
+     (Vercel) for posts, figures and followers, and
+     `/api/cron/social-sweep` every hour (the GitHub workflow
+     `social-sweep.yml`, with the same two repository secrets as
+     `execute-due.yml`) for comments and messages. /ops shows when each last
+     ran, what was used of the service's limits and whether the next account
+     needs a payment card.
 - Niche research: `META_AD_LIBRARY_TOKEN`.
 - TikTok posting: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` and
   `TIKTOK_REDIRECT_URI`; keep `TIKTOK_AUDIT_STATUS=unaudited` until TikTok's

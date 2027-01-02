@@ -106,6 +106,7 @@ import {
 } from "./market-source";
 import { comingUp, daysBetween } from "./moments";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
+import { ownEvidence } from "./own-posts";
 import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
 import { type Shot, waitingShotList } from "./shotlist";
@@ -583,6 +584,9 @@ export async function gatherBriefSources(
   }
   const evidence = await performanceEvidence(profileId);
   if (evidence) add("post", `performance:${evidence.platform}`, evidence.line);
+  // TASKS-TEDI 189: the posts the owner made by hand, said to be theirs, after ScaleX's own result.
+  const byHand = await ownEvidence(profileId, opts.now);
+  if (byHand) add("post", `own_posts:${byHand.platform}`, byHand.line);
   // D101: how each hook pattern did, judged by the winner rule.
   const verdicts = await videoVerdicts(profileId);
   const lessons = lessonsFrom(verdicts, opts.now);

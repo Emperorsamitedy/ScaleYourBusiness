@@ -244,7 +244,9 @@
   padding-top: 8px;
   padding-bottom: 8px;
 }
+/* inline-flex: a name on two lines stands on its first, beside the rest of the row. */
 .sp-screen .sp-pick {
+  display: inline-flex;
   padding: 0;
   border: 0;
   background: transparent;
@@ -397,6 +399,81 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
+}
+
+/* ── comments and messages (TASKS-TEDI 190) ── */
+
+/* Words that act, underlined like every other link: no pill for each of them. */
+.sp-screen .sp-link {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.sp-screen .sp-link[aria-pressed="true"] {
+  font-weight: 500;
+  text-decoration-thickness: 2px;
+}
+.sp-screen .sp-kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 18px;
+  padding: 8px 20px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.sp-screen .sp-line-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin: 4px 0 0;
+  color: var(--sheet-ink-2);
+}
+.sp-screen .sp-ask {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--rule-soft);
+}
+.sp-screen .sp-post {
+  display: block;
+  margin: 2px 0 0;
+}
+/* The row's own link covers the row; the post's stays reachable above it. */
+.sp-screen .sp-post a {
+  position: relative;
+  z-index: 1;
+  color: inherit;
+}
+.sp-screen .sp-aside {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sp-screen .sp-aside li {
+  padding: 10px 0;
+  border-top: 1px solid var(--rule-soft);
+}
+.sp-screen .sp-aside li:first-child {
+  border-top: 0;
+}
+.sp-screen .sp-aside-words {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 719px) {
+  .sp-screen .sp-kinds {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .sp-screen .sp-link {
+    min-height: 44px;
+  }
 }
 
 /* ── the widget ── */
