@@ -1,0 +1,14 @@
+1800c99f62334293907498a469a156fd8646a34a
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 38 passed (39)
+      Tests  1 failed | 743 passed (744)
+=== tests
+254: ❯ lib/clips/clips.db.test.ts (34 tests | 1 failed) 1919ms
+396: FAIL  lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+397:AssertionError: expected 'storeFull' to be 'taken' // Object.is equality
+402: ❯ lib/clips/clips.db.test.ts:492:37
+419:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/clips.db.test.ts,title=lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads%2C and stops new clips at 70%25 of either,line=492,column=37::AssertionError: expected 'storeFull' to be 'tak

@@ -1,0 +1,398 @@
+:1,"send_id":"03b8bf47-c837-497b-82f6-67d607e7f2b8","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"08122266-71c2-462b-b338-2ae77c1d90fb","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"2fc2498e-89ac-4cf5-a704-a1794aa74bb7","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"47616728-3fab-48c3-9ddb-08f0042125c8","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"76781f5d-cf44-43a7-a71d-5c1f4a775b4d","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"92ccbbc6-9a32-4915-9f9a-a162b0f1b8cd","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"9ce09c86-34ca-43c3-83a5-a87a67a2ca13","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"a71ae52e-56ba-44a3-9b78-af595724bd9f","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"c473b679-8d64-4a47-8733-d32d24dabe49","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_send","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"send_id":"fcfaef26-cb5d-4c51-8ab7-ce7e2e788463","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"execution_attempt","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","execution_id":"719d9bbb-8d91-4f9e-86bd-e67ed666d978","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_unsubscribe","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"c473b679-8d64-4a47-8733-d32d24dabe49","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"03b8bf47-c837-497b-82f6-67d607e7f2b8","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"08122266-71c2-462b-b338-2ae77c1d90fb","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"2fc2498e-89ac-4cf5-a704-a1794aa74bb7","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"47616728-3fab-48c3-9ddb-08f0042125c8","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"76781f5d-cf44-43a7-a71d-5c1f4a775b4d","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"92ccbbc6-9a32-4915-9f9a-a162b0f1b8cd","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"9ce09c86-34ca-43c3-83a5-a87a67a2ca13","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"a71ae52e-56ba-44a3-9b78-af595724bd9f","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"c473b679-8d64-4a47-8733-d32d24dabe49","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"campaign_event","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","send_id":"fcfaef26-cb5d-4c51-8ab7-ce7e2e788463","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — THE DONE-WHEN > a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard
+{"event":"contacts_imported","account_id":"4184cf71-e9d4-4702-b448-0e4fc987bfc0","batch_id":"f653848e-108f-4a44-84ca-12637a185bb5","imported":0,"suppressed":1,"already_exists":19,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders"],"purchase_refreshed":20,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"execution_consent","account_id":"1b63767e-28a8-4bd4-ae26-4c6622befb62","provider":"email_campaign","connection_id":"e7675097-4b84-4b33-b7b0-3d924e8e1528"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"campaign_email_approved","account_id":"1b63767e-28a8-4bd4-ae26-4c6622befb62","proposal_id":"76f88bb9-e18e-4a66-bf94-36816e92e12d","draft_id":"17ecfc47-402a-442a-9b6b-7f0447712188"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"campaign_send","account_id":"1b63767e-28a8-4bd4-ae26-4c6622befb62","execution_id":"fc6c1871-e16a-4124-ae2d-55e8a7e3ce72","attempt":1,"send_id":"8fb0e56f-8d1e-4b4d-8c22-7d394880c6f4","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"execution_attempt","account_id":"1b63767e-28a8-4bd4-ae26-4c6622befb62","execution_id":"fc6c1871-e16a-4124-ae2d-55e8a7e3ce72","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stderr | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"campaign_events_bad_signature","account_id":null,"why":"no signature matched"}
+
+stderr | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a bad signature is a 401 and nothing is recorded; no secret refuses everything (503)
+{"event":"campaign_events_not_configured","account_id":null}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"execution_consent","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","provider":"email_campaign","connection_id":"b8492ef1-a2cb-4cab-997b-bb72a6954f70"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_email_approved","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","proposal_id":"df46dffc-d2f3-44d4-b445-b4486d1456d6","draft_id":"909b2356-8e4b-46b4-a3d2-b7790fdbc020"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_send","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","execution_id":"4ee02648-a610-4818-9b1b-34b7be346e86","attempt":1,"send_id":"62956d1e-c4b2-49dc-a18d-153e39237b26","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_send","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","execution_id":"4ee02648-a610-4818-9b1b-34b7be346e86","attempt":1,"send_id":"8ec16c91-bd56-4884-8783-351678b3b182","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"execution_attempt","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","execution_id":"4ee02648-a610-4818-9b1b-34b7be346e86","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_event","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","send_id":"8ec16c91-bd56-4884-8783-351678b3b182","type":"delivered","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_event","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","send_id":"8ec16c91-bd56-4884-8783-351678b3b182","type":"delivered","first":false}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_event","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","send_id":"8ec16c91-bd56-4884-8783-351678b3b182","type":"delivered","first":false}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a redelivered event is counted once; a bounce keeps a code, never the server's words; opens are dropped
+{"event":"campaign_event","account_id":"c4a69992-9947-46d4-a5a3-39360368bb7d","send_id":"62956d1e-c4b2-49dc-a18d-153e39237b26","type":"bounced","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"execution_consent","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","provider":"email_campaign","connection_id":"70d1e215-0450-411f-b11f-835d41d7aa7c"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_email_approved","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","proposal_id":"4e2abc0a-0251-4734-b876-0e970ba82094","draft_id":"6532d2c7-b4b6-468c-97d9-fac24d8d6997"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_send","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"7910061f-7aaf-42fc-8c74-c3b905b54180","attempt":1,"send_id":"3aa25461-4686-4f3a-b806-e62dda1c87d7","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_send","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"7910061f-7aaf-42fc-8c74-c3b905b54180","attempt":1,"send_id":"8289584c-0766-4c09-85e8-f6b668baf01f","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"execution_attempt","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"7910061f-7aaf-42fc-8c74-c3b905b54180","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_event","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","send_id":"3aa25461-4686-4f3a-b806-e62dda1c87d7","type":"complained","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_event","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","send_id":"3aa25461-4686-4f3a-b806-e62dda1c87d7","type":"complained","first":false}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_email_approved","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","proposal_id":"fbba99c5-9795-4dc9-b0db-6de8488bbc02","draft_id":"20817c2d-0ed0-4e3b-ae2a-6d0ea4e57fb1"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_send","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"f43ead39-dad8-42ca-921c-fc198698d176","attempt":1,"send_id":"91000e35-e973-4177-94d1-eb85fb0b18b2","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"campaign_send","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"f43ead39-dad8-42ca-921c-fc198698d176","attempt":1,"send_id":"c7b0d08b-46f6-4886-bb52-5713d51c3391","outcome":"refused","codes":["suppressed"]}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"execution_attempt","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","execution_id":"f43ead39-dad8-42ca-921c-fc198698d176","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > a spam complaint suppresses the address for good, and the next campaign skips it
+{"event":"contacts_imported","account_id":"f7517ebc-85df-429f-9b23-df43ea9a652c","batch_id":"81225a66-c045-4bfd-9eae-1c1f347c6fca","imported":0,"suppressed":1,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":[],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"execution_consent","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","provider":"email_campaign","connection_id":"8d0b2182-3058-4fb3-be00-bc269f5444ec"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_email_approved","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","proposal_id":"737b9c73-965b-438b-a905-80f4d104d4de","draft_id":"6c7a82d8-5113-4d51-95c9-8838453fdbe0"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_send","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","execution_id":"fca742be-3e39-4b2c-881e-310a6e68eab3","attempt":1,"send_id":"0e5a2948-99c6-46f3-ab23-1f69c2d8d4eb","outcome":"unknown"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"execution_attempt","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","execution_id":"fca742be-3e39-4b2c-881e-310a6e68eab3","attempt":1,"ok":false,"error":"The email service didn't confirm one email either way, so I stopped there: that one stays unconfirmed and is never sent again. In case the service is down, I'll wait 1 hour before trying the rest.","usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_event_unmatched","account_id":null,"type":"complained"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_event","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","send_id":"0e5a2948-99c6-46f3-ab23-1f69c2d8d4eb","type":"complained","first":true}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_email_approved","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","proposal_id":"e5619a6a-f918-4cac-9838-e3ae4493b7db","draft_id":"e4d47b61-84eb-49b3-b60a-bb54ea85d000"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_send","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","execution_id":"bcdd32d1-3e50-4ed4-ba9e-679c09746194","attempt":1,"send_id":"18bc4f4b-a5de-4e73-9d5c-1bee66c7b82b","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"execution_attempt","account_id":"bb5b8ba9-76b9-4949-ad5b-70e4e7e6040b","execution_id":"bcdd32d1-3e50-4ed4-ba9e-679c09746194","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the delivery webhook > review #14: a complaint on an `unknown` row finds it by the send's tag and suppresses
+{"event":"campaign_event_unmatched","account_id":null,"type":"complained"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > updates an existing contact's purchases, keeps consent, never moves the last order backwards
+{"event":"contacts_imported","account_id":"779488b0-3ad8-4525-8363-2f8810d43c88","batch_id":"44ecb1c8-13b6-4458-b4b3-04315386eda3","imported":1,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > updates an existing contact's purchases, keeps consent, never moves the last order backwards
+{"event":"contacts_imported","account_id":"779488b0-3ad8-4525-8363-2f8810d43c88","batch_id":"315cf9f5-7e3a-4832-b0ff-0759e36a400b","imported":0,"suppressed":0,"already_exists":1,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":1,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > updates an existing contact's purchases, keeps consent, never moves the last order backwards
+{"event":"contacts_imported","account_id":"779488b0-3ad8-4525-8363-2f8810d43c88","batch_id":"158c0e22-4b30-4392-9801-6448a63142d7","imported":0,"suppressed":0,"already_exists":1,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":1,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > updates an existing contact's purchases, keeps consent, never moves the last order backwards
+{"event":"contacts_imported","account_id":"779488b0-3ad8-4525-8363-2f8810d43c88","batch_id":"fa9e190e-d592-4dae-8ea9-811781dec082","imported":0,"suppressed":0,"already_exists":1,"duplicate_in_batch":0,"invalid":0,"purchase_columns":[],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"contacts_imported","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","batch_id":"da179d7d-d55e-45d5-9b6c-a3eadddf75c2","imported":1,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"contacts_imported","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","batch_id":"8edabb4f-a182-4910-a550-e547b8de4876","imported":1,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"execution_consent","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","provider":"email_campaign","connection_id":"b067cc92-e549-4a0b-9030-397cc3379866"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"campaign_email_approved","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","proposal_id":"97703a1b-f53f-46b1-9a8d-da9dcbd12ae5","draft_id":"2635849d-8f43-4c36-8718-e00d045d4972"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"campaign_send","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","execution_id":"3dd0ed31-6461-462f-bea6-8809ebf0f550","attempt":1,"send_id":"074a879a-1f5d-4054-ae33-74c51fa96c6f","outcome":"sent"}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"execution_attempt","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","execution_id":"3dd0ed31-6461-462f-bea6-8809ebf0f550","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/trust/email-readback.test.ts > P4-17 — the shop export refreshes purchase history, never consent > an erased comparison member keeps nothing but the proposal and the time
+{"event":"contact_erased","account_id":"f6aea1b1-4fe7-4ecc-bf56-fd75d7155971","contact_id":"5840513d-364d-487a-97bb-22ba6e2f4dac","conversations_erased":0,"email_tickets_erased":0,"recordings_erased":0,"recordings_pending":0}
+
+ ✓ lib/trust/email-readback.test.ts (22 tests) 2070ms
+     ✓ a sent campaign, a later export showing returns, an unsubscribe — and the verdict lands on the scorecard  994ms
+stderr | lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+{"event":"clips_month_full","uploads":14,"bytes_out":0,"max":{"uploads":20,"bytes_out":1073741824}}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+{"event":"clips_store_full","held":1048581002,"max":943718400}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+ ❯ lib/clips/clips.db.test.ts (34 tests | 1 failed) 1919ms
+     ✓ starts empty, and is listed with its length and its face 34ms
+     ✓ is one for an item, asked twice or at once 30ms
+     ✓ isn't opened for an item of somebody else, one that is out, or none 15ms
+     ✓ is called what its item is about, without the words around it 26ms
+     ✓ outlives its item 11ms
+     ✓ is a project that isn't there, for another business 41ms
+     ✓ stops at the number a business may have 22ms
+     ✓ makes a new version, and never writes over somebody else's 19ms
+     ✓ lets one of two through, when both are sent at once 12ms
+     ✓ refuses a file of another project, even of the same business 18ms
+     ✓ refuses what isn't a document, a version or a name for who did it 10ms
+     ✓ keeps the last forty, and goes back to one by making a new one 187ms
+     ✓ keeps the ones a person asked for, however much is saved after them 247ms
+     ✓ holds the kept ones to their number too, the oldest making room  315ms
+     ✓ keeps the version a finished video on its way was made of 182ms
+     ✓ saves a text with half an emoji in it, and refuses a key nobody could store 23ms
+     ✓ goes back to a version whose clip was taken out since, and says the clip is gone 38ms
+     ✓ grants one path of ours, for one type and one size 15ms
+     ✓ is believed only when the store says it landed, as it was granted 28ms
+     ✓ refuses a type we don't open and a size over the limit, before any grant 17ms
+     ✓ holds a project to its number of files and a day to its number of grants 95ms
+     × counts the month's uploads and downloads, and stops new clips at 70% of either 71ms
+     ✓ counts what ScaleX itself sends to the store and takes from it 8ms
+     ✓ holds a business to its room, and all of ScaleX to the store's 58ms
+     ✓ goes through ScaleX only where there is no store to send to 13ms
+     ✓ keeps what a person says about it, and nothing else 13ms
+     ✓ stays made by AI when the file itself says so 8ms
+     ✓ counts as used inside letters too: for whose it is, for taking it out and for what is kept 35ms
+     ✓ is taken out with its bytes, unless it is on the timeline 41ms
+     ✓ everything of a project, and everything of a business, pieces included 106ms
+     ✓ the clips of a project nobody opened for thirty days, and not its edit 32ms
+     ✓ what was sent and never confirmed, an hour after its grant; the edit that names it is saved on 53ms
+     ✓ stays on the list while the store is away 13ms
+     ✓ is for an MP4 within the limits, of a version that was saved 14ms
+ ✓ lib/proposals/title-words.test.ts (97 tests) 189ms
+ ✓ messages/catalogue.test.ts (22 tests) 4052ms
+     ✓ parses every message as ICU  663ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  406ms
+     ✓ formats every message in every language without an error  1077ms
+     ✓ uses each language's term wherever English uses the glossary's  650ms
+stderr | lib/intake/look-up/look-up.db.test.ts > the bounds > tries a reading that failed once more, later, then asks again
+{"event":"look_up_read_failed","account_id":"4b893624-6501-48e0-a73b-3139861f56f7","error_name":"Error","error_message":"down"}
+
+stderr | lib/intake/look-up/look-up.db.test.ts > the bounds > tries a reading that failed once more, later, then asks again
+{"event":"look_up_read_failed","account_id":"4b893624-6501-48e0-a73b-3139861f56f7","error_name":"Error","error_message":"down"}
+
+ ✓ lib/intake/look-up/look-up.db.test.ts (23 tests) 7171ms
+     ✓ records not known, moves on, and takes the question off every list and count  1541ms
+     ✓ starts by itself at the fifth not sure, and not at the fourth or for passing over  528ms
+     ✓ at the fifth not sure takes consent and files off the lists as they are, and only rewords a wish  596ms
+     ✓ in the facts on record, without a model: one thing open until the yes  635ms
+     ✓ comes back once in other words, and not sure again leaves every list for good  547ms
+     ✓ asks in words made from the bank's own when the model strays, and stays open when passed over  421ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 120ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a Hungarian reviewer: Hungarian; to someone who chose Hungarian but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"b39d259c-2c89-4bcb-87e4-c2268731a4d9","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a Hungarian reviewer: Hungarian; to someone who chose Hungarian but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"82fe8fda-a2e9-4dec-9114-f72f34c086fc","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"b61db856-f2a6-49ee-9129-f93bdda675b5","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 333ms
+ ✓ lib/intake/own-answer.db.test.ts (33 tests) 2514ms
+stderr | lib/own-pages/own-pages.db.test.ts > a look > spends nothing past the day's allowance, and keeps what the site gave
+{"event":"own_pages_search_failed","account_id":"e16b700d-299a-46f1-bab6-61148085999a","error_name":"ResearchError","error_message":"today's competitor searches for this business are used up: try again tomorrow"}
+
+ ✓ lib/own-pages/own-pages.db.test.ts (20 tests) 867ms
+stderr | lib/uploads/files.db.test.ts > nothing is left behind > a delete the store refused is tried again, and an abandoned upload is cleared
+{"event":"file_delete_failed","error_name":"Error","error_message":"down"}
+
+ ✓ lib/uploads/files.db.test.ts (16 tests) 1173ms
+ ✓ lib/trust/post-readback.test.ts (18 tests) 355ms
+ ✓ lib/intake/left-out-finished.db.test.ts (9 tests) 4570ms
+     ✓ counts them on the closing card, and the button goes through every one, once  883ms
+     ✓ stops offering them once each was come back to and is still not sure  734ms
+     ✓ is the same count on the report's button, by the same name  320ms
+     ✓ keeps the part open to be chosen while one is skipped, and asks it there  477ms
+     ✓ in a part the person chose, one just left out is passed over, as a skipped question is  644ms
+     ✓ an answer taken back and not given again is asked next, not lost  377ms
+     ✓ is not a complete interview, as Getting started says too  337ms
+ ✓ lib/intake/nearest.db.test.ts (13 tests) 1510ms
+ ✓ lib/site-products/products.db.test.ts (13 tests) 2078ms
+     ✓ is thirty products and one line for the rest, for the report and for Lex  617ms
+stderr | lib/social-settings/settings.db.test.ts > the monthly beat > one business failing is counted and doesn't stop the run
+{"event":"account_settings_read_failed","account_id":"35c266f1-0770-4cc3-b837-0f206a140b6e","error_name":"Error","error_message":"down"}
+
+ ✓ lib/social-settings/settings.db.test.ts (12 tests) 621ms
+ ✓ lib/trust/campaign-readback.test.ts (12 tests) 218ms
+ ✓ lib/intake/in-words.db.test.ts (15 tests) 1987ms
+ ✓ lib/intake/change.db.test.ts (11 tests) 1576ms
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"21e51fbe-7a7d-400d-b8e6-cb1e1ed7279e","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/intake/nearest-daily.db.test.ts > words from before their nearest was kept > are one call each even when the model fails, and the rest waits
+{"event":"read_typed_failed","account_id":"21e51fbe-7a7d-400d-b8e6-cb1e1ed7279e","attempt":2,"error_name":"ParserError","error_message":"asked once already"}
+
+ ✓ lib/intake/nearest-daily.db.test.ts (8 tests) 1421ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 144ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 57ms
+ ✓ lib/nav/new-tab.test.ts (12 tests) 871ms
+     ✓ leaves a middle or modified click to the browser  552ms
+ ✓ lib/intake/left-out.db.test.ts (10 tests) 1998ms
+     ✓ is Getting started's own, so the two cannot disagree  976ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 758ms
+ ✓ lib/intake/own-things.db.test.ts (7 tests) 1106ms
+ ✓ lib/intake/fill-field.db.test.ts (8 tests) 727ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 276ms
+stdout | lib/ops/summary.test.ts > P1-51 — cost telemetry > recordLlmCall persists the record and costSummary sums it by workload
+{"at":"2027-01-02T08:33:05.803Z","event":"llm_call","workload":"interviewer","account_id":"36774be2-01bb-49f5-b81a-169faa95f3ab","model":"claude-sonnet-5","duration_ms":1200,"input_tokens":3500,"output_tokens":60,"cache_creation_input_tokens":0,"cache_read_input_tokens":12000,"cost_eur":0.009312}
+
+stdout | lib/ops/summary.test.ts > P1-51 — cost telemetry > recordLlmCall persists the record and costSummary sums it by workload
+{"at":"2027-01-02T08:33:05.806Z","event":"llm_call","workload":"diagnosis","account_id":"36774be2-01bb-49f5-b81a-169faa95f3ab","model":"claude-opus-4-8","duration_ms":40000,"input_tokens":20000,"output_tokens":4000,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.14}
+
+ ✓ lib/ops/summary.test.ts (5 tests) 128ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 16535ms
+ ✓ lib/intake/none.db.test.ts (6 tests) 869ms
+stderr | lib/ops/readiness-facts.test.ts > readReadinessFacts — what the database says > says when the posting run last ended, and what the posting service refused
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/ops/readiness-facts.test.ts (7 tests) 86ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 53ms
+ ✓ lib/intake/recon.db.test.ts (2 tests) 457ms
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > five answers are there, the sales in forints with their source, and none is asked again
+{"event":"entry_answers_carried","account_id":"dc45ce0e-afdb-45a9-8e1b-fa5c690e9963","count":5}
+
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > five answers are there, the sales in forints with their source, and none is asked again
+{"event":"entry_answers_carried","account_id":"dc45ce0e-afdb-45a9-8e1b-fa5c690e9963","count":0}
+
+stdout | lib/journey/carry-entry.db.test.ts > starting with the check filled in > a result from the six-question check still carries its three
+{"event":"entry_answers_carried","account_id":"19026d1c-6248-4d64-8f1d-84f09e7ff690","count":3}
+
+ ✓ lib/journey/carry-entry.db.test.ts (2 tests) 701ms
+ ✓ lib/ops/social-facts.test.ts (5 tests) 4ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 14ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/i18n/reply-holds.test.ts (3 tests) 109ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+AssertionError: expected 'storeFull' to be 'taken' // Object.is equality
+
+Expected: "taken"
+Received: "storeFull"
+
+ ❯ lib/clips/clips.db.test.ts:492:37
+    490|     expect(small).toBeGreaterThanOrEqual(1_000);
+    491|     expect(small).toBeLessThan(1_000_000);
+    492|     expect(await grant(1_000, feb)).toBe("taken");
+       |                                     ^
+    493|     await tell([got(f.id, "full"), got(f.id, "small")]);
+    494|     await tell([got(f.id, "full")]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 38 passed (39)
+      Tests  1 failed | 743 passed (744)
+   Start at  08:31:39
+   Duration  114.32s (transform 9.19s, setup 0ms, import 44.18s, tests 65.55s, environment 5ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/clips.db.test.ts,title=lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads%2C and stops new clips at 70%25 of either,line=492,column=37::AssertionError: expected 'storeFull' to be 'taken' // Object.is equality%0A%0AExpected: "taken"%0AReceived: "storeFull"%0A%0A ❯ lib/clips/clips.db.test.ts:492:37%0A%0A
