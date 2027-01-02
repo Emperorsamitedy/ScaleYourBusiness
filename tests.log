@@ -1,0 +1,406 @@
+� proposing > refuses a competitor by name, and refuses when the owner's footage exists
+{"event":"execution_connected","account_id":"5c43c271-b70f-4405-88b3-0619e17ab6e4","provider":"meta_publish","connection_id":"59b9117f-35a8-4cc8-a82d-3009c7305909"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > the monthly and per-item caps refuse before anything is proposed
+{"event":"execution_connected","account_id":"5d942723-33b6-4a37-835f-9c2ddf88d647","provider":"meta_publish","connection_id":"c50744d5-74a1-4a18-a743-8b7773147e40"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"execution_connected","account_id":"4147bbb5-93f4-4298-a458-08cf3a9a9768","provider":"meta_publish","connection_id":"b7c81912-40bb-4066-922c-cd5064e6d986"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_attached","profile_id":"a14deb65-6246-416c-a678-fd715a08c0f2","item_id":"411885f4-5930-4771-8dd1-87833d75e621","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_placed","profile_id":"a14deb65-6246-416c-a678-fd715a08c0f2","item_id":"411885f4-5930-4771-8dd1-87833d75e621","source_item_id":"411885f4-5930-4771-8dd1-87833d75e621","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"media_generated","account_id":"4147bbb5-93f4-4298-a458-08cf3a9a9768","generation_id":"e2a017e8-89f3-4a67-9886-30eac7cc45ea","provider":"fake","model":"fake-image-1","media":"image","cost_minor":4,"currency":"EUR","item_id":"411885f4-5930-4771-8dd1-87833d75e621"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"execution_connected","account_id":"d4d6a9a6-e6f1-4c5f-bc46-8477e96fcdf8","provider":"meta_publish","connection_id":"a2de492d-2fb1-4321-b6c6-93e888a5894b"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_attached","profile_id":"d388e286-4b09-4dcd-824d-6e4aa900b138","item_id":"a6a16339-cffc-4867-bf31-5d9126f233a8","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_placed","profile_id":"d388e286-4b09-4dcd-824d-6e4aa900b138","item_id":"a6a16339-cffc-4867-bf31-5d9126f233a8","source_item_id":"a6a16339-cffc-4867-bf31-5d9126f233a8","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generated","account_id":"d4d6a9a6-e6f1-4c5f-bc46-8477e96fcdf8","generation_id":"315b6aa9-8ee0-4cfb-9ba8-f88c568b9faf","provider":"fake","model":"fake-image-1","media":"image","cost_minor":8,"currency":"EUR","item_id":"a6a16339-cffc-4867-bf31-5d9126f233a8"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"d4d6a9a6-e6f1-4c5f-bc46-8477e96fcdf8","generation_id":"ed43b301-32c6-44c5-ae8d-87cef223e250","provider":"fake","cost_minor":8,"currency":"EUR"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"d4d6a9a6-e6f1-4c5f-bc46-8477e96fcdf8","generation_id":"5a25c66f-fab2-4dda-a7ed-f04e744ecbd2","provider":"fake","cost_minor":0,"currency":"EUR"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > footage that arrived while it waited wins: nothing generated, nothing charged
+{"event":"execution_connected","account_id":"40896a4e-e55f-4d17-a50b-4548c9020da9","provider":"meta_publish","connection_id":"1cfcff8a-0132-496b-9938-41674fe3d1aa"}
+
+ ✓ lib/content/generation.test.ts (18 tests | 1 skipped) 657ms
+ ✓ messages/catalogue.test.ts (22 tests) 3302ms
+     ✓ parses every message as ICU  462ms
+     ✓ formats every message in every language without an error  931ms
+     ✓ uses each language's term wherever English uses the glossary's  544ms
+ ✓ lib/content/generate/higgsfield.test.ts (27 tests) 27ms
+ ✓ components/proposals/queue-model.test.ts (47 tests) 41ms
+ ✓ lib/stock/cover.test.ts (36 tests) 50ms
+ ✓ components/content/content-view.test.ts (36 tests) 26ms
+ ✓ lib/simulate/pricing.test.ts (40 tests) 30ms
+ ✓ lib/report/share.test.ts (15 tests) 691ms
+ ✓ lib/simulate/model.test.ts (31 tests) 56ms
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > the daily runner reads every recent published post: GETs only, registered paths, no token in a URL
+{"event":"post_readback","account_id":"26d8b38a-8fbd-4ab6-8450-d26c7899279c","connection_id":"8fb8ad97-cdea-4a4e-bb0a-0c3c2fdeed80","ok":true,"posts":3,"observations":5,"unreadable":1,"paused":false,"duration_ms":22,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"79786e38-96ad-431b-b33b-83537b97c721","connection_id":"5ec536ed-9191-48d4-9e7c-19418172bec1","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"79786e38-96ad-431b-b33b-83537b97c721","connection_id":"5ec536ed-9191-48d4-9e7c-19418172bec1","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > only posts within the horizon and still published are read
+{"event":"post_readback","account_id":"21847dc3-1864-413b-99ea-b04c42d130f4","connection_id":"b37d5a30-ee88-41d5-a1a2-fa5f6ba86471","ok":true,"posts":1,"observations":1,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"26d8b38a-8fbd-4ab6-8450-d26c7899279c","connection_id":"8fb8ad97-cdea-4a4e-bb0a-0c3c2fdeed80","ok":true,"posts":3,"observations":0,"unreadable":3,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"79786e38-96ad-431b-b33b-83537b97c721","connection_id":"5ec536ed-9191-48d4-9e7c-19418172bec1","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"21847dc3-1864-413b-99ea-b04c42d130f4","connection_id":"b37d5a30-ee88-41d5-a1a2-fa5f6ba86471","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"execution_connection_paused","account_id":"e149b3bf-f39a-4ee6-8396-27fc9cfe186e","provider":"meta_publish","connection_id":"5df9f659-10ce-4c5d-a685-8cbf566f75bf","source":"readback","transitioned":true,"items_held":0,"code":190,"subcode":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"post_readback","account_id":"e149b3bf-f39a-4ee6-8396-27fc9cfe186e","connection_id":"5df9f659-10ce-4c5d-a685-8cbf566f75bf","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":16,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > one post Meta won't answer for is that post's gap; the others still land
+{"event":"post_readback","account_id":"60226fe7-f642-40c6-9a72-0d258337fb18","connection_id":"34e62840-4f0c-4171-94c6-7b29d70d6dda","ok":true,"posts":2,"observations":1,"unreadable":1,"paused":false,"duration_ms":4,"error":null}
+
+ ✓ lib/content/insights.test.ts (11 tests) 744ms
+     ✓ the daily runner reads every recent published post: GETs only, registered paths, no token in a URL  315ms
+ ✓ lib/report/service.test.ts (10 tests) 1942ms
+     ✓ allows 10 fresh generations a day, then refuses the 11th with a 429  812ms
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"contacts_imported","account_id":"bd5641bf-30a5-4e7b-b78e-6030747580b4","batch_id":"68032ea0-c7d7-4312-94f1-64651a2dd882","imported":3,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"segment_proposals","profile_id":"b57d6e6f-4e8d-4768-a4b2-3a9d2aef1364","account_id":"bd5641bf-30a5-4e7b-b78e-6030747580b4","created":1,"blocked":0,"skipped":[]}
+
+ ✓ lib/simulate/propose.test.ts (10 tests) 1146ms
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"forecasts_recorded_stock","account_id":"258b5681-6bcf-4e95-8936-09d05687defb","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"258b5681-6bcf-4e95-8936-09d05687defb","profile_id":"a081f29c-2d11-4898-8229-934d65a6ce67","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"258b5681-6bcf-4e95-8936-09d05687defb","profile_id":"a081f29c-2d11-4898-8229-934d65a6ce67","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > logs each warned item once a week, with the figures it rests on
+{"event":"stock_warnings","account_id":"258b5681-6bcf-4e95-8936-09d05687defb","profile_id":"a081f29c-2d11-4898-8229-934d65a6ce67","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"forecasts_recorded_stock","account_id":"092ff108-b343-4783-b21c-5dc0d7c21d5e","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"092ff108-b343-4783-b21c-5dc0d7c21d5e","profile_id":"f7b995e9-096f-4784-b82d-d216a9c4db35","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"092ff108-b343-4783-b21c-5dc0d7c21d5e","profile_id":"f7b995e9-096f-4784-b82d-d216a9c4db35","warnings":1,"written":0}
+
+stdout | lib/stock/reorder.test.ts > P5-02 warnings into the watch log > idea 54: each warning goes on the track record as said, once per item a week, and (I-54c) once per run-out
+{"event":"stock_warnings","account_id":"092ff108-b343-4783-b21c-5dc0d7c21d5e","profile_id":"f7b995e9-096f-4784-b82d-d216a9c4db35","warnings":1,"written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"ce406a74-4eda-40fd-9246-7ca7e32a60bb","account_id":"4ffb10eb-f190-4055-941a-4ccd06fd1450","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"stock_reorder_notes","profile_id":"ce406a74-4eda-40fd-9246-7ca7e32a60bb","account_id":"4ffb10eb-f190-4055-941a-4ccd06fd1450","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > proposes a pending note with its arithmetic, up to the minimum order — and executes nothing
+{"event":"execute_due","account_id":"4ffb10eb-f190-4055-941a-4ccd06fd1450","profile_id":"ce406a74-4eda-40fd-9246-7ca7e32a60bb","proposal_id":"2b6d894e-bd66-4bda-98a8-a94ca2a05687","module":"stock","result":"unroutable","detail":"no executor knows how to run a \"stock\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > the owner's manual limits ride along; a limit on another kind doesn't block it
+{"event":"stock_reorder_notes","profile_id":"f42e3084-1152-4b26-840f-0bbf707479c2","account_id":"cddd912a-46de-46da-acd5-6bb5370e222a","warned":1,"created":1,"blocked":0,"skipped":0}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > three declined reorder notes silence the kind, saying why
+{"event":"stock_reorder_notes","profile_id":"89024267-063d-433f-bae6-4992dc1b38be","account_id":"f4b01dc5-c70b-4a54-af60-36c24c9d75d4","warned":1,"created":0,"blocked":0,"skipped":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"forecasts_recorded_stock","account_id":"a6e5483f-8f6f-496e-8128-54d0dcbe59f2","written":1}
+
+stdout | lib/stock/reorder.test.ts > P5-03 reorder notes > a watched business gets no note (rule 15), though its warning is logged
+{"event":"stock_warnings","account_id":"a6e5483f-8f6f-496e-8128-54d0dcbe59f2","profile_id":"97eacb6a-98ed-4168-a217-871635ef8cb9","warnings":1,"written":1}
+
+ ✓ lib/stock/reorder.test.ts (8 tests) 1193ms
+ ✓ lib/diagnosis/recommendations.test.ts (17 tests) 554ms
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"contacts_imported","account_id":"aefe1ec0-d18b-453f-a5ee-48ffd70e8c0d","batch_id":"050aa095-bf7b-4916-833f-b30ab649d57b","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"ca72cee4-473f-4cf8-9133-1ffec77a3cf4","account_id":"aefe1ec0-d18b-453f-a5ee-48ffd70e8c0d","items":2,"created":9,"blocked":0,"skipped":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > creates pending proposals with their evidence, scenario and reversibility — and executes nothing
+{"event":"stock_proposals","profile_id":"ca72cee4-473f-4cf8-9133-1ffec77a3cf4","account_id":"aefe1ec0-d18b-453f-a5ee-48ffd70e8c0d","items":2,"created":0,"blocked":0,"skipped":9}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > a "we never discount" rule refuses the markdown — born blocked, in the owner's words
+{"event":"stock_proposals","profile_id":"27b82873-71b3-4d8b-9049-32b2b8cf5846","account_id":"e914fac9-bb4d-4bea-af03-add4f632ef14","items":2,"created":6,"blocked":2,"skipped":2}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > three declines of a kind silence it, saying why
+{"event":"stock_proposals","profile_id":"97a331ed-109e-4658-8ccf-2ef5efb8541d","account_id":"d792dcda-88a5-4a71-97a6-09ebb94e48ac","items":2,"created":6,"blocked":0,"skipped":4}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"contacts_imported","account_id":"7e223b3d-4709-4cf9-bd53-778908dd0c57","batch_id":"30ae5dd2-5fa0-4a88-8f9c-a14a57a1753f","imported":100,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"8f2058d2-ca2b-4aab-938b-3af9fcc70eb4","account_id":"7e223b3d-4709-4cf9-bd53-778908dd0c57","items":2,"created":9,"blocked":0,"skipped":0}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > two runs racing past the read create each proposal once (review 2026-10-23, #22)
+{"event":"stock_proposals","profile_id":"8f2058d2-ca2b-4aab-938b-3af9fcc70eb4","account_id":"7e223b3d-4709-4cf9-bd53-778908dd0c57","items":2,"created":0,"blocked":0,"skipped":9}
+
+stdout | lib/stock/propose.test.ts > proposeClearance > the database refuses a duplicate stock ref outright
+{"event":"stock_proposals","profile_id":"84b2f1c1-2b15-4118-9855-a3aa104aed1b","account_id":"18d76c6f-5781-4ec7-8615-7a674e8f3d4c","items":2,"created":8,"blocked":0,"skipped":2}
+
+ ✓ lib/stock/propose.test.ts (8 tests) 1241ms
+     ✓ creates pending proposals with their evidence, scenario and reversibility — and executes nothing  366ms
+ ✓ lib/content/winners.test.ts (19 tests) 572ms
+     ✓ judges each published video at 48 hours, finds the pattern it opened with, and says what won  409ms
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execution_connected","account_id":"5d6a4e5d-e1bb-47cd-9bfd-38bb1b712829","provider":"instagram_publish","connection_id":"eb9d0a43-0bb4-4085-b11f-0ed02514eb78"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"content_media_attached","profile_id":"973bb4c5-1380-4627-9dbd-c4c75f54bb79","item_id":"78168432-7931-40a3-831a-6ee8728baba9","store":"memory","content_type":"video/mp4","bytes":2048}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"content_media_placed","profile_id":"973bb4c5-1380-4627-9dbd-c4c75f54bb79","item_id":"78168432-7931-40a3-831a-6ee8728baba9","source_item_id":"a9c4e32a-45df-4eed-a848-2e4ca94b5f7c","origin":"footage","created":true}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execute_due_run","expired":1,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"content_media_released","account_id":"5d6a4e5d-e1bb-47cd-9bfd-38bb1b712829","item_id":"78168432-7931-40a3-831a-6ee8728baba9","store":"memory"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"content_publish","account_id":"5d6a4e5d-e1bb-47cd-9bfd-38bb1b712829","platform":"instagram","item_id":"78168432-7931-40a3-831a-6ee8728baba9","execution_id":"7166d9d9-46f3-4f4e-9fed-36515ffbda7f","attempt":1,"op":"publish_ig_media","phase":"publish","outcome":"published"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execution_attempt","account_id":"5d6a4e5d-e1bb-47cd-9bfd-38bb1b712829","execution_id":"7166d9d9-46f3-4f4e-9fed-36515ffbda7f","attempt":1,"ok":true,"usage_pct":null,"requests":4}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by Instagram's own sign-in: planned, approved, filmed, proposed for that account, posted
+{"event":"execute_due","account_id":"5d6a4e5d-e1bb-47cd-9bfd-38bb1b712829","profile_id":"973bb4c5-1380-4627-9dbd-c4c75f54bb79","proposal_id":"673abd1d-f9ce-4fb2-8f05-7b2a41d4a9dc","module":"content","result":"executed","detail":"instagram_publish.publish_ig_media"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execution_connected","account_id":"dfd13744-5142-41b7-b94f-574e9e4296d5","provider":"instagram_service","connection_id":"6bc5a4fc-23f7-4324-a472-0309cbe959da"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_media_attached","profile_id":"241d25a2-3a0e-445a-9ed1-029162f3747c","item_id":"232b9ba9-b593-470e-8fc7-aa506db2e213","store":"memory","content_type":"video/mp4","bytes":2048}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_media_placed","profile_id":"241d25a2-3a0e-445a-9ed1-029162f3747c","item_id":"232b9ba9-b593-470e-8fc7-aa506db2e213","source_item_id":"fb6bfe42-4d78-45b3-8232-670ec3d609d1","origin":"footage","created":true}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"content_publish","route":"posting_service","account_id":"dfd13744-5142-41b7-b94f-574e9e4296d5","platform":"instagram","item_id":"232b9ba9-b593-470e-8fc7-aa506db2e213","execution_id":"6428852c-7bdb-4891-8a1b-37b33bed01ec","attempt":1,"phase":"publish","outcome":"found"}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execution_attempt","account_id":"dfd13744-5142-41b7-b94f-574e9e4296d5","execution_id":"6428852c-7bdb-4891-8a1b-37b33bed01ec","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"execute_due","account_id":"dfd13744-5142-41b7-b94f-574e9e4296d5","profile_id":"241d25a2-3a0e-445a-9ed1-029162f3747c","proposal_id":"d94ef18a-87c7-4d36-b202-e0478654d3d9","module":"content","result":"executed","detail":"instagram_service.publish_ig_media"}
+{"event":"execute_due_run","expired":1,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/content/plan-accounts.test.ts > a web shop that posts on Instagram, the whole way > by the posting service: the same way, and the post's figures land where every other's do
+{"event":"post_readback","provider":"instagram_service","account_id":"dfd13744-5142-41b7-b94f-574e9e4296d5","connection_id":"6bc5a4fc-23f7-4324-a472-0309cbe959da","ok":true,"posts":1,"observations":4,"duration_ms":8,"error":null}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > the connected one and the one they named, and it stays no sales channel
+{"event":"execution_connected","account_id":"f8bfe56d-651e-4421-80f3-e0a65bbfd109","provider":"instagram_service","connection_id":"b18d8284-d86d-44ef-b410-d755058f3128"}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > a platform they sell on and connected is planned once, as that channel
+{"event":"execution_connected","account_id":"68f80f75-8bcb-4cf1-8e9a-15b440be57e1","provider":"instagram_service","connection_id":"387cb9f5-d35b-4f21-8036-f8a352e0379d"}
+
+stdout | lib/content/plan-accounts.test.ts > which places a plan covers > not one they ruled out, don't need, or won't try again
+{"event":"execution_connected","account_id":"3a8c37c6-10a7-404e-9d6f-b3f9e84a79cd","provider":"instagram_service","connection_id":"45319dbc-1c46-4669-b0f0-4316f0907a40"}
+
+stdout | lib/content/plan-accounts.test.ts > a video with no calendar > is filmed for the connected account; with nothing to sell, there is nothing to film
+{"event":"execution_connected","account_id":"0fc397d3-918e-4f71-9587-4322f375f480","provider":"instagram_service","connection_id":"1ea36983-fe93-4f5a-b931-69c2af3a54ac"}
+
+ ✓ lib/content/plan-accounts.test.ts (9 tests) 1535ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"1996414c-3f2e-439c-893f-a423a9b422f9","profile_id":"fbf44038-4abe-4855-a60a-2b897d24fcf0","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 246ms
+ ✓ lib/content/edit.test.ts (15 tests | 14 skipped) 3ms
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > one proposal per qualifying draft, naming item, platform and target, at 10:00 local
+{"event":"execution_connected","account_id":"67df65c1-02f2-48be-9cde-ee40cd9a3990","provider":"meta_publish","connection_id":"8cf6e294-91ec-476d-87b1-cd696c36552c"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > approving without a time keeps the proposal's posting time; nothing is pre-bound to execute
+{"event":"execution_connected","account_id":"4f2c3a9b-4e40-44e0-a930-e9b4e404de9a","provider":"meta_publish","connection_id":"2b599d61-d109-4184-8839-7389c74ea58a"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_connected","account_id":"473dde4f-8a63-496e-9647-fca64ac551de","provider":"meta_publish","connection_id":"1c34f68e-2f6d-441e-a0d0-ba6bc542aa86"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_consent","account_id":"473dde4f-8a63-496e-9647-fca64ac551de","provider":"meta_publish","connection_id":"1c34f68e-2f6d-441e-a0d0-ba6bc542aa86"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > a draft whose date has passed is not proposed
+{"event":"execution_connected","account_id":"df36be51-d078-4ed5-8da3-74dc6c883784","provider":"meta_publish","connection_id":"9b7dae3f-c7f2-47ac-b1bd-1515b49bb9b3"}
+
+ ✓ lib/content/publish.test.ts (10 tests) 414ms
+ ✓ lib/assistant/intent.test.ts (20 tests) 32ms
+ ✓ lib/marketing/funnel-load.test.ts (8 tests) 273ms
+ ✓ lib/assistant/show.test.ts (29 tests) 36ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 66ms
+ ✓ lib/content/lessons.test.ts (17 tests) 8ms
+ ✓ components/home/activity-model.test.ts (14 tests) 6ms
+ ✓ lib/report/own-words.test.ts (12 tests) 31ms
+ ✓ lib/diagnosis/recalibrate.test.ts (15 tests) 8ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 15ms
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"07695663-301d-4042-b625-c731e0e7acf6","batch_id":"8cdefe46-b37d-4a73-b891-8b4d35a58229","as_of":"2026-10-20","imported":2,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"07695663-301d-4042-b625-c731e0e7acf6","batch_id":"84dc1de5-7818-4d97-99c9-effabfe10d99","as_of":"2026-10-20","imported":1,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+ ✓ lib/stock/import.test.ts (12 tests) 129ms
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > raises once: a content calendar through the existing path, drafting nothing
+{"event":"season_content_push","account_id":"b08b8e01-2798-4eab-a58d-568192b59a6a","profile_id":"8345b46b-291d-442c-b875-0693a6e180e5","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice: the same stretch a week later, two weeks out, raises nothing more
+{"event":"season_content_push","account_id":"dd2939b4-2b08-4574-9327-6276fe17159f","profile_id":"22866392-8dee-41c0-9afa-e83ded1d3e4c","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice when two runs race: one proposal, held by the unique index
+{"event":"season_content_push","account_id":"5e6bb8d3-6a63-407f-8173-f47a3ff254ed","profile_id":"4d3bdbd5-1e3f-428d-a123-fde6aaf0b56c","ref":"season:content:2026-11-23","status":"created"}
+
+ ✓ lib/content/season-push.test.ts (8 tests) 404ms
+ ✓ lib/marketing/landing-v2.test.ts (25 tests) 26ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"5273efe3-e08f-4457-8aa6-1a3494e2f2bb","item_id":"776d44d5-7112-4c09-96b8-ed22e00eb03d","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"5273efe3-e08f-4457-8aa6-1a3494e2f2bb","item_id":"776d44d5-7112-4c09-96b8-ed22e00eb03d","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"55a33a8d-f8ce-43d7-9525-0da0f4315f0a","item_id":"b646bd28-11cf-4473-8e34-b9f31bdcf95d","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"55a33a8d-f8ce-43d7-9525-0da0f4315f0a","item_id":"b646bd28-11cf-4473-8e34-b9f31bdcf95d","store":"memory","content_type":"image/jpeg","bytes":6}
+
+ ✓ lib/content/media.test.ts (8 tests | 1 skipped) 250ms
+ ✓ lib/diagnosis/v1-diagnosis.test.ts (9 tests) 132ms
+stderr | lib/solutions/store.test.ts > the ready-made ways > are not kept when the answer can't be used, and another business never reads them
+{"event":"solution_unusable","account_id":"745d221b-85ea-4cd6-99eb-bcf967213747","reason":"solution: no ways"}
+
+ ✓ lib/solutions/store.test.ts (9 tests) 949ms
+stderr | lib/diagnosis/recalibrate-run.test.ts > recalibrate:diagnosis on a stored snapshot > counts a refusal as a refusal, with the cost the app logged
+{"event":"llm_refusal","account_id":"00000000-0000-4000-8000-0000000c0ffe","workload":"diagnosis","model":"claude-opus-5-5","category":"bio"}
+
+ ✓ lib/diagnosis/recalibrate-run.test.ts (5 tests) 482ms
+ ✓ lib/marketing/funnel.test.ts (13 tests) 10ms
+ ✓ lib/diagnosis/findings.test.ts (11 tests) 431ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 11ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 21ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 294ms
+ ✓ components/proposals/plan-card.test.ts (13 tests) 44ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 30ms
+ ✓ lib/content/performance.test.ts (7 tests) 623ms
+     ✓ DONE-WHEN: a shot-list proposal cites a measured per-post outcome; so does the calendar  339ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 437ms
+ ✓ components/proposals/card-model.test.ts (16 tests) 22ms
+ ✓ lib/content/places.test.ts (18 tests) 75ms
+ ✓ lib/content/hooks.test.ts (13 tests) 13ms
+ ✓ lib/simulate/first.test.ts (14 tests) 52ms
+ ✓ lib/marketing/knowledge.test.ts (9 tests) 23ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 295ms
+ ✓ components/home/first-day-model.test.ts (17 tests) 23ms
+ ✓ components/home/home-model.test.ts (15 tests) 6ms
+ ✓ lib/stock/assess.test.ts (13 tests) 23ms
+ ✓ lib/stock/words.test.ts (6 tests) 24ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 261ms
+ ✓ lib/solutions/think.test.ts (16 tests) 9ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 227ms
+ ✓ lib/assistant/list-change.test.ts (9 tests) 38ms
+ ✓ lib/assistant/name.test.ts (30 tests) 244ms
+ ✓ lib/stock/options.test.ts (12 tests) 6ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 65ms
+stdout | lib/content/plan-check.test.ts > an account that comes and goes > disconnected after the yes: the piece knows its platform and nothing is proposed for it
+{"event":"execution_connected","account_id":"ffc4c83f-91ec-4b88-80fe-aae4e9b8788f","provider":"instagram_service","connection_id":"6c1ea12c-33d4-4e64-9c67-39411828f339"}
+
+stdout | lib/content/plan-check.test.ts > an account that comes and goes > is the business's own: another one's connection is never its place
+{"event":"execution_connected","account_id":"fedd1d70-9799-48ab-b13f-147da5b718b9","provider":"instagram_service","connection_id":"cdae2025-119f-4185-9144-6cc572f4fb98"}
+
+stdout | lib/content/plan-check.test.ts > an account that comes and goes > with no channels at all, a connected account is enough, and nothing at all is refused
+{"event":"execution_connected","account_id":"40da9b08-383d-47b8-aa97-ae445081e4a5","provider":"instagram_service","connection_id":"2a668258-4a84-42df-b54f-323380ddc52a"}
+
+ ✓ lib/content/plan-check.test.ts (5 tests) 908ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 11ms
+ ✓ lib/simulate/words.test.ts (4 tests) 33ms
+ ✓ lib/marketing/chance.test.ts (9 tests) 59ms
+ ✓ lib/content/claims.test.ts (3 tests) 95ms
+ ✓ lib/content/words.test.ts (5 tests) 11ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 6ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 51ms
+ ✓ lib/solutions/rules.test.ts (15 tests) 6ms
+ ✓ lib/content/channel-kind.test.ts (7 tests) 34ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 24ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 38ms
+ ✓ lib/marketing/tour.test.ts (16 tests) 11ms
+ ✓ lib/diagnosis/own-words.test.ts (9 tests) 6ms
+ ✓ components/home/first-day.test.ts (6 tests) 358ms
+ ✓ lib/marketing/typed-answers.test.ts (81 tests) 96ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 65ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 8ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 19ms
+ ✓ lib/content/links.test.ts (11 tests) 7ms
+ ✓ components/content/words.test.ts (5 tests) 17ms
+ ✓ lib/content/offer-choice.test.ts (7 tests) 5ms
+ ✓ lib/diagnosis/statement-bars.test.ts (8 tests) 9ms
+ ✓ lib/stock/stock-download.test.ts (5 tests) 17ms
+ ✓ components/home/read-model.test.ts (9 tests) 4ms
+ ✓ components/home/card-title.test.ts (5 tests) 35ms
+ ✓ components/home/money-model.test.ts (8 tests) 4ms
+ ✓ lib/report/runs.test.ts (5 tests) 321ms
+ ✓ lib/diagnosis/statement-download.test.ts (4 tests) 15ms
+ ✓ components/content/tiktok-form.test.ts (3 tests) 38ms
+ ✓ lib/content/moments.test.ts (6 tests) 6ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 4ms
+ ✓ components/home/next-steps.test.ts (7 tests) 4ms
+ ✓ components/home/live-model.test.ts (8 tests) 4ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 3ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 6ms
+ ✓ lib/marketing/result.test.ts (4 tests) 4ms
+ ✓ components/home/made-model.test.ts (5 tests) 4ms
+ ✓ lib/marketing/sample-chart.test.ts (14 tests) 25ms
+ ✓ lib/marketing/walkthrough.test.ts (10 tests) 11ms
+ ✓ components/home/home-layout.test.ts (6 tests) 4ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 8ms
+ ✓ lib/marketing/ask.test.ts (4 tests) 94ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 209ms
+ ✓ lib/assistant/yes-or-no.test.ts (4 tests) 6ms
+ ✓ lib/content/context.test.ts (3 tests) 3ms
+ ✓ lib/content/video-title.test.ts (4 tests) 3ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 3ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 3ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 46ms
+ ✓ lib/content/overlap.test.ts (6 tests) 3ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 3ms
+ ✓ lib/content/caption.test.ts (3 tests) 12ms
+ ✓ lib/report/changed-since.test.ts (3 tests) 3ms
+ ✓ components/home/read-now.test.ts (4 tests) 3ms
+stderr | lib/diagnosis/monthly.test.ts > P7-53 — monthly re-diagnosis > re-runs each due business once, through the report generator, and a failure stays one business's
+{"event":"rediagnosis_failed","account_id":"931a5a4a-6f16-40fb-ba5b-6ed9ed89a57e","error_name":"Error","error_message":"one business failing"}
+
+ ✓ lib/diagnosis/monthly.test.ts (2 tests) 24ms
+ ✓ lib/content/jobs.test.ts (5 tests) 4ms
+ ✓ components/home/useAddressParam.test.ts (3 tests) 3ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+
+ Test Files  132 passed (132)
+      Tests  1990 passed | 37 skipped (2027)
+   Start at  09:16:05
+   Duration  135.54s (transform 10.05s, setup 0ms, import 76.57s, tests 44.69s, environment 10ms)
+
