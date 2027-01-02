@@ -1,0 +1,77 @@
+07:55:06   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:55:06   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:55:28 signed in at http://app.localhost:3361/home 159.0.8154.112
+07:55:28 has {"VideoDecoder":"function","VideoEncoder":"function","AudioDecoder":"function","AudioEncoder":"function","webgl2":true,"idb":true,"worklet":"function","ua":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36"}
+07:55:36   console [.WebGL-0x7ec0663c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:55:36   console [.WebGL-0x7ec0663c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:55:36   console [.WebGL-0x7ec0663c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:55:36   console [.WebGL-0x7ec0663c400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+07:55:38 open ok (4.2s) 4172
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:55:41   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:56:36 files ok (57.7s) {"s":57.715,"files":[["flash","ready",100,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+07:56:37 edit ok (0.0s) 6
+07:56:37 seek 1 91.70000000001164
+07:56:38 seek 5.5 280
+07:56:38 seek 8 145.30000000001746
+07:56:39 seek 11 382.8999999999942
+07:56:52 play ok (12.2s) {"from":0,"moved":10.91,"wall":11.37,"draws_s":22,"whole_pictures_s":18.8,"with_holes":0,"draw_ms":16.6,"draw_ms_95":34.5,"gap_ms_95":107.4,"gap_max":310.3,"timeline_ms":0.7,"paint_ms":null}
+07:56:52 state {"players":4,"open_videos":3,"videos_made":11,"gpu_mb":[212],"js_mb":67,"sound_mb":37,"errors":[]} running
+07:56:52 saved saved
+07:57:02 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a second, good, -14 LUFS
+Square fits phone and computer alike.
+LinkedIn
+Feed video
+4:5, 1080p, 30 a second, good, -14 LUFS
+Most people watch without sound: the captions stay in the picture.
+Wide video
+16:9, 1080p, 30 a second, good, -14 LUFS
+For a talk or a demonstration watched on a computer.
+X
+Post
+
+07:57:04 asks ok (2.2s) {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+07:57:04 can write {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+08:00:11   export small {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":5.5395268320833155,"loud":-14.217209156746941,"peak":5723704,"codec":"H.264 high, level 3.1","heard":"Opus","took":180.49329999999998,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",3095770,12]],"wall_s":187,"ram_top":3220}
+08:00:11 export ok (186.7s) /tmp/small.mp4
+08:00:11 file {"frames":360,"black":0,"black_at":[],"repeated":58,"repeated_at":[302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321],"sound_after_picture_ms":{"start":{"n":5,"from":0,"to":0},"middle":null,"end":null},"sound_s":12.0135,"flashes":8,"loud":"I:         -14.2 LRA:         8.1 Peak:       -0.9","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 1865 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr,","Stream #0:1[0x2](und): Audio: opus (Opus / 0x7375704F), 48000 Hz, stereo, fltp, 192 kb/s (default)"],"mb":3.1}
+08:00:12 says [["done","",""]]

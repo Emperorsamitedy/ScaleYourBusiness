@@ -1,0 +1,60 @@
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 28ms (next.js: 1.9ms, application-code: 26ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 44ms (next.js: 2ms, application-code: 42ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 85ms (next.js: 57ms, application-code: 28ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 31ms (next.js: 1.7ms, application-code: 29ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"d6b12371-7ff0-4f50-9506-bce3e318d473","kind":"audio","status":"ready","tries":1,"bytes_in":167624,"bytes_out":23987,"duration_ms":273}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 18ms (next.js: 1.8ms, application-code: 17ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 16ms (next.js: 2ms, application-code: 14ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 153ms (next.js: 53ms, application-code: 100ms)
+ GET /icon/32 200 in 235ms (next.js: 8ms, generate-params: 84ms, application-code: 143ms)
+ PUT /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497 422 in 173ms (next.js: 87ms, application-code: 86ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 85ms (next.js: 3ms, application-code: 82ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 37ms (next.js: 5ms, application-code: 32ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 38ms (next.js: 3ms, application-code: 35ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"75230594-d24a-4bdf-a28b-876a70edb6ae","kind":"audio","status":"ready","tries":1,"bytes_in":141164,"bytes_out":20455,"duration_ms":328}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 25ms (next.js: 2.0ms, application-code: 23ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 48ms (next.js: 1.9ms, application-code: 46ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 16ms (next.js: 1.5ms, application-code: 14ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 98ms (next.js: 67ms, application-code: 31ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 18ms (next.js: 2ms, application-code: 16ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 19ms (next.js: 2.0ms, application-code: 17ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 90ms (next.js: 56ms, application-code: 34ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 32ms (next.js: 1.6ms, application-code: 31ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 192ms (next.js: 1.7ms, application-code: 190ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"bb8c1d6a-0982-46c4-9e2b-00b7048e57c0","kind":"audio","status":"ready","tries":1,"bytes_in":17684,"bytes_out":3998,"duration_ms":196}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 82ms (next.js: 4ms, application-code: 78ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 70ms (next.js: 1.8ms, application-code: 68ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"d2a1f381-541f-4fae-a6d4-1b3095363436","kind":"audio","status":"ready","tries":1,"bytes_in":299924,"bytes_out":41917,"duration_ms":483}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 206ms (next.js: 2.0ms, application-code: 204ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 375ms (next.js: 6ms, application-code: 369ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 84ms (next.js: 11ms, application-code: 74ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 64ms (next.js: 8ms, application-code: 56ms)
+{"event":"clip_read_failed","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"29df0c50-98cd-4e0b-8084-2fca699012c1","tries":1,"error_name":"UnreadableFile","error_message":"tooShort"}
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"29df0c50-98cd-4e0b-8084-2fca699012c1","kind":"audio","status":"failed","note":"tooShort","tries":1,"bytes_in":10628,"bytes_out":0,"duration_ms":419}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 162ms (next.js: 1.6ms, application-code: 161ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 210ms (next.js: 8ms, application-code: 203ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 68ms (next.js: 1.8ms, application-code: 66ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 98ms (next.js: 1.7ms, application-code: 97ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 243ms (next.js: 1.6ms, application-code: 242ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 35ms (next.js: 7ms, application-code: 27ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"d9693b90-4482-4efc-ac93-7566dc2a3c79","kind":"audio","status":"ready","tries":1,"bytes_in":194088,"bytes_out":27306,"duration_ms":884}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 313ms (next.js: 15ms, application-code: 298ms)
+{"event":"clip_read_failed","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"808e2471-59a9-4daf-9be2-9ebe443667aa","tries":1,"error_name":"UnreadableFile","error_message":"tooShort"}
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"808e2471-59a9-4daf-9be2-9ebe443667aa","kind":"audio","status":"failed","note":"tooShort","tries":1,"bytes_in":175,"bytes_out":0,"duration_ms":209}
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"c15d4cdd-b5e4-4457-aa72-7a17ad083d87","kind":"audio","status":"ready","tries":1,"bytes_in":229364,"bytes_out":32050,"duration_ms":418}
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"ab5bddce-6793-49ab-8439-f8ecdd514d1a","kind":"audio","status":"ready","tries":1,"bytes_in":247004,"bytes_out":34859,"duration_ms":210}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 30ms (next.js: 1.4ms, application-code: 28ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 43ms (next.js: 7ms, application-code: 36ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 222ms (next.js: 69ms, application-code: 154ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 58ms (next.js: 1.6ms, application-code: 56ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 246ms (next.js: 2ms, application-code: 243ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 32ms (next.js: 1.8ms, application-code: 30ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"142cefbc-eef3-4956-848e-e18412e50224","kind":"audio","status":"ready","tries":1,"bytes_in":247004,"bytes_out":35759,"duration_ms":342}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 192ms (next.js: 9ms, application-code: 183ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 409 in 27ms (next.js: 3ms, application-code: 24ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"61903a3d-ac54-4b78-b255-1e13cfbbe184","kind":"audio","status":"ready","tries":1,"bytes_in":88244,"bytes_out":13096,"duration_ms":235}
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 101ms (next.js: 1.6ms, application-code: 99ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 200 in 94ms (next.js: 1.4ms, application-code: 93ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 106ms (next.js: 3ms, application-code: 104ms)
+ POST /api/clips/f189e08f-3f33-4dbd-8c20-62cfacd38497/files 201 in 181ms (next.js: 1.7ms, application-code: 179ms)
+{"event":"clip_read","profile_id":"16c5858e-6830-4c4f-8cea-5f15de10b769","account_id":"cbdceea3-5b46-429f-a1e3-8bc1a2e7115b","file_id":"ff0984f9-7387-4271-9033-4d19e57e19d6","kind":"audio","status":"ready","tries":1,"bytes_in":74132,"bytes_out":11481,"duration_ms":267}

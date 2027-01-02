@@ -1,0 +1,175 @@
+07:55:39 == no WebCodecs
+07:55:50   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:55:50   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:56:11 signed in at http://app.localhost:3361/home 159.0.8154.112
+07:56:16   console [.WebGL-0x36e40621c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:56:16   console [.WebGL-0x36e40621c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:56:16   console [.WebGL-0x36e40621c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:56:18   console [.WebGL-0x36e40621c800]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+07:56:18 on opening it says undefined |  | empty: Put your first clip here
+
+Drop videos, photos or music anywhere on this page, or choose them.
+
+Choose files
+Camera
+Screen
+Voice
+07:56:20   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:56:40 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a 
+07:56:42   console export Error: This browser can't pack sound. Choose WAV, or a video without sound
+    at expMake (http://app.localhost:3361/clip-editor/export.js:3240:15)
+    at async expDo (http://app.localhost:3361/clip-editor/export.js:3909:5)
+07:56:43   export nocodecs {"state":"failed","stage":"Mixing the sound","k":0,"err":"This browser can't pack sound. Choose WAV, or a video without sound","warn":"","rate":16,"files":[],"wall_s":3,"ram_top":1932}
+07:56:43 made null
+07:56:43 then undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+07:56:43 == no WebGL2
+07:56:44   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:56:44   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:29 signed in at http://app.localhost:3361/login/confirm?token=_wyRKMKp7pHVF6w_GoQ_6q8lzJvKViNDBzl2CPpFdl8 159.0.8154.112
+07:57:29   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:29 no project {"error":"Sign in to use the editor."}
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30 no WebGL2 FAILED page.goto: net::ERR_ABORTED at http://app.localhost:3361/studio/editor/undefined
+Call log:
+  - navigating to "http://app.localhost:3361/studio/editor/undefined", waiting until "load"
+
+    at Object.open (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:54:92)
+    at <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:134:212)
+    at go (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:131:214)
+    at async Object.faults (/home
+07:57:30 == graphics lost
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:30   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:32   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:32   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:33   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:57:33   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:16 signed in at http://app.localhost:3361/login/confirm?token=_wyRKMKp7pHVF6w_GoQ_6q8lzJvKViNDBzl2CPpFdl8 159.0.8154.112
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17 no project {"error":"Sign in to use the editor."}
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17 graphics lost FAILED page.goto: net::ERR_ABORTED at http://app.localhost:3361/studio/editor/undefined
+Call log:
+  - navigating to "http://app.localhost:3361/studio/editor/undefined", waiting until "load"
+
+    at Object.open (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:54:92)
+    at <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:136:15)
+    at go (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:131:214)
+    at async Object.faults (/home/
+07:58:17 == connection and crash
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:17   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:18   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:18   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:19   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:58:19   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04 signed in at http://app.localhost:3361/login/confirm?token=_wyRKMKp7pHVF6w_GoQ_6q8lzJvKViNDBzl2CPpFdl8 159.0.8154.112
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04 no project {"error":"Sign in to use the editor."}
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04 connection and crash FAILED page.goto: net::ERR_ABORTED at http://app.localhost:3361/studio/editor/undefined
+Call log:
+  - navigating to "http://app.localhost:3361/studio/editor/undefined", waiting until "load"
+
+    at Object.open (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:54:92)
+    at <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:142:15)
+    at go (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:131:214)
+    at async Object.faults (/home/
+07:59:04 == files that don't open
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:04   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:05   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:05   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:06   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:06   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51 signed in at http://app.localhost:3361/login/confirm?token=_wyRKMKp7pHVF6w_GoQ_6q8lzJvKViNDBzl2CPpFdl8 159.0.8154.112
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51 no project {"error":"Sign in to use the editor."}
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51 files that don't open FAILED page.goto: net::ERR_ABORTED at http://app.localhost:3361/studio/editor/undefined
+Call log:
+  - navigating to "http://app.localhost:3361/studio/editor/undefined", waiting until "load"
+
+    at Object.open (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:54:92)
+    at <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:147:75)
+    at go (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:131:214)
+    at async Object.faults (/home/
+07:59:51 == memory runs out
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:51   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:52   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:52   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:52   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:59:52   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:37 signed in at http://app.localhost:3361/login/confirm?token=_wyRKMKp7pHVF6w_GoQ_6q8lzJvKViNDBzl2CPpFdl8 159.0.8154.112
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38 no project {"error":"Sign in to use the editor."}
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+08:00:38 memory runs out FAILED page.goto: net::ERR_ABORTED at http://app.localhost:3361/studio/editor/undefined
+Call log:
+  - navigating to "http://app.localhost:3361/studio/editor/undefined", waiting until "load"
+
+    at Object.open (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:54:92)
+    at <anonymous> (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:148:69)
+    at go (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/.look/drive.ts:131:214)
+    at async Object.faults (/home/
