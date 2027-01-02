@@ -1,0 +1,10 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/content/footage.test.ts(835,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+  Property 'ai' is missing in type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' but required in type '{ kind: "footage"; render_id: string; clips: number; ai: boolean; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }'.
+lib/content/footage.test.ts(888,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+  Property 'ai' is missing in type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' but required in type '{ kind: "footage"; render_id: string; clips: number; ai: boolean; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }'.
+lib/content/plan-accounts.test.ts(196,5): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+  Property 'ai' is missing in type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' but required in type '{ kind: "footage"; render_id: string; clips: number; ai: boolean; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }'.

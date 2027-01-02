@@ -1,0 +1,4 @@
+Checking formatting...
+[warn] lib/content/zz-198c.test.ts
+[warn] lib/content/zz-198c2.test.ts
+[warn] Code style issues found in 2 files. Run Prettier with --write to fix.
