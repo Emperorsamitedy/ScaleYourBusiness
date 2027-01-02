@@ -25,6 +25,14 @@ import type { Confidence } from "../core/confidence";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { isOwnersAnswer } from "../core/source-ref";
+import {
+  bansOnlyPlatforms,
+  denies,
+  partsAlone,
+  platformsBanned,
+  platformsRuledOut,
+  withBareNo,
+} from "../marketing/plan-words";
 import { ModelRefusalError, readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -154,6 +162,165 @@ export interface HardLimit {
   enforcement: "auto" | "manual";
 }
 
+/* ── what the words of a limit name: a number, or a platform ── */
+
+const FIGURE = String.raw`\d{1,3}(?:[.,\u2024]\d+)?\s*(?:%|per\s?cent|prozent|por\s?ciento|pour\s?cent|százalék|процент|個百分點|个百分点)`;
+const PERCENT = new RegExp(FIGURE, "giu");
+/** The figure is the least, or it can't be told which. */
+const AT_LEAST =
+  /(?<!\p{L})(?:below|under|less\s+than|at\s+least|minimum|unter|weniger|mindestens|menos|debajo|inferior|mínimo|moins|sous|inférieur\p{L}*|alatt\p{L}*|kevesebb\p{L}*|legalább|менее|меньше|ниже|минимум)(?!\p{L})|低于|少于|至少|以下/iu;
+
+/**
+ * A word that compares, tied to the figure it compares with. "Soha többé ne
+ * adjunk 25%-ot", "больше никаких скидок 25%", "plus de remises de 30 %" and
+ * "20 % über Weihnachten" hold the same words and compare nothing.
+ */
+const tied = (before: string, after: string): RegExp =>
+  new RegExp(
+    String.raw`(?<!(?!\p{Script=Han})\p{L})(?:${before})\s*(?:(?:an?|the|about|el|una?|l[ae]s?|d(?:es?|u)|die|den|чем)\s+)?${FIGURE}|${FIGURE}\s*(?:${after})`,
+    "iu",
+  );
+/** "More than 20%": what is ruled out, so the figure is the most they allow. */
+const MORE_THAN = tied(
+  String.raw`(?:more|higher|bigger|greater|deeper|larger)\s+than|over|above|beyond|past|exceed\p{L}*|(?:mehr|höher|größer)\s+als|über|m[áa]s\s+(?:del?|que|allá\s+del?)|pasar(?:se)?\s+del?|por\s+encima\s+del?|superior(?:es)?\s+al?|mayor(?:es)?\s+(?:al?|del?|que)|superar|exceder|plus\s+de|au-delà\s+d(?:es?|u)|au-dessus\s+d(?:es?|u)|supérieur\p{L}*\s+à|dépass\p{L}*|több\s+mint|(?:több|nagyobb|magasabb)(?=\s+(?:\p{L}+\s+){0,2}?${FIGURE}\s*-?\s?n[áé]l)|(?:более|больше|выше|свыше)|превыша\p{L}*|超过|高于|大于|多于`,
+  String.raw`-?\s?n[áé]l\s+(?:\p{L}+\s+){0,3}?(?:több|nagyobb|magasabb)\p{L}*|(?:felett|fölött|fölé)\p{L}*|(?:nicht\s+)?überschreit\p{L}*|-?ot\s+meghalad\p{L}*`,
+);
+/** "Up to 20%": what they do allow, said right before the figure. */
+const UP_TO = tied(
+  String.raw`up\s+to|bis(?:\s+zu)?|hasta|jusqu['’]à|maximum\s+of|до`,
+  String.raw`(?:at|is\s+the)\s+most(?!\p{L})`,
+);
+/** "The maximum is 20%", "20% at most": the same, on either side of the figure. */
+const MAXIMUM = String.raw`(?:max(?:\.|(?!\p{L}))|maxim(?!i[sz])\p{L}*|máxim\p{L}*|at\s+most|(?:the|our)\s+most|höchstens|como\s+mucho|tope|au\s+plus|legfeljebb|максим\p{L}*)|最多|至多|最高|上限`;
+const AT_MOST = new RegExp(String.raw`(?<!(?!\p{Script=Han})\p{L})(?:${MAXIMUM})`, "iu");
+/** Nothing but "that is the maximum", beside the part with the figure in it. */
+const IS_THE_MAXIMUM = new RegExp(
+  String.raw`^[\s:]*(?:(?:that|this|it|['’]s|is|the|our|my|das|ist|unser|es|el|nuestro|c['’]est|le|notre|ez|az?|это|наш)\s*)*(?:${MAXIMUM})[\s.!]*$`,
+  "iu",
+);
+/**
+ * Nothing but "never more", in a part with no figure of its own: beside a
+ * maximum it says the maximum again. Beside anything else it is "never again".
+ */
+const NEVER_MORE =
+  /^[\s"'“”„«»]*(?:(?:no|not|never)(?:\s+ever)?\s+(?:more|higher|above)|(?:nie|niemals|nicht|keinesfalls)\s+mehr|(?:soha|ne|nem)\s+többet|többet\s+(?:soha|ne|nem)|(?:nunca|jamás|no)\s+más|(?:jamais|pas)\s+plus|(?:никогда|не)\s+(?:больше|выше)|больше\s+(?:никогда|нет|не)|(?:绝不|决不|永不|不能|不要|不会|不)(?:再|能|会)*(?:更?多|更高|超过))[\s"'“”„«».!]*$/iu;
+/** "We did up to 50% off" tells of what was: no permission is plain in it. */
+const WHAT_WAS =
+  /(?<!\p{L})(?:did|gave|used\s+to|was|were|had|gab|gaben|gegeben|gemacht|war|waren|hatten|dimos|hicimos|era|fue|fait|faisait|faisions|était|adtunk|csináltunk|volt|давали|делали|был\p{L}*)(?!\p{L})|以前|曾|过[\s，]/iu;
+/** "Max 20% for regulars", "if it is old stock": to whom or when is not for code to tell. */
+const ON_CONDITION =
+  /(?<!\p{L})(?:for|if|when|unless|during|für|wenn|während|ha|amikor|para|si|cuando|durante|pour|quand|pendant|если|когда|для)(?!\p{L})|如果|除非|对/iu;
+/** What may stand between a maximum and its figure for the two to be plainly one. */
+const ONE_MAXIMUM = new RegExp(
+  String.raw`^[\s:=-]*(?:(?:is|are|be|of|off|a|an|the|we|i|ever|give|allow|do|discounts?|reductions?|sales?|ist|sind|ein|das|der|die|beträgt|rabatt\p{L}*|nachl\p{L}*|az?|kedvezmény\p{L}*|akció\p{L}*|es|son|el|un|de|del|descuentos?|rebajas?|est|le|la|une?|remises?|réductions?|rabais|это|составляет|скидк\p{L}*)[\s:=-]*|[是为的折扣优惠打给])*$`,
+  "iu",
+);
+
+/** "Plus de 30 %" and "больше 25% не давать" can also say "no more of those": with no "never" beside them, it isn't sure. */
+const OR_NO_LONGER = /(?<!\p{L})(?:plus\s+de|больше)(?!\p{L})/iu;
+const NEVER = /(?<!\p{L})(?:jamais|pas|никогда|никак\p{L}*|нельзя|не(?=\s.*больше))(?!\p{L})/iu;
+/** "Никогда больше 30%" is "never over 30%" as often as "never again 30%". */
+const NEVER_AGAIN = /(?<!\p{L})никогда\s+больше\s+\d/iu;
+
+/** The most percent a limit allows, and whether that is all its words say. */
+export interface PercentCap {
+  most: number;
+  /** False where more is said beside it: then the owner reads the rule, whatever the figure. */
+  plain: boolean;
+}
+
+/** Pure: the cap in a limit's words, when they give exactly one figure and tie it to a cap; else null. */
+export function percentCap(quote: string): PercentCap | null {
+  const figures = [...quote.matchAll(PERCENT)];
+  if (figures.length !== 1 || AT_LEAST.test(quote)) return null;
+  const most = Number(figures[0]![0].match(/^[\d.,]+/)![0].replace(",", "."));
+  const hasFigure = (part: string) => part.search(PERCENT) >= 0;
+  // "Max discount: 15%" is one part.
+  const read = partsAlone(quote.replace(/[:：]\s*(?=\d)/gu, " "));
+  const near = read.findIndex(hasFigure);
+  const saidTwice = [read[near - 1], read[near + 1]].some(
+    (part) => part !== undefined && IS_THE_MAXIMUM.test(part),
+  );
+  // "15% at most, never more": with a maximum said, "never more" only says it again.
+  const capped = saidTwice || UP_TO.test(read[near] ?? "") || AT_MOST.test(read[near] ?? "");
+  const parts = withBareNo(
+    capped ? read.filter((part) => !NEVER_MORE.test(part) && !IS_THE_MAXIMUM.test(part)) : read,
+  );
+  const at = parts.findIndex(hasFigure);
+  const part = parts[at];
+  if (part === undefined) return null;
+  const elsewhere = parts.some((other, i) => i !== at && denies(other));
+  const sure =
+    (!OR_NO_LONGER.test(part) || NEVER.test(part)) &&
+    !NEVER_AGAIN.test(part) &&
+    !ON_CONDITION.test(part);
+  // "Never do up to 50% off": what would be allowed is the thing that is ruled out.
+  if (MORE_THAN.test(part))
+    return denies(part) || !elsewhere ? { most, plain: parts.length === 1 && sure } : null;
+  if (!capped || denies(part)) return null;
+  const one = saidTwice || UP_TO.test(part) || oneMaximum(part);
+  // "Never discount, our maximum margin is 15%": the maximum is of something else.
+  if (!one && elsewhere) return null;
+  return {
+    most,
+    plain: parts.length === 1 && one && !WHAT_WAS.test(part) && !ON_CONDITION.test(part),
+  };
+}
+
+/** Whether a maximum and the figure in the same part are plainly one: "max 2 sales a year, 30% off" are two. */
+function oneMaximum(part: string): boolean {
+  const figure = new RegExp(FIGURE, "iu").exec(part);
+  const most = AT_MOST.exec(part);
+  if (!figure || !most) return false;
+  const [first, second] = most.index < figure.index ? [most, figure] : [figure, most];
+  return ONE_MAXIMUM.test(part.slice(first.index + first[0].length, second.index));
+}
+
+/** What a limit with a number or a platform in it is checked against; left out where nobody knows it. */
+export interface LimitAbout {
+  /** How many percent off the price this is. */
+  percent?: number;
+  /** The platforms it would be seen on. */
+  platforms?: readonly string[];
+}
+
+/** The codes whose words may name a platform: where they say nothing more, those are all they rule out. */
+const BY_PLATFORM: ReadonlySet<string> = new Set(["no_paid_ads", "no_new_platforms"]);
+/** Going onto a platform for the first time, or posting and advertising on it. */
+const ONTO_PLATFORM: readonly ProposalKind[] = [
+  "channel_expansion",
+  "content_publishing",
+  "paid_ads_start_or_increase",
+];
+
+/** Pure: what one machine-checked limit says of one action. "weigh": it may be meant, and code can't tell. */
+function saysOf(
+  limit: HardLimit & { code: LimitCode },
+  kind: ProposalKind,
+  about: LimitAbout,
+): "forbids" | "weigh" | "nothing" {
+  const forbids = (LIMIT_TAXONOMY[limit.code].forbids as readonly ProposalKind[]).includes(kind);
+  if (limit.code === "no_discounts" && forbids) {
+    const cap = percentCap(limit.quote);
+    if (cap === null) return "forbids";
+    if (about.percent === undefined) return "weigh";
+    return about.percent > cap.most ? "forbids" : cap.plain ? "nothing" : "weigh";
+  }
+  if (BY_PLATFORM.has(limit.code)) {
+    const named = platformsRuledOut(limit.quote);
+    const reaches = forbids || (limit.code === "no_new_platforms" && ONTO_PLATFORM.includes(kind));
+    if (named.length === 0 || !reaches) return forbids ? "forbids" : "nothing";
+    const banned = platformsBanned(limit.quote);
+    const there = about.platforms?.some((p) => banned.includes(p));
+    if (there) return "forbids";
+    // "We never pay for ads, not even on Facebook" bans every ad: only a ban of nothing but the
+    // platform leaves the others alone.
+    if (!bansOnlyPlatforms(limit.quote)) return forbids ? "forbids" : "weigh";
+    return there === undefined ? "weigh" : "nothing";
+  }
+  return forbids ? "forbids" : "nothing";
+}
+
 export type LimitVerdict =
   | { verdict: "pass"; manual: HardLimit[] }
   | { verdict: "blocked"; limit: HardLimit; manual: HardLimit[] };
@@ -162,16 +329,31 @@ export type LimitVerdict =
  * The deterministic check (rule 14). First auto limit whose registry
  * entry forbids this action kind blocks it; manual limits always ride
  * along for the card, whichever way the verdict goes.
+ *
+ * TASKS-TEDI 187: a limit's own words narrow it. "Never more than 20% off"
+ * blocks a deeper cut and not a smaller one; "no Facebook ads" blocks those
+ * and not Google's, but "no ads, not even on Facebook" blocks them all. A
+ * platform it only mentions ("no new platforms, Instagram is enough") is not
+ * ruled out. Where the proposal doesn't say how much or where, or the words
+ * say more than code can read, the limit rides along like a manual one.
  */
-export function checkHardLimits(limits: readonly HardLimit[], kind: ProposalKind): LimitVerdict {
-  const manual = limits.filter((l) => l.enforcement === "manual");
-  for (const limit of limits) {
-    if (limit.enforcement !== "auto" || limit.code === "other") continue;
-    if ((LIMIT_TAXONOMY[limit.code].forbids as readonly ProposalKind[]).includes(kind)) {
-      return { verdict: "blocked", limit, manual };
-    }
-  }
-  return { verdict: "pass", manual };
+export function checkHardLimits(
+  limits: readonly HardLimit[],
+  kind: ProposalKind,
+  about: LimitAbout = {},
+): LimitVerdict {
+  const said = limits.map((limit) => ({
+    limit,
+    says:
+      limit.enforcement !== "auto" || limit.code === "other"
+        ? ("weigh" as const)
+        : saysOf({ ...limit, code: limit.code }, kind, about),
+  }));
+  const manual = said.filter((s) => s.says === "weigh").map((s) => s.limit);
+  const blocked = said.find((s) => s.says === "forbids");
+  return blocked
+    ? { verdict: "blocked", limit: blocked.limit, manual }
+    : { verdict: "pass", manual };
 }
 
 /** Owner-facing caption for a blocked proposal — what blocked_by_limit stores. */
@@ -217,6 +399,8 @@ ${Object.entries(LIMIT_TAXONOMY)
   .map(([code, t]) => `  · ${code} — ${t.description}`)
   .join("\n")}
 - quote: the owner's own words for that limit, verbatim from their answer.
+
+A limit with a number ("never more than 20% off") or a named platform ("no Facebook ads") keeps its code, and its quote keeps that number or name. With any other condition on it ("never email at weekends"), it is "other".
 
 Rules: never merge two limits into one; never invent a limit the owner did not state; if the answer states no limits ("nothing really", "can't think of any"), return an empty list. Return JSON only: {"limits": [{"code", "quote"}]}
 

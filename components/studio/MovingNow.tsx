@@ -31,7 +31,11 @@ function Row({ item, onUse }: { item: MarketSeen; onUse: (item: MarketSeen) => v
   const about = [
     tr(`moving.kind.${item.kind}`),
     PLATFORM[item.platform],
-    item.scope === "country" ? countryWord(item.country, locale) : tr(`moving.scope.${item.scope}`),
+    item.scope === "country"
+      ? countryWord(item.country, locale)
+      : tr(
+          `moving.scope.${item.scope === "trade" && item.near && item.near !== "own" ? item.near : item.scope}`,
+        ),
     item.first_seen
       ? tr("moving.firstSeen", { day: dayText(item.first_seen, locale).replace(/ /g, "\u00a0") })
       : undefined,

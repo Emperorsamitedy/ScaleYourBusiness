@@ -168,6 +168,27 @@ export function scaleMinorBy(amountMinor: number, numerator: number, denominator
   return r === 0 ? 0 : r;
 }
 
+/**
+ * The sum of amounts each at its own ratio of two whole numbers (a cost paid
+ * every 6 weeks, one paid twice a year), exact until the one rounding at the
+ * end. Nothing to add is 0.
+ */
+export function sumScaled(
+  parts: readonly { amount_minor: number; num: number; den: number }[],
+): number {
+  let top = 0n;
+  let bottom = 1n;
+  for (const { amount_minor, num, den } of parts) {
+    if (![amount_minor, num, den].every(Number.isSafeInteger) || den === 0) {
+      throw new InvalidMoneyError("minor units scale by a ratio of two whole numbers");
+    }
+    top = top * BigInt(den) + BigInt(amount_minor) * BigInt(num) * bottom;
+    bottom *= BigInt(den);
+  }
+  const r = safe(divRound(top, bottom));
+  return r === 0 ? 0 : r;
+}
+
 /** Round minor units to a multiple of `step` minor units, half away from zero. */
 export function roundMinorTo(
   amountMinor: number,

@@ -55,6 +55,8 @@ export interface PresenceFacts {
   social: FactRead;
   /** The sales channels on file, each a channel_type and a channel_platform code (either may be null). */
   channels: readonly { type: string | null; platform: string | null }[];
+  /** What the owner wrote in place of an option for a channel or a platform they sell on. */
+  own_words?: readonly { field: string; text: string }[];
   /** What the publishing connections hold today. */
   connected: { facebook: boolean; instagram: boolean; tiktok: boolean };
   /**
@@ -73,6 +75,7 @@ export type BasisHow =
   | "hosted"
   | "sales_channel"
   | "platforms_answer"
+  | "own_words"
   | "website_answer"
   | "website_answer_no_address"
   | "website_answer_is_social"
@@ -237,15 +240,24 @@ function website(facts: PresenceFacts): PresenceState {
       basis: { field: PRESENCE_FIELDS.type.field, how: "physical_only" },
     };
   }
-  if (facts.type.status !== "answered" && facts.type.status !== "inferred") {
-    return notAnswered(facts.type, PRESENCE_FIELDS.type.field, PRESENCE_FIELDS.type.question, kind);
-  }
-  return notAnswered(
-    facts.website,
-    PRESENCE_FIELDS.website.field,
-    PRESENCE_FIELDS.website.question,
-    kind,
-  );
+  const open =
+    facts.type.status !== "answered" && facts.type.status !== "inferred"
+      ? notAnswered(facts.type, PRESENCE_FIELDS.type.field, PRESENCE_FIELDS.type.question, kind)
+      : notAnswered(
+          facts.website,
+          PRESENCE_FIELDS.website.field,
+          PRESENCE_FIELDS.website.question,
+          kind,
+        );
+  // An address written for where they sell may be theirs or somebody else's
+  // marketplace: it is quoted beside the question, and answers nothing.
+  const sold = facts.own_words?.find((w) => {
+    const host = addressIn(w.text);
+    return host !== null && socialOf(host) === null && !NOT_A_SITE.test(host);
+  });
+  return sold
+    ? { ...open, basis: { field: sold.field, how: "own_words", quote: sold.text } }
+    : open;
 }
 
 const SOCIAL_KINDS = ["facebook", "instagram", "tiktok"] as const;
@@ -274,6 +286,16 @@ function social(facts: PresenceFacts, kind: Exclude<PresenceKind, "website">): P
       kind,
       state: "present",
       basis: { field: PRESENCE_FIELDS.platforms.field, how: "platforms_answer" },
+    };
+  }
+  const sold = facts.own_words?.find((w) =>
+    saidInUse(w.text, SOCIAL_KINDS, namesPlatform).includes(kind),
+  );
+  if (sold) {
+    return {
+      kind,
+      state: "present",
+      basis: { field: sold.field, how: "own_words", quote: sold.text },
     };
   }
   const site = text(facts.website);
