@@ -20,12 +20,10 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import type { SourceRef } from "../core/source-ref";
-import { writeField } from "../profile/field-store";
+import { readCurrentField, writeField } from "../profile/field-store";
 import type { StoredRecommendation } from "../report/service";
 import { vocabularyCodes } from "../vocab/validate";
-import { enumCode } from "../core/enum-value";
-import { kindFor, wordsFor } from "../core/own-words";
-import { readChoices } from "../profile/choices";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 
 export class GoalError extends Error {
   readonly status: number;
@@ -40,16 +38,10 @@ export interface GoalView {
   goal_id: string;
   created_at: string;
   statement: string | null;
-  /** goal_horizon vocabulary code — "3m", "6m", "12m"-class values — or the owner's own words for it. */
+  /** goal_horizon vocabulary code — "3m", "6m", "12m"-class values. */
   horizon: string | null;
-  /**
-   * focus_area vocabulary code. For an area in the owner's own words it is what
-   * they placed it under, else an option of the same kind; null when the words
-   * are only loosely like one, as when no area was asked.
-   */
+  /** focus_area vocabulary code. */
   area: string | null;
-  /** The area in the owner's own words: what a screen shows. */
-  area_words?: string;
   target_value: string | null;
 }
 
@@ -99,21 +91,10 @@ export async function listGoals(profileId: string): Promise<GoalView[]> {
       area: null,
       target_value: null,
     };
-    const facts = await readChoices(
-      profileId,
-      ATTRS.map((attr) => `goals.${row.id}.${attr}`),
-    );
     for (const attr of ATTRS) {
-      const key = `goals.${row.id}.${attr}`;
+      const field = await readCurrentField<unknown>(profileId, `goals.${row.id}.${attr}`);
       // horizon and area are single-selects: the intake stores {code}.
-      const words = wordsFor(key, facts);
-      if (attr === "area" && words !== null) {
-        const kind = kindFor(key, facts);
-        view.area = kind !== null && kind.near !== "loosely" ? kind.code : null;
-        view.area_words = words;
-        continue;
-      }
-      const v = words ?? enumCode(facts.get(key)?.value);
+      const v = field ? (ownWordsIn(field.value) ?? enumCode(field.value)) : null;
       if (v !== null) view[attr] = v;
     }
     views.push(view);

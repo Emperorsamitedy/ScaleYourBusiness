@@ -173,13 +173,6 @@ describe("the other questions about their own things", () => {
     expect(await channelNamed(p, { code: ALL_CODE })).toBe("all of them");
     const [first] = await db.select().from(channels).where(eq(channels.profile_id, p));
     expect(await channelNamed(p, { code: first!.id })).toMatch(/church fairs|door to door/);
-    // Said in their own words, the plan gets the words and no id.
-    await submitAnswer(a, p, "7.3a", { kind: "value", wire: ownAnswer("Instagram, by message") });
-    await submitAnswer(a, p, "7.3b", { kind: "value", wire: ownAnswer("the fairs") });
-    expect(await planInputs(p)).toMatchObject({
-      primary_words: "Instagram, by message",
-      underperforming_words: "the fairs",
-    });
     const spec = { type: "single_select", vocabulary_id: "__suppliers__" } as const;
     expect(await optionsFor(p, spec)).toEqual([]);
   });

@@ -517,15 +517,7 @@ export async function runAlertReview(
       profile_id: profileId,
       module: REVIEW_MODULE,
       originating_finding: `alert_review:${reviewId}:${i}`,
-      action: {
-        kind,
-        summary: s.title,
-        detail: {
-          rationale: s.rationale,
-          evidence: s.evidence,
-          manual_limits: verdict.manual.map((l) => l.quote),
-        },
-      },
+      action: { kind, summary: s.title, detail: { rationale: s.rationale, evidence: s.evidence } },
       scenario: reviewScenario(s.rationale) as never,
       reversibility: REVERSIBILITY[kind],
       expires_at: new Date(now.getTime() + PROPOSAL_EXPIRY_DAYS * 86_400_000).toISOString(),

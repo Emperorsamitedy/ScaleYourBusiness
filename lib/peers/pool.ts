@@ -7,9 +7,7 @@
 // measuring connection; the owner's facts give only what places it — its
 // business type (→ NACE), its country, and its headcount, which §5.3 names
 // as the one stated input to revenue per employee. An imported bank
-// statement's money in is not revenue and isn't read here (D52). A business
-// type in the owner's own words places nobody until the owner says which one on
-// the list it is nearest to: a member's group moves other owners' figures.
+// statement's money in is not revenue and isn't read here (D52).
 //
 // One source per series: where two connections both measure revenue, the
 // one with more days that month is read, never both added together.
@@ -18,17 +16,14 @@ import { and, eq, gte, inArray, isNull, lte, ne, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, connections, fieldRecords, metricObservations } from "../../db/schema";
 import { countryCode } from "../core/country";
+import { enumCode } from "../core/enum-value";
 import { toEur } from "../core/fx";
 import { perUnit, ratioBp } from "../core/money";
-import type { KeyedFact } from "../core/own-words";
-import { isOwnersKind, kindFor } from "../core/own-words";
 import { rateOn } from "../fx/ecb";
-import { choiceKeys } from "../profile/choices";
 import type { Member, MemberValue, PeerMetric } from "./cohort";
 import { MIN_DAYS_IN_MONTH, bandOf, naceOfType } from "./cohort";
 
-const TYPE = "identity.business_type";
-const FACT_KEYS = [...choiceKeys([TYPE]), "legal.country", "identity.team_size"];
+const FACT_KEYS = ["identity.business_type", "legal.country", "identity.team_size"] as const;
 const SERIES = [
   "revenue.daily",
   "orders.daily",
@@ -72,25 +67,19 @@ async function placingFacts(profileIds: readonly string[]) {
       profile_id: fieldRecords.profile_id,
       key: fieldRecords.field_key,
       value: fieldRecords.value,
-      status: fieldRecords.status,
-      source: fieldRecords.source,
-      note: fieldRecords.note,
     })
     .from(fieldRecords)
     .where(
       and(
         inArray(fieldRecords.profile_id, [...profileIds]),
-        inArray(fieldRecords.field_key, FACT_KEYS),
+        inArray(fieldRecords.field_key, [...FACT_KEYS]),
         isNull(fieldRecords.superseded_at),
       ),
     );
   for (const id of profileIds) out.set(id, { type: null, country: null, team: null });
-  const types = new Map<string, KeyedFact[]>();
   for (const r of rows) {
     const f = out.get(r.profile_id)!;
-    if (r.key.startsWith(TYPE)) {
-      types.set(r.profile_id, [...(types.get(r.profile_id) ?? []), r]);
-    }
+    if (r.key === "identity.business_type") f.type = enumCode(r.value);
     if (r.key === "legal.country" && typeof r.value === "string") f.country = countryCode(r.value);
     if (
       r.key === "identity.team_size" &&
@@ -99,10 +88,6 @@ async function placingFacts(profileIds: readonly string[]) {
       r.value > 0
     )
       f.team = r.value;
-  }
-  for (const [id, rows] of types) {
-    const kind = kindFor(TYPE, rows);
-    out.get(id)!.type = isOwnersKind(kind) ? kind.code : null;
   }
   return out;
 }

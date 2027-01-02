@@ -1,0 +1,246 @@
+/* Fingers: what is pressed is 40 px or more both ways. Loaded last, and only for a screen that is touched. */
+@media (pointer: coarse) {
+  #app button,
+  #app select,
+  #app summary,
+  #app a.button,
+  #app label.ck,
+  #app .kr,
+  #app input:not([type]),
+  #app input[type="text"],
+  .menu button,
+  dialog button,
+  dialog a.button,
+  dialog input {
+    min-height: 40px;
+  }
+  #app .ic,
+  dialog .ic {
+    width: 40px;
+    height: 40px;
+  }
+  #app .num {
+    height: 40px !important;
+  }
+  input[type="color"] {
+    height: 40px;
+  }
+  input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+  input[type="range"] {
+    height: 40px;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    width: 20px;
+    height: 20px;
+    margin-top: -8.5px;
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+  }
+  #app :is(.cats, .gtabs, .seg, .sbands, .nodes, .tight) button {
+    min-width: 40px;
+  }
+  dialog .shut {
+    right: 8px;
+    top: 8px;
+  }
+  dialog h2 {
+    padding-right: 40px;
+  }
+  /* The two viewers and the bar at the top */
+  #saved {
+    min-width: 40px;
+  }
+  .mon h3,
+  .ctl {
+    height: 44px;
+  }
+  .mon h3 select {
+    height: 40px;
+  }
+  .keys .big {
+    margin: 0;
+  }
+  /* Shelves: nothing waits for a mouse to come near */
+  .star {
+    opacity: 1;
+  }
+  #app .nm {
+    min-height: 42px;
+    padding-right: 34px;
+  }
+  .snd .cards.wide .nm {
+    min-height: 0;
+    padding-right: 0;
+  }
+  .snd .cards.wide .card {
+    grid-template: auto 40px / minmax(0, 1fr) 40px 40px;
+  }
+  .snd .cards.wide .face {
+    height: 40px;
+  }
+  .txs .mv .nm {
+    min-height: 0;
+  }
+  .txs .mv .star {
+    display: none;
+  }
+  /* Your files: the stars show on the one that is open */
+  .clip {
+    grid-template-columns: 78px 1fr 40px;
+  }
+  .clip:not(.on) .rate {
+    display: none !important;
+  }
+  .clip:not(.on) .move {
+    display: block !important;
+  }
+  .clip.on .rate {
+    display: flex;
+    height: 40px;
+  }
+  .clip.on .move {
+    display: none;
+  }
+  .rate button {
+    flex: 0 1 40px;
+  }
+  .rate svg {
+    width: 18px;
+    height: 18px;
+  }
+  .grid .clip {
+    grid-template-columns: 1fr 40px 40px;
+  }
+  .grid .clip .about {
+    grid-column: 1/-1;
+  }
+  .grid .clip > .ic:nth-last-child(2) {
+    grid-column: 2;
+  }
+  .grid .clip > .ic:last-child {
+    grid-column: 3;
+  }
+  /* The tracks: as tall as their row, and wider */
+  #app .heads :is(span, .corner) button {
+    width: 40px;
+    min-height: 0;
+    height: 100%;
+    place-items: center;
+  }
+  .heads > div > span {
+    align-self: stretch;
+  }
+  .heads > div {
+    padding-right: 0;
+  }
+  /* Steps of an effect, of a sound */
+  #app .fxs .fold > summary,
+  #app .snd .fold > summary {
+    padding-block: 0;
+  }
+  /* Colour */
+  .desk > header {
+    height: 44px !important;
+  }
+  .desk .kr .ic {
+    width: 40px;
+  }
+  .gs select {
+    height: 40px;
+  }
+  .qr canvas {
+    height: 40px;
+  }
+  #app .r3 .kr {
+    grid-template: 26px 32px / 1fr auto 40px;
+    min-height: 58px !important;
+  }
+  .r3 .sl > input {
+    grid-area: 2/1/3/3;
+    height: 32px;
+  }
+  #app .r3 .num {
+    min-height: 0;
+    height: 26px !important;
+  }
+  #app .r3 .kr .dia {
+    grid-area: 1/3/3/4;
+    width: 40px;
+    height: 58px;
+  }
+  /* The mixer */
+  .strip {
+    flex: 1 0 90px;
+    max-width: 130px;
+  }
+  .span1 {
+    height: 40px;
+  }
+  .slot {
+    width: 40px;
+  }
+  .slot::before {
+    left: 19px;
+  }
+  .slot::after {
+    left: 12px;
+  }
+  .slot i {
+    width: 40px;
+    height: 24px;
+    margin-bottom: -12px;
+  }
+  .slot i::after {
+    top: 11px;
+  }
+  /* Export */
+  .exp-que li {
+    min-height: 52px;
+  }
+}
+/* Wider settings, so a slider keeps its length beside bigger buttons. */
+@media (pointer: coarse) and (min-width: 1100px) {
+  .desk {
+    grid-template-rows: 44px minmax(0, 1fr);
+  }
+  #app {
+    grid-template-rows: 46px minmax(0, 1fr) 44px minmax(240px, 41%);
+    grid-template-columns: 62px 276px minmax(0, 1fr) 360px;
+  }
+  #app[data-work="colour"] {
+    grid-template-columns: 62px 262px minmax(0, 1fr) 360px !important;
+  }
+}
+@media (pointer: coarse) and (max-width: 1300px) {
+  .strips {
+    height: 390px;
+  }
+}
+@media (pointer: coarse) and (min-width: 701px) {
+  #time {
+    grid-template-columns: 200px 1fr 30px;
+  }
+}
+@media (pointer: coarse) and (min-width: 701px) and (max-width: 1099px) {
+  #app,
+  #app[data-work="colour"],
+  #app[data-work="sound"] {
+    grid-template-columns: minmax(0, 1fr) minmax(350px, 44%) !important;
+  }
+  #app {
+    grid-template-rows: 46px minmax(0, 1fr) 44px minmax(220px, 40%) 56px !important;
+  }
+}
+@media (pointer: coarse) and (max-width: 700px) {
+  #app {
+    grid-template-rows: 46px minmax(0, 1fr) 44px minmax(190px, 36%) 56px !important;
+  }
+  .r2 {
+    grid-template-columns: 1fr;
+  }
+}
