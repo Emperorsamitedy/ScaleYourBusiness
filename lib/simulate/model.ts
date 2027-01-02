@@ -234,8 +234,6 @@ export interface MarginRaw {
   stated_basis: Basis | null;
   /** What a sale costs besides the product (card fees, packing), as points of the price: off either margin. */
   sale_costs_pct?: number;
-  /** Costs of each sale that couldn't be counted, by name ("" unnamed): the true margin is lower. */
-  sale_costs_uncounted?: string | null;
 }
 
 export interface AovRaw {
@@ -580,16 +578,8 @@ export function marginInput(m: MarginRaw, w: SimText = englishSimText()): SimInp
   const s = m.stated_pct;
   const costs = m.sale_costs_pct ?? 0;
   const kept = (pct: number) => (pct - costs) / 100;
-  const missing = m.sale_costs_uncounted ?? null;
-  const less = (said: string) => {
-    const source =
-      costs > 0 ? t("margin.lessSaleCosts", { source: said, costs: pointsPct(costs, L) }) : said;
-    return missing === null
-      ? source
-      : missing === ""
-        ? t("margin.uncounted", { source })
-        : t("margin.uncountedNamed", { source, names: missing });
-  };
+  const less = (source: string) =>
+    costs > 0 ? t("margin.lessSaleCosts", { source, costs: pointsPct(costs, L) }) : source;
   if (c !== null && s !== null) {
     return {
       ...base,

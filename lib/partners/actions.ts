@@ -27,7 +27,6 @@ import type { WhiteLabel } from "../../db/schema";
 import { tiktokSeen } from "../content/tiktok-publish";
 import { headlineMoneyAllowed } from "../diagnosis/diagnosis-grade";
 import type { Grade } from "../core/grade";
-import { rulesQuoted } from "../proposals/rules-to-weigh";
 import { approveProposal } from "../proposals/service";
 import { logPartnerAction, partnerMay, requirePartner } from "./access";
 import { requireFirm } from "./firm";
@@ -220,8 +219,6 @@ export async function clientView(args: { userId: string; profileId: string }) {
         typeof (w.action as { summary?: unknown })?.summary === "string"
           ? (w.action as { summary: string }).summary
           : "",
-      /** The client's own rules it carries, to be read before the yes. */
-      rules: rulesQuoted(w.action),
     })),
   };
 }

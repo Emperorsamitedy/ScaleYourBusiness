@@ -326,7 +326,7 @@ describe("P3-46 — validation is code, not prompt", () => {
 describe("L-5 — the review is written in the owner's language", () => {
   it("names the owner's own language (through the gate) after the instructions", async () => {
     const s = await stalled(2);
-    await db.update(users).set({ language: "hu-HU" }).where(eq(users.id, s.user_id));
+    await db.update(users).set({ language: "zh-Hans" }).where(eq(users.id, s.user_id));
     vi.stubEnv("LANGUAGE_REVIEW_ACCOUNTS", s.account_id);
     try {
       const systems: string[] = [];
@@ -334,7 +334,7 @@ describe("L-5 — the review is written in the owner's language", () => {
       const llm: ReviewLlm = async (args) => (systems.push(args.system), inner(args));
       await toAlert(s, { llm });
       expect(systems).toHaveLength(1);
-      expect(systems[0]!.endsWith(ownerLanguageLine("hu-HU"))).toBe(true);
+      expect(systems[0]!.endsWith(ownerLanguageLine("zh-Hans"))).toBe(true);
     } finally {
       vi.unstubAllEnvs();
     }
@@ -388,40 +388,6 @@ describe("P3-46 — the review, end to end", () => {
       .from(watchActivity)
       .where(eq(watchActivity.profile_id, s.profile_id));
     expect(log.some((l) => l.kind === "alert_review")).toBe(true);
-  });
-
-  it("a suggestion a limit may be about carries the owner's words; one it isn't about does not", async () => {
-    const s = await stalled(1);
-    const limits = [
-      { code: "no_new_platforms", quote: "I never want to be on TikTok", enforcement: "auto" },
-    ];
-    await put(s.profile_id, "goals.owner_boundaries", "I never want to be on TikTok");
-    const review = (ids: string[]) => ({
-      ...honestReview(ids),
-      suggestions: [
-        {
-          kind: "channel_expansion",
-          title: "Try one more page",
-          rationale: "r",
-          evidence: ["goal"],
-        },
-        { kind: "offer_change", title: "Bundle it", rationale: "r", evidence: ["goal"] },
-      ],
-    });
-    await toAlert(s, {
-      llm: fakeReview(review),
-      limitLlm: async () => ({ text: JSON.stringify({ limits }), calls: [] }),
-    });
-    const queued = await db
-      .select()
-      .from(proposals)
-      .where(and(eq(proposals.profile_id, s.profile_id), eq(proposals.module, "alert_review")));
-    const rulesOf = (kind: string) =>
-      queued
-        .map((p) => p.action as { kind: string; detail: { manual_limits: string[] } })
-        .find((a) => a.kind === kind)?.detail.manual_limits;
-    expect(rulesOf("channel_expansion")).toEqual(["I never want to be on TikTok"]);
-    expect(rulesOf("offer_change")).toEqual([]);
   });
 
   it("a kind the owner has declined three times is suggested but not proposed", async () => {

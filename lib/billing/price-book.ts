@@ -101,9 +101,7 @@ export async function lockSubscription(args: {
     throw new PriceBookError("billing and VAT countries are two-letter codes", 422);
   }
   // §C: a sole operation subscribes to Watch only.
-  // A legal form in their own words decides no plan until they say what it is on the list.
-  const found = await segmentOf(args.profileId);
-  const segment = found.unsure ? null : found.segment;
+  const segment = (await segmentOf(args.profileId)).segment;
   if (!tierAllowed(segment, args.tier)) {
     throw new PriceBookError(
       segment === "micro_sole"

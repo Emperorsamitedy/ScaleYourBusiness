@@ -42,6 +42,7 @@ import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { FilmSheet } from "./FilmSheet";
 import { GoalRow } from "./GoalRow";
+import { EditorWay } from "./EditorWay";
 import { MediaPanel } from "./MediaPanel";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
 import { TikTokPostForm } from "./TikTokPostForm";
@@ -213,7 +214,7 @@ type State =
       /** D108: where the buyers are and the clock posts are planned on. */
       market: MarketView | null;
       /** TASKS-TEDI 160: video ideas rising this week; null when there is nothing to say. */
-      moving: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
+      moving: { rising: number; where: "trade" | "general" } | null;
       /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
       adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
@@ -428,7 +429,7 @@ export function ContentScreen() {
       performance?: Record<string, PerformanceLike>;
       video_calls?: Record<string, VideoCallLike>;
       market?: MarketView | null;
-      moving?: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
+      moving?: { rising: number; where: "trade" | "general" } | null;
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -1148,6 +1149,13 @@ export function ContentScreen() {
                   onPick={pick}
                 />
               )}
+              {s.media &&
+                s.media.upload_mode !== "off" &&
+                open.kind === "video" &&
+                open.status === "drafted" &&
+                s.media.footage[open.id] === undefined && (
+                  <EditorWay key={`editor-${open.id}`} itemId={open.id} video busy={s.busy} />
+                )}
               {s.tiktok[open.id] && (
                 <TikTokPostForm
                   key={`tiktok-${open.id}`}

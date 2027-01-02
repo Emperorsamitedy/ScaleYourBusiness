@@ -13,8 +13,9 @@
 import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { db } from "../../db";
 import { contentItems } from "../../db/schema";
+import { enumCode } from "../core/enum-value";
+import { readCurrentField } from "../profile/field-store";
 import { postOutcome } from "../trust/post-readback";
-import { readChannel } from "./channel-kind";
 import type { DraftLessons, JudgedPost, LessonPlatform } from "./lessons";
 import { LESSONS, isLessonPlatform, pickLessons } from "./lessons";
 
@@ -70,6 +71,7 @@ export async function lessonsForChannel(
   profileId: string,
   channelId: string,
 ): Promise<DraftLessons | null> {
-  const platform = (await readChannel(profileId, channelId))?.platform ?? null;
+  const field = await readCurrentField<unknown>(profileId, `channels.${channelId}.platform`);
+  const platform = enumCode(field?.value);
   return isLessonPlatform(platform) ? lessonsFor(profileId, platform) : null;
 }

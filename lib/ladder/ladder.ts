@@ -31,7 +31,7 @@ import {
 } from "../../db/schema";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
-import { ceilingFor } from "../segments/segment";
+import { segmentStationCeiling } from "../segments/segment";
 import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
@@ -117,19 +117,16 @@ export async function stationCeiling(profileId: string): Promise<Station> {
   return segment < tier ? segment : tier;
 }
 
-/** `unsure`: the legal form stands in the owner's own words and isn't placed on the list yet. */
-async function ceilingsOf(
-  profileId: string,
-): Promise<{ segment: Station; tier: Station; unsure: boolean }> {
-  const tier = await tierCeiling(profileId);
-  if (await isTestStore(profileId)) return { segment: 4, tier, unsure: false };
-  const found = await segmentOf(profileId);
-  return { segment: ceilingFor(found), tier, unsure: found.unsure === true };
+async function ceilingsOf(profileId: string): Promise<{ segment: Station; tier: Station }> {
+  const segment = (await isTestStore(profileId))
+    ? 4
+    : segmentStationCeiling((await segmentOf(profileId)).segment);
+  return { segment, tier: await tierCeiling(profileId) };
 }
 
 /** Why a capability stands where it only practises, or not even that; null from station 3 up. */
 export type StandingHold =
-  | { reason: "sole_trader" | "legal_form" | "plan" | "set"; until: null }
+  | { reason: "sole_trader" | "plan" | "set"; until: null }
   | { reason: "first_month"; until: string };
 
 export async function stationOf(
@@ -179,13 +176,12 @@ export async function standingOf(
   }
   // The multi-market spec §C and the tier (D49): ceilings hold whatever is
   // stored — no path, the owner's, a partner's or the engine's, passes them.
-  const { segment, tier, unsure } = await ceilingsOf(profileId);
+  const { segment, tier } = await ceilingsOf(profileId);
   const ceiling = segment < tier ? segment : tier;
   const station = raw > ceiling ? ceiling : raw;
   if (station > 2) return { station, held: null };
   // What lasts is said before what ends: a sole trader's first month ends and nothing changes.
-  if (raw >= 2 && segment <= 2)
-    why = { reason: unsure ? "legal_form" : "sole_trader", until: null };
+  if (raw >= 2 && segment <= 2) why = { reason: "sole_trader", until: null };
   else if (raw >= 2 && tier <= 2) why = { reason: "plan", until: null };
   return { station, held: why };
 }
@@ -259,22 +255,9 @@ export async function setStationUnchecked(args: {
   });
 }
 
-/**
- * Why nothing goes higher, in words. A legal form still in doubt is named only
- * where it is what holds the ceiling: a marked test store isn't held by one,
- * and a plan can hold at the same station by itself.
- */
 async function ceilingWords(profileId: string, ceiling: number): Promise<string> {
-  const found = await segmentOf(profileId);
-  const sole = found.segment === "micro_sole";
-  const stay = `capabilities stay at station ${ceiling} or below`;
-  if (!found.unsure) return `a ${sole ? "sole trader's" : "business's"} ${stay}`;
-  const byForm =
-    !(await isTestStore(profileId)) && ceilingFor(found) < (await tierCeiling(profileId));
-  if (!byForm) return `a business's ${stay}`;
-  return sole
-    ? `${stay}, as a sole trader's do, unless it is a company (${found.basis})`
-    : `${stay} until you say which legal form on the list is nearest (${found.basis})`;
+  const segment = (await segmentOf(profileId)).segment;
+  return `a ${segment === "micro_sole" ? "sole trader's" : "business's"} capabilities stay at station ${ceiling} or below`;
 }
 
 /**

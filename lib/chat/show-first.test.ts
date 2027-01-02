@@ -268,23 +268,6 @@ describe("with the showing on", () => {
     expect(out.reply.text).toContain("Done on your word");
   });
 
-  it("TEDI 187: one a rule of the owner's own may touch is read before the yes", async () => {
-    drafted.action = {
-      summary: "The drafted thing",
-      detail: { manual_limits: ["never spam people"] },
-    };
-    const w = world();
-    const out = await ask(w, SENTENCES.margin_review);
-    expect(w.approved).toEqual([]);
-    expect(out.reply.text).toContain("“never spam people”");
-    expect(out.reply.text).not.toContain("Done on your word");
-    drafted.action = { summary: "The drafted thing", detail: { manual_limits: [] } };
-    const free = world();
-    const done = await ask(free, SENTENCES.margin_review);
-    expect(free.approved).toEqual(["p-1"]);
-    expect(done.reply.text).not.toContain("Your own rule");
-  });
-
   it("stock advice nobody carries out is inside; when that can't be told, it waits", async () => {
     const inside = world({ routed: async () => false });
     await ask(inside, SENTENCES.clearance);

@@ -18,8 +18,6 @@ import { NO_LOOK_UPS, isHeld } from "./look-up/standing";
 import { fileCountWords } from "../uploads/kinds";
 import type { IntakeRecord, RecordFact } from "./types";
 import { isConfirmed } from "../core/source-ref";
-import { answerWithWords, bareOther, saidBeside, standsBeside } from "../core/own-words";
-import { nearestLine } from "./nearest-view";
 
 export interface CurrentRow {
   field_key: string;
@@ -90,8 +88,6 @@ export interface RecordInput {
   keptLists?: ReadonlySet<string>;
   /** The keys whose question, or row, can be opened to change (RecordFact.can_change). */
   canChange?: (key: string) => boolean;
-  /** The keys whose own words keep what they are nearest to beside them (./closed-lists). */
-  takesNearest?: (key: string) => boolean;
   /** The keys whose question takes files (RecordFact.files). */
   fileKeys?: ReadonlySet<string>;
   /** Where the questions handed to Lex stand (RecordFact.with_lex). */
@@ -108,7 +104,6 @@ export function toRecordFact(
   row: CurrentRow,
   input: RecordInput,
   names: ReadonlyMap<string, string>,
-  facts: ReadonlyMap<string, CurrentRow> = new Map(),
 ): RecordFact {
   const entity = ENTITY_KEY.exec(row.field_key);
   const provider = measuredProvider(row.source);
@@ -116,22 +111,12 @@ export function toRecordFact(
   const words = input.factWords;
   const sourceKind = displaySourceKind(row.source);
   const standing = input.lookUps?.get(row.field_key);
-  const canChange =
-    (OWNER_KINDS.has(sourceKind) || isConfirmed(row.source)) &&
-    input.canChange?.(row.field_key) === true;
-  const near = nearestLine(
-    row.field_key,
-    facts,
-    (code) => words?.value(row.field_key, { code }) ?? repr({ code }) ?? code,
-    canChange && input.takesNearest?.(row.field_key) === true,
-  );
   // Left out, or "not sure": a gap the owner chose, which they can fill later.
   const ask =
     entity !== null &&
     (row.status === "skipped" || row.status === "unknown") &&
     sourceKind === "owner_input" &&
     input.liveRows?.has(`${entity[1]}.${entity[2]}`) === true;
-  const { said, note } = saidBeside(row.note);
   return {
     key: row.field_key,
     entity: entityName,
@@ -142,19 +127,19 @@ export function toRecordFact(
     source_kind: sourceKind,
     ...(isConfirmed(row.source) ? { confirmed: true } : {}),
     provider: provider === null ? null : input.providerLabel(provider),
-    note,
-    ...(said === null ? {} : { said }),
+    note: row.note,
     confidence: Number(row.confidence),
     observed_at: row.observed_at,
     recorded_at: row.recorded_at,
     method: methodOf(row.source),
     question_id: input.questionIdByKey.get(row.field_key) ?? null,
-    ...(near ? { nearest: near } : {}),
     ...(ask ? { ask: row.field_key } : {}),
     ...(isHeld(standing) && !input.neverLooked?.has(row.field_key)
       ? { with_lex: standing === "looking" ? ("looking" as const) : ("not_found" as const) }
       : {}),
-    ...(canChange ? { can_change: true as const } : {}),
+    ...((OWNER_KINDS.has(sourceKind) || isConfirmed(row.source)) && input.canChange?.(row.field_key)
+      ? { can_change: true as const }
+      : {}),
     ...(input.fileKeys?.has(row.field_key) ? { files: true as const } : {}),
     ...(words?.percent(row.field_key) ? { percent: true as const } : {}),
     ...(input.keptLists?.has(row.field_key) ? { kept_list: true as const } : {}),
@@ -198,29 +183,12 @@ const ordinal = (x: string, y: string): number => (x < y ? -1 : x > y ? 1 : 0);
 const newestFirst = (a: RecordFact, b: RecordFact): number =>
   ordinal(b.recorded_at, a.recorded_at) || ordinal(a.key, b.key);
 
-/**
- * Every listed fact and recorded gap, newest first, uncapped. A record that
- * only stands beside an answer in the person's own words is no fact of its own
- * (data-model §3.4): the words an old "Other" kept apart are read in the answer
- * itself. Left open after a bare "Other", that question is still a gap.
- */
+/** Every listed fact and recorded gap, newest first, uncapped. */
 export function listFacts(input: RecordInput): RecordFact[] {
   const names = entityNames(input.rows, input.factWords);
-  const facts = new Map(input.rows.map((r) => [r.field_key, r]));
   return input.rows
     .filter((r) => LISTED.has(r.status))
-    .filter(
-      (r) =>
-        !standsBeside(
-          r.field_key,
-          (key) =>
-            facts.has(key) && (VALUE_BEARING.has(r.status) || !bareOther(facts.get(key)!.value)),
-        ),
-    )
-    .map((r) => {
-      const value = VALUE_BEARING.has(r.status) ? answerWithWords(r.field_key, facts) : r.value;
-      return toRecordFact({ ...r, value }, input, names, facts);
-    })
+    .map((r) => toRecordFact(r, input, names))
     .sort(newestFirst);
 }
 

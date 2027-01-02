@@ -23,14 +23,7 @@ import { executionProvider } from "./providers";
 export type Hold =
   | {
       reason:
-        | "stopped"
-        | "no_decision"
-        | "watching"
-        | "switched_off"
-        | "sole_trader"
-        | "legal_form"
-        | "plan"
-        | "set";
+        "stopped" | "no_decision" | "watching" | "switched_off" | "sole_trader" | "plan" | "set";
       until: null;
     }
   /** Practised only until this instant; what is due after it goes out. */

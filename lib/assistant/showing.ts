@@ -60,8 +60,7 @@ import { entryFor } from "./catalogue";
 import type { AssistantChangeRow } from "./changes";
 import { ChangeError, confirmChange, listChanges } from "./changes";
 import type { ChangeKind } from "./kinds";
-import { rulesToWeigh } from "../proposals/rules-to-weigh";
-import { approveOnWord, lexActsOn, mayApproveOnWord, rulesLine } from "./on-word";
+import { approveOnWord, lexActsOn, mayApproveOnWord } from "./on-word";
 import type { Say } from "./run-action";
 import type { ExactAmount, ShowExact, ShowSubject, ShowState, ShowingView } from "./show";
 import {
@@ -128,14 +127,9 @@ export interface ActionPayload {
  * are put in the reader's language, so the same draft has the same stamp for
  * everyone who reads it.
  */
-export function stampOf(
-  subject: ShowSubject,
-  draft: Draft,
-  /** The owner's own rules shown with it. */
-  rules: readonly string[] = [],
-): string {
+export function stampOf(subject: ShowSubject, draft: Draft): string {
   return createHash("sha256")
-    .update(canonicalJson({ subject, ...draft, ...(rules.length > 0 ? { rules } : {}) }))
+    .update(canonicalJson({ subject, ...draft }))
     .digest("hex");
 }
 
@@ -1065,11 +1059,6 @@ export function viewOf(
   }
   const action = isActionRunner(subject);
   const draft = action ? actionPayload(row).draft : changeDraft(row, subject);
-  // A catalogue change's proposal is made by its press, after the reply: a rule of theirs that
-  // code can't check (13.5) is quoted here, and is part of what the press is for.
-  const waits = !action && done.state === "waiting" ? facts.proposal?.action : undefined;
-  const weigh = rulesLine([waits], r.tr);
-  const line = says(r.tr, draft.line);
   const leaves = action
     ? actionPayload(row).leaves
     : leavesScaleX(SHOW_RULES[subject].leaves, null);
@@ -1078,14 +1067,14 @@ export function viewOf(
     reply_id: row.reply_utterance_id,
     subject,
     place: action || subject === "content_item" ? placeFor(subject, draft.slot) : placeOf(row),
-    line: weigh === null ? line : `${line.replace(/\.$/, "")}. ${weigh}`,
+    line: says(r.tr, draft.line),
     now: draft.now,
     next: draft.next,
     exact: draft.exact === null ? null : worded(draft.exact, r),
     leaves,
     press: row.status === "link_only" ? null : SHOW_RULES[subject].press,
     may_press: mayPress(subject, who),
-    stamp: action ? (row.basis ?? "") : stampOf(subject, draft, rulesToWeigh(waits)),
+    stamp: action ? (row.basis ?? "") : stampOf(subject, draft),
     ...done,
     can_undo,
   };
@@ -1303,7 +1292,6 @@ async function sayYes(
     role,
     utteranceId: args.utteranceId,
     proposals: [proposal],
-    shown: true,
     onRefused: (_id, error) => {
       why = wordsOf(error);
     },
@@ -1592,12 +1580,6 @@ async function pressChange(
   }
   const { proposal } = await factsOf(store, done);
   if (proposal?.status !== "pending" || userId === null) return pressed(done);
-  // Their own rule is read before the yes: until the card has quoted it, this press only shows it.
-  const weigh = rulesLine([proposal.action], tr);
-  if (weigh !== null && done.result_text !== weigh) {
-    await store.settle(done.id, { result_text: weigh, result_ref: done.result_ref });
-    return pressed({ ...done, result_text: weigh });
-  }
   const why = await sayYes(
     { profileId, accountId, userId, role, proposal, utteranceId: row.owner_utterance_id },
     seams,

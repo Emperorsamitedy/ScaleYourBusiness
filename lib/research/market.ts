@@ -26,7 +26,7 @@ import {
 } from "../../db/schema";
 import { enumCode } from "../core/enum-value";
 import { logSafeError } from "../core/log-safe";
-import { answerWithWords, isOwnersKind, kindFor } from "../core/own-words";
+import { isOwnersAnswer } from "../core/source-ref";
 import type { PostFormat } from "../content/performance";
 import { performanceEvidence } from "../content/performance";
 import type { AppLocale } from "../i18n/locales";
@@ -38,7 +38,7 @@ import { LANGUAGE_FOR_MODEL } from "../llm/language";
 import { ownerLanguage } from "../llm/language-of";
 import { eurPerUsd } from "../llm/pricing";
 import { sellToCountries } from "../market/buyers";
-import { readOwnersChoices } from "../profile/choices";
+import { readCurrentField } from "../profile/field-store";
 import { RESEARCH_MODEL } from "./competitor";
 import type { MarketCitation, MarketItem, MarketResult, MarketScope } from "./market-rules";
 import {
@@ -472,31 +472,21 @@ export async function readMarket(args: ReadMarketArgs): Promise<MarketOutcome> {
 
 /* ── for one business ── */
 
-/**
- * Whose trade was read: their own; one near what they wrote, which nobody
- * confirmed; or small businesses at large, when nothing on the list is near.
- */
-export type MarketNear = "own" | "near" | "any";
-
 /** What is read for a business, or the answer that is missing. */
 export async function marketKeys(
   profileId: string,
-): Promise<{ keys: MarketKey[]; missing: "trade" | "country" | null; near: MarketNear }> {
-  const TYPE = "identity.business_type";
-  const [[profile], facts, sellTo] = await Promise.all([
+): Promise<{ keys: MarketKey[]; missing: "trade" | "country" | null }> {
+  const [[profile], type, sellTo] = await Promise.all([
     db
       .select({ account_id: businessProfiles.account_id })
       .from(businessProfiles)
       .where(eq(businessProfiles.id, profileId)),
-    readOwnersChoices(profileId, [TYPE]),
+    readCurrentField<unknown>(profileId, "identity.business_type"),
     sellToCountries(profileId),
   ]);
-  // The read is shared with others, so it is asked for by the kind and never in the owner's words.
-  const kind = kindFor(TYPE, facts);
-  const code = kind?.code ?? enumCode(answerWithWords(TYPE, facts));
-  const near = kind === null ? "any" : isOwnersKind(kind) ? "own" : "near";
-  if (!profile || code === null) return { keys: [], missing: "trade", near };
-  if (sellTo.codes.length === 0) return { keys: [], missing: "country", near };
+  const code = isOwnersAnswer(type) ? enumCode(type.value) : null;
+  if (!profile || code === null) return { keys: [], missing: "trade" };
+  if (sellTo.codes.length === 0) return { keys: [], missing: "country" };
   // The person reads these lines, so they are in the owner's language.
   const [language, sells] = await Promise.all([
     ownerLanguage(profile.account_id),
@@ -508,7 +498,6 @@ export async function marketKeys(
       .slice(0, MARKET_CAPS.max_countries)
       .map((country) => ({ trade, country, language })),
     missing: null,
-    near,
   };
 }
 
@@ -526,8 +515,6 @@ export interface MarketSeen extends MarketItem {
   country: string;
   /** YYYY-MM-DD it was read. */
   read_on: string;
-  /** Whose trade "trade" means here; the business's own when left out. */
-  near?: MarketNear;
 }
 
 /** The items of the latest read of each country, no older than `maxMs`, nearest first, each thing once. */
@@ -535,7 +522,6 @@ async function itemsFor(
   keys: readonly MarketKey[],
   now: Date,
   maxMs: number,
-  near: MarketNear,
 ): Promise<{ rows: MarketReadRow[]; items: MarketSeen[] }> {
   const stands = (r: MarketReadRow | null): r is MarketReadRow =>
     r !== null && now.getTime() - Date.parse(r.read_at) <= maxMs;
@@ -556,7 +542,6 @@ async function itemsFor(
       id: `market:${r.id}:${i}`,
       country: r.country,
       read_on: new Date(Date.parse(r.read_at)).toISOString().slice(0, 10),
-      ...(near === "own" ? {} : { near }),
     })),
   );
   all.sort(nearestFirst);
@@ -564,12 +549,8 @@ async function itemsFor(
   return { rows, items };
 }
 
-const TRADE_WORDS: Readonly<Record<MarketNear, string>> = {
-  own: "in the business's own trade",
-  near: "in a trade near the business's own",
-  any: "among small businesses",
-};
-const SCOPE_WORDS: Readonly<Record<Exclude<MarketScope, "trade">, (country: string) => string>> = {
+const SCOPE_WORDS: Readonly<Record<MarketScope, (country: string) => string>> = {
+  trade: () => "in the business's own trade",
   country: (c) => `in ${countryName(c)}`,
   general: () => "in short video generally",
 };
@@ -591,10 +572,8 @@ export function briefLine(i: MarketSeen): string {
     .flatMap((s) => (s.dated === null ? [] : [s.dated]))
     .sort()
     .at(-1);
-  const where =
-    i.scope === "trade" ? TRADE_WORDS[i.near ?? "own"] : SCOPE_WORDS[i.scope](i.country);
   const page = newest ? `, newest page ${newest}` : ", its pages undated";
-  return `${i.kind} "${i.name}", ${going} ${where}${seen}${page}: ${i.how}`;
+  return `${i.kind} "${i.name}", ${going} ${SCOPE_WORDS[i.scope](i.country)}${seen}${page}: ${i.how}`;
 }
 
 /** An item as the brief takes it. */
@@ -628,8 +607,8 @@ export async function marketForBrief(
   /** The one the owner pressed "Use this" on: always among them while it is still there. */
   picked: string | null = null,
 ): Promise<MarketBriefItem[]> {
-  const { keys, near } = await marketKeys(profileId);
-  const { items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms, near);
+  const { keys } = await marketKeys(profileId);
+  const { items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms);
   return pickedFirst(items, picked, MARKET_CAPS.brief_lines).map((i) => ({
     id: i.id,
     line: briefLine(i),
@@ -658,11 +637,11 @@ export interface MarketMovingView {
 }
 
 export async function marketView(profileId: string, now = new Date()): Promise<MarketMovingView> {
-  const [{ keys, missing, near }, own] = await Promise.all([
+  const [{ keys, missing }, own] = await Promise.all([
     marketKeys(profileId),
     performanceEvidence(profileId),
   ]);
-  const { rows, items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms, near);
+  const { rows, items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms);
   const [failures, reads] = await Promise.all([
     Promise.all(keys.map((k) => latest(k, "failed"))),
     Promise.all(keys.map((k) => latest(k, "read"))),
@@ -696,9 +675,9 @@ export async function marketView(profileId: string, now = new Date()): Promise<M
 export async function marketSummary(
   profileId: string,
   now = new Date(),
-): Promise<{ rising: number; where: "trade" | "near" | "any" | "general" } | null> {
-  const { keys, near } = await marketKeys(profileId);
-  const { items } = await itemsFor(keys, now, MARKET_CAPS.reuse_ms, near);
+): Promise<{ rising: number; where: "trade" | "general" } | null> {
+  const { keys } = await marketKeys(profileId);
+  const { items } = await itemsFor(keys, now, MARKET_CAPS.reuse_ms);
   const today = now.toISOString().slice(0, 10);
   const rising = items.filter(
     (i) =>
@@ -711,7 +690,7 @@ export async function marketSummary(
       ),
   );
   const mine = rising.filter((i) => i.scope === "trade").length;
-  if (mine > 0) return { rising: mine, where: near === "own" ? "trade" : near };
+  if (mine > 0) return { rising: mine, where: "trade" };
   return rising.length > 0 ? { rising: rising.length, where: "general" } : null;
 }
 

@@ -20,7 +20,6 @@ import { runStockWarnings } from "../../../../lib/stock/warnings";
 import { runWeeklySummaries } from "../../../../lib/summary/run";
 import { raiseDueWarningAlerts } from "../../../../lib/warnings/sweep";
 import { runDailyLookUps } from "../../../../lib/intake/look-up/daily";
-import { runDailyNearest } from "../../../../lib/intake/nearest-daily";
 import { runWeeklyWatch } from "../../../../lib/watch/job";
 import { pruneExpiredReviews } from "../../../../lib/reviews/store";
 import { pruneExpiredCarts } from "../../../../lib/carts/store";
@@ -97,8 +96,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const warning_alerts = await isolated("warning_alerts", () => raiseDueWarningAlerts());
     // TASKS-TEDI 101: Monday's turn at the questions handed to Lex, last, so nothing waits for it.
     const look_ups = await isolated("look_ups", () => runDailyLookUps());
-    // TASKS-TEDI 188: and at the answers in own words from before their nearest was kept.
-    const own_words = await isolated("own_words", () => runDailyNearest());
     console.log(
       JSON.stringify({
         event: "weekly_watch",
@@ -115,7 +112,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         reviews_expired,
         carts_expired,
         look_ups,
-        own_words,
         rediagnosis,
         guarantee,
         dormant,

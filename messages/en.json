@@ -495,11 +495,7 @@
       "estimate": "This is an estimate",
       "estimated": "Marked as an estimate",
       "which": "Which did you mean?",
-      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals.",
-      "range": "That’s a range. Which one figure is closest?",
-      "other_period": "That’s for another period. What is it for the one asked here?",
-      "condition": "That depends on something. What is it most of the time?",
-      "unread": "I can’t read words right now. Please type it in digits."
+      "unreadable": "That doesn’t read as a figure. Use digits, with a comma or a point for any decimals."
     },
     "typed": {
       "reading": "Reading your answer…",
@@ -520,16 +516,6 @@
       "names": "You named these. Tick any you also want on your list. Your own words are kept either way."
     },
     "own": {
-      "nearest": "Closest on the list: {value}",
-      "nearestYours": "Your words: {words}.",
-      "nearestYes": "That’s right",
-      "nearestChange": "Change",
-      "nearestChangeLabel": "Change what it’s closest to",
-      "nearestNo": "Not quite",
-      "nearestPick": "Which is closest to “{words}”?",
-      "nearestOpen": "Closest on the list: not chosen",
-      "nearestChoose": "Choose",
-      "nearestNone": "Noted. Your own words stay as they are.",
       "placeholder": "Or type your own answer",
       "choose": "Type your own answer",
       "keep": "Keep my words",
@@ -539,10 +525,7 @@
       "takeOrChoose": "Press “{take}” if that’s what you mean, or choose an answer above.",
       "takeOrKeep": "What I ask next depends on this. Press “{take}” or “{keep}”.",
       "yesOrNo": "I couldn’t tell if that’s a yes or a no. Type one of the two, or choose above.",
-      "notListed": "I can’t find that on this list, and what I ask next depends on the answer. Choose from it, or “{leave}”.",
-      "notListedFigures": "I can’t find that on this list, and the figures depend on the answer. Choose from it, or “{leave}”.",
-      "closest": "I need an answer from this list, because what I ask next depends on it. Closest to your words:",
-      "closestFigures": "I need an answer from this list, because the figures depend on it. Closest to your words:",
+      "notListed": "I can’t find that on this list. Choose from it, or “{leave}”.",
       "tooLong": "That’s too long to keep. Use at most {limit} characters.",
       "unread": "I can’t read that right now. Choose an option above, or press “{next}” again to keep your words.",
       "unreadAgain": "I can’t read that right now. Choose an option above, or press “{next}” to try again.",
@@ -843,8 +826,7 @@
       "print": "Print / PDF"
     },
     "fact": {
-      "notInSnapshot": "not in this snapshot",
-      "withheld": "the owner’s own words, not shared"
+      "notInSnapshot": "not in this snapshot"
     },
     "panel": {
       "prior": "Last report {date}",
@@ -1051,8 +1033,6 @@
       "lede": "A read-only copy as it is today, without your answers to its recommendations or a way into your account. You can revoke it at any time.",
       "lasts": "Lasts",
       "days": "{days, plural, one {# day} other {# days}}",
-      "quotes": "What I found can quote what you typed, word for word, so read the report before you make a link.",
-      "readFirst": "Read it first",
       "make": "Make a link",
       "newLink": "The new link",
       "copied": "Copied",
@@ -1415,14 +1395,11 @@
         "lost": "Your ads cost {amount} more than they earned{losing, plural, =0 {} one {, and # of {total} is losing money} other {, and # of {total} are losing money}}",
         "losing": "Ads: {losing, plural, one {# of {total} is losing money} other {# of {total} are losing money}}",
         "unknown": "Whether your ads pay depends on your margin",
-        "uncounted": "Whether your ads pay depends on a cost I can't count yet",
         "even": "None of your ads is losing money",
         "answer": "Tell Lex your margin",
-        "answerCost": "Tell Lex that cost",
         "next": "Try a change on paper",
         "source": "{platform}, {from} to {to}, sales as the platform counts them.",
         "breaksEven": "pays for itself at {back}",
-        "breaksEvenFrom": "pays for itself at {back} or more",
         "spentBack": "{spent} spent, {back} back",
         "rowLost": "{amount} lost",
         "rowEarned": "{amount} earned",
@@ -1431,8 +1408,7 @@
           "more": "Could take more",
           "leave": "Leave it as it is",
           "early": "Too early to say",
-          "unknown": "Needs your margin",
-          "uncounted": "Needs a cost of each sale"
+          "unknown": "Needs your margin"
         },
         "axis": "Sales for every {spent} spent"
       }
@@ -5749,10 +5725,6 @@
     }
   },
   "benchmarks": {
-    "nearest": {
-      "check": "Is that right?",
-      "change": "Change it"
-    },
     "meta": {
       "title": "Compared with similar businesses · ScaleX"
     },
@@ -5826,8 +5798,7 @@
         "staff_cost_per_employee": "Pay a year for each employee"
       },
       "totals": "Theirs are totals across all those businesses, big ones included, not a typical one."
-    },
-    "fromWords": "Read from your own words"
+    }
   },
   "blindspots": {
     "meta": {
@@ -6101,8 +6072,7 @@
       "weekOption": "Week {n} · {day}",
       "twelfth": "{item} (a twelfth)",
       "signedRange": "{low} to {high}",
-      "chartLabel": "The next {weeks} weeks · balance at each week's end",
-      "part": "{item} (a part)"
+      "chartLabel": "The next {weeks} weeks · balance at each week's end"
     },
     "how": "How this works",
     "details": "Details",
@@ -6176,8 +6146,7 @@
         "assumed": "What Lex assumes"
       },
       "updateBalance": "Update balance",
-      "setMinimum": "Set a minimum",
-      "part": "{item} (a part)"
+      "setMinimum": "Set a minimum"
     }
   },
   "competitors": {
@@ -6347,8 +6316,7 @@
       "notSaved": "That didn't save.",
       "savedNoBaseline": "Saved. No starting value yet: {note}.",
       "horizon": "No date: the goal keeps its own timeframe.",
-      "track": "Track this goal",
-      "horizonWords": "You wrote “{words}”. Which day is that?"
+      "track": "Track this goal"
     },
     "review": {
       "head": "Alert review · {day}",
@@ -7279,8 +7247,7 @@
         "volume": "~{volume} {kind, select, service {bookings every {days} days} other {sales a month}}",
         "volumeUnknown": "{kind, select, service {bookings} other {sales}} not known",
         "cost": "costs {cost} to deliver",
-        "costUnknown": "cost to deliver not known",
-        "soldWords": "counted as still on sale; you wrote “{words}”"
+        "costUnknown": "cost to deliver not known"
       },
       "perOrder": "Not in the cost of one: {list}. You pay {count, plural, one {it} other {them}} per order, not per piece, and an order can hold several pieces. Where one sale is one order, a rise can lose a few more sales than shown, and a cut needs a few more.",
       "first": {
@@ -7297,8 +7264,7 @@
         "assumed": "How your customers react to a new price is my assumption for a business like yours. Nobody has measured it yet.",
         "most": "Of everything you sell, this has the most to gain from a new price.",
         "compare": "Compare it with other prices"
-      },
-      "unreadCost": "{also, select, yes {Also not} other {Not}} in the cost of one: {list}. I can't tell how often you pay {count, plural, one {it} other {them}}."
+      }
     },
     "adsMeasured": "{name} · measured on {days} of the last {window} days",
     "basis": {
@@ -7780,8 +7746,7 @@
           "moved": "This changed since I showed it, so nothing went out. This is how it is now.",
           "cantRead": "I can't show all of this one right now, so nothing went out."
         }
-      },
-      "yourRules": "{count, plural, one {Your own rule, which I can’t check: {rules}. Weigh it yourself before you say yes.} other {Your own rules, which I can’t check: {rules}. Weigh them yourself before you say yes.}}"
+      }
     }
   },
   "mode": {
@@ -8288,10 +8253,16 @@
       "ask_for_the_sale": "sale"
     },
     "moving": {
-      "any": "{count, plural, one {# video idea is rising among small businesses this week} other {# video ideas are rising among small businesses this week}}",
-      "near": "{count, plural, one {# video idea is rising in a trade near yours this week} other {# video ideas are rising in a trade near yours this week}}",
       "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
       "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
+    },
+    "editor": {
+      "open": "Edit in the clip editor",
+      "again": "Edit this video again",
+      "opening": "Opening",
+      "fine": "Cut, words, music and effects, on this device. The finished video comes back here as a draft.",
+      "fineAgain": "Your edit opens where you left it. The new video takes this one's place, still a draft.",
+      "failed": "The editor didn't open. Try again."
     }
   },
   "customers": {
@@ -8764,8 +8735,6 @@
         "moment": "Moment"
       },
       "scope": {
-        "any": "small businesses",
-        "near": "a trade near yours",
         "trade": "your trade",
         "general": "short videos in general"
       },
@@ -8870,6 +8839,32 @@
       "rated": "rated {rating}/{best}{count, plural, =0 {} one { from # review} other { from # reviews}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {On the rise} fading {Fading} other {Seen}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Opening",
+      "failed": "The editor didn't open. Try again."
+    },
+    "clips": {
+      "title": "Edit your own clips",
+      "new": "New video",
+      "what": "Cut your clips, add words, music and effects, then put the video on a post.",
+      "unnamed": "Untitled video",
+      "line": "{seconds} s, changed {day}",
+      "note": {
+        "until": "Its clips are kept until {day}. Opening it keeps them for 30 more days.",
+        "soon": "Open it before {day}, or its clips are deleted. The edit itself stays.",
+        "gone": "Its clips were deleted after 30 days. The edit is kept: add the clips again."
+      },
+      "delete": "Delete",
+      "deleteOf": "Delete {name}",
+      "sure": "Delete {name}, with its clips?",
+      "yes": "Yes, delete",
+      "no": "Keep it",
+      "gone": {
+        "title": "This video isn't here",
+        "text": "It was deleted, or it belongs to another business.",
+        "back": "Back to your videos"
+      }
     }
   },
   "site": {
@@ -9191,7 +9186,6 @@
       "unknown": "Not known yet"
     },
     "basis": {
-      "ownWords": "You wrote it for where you sell: “{quote}”",
       "connected": "Connected for publishing.",
       "salesChannel": "One of your sales channels runs on it.",
       "platforms": "You said you sell there.",
@@ -9983,12 +9977,7 @@
       "noPrice": "no offer has a price recorded yet",
       "mixedCurrency": "price and cost are in different currencies",
       "noCost": "no cost to deliver recorded, so the margin is unknown rather than assumed",
-      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies",
-      "fixedRange": "you wrote more than one number of times for {cost}, so I can't make it a month",
-      "fixedCondition": "how often you pay {cost} depends on something else, so I can't make it a month",
-      "fixedUnreadable": "I can't tell how often you pay {cost}, so I can't make it a month",
-      "breakEvenWords": "I can't tell how often you pay {costs}, so break-even would come out too low",
-      "fixedNotCounted": "some fixed costs have no amount, no frequency I can count, or are in another currency, so break-even would come out too low"
+      "offerCurrency": "some offers are priced in another currency than your costs, and I don't convert between currencies"
     },
     "formula": {
       "offerMargin": "(price − cost_to_deliver) ÷ price × {hundred}",
@@ -10005,8 +9994,7 @@
       "aov": "monthly revenue ÷ monthly orders",
       "cpa": "ad spend ÷ (orders × ({one} − repeat rate))",
       "roas": "monthly revenue ÷ monthly ad spend (blended: all revenue over all ad spend, not attributed)",
-      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)",
-      "fixedRead": "Σ(fixed cost ÷ cadence months), with how often read from your own words: {rows}"
+      "blendedTakings": "Σ(offer margin × price × units sold) ÷ Σ(price × units sold)"
     },
     "live": {
       "label": "What you keep from each sale",
@@ -10040,10 +10028,10 @@
     "margin_mismatch": "You told me your gross margin is about {stated}%. Your offer prices and costs work out to about {computed}%.",
     "product_costs_nothing": "You told me {which, select, several {{product} and other products cost} unnamed {a product costs} other {{product} costs}} you nothing. Then every sale counts as pure profit. If you pay for each one, tell me how much.",
     "revenue_vs_offers": "You told me revenue is about {stated} a month. Your offers' prices times volumes add up to about {sum}.",
-    "costs_exceed_revenue": "Your monthly costs add up to {least, select, yes {at least} other {about}} {total}, more than the {revenue} coming in, while {said, select, words {you say of your revenue: “{words}”} other {revenue is marked as growing}}.",
+    "costs_exceed_revenue": "Your monthly costs add up to about {total}, more than the {revenue} coming in, while revenue is marked as growing.",
     "inventory_without_supplier": "Your products hold inventory, but I have no supplier recorded yet.",
     "channel_without_revenue": "You marked a primary sales channel, but it has no revenue figure yet.",
-    "key_person_undocumented": "{said, select, words {You said of who could take over the work: “{words}”. No written procedures exist yet.} other {The service depends heavily on one person, and no written procedures exist yet.}}",
+    "key_person_undocumented": "The service depends heavily on one person, and no written procedures exist yet.",
     "stage_vs_revenue": "You described the business as an idea. You also told me revenue is already coming in.",
     "launched_without_sales_answer": "You told me the business has launched. Your answer about money coming in still says it hasn't.",
     "stale_financials": "The newest revenue figure I have was observed {days, plural, one {# day} other {# days}} ago.",
@@ -10270,8 +10258,6 @@
       "condition": "a return of {even} on ad spend, at a {margin}% margin",
       "conditionNotKnown": "not known until your margin is on record",
       "saleCosts": "The {margin}% is your {before}% margin less the {costs}% that card fees, packing and delivery take of a sale.",
-      "uncounted": "A cost of each sale isn't counted yet, so the real margin is lower.",
-      "uncountedNamed": "Not counted yet: {names}. Each sale costs more than this, so the real margin is lower.",
       "tiktokPublic": "Everyone can see it on TikTok"
     },
     "duration": {
@@ -10831,10 +10817,7 @@
       "noFrequency": "{label} has no frequency, so I can't place it in a week.",
       "bufferCurrency": "Your buffer is in {buffer} and your cash in {cash}, so I draw the line at zero instead of converting.",
       "debt": "You carry {amount} of debt, but no repayment is on your costs list, so none is counted. A repayment listed under loan payments would be.",
-      "otherSeries": "Your {noun} in {currency} is left out: money in two currencies is never added together.",
-      "words": "{label}: you wrote “{words}”. {reason, select, range {That is more than one number of times} condition {That depends on something else} other {I can't tell how often that is}}, so it isn't counted.",
-      "debtMaybe": "You carry {amount} of debt. I can't tell if this repays it: {names}. It is counted with your fixed costs.",
-      "debtMissed": "You carry {amount} of debt. {how, select, missed {A repayment is on your costs list} other {What may be a repayment is on your costs list}}, but I can't count it: {names}."
+      "otherSeries": "Your {noun} in {currency} is left out: money in two currencies is never added together."
     },
     "needs": {
       "offersCost": "what each offer costs you to deliver",
@@ -10844,8 +10827,7 @@
       "cashIn": "your cash today in {currency}",
       "provider": "which payment provider pays your sales out",
       "buffer": "the least you'd want in the account at any time",
-      "debt": "what you repay on your debt, and how often",
-      "howOften": "how often you pay {label}"
+      "debt": "what you repay on your debt, and how often"
     },
     "refusal": {
       "addUp": "Add up what goes out on the dates you gave: about {amount} a month in fixed costs.",
@@ -10877,12 +10859,7 @@
       "annual": "A yearly cost with no due date is set aside a twelfth at a time on each {day, selectordinal, one {#st} two {#nd} few {#rd} other {#th}}, rather than guessed into one week.",
       "perSale": "Per-sale costs are paid in the week of the sale.",
       "statement": "Cash today is your bank statement's closing balance on {day}. What came in or went out since then isn't counted.",
-      "nothingElse": "Nothing else changes: no cost, payment or one-off beyond what you listed. Tax counts only where it is on your costs list.",
-      "everyWeek": "Read from your own words as paid every week, so it is in each week: {names}.",
-      "byWeek": "How often is read from your own words, and the days aren't known, so a part is set aside each week: {names}.",
-      "byMonth": "How often is read from your own words, and the days aren't known, so a month's part is set aside at the start of each month: {names}.",
-      "asDebt": "Counted as debt repayments, as you said: {names}.",
-      "stillSold": "Counted as still on sale, because I can't tell from your words: {names}."
+      "nothingElse": "Nothing else changes: no cost, payment or one-off beyond what you listed. Tax counts only where it is on your costs list."
     },
     "source": {
       "label": {
@@ -10909,9 +10886,7 @@
       "debtNoRepayment": "no repayment listed",
       "lineBuffer": "the least you want in the account, as you told me",
       "lineUnknown": "you're not sure of the least you'd want in the account, so the line is an empty account",
-      "lineNone": "you gave no minimum, so the line is an empty account",
-      "debtMaybe": "may be a repayment, counted with your fixed costs: {names}",
-      "debtMissed": "{how, select, missed {a repayment is listed} other {what may be a repayment is listed}}, but I can't count it: {names}"
+      "lineNone": "you gave no minimum, so the line is an empty account"
     },
     "payout": {
       "provider": {
@@ -10936,12 +10911,7 @@
       "days": "{count, plural, one {# day} other {# days}}",
       "sameDayTo": "the same day to {count, plural, one {# day} other {# days}}",
       "range": "{low} to {high, plural, one {# day} other {# days}}",
-      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}",
-      "words": "you told me you're paid through “{words}”, and I don't know its usual payout days, so I allow a wide {days}",
-      "wordsNamed": "you told me you're paid through “{words}”, so I take the widest of the usual days of {names}{room, select, yes {, with room for any other} other {}}{held, select, yes {, and for a new account's first payouts being held} other {}}: {days}, {source}",
-      "wordsEvery": "you told me you're paid through “{words}”, and I go by how often you say that is: {days}",
-      "methodWords": "you wrote “{words}” as a way of paying{read, select, yes {} other {, and I can't tell how long that takes}}, so I allow anything from the same day to {days, plural, one {# day} other {# days}}",
-      "alsoWords": "{why}; you also wrote “{words}” as a way of paying{read, select, yes {} other {, and I can't tell how long that takes}}, so I allow more room: {days}"
+      "newAccount": "you told me you’re paid through {provider}, and the business is new: a new account’s first payouts can be held for the provider’s checks, so I allow {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, quarterly)",
@@ -11012,8 +10982,7 @@
       "summary": "Your balance over the next {weeks, plural, one {# week} other {# weeks}}, from {start} today to {end}.",
       "summaryAbove": "{line, select, buffer {It stays above your {amount} buffer.} other {It stays above zero.}}",
       "summaryUnder": "{line, select, buffer {The cautious end dips under your {amount} buffer in the week of {day}.} other {The cautious end dips under zero in the week of {day}.}}"
-    },
-    "named": "{label} (“{words}”)"
+    }
   },
   "stockWords": {
     "why": {
@@ -11066,9 +11035,7 @@
       "phraseUnnamed": "your supplier takes {count, plural, one {{days} day} other {{days} days}}",
       "phraseAssumed": "a delivery takes {count, plural, one {{days} day} other {{days} days}} (assumed)",
       "line": "delivery time: {why}",
-      "yourSupplier": "Your supplier",
-      "words": "you said {supplier} supplies “{words}”, and I can't tell if that includes this item",
-      "wordsOnly": "you said {supplier} supplies “{words}”, and I can't tell if that includes this item. If it does, pick it on that supplier's list and {count, plural, one {{days} day is} other {{days} days are}} used"
+      "yourSupplier": "Your supplier"
     },
     "reorder": {
       "arithmetic": "{rate} a day (up to {high}) over {count, plural, one {{days} day} other {{days} days}} = {mid}, + {safety} safety margin (the fast end of the range) = {before}{moq}.",
@@ -11324,9 +11291,7 @@
         "formulaDefault": "price minus cost to deliver",
         "stated": "as you told me (your gross margin)",
         "needs": "your gross margin, or what each product costs you to deliver, then profit can be worked out",
-        "lessSaleCosts": "{source}, less the {costs} of each sale that card fees, packing and delivery take",
-        "uncounted": "{source}; a cost of each sale isn't counted yet, so the real margin is lower",
-        "uncountedNamed": "{source}; not counted yet: {names}, so the real margin is lower"
+        "lessSaleCosts": "{source}, less the {costs} of each sale that card fees, packing and delivery take"
       },
       "aov": {
         "measured": "revenue ÷ orders on {count, plural, one {# measured day} other {# measured days}} of the last {window}, middle half",
@@ -11451,8 +11416,6 @@
       "contentNotAdded": "Not measured yet: a calendar's posts are judged one by one, and I don't yet add them up against the calendar's predicted range."
     },
     "pricing": {
-      "bandPlaced": "{why} (the kind you said is nearest to “{words}”)",
-      "bandOwn": "I have no band for “{words}” on its own, so the band is the widest I use",
       "refuse": {
         "zero": "a new price has to be above zero",
         "notAChange": "that isn't a price change",
@@ -11544,14 +11507,6 @@
     }
   },
   "benchmarksWords": {
-    "note": {
-      "monthly": "How often, read from your own words and made monthly: {sums}.",
-      "asPay": "Counted as staff pay, as you said: {names}.",
-      "maybeLoan": "Counted as a running cost: {names}. If it repays a loan, it doesn't belong here and the margin is higher.",
-      "maybePay": "Counted as a running cost: {names}. If it is pay for your team, it is counted twice here.",
-      "stillSold": "Counted as still on sale, because I can't tell from your words: {names}."
-    },
-    "nearest": "You wrote “{words}”. Compared with {group}, the nearest group to what you wrote.",
     "group": {
       "G47": "shops",
       "G479": "online and mail-order shops",
@@ -11697,14 +11652,9 @@
       "noAmount": "{label}: it has no amount.",
       "perPiece": "{label}: it's per piece, and your offers list doesn't say how many you sell a month.",
       "perOrder": "{label}: it's per order, and I don't know how many orders you take a month.",
-      "payPerSale": "{label}: it's paid per piece or per order, so it isn't in the year's pay.",
       "loan": "{label}: a loan repayment, and Eurostat's rate is before interest and doesn't count the loan itself.",
       "noConvert": "{label}: it's in {currency}, and I don't convert your own costs.",
-      "noFrequency": "{label}: it has no frequency, so I can't make it a month.",
-      "words": "{label}: you wrote “{words}”. {reason, select, range {That is more than one number of times} condition {That depends on something else} other {I can't tell how often that is}}, so I can't make it a month.",
-      "maybeInGrossMargin": "{label}: it may already be inside the gross margin you gave.",
-      "person": "No monthly cost is given, and I can't tell who is on your payroll: {names}.",
-      "unsureStaff": "Not in the pay or the head count, because I can't tell if they are on your payroll: {names}."
+      "noFrequency": "{label}: it has no frequency, so I can't make it a month."
     },
     "need": {
       "revenue": "your monthly revenue",
@@ -11720,12 +11670,9 @@
       "teamSize": "how many people work in the business, you included",
       "team": "who works in the business",
       "type": "what type of business this is",
-      "country": "which country the business operates in",
-      "isPay": "whether this is staff pay: {names}",
-      "onPayroll": "who is on your payroll: {names}"
+      "country": "which country the business operates in"
     },
     "why": {
-      "ownWords": "Eurostat has no group for “{words}”, so there is nothing to compare it with.",
       "unpricedEmployees": "{count, plural, one {One employee on your team list has no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.} other {{n} employees on your team list have no monthly cost in {currency}, and staff pay is too big a part of a margin to leave out.}}",
       "unknownStaff": "I don't know whether anyone besides you is paid, and staff pay is too big a part of a margin to leave out.",
       "needsRevenue": "It needs your monthly revenue.",
@@ -11742,13 +11689,8 @@
       "noGroup": "I have no Eurostat group for this kind of business.",
       "noCountry": "I don't know which country the business is in.",
       "unknownCountry": "I can't tell which country \"{country}\" is.",
-      "outsideEu": "Eurostat's figures cover the {count} EU countries, and {country} isn't one of them.",
-      "maybePay": "I can't tell if this is pay for the people on your team: {names}. Counted with your team's pay, it could be taken off twice.",
-      "unsureStaff": "I can't tell who of these is on your payroll: {names}. Staff pay is too big a part of a margin to leave out.",
-      "noSureEmployees": "I can't tell if anyone here is on your payroll: {names}."
-    },
-    "named": "{label} (“{words}”)",
-    "unnamedPerson": "Someone on your team list"
+      "outsideEu": "Eurostat's figures cover the {count} EU countries, and {country} isn't one of them."
+    }
   },
   "blindspotsWords": {
     "check": {
@@ -11780,7 +11722,6 @@
       "default": "a website change through the approval queue, or an answer in your support assistant"
     },
     "arithmetic": {
-      "nearest": "Looked for because “{words}” is nearest to: {kind}",
       "notFound": "not found on your site; {details}",
       "asked": "{count, plural, one {asked {n} time(s) in your support chat} other {asked {n} time(s) in your support chat}}",
       "askedUnanswered": "{count, plural, one {asked {n} time(s) in your support chat, {unanswered} left unanswered} other {asked {n} time(s) in your support chat, {unanswered} left unanswered}}",
@@ -13243,6 +13184,53 @@
       "fallback": "knowledge proposal"
     }
   },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "This has to come from ScaleX's own page.",
+      "signIn": "Sign in to use the editor.",
+      "ours": "Something went wrong on our side. Nothing of yours was lost: try again.",
+      "request": "That request couldn't be read. Reload the page and try again.",
+      "business": "Your business already keeps {gb} GB of clips here. Remove some you no longer need first.",
+      "changedMeanwhile": "Somebody saved this project after you opened it. Nothing was overwritten: reload to see the newer one.",
+      "daily": "That is {count} files in one day. Add more tomorrow.",
+      "document": "This edit couldn't be read, so it wasn't saved. Undo the last step and try again.",
+      "documentSize": "This edit has grown too big to save. Split it into two projects.",
+      "expired": "That took longer than half an hour to send. Send it again.",
+      "fileGone": "That file isn't here any more.",
+      "fileInUse": "This clip is on the timeline. Take it off there first.",
+      "fileLimit": "A project can hold {count} files. Remove one first.",
+      "fileSize": "This file is too big: the most is {mb} MB.",
+      "fileUnknown": "The edit uses a file that isn't in this project, so it wasn't saved.",
+      "finishBusy": "This video is being checked already. Wait a moment.",
+      "finishLength": "The video has to be between {min} and {max} seconds long to be posted.",
+      "finishNotVideo": "This isn't a video the platforms take. Export it again from the editor.",
+      "finishSide": "The picture has to be between {min} and {max} pixels on each side.",
+      "finishSize": "The finished video is too big: the most is {mb} MB. Export it at a lower quality.",
+      "itemGone": "That draft isn't here any more.",
+      "itemTaken": "It is already approved to go out, or out, so its video can't change now.",
+      "noUploads": "Sending files isn't set up on this server yet.",
+      "notArrived": "The file hasn't arrived. Send it again.",
+      "notGranted": "What arrived isn't the file you chose. Send it again.",
+      "notReady": "This server can't read videos right now. Your video is safe on your computer: try again later.",
+      "projectGone": "This project isn't here any more.",
+      "projectLimit": "You have {count} projects. Delete one you no longer need first.",
+      "storeFull": "There is no room for more clips in ScaleX right now. We have been told: try again later.",
+      "throughScaleX": "Files go through ScaleX itself on this server.",
+      "type": "ScaleX can't open this kind of file. Use a video, photo or sound from your phone or computer.",
+      "versionGone": "That version isn't kept any more."
+    },
+    "file": {
+      "unreadable": "This file couldn't be opened. It may be damaged, or not what its name says.",
+      "tooLong": "This is longer than ScaleX takes. Cut it shorter first.",
+      "tooShort": "This is too short to use.",
+      "tooWide": "The picture is larger than ScaleX takes.",
+      "noPicture": "There is no picture in this file.",
+      "noSound": "There is no sound in this file.",
+      "codec": "This file was made in a way ScaleX can't read.",
+      "stopped": "Reading this stopped every time we tried. Send it again.",
+      "waiting": "Waiting for a server that can read it."
+    }
+  },
   "contentWords": {
     "publish": {
       "block": {
@@ -13261,8 +13249,7 @@
         "declined": "{count, plural, one {you've declined publishing # time: I've stopped proposing it} other {you've declined publishing # times: I've stopped proposing it}}",
         "passed": "its date ({date}) has passed",
         "connectTikTok": "connect TikTok posting on Connected platforms to publish this to TikTok",
-        "tiktokNeedsVideo": "TikTok needs a video, and this item has none yet",
-        "severalPlatforms": "“{channel}” names more than one platform: give each its own channel on your fact sheet to publish this"
+        "tiktokNeedsVideo": "TikTok needs a video, and this item has none yet"
       },
       "zoneReason": {
         "noCountry": "no country given",
@@ -13547,9 +13534,7 @@
         "what": "What",
         "amount": "Amount",
         "prepare": "Prepare",
-        "quarterly": "Quarterly",
-        "undated": "Not placed on a date: {items}",
-        "undatedItem": "{label}, {amount}, “{words}”"
+        "quarterly": "Quarterly"
       }
     }
   },
@@ -13759,9 +13744,6 @@
     }
   },
   "peers": {
-    "nearest": "Grouped by the kind you said is nearest to “{words}”.",
-    "sayNearest": "Choose the nearest",
-    "ownWords": "I can’t group “{words}” with other businesses yet. Tell me which kind on the list is nearest.",
     "title": "Against other ScaleX businesses like yours",
     "metric": {
       "average_order_value": "Average order value",
@@ -14510,7 +14492,6 @@
       "saved": "Saved",
       "awaiting": "Waiting for approval",
       "approve": "Approve",
-      "rule": "The client's own rule: “{limits}”. ScaleX can't check it, so please check it before you approve.",
       "nudge": "Ask the client to connect something",
       "nudgeWhat": "What to connect, for example their till",
       "nudgeSend": "Send request",
@@ -16045,18 +16026,10 @@
       "last_channel_twice": "Two tests in a row here were too close to call, so this channel stops.",
       "last_ad_twice": "Two ads in a row for this offer were too close to call, so nothing is spent on ads for it.",
       "pages_published": "{posts, plural, one {# post} other {# posts}} already went out from here, so there is something to see.",
-      "pages_empty": "You said you don’t post at the moment, so things to see and proof come first.",
+      "pages_empty": "You said nothing is posted yet, so things to see and proof come first.",
       "pages_posting": "You said you already post, so there is something to see.",
       "pages_new": "No sales yet, so your pages are taken to be new too. That is our assumption.",
-      "money_nothing_to_see": "An ad sends people to look at your page, so the posts and proof go up first.",
-      "channel_near_social_organic": "You wrote “{words}”. It is planned like unpaid social media, the nearest we have.",
-      "channel_near_email": "You wrote “{words}”. It is planned like email, the nearest we have.",
-      "channel_near_website": "You wrote “{words}”. It is planned like a website, the nearest we have.",
-      "channel_near_direct_message": "You wrote “{words}”. It is planned like direct messages, the nearest we have.",
-      "offer_sale_words": "You wrote of it: “{words}”. Check that you sell it now.",
-      "offer_held": "{offer} waits, because you wrote of it: “{words}”.",
-      "channel_most_unread": "You wrote “{words}” for what sells most. That names no single channel for posts or emails, so it isn’t counted here.",
-      "channel_less_unread": "You wrote “{words}” for what sells too little. That names no single channel for posts or emails, so it isn’t counted here."
+      "money_nothing_to_see": "An ad sends people to look at your page, so the posts and proof go up first."
     },
     "over": "These four weeks are over. The next plan builds on what they showed.",
     "result": {
@@ -16178,8 +16151,7 @@
         "out": "Out",
         "planned": "Planned"
       }
-    },
-    "holdsBack": "You said this holds you back: “{words}”. Check that this plan fits it."
+    }
   },
   "graphs": {
     "common": {
@@ -16669,8 +16641,7 @@
         "off": "your ads have been off for more than two weeks.",
         "clear": "needs a clearer link between ad spend and sales. Each week of ads sharpens it.",
         "margin": "needs your margin: what’s left of a sale after its costs.",
-        "noMargin": "at your margin, a sale leaves nothing to pay for ads. Check your prices and costs.",
-        "saleCosts": "needs every cost of a sale. One of yours can't be counted yet."
+        "noMargin": "at your margin, a sale leaves nothing to pay for ads. Check your prices and costs."
       },
       "nameOn": "Ad spend, {platform}"
     },
@@ -17319,7 +17290,6 @@
     "hold": {
       "first_month": "Until {day} ScaleX only practises: it checks this post and doesn't send it.",
       "sole_trader": "For a sole trader or an unregistered business ScaleX only practises: it checks this post and doesn't send it.",
-      "legal_form": "Your legal form is in your own words, so I'm careful: ScaleX only practises, and checks this post without sending it. Choose the closest form on your fact sheet.",
       "plan": "On your plan ScaleX only practises: it checks this post and doesn't send it.",
       "set": "ScaleX isn't allowed to post here yet, so this post isn't sent.",
       "no_decision": "Choose how Lex works first. Until then this post isn't sent.",
@@ -17330,7 +17300,6 @@
     "posts": {
       "first_month": "Until {day} ScaleX only practises: it checks the posts you approve and doesn't send them.",
       "sole_trader": "For a sole trader or an unregistered business ScaleX only practises: it checks the posts you approve and doesn't send them.",
-      "legal_form": "Your legal form is in your own words, so I'm careful: ScaleX only practises, and checks the posts you approve without sending them. Choose the closest form on your fact sheet.",
       "plan": "On your plan ScaleX only practises: it checks the posts you approve and doesn't send them.",
       "set": "ScaleX isn't allowed to post here yet, so the posts you approve aren't sent.",
       "no_decision": "Choose how Lex works first. Until then the posts you approve aren't sent.",

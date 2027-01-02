@@ -383,7 +383,6 @@ describe("what the owner reads", () => {
       "watching",
       "switched_off",
       "sole_trader",
-      "legal_form",
       "plan",
       "set",
     ] as const;

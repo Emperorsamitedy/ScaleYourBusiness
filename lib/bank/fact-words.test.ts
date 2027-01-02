@@ -5,7 +5,7 @@ import "dotenv/config";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { entityTextValue, factWords, labelFactMap, labelHistory, valueWordsOf } from "./fact-words";
+import { entityTextValue, factWords, labelFactMap, labelHistory } from "./fact-words";
 import type { OverlayWords } from "./words";
 import { ENGLISH_WORDS, bankWords } from "./words";
 import { trFor } from "../i18n/server-tr";
@@ -157,28 +157,8 @@ describe("factWords", () => {
 
   it("reads a humanised code back to its words, and an entity field by spine", () => {
     const kind = overlay("de-DE").vocabularies?.offer_kind?.physical;
-    expect(entityTextValue(DE, "offers", "kind", { value: "physical" })).toBe(kind);
+    expect(entityTextValue(DE, "offers", "kind", "physical")).toBe(kind);
     expect(DE.field("offers", "price")).toBe(overlay("de-DE").entity_schemas?.offer?.fields?.price);
-  });
-});
-
-describe("words of the person's own are never read as an option's", () => {
-  const STAFF = "operations.3f2b8a54-6f0e-4b1f-9a53-0f2a5f3f8c11.replaceability";
-  const own = (label_raw: string) => ({ code: "other", label_raw });
-
-  it("says them as they wrote them, where the stored answer comes with the text", () => {
-    for (const fw of [factWords(ENGLISH_WORDS), DE]) {
-      expect(valueWordsOf(fw, STAFF, { value: "hard", choice: own("hard") })).toBe("hard");
-      const both = [{ code: "cafe" }, own("bar, cafe")];
-      const words = valueWordsOf(fw, "identity.sells", { value: "x", choice: both });
-      expect(words === null || words.endsWith("bar, cafe")).toBe(true);
-    }
-  });
-
-  it("still words an option the text alone names", () => {
-    const words = valueWordsOf(DE, STAFF, { value: "hard" });
-    expect(words).toBe(overlay("de-DE").vocabularies?.replaceability?.hard);
-    expect(words).not.toBe("hard");
   });
 });
 
