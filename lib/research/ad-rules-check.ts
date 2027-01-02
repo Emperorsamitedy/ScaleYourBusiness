@@ -26,22 +26,12 @@ import { db } from "../../db";
 import { withAdvisoryLock } from "../../db/advisory-lock";
 import { businessProfiles, fieldRecords } from "../../db/schema";
 import { enumCode } from "../core/enum-value";
-import {
-  isNearestKey,
-  isOwnersKind,
-  kindFor,
-  kindsFor,
-  nearestKey,
-  twinKey,
-  wordsFor,
-} from "../core/own-words";
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { logSafeError } from "../core/log-safe";
 import { basisNote, basisOfAnswer, ownerConfidence } from "../intake/basis";
 import { OPERATES_KEY, SELL_TO_KEY } from "../market/buyers";
-import { ownersFacts } from "../profile/choices";
 import { readCurrentField, runFieldValidation, writeField } from "../profile/field-store";
 import { createGuardedFetcher } from "../site/fetch";
 import type { AdTopic } from "./ad-rules";
@@ -173,11 +163,8 @@ export class NothingToGoOn extends Error {}
 /* ── what the profile says ── */
 
 export interface RuleInputs {
-  /** The kind picked, or the one the owner said their words are; a mere nearest is no kind here. */
   business_type: string | null;
   sells: string[];
-  /** It sells goods by what its own words come closest to, and by nothing it picked: adds their rules. */
-  goods_by_nearest: boolean;
   /** The business's own words, one line per answer. */
   words: string;
   countries: string[];
@@ -188,14 +175,13 @@ export interface RuleInputs {
   confidence: number;
 }
 
-const TYPE = "identity.business_type";
-const SELLS = "identity.sells";
-/**
- * Where the business's own words are. A choice gives what was typed in place
- * of an option; an older one kept it in a record beside it. The answer to 11.3
- * is left out: a list must not be made from what was saved off the last one.
- */
-const WORD_KEYS = [TYPE, "identity.description", SELLS, "legal.required_licences"] as const;
+/** The answer to 11.3 is left out: a list must not be made from what was saved off the last one. */
+const WORD_KEYS = [
+  "identity.business_type_other",
+  "identity.description",
+  "identity.sells_other",
+  "legal.required_licences",
+] as const;
 
 export async function ruleInputs(profileId: string): Promise<RuleInputs> {
   const rows = await db
@@ -205,14 +191,10 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
       status: fieldRecords.status,
       source: fieldRecords.source,
       confidence: fieldRecords.confidence,
-      note: fieldRecords.note,
     })
     .from(fieldRecords)
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
-  const facts = new Map(
-    rows.filter((r) => isOwnersAnswer(r) || isNearestKey(r.key)).map((r) => [r.key, r]),
-  );
-  const choices = ownersFacts(facts);
+  const facts = new Map(rows.filter(isOwnersAnswer).map((r) => [r.key, r]));
   const keys: string[] = [];
   const use = (key: string): unknown => {
     const f = facts.get(key);
@@ -223,36 +205,10 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
     const v = use(key);
     return typeof v === "string" && v.trim() !== "" ? v.trim() : null;
   };
-  const said = use(TYPE);
-  const type = kindFor(TYPE, choices);
-  const businessType = isOwnersKind(type) ? type.code : enumCode(said);
-  if (type?.basis === "confirmed") use(nearestKey(TYPE));
-  const sold = use(SELLS);
-  const sells = Array.isArray(sold) ? sold.flatMap((s) => enumCode(s) ?? []) : [];
-  // What the words come closest to adds rules to check and takes none away.
-  const near = kindsFor(SELLS, choices).filter((k) => k.words !== null);
-  const picked = sellsProducts(businessType, sells);
-  const bySells =
-    !picked &&
-    sellsProducts(
-      null,
-      near.map((k) => k.code),
-    );
-  const byType = !picked && !bySells && sellsProducts(type?.code ?? null, []);
-  if (bySells) use(nearestKey(SELLS));
-  if (byType) use(nearestKey(TYPE));
+  const businessType = enumCode(use("identity.business_type"));
+  const sold = use("identity.sells");
   const lines: string[] = [];
-  for (const key of WORD_KEYS) {
-    const typed = key === TYPE || key === SELLS;
-    const twin = twinKey(key);
-    if (!typed) lines.push(useText(key) ?? "");
-    else if (!facts.has(key)) lines.push(useText(twin) ?? "");
-    else {
-      const words = wordsFor(key, choices);
-      if (words !== null && words === facts.get(twin)?.value) use(twin);
-      lines.push(words ?? "");
-    }
-  }
+  for (const key of WORD_KEYS) lines.push(useText(key) ?? "");
   const offerKeys = [...facts.keys()]
     .filter((k) => /^offers\.[0-9a-f-]{36}\.(name|description)$/.test(k))
     .sort();
@@ -269,8 +225,7 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
   }
   return {
     business_type: businessType,
-    sells,
-    goods_by_nearest: bySells || byType,
+    sells: Array.isArray(sold) ? sold.flatMap((s) => enumCode(s) ?? []) : [],
     words: lines
       .filter((l) => l !== "")
       .join("\n")
@@ -278,7 +233,7 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
     countries,
     countries_from: from,
     unread: named?.unread ?? [],
-    keys: [...new Set(keys)],
+    keys,
     confidence: Math.min(...keys.map((k) => Number(facts.get(k)!.confidence)), 1),
   };
 }
@@ -287,10 +242,7 @@ export async function ruleInputs(profileId: string): Promise<RuleInputs> {
 export function inputsMark(i: RuleInputs): string {
   return createHash("sha256")
     .update(
-      JSON.stringify([
-        ...[i.business_type, i.sells, i.words, i.countries, i.countries_from, i.unread],
-        ...(i.goods_by_nearest ? ["goods"] : []),
-      ]),
+      JSON.stringify([i.business_type, i.sells, i.words, i.countries, i.countries_from, i.unread]),
     )
     .digest("hex")
     .slice(0, 16);
@@ -578,7 +530,7 @@ async function find(
 
   const rules: FoundRule[] = rulesFor({
     topics: names,
-    products: inputs.goods_by_nearest || sellsProducts(inputs.business_type, inputs.sells),
+    products: sellsProducts(inputs.business_type, inputs.sells),
     countries: inputs.countries,
   }).map((r) => ({
     id: r.id,

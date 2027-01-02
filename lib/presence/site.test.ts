@@ -219,16 +219,6 @@ describe("the page", () => {
     expect(dayName("tue", "de-DE")).toBe("Dienstag");
   });
 
-  it("takes only its accent from a kind nobody confirmed", () => {
-    const page = renderSiteHtml(
-      draftSite(facts({ business_type_code: null, accent_code: "barber" })),
-      words,
-      "en",
-    );
-    expect(page).toContain(":root{--accent:#7a2f5a}");
-    expect(page).toContain('"@type":"LocalBusiness"');
-  });
-
   it("takes its accent from the kind of business", () => {
     expect(accentFor("cafe")).toBe("#a1401f");
     expect(accentFor("barber")).toBe("#7a2f5a");

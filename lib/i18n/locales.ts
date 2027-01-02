@@ -1,4 +1,4 @@
-// The languages ScaleX speaks, and whether each is open yet — L-1 of
+// The languages SYB speaks, and whether each is open yet — L-1 of
 // TASKS-LANGUAGES.md. Pure data and arithmetic, safe in the browser.
 //
 // The language lives in a cookie and never in the URL, so every address
@@ -13,32 +13,14 @@
 // the accounts or addresses named in LANGUAGE_REVIEW_ACCOUNTS — the owner
 // and the native reviewer they chose — and `building` to nobody. English
 // is the source every catalogue is checked against, so it is always live.
-//
-// Since 2027-01-02 ScaleX works in English and Hungarian only (the owner:
-// "let's just focus on English and Hungarian"). The other five are PARKED:
-// their words stay in the repository as they were, nobody can choose them,
-// a choice stored before reads as English, and no new word is translated
-// into them. To bring one back: translate what its catalogue, its bank
-// overlay and the code's own word tables lack, move it from PARKED_LOCALES
-// to LOCALES, and set it live below (TASKS-LANGUAGES.md, "Two languages").
 
-/** The languages in use. Everything that offers, reads or checks a language goes by this list. */
-export const LOCALES = ["en", "hu-HU"] as const;
+export const LOCALES = ["en", "es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"] as const;
 
-/** Written once and kept, but closed to everyone until the owner brings them back. */
-export const PARKED_LOCALES = ["es-ES", "de-DE", "fr-FR", "ru-RU", "zh-Hans"] as const;
+export type AppLocale = (typeof LOCALES)[number];
 
-/** Every language ScaleX has words in, for understanding what a person or a page wrote. */
-export const ALL_LOCALES = [...LOCALES, ...PARKED_LOCALES] as const;
+export const DEFAULT_LOCALE: AppLocale = "en";
 
-export type OpenLocale = (typeof LOCALES)[number];
-/** The word tables written before the five were parked still hold all seven. New ones need only OpenLocale's. */
-export type AppLocale = (typeof ALL_LOCALES)[number];
-
-export const DEFAULT_LOCALE: OpenLocale = "en";
-
-/** Whether a value is a language in use: a parked one is not, so a stored choice of it reads as English. */
-export function isAppLocale(v: unknown): v is OpenLocale {
+export function isAppLocale(v: unknown): v is AppLocale {
   return typeof v === "string" && (LOCALES as readonly string[]).includes(v);
 }
 
@@ -47,23 +29,22 @@ export const LANGUAGE_COOKIE = "syb_lang";
 /** A currency chosen before there is an account to hold it (the sign-up screen). */
 export const CURRENCY_COOKIE = "syb_currency";
 
-export type LanguageStatus = "parked" | "building" | "review" | "live";
+export type LanguageStatus = "building" | "review" | "live";
 
 /**
  * THE status table. A language moved to `live` after its native reviewer
  * read it (stage L-7) — until the owner's override of 2026-11-08 ("switch
  * all live now"): all six went live unreviewed; native review follows and
  * corrections land as found. `LANGUAGES_IN_REVIEW` sends one back without a code change.
- * Parked on 2027-01-02: all but English and Hungarian.
  */
 export const LANGUAGE_STATUS: Readonly<Record<AppLocale, LanguageStatus>> = {
   en: "live",
-  "es-ES": "parked",
-  "de-DE": "parked",
-  "fr-FR": "parked",
+  "es-ES": "live",
+  "de-DE": "live",
+  "fr-FR": "live",
   "hu-HU": "live",
-  "ru-RU": "parked",
-  "zh-Hans": "parked",
+  "ru-RU": "live",
+  "zh-Hans": "live",
 };
 
 /** Each language in its own words, as a picker shows it — the same in every catalogue. */
@@ -79,7 +60,7 @@ export const LANGUAGE_NAMES: Readonly<Record<AppLocale, string>> = {
 
 /**
  * A language's status now: the table, unless `LANGUAGES_IN_REVIEW` (a comma
- * list, e.g. "hu-HU") sends a live language back to review — the
+ * list, e.g. "ru-RU,zh-Hans") sends a live language back to review — the
  * owner's lever when a reviewer finds a language not ready, no code change.
  * English is never sent back: it is the source every catalogue is checked against.
  */
@@ -89,7 +70,7 @@ export function languageStatus(locale: AppLocale): LanguageStatus {
 
 /**
  * Pure: the languages a LANGUAGES_IN_REVIEW value names. Typed by hand into
- * Vercel, so spaces, case and "_" for "-" are forgiven ("hu-hu", "HU_hu");
+ * Vercel, so spaces, case and "_" for "-" are forgiven ("zh-hans", "ru_RU");
  * a code that isn't one of ours names nothing.
  */
 export function sentBack(raw: string | undefined): ReadonlySet<AppLocale> {
@@ -104,7 +85,7 @@ export function sentBack(raw: string | undefined): ReadonlySet<AppLocale> {
 
 /**
  * Pure: the languages `LANGUAGES_IN_REVIEW` sends back to review, in the
- * table's order — only languages in use (read forgivingly, see
+ * table's order — only languages SYB speaks (read forgivingly, see
  * sentBack), and never English. /ops reads the same list through this.
  */
 export function languagesInReview(
