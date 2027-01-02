@@ -8255,6 +8255,14 @@
     "moving": {
       "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
       "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
+    },
+    "editor": {
+      "open": "在剪辑器中编辑",
+      "again": "重新编辑这个视频",
+      "opening": "正在打开",
+      "fine": "在本设备上剪辑、加字幕、音乐和特效。完成的视频会作为草稿回到这里。",
+      "fineAgain": "剪辑会从您上次停下的地方打开。新视频会替换这个视频，仍然是草稿。",
+      "failed": "剪辑器没有打开。请再试一次。"
     }
   },
   "customers": {
@@ -8831,6 +8839,32 @@
       "rated": "评分 {rating}/{best}{count, plural, =0 {} other {（# 条评价）}}",
       "dated": "{day}：{text}",
       "market": "{state, select, rising {正在升温} fading {正在降温} other {已看到}}，{day}：{text}"
+    },
+    "editor": {
+      "opening": "正在打开",
+      "failed": "剪辑器没有打开。请再试一次。"
+    },
+    "clips": {
+      "title": "剪辑您自己的片段",
+      "new": "新视频",
+      "what": "剪辑片段，加上文字、音乐和特效，再把视频放进帖子。",
+      "unnamed": "未命名的视频",
+      "line": "{seconds} 秒，{day}修改",
+      "note": {
+        "until": "片段保存到{day}。打开一次，就再保存 30 天。",
+        "soon": "请在{day}之前打开，否则片段会被删除。剪辑本身会保留。",
+        "gone": "片段在 30 天后已删除。剪辑还在：请重新添加片段。"
+      },
+      "delete": "删除",
+      "deleteOf": "删除{name}",
+      "sure": "删除{name}和它的片段吗？",
+      "yes": "是，删除",
+      "no": "保留",
+      "gone": {
+        "title": "这个视频不在这里",
+        "text": "它已被删除，或者属于另一家企业。",
+        "back": "返回您的视频"
+      }
     }
   },
   "site": {
@@ -13148,6 +13182,53 @@
         "whichSystem": "请说明它来自哪个预约系统",
         "ourSide": "我们这边出了问题"
       }
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "此请求必须来自 ScaleX 自己的页面。",
+      "signIn": "请先登录再使用编辑器。",
+      "ours": "我们这边出了问题。您的内容没有丢失，请再试一次。",
+      "request": "无法读取此请求。请刷新页面再试一次。",
+      "business": "您的企业已在此保存 {gb} GB 的片段。请先移除一些不再需要的。",
+      "changedMeanwhile": "您打开之后，有人保存过这个项目。没有任何内容被覆盖：刷新即可看到较新的版本。",
+      "daily": "一天内已添加 {count} 个文件。请明天再添加。",
+      "document": "无法读取这次剪辑，因此没有保存。请撤销上一步再试。",
+      "documentSize": "这个剪辑太大，无法保存。请把它分成两个项目。",
+      "expired": "发送超过了半小时。请重新发送。",
+      "fileGone": "这个文件已不在这里。",
+      "fileInUse": "这个片段在时间线上。请先从那里移除。",
+      "fileLimit": "一个项目最多 {count} 个文件。请先移除一个。",
+      "fileSize": "文件太大：最大 {mb} MB。",
+      "fileUnknown": "剪辑用到了不属于这个项目的文件，因此没有保存。",
+      "finishBusy": "这个视频正在检查中。请稍等。",
+      "finishLength": "要发布的视频时长必须在 {min} 到 {max} 秒之间。",
+      "finishNotVideo": "各平台不接受这个视频。请从编辑器重新导出。",
+      "finishSide": "画面每边必须在 {min} 到 {max} 像素之间。",
+      "finishSize": "成品视频太大：最大 {mb} MB。请用较低的质量导出。",
+      "itemGone": "这份草稿已不在这里。",
+      "itemTaken": "它已获批准等待发布，或已经发布，所以现在不能更换视频。",
+      "noUploads": "此服务器尚未设置文件发送功能。",
+      "notArrived": "文件没有到达。请重新发送。",
+      "notGranted": "到达的不是您选择的文件。请重新发送。",
+      "notReady": "此服务器现在无法读取视频。您的视频仍安全地在您的电脑上，请稍后再试。",
+      "projectGone": "这个项目已不在这里。",
+      "projectLimit": "您已有 {count} 个项目。请先删除一个不再需要的。",
+      "storeFull": "ScaleX 现在没有空间存放更多片段。我们已收到通知，请稍后再试。",
+      "throughScaleX": "在此服务器上，文件经由 ScaleX 本身传送。",
+      "type": "ScaleX 打不开这种文件。请使用手机或电脑里的视频、照片或声音。",
+      "versionGone": "那个版本已不再保留。"
+    },
+    "file": {
+      "unreadable": "无法打开这个文件。它可能已损坏，或与文件名不符。",
+      "tooLong": "它比 ScaleX 接受的时长更长。请先剪短。",
+      "tooShort": "它太短，无法使用。",
+      "tooWide": "画面比 ScaleX 接受的更大。",
+      "noPicture": "这个文件里没有画面。",
+      "noSound": "这个文件里没有声音。",
+      "codec": "这个文件的制作方式 ScaleX 无法读取。",
+      "stopped": "每次读取都中途停止。请重新发送。",
+      "waiting": "正在等待能读取它的服务器。"
     }
   },
   "contentWords": {

@@ -1,0 +1,8 @@
+lib/clip-editor
+lib/auth/return-to.test.ts
+lib/i18n
+components/studio
+components/content
+app/api/role-wiring.test.ts
+lib/clips
+app/api/clips
