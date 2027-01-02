@@ -1,0 +1,90 @@
+├ ƒ /grow
+├ ƒ /growth
+├ ƒ /history
+├ ƒ /home
+├ ƒ /hours
+├ ƒ /i/[token]
+├   /icon/[__metadata_id__]
+│ ├ ● /icon/32
+│ ├ ● /icon/192
+│ └ ● /icon/512
+├ ƒ /idea
+├ ƒ /idea/mine
+├ ƒ /intake
+├ ƒ /intake/recon
+├ ƒ /invite
+├ ƒ /ladder
+├ ƒ /landing-v1
+├ ƒ /landing-v2
+├ ƒ /login
+├ ƒ /login/choose
+├ ƒ /login/confirm
+├ ƒ /mandate/[token]
+├ ○ /manifest.webmanifest
+├ ƒ /mode
+├ ƒ /ops
+├ ƒ /partner
+├ ƒ /partner/clients/[id]
+├ ƒ /partner/clients/[id]/report
+├ ƒ /partner/import
+├ ƒ /partner/nav
+├ ƒ /patterns
+├ ƒ /payments
+├ ƒ /pipeline
+├ ƒ /plan
+├ ƒ /pricing
+├ ƒ /privacy
+├ ƒ /profile
+├ ƒ /progress
+├ ƒ /proposals
+├ ƒ /proposals/[id]
+├ ƒ /register
+├ ƒ /report
+├ ƒ /resume
+├ ƒ /resume/[token]
+├ ƒ /reviews
+├ ○ /robots.txt
+├ ƒ /s/[slug]
+├ ƒ /settings
+├ ƒ /settings/alerts
+├ ƒ /settings/data
+├ ƒ /settings/language
+├ ƒ /settings/mandates
+├ ƒ /settings/team
+├ ƒ /shadow
+├ ƒ /shared/[token]
+├ ƒ /shared/shadow/[token]
+├ ƒ /signup
+├ ƒ /simulate
+├ ƒ /site
+├ ƒ /site/outside
+├ ○ /sitemap.xml
+├ ƒ /start
+├ ƒ /statement
+├ ƒ /stock
+├ ƒ /studio
+├ ƒ /summary/stop/[token]
+├ ƒ /support
+├ ƒ /support/test
+├ ƒ /t/[slug]
+├ ƒ /team
+├ ƒ /terms
+├ ƒ /u/[token]
+├ ƒ /warnings/stop/[token]
+└ ƒ /watch
+
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+
+de-DE.json: 0 characters of it in the browser's code (at most 15000)
+en.json: 9132 characters of it in the browser's code (at most 15000)
+es-ES.json: 0 characters of it in the browser's code (at most 15000)
+fr-FR.json: 0 characters of it in the browser's code (at most 15000)
+hu-HU.json: 0 characters of it in the browser's code (at most 15000)
+ru-RU.json: 0 characters of it in the browser's code (at most 15000)
+zh-Hans.json: 0 characters of it in the browser's code (at most 15000)
+TRACE api/cron/render-footage 480 files 151 MiB node_modules/ffmpeg-static 76.2, node_modules/ffprobe-static 61.6, .next/server/chunks 11.7, node_modules/next 1.5, node_modules/@anthropic-ai/sdk 0.1, node_modules/pg 0.1, node_modules/@opentelemetry/api 0.1, node_modules/pg-protocol 0.0, node_modules/@swc/helpers 0.0, node_modules/pg-pool 0.0, node_modules/pg-types 0.0, node_modules/pg-connection-string 0.0
+TRACE api/studio 492 files 151 MiB node_modules/ffmpeg-static 76.2, node_modules/ffprobe-static 61.6, .next/server/chunks 11.9, node_modules/next 1.5, node_modules/@anthropic-ai/sdk 0.1, node_modules/pg 0.1, node_modules/@opentelemetry/api 0.1, node_modules/pg-protocol 0.0, node_modules/@swc/helpers 0.0, node_modules/pg-pool 0.0, node_modules/pg-types 0.0, node_modules/pg-connection-string 0.0
+TRACE api/content/media 491 files 151 MiB node_modules/ffmpeg-static 76.2, node_modules/ffprobe-static 61.6, .next/server/chunks 11.8, node_modules/next 1.5, node_modules/@anthropic-ai/sdk 0.1, node_modules/pg 0.1, node_modules/@opentelemetry/api 0.1, node_modules/pg-protocol 0.0, node_modules/@swc/helpers 0.0, node_modules/pg-pool 0.0, node_modules/pg-types 0.0, node_modules/pg-connection-string 0.0
