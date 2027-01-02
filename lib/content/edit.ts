@@ -26,7 +26,8 @@ import { promisify } from "node:util";
 import ffmpegPath from "ffmpeg-static";
 import { path as ffprobePath } from "ffprobe-static";
 import { CAPTION_TOP, layCaption } from "./caption";
-import { disclosureLabel } from "./disclosure";
+import type { MediaOrigin } from "./disclosure";
+import { mediaDisclosureLabel } from "./disclosure";
 
 const run = promisify(execFile);
 
@@ -212,6 +213,8 @@ export interface EditClipsArgs {
   aspect: Aspect;
   music_track_id?: string;
   account_id: string;
+  /** What the file's label says of the clips in it. Absent: nobody said that AI made one. */
+  origin?: Extract<MediaOrigin, "footage" | "edited_ai">;
 }
 
 export interface EditResult {
@@ -299,7 +302,7 @@ export async function editClips(args: EditClipsArgs): Promise<EditResult> {
   }
 
   await fs.mkdir(path.dirname(args.output), { recursive: true });
-  const disclosure = disclosureLabel("video");
+  const disclosure = mediaDisclosureLabel("video", args.origin ?? "footage");
   try {
     await run(bin(), [
       // Errors only: FFmpeg otherwise prints every input's tags, the place

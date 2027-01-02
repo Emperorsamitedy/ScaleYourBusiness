@@ -7,9 +7,12 @@
 // by inspecting the module's own surface.
 //
 // Wording is honest about what happened: content drafted from the
-// owner's real words is "AI-assisted", edited real footage is
-// "AI-assisted edit of real footage" — never implying generation that
-// did not happen, never hiding assistance that did. (EU AI Act Art. 50
+// owner's real words is "AI-assisted", a video put together from clips is
+// "Edited with AI assistance" — never implying generation that did not
+// happen, never hiding assistance that did. Until 2027-01-02 that label said
+// "of real footage. No AI-generated imagery": ScaleX can't know where a clip
+// came from, so it no longer says so, and a video with a clip known to be
+// made by AI says that it has one. (EU AI Act Art. 50
 // requires disclosure of AI-generated or manipulated content; platform
 // rules add their own labels, applied at publish time in Session D.)
 
@@ -19,8 +22,13 @@ const LABELS: Readonly<Record<ContentKind, string>> = {
   post: "Written with AI assistance.",
   email: "Written with AI assistance.",
   shot_list: "Shot list prepared with AI assistance.",
-  video: "AI-assisted edit of real footage. No AI-generated imagery.",
+  video: "Edited with AI assistance.",
 };
+
+/** What the video label said before: captions that carry it stay labelled, and it comes off when a caption gets a new one. */
+const EARLIER_LABELS: readonly string[] = [
+  "AI-assisted edit of real footage. No AI-generated imagery.",
+];
 
 /**
  * P3-53 (Session K, "real first, AI fallback"): where an item's media came
@@ -28,10 +36,16 @@ const LABELS: Readonly<Record<ContentKind, string>> = {
  * labelled as generated — stronger than "AI-assisted", and never softened:
  * these are the words the caption ends with and the file's metadata holds.
  */
-export type MediaOrigin = "footage" | "generated_image" | "generated_video";
+export type MediaOrigin =
+  | "footage"
+  /** The business's own video, with a clip or picture in it that AI made. */
+  | "edited_ai"
+  | "generated_image"
+  | "generated_video";
 
 const MEDIA_LABELS: Readonly<Record<MediaOrigin, string>> = {
   footage: LABELS.video,
+  edited_ai: "Edited with AI assistance. Some of it was made by AI.",
   generated_image: "AI-generated image. Not a real photo.",
   generated_video: "AI-generated video. Not real footage.",
 };
@@ -64,8 +78,8 @@ export function relabel(body: string, label: string): string {
 
 /** Is this a label for generated media? (provenance and the screen ask) */
 export function isGeneratedLabel(label: string): boolean {
-  return (
-    label.endsWith(MEDIA_LABELS.generated_image) || label.endsWith(MEDIA_LABELS.generated_video)
+  return (["edited_ai", "generated_image", "generated_video"] as const).some((origin) =>
+    label.endsWith(MEDIA_LABELS[origin]),
   );
 }
 
@@ -97,5 +111,5 @@ export function isDisclosed(text: string): boolean {
 
 /** Every label a caption may end with, longest first so relabel strips whole labels. */
 const ALL_LABELS: readonly string[] = [
-  ...new Set([...Object.values(LABELS), ...Object.values(MEDIA_LABELS)]),
+  ...new Set([...Object.values(LABELS), ...Object.values(MEDIA_LABELS), ...EARLIER_LABELS]),
 ].sort((a, b) => b.length - a.length);

@@ -191,6 +191,23 @@ export function stateWord(
   }
 }
 
+/** A notice that leads somewhere: the suggestion it speaks of. */
+export interface Leads {
+  notice: string;
+  href: string;
+  word: string;
+}
+
+/** Pure: where a notice leads; nowhere without the suggestion and the words for its link. */
+export const leadsTo = (notice: string, id: string | undefined, word: string | undefined) =>
+  id && word ? { notice, href: `/proposals/${id}`, word } : null;
+
+/** Pure: the page before its first post says a plan is waiting when one is. */
+export const beforePosts = (planWaiting: string | null) =>
+  planWaiting
+    ? ({ title: "waitingTitle", lede: "waitingLede" } as const)
+    : ({ title: "title", lede: "lede" } as const);
+
 /**
  * The page's one sentence, from the queue as it stands. English spells a
  * small count as a word ("One needs your yes"); the catalogue's plurals
@@ -477,6 +494,7 @@ export function aiMediaWord(
     ?.media;
   if (media?.origin === "generated_image") return tr("origin.generatedImage");
   if (media?.origin === "generated_video") return tr("origin.generatedVideo");
+  if (media?.origin === "edited_ai") return tr("origin.editedAi");
   if (media?.is_ai_generated !== true) return null;
   return tr(kind === "video" ? "origin.generatedVideo" : "origin.generatedImage");
 }
@@ -733,6 +751,7 @@ export function mediaWord(provenance: unknown, tr: Tr = EN()): string {
   const origin = (provenance as { media?: { origin?: unknown } } | null)?.media?.origin;
   if (origin === "generated_image") return tr("origin.generatedImage");
   if (origin === "generated_video") return tr("origin.generatedVideo");
+  if (origin === "edited_ai") return tr("origin.editedAi");
   return tr("origin.footage");
 }
 

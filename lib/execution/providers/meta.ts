@@ -4712,6 +4712,71 @@ export function createInstagramLoginPublish(
   );
 }
 
+/** What a post's own likes and comments are asked for by, under Instagram's own sign-in. */
+export const IG_LOGIN_POST_FIELDS = ["like_count", "comments_count"] as const;
+
+/**
+ * Pure: a post's counts as figures. Without the likes (Instagram leaves them out
+ * where the account hides them) the comments alone would read as all of it, so
+ * there is no figure. Views, reach and shares are not in this answer.
+ */
+export function parseIgCounts(body: Record<string, unknown>): PostFigures {
+  const likes = count(body["like_count"]);
+  return {
+    views: null,
+    reach: null,
+    interactions: likes === null ? null : likes + (count(body["comments_count"]) ?? 0),
+    shares: null,
+  };
+}
+
+/**
+ * TASKS-TEDI 198: the figures of posts made through Instagram's own sign-in.
+ * Its consent reads a post (instagram_business_basic) and not its insights, so
+ * this is the same GET /{ig-media-id} the publish path reads a link by, asked
+ * for the likes and the comments (specs/instagram-login-api-v1.md).
+ */
+export function createInstagramLoginReadback(
+  options: Pick<MetaExecutionOptions, "fetch" | "sleep"> = {},
+): MetaReadback {
+  const ctx: Context = {
+    fetch: options.fetch ?? defaultFetch,
+    sleep: options.sleep ?? ((ms) => new Promise((resolve) => setTimeout(resolve, ms))),
+    graphOrigin: INSTAGRAM_GRAPH_ORIGIN,
+  };
+  return {
+    async read(cred, posts, accountId) {
+      const out: { post: PostInsightsTarget; insights: PostInsights }[] = [];
+      for (const post of posts) {
+        try {
+          const body = await metaRequest(
+            ctx,
+            { bearer: cred.access_token },
+            "ig_media",
+            { ig_media_id: post.platform_post_id },
+            { fields: IG_LOGIN_POST_FIELDS.join(",") },
+            `Instagram post ${post.platform_post_id}`,
+            { account_id: accountId },
+          );
+          out.push({ post, insights: { figures: parseIgCounts(body) } });
+        } catch (error) {
+          if (connectionRefused(error)) throw error;
+          out.push({
+            post,
+            insights: {
+              unreadable:
+                error instanceof MetaRequestError
+                  ? error.message
+                  : "Instagram gave no usable answer for this post",
+            },
+          });
+        }
+      }
+      return out;
+    },
+  };
+}
+
 /* ── TB-4 (D102): Instagram's trending audio ── */
 
 /**
@@ -4835,3 +4900,4 @@ export const metaAdsExecutor = metaExecution.ads;
 export const metaReadback = metaExecution.readback;
 export const metaAudio = metaExecution.audio;
 export const instagramPublishExecutor = createInstagramLoginPublish();
+export const instagramLoginReadback = createInstagramLoginReadback();

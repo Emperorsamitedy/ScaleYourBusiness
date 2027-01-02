@@ -35,7 +35,7 @@ export interface ChannelView {
 }
 
 /** Platforms whose page is the business's own posts. */
-const SOCIAL: ReadonlySet<string> = new Set([
+export const SOCIAL: ReadonlySet<string> = new Set([
   "instagram",
   "facebook",
   "tiktok",
@@ -97,17 +97,47 @@ export function channelView(id: string, read: Read): ChannelView {
   };
 }
 
-/** These channels as they stand, in the order given. */
+const ACCOUNT = "account:";
+
+/**
+ * Pure: the id of a place where the business posts and doesn't sell (TASKS-TEDI
+ * 198). It has no row in `channels`, so nothing that counts sales channels sees
+ * it, and it names its platform itself, so what was planned for it still knows
+ * where it goes after the account is disconnected.
+ */
+export const accountId = (platform: string): string => `${ACCOUNT}${platform}`;
+
+/** Pure: the platform of such an id; null for a sales channel's and for anything else. */
+export function accountPlatform(id: string): string | null {
+  const platform = id.startsWith(ACCOUNT) ? id.slice(ACCOUNT.length) : "";
+  return SOCIAL.has(platform) ? platform : null;
+}
+
+/** Pure: such a place, as everything that plans, drafts or publishes reads it. */
+export const accountView = (platform: string): ChannelView => ({
+  channel_id: accountId(platform),
+  type: "social_organic",
+  platform,
+  label: platform,
+});
+
+/** These channels as they stand, in the order given: sales channels, and accounts they only post on. */
 export async function readChannels(
   profileId: string,
   ids: readonly string[],
 ): Promise<ChannelView[]> {
-  if (ids.length === 0) return [];
-  const facts = await readChoices(
-    profileId,
-    ids.flatMap((id) => [`channels.${id}.type`, `channels.${id}.platform`]),
-  );
-  return ids.map((id) => channelView(id, (key) => facts.get(key)));
+  const sold = ids.filter((id) => accountPlatform(id) === null);
+  const facts =
+    sold.length === 0
+      ? new Map<string, FactLike>()
+      : await readChoices(
+          profileId,
+          sold.flatMap((id) => [`channels.${id}.type`, `channels.${id}.platform`]),
+        );
+  return ids.map((id) => {
+    const platform = accountPlatform(id);
+    return platform === null ? channelView(id, (key) => facts.get(key)) : accountView(platform);
+  });
 }
 
 /** One channel's platform, for what is written or posted on it. */

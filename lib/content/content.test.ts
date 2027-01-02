@@ -421,7 +421,7 @@ describe("P3-16 — the voice card", () => {
 
 describe("P3-19 — disclosure with no off switch", () => {
   it("labels every kind, applies idempotently, and the module exports no disable", () => {
-    expect(disclosureLabel("video")).toContain("No AI-generated imagery");
+    expect(disclosureLabel("video")).toBe("Edited with AI assistance.");
     const once = withDisclosure("post", "A fine post.");
     expect(once).toContain("Written with AI assistance.");
     expect(withDisclosure("post", once)).toBe(once); // no stacking

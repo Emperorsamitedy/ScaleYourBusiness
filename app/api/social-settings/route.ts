@@ -33,7 +33,7 @@ import {
 import type { SettingAnswer, SettingsView } from "../../../lib/social-settings/types";
 import { SETTING_ANSWERS } from "../../../lib/social-settings/types";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 export const dynamic = "force-dynamic";
 
 const ACTIONS = ["look", "answer", "again", "done", "same"] as const;

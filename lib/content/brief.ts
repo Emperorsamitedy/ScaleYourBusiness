@@ -111,7 +111,7 @@ import { comingUp, daysBetween } from "./moments";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
 import { ownEvidence } from "./own-posts";
 import { performanceEvidence } from "./performance";
-import { ContentError, listChannels, videoChannelOf } from "./plan";
+import { ContentError, videoPlace } from "./plan";
 import { type Shot, waitingShotList } from "./shotlist";
 import { type OpenSlot, openSlot } from "./slot";
 import { buildVoiceCard } from "./voice";
@@ -2048,7 +2048,8 @@ export async function proposeShotListFromBrief(
         timeZone: "UTC",
       })
     : null;
-  const videoChannel = slot ?? videoChannelOf(await listChannels(profileId));
+  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
+  const videoChannel = slot ?? (await videoPlace(profileId, limits));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const shots = hook.shots.map((s, i) => ({ ...s, order: i + 1 }));
   const summary = `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`;
@@ -2059,7 +2060,6 @@ export async function proposeShotListFromBrief(
     now,
   );
   if (waiting) return waiting;
-  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, "content_publishing");
 
   return createProposal({
