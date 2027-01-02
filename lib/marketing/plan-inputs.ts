@@ -12,12 +12,11 @@ import { isLessonPlatform } from "../content/lessons";
 import { lessonsFor } from "../content/lessons-load";
 import type { ChannelView } from "../content/plan";
 import { listChannels } from "../content/plan";
-import { OTHER_CODE, enumCode, ownWordsIn } from "../core/enum-value";
-import { isOwnersKind, kindFor, kindsFor, wordsFor } from "../core/own-words";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import type { Money } from "../core/money";
 import { isIsoCurrency } from "../core/money";
 import { isOwnersAnswer } from "../core/source-ref";
-import { computeEconomics, perSaleMinor, uncountedSaleCosts } from "../economics/unit-economics";
+import { computeEconomics, perSaleMinor } from "../economics/unit-economics";
 import type { SnapshotView } from "../profile/snapshot";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { storedPlan } from "./stored";
@@ -47,11 +46,9 @@ const words = (v: unknown): string | null => {
   const tidy = text?.replace(/\s+/g, " ").trim() ?? "";
   return tidy === "" ? null : tidy;
 };
-/** The codes of a choice of several; null when it holds none. "other" says nothing, so it is none. */
+/** The codes of a choice of several; null when it holds none. */
 const platformCodes = (v: unknown): readonly string[] | null => {
-  const codes = (Array.isArray(v) ? v : [])
-    .flatMap((x) => enumCode(x) ?? [])
-    .filter((c) => c !== OTHER_CODE);
+  const codes = (Array.isArray(v) ? v : []).flatMap((x) => enumCode(x) ?? []);
   return codes.length > 0 ? codes : null;
 };
 const count = (v: unknown): number | null =>
@@ -95,10 +92,9 @@ function websiteName(url: string | null): string | null {
 
 /** Pure: a channel as the person knows it: their own words, the platform's name, or the site's address. */
 export function channelName(
-  c: Pick<ChannelView, "type" | "platform" | "label" | "words">,
+  c: Pick<ChannelView, "type" | "platform" | "label">,
   website: string | null,
 ): string {
-  if (c.words !== undefined) return c.words;
   if (c.platform !== null && PLATFORM_NAME[c.platform]) return PLATFORM_NAME[c.platform]!;
   if (c.type === "website") return websiteName(website) ?? c.label;
   return c.label;
@@ -150,30 +146,19 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
   const known = factReader(view);
   const text = (key: string) => known(key, words)?.value ?? null;
   const code = (key: string) => known(key, enumCode)?.value ?? null;
-  /** A choice as it was given: in the owner's own words where there are some, else its code. */
-  const said = (key: string) => known(key, (v) => ownWordsSaidIn(key) ?? enumCode(v));
-  const ownWordsSaidIn = (key: string) =>
-    wordsFor(key, view.facts)?.replace(/\s+/g, " ").slice(0, WORDS_MAX) ?? null;
-  /** The same, only when it is in their own words. */
-  const inWords = (key: string) => known(key, () => ownWordsSaidIn(key));
   const alive = (spine: string) =>
     view.entities.filter((e) => e.spine === spine).sort((a, b) => a.id.localeCompare(b.id));
   const living = (spine: string) => new Set(alive(spine).map((e) => e.id));
 
-  const economics = computeEconomics(view, profile.currency);
-  const perSale = economics.costs_per_sale?.value ?? null;
-  const uncounted = uncountedSaleCosts(economics) !== null;
+  const perSale = computeEconomics(view, profile.currency).costs_per_sale?.value ?? null;
   const offers = alive("offers").map((e): OfferInput => {
     const of = `offers.${e.id}`;
     const price = known(`${of}.price`, amount);
-    const saleWords = inWords(`${of}.lifecycle`)?.value ?? null;
-    const sale = saleWords === null ? null : kindFor(`${of}.lifecycle`, view.facts);
     return {
       id: e.id,
       name: text(`${of}.name`) ?? "",
       kind: e.kind,
-      lifecycle: saleWords === null ? code(`${of}.lifecycle`) : (sale?.code ?? null),
-      ...(saleWords === null || isOwnersKind(sale) ? {} : { sale_words: saleWords }),
+      lifecycle: code(`${of}.lifecycle`),
       price,
       cost: known(`${of}.cost_to_deliver`, amount),
       margin_stated: known(`${of}.margin_stated`, percent),
@@ -181,7 +166,6 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
         perSale && price && price.value.currency === perSale.per_item.currency
           ? perSaleMinor(perSale, price.value.amount_minor)
           : 0,
-      ...(uncounted ? { sale_costs_uncounted: true as const } : {}),
       volume: known(`${of}.volume_period`, count),
       main_customer: known(`${of}.main_customer_segment`, words),
     };
@@ -189,15 +173,15 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
 
   const segments = alive("customer_segments").flatMap((e): SegmentInput[] => {
     const of = `customers.${e.id}`; // where the interview files a group's answers
-    const who = known(`${of}.name`, words) ?? known(`${of}.who_they_are`, words);
-    if (!who) return [];
+    const said = known(`${of}.name`, words) ?? known(`${of}.who_they_are`, words);
+    if (!said) return [];
     return [
       {
         id: e.id,
-        key: who.key,
-        text: who.value.slice(0, WORDS_MAX),
+        key: said.key,
+        text: said.value.slice(0, WORDS_MAX),
         spend: known(`${of}.average_spend`, amount),
-        frequency: said(`${of}.purchase_frequency`),
+        frequency: known(`${of}.purchase_frequency`, enumCode),
       },
     ];
   });
@@ -217,8 +201,6 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
           type: c.type,
           platform: c.platform,
           name: channelName(c, website),
-          words: c.words ?? null,
-          near: c.near ?? null,
           monthly_sales: known(`channels.${c.channel_id}.monthly_sales`, count),
           posts_did_well: lessons !== null && lessons.helped.length > lessons.backfired.length,
         };
@@ -227,13 +209,9 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
 
   const liveGoals = living("goals");
   const sellsTo = code("customers.type");
-  // Who buys, in their own words: either description of them will do, and the words themselves are one.
-  const buyers = inWords("customers.type");
-  const typical = buyers
-    ? (known("customers.demographics", words) ?? known("customers.b2b_profile", words) ?? buyers)
-    : known(sellsTo === "b2b" ? "customers.b2b_profile" : "customers.demographics", words);
-  const marketsOn = kindsFor("marketing.platforms", view.facts).flatMap((k) =>
-    k.basis === "confirmed" ? [k.code] : [],
+  const typical = known(
+    sellsTo === "b2b" ? "customers.b2b_profile" : "customers.demographics",
+    words,
   );
   const revenue = code("revenue.generates_revenue");
   return {
@@ -256,17 +234,9 @@ export async function planInputs(profileId: string, now: Date = new Date()): Pro
     best_post: text("marketing.best_performing_content"),
     primary_id: code("channels.primary_id"),
     underperforming_id: code("channels.underperforming_id"),
-    primary_words: inWords("channels.primary_id")?.value ?? null,
-    underperforming_words: inWords("channels.underperforming_id")?.value ?? null,
     hours_per_week: known(HOURS_KEY, count),
-    posts_now: said("marketing.content_frequency")?.value ?? null,
-    markets_on:
-      known("marketing.platforms", (v) => {
-        const codes = [...(platformCodes(v) ?? []), ...marketsOn];
-        return codes.length > 0 ? codes : null;
-      })?.value ?? null,
-    markets_on_words: inWords("marketing.platforms")?.value ?? null,
-    holds_back: inWords("goals.growth_blocker"),
+    posts_now: code("marketing.content_frequency"),
+    markets_on: known("marketing.platforms", platformCodes)?.value ?? null,
     business_margin: known("costs.gross_margin", percent),
     ceiling: known("marketing.monthly_ad_ceiling", amount)?.value ?? null,
     advertising: code("marketing.advertising_status"),

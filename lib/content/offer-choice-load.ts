@@ -7,10 +7,7 @@ import { db } from "../../db";
 import { fieldRecords, offers } from "../../db/schema";
 import { isMeasuredSource } from "../connectors/measured";
 import { type Money, money, subtract } from "../core/money";
-import type { Facts } from "../core/own-words";
-import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
 import { isOwnersAnswer } from "../core/source-ref";
-import { ownersFacts } from "../profile/choices";
 import { approvedPlan } from "../marketing/running";
 import {
   BEST_SELLER_KEY,
@@ -26,21 +23,6 @@ function moneyIn(v: unknown): Money | null {
   return typeof m.amount_minor === "number" && typeof m.currency === "string"
     ? money(m.amount_minor, m.currency)
     : null;
-}
-
-/** Pure: what the owner's own words say of whether an offer is sold now; nothing when they picked an option. */
-export function saleInWords(key: string, facts: Facts): OfferFacts["sale"] {
-  if (wordsFor(key, facts) === null) return undefined;
-  const kind = kindFor(key, facts);
-  if (kind?.code === "planned" || kind?.code === "discontinued") return "off";
-  return isOwnersKind(kind) ? undefined : "unclear";
-}
-
-/** Pure: whether the owner picked an option that says the offer isn't sold now. */
-export function pickedOff(key: string, facts: Facts): boolean {
-  if (wordsFor(key, facts) !== null) return false;
-  const code = kindFor(key, facts)?.code;
-  return code === "planned" || code === "discontinued";
 }
 
 /** The business's offers, oldest first, and the one it calls its best seller. */
@@ -59,7 +41,6 @@ export async function loadOffers(
         value: fieldRecords.value,
         status: fieldRecords.status,
         source: fieldRecords.source,
-        note: fieldRecords.note,
       })
       .from(fieldRecords)
       .where(
@@ -76,10 +57,8 @@ export async function loadOffers(
       .filter((r) => isOwnersAnswer(r) || (r.status === "inferred" && isMeasuredSource(r.source)))
       .map((r) => [r.key, r.value]),
   );
-  const answers = ownersFacts(new Map(rows.map((r) => [r.key, r])));
   return {
     offers: spine.map(({ id }) => {
-      const sale = saleInWords(`offers.${id}.lifecycle`, answers);
       const at = (attr: string) => facts.get(`offers.${id}.${attr}`);
       const price = moneyIn(at("price"));
       const cost = moneyIn(at("cost_to_deliver"));
@@ -93,8 +72,6 @@ export async function loadOffers(
             ? subtract(price, cost)
             : null,
         volume: typeof volume === "number" && Number.isFinite(volume) ? volume : null,
-        ...(sale === undefined ? {} : { sale }),
-        ...(pickedOff(`offers.${id}.lifecycle`, answers) ? { picked_off: true as const } : {}),
       };
     }),
     best_seller_id: offerIdOf(facts.get(BEST_SELLER_KEY)),

@@ -1,0 +1,126 @@
+/* Effects and transitions: the two shelves and the stack on the picked item. */
+.fxp .cats {
+  gap: 14px;
+}
+.fxhead {
+  padding: 10px 12px 4px;
+}
+.fxhead p {
+  display: grid;
+  gap: 1px;
+}
+.fxhead b {
+  font-weight: 600;
+}
+.fxhead small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fxwhere {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.fxwhere button {
+  flex: 1 1 auto;
+  white-space: nowrap;
+  padding: 5px 4px;
+  font-size: 12px;
+}
+.fxs .fold {
+  border-top: 0;
+}
+.fxs .fxone + .fxone {
+  border-top: 1px solid #213229;
+}
+.fxs .fold > summary {
+  padding: 4px 5px 4px 12px;
+}
+.fxs .fold > summary b {
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fxs .fold .kr {
+  padding-left: 22px;
+}
+.fxs .fold .row.tight {
+  padding: 5px 12px 4px 22px;
+}
+.fxt {
+  display: flex;
+  flex: none;
+}
+.fxt .ic {
+  width: 24px;
+  height: 26px;
+  min-height: 0;
+  padding: 3px;
+  color: #7d988a;
+}
+.fxt .ic svg {
+  width: 15px;
+  height: 15px;
+}
+.fxt .ic:hover {
+  color: var(--ink);
+  background: none;
+}
+.fxt .fxeye[aria-pressed="true"] {
+  color: var(--hit);
+}
+.fxt .fxeye[aria-pressed="false"] {
+  color: #56705f;
+}
+.fxs .sl {
+  grid-template-columns: 112px 1fr;
+}
+.fxs .sl > span {
+  white-space: normal;
+  line-height: 1.15;
+}
+.fxone.off summary b {
+  color: #7d988a;
+}
+.fxone.off .kr {
+  opacity: 0.55;
+}
+.fxmore {
+  padding-top: 8px;
+  border-top: 1px solid #213229;
+}
+.fxset {
+  display: flex;
+  gap: 4px;
+  padding: 2px 12px 6px;
+  align-items: center;
+}
+.fxset select,
+.fxset input {
+  flex: 1;
+  height: 28px;
+}
+.fxset input {
+  background: var(--deep) !important;
+}
+.fxset button {
+  white-space: nowrap;
+}
+@media (max-width: 700px) {
+  .fxt .ic {
+    width: 34px;
+    height: 36px;
+  }
+  .fxs .fold > summary {
+    padding: 3px 5px 3px 12px;
+  }
+  .fxwhere button {
+    min-height: 36px;
+  }
+  .fxset select,
+  .fxset input,
+  .fxset button {
+    height: 36px;
+  }
+}

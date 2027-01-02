@@ -6,11 +6,8 @@
 import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
 import { displaySourceKind } from "../connectors/measured";
-import { costKindIn } from "../cash/cost-names";
-import { stillSold } from "../cash/inputs";
-import { OTHER_CODE, enumCode } from "../core/enum-value";
+import { enumCode } from "../core/enum-value";
 import type { Field } from "../core/field";
-import { costNameOf, howOften } from "../economics/how-often";
 import { nameHref, numbered } from "../intake/unnamed-row";
 import type { SnapshotView } from "../profile/snapshot";
 import type { Asks, CountFact, MoneyFact, PriceItemRaw, PricingInputs } from "./pricing";
@@ -84,8 +81,7 @@ export function offerItems(view: SnapshotView, w: SimText = englishSimText()): P
   let nameless = 0;
   for (const e of view.entities.filter((x) => x.spine === "offers")) {
     const fact = (k: string) => view.facts.get(`offers.${e.id}.${k}`);
-    const { sold, words } = stillSold(view.facts, e.id);
-    if (!sold) continue;
+    if (enumCode(fact("lifecycle")?.value) === "discontinued") continue;
     const nameValue = fact("name")?.value;
     const named = typeof nameValue === "string" && nameValue.trim() !== "";
     if (!named) nameless += 1;
@@ -97,7 +93,6 @@ export function offerItems(view: SnapshotView, w: SimText = englishSimText()): P
       key: `offer:${e.id}`,
       kind: "offer",
       name,
-      ...(words === null ? {} : { sold_words: words }),
       ...(named ? {} : { name_href: nameHref(`offers.${e.id}`) }),
       currency: price?.currency ?? cost?.currency ?? "",
       price,
@@ -110,11 +105,7 @@ export function offerItems(view: SnapshotView, w: SimText = englishSimText()): P
   return out;
 }
 
-/**
- * Pure: per-order cost items — shown beside the arithmetic, never counted in a
- * unit's cost. A cost of each sale whose own words for how often can't be read
- * is shown with them: it may be one of these.
- */
+/** Pure: per-order cost items — shown beside the arithmetic, never counted in a unit's cost. */
 export function perOrderCosts(
   view: SnapshotView,
   w: SimText = englishSimText(),
@@ -122,22 +113,17 @@ export function perOrderCosts(
   const out: PricingInputs["per_order_costs"] = [];
   for (const e of view.entities.filter((x) => x.spine === "cost_items")) {
     const fact = (k: string) => view.facts.get(`costs.${e.id}.${k}`);
-    const often = howOften(fact("cadence")?.value);
-    const unread = often.is === "unread" && e.kind === "variable" ? often.words : null;
-    if (unread === null && !(often.is === "per_sale" && often.per === "per_job")) continue;
+    if (enumCode(fact("cadence")?.value) !== "per_job") continue;
     const amount = moneyFact(fact("amount"), w);
     if (!amount) continue;
-    const kind = fact("category")?.value;
-    const code = enumCode(kind);
+    const label = fact("label")?.value;
     out.push({
       label:
-        costNameOf(fact("label")?.value, kind) ??
-        (code === null || code === OTHER_CODE
-          ? section(w, "items")("perOrderCost")
-          : costKindIn(code, w.locale)),
+        typeof label === "string" && label.trim() !== ""
+          ? label
+          : section(w, "items")("perOrderCost"),
       amount_minor: amount.amount_minor,
       currency: amount.currency,
-      ...(unread === null ? {} : { words: unread }),
     });
   }
   return out;
