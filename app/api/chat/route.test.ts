@@ -138,7 +138,7 @@ describe("GET /api/chat", () => {
   });
 
   it("says so in the reader's language", async () => {
-    locale = "de-DE";
+    locale = "hu-HU";
     thread = [said("3", "owner", ASKED, "request")];
     const [line] = await texts();
     expect(line).not.toBe(HIDDEN);

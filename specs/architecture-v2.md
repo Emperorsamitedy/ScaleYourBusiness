@@ -259,7 +259,11 @@ screenshot slots for the NAV guide.
 - **D41 — revenue doesn't decide the segment.** A revenue band would need
   thresholds per currency, and comparing across currencies is forbidden. A
   business whose legal form or size isn't known has no segment (and no cap)
-  until it is — it isn't guessed into one.
+  until it is — it isn't guessed into one. A legal form in the owner's own
+  words isn't a company because its code is "other": until they say which one
+  on the list it is, nothing goes above station 2, and one nearest to a
+  sole-trader form is held as micro_sole. Pressing "Not quite" under a guess
+  lifts nothing. No plan is refused on a nearest.
 - **D42 — a currency's presentation is data.** `presentation: home` renders
   with the currency's own symbol and separators everywhere (HUF: "35 413 Ft"
   whoever reads it); `reader` uses the reader's language with the table's
@@ -304,7 +308,8 @@ screenshot slots for the NAV guide.
 - **D36 — station 4 in the engine (D21).** A pending proposal for a
   capability at station 4 runs without a per-action approval only when its
   provider can state the action's size and targets (`capFacts`), the stored
-  caps say "within", and no standing rule forbids it or asks for approval.
+  caps say "within", no standing rule forbids it or asks for approval, and it
+  carries none of the owner's own rules (13.5) for them to weigh (2027-01-02).
   Anything else stays pending for the owner — station 3 behaviour — or is
   refused with the reason. The engine records the station-4 decision on the
   proposal and in the decision log as an approval by the ladder, never by a

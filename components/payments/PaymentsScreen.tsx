@@ -41,6 +41,7 @@ import {
   inFileWord,
   moneyText,
   dueBills,
+  undatedBills,
   newFileRows,
   refusalWords,
   soonest,
@@ -82,10 +83,13 @@ function Frame({
  */
 function DueCard({
   bills,
+  undated,
   onPrepare,
   locale,
 }: {
   bills: DueBill[];
+  /** Costs whose own words for how often put no day on them: named, never given one. */
+  undated: ReturnType<typeof undatedBills>;
   onPrepare: (b: DueBill) => void;
   locale: AppLocale;
 }) {
@@ -95,50 +99,69 @@ function DueCard({
   const none = [...new Set(bills.flatMap((b) => (b.label === null ? [b.id] : [])))];
   return (
     <SheetCard title={p("due.title")}>
-      <div className="py-due-wrap">
-        <table className="rt rt-stack py-due">
-          <thead>
-            <tr>
-              <th scope="col">{p("due.when")}</th>
-              <th scope="col">{p("due.what")}</th>
-              <th scope="col" className="num">
-                {p("due.amount")}
-              </th>
-              <th scope="col">
-                <span className="sr-only">{p("due.prepare")}</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {bills.map((b) => (
-              <tr key={b.id}>
-                <td className="py-due-day">{shortDate(b.on, locale)}</td>
-                <th scope="row">
-                  {b.label ??
-                    numbered(nameless("kind.cost_fixed"), none.indexOf(b.id) + 1, none.length)}
-                  {b.label === null && (
-                    <span className="py-fine">
-                      <Link href={nameHref(`costs.${b.id}`)}>{nameless("nameIt")}</Link>
-                    </span>
-                  )}
-                  {b.cadence === "quarterly" && (
-                    <span className="py-fine">{p("due.quarterly")}</span>
-                  )}
+      {bills.length > 0 && (
+        <div className="py-due-wrap">
+          <table className="rt rt-stack py-due">
+            <thead>
+              <tr>
+                <th scope="col">{p("due.when")}</th>
+                <th scope="col">{p("due.what")}</th>
+                <th scope="col" className="num">
+                  {p("due.amount")}
                 </th>
-                <td className="num">{moneyText(b.amount, locale)}</td>
-                <td className="num">
-                  <button type="button" className="act" onClick={() => onPrepare(b)}>
-                    {p("due.prepare")}
-                  </button>
-                </td>
+                <th scope="col">
+                  <span className="sr-only">{p("due.prepare")}</span>
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <Fold>
-        <p>{p("due.meta")}</p>
-      </Fold>
+            </thead>
+            <tbody>
+              {bills.map((b) => (
+                <tr key={b.id}>
+                  <td className="py-due-day">{shortDate(b.on, locale)}</td>
+                  <th scope="row">
+                    {b.label ??
+                      numbered(nameless("kind.cost_fixed"), none.indexOf(b.id) + 1, none.length)}
+                    {b.label === null && (
+                      <span className="py-fine">
+                        <Link href={nameHref(`costs.${b.id}`)}>{nameless("nameIt")}</Link>
+                      </span>
+                    )}
+                    {b.cadence === "quarterly" && (
+                      <span className="py-fine">{p("due.quarterly")}</span>
+                    )}
+                  </th>
+                  <td className="num">{moneyText(b.amount, locale)}</td>
+                  <td className="num">
+                    <button type="button" className="act" onClick={() => onPrepare(b)}>
+                      {p("due.prepare")}
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {undated.length > 0 && (
+        <p className="py-fine">
+          {p("due.undated", {
+            items: undated
+              .map((c) =>
+                p("due.undatedItem", {
+                  label: c.label ?? nameless("kind.cost_fixed"),
+                  amount: moneyText(c.amount, locale),
+                  words: c.cadence_words,
+                }),
+              )
+              .join("; "),
+          })}
+        </p>
+      )}
+      {bills.length > 0 && (
+        <Fold>
+          <p>{p("due.meta")}</p>
+        </Fold>
+      )}
     </SheetCard>
   );
 }
@@ -813,6 +836,8 @@ export function PaymentsScreen() {
     view.payments.length === 0 && view.can_prepare
       ? dueBills(view.things.fixed_costs, view.today)
       : [];
+  const undated =
+    view.payments.length === 0 && view.can_prepare ? undatedBills(view.things.fixed_costs) : [];
   const first = soonest(bills);
   // The form opens from the head's button; with nothing else to show it is the screen.
   const showForm = preset !== null || (bills.length === 0 && view.payments.length === 0);
@@ -841,8 +866,13 @@ export function PaymentsScreen() {
         ) : undefined
       }
     >
-      {bills.length > 0 && (
-        <DueCard bills={bills} onPrepare={(b) => openForm(b)} locale={plain.locale} />
+      {(bills.length > 0 || undated.length > 0) && (
+        <DueCard
+          bills={bills}
+          undated={undated}
+          onPrepare={(b) => openForm(b)}
+          locale={plain.locale}
+        />
       )}
       {note && (
         <p className="py-note" role="status">

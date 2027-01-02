@@ -1,6 +1,7 @@
 // Intake wire contract — shared between route handlers and the client.
 
 import type { JourneyStep } from "../journey/stage";
+import type { NearestOpen, NearestShown } from "./nearest-view";
 
 export interface IntakeOption {
   code: string;
@@ -32,7 +33,7 @@ export interface IntakeQuestion {
    * on a yes or no, and where the answer decides what is asked next.
    */
   own_words?: true;
-  /** With own_words: an option of this list decides what is asked next (lib/intake/closed-lists). */
+  /** A choice: an option of this list decides what is asked next (lib/intake/closed-lists). */
   decides_next?: true;
   /** "Lex, check it yourself" is offered beside "Not sure" (TASKS-TEDI 101). */
   can_look_up?: true;
@@ -255,6 +256,10 @@ export interface RecordFact {
   ask?: string;
   /** "Not sure", handed to Lex (lib/intake/look-up): being looked for, or not found. */
   with_lex?: "looking" | "not_found";
+  /** What the person's own words are closest to on the list, shown under them (data-model §3.4). */
+  nearest?: NearestShown | NearestOpen;
+  /** What they typed beside the option picked, where the option can't hold it. */
+  said?: string;
   /** Its question, or its row, opens with today's answer in it, to change (TASKS-TEDI 73). */
   can_change?: true;
   /** Its answer is files: they are given, and taken back, on their own question. */
@@ -387,7 +392,8 @@ export interface ReconcileResponse {
 
 export type AnswerAction =
   /** suggested: the words are the ones ScaleX suggested, kept as they were. */
-  | { kind: "value"; wire: unknown; estimate?: boolean; suggested?: boolean }
+  /** said: what they typed beside an option that can't hold it ("yes, but only in summer"). */
+  | { kind: "value"; wire: unknown; estimate?: boolean; suggested?: boolean; said?: string }
   | { kind: "unknown" }
   /** Not known, and handed to Lex to look for (TASKS-TEDI 101). */
   | { kind: "look_up" }

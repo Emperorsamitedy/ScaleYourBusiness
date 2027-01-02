@@ -78,7 +78,7 @@ export function partRows(body: MarketingPlanBody): PartRow[] {
     return {
       part,
       state: choice !== null ? "chosen" : ask !== null ? "missing" : "open",
-      because: choice?.because ?? [],
+      because: choice?.because ?? ask?.because ?? [],
       ask,
     };
   });

@@ -96,6 +96,8 @@ export function linePrice(
   if (
     info?.purchase_price &&
     info.offer_ids.length === 1 &&
+    // "and the rest", in their own words, is more than the one.
+    info.supplies_words === undefined &&
     item.offer_id !== null &&
     info.offer_ids[0] === item.offer_id
   ) {

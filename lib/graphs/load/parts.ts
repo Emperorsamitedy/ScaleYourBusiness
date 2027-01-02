@@ -6,9 +6,8 @@ import { db } from "../../../db";
 import { connections, metricObservations } from "../../../db/schema";
 import { BOOKINGS_IMPORT_PROVIDER } from "../../bookings/source";
 import { SELLS_KEY, TYPE_KEY, sourceLabel } from "../../charts/load";
-import { CHART_ARCHETYPES, archetypeFor } from "../../charts/profiles";
-import { isOwnersAnswer } from "../../core/source-ref";
-import { readCurrentField } from "../../profile/field-store";
+import { chartFor } from "../../charts/profiles";
+import { readOwnersChoices } from "../../profile/choices";
 import { addDays } from "../maths";
 import type { Loader } from "../model";
 import { PARTS_FIGURE, partsFigure } from "../parts";
@@ -64,17 +63,9 @@ export const loadParts: Loader<"parts"> = async ({ account_id, profile_id, today
   }
   if (groups.size === 0) return { status: "not_yet", reason: "sales", href: "/connections" };
 
-  const [type, sells] = await Promise.all([
-    readCurrentField<unknown>(profile_id, TYPE_KEY),
-    readCurrentField<unknown>(profile_id, SELLS_KEY),
-  ]);
   // Takings or bookings first: this kind of business's own order, held as data.
-  const order = CHART_ARCHETYPES[
-    archetypeFor(
-      isOwnersAnswer(type) ? type.value : null,
-      isOwnersAnswer(sells) ? sells.value : null,
-    )
-  ].price.map((p) => p.metric as string);
+  const { row } = chartFor(await readOwnersChoices(profile_id, [TYPE_KEY, SELLS_KEY]));
+  const order = row.price.map((p) => p.metric as string);
   const rank = (g: Group) => (order.includes(g.metric) ? order.indexOf(g.metric) : order.length);
   const g = [...groups.values()].sort(
     (a, b) => rank(a) - rank(b) || b.values.size - a.values.size,

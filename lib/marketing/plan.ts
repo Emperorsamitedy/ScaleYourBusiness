@@ -17,10 +17,19 @@
 import { shiftDay } from "../anomaly/baseline";
 import { marketingGoals } from "../content/jobs";
 import { ALL_CODE, OTHER_CODE } from "../core/enum-value";
+import { readInterval, timesPerYear } from "../core/interval";
 import type { Money } from "../core/money";
 import { money, multiply, ratioOf, scaleMoney, subtract } from "../core/money";
 import { CHANCE_AT_MOST, callLines, stopBelow } from "./chance";
-import { adsRuledOut, foundAt, kmIn, promisesReturns } from "./plan-words";
+import {
+  adsRuledOut,
+  channelMeant,
+  foundAt,
+  kmIn,
+  postsAtAPace,
+  promisesReturns,
+  saysNoPosts,
+} from "./plan-words";
 import type {
   AccountStart,
   Because,
@@ -79,6 +88,26 @@ const TIMES_A_YEAR: Readonly<Record<string, number>> = {
   daily: 365,
 };
 
+/** Pure: how often in a year a code or the owner's own words say ("every 6 weeks"); null when they don't say a number. */
+function timesAYear(said: string): number | null {
+  const listed = TIMES_A_YEAR[said];
+  if (listed !== undefined) return listed;
+  const read = readInterval(said);
+  return read.ok ? timesPerYear(read.interval) : null;
+}
+
+/** Less often than about once a month is no pace to plan a week by. */
+const LEAST_A_YEAR = 10;
+
+/** Pure: pieces a week the owner makes now, by a code or their own words; null when neither says. */
+function paceNow(said: string): number | null {
+  const listed = PACE_NOW[said];
+  if (listed !== undefined) return listed;
+  const read = readInterval(said);
+  if (!read.ok || timesPerYear(read.interval) < LEAST_A_YEAR) return null;
+  return Math.min(PLAN.most_per_week, Math.max(1, Math.round(timesPerYear(read.interval) / 52)));
+}
+
 /**
  * Shares of the pieces, in tenths. Before the first customers, more of them introduce the business; a
  * page with nothing on it yet is filled with things to see and proof before it asks for the sale (M-8).
@@ -109,6 +138,7 @@ export interface SegmentInput {
   key: string;
   text: string;
   spend: Known<Money> | null;
+  /** A code of question 6.2's list, or the owner's own words for how often. */
   frequency: Known<string> | null;
 }
 
@@ -116,22 +146,32 @@ export interface OfferInput {
   id: string;
   name: string;
   kind: string | null;
+  /** Whether it is sold now; of the owner's own words, what they come closest to. */
   lifecycle: string | null;
+  /** Their own words for that, while they haven't said which one it is on the list. */
+  sale_words?: string;
   price: Known<Money> | null;
   cost: Known<Money> | null;
   /** The owner's own margin for it, in percent. */
   margin_stated: Known<number> | null;
   /** Card fees, packaging and the like on one sale, in the price's currency (minor units). */
   sale_costs_minor: number;
+  /** A cost of each sale couldn't be counted: what a sale leaves isn't known. */
+  sale_costs_uncounted?: true;
   volume: Known<number> | null;
   main_customer: Known<string> | null;
 }
 
 export interface ChannelInput {
   channel_id: string;
+  /** Of the owner's own words, what it is planned like (lib/content/channel-kind). */
   type: string | null;
   platform: string | null;
   name: string;
+  /** The channel in the owner's own words, when they gave none of the list. */
+  words?: string | null;
+  /** Their words for its type, while `type` is only the nearest to them. */
+  near?: string | null;
   monthly_sales: Known<number> | null;
   /** More of the business's own measured posts here did better than usual than worse. */
   posts_did_well: boolean;
@@ -153,10 +193,17 @@ export interface PlanInputs {
   best_post: string | null;
   primary_id: string | null;
   underperforming_id: string | null;
+  /** The same two (7.3a, 7.3b) in the owner's own words, when they picked none of their channels. */
+  primary_words?: string | null;
+  underperforming_words?: string | null;
   hours_per_week: Known<number> | null;
   posts_now: string | null;
   /** The platforms they market on, or want to (questions 8.1e1 and 8.1e2), by their codes. Left out: not known. */
   markets_on?: readonly string[] | null;
+  /** The same in their own words, where the list had none of it. */
+  markets_on_words?: string | null;
+  /** What holds the business back (13.2) in the owner's own words: shown to be weighed, and decides nothing. */
+  holds_back?: Known<string> | null;
   /** Of every hundred taken in, what is left (question 5.3a), in percent. */
   business_margin: Known<number> | null;
   ceiling: Money | null;
@@ -237,6 +284,7 @@ export function profitOf(
 ): OfferProfit | null {
   const price = offer.price?.value ?? null;
   if (price === null || price.amount_minor <= 0) return null;
+  if (offer.sale_costs_uncounted) return null;
   const costs = money(offer.sale_costs_minor, price.currency);
   if (offer.cost !== null && offer.cost.value.currency === price.currency) {
     return {
@@ -279,13 +327,35 @@ function wayOf(
 
 export function chooseOffer(p: PlanInputs): MarketingPlanBody["offer"] {
   const sold = p.offers.filter((o) => o.lifecycle !== "planned" && o.lifecycle !== "discontinued");
+  // One whose own words leave open whether it is sold now waits behind one that plainly is.
+  const plain = sold.filter((o) => o.sale_words === undefined);
   // Before launch everything is still planned: then the plan is for what is coming.
-  const offers = sold.length > 0 ? sold : p.offers.filter((o) => o.lifecycle !== "discontinued");
+  const offers =
+    [
+      plain,
+      sold,
+      p.offers.filter((o) => o.lifecycle !== "discontinued"),
+      p.offers.filter((o) => o.sale_words !== undefined),
+    ].find((pool) => pool.length > 0) ?? [];
+  const aboutSale = (o: OfferInput | undefined, say: string): Because[] =>
+    o?.sale_words === undefined
+      ? []
+      : [answer(`offers.${o.id}.lifecycle`, say, { offer: o.name, words: o.sale_words })];
+  // One held back by their own words is said where it matters, so it can be put right.
+  const held = aboutSale(
+    p.offers.find(
+      (o) =>
+        o.sale_words !== undefined &&
+        !offers.includes(o) &&
+        (o.id === p.best_seller_id || offers.length === 1),
+    ),
+    "offer_held",
+  );
   const pick = (offer: OfferInput, because: Because) => {
     const { way, because: why } = wayOf(offer, p);
     return {
       value: { offer_id: offer.id, name: offer.name, way },
-      because: [because, ...why],
+      because: [because, ...aboutSale(offer, "offer_sale_words"), ...held, ...why],
     };
   };
   const named = offers.find((o) => o.id === p.best_seller_id) ?? null;
@@ -391,8 +461,8 @@ function pickAudience(
       : null;
   const worth = highest(segments, (s) => {
     const each = spend(s);
-    const times = s.frequency ? TIMES_A_YEAR[s.frequency.value] : undefined;
-    return each === null || times === undefined ? null : each * times;
+    const times = s.frequency ? timesAYear(s.frequency.value) : null;
+    return each === null || times === null ? null : each * times;
   });
   if (worth) return { text: worth.text, because: workedOut(worth.key, "audience_worth_most") };
   const buys = offer?.main_customer ?? null;
@@ -417,6 +487,9 @@ function pickAudience(
 
 /* ── where ── */
 
+const PRIMARY_KEY = "channels.primary_id";
+const WEAK_KEY = "channels.underperforming_id";
+
 interface Ranked {
   channel: ChannelInput;
   because: Because[];
@@ -432,7 +505,7 @@ function rankChannel(c: ChannelInput, p: PlanInputs): Ranked {
   const at = foundAt(p.discovery, c);
   if (at !== null) because.push(answer("customers.discovery_path", "channel_found_here"));
   const primary = p.primary_id === c.channel_id;
-  if (primary) because.push(answer("channels.primary_id", "channel_sells_most"));
+  if (primary) because.push(answer(PRIMARY_KEY, "channel_sells_most"));
   const sales = c.monthly_sales && c.monthly_sales.value > 0 ? c.monthly_sales : null;
   if (sales) because.push(from(sales, "channel_sales", { sales: sales.value }));
   if (c.posts_did_well) {
@@ -445,7 +518,10 @@ function rankChannel(c: ChannelInput, p: PlanInputs): Ranked {
   const best = foundAt(p.best_post, c) !== null;
   if (best) because.push(answer("marketing.best_performing_content", "channel_best_post"));
   // Said to be where they market: a reason, but the last of them to put one before another.
-  const chosen = p.markets_on?.some((m) => m === c.platform || m === c.type) === true;
+  // "other" names nothing, so it is never the same as another "other": their own words are read.
+  const chosen =
+    p.markets_on?.some((m) => m !== OTHER_CODE && (m === c.platform || m === c.type)) === true ||
+    foundAt(p.markets_on_words ?? null, c) !== null;
   if (chosen) because.push(answer("marketing.platforms", "channel_chosen"));
   // M-6: what was tried and read comes before what was said.
   const tried =
@@ -472,6 +548,32 @@ function rankChannel(c: ChannelInput, p: PlanInputs): Ranked {
   };
 }
 
+/**
+ * Pure: 7.3a and 7.3b as the channel each one names. In their own words, an
+ * answer counts when it names one channel of theirs and no other place; else
+ * it is quoted with the plan, never left out in silence.
+ */
+function channelsSaid(
+  p: PlanInputs,
+): Pick<PlanInputs, "primary_id" | "underperforming_id"> & { unread: Because[] } {
+  const most = p.primary_words ? channelMeant(p.primary_words, p.channels) : p.primary_id;
+  const less = p.underperforming_words
+    ? channelMeant(p.underperforming_words, p.channels, { sellsLess: true })
+    : p.underperforming_id;
+  return {
+    primary_id: most,
+    underperforming_id: less,
+    unread: [
+      ...(p.primary_words && most === null
+        ? [answer(PRIMARY_KEY, "channel_most_unread", { words: p.primary_words })]
+        : []),
+      ...(p.underperforming_words && less === null
+        ? [answer(WEAK_KEY, "channel_less_unread", { words: p.underperforming_words })]
+        : []),
+    ],
+  };
+}
+
 function byRank(a: Ranked, b: Ranked): number {
   const i = a.rank.findIndex((r, n) => r !== b.rank[n]);
   return i === -1 ? 0 : a.rank[i]! - b.rank[i]!;
@@ -489,8 +591,8 @@ export function paceOf(p: Pick<PlanInputs, "hours_per_week" | "posts_now">): {
       because: from(p.hours_per_week, "pace_hours", { hours: p.hours_per_week.value }),
     };
   }
-  const now = p.posts_now === null ? undefined : PACE_NOW[p.posts_now];
-  if (now !== undefined) {
+  const now = p.posts_now === null ? null : paceNow(p.posts_now);
+  if (now !== null) {
     return { per_week: now, because: answer("marketing.content_frequency", "pace_now") };
   }
   return {
@@ -499,7 +601,9 @@ export function paceOf(p: Pick<PlanInputs, "hours_per_week" | "posts_now">): {
   };
 }
 
-export function chooseChannels(p: PlanInputs): MarketingPlanBody["channels"] {
+export function chooseChannels(given: PlanInputs): MarketingPlanBody["channels"] {
+  const { unread, ...named } = channelsSaid(given);
+  const p = { ...given, ...named };
   const ranked = p.channels
     .filter((c) => c.type !== null && c.type in PIECE_CHANNELS)
     .map((c) => rankChannel(c, p))
@@ -523,6 +627,18 @@ export function chooseChannels(p: PlanInputs): MarketingPlanBody["channels"] {
     name: r.channel.name,
     per_week: Math.min(most(r), n),
   });
+  // Planned like the nearest on the list, and said so, with the answer to change.
+  const near = [main, ...(next ? [next] : [])].flatMap(({ channel: c }) =>
+    c.near
+      ? [answer(`channels.${c.channel_id}.type`, `channel_near_${c.type}`, { words: c.near })]
+      : [],
+  );
+  const why =
+    main.because.length > 0
+      ? main.because
+      : tryNext
+        ? [lastRead("last_channel_next")]
+        : [answer(`channels.${main.channel.channel_id}.type`, "channel_only")];
   return {
     value: {
       main: planned(main, pace.per_week - secondShare),
@@ -535,20 +651,13 @@ export function chooseChannels(p: PlanInputs): MarketingPlanBody["channels"] {
           because: r.stopped
             ? lastRead(p.last?.twice ? "last_channel_twice" : "last_channel_stopped")
             : r.weak
-              ? answer("channels.underperforming_id", "leave_sells_too_little")
+              ? answer(WEAK_KEY, "leave_sells_too_little")
               : r.because.length === 0
                 ? workedOut("customers.discovery_path", "leave_not_named")
                 : workedOut("customers.discovery_path", "leave_later"),
         })),
     },
-    because: [
-      ...(main.because.length > 0
-        ? main.because
-        : tryNext
-          ? [lastRead("last_channel_next")]
-          : [answer(`channels.${main.channel.channel_id}.type`, "channel_only")]),
-      pace.because,
-    ],
+    because: [...why.slice(0, 1), ...near, ...why.slice(1), ...unread, pace.because],
   };
 }
 
@@ -571,8 +680,13 @@ export function accountStart(
     };
     return { start: "running", because: [because] };
   }
-  if (p.posts_now === "never") return { start: "empty", because: [answer(key, "pages_empty")] };
-  if (p.posts_now !== null) return { start: "running", because: [answer(key, "pages_posting")] };
+  // In their own words only a pace says they post, and a plain no that they don't ("I stopped last
+  // year"); words that say neither leave it to what else is known.
+  const now = p.posts_now;
+  if (now === "never" || (now !== null && saysNoPosts(now)))
+    return { start: "empty", because: [answer(key, "pages_empty")] };
+  if (now !== null && (Object.hasOwn(PACE_NOW, now) || now === "irregular" || postsAtAPace(now)))
+    return { start: "running", because: [answer(key, "pages_posting")] };
   if (creates) {
     return creates.value
       ? { start: "running", because: [from(creates, "pages_posting")] }
@@ -788,18 +902,29 @@ function missingFor(p: PlanInputs, body: Omit<MarketingPlanBody, "missing">): Mi
     );
   }
   if (!body.channels) {
+    // A channel in their own words that nothing on the list is near: that answer can be placed.
+    const unplaced = p.channels.find((c) => c.words && (c.type === null || c.type === OTHER_CODE));
+    const { unread } = channelsSaid(p);
+    const quoted = unread.length > 0 ? { because: unread } : {};
+    const most = unread.some((b) => b.key === PRIMARY_KEY);
     out.push(
       p.channels.some((c) => c.type !== null && c.type in PIECE_CHANNELS)
         ? {
             part: "channels",
-            question_id: "6.3a",
-            field_key: "customers.discovery_path",
-            ...has(p.discovery !== null),
+            // What sells most was answered in words that name no one channel: that answer is asked about.
+            ...(most
+              ? { question_id: "7.3a", field_key: PRIMARY_KEY, ...has(true) }
+              : {
+                  question_id: "6.3a",
+                  field_key: "customers.discovery_path",
+                  ...has(p.discovery !== null),
+                }),
+            ...quoted,
           }
         : {
             part: "channels",
             question_id: "7.1",
-            field_key: "channels",
+            field_key: unplaced ? `channels.${unplaced.channel_id}.type` : "channels",
             ...has(p.channels.length > 0),
           },
     );
@@ -807,7 +932,11 @@ function missingFor(p: PlanInputs, body: Omit<MarketingPlanBody, "missing">): Mi
   const offer = p.offers.find((o) => o.id === body.offer?.value.offer_id);
   if (!body.money && offer) {
     const lacks = offer.price ? "cost_to_deliver" : "price";
-    out.push({ part: "money", question_id: "3.1", field_key: `offers.${offer.id}.${lacks}` });
+    out.push(
+      offer.price && offer.sale_costs_uncounted
+        ? { part: "money", question_id: "5.2", field_key: "costs.variable", ...has(true) }
+        : { part: "money", question_id: "3.1", field_key: `offers.${offer.id}.${lacks}` },
+    );
   }
   if (!body.test && body.offer && body.channels) {
     out.push({
@@ -854,6 +983,9 @@ export function choosePlan(p: PlanInputs): MarketingPlanBody {
       because: pages,
     },
     test: setTest(p, { from: start, to: end, offer, channels, money: spend }),
+    ...(p.holds_back
+      ? { holds_back: { field_key: p.holds_back.key, text: p.holds_back.value } }
+      : {}),
   };
   return { ...body, missing: missingFor(p, body) };
 }

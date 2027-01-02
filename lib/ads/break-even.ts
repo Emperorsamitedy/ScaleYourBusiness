@@ -38,7 +38,7 @@ import {
 } from "../../db/schema";
 import { isOwnersAnswer } from "../core/source-ref";
 import type { Assumption } from "../diagnosis/recommendations";
-import { computeEconomics, saleCostsBp } from "../economics/unit-economics";
+import { computeEconomics, saleCostsBp, uncountedSaleCosts } from "../economics/unit-economics";
 import { englishTr } from "../i18n/tr";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
@@ -64,6 +64,9 @@ export function adMarginOf(raw: MarginRaw, offer: string | null = null): AdMargi
     sale_costs_bp: bp(raw.sale_costs_pct ?? null) ?? 0,
     stated_bp: bp(raw.stated_pct),
     computed_bp: bp(raw.computed_pct),
+    ...(typeof raw.sale_costs_uncounted === "string"
+      ? { uncounted: raw.sale_costs_uncounted }
+      : {}),
   };
 }
 
@@ -130,6 +133,16 @@ export function whyAssumptions(
           costs: marginPoints(margin.sale_costs_bp),
         }),
         { source_field: "costs.variable", sensitivity: "medium" },
+      ),
+    );
+  }
+  if (margin.uncounted !== undefined) {
+    out.push(
+      line(
+        margin.uncounted === ""
+          ? t("adWhy.uncounted")
+          : t("adWhy.uncountedNamed", { names: margin.uncounted }),
+        { source_field: "costs.variable" },
       ),
     );
   }
@@ -267,6 +280,7 @@ export async function loadAdMargins(profileId: string): Promise<AdMargins> {
     stated_pct: Number.isFinite(statedPct) ? statedPct : null,
     stated_basis: null,
     sale_costs_pct: saleCostsBp(economics) / 100,
+    sale_costs_uncounted: uncountedSaleCosts(economics),
   });
   const sold = new Map<string, AdMargin>();
   for (const b of builds) {
@@ -280,6 +294,7 @@ export async function loadAdMargins(profileId: string): Promise<AdMargins> {
         stated_pct: null,
         stated_basis: null,
         sale_costs_pct: saleCostsBp(economics, id) / 100,
+        sale_costs_uncounted: uncountedSaleCosts(economics),
       },
       offer.name,
     );

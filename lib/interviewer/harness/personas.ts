@@ -1,10 +1,11 @@
-// 20 synthetic business personas — P0-52 / step 22.
+// 21 synthetic business personas — P0-52 / step 22.
 //
 // Each persona pins the branching-critical facts (what they sell, stage,
 // team size, a few gate booleans) and a seed; everything else is
 // synthesized deterministically by input type. Diversity targets the
 // resolver's branch space: services-only, physical-only, digital, every
-// hybrid, idea-stage, high-unknown owners, skip-happy owners.
+// hybrid, idea-stage, high-unknown owners, skip-happy owners, and one whose
+// answers are on no list and given in their own words.
 
 export interface Persona {
   name: string;
@@ -19,10 +20,19 @@ export interface Persona {
   /**
    * Pinned answers by writes_to. `{ code }` wraps into EnumValue;
    * `{ codes }` into EnumValue[]; `{ value }` is used verbatim;
-   * `{ unknown: true }` forces an explicit unknown.
+   * `{ unknown: true }` forces an explicit unknown; `{ words }` is a choice
+   * answered in the owner's own words, `nearest` what they are closest to on
+   * its list, as the reader would say it (data-model §3.4).
    */
   overrides: Readonly<
-    Record<string, { code: string } | { codes: string[] } | { value: unknown } | { unknown: true }>
+    Record<
+      string,
+      | { code: string }
+      | { codes: string[] }
+      | { value: unknown }
+      | { unknown: true }
+      | { words: string; nearest?: readonly string[] }
+    >
   >;
 }
 
@@ -139,6 +149,19 @@ export const PERSONAS: readonly Persona[] = [
     },
     0.3,
   ),
+  // What they sell is said in words alone: "services" opens what follows only as the nearest.
+  base("own-words-groomer", 121, ["services"], "operating", 2, {
+    "identity.business_type": { words: "mobile dog grooming", nearest: ["salon_beauty"] },
+    "identity.sells": {
+      words: "washing and trimming dogs at the owner's door",
+      nearest: ["services"],
+    },
+    "identity.current_focus": {
+      words: "filling the quiet weekdays with regulars",
+      nearest: ["increase_revenue"],
+    },
+    "service.uses_booking": { value: true },
+  }),
 ];
 
 /** Deterministic PRNG (mulberry32) so every run of a persona is identical. */

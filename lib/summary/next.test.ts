@@ -5,6 +5,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { WARNING_LINES } from "../../components/watch/WatchScreen";
+import type { AppLocale } from "../i18n/locales";
 import { LOCALES } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { WARNING_KINDS } from "../push/plan";
@@ -47,7 +48,7 @@ describe("nextSummary", () => {
 });
 
 describe("the line on Settings", () => {
-  const say = (locale: (typeof LOCALES)[number], days: number, day = "monday") =>
+  const say = (locale: AppLocale, days: number, day = "monday") =>
     trFor(locale, "watch.summary")("next", { day, days });
 
   it("reads naturally for today, tomorrow and later", () => {
