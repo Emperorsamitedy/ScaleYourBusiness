@@ -1427,6 +1427,37 @@ Uploaded files (TASKS-TEDI 49, migration 0137): question 14.1 writes `assets.upl
 
 Products read from the business's own site (TASKS-TEDI 50, migration 0137): `product_reads` keeps one reading (`source` site or the shop connector, `url`, `products` as `{ items, beyond, rest, unsure }`, `read_at`, `used_at`, `running_until` while it is under way) while the owner looks it over. It is not a fact. "Add these" writes the ticked ones as `offers` rows in one transaction: a value left as read has source `web_research` with the product's page (or the shop's `connector`), `observed_at` the time of reading; a value the owner changed is `owner_input`. A reading can be added from once, within a day. The rules are in `specs/recon-v1.md`, "The product list".
 
+### Accounts on Instagram, Facebook and TikTok (TASKS-TEDI 189, 190; migration 0150)
+
+What is read from an account connected through the posting service, and what people write there. None of it is a `Field<T>`: figures are observations, and words are content.
+
+- `social_accounts`: one row per connection. `areas` is what was really given (`{ posting, analytics, comments, messaging }`, each `granted`, `missing`, `not_requested` or `unknown`), read from the service every day. `areas_read_at` is when the service itself last named every part that stands as given; while it is empty, `areas` is what a sign-in asked for and the platform didn't refuse, and no screen calls it all of the access. `history_state` says whether past posts are `waiting`, `reading` or `done`, `history_from` the day of the oldest. `account_key` is the platform account, so a new sign-in to the same account keeps its history. `messages_since` is where the next look for changed conversations starts, and `messages_failed` how many runs in a row got no answer about the first of them. `messages_place` is where the first reading of older conversations was left (a page, a time and the same count), empty once it is done. `sweep_claimed_until` also says when an account was last tried: the hourly check takes the longest ago first.
+- `own_posts`: posts the business made by hand. They stand apart from `content_items` and never count as ScaleX's work: no funnel, result or weekly summary reads them.
+- `social_posts`: which posts have comments and how far each was read. No words.
+- `social_threads` and `social_messages`: a comment with its replies, or one conversation. Each message keeps its own writer, since several people can write under one comment. `set_aside` says why a thread needs no answer. A thread has at most one open `support_tickets` row (`channel` `social`, reason `commented` or `messaged`).
+- `social_events`: that an event came, by its id, and how it ended. No words, no names.
+- `social_erasures`: keyed hashes of who and what was erased, so it isn't filed again, and what is still to be erased at the service. Kinds: `person`, `thread`, `item` (one comment or message) and `answers` (what the business answered, before the erasing, under a comment others wrote under too).
+
+Names and the platform's ids for people sit in `social_threads` and `social_messages` only. What people write, and what was written back, also stands in rows made from them:
+
+- `support_tickets`: `summary` holds the newest words of the person, `answer` the answer.
+- `support_replies`: drafts and answers, which can name the person. `seen_message_id` is the line the yes was given to; an answer never goes out to a newer one.
+- `assistant_changes`: the answers Lex has shown (kind `do.social_reply`).
+
+Erasing a person clears every one of these: whole threads go with their ticket, drafts and answers; in a comment thread others wrote in too, the person's lines, the business's answers, the drafts and Lex's copies go, and `summary` is written again from what is left (rule 22). Only `social_erasures.left_to_erase` then still holds the service's own ids of a conversation and a contact, until its copies there are gone. Everything that can't be erased holds ScaleX's own row ids. How long each is kept is `SOCIAL_KEEP` in `lib/social/keep.ts`.
+
+Metric keys. All carry the dimensions `platform` and `social_account`, so no business-wide sum takes them in. `social_account` is `social_accounts.account_key`: one account's figures never run on into another's.
+
+| Key | Instagram | Facebook | TikTok |
+| --- | --- | --- | --- |
+| `account.followers.daily` | yes, from the day of connecting | yes | yes |
+| `account.reach.daily` | yes | yes | never |
+| `account.views.daily` | never | yes | yes |
+| `account.profile_views.daily` | never | never | yes |
+| `account.follower_share.daily` | with `breakdown` and `bucket`, in percent, once a week | the same | the same |
+
+A missing figure is a gap, never zero. Who follows is kept as shares of the total only, never as a person.
+
 ## 12. Open decisions
 
 These need your input before implementation.

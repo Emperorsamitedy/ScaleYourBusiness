@@ -116,6 +116,21 @@ const card = (platform: PostingPlatform, over: Partial<PostingCard> = {}): Posti
   ...over,
 });
 const on: Partial<PostingCard> = { state: "connected", route: "service", connection_id: "s1" };
+const AREAS = ["posting", "analytics", "comments", "messaging"] as const;
+/** Connected, with everything ScaleX can ask for there given. */
+const given: Partial<PostingCard> = {
+  ...on,
+  can_ask: [...AREAS],
+  areas: { posting: "granted", analytics: "granted", comments: "granted", messaging: "granted" },
+  areas_read_at: "2027-01-10T04:50:00Z",
+  more: null,
+};
+/** Connected, with the messages kept back. */
+const lessGiven: Partial<PostingCard> = {
+  ...given,
+  areas: { posting: "granted", analytics: "granted", comments: "granted", messaging: "missing" },
+  more: { areas: ["messaging"], consent: [] },
+};
 
 describe("what the server can't connect (TASKS-TEDI 159)", () => {
   const none = { configured: false, connection: null };
@@ -438,6 +453,8 @@ describe("what a row says of its last read (TASKS-TEDI 159)", () => {
     expect(service({ last_read: READ }).at).not.toBeNull();
     expect(service({ last_read: READ, last_read_failed: true }).read).toBe("failed");
     expect(service({}).read).toBe("never");
+    // The account's own reading counts as well, whichever is newer (TASKS-TEDI 189).
+    expect(service({ last_read_at: READ })).toMatchObject({ read: null });
     const own = (metaRead: NonNullable<ListInput["metaRead"]>) =>
       row(
         list({ writes: [{ provider: "meta_publish", status: "connected" }], metaRead }),
@@ -543,7 +560,7 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
     expect(access("instagram", page)).toEqual("all");
     const service = {
       writes: [write("instagram_service"), write("facebook_service")],
-      over: { posting: [card("instagram", on), card("facebook", on)] },
+      over: { posting: [card("instagram", given), card("facebook", given)] },
     };
     expect(access("facebook", service)).toEqual("all");
     // Each sign-in has all it can have; the opened row says posts come down in the app.
@@ -556,10 +573,34 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
   });
 
   it("Facebook through the posting service is all, also where Meta Ads is used: an ad runs as that Page", () => {
-    const over = { posting: [card("facebook", on)] };
+    const over = { posting: [card("facebook", given)] };
     const page = write("facebook_service");
     expect(access("facebook", { writes: [page, write("meta_ads")], over })).toEqual("all");
     expect(access("facebook", { writes: [page], live: [full("stripe")], over })).toEqual("all");
+  });
+
+  it("through the posting service it goes by what was really given (TASKS-TEDI 191)", () => {
+    const at = (over: Partial<PostingCard>) =>
+      access("instagram", {
+        writes: [write("instagram_service")],
+        over: { posting: [card("instagram", over)] },
+      });
+    expect(at(given)).toBe("all");
+    expect(at(lessGiven)).toBe("part");
+    // What was given isn't known yet, or the sign-in stopped: neither is said.
+    expect(at(on)).toBeNull();
+    expect(at({ ...given, areas_read_at: null })).toBeNull();
+    expect(at({ ...lessGiven, state: "sign_in_again" })).toBeNull();
+    expect(at({ ...lessGiven, more: null })).toBeNull();
+  });
+
+  it("a row says comments and messages are read only where they are, or will be", () => {
+    const gives = (over: Partial<PostingCard>) =>
+      row(list({ posting: [card("instagram", over)] }), "instagram").gives;
+    expect(gives(given)).toBe("panel.social.postsAndPeople");
+    expect(gives({ can_ask: [...AREAS] })).toBe("panel.social.postsAndPeople");
+    expect(gives(lessGiven)).toBe("panel.social.postsAndReads");
+    expect(gives({ can_ask: ["posting", "analytics"] })).toBe("panel.social.postsAndReads");
   });
 
   it("a permission that was given and Shopify keeps back is still to be allowed there", () => {

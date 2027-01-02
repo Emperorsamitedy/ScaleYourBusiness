@@ -105,7 +105,8 @@ export const STALE_NOTE: Readonly<
     | "facebook_service"
     | "tiktok_service"
     | "google_ads"
-    | "tiktok_ads",
+    | "tiktok_ads"
+    | "service_inbox",
     string
   >
 > = {
@@ -124,4 +125,6 @@ export const STALE_NOTE: Readonly<
   meta_ads: `Once it's switched on, it runs on the next run if you approved it within the last ${AD_APPROVAL_MAX_AGE_DAYS} days; an older approval isn't acted on stale numbers: I'll tell you instead.`,
   google_ads: `Once it's switched on, it runs on the next run if you approved it within the last ${AD_APPROVAL_MAX_AGE_DAYS} days; an older approval isn't acted on stale numbers: I'll tell you instead.`,
   tiktok_ads: `Once it's switched on, it runs on the next run if you approved it within the last ${AD_APPROVAL_MAX_AGE_DAYS} days; an older approval isn't acted on stale numbers: I'll tell you instead.`,
+  service_inbox:
+    "Once it's switched on, it goes out on the next run if there is still time to answer; later than that it isn't sent: I'll tell you, and you can answer in the app.",
 };

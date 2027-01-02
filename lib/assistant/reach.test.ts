@@ -49,6 +49,7 @@ describe("the rows", () => {
         "goals",
         "watch",
         "payments",
+        "own_social",
       ]),
     );
   });
