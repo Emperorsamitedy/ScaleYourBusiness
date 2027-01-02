@@ -1,0 +1,79 @@
+aca025f67e2488cfbbefad0d1b6179fc652a7714
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  2 failed | 852 passed (854)
+      Tests  2 failed | 10577 passed | 31 skipped (10610)
+=== tests
+2519:{"event":"post_readback","account_id":"71b3d939-bb56-4387-8c3b-b040882d274a","connection_id":"ede781b4-2485-4f46-84a3-35fde5f00675","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":11,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+6885:{"event":"carts_read_failed","account_id":"8a1a8982-a347-4c99-b247-29e41badd7f8","connection_id":"492d778d-e4b6-4d04-baa7-8e09f5e5361f","message":"ProviderError: shopify: boom"}
+6909:{"event":"carts_read_failed","account_id":"5d8093d0-5dcd-416b-83f0-0d68ddf4a1d7","connection_id":"2139037b-d813-489a-a6b8-7f189c8efdb2","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+6957:{"event":"carts_read_failed","account_id":"fe1e3824-1ccc-4e42-b241-3d7e6d6ee711","connection_id":"444b35bd-6b7f-481a-8b8c-e49365fc53cf","message":"ProviderError: shopify: boom"}
+8602:{"event":"connector_sync","account_id":"5bdd10fa-55b9-4212-b64b-f9e26d0ca926","connection_id":"cbd8e89a-f81a-49ac-b190-e9cfb045323f","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ConnectorError: shopify: the app may do more than ScaleX 
+8608:{"event":"stock_snapshot_failed","account_id":"c5aabf10-ad87-4334-b689-3a805982077c","connection_id":"9e7e978d-ba8c-4275-9566-86fcef6d554a","message":"ProviderError: shopify: boom"}
+8797:{"event":"post_readback","account_id":"ae6e65b6-298b-4855-8e1e-1b036e94ba60","connection_id":"04189aa4-d40e-4502-b92b-b7a7be14a1f1","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":12,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+8805:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8819:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8833:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8849:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8863:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8879:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8893:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8907:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8921:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8937:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8951:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8965:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+8981:IntlError: MISSING_MESSAGE: Could not resolve `marketingPlan.test.what.one_ad` in messages for locale `en`.
+9068:{"event":"connector_sync","account_id":"4d6bae06-a9cf-4845-901d-85761c8147e9","connection_id":"ca2e321f-8936-42c7-90ab-25d12030e83d","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":182,"error":"TikTokRequestError: TikTok didn't accept ScaleX's acces
+9077:{"event":"connector_sync","account_id":"61958d9e-0ec7-4011-b096-e02d408971cd","connection_id":"9f4fa4fb-6b96-4b49-b464-e0823eb9adf5","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":6,"error":"Error: disconnected while it was being read","derived":[]
+9086:{"event":"connector_sync","account_id":"a2ea329a-e449-4705-a3ed-cf36cce72e81","connection_id":"4e8cb3f9-b9e5-4176-bfad-35847304b960","provider":"tiktok_ads","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"TikTokRequestError: refused","derived":[]}
+9727:{"event":"connector_sync","account_id":"5bb5faa7-ebed-4f9a-b1b7-9dd589da68c5","connection_id":"9051c3c2-84c2-40e1-b2c7-2990153633c3","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9733:{"event":"connector_sync","account_id":"5bb5faa7-ebed-4f9a-b1b7-9dd589da68c5","connection_id":"9051c3c2-84c2-40e1-b2c7-2990153633c3","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9739:{"event":"connector_sync","account_id":"5bb5faa7-ebed-4f9a-b1b7-9dd589da68c5","connection_id":"9051c3c2-84c2-40e1-b2c7-2990153633c3","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9745:{"event":"connector_sync","account_id":"5bb5faa7-ebed-4f9a-b1b7-9dd589da68c5","connection_id":"9051c3c2-84c2-40e1-b2c7-2990153633c3","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9751:{"event":"connector_sync","account_id":"5bb5faa7-ebed-4f9a-b1b7-9dd589da68c5","connection_id":"9051c3c2-84c2-40e1-b2c7-2990153633c3","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":165,"error":"ProviderError: fixture: upstream unavailable (deliberate)"
+9757:{"event":"connector_sync","account_id":"4ec74169-52d8-4fe9-824b-204c17442989","connection_id":"2131ba87-9f9d-47ee-b44b-16d818d137d1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9763:{"event":"connector_sync","account_id":"4ec74169-52d8-4fe9-824b-204c17442989","connection_id":"2131ba87-9f9d-47ee-b44b-16d818d137d1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9769:{"event":"connector_sync","account_id":"4ec74169-52d8-4fe9-824b-204c17442989","connection_id":"2131ba87-9f9d-47ee-b44b-16d818d137d1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9775:{"event":"connector_sync","account_id":"4ec74169-52d8-4fe9-824b-204c17442989","connection_id":"2131ba87-9f9d-47ee-b44b-16d818d137d1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9781:{"event":"connector_sync","account_id":"4ec74169-52d8-4fe9-824b-204c17442989","connection_id":"2131ba87-9f9d-47ee-b44b-16d818d137d1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":124,"error":"ProviderError: fixture: upstream unavailable (deliberate)"
+9787:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9793:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9799:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9805:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9811:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9817:{"event":"connector_sync","account_id":"685cc143-a136-4244-a6e3-a666f69312e6","connection_id":"0148ee84-a4e4-429d-afb2-7b436856a07c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9823:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9829:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9835:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9841:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9847:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9853:{"event":"connector_sync","account_id":"ad936338-192d-4e81-b2e1-6f1d0d71ec6b","connection_id":"7f619cbd-e8e9-4440-beb3-38195788055c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+9859:{"event":"connector_sync","account_id":"5d9d76e7-8306-40d3-8e5d-9ad0c522bba1","connection_id":"d7553232-2f66-4d8f-a2b6-2df2ea15ae5e","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":119,"error":"AccessEndedError: fixture: the permission you gave ScaleX 
+9871:{"event":"connector_sync","account_id":"03bead30-5c71-4900-8bf0-77ad6bb63447","connection_id":"4342ced9-3103-41d9-9adb-53997bbc3e06","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9883:{"event":"connector_sync","account_id":"fd15b4bd-3575-4a69-8e8f-a2592b04b16c","connection_id":"fdc96ad6-bc41-483e-9ebb-d43a0aed33bc","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+9889:{"event":"connector_sync","account_id":"fd15b4bd-3575-4a69-8e8f-a2592b04b16c","connection_id":"fdc96ad6-bc41-483e-9ebb-d43a0aed33bc","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","
+10652: ❯ app/api/role-wiring.test.ts (8 tests | 1 failed) 21ms
+11443:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11456:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11471:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11484:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11499:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `es-ES`.
+11512:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `es-ES`.
+11527:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `de-DE`.
+11540:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `de-DE`.
+11555:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.
+11568:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `fr-FR`.
+11583:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+11596:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+11611:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.
+11624:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `ru-RU`.
+11639:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.
+11652:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `zh-Hans`.
+11667:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11680:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11695:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+11708:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
