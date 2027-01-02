@@ -66,7 +66,7 @@ describe("P0-36 — loads 172 questions, 61 vocabularies, 8 entity schemas", () 
       questions: 172,
       vocabularies: 61,
       entity_schemas: 8,
-      overlays: ["hu-HU"],
+      overlays: ["es-ES", "de-DE", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"],
     });
 
     const [versionRow] = await db
@@ -181,13 +181,15 @@ describe("P0-38 — the loader refuses a bank that fails lint", () => {
 });
 
 describe("L-2 — the language overlays load with their bank version", () => {
-  it("stores one overlay per language in use under the version, words only", async () => {
+  it("stores one overlay per language under the version, words only", async () => {
     await loadBank(BANK_PATH);
     const rows = await db
       .select()
       .from(bankOverlays)
       .where(eq(bankOverlays.bank_version, "1.16.0"));
-    expect(rows.map((r) => r.locale)).toEqual(["hu-HU"]);
+    expect(rows.map((r) => r.locale).sort()).toEqual(
+      ["de-DE", "es-ES", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"].sort(),
+    );
     for (const r of rows) {
       expect(r.source_hash).toHaveLength(64);
       // Words only: no lint bookkeeping, and nothing structural travels.
@@ -204,15 +206,17 @@ describe("L-2 — the language overlays load with their bank version", () => {
 
   it("serves a question's words in the language, and English as the bank itself", async () => {
     await loadBank(BANK_PATH);
-    const hu = await loadBankWords("hu-HU");
+    const de = await loadBankWords("de-DE");
     const en = await loadBankWords("en");
-    expect(hu.prompt("1.1", "What is the name of the business?")).toBe("Mi a vállalkozás neve?");
+    expect(de.prompt("1.1", "What is the name of the business?")).toBe(
+      "Wie heißt das Unternehmen?",
+    );
     expect(en.prompt("1.1", "What is the name of the business?")).toBe(
       "What is the name of the business?",
     );
     // The question's own option labels win over the vocabulary's words.
-    expect(hu.option("business_size", "solo", "Just me", "1.6a")).toBe("Csak én");
-    expect(hu.option("customer_type", "b2b", "B2b")).toBe("Cégek (B2B)");
+    expect(de.option("business_size", "solo", "Just me", "1.6a")).toBe("Nur ich");
+    expect(de.option("customer_type", "b2b", "B2b")).toBe("Geschäftskunden (B2B)");
   });
 
   it("refuses an overlay written for another bank version", async () => {
@@ -223,8 +227,8 @@ describe("L-2 — the language overlays load with their bank version", () => {
     writeFileSync(`${dir}/bank.json`, JSON.stringify(bank));
     // Lint refuses it first (one linter, one truth)…
     writeFileSync(
-      `${dir}/bank.hu-HU.json`,
-      readFileSync("specs/question-bank-v1.hu-HU.json", "utf8"),
+      `${dir}/bank.de-DE.json`,
+      readFileSync("specs/question-bank-v1.de-DE.json", "utf8"),
     );
     await expect(loadBank(`${dir}/bank.json`)).rejects.toThrow(BankLintError);
     // …and the loader reads which version each overlay names.

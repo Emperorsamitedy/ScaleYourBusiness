@@ -8255,6 +8255,14 @@
     "moving": {
       "trade": "{count, plural, one {# Videoidee ist diese Woche in Ihrer Branche im Kommen} other {# Videoideen sind diese Woche in Ihrer Branche im Kommen}}",
       "general": "{count, plural, one {# Videoidee ist diese Woche bei kurzen Videos im Kommen} other {# Videoideen sind diese Woche bei kurzen Videos im Kommen}}"
+    },
+    "editor": {
+      "open": "Im Clip-Editor bearbeiten",
+      "again": "Dieses Video noch einmal bearbeiten",
+      "opening": "Wird geöffnet",
+      "fine": "Schnitt, Text, Musik und Effekte, auf diesem Gerät. Das fertige Video kommt als Entwurf hierher zurück.",
+      "fineAgain": "Ihr Schnitt öffnet sich dort, wo Sie aufgehört haben. Das neue Video ersetzt dieses, weiterhin als Entwurf.",
+      "failed": "Der Editor hat sich nicht geöffnet. Versuchen Sie es noch einmal."
     }
   },
   "customers": {
@@ -8831,6 +8839,32 @@
       "rated": "Bewertung {rating}/{best}{count, plural, =0 {} one { (# Bewertung)} other { (# Bewertungen)}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {Im Kommen} fading {Lässt nach} other {Gesehen}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Wird geöffnet",
+      "failed": "Der Editor hat sich nicht geöffnet. Versuchen Sie es noch einmal."
+    },
+    "clips": {
+      "title": "Eigene Clips bearbeiten",
+      "new": "Neues Video",
+      "what": "Schneiden Sie Ihre Clips, fügen Sie Text, Musik und Effekte hinzu und setzen Sie das Video in einen Beitrag.",
+      "unnamed": "Video ohne Titel",
+      "line": "{seconds} s, geändert am {day}",
+      "note": {
+        "until": "Die Clips bleiben bis {day} gespeichert. Wenn Sie es öffnen, bleiben sie 30 weitere Tage.",
+        "soon": "Öffnen Sie es vor dem {day}, sonst werden die Clips gelöscht. Der Schnitt selbst bleibt.",
+        "gone": "Die Clips wurden nach 30 Tagen gelöscht. Der Schnitt ist noch da: Fügen Sie die Clips wieder hinzu."
+      },
+      "delete": "Löschen",
+      "deleteOf": "{name} löschen",
+      "sure": "{name} mit allen Clips löschen?",
+      "yes": "Ja, löschen",
+      "no": "Behalten",
+      "gone": {
+        "title": "Dieses Video ist nicht hier",
+        "text": "Es wurde gelöscht oder gehört zu einem anderen Unternehmen.",
+        "back": "Zurück zu Ihren Videos"
+      }
     }
   },
   "site": {
@@ -13148,6 +13182,53 @@
         "whichSystem": "sagen Sie, aus welchem Buchungssystem er stammt",
         "ourSide": "bei uns ist etwas schiefgelaufen"
       }
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "Das muss von ScaleX’ eigener Seite kommen.",
+      "signIn": "Melden Sie sich an, um den Editor zu benutzen.",
+      "ours": "Bei uns ist etwas schiefgegangen. Nichts von Ihnen ging verloren: Versuchen Sie es noch einmal.",
+      "request": "Diese Anfrage war nicht lesbar. Laden Sie die Seite neu und versuchen Sie es noch einmal.",
+      "business": "Ihr Unternehmen hat hier schon {gb} GB an Clips. Entfernen Sie zuerst einige, die Sie nicht mehr brauchen.",
+      "changedMeanwhile": "Jemand hat dieses Projekt gespeichert, nachdem Sie es geöffnet haben. Nichts wurde überschrieben: Laden Sie neu, um die neuere Fassung zu sehen.",
+      "daily": "Das sind {count} Dateien an einem Tag. Fügen Sie morgen weitere hinzu.",
+      "document": "Dieser Schnitt war nicht lesbar und wurde nicht gespeichert. Machen Sie den letzten Schritt rückgängig und versuchen Sie es noch einmal.",
+      "documentSize": "Dieser Schnitt ist zu groß zum Speichern. Teilen Sie ihn in zwei Projekte.",
+      "expired": "Das Senden hat länger als eine halbe Stunde gedauert. Senden Sie die Datei noch einmal.",
+      "fileGone": "Diese Datei gibt es hier nicht mehr.",
+      "fileInUse": "Dieser Clip liegt auf der Zeitleiste. Nehmen Sie ihn dort zuerst heraus.",
+      "fileLimit": "Ein Projekt fasst {count} Dateien. Entfernen Sie zuerst eine.",
+      "fileSize": "Diese Datei ist zu groß: höchstens {mb} MB.",
+      "fileUnknown": "Der Schnitt benutzt eine Datei, die nicht zu diesem Projekt gehört, und wurde nicht gespeichert.",
+      "finishBusy": "Dieses Video wird gerade schon geprüft. Warten Sie einen Moment.",
+      "finishLength": "Das Video muss zwischen {min} und {max} Sekunden lang sein, damit es veröffentlicht werden kann.",
+      "finishNotVideo": "Dieses Video nehmen die Plattformen nicht an. Exportieren Sie es noch einmal aus dem Editor.",
+      "finishSide": "Das Bild muss auf jeder Seite zwischen {min} und {max} Pixel haben.",
+      "finishSize": "Das fertige Video ist zu groß: höchstens {mb} MB. Exportieren Sie es in geringerer Qualität.",
+      "itemGone": "Diesen Entwurf gibt es hier nicht mehr.",
+      "itemTaken": "Er ist schon zur Veröffentlichung freigegeben oder veröffentlicht, sein Video lässt sich nicht mehr ändern.",
+      "noUploads": "Das Senden von Dateien ist auf diesem Server noch nicht eingerichtet.",
+      "notArrived": "Die Datei ist nicht angekommen. Senden Sie sie noch einmal.",
+      "notGranted": "Was ankam, ist nicht die Datei, die Sie gewählt haben. Senden Sie sie noch einmal.",
+      "notReady": "Dieser Server kann gerade keine Videos lesen. Ihr Video liegt sicher auf Ihrem Computer: Versuchen Sie es später noch einmal.",
+      "projectGone": "Dieses Projekt gibt es hier nicht mehr.",
+      "projectLimit": "Sie haben {count} Projekte. Löschen Sie zuerst eines, das Sie nicht mehr brauchen.",
+      "storeFull": "In ScaleX ist gerade kein Platz für weitere Clips. Wir wissen Bescheid: Versuchen Sie es später noch einmal.",
+      "throughScaleX": "Auf diesem Server laufen Dateien über ScaleX selbst.",
+      "type": "Diese Art von Datei kann ScaleX nicht öffnen. Nehmen Sie ein Video, ein Foto oder einen Ton von Ihrem Handy oder Computer.",
+      "versionGone": "Diese Fassung wird nicht mehr aufbewahrt."
+    },
+    "file": {
+      "unreadable": "Diese Datei ließ sich nicht öffnen. Sie ist vielleicht beschädigt oder nicht das, was ihr Name sagt.",
+      "tooLong": "Das ist länger, als ScaleX annimmt. Kürzen Sie es zuerst.",
+      "tooShort": "Das ist zu kurz, um es zu benutzen.",
+      "tooWide": "Das Bild ist größer, als ScaleX annimmt.",
+      "noPicture": "In dieser Datei ist kein Bild.",
+      "noSound": "In dieser Datei ist kein Ton.",
+      "codec": "Diese Datei wurde auf eine Weise erstellt, die ScaleX nicht lesen kann.",
+      "stopped": "Das Lesen brach jedes Mal ab. Senden Sie die Datei noch einmal.",
+      "waiting": "Wartet auf einen Server, der sie lesen kann."
     }
   },
   "contentWords": {

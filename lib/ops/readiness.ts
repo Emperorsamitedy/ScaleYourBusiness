@@ -49,14 +49,7 @@ import {
   twilioMissing,
   whatsappMissing,
 } from "../env";
-import type { AppLocale } from "../i18n/locales";
-import {
-  LANGUAGE_NAMES,
-  LOCALES,
-  PARKED_LOCALES,
-  isAppLocale,
-  languagesInReview,
-} from "../i18n/locales";
+import { LANGUAGE_NAMES, LOCALES, isAppLocale, languagesInReview } from "../i18n/locales";
 import { sendingMode } from "../purchasing/po";
 
 export type ReadinessStatus = "ready" | "missing" | "check" | "off";
@@ -2154,11 +2147,11 @@ function languagesGroup(env: ReadinessEnv): ReadinessGroup {
   // Never echoed: an entry that isn't a language SYB speaks could be anything.
   const ignored = entries.filter((e) => !(back as readonly string[]).includes(e));
   const english = ignored.includes("en");
-  const name = (l: AppLocale) => `${LANGUAGE_NAMES[l]} (${l})`;
+  const name = (l: (typeof LOCALES)[number]) => `${LANGUAGE_NAMES[l]} (${l})`;
   const ignoredWords =
     ignored.length === 0
       ? ""
-      : ` ${ignored.length} ${ignored.length === 1 ? "entry isn't" : "entries aren't"} a language ScaleX can send back${english ? " (English can't be: every catalogue is checked against it)" : ""}, so ${ignored.length === 1 ? "it is" : "they are"} ignored; codes are written like hu-HU.`;
+      : ` ${ignored.length} ${ignored.length === 1 ? "entry isn't" : "entries aren't"} a language ScaleX can send back${english ? " (English can't be: every catalogue is checked against it)" : ""}, so ${ignored.length === 1 ? "it is" : "they are"} ignored; codes are written like ru-RU or zh-Hans.`;
   let status: ReadinessItem;
   if (back.length > 0) {
     status = item(
@@ -2171,14 +2164,14 @@ function languagesGroup(env: ReadinessEnv): ReadinessGroup {
     status = item(
       "LANGUAGES_IN_REVIEW",
       "check",
-      `English and Hungarian are live.${ignoredWords}`,
+      `Every language is live.${ignoredWords}`,
       LINKS.vercelEnv,
     );
   } else {
     status = item(
       "LANGUAGES_IN_REVIEW",
       "ready",
-      `It's empty, so every language in use is live: ${andList(LOCALES.map(name))}. ${andList(PARKED_LOCALES.map(name))} are parked: kept, and closed to everyone. To send a live one back to review, list its code here.`,
+      `It's empty, so every language is live: ${andList(LOCALES.map(name))}. Native review follows; to send one back, list its code here.`,
       LINKS.vercelEnv,
     );
   }

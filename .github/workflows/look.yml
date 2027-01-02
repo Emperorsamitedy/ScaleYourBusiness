@@ -1,0 +1,70 @@
+name: Look
+on:
+  push:
+    branches: ["look-*"]
+permissions:
+  contents: write
+env:
+  DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+  CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  COOKIE_SECRET: test-secret-for-tests-only-0123456789abcdef
+  APP_URL: http://app.localhost:3361
+  INTERVIEWER_MODE: deterministic
+  NEXT_TELEMETRY_DISABLED: "1"
+  NODE_OPTIONS: --max-old-space-size=6144
+jobs:
+  pick:
+    runs-on: ubuntu-latest
+    outputs: { parts: "${{ steps.p.outputs.parts }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "parts=$(cat .look/parts.json)" >> $GITHUB_OUTPUT
+  run:
+    needs: pick
+    strategy:
+      fail-fast: false
+      matrix: { include: "${{ fromJson(needs.pick.outputs.parts) }}" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: |
+          if [ "$RUNNER_OS" = Linux ]; then
+            docker run -d -e POSTGRES_USER=syb -e POSTGRES_PASSWORD=syb_ci -e POSTGRES_DB=syb -p 5433:5432 postgres:16-alpine
+          else
+            brew install postgresql@16 >/dev/null 2>&1 || true; B=$(brew --prefix postgresql@16)/bin; LC_ALL=C $B/initdb -D /tmp/pg -U syb -A trust >/dev/null; LC_ALL=C $B/pg_ctl -D /tmp/pg -o "-p 5433" -w start >/tmp/pg.log; $B/createdb -p 5433 -h 127.0.0.1 -U syb syb
+          fi
+      - run: npm ci && npm i --no-save --ignore-scripts playwright puppeteer-core
+      - run: |
+          case "${{ matrix.part }}" in firefox*) npx playwright install --with-deps firefox;; webkit*) npx playwright install --with-deps webkit;; esac
+          case "${{ matrix.part }}" in big*|memory*|biggest*) K=all;; export*) K=flash;; *) K=few;; esac
+          bash .look/clips.sh "$(pwd)/node_modules/ffmpeg-static/ffmpeg" $K
+      - run: |
+          mkdir -p .look/out; set -o pipefail
+          for i in $(seq 1 30); do (echo > /dev/tcp/127.0.0.1/5433) 2>/dev/null && break; sleep 1; done; sleep 2
+          { npm run db:migrate && npm run -s db:seed && npm run -s db:seed-demo && npx tsx .look/drive.ts seed; } > .look/out/seed.txt 2>&1 || { tail -30 .look/out/seed.txt; exit 1; }
+      - run: |
+          (npx next dev -p 3361 > start.log 2>&1 &) ; sleep 12
+          npm run -s db:seed-demo -- --link > link.txt || true
+          R=""; [ "$RUNNER_OS" = Linux ] && R="xvfb-run -a -s '-screen 0 1600x1000x24'"
+          eval "$R npx tsx .look/drive.ts ${{ matrix.part }}" 2>&1 | tee .look/out/run.txt
+      - if: always()
+        run: |
+          mkdir -p .look/out; tail -60 start.log > .look/out/start.txt || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.id }}", path: .look/out, include-hidden-files: true }
+  collect:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/out, pattern: "part-*" }
+      - run: |
+          mkdir -p /tmp/out; cd /tmp/out; printf '%s' "$GITHUB_SHA" > sha.txt; echo '{"git":{"deploymentEnabled":false}}' > vercel.json; git init -q -b x && git add -A
+          git -c user.name=look -c user.email=look@users.noreply.github.com commit -qm "results"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/pics-${GITHUB_REF_NAME#look-}
