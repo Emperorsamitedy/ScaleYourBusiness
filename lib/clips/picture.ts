@@ -221,7 +221,8 @@ export async function readPicture(
     90_000,
   );
   for (const made of [full, small, poster]) {
-    await fs.writeFile(made, withoutNotes(await fs.readFile(made)));
+    // Without the mark the build can't tell which file this is and puts the whole project into the server part.
+    await fs.writeFile(made, withoutNotes(await fs.readFile(/* turbopackIgnore: true */ made)));
   }
   const made = pictureFacts(await fs.readFile(full), ext === "png" ? "image/png" : "image/jpeg");
   if (made?.w !== fw || made.h !== fh) throw new Error("the picture's copy has the wrong size");
