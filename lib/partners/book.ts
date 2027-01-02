@@ -32,8 +32,10 @@ import type { Money } from "../core/money";
 import { quarterBounds, quarterOf } from "../billing/guarantee-run";
 import { headlineMoneyAllowed } from "../diagnosis/diagnosis-grade";
 import type { Grade } from "../core/grade";
+import { answerWithWords, bareOther } from "../core/own-words";
 import { rateOn } from "../fx/ecb";
 import { counterOf } from "../ledger/counter";
+import { choiceKeys } from "../profile/choices";
 import { partnerClients } from "./access";
 
 export type Health = "healthy" | "attention" | "failed" | "none";
@@ -41,7 +43,7 @@ export type Health = "healthy" | "attention" | "failed" | "none";
 export interface BookRow {
   profile_id: string;
   name: string | null;
-  /** The kind of business as it is stored: an option's code, or the owner's own words. */
+  /** The kind of business: the option picked, or the owner's own words; null for an "Other" that says no more. */
   sector: unknown;
   grade: Grade | null;
   leaks_open: number;
@@ -53,6 +55,8 @@ export interface BookRow {
   health: Health;
   last_activity: string | null;
 }
+
+const TYPE = "identity.business_type";
 
 const asGrade = (g: unknown): Grade | null =>
   g === "A" || g === "B" || g === "C" || g === "D" ? g : null;
@@ -72,12 +76,13 @@ export async function bookView(userId: string, now = new Date()): Promise<BookRo
         profile_id: fieldRecords.profile_id,
         key: fieldRecords.field_key,
         value: fieldRecords.value,
+        status: fieldRecords.status,
       })
       .from(fieldRecords)
       .where(
         and(
           inArray(fieldRecords.profile_id, ids),
-          inArray(fieldRecords.field_key, ["identity.business_name", "identity.business_type"]),
+          inArray(fieldRecords.field_key, ["identity.business_name", ...choiceKeys([TYPE])]),
           isNull(fieldRecords.superseded_at),
         ),
       ),
@@ -150,6 +155,7 @@ export async function bookView(userId: string, now = new Date()): Promise<BookRo
   for (const id of ids) {
     const f = facts.filter((x) => x.profile_id === id);
     const name = f.find((x) => x.key === "identity.business_name")?.value;
+    const sector = answerWithWords(TYPE, f);
     const grade = asGrade(reports.find((r) => r.profile_id === id)?.grade);
     const mine = leakRows.filter((l) => l.profile_id === id);
     const totals = new Map<string, { low: number; high: number }>();
@@ -167,7 +173,7 @@ export async function bookView(userId: string, now = new Date()): Promise<BookRo
     rows.push({
       profile_id: id,
       name: typeof name === "string" ? name : null,
-      sector: f.find((x) => x.key === "identity.business_type")?.value ?? null,
+      sector: bareOther(sector) ? null : (sector ?? null),
       grade,
       leaks_open: mine.length,
       leaks_money: showMoney

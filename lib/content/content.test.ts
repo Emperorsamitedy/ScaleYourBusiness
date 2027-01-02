@@ -16,13 +16,16 @@ import {
   businessProfiles,
   channels,
   contentItems,
+  customerSegments,
   fieldRecords,
   goals as goalsTable,
   intakeEvents,
   marketingPlans,
   modeDecisions,
   offers,
+  profileSnapshots,
   proposals,
+  snapshotRecords,
   users,
   utterances,
 } from "../../db/schema";
@@ -32,8 +35,11 @@ import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
+import { OWN_WORDS_RULE } from "../llm/own-words";
+import { chose } from "../profile/choices.fixtures";
 import { writeField } from "../profile/field-store";
 import { readFieldHistory } from "../profile/field-store";
+import { planInputs } from "../marketing/plan-inputs";
 import type { MarketingPlanBody } from "../marketing/types";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { approveProposal } from "../proposals/service";
@@ -130,11 +136,20 @@ beforeAll(async () => {
 afterAll(async () => {
   const ids = created.map((s) => s.profile_id);
   if (ids.length > 0) {
+    const taken = (
+      await db
+        .select({ id: profileSnapshots.id })
+        .from(profileSnapshots)
+        .where(inArray(profileSnapshots.profile_id, ids))
+    ).map((t) => t.id);
+    await db.delete(snapshotRecords).where(inArray(snapshotRecords.snapshot_id, taken));
+    await db.delete(profileSnapshots).where(inArray(profileSnapshots.id, taken));
     await db.delete(contentItems).where(inArray(contentItems.profile_id, ids));
     await db.delete(proposals).where(inArray(proposals.profile_id, ids));
     await db.delete(modeDecisions).where(inArray(modeDecisions.profile_id, ids));
     await db.delete(utterances).where(inArray(utterances.profile_id, ids));
     await db.delete(goalsTable).where(inArray(goalsTable.profile_id, ids));
+    await db.delete(customerSegments).where(inArray(customerSegments.profile_id, ids));
     await db.delete(channels).where(inArray(channels.profile_id, ids));
     await db.delete(offers).where(inArray(offers.profile_id, ids));
     await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
@@ -269,6 +284,124 @@ describe("P3-14 — goals, end to end", () => {
     const s = await business();
     expect(await suggestGoalsFromReport(s.profile_id)).toEqual([]); // no report, no invention
     expect(await listGoals(s.profile_id)).toHaveLength(0);
+  });
+});
+
+// TASKS-TEDI 187: answers in the owner's own words, all the way to the calendar.
+describe("own words, end to end", () => {
+  const put = async (profileId: string, facts: ReturnType<typeof chose>) => {
+    for (const [key, fact] of Object.entries(facts)) {
+      const at = isoDateTime(new Date().toISOString());
+      const made = {
+        ...fact,
+        id: fieldId(key),
+        confidence: confidence(0.5),
+        observed_at: at,
+        recorded_at: at,
+      } as Parameters<typeof createField<unknown>>[0];
+      await writeField(profileId, createField<unknown>(made));
+    }
+  };
+
+  it("plans a channel like its nearest under its own name, and says what it took it for", async () => {
+    const s = await business();
+    const type = `channels.${s.channel_id}.type`;
+    await owner(s.profile_id, `channels.${s.channel_id}.platform`, {
+      code: "other",
+      label_raw: "Telegram",
+    });
+    await put(s.profile_id, chose(type, "my Telegram group", "social_organic"));
+    const plan = await proposeContentPlan(s.profile_id, { weeks: 2, limitLlm: limitsLlm });
+    const text = JSON.stringify(plan);
+    expect(text).toContain("my Telegram group");
+    const items = (plan.action as { detail: { items: PlannedItem[] } }).detail.items;
+    expect(items.length).toBeGreaterThan(0);
+
+    // A picked one is planned with no such line, and one near nothing isn't planned at all.
+    const picked = await business();
+    const plain = await proposeContentPlan(picked.profile_id, { weeks: 2, limitLlm: limitsLlm });
+    expect(JSON.stringify(plain)).not.toContain("nearest");
+    const none = await business();
+    await put(none.profile_id, chose(`channels.${none.channel_id}.type`, "church fairs"));
+    await owner(none.profile_id, `channels.${none.channel_id}.platform`, { code: "other" });
+    await expect(
+      proposeContentPlan(none.profile_id, { weeks: 2, limitLlm: limitsLlm }),
+    ).rejects.toThrow("church fairs");
+  });
+
+  it("shows a goal's own words, and files it only under an area of the same kind", async () => {
+    const s = await business();
+    const same = await addGoal(s.profile_id, { statement: "Be known in town" });
+    const loose = await addGoal(s.profile_id, { statement: "Win the village prize" });
+    await put(
+      s.profile_id,
+      chose(`goals.${same.goal_id}.area`, "being known", "improve_marketing"),
+    );
+    await put(
+      s.profile_id,
+      chose(`goals.${loose.goal_id}.area`, "the prize", "increase_revenue", { says: "loosely" }),
+    );
+    await put(s.profile_id, chose(`goals.${same.goal_id}.horizon`, "by Easter", "3_months"));
+    const [a, b] = await listGoals(s.profile_id);
+    expect(a).toMatchObject({
+      area: "improve_marketing",
+      area_words: "being known",
+      horizon: "by Easter",
+    });
+    expect(b).toMatchObject({ area: null, area_words: "the prize" });
+  });
+
+  it("reaches the marketing plan: the group, its rhythm, the channel, the offer and the pace", async () => {
+    const s = await business();
+    const [g] = await db
+      .insert(customerSegments)
+      .values({ profile_id: s.profile_id })
+      .returning({ id: customerSegments.id });
+    await owner(s.profile_id, `customers.${g!.id}.name`, "Regulars");
+    const before = await planInputs(s.profile_id);
+    expect(before.segments[0]?.frequency).toBeNull();
+    expect(before.offers[0]).not.toHaveProperty("sale_words");
+    expect(before).toMatchObject({ holds_back: null, markets_on_words: null, posts_now: null });
+
+    await put(s.profile_id, {
+      ...chose(`customers.${g!.id}.purchase_frequency`, "every 6 weeks", "monthly"),
+      ...chose(`offers.${s.offer_id}.lifecycle`, "stopped, last ones", "discontinued"),
+      ...chose(`channels.${s.channel_id}.platform`, "Insta reels", "tiktok"),
+      ...chose("marketing.content_frequency", "twice a week", "weekly"),
+      ...chose("goals.growth_blocker", "I'm fully booked", "no_time"),
+      ...chose("customers.type", "mostly schools"),
+    });
+    await owner(s.profile_id, "marketing.platforms", [{ code: "other", label_raw: "Nextdoor" }]);
+    const now = await planInputs(s.profile_id);
+    expect(now.segments[0]).toMatchObject({
+      text: "Regulars",
+      frequency: { value: "every 6 weeks" },
+    });
+    expect(now.offers[0]).toMatchObject({
+      lifecycle: "discontinued",
+      sale_words: "stopped, last ones",
+    });
+    expect(now.channels[0]).toMatchObject({ name: "Insta reels", platform: "instagram" });
+    expect(now.channels[0]?.near).toBeNull();
+    expect(now.typical_customer?.value).toBe("mostly schools");
+    expect(now).toMatchObject({
+      posts_now: "twice a week",
+      markets_on_words: "Nextdoor",
+      holds_back: { value: "I'm fully booked" },
+    });
+  });
+
+  it("tells every writer who buys and how it should feel, in the owner's words", async () => {
+    const s = await business();
+    await owner(s.profile_id, "customers.demographics", "busy people with old dogs");
+    await owner(s.profile_id, "marketing.brand.desired_feeling", "calm and a bit funny");
+    const told = renderVoiceCard(await buildVoiceCard(s.profile_id, limitsLlm));
+    expect(told).toContain('"busy people with old dogs"');
+    expect(told).toContain('"calm and a bit funny"');
+    expect(told).toContain(OWN_WORDS_RULE);
+    const plain = await business();
+    const card = renderVoiceCard(await buildVoiceCard(plain.profile_id, limitsLlm));
+    expect(card).not.toContain(OWN_WORDS_RULE);
   });
 });
 

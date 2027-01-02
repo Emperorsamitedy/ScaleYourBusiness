@@ -12,7 +12,9 @@
 import { eq } from "drizzle-orm";
 import { db } from "../../db";
 import { suppliers } from "../../db/schema";
+import { OTHER_CODE } from "../core/enum-value";
 import type { Money } from "../core/money";
+import { ownWordsOf } from "../core/own-words";
 import { readCurrentField } from "../profile/field-store";
 import { rowsStillNamed } from "../profile/named-rows";
 import type { SeasonWords } from "../seasons/forecast";
@@ -62,8 +64,9 @@ export async function loadSuppliers(
             .map((o) =>
               typeof o === "string" ? o : ((o as { code?: unknown } | null)?.code ?? null),
             )
-            .filter((c): c is string => typeof c === "string")
+            .filter((c): c is string => typeof c === "string" && c !== OTHER_CODE)
         : [],
+      ...(ownWordsOf(offers) === null ? {} : { supplies_words: ownWordsOf(offers)! }),
       purchase_price: moneyOf(await read("purchase_price")),
     });
   }
