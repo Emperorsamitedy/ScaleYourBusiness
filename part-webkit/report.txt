@@ -1,0 +1,84 @@
+07:32:22   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:32:22   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:32:36 signed in at http://app.localhost:3361/home 27.2
+07:32:36 has {"VideoDecoder":"function","VideoEncoder":"function","AudioDecoder":"function","AudioEncoder":"function","webgl2":true,"idb":true,"worklet":"function","ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"}
+07:32:40   console The resource http://app.localhost:3361/_next/static/chunks/%5Bturbopack%5D_browser_dev_hmr-client_hmr-client_ts_0a9zt0fm-j6d9._.js was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't prelo
+07:32:40   console The resource http://app.localhost:3361/_next/static/chunks/app_auth-v2_0l8bpnsyfz5ww.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it wasn't preloaded for nothing.
+07:32:42 open ok (3.2s) 3184
+07:32:43   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:32:44   console Failed to load resource
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:32:45   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:33:39 files ok (56.7s) {"s":56.746,"files":[["flash","ready",100,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+07:33:39   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:33:39 edit ok (0.0s) 6
+07:33:40 seek 1 247
+07:33:40   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:33:42 seek 5.5 1012
+07:33:42   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:33:42 seek 8 267
+07:33:42   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:33:43 seek 11 414
+07:33:43   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:33:55 play ok (11.8s) {"from":0,"moved":10.68,"wall":11.03,"draws_s":28,"whole_pictures_s":12.4,"with_holes":120,"draw_ms":7,"draw_ms_95":43,"gap_ms_95":80,"gap_max":296,"timeline_ms":1,"paint_ms":16}
+07:33:55 state {"players":4,"open_videos":3,"videos_made":11,"gpu_mb":[200],"js_mb":null,"sound_mb":41,"errors":[]} running
+07:33:55 saved saved
+07:34:00   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:34:00 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a second, good, -14 LUFS
+Square fits phone and computer alike.
+LinkedIn
+Feed video
+4:5, 1080p, 30 a second, good, -14 LUFS
+Most people watch without sound: the captions stay in the picture.
+Wide video
+16:9, 1080p, 30 a second, good, -14 LUFS
+For a talk or a demonstration watched on a computer.
+X
+Post
+
+07:34:00 asks ok (0.0s) {"h264":true,"h265":true,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":false,"steady-vp9":false,"hardware":true,"exact":true,"aac":true,"opus":true}
+07:34:00 can write {"h264":true,"h265":true,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":false,"steady-vp9":false,"hardware":true,"exact":true,"aac":true,"opus":true}
+07:35:33   export small {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":26.31578947368421,"loud":-13.849203853828532,"peak":191344,"codec":"H.264 high, level 3.1","heard":"AAC","took":90.623,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",361279,12]],"wall_s":93,"ram_top":2105}
+07:35:34 export ok (93.5s) /tmp/small.mp4
+07:35:34 file {"frames":360,"black":300,"black_at":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"repeated":334,"repeated_at":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"sound_after_picture_ms":{"start":null,"middle":null,"end":null},"sound_s":1.7026666666666668,"flashes":0,"loud":"I:          -9.2 LRA:         0.0 Peak:       -1.0","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 43 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr, 3","Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 41 kb/s (default)"],"mb":0.36}
+07:35:34   console Refused to apply a stylesheet because its hash, its nonce, or 'unsafe-inline' does not appear in the style-src directive of the Content Security Policy.
+07:35:34 says [["done","",""]]

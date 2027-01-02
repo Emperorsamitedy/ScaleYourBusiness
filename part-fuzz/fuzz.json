@@ -1,0 +1,453 @@
+{
+ "refused": {
+  "mark.in -> past # minut#s": [
+   2,
+   "{\"at\":-1}",
+   "past 30 minutes"
+  ],
+  "caption.make -> at b#low #: #": [
+   1,
+   "{\"text\":\"Hello\",\"over\":\"video\",\"from\":-1,\"to\":0.01,\"style\":\"type\",\"per\":0.01,\"keep\":true}",
+   "at below 0: -0.99999"
+  ],
+  "item.adjust -> past # minut#s": [
+   1,
+   "{\"at\":-1,\"dur\":0}",
+   "past 30 minutes"
+  ],
+  "join.everywhere -> past # minut#s": [
+   1,
+   "{\"type\":\"pullFocus\",\"types\":[\"gCrush\",\"additive\"],\"p\":{}}",
+   "past 30 minutes"
+  ],
+  "look.set -> past # minut#s": [
+   1,
+   "{\"look\":\"instant\",\"all\":false}",
+   "past 30 minutes"
+  ],
+  "edit.paste -> dur too short: #": [
+   1,
+   "{}",
+   "dur too short: 0"
+  ],
+  "shape.add -> past # minut#s": [
+   1,
+   "{\"shape\":\"freehand\"}",
+   "past 30 minutes"
+  ],
+  "item.replace -> som#thing #ls#: {\"tracks\":[{\"id\":\"k#\",\"nam#\":\"Captions\",\"kind\":\"t#xt\",\"h\":#,\"cap\":tru#},{\"": [
+   1,
+   "{\"id\":\"t11\",\"src\":\"b8a48e89-a479-4edc-a141-8af16ed60904\",\"in\":0.01}",
+   "something else: {\"tracks\":[{\"id\":\"k9\",\"name\":\"Captions\",\"kind\":\"text\",\"h\":26,\"cap\":true},{\"h\":26,\"id\":\"t1\",\"kind\":\"text\",\"name\":\"Words\"},{\"id\":\"k365\",\"name\":\"Over 3\",\"kind\":\"video\",\"h\":44},{\"h\":40,\"id\":\"v2\",\"kind\":\"video\",\"name\":\"Over\"},{\"h\":62,\"id\":\"v1\",\"kind\":\"video\",\"main\":true,\"name\":\"Main\"},{\"h\":36,\"id\":\"a1\",\""
+  ],
+  "graph.set -> past # minut#s": [
+   1,
+   "{\"id\":\"s13\",\"path\":\"y\",\"points\":[{\"t\":2.4274474401026964,\"v\":0.5476382058113813},{\"t\":2.2079011807218194,\"v\":1,\"kind\":\"hold\"}]}",
+   "past 30 minutes"
+  ],
+  "desk.add -> past # minut#s": [
+   1,
+   "{\"on\":\"m1\",\"type\":\"narrator\",\"p\":{}}",
+   "past 30 minutes"
+  ],
+  "grade.matchAll -> past # minut#s": [
+   1,
+   "{}",
+   "past 30 minutes"
+  ],
+  "anim.set -> past # minut#s": [
+   2,
+   "{\"when\":\"out\",\"type\":\"blowUp\",\"by\":\"x\",\"speed\":0.8604067927226424,\"order\":\"x\"}",
+   "past 30 minutes"
+  ],
+  "item.trim -> past # minut#s": [
+   1,
+   "{\"id\":\"s13\",\"side\":\"end\",\"to\":0.25524884671904147}",
+   "past 30 minutes"
+  ]
+ },
+ "undoBad": [
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"shape\":\"off\"}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":1,\"sat\":0.6069720641244203}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":-3.421087976312265,\"sat\":0.31702774623408914}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":0.01,\"sat\":0.013308935100212693}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":0.7099243237171322,\"sat\":0.3043466559611261}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"a67\",\"set\":{\"exp\":-1,\"sat\":0.9921340111177415}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"c3\",\"set\":{\"exp\":-4.748114736285061,\"sat\":0.4154335467610508}}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"step\":0.551631462527439,\"set\":{\"exp\":-3.442359381588176,\"sat\":0.44602759182453156}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"shape\":\"line\"}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"c153\",\"set\":{\"exp\":1,\"sat\":0.14564246078953147}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"a324\",\"set\":{\"exp\":-0.8502076240256429,\"sat\":0.8649485313799232}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"a324\",\"set\":{\"exp\":71.10192521940917,\"sat\":0.6280289741698653}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":0.35237486148253083,\"sat\":0.18816935969516635}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"shape\":\"line\",\"inv\":false,\"set\":{\"exp\":-2.4057410680688918,\"sat\":0.2195920490194112}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"c892\",\"set\":{\"exp\":0.01,\"sat\":0.23937209555879235}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":0.01,\"sat\":0.8370674785692245}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"a964\",\"shape\":\"box\"}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"id\":\"c5\",\"set\":{\"exp\":-1,\"sat\":0.6387699036858976}}"
+  ],
+  [
+   "grade.pick",
+   "changed the project without a step to undo",
+   "{\"id\":\"a1634\",\"step\":0.8152196574956179}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"id\":\"c1655\",\"step\":0.26485708239488304,\"set\":{\"exp\":1,\"sat\":0.5622649285942316}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":97.47985734138638,\"sat\":0.5228471586015075}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"c1793\",\"inv\":false,\"set\":{\"exp\":2.6045364688616246,\"sat\":0.8324796985834837}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"c6\",\"set\":{\"exp\":0.9404872530139983,\"sat\":0.9914905754849315}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"c2024\",\"set\":{\"exp\":0,\"sat\":0.7939979450311512}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"step\":1,\"set\":{\"exp\":0,\"sat\":0.6697475558612496}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"id\":\"c2300\",\"shape\":\"box\",\"set\":{\"exp\":4.421798236435279,\"sat\":0.7423147214576602}}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"id\":\"c2323\",\"step\":0.7575942538678646,\"set\":{\"exp\":-1,\"sat\":0.6870549248997122}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"shape\":\"ellipse\",\"set\":{\"exp\":0,\"sat\":0.3111408781260252}}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"step\":32.72944202180952,\"set\":{\"exp\":1,\"sat\":0.8367212708108127}}"
+  ],
+  [
+   "grade.window",
+   "changed the project without a step to undo",
+   "{\"inv\":true}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"c2371\",\"set\":{\"exp\":0.31702711386606097,\"sat\":0.5043696910142899}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"set\":{\"exp\":36.873432085849345,\"sat\":0.34397267340682447}}"
+  ],
+  [
+   "grade.select",
+   "changed the project without a step to undo",
+   "{\"id\":\"c2780\",\"set\":{\"exp\":-1,\"sat\":0.17714881361462176}}"
+  ],
+  [
+   "view.magnet",
+   "changed the project without a step to undo",
+   "{}"
+  ],
+  [
+   "grade.set",
+   "changed the project without a step to undo",
+   "{\"step\":1,\"set\":{\"exp\":1,\"sat\":0.10421509109437466}}"
+  ]
+ ],
+ "threw": {
+  "grade.all: This shot has no colour yet": 6,
+  "text.style: Pick some words first": 20,
+  "item.slide: It needs a shot on both sides": 18,
+  "source.part: That file isn't in the library": 5,
+  "caption.split: One word can't be cut in two": 18,
+  "item.roll: There's no shot right after it": 9,
+  "sound.clean: There is no sound in that": 5,
+  "follow.item: There's no video under it": 14,
+  "fx.set: That effect isn't on it": 11,
+  "item.freeze: Put the playhead on a clip first": 17,
+  "caption.word: There's no word 0.01": 2,
+  "fx.reset: That effect isn't on it": 14,
+  "grade.match: There's no other shot to follow": 8,
+  "fx.preset: No effects kept under that name": 18,
+  "grade.match: Put the playhead on a shot first": 8,
+  "fx.spread: There are no effects on it": 15,
+  "sound.loop: Only sounds can be repeated": 5,
+  "sound.loop: There is no sound in that": 9,
+  "text.set: This stands on its own": 20,
+  "grade.set: No colour step -3.9634789479896426": 1,
+  "sound.fades: There is no sound in that": 7,
+  "grade.pick: Put the playhead on a shot first": 6,
+  "fx.random: That effect isn't on it": 18,
+  "desk.remove: Cannot read properties of undefined (reading 'splice')": 20,
+  "clip.steady: Only a video can be steadied": 12,
+  "sound.level: There is no sound in that": 14,
+  "grade.auto: Put the playhead on a shot first": 9,
+  "sound.reset: There is no sound in that": 8,
+  "caption.word: There's no word 0.26512520224787295": 1,
+  "grade.select: Put the playhead on a shot first": 12,
+  "sound.add: No sound called c6": 1,
+  "sound.fit: There is no music on the timeline yet": 3,
+  "grade.matchAll: Put the playhead on a shot first": 6,
+  "caption.word: There's no word 0.8031615447252989": 1,
+  "caption.word: There's no word 0.7864423494320363": 1,
+  "mask.set: Cannot convert undefined or null to object": 12,
+  "mask.remove: Cannot read properties of undefined (reading 'splice')": 3,
+  "caption.join: There's no caption after it": 12,
+  "shape.style: Pick a shape first": 17,
+  "desk.set: That effect isn't there": 15,
+  "mask.add: Cannot read properties of undefined (reading 'push')": 5,
+  "text.same: Pick some words first": 13,
+  "speed.ramp: No such curve": 25,
+  "sound.silence: There is no sound in that": 11,
+  "caption.shift: There are no captions yet": 3,
+  "item.stretch: A still has no speed": 2,
+  "sound.add: No sound called s116": 1,
+  "sound.add: No sound called a132": 1,
+  "grade.off: Cannot read properties of undefined (reading 'on')": 3,
+  "grade.window: Put the playhead on a shot first": 7,
+  "item.slip: Cannot read properties of undefined (reading 'dur')": 9,
+  "grade.pick: Cannot read properties of null (reading 'nodes')": 6,
+  "caption.word: There's no word 0.08925987803377211": 1,
+  "grade.set: No colour step 0.551631462527439": 1,
+  "item.detach: This clip has no sound": 9,
+  "track.remove: That track has to stay": 3,
+  "grade.reset: Put the playhead on a shot first": 7,
+  "grade.set: No colour step 0.46833935426548123": 1,
+  "sound.add: No sound called c152": 1,
+  "sound.fit: There is no sound in that": 8,
+  "grade.step: Put the playhead on a shot first": 6,
+  "sound.add: No sound called s4": 1,
+  "grade.drop: Put the playhead on a shot first": 3,
+  "item.split: Nothing under the playhead to cut": 3,
+  "caption.word: There's no word -1": 2,
+  "sound.duck: Nothing speaks over the music": 2,
+  "anim.set: Wave in is a movement for coming in": 1,
+  "grade.matchAll: This can't be measured": 2,
+  "grade.all: Put the playhead on a shot first": 6,
+  "caption.word: There's no word 1.5282503108028322": 1,
+  "grade.off: Put the playhead on a shot first": 7,
+  "grade.auto: This can't be measured": 1,
+  "fx.everywhere: No effect called eq3": 1,
+  "caption.make: There's no video to put them on yet": 3,
+  "look.off: Put the playhead on a shot first": 9,
+  "anim.set: Delete key is a movement for going out": 1,
+  "sound.add: No sound called s398": 1,
+  "anim.set: Up behind a line is a movement for going out": 1,
+  "desk.remove: That effect isn't there": 1,
+  "caption.word: There's no word -3.9477197907399386": 1,
+  "sound.add: No sound called c7": 1,
+  "sound.toPicture: There are no transitions on the main track yet": 3,
+  "sound.add: No sound called c377": 1,
+  "mask.set: Cannot read properties of undefined (reading '0.0907161203213036')": 1,
+  "grade.set: No colour step 84.71811260096729": 1,
+  "mask.set: Cannot read properties of undefined (reading '-1')": 1,
+  "sound.loop: It already reaches that far": 4,
+  "text.set: Main is locked": 1,
+  "item.slide: Main is locked": 1,
+  "join.put: Put the playhead on a shot first": 1,
+  "item.onBeat: Main is locked": 1,
+  "sound.duck: There is no music on the timeline yet": 2,
+  "item.stretch: Main is locked": 1,
+  "caption.split: Main is locked": 1,
+  "item.overwrite: Main is locked": 1,
+  "anim.set: Turn round is a movement for coming in": 1,
+  "caption.style: There are no captions yet": 2,
+  "sound.add: No sound called s893": 1,
+  "caption.word: There's no word 33.20747211109847": 1,
+  "caption.word: There's no word 1.043758821906522": 1,
+  "caption.word: There's no word 0": 2,
+  "fx.put: No effect called bands": 1,
+  "grade.set: Put the playhead on a shot first": 9,
+  "sound.level: Pick something on the timeline first": 1,
+  "caption.word: There's no word 0.2632494764402509": 1,
+  "anim.set: Down from a line is a movement for coming in": 1,
+  "fx.put: No effect called lowcut": 1,
+  "fx.put: No effect called narrator": 1,
+  "sound.add: No sound called s13": 1,
+  "anim.set: Blink is a movement for the whole time": 1,
+  "sound.fit: Only sounds can be repeated": 2,
+  "caption.word: There's no word 0.5418594006914645": 1,
+  "anim.set: Count to the number is a movement for coming in": 1,
+  "sound.add: No sound called c5": 1,
+  "mask.set: Cannot read properties of undefined (reading '0.8086596964858472')": 1,
+  "sound.silence: No silence that long in it": 3,
+  "shape.swap: No shape called hourglass": 1,
+  "anim.set: Elastic is a movement for coming in": 1,
+  "fx.put: Over is locked": 1,
+  "sound.add: No sound called s8": 1,
+  "sound.level: There is nothing to hear in that part": 2,
+  "sound.level: Over is locked": 1,
+  "caption.word: There's no word 40.77889539767057": 1,
+  "anim.set: Fade is a movement for going out": 1,
+  "shape.swap: Over is locked": 1,
+  "caption.word: There's no word 0.7294894931837916": 1,
+  "grade.set: No colour step 0.26485708239488304": 1,
+  "shape.swap: No shape called flower": 1,
+  "fx.put: No effect called deess": 1,
+  "caption.word: There's no word -3.6631191906053573": 1,
+  "shape.swap: No shape called percent": 1,
+  "sound.add: No sound called s2011": 1,
+  "look.set: Put the playhead on a shot first": 2,
+  "mask.set: Cannot read properties of undefined (reading '0.4807868243660778')": 1,
+  "shape.swap: No shape called bolt": 1,
+  "shape.swap: No shape called strikeOut": 1,
+  "anim.set: Down behind a line is a movement for going out": 1,
+  "text.style: Pick something on the timeline first": 1,
+  "grade.set: No colour step 1": 1,
+  "grade.match: This can't be measured": 1,
+  "shape.swap: No shape called corner": 1,
+  "shape.swap: No shape called scribble": 1,
+  "grade.set: No colour step 0.7575942538678646": 1,
+  "shape.swap: No shape called arrowDots": 2,
+  "grade.set: No colour step 32.72944202180952": 1,
+  "caption.word: There's no word 39.01032856665552": 1,
+  "fx.put: No effect called tremolo": 1,
+  "sound.add: No sound called s2806": 1,
+  "sound.add: No sound called t11": 1,
+  "fx.everywhere: No effect called slap": 1
+ }
+}

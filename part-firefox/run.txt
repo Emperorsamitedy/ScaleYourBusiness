@@ -1,0 +1,90 @@
+07:29:17   console [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://app.localhost:3361/login/confirm?token=C420VTDna9OZF_hURRmFDzXFKBUqy8x3VoqgvFyJXGs" line: 0}]
+07:29:21   console [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://app.localhost:3361/login/choose" line: 0}]
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/2f6602f023305084-s.p.1m13j5pjyugba.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/387716cb80ed54b1-s.p.2ei2m2cdxhiit.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/5722f65fbf571a86-s.p.2eby0yrg01v4v.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/5ae16e032a695779-s.p.07-q_h5lq3omo.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/6aceab43e5dff2ff-s.p.3khov2ymwgkd-.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/6aff442b893b5237-s.p.3wfkzzdejku_n.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/6c34cfeb0ca835fb-s.p.0l_t24k8wfqyk.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/73c8302d2fdfe340-s.p.30xqm3yldpj47.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/7c646850b09d8fcf-s.p.0u7-sg185rihs.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/85e86a88f68a624a-s.p.357dd_6abeqge.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/9f5be66613d9c872-s.p.27korwsf9c79u.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/a036da9e181f7bda-s.p.17c61zbdzi3u-.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/c41a9a9a1b3b8889-s.p.0925xqy9a80tr.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/c6a5c2fdc12da45c-s.p.17-aodiw50953.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/d4f58379fd067fcf-s.p.02yqbch37uw2o.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/de856835c0e5a8f8-s.p.1pq8sednb4hoh.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/e3c2ed700764c530-s.p.1m3e1vmer71ef.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/eab7bda515aafe7a-s.p.1at6z4kbofh3w.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/f8319488f2e93a0a-s.p.3m15xcdnmomht.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:31   console [JavaScript Warning: "The resource at “http://app.localhost:3361/_next/static/media/ff88af711673de4c-s.p.1h7k3aqd68qji.woff2” preloaded with link preload was not used within a few seconds. Make sure all attributes of the preload tag are set correctly." {file: 
+07:29:35   console [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://app.localhost:3361/home" line: 0}]
+07:29:40 signed in at http://app.localhost:3361/home 162.0.1
+07:29:40 has {"VideoDecoder":"function","VideoEncoder":"function","AudioDecoder":"function","AudioEncoder":"function","webgl2":true,"idb":true,"worklet":"function","ua":"Mozilla/5.0 (X11; Linux x86_64; rv:162.0) Gecko/20100101 Firefox/162.0"}
+07:29:43   console [JavaScript Warning: "The execution of microtasks on this page was reordered to avoid unsafe execution." {file: "http://app.localhost:3361/studio" line: 0}]
+07:29:49 open ok (4.9s) 4871
+07:34:50   files not all ready waited 300000 ms for media.length>=6 && media.every(m=>m.refused||m.lost||(m.sta
+07:34:52 files ok (301.6s) {"s":301.636,"files":[["flash","ready",100,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["tall1","issued",0,null,null,"","Not here yet. It's being sent from another device"],["wide1","issued",0,null,null,"","Not here yet. It's being sent from another device"]]}
+07:34:52 edit ok (0.0s) 6
+07:34:52 seek 1 264
+07:34:54 seek 5.5 1231
+07:34:55 seek 8 370
+07:34:55 seek 11 261
+07:35:08 play ok (11.8s) {"from":0,"moved":10.42,"wall":11,"draws_s":40.1,"whole_pictures_s":16.7,"with_holes":138,"draw_ms":0,"draw_ms_95":2,"gap_ms_95":63,"gap_max":218,"timeline_ms":3,"paint_ms":17}
+07:35:08 state {"players":4,"open_videos":3,"videos_made":11,"gpu_mb":[212],"js_mb":null,"sound_mb":37,"errors":[]} suspended
+07:35:08 saved saved
+07:35:16 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a second, good, -14 LUFS
+Square fits phone and computer alike.
+LinkedIn
+Feed video
+4:5, 1080p, 30 a second, good, -14 LUFS
+Most people watch without sound: the captions stay in the picture.
+Wide video
+16:9, 1080p, 30 a second, good, -14 LUFS
+For a talk or a demonstration watched on a computer.
+X
+Post
+
+07:35:18 asks ok (1.9s) {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":true,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+07:35:18 can write {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":true,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+07:38:28   export small {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":9.419152276295133,"loud":-14.166684717176675,"peak":33836464,"codec":"H.264 high, level 3.1","heard":"Opus","took":183.28,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",9767422,12]],"wall_s":190,"ram_top":2552}
+07:38:29 export ok (191.1s) /tmp/small.mp4
+07:38:32 file {"frames":360,"black":0,"black_at":[],"repeated":29,"repeated_at":[302,303,306,307,310,311,314,315,318,319,322,323,326,327,330,331,334,335,338,339],"sound_after_picture_ms":{"start":{"n":5,"from":0,"to":0},"middle":null,"end":null},"sound_s":12.0135,"flashes":8,"loud":"I:         -14.2 LRA:         8.0 Peak:       -1.0","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 6314 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr,","Stream #0:1[0x2](und): Audio: opus (Opus / 0x7375704F), 48000 Hz, stereo, fltp, 189 kb/s (default)"],"mb":9.77}
+07:38:39 says [["done","",""]]

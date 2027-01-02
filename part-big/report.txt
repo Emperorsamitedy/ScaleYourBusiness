@@ -1,0 +1,50 @@
+07:30:46   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:30:46   console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+07:31:07 signed in at http://app.localhost:3361/home 159.0.8154.58
+07:31:11   console [.WebGL-0x1624046dde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:31:11   console [.WebGL-0x1624046dde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:31:11   console [.WebGL-0x1624046dde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+07:31:13   console [.WebGL-0x1624046dde00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+07:31:13 empty opens in 3561 ms {"all":1433,"page":382,"graphics":201}
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:17   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:31:18   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:13   files not all ready waited 900000 ms for media.length>=18 && media.every(m=>m.refused||m.lost||(m.st
+07:46:15 18 files in ok (901.7s) {"s":901.657,"files":[["bars","ready",12,720,576,"",""],["tri","ready",12,1080,1920,"",""],["cell","ready",12,1080,1920,"",""],["four5","ready",12,1080,1350,"",""],["wide60","ready",10,1920,1080,"",""],["long2","ready",170,720,1280,"",""],["long1","ready",178,1280,720,"",""],["life","ready",12,1080,1920,"",""],["odd2","ready",12,1084,1080,"",""],["odd1","ready",12,854,476,"",""],["silent","ready",12,1080,1920,"",""],["tall60","ready",12,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["flash","ready",100,1080,1920,"",""],["tall1","issued",0,null,null,"","Not here yet. It's being sent from another device"]]}
+07:46:15 with files {"all":1803,"page":573,"graphics":211} {"players":0,"open_videos":0,"videos_made":32,"gpu_mb":[0],"js_mb":113,"sound_mb":103,"errors":[]}
+07:46:15 big project ok (0.7s) {"items":135,"tracks":7,"length":90,"bad":[],"bytes":120970}
+07:46:15   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:16   console Failed to load resource: the server responded with a status of 409 (Conflict)
+07:46:22 built {"all":1934,"page":682,"graphics":230} {"players":1,"open_videos":1,"videos_made":33,"gpu_mb":[9],"js_mb":120,"sound_mb":107,"errors":[]}
+07:46:33 open it ok (11.1s) {"ready_ms":562,"first_picture_ms_after":1149,"empty":{"all":1790,"page":585,"graphics":184},"ram":{"all":2032,"page":798,"graphics":207},"els":{"players":72,"open_videos":68,"videos_made":84,"gpu_mb":[3],"js_mb":25,"sound_mb":32,"errors":[]}}
+07:46:42 seek 30 places ok (9.7s) {"median":141,"p90":422,"max":569,"all":[118,158,141,569,377,160,146,129,195,191,387,130,422,46,68,128,108,71,76,84,304,284,131,124,99,556,111,387,100,191]}
+07:46:59 play ok (16.2s) {"from":0,"moved":14.95,"wall":15.3,"draws_s":9.2,"whole_pictures_s":7.6,"with_holes":13,"draw_ms":6.4,"draw_ms_95":16.9,"gap_ms_95":256.4,"gap_max":418.5,"timeline_ms":2,"paint_ms":4.8}
+07:47:15 play ok (16.2s) {"from":30,"moved":15.15,"wall":15.25,"draws_s":17.1,"whole_pictures_s":16.6,"with_holes":5,"draw_ms":6.3,"draw_ms_95":14.7,"gap_ms_95":93.2,"gap_max":392.2,"timeline_ms":1.7,"paint_ms":11.3}
+07:47:31 play ok (15.9s) {"from":62,"moved":14.97,"wall":15.07,"draws_s":13.1,"whole_pictures_s":12.5,"with_holes":7,"draw_ms":6.6,"draw_ms_95":18.8,"gap_ms_95":165.3,"gap_max":314.5,"timeline_ms":1.6,"paint_ms":5.7}
+07:47:31 after playing {"all":3138,"page":1705,"graphics":391} {"players":72,"open_videos":68,"videos_made":84,"gpu_mb":[132],"js_mb":102,"sound_mb":210,"errors":[]}
+07:47:36 drag on the timeline ok (5.0s) {"moves":57,"lag_ms_median":21,"lag_ms_95":23,"moved":2.9719480519480506}
+07:47:48 trim on the main track ok (11.7s) {"shorter":0.7333333333333325,"timeline_ms":1.1,"paint_ms":11.1}
+07:48:36 open and close 5 projects ok (46.9s) [[875,3774,2952],[626,3865,2956],[581,3810,2955],[1023,3799,2945],[743,3842,2944]]
