@@ -1,0 +1,5 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/content/footage.test.ts(70,3): error TS2305: Module '"./media-item"' has no exported member 'recordMediaLabel'.

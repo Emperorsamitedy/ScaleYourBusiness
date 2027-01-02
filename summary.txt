@@ -1,0 +1,81 @@
+a005404e50b98ddd85ee04995fd7d4bcb5113fe5
+ok format
+ok lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  4 failed | 1 passed (5)
+      Tests  6 failed | 40 passed | 4 skipped (50)
+=== tests
+109: ❯ lib/content/footage.test.ts (22 tests | 2 failed | 4 skipped) 1883ms
+132: ❯ lib/clips/rules.test.ts (20 tests | 1 failed) 172ms
+193: ❯ lib/content/ai-clip-approval.test.ts (3 tests | 2 failed) 665ms
+221: ❯ lib/clips/finish-place.test.ts (2 tests | 1 failed) 473ms
+227: FAIL  lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+228:AssertionError: expected { media: { …(6) }, …(2) } to match object { Object (item) }
+231:- Expected
+232:+ Received
+235:-   "item": {
+236:-     "channel_id": "account:instagram",
+237:+   "ai_generated": false,
+238:+   "clip_project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",
+239:+   "media": {
+240:+     "detail": {
+241:+       "ai": false,
+242:+       "clips": 0,
+243:+       "finish_id": "3b701a74-f463-4f6a-83a1-41fb46edacff",
+244:+       "kind": "edited",
+245:+       "metrics": {
+246:+         "bytes": 64,
+247:+         "duration_ms": 45,
+248:+         "output_s": 4,
+249:+       },
+250:+       "project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",
+251:+     },
+252:+     "is_ai_generated": false,
+253:+     "label": "Edited with AI assistance.",
+254:+     "origin": "footage",
+255:+     "placed_at": "2027-01-02T11:34:47.063Z",
+256:+     "source_item_id": "be043ee4-4ade-44f8-978e-fcab56e6836e",
+260: ❯ lib/clips/finish-place.test.ts:93:27
+270: FAIL  lib/clips/rules.test.ts > what a photo says about itself > whether a machine made it, wherever in a large file it says so
+271:AssertionError: 4194295: expected false to be true // Object.is equality
+273:- Expected
+274:+ Received
+276:- true
+277:+ false
+279: ❯ lib/clips/rules.test.ts:250:44
+289: FAIL  lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+290:Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)
+292: ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+293: ❯ lib/proposals/service.ts:438:9
+300: ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18
+301: ❯ lib/content/ai-clip-approval.test.ts:83:5
+304: ❯ node_modules/pg/lib/client.js:694:17
+305: ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+306: ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+307: ❯ lib/proposals/service.ts:438:9
+308: ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22
+309: ❯ lib/content/ai-clip-approval.test.ts:83:5
+312:Serialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: 
+315: FAIL  lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+316:Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)
+318: ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+319: ❯ lib/proposals/service.ts:438:9
+326: ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18
+327: ❯ lib/content/ai-clip-approval.test.ts:83:5
+330: ❯ node_modules/pg/lib/client.js:694:17
+331: ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+332: ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+333: ❯ lib/proposals/service.ts:438:9
+334: ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22
+335: ❯ lib/content/ai-clip-approval.test.ts:83:5
+338:Serialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: 
+341: FAIL  lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+342:TypeError: recordMediaLabel is not a function
+343: ❯ lib/content/footage.test.ts:870:11
+353: FAIL  lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+354:AssertionError: expected false to be true // Object.is equality
+356:- Expected
+=== types
+5:lib/content/footage.test.ts(70,3): error TS2305: Module '"./media-item"' has no exported member 'recordMediaLabel'.

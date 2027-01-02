@@ -1,0 +1,389 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > grants one server-chosen pathname for the owner's shot list, typed and capped
+{"event":"execution_connected","account_id":"0f8840ec-22a6-4d77-bc25-00c366d4e145","provider":"meta_publish","connection_id":"384cddf8-276d-4bcf-85a1-b01ae996d388"}
+
+stdout | lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > grants one server-chosen pathname for the owner's shot list, typed and capped
+{"event":"execution_connected","account_id":"d86790e4-e9b4-4b9f-87bc-7e20449b26a7","provider":"meta_publish","connection_id":"50698b89-dfd7-4f80-8187-1c0ffa6432d5"}
+
+stdout | lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > stops at the clip count
+{"event":"execution_connected","account_id":"e4b5104e-edb8-4087-a2d6-0785ec99b16b","provider":"meta_publish","connection_id":"f2aa5e0b-7e13-4d30-b097-b8047cf68b98"}
+
+stdout | lib/content/footage.test.ts > P3-52 — the upload grant (production: straight to Blob) > believes an upload only from the store's own answer
+{"event":"execution_connected","account_id":"3e6fddcc-8f31-4bb1-8fdb-968a2e8bcc8a","provider":"meta_publish","connection_id":"c12cccb4-602e-42c3-9dd6-7647ad0d23bb"}
+
+stdout | lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > refuses bytes that aren't video, whatever the name, and keeps the rest
+{"event":"execution_connected","account_id":"d243403b-64d8-4973-bc9c-50bdf9a09308","provider":"meta_publish","connection_id":"82fde819-c514-471d-b023-f16defc8ef4b"}
+
+stdout | lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > a cut needs clips and a caption, and only one runs at a time
+{"event":"execution_connected","account_id":"63411f73-3da1-4172-9185-f7e7956e687a","provider":"meta_publish","connection_id":"82ec53d8-58e9-47b7-a6b5-bfeca40d1c69"}
+
+stdout | lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > without FFmpeg the cut waits — no attempt spent, the sentence says why
+{"event":"execution_connected","account_id":"9e023074-e7a0-4de1-8b99-b48a2c01ca91","provider":"meta_publish","connection_id":"954ca1b1-d786-4b58-a11a-18907ede2d04"}
+
+stdout | lib/content/footage.test.ts > P3-52 — through the route, to the local store (development) > without FFmpeg the cut waits — no attempt spent, the sentence says why
+{"event":"footage_render_waiting","account_id":"9e023074-e7a0-4de1-8b99-b48a2c01ca91","render_id":"18c4358e-d978-4ba1-9934-8646a5aac2ec"}
+
+stdout | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an ffconcat list named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"af560e25-cdc4-4aad-82f5-260f2d4c10f3","provider":"meta_publish","connection_id":"e7baf48f-44f8-46c0-92fc-992df1035b17"}
+
+stderr | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an ffconcat list named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"af560e25-cdc4-4aad-82f5-260f2d4c10f3","render_id":"69b7c0e1-5618-45f0-9345-8ddd6066e34e","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an HLS playlist named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"b8830f05-50ed-476d-be3b-b472e592ccc2","provider":"meta_publish","connection_id":"a84cbed3-0f3e-4900-aeb4-6ffb78ff071c"}
+
+stderr | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an HLS playlist named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"b8830f05-50ed-476d-be3b-b472e592ccc2","render_id":"3164cf4c-ec6b-4467-bbe3-ac0dfd481095","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > a web page named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"1aaaae87-4cd1-48d9-b6f6-71811aa9a690","provider":"meta_publish","connection_id":"316afff2-fcfc-40d1-b38a-8951f6ec68d3"}
+
+stderr | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > a web page named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"1aaaae87-4cd1-48d9-b6f6-71811aa9a690","render_id":"ebf502c9-0821-4df4-b4e4-f48f00759c32","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an almost empty file named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"11932108-0890-4c87-8740-6de8afd433e1","provider":"meta_publish","connection_id":"1779dc95-67e9-48f8-a36f-1cc161802ff8"}
+
+stderr | lib/content/footage.test.ts > A clip is looked at before FFmpeg opens it > an almost empty file named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"11932108-0890-4c87-8740-6de8afd433e1","render_id":"7f2830d6-fa03-463f-988c-dd2a029be400","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/footage.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"execution_connected","account_id":"ac441af8-2c08-48ba-983b-388681e73238","provider":"meta_publish","connection_id":"71462691-e423-498a-9eac-0fab251b4c04"}
+
+stdout | lib/content/footage.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"content_media_attached","profile_id":"906780d1-978e-44f7-bac0-dfd6c8ecefdc","item_id":"976f1cfd-9752-4866-991f-fc166ee51f62","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/footage.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"content_media_placed","profile_id":"906780d1-978e-44f7-bac0-dfd6c8ecefdc","item_id":"976f1cfd-9752-4866-991f-fc166ee51f62","source_item_id":"6ef43d33-58b6-4d2c-aef1-38a73fd56865","origin":"generated_video","created":true}
+
+stdout | lib/content/footage.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"execution_connected","account_id":"4dad45ea-f78b-40c0-b2e9-a16a0320e4bf","provider":"meta_publish","connection_id":"64271a2b-4443-4beb-aab5-e3cfcb9b7b14"}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"execution_connected","account_id":"54448950-1922-4577-ad42-43851ac558a3","provider":"meta_publish","connection_id":"e1d470b7-d06a-4a97-a7fc-36d5dc544f7a"}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_attached","profile_id":"851a7f1c-d1ec-4f2a-beb9-bbc517d29325","item_id":"2b9653f6-e483-4f89-a873-8a13accf256c","store":"memory","content_type":"image/jpeg","bytes":9}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_placed","profile_id":"851a7f1c-d1ec-4f2a-beb9-bbc517d29325","item_id":"2b9653f6-e483-4f89-a873-8a13accf256c","source_item_id":"f8186c01-a22b-4ad8-bda0-bebd06266bbb","origin":"generated_image","created":true}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_attached","profile_id":"851a7f1c-d1ec-4f2a-beb9-bbc517d29325","item_id":"706d44cd-0af0-49e0-9446-a3545e979eb1","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_placed","profile_id":"851a7f1c-d1ec-4f2a-beb9-bbc517d29325","item_id":"706d44cd-0af0-49e0-9446-a3545e979eb1","source_item_id":"f8186c01-a22b-4ad8-bda0-bebd06266bbb","origin":"footage","created":true}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+{"event":"execution_connected","account_id":"c46b9f58-356b-4bd9-987c-86e72175de7e","provider":"meta_publish","connection_id":"7ac0b32e-ec2e-4154-b52e-5186635fdb5c"}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+{"event":"content_media_attached","profile_id":"69527e43-1a87-4e90-98db-7b5792f4b1af","item_id":"217b22c6-358a-42b2-b792-40ed4c7cbd0a","store":"memory","content_type":"image/jpeg","bytes":9}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+{"event":"content_media_placed","profile_id":"69527e43-1a87-4e90-98db-7b5792f4b1af","item_id":"217b22c6-358a-42b2-b792-40ed4c7cbd0a","source_item_id":"d0c7dcc8-a450-4db2-af37-cf28986b6529","origin":"generated_image","created":true}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+{"event":"content_media_attached","profile_id":"69527e43-1a87-4e90-98db-7b5792f4b1af","item_id":"b42730b1-6f50-4635-9219-9e734c7e357b","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+{"event":"content_media_placed","profile_id":"69527e43-1a87-4e90-98db-7b5792f4b1af","item_id":"b42730b1-6f50-4635-9219-9e734c7e357b","source_item_id":"d0c7dcc8-a450-4db2-af37-cf28986b6529","origin":"edited_ai","created":true}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"execution_connected","account_id":"edb3869e-e090-43ab-b908-a4c83e13d2b7","provider":"meta_publish","connection_id":"b11647c2-828e-4a53-9671-28ccb9493bde"}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_attached","profile_id":"50510a76-1901-42d6-90bb-7dc87b06e9e3","item_id":"e1dea5bb-d20e-4f5e-a718-f6340242becb","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_placed","profile_id":"50510a76-1901-42d6-90bb-7dc87b06e9e3","item_id":"e1dea5bb-d20e-4f5e-a718-f6340242becb","source_item_id":"02d099ae-7537-4628-a483-f4ea2787e557","origin":"generated_image","created":true}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_attached","profile_id":"50510a76-1901-42d6-90bb-7dc87b06e9e3","item_id":"e1dea5bb-d20e-4f5e-a718-f6340242becb","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/footage.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_placed","profile_id":"50510a76-1901-42d6-90bb-7dc87b06e9e3","item_id":"e1dea5bb-d20e-4f5e-a718-f6340242becb","source_item_id":"02d099ae-7537-4628-a483-f4ea2787e557","origin":"footage","created":false}
+
+ ❯ lib/content/footage.test.ts (22 tests | 2 failed | 4 skipped) 1883ms
+     ✓ cuts every clip from its start, at most its share of a minute, and refuses under 3 s 9ms
+     ✓ knows a video container by its bytes, not its name, and cleans the file's name 1ms
+     ✓ grants one server-chosen pathname for the owner's shot list, typed and capped  307ms
+     ✓ stops at the clip count 78ms
+     ✓ believes an upload only from the store's own answer 49ms
+     ✓ refuses bytes that aren't video, whatever the name, and keeps the rest 41ms
+     ✓ a cut needs clips and a caption, and only one runs at a time 63ms
+     ✓ without FFmpeg the cut waits — no attempt spent, the sentence says why 91ms
+     ✓ an ffconcat list named .mov fails by name, without retrying 96ms
+     ✓ an HLS playlist named .mov fails by name, without retrying 115ms
+     ✓ a web page named .mov fails by name, without retrying 70ms
+     ✓ an almost empty file named .mov fails by name, without retrying 83ms
+     ✓ cuts in the owner's order, and only in an exact reordering of the uploaded clips 0ms
+     ✓ with nothing typed, the brief's own line is what gets burned in and its caption goes under it 172ms
+     ✓ a brief from before captions gives its hook line, and a list with no shots has no sheet 1ms
+     ↓ two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released
+     ↓ says so when AI made a clip: by the clip's own mark, or because the person said it
+     ↓ the place, phone, date and owner in a clip reach neither the video, the records nor the log
+     ↓ footage that can't be read fails by name, without retrying
+     × an approved generated version is never published once footage for it exists 175ms
+     × an approved generated version is never published once their own video for it exists, with an AI-made part 142ms
+     ✓ footage replaces generated media IN PLACE on a draft, and the label stops saying generated 142ms
+ ❯ lib/clips/rules.test.ts (20 tests | 1 failed) 172ms
+     ✓ knows a file by its type, and by its name only when the browser says nothing 2ms
+     ✓ refuses everything else, whatever it is called 0ms
+     ✓ opens each type with its own reader, and only from the disk 1ms
+     ✓ keeps the whole store under the plan's gigabyte unless it is raised 0ms
+     ✓ stops at 70% of the store's month, by its uploads or by what it sent out 0ms
+     ✓ counts a file as its parts, sized as the editor and the store make them 0ms
+     ✓ names the same number of saves and kept versions as are kept 0ms
+     ✓ is upright, never bigger than it came, and even 1ms
+     ✓ takes the sound it knows, past the one it doesn't 0ms
+     ✓ squares pixels that aren't, and sees bright film 0ms
+     ✓ takes HD film that doesn't name its colours for BT.709, and leaves the rest to the file 0ms
+     ✓ says why it can't 0ms
+     ✓ its size and its turn 0ms
+     ✓ nothing, when it isn't the type it was sent as, or is cut off 0ms
+     ✓ loses its notes and keeps its picture 1ms
+     ✓ whether a machine made it 0ms
+     × whether a machine made it, wherever in a large file it says so 158ms
+     ✓ runs no script but ours, and talks to us and the file store alone 1ms
+     ✓ may ask for the camera and the screen there, and nowhere else 0ms
+     ✓ comes after the rule for every page, so that it wins 1ms
+stdout | lib/content/old-label.test.ts
+{"event":"execution_connected","account_id":"c6b7f71f-7985-45d4-8076-50e3e308f940","provider":"instagram_service","connection_id":"5baf8b2d-da89-447b-9eea-eb6d55c917f2"}
+
+ ✓ lib/content/old-label.test.ts (3 tests) 295ms
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"execution_connected","account_id":"fd41256b-9c3d-4ec9-9d31-3e9001ae12c9","provider":"instagram_service","connection_id":"a24c03bf-905d-4fb4-a08f-195c257f91af"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"content_media_attached","profile_id":"67612aa5-c0b7-40c7-83a4-1821aee8bf01","item_id":"50e21c4f-0225-442f-95ba-a2c45f33b73c","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"content_media_placed","profile_id":"67612aa5-c0b7-40c7-83a4-1821aee8bf01","item_id":"50e21c4f-0225-442f-95ba-a2c45f33b73c","source_item_id":"97ec6f40-ef20-4af8-aa9f-af7a65250a81","origin":"edited_ai","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+{"event":"footage_rendered","account_id":"fd41256b-9c3d-4ec9-9d31-3e9001ae12c9","render_id":"29cd106d-b3f7-4b86-9fe7-eeb81df1a3d7","item_id":"50e21c4f-0225-442f-95ba-a2c45f33b73c","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"execution_connected","account_id":"220c5cbf-407b-4883-b223-291fbcc7bbad","provider":"instagram_service","connection_id":"7b1e8569-1e1b-4724-b846-f3ea999fef7a"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"content_media_attached","profile_id":"e1d323c7-092b-440e-9b18-e34499a8dea9","item_id":"e7de35ec-61c3-49d0-944d-6a07c9d3adb5","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"content_media_placed","profile_id":"e1d323c7-092b-440e-9b18-e34499a8dea9","item_id":"e7de35ec-61c3-49d0-944d-6a07c9d3adb5","source_item_id":"33647671-51dc-4439-a3cf-738aab890618","origin":"edited_ai","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+{"event":"footage_rendered","account_id":"220c5cbf-407b-4883-b223-291fbcc7bbad","render_id":"a5fa7cba-5bd7-40aa-9777-e737d6a42e0d","item_id":"e7de35ec-61c3-49d0-944d-6a07c9d3adb5","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"execution_connected","account_id":"99fe002a-a138-4906-bbc1-3652ce655294","provider":"instagram_service","connection_id":"07ef88dd-ef6b-4665-bd04-aecee05a7434"}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"content_media_attached","profile_id":"794fbca7-9a2d-4f6c-9720-afd51efdb9cc","item_id":"bd4bfa4f-8ba0-43e3-9eac-28e4ca29bc2f","store":"memory","content_type":"video/mp4","bytes":12}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"content_media_placed","profile_id":"794fbca7-9a2d-4f6c-9720-afd51efdb9cc","item_id":"bd4bfa4f-8ba0-43e3-9eac-28e4ca29bc2f","source_item_id":"0bfb0dc4-d857-4305-9416-1d55b4812f2b","origin":"footage","created":true}
+
+stdout | lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > one without needs no record
+{"event":"footage_rendered","account_id":"99fe002a-a138-4906-bbc1-3652ce655294","render_id":"b05c1b69-8dfb-4f7b-804f-cedda2b19cde","item_id":"bd4bfa4f-8ba0-43e3-9eac-28e4ca29bc2f","duration_ms":1,"bytes":12,"output_s":4,"segments":1}
+
+ ❯ lib/content/ai-clip-approval.test.ts (3 tests | 2 failed) 665ms
+     × because the person said so, can be approved 301ms
+     × by the clip's own mark, can be approved 133ms
+     ✓ one without needs no record 116ms
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"execution_connected","account_id":"60ccb6ff-4b40-434b-a920-d7bc172f033c","provider":"instagram_service","connection_id":"5ab06832-9739-4b20-8894-99f800f2279c"}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"content_media_attached","profile_id":"18de4bb2-4a1c-4844-a69d-68443b95d384","item_id":"be043ee4-4ade-44f8-978e-fcab56e6836e","store":"memory","content_type":"video/mp4","bytes":64}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"content_media_placed","profile_id":"18de4bb2-4a1c-4844-a69d-68443b95d384","item_id":"be043ee4-4ade-44f8-978e-fcab56e6836e","source_item_id":"be043ee4-4ade-44f8-978e-fcab56e6836e","origin":"footage","created":false}
+
+stdout | lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+{"event":"clip_finish_placed","profile_id":"18de4bb2-4a1c-4844-a69d-68443b95d384","project_id":"f580e995-f6e6-4400-8986-3fb93d08e6f3","item_id":"be043ee4-4ade-44f8-978e-fcab56e6836e","new_draft":true,"ai":false,"seconds":4,"bytes":64,"duration_ms":89}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"execution_connected","account_id":"f11e450e-b796-4c7e-808c-bd3edde9cab4","provider":"instagram_service","connection_id":"201b688e-6d40-4e3a-85d2-9783349b9a06"}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"content_media_attached","profile_id":"b7407a82-084c-4bec-8fbb-9ef2d763a552","item_id":"a35e1448-0200-45ff-84c7-3fc608781725","store":"memory","content_type":"video/mp4","bytes":64}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"content_media_placed","profile_id":"b7407a82-084c-4bec-8fbb-9ef2d763a552","item_id":"a35e1448-0200-45ff-84c7-3fc608781725","source_item_id":"a35e1448-0200-45ff-84c7-3fc608781725","origin":"footage","created":false}
+
+stdout | lib/clips/finish-place.test.ts > is kept, also when the owner's rules can't be read at that moment
+{"event":"clip_finish_placed","profile_id":"b7407a82-084c-4bec-8fbb-9ef2d763a552","project_id":"3e155305-ff2a-4aa6-9a45-2fa26d0fffd4","item_id":"a35e1448-0200-45ff-84c7-3fc608781725","new_draft":true,"ai":false,"seconds":4,"bytes":64,"duration_ms":47}
+
+ ❯ lib/clips/finish-place.test.ts (2 tests | 1 failed) 473ms
+   × is a draft for the connected account, and can be posted there once it has a day 203ms
+   ✓ is kept, also when the owner's rules can't be read at that moment 131ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/clips/finish-place.test.ts > is a draft for the connected account, and can be posted there once it has a day
+AssertionError: expected { media: { …(6) }, …(2) } to match object { Object (item) }
+(9 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "item": {
+-     "channel_id": "account:instagram",
++   "ai_generated": false,
++   "clip_project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",
++   "media": {
++     "detail": {
++       "ai": false,
++       "clips": 0,
++       "finish_id": "3b701a74-f463-4f6a-83a1-41fb46edacff",
++       "kind": "edited",
++       "metrics": {
++         "bytes": 64,
++         "duration_ms": 45,
++         "output_s": 4,
++       },
++       "project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",
++     },
++     "is_ai_generated": false,
++     "label": "Edited with AI assistance.",
++     "origin": "footage",
++     "placed_at": "2027-01-02T11:34:47.063Z",
++     "source_item_id": "be043ee4-4ade-44f8-978e-fcab56e6836e",
+    },
+  }
+
+ ❯ lib/clips/finish-place.test.ts:93:27
+     91|   const b = await webShop();
+     92|   const item = await finished(b);
+     93|   expect(item.provenance).toMatchObject({ item: { channel_id: "account…
+       |                           ^
+     94|   await db
+     95|     .update(contentItems)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  lib/clips/rules.test.ts > what a photo says about itself > whether a machine made it, wherever in a large file it says so
+AssertionError: 4194295: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/clips/rules.test.ts:250:44
+    248|       // At both ends, in the middle, and across the border of two pie…
+    249|       for (const at of [0, 4 * MB - 9, 6 * MB, 8 * MB - 9, 13 * MB - m…
+    250|         expect(await says(at), String(at)).toBe(true);
+       |                                            ^
+    251|       }
+    252|       writeFileSync(file, "");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so, can be approved
+Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)
+params: queued,7d80fa7405aa8d6280c0a7d9e8ddd1d78399ef223e6d3e2b9c458312268490e7,50e21c4f-0225-442f-95ba-a2c45f33b73c,907538b4-0c5b-48c6-8306-e1c6c3c62fcd,drafted
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+ ❯ lib/proposals/service.ts:438:9
+    436|           );
+    437|         }
+    438|         await tx
+       |         ^
+    439|           .update(contentItems)
+    440|           .set({ status: "queued", publish_approved_sha256: contentSha…
+ ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18
+ ❯ lib/content/ai-clip-approval.test.ts:83:5
+
+Caused by: error: a generated asset is published only with its labelling record
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+ ❯ lib/proposals/service.ts:438:9
+ ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22
+ ❯ lib/content/ai-clip-approval.test.ts:83:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark, can be approved
+Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)
+params: queued,05849fe50303df4478628bed472db070f3bb8dc7b99ad5c2a054caec9d1cd35a,e7de35ec-61c3-49d0-944d-6a07c9d3adb5,d09351a3-4ac4-4252-a2da-819e20485708,drafted
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10
+ ❯ lib/proposals/service.ts:438:9
+    436|           );
+    437|         }
+    438|         await tx
+       |         ^
+    439|           .update(contentItems)
+    440|           .set({ status: "queued", publish_approved_sha256: contentSha…
+ ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18
+ ❯ lib/content/ai-clip-approval.test.ts:83:5
+
+Caused by: error: a generated asset is published only with its labelling record
+ ❯ node_modules/pg/lib/client.js:694:17
+ ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20
+ ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16
+ ❯ lib/proposals/service.ts:438:9
+ ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22
+ ❯ lib/content/ai-clip-approval.test.ts:83:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+TypeError: recordMediaLabel is not a function
+ ❯ lib/content/footage.test.ts:870:11
+    868|
+    869|     // A newer one of their own never stops one of their own that is a…
+    870|     await recordMediaLabel(footage.item, new Date());
+       |           ^
+    871|     await db
+    872|       .update(contentItems)
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists, with an AI-made part
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/content/footage.test.ts:856:55
+    854|     });
+    855|     expect(footage.created).toBe(true); // the approved one is left as…
+    856|     expect(await supersededByFootage(generated.item)).toBe(true);
+       |                                                       ^
+    857|     expect(await supersededByFootage(footage.item)).toBe(false);
+    858|     expect(await hasFootageFor(b.profile_id, sl.id)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  4 failed | 1 passed (5)
+      Tests  6 failed | 40 passed | 4 skipped (50)
+   Start at  11:34:29
+   Duration  17.57s (transform 6.25s, setup 0ms, import 13.33s, tests 3.49s, environment 0ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/finish-place.test.ts,title=lib/clips/finish-place.test.ts > is a draft for the connected account%2C and can be posted there once it has a day,line=93,column=27::AssertionError: expected { media: { …(6) }, …(2) } to match object { Object (item) }%0A(9 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "item": {%0A-     "channel_id": "account:instagram",%0A+   "ai_generated": false,%0A+   "clip_project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",%0A+   "media": {%0A+     "detail": {%0A+       "ai": false,%0A+       "clips": 0,%0A+       "finish_id": "3b701a74-f463-4f6a-83a1-41fb46edacff",%0A+       "kind": "edited",%0A+       "metrics": {%0A+         "bytes": 64,%0A+         "duration_ms": 45,%0A+         "output_s": 4,%0A+       },%0A+       "project_id": "f580e995-f6e6-4400-8986-3fb93d08e6f3",%0A+     },%0A+     "is_ai_generated": false,%0A+     "label": "Edited with AI assistance.",%0A+     "origin": "footage",%0A+     "placed_at": "2027-01-02T11:34:47.063Z",%0A+     "source_item_id": "be043ee4-4ade-44f8-978e-fcab56e6836e",%0A    },%0A  }%0A%0A ❯ lib/clips/finish-place.test.ts:93:27%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/rules.test.ts,title=lib/clips/rules.test.ts > what a photo says about itself > whether a machine made it%2C wherever in a large file it says so,line=250,column=44::AssertionError: 4194295: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/clips/rules.test.ts:250:44%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/service.ts,title=lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > because the person said so%2C can be approved,line=438,column=9::Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)%0Aparams: queued,7d80fa7405aa8d6280c0a7d9e8ddd1d78399ef223e6d3e2b9c458312268490e7,50e21c4f-0225-442f-95ba-a2c45f33b73c,907538b4-0c5b-48c6-8306-e1c6c3c62fcd,drafted%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10%0A ❯ lib/proposals/service.ts:438:9%0A ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18%0A ❯ lib/content/ai-clip-approval.test.ts:83:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { query: 'update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)', params: [ 'queued', '7d80fa7405aa8d6280c0a7d9e8ddd1d78399ef223e6d3e2b9c458312268490e7', '50e21c4f-0225-442f-95ba-a2c45f33b73c', '907538b4-0c5b-48c6-8306-e1c6c3c62fcd', 'drafted' ] }%0ACaused by: Caused by: error: a generated asset is published only with its labelling record%0A ❯ node_modules/pg/lib/client.js:694:17%0A ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16%0A ❯ lib/proposals/service.ts:438:9%0A ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22%0A ❯ lib/content/ai-clip-approval.test.ts:83:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/service.ts,title=lib/content/ai-clip-approval.test.ts > a cut with a clip that AI made > by the clip's own mark%2C can be approved,line=438,column=9::Error: Failed query: update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)%0Aparams: queued,05849fe50303df4478628bed472db070f3bb8dc7b99ad5c2a054caec9d1cd35a,e7de35ec-61c3-49d0-944d-6a07c9d3adb5,d09351a3-4ac4-4252-a2da-819e20485708,drafted%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/src/pg-core/session.ts:73:10%0A ❯ lib/proposals/service.ts:438:9%0A ❯ NodePgSession.transaction node_modules/src/node-postgres/session.ts:259:18%0A ❯ lib/content/ai-clip-approval.test.ts:83:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { query: 'update "content_items" set "status" = $1, "publish_approved_sha256" = $2 where ("content_items"."id" = $3 and "content_items"."publish_proposal_id" = $4 and "content_items"."status" = $5)', params: [ 'queued', '05849fe50303df4478628bed472db070f3bb8dc7b99ad5c2a054caec9d1cd35a', 'e7de35ec-61c3-49d0-944d-6a07c9d3adb5', 'd09351a3-4ac4-4252-a2da-819e20485708', 'drafted' ] }%0ACaused by: Caused by: error: a generated asset is published only with its labelling record%0A ❯ node_modules/pg/lib/client.js:694:17%0A ❯ node_modules/drizzle-orm/node-postgres/session.js:113:20%0A ❯ NodePgPreparedQuery.queryWithCache node_modules/drizzle-orm/pg-core/session.js:39:16%0A ❯ lib/proposals/service.ts:438:9%0A ❯ NodePgSession.transaction node_modules/drizzle-orm/node-postgres/session.js:186:22%0A ❯ lib/content/ai-clip-approval.test.ts:83:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { length: 184, severity: 'ERROR', code: 'P0001', detail: undefined, hint: undefined, position: undefined, internalPosition: undefined, internalQuery: undefined, where: 'PL/pgSQL function content_items_labelled() line 10 at RAISE', schema: undefined, table: undefined, dataType: undefined, constraint: undefined, file: 'pl_exec.c', routine: 'exec_stmt_raise' }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/footage.test.ts,title=lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists,line=870,column=11::TypeError: recordMediaLabel is not a function%0A ❯ lib/content/footage.test.ts:870:11%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/footage.test.ts,title=lib/content/footage.test.ts > Session K — real footage wins > an approved generated version is never published once their own video for it exists%2C with an AI-made part,line=856,column=55::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/content/footage.test.ts:856:55%0A%0A
