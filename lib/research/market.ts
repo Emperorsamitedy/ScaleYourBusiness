@@ -28,6 +28,7 @@ import { enumCode } from "../core/enum-value";
 import { logSafeError } from "../core/log-safe";
 import { answerWithWords, isOwnersKind, kindFor } from "../core/own-words";
 import type { PostFormat } from "../content/performance";
+import { ownEvidence } from "../content/own-posts";
 import { performanceEvidence } from "../content/performance";
 import type { AppLocale } from "../i18n/locales";
 import { withinRateLimit } from "../core/rate-limit";
@@ -658,10 +659,18 @@ export interface MarketMovingView {
 }
 
 export async function marketView(profileId: string, now = new Date()): Promise<MarketMovingView> {
-  const [{ keys, missing, near }, own] = await Promise.all([
+  const [{ keys, missing, near }, measured, byHand] = await Promise.all([
     marketKeys(profileId),
     performanceEvidence(profileId),
+    ownEvidence(profileId, now),
   ]);
+  // ScaleX's measured result first; without one, what worked among the posts the owner made.
+  const own =
+    measured !== null && measured.ratio !== null
+      ? { ...measured }
+      : byHand !== null && byHand.platform !== "tiktok"
+        ? { ...byHand, platform: byHand.platform }
+        : null;
   const { rows, items } = await itemsFor(keys, now, MARKET_CAPS.max_age_ms, near);
   const [failures, reads] = await Promise.all([
     Promise.all(keys.map((k) => latest(k, "failed"))),

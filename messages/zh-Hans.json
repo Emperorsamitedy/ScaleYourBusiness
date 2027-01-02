@@ -2632,7 +2632,8 @@
       "connectAnother": "连接其他平台",
       "social": {
         "posts": "发布您批准的内容",
-        "postsAndReads": "发布您批准的内容并读取结果"
+        "postsAndReads": "发布您批准的内容并读取结果",
+        "postsAndPeople": "发布您批准的内容，并读取结果、评论和消息"
       },
       "source": "来源",
       "lastRead": "上次读取",
@@ -2695,9 +2696,9 @@
         "google_business_reviews": "读取您的评价。发布您批准的回复和营业时间",
         "google_ads": "读取您的营销活动。经您批准后暂停活动、更改预算",
         "email_campaign": "发送您批准的营销活动邮件",
-        "instagram_service": "发布您批准的内容。读取每个帖子的结果",
-        "facebook_service": "发布您批准的内容。读取每个帖子的结果",
-        "tiktok_service": "发布您批准的视频。读取每个视频的结果"
+        "instagram_service": "发布您批准的内容。读取您的帖子、评论和消息",
+        "facebook_service": "发布您批准的内容。读取您的帖子、评论和消息",
+        "tiktok_service": "发布您批准的视频。读取您的视频及其结果"
       },
       "may": {
         "meta_ads": "可以创建和暂停广告、更改预算，每次都须经您批准",
@@ -2709,9 +2710,9 @@
         "google_business_reviews": "读取您的评价。可以发布回复和营业时间，每次都须经您批准",
         "google_ads": "读取您的营销活动。可以暂停活动、更改预算，每次都须经您批准",
         "email_campaign": "可以发送营销活动邮件，每次都须经您批准",
-        "instagram_service": "可以发布，每次都须经您批准。读取每个帖子的结果",
-        "facebook_service": "可以发布，每次都须经您批准。读取每个帖子的结果",
-        "tiktok_service": "可以发布视频，每次都须经您批准。读取每个视频的结果"
+        "instagram_service": "可以发布，每次都须经您批准。读取您的帖子及其结果",
+        "facebook_service": "可以发布，每次都须经您批准。读取您的帖子及其结果",
+        "tiktok_service": "可以发布视频，每次都须经您批准。读取您的视频及其结果"
       }
     },
     "need": {
@@ -3118,6 +3119,11 @@
         "google_ads": "Google 的权限范围更大。ScaleX 只使用这一部分。",
         "google": "Google 的权限范围更大。ScaleX 只使用这一部分。",
         "facebook_service": "必须是公共主页，而不是您的个人主页。"
+      },
+      "beside": {
+        "figures": "ScaleX 读取您的帖子、帖子数据和粉丝数。",
+        "comments": "ScaleX 读取评论，并可以回复或隐藏评论。",
+        "both": "ScaleX 读取评论和消息，并可以回复。"
       }
     },
     "write": {
@@ -3900,15 +3906,15 @@
         "pick": "如果有多个可选，请选择 ScaleX 应读取的那一个。"
       },
       "instagram_service": {
-        "gives": "您批准的帖子会发布到 Instagram，无需您打开它。",
+        "gives": "您批准的帖子会发布到 Instagram，无需您打开它。ScaleX 还会读取您的数据、评论和消息。",
         "ready": "您的 Instagram 登录信息。"
       },
       "facebook_service": {
-        "gives": "您批准的帖子会发布到您的 Facebook 公共主页，无需您打开它。",
+        "gives": "您批准的帖子会发布到您的 Facebook 公共主页，无需您打开它。ScaleX 还会读取您的数据、评论和消息。",
         "ready": "对您的公共主页拥有完全控制权的 Facebook 登录信息。"
       },
       "tiktok_service": {
-        "gives": "您批准的视频会发布到 TikTok，无需您上传。",
+        "gives": "您批准的视频会发布到 TikTok，无需您上传。ScaleX 还会读取您的数据。",
         "ready": "用来发布视频的 TikTok 登录信息。"
       }
     },
@@ -3966,9 +3972,9 @@
         "google_business_reviews": "正在读取您的评价，之后每天读取一次。",
         "own_app_meta_ads": "从现在起，您批准的广告更改会自动为您完成。",
         "own_app_shopify_write": "从现在起，您批准的店铺更改会自动为您完成。",
-        "instagram_service": "从现在起，您批准的帖子会自动发布。",
-        "facebook_service": "从现在起，您批准的帖子会自动发布。",
-        "tiktok_service": "从现在起，您批准的视频会自动发布。"
+        "instagram_service": "从现在起，您批准的帖子会自动发布。正在读取您的帖子和数据。",
+        "facebook_service": "从现在起，您批准的帖子会自动发布。正在读取您的帖子和数据。",
+        "tiktok_service": "从现在起，您批准的视频会自动发布。正在读取您的帖子和数据。"
       }
     },
     "guides": {
@@ -5108,7 +5114,11 @@
             "do": "在那里切换，然后继续。如果停留在 Instagram，请回到 ScaleX，再按一次按钮。"
           },
           "permissions": {
-            "expect": "发布服务的名称、您账户的名称，以及它请求的内容：发布和读取结果。"
+            "expect": "发布服务的名称、您的账户名称，以及它请求的内容：帖子、数据、评论和消息。"
+          },
+          "quiet": {
+            "says": "收不到 Instagram 消息。",
+            "do": "在 Instagram 应用中打开消息设置，并开启“允许访问消息”。"
           }
         },
         "fb": {
@@ -5120,7 +5130,7 @@
           },
           "permissions": {
             "expect": "发布服务可以使用和执行的内容列表。其中一个列表里有您的公共主页。",
-            "do": "勾选您店铺的公共主页。其他全部保持开启，一直进行到最后。",
+            "do": "勾选您店铺的公共主页。其他方框都保持勾选：帖子、数据、评论和消息。然后一直继续到最后。",
             "then": "发布服务的页面，上面有您的公共主页。",
             "portfolio": {
               "when": "您的公共主页属于 Meta 的业务资产组合。",
@@ -5311,9 +5321,9 @@
         "tiktok": "连接 TikTok"
       },
       "who": {
-        "instagram": "您在 Instagram 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Instagram 的发布服务，因此那个页面上显示的是该服务的名称。",
-        "facebook": "您在 Facebook 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 Facebook 的发布服务，在那个页面上名为 Social Media Connector。",
-        "tiktok": "您在 TikTok 自己的页面上登录。ScaleX 通过 Zernio 发布，这是一项支持 TikTok 的发布服务，因此那个页面上显示的是该服务的名称。"
+        "instagram": "您在 Instagram 自己的页面上登录。ScaleX 通过 Zernio 发布和读取，这是一项支持 Instagram 的发布服务，因此那个页面上显示的是该服务的名称。",
+        "facebook": "您在 Facebook 自己的页面上登录。ScaleX 通过 Zernio 发布和读取，这是一项支持 Facebook 的发布服务，在那个页面上名为 Social Media Connector。",
+        "tiktok": "您在 TikTok 自己的页面上登录。ScaleX 通过 Zernio 发布和读取，这是一项支持 TikTok 的发布服务，因此那个页面上显示的是该服务的名称。"
       },
       "connectedAs": "{platform} 已连接，账户为 {who}。",
       "connected": "{platform} 已连接。",
@@ -5325,7 +5335,7 @@
         "canDown": "由 ScaleX 向 {platform} 提出",
         "noDown": "只能在 {platform} 应用中进行"
       },
-      "disconnectAsk": "ScaleX 将停止向 {platform} 发布。已经发布的帖子会保留。",
+      "disconnectAsk": "ScaleX 将停止在 {platform} 发布和读取。已经发布的帖子会保留。",
       "disconnected": {
         "instagram": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
         "facebook": "已断开。ScaleX 不再向 {platform} 发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。",
@@ -5375,7 +5385,51 @@
       "notWorking": "目前无法发布到 {platform}。这需要 ScaleX 在自己这边修复。",
       "leftoverWaiting": "还有 {count} 篇已批准的帖子在等待这个登录。如果断开，ScaleX 会请您重新批准。",
       "leftoverDown": "您的公共主页上有 {count} 篇帖子是通过 Zernio 发出的。断开后，只能在 Facebook 上删除它们。",
-      "askedAgain": "{count} 篇帖子需要重新批准。"
+      "leftoverReads": "ScaleX 仍通过它读取 {platform} 上的{what, select, comments {评论} messages {消息} other {评论和消息}}。断开后就会停止。",
+      "leftoverAsk": "Zernio 那边的 {platform} 登录将结束，ScaleX 不再通过它读取任何内容。帖子仍通过您自己的登录发布。",
+      "leftoverDisconnected": {
+        "instagram": "已断开。帖子仍通过您自己的登录发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
+        "facebook": "已断开。帖子仍通过您自己的登录发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。",
+        "tiktok": "已断开。帖子仍通过您自己的登录发布。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。"
+      },
+      "leftoverDisconnecting": {
+        "instagram": "已断开。帖子仍通过您自己的登录发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。",
+        "facebook": "已断开。帖子仍通过您自己的登录发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除 Social Media Connector。",
+        "tiktok": "已断开。帖子仍通过您自己的登录发布。Zernio 尚未确认那边的账户已移除。ScaleX 会每天再次询问，直到确认为止。如果也要在那边移除访问权限，请打开 {platform} 的设置，从应用列表中移除该发布服务。"
+      },
+      "askedAgain": "{count} 篇帖子需要重新批准。",
+      "cancelledKept": "您在 {platform} 的页面上取消了。没有任何变化。",
+      "stillWorks": "之前已连接的部分仍可正常使用。",
+      "mayHaveStopped": "在您重新登录并保持全部开启之前，可能无法发布。",
+      "leftOut": "并非全部都已授予。要授予其余部分，请按“{button}”。",
+      "ownOnly": "只有通过 {service} 登录，ScaleX 才会读取 {platform} 上的评论和消息。为此，请先断开您自己的登录。",
+      "part": {
+        "posts": "帖子",
+        "figures": "数据",
+        "comments": "评论",
+        "messages": "消息",
+        "both": "评论和消息"
+      },
+      "given": {
+        "posts": "发布您批准的内容。",
+        "noPosts": "未授予。ScaleX 无法发布。",
+        "figures": "读取您的帖子和粉丝数。",
+        "noFigures": "未授予。ScaleX 看不到您的帖子和粉丝。",
+        "notRead": "尚未读取。",
+        "readAt": "上次读取：{at}。",
+        "older": "较早的帖子仍在读取中。",
+        "postsFrom": "帖子始于 {day}。",
+        "followersFrom": "粉丝数从 {day} 开始统计。",
+        "comments": "读取评论。您同意后才回复或隐藏。",
+        "commentsApp": "读取评论。由您在应用中回复。",
+        "noComments": "未授予。ScaleX 看不到评论。",
+        "messages": "读取消息。您同意后才回复，须在对方最后一条消息后 {hours} 小时内。",
+        "messagesApp": "读取消息。由您在应用中回复。",
+        "noMessages": "未授予。ScaleX 看不到消息。",
+        "quiet": "本周没有收到消息。请在 Instagram 应用中检查“允许访问消息”是否已开启。",
+        "tiktokLater": "ScaleX 目前还不读取 TikTok 上的评论和消息。",
+        "tiktokMessages": "ScaleX 不读取 TikTok 上的消息。在欧盟、英国和瑞士，TikTok 不允许这样做。"
+      }
     },
     "signInRead": {
       "reading": "正在读取。第一次需要几分钟。",
@@ -5710,11 +5764,16 @@
       "speaking": "当您按下“语音输入”时，您的浏览器会把您的语音转换成文字。如果浏览器能在您的设备上完成这一步，音频就会留在设备上。否则就由您浏览器的开发商完成：在 Chrome 中是 Google。ScaleX 从不接收音频，也不存储任何音频。只有您选择记录、提问或发送的文字才会被保存，就像您亲手输入的一样；仅仅说话不会记录任何内容。",
       "postingHead": "Instagram、Facebook 和 TikTok",
       "postingWho": "如果您通过我们的发布服务连接其中一个平台，一家名为 Zernio 的公司（ZERNIO SOFTWARE SL，位于西班牙）会连接您的账户，并发布您批准的帖子。如果您不这样做，Zernio 不会得到任何关于您的信息。",
-      "postingWhat": "Zernio 会得到您批准的帖子、图片和视频，您所连接账户的名称和 ID，Instagram、Facebook 或 TikTok 给它的访问权限，您企业的一个 ID 编号，以及每个帖子的数据，例如观看次数和点赞数。它用这些来发布您的帖子，并把数据发送给我们。",
+      "postingWhat": "Zernio 会得到您批准的帖子、图片和视频，您所连接账户的名称和 ID，Instagram、Facebook 或 TikTok 给它的访问权限，以及您企业的一个 ID 编号。它还会得到并保留您以前的帖子、每个帖子的数据（例如观看次数和点赞数），以及您的粉丝总数。它用这些来发布您的帖子，并把数据发送给我们。ScaleX 还会通过它读取您粉丝的年龄、性别、国家和城市，仅为汇总数据（Facebook 上只有国家和城市）。",
       "postingWhere": "Zernio 表示其主数据库位于伦敦，媒体文件存储在西欧。与它合作的一些公司位于其他地方，例如美国。",
       "postingEnd": "要结束这一切，请在“已连接的平台”页面按“断开”。Zernio 随后会删除访问权限和该账户的数据，并保留已发布的帖子及其图片和视频。您也可以在 Instagram、Facebook 或 TikTok 的设置中移除它的访问权限。已经发布的帖子会保留。",
       "postingPolicy": "Zernio 的隐私政策",
-      "postingHelpers": "与 Zernio 合作的公司"
+      "postingHelpers": "与 Zernio 合作的公司",
+      "postingPeople": "如果您允许评论和消息，Zernio 还会得到并保留您帖子下的评论和别人发给您的消息，以及每位作者显示的名称。我们从那里读取它们，让您能在 ScaleX 中看到并回复。只有在您同意之后，回复才会通过 Zernio 发出。",
+      "postingKeep": "ScaleX 会在 {messages} 天后删除已结束的消息对话，在 {comments} 天后删除已结束的评论，在 {aside} 天后删除无需回复的内容。您断开连接后，评论和消息会在 {gone} 天后删除。您自己的帖子、帖子的数据和粉丝数据会作为您的历史记录留在 ScaleX 中。Zernio 会保留评论，且未说明期限。",
+      "postingErase": "可以随时删除某个人的数据：其所写内容和姓名会从 ScaleX 中删除，我们也会让 Zernio 删除其消息。Zernio 没有提供删除其评论副本的方法。其在 Instagram、Facebook 或 TikTok 上所写的内容仍会留在那里。",
+      "writersHead": "如果您曾给某家企业写过信息",
+      "writers": "您写给某家企业的内容如何处理，由使用 ScaleX 的这家企业决定。ScaleX 只为该企业保留这些内容。如需查看或删除，请联系该企业。它可以在 ScaleX 中完成这两项操作。"
     },
     "notFound": {
       "title": "找不到页面",
@@ -7734,7 +7793,10 @@
         "ladderNotYet": "{capability}暂时还不能升级：{reasons}",
         "ladderDone": "完成：{capability}现在处于第 {station} 级。",
         "cancelNone": "没有可以取消的、已发给供应商的订单。",
-        "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。"
+        "cancelThenOrder": "邮件会告诉供应商随后有新订单。告诉我，我就发出新订单。",
+        "socialNone": "我找不到正在等待回复的评论或消息。",
+        "socialByHand": "回复已写好，但无法从 ScaleX 发出：{why} 您可以在{screen}上复制。",
+        "socialOnScreen": "回复已写好。请在{screen}上阅读并发送，或打开“Lex 按我的话执行”后再让我做一次。"
       },
       "pages": "我会按您企业的名称、城市和网站查找主页。在您确认之前，不会保存任何一个。",
       "shown": {
@@ -7760,7 +7822,9 @@
           "order": "发给 {supplier} 的订单 {number}",
           "cancel": "取消在 {supplier} 的订单 {number}",
           "payment": "付给 {payee} 的款项，由您从自己的银行发出",
-          "promote": "{capability}现在处于第 {station} 级"
+          "promote": "{capability}现在处于第 {station} 级",
+          "comment": "您对 {platform} 上一条评论的回复",
+          "message": "您对 {platform} 上一条消息的回复"
         },
         "said": {
           "posted": "已发布。",
@@ -8292,6 +8356,11 @@
       "near": "{count, plural, other {本周与您相近的行业有 # 个视频创意正在上升}}",
       "trade": "{count, plural, other {本周您的行业有 # 个视频创意正在上升}}",
       "general": "{count, plural, other {本周短视频中有 # 个创意正在上升}}"
+    },
+    "ownPosts": {
+      "title": "您自己发布的帖子",
+      "noWords": "没有文字的帖子",
+      "noFigures": "暂无数据"
     }
   },
   "customers": {
@@ -9303,7 +9372,7 @@
       "unanswered": "已归类。这些问题还没有人回答。请在对应的对话中回答其中一个，然后重新归类。"
     },
     "convos": {
-      "empty": "还没有消息。来自您网站聊天的问题和发往您支持邮箱的邮件都会到这里。",
+      "empty": "还没有消息。来自您网站聊天的问题、发往您支持邮箱的邮件，以及已连接平台上的评论和消息都会到这里。",
       "messages": "{count, plural, other {{n} 条消息}} · {when}",
       "title": "消息"
     },
@@ -9333,13 +9402,16 @@
     },
     "channel": {
       "email": "邮件",
-      "chat": "聊天"
+      "chat": "聊天",
+      "comment": "{platform} 评论",
+      "message": "{platform} 消息"
     },
     "who": {
       "visitor": "访客",
       "customer": "客户",
       "noAddress": "无地址",
-      "visitorNoAddress": "访客 · 无地址"
+      "visitorNoAddress": "访客 · 无地址",
+      "noName": "未提供姓名"
     },
     "senderNote": {
       "notVerified": "发件人未经验证",
@@ -9372,7 +9444,9 @@
       "no_answer": "没有已批准的回答",
       "cost_cap": "已达到花费上限",
       "conversation_cap": "对话过长",
-      "emailed": "通过邮件联系了您"
+      "emailed": "通过邮件联系了您",
+      "commented": "评论了帖子",
+      "messaged": "给您发了消息"
     },
     "via": {
       "widget": "在网站聊天中",
@@ -9401,7 +9475,9 @@
       "ticket": "删除这张工单",
       "conversation": "删除这次对话",
       "confirm": "永久删除",
-      "cannotUndo": "此操作无法撤销。日志只会记录发生过这件事。"
+      "cannotUndo": "此操作无法撤销。日志只会记录发生过这件事。",
+      "person": "删除此人",
+      "personWhat": "此人在 {platform} 上写给您的所有内容，以及您的回复，都会从 ScaleX 中删除。此操作无法撤销。内容仍保留在 {platform} 上，ScaleX 用来读取的服务 Zernio 也会保留评论的副本。"
     },
     "answers": {
       "title": "它被允许说什么",
@@ -9455,8 +9531,8 @@
       "clear": "清除",
       "fine": "按自然小时计算，而不是按工作时间。只有在您设定了回复时间时，聊天才会告诉客户。",
       "setAt": "设定于 {when}。",
-      "notify": "当有客户发来邮件时，给我的登录邮箱发通知（每小时最多一次，且仅在邮件功能设置好之后）",
-      "notifyShort": "客户发来邮件时，用邮件通知我"
+      "notify": "当有客户来信时，给我的登录邮箱发通知（每小时最多一次，且仅在邮件功能设置好之后）",
+      "notifyShort": "客户来信时，用邮件通知我"
     },
     "notice": {
       "answeredBlank": "已标记为已回答。下次请写下您说了什么。它可以成为一条已批准的回答。",
@@ -9473,14 +9549,20 @@
       "rotatedInbound": "新地址。发到旧地址的邮件不再送达，请更新您的转发设置。",
       "savedHours": "已保存：您会在 {hours} 小时内回复。",
       "cleared": "已清除。不承诺任何回复时间。",
-      "notifyOn": "已开启：每收到一封新的客户支持邮件，都会给您发一条简短通知，每小时最多一条。",
+      "notifyOn": "已开启：有客户来信时会给您发一条简短通知，每小时最多一条。",
       "notifyOff": "已关闭：不发通知。菜单中的计数仍会显示有什么在等待。",
       "drafted": "已根据您批准的回答起草。请阅读、编辑，然后批准或拒绝。",
       "noDraft": "没有草稿。",
       "savedReply": "已保存。确认无误后，请批准并发送。",
       "declined": "已拒绝。什么都没有发送。",
       "sent": "已发送，与您批准的内容完全一致。",
-      "approvedNotSent": "已批准，未发送。"
+      "approvedNotSent": "已批准，未发送。",
+      "hidden": "已隐藏。",
+      "shown": "已重新显示。",
+      "erasedPerson": "已从 ScaleX 中删除。日志只会记录发生过这件事。",
+      "openedAside": "现在等待您的回复。",
+      "notThere": "视为未发送。您可以重新写。",
+      "answeredInApp": "已标记为已回复。"
     },
     "replyState": {
       "drafted": "草稿 · 未发送",
@@ -9508,7 +9590,13 @@
       "cancel": "取消",
       "untilApprove": "在您批准之前，什么都不会发给客户。",
       "sendNow": "立即发送",
-      "approvedExact": "已批准；它会完全按照上面所写的内容发出。"
+      "approvedExact": "已批准；它会完全按照上面所写的内容发出。",
+      "labelOn": "在 {platform} 上回复",
+      "behind": "写下这条后对方又发了消息。请再看一遍。",
+      "disclosureCopied": "会一并复制：“{line}”",
+      "copy": "复制",
+      "copied": "已复制",
+      "notThere": "那里没有"
     },
     "test": {
       "meta": {
@@ -9602,6 +9690,36 @@
       "inbox": "收件箱",
       "answers": "回答",
       "setup": "设置"
+    },
+    "kinds": {
+      "label": "显示",
+      "all": "全部",
+      "chat": "网站聊天",
+      "email": "邮件",
+      "comment": "评论",
+      "message": "消息"
+    },
+    "social": {
+      "answerToday": "请在今天 {time} 前回复",
+      "answerTomorrow": "请在明天 {time} 前回复",
+      "answerDay": "请在{day} {time} 前回复",
+      "noWords": "没有文字：图片、贴纸或语音消息",
+      "onPost": "在您的帖子下：",
+      "thePost": "打开",
+      "openIn": "在 {platform} 中打开",
+      "deleted": "已被发布者删除",
+      "attachment": "附有图片、视频或语音消息。请在 {platform} 中查看。",
+      "youHere": "您，通过 ScaleX",
+      "youInApp": "您，在应用中",
+      "edited": "已编辑",
+      "hidden": "已隐藏",
+      "hide": "隐藏",
+      "show": "重新显示",
+      "hideWho": "这条评论会在您的帖子下隐藏。写下它的人仍然能看到。",
+      "hideWhoFriends": "之后只有写下它的人及其好友还能看到。",
+      "hideInstead": "改为隐藏",
+      "answerIt": "回复",
+      "aside": "{count, plural, other {无需回复（{n}）}}"
     }
   },
   "phoneLine": {
@@ -10351,7 +10469,11 @@
       "quietDay": "跟进停滞的交易：{stage}，距上次沟通 {days} 天",
       "quietDays": "跟进停滞的交易：{stage}，距上次沟通 {days} 天",
       "quietAddedDay": "跟进停滞的交易：{stage}，添加已 {days} 天，没有沟通记录",
-      "quietAddedDays": "跟进停滞的交易：{stage}，添加已 {days} 天，没有沟通记录"
+      "quietAddedDays": "跟进停滞的交易：{stage}，添加已 {days} 天，没有沟通记录",
+      "answerComment": "回复 {platform} 上的一条评论",
+      "answerMessage": "回复 {platform} 上的一条消息",
+      "hideComment": "隐藏 {platform} 上的一条评论",
+      "showComment": "重新显示 {platform} 上的一条评论"
     },
     "titlePart": {
       "item": "{count} 件商品",
@@ -10574,9 +10696,9 @@
       "button": "接受邀请"
     },
     "supportNotice": {
-      "subject": "有客户给您发了邮件 · ScaleX",
-      "waiting": "有客户给 {business} 发了邮件，正在“客户支持”中等待您处理：{url}",
-      "waitingNoLink": "有客户给 {business} 发了邮件，正在“客户支持”中等待您处理。",
+      "subject": "有客户联系您 · ScaleX",
+      "waiting": "有客户联系了 {business}，正在“客户支持”中等待您处理：{url}",
+      "waitingNoLink": "有客户联系了 {business}，正在“客户支持”中等待您处理。",
       "nothingSent": "还没有向对方发送任何内容。只有在您批准后才会发出回复。",
       "atMost": "此类通知每小时最多一封。您可以在“客户支持”页面关闭它们。",
       "button": "打开客户支持"
@@ -12786,6 +12908,36 @@
       "custom": "发布您写的回答：“{question}”",
       "faq": "{count, plural, other {发布 {n} 条客户反复询问的回答，用您自己的话}}",
       "fallback": "知识库提案"
+    },
+    "social": {
+      "answeredInApp": "您已在应用中回复，因此这条没有发送。",
+      "notDelivered": "平台没有送达这条回复。请重新写一次。",
+      "wroteAgain": "对方又写了新内容。发送前请再看一次。",
+      "cutOff": "这条在发送前中断了，因此没有发出任何内容。发送前请再看一次。",
+      "maybeAnswered": "这条可能已经发送。再次回复前，请先在应用中查看。",
+      "otherApp": "另一个应用正在处理此对话。",
+      "gone": "这条评论或对话已不存在。",
+      "notThere": "应用中没有这条内容，因此视为未发送。您可以重新写。",
+      "alreadyClosed": "这条已回复或已关闭，因此没有发送任何内容。",
+      "stopped": "一切已停止。您的回复正在等待，重新启动后若仍在时限内就会发出。",
+      "sendingOff": "ScaleX 尚未开启发送功能。在仍可回复的时限内，您的回复会一直等待。",
+      "busy": "回复暂时无法发出。没有发送任何内容。只要仍在时限内，ScaleX 会在一小时内重试。",
+      "team": "ScaleX 需要先修复自身的问题。我们已收到通知。只要仍在时限内，您的回复会一直等待。",
+      "held": "ScaleX 目前不会替您发送回复。请复制内容，并在应用中回复。",
+      "hideNotDone": "暂时无法隐藏或显示这条评论。没有任何变化。",
+      "tiktokKeepsHidden": "TikTok 让这条评论保持隐藏。请在 TikTok 应用中更改。",
+      "removeInApp": "请在应用中将其移除。",
+      "alreadyChanged": "此后已有人更改，因此 ScaleX 保持原样。",
+      "windowOver": "{platform} 允许在 {hours} 小时内回复。该时限已过。如果可以，请在应用中回复。",
+      "tooMany": "在对方再次写信之前，TikTok 允许您发送 {max} 条消息。请等待对方回复。",
+      "commentTooOld": "您在 {days} 天前就批准了这条，因此没有发送。请再看一次。",
+      "notConnected": "{platform} 尚未连接，因此无法发送。请在“已连接的平台”页面连接。",
+      "signInEnded": "{platform} 要求重新登录，因此这条没有发送。请在“已连接的平台”页面重新登录。",
+      "moreAccess": "ScaleX 无权在那里回复。请在“已连接的平台”页面按 {platform} 旁的“授予更多权限”。",
+      "notTaken": "{platform} 没有接受这条回复。请换一种写法，或在应用中回复。",
+      "tooLong": "这条回复须少于 {max} 个字符，包括关于 AI 的那一行。",
+      "noContacts": "公开回复中不能包含电子邮件地址或电话号码。请将其删除。",
+      "noNames": "公开回复不能写出对方的姓名。请将姓名删除。"
     }
   },
   "connectionsWords": {
@@ -12799,7 +12951,8 @@
       "instagram_publish": "Instagram 发布（已用 Instagram 登录）",
       "instagram_service": "Instagram 发布（通过发布服务）",
       "facebook_service": "Facebook 发布（通过发布服务）",
-      "tiktok_service": "TikTok 发布（通过发布服务）"
+      "tiktok_service": "TikTok 发布（通过发布服务）",
+      "service_inbox": "回复评论和消息"
     },
     "part": {
       "extra": "授予了同意中未列出的 {scopes}（多一项权限就是拒绝，而不是额外收获）",
@@ -13017,7 +13170,14 @@
         "gadsReads": "ScaleX 用它读取您的每日花费和成效。只有在您批准提案后，ScaleX 才会作出更改：暂停或恢复营销活动，或更改其每日预算，幅度最多一半。ScaleX 绝不会触碰账单或付款方式。",
         "shopItems": "ScaleX 可以创建您批准的组合，并为您批准的商品降价，最多降一半，且绝不低于成本。两者都可以在 ScaleX 中撤销。",
         "shopPages": "在您批准具体更改后，ScaleX 可以更改您店铺某个页面的文字，并在之后检查页面是否仍能正常加载。",
-        "shopNever": "ScaleX 绝不会触碰结账、付款、订单、客户、配送、税费或折扣，也绝不会删除任何内容。"
+        "shopNever": "ScaleX 绝不会触碰结账、付款、订单、客户、配送、税费或折扣，也绝不会删除任何内容。",
+        "serviceAnswerComments": "ScaleX 可以回复和隐藏您帖子下的评论，每一条都须您先同意。",
+        "serviceAnswerMessages": "ScaleX 可以回复别人发给您的消息，每一条都须您先同意。",
+        "serviceReadFigures": "ScaleX 读取您的帖子及其数据，包括您自己发布的帖子，您的粉丝数，以及粉丝的年龄、性别、国家和城市（仅为汇总数据）。",
+        "serviceReadFiguresPage": "ScaleX 读取您的帖子及其数据，包括您自己发布的帖子，您的粉丝数，以及粉丝的国家和城市（仅为汇总数据）。",
+        "serviceReadComments": "ScaleX 读取您帖子下的评论。",
+        "serviceReadMessages": "ScaleX 读取别人发给您的消息。",
+        "serviceInbox": "只有在您连接 Instagram、Facebook 或 TikTok 时允许的地方，并且在您同意该回复之后，ScaleX 才可以回复评论或消息。"
       },
       "tiktokAds": {
         "auth": "TikTok 没有接受 ScaleX 的访问权限。请在“已连接的平台”中重新连接 TikTok Ads。",
@@ -13632,7 +13792,8 @@
       "purchase_order": "向供应商下单",
       "google_business_reviews": "回复 Google 评价",
       "shopify_write": "Shopify 店铺的修改",
-      "presence_site": "您的单页网站"
+      "presence_site": "您的单页网站",
+      "service_inbox": "回复评论和消息"
     },
     "col": {
       "action": "工作类型",
@@ -17337,6 +17498,16 @@
       "watching": "Lex 仍在观察您的企业，因此您批准的帖子暂时不会发送。",
       "stopped": "一切都已停止，在您重新启动之前，您批准的帖子不会发送。",
       "switched_off": "在 ScaleX 开启发布之前，已批准的帖子会等待。"
+    },
+    "reply": {
+      "first_month": "在 {day} 之前，ScaleX 不会自行发送回复。请复制内容，并在应用中回复。",
+      "sole_trader": "对于个体经营者或未注册的企业，ScaleX 不发送回复。请复制内容，并在应用中回复。",
+      "plan": "在您的套餐中，ScaleX 不发送回复。请复制内容，并在应用中回复。",
+      "set": "ScaleX 目前还不能在这里发送回复。请复制内容，并在应用中回复。",
+      "watching": "Lex 仍在观察您的企业，因此暂不发送回复。",
+      "no_decision": "请先选择 Lex 的工作方式。",
+      "stopped": "一切已停止，回复会等到您重新启动。",
+      "switched_off": "回复会等到 ScaleX 开启发送功能。"
     }
   }
 }

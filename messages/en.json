@@ -2632,7 +2632,8 @@
       "connectAnother": "Connect another platform",
       "social": {
         "posts": "Posts what you approve",
-        "postsAndReads": "Posts what you approve, reads the results"
+        "postsAndReads": "Posts what you approve, reads the results",
+        "postsAndPeople": "Posts what you approve, reads results, comments and messages"
       },
       "source": "Source",
       "lastRead": "Last read",
@@ -2695,9 +2696,9 @@
         "google_business_reviews": "Read your reviews. Post the replies and opening hours you approve",
         "google_ads": "Read your campaigns. Pause them and change budgets, as you approve",
         "email_campaign": "Send the campaign emails you approve",
-        "instagram_service": "Post what you approve. Read how each post did",
-        "facebook_service": "Post what you approve. Read how each post did",
-        "tiktok_service": "Post the videos you approve. Read how each one did"
+        "instagram_service": "Post what you approve. Read your posts, comments and messages",
+        "facebook_service": "Post what you approve. Read your posts, comments and messages",
+        "tiktok_service": "Post the videos you approve. Read your videos and how they did"
       },
       "may": {
         "meta_ads": "May create and pause ads and change budgets, with your yes each time",
@@ -2709,9 +2710,9 @@
         "google_business_reviews": "Reads your reviews. May post replies and opening hours, with your yes each time",
         "google_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
         "email_campaign": "May send campaign emails, with your yes each time",
-        "instagram_service": "May post, with your yes each time. Reads how each post did",
-        "facebook_service": "May post, with your yes each time. Reads how each post did",
-        "tiktok_service": "May post videos, with your yes each time. Reads how each one did"
+        "instagram_service": "May post, with your yes each time. Reads your posts and how they did",
+        "facebook_service": "May post, with your yes each time. Reads your posts and how they did",
+        "tiktok_service": "May post videos, with your yes each time. Reads your videos and how they did"
       }
     },
     "need": {
@@ -3118,6 +3119,11 @@
         "google_ads": "Google's permission covers more than this. ScaleX uses only this part.",
         "google": "Google's permission covers more than this. ScaleX uses only this part.",
         "facebook_service": "It must be a Page, not your personal profile."
+      },
+      "beside": {
+        "figures": "ScaleX reads your posts, their figures and your follower numbers.",
+        "comments": "ScaleX reads comments, and may answer or hide them.",
+        "both": "ScaleX reads comments and messages, and may answer them."
       }
     },
     "write": {
@@ -3900,15 +3906,15 @@
         "pick": "If there are several to choose from, pick the one ScaleX should read."
       },
       "instagram_service": {
-        "gives": "Posts you approve go out on Instagram without you opening it.",
+        "gives": "Posts you approve go out on Instagram without you opening it. ScaleX also reads your figures, comments and messages.",
         "ready": "your Instagram login."
       },
       "facebook_service": {
-        "gives": "Posts you approve go out on your Facebook Page without you opening it.",
+        "gives": "Posts you approve go out on your Facebook Page without you opening it. ScaleX also reads your figures, comments and messages.",
         "ready": "a Facebook login with full control of your Page."
       },
       "tiktok_service": {
-        "gives": "Videos you approve go out on TikTok without you uploading them.",
+        "gives": "Videos you approve go out on TikTok without you uploading them. ScaleX also reads your figures.",
         "ready": "the TikTok login the videos go to."
       }
     },
@@ -3966,9 +3972,9 @@
         "google_business_reviews": "Your reviews are being read now, then once a day.",
         "own_app_meta_ads": "From now on, the ad changes you approve are made for you.",
         "own_app_shopify_write": "From now on, the shop changes you approve are made for you.",
-        "instagram_service": "From now on, posts you approve go out by themselves.",
-        "facebook_service": "From now on, posts you approve go out by themselves.",
-        "tiktok_service": "From now on, videos you approve go out by themselves."
+        "instagram_service": "From now on, posts you approve go out by themselves. Your posts and figures are being read now.",
+        "facebook_service": "From now on, posts you approve go out by themselves. Your posts and figures are being read now.",
+        "tiktok_service": "From now on, videos you approve go out by themselves. Your posts and figures are being read now."
       }
     },
     "guides": {
@@ -5108,7 +5114,11 @@
             "do": "Do it there and go on. If you end up on Instagram, come back to ScaleX and press the button again."
           },
           "permissions": {
-            "expect": "The posting service’s name, your account’s name, and what it asks for: posting and reading results."
+            "expect": "The posting service’s name, your account’s name, and what it asks for: posts, figures, comments and messages."
+          },
+          "quiet": {
+            "says": "No Instagram messages come in.",
+            "do": "In the Instagram app, open the message settings and turn on “Allow access to messages”."
           }
         },
         "fb": {
@@ -5120,7 +5130,7 @@
           },
           "permissions": {
             "expect": "Lists of what the posting service may use and do. Your Pages are in one of them.",
-            "do": "Tick your shop’s Page. Leave everything else on and go on to the end.",
+            "do": "Tick your shop’s Page. Leave every other box ticked: posts, figures, comments and messages. Go on to the end.",
             "then": "The posting service’s page, with your Pages.",
             "portfolio": {
               "when": "Your Page belongs to a business portfolio at Meta.",
@@ -5311,9 +5321,9 @@
         "tiktok": "Connect TikTok"
       },
       "who": {
-        "instagram": "You sign in on Instagram's own page. ScaleX posts through Zernio, a posting service that works with Instagram, so that page names the service.",
-        "facebook": "You sign in on Facebook's own page. ScaleX posts through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector.",
-        "tiktok": "You sign in on TikTok's own page. ScaleX posts through Zernio, a posting service that works with TikTok, so that page names the service."
+        "instagram": "You sign in on Instagram's own page. ScaleX posts and reads through Zernio, a posting service that works with Instagram, so that page names the service.",
+        "facebook": "You sign in on Facebook's own page. ScaleX posts and reads through Zernio, a posting service that works with Facebook. On that page it is called Social Media Connector.",
+        "tiktok": "You sign in on TikTok's own page. ScaleX posts and reads through Zernio, a posting service that works with TikTok, so that page names the service."
       },
       "connectedAs": "{platform} is connected as {who}.",
       "connected": "{platform} is connected.",
@@ -5325,7 +5335,7 @@
         "canDown": "ScaleX asks {platform} to do it",
         "noDown": "only in the {platform} app"
       },
-      "disconnectAsk": "ScaleX stops posting to {platform}. Posts already there stay.",
+      "disconnectAsk": "ScaleX stops posting to {platform} and reading it. Posts already there stay.",
       "disconnected": {
         "instagram": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
         "facebook": "Disconnected. ScaleX no longer posts to {platform}. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
@@ -5375,7 +5385,51 @@
       "notWorking": "Posting to {platform} isn''t working right now. ScaleX has to fix this on its side.",
       "leftoverWaiting": "{count, plural, one {# approved post still waits for this sign-in. If you disconnect it, ScaleX asks you to approve it again.} other {# approved posts still wait for this sign-in. If you disconnect it, ScaleX asks you to approve them again.}}",
       "leftoverDown": "{count, plural, one {# post on your Page was sent through Zernio. After you disconnect, you can only delete it on Facebook.} other {# posts on your Page were sent through Zernio. After you disconnect, you can only delete them on Facebook.}}",
-      "askedAgain": "{count, plural, one {# post needs approving again.} other {# posts need approving again.}}"
+      "leftoverReads": "ScaleX still reads {what, select, comments {comments} messages {messages} other {comments and messages}} on {platform} through it. That ends when you disconnect it.",
+      "leftoverAsk": "Zernio's sign-in for {platform} ends, and ScaleX reads nothing through it any more. Posts still go out through your own sign-in.",
+      "leftoverDisconnected": {
+        "instagram": "Disconnected. Posts still go out through your own sign-in. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
+        "facebook": "Disconnected. Posts still go out through your own sign-in. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
+        "tiktok": "Disconnected. Posts still go out through your own sign-in. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
+      },
+      "leftoverDisconnecting": {
+        "instagram": "Disconnected. Posts still go out through your own sign-in. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps.",
+        "facebook": "Disconnected. Posts still go out through your own sign-in. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take Social Media Connector off the list of apps.",
+        "tiktok": "Disconnected. Posts still go out through your own sign-in. Zernio hasn't confirmed yet that the account is removed there. ScaleX asks again every day until it is. To remove the access there too, open {platform}'s settings and take the posting service off the list of apps."
+      },
+      "askedAgain": "{count, plural, one {# post needs approving again.} other {# posts need approving again.}}",
+      "cancelledKept": "You stopped on {platform}'s page. Nothing changed.",
+      "stillWorks": "What was connected before still works.",
+      "mayHaveStopped": "Until you sign in again with everything on, posting may not work.",
+      "leftOut": "Not everything was given. To give the rest, press “{button}”.",
+      "ownOnly": "ScaleX reads comments and messages on {platform} only when you sign in through {service}. Disconnect your own sign-in first.",
+      "part": {
+        "posts": "posts",
+        "figures": "figures",
+        "comments": "comments",
+        "messages": "messages",
+        "both": "comments and messages"
+      },
+      "given": {
+        "posts": "Publishes what you approve.",
+        "noPosts": "Not given. ScaleX can't post.",
+        "figures": "Reads your posts and followers.",
+        "noFigures": "Not given. ScaleX can't read your posts and followers.",
+        "notRead": "Not read yet.",
+        "readAt": "Last read: {at}.",
+        "older": "Your older posts are still being read.",
+        "postsFrom": "Posts since {day}.",
+        "followersFrom": "Followers are counted from {day}.",
+        "comments": "Reads comments. Answers and hides them when you say yes.",
+        "commentsApp": "Reads comments. You answer in the app.",
+        "noComments": "Not given. ScaleX can't see comments.",
+        "messages": "Reads messages. Answers them when you say yes, up to {hours} hours after the person last wrote.",
+        "messagesApp": "Reads messages. You answer in the app.",
+        "noMessages": "Not given. ScaleX can't see messages.",
+        "quiet": "No message came this week. Check in the Instagram app that “Allow access to messages” is on.",
+        "tiktokLater": "ScaleX doesn't read comments and messages on TikTok yet.",
+        "tiktokMessages": "ScaleX doesn't read messages on TikTok. In the EU, the UK and Switzerland TikTok doesn't allow it."
+      }
     },
     "signInRead": {
       "reading": "Reading now. The first time takes a few minutes.",
@@ -5710,11 +5764,16 @@
       "speaking": "When you press Speak, your browser turns your speech into text. Where the browser can do that on your device, the audio stays on it. Otherwise your browser’s maker does it: in Chrome, Google. ScaleX never receives the audio and stores none. Only the words you choose to record, ask or send are saved, exactly as if you had typed them, and nothing is recorded by speaking alone.",
       "postingHead": "Instagram, Facebook and TikTok",
       "postingWho": "If you connect one of these through our posting service, a company called Zernio (ZERNIO SOFTWARE SL, in Spain) connects your account and publishes the posts you approve. If you don’t, Zernio gets nothing about you.",
-      "postingWhat": "Zernio gets the posts, pictures and videos you approve, the name and id of the account you connect, the access that Instagram, Facebook or TikTok gives it, an id number for your business, and each post’s figures, like views and likes. It uses them to publish your posts and to send us the figures.",
+      "postingWhat": "Zernio gets the posts, pictures and videos you approve, the name and id of the account you connect, the access that Instagram, Facebook or TikTok gives it, and an id number for your business. It also gets and keeps the posts you made before, each post’s figures, like views and likes, and your follower numbers as totals. It uses all this to publish your posts and to send us the figures. Through it ScaleX also reads your followers’ age, gender, country and city, only as totals (on Facebook only country and city).",
       "postingWhere": "Zernio says its main database is in London and its media is stored in Western Europe. Some of the companies it works with are elsewhere, such as the United States.",
       "postingEnd": "To end it, press Disconnect on Connected platforms. Zernio then deletes the access and the account’s figures, and keeps the posts already published, with their pictures and videos. You can also remove its access in your Instagram, Facebook or TikTok settings. Posts already up stay up.",
       "postingPolicy": "Zernio’s privacy policy",
-      "postingHelpers": "The companies Zernio works with"
+      "postingHelpers": "The companies Zernio works with",
+      "postingPeople": "If you allow comments and messages, Zernio also gets and keeps the comments under your posts and the messages people send you, with the name each writer shows. We read them there so that you see them in ScaleX and can answer. An answer goes out through Zernio only after you say yes.",
+      "postingKeep": "ScaleX deletes finished message conversations after {messages} days, finished comments after {comments} days and what needed no answer after {aside} days. After you disconnect, the comments and messages are deleted after {gone} days. Your own posts, their figures and your follower figures stay in ScaleX as your history. Zernio keeps comments without giving a date.",
+      "postingErase": "A person can be erased at any time: what they wrote and their name are deleted in ScaleX, and we have their messages deleted at Zernio. Zernio offers no way to delete its copy of a comment. What they wrote on Instagram, Facebook or TikTok stays there.",
+      "writersHead": "If you wrote to a business",
+      "writers": "A business that uses ScaleX decides what happens with what you write to it. ScaleX keeps it for that business only. To see it or have it erased, ask the business. It can do both in ScaleX."
     },
     "notFound": {
       "title": "Page not found",
@@ -7734,7 +7793,10 @@
         "ladderNotYet": "{capability} can't move up yet: {reasons}",
         "ladderDone": "Done: {capability} is now at station {station}.",
         "cancelNone": "There's no order sent to a supplier that I could cancel.",
-        "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one."
+        "cancelThenOrder": "The email tells the supplier a new order follows. Ask me for it and I'll send the new one.",
+        "socialNone": "I can't find a comment or message waiting for an answer.",
+        "socialByHand": "I've written the answer, but it can't go out from ScaleX: {why} You can copy it on {screen}.",
+        "socialOnScreen": "I've written the answer. Read it and send it from {screen}, or switch on “Lex acts on my word” and ask me again."
       },
       "pages": "I look for your pages by your business’s name, town and website. None is saved before your yes.",
       "shown": {
@@ -7760,7 +7822,9 @@
           "order": "Order {number} to {supplier}",
           "cancel": "Cancelling order {number} with {supplier}",
           "payment": "A payment to {payee}, for you to send from your bank",
-          "promote": "{capability} is now at station {station}"
+          "promote": "{capability} is now at station {station}",
+          "comment": "Your answer to a comment on {platform}",
+          "message": "Your answer to a message on {platform}"
         },
         "said": {
           "posted": "It's posted.",
@@ -8292,6 +8356,11 @@
       "near": "{count, plural, one {# video idea is rising in a trade near yours this week} other {# video ideas are rising in a trade near yours this week}}",
       "trade": "{count, plural, one {# video idea is rising in your trade this week} other {# video ideas are rising in your trade this week}}",
       "general": "{count, plural, one {# video idea is rising in short videos this week} other {# video ideas are rising in short videos this week}}"
+    },
+    "ownPosts": {
+      "title": "Your own posts",
+      "noWords": "A post without words",
+      "noFigures": "no figures yet"
     }
   },
   "customers": {
@@ -9303,7 +9372,7 @@
       "unanswered": "Grouped. Nobody has answered these yet. Answer one on its conversation and group again."
     },
     "convos": {
-      "empty": "No messages yet. Questions from your website’s chat and emails to your support address arrive here.",
+      "empty": "No messages yet. Questions from your website’s chat, emails to your support address, and comments and messages from your connected platforms arrive here.",
       "messages": "{count, plural, one {{n} message} other {{n} messages}} · {when}",
       "title": "Messages"
     },
@@ -9333,13 +9402,16 @@
     },
     "channel": {
       "email": "Email",
-      "chat": "Chat"
+      "chat": "Chat",
+      "comment": "{platform} comment",
+      "message": "{platform} message"
     },
     "who": {
       "visitor": "Visitor",
       "customer": "Customer",
       "noAddress": "no address",
-      "visitorNoAddress": "Visitor · no address"
+      "visitorNoAddress": "Visitor · no address",
+      "noName": "Name not given"
     },
     "senderNote": {
       "notVerified": "sender not verified",
@@ -9372,7 +9444,9 @@
       "no_answer": "no approved answer",
       "cost_cap": "spend cap reached",
       "conversation_cap": "conversation ran long",
-      "emailed": "emailed you"
+      "emailed": "emailed you",
+      "commented": "commented on a post",
+      "messaged": "wrote you a message"
     },
     "via": {
       "widget": "in the website chat",
@@ -9401,7 +9475,9 @@
       "ticket": "Erase this ticket",
       "conversation": "Erase this conversation",
       "confirm": "Erase permanently",
-      "cannotUndo": "It cannot be undone. The log keeps only that it happened."
+      "cannotUndo": "It cannot be undone. The log keeps only that it happened.",
+      "person": "Erase this person",
+      "personWhat": "Everything this person wrote to you on {platform} goes from ScaleX, with your answers to them. It can't be undone. It stays on {platform} itself, and Zernio, the service ScaleX reads through, keeps its copy of a comment."
     },
     "answers": {
       "title": "What it’s allowed to say",
@@ -9455,8 +9531,8 @@
       "clear": "Clear",
       "fine": "Clock hours, not business hours. The chat tells customers this time only if you set one.",
       "setAt": "Set {when}.",
-      "notify": "Email me at my sign-in address when a customer emails (at most one an hour, and only once email is set up)",
-      "notifyShort": "Email me when a customer emails"
+      "notify": "Email me at my sign-in address when a customer writes (at most one an hour, and only once email is set up)",
+      "notifyShort": "Email me when a customer writes"
     },
     "notice": {
       "answeredBlank": "Marked answered. Next time, write what you said. It can become an approved answer.",
@@ -9473,14 +9549,20 @@
       "rotatedInbound": "New address. Mail to the old one no longer arrives, so update your forwarding.",
       "savedHours": "Saved: you reply within {hours} h.",
       "cleared": "Cleared. No reply time is promised.",
-      "notifyOn": "On: a new support email sends you a short notice, at most one an hour.",
+      "notifyOn": "On: when a customer writes, you get a short notice, at most one an hour.",
       "notifyOff": "Off: no notices. The count in the menu still shows what's waiting.",
       "drafted": "Drafted from your approved answers. Read it, edit it, then approve or decline.",
       "noDraft": "No draft.",
       "savedReply": "Saved. Approve and send it when it's right.",
       "declined": "Declined. Nothing was sent.",
       "sent": "Sent, exactly as you approved it.",
-      "approvedNotSent": "Approved, not sent."
+      "approvedNotSent": "Approved, not sent.",
+      "hidden": "Hidden.",
+      "shown": "Shown again.",
+      "erasedPerson": "Erased from ScaleX. The log records only that it happened.",
+      "openedAside": "It waits for your answer now.",
+      "notThere": "It counts as not sent. You can write again.",
+      "answeredInApp": "Marked answered."
     },
     "replyState": {
       "drafted": "draft · not sent",
@@ -9508,7 +9590,13 @@
       "cancel": "Cancel",
       "untilApprove": "Nothing goes to the customer until you approve it.",
       "sendNow": "Send it now",
-      "approvedExact": "Approved; it goes exactly as written above."
+      "approvedExact": "Approved; it goes exactly as written above.",
+      "labelOn": "Reply on {platform}",
+      "behind": "They wrote again after this was written. Read it over once more.",
+      "disclosureCopied": "Copied with it: “{line}”",
+      "copy": "Copy",
+      "copied": "Copied",
+      "notThere": "It isn't there"
     },
     "test": {
       "meta": {
@@ -9602,6 +9690,37 @@
       "inbox": "Inbox",
       "answers": "Answers",
       "setup": "Setup"
+    },
+    "kinds": {
+      "label": "Show",
+      "all": "All",
+      "chat": "Website chat",
+      "email": "Email",
+      "comment": "Comments",
+      "message": "Messages"
+    },
+    "social": {
+      "answerToday": "Answer by {time} today",
+      "answerTomorrow": "Answer by {time} tomorrow",
+      "answerDay": "Answer by {time} on {day}",
+      "noWords": "No words: a picture, a sticker or a voice message",
+      "onPost": "On your post",
+      "postWords": "“{words}”",
+      "thePost": "open it",
+      "openIn": "Open in {platform}",
+      "deleted": "Deleted by the writer",
+      "attachment": "With a picture, a video or a voice message. See it in {platform}.",
+      "youHere": "You, with ScaleX",
+      "youInApp": "You, in the app",
+      "edited": "edited",
+      "hidden": "hidden",
+      "hide": "Hide",
+      "show": "Show again",
+      "hideWho": "This hides it under your post. The person who wrote it still sees it.",
+      "hideWhoFriends": "After this, only the person who wrote it and their friends still see it.",
+      "hideInstead": "Hide it instead",
+      "answerIt": "Answer it",
+      "aside": "{count, plural, one {No answer needed ({n})} other {No answer needed ({n})}}"
     }
   },
   "phoneLine": {
@@ -10351,7 +10470,11 @@
       "quietDay": "Follow up a quiet deal: {stage}, {days} day since you last spoke",
       "quietDays": "Follow up a quiet deal: {stage}, {days} days since you last spoke",
       "quietAddedDay": "Follow up a quiet deal: {stage}, {days} day since you added it, with no word recorded",
-      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded"
+      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded",
+      "answerComment": "Answer a comment on {platform}",
+      "answerMessage": "Answer a message on {platform}",
+      "hideComment": "Hide a comment on {platform}",
+      "showComment": "Show a comment on {platform} again"
     },
     "titlePart": {
       "item": "{count} item",
@@ -10574,9 +10697,9 @@
       "button": "Accept the invite"
     },
     "supportNotice": {
-      "subject": "A customer emailed you · ScaleX",
-      "waiting": "A customer emailed {business}, and it's waiting for you in Support: {url}",
-      "waitingNoLink": "A customer emailed {business}, and it's waiting for you in Support.",
+      "subject": "A customer wrote to you · ScaleX",
+      "waiting": "A customer wrote to {business}, and it's waiting for you in Support: {url}",
+      "waitingNoLink": "A customer wrote to {business}, and it's waiting for you in Support.",
       "nothingSent": "Nothing has been sent to them. A reply goes only when you approve it.",
       "atMost": "You get at most one of these an hour. Switch them off on the Support screen.",
       "button": "Open Support"
@@ -12560,7 +12683,8 @@
       "instagram_publish": "Instagram posting (signed in with Instagram)",
       "instagram_service": "Instagram posting (through a posting service)",
       "facebook_service": "Facebook posting (through a posting service)",
-      "tiktok_service": "TikTok posting (through a posting service)"
+      "tiktok_service": "TikTok posting (through a posting service)",
+      "service_inbox": "Answering comments and messages"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -12778,7 +12902,14 @@
         "gadsReads": "ScaleX reads your daily spend and results with it. ScaleX changes something only when you approve a proposal: pausing or resuming a campaign, or changing its daily budget by at most half. ScaleX never touches billing or payment methods.",
         "shopItems": "ScaleX may create a bundle you approved and mark down an item you approved, by at most half and never below its cost. Each one can be undone from ScaleX.",
         "shopPages": "ScaleX may change the words on one of your store's pages after you approve the exact change, and checks the page still loads afterwards.",
-        "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything."
+        "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything.",
+        "serviceAnswerComments": "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+        "serviceAnswerMessages": "ScaleX may answer messages people send you, each one only after you say yes.",
+        "serviceReadFigures": "ScaleX reads your posts and their figures, also the ones you made yourself, how many people follow you and, only in totals, their age, gender, country and city.",
+        "serviceReadFiguresPage": "ScaleX reads your posts and their figures, also the ones you made yourself, how many people follow you and, only in totals, their country and city.",
+        "serviceReadComments": "ScaleX reads the comments under your posts.",
+        "serviceReadMessages": "ScaleX reads the messages people send you.",
+        "serviceInbox": "ScaleX may answer a comment or a message only where you allowed it when you connected Instagram, Facebook or TikTok, and only after you say yes to that answer."
       },
       "tiktokAds": {
         "auth": "TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.",
@@ -13241,6 +13372,36 @@
       "custom": "Publish an answer you wrote: \"{question}\"",
       "faq": "{count, plural, one {Publish {n} answer customers keep asking for, in your own words} other {Publish {n} answers customers keep asking for, in your own words}}",
       "fallback": "knowledge proposal"
+    },
+    "social": {
+      "answeredInApp": "You answered in the app, so this wasn't sent.",
+      "notDelivered": "The platform didn't deliver this answer. Write it again.",
+      "wroteAgain": "They wrote again. Look at it once more before you send.",
+      "cutOff": "This was cut off before it was sent, so nothing went out. Look at it once more before you send.",
+      "maybeAnswered": "This may have been sent. Look in the app before you answer again.",
+      "otherApp": "Another app is handling this conversation.",
+      "gone": "This comment or conversation is no longer there.",
+      "notThere": "It wasn't in the app, so it counts as not sent. You can write again.",
+      "alreadyClosed": "This is already answered or closed, so nothing was sent.",
+      "stopped": "Everything is stopped. Your answer waits, and goes out once you start it again if there is still time.",
+      "sendingOff": "Sending isn't switched on in ScaleX yet. Your answer waits while there is still time to answer.",
+      "busy": "Answers aren't going through just now. Nothing was sent. ScaleX tries again within the hour while there is still time.",
+      "team": "ScaleX has to fix something on its side first. We've been told. Your answer waits while there is still time.",
+      "held": "ScaleX doesn't send answers for you right now. Copy it and answer in the app.",
+      "hideNotDone": "The comment couldn't be hidden or shown just now. Nothing changed.",
+      "tiktokKeepsHidden": "TikTok keeps this comment hidden. Change it in the TikTok app.",
+      "removeInApp": "Remove it in the app.",
+      "alreadyChanged": "Someone changed it since, so ScaleX left it as it is.",
+      "windowOver": "{platform} lets you answer for {hours} hours. That time is over. Answer in the app if you can.",
+      "tooMany": "TikTok lets you send {max} messages until they write again. Wait for their answer.",
+      "commentTooOld": "You approved this more than {days} days ago, so it wasn't sent. Look at it once more.",
+      "notConnected": "{platform} isn't connected, so this can't be sent. Connect it on Connected platforms.",
+      "signInEnded": "{platform} asks for a new sign-in, so this wasn't sent. Sign in again on Connected platforms.",
+      "moreAccess": "ScaleX may not answer there. Press \"Give more access\" beside {platform} on Connected platforms.",
+      "notTaken": "{platform} didn't take this answer. Write it another way, or answer in the app.",
+      "tooLong": "Keep this answer under {max} characters, the line about AI included.",
+      "noContacts": "A public answer can't carry an email address or a phone number. Take them out.",
+      "noNames": "A public answer can't name the person. Take the name out."
     }
   },
   "contentWords": {
@@ -13632,7 +13793,8 @@
       "purchase_order": "Orders to suppliers",
       "google_business_reviews": "Replies to Google reviews",
       "shopify_write": "Changes in your Shopify store",
-      "presence_site": "Your one-page website"
+      "presence_site": "Your one-page website",
+      "service_inbox": "Answering comments and messages"
     },
     "col": {
       "action": "Kind of work",
@@ -17337,6 +17499,16 @@
       "watching": "Lex is still watching your business, so the posts you approve aren't sent yet.",
       "stopped": "Everything is stopped, so the posts you approve aren't sent until you start it again.",
       "switched_off": "Approved posts wait until posting is switched on in ScaleX."
+    },
+    "reply": {
+      "first_month": "Until {day} ScaleX doesn't send answers itself. Copy it and answer in the app.",
+      "sole_trader": "For a sole trader or an unregistered business ScaleX doesn't send answers. Copy it and answer in the app.",
+      "plan": "On your plan ScaleX doesn't send answers. Copy it and answer in the app.",
+      "set": "ScaleX isn't allowed to send answers here yet. Copy it and answer in the app.",
+      "watching": "Lex is still watching your business, so it doesn't send answers yet.",
+      "no_decision": "Choose how Lex works first.",
+      "stopped": "Everything is stopped, so answers wait until you start it again.",
+      "switched_off": "Answers wait until sending is switched on in ScaleX."
     }
   }
 }

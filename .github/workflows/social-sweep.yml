@@ -1,0 +1,34 @@
+name: Social sweep
+
+# TASKS-TEDI 190: the hourly check of comments and messages. Vercel Hobby crons
+# fire once a day, and Instagram and Facebook let a business answer a message
+# for 24 hours, so a day is too late. This calls the same CRON_SECRET-guarded
+# endpoint hourly, half an hour after execute-due. One account is checked by one
+# run at a time, so overlapping with the Vercel cron is harmless.
+
+on:
+  schedule:
+    - cron: "32 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: social-sweep
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Call the check
+        env:
+          APP_URL: ${{ secrets.SYB_APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then
+            echo "::notice::SYB_APP_URL or CRON_SECRET not set in repo secrets; skipping."
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 300 \
+            -H "Authorization: Bearer $CRON_SECRET" \
+            "${APP_URL%/}/api/cron/social-sweep"

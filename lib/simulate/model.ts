@@ -323,6 +323,8 @@ export interface SimInputs {
     publish_connected: boolean;
     /** The previous posts on that platform, newest first, at the comparison age. */
     posts: PostRaw[];
+    /** TASKS-TEDI 189: who follows the account on that platform, and the day it was counted; null when not read. */
+    followers?: { followers: number; on: string } | null;
     /** Social channels the calendar plans onto. */
     social_channels: number;
     /** The calendar's posts per social channel per week (lib/content/plan.ts CADENCE). */

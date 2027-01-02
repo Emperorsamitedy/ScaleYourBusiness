@@ -12,6 +12,14 @@
       "schedule": "30 4 * * *"
     },
     {
+      "path": "/api/cron/social-read",
+      "schedule": "50 4 * * *"
+    },
+    {
+      "path": "/api/cron/social-sweep",
+      "schedule": "40 5 * * *"
+    },
+    {
       "path": "/api/cron/execute-due",
       "schedule": "0 0 * * *"
     },

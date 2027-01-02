@@ -5,7 +5,9 @@
 //   · the state is one press's: another business's, another person's, another
 //     browser's, an old one and one already used connect nothing
 //   · what was connected is asked of the service, never read from the address
-//   · opened for posting and figures and nothing else, or refused and removed
+//   · opened for what was asked and nothing else, or refused and removed;
+//     comments and messages may be missing, posting and figures may not
+//   · "Give more access" adds to the connection that works, or changes nothing
 //   · a consent on record per platform; ids stored, encrypted, never a key
 //   · disconnect ends posting at once and says whether the account is gone there
 
@@ -26,6 +28,7 @@ import {
   contentItems,
   decisionLog,
   proposals,
+  socialAccounts,
   watchActivity,
 } from "../../db/schema";
 import { openPlatforms, openToService } from "../connectors/wanted-read";
@@ -42,6 +45,7 @@ import { FAKE_KEY, fakePostingService } from "../posting-service/fake";
 import { teamTroubleOver, teamTroubles } from "../posting-service/team";
 import type { FakePostingService } from "../posting-service/fake";
 import type { ServicePlatform } from "../posting-service/client";
+import { socialAccountOf } from "../social/accounts";
 import {
   connectForExecution,
   executionSecret,
@@ -140,7 +144,7 @@ const live = async (accountId: string) =>
   );
 
 describe("the press", () => {
-  it("opens one platform in the business's own profile, for posting and figures only", async () => {
+  it("opens one platform in the business's own profile, for posting, figures, comments and messages", async () => {
     const b = await serviceBusiness(service);
     const { url } = await press(b, "facebook");
     expect(new URL(url).host).toBe("zernio.com");
@@ -149,7 +153,7 @@ describe("the press", () => {
     expect(sent).toMatchObject({
       platform: "facebook",
       profileId: service.profiles[0]!.id,
-      scopes: ["posting", "analytics"],
+      scopes: ["posting", "analytics", "comments", "messaging"],
       hostedSelection: true,
       singleSelection: true,
     });
@@ -203,8 +207,12 @@ describe("the return", () => {
       purpose: "execute",
       status: "connected",
       granted_scopes: [
+        "posting_service.answer_instagram_comments",
+        "posting_service.answer_instagram_messages",
         "posting_service.publish_instagram",
+        "posting_service.read_instagram_comments",
         "posting_service.read_instagram_figures",
+        "posting_service.read_instagram_messages",
       ],
     });
     expect(row!.encrypted_secret).not.toContain(account.id);
@@ -309,7 +317,7 @@ describe("the return", () => {
 
   it("opened for more, or for less: refused, and signed out at the service again", async () => {
     for (const [areas, missing] of [
-      [["posting", "analytics", "messages"], undefined],
+      [["posting", "analytics", "ads"], undefined],
       [["posting"], undefined],
       [null, undefined],
       [["posting", "analytics"], "comments,analytics"],
@@ -324,8 +332,13 @@ describe("the return", () => {
       expect(service.accounts).toHaveLength(0);
       expect(await live(b.account_id)).toHaveLength(0);
     }
-    expect(areasMatch(["posting", "analytics", "portfolio"], false)).toBe(false);
-    expect(areasMatch(["posting", "analytics", "portfolio"], true)).toBe(true);
+    const needed = ["posting", "analytics"] as const;
+    expect(areasMatch([...needed, "portfolio"], needed, false)).toBe(false);
+    expect(areasMatch([...needed, "portfolio"], needed, true)).toBe(true);
+    // Comments count as more where this sign-in didn't ask for them.
+    expect(areasMatch([...needed, "comments"], needed, false)).toBe(false);
+    expect(areasMatch([...needed, "comments"], [...needed, "comments"], false)).toBe(true);
+    expect(areasMatch([...needed], [...needed, "comments", "messaging"], false)).toBe(true);
   });
 
   it("refusing comments, messages or ads is no refusal: posting needs none of them", async () => {
@@ -335,6 +348,21 @@ describe("the return", () => {
     expect(await comeBack(b, nonce, { missing: "comments,messaging,ads" })).toMatchObject({
       kind: "connected",
     });
+    // Kept as refused, so the screen can offer to ask again.
+    const [row] = await live(b.account_id);
+    expect((await socialAccountOf(row!.id))?.areas).toEqual({
+      posting: "granted",
+      analytics: "granted",
+      comments: "missing",
+      messaging: "missing",
+    });
+    const [card] = (await postingServiceView(b.account_id))!.cards;
+    expect(card!.more).toMatchObject({ areas: ["comments", "messaging"] });
+    // Refused, so no line of the consent stands for it: on the connection, or on the card.
+    const given = ["posting_service.publish_instagram", "posting_service.read_instagram_figures"];
+    expect(row!.granted_scopes).toEqual(given);
+    // Posting has two lines there.
+    expect([...new Set(card!.consent.map((c) => c.scope))].sort()).toEqual(given);
     for (const none of [null, "", "comments", "messaging, ads"]) {
       expect(neededRefused(none), String(none)).toBe(false);
     }
@@ -378,7 +406,246 @@ const ownTikTok = (b: ServiceBusiness) =>
     verify: async () => ({ granted_scopes: expectedExecutionScopes("tiktok_publish") }),
   });
 
+/** Give more access: pressed on a connection that works, and the window finished. */
+const giveMore = async (
+  b: ServiceBusiness,
+  platform: ServicePlatform,
+  over: Parameters<FakePostingService["finishSignIn"]>[0] = {},
+) => {
+  const { nonce } = await press(b, platform, { more: true });
+  service.finishSignIn(over);
+  return comeBack(b, nonce);
+};
+const consentsOf = (b: ServiceBusiness) =>
+  db
+    .select()
+    .from(decisionLog)
+    .where(and(eq(decisionLog.profile_id, b.profile_id), eq(decisionLog.kind, "consent")));
+const markTestStore = (b: ServiceBusiness) =>
+  db
+    .update(businessProfiles)
+    .set({ test_store_since: new Date().toISOString(), test_store_by: "t", test_store_reason: "t" })
+    .where(eq(businessProfiles.id, b.profile_id));
+
+describe("give more access (TASKS-TEDI 189)", () => {
+  it("adds comments and messages to the connection that works: same id, a consent of its own", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id, account } = b.connected.instagram!;
+    const before = (await consentsOf(b)).length;
+    expect(await giveMore(b, "instagram")).toMatchObject({ kind: "connected" });
+    expect(service.sent("POST", "/connections").at(-1)!.body).toMatchObject({
+      reconnectAccountId: account.id,
+      scopes: ["posting", "analytics", "comments", "messaging"],
+    });
+    const rows = await live(b.account_id);
+    expect(rows.map((r) => r.id)).toEqual([connection_id]);
+    expect(rows[0]!.granted_scopes).toContain("posting_service.answer_instagram_messages");
+    expect(await consentsOf(b)).toHaveLength(before + 1);
+    expect((await socialAccountOf(connection_id))?.areas).toMatchObject({ comments: "granted" });
+    const [card] = (await postingServiceView(b.account_id))!.cards;
+    expect(card!.more).toBeNull();
+    expect([...new Set(card!.consent.map((c) => c.scope))].sort()).toEqual(
+      [...rows[0]!.granted_scopes].sort(),
+    );
+  });
+
+  it("taken back at the platform later: the card's consent no longer says ScaleX reads them", async () => {
+    const b = await serviceBusiness(service, {
+      connect: ["instagram"],
+      areas: ["posting", "analytics", "comments", "messaging"],
+    });
+    const { connection_id } = b.connected.instagram!;
+    await db
+      .update(socialAccounts)
+      .set({
+        areas: {
+          posting: "granted",
+          analytics: "granted",
+          comments: "granted",
+          messaging: "missing",
+        },
+      })
+      .where(eq(socialAccounts.connection_id, connection_id));
+    const lines = (await postingServiceView(b.account_id))!.cards[0]!.consent.map((c) => c.scope);
+    expect(lines).toContain("posting_service.read_instagram_comments");
+    expect(lines.filter((l) => l.endsWith("_messages"))).toEqual([]);
+  });
+
+  it("with everything given already, or nothing connected, there is nothing to ask", async () => {
+    const full = await serviceBusiness(service, {
+      connect: ["instagram"],
+      areas: ["posting", "analytics", "comments", "messaging"],
+    });
+    await expect(press(full, "instagram", { more: true })).rejects.toMatchObject({
+      reason: "already_connected",
+    });
+    await expect(press(full, "facebook", { more: true })).rejects.toMatchObject({
+      reason: "start_here",
+    });
+    expect(service.sent("POST", "/connections")).toHaveLength(0);
+  });
+
+  it("posting switched off on the way: refused, and not said to still work", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id, account } = b.connected.instagram!;
+    const before = (await live(b.account_id))[0]!;
+    const { nonce } = await press(b, "instagram", { more: true });
+    service.finishSignIn();
+    const out = await comeBack(b, nonce, { missing: "posting" });
+    expect(out).toMatchObject({
+      kind: "failed",
+      reason: "permissions",
+      kept: false,
+      look_again: { account_id: b.account_id, platform: "instagram" },
+    });
+    // Here nothing changed; what is left at the platform is asked there.
+    expect((await live(b.account_id))[0]).toMatchObject({
+      id: connection_id,
+      status: "connected",
+      granted_scopes: before.granted_scopes,
+    });
+    expect(service.accounts.map((a) => a.id)).toEqual([account.id]);
+  });
+
+  it("what there was surely works on: cancelled, turned down whole, another account, all given", async () => {
+    const ended = async (platform: ServicePlatform, error: string) => {
+      const b = await serviceBusiness(service, { connect: [platform] });
+      await markTestStore(b);
+      const { nonce } = await press(b, platform, { more: true });
+      service.endSignIn("failed", error);
+      return comeBack(b, nonce, { error });
+    };
+    expect(await ended("instagram", "oauth_denied")).toEqual({
+      kind: "cancelled",
+      platform: "instagram",
+    });
+    // TikTok refuses the whole sign-in, so the one before stands (F5).
+    const tiktok = await ended("tiktok", "missing_tiktok_permissions");
+    expect(tiktok).toMatchObject({ reason: "permissions", kept: true });
+    expect(tiktok).not.toHaveProperty("look_again");
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const other = await giveMore(b, "instagram", { platformUserId: "17841400000000334" });
+    expect(other).toMatchObject({ reason: "other_account", kept: true });
+    expect(other).not.toHaveProperty("look_again");
+  });
+
+  it("nothing is said of it at a first sign-in, or while the service doesn't answer", async () => {
+    const first = await serviceBusiness(service);
+    const pressed = await press(first, "instagram");
+    service.finishSignIn();
+    const refused = await comeBack(first, pressed.nonce, { missing: "posting" });
+    expect(refused).toMatchObject({ reason: "permissions" });
+    expect(refused).not.toHaveProperty("kept");
+    expect(refused).not.toHaveProperty("look_again");
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { nonce } = await press(b, "instagram", { more: true });
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    service.state.down = { status: 503, code: null };
+    const unknown = await comeBack(b, nonce);
+    service.state.down = null;
+    vi.restoreAllMocks();
+    expect(unknown).toMatchObject({ kind: "failed", reason: "later" });
+    expect(unknown).not.toHaveProperty("kept");
+  });
+
+  it("signed in to another account: nothing changes, and the first one stays", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id, account } = b.connected.instagram!;
+    expect(await giveMore(b, "instagram", { platformUserId: "17841400000000333" })).toMatchObject({
+      kind: "failed",
+      reason: "other_account",
+    });
+    const [row] = await live(b.account_id);
+    expect(row).toMatchObject({ id: connection_id, status: "connected" });
+    expect(row!.granted_scopes).not.toContain("posting_service.read_instagram_comments");
+    expect(service.accounts.map((a) => a.id)).toEqual([account.id]);
+  });
+
+  it("a consent that can't be written leaves the old access working, and removes nothing", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const { connection_id, account } = b.connected.instagram!;
+    const before = (await live(b.account_id))[0]!;
+    // No such person can be written beside a consent.
+    const nobody = { ...b, user_id: "not-an-id" };
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const { nonce } = await press(nobody, "instagram", { more: true });
+    service.finishSignIn();
+    // All of it had been given, so there is nothing to look at again either.
+    const out = await comeBack(nobody, nonce);
+    expect(out).toMatchObject({ kind: "failed", reason: "internal", kept: true });
+    expect(out).not.toHaveProperty("look_again");
+    vi.restoreAllMocks();
+    const [row] = await live(b.account_id);
+    expect(row).toMatchObject({
+      id: connection_id,
+      status: "connected",
+      granted_scopes: before.granted_scopes,
+      encrypted_secret: before.encrypted_secret,
+    });
+    expect((await socialAccountOf(connection_id))?.areas).toMatchObject({
+      comments: "not_requested",
+    });
+    expect(service.accounts.map((a) => a.id)).toEqual([account.id]);
+  });
+
+  it("a paused connection comes back with what it had, and its readings go on where they were", async () => {
+    const b = await serviceBusiness(service, {
+      connect: ["tiktok"],
+      areas: ["posting", "analytics", "comments"],
+    });
+    await markTestStore(b);
+    const { connection_id, account } = b.connected.tiktok!;
+    await db
+      .update(socialAccounts)
+      .set({ history_state: "reading", history_from: "2026-09-01" })
+      .where(eq(socialAccounts.connection_id, connection_id));
+    await db
+      .update(connections)
+      .set({ status: "paused", last_error: "asks for a new sign-in" })
+      .where(eq(connections.id, connection_id));
+    const { nonce } = await press(b, "tiktok");
+    expect(service.sent("POST", "/connections").at(-1)!.body).toMatchObject({
+      scopes: ["posting", "analytics", "comments"],
+      reconnectAccountId: account.id,
+    });
+    service.finishSignIn();
+    expect(await comeBack(b, nonce)).toMatchObject({ kind: "connected" });
+    const [row] = await live(b.account_id);
+    expect(await socialAccountOf(row!.id)).toMatchObject({
+      history_state: "reading",
+      history_from: "2026-09-01",
+      areas: { comments: "granted" },
+    });
+  });
+
+  it("an account another business holds is refused, and stays with that business", async () => {
+    const first = await serviceBusiness(service, { connect: ["instagram"] });
+    const held = first.connected.instagram!;
+    const second = await serviceBusiness(service);
+    const { nonce } = await press(second, "instagram");
+    service.finishSignIn({ id: held.account.id });
+    expect(await comeBack(second, nonce)).toMatchObject({ kind: "failed", reason: "refused" });
+    expect(await live(second.account_id)).toHaveLength(0);
+    expect((await socialAccountOf(held.connection_id))?.account_id).toBe(first.account_id);
+    expect(service.accounts.map((a) => a.id)).toContain(held.account.id);
+    expect(service.calls.filter((c) => c.method === "DELETE")).toHaveLength(0);
+  });
+});
+
 describe("TikTok", () => {
+  it("comments are asked for on a team test store only, and never at the first sign-in", async () => {
+    const b = await serviceBusiness(service, { connect: ["tiktok"] });
+    await expect(press(b, "tiktok", { more: true })).rejects.toMatchObject({
+      reason: "already_connected",
+    });
+    await markTestStore(b);
+    await press(b, "tiktok", { more: true });
+    // No messages either: the business is in Hungary.
+    expect(service.sent("POST", "/connections").at(-1)!.body).toMatchObject({
+      scopes: ["posting", "analytics", "comments"],
+    });
+  });
+
   it("there and back: opened for posting and figures, ids only, a consent, drafts proposed", async () => {
     const b = await serviceBusiness(service);
     const waiting = await b.draft("tiktok");
@@ -889,6 +1156,49 @@ describe("what the screens read", () => {
     });
   });
 
+  it("beside the business's own sign-in: what is still read through the service, and only while it is", async () => {
+    const b = await serviceBusiness(service, {
+      connect: ["tiktok"],
+      areas: ["posting", "analytics", "comments", "messaging"],
+    });
+    await ownTikTok(b);
+    const { connection_id } = b.connected.tiktok!;
+    const reads = async (areas?: object) => {
+      if (areas !== undefined) {
+        await db
+          .update(socialAccounts)
+          .set({ areas: { posting: "granted", analytics: "granted", ...areas } })
+          .where(eq(socialAccounts.connection_id, connection_id));
+      }
+      const card = (await postingServiceView(b.account_id))!.cards.find(
+        (c) => c.platform === "tiktok",
+      );
+      expect(card).toMatchObject({ route: "own", connection_id });
+      return card!.leftover?.reads;
+    };
+    expect(await reads()).toBe("both");
+    expect(await reads({ comments: "granted", messaging: "missing" })).toBe("comments");
+    expect(await reads({ comments: "missing", messaging: "granted" })).toBe("messages");
+    expect(await reads({ comments: "missing", messaging: "not_requested" })).toBeNull();
+    // The hourly check reads only what is connected.
+    await db.update(connections).set({ status: "paused" }).where(eq(connections.id, connection_id));
+    expect(await reads({ comments: "granted", messaging: "granted" })).toBeNull();
+  });
+
+  it("when what was given was last read is on the card, and right after a sign-in it is not yet", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const read = async () =>
+      (await postingServiceView(b.account_id))!.cards.find((c) => c.platform === "instagram")!
+        .areas_read_at;
+    await giveMore(b, "instagram");
+    expect(await read()).toBeNull();
+    await db
+      .update(socialAccounts)
+      .set({ areas_read_at: "2027-01-10T04:50:00Z" })
+      .where(eq(socialAccounts.connection_id, b.connected.instagram!.connection_id));
+    expect(Date.parse((await read())!)).toBe(Date.parse("2027-01-10T04:50:00Z"));
+  });
+
   it("closed to everyone but a marked test store, and one already connected keeps its card", async () => {
     put("POSTING_SERVICE_OPEN_TO", undefined);
     const b = await serviceBusiness(service);
@@ -950,6 +1260,20 @@ describe("what the screens read", () => {
     expect(
       postingServiceReturnUrl(ORIGIN, { kind: "failed", platform: "facebook", reason: "no_pages" }),
     ).toBe("https://app.test/connections?posting=error&platform=facebook&reason=no_pages");
+    for (const [kept, said] of [
+      [true, "yes"],
+      [false, "no"],
+    ] as const) {
+      const failed = {
+        kind: "failed",
+        platform: "instagram",
+        reason: "permissions",
+        kept,
+      } as const;
+      expect(postingServiceReturnUrl(ORIGIN, failed)).toBe(
+        `https://app.test/connections?posting=error&platform=instagram&reason=permissions&kept=${said}`,
+      );
+    }
     expect(postingServiceReturnUrl(ORIGIN, { kind: "connected", platform: "instagram" })).toBe(
       "https://app.test/connections?posting=connected&platform=instagram",
     );
