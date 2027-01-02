@@ -1,0 +1,590 @@
+r  326ms
+ ✓ lib/google-business/google-business.test.ts (14 tests) 339ms
+ ✓ lib/llm/sonnet-opus-sites.test.ts (32 tests) 1484ms
+     ✓ claude-sonnet-5: reads the pick behind thinking and logs the model used  301ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 102ms
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > opens with the disclosure, for a known key only; the token is the only credential
+{"event":"support_conversation_started","account_id":"3a129442-f687-45a7-b625-fd3b824c9cfb","profile_id":"2b22c041-35fc-485e-8c7e-582598628af7","conversation_id":"65f53bd9-6aff-4652-890c-e21d3524a618"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a question with approved grounding gets a grounded answer, and the customer's text reaches only the user turn
+{"event":"support_conversation_started","account_id":"0eaf91c5-b575-4651-b07d-3b14eb137f2d","profile_id":"b4e037fb-037e-41da-8e03-45bac9497aee","conversation_id":"6d09cec2-d34a-49c9-a337-c1f1cd65252d"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5: the widget answers in the business's own language, named after everything else
+{"event":"support_conversation_started","account_id":"a8bea273-4087-4cf6-83a5-d690eb18a7ca","profile_id":"f4b20906-a8ad-4d2a-b3c6-abd63820470c","conversation_id":"c50bbaaf-ef47-4c1b-99b0-e99a8c770a63"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5: the widget answers in the business's own language, named after everything else
+{"event":"support_ticket_opened","account_id":"a8bea273-4087-4cf6-83a5-d690eb18a7ca","profile_id":"f4b20906-a8ad-4d2a-b3c6-abd63820470c","conversation_id":"c50bbaaf-ef47-4c1b-99b0-e99a8c770a63","ticket_id":"d84ac49f-6682-423f-b26a-5766f70ff12f","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5: the widget answers in the business's own language, named after everything else
+{"event":"support_conversation_started","account_id":"a4fe102f-c641-4bea-9cb7-001e39131992","profile_id":"c887954b-59c4-4bcf-97a9-3505ec62529d","conversation_id":"cc07bbbf-b3d5-4a1a-8997-76716c271e7a"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5: the widget answers in the business's own language, named after everything else
+{"event":"support_ticket_opened","account_id":"a4fe102f-c641-4bea-9cb7-001e39131992","profile_id":"c887954b-59c4-4bcf-97a9-3505ec62529d","conversation_id":"cc07bbbf-b3d5-4a1a-8997-76716c271e7a","ticket_id":"c18e3ea0-e313-4d3b-a114-b9284def51ab","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_conversation_started","account_id":"833bfdbf-e760-4995-946f-f9f96fc16892","profile_id":"ac716ccd-7bab-4401-9c64-99d863973311","conversation_id":"b57c6b41-1ad9-4402-8382-951a465055a8"}
+
+stderr | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_model_unavailable","account_id":"833bfdbf-e760-4995-946f-f9f96fc16892","conversation_id":"b57c6b41-1ad9-4402-8382-951a465055a8","stage":"intent","name":"Error"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_ticket_opened","account_id":"833bfdbf-e760-4995-946f-f9f96fc16892","profile_id":"ac716ccd-7bab-4401-9c64-99d863973311","conversation_id":"b57c6b41-1ad9-4402-8382-951a465055a8","ticket_id":"b3303c52-2cfd-4f93-a2fd-7742048a9ee0","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_conversation_started","account_id":"d42e57f1-67ce-44a2-a2fb-c450fed96761","profile_id":"4e7b839e-1eb9-479e-b40d-233c0a298852","conversation_id":"51028d78-5443-4489-8696-f3f7b8911e47"}
+
+stderr | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_model_unavailable","account_id":"d42e57f1-67ce-44a2-a2fb-c450fed96761","conversation_id":"51028d78-5443-4489-8696-f3f7b8911e47","stage":"answer","name":"Error"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a model that can't be reached hands over to a person — at either call — never an error
+{"event":"support_ticket_opened","account_id":"d42e57f1-67ce-44a2-a2fb-c450fed96761","profile_id":"4e7b839e-1eb9-479e-b40d-233c0a298852","conversation_id":"51028d78-5443-4489-8696-f3f7b8911e47","ticket_id":"b8c63a4d-c002-49b3-8818-ba0812e92790","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > no approved answer → an honest handover and a ticket the owner sees, never a guess
+{"event":"support_conversation_started","account_id":"cb846a17-d323-4f28-af4b-73e3e886db21","profile_id":"0fd6aef9-dbee-466e-b095-f393050e66a2","conversation_id":"6e56e8a8-8625-467b-b5df-06c8ec3935b1"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > no approved answer → an honest handover and a ticket the owner sees, never a guess
+{"event":"support_ticket_opened","account_id":"cb846a17-d323-4f28-af4b-73e3e886db21","profile_id":"0fd6aef9-dbee-466e-b095-f393050e66a2","conversation_id":"6e56e8a8-8625-467b-b5df-06c8ec3935b1","ticket_id":"1ced24e1-44ca-4c9c-a446-ba4d837bc07a","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > asking for a human escalates BEFORE any model is called
+{"event":"support_conversation_started","account_id":"5838bdd6-87e7-46a4-a926-5e4e73be101a","profile_id":"69bf4d22-2cf7-40b2-b2ff-550351af5068","conversation_id":"bb29d06a-ea89-4c30-bdd7-1351fc77f4f8"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > asking for a human escalates BEFORE any model is called
+{"event":"support_ticket_opened","account_id":"5838bdd6-87e7-46a4-a926-5e4e73be101a","profile_id":"69bf4d22-2cf7-40b2-b2ff-550351af5068","conversation_id":"bb29d06a-ea89-4c30-bdd7-1351fc77f4f8","ticket_id":"412bd794-cfb6-4ba0-89d4-c419c90112f7","reason":"customer_asked"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the classifier's wants_human is honoured too, and social turns are canned — no answer model
+{"event":"support_conversation_started","account_id":"c5ac3cae-5ebd-40d8-b6c4-551862e50407","profile_id":"1a19bfdb-7165-47f8-bca9-ac71726401c2","conversation_id":"44e110f9-4d53-4e48-a76e-66bc1fb9bfc4"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the classifier's wants_human is honoured too, and social turns are canned — no answer model
+{"event":"support_ticket_opened","account_id":"c5ac3cae-5ebd-40d8-b6c4-551862e50407","profile_id":"1a19bfdb-7165-47f8-bca9-ac71726401c2","conversation_id":"44e110f9-4d53-4e48-a76e-66bc1fb9bfc4","ticket_id":"bbc9f132-60b9-4ecb-88d4-9da99cf53c55","reason":"customer_asked"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the classifier's wants_human is honoured too, and social turns are canned — no answer model
+{"event":"support_conversation_started","account_id":"79e9135c-228e-4783-bc6f-0829c495f996","profile_id":"c503eeb1-a272-4491-964c-ee7dd675f292","conversation_id":"73639034-6255-4c19-b568-5b5ffca02efa"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a question with no overlapping entry in a large base hands over without calling the answer model
+{"event":"support_conversation_started","account_id":"6d55f398-965f-4a90-8b49-93ddb82ba005","profile_id":"71977082-7d88-42aa-bfe1-adf1a6fda4e4","conversation_id":"d8cefef5-6619-483d-bf80-b98e6470ae7d"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > a question with no overlapping entry in a large base hands over without calling the answer model
+{"event":"support_ticket_opened","account_id":"6d55f398-965f-4a90-8b49-93ddb82ba005","profile_id":"71977082-7d88-42aa-bfe1-adf1a6fda4e4","conversation_id":"d8cefef5-6619-483d-bf80-b98e6470ae7d","ticket_id":"bfeb0c38-cccd-4a2a-af65-db09a9e587f5","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_conversation_started","account_id":"da48ebe5-856b-43bd-a0f7-58c775721156","profile_id":"258f59cc-d455-4078-9dab-d0b5051c86b7","conversation_id":"9de74c30-e358-4b47-9a0f-5d2a84756ae7"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"da48ebe5-856b-43bd-a0f7-58c775721156","profile_id":"258f59cc-d455-4078-9dab-d0b5051c86b7","conversation_id":"9de74c30-e358-4b47-9a0f-5d2a84756ae7","ticket_id":"c857d48d-f8cc-4d0c-9bbc-bda973f27f1b","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_conversation_started","account_id":"39349608-9891-41f1-acf7-967a521617c4","profile_id":"2ffba22f-48e7-4c64-9659-cc243fce0ecc","conversation_id":"6531b40b-d834-48c8-ba30-c080e0410ccb"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"39349608-9891-41f1-acf7-967a521617c4","profile_id":"2ffba22f-48e7-4c64-9659-cc243fce0ecc","conversation_id":"6531b40b-d834-48c8-ba30-c080e0410ccb","ticket_id":"3cfb1ee8-582f-45b6-99a7-099c8bd5c007","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_conversation_started","account_id":"3350a50e-b4c2-4171-accf-1312d81d2a95","profile_id":"b51e72d7-1f38-44cd-b52a-b8ce316c8866","conversation_id":"e0a5e67e-71b7-4424-84a0-8f23ec231a39"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"3350a50e-b4c2-4171-accf-1312d81d2a95","profile_id":"b51e72d7-1f38-44cd-b52a-b8ce316c8866","conversation_id":"e0a5e67e-71b7-4424-84a0-8f23ec231a39","ticket_id":"8391206d-e3a3-4505-8484-9b04ad7d316f","reason":"conversation_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > refuses an empty or oversized message and an unknown token, without touching a model
+{"event":"support_conversation_started","account_id":"0c534b54-14cb-47e2-bad8-f22d9c659df2","profile_id":"a03583d9-7795-4403-845c-602c55dcddcc","conversation_id":"f5dc35a6-fe09-490b-a703-c555824e487a"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: 'grounded: true' that cites no approved entry is a handover, not an answer
+{"event":"support_conversation_started","account_id":"2845e27b-2b1a-40b1-8dd8-e4d0ee918c1f","profile_id":"f9abba83-49a2-43ba-94ed-ae06ff52a3eb","conversation_id":"00ffe736-788b-4981-adab-ee84de7a2b73"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: 'grounded: true' that cites no approved entry is a handover, not an answer
+{"event":"support_ticket_opened","account_id":"2845e27b-2b1a-40b1-8dd8-e4d0ee918c1f","profile_id":"f9abba83-49a2-43ba-94ed-ae06ff52a3eb","conversation_id":"00ffe736-788b-4981-adab-ee84de7a2b73","ticket_id":"b13d9480-76f5-44ae-9264-7c4df00cba8f","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_conversation_started","account_id":"c8549027-757c-4fcf-8ad9-871c095c7046","profile_id":"ac1f5555-3fbb-4467-ab97-1b6d967ef505","conversation_id":"fec179d4-5644-47d0-b042-58418d254b5f"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"c8549027-757c-4fcf-8ad9-871c095c7046","profile_id":"ac1f5555-3fbb-4467-ab97-1b6d967ef505","conversation_id":"fec179d4-5644-47d0-b042-58418d254b5f","ticket_id":"0d96360c-dcb8-4477-a3c6-4d585c9697e0","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"c8549027-757c-4fcf-8ad9-871c095c7046","profile_id":"ac1f5555-3fbb-4467-ab97-1b6d967ef505","conversation_id":"fec179d4-5644-47d0-b042-58418d254b5f","ticket_id":"91d7fd0b-e8eb-4a33-a6f4-36b25412d361","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"c8549027-757c-4fcf-8ad9-871c095c7046","profile_id":"ac1f5555-3fbb-4467-ab97-1b6d967ef505","conversation_id":"fec179d4-5644-47d0-b042-58418d254b5f","ticket_id":"b8bbc37d-d829-4975-9943-910a1384d923","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"2ccb62b8-b5fe-48aa-84a4-846d58b6a364"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"1f1b0fa2-616c-4dae-a649-d72edfc2d88d"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"0fa72871-b09f-4930-97bc-6a5db3486dc2"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"2eedfa78-6d53-47a5-9369-0ebf0c3962a8"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"b64cd296-880b-4999-af75-a7acdfa524a7"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"d928a19b-72b6-4d28-958e-749e63d3d00b"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"a5eb5d40-3a98-4527-b90a-489fd25e1f31"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"1820ab3d-0270-4a27-bbc9-bbdeeb62cb42"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"471eb996-7d55-4a2b-8c5e-4133604651c7"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"9e8caa94-f4bb-45c9-a565-1c14cf9b6203"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"9ee9f456-ec98-4663-8b9b-9c1fd9960c0c","profile_id":"cf1915e9-6d2f-4097-9f7f-27b90a4f3f52","conversation_id":"dc7ec3de-3bf0-420d-a5ef-71b120b65a63"}
+
+ ✓ lib/support/support.test.ts (16 tests) 617ms
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"connector_sync_started","account_id":"21b38f5b-b3c6-4a61-a045-c8e9ae349b02","connection_id":"092ddc2c-a9fb-408f-b38f-a1643dd2529f","provider":"woocommerce","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"stock_snapshot","account_id":"21b38f5b-b3c6-4a61-a045-c8e9ae349b02","connection_id":"092ddc2c-a9fb-408f-b38f-a1643dd2529f","provider":"woocommerce","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"connector_sync","account_id":"21b38f5b-b3c6-4a61-a045-c8e9ae349b02","connection_id":"092ddc2c-a9fb-408f-b38f-a1643dd2529f","provider":"woocommerce","kind":"backfill","ok":true,"pages":13,"observations":365,"duration_ms":116,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"connector_sync_started","account_id":"9b6faecf-a0ce-49c1-a032-77bf87e22d11","connection_id":"a14d8780-ee0b-4570-b6ec-5d00f07e61db","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"stock_snapshot","account_id":"9b6faecf-a0ce-49c1-a032-77bf87e22d11","connection_id":"a14d8780-ee0b-4570-b6ec-5d00f07e61db","provider":"shopify","observations":10,"untracked":1,"cost_unknown":1}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"carts_read","account_id":"9b6faecf-a0ce-49c1-a032-77bf87e22d11","connection_id":"a14d8780-ee0b-4570-b6ec-5d00f07e61db","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"connector_sync","account_id":"9b6faecf-a0ce-49c1-a032-77bf87e22d11","connection_id":"a14d8780-ee0b-4570-b6ec-5d00f07e61db","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":103,"duration_ms":49,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync_started","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"stock_snapshot","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"carts_read","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":60,"duration_ms":31,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync_started","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","kind":"incremental"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","derived":[]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"connector_sync_started","account_id":"b0d44c62-69f5-43a6-92e7-75c727110150","connection_id":"9ad747e4-2933-4018-a1e3-489b62631e6c","provider":"shopify","kind":"backfill"}
+
+stderr | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"stock_snapshot_failed","account_id":"b0d44c62-69f5-43a6-92e7-75c727110150","connection_id":"9ad747e4-2933-4018-a1e3-489b62631e6c","message":"ProviderError: shopify: boom"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"carts_read","account_id":"b0d44c62-69f5-43a6-92e7-75c727110150","connection_id":"9ad747e4-2933-4018-a1e3-489b62631e6c","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"connector_sync","account_id":"b0d44c62-69f5-43a6-92e7-75c727110150","connection_id":"9ad747e4-2933-4018-a1e3-489b62631e6c","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":60,"duration_ms":28,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/stock.test.ts (16 tests) 373ms
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > the daily runner reads every recent published post: GETs only, registered paths, no token in a URL
+{"event":"post_readback","account_id":"22432c8e-fcad-4284-a2c1-be4a9cf9daa9","connection_id":"cff8ed2e-e453-43c2-ae69-b90d04b4441e","ok":true,"posts":3,"observations":5,"unreadable":1,"paused":false,"duration_ms":15,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"615493ed-1252-458c-9e9d-6314758c3ab5","connection_id":"35a30207-140c-4016-893e-6e1198c13aee","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"615493ed-1252-458c-9e9d-6314758c3ab5","connection_id":"35a30207-140c-4016-893e-6e1198c13aee","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > only posts within the horizon and still published are read
+{"event":"post_readback","account_id":"ed3ea6d0-f1d8-4364-b6cb-ee7db1d32014","connection_id":"7dbdb1ba-f8f3-4ab6-bd9a-43edeaedc748","ok":true,"posts":1,"observations":1,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"22432c8e-fcad-4284-a2c1-be4a9cf9daa9","connection_id":"cff8ed2e-e453-43c2-ae69-b90d04b4441e","ok":true,"posts":3,"observations":0,"unreadable":3,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"615493ed-1252-458c-9e9d-6314758c3ab5","connection_id":"35a30207-140c-4016-893e-6e1198c13aee","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":2,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"ed3ea6d0-f1d8-4364-b6cb-ee7db1d32014","connection_id":"7dbdb1ba-f8f3-4ab6-bd9a-43edeaedc748","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":2,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"execution_connection_paused","account_id":"674ad8cd-ee67-4c59-a394-9d4b9c644f25","provider":"meta_publish","connection_id":"9000147a-0352-48e5-a856-4946e62e915b","source":"readback","transitioned":true,"items_held":0,"code":190,"subcode":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"post_readback","account_id":"674ad8cd-ee67-4c59-a394-9d4b9c644f25","connection_id":"9000147a-0352-48e5-a856-4946e62e915b","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":9,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > one post Meta won't answer for is that post's gap; the others still land
+{"event":"post_readback","account_id":"ec6e4f64-be86-41cd-82fe-249c9a0a70b7","connection_id":"e690b20f-91c9-4004-b8d4-bd302d96ef4d","ok":true,"posts":2,"observations":1,"unreadable":1,"paused":false,"duration_ms":3,"error":null}
+
+ ✓ lib/content/insights.test.ts (11 tests) 579ms
+     ✓ the daily runner reads every recent published post: GETs only, registered paths, no token in a URL  307ms
+ ✓ lib/team/coverage.test.ts (25 tests) 74ms
+ ✓ lib/chat/show-first.test.ts (64 tests) 244ms
+ ✓ components/profile/fill-table.test.ts (34 tests) 59ms
+ ✓ lib/connectors/meta-ads.test.ts (19 tests) 22ms
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > one proposal per qualifying draft, naming item, platform and target, at 10:00 local
+{"event":"execution_connected","account_id":"f26edd9b-1cdf-4eb4-9b10-9725ed583cce","provider":"meta_publish","connection_id":"a971025a-1f13-4784-92ee-acb549de7c65"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > approving without a time keeps the proposal's posting time; nothing is pre-bound to execute
+{"event":"execution_connected","account_id":"c7238b5e-81c2-472f-a0d6-1608f6b8cf48","provider":"meta_publish","connection_id":"4efd7bd0-fc6e-4d5d-a996-d190a48f9de7"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_connected","account_id":"3c9e61ff-35eb-42d5-8879-275c5619a574","provider":"meta_publish","connection_id":"ba050961-d029-41ea-b3f0-bb657133b259"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_consent","account_id":"3c9e61ff-35eb-42d5-8879-275c5619a574","provider":"meta_publish","connection_id":"ba050961-d029-41ea-b3f0-bb657133b259"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > a draft whose date has passed is not proposed
+{"event":"execution_connected","account_id":"437a9521-b8a4-4196-a3e0-89d7e68f0eb6","provider":"meta_publish","connection_id":"3005dd87-0cd6-4322-b024-70ca56e98d34"}
+
+ ✓ lib/content/publish.test.ts (10 tests) 302ms
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T07:39:40.271Z","event":"llm_call","workload":"research_search","account_id":"71124495-2efc-4982-87bf-e3e415efc6a7","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.009337999999999999}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T07:39:40.274Z","event":"llm_call","workload":"research_extract","account_id":"71124495-2efc-4982-87bf-e3e415efc6a7","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.000138}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T07:39:40.275Z","event":"llm_call","workload":"research_discovery","account_id":"71124495-2efc-4982-87bf-e3e415efc6a7","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.027738}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-02T07:39:40.281Z","event":"llm_call","workload":"market_read","account_id":"8e2fc26b-7b28-427c-b730-d69faa0ae3cc","model":"claude-haiku-5-5","duration_ms":2,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.036938}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-02T07:39:40.282Z","event":"llm_call","workload":"market_read","account_id":"8e2fc26b-7b28-427c-b730-d69faa0ae3cc","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.018538}
+
+stderr | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"event":"llm_refusal","account_id":"8e2fc26b-7b28-427c-b730-d69faa0ae3cc","workload":"market_read","model":"claude-haiku-5-5","category":"unspecified"}
+
+ ✓ lib/research/metering.test.ts (10 tests) 491ms
+ ✓ lib/connectors/wanted.test.ts (17 tests) 89ms
+ ✓ lib/blindspots/finder.test.ts (9 tests) 133ms
+ ✓ lib/intake/in-words.db.test.ts (15 tests) 1447ms
+ ✓ components/signals/holiday-words.test.ts (18 tests) 63ms
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_plan","account_id":"8ed69cb2-e7f8-4e66-b587-e4a9f17e1e7c","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_sent","account_id":"8ed69cb2-e7f8-4e66-b587-e4a9f17e1e7c","subscription_id":"2bec7001-55d5-47f6-821e-5604c6fdb580","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"warning_alerts","account_id":"8ed69cb2-e7f8-4e66-b587-e4a9f17e1e7c","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_plan","account_id":"32dc37b4-57a3-433b-945b-c54bcc89d733","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_sent","account_id":"32dc37b4-57a3-433b-945b-c54bcc89d733","subscription_id":"b1279d0e-e38f-4a4a-b406-ce9b81c30056","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"warning_alerts","account_id":"32dc37b4-57a3-433b-945b-c54bcc89d733","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_plan","account_id":"31d4c1ed-29ae-44ea-becd-504d0babdeb1","act":"send","count":0,"dropped":0,"warnings":3,"warnings_settled":3}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"3 warnings worth knowing","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_sent","account_id":"31d4c1ed-29ae-44ea-becd-504d0babdeb1","subscription_id":"46219e5f-f9bd-4d81-8cfd-c5f4764ecc7f","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"warning_alerts","account_id":"31d4c1ed-29ae-44ea-becd-504d0babdeb1","count":3,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_plan","account_id":"ab56d647-5ee1-459e-854a-b7ebdf4cb7b1","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_sent","account_id":"ab56d647-5ee1-459e-854a-b7ebdf4cb7b1","subscription_id":"da537b5b-a18e-4937-87f8-f45b5a847a33","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"warning_alerts","account_id":"ab56d647-5ee1-459e-854a-b7ebdf4cb7b1","count":1,"kinds":["cash_warning"],"email":"off"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"push_plan","account_id":"75ba1e0f-3412-4405-a5d4-2a7a4d16de79","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"warning_alerts","account_id":"75ba1e0f-3412-4405-a5d4-2a7a4d16de79","count":1,"kinds":["cash_warning"],"email":"not_configured"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"98684efb-56f0-4459-ba36-aa4e9461b54c","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":0,"dropped":0,"warnings_settled":0}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"warning_alerts","account_id":"98684efb-56f0-4459-ba36-aa4e9461b54c","count":1,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"98684efb-56f0-4459-ba36-aa4e9461b54c","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Something you sell could run out before its next delivery","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_sent","account_id":"98684efb-56f0-4459-ba36-aa4e9461b54c","subscription_id":"771f91c2-b469-4966-b6e7-39cdd587b76b","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"push_plan","account_id":"d4b6aadc-83aa-4d0a-a7b3-55800a84fcbe","act":"drop","why":"no_devices","dropped":0,"warnings_settled":2}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"warning_alerts","account_id":"d4b6aadc-83aa-4d0a-a7b3-55800a84fcbe","count":2,"kinds":["cash_warning","stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"push_plan","account_id":"3a010431-00f7-4456-b2b2-6dde9d192b89","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"warning_alerts","account_id":"3a010431-00f7-4456-b2b2-6dde9d192b89","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+ ✓ lib/warnings/alerts.test.ts (9 tests) 278ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 17ms
+ ✓ lib/charts/told.test.ts (18 tests) 32ms
+ ✓ lib/push/webpush.test.ts (11 tests) 16ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 123ms
+ ✓ lib/graphs/goal.test.ts (12 tests) 1048ms
+     ✓ is honest: of the goals given about 65%, about 65% are reached  886ms
+ ✓ lib/social-settings/rules.test.ts (30 tests) 20ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 251ms
+ ❯ lib/proposals/typed-rules.test.ts (128 tests | 1 failed) 214ms
+     ✓ names no platform code knows, so it is shown on every post: Never on Snapchat 34ms
+     ✓ names no platform code knows, so it is shown on every post: No Threads please 2ms
+     ✓ names no platform code knows, so it is shown on every post: No channels my mother would not like 2ms
+     ✓ names no platform code knows, so it is shown on every post: Nichts auf Xing 2ms
+     ✓ names no platform code knows, so it is shown on every post: Nur nicht auf Mastodon 2ms
+     ✓ names no platform code knows, so it is shown on every post: Nada en Twitch 1ms
+     ✓ names no platform code knows, so it is shown on every post: Rien sur Twitch 2ms
+     ✓ names no platform code knows, so it is shown on every post: Не хочу в телеграм 22ms
+     ✓ names no platform code knows, so it is shown on every post: 不要小红书 1ms
+     ✓ names no platform code knows, so it is shown on every post: Semmi olyan felületet, amit a fiatalok használnak 13ms
+     ✓ names no platform code knows, so it is shown on every post: No new social media 9ms
+     ✓ names no platform code knows, so it is shown on every post: We don't post on social media at weekends 2ms
+     ✓ names no platform code knows, so it is shown on every post: Social media only with my approval 2ms
+     ✓ rules out every platform: No social media at all 1ms
+     ✓ rules out every platform: we don't want to be on social media 2ms
+     ✓ rules out every platform: Kein Social Media 1ms
+     ✓ rules out every platform: Keine sozialen Medien 1ms
+     ✓ rules out every platform: Gar keine sozialen Netzwerke 1ms
+     ✓ rules out every platform: Nada de redes sociales 1ms
+     ✓ rules out every platform: Nada en redes sociales 1ms
+     ✓ rules out every platform: Pas de réseaux sociaux 1ms
+     ✓ rules out every platform: Aucun réseau social 1ms
+     ✓ rules out every platform: Semmi közösségi média 1ms
+     ✓ rules out every platform: Semmilyen közösségi oldalra ne posztolj 1ms
+     ✓ rules out every platform: Никаких соцсетей 5ms
+     ✓ rules out every platform: Никаких социальных сетей 1ms
+     ✓ rules out every platform: 不做社交媒体 0ms
+     ✓ rules out every platform: 不要任何社交媒体 0ms
+     ✓ leaves the one it makes an exception of for the owner to weigh 5ms
+     ✓ a near spelling or a nickname is that platform: Never on Tik-Tok 3ms
+     ✓ a near spelling or a nickname is that platform: Never TicToc 2ms
+     ✓ a near spelling or a nickname is that platform: no You Tube 2ms
+     ✓ a near spelling or a nickname is that platform: no facebok 2ms
+     ✓ a near spelling or a nickname is that platform: no Instragram 2ms
+     ✓ a near spelling or a nickname is that platform: Nicht auf Tik-Tok 2ms
+     ✓ a near spelling or a nickname is that platform: nada en el feis 1ms
+     ✓ a near spelling or a nickname is that platform: rien sur fesse-bouc 0ms
+     ✓ a near spelling or a nickname is that platform: Nem akarok fészbukot 1ms
+     ✓ a near spelling or a nickname is that platform: Az Instáról maradjunk távol 2ms
+     ✓ a near spelling or a nickname is that platform: tiktakra soha 0ms
+     ✓ a near spelling or a nickname is that platform: ne legyen juttyúb 0ms
+     ✓ a near spelling or a nickname is that platform: никакого фб 1ms
+     ✓ a near spelling or a nickname is that platform: без инстика 0ms
+     ✓ a near spelling or a nickname is that platform: никаких тик-токов 0ms
+     ✓ a near spelling or a nickname is that platform: 不要上ins 0ms
+     ✓ a near spelling or a nickname is that platform: 不用照片墙 0ms
+     ✓ an ordinary word is no platform: Ne titkoljunk el semmit 0ms
+     ✓ an ordinary word is no platform: Maradjon titok a recept 0ms
+     ✓ an ordinary word is no platform: nada para pintores 2ms
+     ✓ lets Instagram through with the rule shown: Nowhere except Instagram 2ms
+     ✓ lets Instagram through with the rule shown: Nirgends außer auf Instagram 3ms
+     ✓ lets Instagram through with the rule shown: En ningún sitio salvo Instagram 4ms
+     ✓ lets Instagram through with the rule shown: Nulle part sauf sur Instagram 4ms
+     ✓ lets Instagram through with the rule shown: Az Instagramon kívül sehol 1ms
+     ✓ lets Instagram through with the rule shown: Нигде кроме инстаграма 1ms
+     ✓ lets Instagram through with the rule shown: 除了Instagram哪里都不要 0ms
+     ✓ blocks TikTok and not Instagram: Instagram yes, TikTok no 0ms
+     ✓ blocks TikTok and not Instagram: Instagram ja, TikTok nein 1ms
+     ✓ blocks TikTok and not Instagram: Instagram sí, TikTok no 1ms
+     ✓ blocks TikTok and not Instagram: Instagram oui, TikTok non 1ms
+     ✓ blocks TikTok and not Instagram: Instagram igen, TikTok nem 1ms
+     ✓ blocks TikTok and not Instagram: Инстаграм да, ТикТок нет 1ms
+     ✓ blocks TikTok and not Instagram: Instagram可以，TikTok不行 1ms
+     ✓ a 'no' that goes back to the platform before it takes it out again: We have Instagram but never post there 2ms
+     ✓ a 'no' that goes back to the platform before it takes it out again: Instagram works, but stay away from it 1ms
+     ✓ a 'no' that goes back to the platform before it takes it out again: Facebook ist gut, aber nicht für uns 1ms
+     ✓ plain: Never more than 30% off 18ms
+     ✓ plain: Keep discounts under 30% 2ms
+     ✓ plain: Discounts capped at 30% 1ms
+     ✓ plain: 30% is the limit 0ms
+     ✓ plain: Discount limit 30% 0ms
+     ✓ plain: Nothing above 30% 1ms
+     × plain: 30% max and not a cent more 7ms
+     ✓ plain: Bei 30% ist Schluss 0ms
+     ✓ plain: 30% Rabatt ist die Obergrenze 0ms
+     ✓ plain: Höchstens 30 Prozent Rabatt 2ms
+     ✓ plain: El límite es 30% 0ms
+     ✓ plain: 30% c'est le plafond 0ms
+     ✓ plain: Jusqu'à 30% de réduction, pas plus 1ms
+     ✓ plain: 30% a plafon 0ms
+     ✓ plain: Nincs akció 30% felett 0ms
+     ✓ plain: ne menjünk 30% fölé 0ms
+     ✓ plain: Предел скидки 30% 4ms
+     ✓ plain: 30% это предел 0ms
+     ✓ plain: Скидки не выше 30 процентов 7ms
+     ✓ plain: 折扣封顶30% 0ms
+     ✓ plain: 折扣不超过30% 0ms
+     ✓ 'under 30%' stops short of 30%, and 'at most 30%' doesn't 0ms
+     ✓ something more is said, so the owner weighs it: Never more than 30% off without asking me 0ms
+     ✓ something more is said, so the owner weighs it: Max 30% off only with my permission 0ms
+     ✓ something more is said, so the owner weighs it: Only loyal customers get up to 30% off 0ms
+     ✓ something more is said, so the owner weighs it: Never discount bestsellers by more than 30% 0ms
+     ✓ something more is said, so the owner weighs it: No discounts on products with more than 30% margin 0ms
+     ✓ something more is said, so the owner weighs it: no discounts over the 30% VAT 0ms
+     ✓ something more is said, so the owner weighs it: Never more than 30% of the range on sale 0ms
+     ✓ something more is said, so the owner weighs it: No more than 30% off at Christmas 0ms
+     ✓ something more is said, so the owner weighs it: Discounts capped at 30% for members 1ms
+     ✓ something more is said, so the owner weighs it: Discount limit 30% unless I agree 0ms
+     ✓ something more is said, so the owner weighs it: Kein Rabatt auf Produkte mit über 30% Marge 0ms
+     ✓ something more is said, so the owner weighs it: Maximal 30% nur nach Absprache 0ms
+     ✓ something more is said, so the owner weighs it: Solo clientes fijos hasta 30% 0ms
+     ✓ something more is said, so the owner weighs it: Seulement les fidèles jusqu'à 30% 0ms
+     ✓ something more is said, so the owner weighs it: Csak törzsvásárlóknak max 30% 0ms
+     ✓ something more is said, so the owner weighs it: Csak januárban legfeljebb 30% 0ms
+     ✓ something more is said, so the owner weighs it: a 30% feletti árrésű termékekre nincs kedvezmény 0ms
+     ✓ something more is said, so the owner weighs it: Только постоянным клиентам до 30% 1ms
+     ✓ something more is said, so the owner weighs it: Нет скидок на товары с маржой выше 30% 0ms
+     ✓ something more is said, so the owner weighs it: 只有老客户最多30%折扣 0ms
+     ✓ something more is said, so the owner weighs it: 利润超过30%的产品不打折 0ms
+     ✓ something more is said, so the owner weighs it: 只在周末折扣不超过30% 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Our competitors give max 50%, we never discount 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Keep margin under 30% 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Never discount, our margin limit is 30% 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: 20% discount 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Discounts no less than 20% 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Keine Rabatte 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Sin descuentos 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Jamais de remise 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Soha semmi akció 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: Никаких скидок 0ms
+     ✓ with no ceiling of theirs in it, every discount is out: 从不打折 0ms
+     ✓ the ceiling doesn't hide the ban beside it: No discounts over 20% and no sales 0ms
+     ✓ the ceiling doesn't hide the ban beside it: Max 20% off, no sales 0ms
+     ✓ the ceiling doesn't hide the ban beside it: No sales and no discounts above 20% 0ms
+     ✓ the ceiling doesn't hide the ban beside it: 20% fölé ne menjünk és ne legyen akció 0ms
+     ✓ a ceiling said alone stays one: Never more than 20% off 0ms
+     ✓ a ceiling said alone stays one: 20% fölé soha ne menjünk 0ms
+     ✓ a ceiling said alone stays one: 20% at most, never more 0ms
+stderr | lib/hours/findings.test.ts > P2-30 — the watch logs trading-hours findings when they move > logs once, stays quiet while unchanged, logs again when a weekday joins, and never on nothing measured
+{"event":"watch_hours_failed","profile_id":"f412a649-5cdd-40de-b347-55be6b5dd01c","error_name":"Error","error_message":"boom"}
+
+ ✓ lib/hours/findings.test.ts (9 tests) 71ms
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > an RFC 8058 one-click POST unsubscribes at once, with a plain 200 and no cookie
+{"event":"campaign_unsubscribe","account_id":"4ddbe4b2-7e73-44fd-aa3f-87292e9c723b","send_id":"6be4999f-8d5f-49af-9afe-19f59aac9763","first":true}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > an RFC 8058 one-click POST unsubscribes at once, with a plain 200 and no cookie
+{"event":"campaign_unsubscribe","account_id":"4ddbe4b2-7e73-44fd-aa3f-87292e9c723b","send_id":"6be4999f-8d5f-49af-9afe-19f59aac9763","first":false}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > review #24: a multipart/form-data one-click also gets a plain 200, never the page's 303
+{"event":"campaign_unsubscribe","account_id":"4d9028f3-08e7-47c5-b249-2268c4073f00","send_id":"3c340785-d5de-49a3-b0a4-abdd1cf09cb5","first":true}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > the page's button POST unsubscribes and returns to the page, which says it's done
+{"event":"campaign_unsubscribe","account_id":"6504af2b-46ff-4e0d-a14b-2448fb66cc86","send_id":"29a1e926-d618-4e49-bbc7-ba6e7e3a0ec2","first":true}
+
+ ✓ lib/unsubscribe/unsubscribe.test.ts (6 tests) 150ms
+stdout | lib/tiktok/read.test.ts > TikTok Ads — one page of the read, against the fake > fails the read when TikTok refuses the token (no rows written from a refusal)
+{"event":"tiktok_call_failed","account_id":null,"request":"advertiser_info","attempt":1,"kind":"auth","code":40105}
+
+ ✓ lib/tiktok/read.test.ts (12 tests) 11ms
+ ✓ lib/content/performance.test.ts (7 tests) 424ms
+ ✓ lib/anomaly/baseline.test.ts (16 tests) 12ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 53ms
+ ✓ lib/llm/verify-run.test.ts (5 tests) 73ms
+ ✓ lib/simulate/first.test.ts (14 tests) 56ms
+ ✓ lib/blindspots/checks.test.ts (9 tests) 123ms
+ ✓ lib/auth/roles.test.ts (14 tests) 13ms
+ ✓ lib/stock/assess.test.ts (13 tests) 22ms
+ ✓ lib/pages/kit.test.ts (15 tests) 8ms
+ ✓ lib/solutions/think.test.ts (16 tests) 10ms
+ ✓ lib/support-desk/words.test.ts (6 tests) 27ms
+ ✓ lib/execution/setup.test.ts (11 tests) 6ms
+ ✓ lib/graphs/hours.test.ts (13 tests) 118ms
+ ✓ lib/mode/service.test.ts (6 tests) 480ms
+     ✓ decideForProfile on a fresh profile is deferred, and no row is written  354ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 82ms
+ ✓ lib/core/money.test.ts (26 tests) 9ms
+ ✓ lib/ledger/reporting-eur.test.ts (5 tests) 165ms
+ ✓ lib/phone/twilio.test.ts (11 tests) 33ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 12ms
+ ✓ lib/intake/area-selection.test.ts (8 tests) 650ms
+ ✓ components/patterns/patterns-view.test.ts (10 tests) 28ms
+ ✓ lib/graphs/track.test.ts (7 tests) 21ms
+ ✓ lib/solutions/rules.test.ts (15 tests) 7ms
+ ✓ components/watch/summary-card.test.ts (7 tests) 83ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 22ms
+ ✓ lib/warnings/news.test.ts (19 tests) 5ms
+ ✓ lib/connectors/sync-stream.test.ts (7 tests) 9ms
+ ✓ components/graphs/board.test.ts (10 tests) 12ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 68ms
+ ✓ lib/core/primitives.test.ts (19 tests) 6ms
+ ✓ scripts/lint-bank-lists.test.ts (16 tests) 552ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 8ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 21ms
+stderr | lib/ops/readiness-facts.test.ts > readReadinessFacts — what the database says > says when the posting run last ended, and what the posting service refused
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/ops/readiness-facts.test.ts (5 tests) 47ms
+ ✓ lib/intake/said-words.test.ts (8 tests) 11ms
+ ✓ lib/ideas/local.test.ts (7 tests) 6ms
+ ✓ components/site/words.test.ts (4 tests) 20ms
+ ✓ lib/voice/transcript.test.ts (13 tests) 5ms
+ ✓ components/home/money-model.test.ts (8 tests) 5ms
+ ✓ lib/trust/history-download.test.ts (4 tests) 10ms
+ ✓ lib/purchasing/order-download.test.ts (4 tests) 62ms
+ ✓ app/api/graphs/route.test.ts (4 tests) 11ms
+ ✓ components/team/words.test.ts (3 tests) 20ms
+ ✓ components/carts/carts-context.test.ts (2 tests) 3ms
+ ✓ lib/connectors/decimal.test.ts (5 tests) 3ms
+ ✓ lib/billing/report-gate.test.ts (2 tests) 71ms
+ ✓ components/watch/install.test.ts (4 tests) 3ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/home/home-start.test.ts (4 tests) 4ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ components/trust/track-segs.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/proposals/typed-rules.test.ts > a discount ceiling lets a smaller one by only when it is the whole rule > plain: 30% max and not a cent more
+AssertionError: expected 'weigh' to be 'nothing' // Object.is equality
+
+Expected: "nothing"
+Received: "weigh"
+
+ ❯ lib/proposals/typed-rules.test.ts:141:28
+    139|     ...["折扣封顶30%", "折扣不超过30%"],
+    140|   ])("plain: %s", (quote) => {
+    141|     expect(cut(quote, 25)).toBe("nothing");
+       |                            ^
+    142|     expect(cut(quote, 35)).toBe("blocked");
+    143|     expect(says("no_discounts", quote, "discount_or_promotion", {})).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 86 passed (87)
+      Tests  1 failed | 1685 passed (1686)
+   Start at  07:39:05
+   Duration  76.29s (transform 6.00s, setup 0ms, import 43.49s, tests 23.79s, environment 6ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/typed-rules.test.ts,title=lib/proposals/typed-rules.test.ts > a discount ceiling lets a smaller one by only when it is the whole rule > plain%3A 30%25 max and not a cent more,line=141,column=28::AssertionError: expected 'weigh' to be 'nothing' // Object.is equality%0A%0AExpected: "nothing"%0AReceived: "weigh"%0A%0A ❯ lib/proposals/typed-rules.test.ts:141:28%0A%0A

@@ -1,0 +1,26 @@
+2f562962973f578d1435d8161abd846b0b4b5a08
+FAILED 5
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 5
+601:{"event":"carts_read_failed","account_id":"f9e5d3d0-7e20-42c1-a9f7-a383f2b89245","connection_id":"f13a571d-7302-4fc5-bd0c-50ed5f6cbb04","message":"ProviderError: shopify: boom"}
+625:{"event":"carts_read_failed","account_id":"1305d0d1-62bc-4168-a2c6-66e903069204","connection_id":"f5b11f8c-1576-49d2-bc28-05685ddd9b91","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+673:{"event":"carts_read_failed","account_id":"3893426c-3ce1-4e62-9fa0-16b5d556a915","connection_id":"d371015e-9803-4d4b-bf8e-502de336b947","message":"ProviderError: shopify: boom"}
+872:{"event":"connector_sync","account_id":"9d46770b-084e-4457-953b-a64b7e9f6b60","connection_id":"b56d04bf-6571-4c84-8b70-e519c845534c","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","der
+878:{"event":"stock_snapshot_failed","account_id":"b0d44c62-69f5-43a6-92e7-75c727110150","connection_id":"9ad747e4-2933-4018-a1e3-489b62631e6c","message":"ProviderError: shopify: boom"}
+912:{"event":"post_readback","account_id":"674ad8cd-ee67-4c59-a394-9d4b9c644f25","connection_id":"9000147a-0352-48e5-a856-4946e62e915b","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":9,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+1260: FAIL  lib/proposals/typed-rules.test.ts > a discount ceiling lets a smaller one by only when it is the whole rule > plain: 30% max and not a cent more
+1261:AssertionError: expected 'weigh' to be 'nothing' // Object.is equality
+1277: Test Files  1 failed | 86 passed (87)
+1278:      Tests  1 failed | 1685 passed (1686)
+1283:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/typed-rules.test.ts,title=lib/proposals/typed-rules.test.ts > a discount ceiling lets a smaller one by only when it is the whole rule > plain%3A 30%25 max and not a cent more,line=141,column=28::AssertionError: expected 'weigh' to be 'nothing' // Object.is equality%0A%0AExpected: "nothing"%0AReceived: "weigh"%0A%
