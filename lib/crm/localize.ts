@@ -18,6 +18,7 @@ import { watchingUntil } from "../care/watch-words";
 import type { Gate } from "./campaign-send";
 import type { CampaignSummaryKind } from "./segment-proposals";
 import { campaignSummary, earlierWinbackSummary } from "./segment-proposals";
+import { ruleHeldIn } from "../watch/line";
 import { sayer } from "./say";
 import { CUSTOMERS_WORDS, customersEnglish } from "./words";
 
@@ -108,6 +109,8 @@ export function crmErrorWords(message: string, tr: Tr, locale: AppLocale): strin
 /** A send's outcome sentence: a gate's words with "Nothing was sent; this stays approved." after them. */
 export function sendMessageWords(message: string, tr: Tr, locale: AppLocale): string {
   if (locale === "en") return message;
+  const held = ruleHeldIn(message, locale);
+  if (held !== message) return held;
   const still = ` ${EN("send.stillApproved")}`;
   if (message.endsWith(still)) {
     const first = message.slice(0, -still.length);

@@ -48,6 +48,7 @@ import type { Hold } from "../execution/outlook";
 import { holdWords } from "../execution/outlook";
 import { practisedOf } from "../execution/practice";
 import type { AppLocale } from "../i18n/locales";
+import { ruleHeldIn } from "../watch/line";
 import type { TikTokShown } from "../content/tiktok-card";
 import { tiktokSettingsLine } from "../content/tiktok-card";
 import { isPublishProposal } from "../content/publish";
@@ -888,7 +889,8 @@ function inTheirWords(
   why: string,
   reader: { locale: AppLocale },
 ): string {
-  if (subject !== "social_reply") return why;
+  const held = ruleHeldIn(why, reader.locale);
+  if (subject !== "social_reply" || held !== why) return held;
   const tr = trFor(reader.locale, SUPPORT_WORDS);
   return supportErrorWords(outcomeNoteWords(why, tr, reader.locale) ?? why, tr, reader.locale);
 }
@@ -1707,7 +1709,10 @@ async function pressChange(
   }
   const facts = await factsOf(store, done);
   if (why !== null && facts.proposal?.status === "pending") {
-    return { view: { ...before.view, state: "refused", said: why }, change: done };
+    return {
+      view: { ...before.view, state: "refused", said: ruleHeldIn(why, who.locale) },
+      change: done,
+    };
   }
   const view = viewOf(done, facts, who, now);
   // The card quotes what was done, not the queue it passed through.
@@ -1761,7 +1766,7 @@ export async function undoShown(
   } catch (error) {
     const status = (error as { status?: unknown }).status;
     if (typeof status !== "number") throw error;
-    throw new ChangeError(wordsOf(error), status);
+    throw new ChangeError(ruleHeldIn(wordsOf(error), locale), status);
   }
   const now = (seams.now ?? (() => new Date()))();
   return { view: viewOf(row, await factsOf(store, row), args.who, now), change: null };

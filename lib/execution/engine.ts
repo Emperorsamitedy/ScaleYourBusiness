@@ -7,6 +7,9 @@
 //      attempt inside the retry loop, so a halt lands mid-flight
 //   2. the proposal's status — only "approved" executes; pending,
 //      rejected, blocked, expired and executed each refuse distinctly
+//   2a. a rule typed since (TASKS-TEDI 187) — the owner's own rules are read
+//      again: one that rules this out blocks it, one only they can weigh
+//      puts it back for their yes
 //   3. the schedule floor — execute_not_before is honoured (P3-05)
 //   3a. staleness (review 2026-10-23, Session D #1) — a provider that can
 //      tell (Meta's two) refuses an approval gone stale: a post more than
@@ -64,6 +67,7 @@
 
 import { logSafeError } from "../core/log-safe";
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbOrTx } from "../../db";
@@ -86,6 +90,8 @@ import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
 import { modeInForce } from "../mode/service";
 import { approveWithinLimits, cancelPendingProposals, recordExecution } from "../proposals/service";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { heldByNewRule, ruleAgainst } from "../proposals/new-rule";
 import { recordLimitAction, withinLimits } from "../ladder/limits";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
@@ -113,6 +119,10 @@ export function realWritesOffSentence(label: string, staleNote?: string): string
 export function undoRaisesSpendOffSentence(label: string): string {
   return `${label} is switched off for now, and this undo would raise spend again, so I won't make it. Nothing was changed. An undo that lowers spend still works.`;
 }
+
+/** The approval was rewritten for another way out between the plan and the claim. */
+const CHANGED_MEANWHILE =
+  "The way this goes out changed a moment ago. Nothing was sent; it goes out on the next run.";
 
 /**
  * A provider marks an error `retryable: false` when another attempt could
@@ -353,7 +363,13 @@ export interface ExecuteArgs {
   /** Injectable for tests; real backoff by default. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => Date;
+  /** Injectable for tests: reads a rule typed since the proposal was made. */
+  limitLlm?: LimitLlm;
 }
+
+/** Rules not read yet: nothing they may be about goes out. As "watchWords.log" words it. */
+export const RULES_UNREAD =
+  "I haven't read your new rules yet, so I didn't do this. I read them again within the hour.";
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -388,6 +404,30 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       .where(eq(executions.proposal_id, proposal.id));
     if (existing) return existing;
     throw new ExecutionRefused("not_approved", "already executed, before this engine existed", 409);
+  }
+  // Guard 2a (TASKS-TEDI 187) — a rule the owner typed since this was last
+  // checked against them: the yes, or the limits below, never saw it. It blocks
+  // this, or puts it back for them with the rule on the card. A rule that can't
+  // be read yet sends nothing. Another run may have done that a moment ago, so
+  // everything below goes by the proposal as it is stored now.
+  if (proposal.status === "approved" || proposal.status === "pending") {
+    const held = await heldByNewRule(proposal, now(), args.limitLlm).catch((error: unknown) => {
+      console.error(
+        JSON.stringify({
+          event: "new_rule_unread",
+          account_id: ctx.account_id,
+          proposal_id: proposal.id,
+          ...logSafeError(error),
+        }),
+      );
+      throw new ExecutionRefused("deferred", RULES_UNREAD);
+    });
+    if (held !== null) throw new ExecutionRefused("limits", held);
+    const [stored] = await db.select().from(proposals).where(eq(proposals.id, proposal.id));
+    if (!stored) throw new ExecutionRefused("not_found", "no such proposal", 404);
+    // Done by another run meanwhile: its result is the answer, as above.
+    if (stored.status === "executed") return executeProposal(args);
+    proposal = stored;
   }
   // The v1 spec §4.1, D21/D36: at station 4 a pending proposal acts without
   // a per-action approval — only within the owner's stored caps and
@@ -662,11 +702,36 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
         held_until: null,
         started_at: now().toISOString(),
         finished_at: null,
+        // Its post goes out another way than when it was held (TASKS-TEDI 191): the
+        // run is that way's now, and so is whatever undo it can capture.
+        ...(existing.provider === args.provider.id
+          ? {}
+          : { provider: args.provider.id, op: args.op, undo_payload: null }),
       })
       .where(and(eq(executions.id, existing.id), eq(executions.status, "failed")))
       .returning();
     if (!reclaimed) throw new ExecutionRefused("in_flight", "this proposal is already executing");
     execution = reclaimed;
+  }
+
+  // TASKS-TEDI 191: changing over to another sign-in locks the approval while it
+  // rewrites which way it goes, and the claim above waited for that. This run was
+  // planned before it: it sends nothing, and the next one takes the way on record.
+  const [onRecord] = await db
+    .select({ action: proposals.action })
+    .from(proposals)
+    .where(eq(proposals.id, proposal.id));
+  if (!isDeepStrictEqual(onRecord?.action, proposal.action)) {
+    await db
+      .update(executions)
+      .set({
+        status: "failed",
+        error: CHANGED_MEANWHILE,
+        finished_at: now().toISOString(),
+        held_for: "remaining",
+      })
+      .where(ownRun(execution));
+    throw new ExecutionRefused("deferred", CHANGED_MEANWHILE);
   }
 
   const runCtx: ExecutionContext = { ...ctx, execution_id: execution.id };
@@ -921,17 +986,37 @@ export async function undoExecution(args: {
   if (await isHalted(ctx.account_id)) {
     throw new ExecutionRefused("halted", "the emergency stop is on: resume before undoing");
   }
+  const raises =
+    provider.undoRaisesSpend?.(execution.op, execution.undo_payload, execution.result) ?? false;
+  // An undo that puts an ad back on, or its budget back up, is a new start: a
+  // rule typed since the pause says no to it too. One that lowers spend, or
+  // takes something down, always may.
+  if (raises) {
+    const [made] = await db
+      .select({ action: proposals.action })
+      .from(proposals)
+      .where(eq(proposals.id, execution.proposal_id));
+    const detail = (made?.action as { detail?: unknown } | undefined)?.detail;
+    const rule = await ruleAgainst(ctx.profile_id, {
+      kind: "paid_ads_start_or_increase",
+      detail,
+    }).catch(() => {
+      throw new ExecutionRefused("deferred", RULES_UNREAD);
+    });
+    if (rule !== null) {
+      throw new ExecutionRefused(
+        "limits",
+        `Your rule “${rule.replace(/[.。]$/u, "")}” rules out putting this ad back as it was. Change the rule first, then undo this.`,
+      );
+    }
+  }
   // The Session D real-write gate (guard 6a) applies to an undo only when the
   // undo would INCREASE spend — re-activating a campaign SYB paused, or
   // putting a lowered budget back up (review 2026-10-23, Session D #4). An
   // undo that lowers spend or removes a post is a safety action and stays
   // allowed with the gate off: refusing it would keep up a post or a spend
   // the owner wants gone. The stop above applies to every undo.
-  if (
-    provider.external === true &&
-    !sessionDRealWritesOn() &&
-    (provider.undoRaisesSpend?.(execution.op, execution.undo_payload, execution.result) ?? false)
-  ) {
+  if (provider.external === true && !sessionDRealWritesOn() && raises) {
     const label =
       EXECUTION_SCOPE_REGISTRY[provider.id as ExecutionProviderId]?.label ?? provider.id;
     throw new ExecutionRefused("real_writes_off", undoRaisesSpendOffSentence(label));

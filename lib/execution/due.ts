@@ -122,6 +122,8 @@ import { and, eq, isNotNull, isNull, lte, or } from "drizzle-orm";
 import { db } from "../../db";
 import { businessProfiles, executions, proposals } from "../../db/schema";
 import type { MediaStore } from "../content/media";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { lookAtRules } from "../proposals/new-rule";
 import type { ProposalRow } from "../proposals/service";
 import { expireAllDueProposals } from "../proposals/service";
 import type { ReconcileSummary } from "../content/publishing";
@@ -241,6 +243,8 @@ export interface DueRunOptions {
   profileId?: string;
   /** Tests: the media store the expiry sweep releases renders from (Blob by default). */
   store?: MediaStore;
+  /** Tests: reads a rule typed since a proposal was made. */
+  limitLlm?: LimitLlm;
   /** Tests: a provider object in place of the registered one (a fake Graph behind Meta). */
   providers?: {
     meta_publish?: MetaPublishProvider;
@@ -250,6 +254,15 @@ export interface DueRunOptions {
     facebook_service?: PostingServicePublishProvider;
     tiktok_service?: PostingServicePublishProvider;
   } & Partial<Record<ExecutionProviderId, ExecutionProvider>>;
+}
+
+/** The posting service's three, where a test hands its own in. */
+function servicesOf(given: DueRunOptions["providers"]) {
+  return {
+    ...(given?.instagram_service ? { instagram_service: given.instagram_service } : {}),
+    ...(given?.facebook_service ? { facebook_service: given.facebook_service } : {}),
+    ...(given?.tiktok_service ? { tiktok_service: given.tiktok_service } : {}),
+  };
 }
 
 function errorText(error: unknown): string {
@@ -309,6 +322,13 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
   };
 
   summary.expired = await expireAllDueProposals(now(), opts.store);
+  // A rule typed since reaches everything that waits, not only what is due now.
+  await lookAtRules({
+    now: now(),
+    ...(opts.profileId ? { profileId: opts.profileId } : {}),
+    ...(opts.limitLlm ? { limitLlm: opts.limitLlm } : {}),
+    ...(opts.providers ? { through: servicesOf(opts.providers) } : {}),
+  });
   summary.resumed = await resumeAfterReconnect(
     opts.profileId ? { accountId: await accountOf(opts.profileId) } : {},
   );
@@ -324,15 +344,7 @@ export async function runDueExecutions(opts: DueRunOptions = {}): Promise<DueRun
     ...(opts.providers?.instagram_publish
       ? { instagramProvider: opts.providers.instagram_publish }
       : {}),
-    serviceProviders: {
-      ...(opts.providers?.instagram_service
-        ? { instagram_service: opts.providers.instagram_service }
-        : {}),
-      ...(opts.providers?.facebook_service
-        ? { facebook_service: opts.providers.facebook_service }
-        : {}),
-      ...(opts.providers?.tiktok_service ? { tiktok_service: opts.providers.tiktok_service } : {}),
-    },
+    serviceProviders: servicesOf(opts.providers),
   });
 
   const conditions = [dueNow(now().toISOString())];
@@ -482,6 +494,7 @@ async function runOne(
         params: plan.params,
         ...(opts.sleep ? { sleep: opts.sleep } : {}),
         ...(opts.now ? { now: opts.now } : {}),
+        ...(opts.limitLlm ? { limitLlm: opts.limitLlm } : {}),
       });
       return execution.status === "succeeded"
         ? { ...base, result: "executed", detail: `${plan.provider}.${plan.op}` }

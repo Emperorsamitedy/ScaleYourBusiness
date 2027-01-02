@@ -17,10 +17,12 @@
 //               behind it (rule 12)
 
 import { and, eq, exists, inArray, isNotNull, lt, not, or, sql } from "drizzle-orm";
+import type { DbOrTx, DbTx } from "../../db";
 import { db } from "../../db";
 import {
   businessProfiles,
   contentItems,
+  decisionLog,
   executions,
   proposals,
   watchActivity,
@@ -32,6 +34,7 @@ import type {
   PostingServicePublishProvider,
   ServiceBackend,
   ServicePublishAttempt,
+  ServicePublishItem,
 } from "../execution/providers/posting-service";
 import type { PostingServiceProviderId } from "../execution/posting-service-route";
 import { POSTING_SERVICE_ROUTE, SERVICE_PROVIDER } from "../execution/posting-service-route";
@@ -40,6 +43,7 @@ import { tellTeam } from "../posting-service/team";
 import {
   SERVICE_TARGET_KEY,
   parsePostingServiceCredential,
+  serviceMisfit,
 } from "../execution/providers/posting-service";
 import { parseTikTokSettings } from "../execution/providers/tiktok";
 import type { MediaStore } from "./media";
@@ -53,6 +57,16 @@ const NAME = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" } 
 /** How long a published render stays readable at its address for the service. */
 export const SERVICE_MEDIA_KEEP_MS = 24 * 3_600_000;
 
+function toServiceItem(row: typeof contentItems.$inferSelect): ServicePublishItem {
+  return {
+    ...toPublishItem(row),
+    publish_attempt: (row.publish_attempt as ServicePublishAttempt | null) ?? null,
+    // Only footage known to be the business's own goes out without the AI label.
+    media_is_ai: mediaOf(row.provenance)?.is_ai_generated !== false,
+    tiktok_settings: parseTikTokSettings(row.tiktok_settings),
+  };
+}
+
 /** `store` is the media store (Blob by default). */
 export function dbPostingServiceBackend(opts: { store?: MediaStore } = {}): ServiceBackend {
   const base = dbPublishBackend({
@@ -65,14 +79,7 @@ export function dbPostingServiceBackend(opts: { store?: MediaStore } = {}): Serv
         .select()
         .from(contentItems)
         .where(and(eq(contentItems.id, itemId), eq(contentItems.profile_id, profileId)));
-      if (!row) return null;
-      return {
-        ...toPublishItem(row),
-        publish_attempt: (row.publish_attempt as ServicePublishAttempt | null) ?? null,
-        // Only footage known to be the business's own goes out without the AI label.
-        media_is_ai: mediaOf(row.provenance)?.is_ai_generated !== false,
-        tiktok_settings: parseTikTokSettings(row.tiktok_settings),
-      };
+      return row ? toServiceItem(row) : null;
     },
 
     async credential(accountId, platform) {
@@ -245,16 +252,7 @@ export async function putBackForApproval(args: {
     }
   }
   const total = [...approvedOf.values()].reduce((sum, n) => sum + n, 0);
-  if (total > 0) {
-    await db.insert(watchActivity).values(
-      [...approvedOf].map(([profile_id, count]) => ({
-        profile_id,
-        kind: "publish_asked_again",
-        detail: askedAgainLine(platform, count),
-        meta: { platform, count },
-      })),
-    );
-  }
+  await sayAskedAgain(db, platform, approvedOf);
   console.log(
     JSON.stringify({
       event: "posting_service_put_back",
@@ -265,6 +263,206 @@ export async function putBackForApproval(args: {
     }),
   );
   return total;
+}
+
+/** One watch-log line for each business: how many of its approved posts are asked again. */
+async function sayAskedAgain(
+  executor: DbOrTx,
+  platform: ServicePlatform,
+  counts: ReadonlyMap<string, number>,
+): Promise<void> {
+  if (counts.size === 0) return;
+  await executor.insert(watchActivity).values(
+    [...counts].map(([profile_id, count]) => ({
+      profile_id,
+      kind: "publish_asked_again",
+      detail: askedAgainLine(platform, count),
+      meta: { platform, count },
+    })),
+  );
+}
+
+/* ── from the business's own sign-in to this one (TASKS-TEDI 191) ───── */
+
+const jsonb = (value: unknown) => sql`${JSON.stringify(value)}::jsonb`;
+
+/** A post sent this recently is still being read back through the sign-in it went out with. */
+const STILL_SENDING_MS = 24 * 3_600_000;
+
+/** Made for the business's own sign-in, and not over: what the switch looks at. */
+const forOwnSignIn = (accountId: string, platform: ServicePlatform) =>
+  and(
+    eq(businessProfiles.account_id, accountId),
+    inArray(proposals.status, ["pending", "approved"]),
+    eq(detail("platform"), platform),
+    sql`coalesce(${detail("route")}, '') <> ${POSTING_SERVICE_ROUTE}`,
+    inArray(contentItems.status, ["drafted", "queued", "publishing", "failed"]),
+  );
+
+/** A post is going out through the business's own sign-in, or has just been sent and isn't confirmed. */
+export async function ownPostGoingOut(
+  accountId: string,
+  platform: ServicePlatform,
+  now: Date = new Date(),
+  executor: DbOrTx = db,
+): Promise<boolean> {
+  const since = new Date(now.getTime() - STILL_SENDING_MS).toISOString();
+  const [row] = await executor
+    .select({ id: contentItems.id })
+    .from(contentItems)
+    .innerJoin(proposals, eq(proposals.id, contentItems.publish_proposal_id))
+    .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
+    .leftJoin(executions, eq(executions.proposal_id, proposals.id))
+    .where(
+      and(
+        forOwnSignIn(accountId, platform),
+        or(
+          eq(executions.status, "running"),
+          and(
+            eq(contentItems.status, "publishing"),
+            sql`${contentItems.publish_attempt}->>'started_at' > ${since}`,
+          ),
+        ),
+      ),
+    )
+    .limit(1);
+  return row !== undefined;
+}
+
+/**
+ * The business's posts for `platform` go over from its own sign-in to this
+ * one, in the transaction that ends that sign-in. An approved one that waits
+ * stays approved: the same words and the same file, at the same time, and what
+ * the owner agreed to on that form says which way it goes now. Its approval is
+ * rewritten to match, so what is on record is what happens. One that can't go
+ * out this way as approved is asked again, and one not decided yet is offered
+ * anew.
+ *
+ * The proposals are locked first: a run claims its post by a row that points
+ * at the proposal, so none can begin until this is over, and one that began
+ * before is seen here. Then nothing changes ("posting_now"). One sent long ago
+ * and never confirmed is left as it is, and never sent again.
+ */
+export async function moveToService(
+  tx: DbTx,
+  args: { accountId: string; platform: ServicePlatform; target: string; now: Date },
+): Promise<"posting_now" | { moved: string[]; asked: Map<string, number> }> {
+  const { accountId, platform } = args;
+  const open = await tx
+    .select({ proposal_id: proposals.id })
+    .from(contentItems)
+    .innerJoin(proposals, eq(proposals.id, contentItems.publish_proposal_id))
+    .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
+    .where(forOwnSignIn(accountId, platform));
+  const moved: string[] = [];
+  const asked = new Map<string, number>();
+  const ids = open.map((o) => o.proposal_id).sort();
+  if (ids.length === 0) return { moved, asked };
+  const locked = await tx
+    .select()
+    .from(proposals)
+    .where(inArray(proposals.id, ids))
+    .orderBy(proposals.id)
+    .for("update");
+  // Looked at before their runs are locked too: one that is just being written
+  // down holds its row and needs the proposal.
+  if (await ownPostGoingOut(accountId, platform, args.now, tx)) return "posting_now";
+  // A held run is taken up again by changing its own row: that waits from here on.
+  await tx
+    .select({ id: executions.id })
+    .from(executions)
+    .where(inArray(executions.proposal_id, ids))
+    .for("update");
+  if (await ownPostGoingOut(accountId, platform, args.now, tx)) return "posting_now";
+
+  const { serviceTerms } = await import("./publish");
+  const { hashProposalPayload } = await import("../proposals/service");
+  const terms = serviceTerms(platform);
+  for (const proposal of locked) {
+    const [row] = await tx
+      .select()
+      .from(contentItems)
+      .where(eq(contentItems.publish_proposal_id, proposal.id))
+      .for("update");
+    if (!row) continue;
+    const waits =
+      proposal.status === "approved" &&
+      (row.status === "queued" || (row.status === "failed" && row.paused_connection_id !== null));
+    const undecided = proposal.status === "pending" && row.status === "drafted";
+    if (!waits && !undecided) continue;
+    const item = toServiceItem(row);
+    if (waits && serviceMisfit(platform, item) === null) {
+      const action = proposal.action as { detail?: Record<string, unknown> };
+      const scenario = proposal.scenario as { downside_case?: Record<string, unknown> };
+      const rewritten = {
+        ...action,
+        detail: {
+          ...action.detail,
+          route: POSTING_SERVICE_ROUTE,
+          target: { [SERVICE_TARGET_KEY[platform]]: args.target },
+          is_aigc: item.media_path !== null && item.media_is_ai,
+          ...(terms.irreversible ? { irreversible: true } : {}),
+          ...(platform === "tiktok" ? { audience: "everyone" } : {}),
+        },
+      };
+      await tx
+        .update(proposals)
+        .set({
+          action: jsonb(rewritten),
+          ...(scenario.downside_case === undefined
+            ? {}
+            : {
+                scenario: jsonb({
+                  ...scenario,
+                  downside_case: { ...scenario.downside_case, statement: terms.downside },
+                }),
+              }),
+          reversibility: jsonb(terms.reversibility),
+        })
+        .where(eq(proposals.id, proposal.id));
+      await tx
+        .update(contentItems)
+        .set({
+          status: "queued",
+          publish_execution_id: null,
+          publish_attempt: null,
+          paused_connection_id: null,
+          last_error: null,
+        })
+        .where(eq(contentItems.id, row.id));
+      // The log keeps a hash of what a proposal says, so a change made here is on it too.
+      await tx.insert(decisionLog).values({
+        profile_id: proposal.profile_id,
+        actor: "system",
+        kind: "proposal",
+        ref_id: proposal.id,
+        payload_hash: hashProposalPayload("proposal", {
+          proposal_id: proposal.id,
+          profile_id: proposal.profile_id,
+          status: proposal.status,
+          detail: { action: rewritten, blocked_by_limit: proposal.blocked_by_limit },
+        }),
+      });
+      moved.push(proposal.id);
+      continue;
+    }
+    await tx
+      .update(contentItems)
+      .set({
+        status: "drafted",
+        publish_proposal_id: null,
+        publish_execution_id: null,
+        publish_attempt: null,
+        publish_approved_sha256: null,
+        paused_connection_id: null,
+        last_error: null,
+      })
+      .where(eq(contentItems.id, row.id));
+    await tx.update(proposals).set({ status: "expired" }).where(eq(proposals.id, proposal.id));
+    if (waits) asked.set(row.profile_id, (asked.get(row.profile_id) ?? 0) + 1);
+  }
+  await sayAskedAgain(tx, platform, asked);
+  return { moved, asked };
 }
 
 /** Pure: the watch-log line. Read back in seven languages (watchWords.log), so no plural form in it. */

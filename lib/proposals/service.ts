@@ -22,6 +22,8 @@ import { approvedPublishHash } from "../execution/providers/meta";
 import { approvedTikTokHash, parseTikTokSettings } from "../execution/providers/tiktok";
 import { enqueuePush, schedulePushFlush } from "../push/flush";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
+import { currentRules, limitCaption } from "./hard-limits";
+import { underRules, unseenAtYes } from "./new-rule";
 
 export class ProposalError extends Error {
   readonly status: number;
@@ -99,6 +101,10 @@ export function hashProposalPayload(
  * named (P3-03 calls it that way). Both are "proposal" log entries: the
  * restraint view is part of the record, not an off-books shadow.
  *
+ * The owner's rules are read here once more, in the transaction that makes the
+ * row, and the row keeps which record of them that was (detail.rules_read): one
+ * typed while the caller was still working counts too (./new-rule).
+ *
  * Idea 53: this is the one place a proposal becomes pending, so it is
  * where a phone alert is queued — in the same transaction, in a savepoint
  * that can't fail it (lib/push/flush.ts), and sent after the response.
@@ -108,20 +114,23 @@ export async function createProposal(
   /** Join the caller's transaction (a savepoint inside it): the chat's confirm, #21. */
   executor: DbOrTx = db,
 ): Promise<ProposalRow> {
-  const blocked = typeof input.blocked_by_limit === "string" && input.blocked_by_limit !== "";
   let queued = false;
   const created = await executor.transaction(async (tx) => {
+    const rules = await currentRules(input.profile_id, tx);
+    const ruled = rules === null ? null : underRules(input.action, rules);
+    const action = ruled?.action ?? input.action;
+    const caption = input.blocked_by_limit || (ruled?.blocked ? limitCaption(ruled.blocked) : null);
     const [row] = await tx
       .insert(proposals)
       .values({
         profile_id: input.profile_id,
         module: input.module,
         originating_finding: input.originating_finding ?? null,
-        action: input.action,
+        action,
         scenario: input.scenario,
         reversibility: input.reversibility,
-        status: blocked ? "blocked" : "pending",
-        blocked_by_limit: blocked ? input.blocked_by_limit : null,
+        status: caption ? "blocked" : "pending",
+        blocked_by_limit: caption,
         expires_at: input.expires_at,
       })
       .returning();
@@ -135,7 +144,7 @@ export async function createProposal(
         proposal_id: row.id,
         profile_id: row.profile_id,
         status: row.status,
-        detail: { action: input.action, blocked_by_limit: row.blocked_by_limit },
+        detail: { action, blocked_by_limit: row.blocked_by_limit },
       }),
     });
     queued = await enqueuePush(tx, row);
@@ -145,10 +154,24 @@ export async function createProposal(
   return created;
 }
 
+/** A rule the owner hasn't seen on this one: it is there now, and their yes waits until they have. */
+const UNSEEN_RULE = {
+  blocked: {
+    key: "rule.blocked",
+    words: "One of your rules rules this out, so it wasn't approved. The rule is shown with it.",
+  },
+  shown: {
+    key: "rule.shown",
+    words: "You have a rule that wasn't on this yet. It is now: read it, then decide.",
+  },
+} as const;
+
 /**
  * Approve: pending → approved, by a named human, inside the expiry
  * window. The conditional UPDATE is the guard — no legal prior state,
- * no rows, no approval.
+ * no rows, no approval. A yes covers the rules on the card, so one typed since
+ * goes there first. Everything an approval does by itself (a calendar edit,
+ * support answers, a payment ready for the bank) comes after this.
  */
 export async function approveProposal(args: {
   proposalId: string;
@@ -166,6 +189,11 @@ export async function approveProposal(args: {
    */
   seen?: string | null;
 }): Promise<ProposalRow> {
+  const unseen = await unseenAtYes(args.proposalId, args.profileId, new Date());
+  if (unseen !== null) {
+    const { key, words } = UNSEEN_RULE[unseen === "blocked" ? "blocked" : "shown"];
+    throw new ProposalError(words, 409, key);
+  }
   return decide({
     ...(args.seen !== undefined ? { seen: args.seen } : {}),
     proposalId: args.proposalId,
@@ -270,12 +298,16 @@ export async function requestChanges(args: {
  * changes): approving without a time schedules it for now, so the next due
  * run picks it up. Without either, an unscheduled approval never runs by
  * itself — the runner only takes scheduled ones.
+ *
+ * One put back by a rule (./new-rule) kept the time it had: the new yes keeps
+ * it too, or is for now when that has passed.
  */
 async function carriedSchedule(proposalId: string): Promise<string | null> {
   const [row] = await db
-    .select({ action: proposals.action })
+    .select({ action: proposals.action, had: proposals.execute_not_before })
     .from(proposals)
     .where(eq(proposals.id, proposalId));
+  if (row?.had) return new Date(Math.max(Date.parse(row.had), Date.now())).toISOString();
   const detail = (
     row?.action as { detail?: { publish_at?: unknown; execute_on_approval?: unknown } } | null
   )?.detail;

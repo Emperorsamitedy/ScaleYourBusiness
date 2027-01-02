@@ -2019,6 +2019,10 @@
       "open": "A videó és a szövege",
       "changed": "Ez a TikTok-bejegyzés megváltozott. Semmi sem lett jóváhagyva. Nyissa meg újra, hogy a mostani állapotát lássa."
     },
+    "rule": {
+      "blocked": "Egy szabálya ezt kizárja, ezért nem lett jóváhagyva. A szabály ott van mellette.",
+      "shown": "Van egy szabálya, amely eddig nem volt rajta. Most már ott van: olvassa el, utána döntsön."
+    },
     "module": "{module, select, marketing {marketing} sales {értékesítés} support {ügyféltámogatás} operations {működés} finance {pénzügyek} team {csapat} diagnosis {jelentés} conversation {beszélgetésből} site {weboldal} crm {ügyfelek} content {bejegyzések} ads {hirdetések} alert_review {célok} benchmarks {hasonló vállalkozások} bundles {csomagok} hours {nyitvatartás} payments {kifizetések} pipeline {üzletek vállalkozásokkal} presence {weboldal és közösségi oldalak} reviews {értékelések} stock {készlet} lex_acts {Lex} other {{module}}}",
     "loading": "A várólista beolvasása…",
     "notRecorded": "ezt a döntést nem sikerült rögzíteni",
@@ -5358,6 +5362,8 @@
         "word": "A szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd nyomja meg újra a gombot.",
         "already_connected": "{platform}: már össze van kapcsolva. Másik fiók használatához előbb válassza le ezt.",
         "own_sign_in": "{platform}: a saját bejelentkezésén keresztül már megy a közzététel. Nincs több teendő.",
+        "cant_tell": "A ScaleX nem tudta megállapítani, hogy ez ugyanaz a fiók, ezért semmi sem változott. Azzal a fiókkal jelentkezzen be, ahová a bejegyzései most kerülnek.",
+        "posting_now": "Éppen kimegy egy bejegyzés, ezért semmi sem változott. Próbálja újra kicsit később.",
         "start_again": "Ez a bejelentkezés lejárt, vagy már felhasználták. Kezdje újra, és maradjon ugyanabban az ablakban.",
         "foreign": "Ezt a bejelentkezést más indította, vagy másik vállalkozáshoz tartozik. Kezdje újra innen.",
         "not_finished": {
@@ -5402,7 +5408,16 @@
       "stillWorks": "Ami korábban össze volt kapcsolva, továbbra is működik.",
       "mayHaveStopped": "Az újabb bejelentkezésig, amelynél mindent bekapcsolva hagy, lehet, hogy a közzététel nem működik.",
       "leftOut": "Nem mindent engedélyezett. A többihez nyomja meg ezt: „{button}”.",
-      "ownOnly": "{platform}: a hozzászólásokat és üzeneteket a ScaleX csak akkor olvassa, ha a bejelentkezés ezen keresztül történik: {service}. Ehhez előbb válassza le a saját bejelentkezését.",
+      "instead": {
+        "does": {
+          "posts": "A mostani bejelentkezés csak közzétesz. Az új az eredményeket, a hozzászólásokat és az üzeneteket is olvassa.",
+          "results": "A mostani bejelentkezés közzétesz, és olvassa az eredményeket. Az új {what, select, comments {a hozzászólásokat} other {a hozzászólásokat és az üzeneteket}} is olvassa."
+        },
+        "ends": "A régi megszűnik, amint Ön bejelentkezett. A jóváhagyott bejegyzések ezután az újon keresztül mennek ki.",
+        "older": "Az oldalán már kint lévő bejegyzéseket ezután csak a Facebookon lehet törölni.",
+        "first": "{platform}: ugyanezt a bejelentkezést használja. Előbb ott adjon több hozzáférést, utána itt.",
+        "open": "{platform} megnyitása"
+      },
       "part": {
         "posts": "bejegyzések",
         "figures": "számok",
@@ -10301,6 +10316,14 @@
       "shopMarkdown": "Leáraztam {share}%-kal a Shopifyban: „{title}”. A régi ár összehasonlító árként látszik.",
       "lapsedPost": "Ezt nem tettem közzé: {day} volt az esedékessége. Ha még aktuális, javasolja újra.",
       "lapsedPractice": "Ez csak gyakorlás volt: ellenőriztem, és semmit sem küldtem el.",
+      "ruledOut": "{title}: az Ön szabálya ezt kizárja: „{rule}”. Nem hajtottam végre.",
+      "ruledOutBegun": "{title}: az Ön szabálya ezt kizárja: „{rule}”. Ezért megálltam. Ami már kiment, az úgy marad.",
+      "ruleWaits": "{title}: amikor igent mondott, ez a szabálya még nem volt rajta: „{rule}”. Nem hajtottam végre; újra az Ön igenjére vár.",
+      "ruleWaitsBegun": "{title}: amikor igent mondott, ez a szabálya még nem volt rajta: „{rule}”. Ezért megálltam. Ami már kiment, az úgy marad; a többi újra az Ön igenjére vár.",
+      "ruleStopsUndo": "Az Ön szabálya szerint ez a hirdetés nem indulhat újra úgy, ahogy volt: „{rule}”. Előbb módosítsa a szabályt, utána vonja vissza.",
+      "rulesUnread": "Az új szabályait még nem olvastam el, ezért ezt nem hajtottam végre. Egy órán belül újra elolvasom őket.",
+      "rulesWait": "Az új szabályait még nem olvastam el. Amit jóváhagyott, addig vár.",
+      "rulesByHand": "Mostantól minden javaslaton ott vannak a szabályai, az Ön szavaival. Olvassa el őket, mielőtt igent mond.",
       "lapsedChange": "Ezt a módosítást nem hajtottam végre: a jóváhagyás napja {day}, és a mögötte álló számok már több mint {max} naposak. Semmi sem változott; friss számokkal újra kell javasolni.",
       "summaryEmail": "A heti összefoglalót elküldtük Önnek e-mailben.",
       "summaryWhatsapp": "A heti összefoglalót elküldtük Önnek WhatsAppon.",
@@ -13503,6 +13526,7 @@
         "zone": "a közzététel időpontja nem állítható be: {reason}",
         "declined": "{count, plural, one {a közzétételt ennyiszer utasította el: #; már nem javaslom} other {a közzétételt ennyiszer utasította el: #; már nem javaslom}}",
         "passed": "a dátuma már elmúlt: {date}",
+        "ruled": "az Ön szabálya nem engedi: {rule}",
         "connectTikTok": "kapcsolja össze a TikTok-közzétételt az Összekapcsolt platformok oldalon, hogy ezt közzétehesse a TikTokon",
         "tiktokNeedsVideo": "a TikTokhoz videó kell, és ennek az elemnek még nincs",
         "severalPlatforms": "„{channel}”: ez egynél több platformot nevez meg. A közzétételhez vegye fel mindegyiket külön csatornaként a ténylapján"

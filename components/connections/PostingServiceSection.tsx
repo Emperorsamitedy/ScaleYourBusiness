@@ -211,19 +211,175 @@ export function PostingLeftover({
   );
 }
 
-/**
- * The business's own sign-in posts, and gives nothing of what people write:
- * said once, where the posting service's sign-in could give it, and how. Not
- * beside one the service still holds: that one may be reading them (PostingLeftover).
- */
-export function OwnSignInNote({ card }: { card: PostingCard }) {
-  const { t } = useCn("connections.posting");
-  if (card.route !== "own" || card.connection_id !== null) return null;
-  if (card.can_ask?.includes("comments") !== true) return null;
+/** What a sign-in asks for: its short lines while it is being given, the full wording one press away. */
+function Agreed({
+  platform,
+  open,
+  limit = true,
+  consent,
+}: {
+  platform: PostingPlatform;
+  open: boolean;
+  /** False where what the platform needs is there already: an account it posts to. */
+  limit?: boolean;
+  consent: PostingCard["consent"];
+}) {
+  const said = useSaid();
   return (
-    <p className="cn-note">
-      {t("ownOnly", { platform: POSTING_NAME[card.platform], service: POSTING_SERVICE_NAME })}
-    </p>
+    <ConsentFold of={CONSENT[platform]} open={open} limit={limit} beside={askedBeside(consent)}>
+      <ul className="cn-consent">
+        {consent.map((c) => (
+          <li key={c.why}>
+            <span className="cn-consent-why">{said(c.why)}</span>
+            <span className="cn-scope">{c.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={consent.map((c) => c.why)} />
+    </ConsentFold>
+  );
+}
+
+/** The typed word, and the button that leaves for the platform's own page. */
+function SignInForm({
+  platform,
+  how,
+  portfolio = false,
+}: {
+  platform: PostingPlatform;
+  /** What the sign-in is beside a new one: more on what works, or in place of the business's own. */
+  how: "more" | "instead" | null;
+  portfolio?: boolean;
+}) {
+  const { t, locale } = useCn("connections.posting");
+  const { t: ti } = useCn("connections.instagram");
+  const { t: tc } = useCn();
+  const [typed, setTyped] = useState("");
+  const [leaving, setLeaving] = useState(false);
+
+  // Back from the platform's page by the browser's own button, the page can come up as it was left.
+  useEffect(() => {
+    const shown = () => setLeaving(false);
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, []);
+
+  const typedRight = consentWordMatches(typed);
+  const missing = `cn-posting-${platform}-missing`;
+  return (
+    <form
+      className="cn-form"
+      method="post"
+      action="/api/connections/posting-service/start"
+      onSubmit={() => setLeaving(true)}
+    >
+      <input type="hidden" name="platform" value={platform} />
+      {how !== null && <input type="hidden" name={how} value="yes" />}
+      {portfolio && (
+        <label className="cn-check">
+          <input type="checkbox" name="portfolio" value="yes" />
+          <span>{t("portfolio")}</span>
+        </label>
+      )}
+      <label className="cn-field">
+        <span className="cn-field-label">
+          {ti.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+        </span>
+        <input
+          className="cn-input"
+          type="text"
+          name="confirmation"
+          autoComplete="off"
+          spellCheck={false}
+          value={typed}
+          onChange={(e) => setTyped(e.target.value)}
+          // Locked, not disabled: a disabled field is left out of the form it submits.
+          readOnly={leaving}
+        />
+      </label>
+      <button
+        className="next"
+        type="submit"
+        disabled={leaving || !typedRight}
+        aria-describedby={typedRight ? undefined : missing}
+      >
+        {tc(SIGN_IN[platform][leaving ? "leaving" : "rest"])}
+      </button>
+      {!typedRight && (
+        <p className="cn-key-note" id={missing}>
+          {t.rich("missing", { ...bold, word: consentWord(locale) })}
+        </p>
+      )}
+    </form>
+  );
+}
+
+/** Where "Give more access" leads in a row whose posts go through the business's own sign-in. */
+export const insteadPlace = (platform: PostingPlatform): string => `cn-instead-${platform}`;
+
+/**
+ * The business's own sign-in only posts. Where the posting service's would
+ * also read, it is offered under it, in one sign-in: until that has succeeded
+ * the own one works on, and then it ends (TASKS-TEDI 191). One that didn't
+ * succeed comes back to here, and says what is still there.
+ */
+export function PostingInstead({
+  card,
+  came,
+  onFirst,
+}: {
+  card: PostingCard;
+  /** How that sign-in just came back, when it did. */
+  came: PostingReturn | null;
+  /** To the platform that has to go first. */
+  onFirst: (platform: PostingPlatform) => void;
+}) {
+  const { t, locale } = useCn("connections.posting");
+  const { t: tc } = useCn();
+  const { platform } = card;
+  const name = POSTING_NAME[platform];
+  const who = postingWho(card);
+  const [back] = useState<Said | null>(() => {
+    if (came === null || came.kind === "connected") return null;
+    if (came.kind === "cancelled")
+      return { ok: true, text: t("cancelledKept", { platform: name }) };
+    const why = t(postingReasonKey(came.reason, platform, who), { platform: name, who: who ?? "" });
+    return {
+      ok: false,
+      text: joinSentences([why, came.kept === true ? t("stillWorks") : ""], locale),
+    };
+  });
+  const offer = card.instead ?? null;
+  if (card.route !== "own" || offer === null) return null;
+  const { first } = offer;
+  return (
+    <div className="cn-part cn-instead" id={insteadPlace(platform)}>
+      <p className="cn-more-of">{tc("status.more")}</p>
+      {back !== null && <Outcome said={back} />}
+      <p className="cn-change-line">
+        {t(`instead.does.${offer.now}`, {
+          what: offer.areas.includes("messaging") ? "both" : "comments",
+        })}
+      </p>
+      {first !== null ? (
+        <>
+          <p className="cn-change-line">{t("instead.first", { platform: POSTING_NAME[first] })}</p>
+          <div className="cn-acts">
+            <button type="button" className="prop-btn" onClick={() => onFirst(first)}>
+              {t("instead.open", { platform: POSTING_NAME[first] })}
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <p className="cn-change-line">{t("instead.ends")}</p>
+          {platform === "facebook" && <p className="cn-change-line">{t("instead.older")}</p>}
+          <p className="cn-change-line">{t(`who.${platform}`)}</p>
+          <Agreed platform={platform} open limit={false} consent={offer.consent} />
+          <SignInForm platform={platform} how="instead" />
+        </>
+      )}
+    </div>
   );
 }
 
@@ -241,7 +397,6 @@ export function PostingServiceSection({
   const { t: ti } = useCn("connections.instagram");
   const { t: tw } = useCn("connections.write");
   const { t: tc } = useCn();
-  const said = useSaid();
   const steps = useSteps();
   const [now] = useState(() => Date.now());
   const { acts, asking, outcome } = useDisconnect(card, onChanged);
@@ -300,57 +455,13 @@ export function PostingServiceSection({
   const noPage = came?.kind === "error" && came.reason === "no_pages" && platform === "facebook";
   // Stopped on the way: the form is there again, so trying once more is one press.
   const [open, setOpen] = useState(came !== null && came.kind !== "connected");
-  const [typed, setTyped] = useState("");
-  const [leaving, setLeaving] = useState(false);
-
-  // Back from the platform's page by the browser's own button, the page can come up as it was left.
-  useEffect(() => {
-    const shown = () => setLeaving(false);
-    window.addEventListener("pageshow", shown);
-    return () => window.removeEventListener("pageshow", shown);
-  }, []);
-
   const showStep = (step: FixStep) => {
     setOpen(true);
     steps.show(step);
   };
   const granting = grantable && open;
   const agreed = granting && gain !== null ? gain.consent : card.consent;
-  const lines = agreed.map((c) => c.why);
-
-  const consent = (
-    <ConsentFold of={CONSENT[platform]} open={granting} beside={askedBeside(agreed)}>
-      <ul className="cn-consent">
-        {agreed.map((c) => (
-          <li key={c.why}>
-            <span className="cn-consent-why">{said(c.why)}</span>
-            <span className="cn-scope">{c.scope}</span>
-          </li>
-        ))}
-      </ul>
-      <ConsentRecord lines={lines} />
-    </ConsentFold>
-  );
-  const word = (
-    <label className="cn-field">
-      <span className="cn-field-label">
-        {ti.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-      </span>
-      <input
-        className="cn-input"
-        type="text"
-        name="confirmation"
-        autoComplete="off"
-        spellCheck={false}
-        value={typed}
-        onChange={(e) => setTyped(e.target.value)}
-        // Locked, not disabled: a disabled field is left out of the form it submits.
-        readOnly={leaving}
-      />
-    </label>
-  );
-  const typedRight = consentWordMatches(typed);
-  const missing = `cn-posting-${platform}-missing`;
+  const consent = <Agreed platform={platform} open={granting} consent={agreed} />;
   return (
     <div className="cn-write cn-email-wrap">
       <section className="cn-change" aria-labelledby={TITLE[platform]}>
@@ -460,36 +571,12 @@ export function PostingServiceSection({
                 <WithSteps id={id} steps={steps} gain={false} column ask={came === null}>
                   <p className="cn-change-line">{t(`who.${platform}`)}</p>
                   {consent}
-                  <form
-                    className="cn-form"
-                    method="post"
-                    action="/api/connections/posting-service/start"
-                    onSubmit={() => setLeaving(true)}
-                  >
-                    <input type="hidden" name="platform" value={platform} />
-                    {gain !== null && <input type="hidden" name="more" value="yes" />}
-                    {/* More access is for the Page there is, found the way it was before. */}
-                    {platform === "facebook" && gain === null && (
-                      <label className="cn-check">
-                        <input type="checkbox" name="portfolio" value="yes" />
-                        <span>{t("portfolio")}</span>
-                      </label>
-                    )}
-                    {word}
-                    <button
-                      className="next"
-                      type="submit"
-                      disabled={leaving || !typedRight}
-                      aria-describedby={typedRight ? undefined : missing}
-                    >
-                      {tc(SIGN_IN[platform][leaving ? "leaving" : "rest"])}
-                    </button>
-                    {!typedRight && (
-                      <p className="cn-key-note" id={missing}>
-                        {t.rich("missing", { ...bold, word: consentWord(locale) })}
-                      </p>
-                    )}
-                  </form>
+                  <SignInForm
+                    platform={platform}
+                    how={gain === null ? null : "more"}
+                    // More access is for the Page there is, found the way it was before.
+                    portfolio={platform === "facebook" && gain === null}
+                  />
                 </WithSteps>
               </div>
             )}

@@ -319,7 +319,7 @@ const publishPost: RunAction = async (ctx) => {
     ctx.limitLlm ? { limitLlm: ctx.limitLlm } : {},
   );
   const skipped = run.skipped.find((s) => s.item_id === post.id);
-  if (run.created.length === 0 && skipped) {
+  if (skipped) {
     return nothing({ key: "lex.do.failed", values: { why: skipped.reason } });
   }
   return {
