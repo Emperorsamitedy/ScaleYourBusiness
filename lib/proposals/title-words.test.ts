@@ -68,6 +68,11 @@ const TITLES: readonly [string, string, string][] = [
     "„Cut” és „Colour” együtt felkínálva egy látogatás során, teljes áron",
   ],
   [
+    "editedVideo",
+    'Keep the edited video "Autumn mugs" as a draft',
+    "A megvágott „Autumn mugs” videó megtartása piszkozatként",
+  ],
+  [
     "shotList",
     "A shot list for “Mug secrets”: 6 shots from your creative brief, cut for Instagram",
     "Felvételi lista ehhez: „Mug secrets”. 6 felvétel a kreatív terve alapján, erre a csatornára vágva: Instagram",
@@ -468,6 +473,7 @@ const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
   "lib/ads/adcreate.ts": ["adRun", "adLive"],
   "lib/ads/proposals.ts": ["adPauseSpent", "adPause", "adResume", "adRaise", "adCut"],
   "lib/bundles/propose.ts": ["bundleShow", "bundleOffer"],
+  "lib/clips/finish.ts": ["editedVideo"],
   "lib/content/brief.ts": ["shotList"],
   "lib/content/plan.ts": ["firstPosts"],
   "lib/content/publish.ts": ["publish"],
@@ -522,6 +528,7 @@ describe("the catalogue's English is what the code writes", () => {
       "lib/assistant/proposal.ts", // passes on what it is given
       "lib/proposals/service.ts", // passes on what it is given
       "lib/content/readback-fixture.ts", // test data
+      "lib/clips/test-business.ts", // test data
       "lib/content/posting-service-fixture.ts", // test data
     ];
     const lib = join(process.cwd(), "lib");
