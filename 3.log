@@ -1,0 +1,596 @@
+est.ts > P3-20e — the due runner > two runs at once: what the other run tried and failed is not tried again from an older list
+{"event":"execute_due_run","expired":0,"due":2,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > an approval nothing knows how to run is left approved and said so — the runner never guesses
+{"event":"execute_due","account_id":"fa146cbf-cbdf-4078-92b5-5867b601daf5","profile_id":"f538bf71-1989-4cd4-bcb8-b1020bc11ee4","proposal_id":"07164b06-6495-46e1-9e00-aed85a2c5950","module":"diagnosis","result":"unroutable","detail":"no executor knows how to run a \"diagnosis\" proposal: left approved for a human"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":1,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > sweeps expiry first: a pending proposal past its window becomes expired, never rejected
+{"event":"execute_due_run","expired":1,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/due.test.ts > P3-20e — the due runner > a watching-mode profile's due approval is refused by the engine, not run
+{"event":"execute_due","account_id":"97d0a712-8194-4b93-9260-3dc2a504c642","profile_id":"6142654b-239c-4b0b-b238-fa8db03f0913","proposal_id":"7a8b35f1-418e-47ed-9653-6eeb69fa9262","module":"diagnosis","result":"refused","detail":"watching: this business is being watched, not changed: the watch blocks every write until it ends"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+ ✓ lib/execution/due.test.ts (11 tests) 710ms
+stdout | lib/carts/segment.test.ts > the win-back proposal > proposes only for the consented contact, by id, naming the product and never the person
+{"event":"segment_proposals","profile_id":"86c84564-641c-4d3d-9f94-25e42a6073ed","account_id":"a9ddbf7f-9d3e-4741-a109-6e9e0c164785","created":1,"blocked":0,"skipped":[]}
+
+stdout | lib/carts/segment.test.ts > the win-back proposal > proposes only for the consented contact, by id, naming the product and never the person
+{"event":"segment_proposals","profile_id":"86c84564-641c-4d3d-9f94-25e42a6073ed","account_id":"a9ddbf7f-9d3e-4741-a109-6e9e0c164785","created":0,"blocked":0,"skipped":["abandoned_cart: already proposed today"]}
+
+stdout | lib/carts/segment.test.ts > the win-back proposal > proposes only for the consented contact, by id, naming the product and never the person
+{"event":"segment_proposals","profile_id":"86c84564-641c-4d3d-9f94-25e42a6073ed","account_id":"a9ddbf7f-9d3e-4741-a109-6e9e0c164785","created":0,"blocked":0,"skipped":["abandoned_cart: everyone who left a cart this week and said yes to email was already proposed a reminder in the last 30 days"]}
+
+stdout | lib/carts/segment.test.ts > the win-back proposal > the monthly run doesn't propose cart reminders unasked
+{"event":"segment_proposals","profile_id":"7c6a0ddc-1539-4254-b13b-d0d264d60394","account_id":"8beb3474-9759-43b5-acea-6cfda1bd5132","created":0,"blocked":0,"skipped":["lapsed: nobody is in this segment","vip: nobody is in this segment"]}
+
+stdout | lib/carts/segment.test.ts > the win-back proposal > the draft names the products, greets in code, and is disclosed
+{"event":"segment_proposals","profile_id":"305076e6-02f8-40ab-a287-3baabe15bc7b","account_id":"5a52aab2-7f0d-488c-861c-98decd2c61d9","created":1,"blocked":0,"skipped":[]}
+
+ ✓ lib/carts/segment.test.ts (8 tests) 425ms
+stdout | lib/support/handover.test.ts > P4-11 — the handover promises only what the owner stated > with no reply time set it promises nothing; with one, it states it
+{"event":"support_conversation_started","account_id":"aa542de5-5328-4263-b6bc-c3ae6569e046","profile_id":"baabb0ce-41e5-4b1a-b7f8-fc8dc7e19a44","conversation_id":"b984752d-488d-4ba9-af3a-fa4a51d0e59a"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the handover promises only what the owner stated > with no reply time set it promises nothing; with one, it states it
+{"event":"support_ticket_opened","account_id":"aa542de5-5328-4263-b6bc-c3ae6569e046","profile_id":"baabb0ce-41e5-4b1a-b7f8-fc8dc7e19a44","conversation_id":"b984752d-488d-4ba9-af3a-fa4a51d0e59a","ticket_id":"e57f85ba-0e8b-454c-addc-cf3b52e2c2d3","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the handover promises only what the owner stated > with no reply time set it promises nothing; with one, it states it
+{"event":"support_conversation_started","account_id":"aa542de5-5328-4263-b6bc-c3ae6569e046","profile_id":"baabb0ce-41e5-4b1a-b7f8-fc8dc7e19a44","conversation_id":"d49e3491-92cf-46cf-8537-d07387ccc3d1"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the handover promises only what the owner stated > with no reply time set it promises nothing; with one, it states it
+{"event":"support_ticket_opened","account_id":"aa542de5-5328-4263-b6bc-c3ae6569e046","profile_id":"baabb0ce-41e5-4b1a-b7f8-fc8dc7e19a44","conversation_id":"d49e3491-92cf-46cf-8537-d07387ccc3d1","ticket_id":"cc967421-323a-4ab7-acda-80abb2268dec","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > becomes a consent-unsure contact tied to the ticket, with provenance that says why
+{"event":"support_conversation_started","account_id":"9c5cbaef-e343-4cba-a7dd-32cd09d733b1","profile_id":"7ffaf680-4fc9-4ca9-b7a4-12caacfb644c","conversation_id":"7f3c1f97-a574-4968-a575-56ed256860f6"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > becomes a consent-unsure contact tied to the ticket, with provenance that says why
+{"event":"support_ticket_opened","account_id":"9c5cbaef-e343-4cba-a7dd-32cd09d733b1","profile_id":"7ffaf680-4fc9-4ca9-b7a4-12caacfb644c","conversation_id":"7f3c1f97-a574-4968-a575-56ed256860f6","ticket_id":"6a120ba5-532d-4bbc-a1af-a91d7b381388","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > becomes a consent-unsure contact tied to the ticket, with provenance that says why
+{"event":"support_address_left","account_id":"9c5cbaef-e343-4cba-a7dd-32cd09d733b1","conversation_id":"7f3c1f97-a574-4968-a575-56ed256860f6","ticket_id":"6a120ba5-532d-4bbc-a1af-a91d7b381388","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > refuses junk, a conversation with nobody waiting, and an unknown token
+{"event":"support_conversation_started","account_id":"c638c080-be9c-4176-a397-4e29642f4b41","profile_id":"8b490ec3-b9a9-4365-9af7-7a9c3b976d0c","conversation_id":"4027ac83-524d-480e-a5d7-33612a5142ff"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > refuses junk, a conversation with nobody waiting, and an unknown token
+{"event":"support_ticket_opened","account_id":"c638c080-be9c-4176-a397-4e29642f4b41","profile_id":"8b490ec3-b9a9-4365-9af7-7a9c3b976d0c","conversation_id":"4027ac83-524d-480e-a5d7-33612a5142ff","ticket_id":"d1991580-4746-4970-83c8-df69a45413d3","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > refuses junk, a conversation with nobody waiting, and an unknown token
+{"event":"support_conversation_started","account_id":"c638c080-be9c-4176-a397-4e29642f4b41","profile_id":"8b490ec3-b9a9-4365-9af7-7a9c3b976d0c","conversation_id":"92f78506-7793-4e51-933d-fcf747f724bb"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > a suppressed address is not recreated, the ticket says replies are refused, and the customer hears the same
+{"event":"support_conversation_started","account_id":"8784aad5-e772-457b-aac4-70f9e9e36d2b","profile_id":"d8b8ede7-ca2c-4f1a-a3d3-9a04380b122d","conversation_id":"17325415-0cf5-48b0-807a-a96370ba76fe"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > a suppressed address is not recreated, the ticket says replies are refused, and the customer hears the same
+{"event":"support_ticket_opened","account_id":"8784aad5-e772-457b-aac4-70f9e9e36d2b","profile_id":"d8b8ede7-ca2c-4f1a-a3d3-9a04380b122d","conversation_id":"17325415-0cf5-48b0-807a-a96370ba76fe","ticket_id":"9d2563e3-2bcb-4a8c-ac7e-67c722e7dcf2","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > a suppressed address is not recreated, the ticket says replies are refused, and the customer hears the same
+{"event":"support_address_left","account_id":"8784aad5-e772-457b-aac4-70f9e9e36d2b","conversation_id":"17325415-0cf5-48b0-807a-a96370ba76fe","ticket_id":"9d2563e3-2bcb-4a8c-ac7e-67c722e7dcf2","contact":"suppressed"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: parallel posts on one ticket create one contact and tie exactly one address
+{"event":"support_conversation_started","account_id":"53cc5272-828a-4b1e-a2b9-5255345c8717","profile_id":"69af594f-b244-405d-a3bd-d22354d5c9f3","conversation_id":"59e04872-19d9-4bf5-ba27-2c4bcb691ba7"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: parallel posts on one ticket create one contact and tie exactly one address
+{"event":"support_ticket_opened","account_id":"53cc5272-828a-4b1e-a2b9-5255345c8717","profile_id":"69af594f-b244-405d-a3bd-d22354d5c9f3","conversation_id":"59e04872-19d9-4bf5-ba27-2c4bcb691ba7","ticket_id":"53cd8e25-14d3-4fbe-890a-f205be57930c","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: parallel posts on one ticket create one contact and tie exactly one address
+{"event":"support_address_left","account_id":"53cc5272-828a-4b1e-a2b9-5255345c8717","conversation_id":"59e04872-19d9-4bf5-ba27-2c4bcb691ba7","ticket_id":"53cd8e25-14d3-4fbe-890a-f205be57930c","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_conversation_started","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"bde7ca3d-fc58-433d-a67e-e05f1d4381b9"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_ticket_opened","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"bde7ca3d-fc58-433d-a67e-e05f1d4381b9","ticket_id":"f4d851ae-cef5-4334-aed7-8924edf92f09","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_address_left","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","conversation_id":"bde7ca3d-fc58-433d-a67e-e05f1d4381b9","ticket_id":"f4d851ae-cef5-4334-aed7-8924edf92f09","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_conversation_started","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"2250d9b6-0966-4461-8fc1-c9bd27a29bc1"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_ticket_opened","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"2250d9b6-0966-4461-8fc1-c9bd27a29bc1","ticket_id":"5ea933fb-4f7b-44e9-b6cb-9d9f9f62286a","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_address_left","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","conversation_id":"2250d9b6-0966-4461-8fc1-c9bd27a29bc1","ticket_id":"5ea933fb-4f7b-44e9-b6cb-9d9f9f62286a","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_conversation_started","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"69e77d1d-3d2f-40c8-9f75-b6891a1da99f"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_ticket_opened","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"69e77d1d-3d2f-40c8-9f75-b6891a1da99f","ticket_id":"9d4aa954-ed01-4a56-8073-e42a83751c9e","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_address_left","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","conversation_id":"69e77d1d-3d2f-40c8-9f75-b6891a1da99f","ticket_id":"9d4aa954-ed01-4a56-8073-e42a83751c9e","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_conversation_started","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"816d4df8-348e-4a87-b7f5-4c85a81247f6"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_ticket_opened","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"816d4df8-348e-4a87-b7f5-4c85a81247f6","ticket_id":"dc336e3f-6170-4e34-b0dc-80f6347a7b9d","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_conversation_started","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"4409c4bb-9581-48e6-a995-f8734e56b75b"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_ticket_opened","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","profile_id":"4d346f46-f443-4033-a7f5-4296c0e11cb0","conversation_id":"4409c4bb-9581-48e6-a995-f8734e56b75b","ticket_id":"0fb062b2-bd64-426c-a191-2b81b400a642","reason":"customer_asked"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the optional address > review #19: one visitor can leave only a few addresses a day; another visitor still can
+{"event":"support_address_left","account_id":"c67ecf09-4296-4b6d-b487-656695dd93f2","conversation_id":"4409c4bb-9581-48e6-a995-f8734e56b75b","ticket_id":"0fb062b2-bd64-426c-a191-2b81b400a642","contact":"created"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > without the key nothing is sent and nothing claims it was
+{"event":"support_owner_notice","account_id":"08e28c93-203f-4616-bc9b-2479f4b78f86","ticket_id":"4f9ae911-3a2a-4e17-8459-a087e7ce83d2","outcome":"not_configured"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > goes to the owner's own address only, carries no customer text, and at most once an hour
+{"event":"support_owner_notice","account_id":"526f6b63-7ae5-4e65-bbc7-76612d6a98f3","ticket_id":"b6fed76a-e9c5-4764-9add-63c714469056","outcome":"sent"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > goes to the owner's own address only, carries no customer text, and at most once an hour
+{"event":"support_owner_notice","account_id":"526f6b63-7ae5-4e65-bbc7-76612d6a98f3","ticket_id":"f051e816-e0ea-4660-b35d-25d87b346d4d","outcome":"recently_sent"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > goes to the owner's own address only, carries no customer text, and at most once an hour
+{"event":"support_owner_notice","account_id":"526f6b63-7ae5-4e65-bbc7-76612d6a98f3","ticket_id":"c63f7438-447e-4f26-a837-a069c7697b3a","outcome":"sent"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > goes to the owner's own address only, carries no customer text, and at most once an hour
+{"event":"support_owner_notice","account_id":"526f6b63-7ae5-4e65-bbc7-76612d6a98f3","ticket_id":"867cb193-7b65-4016-b138-a75911c71b84","outcome":"off"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > a business with no owner account gets no notice at all
+{"event":"support_owner_notice","account_id":"325f77bf-60b0-441f-828f-cc621c11ce92","ticket_id":"657e2320-4aed-41fe-b6a9-25735f1a0f80","outcome":"no_owner"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > review #24: a Resend that never answers is abandoned — the notice fails, the webhook isn't held
+{"event":"support_owner_notice","account_id":"7caa733c-e7d2-4966-be41-b388779d1365","ticket_id":"4495c163-6d29-453e-a94a-89b06a76aabe","outcome":"failed"}
+
+stdout | lib/support/handover.test.ts > P4-11 — the owner's notice > review #24: a Resend that never answers is abandoned — the notice fails, the webhook isn't held
+{"event":"support_owner_notice","account_id":"4060a781-5e9c-4310-8530-9510853960b3","ticket_id":"5f497e00-0d81-402f-815c-d749ea1bd914","outcome":"sent"}
+
+ ✓ lib/support/handover.test.ts (11 tests) 652ms
+stdout | lib/charts/load.test.ts > loadCharts — a salon's bookings import > draws booking revenue a day with appointments as the volume, and prices the no-shows
+{"event":"bookings_imported","account_id":"3e2e0791-0613-45fa-a195-ae063cd0ab1a","batch_id":"a8d411a1-055f-4c7c-a0bd-8ab92c4c2a5d","kind":"bookings","platform":"generic","rows_read":336,"added":336,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","service","status","time"]}
+
+ ✓ lib/charts/load.test.ts (7 tests) 638ms
+     ✓ draws booking revenue a day with appointments as the volume, and prices the no-shows  305ms
+ ✓ lib/payments/sepa.test.ts (18 tests) 28ms
+stdout | lib/people/service.test.ts > the staff column, from the export to the stored appointment > keeps each row's team member as written
+{"event":"bookings_imported","account_id":"949a1f7d-5faa-4907-bbf7-db8a90e7f28b","batch_id":"c8b285b1-2e1e-4c2b-8f5f-7a0dc035324e","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > the team module's switch (rule 28): off by default > reads nothing and shows nothing per person while it is off
+{"event":"bookings_imported","account_id":"8dacc461-e661-4ed2-b735-12717ab65232","batch_id":"96bff737-a6a5-418f-b5bf-f934bf8c3939","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > the team module's switch (rule 28): off by default > refuses to take a capacity while it is off
+{"event":"bookings_imported","account_id":"4195c116-4c64-4cd2-a74c-114e522a669f","batch_id":"a99517e8-d1ad-4151-8e5a-fcac067b0067","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > each person's own figures, with the module on > lists the three alphabetically, with the window, the source and the counts
+{"event":"bookings_imported","account_id":"cd4e5828-b74f-4dbd-bca5-ebbe8327f7e7","batch_id":"62febeca-65e4-47ab-917e-3a80f22d254a","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > each person's own figures, with the module on > keeps the business's measured window when bookings stored as future have since passed
+{"event":"bookings_imported","account_id":"1b6aaf4f-44fd-4bb7-a30e-db5a7d287524","batch_id":"2636d144-4e48-487c-9d48-52f00b0b132f","kind":"bookings","platform":"fresha","rows_read":198,"added":195,"updated":0,"unchanged":0,"skipped":{"not_closed_out":3},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > each person's own figures, with the module on > measures utilisation once the owner states a person's capacity, with who and when
+{"event":"bookings_imported","account_id":"5295c228-d043-4678-9c77-227a409d824c","batch_id":"eb08b2f2-835e-460c-b8a0-3059cd7dbf3b","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > each person's own figures, with the module on > refuses a capacity for a name the bookings never recorded, or out of bounds
+{"event":"bookings_imported","account_id":"683168a6-9d31-4acb-b3af-71e065c38217","batch_id":"f09a27a0-6e3c-4939-a389-5a942c5c896b","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > erases their name and stored fields, keeps the business's totals, and survives a re-import
+{"event":"bookings_imported","account_id":"86976d7b-2026-4f1c-a178-23bc4d96ebaa","batch_id":"bb459307-519f-4536-9794-dded2848f810","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > erases their name and stored fields, keeps the business's totals, and survives a re-import
+{"event":"staff_person_removed","account_id":"86976d7b-2026-4f1c-a178-23bc4d96ebaa","appointments":60}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > erases their name and stored fields, keeps the business's totals, and survives a re-import
+{"event":"bookings_imported","account_id":"86976d7b-2026-4f1c-a178-23bc4d96ebaa","batch_id":"88b1e346-f627-4aea-ba8a-7ec37ce95daf","kind":"bookings","platform":"fresha","rows_read":180,"added":0,"updated":0,"unchanged":180,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > holds for a sync's appointments too (Square writes through the same store)
+{"event":"bookings_imported","account_id":"1e6a68af-c901-4891-905a-7619079415be","batch_id":"f80ad194-10db-4efa-967e-7f89c144a49e","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > holds for a sync's appointments too (Square writes through the same store)
+{"event":"staff_person_removed","account_id":"1e6a68af-c901-4891-905a-7619079415be","appointments":60}
+
+stdout | lib/people/service.test.ts > rule 22: removing a person > refuses a person the bookings never recorded
+{"event":"bookings_imported","account_id":"8ac15750-a811-4fa2-8bc0-c448640259ae","batch_id":"2b9e5b05-9a66-44e5-a72c-c5e01a3ab7c5","kind":"bookings","platform":"fresha","rows_read":180,"added":180,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+
+ ✓ lib/people/service.test.ts (10 tests) 1224ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 76ms
+stderr | lib/cash/load.test.ts > P5-08 — the watch logs a tight week when it appears, moves or clears > once, quiet while unchanged, again when it moves, once when it clears, never on a refusal
+{"event":"watch_cash_failed","profile_id":"3ff65ce7-f13e-45bf-9709-f7b9e1f077db","error_name":"Error","error_message":"boom"}
+
+ ✓ lib/cash/load.test.ts (5 tests) 780ms
+     ✓ reads cash, buffer, provider, costs, offers and the measured series, read-only  499ms
+ ✓ lib/trust/campaign-readback.test.ts (11 tests) 298ms
+ ✓ lib/ads/adcreate.test.ts (15 tests) 16ms
+ ❯ lib/download/xlsx.test.ts (23 tests | 1 failed) 474ms
+     ✓ counts the known checksum and reads back what it wrote 4ms
+     ✓ escapes what XML would read, and drops what it forbids 0ms
+     ✓ the reader these tests use refuses broken XML 1ms
+     ✓ is a number from the integer's own digits, in its currency's format 94ms
+     × puts the sign where the reader's language does, unless the currency has its own way 19ms
+     ✓ keeps each currency its own in one column 3ms
+     ✓ refuses a currency that isn't one 1ms
+     ✓ counts days as Excel does 0ms
+     ✓ isn't fooled by what isn't one whole real day 6ms
+     ✓ writes a day the way each language does 11ms
+     ✓ moves a percent's mark without a float's tail 8ms
+     ✓ never lets text become a formula 10ms
+     ✓ says a gap in grey words, and leaves a zero a zero 5ms
+     ✓ keeps text that looks like Excel's own code, and cuts at Excel's limit 12ms
+     ✓ names them as Excel allows, each unlike the others 1ms
+     ✓ counts columns past Z 0ms
+     ✓ carries the brand, the title, the business, the period and the day it was made 3ms
+     ✓ freezes the heading, filters the rows without the total, and prints on A4's width 2ms
+     ✓ gives several sections a sheet each, and many facts one of their own 7ms
+     ✓ says so when there are no rows, with nothing to filter 2ms
+     ✓ writes 5,000 rows, each cell in its place 269ms
+     ✓ holds a very long name within its column and the row's tallest height 4ms
+     ✓ makes a whole file in every language, the same one twice 8ms
+ ✓ app/api/connections/posting-service/routes.test.ts (7 tests) 777ms
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"00cde0a4-ee5d-4df0-99ef-02df5fbcc3fc","batch_id":"a3724e4c-2ddd-468b-aeb7-5b0c98736209","as_of":"2026-10-20","imported":2,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+stdout | lib/stock/import.test.ts > importStockFile > stores observations under an import connection with no secret, and logs the batch
+{"event":"stock_imported","account_id":"00cde0a4-ee5d-4df0-99ef-02df5fbcc3fc","batch_id":"e392f36b-ccdf-4a39-9514-bed9aac49b2e","as_of":"2026-10-20","imported":1,"skipped":{"no_item":0,"on_hand_unreadable":0,"duplicate_in_file":0},"unreadable":{"unit_cost":0,"price":0,"last_sold":0,"units_sold":0}}
+
+ ✓ lib/stock/import.test.ts (12 tests) 182ms
+ ✓ components/trust/ledger.test.ts (19 tests) 17ms
+ ✓ lib/connectors/nav/service.test.ts (8 tests) 652ms
+ ✓ components/connections/patch.test.ts (20 tests) 28ms
+stderr | lib/diagnosis/recalibrate-run.test.ts > recalibrate:diagnosis on a stored snapshot > counts a refusal as a refusal, with the cost the app logged
+{"event":"llm_refusal","account_id":"00000000-0000-4000-8000-0000000c0ffe","workload":"diagnosis","model":"claude-opus-5-5","category":"bio"}
+
+ ✓ lib/diagnosis/recalibrate-run.test.ts (5 tests) 682ms
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:98:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:98:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > reads in seven languages, with one button, a text part and nothing fetched
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:115:29
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > keeps the ways to stop an email where they were
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:142:25
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:142:25
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > shows them side by side on the samples page, each in its own frame
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:19
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:19
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > shows them side by side on the samples page, each in its own frame
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:45
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:218:45
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.'
+}
+
+stderr | lib/email/layout.test.ts > every email ScaleX sends its own users > the page's Light and Dark hold every email to one look, by the email's own rules
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:228:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/layout.test.ts:228:21
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+ ✓ lib/email/layout.test.ts (10 tests) 133ms
+ ✓ lib/launch/part-d.test.ts (7 tests) 478ms
+ ✓ lib/purchasing/rule27.test.ts (10 tests) 118ms
+ ✓ lib/cash/fence.test.ts (7 tests) 14ms
+stdout | lib/push/subscriptions.test.ts > Send a test > reaches every device once and doesn't count as the day's alert
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"A test from ScaleX. Alerts will reach this device.","url":"/proposals"}
+
+stdout | lib/push/subscriptions.test.ts > Send a test > reaches every device once and doesn't count as the day's alert
+{"event":"push_sent","account_id":"c57c3ed5-123a-43ac-9f2a-913f86362582","subscription_id":"2df8cb4e-1a79-472e-98b6-3c5dcde58222","device_label":"iPhone","purpose":"test","service":"fake","status":201}
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"A test from ScaleX. Alerts will reach this device.","url":"/proposals"}
+
+stdout | lib/push/subscriptions.test.ts > Send a test > reaches every device once and doesn't count as the day's alert
+{"event":"push_sent","account_id":"c57c3ed5-123a-43ac-9f2a-913f86362582","subscription_id":"41bd5361-8338-44eb-93e7-02672ec4d8cf","device_label":"Android","purpose":"test","service":"fake","status":201}
+
+stdout | lib/push/subscriptions.test.ts > Send a test > a gone device found by a test is removed too
+{"event":"push_subscription_gone","account_id":"4a7bd4e4-fb03-408a-811a-f8f0e65c2a60","subscription_id":"2b7e3efa-0d36-490b-b97e-1644d1a1321d","device_label":"iPhone","purpose":"test","service":"fake","status":410}
+
+ ✓ lib/push/subscriptions.test.ts (11 tests) 351ms
+ ✓ lib/benchmarks/snapshot.test.ts (12 tests) 105ms
+ ✓ lib/purchasing/cancel.test.ts (11 tests) 17ms
+ ✓ lib/connectors/materiality.test.ts (15 tests) 21ms
+ ✓ lib/bookings/rows.test.ts (14 tests) 31ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 144ms
+ ✓ lib/watch/watch-view.test.ts (20 tests) 11ms
+ ✓ lib/intake/fill-field.db.test.ts (8 tests) 895ms
+ ✓ lib/competitors/model.test.ts (9 tests) 240ms
+ ✓ lib/profile/round-trip.test.ts (3 tests) 147ms
+ ✓ components/home/first-day-model.test.ts (17 tests) 26ms
+stderr | components/intake/in-words.test.ts > the box for the person's own words > comes first, with the rows one press away
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:203:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/in-words.test.ts (11 tests) 96ms
+ ✓ components/ideas/render.test.ts (17 tests) 262ms
+ ✓ lib/cash/scenarios.test.ts (12 tests) 27ms
+ ✓ lib/intake/recon-core.test.ts (13 tests) 10ms
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"SyntaxError","error_message":"Expected property name or '}' in JSON at position 1"}
+
+stderr | lib/parser/read-typed.test.ts > the call > asks once more after a broken answer, and then stops
+{"event":"read_typed_failed","account_id":"acct","attempt":2,"error_name":"Error","error_message":"timeout"}
+
+stderr | lib/parser/read-typed.test.ts > the call > takes a refusal as the answer, without asking again
+{"event":"read_typed_failed","account_id":"acct","attempt":1,"error_name":"ParserError","error_message":"declined"}
+
+ ✓ lib/parser/read-typed.test.ts (9 tests) 13ms
+ ✓ app/api/downloads.test.ts (16 tests) 566ms
+     ✓ without a session: refused, and nothing is read  361ms
+ ✓ lib/graphs/duel.test.ts (12 tests) 64ms
+ ✓ lib/hours/competitors.test.ts (3 tests) 375ms
+ ✓ lib/interviewer/harness/answers.test.ts (6 tests) 553ms
+ ✓ components/forms/take-up.test.ts (10 tests) 68ms
+ ✓ lib/profile/factsheet-size.test.ts (5 tests) 689ms
+ ✓ components/pipeline/pipeline-view.test.ts (10 tests) 15ms
+ ✓ components/pages/own-pages.test.ts (12 tests) 79ms
+ ✓ lib/env.test.ts (10 tests) 8ms
+ ✓ lib/fx/shown.test.ts (8 tests) 36ms
+ ✓ components/content/words.test.ts (5 tests) 22ms
+ ✓ components/grow/GrowScreen.test.ts (6 tests) 62ms
+ ✓ lib/entry/one-number.test.ts (5 tests) 127ms
+ ✓ app/billing/unpaid.test.ts (5 tests) 630ms
+     ✓ Stripe's page opened and left is no plan, and the plans are one press away  609ms
+ ✓ components/charts/words.test.ts (6 tests) 21ms
+ ✓ lib/profile/named-rows.test.ts (8 tests) 6ms
+ ✓ lib/interviewer/prompt.test.ts (5 tests) 420ms
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+ ✓ app/api/connections/meta/start/route.test.ts (3 tests) 14ms
+ ✓ lib/content/moments.test.ts (6 tests) 9ms
+ ✓ components/intake/send-file.test.ts (4 tests) 106ms
+ ✓ components/chat/words.test.ts (4 tests) 22ms
+stdout | lib/shop/pause.test.ts > the store-changes connection > pauses with Shopify's reason, and says so once
+{"event":"execution_connection_paused","account_id":"30308452-baa1-490b-a198-88701c155ec8","provider":"shopify_write","connection_id":"3b9260c6-9f3d-4997-a276-44c223ba462e","source":"shop_change","transitioned":true,"items_held":0,"code":null,"subcode":null}
+
+stdout | lib/shop/pause.test.ts > the store-changes connection > pauses with Shopify's reason, and says so once
+{"event":"execution_connection_paused","account_id":"30308452-baa1-490b-a198-88701c155ec8","provider":"shopify_write","connection_id":"3b9260c6-9f3d-4997-a276-44c223ba462e","source":"shop_change","transitioned":false,"items_held":0,"code":null,"subcode":null}
+
+stdout | lib/shop/pause.test.ts > the store-changes connection > one the owner disconnected stays disconnected
+{"event":"execution_connection_paused","account_id":"2eb3e19e-9b33-4467-ad10-6564ea39f1fc","provider":"shopify_write","connection_id":null,"source":"shop_change","transitioned":false,"items_held":0,"code":null,"subcode":null}
+
+ ✓ lib/shop/pause.test.ts (2 tests) 144ms
+ ✓ components/chat/chat-turn.test.ts (6 tests) 47ms
+ ✓ lib/graphs/map.test.ts (7 tests) 6ms
+ ✓ lib/reviews/twin.test.ts (5 tests) 5ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 203ms
+ ✓ lib/site/hops.test.ts (2 tests) 43ms
+ ✓ components/home/card-title.test.ts (4 tests) 5ms
+ ✓ app/api/cron/daily-warnings/route.test.ts (3 tests) 24ms
+ ✓ lib/core/log-safe.test.ts (2 tests) 4ms
+ ✓ lib/site/fetch-redirect.test.ts (2 tests) 44ms
+ ✓ components/billing/BillingButton.test.ts (2 tests) 4ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 38ms
+ ✓ lib/notes/keys.test.ts (4 tests) 5ms
+ ✓ lib/bank/words.test.ts (2 tests) 3ms
+ ✓ lib/execution/due-beat.test.ts (2 tests) 4ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/download/xlsx.test.ts > money > puts the sign where the reader's language does, unless the currency has its own way
+AssertionError: expected [ '[$€]#,##0.00', '#,##0.00" "[$EUR]' ] to deeply equal [ '[$€]#,##0.00', …(6) ]
+
+- Expected
++ Received
+
+  [
+    "[$€]#,##0.00",
+-   "#,##0.00\" \"[$€]",
+-   "#,##0.00\" \"[$€]",
+-   "#,##0.00\" \"[$€]",
+    "#,##0.00\" \"[$EUR]",
+-   "#,##0.00\" \"[$€]",
+-   "[$€]#,##0.00",
+  ]
+
+ ❯ lib/download/xlsx.test.ts:67:55
+     65|
+     66|   it("puts the sign where the reader's language does, unless the curre…
+     67|     expect(LOCALES.map((l) => moneyFormat("EUR", l))).toEqual([
+       |                                                       ^
+     68|       "[$€]#,##0.00",
+     69|       '#,##0.00"\u00a0"[$€]',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 875 passed (876)
+   Start at  07:03:22
+   Duration  81.19s (transform 6.83s, setup 0ms, import 46.51s, tests 23.69s, environment 6ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/download/xlsx.test.ts,title=lib/download/xlsx.test.ts > money > puts the sign where the reader's language does%2C unless the currency has its own way,line=67,column=55::AssertionError: expected [ '[$€]#,##0.00', '#,##0.00" "[$EUR]' ] to deeply equal [ '[$€]#,##0.00', …(6) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A    "[$€]#,##0.00",%0A-   "#,##0.00\" \"[$€]",%0A-   "#,##0.00\" \"[$€]",%0A-   "#,##0.00\" \"[$€]",%0A    "#,##0.00\" \"[$EUR]",%0A-   "#,##0.00\" \"[$€]",%0A-   "[$€]#,##0.00",%0A  ]%0A%0A ❯ lib/download/xlsx.test.ts:67:55%0A%0A

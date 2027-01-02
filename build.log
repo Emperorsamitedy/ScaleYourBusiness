@@ -1,0 +1,37 @@
+$ npm run db:migrate
+
+> syb@0.15.0 db:migrate
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[✓] migrations applied successfully!$ npm run build
+
+> syb@0.15.0 build
+> next build && node scripts/check-client-words.mjs
+
+▲ Next.js 16.4.5 (Turbopack)
+✓ Running next.config.ts took 53ms
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 41s
+  Running TypeScript ...
+lib/download/words.test.ts(24,16): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/download/words.test.ts(25,16): error TS2345: Argument of type '"es-ES"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/download/words.test.ts(26,16): error TS2345: Argument of type '"fr-FR"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/download/words.test.ts(27,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/download/words.test.ts(28,16): error TS2345: Argument of type '"zh-Hans"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/download/xlsx.test.ts(123,26): error TS2367: This comparison appears to be unintentional because the types '"en"' and '"zh-Hans"' have no overlap.
+lib/summary/next.test.ts(60,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/summary/next.test.ts(61,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+lib/support-desk/disclosure.test.ts(12,3): error TS2353: Object literal may only specify known properties, and '"es-ES"' does not exist in type 'Record<"en" | "hu-HU", string>'.
+messages/catalogue.test.ts(675,39): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.
+Failed to type check.
+

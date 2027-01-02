@@ -1,0 +1,550 @@
+gain
+{"event":"ad_change","account_id":"edcc975b-60fc-4a08-9c32-470c0cabeb73","execution_id":"21b4fb8d-0f56-4d1b-b6df-e39d84aefa2e","op":"create_campaign_paused","phase":"execute","outcome":"failed","access_tier":"development_access","usage_pct":4,"error":"AdChangeError"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > a create whose answer is lost is never sent again
+{"event":"execution_attempt","account_id":"edcc975b-60fc-4a08-9c32-470c0cabeb73","execution_id":"21b4fb8d-0f56-4d1b-b6df-e39d84aefa2e","attempt":1,"ok":false,"error":"I may have created this campaign: check Ads Manager. Meta didn't confirm it, and I won't create it again.","usage_pct":4,"requests":2}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > a create whose answer is lost is never sent again
+{"event":"execute_due","account_id":"edcc975b-60fc-4a08-9c32-470c0cabeb73","profile_id":"16cdefb9-3882-4944-bf2c-6cd584951d1a","proposal_id":"16f7770a-72d3-452b-b28a-31aaae514e75","module":"ads","result":"failed","detail":"I may have created this campaign: check Ads Manager. Meta didn't confirm it, and I won't create it again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > a create whose answer is lost is never sent again
+{"event":"execute_due_run","expired":0,"due":0,"executed":0,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"execution_connected","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","provider":"meta_ads","connection_id":"f9f6cbad-4afd-4992-b4c7-315a3e4c3436"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"meta_usage","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","request":"ad_account","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"ad_change","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","op":"create_campaign_paused","phase":"preflight","outcome":"ok","access_tier":"development_access","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"meta_usage","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","request":"ad_account","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"meta_usage","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","request":"campaign_create","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"ad_change","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","execution_id":"146ee43f-5f79-4166-932a-b255b665aeed","op":"create_campaign_paused","phase":"execute","outcome":"failed","access_tier":"development_access","usage_pct":4,"error":"AdChangeError"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"execution_attempt","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","execution_id":"146ee43f-5f79-4166-932a-b255b665aeed","attempt":1,"ok":false,"error":"I may have created this campaign: check Ads Manager. Meta didn't confirm it, and I won't create it again.","usage_pct":4,"requests":3}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2: a create answered 500 code 2 is never sent again — one create POST, the owner told to check
+{"event":"execute_due","account_id":"a5d140aa-d44d-48f3-ae7b-e02540ccd55d","profile_id":"c5a73125-4e24-4a66-9515-4ac49668ea22","proposal_id":"fc682f81-e854-4fa7-9864-ce57f7800a1b","module":"ads","result":"failed","detail":"I may have created this campaign: check Ads Manager. Meta didn't confirm it, and I won't create it again."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":1,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"execution_connected","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","provider":"meta_ads","connection_id":"141a857c-04fc-4f30-a251-95b5e67dfef6"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"meta_usage","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","request":"ad_account","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"ad_change","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","op":"create_campaign_paused","phase":"preflight","outcome":"ok","access_tier":"development_access","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"meta_usage","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","request":"ad_account","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"meta_usage","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","request":"campaign_create","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"meta_usage","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","request":"campaign_create","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"ad_change","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","execution_id":"ff21ad00-3292-4c05-9f32-0f1fe1fa53fd","op":"create_campaign_paused","phase":"execute","outcome":"created","access_tier":"development_access","usage_pct":4,"campaign_id":"1200000001"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"execution_attempt","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","execution_id":"ff21ad00-3292-4c05-9f32-0f1fe1fa53fd","attempt":1,"ok":true,"usage_pct":4,"requests":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22b — create_campaign_paused, irreversible and at most once > review D #2, the control: a dry run answered 500 code 2 is retried — it creates nothing
+{"event":"execute_due","account_id":"fa3f300a-b8c0-479b-afe4-0e5270ed9cbf","profile_id":"6f203036-d249-4292-acb1-ac607f93fbcc","proposal_id":"a01a900b-ce6f-464a-b575-e23fb3f745c6","module":"ads","result":"executed","detail":"meta_ads.create_campaign_paused"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"execution_connected","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","provider":"meta_ads","connection_id":"4c608b60-1fbb-479d-9fb8-1585562acf9d"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"meta_usage","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","request":"campaign","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"ad_change","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","op":"pause_campaign","phase":"preflight","outcome":"ok","access_tier":"development_access","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"meta_usage","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","request":"campaign","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"meta_usage","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","request":"campaign","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"meta_usage","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","request":"campaign_update","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"meta_usage","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","request":"campaign_update","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"ad_change","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","execution_id":"d2b8309a-3d48-43f8-86e0-9593fd5ed2c2","op":"pause_campaign","phase":"execute","outcome":"changed","access_tier":"development_access","usage_pct":4,"campaign_id":"120000050","status":"PAUSED"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"execution_attempt","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","execution_id":"d2b8309a-3d48-43f8-86e0-9593fd5ed2c2","attempt":1,"ok":true,"usage_pct":4,"requests":3}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > reads ads_api_access_tier on every call, logs it with the account id, stores it on the connection
+{"event":"execute_due","account_id":"d0bab323-6d8f-4e13-9335-bace7041c5c2","profile_id":"170466e3-ff17-4d4d-a7ad-02bd6e262440","proposal_id":"b34d0987-4204-4340-907a-01ab550e30bc","module":"ads","result":"executed","detail":"meta_ads.pause_campaign"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"execution_connected","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","provider":"meta_ads","connection_id":"4d87c535-6452-443c-9bf6-1c7add884628"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"meta_usage","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","request":"campaign","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"ad_change","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","op":"pause_campaign","phase":"preflight","outcome":"ok","access_tier":null,"usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"meta_usage","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","request":"campaign","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"meta_usage","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","request":"campaign","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"meta_usage","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","request":"campaign_update","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"meta_usage","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","request":"campaign_update","usage_pct":4}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"ad_change","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","execution_id":"aa45d469-588b-4c1a-929c-0954026f022c","op":"pause_campaign","phase":"execute","outcome":"changed","access_tier":null,"usage_pct":4,"campaign_id":"120000051","status":"PAUSED"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"execution_attempt","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","execution_id":"aa45d469-588b-4c1a-929c-0954026f022c","attempt":1,"ok":true,"usage_pct":4,"requests":3}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > no tier header: nothing stored, nothing invented
+{"event":"execute_due","account_id":"bc7f28cc-38d6-400e-af85-00335f9fdaeb","profile_id":"1bc8e54a-b28e-4910-bdb6-4c25135e68f2","proposal_id":"ebdd4eec-31a5-4397-bf87-c5077715259d","module":"ads","result":"executed","detail":"meta_ads.pause_campaign"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"execution_connected","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","provider":"meta_ads","connection_id":"2cee75e7-799f-4779-9052-d6ffc5bf7e77"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign","usage_pct":80,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"ad_change","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","op":"pause_campaign","phase":"preflight","outcome":"deferred","access_tier":"development_access","usage_pct":80}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"execute_due","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","profile_id":"fec01a10-65c0-49e4-a4d5-8d7da0f7e226","proposal_id":"112885ba-30c2-415d-a743-5bd3334cb9e9","module":"ads","result":"refused","detail":"deferred: Meta says this ad account has used 80% of its hourly call limit (at standard access Meta allows 300 + 40 × active ads calls an hour). Nothing was sent; it runs on the next run."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign","usage_pct":10,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"ad_change","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","op":"pause_campaign","phase":"preflight","outcome":"ok","access_tier":"development_access","usage_pct":10}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign","usage_pct":10,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign","usage_pct":10,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign_update","usage_pct":10,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"meta_usage","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","request":"campaign_update","usage_pct":10,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"ad_change","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","execution_id":"c81b5043-4f9e-4fa8-8387-bf5dbdd39ba6","op":"pause_campaign","phase":"execute","outcome":"changed","access_tier":"development_access","usage_pct":10,"campaign_id":"120000052","status":"PAUSED"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"execution_attempt","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","execution_id":"c81b5043-4f9e-4fa8-8387-bf5dbdd39ba6","attempt":1,"ok":true,"usage_pct":10,"requests":3}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > P3-22d — access-tier honesty > usage near the hourly limit defers — reads only, nothing written, still approved — and goes out once it eases
+{"event":"execute_due","account_id":"cdfebbb2-30b0-4491-9d42-58cf58e7aa45","profile_id":"fec01a10-65c0-49e4-a4d5-8d7da0f7e226","proposal_id":"112885ba-30c2-415d-a743-5bd3334cb9e9","module":"ads","result":"executed","detail":"meta_ads.pause_campaign"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":1,"failed":0,"refused":0,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > engine — an undo that can't be captured closes the run as failed, never `running` > a Meta read failing at capture leaves a failed row with the reason, and nothing written
+{"event":"execution_connected","account_id":"e999a4ce-f145-4872-b149-184fdcd63fa2","provider":"meta_ads","connection_id":"0fdf96f0-0a16-4dce-b2dd-71743b0f6f86"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > engine — an undo that can't be captured closes the run as failed, never `running` > a Meta read failing at capture leaves a failed row with the reason, and nothing written
+{"event":"meta_usage","account_id":"e999a4ce-f145-4872-b149-184fdcd63fa2","request":"campaign","usage_pct":4,"access_tier":"development_access"}
+
+stdout | lib/execution/providers/meta-ads-exec.test.ts > engine — an undo that can't be captured closes the run as failed, never `running` > a Meta read failing at capture leaves a failed row with the reason, and nothing written
+{"event":"ad_change","account_id":"e999a4ce-f145-4872-b149-184fdcd63fa2","op":"pause_campaign","phase":"preflight","outcome":"ok","access_tier":"development_access","usage_pct":4}
+
+ ✓ lib/execution/providers/meta-ads-exec.test.ts (38 tests) 1415ms
+stderr | lib/assistant/showing.test.ts > when it doesn't go through > an error after the yes was recorded is never read as nothing done
+{"event":"lex_press_failed","account_id":"acc","change_id":"row-1","error_name":"Error","error_message":"the connection dropped"}
+
+ ✓ lib/assistant/showing.test.ts (78 tests) 127ms
+ ✓ lib/marketing/plan.test.ts (53 tests) 38ms
+ ✓ components/intake/record.test.ts (57 tests) 32ms
+ ✓ lib/site/words.test.ts (13 tests) 46ms
+ ✓ lib/home/first-day.test.ts (64 tests) 212ms
+ ✓ components/content/content-view.test.ts (36 tests) 26ms
+ ✓ lib/research/ad-rules-check.test.ts (17 tests) 418ms
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"contacts_imported","account_id":"892ffeed-c89b-47b8-a41b-7962016a1261","batch_id":"e74b4c99-042f-4f78-87ed-fb6f052a91ea","imported":3,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+
+stdout | lib/simulate/propose.test.ts > "Propose this" — the normal proposal, pending, executing nothing > a win-back goes through the segment path — that segment only — behind the consent gate
+{"event":"segment_proposals","profile_id":"af017d13-bd43-4d3c-b4f2-f1437a499a1b","account_id":"892ffeed-c89b-47b8-a41b-7962016a1261","created":1,"blocked":0,"skipped":[]}
+
+ ✓ lib/simulate/propose.test.ts (10 tests) 717ms
+ ✓ lib/carts/consent.test.ts (13 tests) 175ms
+stderr | lib/own-pages/own-pages.db.test.ts > a look > spends nothing past the day's allowance, and keeps what the site gave
+{"event":"own_pages_search_failed","account_id":"889a807f-2191-40f1-a830-b48966c5f0e5","error_name":"ResearchError","error_message":"today's competitor searches for this business are used up: try again tomorrow"}
+
+ ✓ lib/own-pages/own-pages.db.test.ts (20 tests) 682ms
+ ✓ lib/peers/cohort.test.ts (13 tests) 951ms
+     ✓ narrowing the cohort every way the query layer allows never isolates one business's revenue  391ms
+ ✓ lib/validation/rules.test.ts (17 tests) 530ms
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a matched offer's volume becomes measured, supersedes the estimate, and feeds the economics
+{"event":"connector_sync_started","account_id":"d98edd36-cf27-4523-b56e-3820b4a729ae","connection_id":"fb81dd19-f0e1-4a44-9b88-52ee07ba8b74","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a matched offer's volume becomes measured, supersedes the estimate, and feeds the economics
+{"event":"stock_snapshot","account_id":"d98edd36-cf27-4523-b56e-3820b4a729ae","connection_id":"fb81dd19-f0e1-4a44-9b88-52ee07ba8b74","provider":"shopify","observations":0,"untracked":3,"cost_unknown":0}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a matched offer's volume becomes measured, supersedes the estimate, and feeds the economics
+{"event":"carts_read","account_id":"d98edd36-cf27-4523-b56e-3820b4a729ae","connection_id":"fb81dd19-f0e1-4a44-9b88-52ee07ba8b74","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a matched offer's volume becomes measured, supersedes the estimate, and feeds the economics
+{"event":"connector_sync","account_id":"d98edd36-cf27-4523-b56e-3820b4a729ae","connection_id":"fb81dd19-f0e1-4a44-9b88-52ee07ba8b74","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":125,"duration_ms":88,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","offers.f42ed3ad-d2ea-4afd-a505-47d73e2d2f90.volume_period:written","offers.29c18f35-758c-4da4-ae73-beb4e3f06153.volume_period:written"]}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"connector_sync_started","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"stock_snapshot","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","observations":0,"untracked":3,"cost_unknown":0}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"carts_read","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"connector_sync","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":125,"duration_ms":48,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","offers.a9be7469-c964-46a7-8401-ccee3b46d995.volume_period:written"]}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"connector_sync_started","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","kind":"incremental"}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"stock_snapshot","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","observations":0,"untracked":3,"cost_unknown":0}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"carts_read","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > re-matching an offer changes its measured volume on the next derivation
+{"event":"connector_sync","account_id":"b816f9da-478e-4758-958b-92f6855bb4b9","connection_id":"c3dbdadb-92e2-4c1a-8ea3-cdf4593a6611","provider":"shopify","kind":"incremental","ok":true,"pages":1,"observations":95,"duration_ms":39,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","offers.a9be7469-c964-46a7-8401-ccee3b46d995.volume_period:written"]}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a product with no sales in the window measures zero, because the orders were read
+{"event":"connector_sync_started","account_id":"4737e754-54ca-4d51-9d5a-aa92e3db3543","connection_id":"9370954b-1d6c-42d7-b580-a661e74c036c","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a product with no sales in the window measures zero, because the orders were read
+{"event":"stock_snapshot","account_id":"4737e754-54ca-4d51-9d5a-aa92e3db3543","connection_id":"9370954b-1d6c-42d7-b580-a661e74c036c","provider":"shopify","observations":0,"untracked":3,"cost_unknown":0}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a product with no sales in the window measures zero, because the orders were read
+{"event":"carts_read","account_id":"4737e754-54ca-4d51-9d5a-aa92e3db3543","connection_id":"9370954b-1d6c-42d7-b580-a661e74c036c","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > a product with no sales in the window measures zero, because the orders were read
+{"event":"connector_sync","account_id":"4737e754-54ca-4d51-9d5a-aa92e3db3543","connection_id":"9370954b-1d6c-42d7-b580-a661e74c036c","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":125,"duration_ms":51,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","offers.4bdbbee7-5065-43e3-b42b-6e551a69d5c9.volume_period:written"]}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > business-wide revenue ignores per-product rows, so nothing is counted twice
+{"event":"connector_sync_started","account_id":"248ea119-eb6a-4d05-9a62-5b5e58bd87a8","connection_id":"03db99f7-5546-4dac-97df-2baec568ff3f","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > business-wide revenue ignores per-product rows, so nothing is counted twice
+{"event":"stock_snapshot","account_id":"248ea119-eb6a-4d05-9a62-5b5e58bd87a8","connection_id":"03db99f7-5546-4dac-97df-2baec568ff3f","provider":"shopify","observations":0,"untracked":3,"cost_unknown":0}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > business-wide revenue ignores per-product rows, so nothing is counted twice
+{"event":"carts_read","account_id":"248ea119-eb6a-4d05-9a62-5b5e58bd87a8","connection_id":"03db99f7-5546-4dac-97df-2baec568ff3f","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/mapping.test.ts > P2-16 — measured units per offer > business-wide revenue ignores per-product rows, so nothing is counted twice
+{"event":"connector_sync","account_id":"248ea119-eb6a-4d05-9a62-5b5e58bd87a8","connection_id":"03db99f7-5546-4dac-97df-2baec568ff3f","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":125,"duration_ms":34,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/mapping.test.ts (14 tests) 818ms
+ ✓ scripts/smoke/scripts.test.ts (16 tests) 16ms
+ ❯ lib/review-desk/draft.test.ts (17 tests | 1 failed) 293ms
+     ✓ nothing a stranger can reach drafts a reply: lib/reviews never imports the drafting 2ms
+     ✓ drafts with rule 24 verbatim, without the reviewer's name, an address or a phone number 55ms
+     × L-5: the reply is drafted in the business's own language, named last 42ms
+     ✓ a draft that offers money, names the reviewer or carries a number is thrown away 30ms
+     ✓ three drafts per review; the fourth click calls nothing 27ms
+     ✓ shares the support monthly cap: review replies count, and a spent budget calls nothing 11ms
+     ✓ an unread review gets no draft and no call 9ms
+     ✓ another business's review is not found 18ms
+     ✓ the rules, in code: what passes and what doesn't 1ms
+     ✓ any offer of something free, on us, or off is an offer 0ms
+     ✓ ordinary replies still pass 0ms
+     ✓ names beyond ASCII are masked and caught; regex characters in a name are plain 4ms
+     ✓ a two-letter name part is masked as written, but not a common short word 3ms
+     ✓ a paste is checked: platform, stars 1–5, an https link on the platform, no future date 1ms
+     ✓ a pasted 2-star review raises its one alert, like a forwarded one 8ms
+     ✓ removing a review deletes it and logs an erasure that holds nothing personal 16ms
+     ✓ every POST is same-origin and signed in before any action runs 0ms
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > proposes a follow-up naming no one, labelled irreversible, with nothing executed
+{"event":"followup_proposals","profile_id":"813b9544-1065-4ee7-8c28-693cae34abf9","account_id":"ff30723c-c6e2-409e-97c0-3d5801705a86","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > once per deal per month: a second run proposes nothing new
+{"event":"followup_proposals","profile_id":"03369e23-e30d-4a2b-996d-eb40756ac7e9","account_id":"5360c187-7315-49f5-8844-dddc6095d678","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > once per deal per month: a second run proposes nothing new
+{"event":"followup_proposals","profile_id":"03369e23-e30d-4a2b-996d-eb40756ac7e9","account_id":"5360c187-7315-49f5-8844-dddc6095d678","created":0,"blocked":0,"skipped":1}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > refuses every contact the consent gate refuses, by name, and a deal that isn't stale
+{"event":"followup_proposals","profile_id":"6843e2e6-120a-40b7-8380-1dff97fb65ac","account_id":"cfbad5ab-f24b-4040-be1a-e2ccf2d2024a","created":0,"blocked":0,"skipped":1}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > refuses every contact the consent gate refuses, by name, and a deal that isn't stale
+{"event":"followup_proposals","profile_id":"55792634-e837-4769-86ff-9d38a1573b15","account_id":"9e161391-b947-42a5-8f34-c05bdd967f56","created":0,"blocked":0,"skipped":1}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > refuses every contact the consent gate refuses, by name, and a deal that isn't stale
+{"event":"followup_proposals","profile_id":"d4954456-9756-4b07-9dee-d196242c8026","account_id":"bcb3a405-8b9d-412c-8c1a-864c24fad5ef","created":0,"blocked":0,"skipped":1}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — a quiet deal becomes a proposal > refuses every contact the consent gate refuses, by name, and a deal that isn't stale
+{"event":"followup_proposals","profile_id":"7381898c-47e5-497e-854d-1e7f9ad23758","account_id":"f8be33d6-1ff6-4893-a738-887bd4d337fd","created":0,"blocked":0,"skipped":1}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > drafts in the owner's voice with nobody named in the prompt, disclosure by code, once
+{"event":"followup_proposals","profile_id":"4470a0ee-bc22-4438-9694-cf650a886f31","account_id":"f5e7f655-9944-4c61-b18f-0accef0f2da7","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > drafts in the owner's voice with nobody named in the prompt, disclosure by code, once
+{"event":"followup_drafted","account_id":"f5e7f655-9944-4c61-b18f-0accef0f2da7","deal_id":"bd3000c9-6c75-46f8-a9c0-c7212d5bf370","proposal_id":"1e4cc922-b053-48e6-93c6-a8b8448ce9ae"}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > drafts in the owner's voice with nobody named in the prompt, disclosure by code, once
+{"event":"contact_erased","account_id":"f5e7f655-9944-4c61-b18f-0accef0f2da7","contact_id":"9efb78a2-32b5-44ac-b7d6-1d395ca60362","conversations_erased":0,"email_tickets_erased":0,"recordings_erased":0,"recordings_pending":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > refuses a pending proposal, a withdrawn consent and a closed deal — with no model call
+{"event":"followup_proposals","profile_id":"c2d31f6d-7334-4c46-99ff-72d67eff8479","account_id":"fc8f354d-9be6-4e14-8203-4629fe6023f5","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > refuses a pending proposal, a withdrawn consent and a closed deal — with no model call
+{"event":"followup_proposals","profile_id":"04061a81-b8d1-42f2-86a1-47ad9526fbbc","account_id":"1f781b79-fae8-4fb4-81be-359698d11997","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > refuses a pending proposal, a withdrawn consent and a closed deal — with no model call
+{"event":"followup_proposals","profile_id":"11af8791-175c-44e2-a834-bd0cb0204a8a","account_id":"658da3e5-e400-45d4-bdf3-1499faa77545","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > refuses a pending proposal, a withdrawn consent and a closed deal — with no model call
+{"event":"deal_changed","account_id":"658da3e5-e400-45d4-bdf3-1499faa77545","deal_id":"9279b77d-23c0-43e6-af84-cf591b1e65bc","changed":["stage"]}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > checks both caps before the call: the month's spend, and the month's count
+{"event":"followup_proposals","profile_id":"25bab8a8-87d3-4e37-b64e-f290978a1759","account_id":"1ac833cb-eeaa-4fbb-b194-cdedb900f605","created":1,"blocked":0,"skipped":0}
+
+stdout | lib/pipeline/followups.test.ts > P5-16 — drafting the follow-up > checks both caps before the call: the month's spend, and the month's count
+{"event":"followup_proposals","profile_id":"cfcea3df-8a1e-43a7-b893-bc50aa3fbc3c","account_id":"85e3fe1c-58a8-4c85-8477-2f3b245f2133","created":1,"blocked":0,"skipped":0}
+
+ ✓ lib/pipeline/followups.test.ts (8 tests) 534ms
+ ✓ lib/graphs/flow.test.ts (28 tests) 69ms
+ ✓ components/nav/shell.test.ts (26 tests) 10ms
+ ✓ components/intake/understand.test.ts (18 tests) 63ms
+ ✓ lib/phone-recording/pure.test.ts (21 tests) 44ms
+ ✓ lib/seasons/forecast.test.ts (20 tests) 52ms
+ ✓ lib/conditions/evaluate.test.ts (14 tests) 11ms
+stderr | lib/solutions/store.test.ts > the ready-made ways > are not kept when the answer can't be used, and another business never reads them
+{"event":"solution_unusable","account_id":"2d3be0c3-0f3f-415a-8158-1b59c1b77d7f","reason":"solution: no ways"}
+
+ ✓ lib/solutions/store.test.ts (9 tests) 869ms
+ ✓ lib/marketing/funnel.test.ts (13 tests) 11ms
+ ✓ lib/site/audit/pictures.test.ts (16 tests) 42ms
+ ✓ components/marketing/LandingV2.test.ts (23 tests) 382ms
+ ✓ lib/diagnosis/findings.test.ts (11 tests) 403ms
+stdout | lib/forecasts/pipeline.test.ts > grading reads the deals' own stage history > a deal won in the window counts even when reopened later; one won before the forecast doesn't
+{"event":"deal_changed","account_id":"788239f7-9ca3-4dc5-a8d3-494268f49010","deal_id":"6062fa10-0f87-420f-b745-31c8c0bd97fa","changed":["stage"]}
+
+stdout | lib/forecasts/pipeline.test.ts > grading reads the deals' own stage history > a deal won in the window counts even when reopened later; one won before the forecast doesn't
+{"event":"deal_changed","account_id":"788239f7-9ca3-4dc5-a8d3-494268f49010","deal_id":"a4479f3c-3305-4d2a-bc98-11d1b106bc26","changed":["stage"]}
+
+stdout | lib/forecasts/pipeline.test.ts > grading reads the deals' own stage history > a deal won in the window counts even when reopened later; one won before the forecast doesn't
+{"event":"deal_changed","account_id":"788239f7-9ca3-4dc5-a8d3-494268f49010","deal_id":"a4479f3c-3305-4d2a-bc98-11d1b106bc26","changed":["stage"]}
+
+ ✓ lib/forecasts/pipeline.test.ts (7 tests) 125ms
+ ✓ lib/research/discovery.test.ts (9 tests) 152ms
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync_started","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"stock_snapshot","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"carts_read","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":99,"duration_ms":77,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync_started","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","kind":"incremental"}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"stock_snapshot","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"carts_read","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync","account_id":"d80f15ef-5c30-4b8c-80ef-2fde5abd8918","connection_id":"8c00ac85-4177-4522-b78d-1cb31f8440c4","provider":"shopify","kind":"incremental","ok":true,"pages":1,"observations":65,"duration_ms":46,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/baskets.test.ts (6 tests) 198ms
+ ✓ lib/billing/price-book.test.ts (10 tests) 115ms
+ ✓ lib/connectors/named-tools.test.ts (8 tests) 784ms
+     ✓ reminds, stops once connected, starts again if disconnected, and stays away once put away  721ms
+ ✓ lib/charts/model.test.ts (11 tests) 89ms
+ ✓ lib/ads/guard.test.ts (16 tests) 7ms
+ ✓ lib/marketing/knowledge.test.ts (9 tests) 22ms
+ ✓ lib/stock/words.test.ts (6 tests) 25ms
+ ✓ lib/forecasts/guard.test.ts (11 tests) 145ms
+ ✓ lib/proposals/table.test.ts (7 tests) 159ms
+ ✓ app/api/connections/read/route.test.ts (5 tests) 492ms
+ ✓ lib/connectors/ad-platforms-derive.test.ts (3 tests) 200ms
+ ✓ lib/core/money-read.test.ts (11 tests) 7ms
+ ✓ components/payments/payments-view.test.ts (10 tests) 21ms
+ ✓ lib/content/words.test.ts (5 tests) 12ms
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a backfill writes one line naming the days read and the facts now measured
+{"event":"connector_sync_started","account_id":"f26659a9-a7ff-4643-a79e-535b117bffaf","connection_id":"6a9f8aa5-0bf7-40d5-b55f-e7613bf2abf5","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a backfill writes one line naming the days read and the facts now measured
+{"event":"connector_sync","account_id":"f26659a9-a7ff-4643-a79e-535b117bffaf","connection_id":"6a9f8aa5-0bf7-40d5-b55f-e7613bf2abf5","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":154,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync_started","account_id":"015e94f2-4cd5-474c-84a8-8ae07ae69075","connection_id":"5c0371b4-98a6-4ccd-89a5-c2a152f1ca0b","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync","account_id":"015e94f2-4cd5-474c-84a8-8ae07ae69075","connection_id":"5c0371b4-98a6-4ccd-89a5-c2a152f1ca0b","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":111,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync_started","account_id":"015e94f2-4cd5-474c-84a8-8ae07ae69075","connection_id":"5c0371b4-98a6-4ccd-89a5-c2a152f1ca0b","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync","account_id":"015e94f2-4cd5-474c-84a8-8ae07ae69075","connection_id":"5c0371b4-98a6-4ccd-89a5-c2a152f1ca0b","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":0,"duration_ms":20,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync_started","account_id":"8d7908f6-379e-4af7-b52b-348e46a3d52f","connection_id":"6ff41ba5-cdf9-4d9d-8323-1f5409590430","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync","account_id":"8d7908f6-379e-4af7-b52b-348e46a3d52f","connection_id":"6ff41ba5-cdf9-4d9d-8323-1f5409590430","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":86,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync_started","account_id":"8d7908f6-379e-4af7-b52b-348e46a3d52f","connection_id":"6ff41ba5-cdf9-4d9d-8323-1f5409590430","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync","account_id":"8d7908f6-379e-4af7-b52b-348e46a3d52f","connection_id":"6ff41ba5-cdf9-4d9d-8323-1f5409590430","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":3,"duration_ms":23,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a failed sync writes nothing to the activity log
+{"event":"connector_sync_started","account_id":"dce97f09-0623-4758-8229-ecbf5177395c","connection_id":"e593904b-6a40-484c-a1f1-2e3816f7e474","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a failed sync writes nothing to the activity log
+{"event":"connector_sync","account_id":"dce97f09-0623-4758-8229-ecbf5177395c","connection_id":"e593904b-6a40-484c-a1f1-2e3816f7e474","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+ ✓ lib/connectors/activity.test.ts (7 tests) 502ms
+ ✓ lib/graphs/product.test.ts (10 tests) 7ms
+ ✓ lib/push/review-plan.test.ts (8 tests) 133ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 47ms
+ ✓ lib/intake/basis.test.ts (15 tests) 6ms
+ ✓ lib/connectors/ownership.test.ts (5 tests) 134ms
+stdout | lib/ideas/testpage.test.ts > gap 5 — a kept idea's test page > one per idea, visits once a day, interest once ever, events kept as they were, closed at launch
+{"event":"business_added","account_id":"4946a968-89f7-40b7-9ce6-47501fc6563f"}
+
+stdout | lib/ideas/testpage.test.ts > gap 5 — a kept idea's test page > one per idea, visits once a day, interest once ever, events kept as they were, closed at launch
+{"event":"idea_kept","account_id":"4946a968-89f7-40b7-9ce6-47501fc6563f","profile_id":"6315aa2f-0ee2-4e7a-a473-3f4f5d32aa00"}
+
+ ✓ lib/ideas/testpage.test.ts (3 tests) 134ms
+ ✓ lib/bank/help-texts.test.ts (49 tests) 9ms
+ ✓ lib/competitors/robots.test.ts (9 tests) 8ms
+ ✓ lib/core/currency-table.test.ts (10 tests) 9ms
+ ✓ lib/connectors/secrets.test.ts (12 tests) 7ms
+ ✓ lib/warnings/daily.test.ts (2 tests) 482ms
+     ✓ checks stock and cash, then tells what is news  420ms
+ ✓ lib/team/fence.test.ts (6 tests) 7ms
+ ✓ lib/auth/return-to.test.ts (10 tests) 4ms
+ ✓ lib/care/chart-view.test.ts (8 tests) 10ms
+ ✓ lib/profile/margin.test.ts (8 tests) 4ms
+ ✓ lib/push/endpoints.test.ts (7 tests) 5ms
+ ✓ app/api/ops/compliance-matrix/route.test.ts (5 tests) 45ms
+ ✓ lib/intake/look-up/worked-out.test.ts (5 tests) 5ms
+stderr | lib/ledger/close-due.test.ts > closing at window end feeds the ladder (steps 5 and 6) > a measurer that throws leaves its plan open for the next run, not closed with a guess
+{"event":"measurement_measurer_failed","account_id":"e4faf4ab-bdfc-441c-a214-2b74a5c98876","plan_id":"946e4f46-ff3a-4050-98d2-def2da39dcaa","capability":"fixture","name":"Error"}
+
+ ✓ lib/ledger/close-due.test.ts (2 tests) 48ms
+ ✓ lib/ads/chance.test.ts (8 tests) 6ms
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > works a margin given in money out from the price
+{"event":"intake_field_filled","account_id":"a-1","field_key":"money"}
+
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > fills a margin in %, and an amount for any other field, as they are
+{"event":"intake_field_filled","account_id":"a-1","field_key":"plain"}
+
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > fills a margin in %, and an amount for any other field, as they are
+{"event":"intake_field_filled","account_id":"a-1","field_key":"plain"}
+
+ ✓ app/api/intake/fill/route.test.ts (3 tests) 11ms
+ ✓ lib/marketing/walkthrough.test.ts (10 tests) 14ms
+ ✓ components/home/home-layout.test.ts (6 tests) 4ms
+ ✓ lib/notes/store.test.ts (4 tests) 312ms
+ ✓ lib/tiktok/budget.test.ts (7 tests) 4ms
+ ✓ lib/llm/answer.test.ts (4 tests) 4ms
+ ✓ lib/connectors/nav/guide.test.ts (3 tests) 4ms
+ ✓ lib/intake/browser-prefill.test.ts (5 tests) 5ms
+ ✓ lib/content/video-title.test.ts (4 tests) 3ms
+ ✓ app/api/cron/market-read/route.test.ts (3 tests) 23ms
+ ✓ components/payments/due.test.ts (3 tests) 8ms
+ ✓ lib/profile/offer.test.ts (5 tests) 3ms
+ ✓ lib/content/jobs.test.ts (5 tests) 4ms
+ ✓ lib/charts/labels.test.ts (4 tests) 3ms
+ ✓ components/connections/key-file.test.ts (3 tests) 3ms
+ ✓ components/benchmarks/peer-strip.test.ts (4 tests) 3ms
+ ✓ components/care/goal-view.test.ts (2 tests) 3ms
+stderr | lib/email/samples.test.ts > the samples are written without a database or a key
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:247:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/samples.test.ts:17:23
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+    at getFallbackFromErrorAndNotify (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:96:19)
+    at translateBaseFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:129:18)
+    at translateFn (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/initializeConfig-CUsOI8u2.js:161:20)
+    at Object.t (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.ts:75:25)
+    at warn (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:173:23)
+    at emailSamples (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/email-samples.ts:252:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/email/samples.test.ts:17:23
+    at async file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20 {
+  code: 'MISSING_MESSAGE',
+  originalMessage: 'Could not resolve `nav.item.alerts` in messages for locale `en`.'
+}
+
+ ✓ lib/email/samples.test.ts (1 test) 512ms
+   ✓ the samples are written without a database or a key  511ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/review-desk/draft.test.ts > I-45.3 — a suggested reply, on the owner's click only > L-5: the reply is drafted in the business's own language, named last
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/review-desk/draft.test.ts:140:69
+    138|         llm: says(GOOD, seen),
+    139|       });
+    140|       expect(seen[0]!.system.endsWith(replyLanguageLine(language))).to…
+       |                                                                     ^
+    141|     }
+    142|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  1 failed | 1150 passed (1151)
+   Start at  07:03:06
+   Duration  57.58s (transform 5.27s, setup 0ms, import 32.64s, tests 16.48s, environment 9ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/review-desk/draft.test.ts,title=lib/review-desk/draft.test.ts > I-45.3 — a suggested reply%2C on the owner's click only > L-5%3A the reply is drafted in the business's own language%2C named last,line=140,column=69::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/review-desk/draft.test.ts:140:69%0A%0A

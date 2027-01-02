@@ -1,0 +1,178 @@
+222475117683e8c90edd7875f861c9fcc2e87a02
+FAILED 10
+FAILED 2
+FAILED 3
+FAILED 5
+FAILED 6
+FAILED 7
+FAILED 8
+FAILED 9
+FAILED build
+FAILED types
+ok 1
+ok 4
+ok lint
+=== 10
+239:KeyError: 'id'
+363: FAIL  lib/bank/loader.test.ts > P0-36 — loads 172 questions, 61 vocabularies, 8 entity schemas > loads the real bank with exact counts and marks it current
+364:AssertionError: expected { bank_version: '1.16.0', …(4) } to deeply equal { bank_version: '1.16.0', …(4) }
+394: FAIL  lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > stores one overlay per language under the version, words only
+395:AssertionError: expected [ 'hu-HU' ] to deeply equal [ 'de-DE', 'es-ES', 'fr-FR', …(3) ]
+419: FAIL  lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > serves a question's words in the language, and English as the bank itself
+420:AssertionError: expected 'What is the name of the business?' to be 'Wie heißt das Unternehmen?' // Object.is equality
+435: FAIL  lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > refuses an overlay written for another bank version
+436:AssertionError: promise resolved "{ bank_version: '1.0.2-test', …(4) }" instead of rejecting
+461: FAIL  lib/care/review.test.ts > L-5 — the review is written in the owner's language > names the owner's own language (through the gate) after the instructions
+462:AssertionError: expected false to be true // Object.is equality
+480: FAIL  lib/voice/lang.test.ts > speechLang > gives every app language a recogniser tag
+481:AssertionError: expected [ 'de-DE', 'en', 'es-ES', …(4) ] to deeply equal [ 'en', 'hu-HU' ]
+506: FAIL  app/api/words/route.test.ts > the page's language wins over the reader's
+507:AssertionError: expected { common: { …(12) }, …(118) } to deeply equal { common: { …(12) }, …(118) }
+30039: FAIL  app/api/words/route.test.ts > the business's own name for Lex is in them
+30040:AssertionError: expected '{"chat":{"name":"Lex","meta":{"title"…' to contain 'Nora'
+30059: Test Files  4 failed | 80 passed (84)
+30060:      Tests  8 failed | 1018 passed (1026)
+30065:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/bank/loader.test.ts,title=lib/bank/loader.test.ts > P0-36 — loads 172 questions%2C 61 vocabularies%2C 8 entity schemas > loads the real bank with exact counts and marks it current,line=64,column=20::AssertionError: expected { bank_version: '1.16.0', …(4) } to deeply equal { bank_version: '1.16.0', …(4) }%0A%0A- Expected%0
+30067:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/bank/loader.test.ts,title=lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > stores one overlay per language under the version%2C words only,line=190,column=46::AssertionError: expected [ 'hu-HU' ] to deeply equal [ 'de-DE', 'es-ES', 'fr-FR', …(3) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0
+30069:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/bank/loader.test.ts,title=lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > serves a question's words in the language%2C and English as the bank itself,line=211,column=67::AssertionError: expected 'What is the name of the business?' to be 'Wie heißt das Unternehmen?' // Object.is equalit
+30071:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/bank/loader.test.ts,title=lib/bank/loader.test.ts > L-2 — the language overlays load with their bank version > refuses an overlay written for another bank version,line=233,column=47::AssertionError: promise resolved "{ bank_version: '1.0.2-test', …(4) }" instead of rejecting%0A%0A- Expected%0A+ Received%0A%0A- Error {%0A-
+30073:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/care/review.test.ts,title=lib/care/review.test.ts > L-5 — the review is written in the owner's language > names the owner's own language (through the gate) after the instructions,line=337,column=66::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ l
+30075:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/voice/lang.test.ts,title=lib/voice/lang.test.ts > speechLang > gives every app language a recogniser tag,line=14,column=45::AssertionError: expected [ 'de-DE', 'en', 'es-ES', …(4) ] to deeply equal [ 'en', 'hu-HU' ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A+   "de-DE",%0A    "en",%0A+   "es-ES",%0A+   "fr-FR",%0A    "hu-HU
+30077:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/words/route.test.ts,title=app/api/words/route.test.ts > the page's language wins over the reader's,line=24,column=42::AssertionError: expected { common: { …(12) }, …(118) } to deeply equal { common: { …(12) }, …(118) }%0A%0A- Expected%0A+ Received%0A%0A  {%0A    "accountSettings": {%0A-     "allSet": "Alles richtig. D
+30079:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/words/route.test.ts,title=app/api/words/route.test.ts > the business's own name for Lex is in them,line=37,column=16::AssertionError: expected '{"chat":{"name":"Lex","meta":{"title"…' to contain 'Nora'%0A%0A- Expected%0A+ Received%0A%0A- Nora%0A+ {"chat":{"name":"Lex","meta":{"title":"Lex · ScaleX"},"yourBusiness":"az
+=== 2
+2378:{"event":"connector_sync","account_id":"dce97f09-0623-4758-8229-ecbf5177395c","connection_id":"e593904b-6a40-484c-a1f1-2e3816f7e474","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+2438:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2451:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2470: FAIL  lib/review-desk/draft.test.ts > I-45.3 — a suggested reply, on the owner's click only > L-5: the reply is drafted in the business's own language, named last
+2471:AssertionError: expected false to be true // Object.is equality
+2490: Test Files  1 failed | 83 passed (84)
+2491:      Tests  1 failed | 1150 passed (1151)
+2496:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/review-desk/draft.test.ts,title=lib/review-desk/draft.test.ts > I-45.3 — a suggested reply%2C on the owner's click only > L-5%3A the reply is drafted in the business's own language%2C named last,line=140,column=69::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ 
+=== 3
+898:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+911:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+926:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+939:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+954:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+967:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+982:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+995:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+1010:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+1023:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+1038:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+1051:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `hu-HU`.
+1066:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+1079:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+1122:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1220: FAIL  lib/download/xlsx.test.ts > money > puts the sign where the reader's language does, unless the currency has its own way
+1221:AssertionError: expected [ '[$€]#,##0.00', '#,##0.00" "[$EUR]' ] to deeply equal [ '[$€]#,##0.00', …(6) ]
+1247: Test Files  1 failed | 83 passed (84)
+1248:      Tests  1 failed | 875 passed (876)
+1253:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/download/xlsx.test.ts,title=lib/download/xlsx.test.ts > money > puts the sign where the reader's language does%2C unless the currency has its own way,line=67,column=55::AssertionError: expected [ '[$€]#,##0.00', '#,##0.00" "[$EUR]' ] to deeply equal [ '[$€]#,##0.00', …(6) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A    "[$€]
+=== 5
+686:{"event":"carts_read_failed","account_id":"3232c676-f6a3-43e8-a8e0-24d39050b85b","connection_id":"2d044a9a-ae75-4b81-8fe2-bf303a97a746","message":"ProviderError: shopify: boom"}
+710:{"event":"carts_read_failed","account_id":"1b005249-883b-415f-a625-77a683d2024b","connection_id":"9152f6e0-d542-43e5-bb8b-e3521dc5763d","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+758:{"event":"carts_read_failed","account_id":"149f251a-5cb5-460d-b92d-061e8d414a43","connection_id":"30f8909e-a5c7-47dc-ba54-eb76ebc7d7c7","message":"ProviderError: shopify: boom"}
+971:{"event":"connector_sync","account_id":"64f1a77f-e72d-4e97-b4b2-deef8dae83e4","connection_id":"4ba9a878-f6c3-43c2-a2a7-6cdabfdc2dc1","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","der
+977:{"event":"stock_snapshot_failed","account_id":"6f0b43ce-b4e2-49a2-bd3a-706910c98f8c","connection_id":"1d2d3973-9fba-4f68-94a5-13bcfdca6026","message":"ProviderError: shopify: boom"}
+1011:{"event":"post_readback","account_id":"7d6baa1a-9ffb-4754-b20f-740c6ff5143a","connection_id":"7512ba58-1dfc-4849-ad52-47da35b09904","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":9,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+1226: FAIL  lib/ops/readiness.test.ts > WhatsApp summary (P6-07) > all set is READY: the sender named, the template languages named, Meta's approval to check
+1227:AssertionError: expected 'Templates are set for en and 1 other …' to contain 'en and de-DE'
+1242: FAIL  lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5: the widget answers in the business's own language, named after everything else
+1243:AssertionError: expected false to be true // Object.is equality
+1262: Test Files  2 failed | 82 passed (84)
+1263:      Tests  2 failed | 1250 passed (1252)
+1268:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/ops/readiness.test.ts,title=lib/ops/readiness.test.ts > WhatsApp summary (P6-07) > all set is READY%3A the sender named%2C the template languages named%2C Meta's approval to check,line=523,column=20::AssertionError: expected 'Templates are set for en and 1 other …' to contain 'en and de-DE'%0A%0AExpected: "en and de-DE"%0A
+1270:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/support/support.test.ts,title=lib/support/support.test.ts > P4-06/07 — a stranger's conversation > L-5%3A the widget answers in the business's own language%2C named after everything else,line=250,column=62::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A
+=== 6
+1466: FAIL  components/graphs/drawn.test.ts > bought together > keeps every order count inside and apart, at 432
+1467:AssertionError: expected [ Array(2) ] to have a length of 4 but got 2
+1485: FAIL  components/graphs/drawn.test.ts > the best price > is named on its dot even where the words are long
+1486:AssertionError: expected false to be true // Object.is equality
+1505: Test Files  1 failed | 83 passed (84)
+1506:      Tests  2 failed | 1128 passed | 1 skipped (1131)
+1511:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/graphs/drawn.test.ts,title=components/graphs/drawn.test.ts > bought together > keeps every order count inside and apart%2C at 432,line=148,column=20::AssertionError: expected [ Array(2) ] to have a length of 4 but got 2%0A%0A- Expected%0A+ Received%0A%0A- 4%0A+ 2%0A%0A ❯ components/graphs/drawn.test.ts:148:20%0A%0A
+1513:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/graphs/drawn.test.ts,title=components/graphs/drawn.test.ts > the best price > is named on its dot even where the words are long,line=216,column=56::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ components/graphs/drawn.test.ts:216:56%0A%0A
+=== 7
+486: FAIL  lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language, through the gate
+487:AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+507: FAIL  lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account: the link's language, through the gate
+508:AssertionError: expected 'en' to be 'es-ES' // Object.is equality
+523: FAIL  lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review
+524:AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'
+539: FAIL  lib/interviewer/language-cache.test.ts > rule 8, per language: turn two reads the cache > tells the model the language and gives it the overlay's words
+540:AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'
+730: FAIL  app/api/locale/route.test.ts > the language a request renders in > offers the picker only what the gate opens, and says who may set the business's choices
+731:AssertionError: expected [ 'en', 'hu-HU' ] to deeply equal [ 'en', 'hu-HU', 'hu-HU', …(4) ]
+757: Test Files  3 failed | 81 passed (84)
+758:      Tests  5 failed | 1038 passed (1043)
+763:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language%2C through the gate,line=319,column=50::AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A-   "1 Sache wartet auf Ihr Ja: eine Preisänder
+765:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account%3A the link's language%2C through the gate,line=388,column=51::AssertionError: expected 'en' to be 'es-ES' // Object.is equality%0A%0AExpected: "es-ES"%0AReceived: "en"%0A%0A ❯ lib/i18n/recipient.t
+767:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review,line=467,column=18::AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'%0A%0AExpected: "lang="fr-FR""%0AReceived: "<m
+769:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/interviewer/language-cache.test.ts,title=lib/interviewer/language-cache.test.ts > rule 8%2C per language%3A turn two reads the cache > tells the model the language and gives it the overlay's words,line=225,column=25::AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'%0A%0A- Expecte
+771:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/app/api/locale/route.test.ts,title=app/api/locale/route.test.ts > the language a request renders in > offers the picker only what the gate opens%2C and says who may set the business's choices,line=336,column=51::AssertionError: expected [ 'en', 'hu-HU' ] to deeply equal [ 'en', 'hu-HU', 'hu-HU', …(4) ]%0A%0A- Expected%0A+ Recei
+=== 8
+533:{"event":"connector_sync","account_id":"cdb17285-af1a-43ce-896d-ee45dcf2d548","connection_id":"8c3f2b34-2a9f-4791-b68a-cf86b9fb99bf","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+539:{"event":"connector_sync","account_id":"cdb17285-af1a-43ce-896d-ee45dcf2d548","connection_id":"8c3f2b34-2a9f-4791-b68a-cf86b9fb99bf","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+545:{"event":"connector_sync","account_id":"cdb17285-af1a-43ce-896d-ee45dcf2d548","connection_id":"8c3f2b34-2a9f-4791-b68a-cf86b9fb99bf","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+551:{"event":"connector_sync","account_id":"cdb17285-af1a-43ce-896d-ee45dcf2d548","connection_id":"8c3f2b34-2a9f-4791-b68a-cf86b9fb99bf","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+557:{"event":"connector_sync","account_id":"cdb17285-af1a-43ce-896d-ee45dcf2d548","connection_id":"8c3f2b34-2a9f-4791-b68a-cf86b9fb99bf","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":142,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+563:{"event":"connector_sync","account_id":"07a596d4-54ef-45fc-b8e6-8fac3e5efca8","connection_id":"dacd9fe1-b51b-44cb-a71e-e299b23222c9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+569:{"event":"connector_sync","account_id":"07a596d4-54ef-45fc-b8e6-8fac3e5efca8","connection_id":"dacd9fe1-b51b-44cb-a71e-e299b23222c9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+575:{"event":"connector_sync","account_id":"07a596d4-54ef-45fc-b8e6-8fac3e5efca8","connection_id":"dacd9fe1-b51b-44cb-a71e-e299b23222c9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+581:{"event":"connector_sync","account_id":"07a596d4-54ef-45fc-b8e6-8fac3e5efca8","connection_id":"dacd9fe1-b51b-44cb-a71e-e299b23222c9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+587:{"event":"connector_sync","account_id":"07a596d4-54ef-45fc-b8e6-8fac3e5efca8","connection_id":"dacd9fe1-b51b-44cb-a71e-e299b23222c9","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":115,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+593:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":4,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+599:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+605:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+611:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+617:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+623:{"event":"connector_sync","account_id":"cbeb0e71-a104-4b46-a98a-59bfc9af9280","connection_id":"2a1ccf4f-e2ad-4eed-9d6d-533b133f038b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+629:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+635:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+641:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+647:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+653:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+659:{"event":"connector_sync","account_id":"3a7fe470-f722-4622-b6ec-91b9ef9288f1","connection_id":"8e0a3bbe-97f3-4ffc-87d9-8b550d9a870b","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: a maintenance page","derived":[]}
+665:{"event":"connector_sync","account_id":"6df526c2-77a6-4f85-b49f-81b815116c06","connection_id":"7ff5ce5c-0234-42e3-b6dc-ae08b5fc08f1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":104,"error":"AccessEndedError: fixture: the permission you gave ScaleX has ended. Connect it again and sign in","derived":[]}
+677:{"event":"connector_sync","account_id":"d0817be3-7a05-4ed1-9739-b2f412d3e328","connection_id":"c3a61d34-ffcc-44b8-917e-2057608dadf1","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+689:{"event":"connector_sync","account_id":"8dde4ffc-14d6-494c-8f93-c05c3bae7587","connection_id":"567a9d8b-5d3f-40c4-9fff-16262727427c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":6,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+695:{"event":"connector_sync","account_id":"8dde4ffc-14d6-494c-8f93-c05c3bae7587","connection_id":"567a9d8b-5d3f-40c4-9fff-16262727427c","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":1,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+963: FAIL  scripts/lint-bank-overlays.test.ts > the real bank > lints clean with all six overlays, as CI runs it
+964:AssertionError: expected 'OK - specs/question-bank-v1.json\n   …' to contain 'overlays: de-DE, es-ES, fr-FR, hu-HU,…'
+987: Test Files  1 failed | 83 passed (84)
+988:      Tests  1 failed | 995 passed (996)
+993:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/lint-bank-overlays.test.ts,title=scripts/lint-bank-overlays.test.ts > the real bank > lints clean with all six overlays%2C as CI runs it,line=537,column=17::AssertionError: expected 'OK - specs/question-bank-v1.json\n   …' to contain 'overlays: de-DE, es-ES, fr-FR, hu-HU,…'%0A%0A- Expected%0A+ Received%0A%0A- overlays: 
+=== 9
+1620:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1670: FAIL  lib/intake/language.test.ts > the deterministic intake in every language > shows the same profile in English to an English reader (the words are presentation)
+1671:AssertionError: expected 'What is the name of the business?' not to be 'What is the name of the business?' // Object.is equality
+1682: FAIL  lib/intake/language.test.ts > the deterministic intake in every language > words an entity list's fields and options in the language
+1683:AssertionError: expected 'Price' to be 'Prix' // Object.is equality
+1699: Test Files  1 failed | 83 passed (84)
+1700:      Tests  2 failed | 930 passed (932)
+1705:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/language.test.ts,title=lib/intake/language.test.ts > the deterministic intake in every language > shows the same profile in English to an English reader (the words are presentation),line=119,column=37::AssertionError: expected 'What is the name of the business?' not to be 'What is the name of the business?' // Objec
+1707:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/language.test.ts,title=lib/intake/language.test.ts > the deterministic intake in every language > words an entity list's fields and options in the language,line=128,column=27::AssertionError: expected 'Price' to be 'Prix' // Object.is equality%0A%0AExpected: "Prix"%0AReceived: "Price"%0A%0A ❯ lib/intake/language.tes
+=== build
+26:lib/download/words.test.ts(24,16): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.
+27:lib/download/words.test.ts(25,16): error TS2345: Argument of type '"es-ES"' is not assignable to parameter of type '"en" | "hu-HU"'.
+28:lib/download/words.test.ts(26,16): error TS2345: Argument of type '"fr-FR"' is not assignable to parameter of type '"en" | "hu-HU"'.
+29:lib/download/words.test.ts(27,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+30:lib/download/words.test.ts(28,16): error TS2345: Argument of type '"zh-Hans"' is not assignable to parameter of type '"en" | "hu-HU"'.
+31:lib/download/xlsx.test.ts(123,26): error TS2367: This comparison appears to be unintentional because the types '"en"' and '"zh-Hans"' have no overlap.
+32:lib/summary/next.test.ts(60,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+33:lib/summary/next.test.ts(61,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+34:lib/support-desk/disclosure.test.ts(12,3): error TS2353: Object literal may only specify known properties, and '"es-ES"' does not exist in type 'Record<"en" | "hu-HU", string>'.
+35:messages/catalogue.test.ts(675,39): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.
+=== types
+6:lib/download/words.test.ts(24,16): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.
+7:lib/download/words.test.ts(25,16): error TS2345: Argument of type '"es-ES"' is not assignable to parameter of type '"en" | "hu-HU"'.
+8:lib/download/words.test.ts(26,16): error TS2345: Argument of type '"fr-FR"' is not assignable to parameter of type '"en" | "hu-HU"'.
+9:lib/download/words.test.ts(27,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+10:lib/download/words.test.ts(28,16): error TS2345: Argument of type '"zh-Hans"' is not assignable to parameter of type '"en" | "hu-HU"'.
+11:lib/download/xlsx.test.ts(123,26): error TS2367: This comparison appears to be unintentional because the types '"en"' and '"zh-Hans"' have no overlap.
+12:lib/summary/next.test.ts(60,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+13:lib/summary/next.test.ts(61,16): error TS2345: Argument of type '"ru-RU"' is not assignable to parameter of type '"en" | "hu-HU"'.
+14:lib/support-desk/disclosure.test.ts(12,3): error TS2353: Object literal may only specify known properties, and '"es-ES"' does not exist in type 'Record<"en" | "hu-HU", string>'.
+15:messages/catalogue.test.ts(675,39): error TS2345: Argument of type '"de-DE"' is not assignable to parameter of type '"en" | "hu-HU"'.

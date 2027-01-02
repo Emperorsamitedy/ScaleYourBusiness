@@ -1,0 +1,572 @@
+bf0e5f99-8ea3-49dc-9c4f-b504ea0d119d","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — approval, decline and the disclosure > a reply the owner writes from scratch carries no disclosure; ai_drafted survives any edit
+{"event":"support_inbound_filed","account_id":"313ea03e-f314-4516-aa08-45cecca15289","profile_id":"fea5f262-09ba-4588-a11a-8d3aa2e0515e","ticket_id":"7f0b43ee-9c0b-41da-93fe-5dd2c89af36a","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — approval, decline and the disclosure > a drafted reply's disclosure is in the language the business's customers read
+{"event":"support_inbound_filed","account_id":"b4398ed0-7f43-4dc7-96da-dd01cb54d3df","profile_id":"f9d69fa5-3295-4b70-9e5f-073df10aa41c","ticket_id":"136f396f-84bb-4f16-9e66-d0dea0da7384","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — approval, decline and the disclosure > a drafted reply's disclosure is in the language the business's customers read
+{"event":"support_draft","account_id":"b4398ed0-7f43-4dc7-96da-dd01cb54d3df","ticket_id":"136f396f-84bb-4f16-9e66-d0dea0da7384","grounded":true,"cost_eur":0}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — approval, decline and the disclosure > declining is recorded, sends nothing, and frees the ticket for a new reply
+{"event":"support_inbound_filed","account_id":"19051044-b2ef-496c-978e-2a5f1f90a109","profile_id":"82a4c562-d777-4801-8bdc-78d8917ac756","ticket_id":"6e884ce4-b550-4fe2-8e40-834d3365d36b","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — approval, decline and the disclosure > declining is recorded, sends nothing, and frees the ticket for a new reply
+{"event":"support_draft","account_id":"19051044-b2ef-496c-978e-2a5f1f90a109","ticket_id":"6e884ce4-b550-4fe2-8e40-834d3365d36b","grounded":true,"cost_eur":0}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > no RESEND_API_KEY: nothing sends, it stays approved, and the ticket says so
+{"event":"support_inbound_filed","account_id":"ed930d54-8226-437f-beda-54180621b78d","profile_id":"5f1ca5bb-561d-4fd2-a373-71c9eeb3716d","ticket_id":"a4c9be57-820b-4ae1-b34b-f738157250b6","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > no RESEND_API_KEY: nothing sends, it stays approved, and the ticket says so
+{"event":"support_reply_not_sent","account_id":"ed930d54-8226-437f-beda-54180621b78d","reply_id":"66bea9d9-5ad5-4bcb-93b1-26075144eeed","why":"Not sent: email isn't set up yet."}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > no RESEND_API_KEY: nothing sends, it stays approved, and the ticket says so
+{"event":"support_reply_send","account_id":"ed930d54-8226-437f-beda-54180621b78d","reply_id":"66bea9d9-5ad5-4bcb-93b1-26075144eeed","ticket_id":"a4c9be57-820b-4ae1-b34b-f738157250b6","outcome":"sent"}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > the emergency stop and the suppression gate are re-checked at send time
+{"event":"support_inbound_filed","account_id":"97426756-3a01-433d-8335-99f66dc243d9","profile_id":"3eb17ab0-17bf-4c42-9024-b37f859012fc","ticket_id":"6b20ff6f-0900-49ff-b858-f74b7f9db12a","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > the emergency stop and the suppression gate are re-checked at send time
+{"event":"support_reply_not_sent","account_id":"97426756-3a01-433d-8335-99f66dc243d9","reply_id":"c349aef0-5679-40e7-963f-ec30263514d7","why":"Not sent: everything is stopped (the emergency stop is on). "}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > the emergency stop and the suppression gate are re-checked at send time
+{"event":"support_reply_not_sent","account_id":"97426756-3a01-433d-8335-99f66dc243d9","reply_id":"c349aef0-5679-40e7-963f-ec30263514d7","why":"Not sent: the gate refused it, suppressed (unsubscribed)."}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_inbound_filed","account_id":"ccfb3eaa-4fda-4cbd-8d14-b51641980b91","profile_id":"9abfec4b-2f6a-488a-aafb-70b25de32c1f","ticket_id":"77d225ed-88c8-4c89-ba19-8cf347c13e83","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_reply_send","account_id":"ccfb3eaa-4fda-4cbd-8d14-b51641980b91","reply_id":"20fdf5f3-5ff7-44ed-8798-7827552fcb61","ticket_id":"77d225ed-88c8-4c89-ba19-8cf347c13e83","outcome":"unknown"}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_inbound_filed","account_id":"cf5e18fa-6a8c-449e-baac-548c92eef351","profile_id":"bf73233f-e142-4ac8-89b0-05e5dbe2e094","ticket_id":"cfec57ff-872c-4da3-91b4-2b76c2706d95","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_reply_send","account_id":"cf5e18fa-6a8c-449e-baac-548c92eef351","reply_id":"7321435c-c787-4aaf-8515-630620c57457","ticket_id":"cfec57ff-872c-4da3-91b4-2b76c2706d95","outcome":"unknown"}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_inbound_filed","account_id":"bab4f8f6-ba43-4d35-bd1e-c9820671c3fd","profile_id":"da9921aa-7087-414f-9799-3879440880a2","ticket_id":"cee7322b-db36-4764-9d64-54b55f8fc37e","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > P4-10 — the send, honest in every outcome > an unknown outcome stays 'sending' and is never retried; a definite refusal is 'failed', nothing sent
+{"event":"support_reply_send","account_id":"bab4f8f6-ba43-4d35-bd1e-c9820671c3fd","reply_id":"e3607fac-7396-4c68-8f6f-7e576b9b89ee","ticket_id":"cee7322b-db36-4764-9d64-54b55f8fc37e","outcome":"refused","status":422}
+
+stdout | lib/support-desk/replies.test.ts > review #17 — a stored header can't break the replies on a ticket > a legacy row with a huge References and a malformed Message-ID still sends, with headers rebuilt and bounded
+{"event":"support_inbound_filed","account_id":"cae58c0a-c402-47c1-b4c4-1163fb578623","profile_id":"5d0d7d0c-5b34-492e-8a88-cb6207aea829","ticket_id":"b7abc922-3372-4c98-b2d1-e97c2d3b8994","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+
+stdout | lib/support-desk/replies.test.ts > review #17 — a stored header can't break the replies on a ticket > a legacy row with a huge References and a malformed Message-ID still sends, with headers rebuilt and bounded
+{"event":"support_reply_send","account_id":"cae58c0a-c402-47c1-b4c4-1163fb578623","reply_id":"9b794ae7-a921-4d21-9dff-2937c8a8cecc","ticket_id":"b7abc922-3372-4c98-b2d1-e97c2d3b8994","outcome":"sent"}
+
+stdout | lib/support-desk/replies.test.ts > P4-11 — a chat ticket with an address is answered by email through the same path > escalate in the widget, leave an address, approve a reply: one send to that address, unthreaded
+{"event":"support_conversation_started","account_id":"cb4eb47d-8ff8-41bb-9108-61afc60d2899","profile_id":"e09816b7-3297-47e2-9715-240222c98135","conversation_id":"70b82f25-2127-4c1b-9984-c23e9abc7039"}
+
+stdout | lib/support-desk/replies.test.ts > P4-11 — a chat ticket with an address is answered by email through the same path > escalate in the widget, leave an address, approve a reply: one send to that address, unthreaded
+{"event":"support_ticket_opened","account_id":"cb4eb47d-8ff8-41bb-9108-61afc60d2899","profile_id":"e09816b7-3297-47e2-9715-240222c98135","conversation_id":"70b82f25-2127-4c1b-9984-c23e9abc7039","ticket_id":"39386040-0bb5-4e2b-9f43-2ec791b6ce81","reason":"customer_asked"}
+
+stdout | lib/support-desk/replies.test.ts > P4-11 — a chat ticket with an address is answered by email through the same path > escalate in the widget, leave an address, approve a reply: one send to that address, unthreaded
+{"event":"support_address_left","account_id":"cb4eb47d-8ff8-41bb-9108-61afc60d2899","conversation_id":"70b82f25-2127-4c1b-9984-c23e9abc7039","ticket_id":"39386040-0bb5-4e2b-9f43-2ec791b6ce81","contact":"created"}
+
+stdout | lib/support-desk/replies.test.ts > P4-11 — a chat ticket with an address is answered by email through the same path > escalate in the widget, leave an address, approve a reply: one send to that address, unthreaded
+{"event":"support_reply_send","account_id":"cb4eb47d-8ff8-41bb-9108-61afc60d2899","reply_id":"89c96390-d38d-450b-a8f1-cc25e991be4d","ticket_id":"39386040-0bb5-4e2b-9f43-2ec791b6ce81","outcome":"sent"}
+
+ ✓ lib/support-desk/replies.test.ts (17 tests) 669ms
+ ✓ lib/reviews/reviews.test.ts (30 tests) 300ms
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > WhatsApp chosen but no opt-in: not configured, nothing claimed, Twilio untouched
+{"event":"weekly_summary","account_id":"5e012783-b256-4558-86db-eef0a9a26063","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with the yes: one WhatsApp message, its SID on the claimed row, no email
+{"event":"whatsapp_optin","account_id":"3e5642d1-3e19-4f00-a716-4ec7902936d0","optin_id":"f6cb934b-442e-49c5-9e47-f28bed8ac7d7","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with the yes: one WhatsApp message, its SID on the claimed row, no email
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"3e5642d1-3e19-4f00-a716-4ec7902936d0","summary_id":"e8c38451-688b-48f7-ba8f-733493be4ae4","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with the yes: one WhatsApp message, its SID on the claimed row, no email
+{"event":"weekly_summary","account_id":"3e5642d1-3e19-4f00-a716-4ec7902936d0","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with the yes: one WhatsApp message, its SID on the claimed row, no email
+{"event":"weekly_summary","account_id":"3e5642d1-3e19-4f00-a716-4ec7902936d0","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a number added on the default channel: WhatsApp as well as the email
+{"event":"whatsapp_optin","account_id":"f127ab64-bc80-4b69-b448-012e82edf906","optin_id":"e3fe4963-6fda-45af-a49c-4c85f637ea28","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a number added on the default channel: WhatsApp as well as the email
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"f127ab64-bc80-4b69-b448-012e82edf906","summary_id":"878fcc52-3d49-4a57-a3af-38a845d94612","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a number added on the default channel: WhatsApp as well as the email
+{"event":"weekly_summary","account_id":"f127ab64-bc80-4b69-b448-012e82edf906","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a yes adds WhatsApp to email only: another choice, a refused yes and the other preferences stay
+{"event":"whatsapp_optin","account_id":"4ad5c278-b5af-4ffc-9120-0449e786376a","optin_id":"e29432bd-2767-4257-bbbf-9d52db3d113c","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a yes adds WhatsApp to email only: another choice, a refused yes and the other preferences stay
+{"event":"whatsapp_optin","account_id":"7cd72e14-49c5-449c-89ea-fd96619350cd","optin_id":"19f7c5c1-f218-4fd3-b5e8-13e6d2d18fd7","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a withdrawn yes stops the next week's message
+{"event":"whatsapp_optin","account_id":"903663a0-fe0e-4dda-9fbc-03ae4a082f13","optin_id":"d5944b53-289d-4b2f-9e7f-037248e8a076","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a withdrawn yes stops the next week's message
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"903663a0-fe0e-4dda-9fbc-03ae4a082f13","summary_id":"85eaa9d1-6b05-4a32-8f6f-089a8dcae1a0","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a withdrawn yes stops the next week's message
+{"event":"weekly_summary","account_id":"903663a0-fe0e-4dda-9fbc-03ae4a082f13","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a withdrawn yes stops the next week's message
+{"event":"whatsapp_withdrawn","account_id":"903663a0-fe0e-4dda-9fbc-03ae4a082f13","optins":1}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > a withdrawn yes stops the next week's message
+{"event":"weekly_summary","account_id":"903663a0-fe0e-4dda-9fbc-03ae4a082f13","iso_week":"2027-W01","outcome":"not_configured"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with both chosen, a withdrawn yes leaves the email going on its own
+{"event":"whatsapp_optin","account_id":"4fe93860-bbe5-4ec5-b38e-0ef200ef4bdb","optin_id":"671aa0b2-8128-47e4-a436-381bbb3da538","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with both chosen, a withdrawn yes leaves the email going on its own
+{"event":"whatsapp_withdrawn","account_id":"4fe93860-bbe5-4ec5-b38e-0ef200ef4bdb","optins":1}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > with both chosen, a withdrawn yes leaves the email going on its own
+{"event":"weekly_summary","account_id":"4fe93860-bbe5-4ec5-b38e-0ef200ef4bdb","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes withdrawn while the week is being sent stops the message
+{"event":"whatsapp_optin","account_id":"05808308-3330-48d7-b086-a30643f01ad9","optin_id":"aa886f7e-b180-441b-bb3a-99280bcb301e","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes withdrawn while the week is being sent stops the message
+{"event":"whatsapp_withdrawn","account_id":"05808308-3330-48d7-b086-a30643f01ad9","optins":1}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes withdrawn while the week is being sent stops the message
+{"event":"weekly_summary_whatsapp_withdrawn","account_id":"05808308-3330-48d7-b086-a30643f01ad9","summary_id":"04309f99-f03d-4410-b375-91acaa9be656"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes withdrawn while the week is being sent stops the message
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"05808308-3330-48d7-b086-a30643f01ad9","summary_id":"04309f99-f03d-4410-b375-91acaa9be656","iso_week":"2026-W53","outcome":"refused","http_status":0,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes withdrawn while the week is being sent stops the message
+{"event":"weekly_summary","account_id":"05808308-3330-48d7-b086-a30643f01ad9","iso_week":"2026-W53","outcome":"refused"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes replaced by another number mid-run sends to neither
+{"event":"whatsapp_optin","account_id":"f1db3d9d-3db8-4d55-8363-90341c69b55e","optin_id":"6155b2a2-598a-4fda-a0d8-8dfbd9ef635e","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes replaced by another number mid-run sends to neither
+{"event":"whatsapp_optin","account_id":"f1db3d9d-3db8-4d55-8363-90341c69b55e","optin_id":"bd131404-ee2b-46e9-a385-e4163e4b5198","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes replaced by another number mid-run sends to neither
+{"event":"weekly_summary_whatsapp_withdrawn","account_id":"f1db3d9d-3db8-4d55-8363-90341c69b55e","summary_id":"a25980ea-02bd-4026-8605-55e93acb6183"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes replaced by another number mid-run sends to neither
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"f1db3d9d-3db8-4d55-8363-90341c69b55e","summary_id":"a25980ea-02bd-4026-8605-55e93acb6183","iso_week":"2026-W53","outcome":"refused","http_status":0,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > review 2026-11-08: a yes replaced by another number mid-run sends to neither
+{"event":"weekly_summary","account_id":"f1db3d9d-3db8-4d55-8363-90341c69b55e","iso_week":"2026-W53","outcome":"refused"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > not configured on the server: the yes alone sends nothing and claims nothing
+{"event":"whatsapp_optin","account_id":"d7de9c5f-b3b6-4801-ab60-370d6038b490","optin_id":"9f3e68a9-f5b1-446c-b9ad-81f722f774bd","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — rule 19: no send without a live yes > not configured on the server: the yes alone sends nothing and claims nothing
+{"event":"weekly_summary","account_id":"d7de9c5f-b3b6-4801-ab60-370d6038b490","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"whatsapp_optin","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","optin_id":"077495b6-d7da-45bd-bb4e-0313f72d976c","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","summary_id":"abf2f1b9-b42e-48a6-bbeb-431daf861a34","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"weekly_summary","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"weekly_summary","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"weekly_summary","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > both channels: one row, the email and the message each once
+{"event":"weekly_summary","account_id":"d49fbc7e-e488-42b0-b275-a94d63d17cce","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a Twilio refusal is recorded with its code, counted, and never retried
+{"event":"whatsapp_optin","account_id":"5605562d-8622-4735-a199-5158f9d1e46e","optin_id":"14f91486-8329-41a7-951c-ec3f2495d0f9","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a Twilio refusal is recorded with its code, counted, and never retried
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"5605562d-8622-4735-a199-5158f9d1e46e","summary_id":"bff32685-9533-4542-b058-88a4fda204d1","iso_week":"2026-W53","outcome":"refused","http_status":400,"error_code":63016,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a Twilio refusal is recorded with its code, counted, and never retried
+{"event":"weekly_summary","account_id":"5605562d-8622-4735-a199-5158f9d1e46e","iso_week":"2026-W53","outcome":"refused"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a Twilio refusal is recorded with its code, counted, and never retried
+{"event":"weekly_summary","account_id":"5605562d-8622-4735-a199-5158f9d1e46e","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a 5xx may have gone out: unknown, and never sent again
+{"event":"whatsapp_optin","account_id":"9c903a6e-0577-43eb-825f-a2878ed52b51","optin_id":"da090fbb-3668-4496-a239-76de651ac79c","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a 5xx may have gone out: unknown, and never sent again
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"9c903a6e-0577-43eb-825f-a2878ed52b51","summary_id":"94ac5d36-5a88-4871-97e7-8a80b165462e","iso_week":"2026-W53","outcome":"unknown","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a 5xx may have gone out: unknown, and never sent again
+{"event":"weekly_summary","account_id":"9c903a6e-0577-43eb-825f-a2878ed52b51","iso_week":"2026-W53","outcome":"unknown"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — one claim a week, never retried > a 5xx may have gone out: unknown, and never sent again
+{"event":"weekly_summary","account_id":"9c903a6e-0577-43eb-825f-a2878ed52b51","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language with its own template uses it, in that language
+{"event":"whatsapp_optin","account_id":"3627aee9-ed0d-4a9e-9030-aa012b0cf2b6","optin_id":"4865f7b2-5522-42ce-965e-351313df7bb2","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language with its own template uses it, in that language
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"3627aee9-ed0d-4a9e-9030-aa012b0cf2b6","summary_id":"6bd12cc4-4b8a-4ca5-b0e5-8a4ffecea1b2","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"hu-HU","variable_chars":142,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language with its own template uses it, in that language
+{"event":"weekly_summary","account_id":"3627aee9-ed0d-4a9e-9030-aa012b0cf2b6","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language without one falls back to English's template, and English words
+{"event":"whatsapp_optin","account_id":"29126a87-8956-4283-aa3f-638648397552","optin_id":"e40e4067-f76c-406d-8afc-53546617829f","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language without one falls back to English's template, and English words
+{"event":"weekly_summary_whatsapp","workload":"weekly_summary_whatsapp","provider":"twilio","account_id":"29126a87-8956-4283-aa3f-638648397552","summary_id":"5f506a62-0506-45d0-b19b-00217e337bd4","iso_week":"2026-W53","outcome":"sent","http_status":null,"error_code":null,"template_locale":"en","variable_chars":145,"cost":null,"cost_known":false,"cost_note":"Twilio and Meta bill per template message by country; not known at send time"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the owner's language > a language without one falls back to English's template, and English words
+{"event":"weekly_summary","account_id":"29126a87-8956-4283-aa3f-638648397552","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > records the version, language and hash of the exact sentence shown
+{"event":"whatsapp_optin","account_id":"4ca1c7ba-59db-4b9e-8fb7-f39b88b78eef","optin_id":"1d3d5074-a32d-4ab2-8c8d-47fa86670b56","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > a typed number is stored as E.164; a new yes withdraws the old one
+{"event":"whatsapp_optin","account_id":"cdcec4df-42b8-40a5-a074-36cdcb09dbe4","optin_id":"c7f3c8b3-8bfe-4c83-ab78-60778ffe977f","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > a typed number is stored as E.164; a new yes withdraws the old one
+{"event":"whatsapp_optin","account_id":"cdcec4df-42b8-40a5-a074-36cdcb09dbe4","optin_id":"6482a32f-dff8-4b3b-9799-2c93f4981714","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > erasure forgets the number for good, keeps the record, and stops the sends
+{"event":"whatsapp_optin","account_id":"d0d4d483-ced4-415f-a727-d5a5f1723426","optin_id":"239de74c-a9bc-40fd-b3c3-11acb2deb3e1","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > erasure forgets the number for good, keeps the record, and stops the sends
+{"event":"whatsapp_number_erased","account_id":"d0d4d483-ced4-415f-a727-d5a5f1723426","optins":1}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — the yes as a recorded fact, and erasable > erasure forgets the number for good, keeps the record, and stops the sends
+{"event":"weekly_summary","account_id":"d0d4d483-ced4-415f-a727-d5a5f1723426","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — removing a person takes their number with them (rule 22) > removeMember erases the WhatsApp number they gave
+{"event":"whatsapp_optin","account_id":"f80e2eb0-c6ee-4dde-8a7b-4c7f1feeb01e","optin_id":"1afb7cf8-5e4c-4601-9c82-3ae45e53c667","consent_version":"whatsapp-summary-v1","locale":"en","channel":"both"}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — removing a person takes their number with them (rule 22) > removeMember erases the WhatsApp number they gave
+{"event":"whatsapp_number_erased","account_id":"f80e2eb0-c6ee-4dde-8a7b-4c7f1feeb01e","optins":1}
+
+stdout | lib/summary/whatsapp-run.test.ts > P6-07 — logs: ids and counts only, and a cost line per send (rule 34) > never logs the number or the message's words; says the cost is unknown
+{"event":"whatsapp_optin","account_id":"8064a0b0-07ee-48c9-a3f5-6ecb532da4bf","optin_id":"d33908c7-7f60-492d-b324-2f915bb2c4aa","consent_version":"whatsapp-summary-v1","locale":"en","channel":"whatsapp"}
+
+ ✓ lib/summary/whatsapp-run.test.ts (20 tests) 462ms
+ ✓ lib/connectors/stripe.test.ts (34 tests) 158ms
+ ✓ lib/connectors/ga4.test.ts (21 tests) 136ms
+stdout | lib/auth/members.test.ts > invites > stores only the token's hash, for seven days, and logs the invite with no email
+{"event":"team_invite_created","account_id":"a8b4d7a3-8d03-4cc9-9cfb-20927cdb570c","invite_id":"f1e709ea-9817-4394-aee2-00c9e12fa3ff","role":"manager"}
+
+stdout | lib/auth/members.test.ts > invites > a second invite to the same address withdraws the first
+{"event":"team_invite_created","account_id":"751e1426-1999-42a3-a59c-133fbdaa5987","invite_id":"212097e7-80b3-4e93-aa8c-6c89be971ea7","role":"viewer"}
+
+stdout | lib/auth/members.test.ts > invites > a second invite to the same address withdraws the first
+{"event":"team_invite_created","account_id":"751e1426-1999-42a3-a59c-133fbdaa5987","invite_id":"c90deffa-66d5-44aa-84f7-5f15a77f37bf","role":"manager"}
+
+stdout | lib/auth/members.test.ts > invites > joins exactly the invited address, once
+{"event":"team_invite_created","account_id":"fe2d5786-c7cd-4c34-8559-7b34cc22415e","invite_id":"39ec5f90-24da-494c-8729-ac536d42fb3e","role":"viewer"}
+
+stdout | lib/auth/members.test.ts > invites > never joins a different address, whatever link it holds
+{"event":"team_invite_created","account_id":"dd6fd017-601b-4656-8edf-a30e3e1fb132","invite_id":"6185bb42-1082-474e-abf7-a82ecb8c4295","role":"manager"}
+
+stdout | lib/auth/members.test.ts > invites > joins through a sign-in link asked for from the invite page
+{"event":"team_invite_created","account_id":"c5fdfce2-42cb-4a02-b335-3a7df8f58e74","invite_id":"1839f90d-3da7-427a-891b-4e62cefbe293","role":"manager"}
+
+stdout | lib/auth/members.test.ts > invites > refuses a run-out invite and a withdrawn one
+{"event":"team_invite_created","account_id":"e4659aaf-ad1e-42cc-a46f-0b8dece04e37","invite_id":"fd79a57c-fe3c-4934-8e6f-04be8e284c73","role":"viewer"}
+
+stdout | lib/auth/members.test.ts > invites > refuses a run-out invite and a withdrawn one
+{"event":"team_invite_created","account_id":"e4659aaf-ad1e-42cc-a46f-0b8dece04e37","invite_id":"fb62acf5-d91c-4627-a5cc-b775f27215f9","role":"viewer"}
+
+stdout | lib/auth/members.test.ts > invites > a removed member re-invited comes back as the same row
+{"event":"team_invite_created","account_id":"d36dc386-e4ef-4ddb-a2c5-c5493a7acbb4","invite_id":"ec1294f4-f008-4da3-89e8-7ba664506551","role":"viewer"}
+
+stdout | lib/auth/members.test.ts > membershipsFor — one email's businesses, by name only > works through joinByInviteId only for the invite's own address
+{"event":"team_invite_created","account_id":"37cb2695-7919-4c29-af7c-971edbaa8747","invite_id":"7248262a-90ec-4629-a6af-71f2dcf8892d","role":"viewer"}
+
+ ✓ lib/auth/members.test.ts (23 tests) 295ms
+ ✓ lib/connectors/service.test.ts (21 tests) 278ms
+ ✓ lib/voice/session.test.ts (23 tests) 16ms
+ ✓ components/connections/connect-steps.test.ts (18 tests) 147ms
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > a second and a third run in the same week send nothing
+{"event":"weekly_summary","account_id":"ab21a977-a436-4697-aa65-eb730a1ca6e8","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > a second and a third run in the same week send nothing
+{"event":"weekly_summary","account_id":"ab21a977-a436-4697-aa65-eb730a1ca6e8","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > a second and a third run in the same week send nothing
+{"event":"weekly_summary","account_id":"ab21a977-a436-4697-aa65-eb730a1ca6e8","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > the next week sends again
+{"event":"weekly_summary","account_id":"d74743c1-3a9b-4737-bad5-c1980fe7bd31","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > the next week sends again
+{"event":"weekly_summary","account_id":"d74743c1-3a9b-4737-bad5-c1980fe7bd31","iso_week":"2027-W01","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > a send that may have gone out is recorded as unknown and never retried
+{"event":"weekly_summary","account_id":"b6abff25-48d0-4470-92e1-dadcc744ebd7","iso_week":"2026-W53","outcome":"unknown"}
+
+stdout | lib/summary/run.test.ts > I-42 — once per account per week > a send that may have gone out is recorded as unknown and never retried
+{"event":"weekly_summary","account_id":"b6abff25-48d0-4470-92e1-dadcc744ebd7","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > one line per sent summary, however often the cron fires
+{"event":"weekly_summary","account_id":"077f80b8-fff2-4f13-8252-b0b1e2c5182b","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > one line per sent summary, however often the cron fires
+{"event":"weekly_summary","account_id":"077f80b8-fff2-4f13-8252-b0b1e2c5182b","iso_week":"2026-W53","outcome":"already_sent"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > one line per sent summary, however often the cron fires
+{"event":"weekly_summary","account_id":"077f80b8-fff2-4f13-8252-b0b1e2c5182b","iso_week":"2027-W01","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > none when it was refused, may not have gone, is switched off or can't be sent
+{"event":"weekly_summary","account_id":"d232092b-270c-4af7-9eee-3fc261c24e68","iso_week":"2026-W53","outcome":"refused"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > none when it was refused, may not have gone, is switched off or can't be sent
+{"event":"weekly_summary","account_id":"e877dd52-61fa-41dd-ad2b-c056a620fa9f","iso_week":"2026-W53","outcome":"unknown"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > none when it was refused, may not have gone, is switched off or can't be sent
+{"event":"weekly_summary","account_id":"b5af182e-0891-4d7c-b829-e10894b5a31a","iso_week":"2026-W53","outcome":"off"}
+
+stdout | lib/summary/run.test.ts > TASKS-TEDI 27 — the app says the summary was sent > none when it was refused, may not have gone, is switched off or can't be sent
+{"event":"weekly_summary","account_id":"9dba937e-3a8d-4e3d-9816-cdb50ad63704","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/run.test.ts > I-42 — who gets it > nothing without email set up: not sent, and nothing claimed for the week
+{"event":"weekly_summary","account_id":"d2afe3f3-eee0-4e67-94e1-19c88bb173ce","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/run.test.ts > I-42 — who gets it > nothing without email set up: not sent, and nothing claimed for the week
+{"event":"weekly_summary","account_id":"d2afe3f3-eee0-4e67-94e1-19c88bb173ce","iso_week":"2026-W53","outcome":"not_configured"}
+
+stdout | lib/summary/run.test.ts > I-42 — who gets it > a business with no mode decision yet isn't in the run; one with no owner gets nothing
+{"event":"weekly_summary","account_id":"65903e32-9053-4868-9c0b-3484053a6f6c","iso_week":"2026-W53","outcome":"no_owner"}
+
+stdout | lib/summary/run.test.ts > I-42 — the owner can turn it off and on > off on the screen: no email; back on: the next run sends
+{"event":"weekly_summary","account_id":"64d6ff53-af9f-4411-8369-bf3f426a9aa8","iso_week":"2026-W53","outcome":"off"}
+
+stdout | lib/summary/run.test.ts > I-42 — the owner can turn it off and on > off on the screen: no email; back on: the next run sends
+{"event":"weekly_summary","account_id":"64d6ff53-af9f-4411-8369-bf3f426a9aa8","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — the owner can turn it off and on > the one-click stop switches it off and keeps the owner's other preferences
+{"event":"weekly_summary_switched","account_id":"8872cb6f-817f-46ee-b378-f2db996a77f8","on":false,"via":"link"}
+
+stdout | lib/summary/run.test.ts > I-42 — the owner can turn it off and on > the one-click stop switches it off and keeps the owner's other preferences
+{"event":"weekly_summary_switched","account_id":"8872cb6f-817f-46ee-b378-f2db996a77f8","on":false,"via":"link"}
+
+stdout | lib/summary/run.test.ts > I-42 — the owner can turn it off and on > the one-click stop switches it off and keeps the owner's other preferences
+{"event":"weekly_summary","account_id":"8872cb6f-817f-46ee-b378-f2db996a77f8","iso_week":"2026-W53","outcome":"off"}
+
+stdout | lib/summary/run.test.ts > I-42 — the email reads the week on record > this week's log and what waits, not last month's
+{"event":"weekly_summary","account_id":"ac18f329-0f64-4c16-87c7-6d28412bc125","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/summary/run.test.ts > I-42 — the email reads the week on record > a week with nothing on record says it was quiet
+{"event":"weekly_summary","account_id":"85bf54b2-3c4d-4620-bcb2-70713d8782a4","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/summary/run.test.ts (12 tests) 336ms
+ ✓ lib/intake/left-out-finished.db.test.ts (9 tests) 3233ms
+     ✓ counts them on the closing card, and the button goes through every one, once  615ms
+     ✓ stops offering them once each was come back to and is still not sure  501ms
+     ✓ keeps the part open to be chosen while one is skipped, and asks it there  331ms
+     ✓ in a part the person chose, one just left out is passed over, as a skipped question is  446ms
+ ✓ lib/connectors/nav/nav.test.ts (15 tests) 208ms
+ ✓ lib/connectors/oauth-google/login.test.ts (18 tests) 19ms
+ ✓ lib/trust/trust.test.ts (8 tests) 285ms
+ ✓ lib/crm/campaign-draft.test.ts (10 tests) 358ms
+ ✓ lib/proposals/service.test.ts (13 tests) 264ms
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > measured revenue and orders supersede the owner's estimates, which stay in history
+{"event":"connector_sync_started","account_id":"d69339c6-52c4-4ed6-aa7a-e3f10f09e11d","connection_id":"3dbd8e0a-036b-4d37-96f1-472aaf0751b7","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > measured revenue and orders supersede the owner's estimates, which stay in history
+{"event":"connector_sync","account_id":"d69339c6-52c4-4ed6-aa7a-e3f10f09e11d","connection_id":"3dbd8e0a-036b-4d37-96f1-472aaf0751b7","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":122,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > Stripe has no ad spend, so that fact is refused rather than invented
+{"event":"connector_sync_started","account_id":"6cc53247-a6a9-4626-8f18-13c4b3b99efb","connection_id":"160e1523-6b10-460d-b949-c3291038d713","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > Stripe has no ad spend, so that fact is refused rather than invented
+{"event":"connector_sync","account_id":"6cc53247-a6a9-4626-8f18-13c4b3b99efb","connection_id":"160e1523-6b10-460d-b949-c3291038d713","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":80,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > the economics engine computes from measured facts with no owner answers at all
+{"event":"connector_sync_started","account_id":"ad96a69a-39aa-44ac-86ce-692110b10a25","connection_id":"3d58d62e-940c-47e4-8d73-e9a6e425d331","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-10 — Stripe end to end > the economics engine computes from measured facts with no owner answers at all
+{"event":"connector_sync","account_id":"ad96a69a-39aa-44ac-86ce-692110b10a25","connection_id":"3d58d62e-940c-47e4-8d73-e9a6e425d331","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":68,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > pairs each measured fact with what the owner said, and computes the delta
+{"event":"connector_sync_started","account_id":"ca451840-d5c5-446d-a2f9-6f763683bb7b","connection_id":"0641cbdf-fea4-4e7b-8403-3b0879a32c8c","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > pairs each measured fact with what the owner said, and computes the delta
+{"event":"connector_sync","account_id":"ca451840-d5c5-446d-a2f9-6f763683bb7b","connection_id":"0641cbdf-fea4-4e7b-8403-3b0879a32c8c","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":67,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > an owner who said 'I don't know' is shown as such, with no delta
+{"event":"connector_sync_started","account_id":"84e3cd86-7b0e-4135-83dc-03ce98abb033","connection_id":"cefd485e-22ad-4c4a-8e4d-893209c4bbaf","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > an owner who said 'I don't know' is shown as such, with no delta
+{"event":"connector_sync","account_id":"84e3cd86-7b0e-4135-83dc-03ce98abb033","connection_id":"cefd485e-22ad-4c4a-8e4d-893209c4bbaf","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":65,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > an estimate in another currency is shown, but never subtracted (rule 1)
+{"event":"connector_sync_started","account_id":"a584a62e-828c-44a8-ac60-26a7054aff1c","connection_id":"101e0ff3-fede-429a-85df-e95fa978a28b","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > an estimate in another currency is shown, but never subtracted (rule 1)
+{"event":"connector_sync","account_id":"a584a62e-828c-44a8-ac60-26a7054aff1c","connection_id":"101e0ff3-fede-429a-85df-e95fa978a28b","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":65,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > finds the owner's estimate behind any number of later measurements
+{"event":"connector_sync_started","account_id":"5e9e0bdc-9ad4-413c-8ca7-18d5e3dda843","connection_id":"3fd2174a-fb50-45ad-8a77-1611286ecf86","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > finds the owner's estimate behind any number of later measurements
+{"event":"connector_sync","account_id":"5e9e0bdc-9ad4-413c-8ca7-18d5e3dda843","connection_id":"3fd2174a-fb50-45ad-8a77-1611286ecf86","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":67,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > finds the owner's estimate behind any number of later measurements
+{"event":"connector_sync_started","account_id":"5e9e0bdc-9ad4-413c-8ca7-18d5e3dda843","connection_id":"3fd2174a-fb50-45ad-8a77-1611286ecf86","provider":"stripe","kind":"incremental"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > finds the owner's estimate behind any number of later measurements
+{"event":"connector_sync","account_id":"5e9e0bdc-9ad4-413c-8ca7-18d5e3dda843","connection_id":"3fd2174a-fb50-45ad-8a77-1611286ecf86","provider":"stripe","kind":"incremental","ok":true,"pages":1,"observations":11,"duration_ms":20,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > a connector that filled an empty field has nothing to compare against
+{"event":"connector_sync_started","account_id":"de9ff596-08d3-46d2-b74a-baebefa29e1b","connection_id":"6a1297af-d32f-4c17-b117-d1157081394a","provider":"stripe","kind":"backfill"}
+
+stdout | lib/connectors/report-integration.test.ts > P2-11 — stated vs measured (rule 11) > a connector that filled an empty field has nothing to compare against
+{"event":"connector_sync","account_id":"de9ff596-08d3-46d2-b74a-baebefa29e1b","connection_id":"6a1297af-d32f-4c17-b117-d1157081394a","provider":"stripe","kind":"backfill","ok":true,"pages":13,"observations":461,"duration_ms":68,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/report-integration.test.ts (11 tests) 886ms
+ ✓ lib/assistant/show.test.ts (29 tests) 26ms
+ ✓ lib/content/lessons.test.ts (17 tests) 7ms
+ ✓ lib/profile/money-export.test.ts (12 tests) 915ms
+ ✓ lib/payments/fence.test.ts (9 tests) 15ms
+ ✓ lib/parser/parse.test.ts (10 tests) 349ms
+stdout | lib/crm/faq.test.ts > P4-12 — the loop > three askers cluster into one proposed entry in the OWNER'S words, approval publishes it, the fourth asker is answered from it
+{"event":"faq_cluster_run","account_id":"f18b5ef5-0a47-4ce0-b885-d318c0c0c1fc","profile_id":"32e0dc7c-0f9c-4c53-bce3-0d4c0d838758","questions":4,"clusters":1,"proposed":1,"unanswered":0,"cost_eur":0}
+
+stdout | lib/crm/faq.test.ts > P4-12 — the loop > three askers cluster into one proposed entry in the OWNER'S words, approval publishes it, the fourth asker is answered from it
+{"event":"support_conversation_started","account_id":"f18b5ef5-0a47-4ce0-b885-d318c0c0c1fc","profile_id":"32e0dc7c-0f9c-4c53-bce3-0d4c0d838758","conversation_id":"10f38ce2-578a-420f-8ce1-fceb12394b76"}
+
+stdout | lib/crm/faq.test.ts > P4-12 — the loop > a cluster nobody answered is reported for the owner, never drafted into an answer
+{"event":"faq_cluster_run","account_id":"9583b65c-342f-4e7e-b96e-677ead15dd70","profile_id":"e45087a4-e426-4484-9fbe-a90dafddf358","questions":3,"clusters":1,"proposed":0,"unanswered":1,"cost_eur":0}
+
+stdout | lib/crm/faq.test.ts > P4-12 — the loop > L-5: the canonical question is worded in the business's own language
+{"event":"faq_cluster_run","account_id":"528b8b69-9567-40d8-8144-107d48cee025","profile_id":"45560799-bde5-4c07-a194-003d9915511b","questions":3,"clusters":0,"proposed":0,"unanswered":0,"cost_eur":0}
+
+ ✓ lib/crm/faq.test.ts (6 tests) 183ms
+ ✓ lib/people/figures.test.ts (18 tests) 18ms
+ ✓ lib/summary/whatsapp.test.ts (18 tests) 53ms
+ ✓ lib/connectors/search-console.test.ts (8 tests) 13ms
+ ✓ lib/ledger/ledger.test.ts (12 tests) 103ms
+stdout | lib/push/send.test.ts > the fake push service > records what would be sent and contacts nothing
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a post","url":"/proposals/0f8fad5b-d9cb-469f-a165-70867728950e"}
+
+stderr | lib/push/send.test.ts > pushConfig > is off with a pair that doesn't belong together
+{"event":"push_vapid_invalid","why":"VAPID_PRIVATE_KEY doesn't belong to VAPID_PUBLIC_KEY"}
+
+ ✓ lib/push/send.test.ts (13 tests) 10039ms
+     ✓ gives up after 10 seconds without an answer  10002ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 244ms
+ ✓ lib/competitors/read.test.ts (21 tests) 22ms
+ ✓ app/api/connections/google-business/routes.test.ts (6 tests) 105ms
+ ✓ lib/warnings/w6.test.ts (8 tests) 238ms
+ ✓ lib/forecasts/view.test.ts (12 tests) 20ms
+ ✓ lib/ladder/ladder.test.ts (8 tests) 379ms
+ ✓ lib/seasons/words.test.ts (10 tests) 20ms
+ ✓ lib/billing/guarantee-run.test.ts (2 tests) 210ms
+ ✓ components/site/last-check.test.ts (11 tests) 66ms
+ ✓ lib/graphs/price.test.ts (10 tests) 21ms
+ ❯ lib/intake/language.test.ts (5 tests | 2 failed) 567ms
+     ✓ hu-HU: asks, helps and labels from the overlay, and stores the code 137ms
+     ✓ never asks the model in deterministic mode, whatever the language 0ms
+     × shows the same profile in English to an English reader (the words are presentation) 33ms
+     × words an entity list's fields and options in the language 25ms
+     ✓ refuses with a code the screen can word, and the English beside it 28ms
+ ✓ lib/bookings/import-map.test.ts (11 tests) 9ms
+ ✓ lib/stock/options.test.ts (12 tests) 5ms
+ ✓ app/api/stock/po/[id]/route.test.ts (8 tests) 170ms
+ ✓ lib/presence/fence.test.ts (15 tests) 6ms
+ ✓ components/execution/stop-model.test.ts (14 tests) 31ms
+ ✓ lib/intake/fill-field.test.ts (14 tests) 5ms
+ ✓ lib/research/niche-ads.test.ts (9 tests) 49ms
+ ✓ lib/benchmarks/words.test.ts (6 tests) 10ms
+ ✓ lib/forecasts/claims.test.ts (7 tests) 5ms
+ ✓ lib/graphs/parts.test.ts (9 tests) 4029ms
+     ✓ recovers the growth it was given, inside its own margin  1483ms
+     ✓ noise alone is not growth: a flat business is seldom said to have moved  2164ms
+stderr | components/intake/own-answer-view.test.ts > the field for an answer of one's own > is under a yes or no, one choice and several, before 'Not sure'
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:203:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/own-answer-view.test.ts (6 tests) 62ms
+ ✓ lib/intake/unnamed-row.test.ts (13 tests) 15ms
+ ✓ lib/execution/raises.test.ts (10 tests) 5ms
+ ✓ lib/intake/leftover/model.test.ts (7 tests) 6ms
+ ✓ components/home/first-day.test.ts (6 tests) 254ms
+ ✓ lib/execution/meta-errors.test.ts (9 tests) 4ms
+ ✓ lib/execution/stale.test.ts (7 tests) 4ms
+ ✓ app/api/team/people/route.test.ts (8 tests) 73ms
+ ✓ lib/profile/size-band.test.ts (9 tests) 4ms
+ ✓ components/intake/leftover-panel.test.ts (4 tests) 39ms
+ ✓ lib/charts/stock-history.test.ts (5 tests) 14ms
+ ✓ components/connections/google-data.test.ts (6 tests) 31ms
+ ✓ lib/blindspots/words.test.ts (4 tests) 14ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 16ms
+ ✓ lib/marketing/result.test.ts (4 tests) 3ms
+ ✓ components/nav/shortcuts-model.test.ts (6 tests) 3ms
+ ✓ components/ui/overlay.test.ts (10 tests) 5ms
+ ✓ components/entry/rough.test.ts (3 tests) 21ms
+ ✓ components/locale/words-fade.test.ts (6 tests) 5ms
+ ✓ lib/graphs/cash.test.ts (5 tests) 274ms
+ ✓ lib/marketing/ask.test.ts (4 tests) 87ms
+ ✓ components/competitors/headline.test.ts (2 tests) 12ms
+ ✓ components/simulate/words.test.ts (3 tests) 12ms
+ ✓ lib/phone/live-llm.test.ts (1 test) 2ms
+ ✓ components/chat/rows-draft.test.ts (2 tests) 25ms
+ ✓ lib/graphs/maths.test.ts (7 tests) 9ms
+ ✓ lib/mode/inputs.test.ts (7 tests) 3ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 11ms
+ ✓ lib/cash/cost-names.test.ts (3 tests) 7ms
+ ✓ lib/execution/earlier-consent.test.ts (2 tests) 3ms
+ ✓ lib/research/sell-to.test.ts (3 tests) 30ms
+ ✓ lib/core/confidence.test.ts (3 tests) 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/intake/language.test.ts > the deterministic intake in every language > shows the same profile in English to an English reader (the words are presentation)
+AssertionError: expected 'What is the name of the business?' not to be 'What is the name of the business?' // Object.is equality
+ ❯ lib/intake/language.test.ts:119:37
+    117|     expect(de.question?.id).toBe(en.question?.id);
+    118|     expect(en.question?.prompt).toBe("What is the name of the business…
+    119|     expect(de.question?.prompt).not.toBe(en.question?.prompt);
+       |                                     ^
+    120|   });
+    121|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  lib/intake/language.test.ts > the deterministic intake in every language > words an entity list's fields and options in the language
+AssertionError: expected 'Price' to be 'Prix' // Object.is equality
+
+Expected: "Prix"
+Received: "Price"
+
+ ❯ lib/intake/language.test.ts:128:27
+    126|     expect(state.question?.id).toBe("3.1");
+    127|     const price = state.question?.entity_fields?.find((f) => f.key ===…
+    128|     expect(price?.prompt).toBe(words.entity_schemas.offer?.fields.pric…
+       |                           ^
+    129|     // What its "i" says; a field with nothing to misread has none.
+    130|     expect(price?.help).toBe(words.entity_schemas.offer?.field_help?.p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 83 passed (84)
+      Tests  2 failed | 930 passed (932)
+   Start at  07:02:50
+   Duration  72.56s (transform 4.72s, setup 0ms, import 28.93s, tests 36.25s, environment 5ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/language.test.ts,title=lib/intake/language.test.ts > the deterministic intake in every language > shows the same profile in English to an English reader (the words are presentation),line=119,column=37::AssertionError: expected 'What is the name of the business?' not to be 'What is the name of the business?' // Object.is equality%0A ❯ lib/intake/language.test.ts:119:37%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/intake/language.test.ts,title=lib/intake/language.test.ts > the deterministic intake in every language > words an entity list's fields and options in the language,line=128,column=27::AssertionError: expected 'Price' to be 'Prix' // Object.is equality%0A%0AExpected: "Prix"%0AReceived: "Price"%0A%0A ❯ lib/intake/language.test.ts:128:27%0A%0A
