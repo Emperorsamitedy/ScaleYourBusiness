@@ -41,8 +41,6 @@ export const MAX_STATION: Readonly<Record<string, Station>> = {
   shopify_write: 3,
   // TASKS-TEDI 182: TikTok is told its owner saw each post and agreed, so only on that yes.
   tiktok_service: 3,
-  // TASKS-TEDI 190: an answer to somebody goes out only on the owner's yes to that answer.
-  service_inbox: 3,
 };
 
 export const RULES = {

@@ -59,27 +59,8 @@ Everything is under `https://api.zernio.com/v2`.
 | 13 | `DELETE /posts/{postId}` | stop a post ScaleX sent that is not live yet |
 | 14 | `GET /jobs/{jobId}` | how 11 and 12 ended |
 | 15 | `GET /accounts/{accountId}/publishing-limits?mediaType=video` | TikTok only: the account's name, and whether its owner turned comments, duets or stitches off |
-| 16 | `GET /accounts/{accountId}/health` | which areas were given, as Zernio has it stored |
-| 17 | `POST /accounts/{accountId}/health-checks` | the same, asked of the platform now |
-| 18 | `POST /accounts/{accountId}/external-posts/syncs` | fetch the account's newest posts now |
-| 19 | `GET /metrics/accounts` | followers by day |
-| 20 | `GET /metrics/insights` | the account's reach, views and who follows, in totals |
-| 21 | `GET /comments/posts` | which posts have comments |
-| 22 | `GET /comments` | one post's comments |
-| 23 | `POST /comments/{commentId}/replies` | an answer the owner approved; never sent twice |
-| 24 | `PATCH /comments/{commentId}` | `hidden`, and nothing else |
-| 25 | `DELETE /comments/{commentId}` | take back ScaleX's own reply |
-| 26 | `GET /conversations` | which conversations changed |
-| 27 | `GET /conversations/{conversationId}/messages` | one conversation |
-| 28 | `POST /messages` | an answer the owner approved; never sent twice |
-| 29 | `DELETE /conversations/{conversationId}` | erase Zernio's copy |
-| 30 | `DELETE /contacts/{contactId}` | erase the person there |
 
-Call 5 was never built, so the list in the code has 29. Call 10 also lists an
-account's posts made outside ScaleX. Comments and messages come in by webhook
-to `/api/social/inbound`, which is no call of ours.
-
-Left out on purpose: ads, reviews, managing webhooks, billing, editing a live
+Left out on purpose: messages, comments, ads, reviews, webhooks, editing a live
 post, Zernio's own retry call, and media upload (not needed while the media has
 a public link). Call 5 is dropped: Zernio's own Page picker is used, below.
 Calls 12 and 13 take only post ids ScaleX itself stored.
@@ -99,7 +80,7 @@ Calls 12 and 13 take only post ids ScaleX itself stored.
 | 402 also comes as `invalid_resource_state` (`details.paymentReason`), `account_deletion_scheduled` and `usage_limit_reached`. 412 `account_scope_missing` means the sign-in did not give what posting needs. 403 `account_not_enabled_for_posting` and `creator_account_read_only` are accounts it holds without posting to them | https://docs.zernio.com/v2/posts/create-post | true |
 | 429 `rate_limited`, with `Retry-After` in seconds on Zernio's own limits | https://docs.zernio.com/guides/v2-limits | true |
 | 60 requests a minute while the workspace has 0 to 2 accounts, 600 with 3 to 1,000, shared by all keys. With the test's two accounts the budget is 60 | https://docs.zernio.com/guides/v2-limits | true |
-| A key can be limited by turning areas off (`disabledResourceGroups`). Such a key starts `zrk_`, others `sk_`. ScaleX's calls need `accounts`, `publishing`, `analytics`, `engagement`, `messages` and `contacts`, and comments and messages answer 403 without the last three. The rest can be off (`ads`, `money`, `billing`, `webhooks`, `telephony`, `commerce`, `calendar`, `files`, `creator_campaigns`) | https://docs.zernio.com/multi-tenant#scoped-api-keys | true |
+| A key can be limited by turning areas off (`disabledResourceGroups`). Such a key starts `zrk_`, others `sk_`. ScaleX's calls need `accounts`, `publishing` and `analytics`; the rest can be off (`messages`, `engagement`, `ads`, `money`, `billing`, `contacts`, `webhooks`, `telephony`, `commerce`, `calendar`, `files`, `creator_campaigns`) | https://docs.zernio.com/multi-tenant#scoped-api-keys | true |
 | The key is shown once, when it is made, and has no end date unless one is set | https://docs.zernio.com/v2/api-keys/create-api-key | true |
 | Whether the dashboard's own key form offers those areas | — | false. The API call that makes a key does. If the form does not, the team can use an ordinary key; ScaleX's fixed list still holds |
 | One full key reaches every profile in the workspace, and `POST /posts` accepts any account the workspace holds. ScaleX must check the account belongs to this business's profile before each call | https://docs.zernio.com/multi-tenant | true |
@@ -125,12 +106,11 @@ Calls 12 and 13 take only post ids ScaleX itself stored.
   "platform": "instagram",
   "profileId": "<profile id>",
   "redirectUrl": "https://<scalex>/<return path>?<our signed state>",
-  "scopes": ["posting", "analytics", "comments", "messaging"]
+  "scopes": ["posting", "analytics"]
 }
 ```
 
-For a Facebook Page the same with `"platform": "facebook"`. TikTok is sent only the first two, `posting` and
-`analytics`, for now (`areasFor` in `lib/social/areas.ts`). The answer is 201:
+For a Facebook Page the same with `"platform": "facebook"`. The answer is 201:
 `{id, platform, profileId, status, accountIds, options, error, userProfile, createdAt, expiresAt, authUrl}`.
 Send the person to `authUrl`.
 
@@ -140,7 +120,7 @@ Send the person to `authUrl`.
 | `redirectUrl` is an absolute address, at most 2,000 characters. Without it the person ends on a Zernio page | https://docs.zernio.com/v2/connections/create-connection | true |
 | Whether the return address must be registered with Zernio first | — | false. No page says it must |
 | This call takes no `Idempotency-Key` (`x-idempotency: none`). A repeat makes another connection | https://zernio.com/openapi-v2.yaml | true |
-| `scopes` limits what is asked for. ScaleX asks for `posting`, `analytics`, `comments` and `messaging`; the first two are needed (TikTok: only those two, for now). Leave `scopes` out and Zernio asks for everything, messages and ads included, so ScaleX always sends it | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
+| `scopes` limits what is asked for. `posting` and `analytics` are what ScaleX needs. Leave `scopes` out and Zernio asks for everything, messages and ads included, so ScaleX always sends it | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
 | `posting` alone cannot read figures | https://docs.zernio.com/guides/connecting-accounts#scopes | true |
 | `status` is `awaiting_authorization`, `awaiting_selection`, `connected`, `failed` or `expired` | https://docs.zernio.com/v2/connections/get-connection | true |
 | It can answer `connected` at once with no `authUrl` (an account turned off earlier and turned on again). The code handles both | https://docs.zernio.com/v2/connections/create-connection | true |
@@ -170,14 +150,8 @@ Send the person to `authUrl`.
 | The address bar can be edited, so ScaleX reads `GET /connections/{connectionId}` and believes that: `status`, `accountIds`, `error` | https://docs.zernio.com/v2/connections/get-connection | true |
 | Some Instagram endings never return to ScaleX: a personal account whose owner stops at "switch to professional" stays on Instagram's page. ScaleX keeps the connect button there for a new try | https://docs.zernio.com/guides/connecting-accounts#if-it-fails | true |
 
-`missing_permissions` ends the sign-in only when it names `posting` or `analytics`. `comments` and `messaging` are asked for and
-may be refused: the account connects, what was refused is kept as `missing`, and "Give more access" offers it again. Ads are
-never asked for.
-
-A sign-in for more access renews the account's access at the service at once, also when ScaleX then refuses the answer. So
-after one that left out `posting` or `analytics` ScaleX keeps its own connection, says that posting may have stopped, and
-asks the platform what is left. What there was is said to still work only when that sign-in connected nothing, ended on
-another account, or gave all that posting needs.
+`missing_permissions` ends the connection only when it names `posting` or `analytics`. Comments, messaging and ads are not
+asked for, so refusing them refuses nothing.
 
 ### Choosing the Facebook Page
 
@@ -329,7 +303,7 @@ answer is never followed by a fresh key.
 | Fact | source | verified |
 | --- | --- | --- |
 | `GET /metrics/posts?postId=<up to 100 ids, comma separated>`. Row: `postId`, `accountId`, `platform`, `platformPostId`, `platformPostUrl`, `publishedAt`, `lastSyncedAt`, `syncStatus`, `syncError`, `metrics` | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
-| The same call can also list posts made outside Zernio. The daily reading of the account uses that (F9); the figures of ScaleX's own posts always name their post ids | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
+| The same call can also list posts made outside Zernio. ScaleX always names its own post ids | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
 | Ids it doesn't know come in `meta.missingIds` | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
 | `null` in `metrics` means not reported, never zero | https://docs.zernio.com/v2/metrics/get-post-metrics | true |
 | `syncStatus` is `synced`, `pending` or `unavailable`. On `unavailable` any number shown is the last one read; its date is `lastSyncedAt`, which ScaleX stores as the time of the figure | https://docs.zernio.com/multi-tenant/analytics | true |
@@ -459,127 +433,6 @@ The create call says `contentPreviewConfirmed` and `expressConsentGiven`, so bot
 | `views`, `likes`, `comments` and `shares` are always there. ScaleX keeps the views, and the other three added up, as its own TikTok sign-in does | https://docs.zernio.com/platforms/tiktok/analytics | true |
 | Reach, saves and watch time come 24 to 48 hours after publishing and read 0 until then. ScaleX doesn't store them, so a 0 nobody measured never counts | https://docs.zernio.com/platforms/tiktok/analytics | true |
 
-## Reading the account, comments and messages (TASKS-TEDI 189 to 191)
-
-Read 2027-01-01, the `.md` form of each page. Nothing here was seen with a real
-account. ScaleX asks for four areas, `posting`, `analytics`, `comments` and
-`messaging`, and never for ads. The first two are needed; the other two can be
-refused and the connection still works. On TikTok only the first two are asked
-for, until an account from the EU on a team test store has given comments (F5,
-F5a): `areasFor` in `lib/social/areas.ts` is the only place that says so.
-
-What was really given is read from the service every day and kept in
-`social_accounts.areas`. Right after a sign-in that column holds what was asked
-for and not refused, with `areas_read_at` empty: the account row itself says only
-what was asked (F7). `areas_read_at` is set once the health answer named every
-part that stands as given, and "Highest access given" on Connected platforms is
-said only from then on.
-
-### Permissions and connection health
-
-| # | Fact | source (docs.zernio.com) | verified |
-| --- | --- | --- | --- |
-| F1 | Areas: `posting, analytics, comments, messaging, ads`, plus `comments_read`, `messaging_read`, and Facebook's `portfolio`. Leaving `scopes` out asks for everything, ads too | guides/connecting-accounts | true |
-| F2 | On Instagram, Facebook and TikTok a `_read` area shows the person the same permission as its full area. Zernio itself refuses the writes (403 `account_read_only`) | guides/connecting-accounts#read-only | true |
-| F3 | Adding an area = connecting again with `reconnectAccountId`. The account keeps its id. Areas the person refused come back on the redirect as `missing_permissions` | guides/connecting-accounts | true |
-| F4 | `GET .../health` gives the state Zernio has stored: `scopeAreas`, each area `granted`, `missing` or `not_requested`; the whole field is null when unknown. A missing comments or messaging area leaves `status` as it was and adds an `issues` entry. `POST .../health-checks` asks the platform now; the page describes the live token check for Facebook, Instagram and Threads, not for TikTok | v2/accounts/get-account-health, v2/accounts/create-account-health-check | true |
-| F5 | TikTok: an authorization that leaves out something required ends in `missing_tiktok_permissions` and changes nothing | platforms/tiktok, platforms/tiktok/reference | true |
-| F5a | A TikTok account from the EU can give comments or messaging at all when it first signs in | none | false |
-| F6 | Instagram through Instagram Login has no ads, no mentions, and can't like comments | platforms/instagram | true |
-| F7 | `requestedScopeAreas` on the account row says what was asked; null = everything | v2/accounts/list-accounts | true |
-| F8 | Which exact Meta permission each of comments and messaging asks for | none | false |
-
-### Figures and past posts
-
-| # | Fact | source (docs.zernio.com) | verified |
-| --- | --- | --- | --- |
-| F9 | `GET /metrics/posts`: by `accountId`, `origin=zernio\|external\|all`, `fromDate`/`toDate` of at most 366 days, `limit` 1 to 100, `cursor`, `include=post`. `postId` is null on a post made outside Zernio; `externalPostId` names it. Null = not reported | v2/metrics/get-post-metrics | true |
-| F10 | History reaches back up to 365 days; a busy account's import may hold fewer | products/analytics | true |
-| F11 | Zernio rereads each account about every 90 minutes: posts under 7 days each time, older at most daily, over 30 days every 2 to 3 days, over 90 days weekly | products/analytics | true |
-| F12 | `POST /accounts/{id}/external-posts/syncs` fetches the newest posts now: key required, answers a job | v2/external-posts/create-external-posts-sync | true |
-| F13 | Per post. Instagram: reach, views, likes, comments, shares, saves. Facebook: reach, views, likes, comments, shares, clicks. TikTok: views, likes, comments, shares, and through its Business app saves, reach and watch time, which stay 0 for 24 to 48 hours | platforms/*/analytics | true |
-| F14 | `GET /metrics/accounts` with `metrics=followers`, `granularity=day`: one value a day, from Zernio's own daily snapshots, so the line starts on the day of connecting | v2/metrics/get-account-metrics | true |
-| F15 | `GET /metrics/insights` asks the platform live: 120 calls an hour per account and kind | v2/metrics/get-insights-metrics, guides/rate-limits | true |
-| F16 | By day: Instagram only `reach`. Facebook Page media views, reach, engagements. TikTok `video_views, likes, comments, shares, profile_views`, newest day yesterday, settling 24 to 48 hours | platforms/*/analytics | true |
-| F17 | Window: Instagram 90 days (30 through Facebook Login), Facebook 89. Too long answers 422 and names the limit | platforms/*/analytics | true |
-| F18 | Who follows, totals only. Instagram and TikTok from 100 followers up (fewer answers 400); a Page by country and city | platforms/*/analytics | true |
-| F19 | A Page's reach over several days is a sum of daily people, so the same person counts more than once | platforms/facebook/analytics | true |
-| F20 | No account-wide reach on TikTok | platforms/tiktok/analytics | true |
-| F21 | Links to pictures and covers expire | platforms/instagram/analytics | true |
-
-### Comments
-
-| # | Fact | source (docs.zernio.com) | verified |
-| --- | --- | --- | --- |
-| F22 | `GET /comments/posts` lists posts with comments (`minComments`, `sort`, `cursor`; TikTok has one page only). `GET /comments?accountId&postId` lists one post's. Both may be up to 10 minutes old (`meta.lastUpdated` says how old) and together share 1,800 calls an hour for the whole Zernio team | products/comments, v2/comments/list-commented-posts, v2/comments/list-post-comments, guides/rate-limits | true |
-| F22a | What `since` does on `GET /comments/posts` | none | false |
-| F22b | Facebook lists the oldest top comments first and its `commentCount` counts only top comments. Replies come along up to 10 (Facebook) or 3 (TikTok) a comment; `repliesHasMore` says there are more, read with `parentCommentId` | v2/comments/list-post-comments, products/comments | true |
-| F23 | The docs say to use the `comment.received` webhook, not repeated reading | products/comments | true |
-| F24 | A comment's id is `{accountId}:{platformPostId}:{platformCommentId}` and must be URL-encoded in a path. The row also says `canReply`, `canHide`, `canDelete`, `isHidden`, `from.isOwner`. `from.id`, `from.name` and `from.username` can each be missing | v2/comments/list-post-comments, webhooks/inbox/comment-received | true |
-| F25 | `POST /comments/{id}/replies` `{text}`: key required, free | v2/comments/create-comment-reply | true |
-| F26 | `PATCH /comments/{id}` `{hidden:true\|false}` works on all three. The writer still sees a hidden comment | v2/comments/update-comment, platforms/*/inbox | true |
-| F26a | On Facebook the writer's friends still see a hidden comment too; everyone else doesn't. Said before the press and in the proposal, for Facebook only. What the writer's friends see on Instagram and TikTok no page says, so the screen names the writer alone there | Facebook's own help: https://www.messenger.com/help/297845860255949 | true |
-| F27 | `DELETE /comments/{id}`: Instagram and Facebook anyone's on your post; TikTok only your own | v2/comments/delete-comment | true |
-| F28 | TikTok hides some comments by itself and can refuse to show them again | platforms/tiktok/inbox | true |
-| F29 | Instagram leaves out comments from restricted people, and a comment deleted in the app isn't reported | platforms/instagram/inbox | true |
-| F30 | The longest comment reply each platform takes | none | false |
-
-### Messages
-
-| # | Fact | source (docs.zernio.com) | verified |
-| --- | --- | --- | --- |
-| F31 | `GET /conversations?accountId&updatedSince=` gives what changed; `sync.nextUpdatedSince` is the next starting point; `meta.failedAccounts` names an account it couldn't read | v2/conversations/list-conversations | true |
-| F32 | After connecting, Zernio copies older Instagram and Facebook messages in the background (up to 500 conversations) and sends no webhook for them | multi-tenant/inbox | true |
-| F33 | `POST /messages` `{conversationId, message}`: key required. 200 = taken. Zernio never retries a send; after a 5xx it may or may not have gone. A key is remembered for 24 hours, and most 5xx answers release it, so the same key is no protection after one | v2/conversations/send-message, guides/idempotency | true |
-| F33a | The messages of a conversation and its deletion take `accountId`; a conversation of another account then answers 404. A send given only `conversationId` takes the account from the conversation. Deleting a contact takes only the contact's id; a contact belongs to one profile | v2/conversations/list-conversation-messages, v2/conversations/delete-conversation, v2/conversations/send-message, v2/contacts/delete-contact | true |
-| F34 | Instagram and Facebook: 24 hours after the person's last message. `HUMAN_AGENT` stretches it to 7 days only for replies a person typed | platforms/instagram/inbox, platforms/facebook/inbox | true |
-| F35 | TikTok: up to 10 messages within 48 hours of the person's last one | platforms/tiktok/inbox | true |
-| F36 | TikTok messages need a Business account with Advanced Access or a verified one, signed up outside the EEA, Switzerland and the UK | platforms/tiktok/inbox | true |
-| F37 | No app can start a conversation on any of the three | platforms/*/inbox | true |
-| F38 | Longest text: Instagram 1,000 characters, TikTok 6,000. Facebook: not stated | platforms/*/inbox | true / false for Facebook |
-| F39 | Instagram: the owner must have "Allow access to messages" on in the app. Message requests can't be listed | platforms/instagram/inbox | true |
-| F40 | The error code of a send after the window has closed | none | false |
-| F41 | Mentions: 7 days back; Instagram only through Facebook Login; not TikTok | v2/mentions/list-mentions | true |
-
-### Webhooks, limits, price, erasing
-
-| # | Fact | source (docs.zernio.com) | verified |
-| --- | --- | --- | --- |
-| F42 | Signed as Standard Webhooks: `webhook-id`, `webhook-timestamp`, `webhook-signature`, HMAC-SHA256 of `id.timestamp.body`, secret `whsec_...`, 5 minutes | webhooks | true |
-| F43 | Any 2xx within 5 seconds counts. 7 tries over about 51 hours; a 4xx other than 408 and 429 ends it at once; the same event can come twice; off after 3 days and 20 failures; can be sent again for 30 days | webhooks | true |
-| F44 | Where the account's id stands depends on the type (table in B2). `data.profile.externalId` is ScaleX's own account id (ScaleX sets it) and can be absent | webhooks, webhooks/inbox/*, webhooks/accounts/* | true |
-| F44a | A body over 10,000 characters arrives shortened with `dataTruncated:true` at the top: ids only, no words | webhooks | true |
-| F44b | Message events also carry `data.conversation.participantId` and `contactId`. `sentVia:"api"` marks a message sent through the API. `data.metadata.standby:true` means another app holds the conversation. `message.deleted` still carries the words | webhooks/inbox/* | true |
-| F45 | A test delivery carries `test:true` only for message and post events; for every other type it is an event called `webhook.test` | v2/webhooks/create-webhook-test | true |
-| F46 | 60 calls a minute while Zernio has up to 2 accounts, 600 from the third. Too many: 429 with `Retry-After` | guides/rate-limits | true |
-| F47 | 2 accounts free, then $6 each for the 3rd to 10th, $3 each to 100, $1 beyond. Figures and inbox are included. 10,000 outgoing messages a month free, then $1 per 10,000; comments, hides and reads are free. Without a card the 10,001st is refused (403 `message_allowance_exceeded`) | pricing | true |
-| F48 | A limited key needs the groups `engagement`, `messages` and `contacts` on, and a key can't be changed after it is made | guides (API keys) | true |
-| F49 | `DELETE /conversations/{id}` and `DELETE /contacts/{id}` erase Zernio's copy, not the platform's. While the older messages are still being copied in (F32), a deleted Instagram or Facebook conversation can come back. Comments have no such call and no fixed date | v2/conversations/delete-conversation, v2/contacts/delete-contact, security | true |
-| F50 | `contentRetention:"none"` on a profile: Zernio keeps no words, names or pictures, and webhooks are then the only copy | security/zero-content-retention | true |
-
-### What can be done where
-
-| | Instagram | Facebook Page | TikTok |
-| --- | --- | --- | --- |
-| Past posts with figures | up to 365 days | up to 365 days | up to 365 days |
-| Followers by day | from the day of connecting | from the day of connecting | from the day of connecting |
-| Account reach by day | yes | yes | no; video views and profile visits |
-| Read and answer comments, hide them | yes, not from restricted people | yes | the service can; not asked for yet |
-| Read messages | with "Allow access to messages" on | yes | never in the EEA, Switzerland or the UK (F36) |
-| Answer a message | within 24 hours | within 24 hours | within 48 hours |
-| Write to someone first | not possible | not possible | not possible |
-
-Left out on purpose: deleting somebody's comment (hiding can be undone), likes,
-pins, a private reply to a comment, mentions, blocking, and `HUMAN_AGENT`.
-
-### Once, and never to the wrong business
-
-One key serves every business, so each call names the account and an answer
-that names another is thrown away. A send and a comment reply are never tried
-again when no answer came (F33): the thread is read instead, and the owner is
-told it may have gone. Comment reads share 1,800 calls an hour over every
-business (F22); /ops shows how many went.
-
 ## Costs
 
 | Fact | source | verified |
@@ -615,7 +468,7 @@ business (F22); /ops shows how many went.
 9. Whether taking down covers a Facebook Reel.
 10. A test mode for Instagram and Facebook: none found.
 11. Whether Meta's tokens are encrypted when stored.
-12. Whether the dashboard's key form can limit a key to the areas ScaleX needs.
+12. Whether the dashboard's key form can limit a key to the three areas ScaleX needs.
 13. The address of TikTok's sign-in page.
 
 Number 13 is settled by the first real TikTok sign-in. Numbers 1, 2 and 3 are settled by the first real sign-in, 4 to 7 by the first

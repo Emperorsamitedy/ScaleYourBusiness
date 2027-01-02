@@ -40,7 +40,6 @@ import {
   numberKeyIndex,
   provenanceLines,
   sourceWord,
-  justNear,
 } from "./record";
 import { EN_TR } from "./words";
 
@@ -692,25 +691,5 @@ describe("a question's place in the bank", () => {
     expect(bankId({ id: "2.1" })).toBe("2.1");
     const row_field = { question_id: "2.1", field: "price" };
     expect(bankId({ id: "offers.x.price", row_field })).toBe("2.1");
-  });
-});
-
-describe("what the answer just given is closest to (data-model §3.4)", () => {
-  const near = (basis: "nearest" | "confirmed") => ({
-    ...{ key: "k", words: "dog grooming", codes: ["salon"], text: "Salon", basis },
-  });
-  const before = [fact({ recorded_at: "2026-10-17 10:00:00+00" })];
-  const now = (over: Partial<RecordFact>) => [
-    fact({ recorded_at: "2026-10-17 10:05:00+00", can_change: true, ...over }),
-    ...before,
-  ];
-  it("is said of a new answer that ScaleX placed", () => {
-    expect(justNear(before, now({ nearest: near("nearest") }))).toEqual([near("nearest")]);
-  });
-  it("is not said of an older answer, a confirmed one, or one with nothing near", () => {
-    const old = fact({ nearest: near("nearest"), can_change: true });
-    expect(justNear(before, [old])).toEqual([]);
-    expect(justNear(before, now({ nearest: near("confirmed") }))).toEqual([]);
-    expect(justNear(before, now({}))).toEqual([]);
   });
 });

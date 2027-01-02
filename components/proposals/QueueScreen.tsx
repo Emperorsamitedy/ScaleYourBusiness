@@ -32,7 +32,6 @@
 // box, per-line INCLUDED toggles and forecast track record have no data
 // behind them yet, so they are not drawn.
 
-import { rulesQuoted } from "../../lib/proposals/rules-to-weigh";
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
@@ -913,7 +912,7 @@ export function QueueScreen() {
 
   /** What the owner must weigh before answering: never folded away. */
   const cautions = (p: Proposal) => {
-    const rules = rulesQuoted(p.action);
+    const manual = p.action.detail?.manual_limits ?? [];
     return (
       <>
         {disagreementsOf(p).map((d) => (
@@ -924,7 +923,14 @@ export function QueueScreen() {
             {d.message}
           </p>
         ))}
-        {rules && <p className="q-manual">{t("evidence.manual", { limits: rules })}</p>}
+        {manual.length > 0 && (
+          <p className="q-manual">
+            {t("evidence.manual", {
+              // The sentence closes after the quotation: the limit's own full stop would double it.
+              limits: manual.map((l) => l.trim().replace(/[.。]$/, "")).join("” · “"),
+            })}
+          </p>
+        )}
       </>
     );
   };

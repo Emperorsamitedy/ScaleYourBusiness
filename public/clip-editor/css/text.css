@@ -1,0 +1,296 @@
+/* Words, captions, shapes and movements. Everything sits under .txp (left panels) or .txs (settings). */
+.txp .top {
+  padding: 10px 12px 0;
+}
+.txp .cards {
+  grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+}
+.txp.txbig .cards,
+.txp.capp .cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 7px;
+}
+.txp.txbig .face,
+.txp.capp .face {
+  height: 62px;
+}
+.txp.txbig .card {
+  contain-intrinsic-size: 84px 88px;
+}
+.txp.txbig .nm small,
+.txp.capp .nm small {
+  display: none;
+}
+.txp.txbig .nm,
+.txp.capp .nm {
+  padding-right: 16px;
+  line-height: 1.25;
+  white-space: normal;
+}
+.txp .nm,
+.txs .nm {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.txp .nm small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.txp textarea,
+.txs textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: var(--deep);
+  border: 0;
+  border-radius: 4px;
+  padding: 7px 9px;
+  line-height: 1.4;
+  min-height: 28px;
+}
+.capp .fold > textarea {
+  width: calc(100% - 24px);
+  margin: 2px 12px 6px;
+}
+.txs > textarea {
+  width: calc(100% - 24px);
+  margin: 2px 12px 6px;
+  font-size: 14px;
+}
+.txs .sl textarea {
+  padding: 5px 7px;
+}
+.txs .kr:has(textarea) {
+  padding-block: 3px;
+}
+.caplist {
+  max-height: 236px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #35503f transparent;
+  margin-bottom: 6px;
+}
+.caplist li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  align-items: center;
+  padding: 0 8px 0 4px;
+  min-height: 30px;
+}
+.caplist .t {
+  background: none;
+  padding: 4px 8px;
+  color: var(--dim);
+  text-align: right;
+  font-size: 12px;
+}
+.caplist .t:hover {
+  color: var(--ink);
+}
+.caplist input {
+  background: none !important;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+.caplist input:hover,
+.caplist input:focus {
+  background: var(--deep) !important;
+}
+.caplist .on {
+  background: #20362a;
+}
+.txs .fonts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+  padding: 3px 12px 8px;
+}
+.txs .fonts button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  padding: 5px 1px 4px;
+  min-width: 0;
+  height: 48px;
+  background: #0c1610;
+}
+.txs .fonts button > span {
+  line-height: 22px;
+  height: 22px;
+  font-size: 17px;
+}
+.txs .fonts small {
+  font-size: 11px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.txs .fonts .tog[aria-pressed="true"] {
+  background: var(--ink);
+}
+.txs .fonts .tog[aria-pressed="true"] small {
+  color: #35503f;
+}
+.txs .sw {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 3px;
+  padding: 3px 12px 6px;
+}
+.txs .sw button {
+  background: var(--c);
+  height: 20px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.txs .sw [aria-pressed="true"] {
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+.txs .cks {
+  display: flex;
+  flex-wrap: wrap;
+}
+.txs .ln + .ln {
+  border-top: 1px solid #213229;
+}
+.txs .ln > b {
+  display: block;
+  padding: 7px 12px 1px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.txs .seg button {
+  padding: 4px 8px;
+  min-height: 26px;
+  display: grid;
+  place-items: center;
+}
+.txs .kinds {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 3px 12px 7px;
+}
+.txs .kinds button {
+  padding: 4px 2px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.txs .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 2px 12px 7px;
+  max-height: 140px;
+  overflow: auto;
+}
+.txs .chips button {
+  padding: 3px 7px;
+  min-height: 25px;
+}
+.txs .chips .now {
+  box-shadow: inset 0 -2px 0 var(--hit);
+}
+.txs .keepit {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.txs .mvt {
+  margin-bottom: 6px;
+}
+.txs .mvt button {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 3px 6px;
+  line-height: 1.2;
+}
+.txs .mvt small {
+  display: block;
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.txs .mv {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 5px;
+  padding: 2px 12px 6px;
+  max-height: 268px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #35503f transparent;
+}
+.txs .mv .face {
+  height: 52px;
+}
+.txs .mv .nm {
+  font-size: 11px;
+  font-weight: 500;
+}
+.txs .mv .card {
+  contain-intrinsic-size: 66px 64px;
+}
+.txs .mv .no .face {
+  color: var(--dim);
+  font-size: 12px;
+}
+.txfr {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+.txfr label {
+  display: grid;
+  gap: 3px;
+}
+.txfr input {
+  background: var(--deep) !important;
+  height: 34px !important;
+}
+.txfr .go {
+  justify-self: start;
+  height: 34px;
+}
+@media (max-width: 700px) {
+  .txs .sw button {
+    height: 28px;
+  }
+  .txs .fonts button {
+    height: 54px;
+  }
+  .txs .chips button,
+  .txs .kinds button,
+  .txs .seg button {
+    min-height: 36px;
+  }
+  .caplist li {
+    min-height: 40px;
+  }
+  .txs .mv {
+    max-height: 300px;
+  }
+  .txs textarea,
+  .txp textarea,
+  .caplist input {
+    font-size: 16px;
+  }
+}
+
+.txp .nm {
+  white-space: normal;
+  padding-right: 14px;
+  line-height: 1.25;
+}

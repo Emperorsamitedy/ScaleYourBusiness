@@ -270,19 +270,6 @@ describe("P3-41 — proposing trials", () => {
     expect(again.skipped.some((x) => x.reason === "already proposed this month")).toBe(true);
   });
 
-  it("carries a limit of the owner's that code can't check, in their words", async () => {
-    const s = await bar(fridayBusy);
-    await recordDayZero(s.profile_id, crypto.randomUUID());
-    await put(s.profile_id, "goals.owner_boundaries", "never wake the neighbours");
-    const limits = [{ code: "other", quote: "never wake the neighbours" }];
-    const out = await proposeHoursTrials(s.profile_id, {
-      limitLlm: async () => ({ text: JSON.stringify({ limits }), calls: [] }),
-    });
-    const rules = (p: (typeof out.created)[number] | undefined) =>
-      (p?.action as { detail: { manual_limits: string[] } }).detail.manual_limits;
-    expect(rules(out.created[0])).toEqual(["never wake the neighbours"]);
-  });
-
   it("nothing is proposed before care starts or while watching (rule 15)", async () => {
     const s = await bar(fridayBusy);
     expect((await proposeHoursTrials(s.profile_id)).skipped[0]?.reason).toContain("not in care");

@@ -82,16 +82,6 @@ describe("moneyPins", () => {
     expect(pins[0]!.at).toBeCloseTo(1 + 2 / 7);
   });
 
-  it("puts no day on a cost counted week by week, and keeps the day's other bills", () => {
-    const f = base([
-      week("2026-11-24", 1, 2, [
-        { amount_minor: 6_000, on: "2026-11-24", cadence: "weekly" },
-        { amount_minor: 145_000, on: "2026-12-01", cadence: "monthly" },
-      ]),
-    ]);
-    expect(moneyPins(f, 8).map((p) => [p.on, p.amount_minor])).toEqual([["2026-12-01", 145_000]]);
-  });
-
   it("leaves out the bills of weeks not drawn", () => {
     const f = base([
       week("2026-11-23", 1),
