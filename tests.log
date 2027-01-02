@@ -1,0 +1,315 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/content/chk194.test.ts > P3-52 — the upload grant (production: straight to Blob) > grants one server-chosen pathname for the owner's shot list, typed and capped
+{"event":"execution_connected","account_id":"408c447b-d3f3-441d-bb88-3f3453611681","provider":"meta_publish","connection_id":"b180be55-bc8c-40ca-897e-a3f787c9117a"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — the upload grant (production: straight to Blob) > grants one server-chosen pathname for the owner's shot list, typed and capped
+{"event":"execution_connected","account_id":"2ac55267-c236-4c95-ae6b-c85135796273","provider":"meta_publish","connection_id":"932cd8af-c840-4bb2-adfc-7e247568ff6b"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — the upload grant (production: straight to Blob) > stops at the clip count
+{"event":"execution_connected","account_id":"988428a0-42ed-4064-bbb5-552b6485edb3","provider":"meta_publish","connection_id":"8c89cda8-fa3c-4116-9b82-070080461b49"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — the upload grant (production: straight to Blob) > believes an upload only from the store's own answer
+{"event":"execution_connected","account_id":"6fc1002a-81a8-4347-b84d-e89b1174c032","provider":"meta_publish","connection_id":"a6df9448-5a52-482b-8fc1-ee6e8028f8a0"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — through the route, to the local store (development) > refuses bytes that aren't video, whatever the name, and keeps the rest
+{"event":"execution_connected","account_id":"26130494-add0-4f2b-a57a-3d0fc4d5adab","provider":"meta_publish","connection_id":"bb0a000e-67f5-48d9-a931-e681b2556dfb"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — through the route, to the local store (development) > a cut needs clips and a caption, and only one runs at a time
+{"event":"execution_connected","account_id":"b07240a6-b195-4104-a258-86459e614d85","provider":"meta_publish","connection_id":"8f3e3f89-a7fc-4e35-be5c-982a8b67802d"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — through the route, to the local store (development) > without FFmpeg the cut waits — no attempt spent, the sentence says why
+{"event":"execution_connected","account_id":"5e951386-01b5-40ae-a453-00b6898cab32","provider":"meta_publish","connection_id":"bb6b7038-6dd1-4b35-bca5-f5426450be64"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — through the route, to the local store (development) > without FFmpeg the cut waits — no attempt spent, the sentence says why
+{"event":"footage_render_waiting","account_id":"5e951386-01b5-40ae-a453-00b6898cab32","render_id":"d4d01be0-7b48-4fdc-8762-cbe835b2400f"}
+
+stdout | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an ffconcat list named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"6906b1dc-7ffe-46aa-8e9e-5f608f7fb79c","provider":"meta_publish","connection_id":"6261dc5c-3576-49c1-9715-5978d3c60465"}
+
+stderr | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an ffconcat list named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"6906b1dc-7ffe-46aa-8e9e-5f608f7fb79c","render_id":"e7de7129-ba8e-40f6-8af3-71217d6e2fa2","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an HLS playlist named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"6398e853-f83a-483c-af41-141f62ddbc41","provider":"meta_publish","connection_id":"aa911c02-35ee-45b5-954c-73fbf7913ef5"}
+
+stderr | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an HLS playlist named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"6398e853-f83a-483c-af41-141f62ddbc41","render_id":"ce8e9a12-874a-4f44-9987-d178e27d761f","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > a web page named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"61cd3d7d-eb2c-4a92-9764-fd4c43284cfb","provider":"meta_publish","connection_id":"71c0785a-66d5-459a-93cc-e00036016e3a"}
+
+stderr | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > a web page named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"61cd3d7d-eb2c-4a92-9764-fd4c43284cfb","render_id":"a27c1fda-8dba-4b3b-ab6f-7dafe18bed2a","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an almost empty file named .mov fails by name, without retrying
+{"event":"execution_connected","account_id":"14776009-1813-4e57-979b-f26d98db8525","provider":"meta_publish","connection_id":"bd03e1f6-cd30-43a0-9933-fc285ffc9574"}
+
+stderr | lib/content/chk194.test.ts > A clip is looked at before FFmpeg opens it > an almost empty file named .mov fails by name, without retrying
+{"event":"footage_render_failed","account_id":"14776009-1813-4e57-979b-f26d98db8525","render_id":"6e178485-42f1-4d7b-99cb-c6293345586d","attempt":1,"final":true,"error_name":"EditError","error_message":"\"IMG_7.mov\" isn't an MP4 or MOV video, whatever its name says"}
+
+stdout | lib/content/chk194.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"execution_connected","account_id":"cb7836b2-0546-4563-907a-543c03d005c1","provider":"meta_publish","connection_id":"496ec53f-f98a-45d5-a479-fb6dfd6227ce"}
+
+stdout | lib/content/chk194.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"content_media_attached","profile_id":"93158bc4-c514-47eb-8365-dda78d42828c","item_id":"748ff671-0ee2-4c21-96df-8be1c53b2fad","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"content_media_placed","profile_id":"93158bc4-c514-47eb-8365-dda78d42828c","item_id":"748ff671-0ee2-4c21-96df-8be1c53b2fad","source_item_id":"853c5fcc-86f7-472a-831f-825c499c974a","origin":"generated_video","created":true}
+
+stdout | lib/content/chk194.test.ts > D110 — the hook survives into the cut > with nothing typed, the brief's own line is what gets burned in and its caption goes under it
+{"event":"execution_connected","account_id":"b54b642b-fb3d-4866-a030-ab208b7c5316","provider":"meta_publish","connection_id":"bd0e41dc-2a06-44d5-9261-fe7d687aa5b6"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released
+{"event":"execution_connected","account_id":"fcfc2c34-d817-45d2-bd9d-6a3233182942","provider":"meta_publish","connection_id":"a11fed5b-7850-4248-9895-2107afa6d505"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > says so when AI made a clip: by the clip's own mark, or because the person said it
+{"event":"execution_connected","account_id":"4c90e44d-1d75-4e72-9c20-cf2e794d4f78","provider":"meta_publish","connection_id":"9f5bb8f9-a740-488c-a21c-a614ad2936e8"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > the place, phone, date and owner in a clip reach neither the video, the records nor the log
+{"event":"execution_connected","account_id":"4f8c5f2c-b5ed-4228-ab44-f2d8c89c32e0","provider":"meta_publish","connection_id":"4015b373-5eec-4815-ba02-73debb51532b"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+{"event":"execution_connected","account_id":"9fcf6c67-56d0-41af-a954-6719796300de","provider":"meta_publish","connection_id":"7ca03448-e0b8-49b3-9702-451282e45685"}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+{"event":"content_media_attached","profile_id":"098a3101-9104-4313-9a8f-f97a20b265fc","item_id":"76f39ffe-ca29-400f-ab9d-80bfce129847","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+{"event":"content_media_placed","profile_id":"098a3101-9104-4313-9a8f-f97a20b265fc","item_id":"76f39ffe-ca29-400f-ab9d-80bfce129847","source_item_id":"b79f0aff-f5e6-4297-a737-1dbb10c863b1","origin":"footage","created":true}
+
+stdout | lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+{"event":"footage_rendered","account_id":"9fcf6c67-56d0-41af-a954-6719796300de","render_id":"ca2cd135-b720-428d-ba0e-d0ef1d72e320","item_id":"76f39ffe-ca29-400f-ab9d-80bfce129847","duration_ms":1,"bytes":13,"output_s":3,"segments":1}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"execution_connected","account_id":"52dda9ac-61e2-46b7-bc89-3c446af218a5","provider":"meta_publish","connection_id":"29e9f3a6-466a-445c-829d-9d71f4ec9710"}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_attached","profile_id":"f7696e28-014f-4b47-acf4-6d7d1b8bf985","item_id":"67f322c8-a4b3-415a-8309-be503a49c575","store":"memory","content_type":"image/jpeg","bytes":9}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_placed","profile_id":"f7696e28-014f-4b47-acf4-6d7d1b8bf985","item_id":"67f322c8-a4b3-415a-8309-be503a49c575","source_item_id":"8f5a3534-95a7-444b-9bbd-1d65201c8ed1","origin":"generated_image","created":true}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_attached","profile_id":"f7696e28-014f-4b47-acf4-6d7d1b8bf985","item_id":"e37db284-2be9-4f5c-918b-cb8cc4a392e4","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > an approved generated version is never published once footage for it exists
+{"event":"content_media_placed","profile_id":"f7696e28-014f-4b47-acf4-6d7d1b8bf985","item_id":"e37db284-2be9-4f5c-918b-cb8cc4a392e4","source_item_id":"8f5a3534-95a7-444b-9bbd-1d65201c8ed1","origin":"footage","created":true}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"execution_connected","account_id":"3bdce45b-01b3-4808-9dc9-66a5907fc867","provider":"meta_publish","connection_id":"e5adf064-6db9-402e-8e5c-c90ba781f2fa"}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_attached","profile_id":"30f780b7-420a-4a08-8e83-c9a676bea455","item_id":"af3ce484-9456-4264-a353-b2b00916c42a","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_placed","profile_id":"30f780b7-420a-4a08-8e83-c9a676bea455","item_id":"af3ce484-9456-4264-a353-b2b00916c42a","source_item_id":"2fcf3803-f2c2-41a3-ab78-7725aba87ad7","origin":"generated_image","created":true}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_attached","profile_id":"30f780b7-420a-4a08-8e83-c9a676bea455","item_id":"af3ce484-9456-4264-a353-b2b00916c42a","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > Session K — real footage wins > footage replaces generated media IN PLACE on a draft, and the label stops saying generated
+{"event":"content_media_placed","profile_id":"30f780b7-420a-4a08-8e83-c9a676bea455","item_id":"af3ce484-9456-4264-a353-b2b00916c42a","source_item_id":"2fcf3803-f2c2-41a3-ab78-7725aba87ad7","origin":"footage","created":false}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi false
+{"event":"execution_connected","account_id":"db5c4ed0-c55c-41e2-8c4d-35b804ed546d","provider":"meta_publish","connection_id":"bccc2cb4-35e8-4118-bf01-aa70377a14c6"}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi false
+{"event":"content_media_attached","profile_id":"f55b8975-5b70-4941-9d66-c9badf285ec8","item_id":"0933a349-eb52-4ae3-8779-87fde8bfb9ee","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi false
+{"event":"content_media_placed","profile_id":"f55b8975-5b70-4941-9d66-c9badf285ec8","item_id":"0933a349-eb52-4ae3-8779-87fde8bfb9ee","source_item_id":"470fc55a-f86e-420c-9d7f-bb0de07e6ebb","origin":"footage","created":true}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi false
+{"event":"footage_rendered","account_id":"db5c4ed0-c55c-41e2-8c4d-35b804ed546d","render_id":"2f799348-0c94-40f6-9aeb-6d97b24fc73a","item_id":"0933a349-eb52-4ae3-8779-87fde8bfb9ee","duration_ms":1,"bytes":13,"output_s":3,"segments":1}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+{"event":"execution_connected","account_id":"52c05b39-3c55-462a-a1ac-c31bc1085c55","provider":"meta_publish","connection_id":"862acd1c-3cc6-4d05-8c27-07f694fee3fb"}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+{"event":"content_media_attached","profile_id":"c8ffe1b0-ca7f-44f9-8c97-49556caefcd1","item_id":"2a993300-4f36-4fc3-a288-79053afb30e8","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+{"event":"content_media_placed","profile_id":"c8ffe1b0-ca7f-44f9-8c97-49556caefcd1","item_id":"2a993300-4f36-4fc3-a288-79053afb30e8","source_item_id":"53dda86a-61e4-4cf4-bfe2-6eb9cebc82da","origin":"edited_ai","created":true}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+{"event":"footage_rendered","account_id":"52c05b39-3c55-462a-a1ac-c31bc1085c55","render_id":"d70c9021-1c21-4717-8743-517178ba6ece","item_id":"2a993300-4f36-4fc3-a288-79053afb30e8","duration_ms":1,"bytes":13,"output_s":3,"segments":1}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai false
+{"event":"execution_connected","account_id":"7f521e17-8cbd-4c04-b586-e7e3a6c69562","provider":"meta_publish","connection_id":"b190366e-ea0b-45a1-a72f-ece0899da626"}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai false
+{"event":"content_media_attached","profile_id":"e23c8c07-7906-4585-bcba-329b93b16843","item_id":"80f7730f-d7d3-4408-9185-80823439c774","store":"memory","content_type":"image/jpeg","bytes":9}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai false
+{"event":"content_media_placed","profile_id":"e23c8c07-7906-4585-bcba-329b93b16843","item_id":"80f7730f-d7d3-4408-9185-80823439c774","source_item_id":"332dfbb8-d5ce-4980-8b37-ef21912c84ec","origin":"generated_image","created":true}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai false
+{"event":"content_media_attached","profile_id":"e23c8c07-7906-4585-bcba-329b93b16843","item_id":"e89736b3-b65b-4537-9683-6985d45f90b2","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai false
+{"event":"content_media_placed","profile_id":"e23c8c07-7906-4585-bcba-329b93b16843","item_id":"e89736b3-b65b-4537-9683-6985d45f90b2","source_item_id":"332dfbb8-d5ce-4980-8b37-ef21912c84ec","origin":"footage","created":true}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+{"event":"execution_connected","account_id":"31b78d86-8285-4ca1-ac72-94eb1a362e73","provider":"meta_publish","connection_id":"bcd56d3f-f60a-4f14-83c9-479559b5fd75"}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+{"event":"content_media_attached","profile_id":"5d732289-be78-4351-896a-072ce057d4bd","item_id":"74f4d1ab-da13-478f-935b-ad802a6274c4","store":"memory","content_type":"image/jpeg","bytes":9}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+{"event":"content_media_placed","profile_id":"5d732289-be78-4351-896a-072ce057d4bd","item_id":"74f4d1ab-da13-478f-935b-ad802a6274c4","source_item_id":"888b6628-942e-45aa-b1b9-6072291504a1","origin":"generated_image","created":true}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+{"event":"content_media_attached","profile_id":"5d732289-be78-4351-896a-072ce057d4bd","item_id":"80610616-7b1e-43e4-b4a8-f91f46b2733b","store":"memory","content_type":"video/mp4","bytes":13}
+
+stdout | lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+{"event":"content_media_placed","profile_id":"5d732289-be78-4351-896a-072ce057d4bd","item_id":"80610616-7b1e-43e4-b4a8-f91f46b2733b","source_item_id":"888b6628-942e-45aa-b1b9-6072291504a1","origin":"edited_ai","created":true}
+
+ ❯ lib/content/chk194.test.ts (25 tests | 6 failed) 1995ms
+     ✓ cuts every clip from its start, at most its share of a minute, and refuses under 3 s 3ms
+     ✓ knows a video container by its bytes, not its name, and cleans the file's name 1ms
+     ✓ grants one server-chosen pathname for the owner's shot list, typed and capped 213ms
+     ✓ stops at the clip count 82ms
+     ✓ believes an upload only from the store's own answer 52ms
+     ✓ refuses bytes that aren't video, whatever the name, and keeps the rest 38ms
+     ✓ a cut needs clips and a caption, and only one runs at a time 45ms
+     ✓ without FFmpeg the cut waits — no attempt spent, the sentence says why 71ms
+     ✓ an ffconcat list named .mov fails by name, without retrying 42ms
+     ✓ an HLS playlist named .mov fails by name, without retrying 39ms
+     ✓ a web page named .mov fails by name, without retrying 41ms
+     ✓ an almost empty file named .mov fails by name, without retrying 37ms
+     ✓ cuts in the owner's order, and only in an exact reordering of the uploaded clips 0ms
+     ✓ with nothing typed, the brief's own line is what gets burned in and its caption goes under it 187ms
+     ✓ a brief from before captions gives its hook line, and a list with no shots has no sheet 1ms
+     × two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released 57ms
+     × says so when AI made a clip: by the clip's own mark, or because the person said it 37ms
+     × the place, phone, date and owner in a clip reach neither the video, the records nor the log 53ms
+     × footage that can't be read fails by name, without retrying 136ms
+     ✓ an approved generated version is never published once footage for it exists 125ms
+     ✓ footage replaces generated media IN PLACE on a draft, and the label stops saying generated 112ms
+     ✓ approving a cut, hasAi false 144ms
+     × approving a cut, hasAi true 112ms
+     ✓ own video replaces an approved generated one, ai false 116ms
+     × own video replaces an approved generated one, ai true 86ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released
+EditError: ffmpeg is not available in this environment
+ ❯ bin lib/content/edit.ts:86:32
+     84| }
+     85|
+     86| /** The font files here; null where the system brings its own. */
+       |                                ^
+     87| export function serverFonts(): string[] | null {
+     88|   if (process.platform !== "linux") return null;
+ ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+ ❯ lib/content/chk194.test.ts:561:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > says so when AI made a clip: by the clip's own mark, or because the person said it
+EditError: ffmpeg is not available in this environment
+ ❯ bin lib/content/edit.ts:86:32
+     84| }
+     85|
+     86| /** The font files here; null where the system brings its own. */
+       |                                ^
+     87| export function serverFonts(): string[] | null {
+     88|   if (process.platform !== "linux") return null;
+ ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+ ❯ lib/content/chk194.test.ts:676:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > the place, phone, date and owner in a clip reach neither the video, the records nor the log
+EditError: ffmpeg is not available in this environment
+ ❯ bin lib/content/edit.ts:86:32
+     84| }
+     85|
+     86| /** The font files here; null where the system brings its own. */
+       |                                ^
+     87| export function serverFonts(): string[] | null {
+     88|   if (process.platform !== "linux") return null;
+ ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+ ❯ lib/content/chk194.test.ts:722:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+AssertionError: expected 'rendered' to be 'failed' // Object.is equality
+
+Expected: "failed"
+Received: "rendered"
+
+ ❯ lib/content/chk194.test.ts:796:24
+    794|     });
+    795|     const out = await runRender(r.id, { store });
+    796|     expect(out.status).toBe("failed");
+       |                        ^
+    797|     expect(out.note).toMatch(/broken\.mp4/);
+    798|   }, 60_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+AssertionError: expected [ …(2) ] to deeply equal [ 'approved', 'queued' ]
+
+- Expected
++ Received
+
+  [
+-   "approved",
+-   "queued",
++   "Failed query: update \"content_items\" set \"status\" = $1, \"publish_approved_sha256\" = $2 where (\"content_items\".\"id\" = $3 and \"content_items\".\"publish_proposal_id\" = $4 and \"content_items\".\"status\" = $5 / a generated asset is published only with its labelling record",
++   "drafted",
+  ]
+
+ ❯ lib/content/chk194.test.ts:963:35
+    961|       }
+    962|       const [now] = await db.select().from(contentItems).where(eq(cont…
+    963|       expect([said, now!.status]).toEqual(["approved", "queued"]);
+       |                                   ^
+    964|     }, 120_000);
+    965|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ lib/content/chk194.test.ts:1017:57
+    1015|         limitLlm: limitsLlm,
+    1016|       });
+    1017|       expect(await supersededByFootage(generated.item)).toBe(true);
+       |                                                         ^
+    1018|     });
+    1019| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 19 passed (25)
+   Start at  11:20:13
+   Duration  9.78s (transform 5.70s, setup 0ms, import 7.62s, tests 2.00s, environment 1ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9%3A16 video item%2C disclosed%2C proposed for Instagram; clips released,line=86,column=32::EditError: ffmpeg is not available in this environment%0A ❯ bin lib/content/edit.ts:86:32%0A ❯ Proxy.makeTestClip lib/content/edit.ts:299:12%0A ❯ lib/content/chk194.test.ts:561:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { status: 503 }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > says so when AI made a clip%3A by the clip's own mark%2C or because the person said it,line=86,column=32::EditError: ffmpeg is not available in this environment%0A ❯ bin lib/content/edit.ts:86:32%0A ❯ Proxy.makeTestClip lib/content/edit.ts:299:12%0A ❯ lib/content/chk194.test.ts:676:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { status: 503 }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > the place%2C phone%2C date and owner in a clip reach neither the video%2C the records nor the log,line=86,column=32::EditError: ffmpeg is not available in this environment%0A ❯ bin lib/content/edit.ts:86:32%0A ❯ Proxy.makeTestClip lib/content/edit.ts:299:12%0A ❯ lib/content/chk194.test.ts:722:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { status: 503 }%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name%2C without retrying,line=796,column=24::AssertionError: expected 'rendered' to be 'failed' // Object.is equality%0A%0AExpected: "failed"%0AReceived: "rendered"%0A%0A ❯ lib/content/chk194.test.ts:796:24%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > CHECK 194 > approving a cut%2C hasAi true,line=963,column=35::AssertionError: expected [ …(2) ] to deeply equal [ 'approved', 'queued' ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A-   "approved",%0A-   "queued",%0A+   "Failed query: update \"content_items\" set \"status\" = $1, \"publish_approved_sha256\" = $2 where (\"content_items\".\"id\" = $3 and \"content_items\".\"publish_proposal_id\" = $4 and \"content_items\".\"status\" = $5 / a generated asset is published only with its labelling record",%0A+   "drafted",%0A  ]%0A%0A ❯ lib/content/chk194.test.ts:963:35%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one%2C ai true,line=1017,column=57::AssertionError: expected false to be true // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- true%0A+ false%0A%0A ❯ lib/content/chk194.test.ts:1017:57%0A%0A

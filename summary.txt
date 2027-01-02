@@ -1,0 +1,64 @@
+bcb945c3633be29a376367766efdf725eaba8a7c
+FAILED format
+FAILED lint
+ok migrate
+FAILED tests
+FAILED types
+ Test Files  1 failed (1)
+      Tests  6 failed | 19 passed (25)
+=== format
+2:[warn] lib/content/chk194.test.ts
+3:[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+=== lint
+3:  70:25  error  `import()` type annotations are forbidden  @typescript-eslint/consistent-type-imports
+6:  42:3   error  'console' is not defined  no-undef
+7:  45:1   error  'console' is not defined  no-undef
+8:  46:24  error  'process' is not defined  no-undef
+=== tests
+169: ❯ lib/content/chk194.test.ts (25 tests | 6 failed) 1995ms
+198: FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9:16 video item, disclosed, proposed for Instagram; clips released
+199:EditError: ffmpeg is not available in this environment
+200: ❯ bin lib/content/edit.ts:86:32
+207: ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+208: ❯ lib/content/chk194.test.ts:561:5
+212: FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > says so when AI made a clip: by the clip's own mark, or because the person said it
+213:EditError: ffmpeg is not available in this environment
+214: ❯ bin lib/content/edit.ts:86:32
+221: ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+222: ❯ lib/content/chk194.test.ts:676:5
+226: FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > the place, phone, date and owner in a clip reach neither the video, the records nor the log
+227:EditError: ffmpeg is not available in this environment
+228: ❯ bin lib/content/edit.ts:86:32
+235: ❯ Proxy.makeTestClip lib/content/edit.ts:299:12
+236: ❯ lib/content/chk194.test.ts:722:5
+240: FAIL  lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name, without retrying
+241:AssertionError: expected 'rendered' to be 'failed' // Object.is equality
+246: ❯ lib/content/chk194.test.ts:796:24
+256: FAIL  lib/content/chk194.test.ts > CHECK 194 > approving a cut, hasAi true
+257:AssertionError: expected [ …(2) ] to deeply equal [ 'approved', 'queued' ]
+259:- Expected
+260:+ Received
+263:-   "approved",
+264:-   "queued",
+265:+   "Failed query: update \"content_items\" set \"status\" = $1, \"publish_approved_sha256\" = $2 where (\"content_items\".\"id\" = $3 and \"content_items\".\"publish_proposal_id\" = $4 and \"content_items\".\"status\" = $5 / a generated asset is published only with its labelling record",
+266:+   "drafted",
+269: ❯ lib/content/chk194.test.ts:963:35
+279: FAIL  lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one, ai true
+280:AssertionError: expected false to be true // Object.is equality
+282:- Expected
+283:+ Received
+285:- true
+286:+ false
+288: ❯ lib/content/chk194.test.ts:1017:57
+305:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > two clips (one silent) → a 9%3A16 video item%2C disclosed%2C proposed for Instagram; clips released,line=86,column=32::EditError
+307:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > says so when AI made a clip%3A by the clip's own mark%2C or because the person said it,line=86,column=32::EditError: ffmpeg is n
+309:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/edit.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > the place%2C phone%2C date and owner in a clip reach neither the video%2C the records nor the log,line=86,column=32::EditError: 
+311:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > P3-52 — end to end through the cutting room > footage that can't be read fails by name%2C without retrying,line=796,column=24::AssertionError: expected 'rendered' to b
+313:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > CHECK 194 > approving a cut%2C hasAi true,line=963,column=35::AssertionError: expected [ …(2) ] to deeply equal [ 'approved', 'queued' ]%0A%0A- Expected%0A+ Received%0
+315:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/content/chk194.test.ts,title=lib/content/chk194.test.ts > CHECK 194 > own video replaces an approved generated one%2C ai true,line=1017,column=57::AssertionError: expected false to be true // Object.is equality%0A%0A- Expecte
+=== types
+5:lib/content/chk194.test.ts(845,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+7:lib/content/chk194.test.ts(898,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+9:lib/content/footage.test.ts(835,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+11:lib/content/footage.test.ts(888,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+13:lib/content/plan-accounts.test.ts(196,5): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
