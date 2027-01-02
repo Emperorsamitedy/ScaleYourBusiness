@@ -43,6 +43,8 @@ export type MediaSource =
       kind: "footage";
       render_id: string;
       clips: number;
+      /** A clip in it was made by AI: its own mark says so, or the person did. */
+      ai: boolean;
       metrics: { duration_ms: number; bytes: number; output_s: number; segments: number };
     }
   | {
@@ -78,8 +80,8 @@ export interface MediaProvenance {
 }
 
 export function originOf(source: MediaSource): MediaOrigin {
-  if (source.kind === "edited") return source.ai ? "generated_video" : "footage";
-  return source.kind === "footage" ? "footage" : `generated_${source.media}`;
+  if (source.kind === "generated") return `generated_${source.media}`;
+  return source.ai ? "edited_ai" : "footage";
 }
 
 /** The media record on an item's provenance, or null. */

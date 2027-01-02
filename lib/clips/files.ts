@@ -526,7 +526,10 @@ export interface FileView {
   colour: string | null;
   /** What can be seen in it, once it has been looked at: nobody looks in this release. */
   shows: null;
+  /** Made by AI: the file says so, or the person did. */
   ai: boolean;
+  /** The file itself says so, so nobody can take it back. */
+  ai_marked: boolean;
 }
 
 export type Copy = "small" | "full" | "strip" | "poster";
@@ -569,6 +572,7 @@ export function fileView(row: FileRow): FileView {
     colour: e.colour ?? null,
     shows: null,
     ai: isMachineMade(row),
+    ai_marked: f.ai === true,
   };
 }
 

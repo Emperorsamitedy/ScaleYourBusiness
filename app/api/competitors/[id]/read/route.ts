@@ -8,7 +8,7 @@ import { readOneNow } from "../../../../../lib/competitors/service";
 import { failure, session, signedOut } from "../../shared";
 import { requireRole } from "../../../../../lib/auth/roles";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 export async function POST(
   _request: Request,

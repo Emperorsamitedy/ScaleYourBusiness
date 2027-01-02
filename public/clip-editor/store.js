@@ -1061,6 +1061,8 @@ function fileIn(f) {
   m.rating = f.rating || 0;
   m.colour = f.colour || undefined;
   m.note = f.shows || undefined;
+  m.ai = !!f.ai;
+  m.aiMarked = !!f.ai_marked;
   m.status = f.status;
   for (const t of tags) {
     if (t === "~music") m.music = true;
@@ -1245,7 +1247,7 @@ function setFile(m, set) {
   noteShelf(m);
   if (m.of || m.local || m.refused) return soon();
   const out = {};
-  for (const k of ["rating", "bin", "name", "colour"]) if (k in set) out[k] = set[k];
+  for (const k of ["rating", "bin", "name", "colour", "ai"]) if (k in set) out[k] = set[k];
   if ("note" in set) out.note = set.note;
   if ("tags" in set) out.tags = [...m.tags, ...marksOf(m)];
   ask(Store.api + "/files", "POST", { action: "set", file_id: m.id, set: out }).then(

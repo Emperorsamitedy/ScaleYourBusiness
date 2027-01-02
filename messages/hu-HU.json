@@ -2074,7 +2074,8 @@
       "becomes": "erre változik",
       "line": "Sor",
       "before": "Előtte",
-      "after": "Utána"
+      "after": "Utána",
+      "showRest": "{count, plural, one {További # megjelenítése} other {További # megjelenítése}}"
     },
     "effect": {
       "profit": "nyereség: {span}, a kedvezőtlentől a kedvező esetig",
@@ -2693,7 +2694,7 @@
       "does": {
         "meta_ads": "Az Ön által jóváhagyott hirdetések létrehozása, szüneteltetése, keretek módosítása",
         "meta_publish": "Az Ön által jóváhagyott bejegyzések közzététele",
-        "instagram_publish": "Az Ön által jóváhagyott bejegyzések közzététele",
+        "instagram_publish": "Közzététel, ha Ön jóváhagyja. A bejegyzések kedveléseinek és hozzászólásainak megszámolása",
         "tiktok_publish": "Az Ön által jóváhagyott videók közzététele",
         "tiktok_ads": "Kampányok olvasása. Szüneteltetés és keretmódosítás, ha Ön jóváhagyja",
         "shopify_write": "Árak csökkentése, oldalak szövegének módosítása és csomagok létrehozása, ha Ön jóváhagyja",
@@ -2707,7 +2708,7 @@
       "may": {
         "meta_ads": "Hirdetést hozhat létre, szüneteltethet, és keretet módosíthat, mindig az Ön jóváhagyásával",
         "meta_publish": "Közzétehet, mindig az Ön jóváhagyásával",
-        "instagram_publish": "Közzétehet, mindig az Ön jóváhagyásával",
+        "instagram_publish": "Közzétehet, mindig az Ön jóváhagyásával. Megszámolja a bejegyzések kedveléseit és hozzászólásait",
         "tiktok_publish": "Videót tehet közzé, mindig az Ön jóváhagyásával",
         "tiktok_ads": "Olvassa a kampányait. Szüneteltetheti őket, és keretet módosíthat, mindig az Ön jóváhagyásával",
         "shopify_write": "Árat csökkenthet, oldalszöveget módosíthat, csomagot hozhat létre, mindig az Ön jóváhagyásával",
@@ -8046,7 +8047,8 @@
     "origin": {
       "footage": "az Ön felvétele",
       "generatedImage": "MI által generált kép",
-      "generatedVideo": "MI által generált videó"
+      "generatedVideo": "MI által generált videó",
+      "editedAi": "saját videó, MI által készített részekkel"
     },
     "kind": {
       "post": "bejegyzés",
@@ -8104,7 +8106,8 @@
       "goal": "Cél: {goal}",
       "goalUnknown": "egy Ön által kitűzött cél",
       "fact": "A profiljából: {fact}",
-      "unnamed": "egy tény"
+      "unnamed": "egy tény",
+      "account": "Fiók: {channel} · a tervezéskor össze volt kapcsolva"
     },
     "withdraw": {
       "confirm": "Visszavonja? Ez törli a bejegyzést innen: {platform}. A nyilvántartásban itt marad; a bejegyzés nem állítható vissza.",
@@ -8150,7 +8153,10 @@
       "ready": "Jóváhagyva: megírásra kész",
       "openFilm": "Felvételi lap megnyitása",
       "draft": "Megírás",
-      "drafted": "Megírva. Mindegyiknél látható a jelölése és a forrásai."
+      "drafted": "Megírva. Mindegyiknél látható a jelölése és a forrásai.",
+      "openPlan": "Terv megnyitása",
+      "planWaiting": "Egy terv már a jóváhagyására vár.",
+      "openShotlist": "Felvételi lista megnyitása"
     },
     "film": {
       "first": "Az első másodperc",
@@ -8199,7 +8205,8 @@
         "onScreen": "Szöveg a képernyőn (nem kötelező, a videó része lesz)",
         "date": "Közzététel napja",
         "button": "Vágás",
-        "fine": "Az Ön saját klipjeiből vágva, {ratio} képarányban, feliratokkal. Csak licencelt zenével. Jelölése: „Valódi felvétel MI-támogatott vágása”. A közzétételhez külön igen kell a várólistán."
+        "ai": "A klipek egy részét MI készítette",
+        "fine": "Az Ön saját klipjeiből vágva, {ratio} képarányban, feliratokkal. Csak licencelt zenével. A bejegyzésben az áll, hogy MI segítségével készült a vágás. A közzétételhez külön igen kell a várólistán."
       },
       "fallback": {
         "label": "Nincs felvétele? Használjon MI-t",
@@ -8259,7 +8266,7 @@
     },
     "plain": {
       "title": "Még nincsenek bejegyzések",
-      "lede": "Adja meg, mire valók a bejegyzései. Lex megírja a következő négy hét vázlatait.",
+      "lede": "Adja meg, mire valók a bejegyzései. Lex megtervezi a következő két hetet.",
       "knows": "Amire Lex a tervet építené",
       "busy": {
         "now": "<b>{weeks, plural, one {A legforgalmasabb hete zajlik.} other {A legforgalmasabb hetei zajlanak (# hét).}}</b> Tavaly {start} és {end} között kb. {times}× annyit adott el, mint egy átlagos héten, összesen {total} értékben.",
@@ -8280,7 +8287,9 @@
         "shopify": "Az áruháza mérte · Ténylap",
         "ads": "A Meta Hirdetéstárából, olvasva: {day} · Hirdetések és videók",
         "adsUndated": "A Meta Hirdetéstárából · Hirdetések és videók"
-      }
+      },
+      "waitingTitle": "A terve Önre vár",
+      "waitingLede": "A jóváhagyása után Lex megírhatja a bejegyzéseket."
     },
     "call": {
       "label": "A korábbi videóihoz képest, {day}. nap:",
@@ -8332,6 +8341,8 @@
         "shotList": "MI segítségével készült felvételi lista.",
         "brief": "MI segítségével készült kreatív terv.",
         "edit": "Valódi felvétel MI-támogatott vágása. Nincs benne MI által generált kép.",
+        "cut": "MI segítségével vágva.",
+        "cutAi": "MI segítségével vágva. Egy részét MI készítette.",
         "image": "MI által generált kép. Nem valódi fotó.",
         "video": "MI által generált videó. Nem valódi felvétel."
       },
@@ -8360,6 +8371,7 @@
       }
     },
     "wholeBusiness": "Maga a vállalkozás",
+    "mainOffer": "A fő ajánlata",
     "again": "Újrapróbálás",
     "job": {
       "get_noticed": "elérés",
@@ -10431,7 +10443,8 @@
       "month": "egy hónap alatt"
     },
     "evidence": {
-      "noSource": "nincs rögzített forrás"
+      "noSource": "nincs rögzített forrás",
+      "account": "az összekapcsolt fiókja"
     },
     "adWhy": {
       "loses": "A fedezeti pont {margin}%-os árrésnél {even} megtérülés ({whole} ÷ {margin}). Ennek a kampánynak a megtérülése {roas} volt, tehát veszteséges.",
@@ -10542,6 +10555,64 @@
       "line": "{count} tétel",
       "items": "{count} termék",
       "lines": "{count} tétel"
+    },
+    "plan": {
+      "business": "A vállalkozása",
+      "offer": "A fő ajánlata",
+      "kind": {
+        "video": "Videó",
+        "post": "Bejegyzés",
+        "email": "E-mail"
+      },
+      "place": {
+        "website": "saját weboldal",
+        "shop": "saját webáruház",
+        "email": "e-mail",
+        "messages": "közvetlen üzenetek",
+        "social": "közösségi média",
+        "market": "helyi piactér",
+        "person": "személyesen",
+        "other": "másik csatorna"
+      },
+      "about": {
+        "demo": "{what}, valódi felvételen",
+        "trend": "{what}, egy felfutó trendre építve",
+        "proof": "{what}: ami bizonyítja",
+        "problem": "{what}: milyen gondot old meg",
+        "hesitation": "{what}: miért haboznak a vevők",
+        "questions": "{what}: amit az ügyfelek a legtöbbször kérdeznek",
+        "different": "{what}: miben más, mint a többi",
+        "sale": "{what}: hogyan rendelhető meg",
+        "noticed": "{what}: bemutatkozás",
+        "trust": "{what}: miért lehet megbízni benne",
+        "intro": "Ki Ön, és miért kezdett bele",
+        "find": "Hol található, és mikor van nyitva"
+      },
+      "rests": {
+        "connected": "Összekapcsolva a ScaleX-szel: {places}",
+        "named": "Ön szerint itt tesz közzé bejegyzéseket: {places}",
+        "sells": "Itt értékesít: {places}",
+        "planned": "Ide készül a terv: {places}",
+        "follows": "Az Ön által jóváhagyott marketingtervet követi: heti {count} tartalom, itt: {places}",
+        "followsOne": "Az Ön által jóváhagyott marketingtervet követi: heti egy tartalom, itt: {places}",
+        "beside": "Ezekből néhány oda kerül, ahol Ön szintén tesz közzé bejegyzéseket: {places}",
+        "near": "„{words}” így szerepel a tervben: {places}. Ez áll a legközelebb ahhoz, amit Ön írt; a ténylapon módosíthatja"
+      },
+      "case": {
+        "base": "Rendszeres bejegyzések ott, ahol már jelen van, tartható ütemben.",
+        "downside": "Annyiba kerül, amennyi időt a vázlatok elolvasására fordít. Az elutasított vázlat ezen felül semmibe sem kerül.",
+        "upside": "A bejegyzések saját adatai megmutatják, melyikből érdemes többet készíteni.",
+        "breakeven": "nincs költés: a költség az Ön ideje, és minden vázlat az Ön jóváhagyására vár",
+        "undo": "A vázlatok törölhetők. Eddig semmi sem jelent meg.",
+        "why": "Miről szól: {what}. Minden tartalomnak egy feladata van, és egy Ön által kitűzött célt szolgál. Semmi sem jelenik meg ott, ahol Ön eddig nem tett közzé bejegyzést.",
+        "whyNoGoal": "Miről szól: {what}. Minden tartalomnak egy feladata van. Nincs olyan kitűzött célja, amelyen a bejegyzések segíthetnének, ezért egyik tartalom sem állítja ezt magáról. Semmi sem jelenik meg ott, ahol Ön eddig nem tett közzé bejegyzést."
+      },
+      "focus": {
+        "earns": "{what} hozza a legtöbbet havonta: ami egy eladásból a költsége után marad, szorozva az eladott mennyiséggel",
+        "plan": "Az Ön által jóváhagyott marketingterv ezt helyezi előtérbe: {what}",
+        "best": "Ön szerint ez fogy a legjobban: {what}",
+        "first": "{what} az első ajánlat a ténylapján: az árakból, a költségekből és az eladott mennyiségekből derülne ki, melyik hozza a legtöbbet"
+      }
     }
   },
   "trackWords": {

@@ -11,7 +11,7 @@ import { promises as fs } from "node:fs";
 import path from "node:path";
 import { isGeneratedLabel } from "../content/disclosure";
 import { UnreadableFile } from "./error";
-import { saysMachineMade } from "./picture";
+import { fileSaysMachineMade, saysMachineMade } from "./machine-made";
 import { CLIP_LIMITS, COPY } from "./rules";
 import type { Probed, ProbedStream } from "./tools";
 import { NO_TAGS, ToolError, ffmpeg, openedAs, pictureStream, probeFile, turnOf } from "./tools";
@@ -334,20 +334,7 @@ async function machineMade(file: string, p: Probed): Promise<boolean> {
   if (Object.values(p.tags).some((t) => isGeneratedLabel(t) || saysMachineMade(Buffer.from(t)))) {
     return true;
   }
-  // The mark sits in a box at either end of the file.
-  const handle = await fs.open(file, "r");
-  try {
-    const { size } = await handle.stat();
-    const look = Math.min(size, 4 * 1024 * 1024);
-    const b = Buffer.alloc(look);
-    for (const at of [0, size - look]) {
-      await handle.read(b, 0, look, at);
-      if (saysMachineMade(b)) return true;
-    }
-    return false;
-  } finally {
-    await handle.close();
-  }
+  return fileSaysMachineMade(file);
 }
 
 /**

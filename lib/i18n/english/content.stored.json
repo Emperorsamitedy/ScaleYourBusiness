@@ -6,6 +6,8 @@
         "shotList": "Shot list prepared with AI assistance.",
         "brief": "Brief prepared with AI assistance.",
         "edit": "AI-assisted edit of real footage. No AI-generated imagery.",
+        "cut": "Edited with AI assistance.",
+        "cutAi": "Edited with AI assistance. Some of it was made by AI.",
         "image": "AI-generated image. Not a real photo.",
         "video": "AI-generated video. Not real footage."
       },

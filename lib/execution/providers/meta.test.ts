@@ -69,9 +69,11 @@ import {
   adWriteViolation,
   adsAccessTier,
   auditMetaRequests,
+  createInstagramLoginReadback,
   createMetaExecution,
   disclosureViolation,
   parseFbPostInsights,
+  parseIgCounts,
   parseIgInsights,
   parseMetaExecutionCredential,
 } from "./meta";
@@ -852,5 +854,40 @@ describe("P3-20 done-when — a system-user token connects as an execute connect
     expect(
       await db.select().from(connections).where(eq(connections.account_id, s.account_id)),
     ).toHaveLength(0);
+  });
+});
+
+describe("TASKS-TEDI 198: a post's counts through Instagram's own sign-in", () => {
+  it("are its likes and comments together, and nothing it wasn't told", () => {
+    expect(parseIgCounts({ like_count: 7, comments_count: 2 })).toEqual({
+      views: null,
+      reach: null,
+      interactions: 9,
+      shares: null,
+    });
+    // Likes hidden: the comments alone are not how much people reacted.
+    expect(parseIgCounts({ comments_count: 2 }).interactions).toBeNull();
+  });
+
+  it("are asked for by a read on Instagram's own host", async () => {
+    const calls: [string, string][] = [];
+    const reader = createInstagramLoginReadback({
+      sleep: async () => undefined,
+      fetch: async (url, init) => {
+        calls.push([init.method, url]);
+        return { status: 200, json: async () => ({ like_count: 1 }), header: () => null };
+      },
+    });
+    await reader.read(
+      { access_token: "IGFakeToken" } as never,
+      [{ platform: "instagram", platform_post_id: "m1", reel: false }],
+      "acc",
+    );
+    expect(calls).toHaveLength(1);
+    expect(calls[0]![0]).toBe("GET");
+    expect(calls[0]![1]).toMatch(
+      /^https:\/\/graph\.instagram\.com\/v[\d.]+\/m1\?fields=like_count/,
+    );
+    expect(calls[0]![1]).not.toContain("IGFakeToken");
   });
 });
