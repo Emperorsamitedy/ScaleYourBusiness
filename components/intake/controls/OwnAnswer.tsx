@@ -5,26 +5,49 @@
 // words: the person takes it or keeps what they typed (TASKS-TEDI 152).
 
 import type { OwnRead } from "../understand";
+import { listedKey } from "../understand";
 import { useIntakeWords } from "../words";
 
 /** The option words were read as: taken only by its button, never by Next. */
 export function OwnOffer({
   read,
   disabled = false,
+  decidesNext = false,
   onTake,
   onKeep,
 }: {
   read: OwnRead;
   disabled?: boolean;
-  onTake: () => void;
+  /** Whether what is asked next depends on the option: the reason it has to be one. */
+  decidesNext?: boolean;
+  /** `code`: the one pressed of several that are only near. */
+  onTake: (code?: string) => void;
   /** Keep the words themselves; null where only an option can be the answer. */
   onKeep: (() => void) | null;
 }) {
   const { tr } = useIntakeWords();
+  if (read.closest) {
+    return (
+      <p className="ix-note ix-offer" role="status">
+        <span>{tr(listedKey("closest", decidesNext))}</span>
+        {read.closest.map((o) => (
+          <button
+            key={o.code}
+            type="button"
+            className="ix-link"
+            disabled={disabled}
+            onClick={() => onTake(o.code)}
+          >
+            {o.label}
+          </button>
+        ))}
+      </p>
+    );
+  }
   return (
     <p className="ix-note ix-offer" role="status">
       <span>{tr(read.whole ? "own.offer" : "own.offerPart", { value: read.value })}</span>
-      <button type="button" className="ix-link" disabled={disabled} onClick={onTake}>
+      <button type="button" className="ix-link" disabled={disabled} onClick={() => onTake()}>
         {tr("own.take")}
       </button>
       {onKeep && (
@@ -42,25 +65,31 @@ export function OwnAnswer({
   onEnter,
   labelledBy,
   disabled,
+  decidesNext,
   read,
   onTake,
   onKeepWords,
+  boxRef,
 }: {
   value: string;
   onChange: (text: string) => void;
   onEnter: () => void;
   labelledBy: string;
   disabled: boolean;
+  decidesNext: boolean;
   /** What the words were read as and offers, until they change. */
   read: OwnRead | null;
-  onTake: () => void;
+  onTake: (code?: string) => void;
   /** Record the words themselves; null where only an option can be the answer. */
   onKeepWords: (() => void) | null;
+  /** The box itself: pressing "Other" leads here. */
+  boxRef?: React.Ref<HTMLInputElement>;
 }) {
   const { tr } = useIntakeWords();
   return (
     <div className="ix-own">
       <input
+        ref={boxRef}
         className="ix-input"
         type="text"
         autoComplete="off"
@@ -77,7 +106,15 @@ export function OwnAnswer({
           onEnter();
         }}
       />
-      {read && <OwnOffer read={read} disabled={disabled} onTake={onTake} onKeep={onKeepWords} />}
+      {read && (
+        <OwnOffer
+          read={read}
+          disabled={disabled}
+          decidesNext={decidesNext}
+          onTake={onTake}
+          onKeep={onKeepWords}
+        />
+      )}
     </div>
   );
 }

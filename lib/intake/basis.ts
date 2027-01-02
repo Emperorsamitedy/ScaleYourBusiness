@@ -35,6 +35,9 @@ export const GAP_CONFIDENCE = 0;
 /** Choice codes that already say "I don't know" in the question's own words. */
 export const OWN_UNKNOWN_CODES: ReadonlySet<string> = new Set(["unknown", "unsure"]);
 
+/** Choice codes that say there is nothing: no longer true once something stands beside them. */
+export const NOTHING_CODES: ReadonlySet<string> = new Set(["none", "none_yet"]);
+
 export type AnswerBasis = "stated" | "estimate" | "research";
 
 const ESTIMATE_LEAD = /^\s*(estimate|estimated)\s*:/i;

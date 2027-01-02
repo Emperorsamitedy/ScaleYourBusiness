@@ -23,6 +23,7 @@ import {
   HARD_LIMITS_KEY,
   LIMIT_EXTRACTION_METHOD,
   limitCaption,
+  percentCap,
 } from "./hard-limits";
 
 const created: { account_id: string; profile_id: string }[] = [];
@@ -124,6 +125,279 @@ describe("P3-03 — the deterministic check (rule 14)", () => {
     for (const kind of ["discount_or_promotion", "cold_outreach"] as const) {
       expect(checkHardLimits(manualOnly, kind).verdict).toBe("pass");
     }
+  });
+});
+
+describe("TEDI 187 — a limit's own number or platform", () => {
+  const one = (code: HardLimit["code"], quote: string): HardLimit[] => [
+    { code, quote, enforcement: "auto" },
+  ];
+
+  it("reads the most they allow, and no figure that isn't plainly that", () => {
+    const atMostPercent = (quote: string) => percentCap(quote)?.most ?? null;
+    expect(atMostPercent("Never discount more than 20%")).toBe(20);
+    expect(atMostPercent("Soha ne adjunk 20%-nál több kedvezményt")).toBe(20);
+    expect(atMostPercent("Nie mehr als 12,5 Prozent Rabatt")).toBe(12.5);
+    expect(atMostPercent("折扣不要超过20%")).toBe(20);
+    for (const unclear of ["never discount below 20%", "never over 10% or 20%", "never discount"])
+      expect(atMostPercent(unclear), unclear).toBeNull();
+  });
+
+  it("blocks a deeper cut, lets a smaller one by, and shows the rule when it isn't known", () => {
+    const limits = one("no_discounts", "Never discount more than 20%");
+    const at = (percent?: number) =>
+      checkHardLimits(limits, "discount_or_promotion", percent === undefined ? {} : { percent });
+    expect(at(25).verdict).toBe("blocked");
+    expect(at(20)).toEqual({ verdict: "pass", manual: [] });
+    expect(at()).toEqual({ verdict: "pass", manual: limits });
+    // With no number in it, never means never.
+    const never = one("no_discounts", "we never discount");
+    expect(checkHardLimits(never, "discount_or_promotion", { percent: 5 }).verdict).toBe("blocked");
+  });
+
+  it("never takes a discount they rule out for the most they allow", () => {
+    for (const quote of [
+      "Soha többé ne adjunk 25%-os kedvezményt",
+      "Soha többé ne adjunk 50%-os kedvezményt",
+      "Больше никаких скидок 25%",
+      "Plus de remises de 30 %, jamais",
+      "Nunca más un 25% de descuento",
+      "Nie wieder 20 % Rabatt über Weihnachten",
+      "Never do up to 50% off sales",
+      "Never again a 25% discount",
+      "No discounts ever. Competitors do more than 20%",
+      "never a discount of 25% or more",
+    ]) {
+      expect(percentCap(quote), quote).toBeNull();
+      for (const percent of [15, 20, 25])
+        expect(
+          checkHardLimits(one("no_discounts", quote), "discount_or_promotion", { percent }).verdict,
+          `${quote}: ${percent}`,
+        ).toBe("blocked");
+    }
+    for (const quote of [
+      "больше 20% скидку никогда",
+      "Jamais plus de 20 % de remise",
+      "Nie über 20 % Rabatt",
+      "Nunca más del 20% de descuento",
+      "Soha többé 20%-nál nagyobb kedvezményt",
+      "20% fölötti kedvezményt soha",
+      "Max 20% discount",
+    ])
+      expect(percentCap(quote), quote).toEqual({ most: 20, plain: true });
+    // "No more than" or "no more of those": a smaller cut goes by with the rule in sight.
+    for (const quote of ["Plus de 20 % de remise", "Больше 20% не давать"])
+      expect(percentCap(quote), quote).toEqual({ most: 20, plain: false });
+    // With more said beside the cap, a smaller cut goes by with the rule in sight.
+    const more = one("no_discounts", "Never big discounts, 20% at most");
+    const at = (percent: number) => checkHardLimits(more, "discount_or_promotion", { percent });
+    expect(at(25).verdict).toBe("blocked");
+    expect(at(15)).toEqual({ verdict: "pass", manual: more });
+  });
+
+  const cut = (quote: string, percent: number) => {
+    const v = checkHardLimits(one("no_discounts", quote), "discount_or_promotion", { percent });
+    return v.verdict === "blocked" ? "blocked" : v.manual.length > 0 ? "shown" : "pass";
+  };
+  it.each([
+    "15% is the maximum discount",
+    "Maximum discount is 15%",
+    "Max discount: 15%",
+    "15% off at most, never more",
+    "Maximal 15 % Rabatt, nie mehr",
+    "15 % Rabatt ist das Maximum",
+    "Legfeljebb 15%, soha többet",
+    "Maximum 15%, többet soha",
+    "15% a maximum",
+    "A kedvezmény ne legyen több 15%-nál",
+    "Como máximo 15%, nunca más",
+    "El 15% es el máximo",
+    "15 % de remise maximum",
+    "Maximum 15 %, jamais plus",
+    "Pas au-delà des 15 %",
+    "Максимум 15%, никогда больше",
+    "15% — это максимум",
+    "Скидка до 15%, не больше",
+    "最多15%，绝不更多",
+    "最多15%，绝不再多",
+    "15%是最高折扣",
+    "折扣上限15%",
+    "折扣不超过15%",
+    "Discounts up to 15% are fine, never more",
+    "The most we give is 15%",
+    "Max. 15% discount",
+    "Höchstens 15 %, niemals mehr",
+    "Máximo 15%, jamás más",
+    "15 % maximum, jamais plus",
+    "Не более 15%, больше никогда",
+    "Скидка не должна быть больше 15%",
+    "Soha ne legyen a kedvezmény nagyobb 15%-nál",
+    "Rabatte nur bis 15 %",
+    "Jusqu'à 15 %, jamais plus",
+    "Hasta 15%, nunca más",
+    "At most 15%, never more",
+    "Maximálisan 15% kedvezmény",
+    "Максимальная скидка 15%",
+    "Our maximum is 15%",
+    "15% max, no more",
+  ])("is a maximum of 15: %s", (quote) => {
+    expect([10, 15, 20].map((p) => cut(quote, p))).toEqual(["pass", "pass", "blocked"]);
+  });
+
+  it.each([
+    "Never again a 25% discount",
+    "Nie wieder 25 % Rabatt",
+    "Soha többé 25% kedvezményt",
+    "Nunca más un 25% de descuento",
+    "Plus jamais 25 % de remise",
+    "Больше никогда 25% скидки",
+    "再也不打25%的折扣",
+    "25% off, never again",
+    "25% discount, never more",
+    "25 % Rabatt, nie mehr",
+    "25% kedvezmény, soha többet",
+    "25% de descuento, nunca más",
+    "25 % de remise, plus jamais",
+    "Скидка 25%, никогда больше",
+    "25%的折扣，绝不再做",
+    "Never do up to 50% off",
+    "Никогда скидок до 50%",
+    "No 30% max sale events",
+    "Maximise profit, no 25% sales",
+    "never a discount of 25% or more",
+    "Jamais 25 % de remise maximum",
+    "Never discount, our maximum margin is 25%",
+  ])("is no maximum: %s", (quote) => {
+    expect([10, 25, 60].map((p) => cut(quote, p))).toEqual(["blocked", "blocked", "blocked"]);
+  });
+
+  it("shows the rule where its words can mean a maximum or a ban", () => {
+    for (const quote of [
+      "Никогда больше 30% скидок",
+      "Max 2 sales a year at 30%",
+      "We did up to 30% off, never more",
+      "Max 30% for regulars",
+      "Nie mehr als 30 % Rabatt, wenn es neu ist",
+    ])
+      expect(
+        [20, 30, 40].map((p) => cut(quote, p)),
+        quote,
+      ).toEqual(["shown", "shown", "blocked"]);
+  });
+
+  it("holds posts and ads on a platform the rule names, and shows the rule where it is content with it", () => {
+    const at = (quote: string, platform: string) =>
+      (["content_publishing", "paid_ads_start_or_increase"] as const).map((kind) => {
+        const v = checkHardLimits(one("no_new_platforms", quote), kind, { platforms: [platform] });
+        return v.verdict === "blocked" ? "blocked" : v.manual.length > 0 ? "shown" : "pass";
+      });
+    expect(at("Never open a TikTok channel", "tiktok")).toEqual(["blocked", "blocked"]);
+    expect(at("No Facebook or other networks", "facebook")).toEqual(["blocked", "blocked"]);
+    expect(at("Anything but TikTok", "tiktok")).toEqual(["blocked", "blocked"]);
+    expect(at("No TikTok but Instagram is fine", "tiktok")).toEqual(["blocked", "blocked"]);
+    expect(at("No new platforms, Instagram is enough", "instagram")).toEqual(["shown", "shown"]);
+    expect(at("No platforms except Instagram", "instagram")).toEqual(["shown", "shown"]);
+  });
+
+  it("never holds back posts on a platform the rule only mentions", () => {
+    for (const quote of [
+      "No new platforms, Instagram is enough",
+      "No new platforms, we stay with Instagram",
+      "Nem akarok új platformot, elég az Instagram",
+      "Keine neuen Plattformen, Instagram reicht",
+      "Nunca más redes, con Instagram basta",
+      "Pas d'autre réseau, Instagram nous suffit",
+      "Никаких новых платформ, нам хватает Instagram",
+      "不要新平台，有Instagram就够了",
+      "No TikTok, Instagram is where we belong",
+      "We never want more channels: we already have Instagram",
+    ]) {
+      const rule = one("no_new_platforms", quote);
+      expect(
+        checkHardLimits(rule, "content_publishing", { platforms: ["instagram"] }),
+        quote,
+      ).toEqual({ verdict: "pass", manual: rule });
+      expect(checkHardLimits(rule, "channel_expansion").verdict, quote).toBe("blocked");
+    }
+    const tiktok = one("no_new_platforms", "No TikTok, Instagram is where we belong");
+    expect(checkHardLimits(tiktok, "content_publishing", { platforms: ["tiktok"] }).verdict).toBe(
+      "blocked",
+    );
+  });
+
+  it("holds a ruled-out platform to posts and ads there, and leaves the others alone", () => {
+    const tiktok = one("no_new_platforms", "I never want to be on TikTok");
+    const post = (platform: string) =>
+      checkHardLimits(tiktok, "content_publishing", { platforms: [platform] }).verdict;
+    expect([post("tiktok"), post("instagram")]).toEqual(["blocked", "pass"]);
+    const facebook = one("no_paid_ads", "no Facebook ads");
+    const ad = (...platforms: string[]) =>
+      checkHardLimits(facebook, "paid_ads_start_or_increase", { platforms }).verdict;
+    expect([ad("facebook", "instagram"), ad("google")]).toEqual(["blocked", "pass"]);
+    expect(checkHardLimits(facebook, "paid_ads_start_or_increase")).toEqual({
+      verdict: "pass",
+      manual: facebook,
+    });
+  });
+
+  it("blocks every ad when the platform is only an example, a reason or a second thought", () => {
+    const start = "paid_ads_start_or_increase" as const;
+    for (const quote of [
+      "We never pay for ads, not even on Facebook",
+      "We never pay for ads not even on Facebook",
+      "No ads ever. Facebook took our money",
+      "Never run paid ads, I lost money on Google",
+      "No ads at all on Facebook",
+      "no ads or Facebook",
+      "Keine Werbung, auch nicht auf Facebook",
+      "Nunca anuncios, ni siquiera en Facebook",
+      "Jamais de publicité, même pas sur Facebook",
+      "Soha semmilyen hirdetés, még a Facebookon sem",
+      "Никакой рекламы, даже в Facebook",
+      "我们从不打广告，连抖音也不",
+    ]) {
+      const limits = one("no_paid_ads", quote);
+      for (const platforms of [["google"], ["tiktok"], ["facebook"], undefined])
+        expect(
+          checkHardLimits(limits, start, platforms ? { platforms } : {}).verdict,
+          `${quote}: ${String(platforms)}`,
+        ).toBe("blocked");
+    }
+    for (const quote of [
+      "no Facebook ads",
+      "We never pay for ads on Facebook.",
+      "I don't want ads on Facebook or Instagram",
+      "Keine Werbung auf Facebook",
+      "No quiero anuncios en Facebook",
+      "Pas de publicité sur Facebook",
+      "Soha ne hirdessünk a Facebookon",
+      "Никакой рекламы в Facebook",
+      "不要在Facebook上做广告",
+    ])
+      expect(
+        checkHardLimits(one("no_paid_ads", quote), start, { platforms: ["google"] }),
+        quote,
+      ).toEqual({ verdict: "pass", manual: [] });
+  });
+
+  it("shows a ruled-out platform with more said about it beside posts elsewhere", () => {
+    const more = one("no_new_platforms", "Never TikTok, or anything like it");
+    const post = (platform: string) =>
+      checkHardLimits(more, "content_publishing", { platforms: [platform] });
+    expect(post("tiktok").verdict).toBe("blocked");
+    expect(post("instagram")).toEqual({ verdict: "pass", manual: more });
+    expect(checkHardLimits(more, "channel_expansion", { platforms: ["pinterest"] }).verdict).toBe(
+      "blocked",
+    );
+  });
+
+  it("does not take the platform they do want for the one they ruled out", () => {
+    const only = one("no_new_platforms", "nothing but Instagram, ever");
+    expect(checkHardLimits(only, "channel_expansion").verdict).toBe("blocked");
+    expect(checkHardLimits(only, "content_publishing", { platforms: ["instagram"] })).toEqual({
+      verdict: "pass",
+      manual: only,
+    });
   });
 });
 

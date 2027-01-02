@@ -394,7 +394,8 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // else waits for the owner's yes, as at station 3. So does one Lex drafted
   // and is showing the owner first (specs/lex-shows-v1.md section 7): the
   // limits never stand in for a press the owner asked for. And so does a TikTok
-  // post through the posting service, which is told that a person saw it.
+  // post through the posting service, which is told that a person saw it. And
+  // so does one that carries a rule of theirs to weigh (rulesToWeigh).
   if (
     proposal.status === "pending" &&
     args.provider.id !== "tiktok_service" &&
@@ -404,6 +405,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       profileId: proposal.profile_id,
       capability: args.provider.id,
       facts: args.provider.capFacts?.(args.op, args.params) ?? null,
+      action: proposal.action,
       now: now(),
     });
     if (within.verdict === "within") {

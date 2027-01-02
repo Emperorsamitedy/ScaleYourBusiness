@@ -13,7 +13,7 @@
 
 import { CASH, blockSum, type CashInputs, type CostLine } from "../cash/model";
 import { enumCode } from "../core/enum-value";
-import { perUnit } from "../core/money";
+import { monthlyMinor, oftenOf } from "../economics/how-often";
 import { addDays, sum } from "./maths";
 import type { NotYet } from "./model";
 
@@ -83,7 +83,6 @@ const BAND: Readonly<Record<string, string>> = {
   vehicle: "vehicle",
   marketing: "marketing",
 };
-const MONTHS: Readonly<Record<string, number>> = { monthly: 1, quarterly: 3, annual: 12 };
 
 /** Last month when every day of it was measured, else a typical one from the full weeks there are. */
 function periodOf(
@@ -139,8 +138,11 @@ function perSale(c: CashInputs): { band: string; share: number }[] | NotYet {
   // Without a price, a cost and a number sold, what the goods cost isn't known.
   if (!(taken > 0)) return no("offers", ASK.offers);
   const out = [{ band: "make", share: deliver / taken }];
-  const of = (cadence: string) =>
-    c.costs.filter((x) => x.amount !== null && enumCode(x.cadence) === cadence);
+  const of = (per: "per_unit" | "per_job") =>
+    c.costs.filter((x) => {
+      const often = oftenOf(x);
+      return x.amount !== null && often.is === "per_sale" && often.per === per;
+    });
   for (const x of of("per_unit"))
     out.push({ band: bandOf(x), share: (x.amount!.amount_minor * units) / taken }); // not money: a share of sales
   const jobs = of("per_job");
@@ -260,9 +262,15 @@ export function flowFigure(f: FlowInputs): FlowFigure | NotYet {
     return no("currency", ASK.bills);
   if (c.offers.some((o) => [o.price, o.cost].some((m) => m && m.currency !== currency)))
     return no("currency", ASK.offers);
-  if (c.costs.some((x) => (x.amount ? enumCode(x.cadence) === null : !(x.share_pct ?? 0))))
+  const unread = (x: CostLine) => ["unread", "none"].includes(oftenOf(x).is);
+  if (c.costs.some((x) => (x.amount ? unread(x) : !(x.share_pct ?? 0))))
     return no("bill", ASK.bills);
-  const bills = c.costs.filter((x) => x.amount && MONTHS[enumCode(x.cadence)!] !== undefined);
+  const bills = c.costs.flatMap((x) => {
+    const often = oftenOf(x);
+    return x.amount && often.is === "dated"
+      ? [{ band: bandOf(x), month: monthlyMinor(x.amount.amount_minor, often.interval) }]
+      : [];
+  });
   if (bills.length === 0 && !f.no_bills) return no("bills", ASK.bills);
   const shares = perSale(c);
   if (!Array.isArray(shares)) return shares;
@@ -274,8 +282,7 @@ export function flowFigure(f: FlowInputs): FlowFigure | NotYet {
     variable,
     shares.map((s) => s.share),
   ).forEach((v, i) => add(shares[i]!.band, v));
-  for (const x of bills)
-    add(bandOf(x), perUnit(x.amount!.amount_minor, MONTHS[enumCode(x.cadence)!]!));
+  for (const x of bills) add(x.band, x.month);
 
   // The ads as measured. A marketing bill of the owner's own is most often the
   // same money, so only what it says above the measured spend is added.

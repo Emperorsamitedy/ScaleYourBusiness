@@ -24,6 +24,8 @@
 // refuses those outright rather than half-run them. Which business falls in
 // which category is data (rule 4), read from the profile and the item.
 
+import type { Kind } from "../core/own-words";
+
 export const SPECIAL_AD_CATEGORIES = [
   "HOUSING",
   "EMPLOYMENT",
@@ -88,6 +90,81 @@ export const CATEGORY_WORDS: readonly { category: SpecialAdCategory; pattern: Re
   },
 ];
 
+/**
+ * The same for what the owner wrote when asked what kind of business it is and
+ * what it sells, in the app's other six languages. Kept apart from the words
+ * above: these name a trade, and are read in those two answers only. Many are
+ * the end of a longer word that is the same trade (Kleinkredit,
+ * lakásbiztosítás), so a word start isn't asked for; what only looks like one
+ * is taken out first (NOT_A_TRADE).
+ */
+export const TRADE_WORDS: readonly { category: SpecialAdCategory; pattern: RegExp }[] = [
+  {
+    category: "HOUSING",
+    pattern:
+      /ingatlan|albérlet|lakáskiadás|immobili|makler|wohnungsvermiet|vermietung von wohnung|inmobiliari|alquiler de (?:pisos|viviendas|casas)|agence immobili|location d['’]appartements?|недвижим|риелтор|риэлтор|аренд\p{L}* (?:квартир|жиль)|房产|房屋(?:出租|租赁|买卖|销售|出售|中介|经纪|代理|管理)|(?:出租|租赁|买卖|出售|销售)房屋|租房|中介房|(?<!\p{L})landlord|(?<!\p{L})(?:rent|let)(?:s|ting|ing)?\s+(?:out\s+)?(?:\p{L}+\s+){0,2}(?:flats?|apartments?|houses?|homes?|rooms?|propert(?:y|ies)|studios?)(?!\p{L})|(?<!\p{L})(?:flats?|apartments?|houses?|homes?|rooms?|property)\s+(?:rentals?|lettings?|leasing|(?:to|for)\s+(?:rent|let))|leasing\s+(?:of\s+)?(?:flats|apartments|homes)|(?<!\p{L})(?:\p{L}*lakás|ház|szob|apartman|garzon)\p{L}*[^.;,]{0,30}(?:kiad|ki\s?ad|ad(?:ok|unk|ja|ás\p{L}*|nak)?\s+ki|bérbe|bérlet|bérel)|(?:kiad|bérbe)\p{L}*\s+(?:\p{L}+\s+)?(?:lakás|ház(?!hoz)|szob|apartman|garzon)|(?<!\p{L})(?:vermieter|hausverwaltung)|(?:miet|ferien)wohnung|zimmervermiet|(?:wohnung|häuser|zimmer|apartment)\p{L}*[^.;,]{0,20}(?:vermiet|zu\s+vermieten|zur\s+miete)|vermiet\p{L}*\s+(?:\p{L}+\s+)?(?:wohnung|häuser|zimmer|apartment)|alquil\p{L}*\s+(?:de\s+)?(?:mis\s+|nuestros\s+)?(?:pisos?|apartamentos?|viviendas?|casas?|habitaci|departamentos?)|(?:pisos?|apartamentos?|casas?|habitaciones)\s+en\s+alquiler|(?<!\p{L})bailleur|(?:location|lou(?:er?|ons|e))\s+(?:de\s+|d['’]|des\s+|mes\s+|nos\s+)?(?:appartement|maison|logement|chambre|studio)|сда\p{L}*\s+(?:в\s+аренду\s+)?(?:\p{L}+\s+)?(?:квартир|комнат|жиль|дом(?:а|ов)?(?!\p{L}))|(?:квартир|комнат|жиль)\p{L}*\s+(?:в\s+аренду|посуточно|внаём)|房东|出租(?:公寓|套房|房)|(?:公寓|套房|房间|房子)出租/iu,
+  },
+  {
+    category: "EMPLOYMENT",
+    pattern:
+      /staffing|employment agenc|temp agenc|headhunt|munkaerő|fejvadász|munkaközvetít|personalvermitt|zeitarbeit|arbeitsvermitt|agencia de empleo|selección de personal|trabajo temporal|recrutement|intérim|подбор\p{L}* персонал|кадров\p{L}* агент|рекрут|招聘|猎头|人力资源|temping|temporary staff|(?<!\p{L})staff agenc|labou?r hire|job (?:board|agency|centre|center)|állásközvetít|diákszövetkezet|iskolaszövetkezet|diákmunka|toborz|személyzeti|állásportál|leiharbeit|arbeitnehmerüberlass|(?:personal|mitarbeiter)(?:überlass|dienstleist|leasing|verleih)|(?:stellen|job)(?:vermitt|börse|portal)|reclutamiento|reclutador|agencias? de colocaci[oó]n|bolsas? de (?:trabajo|empleo)|cesión de trabajadores|(?<!\p{L})ETT(?!\p{L})|agences? de placement|placement de personnel|chasseurs? de têtes|mise à disposition de personnel|portage salarial|аутстафф|аутсорсинг\p{L}* персонал|трудоустройств|ваканси|(?:аренда|лизинг|предоставление) персонала|劳务|人才(?:中介|派遣|服务|市场)|职业(?:中介|介绍)|(?:bér|vendég)?(?:munkás|dolgozó|munkavállaló|személyzet|ember|kezelő|szerelő|könyvelő|gépész|takarító|ápoló|diák)\p{L}{0,4}[\s-]*kölcsönz/iu,
+  },
+  {
+    category: "FINANCIAL_PRODUCTS_SERVICES",
+    pattern:
+      /pawn ?(?:shop|brok)|hitel(?!es)|kölcsön|biztosítás|zálogház|kredit|darlehen|versicherung|pfandhaus|préstamo|hipotec|seguros|crédito|prêts?(?!\p{L}|-)|crédit|assurance|courtier en|кредит|займ|ипотек|страхов|ломбард|贷款|保险|信贷|典当|payday|money[ -]?lend|(?<!\p{L})lenders?(?!\p{L})|debt collect|cash advance|lízing|finanszíroz|pénzváltó|uzsora|faktor[áa]l|követeléskezel|finanzierung|inkasso|geldverleih|leasing|(?<!\p{L})financier[ao]s?(?!\p{L})|financiación|casas? de empeño|prestamista|financement|crédit-bail|prêteur|лизинг|микрофинанс|в долг|коллектор|融资|放贷|借贷|小贷/iu,
+  },
+  {
+    category: "ISSUES_ELECTIONS_POLITICS",
+    pattern:
+      /politik|választási|wahlkampf|campaña electoral|polític|campagne électorale|politique|политич|избирательн|政治|竞选/iu,
+  },
+  {
+    category: "ONLINE_GAMBLING_AND_GAMING",
+    pattern:
+      /szerencsejáték|fogadóiroda|kaszinó|glücksspiel|wettbüro|sportwetten|spielhalle|kasino|apuestas|paris sportifs|jeux d['’]argent|казино|букмекер|азартн|赌场|博彩|彩票/iu,
+  },
+];
+
+/**
+ * What those words are also part of and isn't the trade: read as if it weren't
+ * there, so a real one beside it still counts ("plats prêts à emporter, prêt
+ * immobilier"). A "prêt à" is ready for something unless a loan's own words
+ * follow; "seguros" straight after another plural is the adjective, unless
+ * that word is who sells it or how ("ofrecemos seguros").
+ */
+const NOT_A_TRADE: readonly RegExp[] = [
+  /(?:akkredit|accr[eé]dit|аккредит(?!ив))\p{L}*/giu,
+  /(?<!\p{L})(?:ap)?prêts?\s+à\s+(?!(?:taux|la consommation|court|moyen|long|usage)(?!\p{L}))|(?<!\p{L})apprêts?(?!\p{L})/giu,
+  /(?:minőség|rendezvény|esemény)biztosítás\p{L}*|(?:quality|qa) assurance|assurance[- ]qualité/giu,
+  /(?<!\p{L})(?!(?:los|nos|sus|mis|tus|[nv]uestros|unos|algunos|otros|varios|todos|muchos|nuevos|mejores|asesores|agentes|corredores|mediadores|gestores|\p{L}*[aei]mos)\s)\p{L}+s\s+(?:(?:más|muy)\s+)?seguros(?!\p{L})/giu,
+  // Hiring one of these things out ("kerékpárkölcsönző", "prêt de vélos") is no loan.
+  /(?<!\p{L})prêts?\s+(?:de\s+|d['’])(?:vélos?|trottinettes?|skis?|livres?|jouets?|jeux|outils?|costumes?|déguisements?|robes?|instruments?|vaisselle)(?!\p{L})/giu,
+  /(?<!\p{L})préstamos?\s+de\s+(?:bicicletas?|bicis?|patines|patinetes?|esquís?|libros?|juguetes?|juegos?|herramientas?|disfraces|trajes?|vestidos?|instrumentos?)(?!\p{L})/giu,
+  // A room for an afternoon is no home.
+  /(?<!\p{L})(?:party|meeting|conference|function|event|rehearsal|practice|treatment|therapy|studio|class|seminar)[\s-]+rooms?(?!\p{L})/giu,
+  // Leasing is taken to be of money unless it names one of these things; a car's is mostly finance.
+  /(?<!\p{L})(?:bikes?|bicycles?|tools?|machinery|machines?|equipment|furniture|printers?|copiers?|plants?|instruments?|forklifts?|coffee\s+machines?)[\s-]+leasing(?!\p{L})|(?<!\p{L})leasing\s+(?:of\s+)?(?:bikes?|bicycles?|tools?|machinery|machines|equipment|furniture|printers|plants|instruments)(?!\p{L})/giu,
+  /(?<!\p{L})(?:fahrrad|e-?bike|dienstrad|maschinen|geräte|werkzeug|möbel|drucker|kaffeemaschinen)-?leasing(?!\p{L})|(?<!\p{L})leasing\s+(?:von|de|d['’])\s*(?:fahrrädern|maschinen|geräten|möbeln|bicicletas|maquinaria|herramientas|muebles|vélos|machines|outils|meubles)(?!\p{L})/giu,
+  /(?<!\p{L})(?:kerékpár|bicikli|gép|szerszám|bútor|nyomtató|kávégép)[\s-]?lízing\p{L}*|(?<!\p{L})лизинг\s+(?:велосипедов|оборудования|инструмент(?:а|ов)|мебели|станков)(?!\p{L})/giu,
+  /immobili[sz](?!i[èe]r)\p{L}*/giu,
+  /(?:ingatlan|immobilien)\p{L}{0,4}[\s-]*(?:takarít|karbantart|felújít|javít|reinigung|renovierung)\p{L}*/giu,
+];
+/** The same in Hungarian, where hire and lending are one word: only these things are hired out, and any other keeps the category. */
+const THING_HIRED =
+  /(?<!\p{L})(?:munka|kis|nagy|kerti|barkács|elektromos|gyerek|baba)?(?:kerékpár|bicikli|bringa|roller|robogó|motor|quad|szerszám|gép|jelmez|ruha|öltöny|kosztüm|szmoking|(?:személy|lakó|teher)?autó|személygépkocsi|gépkocsi|kocsi|kisbusz|busz|jármű|utánfutó|traktor|hajó|csónak|kajak|kenu|vitorlás|könyv|síléc|sí|snowboard|korcsolya|szánkó|sátor|játék|társasjáték|hangszer|gitár|eszköz|sporteszköz|sportszer|kamera|fényképezőgép|drón|film|bútor|szék|asztal|edény|babakocsi|létra|dekoráció)(?:(?:[aeoö]?k)?[\s-]+|)kölcsönz(?:ő|és)\p{L}*/giu;
+/** Beside any of these it may be money, people or homes that are lent. */
+const NO_MERE_THING =
+  /munkaerő|személyzet|személyi|hitel|zálog|uzsora|pénz|érték(?!es[íi]t)|ingatlan|lakás|finansz|ember|dolgozó|munkás/iu;
+/** The same beside a French or Spanish loan of things. */
+const OF_MONEY = /dinero|efectivo|(?<!\p{L})argent(?!\p{L})/iu;
+const asATrade = (words: string): string =>
+  NOT_A_TRADE.reduce(
+    (w, other) =>
+      OF_MONEY.test(words) && /pr[êé]st/u.test(other.source) ? w : w.replace(other, " "),
+    NO_MERE_THING.test(words) ? words : words.replace(THING_HIRED, " "),
+  );
+
 export interface CategoryVerdict {
   /** The categories the ad is created with — [] for an ordinary ad. */
   categories: SpecialAdCategory[];
@@ -99,13 +176,37 @@ export interface CategoryVerdict {
 
 /** Pure: which special ad categories an ad falls in, from the profile and the item. */
 export function specialCategories(args: {
-  business_type: string | null;
+  /**
+   * The kind of business, picked or what the owner's own words come closest
+   * to. A mere nearest counts here: it only ever adds a category.
+   */
+  kind: Pick<Kind, "code" | "words"> | null;
+  /** What the owner wrote of their own about the kind of business and what it sells. */
+  own_words: readonly string[];
   restrictions_text: string | null;
   item_text: string;
 }): CategoryVerdict {
   const found = new Map<SpecialAdCategory, string>();
-  const byType = args.business_type ? BUSINESS_TYPE_CATEGORY[args.business_type] : undefined;
-  if (byType) found.set(byType, `your business is ${args.business_type!.replace(/_/g, " ")}`);
+  const byType = args.kind ? BUSINESS_TYPE_CATEGORY[args.kind.code] : undefined;
+  if (args.kind && byType) {
+    const type = args.kind.code.replace(/_/g, " ");
+    found.set(
+      byType,
+      args.kind.words === null
+        ? `your business is ${type}`
+        : `you wrote "${args.kind.words}", and the nearest kind of business is ${type}`,
+    );
+  }
+  const reads = [
+    ...CATEGORY_WORDS.map((c) => ({ ...c, of: (w: string) => w })),
+    ...TRADE_WORDS.map((c) => ({ ...c, of: asATrade })),
+  ];
+  for (const { category, pattern, of } of reads) {
+    const said = args.own_words.find((w) => pattern.test(of(w)));
+    if (said !== undefined && !found.has(category)) {
+      found.set(category, `you wrote "${said}" about your business`);
+    }
+  }
   for (const { category, pattern } of CATEGORY_WORDS) {
     if (found.has(category)) continue;
     const m =

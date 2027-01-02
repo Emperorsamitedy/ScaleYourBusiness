@@ -11,7 +11,9 @@
 //     (./closed-lists). Words that couldn't be read are kept on a second press.
 
 import type { EnumValue } from "../core/enum-value";
-import { ALL_CODE, MAX_OWN_WORDS, OTHER_CODE, ownWordsIn, tidyWords } from "../core/enum-value";
+import { ALL_CODE, MAX_OWN_WORDS, OTHER_CODE, tidyWords } from "../core/enum-value";
+import { ownWordsListed, ownWordsOf } from "../core/own-words";
+import type { NearestRead, TypedReading } from "../parser/read-typed";
 import { OWN_UNKNOWN_CODES } from "./basis";
 import { saysAll } from "./own-things";
 import { plainWords, saysLookItUp, saysUnknown } from "./said-words";
@@ -27,6 +29,15 @@ export const isChoice = (type: string): boolean =>
 
 /** The words as an answer is sent and stored. */
 export const ownAnswer = (words: string): EnumValue => ({ code: OTHER_CODE, label_raw: words });
+
+const OWN = "own:";
+
+/** Words typed under another choice, as an option of this one (the bank's `words_from`). Taken, they are the answer. */
+export const ownOption = (words: string): Offered => ({ code: `${OWN}${words}`, label: words });
+
+/** Pure: the words such an option stands for; null for an option of the list. */
+export const ownOptionWords = (code: string): string | null =>
+  code.startsWith(OWN) ? code.slice(OWN.length) : null;
 
 const list = (...words: string[]): ReadonlySet<string> => new Set(words.map(plainWords));
 const YES = list(
@@ -86,13 +97,46 @@ export const saysAnything = (words: string): boolean => /[\p{L}\p{N}]/u.test(wor
 export const unknownOption = (options: readonly Offered[]): string | null =>
   options.find((o) => OWN_UNKNOWN_CODES.has(o.code))?.code ?? null;
 
-/** Pure: the person's own words among the choices of an answer, or null. */
-export function ownWordsAmong(value: unknown): string | null {
-  for (const v of Array.isArray(value) ? value : [value]) {
-    const words = ownWordsIn(v);
-    if (words !== null) return words;
+/** Pure: each choice of an answer that is the person's own words, as it is sent. */
+export const ownItemsAmong = (value: unknown): EnumValue[] =>
+  ownWordsListed(value).map((words) => ownAnswer(words));
+
+/** Pure: the person's own words among the choices of an answer, or null. A list can hold several. */
+export const ownWordsAmong = ownWordsOf;
+
+/**
+ * Pure: what a reading says the words are nearest to, to be kept beside them
+ * when the words are the answer: the options it read, then what is only near.
+ * Null when nothing is, or nobody read them.
+ */
+export function nearestIn(reading: TypedReading): NearestRead | null {
+  if (reading.kind === "options") {
+    const more = reading.nearest;
+    return {
+      codes: [...new Set([...reading.codes, ...(more?.codes ?? [])])],
+      near: more?.near ?? "same_kind",
+    };
   }
-  return null;
+  return (reading.kind === "not_clear" && reading.nearest) || null;
+}
+
+/** The most of what was typed beside an option that is kept with it. */
+export const MAX_SAID = 1_000;
+
+/**
+ * Pure: what was typed beside an option that can't hold it, to be kept with the
+ * answer picked: "yes, but only in summer". Null where the list takes own words,
+ * which then are the answer, and for words that say no more than an option does.
+ */
+export function saidWith(
+  type: string,
+  text: string,
+  offered: readonly Offered[],
+  ownWords: boolean,
+): string | null {
+  const words = tidyWords(text);
+  if (ownWords || !saysAnything(words) || plainly(type, words, offered)) return null;
+  return saysLookItUp(words) ? null : words.slice(0, MAX_SAID);
 }
 
 /** The words typed under a choice, and what stands around them when Next is pressed. */
@@ -177,8 +221,10 @@ export function ownStep(
   was = "",
 ): OwnStep {
   const words = tidyWords(s.text);
+  // Words from before they were kept on one line are the same words.
+  const unchanged = words === tidyWords(was);
   if (!saysAnything(words)) return { do: "empty" };
-  if (words.length > MAX_OWN_WORDS) return { do: "too_long" };
+  if (words.length > MAX_OWN_WORDS && !unchanged) return { do: "too_long" };
   if (saysLookItUp(words)) return s.canLookUp ? { do: "look_up" } : notHeld(s);
   const ticked = staying(s);
   const plain = plainly(s.type, words, s.offered);
@@ -198,21 +244,21 @@ export function ownStep(
       ? { do: "send", codes: ticked, words: null }
       : { do: "take_or_choose" };
   }
-  if (words === was && s.ownWords) return { do: "send", codes: ticked, words };
+  if (unchanged && s.ownWords) return { do: "send", codes: ticked, words };
   return { do: "read", words };
 }
 
 /**
  * Pure: what is done with them once they were read. "nothing": they were read,
- * and no option says them. "ticked": they say only what is ticked already.
+ * and no option says them. "closest": none does, and the nearest are named. "ticked": they say only what is ticked already.
  * "unread": they weren't, with the reader down or a limit reached; nothing is
  * saved then without the person's say.
  */
 export function afterReading(
   s: OwnState,
-  outcome: "options" | "ticked" | "nothing" | "unread",
+  outcome: "options" | "closest" | "ticked" | "nothing" | "unread",
 ): OwnStep {
-  if (outcome === "options") return { do: "offer" };
+  if (outcome === "options" || outcome === "closest") return { do: "offer" };
   if (outcome === "unread") return { do: "unread", keeps: s.ownWords };
   if (s.ownWords) return { do: "send", codes: staying(s), words: tidyWords(s.text) };
   if (outcome === "ticked") return { do: "send", codes: staying(s), words: null };
