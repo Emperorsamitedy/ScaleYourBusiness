@@ -11,9 +11,14 @@
 // readback scope and never a write scope; the source-scan gate there holds
 // the request list closed. A MEASURE connection never runs this: the runner
 // selects execute meta_publish rows only, and a direct call on any other
-// row is skipped by name (`not_execute`, `not_publishing`) — so a read-only
+// row is skipped by name (`not_execute`, `not_publishing`), so a read-only
 // connection cannot gain these reads by accident, and the measure sync
 // still never walks an execute row (P3-20b).
+//
+// INSTAGRAM'S OWN SIGN-IN (instagram_publish, TASKS-TEDI 198) is read the same
+// way through its own token: the likes and comments of each post, which are all
+// its consent can read. Where the Facebook sign-in reads the same Instagram, that
+// one does it and this one stands back, so a post is never counted twice.
 //
 // WHAT LANDS. content.views.daily, content.reach.daily and
 // content.interactions.daily with dimensions {platform, platform_post_id},
@@ -48,6 +53,7 @@ import type { ReadbackRunSummary } from "../connectors/sync";
 import { withAdvisoryLock } from "../connectors/sync";
 import { decryptSecret } from "../connectors/secrets";
 import type {
+  MetaExecutionCredential,
   MetaReadback,
   PostFigures,
   PostInsightsTarget,
@@ -118,9 +124,37 @@ export function postObservations(
   return out;
 }
 
-async function defaultReadback(): Promise<MetaReadback> {
-  const { metaReadback } = await import("../execution/providers/meta");
-  return metaReadback;
+type PostReader = "meta_publish" | "instagram_publish";
+const isPostReader = (provider: string): provider is PostReader =>
+  provider === "meta_publish" || provider === "instagram_publish";
+
+async function defaultReadback(provider: PostReader): Promise<MetaReadback> {
+  const meta = await import("../execution/providers/meta");
+  return provider === "meta_publish" ? meta.metaReadback : meta.instagramLoginReadback;
+}
+
+/** The token that reads, or the reason there is none. */
+async function credentialOf(
+  provider: PostReader,
+  row: typeof connections.$inferSelect,
+  now: Date,
+): Promise<MetaExecutionCredential> {
+  if (row.encrypted_secret === null) {
+    throw new Error("no credential at rest: sign in again on Connected platforms");
+  }
+  if (provider === "meta_publish")
+    return parseMetaExecutionCredential(decryptSecret(row.encrypted_secret), "meta_publish");
+  // Refreshed here too: a business that posts seldom keeps its sign-in.
+  const { instagramLoginCredential } = await import("./publishing");
+  const cred = await instagramLoginCredential(row.account_id, { now });
+  if ("refused" in cred) throw new Error(cred.refused);
+  return cred;
+}
+
+/** Whether the Facebook sign-in reads this business's Instagram. */
+async function readByMeta(accountId: string): Promise<boolean> {
+  const { metaAssets } = await import("./publish");
+  return (await metaAssets(accountId).catch(() => null))?.ig_user_id != null;
 }
 
 function errorText(error: unknown): string {
@@ -129,7 +163,7 @@ function errorText(error: unknown): string {
 }
 
 /** The posts to read for one account: published, on a Meta platform, within the horizon. */
-async function postsToRead(accountId: string, now: Date) {
+async function postsToRead(accountId: string, now: Date, platforms: readonly string[]) {
   const since = new Date(now.getTime() - POST_INSIGHTS.horizon_days * 86_400_000).toISOString();
   return db
     .select({
@@ -144,7 +178,7 @@ async function postsToRead(accountId: string, now: Date) {
       and(
         eq(businessProfiles.account_id, accountId),
         eq(contentItems.status, "published"),
-        inArray(contentItems.platform, ["facebook", "instagram"]),
+        inArray(contentItems.platform, [...platforms]),
         isNotNull(contentItems.platform_post_id),
         // A post the posting service sent is read there (TASKS-TEDI 144), never twice.
         sql`${contentItems.publish_attempt}->>'service_post_id' IS NULL`,
@@ -190,7 +224,8 @@ export async function syncPostInsights(
         outcome.skipped = "not_execute";
         return outcome;
       }
-      if (row.provider !== "meta_publish") {
+      const { provider } = row;
+      if (!isPostReader(provider)) {
         outcome.skipped = "not_publishing";
         return outcome;
       }
@@ -200,14 +235,16 @@ export async function syncPostInsights(
       }
 
       try {
-        if (row.encrypted_secret === null) {
-          throw new Error("no credential at rest: reconnect Meta publishing");
-        }
-        const cred = parseMetaExecutionCredential(
-          decryptSecret(row.encrypted_secret),
-          "meta_publish",
+        const cred = await credentialOf(provider, row, now);
+        const items = await postsToRead(
+          row.account_id,
+          now,
+          provider === "meta_publish"
+            ? ["facebook", "instagram"]
+            : (await readByMeta(row.account_id))
+              ? []
+              : ["instagram"],
         );
-        const items = await postsToRead(row.account_id, now);
         const targets: PostInsightsTarget[] = items.flatMap((i) =>
           (i.platform === "facebook" || i.platform === "instagram") && i.platform_post_id
             ? [
@@ -222,7 +259,7 @@ export async function syncPostInsights(
         );
         outcome.posts = targets.length;
         if (targets.length > 0) {
-          const readback = opts.readback ?? (await defaultReadback());
+          const readback = opts.readback ?? (await defaultReadback(provider));
           const results = await readback.read(cred, targets, row.account_id);
           const day = now.toISOString().slice(0, 10);
           const observations: Observation[] = [];
@@ -250,8 +287,11 @@ export async function syncPostInsights(
         if (error instanceof MetaRequestError && pausesConnection(error.failure)) {
           await pauseExecutionConnection({
             accountId: row.account_id,
-            provider: "meta_publish",
-            failure: error.failure,
+            provider,
+            failure:
+              provider === "meta_publish"
+                ? error.failure
+                : { owner_sentence: await signInLapsed(), code: error.failure.code },
             source: "readback",
           });
           outcome.paused = true;
@@ -269,6 +309,10 @@ export async function syncPostInsights(
     },
   );
 }
+
+/** Said of Instagram's own sign-in in its own words, not Facebook's. */
+const signInLapsed = async (): Promise<string> =>
+  (await import("./publishing")).INSTAGRAM_SIGN_IN_LAPSED;
 
 async function recordReadback(outcome: PostReadbackOutcome): Promise<void> {
   console.log(
@@ -308,7 +352,7 @@ async function recordReadback(outcome: PostReadbackOutcome): Promise<void> {
   }
 }
 
-/** Every connected meta_publish execute connection, one after another. */
+/** Every connected Instagram or Facebook publishing connection, one after another. */
 export async function runPostReadback(
   now = new Date(),
   opts: { readback?: MetaReadback; accountIds?: readonly string[] } = {},
@@ -319,7 +363,7 @@ export async function runPostReadback(
     .where(
       and(
         eq(connections.purpose, "execute"),
-        eq(connections.provider, "meta_publish"),
+        inArray(connections.provider, ["meta_publish", "instagram_publish"]),
         eq(connections.status, "connected"),
         opts.accountIds ? inArray(connections.account_id, [...opts.accountIds]) : undefined,
       ),

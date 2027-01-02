@@ -18,9 +18,12 @@ import {
   intakeEvents,
   metricObservations,
   modeDecisions,
+  offers,
+  profileSnapshots,
   proposals,
   rateLimits,
   ownPosts,
+  snapshotRecords,
   socialErasures,
   socialPosts,
   socialThreads,
@@ -103,14 +106,24 @@ export async function cleanUpServiceBusinesses(): Promise<void> {
     ),
   );
   await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
+  const taken = (
+    await db
+      .select({ id: profileSnapshots.id })
+      .from(profileSnapshots)
+      .where(inArray(profileSnapshots.profile_id, ids))
+  ).map((t) => t.id);
+  await db.delete(snapshotRecords).where(inArray(snapshotRecords.snapshot_id, taken));
+  await db.delete(profileSnapshots).where(inArray(profileSnapshots.id, taken));
   await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));
   await db.delete(channels).where(inArray(channels.profile_id, ids));
+  await db.delete(offers).where(inArray(offers.profile_id, ids));
   await db.delete(users).where(inArray(users.account_id, accountIds));
   await db.delete(businessProfiles).where(inArray(businessProfiles.id, ids));
   await db.delete(accounts).where(inArray(accounts.id, accountIds));
 }
 
-async function owner(profileId: string, key: string, value: unknown): Promise<void> {
+/** One answer the owner gave. */
+export async function owner(profileId: string, key: string, value: unknown): Promise<void> {
   const at = isoDateTime(new Date().toISOString());
   await writeField(
     profileId,
@@ -133,6 +146,8 @@ export async function serviceBusiness(
     mode?: "instant" | "watching";
     /** What the connections were given; posting and figures only, as before TASKS-TEDI 189. */
     areas?: readonly ServiceArea[];
+    /** Its web shop is all it sells through: no platform is a sales channel (TASKS-TEDI 198). */
+    webShopOnly?: boolean;
   } = {},
 ) {
   const s = await bootstrapIntake();
@@ -149,15 +164,19 @@ export async function serviceBusiness(
     review_at: new Date(Date.now() + 42 * 86_400_000).toISOString(),
   });
   const channelOf: Partial<Record<ServicePlatform, string>> = {};
-  for (const platform of ["instagram", "facebook", "tiktok"] as const) {
+  const sells = async (type: string, platform: string) => {
     const [ch] = await db
       .insert(channels)
       .values({ profile_id: s.profile_id })
       .returning({ id: channels.id });
-    await owner(s.profile_id, `channels.${ch!.id}.type`, "social_organic");
+    await owner(s.profile_id, `channels.${ch!.id}.type`, type);
     await owner(s.profile_id, `channels.${ch!.id}.platform`, platform);
-    channelOf[platform] = ch!.id;
-  }
+    return ch!.id;
+  };
+  if (opts.webShopOnly) await sells("website", "shopify_shop");
+  else
+    for (const platform of ["instagram", "facebook", "tiktok"] as const)
+      channelOf[platform] = await sells("social_organic", platform);
   const [u] = await db
     .insert(users)
     .values({
