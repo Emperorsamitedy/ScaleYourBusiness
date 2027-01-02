@@ -6,7 +6,6 @@ import { desc, eq } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { db } from "../../db";
 import { fieldRecords } from "../../db/schema";
-import { besideWhich } from "../core/own-words";
 import type { FactChange } from "./fact-change-view";
 import { describeChange } from "./fact-change-view";
 
@@ -38,8 +37,5 @@ export async function factChanges(profileId: string, limit = 200): Promise<FactC
     .where(eq(fieldRecords.profile_id, profileId))
     .orderBy(desc(successor.recorded_at))
     .limit(limit);
-  // What stands beside an answer moves with it, and is no change of its own (data-model §3.4).
-  return rows
-    .filter((r) => besideWhich(r.retired.field_key) === null)
-    .map((r) => describeChange(r.retired, r.successor));
+  return rows.map((r) => describeChange(r.retired, r.successor));
 }

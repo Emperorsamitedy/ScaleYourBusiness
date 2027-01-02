@@ -30,7 +30,6 @@ import {
 } from "../research/competitor";
 import { vocabularyCodes } from "../vocab/validate";
 import { naturalIdCompare } from "./areas";
-import { takesOwnWords } from "./closed-lists";
 import type {
   ReadPage,
   ReconOffer,
@@ -120,7 +119,6 @@ export async function loadReconQuestions(locale: AppLocale = "en"): Promise<Reco
       input_type: spec.type,
       codes,
       labels,
-      ...(takesOwnWords(spec) ? { own_words: true } : {}),
     });
   }
   return out.sort((a, b) => naturalIdCompare(a.id, b.id));

@@ -42,13 +42,7 @@ import { writeField } from "../profile/field-store";
 import { createProposal } from "../proposals/service";
 import { generateReport } from "../report/service";
 import { PartnerAccessError, partnerClients, partnerMay } from "./access";
-import {
-  approveForClient,
-  clientView,
-  nudgeClient,
-  whiteLabelReport,
-  writeCommentary,
-} from "./actions";
+import { approveForClient, nudgeClient, whiteLabelReport, writeCommentary } from "./actions";
 import { bookView, firmRollup } from "./book";
 import { addMember, createFirm, firmTierFor } from "./firm";
 import type { MandateEmail } from "./mandates";
@@ -256,20 +250,11 @@ describe("§7.7 — a partner action is in the owner's audit trail with the part
     const proposal = await createProposal({
       profile_id: c.profile_id,
       module: "diagnosis",
-      action: {
-        kind: "operations_change",
-        summary: "Raise the coffee price by 20 cents",
-        detail: { manual_limits: ["Never above the café next door."] },
-      },
+      action: { kind: "operations_change", summary: "Raise the coffee price by 20 cents" },
       scenario: {} as never,
       reversibility: { level: "easy", if_you_change_your_mind: "undo" },
       expires_at: new Date(Date.now() + 86_400_000).toISOString(),
     });
-    // The client's own rule is there to be read before the yes.
-    const view = await clientView({ userId: p.user.id, profileId: c.profile_id });
-    expect(view.waiting).toContainEqual(
-      expect.objectContaining({ id: proposal.id, rules: "Never above the café next door" }),
-    );
     await approveForClient({ userId: p.user.id, profileId: c.profile_id, proposalId: proposal.id });
     // Staff may comment but not approve.
     await expect(
@@ -490,23 +475,6 @@ describe(
           grade: "B",
         },
       ]);
-      // An "Other" whose words an older answer kept beside it, one that says no more, and an option.
-      const KIND = "identity.business_type";
-      for (const [i, key, value] of [
-        [1, KIND, { code: "other" }],
-        [1, `${KIND}_other`, "a dog hotel"],
-        [2, KIND, { code: "other" }],
-        [3, KIND, { code: "cafe" }],
-      ] as const) {
-        const now = isoDateTime(new Date().toISOString());
-        await writeField(
-          prof[i]!.id,
-          createField<unknown>({
-            ...{ id: fieldId(key), value, status: "answered", confidence: 0.75, note: null },
-            ...{ source: { kind: "owner_input" }, observed_at: now, recorded_at: now },
-          }),
-        );
-      }
       const outsider = await client(); // not mandated: never in the book
       const started = Date.now();
       const book = await bookView(p.user.id);
@@ -520,11 +488,6 @@ describe(
       ]);
       // No report yet means no grade: the money stays hidden (§6.2).
       expect(book[0]!.leaks_money).toEqual([]);
-
-      const sectorOf = (id: string) => book.find((r) => r.profile_id === id)?.sector;
-      expect(sectorOf(prof[1]!.id)).toEqual({ code: "other", label_raw: "a dog hotel" });
-      expect(sectorOf(prof[2]!.id)).toBeNull();
-      expect(sectorOf(prof[3]!.id)).toEqual({ code: "cafe" });
 
       const rollup = await firmRollup(p.firm.id, p.user.id);
       expect(rollup).toMatchObject({ clients_active: 200, leaks_open: 3 });

@@ -14,8 +14,6 @@ import type { Loader } from "../model";
 
 /** Question 5.3a: what is left of a hundred after paying for what was sold. */
 const MARGIN_ASK = "/intake?ask=5.3a";
-/** Question 5.2: what each sale costs besides the product. */
-const COSTS_ASK = "/intake?ask=5.2";
 /** Ads count as running with a day of spend this recent: past it the sum itself says they are off. */
 const RUNNING_DAYS = 14;
 
@@ -49,11 +47,6 @@ export const loadAds: Loader<"ads"> = async ({ account_id, profile_id, today }) 
   const margin = margins.business;
   if (margin === null) return { status: "not_yet", reason: "margin", href: MARGIN_ASK };
   if (margin.low_bp <= 0) return { status: "not_yet", reason: "noMargin", href: MARGIN_ASK };
-
-  // Short of a cost of each sale, a best spend would come out too high.
-  if (margin.uncounted !== undefined) {
-    return { status: "not_yet", reason: "saleCosts", href: COSTS_ASK };
-  }
 
   const byDate = new Map<string, AdDay>();
   for (const d of series.flatMap((c) => c.days)) {

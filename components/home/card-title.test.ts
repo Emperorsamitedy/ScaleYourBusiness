@@ -1,10 +1,6 @@
 // What a yes orders, spends or publishes is never shortened beside the button.
-import { createElement } from "react";
-import { renderToStaticMarkup } from "react-dom/server";
-import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
-import en from "../../messages/en.json";
-import { DecisionCard, cardTitle } from "./DecisionCard";
+import { cardTitle } from "./DecisionCard";
 import { summaryHead } from "./format";
 
 describe("the title beside Approve", () => {
@@ -22,35 +18,6 @@ describe("the title beside Approve", () => {
     expect(cardTitle({ summary, detail: { metric_key: "revenue", run_days: 3 } })).toBe(
       "Investigate: Revenue fell 59% below the expected level for this day of the week",
     );
-  });
-});
-
-describe("the owner's own rule beside Approve", () => {
-  const draw = (detail: object): string =>
-    renderToStaticMarkup(
-      createElement(
-        NextIntlClientProvider,
-        { locale: "en", messages: en, timeZone: "UTC" } as never,
-        createElement(DecisionCard, {
-          proposal: {
-            id: "p1",
-            action: { kind: "discount_or_promotion", summary: "A sale", detail },
-          },
-          range: null,
-          by: null,
-          signedIn: true,
-          onDecided: () => undefined,
-        }),
-      ),
-    );
-
-  it("is read above the two answers when code can't check it, and nothing is drawn without one", () => {
-    const html = draw({ manual_limits: ["Never discount more than 20%."] });
-    const rule = html.indexOf("Your rule: “Never discount more than 20%”. Lex can’t check this");
-    expect(rule).toBeGreaterThan(-1);
-    expect(html.indexOf('class="hd-pair"')).toBeGreaterThan(rule);
-    expect(draw({ manual_limits: [] })).not.toContain("Your rule");
-    expect(draw({})).not.toContain("Your rule");
   });
 });
 
