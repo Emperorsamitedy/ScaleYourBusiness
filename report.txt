@@ -1,0 +1,154 @@
+08:14:49 == no WebCodecs
+08:15:25 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:15:33 on opening it says undefined |  | empty: Put your first clip here
+
+Drop videos, photos or music anywhere on this page, or choose them.
+
+Choose files
+Camera
+Screen
+Voice
+08:15:55 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a 
+08:15:59   console export Error: This browser can't pack sound. Choose WAV, or a video without sound
+    at expMake (http://app.localhost:3361/clip-editor/export.js:3240:15)
+    at async expDo (http://app.localhost:3361/clip-editor/export.js:3909:5)
+08:16:00   export nocodecs {"state":"failed","stage":"Mixing the sound","k":0,"err":"This browser can't pack sound. Choose WAV, or a video without sound","warn":"","rate":16,"files":[],"wall_s":5,"ram_top":2009}
+08:16:00 made null
+08:16:00 then undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:16:00 == no WebGL2
+08:16:01 signed in at about:blank 159.0.8154.112
+08:16:03 on opening it says undefined |  | empty: Put your first clip here
+
+Drop videos, photos or music anywhere on this page, or choose them.
+
+Choose files
+Camera
+Screen
+Voice
+08:16:21 after a clip undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:16:22   console export Error: This browser has no WebGL2, and the export needs it
+    at expBench (http://app.localhost:3361/clip-editor/export.js:1092:18)
+    at expOut (http://app.localhost:3361/clip-editor/export.js:1493:31)
+    at expFrames (http://app.localhost:3361/clip
+08:16:22   export nogl {"state":"failed","stage":"Making the picture","k":0,"err":"This browser has no WebGL2, and the export needs it","warn":"","loud":-14.000000000606446,"codec":"H.264 high, level 4.0","heard":"Opus","rate":16,"files":[],"wall_s":2,"ram_top":1750}
+08:16:22 made null
+08:16:22 saved saved
+08:16:22 == graphics lost
+08:16:23 signed in at about:blank 159.0.8154.112
+08:16:55 light before 127
+08:16:57 lost 127 undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:16:57   console WebGL: INVALID_OPERATION: restoreContext: context restoration not allowed
+08:17:01 back 127 undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order [2,[]]
+08:17:27   console WebGL: INVALID_OPERATION: restoreContext: context restoration not allowed
+08:17:27   console WebGL: INVALID_OPERATION: restoreContext: context restoration not allowed
+08:17:42 export when it is lost [["done","","",1,[525230]]]
+08:17:42 that file {"frames":180,"black":0,"black_at":[],"repeated":147,"repeated_at":[24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43],"sound_after_picture_ms":{"start":null,"middle":null,"end":null},"sound_s":6.0135,"flashes":0,"loud":"I:         -14.0 LRA:         0.0 Peak:       -8.6","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 499 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr, ","Stream #0:1[0x2](und): Audio: opus (Opus / 0x7375704F), 48000 Hz, stereo, fltp, 193 kb/s (default)"],"mb":0.53}
+08:18:00   export afterlost {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":7.465936663970553,"loud":-14.000000000186674,"peak":282944,"codec":"H.264 high, level 3.1","heard":"Opus","took":17.514900000000022,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",270516,6]],"wall_s":18,"ram_top":2182}
+08:18:01 the next file {"frames":180,"black":0,"black_at":[],"repeated":162,"repeated_at":[8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27],"sound_after_picture_ms":{"start":null,"middle":null,"end":null},"sound_s":6.0135,"flashes":0,"loud":"I:         -14.0 LRA:         0.0 Peak:       -8.6","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 160 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr, ","Stream #0:1[0x2](und): Audio: opus (Opus / 0x7375704F), 48000 Hz, stereo, fltp, 193 kb/s (default)"],"mb":0.27}
+08:18:01 == connection and crash
+08:18:01 signed in at about:blank 159.0.8154.112
+08:18:36   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:18:38   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:18:39 offline ["Offline, kept here","offline","There is no connection"] undefined |  | empty: Now build your videoPress + beside a clip, or pull it onto the timeline.Put them all in, in order
+08:18:40   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:18:41   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:18:44   console Failed to load resource: net::ERR_INTERNET_DISCONNECTED
+08:18:45 a file put in offline [["photo48",null,"wait",null],["wide1","ready",null,null],["tall1","ready",null,null]]
+08:18:48 line back ["saved",3]
+08:18:56   THE PAGE CRASHED
+08:18:57 after a crash [4,true,"saved"] undefined |  | empty: 
+08:18:59   THE PAGE CRASHED
+08:19:02 half a second after a change false
+08:19:03 == files that don't open
+08:19:04 signed in at about:blank 159.0.8154.112
+08:19:08 broken.mp4 says at once undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["broken","Getting it ready","",false]]
+08:19:11 broken.mp4 in the end {"s":6.047,"files":[["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:19:14 phone.mov says at once undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["phone","Getting it ready","",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:19:21 phone.mov in the end {"s":9.918,"files":[["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:19:24 toolong.mp4 says at once undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["toolong","Watching it, 19%",null,null],["phone",null,"",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:19:30 toolong.mp4 in the end {"s":8.853,"files":[["toolong","failed",245,720,1280,"refused","This is longer than ScaleX takes. Cut it shorter first."],["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} toolong is too long. 3 minutes is the most |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:19:33 photo48.jpg says at once undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order [["photo48",null,"",false],["toolong",null,"This is longer than ScaleX takes. Cut it shorter first.",true],["phone",null,"",false],["broken",null,"This file couldn't be opened. It may be damaged, or not what its name says.",true]]
+08:19:36 photo48.jpg in the end {"s":6.012,"files":[["photo48","ready",0,4096,3072,"",""],["toolong","failed",245,720,1280,"refused","This is longer than ScaleX takes. Cut it shorter first."],["phone","ready",6,1080,1920,"",""],["broken","failed",0,null,null,"","This file couldn't be opened. It may be damaged, or not what its name says."]]} undefined |  | empty: Now build your video
+
+Press + beside a clip, or pull it onto the timeline.
+
+Put them all in, in order
+08:19:44 photo of 48 MP 1152.7999999999884 {"from":0,"moved":5.88,"wall":6.11,"draws_s":15.2,"whole_pictures_s":10.3,"with_holes":2,"draw_ms":5.8,"draw_ms_95":400.1,"gap_ms_95":417.9,"gap_max":497,"timeline_ms":0.5,"paint_ms":null} {"players":2,"open_videos":1,"videos_made":7,"gpu_mb":[189],"js_mb":21,"sound_mb":0,"errors":[]}
+08:19:45 == memory runs out
+08:19:45 signed in at about:blank 159.0.8154.112
+08:20:04   console sound tall1 RangeError: Array buffer allocation failed
+    at AudioContext.decodeAudioData (eval at evaluate (:377:30), <anonymous>:1:109)
+    at http://app.localhost:3361/clip-editor/store.js:1033:27
+    at async Object.render (http://app.localhost:3361/clip-
+08:21:03   export nosound {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":3.030264769384056,"loud":-120,"peak":5158568,"codec":"H.264 high, level 3.1","heard":"Opus","took":59.08829999999999,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",3726058,6]],"wall_s":60,"ram_top":2287}
+08:21:13   console export RangeError: Out of memory
+    at new window.VideoFrame (eval at evaluate (:377:30), <anonymous>:1:172)
+    at http://app.localhost:3361/clip-editor/export.js:3036:15
+    at expFrames (http://app.localhost:3361/clip-editor/export.js:2997:11)
+    at async
+08:21:13   export noroom {"state":"failed","stage":"Making the picture","k":0.189,"err":"Out of memory","warn":"","fps":3.8626816667472545,"loud":-14.000000000186674,"codec":"H.264 high, level 3.1","heard":"Opus","rate":16,"files":[],"wall_s":10,"ram_top":2239}
+08:22:12   export again {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":2.9899835550904297,"loud":-14.000000000186674,"peak":5160912,"codec":"H.264 high, level 3.1","heard":"Opus","took":58.5875,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",3876495,6]],"wall_s":59,"ram_top":2247}
+08:22:12 kept [1,"saved"]
