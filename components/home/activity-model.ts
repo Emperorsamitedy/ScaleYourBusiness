@@ -77,6 +77,7 @@ const LOG: Readonly<Record<string, { tag: FeedTag; href: string }>> = {
   season_warning: { tag: "noticed", href: "/patterns" },
   review_alert: { tag: "noticed", href: "/reviews" },
   approval_lapsed: { tag: "expired", href: "/proposals" },
+  held_by_rule: { tag: "proposed", href: "/proposals" },
   publish_asked_again: { tag: "proposed", href: "/proposals" },
   ad_changed: { tag: "done", href: "/history" },
   content_published: { tag: "done", href: "/content" },

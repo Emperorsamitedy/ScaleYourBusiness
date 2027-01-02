@@ -7,6 +7,9 @@
 //      attempt inside the retry loop, so a halt lands mid-flight
 //   2. the proposal's status — only "approved" executes; pending,
 //      rejected, blocked, expired and executed each refuse distinctly
+//   2a. a rule typed since (TASKS-TEDI 187) — the owner's own rules are read
+//      again: one that rules this out blocks it, one only they can weigh
+//      puts it back for their yes
 //   3. the schedule floor — execute_not_before is honoured (P3-05)
 //   3a. staleness (review 2026-10-23, Session D #1) — a provider that can
 //      tell (Meta's two) refuses an approval gone stale: a post more than
@@ -85,6 +88,8 @@ import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
 import { modeInForce } from "../mode/service";
 import { approveWithinLimits, cancelPendingProposals, recordExecution } from "../proposals/service";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { heldByNewRule } from "../proposals/new-rule";
 import { recordLimitAction, withinLimits } from "../ladder/limits";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
@@ -352,6 +357,8 @@ export interface ExecuteArgs {
   /** Injectable for tests; real backoff by default. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => Date;
+  /** Injectable for tests: reads a rule typed since the proposal was made. */
+  limitLlm?: LimitLlm;
 }
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -388,13 +395,34 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
     if (existing) return existing;
     throw new ExecutionRefused("not_approved", "already executed, before this engine existed", 409);
   }
+  // Guard 2a (TASKS-TEDI 187) — a rule the owner typed since this was made: the
+  // yes, or the limits below, never saw it. It blocks this, or puts it back for
+  // them with the rule on the card. A rule that can't be read yet sends nothing.
+  if (proposal.status === "approved" || proposal.status === "pending") {
+    const held = await heldByNewRule(proposal, now(), args.limitLlm).catch((error: unknown) => {
+      console.error(
+        JSON.stringify({
+          event: "new_rule_unread",
+          account_id: ctx.account_id,
+          proposal_id: proposal.id,
+          ...logSafeError(error),
+        }),
+      );
+      throw new ExecutionRefused(
+        "deferred",
+        "You changed your rules and I couldn't read them just now, so nothing was sent. I try again on the next run.",
+      );
+    });
+    if (held !== null) throw new ExecutionRefused("limits", held);
+  }
   // The v1 spec §4.1, D21/D36: at station 4 a pending proposal acts without
   // a per-action approval — only within the owner's stored caps and
   // standing rules, and never for a capability capped below 4. Anything
   // else waits for the owner's yes, as at station 3. So does one Lex drafted
   // and is showing the owner first (specs/lex-shows-v1.md section 7): the
   // limits never stand in for a press the owner asked for. And so does a TikTok
-  // post through the posting service, which is told that a person saw it.
+  // post through the posting service, which is told that a person saw it. And
+  // so does one that carries a rule of theirs to weigh (rulesToWeigh).
   if (
     proposal.status === "pending" &&
     args.provider.id !== "tiktok_service" &&
@@ -404,6 +432,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       profileId: proposal.profile_id,
       capability: args.provider.id,
       facts: args.provider.capFacts?.(args.op, args.params) ?? null,
+      action: proposal.action,
       now: now(),
     });
     if (within.verdict === "within") {

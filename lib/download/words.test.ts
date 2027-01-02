@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import type { AppLocale } from "../i18n/locales";
 import { LOCALES } from "../i18n/locales";
 import { cash, date, gap, number, percent, sample, text } from "./sample.test-util";
 import {
@@ -15,7 +16,7 @@ const plain = (s: string) => s.replace(/[\u00a0\u202f]/g, " ");
 
 describe("a cell in words", () => {
   it("writes each kind as the reader's language does", () => {
-    const say = (l: (typeof LOCALES)[number]) =>
+    const say = (l: AppLocale) =>
       [cash(123_456, "EUR"), number(12_345.5), percent(12.5), date("2026-11-06T22:00:00Z")].map(
         (c) => plain(cellWords(c, l)),
       );

@@ -11,9 +11,11 @@ import { codesOf, costLines, countFactOf, moneyFactOf, offerLines } from "../cas
 import type { Facts } from "../cash/inputs";
 import { ORDERS_MONTHLY_KEY } from "../cash/keys";
 import type { Field } from "../core/field";
+import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
 import { isSizeBand } from "../core/size-features";
 import { isOwnersAnswer } from "../core/source-ref";
 import { COUNTRY_KEY, countryCode } from "../hours/timezone";
+import { choiceKeys, ownersFacts } from "../profile/choices";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
 import { SIZE_BAND_KEY, TEAM_SIZE_KEY } from "../profile/size-band";
@@ -39,7 +41,7 @@ async function currentFacts(profileId: string): Promise<Map<string, Field<unknow
           like(fieldRecords.field_key, "offers.%"),
           like(fieldRecords.field_key, "operations.%"),
           inArray(fieldRecords.field_key, [
-            TYPE_KEY,
+            ...choiceKeys([TYPE_KEY]),
             COUNTRY_KEY,
             TEAM_SIZE_KEY,
             SIZE_BAND_KEY,
@@ -64,11 +66,21 @@ export function staffLines(facts: Facts): StaffLine[] | null {
   if (!Array.isArray(ids)) return null;
   return ids
     .filter((id): id is string => typeof id === "string")
-    .map((id) => ({
-      key: `operations.${id}`,
-      engagement: codesOf(facts.get(`operations.${id}.engagement`))?.[0] ?? null,
-      cost: moneyFactOf(facts.get(`operations.${id}.cost_monthly`)),
-    }));
+    .map((id) => {
+      const key = `operations.${id}.engagement`;
+      const role = facts.get(`operations.${id}.role_title`)?.value;
+      // Own words the owner has placed on the list count as that; what ScaleX
+      // only finds nearest decides nothing, and the words are asked about.
+      const words = wordsFor(key, facts);
+      const kind = words === null ? null : kindFor(key, facts);
+      return {
+        key: `operations.${id}`,
+        engagement: isOwnersKind(kind) ? kind.code : (codesOf(facts.get(key))?.[0] ?? null),
+        ...(words === null ? {} : { engagement_words: words }),
+        ...(typeof role === "string" && role.trim() !== "" ? { name: role.trim() } : {}),
+        cost: moneyFactOf(facts.get(`operations.${id}.cost_monthly`)),
+      };
+    });
 }
 
 /** Pure: the comparison's inputs from a profile's current facts and its cost and offer rows. */
@@ -86,9 +98,12 @@ export function benchInputsOf(
       : "";
   const band = codesOf(facts.get(SIZE_BAND_KEY))?.[0] ?? null;
   const stated = isOwnersAnswer(facts.get(SIZE_BAND_KEY));
+  const choices = ownersFacts(facts);
+  const words = wordsFor(TYPE_KEY, choices);
   return {
     as_of: asOf,
     business_type: isOwnersAnswer(typeField) ? typeField.value : null,
+    own_kind: words === null ? null : { words, kind: kindFor(TYPE_KEY, choices) },
     country: countryRaw === "" ? null : { raw: countryRaw, iso: countryCode(countryRaw) },
     team_size: countFactOf(facts.get(TEAM_SIZE_KEY)),
     size_band: stated && band !== null && isSizeBand(band) ? band : null,

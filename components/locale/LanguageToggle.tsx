@@ -8,9 +8,8 @@
 // reads the page again in that language. Nothing about the business moves:
 // its language and its currency are the owner's, on the language settings.
 //
-// All seven languages are still on the language settings screen and in the
-// entrance's footer; this is the short way between the two the owner asked
-// for. Someone reading a third language sees neither pressed in.
+// The two are also the only languages in use since 2027-01-02
+// (lib/i18n/locales.ts, LOCALES); the other five are parked.
 
 import { useEffect, useLayoutEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";

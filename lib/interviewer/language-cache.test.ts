@@ -208,7 +208,7 @@ describe("rule 8, per language: turn two reads the cache", () => {
 
   it("keeps one cache entry per language, and English's exactly as before L-2", async () => {
     for (const locale of LOCALES) await twoTurns(locale);
-    // Seven languages, seven prefixes: no language reads another's words.
+    // One prefix per language: no language reads another's words.
     expect(new Set(fake.prefixes).size).toBe(LOCALES.length);
     const english = JSON.stringify(buildSystemBlocks(await loadInterviewerBank()));
     expect(fake.prefixes[0]).toBe(english);
@@ -217,19 +217,19 @@ describe("rule 8, per language: turn two reads the cache", () => {
   });
 
   it("tells the model the language and gives it the overlay's words", async () => {
-    const bank = await loadInterviewerBank("de-DE");
+    const bank = await loadInterviewerBank("hu-HU");
     const [instructions, block] = buildSystemBlocks(bank);
     // The instructions block is the same in every language; the bank block names it.
     expect(instructions?.text).toBe(buildSystemBlocks(await loadInterviewerBank())[0]?.text);
     expect(block?.cache_control).toEqual({ type: "ephemeral" });
-    expect(block?.text).toContain("LANGUAGE de-DE");
-    expect(block?.text).toContain("The owner reads this interview in German.");
-    const de = JSON.parse(readFileSync("specs/question-bank-v1.de-DE.json", "utf8")) as {
+    expect(block?.text).toContain("LANGUAGE hu-HU");
+    expect(block?.text).toContain("The owner reads this interview in Hungarian.");
+    const hu = JSON.parse(readFileSync("specs/question-bank-v1.hu-HU.json", "utf8")) as {
       questions: Record<string, { prompt: string }>;
     };
-    expect(block?.text).toContain(`"prompt_local":${JSON.stringify(de.questions["1.1"]?.prompt)}`);
+    expect(block?.text).toContain(`"prompt_local":${JSON.stringify(hu.questions["1.1"]?.prompt)}`);
     // Two independent loads build the same bytes (the cache's precondition).
-    const again = buildSystemBlocks(await loadInterviewerBank("de-DE"));
+    const again = buildSystemBlocks(await loadInterviewerBank("hu-HU"));
     expect(again[1]?.text).toBe(block?.text);
   });
 });

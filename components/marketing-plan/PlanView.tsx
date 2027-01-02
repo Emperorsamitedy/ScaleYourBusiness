@@ -23,10 +23,21 @@ import { moneyText, num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { TestLine } from "./TestLine";
 import type { PartRow } from "./view";
-import { askHref, becauseHref, breakEvenText, figure, linesKey, partRows, planWeeks } from "./view";
+import {
+  askHref,
+  becauseHref,
+  breakEvenText,
+  figure,
+  linesKey,
+  partRows,
+  planWeeks,
+  shortened,
+} from "./view";
 
 /** How many reasons stand under a choice before the rest fold away. */
 const REASONS_SHOWN = 2;
+/** The longest their own words run in one line under the plan. */
+const HOLDS_BACK_WORDS = 140;
 const JOBS: readonly PieceJob[] = ["get_noticed", "build_trust", "ask_for_the_sale"];
 
 function Reason({ of }: { of: Because }) {
@@ -192,13 +203,11 @@ function Row({
       <h3 className="mp-part">{name}</h3>
       <div className="mp-said">
         {row.state === "chosen" ? (
-          <>
-            <Chosen part={row.part} body={body} result={result} />
-            <Reasons all={row.because} />
-          </>
+          <Chosen part={row.part} body={body} result={result} />
         ) : (
           <p className="mp-open">{tr(row.state === "missing" ? "missing" : "open")}</p>
         )}
+        <Reasons all={row.because} />
       </div>
       {row.ask && (
         <Link
@@ -265,9 +274,22 @@ export function PlanView({
   /** The funnel stands above it. */
   staged?: boolean;
 }) {
+  const { tr } = useTr("marketingPlan");
+  const holds = body.holds_back;
   return (
     <>
-      <SheetCard>
+      <SheetCard
+        foot={
+          holds && (
+            <Link
+              className="mp-holds"
+              href={becauseHref({ kind: "answer", key: holds.field_key })!}
+            >
+              {tr("holdsBack", { words: shortened(holds.text, HOLDS_BACK_WORDS) })}
+            </Link>
+          )
+        }
+      >
         <ul className="mp-rows">
           {partRows(body).map((r) => (
             <Row key={r.part} row={r} body={body} result={result} />

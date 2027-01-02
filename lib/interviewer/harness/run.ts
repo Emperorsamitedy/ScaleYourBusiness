@@ -12,7 +12,7 @@
 //   E. core_complete is true at the end (ties Session K to Session L)
 //   F. no selection needed a retry beyond the capped attempts
 //
-// Env: HARNESS_PROFILES=N (first N personas, default all 20),
+// Env: HARNESS_PROFILES=N (first N personas, default all of them),
 //      HARNESS_CONCURRENCY (default 2), HARNESS_MAX_TURNS (default 220).
 // Output: per-profile lines + aggregate cost report; JSON transcript in
 // var/harness-report.json (gitignored). Exit 1 on any assertion failure.

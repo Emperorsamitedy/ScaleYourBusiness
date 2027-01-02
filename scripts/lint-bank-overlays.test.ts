@@ -528,12 +528,12 @@ describe("each allowance, passing — and failing once it goes stale", () => {
 });
 
 describe("the real bank", () => {
-  it("lints clean with all six overlays, as CI runs it", () => {
+  it("lints clean with the overlay of every language in use, the parked ones left alone, as CI runs it", () => {
     const out = execFileSync(pythonCommand(), ["scripts/lint_bank.py"], {
       encoding: "utf8",
       env: { ...process.env, PYTHONIOENCODING: "utf-8" },
     });
-    expect(out).toContain("937 strings to translate");
-    expect(out).toContain("overlays: de-DE, es-ES, fr-FR, hu-HU, ru-RU, zh-Hans");
+    expect(out).toContain("938 strings to translate");
+    expect(out).toContain("overlays: hu-HU\n");
   });
 });
