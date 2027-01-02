@@ -9,9 +9,6 @@
 // and an email get them as the short numbered list below (./draft).
 
 import { ownWordsIn, saidAll } from "../core/enum-value";
-import { answerWithWords } from "../core/own-words";
-import { OWN_WORDS_RULE, ownWordsSaid } from "../llm/own-words";
-import { readChoices } from "../profile/choices";
 import { repr } from "../profile/factsheet";
 import { dynamicVocabularyOptions } from "../profile/dynamic-vocab";
 import { readCurrentField } from "../profile/field-store";
@@ -28,18 +25,7 @@ export const BACKGROUND_KEYS: readonly string[] = [
   WEAK_CHANNEL_KEY,
   "marketing.best_performing_content",
   "marketing.past_ad_result",
-  "goals.growth_blocker",
-  "identity.current_focus",
-  "marketing.platforms",
-  "goals.do_not_repeat",
 ];
-
-/** Of those, the questions with a list: given only where the owner answered in their own words. */
-export const OWN_WORDS_KEYS: ReadonlySet<string> = new Set([
-  "goals.growth_blocker",
-  "identity.current_focus",
-  "marketing.platforms",
-]);
 
 const NAMES: Readonly<Record<string, string>> = {
   [PROOF_KEY]: "What the business can show as proof",
@@ -49,10 +35,6 @@ const NAMES: Readonly<Record<string, string>> = {
   [WEAK_CHANNEL_KEY]: "The channel that sells less than it should",
   "marketing.best_performing_content": "The post that did best so far",
   "marketing.past_ad_result": "What happened with past ads",
-  "goals.growth_blocker": "What holds the business back",
-  "identity.current_focus": "What they are working on now",
-  "marketing.platforms": "Where they do their marketing",
-  "goals.do_not_repeat": "What they don't want to try again",
 };
 const WORDS_MAX = 320;
 
@@ -64,8 +46,6 @@ export interface MarketingAnswer {
   background: boolean;
   /** Worked out by ScaleX, not said by the owner. */
   estimate: boolean;
-  /** In the owner's own words, in quotes: no option on the list said it. */
-  own?: true;
 }
 
 /** The name of the channel a pointer names, for this business; null when it names none. */
@@ -81,7 +61,7 @@ export async function channelNamed(profileId: string, value: unknown): Promise<s
 
 /** Pure: the answers numbered, proof first; one with no words is left out. */
 export function numberedAnswers(
-  said: readonly { key: string; text: string | null; estimate?: boolean; own?: boolean }[],
+  said: readonly { key: string; text: string | null; estimate?: boolean }[],
 ): MarketingAnswer[] {
   const at = (key: string) => [PROOF_KEY, ...BACKGROUND_KEYS].indexOf(key);
   return said
@@ -96,19 +76,13 @@ export function numberedAnswers(
       text: s.text,
       background: s.key !== PROOF_KEY,
       estimate: s.estimate === true,
-      ...(s.own ? { own: true as const } : {}),
     }));
 }
 
 /** This business's marketing answers, numbered; empty when it gave none. */
 export async function readMarketingAnswers(profileId: string): Promise<MarketingAnswer[]> {
-  const choices = await readChoices(profileId, [...OWN_WORDS_KEYS]);
   const said = await Promise.all(
     [PROOF_KEY, ...BACKGROUND_KEYS].map(async (key) => {
-      if (OWN_WORDS_KEYS.has(key)) {
-        const text = ownWordsSaid(answerWithWords(key, choices), null, repr);
-        return { key, text, estimate: choices.get(key)?.status === "inferred", own: true };
-      }
       const field = await readCurrentField<unknown>(profileId, key);
       if (!field || (field.status !== "answered" && field.status !== "inferred")) {
         return { key, text: null };
@@ -140,6 +114,5 @@ export function renderAnswers(answers: readonly MarketingAnswer[]): string {
           ...background.map(line),
         ]
       : []),
-    ...(answers.some((a) => a.own) ? [OWN_WORDS_RULE] : []),
   ].join("\n");
 }

@@ -33,10 +33,6 @@ import { db } from "../../db";
 import { fieldRecords } from "../../db/schema";
 import { factWords } from "../bank/fact-words";
 import { ENGLISH_WORDS } from "../bank/words";
-import { OTHER_CODE, enumCode, ownWordsIn } from "../core/enum-value";
-import type { Facts } from "../core/own-words";
-import { answerWithWords, besideWhich, twinKey } from "../core/own-words";
-import { ownWordsSaid } from "../llm/own-words";
 import { repr } from "../profile/factsheet";
 import { BEST_SELLER_KEY, offerIdOf } from "./offer-choice";
 import { loadOfferChoice } from "./offer-choice-load";
@@ -228,19 +224,9 @@ function isBestSellerAttr(key: string): boolean {
 
 const ENGLISH_FACTS = factWords(ENGLISH_WORDS);
 
-const bare = (v: unknown) => enumCode(v) === OTHER_CODE && ownWordsIn(v) === null;
-
-/**
- * Pure: a fact's value in words: a vocabulary code as the interview's label,
- * the owner's own words in quotes as theirs, anything else as given. An "other"
- * that says nothing more is left out: there is nothing in it to film.
- */
-export function factInWords(key: string, facts: Facts): string | null {
-  const value = answerWithWords(key, facts);
-  const said = Array.isArray(value) ? value.filter((v) => !bare(v)) : value;
-  if (bare(said) || (Array.isArray(said) && said.length === 0)) return null;
-  const own = ownWordsSaid(said, null, (v) => ENGLISH_FACTS.value(key, v) ?? repr(v));
-  return own ?? ENGLISH_FACTS.value(key, said) ?? repr(said);
+/** A fact's value in words: a vocabulary code as the interview's label, anything else as given. */
+function wordsFor(key: string, value: unknown): string | null {
+  return ENGLISH_FACTS.value(key, value) ?? repr(value);
 }
 
 /** The business's current facts for a video, each with its provenance. Reads field_records only. */
@@ -253,16 +239,7 @@ export async function readVideoFacts(profileId: string): Promise<VideoFact[]> {
   const rows = await db
     .select()
     .from(fieldRecords)
-    .where(
-      and(
-        current,
-        inArray(fieldRecords.field_key, [
-          ...VIDEO_FACT_KEYS,
-          ...VIDEO_FACT_KEYS.map(twinKey),
-          BEST_SELLER_KEY,
-        ]),
-      ),
-    );
+    .where(and(current, inArray(fieldRecords.field_key, [...VIDEO_FACT_KEYS, BEST_SELLER_KEY])));
   const best = rows.find((r) => r.field_key === BEST_SELLER_KEY);
   // M-4: the product the calendar and the brief are about, so the clip shows the same one.
   const offerId =
@@ -283,11 +260,9 @@ export async function readVideoFacts(profileId: string): Promise<VideoFact[]> {
         )
     : [];
   const out: VideoFact[] = [];
-  const used = [...rows, ...offerRows].filter((r) => sourceAllowed(r.source));
-  const facts = new Map(used.map((r) => [r.field_key, r]));
-  for (const r of used) {
-    if (r.field_key === BEST_SELLER_KEY || besideWhich(r.field_key) !== null) continue;
-    const value = factInWords(r.field_key, facts);
+  for (const r of [...rows, ...offerRows]) {
+    if (r.field_key === BEST_SELLER_KEY || !sourceAllowed(r.source)) continue;
+    const value = wordsFor(r.field_key, r.value);
     if (value === null || value.trim() === "") continue;
     out.push({
       key: r.field_key,

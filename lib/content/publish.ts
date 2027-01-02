@@ -32,7 +32,8 @@ import {
 import { parseTikTokCredential, parseTikTokSettings } from "../execution/providers/tiktok";
 import { INSTAGRAM_PROVIDER, parseInstagramCredential } from "../execution/providers/instagram";
 import { DEFAULT_POSTING_HOUR, postingClock } from "../market/buyers";
-import type { HardLimit, LimitLlm } from "../proposals/hard-limits";
+import { readCurrentField } from "../profile/field-store";
+import type { LimitLlm } from "../proposals/hard-limits";
 import {
   checkHardLimits,
   ensureHardLimits,
@@ -42,7 +43,7 @@ import {
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { suppressedKinds } from "../trust/suppression";
-import { readChannel } from "./channel-kind";
+import { enumCode } from "../core/enum-value";
 import { mediaOf } from "./media-item";
 import { linksIn } from "./links";
 import { filledIn, serviceTikTokSettings } from "./tiktok-service-settings";
@@ -164,8 +165,6 @@ function no(code: PublishBlock["code"], values?: PublishBlock["values"]): Check 
 type ReadinessArgs = {
   item: ReadinessItem;
   platform: string | null;
-  /** The platforms the channel's own words name, when that is more than one. */
-  several?: readonly string[];
   assets: MetaAssets | null;
   /** The connected TikTok account, when there is one. */
   tiktok?: TikTokAssets | null;
@@ -199,7 +198,6 @@ function check(args: ReadinessArgs): Check {
   if (item.kind === "shot_list") return no("shotList");
   if (item.kind === "email") return no("email");
   if (!PUBLISHABLE_KINDS.has(item.kind)) return no("kind", { kind: item.kind });
-  if (args.several) return no("severalPlatforms", { channel: item.channel_label });
   if (platform === null || !Object.prototype.hasOwnProperty.call(PUBLISH_PLATFORMS, platform)) {
     return no("channel", { channel: item.channel_label });
   }
@@ -343,18 +341,12 @@ export async function postingServiceAssets(
     : { instagram, facebook, tiktok };
 }
 
-/** The channel_platform value behind an item, from the planned slot's channel (./channel-kind). */
-async function itemPlatform(
-  profileId: string,
-  provenance: unknown,
-): Promise<Pick<ReadinessArgs, "platform" | "several">> {
+/** The channel_platform value behind an item, from the planned slot's channel. */
+async function itemPlatform(profileId: string, provenance: unknown): Promise<string | null> {
   const channelId = (provenance as { item?: { channel_id?: unknown } } | null)?.item?.channel_id;
-  if (typeof channelId !== "string") return { platform: null };
-  const channel = await readChannel(profileId, channelId);
-  return {
-    platform: channel?.platform ?? null,
-    ...(channel?.several ? { several: channel.several } : {}),
-  };
+  if (typeof channelId !== "string") return null;
+  const field = await readCurrentField<unknown>(profileId, `channels.${channelId}.platform`);
+  return enumCode(field?.value);
 }
 
 function evidenceOf(provenance: unknown): string[] {
@@ -405,13 +397,14 @@ export async function proposePublishing(
   const service = profile ? await postingServiceAssets(profile.account_id) : null;
   const zone = clock.zone;
 
-  let limits: HardLimit[] | null = null;
+  let limitsChecked = false;
+  let blockedBy: string | null = null;
   const suppression = (await suppressedKinds(profileId)).get(PUBLISH_KIND);
 
   for (const item of items) {
     const ready = check({
       item,
-      ...(await itemPlatform(profileId, item.provenance)),
+      platform: await itemPlatform(profileId, item.provenance),
       assets,
       tiktok,
       instagramLogin,
@@ -433,8 +426,12 @@ export async function proposePublishing(
       skip(out, item.id, { code: "passed", values: { date } });
       continue;
     }
-    limits ??= (await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm)).limits;
-    const verdict = checkHardLimits(limits, PUBLISH_KIND, { platforms: [ready.platform] });
+    if (!limitsChecked) {
+      const { limits } = await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm);
+      const verdict = checkHardLimits(limits, PUBLISH_KIND);
+      blockedBy = verdict.verdict === "blocked" ? limitCaption(verdict.limit) : null;
+      limitsChecked = true;
+    }
 
     const spec = PUBLISH_PLATFORMS[ready.platform];
     const isTikTok = ready.platform === "tiktok";
@@ -479,7 +476,6 @@ export async function proposePublishing(
           ...(ready.route ? { route: ready.route } : {}),
           // TikTok's AI-generated content label goes on generated clips (rule 17).
           ...(isTikTok ? { is_aigc: mediaOf(item.provenance)?.is_ai_generated === true } : {}),
-          manual_limits: verdict.manual.map((l) => l.quote),
           // Read by the queue: the approval says irreversible, not "hard to undo".
           ...(irreversible ? { irreversible: true } : {}),
           ...(publicSettings
@@ -552,7 +548,7 @@ export async function proposePublishing(
           ? { level: "moderate", if_you_change_your_mind: serviceUndo }
           : { level: "easy", if_you_change_your_mind: PUBLISH_UNDO },
       expires_at: new Date(expires).toISOString(),
-      blocked_by_limit: verdict.verdict === "blocked" ? limitCaption(verdict.limit) : null,
+      blocked_by_limit: blockedBy,
     });
     await db
       .update(contentItems)
@@ -606,7 +602,7 @@ export async function publishBlocks(
   for (const item of drafted) {
     const block = publishBlockOf({
       item,
-      ...(await itemPlatform(profileId, item.provenance)),
+      platform: await itemPlatform(profileId, item.provenance),
       assets,
       tiktok,
       instagramLogin,

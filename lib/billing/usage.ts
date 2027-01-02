@@ -16,6 +16,7 @@ import { and, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { db } from "../../db";
 import {
   businessProfiles,
+  clipFinishes,
   connectorSyncs,
   footageRenders,
   llmCalls,
@@ -90,6 +91,18 @@ export async function usageThisMonth(
         lt(footageRenders.created_at, end),
       ),
     );
+  // TASKS-TEDI 194: a video finished in the clip editor is a video made, like a cut.
+  const [edited] = await db
+    .select({ n: sql<string>`count(*)` })
+    .from(clipFinishes)
+    .where(
+      and(
+        eq(clipFinishes.profile_id, profileId),
+        eq(clipFinishes.status, "placed"),
+        gte(clipFinishes.created_at, start),
+        lt(clipFinishes.created_at, end),
+      ),
+    );
   const [calls] = await db
     .select({ n: sql<string>`coalesce(sum(${connectorSyncs.pages}), 0)` })
     .from(connectorSyncs)
@@ -102,7 +115,7 @@ export async function usageThisMonth(
     );
   return {
     llm_tokens: Number(tokens?.n ?? 0),
-    video_renders: Number(media?.n ?? 0) + Number(footage?.n ?? 0),
+    video_renders: Number(media?.n ?? 0) + Number(footage?.n ?? 0) + Number(edited?.n ?? 0),
     connector_calls: Number(calls?.n ?? 0),
   };
 }

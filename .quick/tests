@@ -1,0 +1,9 @@
+lib/clip-editor
+lib/clips
+app/api/clips
+components/studio
+components/content
+lib/ops/readiness.test.ts
+lib/auth/return-to.test.ts
+lib/content/ffmpeg-routes.test.ts
+lib/billing

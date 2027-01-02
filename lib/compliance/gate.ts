@@ -32,12 +32,6 @@ export interface ComplianceCheck {
   accountId: string;
   /** An execution provider id, "phone_answering" or "phone_outbound". */
   capability: string;
-  /**
-   * The connection whose write consent this stands on, where the capability
-   * has no sign-in of its own (ExecutionProvider.consentFrom). Left out = the
-   * capability's own.
-   */
-  consent_capability?: string | undefined;
   /** ISO alpha-2, or null when the business's country can't be read. */
   country: string | null;
   /** What the action would send or change — read by per-country rules as they arrive. */
@@ -47,7 +41,7 @@ export interface ComplianceCheck {
 }
 
 export interface ComplianceSeams {
-  writeConsent?: (accountId: string, capability: string, scope: string | null) => Promise<boolean>;
+  writeConsent?: (accountId: string, capability: string) => Promise<boolean>;
 }
 
 /** The capabilities §9.2 regulates country by country. */
@@ -71,34 +65,9 @@ export const APPROVAL_IS_THE_CONSENT: ReadonlySet<string> = new Set([
   "presence_site",
 ]);
 
-async function liveWriteConsent(
-  accountId: string,
-  capability: string,
-  scope: string | null = null,
-): Promise<boolean> {
+async function liveWriteConsent(accountId: string, capability: string): Promise<boolean> {
   if (!isExecutionProviderId(capability)) return false;
-  const row = await activeExecutionConnection(accountId, capability as ExecutionProviderId);
-  return row !== null && (scope === null || row.granted_scopes.includes(scope));
-}
-
-const ANSWER_ABOUT: Readonly<Record<string, string>> = {
-  reply_to_comment: "comments",
-  hide_comment: "comments",
-  send_message: "messages",
-};
-
-/**
- * Pure: the one line of the platform's consent an answer stands on
- * (TASKS-TEDI 190). Allowing posts doesn't allow answers, and allowing answers
- * to comments doesn't allow messages (rule 13). Null for everything that isn't
- * an answer; an answer nobody has named a line for stands on one nobody holds.
- */
-export function answerScope(args: ComplianceCheck): string | null {
-  if (args.capability !== "service_inbox") return null;
-  const op = (args.payload as { op?: unknown } | undefined)?.op;
-  const about = typeof op === "string" ? ANSWER_ABOUT[op] : undefined;
-  const platform = (args.consent_capability ?? "").replace(/_service$/, "");
-  return `posting_service.answer_${platform}_${about ?? "nothing"}`;
+  return (await activeExecutionConnection(accountId, capability as ExecutionProviderId)) !== null;
 }
 
 export interface RuleContext {
@@ -156,8 +125,7 @@ export const COMPLIANCE_RULES: readonly ComplianceRule[] = [
       !PHONE_CAPABILITIES.has(a.capability),
     refuse: async ({ args, seams }) => {
       const consent = seams.writeConsent ?? liveWriteConsent;
-      const from = args.consent_capability ?? args.capability;
-      return (await consent(args.accountId, from, answerScope(args)))
+      return (await consent(args.accountId, args.capability))
         ? null
         : `${args.capability} has no live write consent for this business: it has to be connected for changes first`;
     },

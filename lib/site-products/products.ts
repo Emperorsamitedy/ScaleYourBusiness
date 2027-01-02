@@ -33,10 +33,8 @@ import { isoDateTime } from "../core/iso";
 import { logSafeError } from "../core/log-safe";
 import type { SourceRef } from "../core/source-ref";
 import { ownerConfidence } from "../intake/basis";
-import { KIND_FACTS, UNPLACED_KIND, kindNotAsked, offerKindFrom } from "../intake/offer-kind";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "../parser/coerce";
-import { readChoices } from "../profile/choices";
 import { fieldToRow } from "../profile/field-codec";
 import { hashFieldPayload, runFieldValidation, writeField } from "../profile/field-store";
 import { siteHost } from "./parse";
@@ -392,6 +390,18 @@ export async function readMoreProducts(args: {
 
 /* ── adding ── */
 
+type OfferKind = (typeof offers.$inferInsert)["kind"];
+
+/** identity.sells → the kind of product row, as the interview files it. */
+const KIND_OF: Readonly<Record<string, OfferKind>> = {
+  physical_products: "physical",
+  services: "service",
+  software: "digital",
+  digital_products: "digital",
+  subscriptions: "subscription",
+  marketplace_access: "marketplace_access",
+};
+
 export interface AddedProducts {
   /** The whole list now: what was on it, then what was added. */
   entity_ids: string[];
@@ -473,7 +483,19 @@ export async function addReadProducts(args: {
         note: null,
       });
 
-    const kind = offerKindFrom(await readChoices(profileId, KIND_FACTS, tx));
+    const [sells] = await tx
+      .select({ value: fieldRecords.value })
+      .from(fieldRecords)
+      .where(
+        and(
+          eq(fieldRecords.profile_id, profileId),
+          eq(fieldRecords.field_key, "identity.sells"),
+          isNull(fieldRecords.superseded_at),
+        ),
+      );
+    const codes = Array.isArray(sells?.value) ? (sells.value as { code?: string }[]) : [];
+    const kinds = codes.map((c) => KIND_OF[c.code ?? ""]).filter((k) => k !== undefined);
+    const kind: OfferKind = kinds.includes("physical") ? "physical" : (kinds[0] ?? "physical");
 
     const ids: string[] = [];
     const detail: string[] = [];
@@ -492,7 +514,6 @@ export async function addReadProducts(args: {
       const id = crypto.randomUUID();
       ids.push(id);
       detail.push(typedName);
-      if (kind === null) fields.push(kindNotAsked(id, at));
       fields.push(
         typedName === p.name
           ? readField(`offers.${id}.name`, p.name, p, null)
@@ -528,9 +549,7 @@ export async function addReadProducts(args: {
     }
 
     for (const part of chunks(ids, 500)) {
-      await tx
-        .insert(offers)
-        .values(part.map((id) => ({ id, profile_id: profileId, kind: kind ?? UNPLACED_KIND })));
+      await tx.insert(offers).values(part.map((id) => ({ id, profile_id: profileId, kind })));
     }
     // The bulk form of writeField for keys that can't exist yet (their ids
     // are new), so nothing is superseded; each still has its log entry (rule 7).
