@@ -1,0 +1,25 @@
+$ npm run lint
+
+> syb@0.15.0 lint
+> eslint .
+
+
+/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/scripts/server-parts.mjs
+  42:3   error  'console' is not defined  no-undef
+  45:1   error  'console' is not defined  no-undef
+  46:24  error  'process' is not defined  no-undef
+
+✖ 3 problems (3 errors, 0 warnings)
+
+$ npm run format:check
+
+> syb@0.15.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+$ python3 scripts/lint_bank.py
+OK - specs/question-bank-v1.json
+   172 questions | 61 vocabularies | 8 entity schemas
+   core 46 (21 always asked) | important 116 | deep 10
+   938 strings to translate | overlays: hu-HU

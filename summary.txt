@@ -1,0 +1,27 @@
+369a7c91368fddeead3358572ad6a80fb1a2bf91
+FAILED build
+FAILED lint
+FAILED types
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+=== build
+26:lib/content/footage.test.ts(835,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+28:lib/content/footage.test.ts(888,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+30:lib/content/plan-accounts.test.ts(196,5): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+=== lint
+8:  42:3   error  'console' is not defined  no-undef
+9:  45:1   error  'console' is not defined  no-undef
+10:  46:24  error  'process' is not defined  no-undef
+12:✖ 3 problems (3 errors, 0 warnings)
+=== types
+6:lib/content/footage.test.ts(835,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+8:lib/content/footage.test.ts(888,7): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
+10:lib/content/plan-accounts.test.ts(196,5): error TS2322: Type '{ kind: "footage"; render_id: string; clips: number; metrics: { duration_ms: number; bytes: number; output_s: number; segments: number; }; }' is not assignable to type 'MediaSource'.
