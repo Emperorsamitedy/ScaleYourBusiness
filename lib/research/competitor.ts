@@ -31,8 +31,8 @@ import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { FACTS_AS_GIVEN } from "../llm/language";
-import { writeField } from "../profile/field-store";
-import { CHECKS, checkedAs, detects, readCheckPlan } from "../blindspots/checks";
+import { readCurrentField, writeField } from "../profile/field-store";
+import { BUSINESS_TYPE_KEY, CHECKS, checksFor, detects } from "../blindspots/checks";
 
 export const RESEARCH_MODEL = "claude-haiku-5-5";
 
@@ -572,10 +572,20 @@ async function runResearch(
   // P2-36: which of the owner's customer checks this competitor's pages
   // show — the same deterministic matcher as the owner's own site, no
   // model, on the pages already read.
-  const plan = await readCheckPlan(args.profileId);
+  const businessType = await readCurrentField<{ code?: string } | string>(
+    args.profileId,
+    BUSINESS_TYPE_KEY,
+  );
+  const typeCode =
+    typeof businessType?.value === "string"
+      ? businessType.value
+      : ((businessType?.value as { code?: string } | null)?.code ?? null);
   const texts = pages.map((p) => ({ url: p.url, text: p.text.toLowerCase() }));
   const shows = Object.fromEntries(
-    plan.codes.map((code) => [code, texts.find((t) => detects(t.text, code))?.url ?? null]),
+    checksFor(typeCode).map((code) => [
+      code,
+      texts.find((t) => detects(t.text, code))?.url ?? null,
+    ]),
   );
   await writeField(
     args.profileId,
@@ -583,7 +593,7 @@ async function runResearch(
       id: fieldId(`competitors.${competitorId}.site_checks`),
       value: {
         version: CHECKS.version,
-        ...checkedAs(plan.kind),
+        business_type: typeCode,
         results: shows,
         pages: texts.map((t) => t.url),
       },

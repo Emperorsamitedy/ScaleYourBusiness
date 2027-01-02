@@ -8,12 +8,9 @@ import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import type { ChangeCard, EntityField, IntakeQuestion } from "@/lib/intake/types";
-import type { NearestShown } from "@/lib/intake/nearest-view";
 import { SubField } from "./controls/EntityList";
 import { OwnOffer } from "./controls/OwnAnswer";
-import { NearestLine } from "./Nearest";
 import { QuestionCard } from "./QuestionCard";
-import { listedKey } from "./understand";
 
 const OWN = en.intake.own.placeholder;
 const question = (over: Partial<IntakeQuestion>): IntakeQuestion =>
@@ -97,73 +94,6 @@ describe("a tile that seems to say the same (TASKS-TEDI 152)", () => {
   it("has no way to keep the words where only an option can be the answer", () => {
     expect(offer(true, null)).toContain(`>${en.intake.own.take}</button>`);
     expect(offer(true, null)).not.toContain(en.intake.own.keep);
-  });
-});
-
-describe("why it has to be one of the options", () => {
-  const closest = (decidesNext: boolean) =>
-    wrap(
-      createElement(OwnOffer, {
-        read: {
-          ...{ words: "a visit", codes: [], value: "", whole: false },
-          closest: [{ code: "service", label: "Service" }],
-        },
-        ...{ decidesNext, onTake: () => {}, onKeep: null },
-      }),
-    );
-  it("is what I ask next only where that depends on it, and the figures otherwise", () => {
-    expect(closest(true)).toContain("what I ask next depends on it");
-    expect(closest(false)).toContain("the figures depend on it");
-    expect(closest(false)).not.toContain("ask next");
-    expect(listedKey("notListed", true)).toBe("own.notListed");
-    expect(listedKey("notListed", false)).toBe("own.notListedFigures");
-  });
-});
-
-describe("what own words are closest to (data-model §3.4)", () => {
-  const near = (basis: NearestShown["basis"], over: object = {}) =>
-    wrap(
-      createElement(NearestLine, {
-        nearest: {
-          ...{ key: "identity.business_type", words: "mobile dog grooming", codes: ["salon"] },
-          ...{ text: "Salon and beauty", basis },
-        },
-        ...over,
-      }),
-    );
-  const { nearestYes, nearestChange, nearestNo } = en.intake.own;
-  it("is named as that, with a yes, a change and a no", () => {
-    const out = near("nearest");
-    expect(out).toContain("Closest on the list: Salon and beauty");
-    for (const way of [nearestYes, nearestChange, nearestNo]) {
-      expect(out, way).toContain(`>${way}</button>`);
-    }
-    expect(out).not.toContain("mobile dog grooming");
-    expect(near("nearest", { showWords: true })).toContain("Your words: mobile dog grooming.");
-  });
-  it("asks for no yes once it was given, and for nothing where it is only read", () => {
-    expect(near("confirmed")).not.toContain(nearestYes);
-    expect(near("confirmed")).toContain(`>${nearestNo}</button>`);
-    expect(near("nearest", { readOnly: true })).not.toContain("<button");
-  });
-});
-
-describe("own words with nothing chosen beside them", () => {
-  const { nearestYes, nearestNo, nearestOpen, nearestChoose } = en.intake.own;
-  const open = (over: object = {}) =>
-    wrap(
-      createElement(NearestLine, {
-        nearest: { key: "legal.entity_type", words: "KATA", codes: [], text: "", basis: "open" },
-        ...over,
-      }),
-    );
-  it("say so and offer the list, with nothing to say yes or no to", () => {
-    expect(open()).toContain(nearestOpen);
-    expect(open()).toContain(`>${nearestChoose}</button>`);
-    for (const way of [nearestYes, nearestNo]) expect(open(), way).not.toContain(`>${way}<`);
-  });
-  it("say nothing where the list can't be opened", () => {
-    expect(open({ readOnly: true })).toBe("");
   });
 });
 

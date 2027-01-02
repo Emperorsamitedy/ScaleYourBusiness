@@ -24,12 +24,6 @@ export interface AdMargin {
   /** Both, when two different margins are on record; before the costs of a sale. */
   stated_bp: number | null;
   computed_bp: number | null;
-  /**
-   * Costs of each sale that couldn't be counted, by name ("" when they have
-   * none). The true margin is lower, so a loss is still a loss, and no ad is
-   * said to earn enough.
-   */
-  uncounted?: string;
 }
 
 /** Pure: the return at which a margin pays for the ad; null when no return does. */
@@ -38,8 +32,7 @@ export const breakEvenReturn = (margin_bp: number): number | null =>
 
 /** Pure: the return more spend is suggested from; null when the margin allows none, or isn't known. */
 export function raiseFrom(margin: AdMargin | null): number | null {
-  const even =
-    margin === null || margin.uncounted !== undefined ? null : breakEvenReturn(margin.low_bp);
+  const even = margin === null ? null : breakEvenReturn(margin.low_bp);
   return even === null ? null : (even * RAISE_OVER_BREAK_EVEN_PCT) / 100;
 }
 
@@ -58,11 +51,10 @@ export function losesMoney(w: Returned, margin: AdMargin | null): boolean {
   return w.spend_minor > 0 && keptMinusSpend(w, margin?.high_bp ?? WHOLE_BP, 100) < 0n;
 }
 
-/** Pure: returned enough to suggest more spend. Never with no margin known, or a cost of a sale uncounted. */
+/** Pure: returned enough to suggest more spend. Never with no margin known. */
 export function earnsMoreSpend(w: Returned, margin: AdMargin | null): boolean {
   return (
     margin !== null &&
-    margin.uncounted === undefined &&
     w.spend_minor > 0 &&
     keptMinusSpend(w, margin.low_bp, RAISE_OVER_BREAK_EVEN_PCT) >= 0n
   );
