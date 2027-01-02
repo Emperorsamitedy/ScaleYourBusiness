@@ -11,15 +11,12 @@
 // a recorded presence.
 
 import { ownWordsIn, saidAll } from "../core/enum-value";
-import { ratioBp, scaleMinor } from "../core/money";
-import type { Kind } from "../core/own-words";
-import { nearestKey } from "../core/own-words";
-import { howOften, monthlyMinor } from "../economics/how-often";
+import { perUnit, ratioBp, scaleMinor } from "../core/money";
 import { presentAmount } from "../i18n/format";
 import { plainWords } from "../intake/said-words";
 import { inWordsOf } from "../profile/named-rows";
 
-export const RULES_VERSION = "1.4.0";
+export const RULES_VERSION = "1.3.0";
 
 export type FindingKind = "gap" | "contradiction" | "implausible" | "stale";
 export type FindingSeverity = "blocking" | "high" | "medium" | "low";
@@ -40,11 +37,6 @@ export interface RuleFiring {
 export interface RuleContext {
   /** Value of the current record for a key, only when it is the owner's answer (isOwnersAnswer). */
   scalar(key: string): Promise<unknown>;
-  /**
-   * A choice as a rule may read it: the option the owner picked or confirmed,
-   * else what ScaleX finds their own words nearest to. Null when neither.
-   */
-  kind(key: string): Promise<Kind | null>;
   /** observed_at of the owner's current answer for a key, if any. */
   observedAt(key: string): Promise<string | null>;
   /** Per-entity sub-values: entityId → subKey → value ("offers", "costs", …). */
@@ -138,26 +130,21 @@ function offersMarginPct(rows: Iterable<Record<string, unknown>>): number | null
 /** The stages (1.5) that say the business has opened and is running. */
 const LAUNCHED = new Set(["recently_launched", "operating", "growing", "stable", "declining"]);
 
-/**
- * A cost row in monthly minor units: "unread" when it has an amount and words
- * for how often that can't be counted, null when it isn't by the month (per
- * piece and per order depend on volume).
- */
-function monthlyCostMinor(row: Record<string, unknown>): number | "unread" | null {
+/** Normalize a cost row to monthly minor units; null when not normalizable. */
+function monthlyCostMinor(row: Record<string, unknown>): number | null {
   const amount = asMoney(row["amount"]);
   if (!amount) return null;
-  const often = howOften(row["cadence"]);
-  if (often.is === "unread") return "unread";
-  return often.is === "dated" ? monthlyMinor(amount.amount_minor, often.interval) : null;
+  switch (asCode(row["cadence"])) {
+    case "monthly":
+      return amount.amount_minor;
+    case "quarterly":
+      return perUnit(amount.amount_minor, 3);
+    case "annual":
+      return perUnit(amount.amount_minor, 12);
+    default:
+      return null; // per_unit / per_job depend on volume — not comparable
+  }
 }
-
-/**
- * The owner's words behind a choice read as what they are nearest to, or null
- * when it was picked. A rule only asks back, and it asks with their words.
- */
-const wordsBehind = (kind: Kind): string | null => (kind.basis === "nearest" ? kind.words : null);
-/** Near enough to ask about: picked, confirmed, or plainly the same thing in other words. */
-const isClear = (kind: Kind): boolean => kind.basis !== "nearest" || kind.near === "same_kind";
 
 /** The English of "product_costs_nothing"; "validationWords" holds the same words. */
 function costsNothingSentence(which: "one" | "several" | "unnamed", product: string): string {
@@ -258,18 +245,13 @@ export const RULES: readonly ValidationRule[] = [
     triggers: ["costs.", "revenue.monthly_revenue", "revenue.trend"],
     async evaluate(ctx) {
       const revenue = asMoney(await ctx.scalar("revenue.monthly_revenue"));
-      const trend = await ctx.kind("revenue.trend");
-      if (!revenue || trend?.code !== "growing" || !isClear(trend)) return null;
+      const trend = asCode(await ctx.scalar("revenue.trend"));
+      if (!revenue || trend !== "growing") return null;
       const costs = await ctx.entities("costs");
       let total = 0;
       let counted = 0;
-      let unread = false;
       for (const row of costs.values()) {
         const monthly = monthlyCostMinor(row);
-        if (monthly === "unread") {
-          unread = true;
-          continue;
-        }
         const amount = asMoney(row["amount"]);
         if (monthly === null || !amount) continue;
         if (amount.currency !== revenue.currency) return null; // not comparable
@@ -277,18 +259,10 @@ export const RULES: readonly ValidationRule[] = [
         counted += 1;
       }
       if (counted === 0 || total <= revenue.amount_minor) return null;
-      const words = wordsBehind(trend);
-      const sum = { amount_minor: total, currency: revenue.currency };
       return {
         field_keys: ["costs", "revenue.monthly_revenue", "revenue.trend"],
-        message: `Your monthly costs add up to ${unread ? "at least" : "about"} ${fmtMoney(sum)}, more than the ${fmtMoney(revenue)} coming in, while ${words === null ? "revenue is marked as growing" : `you say of your revenue: “${words}”`}.`,
-        args: {
-          total: sum,
-          revenue,
-          least: unread ? "yes" : "no",
-          said: words === null ? "picked" : "words",
-          words: words ?? "",
-        },
+        message: `Your monthly costs add up to about ${fmtMoney({ amount_minor: total, currency: revenue.currency })}, more than the ${fmtMoney(revenue)} coming in, while revenue is marked as growing.`,
+        args: { total: { amount_minor: total, currency: revenue.currency }, revenue },
       };
     },
   },
@@ -335,21 +309,13 @@ export const RULES: readonly ValidationRule[] = [
     severity: "high",
     triggers: ["service.key_person_dependency", "operations.has_sops"],
     async evaluate(ctx) {
-      const dependency = await ctx.kind("service.key_person_dependency");
+      const dependency = asCode(await ctx.scalar("service.key_person_dependency"));
       const sops = asBool(await ctx.scalar("operations.has_sops"));
-      if (dependency === null || !isClear(dependency)) return null;
-      if (dependency.code !== "hard" && dependency.code !== "single_point_of_failure") return null;
+      if (dependency !== "hard" && dependency !== "single_point_of_failure") return null;
       if (sops !== false) return null;
-      const words = wordsBehind(dependency);
-      const key = "service.key_person_dependency";
       return {
-        // What the words were read as is named too: it is what makes this fire.
-        field_keys: [key, ...(words === null ? [] : [nearestKey(key)]), "operations.has_sops"],
-        message:
-          words === null
-            ? "The service depends heavily on one person, and no written procedures exist yet."
-            : `You said of who could take over the work: “${words}”. No written procedures exist yet.`,
-        args: { said: words === null ? "picked" : "words", words: words ?? "" },
+        field_keys: ["service.key_person_dependency", "operations.has_sops"],
+        message: "The service depends heavily on one person, and no written procedures exist yet.",
       };
     },
   },

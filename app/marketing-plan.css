@@ -89,11 +89,6 @@
   line-height: 22px;
   color: var(--sheet-ink-2);
 }
-.mp-holds {
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
 .mp-line {
   margin: 4px 0 0;
   font-size: 14px;
@@ -107,15 +102,13 @@
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
-.mp-why a,
-.mp-holds {
+.mp-why a {
   color: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.mp-why a:hover,
-.mp-holds:hover {
+.mp-why a:hover {
   color: var(--sheet-ink);
 }
 .mp-btn {

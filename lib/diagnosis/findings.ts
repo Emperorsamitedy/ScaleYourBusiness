@@ -28,8 +28,6 @@ import { computeCompleteness } from "../scorer/completeness";
 import { displaySourceKind } from "../connectors/measured";
 import { saidAll } from "../core/enum-value";
 import type { Field } from "../core/field";
-import { answerWithWords, saidBeside, standsBeside } from "../core/own-words";
-import { nearestShown } from "../intake/nearest-view";
 import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import type { LlmCallRecord } from "../llm/cost-log";
@@ -37,7 +35,6 @@ import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import type { DiagnosisModel } from "../llm/models";
 import { diagnosisModel, opusShape } from "../llm/models";
 import { ownerLanguageLine, withLanguage } from "../llm/language";
-import { OWN_WORDS_RULE, ownWordsSaid, withSaidBeside } from "../llm/own-words";
 import type { AppLocale } from "../i18n/locales";
 import { ensureSnapshot, readSnapshot } from "../profile/snapshot";
 import { repr } from "../profile/factsheet";
@@ -170,7 +167,6 @@ Rules that are checked by code after you answer, so violating them wastes the en
 - evidence: every finding lists the field keys it rests on, copied EXACTLY from the facts given. A finding with no evidence, or citing a key not in the list, is discarded.
 - Only claim what the evidence supports. A gap (status unknown/never asked) can itself be a finding — "you don't know your unit cost" is a legitimate, evidenced finding citing that field.
 - Never invent numbers. Reference the profile's own figures.
-- ${OWN_WORDS_RULE}
 - One problem is one finding: what a single fix puts right belongs together, and nothing is said twice.
 - Titles and details are in everyday words, for someone who runs a barber shop or a gym: no technical terms or units (MB, ms, HTML, server, conversion rate), and never a field key.
 - severity reflects money at stake relative to this business's revenue, not drama.
@@ -312,33 +308,8 @@ export function threeSentences(text: string): string {
   return clean;
 }
 
-/**
- * Pure: the facts of a snapshot that stand for themselves. What stands beside
- * an answer in the owner's own words is said with it, and is no evidence: a
- * finding never rests on ScaleX's own reading as if the owner had said it.
- */
-export const factsOfOwn = (
-  facts: ReadonlyMap<string, Field<unknown>>,
-): [string, Field<unknown>][] =>
-  [...facts].filter(([key]) => !standsBeside(key, (k) => facts.has(k)));
-
-/** Pure: an answer that holds the owner's own words, as a model is given it; null for any other. */
-export const ownWordsLine = (
-  key: string,
-  facts: ReadonlyMap<string, Field<unknown>>,
-): string | null =>
-  ownWordsSaid(
-    answerWithWords(key, facts),
-    nearestShown(key, facts, (code) => repr({ code }) ?? code),
-    repr,
-  );
-
-/** One fact, one line — the profile as the model sees it. `facts`: what may stand beside it. */
-export function factLine(
-  key: string,
-  field: Field<unknown>,
-  facts: ReadonlyMap<string, Field<unknown>> = new Map([[key, field]]),
-): string {
+/** One fact, one line — the profile as the model sees it. */
+export function factLine(key: string, field: Field<unknown>): string {
   // A connector measurement reads as source=connector, not inferred: to the
   // diagnosis it is the strongest evidence in the profile, not a derivation
   // from the owner's other answers (Phase 2, P2-10).
@@ -347,10 +318,7 @@ export function factLine(
     field.status === "answered" || field.status === "inferred"
       ? saidAll(field.value)
         ? "all of them (no single one is named)"
-        : withSaidBeside(
-            ownWordsLine(key, facts) ?? repr(field.value) ?? "—",
-            saidBeside(field.note).said,
-          )
+        : (repr(field.value) ?? "—")
       : `(${field.status})`;
   return `${key} = ${value} · status=${field.status} · confidence=${field.confidence} · source=${source}`;
 }
@@ -389,17 +357,16 @@ export async function buildDiagnosisPrompt(
     throw new DiagnosisError("the profile holds no facts: nothing to diagnose");
   }
 
-  const own = factsOfOwn(view.facts);
-  const factKeys = new Set(own.map(([key]) => key));
+  const factKeys = new Set(view.facts.keys());
   const products = longProductList(view.facts);
-  const lines = own
+  const lines = [...view.facts.entries()]
     .filter(([key]) => !isLeftOut(key, products.left_out))
     .sort(([a], [b]) => a.localeCompare(b))
-    .map(([key, field]) => factLine(key, field, view.facts));
+    .map(([key, field]) => factLine(key, field));
   if (products.line !== null) lines.push(`offers: ${products.line}`);
 
   const user = [
-    `PROFILE (${own.length} facts, completeness ${(completeness.overall * 100).toFixed(0)}%, ` +
+    `PROFILE (${view.facts.size} facts, completeness ${(completeness.overall * 100).toFixed(0)}%, ` +
       `known ${(completeness.known * 100).toFixed(0)}%):`,
     // S4: the facts the owner said they don't know, named, so a high
     // completeness never reads as "everything is known".

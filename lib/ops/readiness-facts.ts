@@ -18,7 +18,6 @@ import { teamTroubles } from "../posting-service/team";
 import journal from "../../db/migrations/meta/_journal.json";
 import bank from "../../specs/question-bank-v1.json";
 import type { ReadinessFacts } from "./readiness";
-import { socialFacts } from "./social-facts";
 
 interface JournalEntry {
   idx: number;
@@ -88,13 +87,12 @@ export async function readReadinessFacts(
   },
   now: Date = new Date(),
 ): Promise<ReadinessFacts> {
-  const [migrations, bankRow, hungary, posting_run, posting_trouble, social] = await Promise.all([
+  const [migrations, bankRow, hungary, posting_run, posting_trouble] = await Promise.all([
     appliedMigrations(),
     seededBank(),
     hungaryFacts().catch(() => null),
     postingRun(now).catch(() => null),
     postingTrouble(now).catch(() => null),
-    socialFacts(now).catch(() => null),
   ]);
   return {
     migrations,
@@ -106,7 +104,6 @@ export async function readReadinessFacts(
     hungary,
     posting_run,
     posting_trouble,
-    social,
   };
 }
 

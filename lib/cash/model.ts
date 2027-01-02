@@ -48,14 +48,12 @@ import type { Basis } from "../../components/report/basis";
 import { moneyText } from "../../components/sheet/num";
 import { shortDate } from "../charts/model";
 import { enumCode } from "../core/enum-value";
-import { minorUnitExponent, perUnit, scaleMinorBy } from "../core/money";
-import type { HowOften } from "../economics/how-often";
-import { aMonth, aWeek, monthlyMinor, oftenOf } from "../economics/how-often";
+import { minorUnitExponent, perUnit } from "../core/money";
 import type { AppLocale } from "../i18n/locales";
 import { SEASONS, addDays, quantile } from "../seasons/forecast";
 import { CASH_ASK } from "./keys";
 import type { PayoutChoice } from "./payout";
-import { NEW_ACCOUNT_DAYS, dayRange, payoutFor } from "./payout";
+import { NEW_ACCOUNT_DAYS, PAYOUT_UNKNOWN, dayRange, payoutFor } from "./payout";
 
 /** Pure: whether a business that started on `founded` (YYYY-MM-DD) still has a new payment account today. */
 export function isNewAccount(founded: string | null, today: string): boolean {
@@ -128,19 +126,13 @@ export interface CostLine {
   label: string;
   /** The owner gave it no name: `label` is ScaleX's own English, from its category. */
   unnamed?: true;
-  /** Bank cost_category code, e.g. "rent", "loan_payments": picked, or where the owner placed their own words. */
+  /** Bank cost_category code, e.g. "rent", "loan_payments". */
   category: string | null;
-  /** The owner's own words for its kind, when that is the answer. */
-  category_words?: string;
-  /** What ScaleX finds those words nearest to, while the owner hasn't said so: asked about, never counted on. */
-  category_near?: string;
   /** 5.1 (fixed) or 5.2 (rises with sales). */
   list: "fixed" | "variable";
   amount: MoneyFact | null;
   /** Bank cost_cadence code: monthly | quarterly | annual | per_unit | per_job. */
   cadence: string | null;
-  /** How often in the owner's own words: what was read from them, or why it couldn't be. */
-  often?: HowOften;
   /** A share of each sale in percent (a card fee), beside or instead of the amount. */
   share_pct?: number | null;
 }
@@ -152,8 +144,6 @@ export interface OfferLine {
   cost: MoneyFact | null;
   /** Units a month (3.1 volume_period). */
   volume_month: CountFact | null;
-  /** What the owner wrote for whether they sell it now, when nobody has placed it on the list: counted, and said. */
-  sold_words?: string;
 }
 
 /** One measured daily money series of one source: day → integer minor units. */
@@ -198,12 +188,6 @@ export interface CashInputs {
   payout: {
     provider: string | null;
     methods: readonly string[] | null;
-    /** 4.2b in the owner's own words: what they name, and where the owner placed them. */
-    provider_words?: string | null;
-    provider_named?: readonly string[];
-    provider_placed?: string | null;
-    /** A way of paying (4.2a) in their own words. */
-    method_words?: string | null;
     /** 1.5b, YYYY-MM-DD, when answered: a new business's first payouts may be held (D108). */
     founded?: string | null;
   };
@@ -247,11 +231,10 @@ export interface DueItem {
   /** Set when the owner gave the cost no name, so its label can be said in another language. */
   unnamed?: { category: string | null };
   amount_minor: number;
-  /** "weekly": a week's worth in every week; "share": a month's worth set aside on the 1st. */
-  cadence: "monthly" | "quarterly" | "annual" | "weekly" | "share";
+  cadence: "monthly" | "quarterly" | "annual";
   /** A debt repayment (5.1 loan_payments). */
   debt: boolean;
-  /** Set aside a part at a time, because its own days aren't known: a yearly cost by twelfths. */
+  /** An undated yearly cost, a twelfth set aside. */
   set_aside: boolean;
   /** The day it is counted. */
   on: string;
@@ -435,6 +418,7 @@ export function outUncounted(f: Pick<CashReady, "sources">): string | null {
 const QUARTER_MONTHS: ReadonlySet<string> = new Set(["01", "04", "07", "10"]);
 
 /** Cadences that are dated (fixed by frequency), and those that ride on sales. */
+const DATED: ReadonlySet<string> = new Set(["monthly", "quarterly", "annual"]);
 /** A cost category that is a debt repayment. */
 const DEBT_CATEGORY = "loan_payments";
 
@@ -575,7 +559,8 @@ function variableCosts(
   const perJob = inputs.costs.filter((c) => same(c.amount) && enumCode(c.cadence) === "per_job");
   // A per-sale cost that can't be counted is left out by name, never in silence.
   for (const c of inputs.costs) {
-    if (oftenOf(c).is !== "per_sale") continue; // named by datedCosts
+    const cadence = enumCode(c.cadence);
+    if (cadence === null || DATED.has(cadence)) continue; // named by datedCosts
     if (!c.amount) {
       if (!c.share_pct) leftOut.push(tr("leftOut.noAmount", { label: c.label }));
     } else if (c.amount.currency !== currency) {
@@ -691,49 +676,23 @@ function variableCosts(
 
 /* ── dated costs ── */
 
-/** A cost as its line names it, with the owner's own words for how often. */
-const withWords = (c: CostLine, words: string, tr: Words["tr"]): string =>
-  tr("named", { label: c.label, words });
-
-interface DatedCosts {
-  due: DueItem[];
-  fixedMonthly: number;
-  debtMonthly: number;
-  cadences: Set<string>;
-  /** Costs whose times were read from the owner's own words, named, by how they are counted. */
-  read: Record<"everyWeek" | "byWeek" | "byMonth", string[]>;
-  /** Counted with the fixed costs, though their words come nearest to a loan repayment. */
-  maybeDebt: string[];
-  /** Repayments on the list that couldn't be counted; `maybe` when that is only what their words are nearest to. */
-  missedDebt: { label: string; maybe: boolean }[];
-}
-
 function datedCosts(
   inputs: CashInputs,
   currency: string,
   leftOut: string[],
   words: Words,
-  needs: Need[] = [],
-): DatedCosts {
+): { due: DueItem[]; fixedMonthly: number; debtMonthly: number; cadences: Set<string> } {
   const { tr } = words;
   const due: DueItem[] = [];
   const cadences = new Set<string>();
-  const read: DatedCosts["read"] = { everyWeek: [], byWeek: [], byMonth: [] };
-  const maybeDebt: string[] = [];
-  const missedDebt: DatedCosts["missedDebt"] = [];
   let fixedMonthly = 0;
   let debtMonthly = 0;
   const days = firsts(inputs.today, HORIZON_DAYS);
   for (const c of inputs.costs) {
-    const often = oftenOf(c);
-    if (often.is === "per_sale") continue; // variableCosts
-    if (!c.amount && c.share_pct) continue; // a share of each sale: variableCosts
-    const debt = enumCode(c.category) === DEBT_CATEGORY;
-    const maybe = !debt && c.category_near === DEBT_CATEGORY;
-    // Listed all the same, so nothing may say that no repayment is.
-    const counts = c.amount !== null && c.amount.currency === currency && often.is === "dated";
-    if (!counts && (debt || maybe)) missedDebt.push({ label: c.label, maybe });
+    const cadence = enumCode(c.cadence);
+    if (cadence !== null && !DATED.has(cadence)) continue; // per-sale: variableCosts
     if (!c.amount) {
+      if (c.share_pct) continue; // a share of each sale: variableCosts
       leftOut.push(tr("leftOut.noAmount", { label: c.label }));
       continue;
     }
@@ -747,69 +706,32 @@ function datedCosts(
       );
       continue;
     }
-    if (often.is === "none") {
+    if (cadence === null) {
       leftOut.push(tr("leftOut.noFrequency", { label: c.label }));
       continue;
     }
-    if (often.is === "unread") {
-      const { reason } = often;
-      leftOut.push(tr("leftOut.words", { label: c.label, words: often.words, reason }));
-      needs.push({ what: tr("needs.howOften", { label: c.label }), href: CASH_ASK.costs });
-      continue;
-    }
-    if (maybe) maybeDebt.push(c.label);
+    cadences.add(cadence);
+    const debt = enumCode(c.category) === DEBT_CATEGORY;
     const a = c.amount.amount_minor;
-    const monthly = monthlyMinor(a, often.interval);
+    const monthly =
+      cadence === "monthly" ? a : cadence === "quarterly" ? perUnit(a, 3) : perUnit(a, 12);
     if (debt) debtMonthly += monthly;
     else fixedMonthly += monthly;
-    const item = {
-      key: c.key,
-      label: c.label,
-      ...(c.unnamed ? { unnamed: { category: c.category } } : {}),
-      debt,
-    };
-    if (c.cadence !== null) {
-      cadences.add(c.cadence);
-      const cadence = c.cadence as "monthly" | "quarterly" | "annual";
-      for (const on of days) {
-        if (cadence === "quarterly" && !QUARTER_MONTHS.has(on.slice(5, 7))) continue;
-        const yearly = cadence === "annual";
-        due.push({
-          ...item,
-          amount_minor: yearly ? perUnit(a, 12) : a,
-          cadence,
-          set_aside: yearly,
-          on,
-        });
-      }
-      continue;
-    }
-    // Any other interval has no day I know. More than once a month, each week
-    // carries its part (all of it, when it falls in every week); a rarer one is
-    // set aside a month at a time, as a yearly cost is.
-    const name = withWords(c, often.words ?? "", tr);
-    const month = aMonth(often.interval);
-    if (month.num > month.den) {
-      const week = aWeek(often.interval);
-      const every = week.num >= week.den;
-      (every ? read.everyWeek : read.byWeek).push(name);
-      for (let k = 0; k < CASH.horizon_weeks; k++) {
-        due.push({
-          ...item,
-          amount_minor: scaleMinorBy(a, week.num, week.den),
-          cadence: "weekly",
-          set_aside: !every,
-          on: addDays(inputs.today, 7 * k),
-        });
-      }
-    } else {
-      read.byMonth.push(name);
-      for (const on of days) {
-        due.push({ ...item, amount_minor: monthly, cadence: "share", set_aside: true, on });
-      }
+    for (const on of days) {
+      if (cadence === "quarterly" && !QUARTER_MONTHS.has(on.slice(5, 7))) continue;
+      due.push({
+        key: c.key,
+        label: c.label,
+        ...(c.unnamed ? { unnamed: { category: c.category } } : {}),
+        amount_minor: cadence === "annual" ? perUnit(a, 12) : a,
+        cadence: cadence as DueItem["cadence"],
+        debt,
+        set_aside: cadence === "annual",
+        on,
+      });
     }
   }
-  return { due, fixedMonthly, debtMonthly, cadences, read, maybeDebt, missedDebt };
+  return { due, fixedMonthly, debtMonthly, cadences };
 }
 
 /* ── the forecast ── */
@@ -972,34 +894,18 @@ export function forecastCash(
   const { pattern, weekly, lastYear } = salesPattern(series, today, history);
   const payout = payoutFor(
     {
-      ...inputs.payout,
+      provider: inputs.payout.provider,
+      methods: inputs.payout.methods,
       series_provider: series.provider,
       new_account: isNewAccount(inputs.payout.founded ?? null, today),
     },
     words,
   );
-  // No provider named, and not paid directly.
-  if (payout.code === null && payout.days.high > 0) {
+  if (payout.days === PAYOUT_UNKNOWN) {
     needs.push({ what: tr("needs.provider"), href: CASH_ASK.provider });
   }
   const variable = variableCosts(inputs, currency, pattern, leftOut, needs, words);
-  const { due, fixedMonthly, debtMonthly, cadences, read, maybeDebt, missedDebt } = datedCosts(
-    inputs,
-    currency,
-    leftOut,
-    words,
-    needs,
-  );
-  // With no repayment counted: one that is listed but can't be, else one that
-  // was counted and may be one, else one that may be one and can't be counted.
-  const repaid = (["missed", "maybe", "maybeMissed"] as const).flatMap((how) => {
-    const names =
-      how === "maybe"
-        ? maybeDebt
-        : missedDebt.filter((d) => d.maybe === (how === "maybeMissed")).map((d) => d.label);
-    return names.length > 0 ? [{ how, names: names.join(", ") }] : [];
-  });
-  const repays = debtMonthly === 0 ? (repaid[0] ?? null) : null;
+  const { due, fixedMonthly, debtMonthly, cadences } = datedCosts(inputs, currency, leftOut, words);
 
   const factor = (k: number) => adjust.sales_factor?.[k] ?? 1;
   const salesLow = weekly.map((w, k) => w.low * factor(k));
@@ -1065,16 +971,7 @@ export function forecastCash(
 
   const debt = inputs.debt;
   if (debt.status === "known" && debt.fact.amount_minor > 0 && debtMonthly === 0) {
-    const amount = whole(debt.fact.amount_minor, debt.fact.currency);
-    leftOut.push(
-      repays === null
-        ? tr("leftOut.debt", { amount })
-        : tr(repays.how === "maybe" ? "leftOut.debtMaybe" : "leftOut.debtMissed", {
-            amount,
-            names: repays.names,
-            how: repays.how,
-          }),
-    );
+    leftOut.push(tr("leftOut.debt", { amount: whole(debt.fact.amount_minor, debt.fact.currency) }));
     needs.push({ what: tr("needs.debt"), href: CASH_ASK.costs });
   }
   for (const c of inputs.other_currencies) {
@@ -1108,30 +1005,6 @@ export function forecastCash(
   if (cadences.has("monthly")) assumptions.push(tr("assumption.monthly", { day: 1 }));
   if (cadences.has("quarterly")) assumptions.push(tr("assumption.quarterly", { day: 1 }));
   if (cadences.has("annual")) assumptions.push(tr("assumption.annual", { day: 1 }));
-  for (const how of ["everyWeek", "byWeek", "byMonth"] as const) {
-    if (read[how].length > 0) {
-      assumptions.push(tr(`assumption.${how}`, { names: read[how].join(", ") }));
-    }
-  }
-  // A cost their own words place among the loans is one by their word: say which.
-  const asDebt = inputs.costs.filter(
-    (c) =>
-      c.category_words !== undefined &&
-      enumCode(c.category) === DEBT_CATEGORY &&
-      c.amount?.currency === currency &&
-      oftenOf(c).is === "dated",
-  );
-  if (asDebt.length > 0) {
-    assumptions.push(tr("assumption.asDebt", { names: asDebt.map((c) => c.label).join(", ") }));
-  }
-  const stillOn = inputs.offers.filter((o) => o.sold_words !== undefined && o.volume_month);
-  if (variable.ratio > 0 && stillOn.length > 0) {
-    assumptions.push(
-      tr("assumption.stillSold", {
-        names: stillOn.map((o) => tr("named", { label: o.name, words: o.sold_words! })).join(", "),
-      }),
-    );
-  }
   if (variable.ratio > 0) assumptions.push(tr("assumption.perSale"));
   // I-54a: a statement a few days old is cash today; the days since aren't in it.
   if (start.basis === "OBSERVED" && start.on && start.on < inputs.today) {
@@ -1223,13 +1096,11 @@ export function forecastCash(
       source:
         debtMonthly > 0
           ? tr("source.debt")
-          : repays !== null
-            ? tr(repays.how === "maybe" ? "source.debtMaybe" : "source.debtMissed", repays)
-            : debt.status === "known"
-              ? tr("source.debtStated", {
-                  amount: whole(debt.fact.amount_minor, debt.fact.currency),
-                })
-              : tr("source.debtNoRepayment"),
+          : debt.status === "known"
+            ? tr("source.debtStated", {
+                amount: whole(debt.fact.amount_minor, debt.fact.currency),
+              })
+            : tr("source.debtNoRepayment"),
     },
     {
       key: "line",

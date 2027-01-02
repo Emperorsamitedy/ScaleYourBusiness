@@ -33,7 +33,6 @@ import { cashEnglish, wholePct } from "./words";
 import { shortDate } from "../charts/model";
 import { enumCode } from "../core/enum-value";
 import { minorUnitExponent, scaleMinor } from "../core/money";
-import { monthlyMinor, oftenOf } from "../economics/how-often";
 import type { PriceItemRaw, PriceResult } from "../simulate/pricing";
 import { PRICING } from "../simulate/pricing";
 import { BAND_SOURCE } from "../simulate/pricing-bands";
@@ -256,20 +255,16 @@ export function defaultChoice(inputs: CashInputs, plain: CashReady): ScenarioCho
   // A typical week of sales, rounded to a hundred major units.
   const week = plain.pattern.median_week;
   const order = week > 0 ? Math.max(1, Math.round(week / (100 * unit))) * 100 * unit : null;
-  // The largest monthly salary the owner stated, in the cash's currency. One in
-  // their own words counts by what those come nearest to: it is a first figure
-  // they can change. How often is only ever read exactly.
+  // The largest monthly salary the owner stated, in the cash's currency.
   const salaries = inputs.costs
     .filter(
       (c) =>
-        (enumCode(c.category) === "salaries" || c.category_near === "salaries") &&
+        enumCode(c.category) === "salaries" &&
+        enumCode(c.cadence) === "monthly" &&
         c.amount !== null &&
         c.amount.currency === plain.currency,
     )
-    .flatMap((c) => {
-      const often = oftenOf(c);
-      return often.is === "dated" ? [monthlyMinor(c.amount!.amount_minor, often.interval)] : [];
-    });
+    .map((c) => c.amount!.amount_minor);
   return {
     slow_share: SCENARIO.slow_share,
     slow_week: 0,

@@ -14,7 +14,7 @@ import { knowEnglish } from "../i18n/english";
 import econWords from "../i18n/english/econWords.json";
 import { num } from "../../components/sheet/num";
 import type { AppLocale } from "../i18n/locales";
-import { moneyAgain, readStored } from "../i18n/stored";
+import { readStored } from "../i18n/stored";
 import type { Tr } from "../i18n/tr";
 import { englishTr } from "../i18n/tr";
 
@@ -30,17 +30,6 @@ export interface EconWords {
 
 export const ENGLISH_ECON: EconWords = { tr: englishTr("econWords"), locale: "en" };
 
-/** Pure: the amounts of a sum in the reader's figures; the owner's own words, in quotes, as they are. */
-const amountsAgain = (rows: string, locale: AppLocale): string =>
-  rows
-    .split(/(“[^”]*”)/u)
-    .map((part) =>
-      part.startsWith("“")
-        ? part
-        : part.replace(/\d[\d,]*(?:\.\d+)? [A-Z]{3}(?![A-Za-z])/gu, (m) => moneyAgain(m, locale)),
-    )
-    .join("");
-
 /** Pure: one of the economics' stored sentences in the reader's language. */
 export function econText(text: string, part: EconPart, w: EconWords = ENGLISH_ECON): string {
   if (w.locale === "en") return text;
@@ -51,8 +40,6 @@ export function econText(text: string, part: EconPart, w: EconWords = ENGLISH_EC
     (name, raw) =>
       (name === "hundred" || name === "one") && /^\d+$/.test(raw)
         ? num(Number(raw), 0, w.locale)
-        : name === "rows"
-          ? amountsAgain(raw, w.locale)
-          : raw,
+        : raw,
   );
 }

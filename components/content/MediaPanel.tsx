@@ -28,6 +28,7 @@ import { num } from "../sheet/num";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
 import { formatMinor, type MediaState, pieceHref } from "./content-view";
+import { EditorWay } from "./EditorWay";
 
 interface Item {
   id: string;
@@ -348,6 +349,10 @@ export function MediaPanel(props: {
           </button>
           <p className="ct-fine">{tr("mediaPanel.cut.fine", { ratio: "9:16" })}</p>
         </form>
+      )}
+
+      {media.upload_mode !== "off" && (
+        <EditorWay itemId={item.id} busy={props.busy || Boolean(live)} />
       )}
 
       {!hasClips && gen && (

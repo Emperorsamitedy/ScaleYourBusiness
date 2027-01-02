@@ -38,22 +38,16 @@ import { InPlaceLink } from "../ui/InPlaceLink";
 import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { PhoneLine } from "./PhoneLine";
 import { type Reply, ReplyBox } from "./ReplyBox";
-import type { SetAside, SocialDetail, SocialFacts } from "./SocialThread";
-import { OnPost, SetAsideList, SocialThread } from "./SocialThread";
 import {
   type ConversationStatus,
-  type InboxKind,
   type TicketReason,
   type TicketStatus,
   EMAIL_KEPT_CHARS,
   clusterBars,
   conversationWord,
   dayWord,
-  inboxKind,
-  kindsThere,
   reasonWord,
   senderNoteWord,
-  socialWord,
   standingSegs,
   supportHeadline,
   ticketLine,
@@ -97,7 +91,7 @@ interface Ticket {
   id: string;
   conversation_id: string | null;
   contact_id: string | null;
-  channel: "chat" | "email" | "social";
+  channel: "chat" | "email";
   reason: TicketReason;
   summary: string;
   status: TicketStatus;
@@ -113,8 +107,6 @@ interface Ticket {
   /** The first word of theirs not yet answered; null when we wrote last. */
   waiting_since: string | null;
   last_reply_at: string | null;
-  /** A comment or a message from Instagram, Facebook or TikTok. */
-  social: SocialFacts | null;
 }
 
 interface Email {
@@ -177,8 +169,6 @@ type State =
       publishable: Publishable[];
       tickets: Ticket[];
       conversations: Conversation[];
-      /** Comments and messages nobody has to answer. */
-      set_aside: SetAside[];
       busy: boolean;
       notice: string | null;
       /** The selected thread's key. */
@@ -189,8 +179,6 @@ type State =
       /** The selected ticket's email thread, and which ticket it belongs to. */
       emails: Email[];
       emailsOf: string | null;
-      /** The selected comment thread or conversation, line by line. */
-      social: SocialDetail | null;
       replies: Reply[];
       reachable: boolean;
       writing: boolean;
@@ -248,7 +236,6 @@ export function SupportScreen() {
   const common = useTr("common").tr;
   const [state, setState] = useState<State>({ phase: "loading" });
   const [tab, setTab] = useState<SpTab>("inbox");
-  const [kind, setKind] = useState<InboxKind | "all">("all");
   const threadRef = useRef<HTMLDivElement>(null);
   // A link to one part of the screen (lib/assistant/catalogue) opens the tab
   // that holds it, also when it is followed from this very screen.
@@ -272,7 +259,6 @@ export function SupportScreen() {
       publishable: Publishable[];
       tickets: Ticket[];
       conversations: Conversation[];
-      set_aside: SetAside[];
     };
     try {
       const res = await fetch("/api/support");
@@ -292,7 +278,6 @@ export function SupportScreen() {
       transcript: cur.phase === "ready" ? cur.transcript : [],
       transcriptOf: cur.phase === "ready" ? cur.transcriptOf : null,
       emails: cur.phase === "ready" ? cur.emails : [],
-      social: cur.phase === "ready" ? cur.social : null,
       replies: cur.phase === "ready" ? cur.replies : [],
       reachable: cur.phase === "ready" ? cur.reachable : false,
       // Re-read after every load: a send or a new email changes the thread.
@@ -312,11 +297,7 @@ export function SupportScreen() {
 
   // The selected thread's transcript, fetched when the selection lands on a conversation.
   const ready = state.phase === "ready" ? state : null;
-  const everything = ready ? threadsOf(ready.conversations, ready.tickets) : [];
-  const kinds = kindsThere(everything.map((t) => t.ticket));
-  const only = kind !== "all" && kinds.includes(kind) ? kind : "all";
-  const threads =
-    only === "all" ? everything : everything.filter((t) => inboxKind(t.ticket) === only);
+  const threads = ready ? threadsOf(ready.conversations, ready.tickets) : [];
   const selected = threads.find((t) => t.key === ready?.open) ?? threads[0] ?? null;
   const wantTranscript = selected?.conversation?.id ?? null;
   const haveTranscript = ready?.transcriptOf ?? null;
@@ -351,19 +332,13 @@ export function SupportScreen() {
     void (async () => {
       const res = await fetch(`/api/support?ticket=${encodeURIComponent(wantEmails)}`);
       if (!res.ok) throw new Error(`emails: ${res.status}`);
-      const j = (await res.json()) as {
-        emails: Email[];
-        social: SocialDetail | null;
-        replies: Reply[];
-        reachable: boolean;
-      };
+      const j = (await res.json()) as { emails: Email[]; replies: Reply[]; reachable: boolean };
       if (!live) return;
       setState((cur) =>
         cur.phase === "ready"
           ? {
               ...cur,
               emails: j.emails,
-              social: j.social,
               replies: j.replies,
               reachable: j.reachable,
               emailsOf: wantEmails,
@@ -447,18 +422,6 @@ export function SupportScreen() {
     setState((cur) => (cur.phase === "ready" ? { ...cur, notice } : cur));
   };
 
-  const openAside = async (threadId: string) => {
-    const found: { key: string | null } = { key: null };
-    await act({ action: "open_set_aside", thread_id: threadId }, (j) => {
-      if (typeof j.ticket_id === "string") found.key = `ticket:${j.ticket_id}`;
-      return tr("notice.openedAside");
-    });
-    const { key } = found;
-    if (key === null) return;
-    setKind("all");
-    setState((cur) => (cur.phase === "ready" ? { ...cur, open: key } : cur));
-  };
-
   const clusterFaq = async () => {
     setState({ ...s, busy: true, notice: null });
     const { ok, json } = await post({ action: "cluster_faq" });
@@ -495,8 +458,6 @@ export function SupportScreen() {
   const transcript = conversation && s.transcriptOf === conversation.id ? s.transcript : [];
   const emails = ticket && s.emailsOf === ticket.id ? s.emails : [];
   const replies = ticket && s.emailsOf === ticket.id ? s.replies : [];
-  const social = ticket && s.emailsOf === ticket.id ? s.social : null;
-  const lastReply = replies[replies.length - 1];
   const typed = ticket ? (s.ticketAnswers[ticket.id] ?? "") : "";
   const now = new Date();
   const standing = standingSegs(
@@ -561,21 +522,6 @@ export function SupportScreen() {
                 : tr("sla.unset")}
             </p>
           </header>
-          {kinds.length > 0 && (
-            <div className="sp-kinds" role="group" aria-label={tr("kinds.label")}>
-              {(["all", ...kinds] as const).map((k) => (
-                <button
-                  key={k}
-                  type="button"
-                  className="sp-link"
-                  aria-pressed={only === k}
-                  onClick={() => setKind(k)}
-                >
-                  {tr(`kinds.${k}`)}
-                </button>
-              ))}
-            </div>
-          )}
           {threads.length === 0 ? (
             <div className="cs-body">
               <p className="sp-empty">{tr("convos.empty")}</p>
@@ -615,11 +561,7 @@ export function SupportScreen() {
                       const turns = th.conversation?.turns ?? 0;
                       return (
                         // The whole row opens it: the name's link covers it (.sp-pick::after).
-                        <tr
-                          key={th.key}
-                          className={on ? "on" : undefined}
-                          data-lex={`ticket-${th.ticket?.id ?? ""}`}
-                        >
+                        <tr key={th.key} className={on ? "on" : undefined}>
                           <td className="src" data-label={tr("col.channel")}>
                             {line?.channel ?? tr("channel.chat")}
                           </td>
@@ -654,9 +596,6 @@ export function SupportScreen() {
                                 n: num(turns, 0, locale),
                                 when: whenShort(th.at, undefined, locale),
                               })}
-                            {th.ticket?.social?.kind === "comment" && (
-                              <OnPost s={th.ticket.social} />
-                            )}
                           </td>
                           <td className="num" data-label={tr("col.waited")}>
                             {line?.waited ?? ""}
@@ -686,11 +625,9 @@ export function SupportScreen() {
                       {ticket?.sender_note && ` (${senderNoteWord(ticket.sender_note, tr)})`} ·{" "}
                       {conversation
                         ? tr("via.widget")
-                        : ticket?.social
-                          ? socialWord(ticket.social, tr)
-                          : ticket?.channel === "email"
-                            ? tr("via.email")
-                            : tr("via.ticket")}{" "}
+                        : ticket?.channel === "email"
+                          ? tr("via.email")
+                          : tr("via.ticket")}{" "}
                       · {whenFull(selected.at, locale)}
                       {conversation &&
                         ` · ${tr("via.turns", {
@@ -746,7 +683,6 @@ export function SupportScreen() {
                       ))}
                     </ol>
                   )}
-                  {social && <SocialThread key={ticket?.id} s={social} busy={s.busy} act={act} />}
                   {ticket?.suppressed_address && (
                     <p className="sp-box sp-refused">
                       <span className="word alarm">{tr("refused.word")}</span> {tr("refused.body")}
@@ -763,17 +699,9 @@ export function SupportScreen() {
                         replies={replies}
                         reachable={s.reachable}
                         disclosure={s.settings?.reply_disclosure ?? null}
-                        social={social}
                         busy={s.busy}
                         act={act}
                       />
-                    )}
-                  {/* Answered in the app while one waited here: it says it wasn't sent. */}
-                  {social &&
-                    ticket?.status !== "open" &&
-                    lastReply?.status === "failed" &&
-                    lastReply.outcome_note && (
-                      <p className="sp-box sp-fine">{lastReply.outcome_note}</p>
                     )}
 
                   {ticket && (
@@ -783,30 +711,8 @@ export function SupportScreen() {
                           {tr("ticket.handed", { reason: reasonWord(ticket.reason, tr) })}
                         </span>
                       </p>
-                      {!conversation && !ticket.social && (
-                        <p className="sp-box-title">{ticket.summary}</p>
-                      )}
-                      {ticket.status === "open" && ticket.social ? (
-                        // Answered by hand, or nothing to say: what strangers write never becomes an answer here.
-                        <div className="sp-row">
-                          {(["answered", "closed"] as const).map((to) => (
-                            <button
-                              key={to}
-                              type="button"
-                              className={to === "closed" ? "prop-btn quiet" : "prop-btn"}
-                              disabled={s.busy}
-                              onClick={() =>
-                                void act(
-                                  { action: "resolve_ticket", ticket_id: ticket.id, status: to },
-                                  tr(to === "closed" ? "notice.closed" : "notice.answeredInApp"),
-                                )
-                              }
-                            >
-                              {tr(to === "closed" ? "ticket.close" : "ticket.answered")}
-                            </button>
-                          ))}
-                        </div>
-                      ) : ticket.status === "open" ? (
+                      {!conversation && <p className="sp-box-title">{ticket.summary}</p>}
+                      {ticket.status === "open" ? (
                         <>
                           <label className="cs-label" htmlFor={`sp-t-${ticket.id}`}>
                             {tr("ticket.answerLabel")}
@@ -899,7 +805,7 @@ export function SupportScreen() {
                     </div>
                   )}
 
-                  {ticket && !conversation && !ticket.social && (
+                  {ticket && !conversation && (
                     <div className="sp-erase">
                       {/* GDPR erasure (rule 22): irreversible, so it asks twice. */}
                       <button
@@ -953,22 +859,6 @@ export function SupportScreen() {
                 </div>
               </div>
             </>
-          )}
-          {s.set_aside.length > 0 && (
-            <div className="cs-body">
-              <Fold
-                label={tr("social.aside", {
-                  count: s.set_aside.length,
-                  n: num(s.set_aside.length, 0, locale),
-                })}
-              >
-                <SetAsideList
-                  rows={s.set_aside}
-                  busy={s.busy}
-                  onAnswer={(id) => void openAside(id)}
-                />
-              </Fold>
-            </div>
           )}
         </section>
       </TabPanel>
@@ -1341,7 +1231,6 @@ function ReplyTime({
 /** Who a thread is from, in words: the emailer's name or address, else a widget visitor. */
 function whoOf(ticket: Ticket | null, tr: Tr): string {
   if (ticket?.from) return ticket.from;
-  if (ticket?.social) return tr("who.noName");
   if (!ticket) return tr("who.visitor");
   return ticket.has_address ? tr("who.customer") : tr("who.visitorNoAddress");
 }
