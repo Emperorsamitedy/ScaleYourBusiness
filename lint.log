@@ -1,0 +1,18 @@
+$ npm run lint
+
+> syb@0.15.0 lint
+> eslint .
+
+$ npm run format:check
+
+> syb@0.15.0 format:check
+> prettier --check .
+
+Checking formatting...
+[warn] components/support/SocialThread.tsx
+[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+$ python3 scripts/lint_bank.py
+OK - specs/question-bank-v1.json
+   172 questions | 61 vocabularies | 8 entity schemas
+   core 46 (21 always asked) | important 116 | deep 10
+   937 strings to translate | overlays: hu-HU
