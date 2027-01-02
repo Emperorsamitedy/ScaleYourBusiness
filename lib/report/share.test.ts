@@ -280,14 +280,11 @@ describe("pure rules", () => {
     const report = (own: { in_words?: true }) =>
       ({
         ...{ findings: [{ evidence: ["suppliers"] }], recommendations: [], prior: null },
-        unit_economics: { offers: [], refusals: [] },
         fact_map: { suppliers: { value: "Nord, 06 30 123 4567", ...own } },
         history: { suppliers: [{ value: "Nord, 320 Ft/kg", superseded_at: at, ...own }] },
       }) as unknown as Parameters<typeof sharedView>[0];
     const hidden = sharedView(report({ in_words: true }), "2026-10-02T00:00:00.000Z");
-    expect(hidden.fact_map).toEqual({
-      suppliers: { value: null, source_detail: null, note: null, withheld: true },
-    });
+    expect(hidden.fact_map).toEqual({});
     expect(hidden.history).toEqual({});
     const shown = sharedView(report({}), "2026-10-02T00:00:00.000Z");
     expect(shown.fact_map).toHaveProperty("suppliers");

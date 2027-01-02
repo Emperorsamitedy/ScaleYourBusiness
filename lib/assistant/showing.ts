@@ -36,6 +36,7 @@ import {
   deals,
   executions,
   proposals,
+  supportReplies,
 } from "../../db/schema";
 import type { Role, RoleAction } from "../auth/role-actions";
 import { refusalFor, roleAllows } from "../auth/role-actions";
@@ -55,13 +56,13 @@ import type { Tr } from "../i18n/tr";
 import { approveProposal } from "../proposals/service";
 import type { ProposalRow } from "../proposals/service";
 import { canonicalJson } from "../purchasing/po";
+import { SUPPORT_WORDS, outcomeNoteWords, supportErrorWords } from "../support-desk/words";
 import type { ActionRunner } from "./actions";
 import { entryFor } from "./catalogue";
 import type { AssistantChangeRow } from "./changes";
 import { ChangeError, confirmChange, listChanges } from "./changes";
 import type { ChangeKind } from "./kinds";
-import { rulesToWeigh } from "../proposals/rules-to-weigh";
-import { approveOnWord, lexActsOn, mayApproveOnWord, rulesLine } from "./on-word";
+import { approveOnWord, lexActsOn, mayApproveOnWord } from "./on-word";
 import type { Say } from "./run-action";
 import type { ExactAmount, ShowExact, ShowSubject, ShowState, ShowingView } from "./show";
 import {
@@ -115,6 +116,8 @@ export interface ActionPayload {
   utterance_id: string;
   proposal_id?: string;
   review_id?: string;
+  /** An answer to a comment or a message (support_replies); its words are read from there. */
+  reply_id?: string;
   /** A review reply's words, as they will be posted. */
   words?: string;
   /** An email's subject line. */
@@ -128,14 +131,9 @@ export interface ActionPayload {
  * are put in the reader's language, so the same draft has the same stamp for
  * everyone who reads it.
  */
-export function stampOf(
-  subject: ShowSubject,
-  draft: Draft,
-  /** The owner's own rules shown with it. */
-  rules: readonly string[] = [],
-): string {
+export function stampOf(subject: ShowSubject, draft: Draft): string {
   return createHash("sha256")
-    .update(canonicalJson({ subject, ...draft, ...(rules.length > 0 ? { rules } : {}) }))
+    .update(canonicalJson({ subject, ...draft }))
     .digest("hex");
 }
 
@@ -174,6 +172,7 @@ interface DraftInput {
   /** null for a review reply: it has no proposal before the press. */
   proposal: ProposalRow | null;
   review_id?: string;
+  reply_id?: string;
   words?: string;
   subject?: string;
 }
@@ -311,6 +310,28 @@ const reviewReply: Drafter = async ({ profileId, review_id, words }) => {
       next: reply,
       exact: { ...EMPTY, to: who, where: "Google", text: reply },
       pin: null,
+    },
+  };
+};
+
+const socialReply: Drafter = async ({ profileId, reply_id }) => {
+  if (!reply_id) return null;
+  const { exactAnswer } = await import("../support-desk/social-answer");
+  const a = await exactAnswer(profileId, reply_id);
+  if (!a) return null;
+  return {
+    leaves: true,
+    draft: {
+      slot: a.ticket_id,
+      line: {
+        key: a.kind === "comment" ? "lex.shown.line.comment" : "lex.shown.line.message",
+        values: { platform: a.platform },
+      },
+      now: null,
+      next: null,
+      exact: { ...EMPTY, where: a.platform, text: a.text },
+      // Their newest line: once they write again, this is shown again.
+      pin: a.last_in_id,
     },
   };
 };
@@ -526,6 +547,7 @@ const whenRouted: Drafter = async ({ proposal }) => {
 
 const DRAFTERS: Record<ActionRunner, Drafter> = {
   review_reply: reviewReply,
+  social_reply: socialReply,
   publish_post: post,
   site_change: siteChange,
   purchase_order: order,
@@ -691,6 +713,18 @@ const dbStore: ShowStore = {
           .orderBy(desc(proposals.created_at))
           .limit(1);
         if (made) ids.set(row.id, made.id);
+      } else if (typeof row.payload.reply_id === "string") {
+        // So is an answer's, or by the Messages page.
+        const [made] = await db
+          .select({ id: supportReplies.proposal_id })
+          .from(supportReplies)
+          .where(
+            and(
+              eq(supportReplies.profile_id, row.profile_id),
+              sql`${supportReplies.id}::text = ${row.payload.reply_id}`,
+            ),
+          );
+        if (made?.id) ids.set(row.id, made.id);
       }
     }
     const wanted = [...new Set(ids.values())];
@@ -728,7 +762,7 @@ const dbStore: ShowStore = {
   },
   async add(row) {
     return db.transaction(async (tx) => {
-      const { proposal_id, review_id } = row.payload;
+      const { proposal_id, review_id, reply_id } = row.payload;
       await tx
         .update(assistantChanges)
         .set({ status: "superseded", decided_at: new Date().toISOString() })
@@ -739,7 +773,9 @@ const dbStore: ShowStore = {
             eq(assistantChanges.status, "prepared"),
             proposal_id !== undefined
               ? sql`${assistantChanges.payload}->>'proposal_id' = ${proposal_id}`
-              : sql`${assistantChanges.payload}->>'review_id' = ${review_id ?? ""}`,
+              : reply_id !== undefined
+                ? sql`${assistantChanges.payload}->>'reply_id' = ${reply_id}`
+                : sql`${assistantChanges.payload}->>'review_id' = ${review_id ?? ""}`,
           ),
         );
       const place = placeFor(row.runner, row.payload.draft.slot);
@@ -840,6 +876,17 @@ function whenWords(when: When, locale: AppLocale): string {
   }).format(new Date(when.at));
 }
 
+/** Why an answer waits or didn't go is said in English (lib/support-desk/words); anything else as it came. */
+function inTheirWords(
+  subject: ShowSubject | null,
+  why: string,
+  reader: { locale: AppLocale },
+): string {
+  if (subject !== "social_reply") return why;
+  const tr = trFor(reader.locale, SUPPORT_WORDS);
+  return supportErrorWords(outcomeNoteWords(why, tr, reader.locale) ?? why, tr, reader.locale);
+}
+
 const says = (tr: Tr, text: Text): string =>
   typeof text === "string" ? text : tr(text.key, text.values);
 
@@ -851,6 +898,7 @@ const DONE_WORDS: Partial<Record<ShowSubject, string>> = {
   purchase_order: "lex.do.sent",
   cancel_order: "lex.do.sent",
   review_reply: "lex.do.posted",
+  social_reply: "lex.do.sent",
   publish_post: "lex.shown.said.posted",
   site_change: "lex.do.siteApplied",
   knowledge_answer: "lex.shown.said.published",
@@ -885,7 +933,7 @@ function approvedWords(
   const { email_approved, hold, practised } = facts;
   if (p.module === "payments") return tr("lex.shown.said.paymentReady");
   const why = isActionRunner(subject) ? row.result_text : null;
-  if (why) return tr("lex.do.held", { why });
+  if (why) return tr("lex.do.held", { why: inTheirWords(subject, why, r) });
   // Approved, an email to customers is only written: it has a yes of its own.
   if (p.module === "crm" && !email_approved) return tr("lex.shown.said.approvedEmail");
   if (practised) return trFor(r.locale, "proposals")("practised");
@@ -950,8 +998,11 @@ export function outcomeOf(
     // Held: it goes on by itself once what held it clears. Anything else says so in its own words,
     // which are the engine's: they alone know whether it may have gone out.
     return e.held_for !== null
-      ? is("done", tr("lex.do.held", { why: e.error ?? "" }))
-      : is("refused", e.error ?? tr("lex.shown.said.unknown"));
+      ? is("done", tr("lex.do.held", { why: inTheirWords(subject, e.error ?? "", r) }))
+      : is(
+          "refused",
+          e.error === null ? tr("lex.shown.said.unknown") : inTheirWords(subject, e.error, r),
+        );
   }
   if (row.status === "applied" && p === null) return is("done", row.result_text);
   if (nothingApproved(subject, facts)) {
@@ -967,7 +1018,12 @@ export function outcomeOf(
     case "rejected":
       return is("refused", tr("lex.shown.said.declined"));
     default:
-      return is("refused", row.result_text ?? tr("lex.shown.said.closed"));
+      return is(
+        "refused",
+        row.result_text === null
+          ? tr("lex.shown.said.closed")
+          : inTheirWords(subject, row.result_text, r),
+      );
   }
 }
 
@@ -985,6 +1041,7 @@ export interface Reader {
 /** Pure: every role a press asks for, its own screen's first. */
 export function pressRoles(subject: ShowSubject): RoleAction[] {
   if (subject === "review_reply") return ["reviews.answer", "proposals.decide"];
+  if (subject === "social_reply") return ["support.answer", "proposals.decide"];
   if (subject === "prepared_payment") return ["payments.prepare", "proposals.decide"];
   if (isActionRunner(subject)) return ["proposals.decide"];
   const entry = entryFor(subject);
@@ -1065,11 +1122,6 @@ export function viewOf(
   }
   const action = isActionRunner(subject);
   const draft = action ? actionPayload(row).draft : changeDraft(row, subject);
-  // A catalogue change's proposal is made by its press, after the reply: a rule of theirs that
-  // code can't check (13.5) is quoted here, and is part of what the press is for.
-  const waits = !action && done.state === "waiting" ? facts.proposal?.action : undefined;
-  const weigh = rulesLine([waits], r.tr);
-  const line = says(r.tr, draft.line);
   const leaves = action
     ? actionPayload(row).leaves
     : leavesScaleX(SHOW_RULES[subject].leaves, null);
@@ -1078,14 +1130,14 @@ export function viewOf(
     reply_id: row.reply_utterance_id,
     subject,
     place: action || subject === "content_item" ? placeFor(subject, draft.slot) : placeOf(row),
-    line: weigh === null ? line : `${line.replace(/\.$/, "")}. ${weigh}`,
+    line: says(r.tr, draft.line),
     now: draft.now,
     next: draft.next,
     exact: draft.exact === null ? null : worded(draft.exact, r),
     leaves,
     press: row.status === "link_only" ? null : SHOW_RULES[subject].press,
     may_press: mayPress(subject, who),
-    stamp: action ? (row.basis ?? "") : stampOf(subject, draft, rulesToWeigh(waits)),
+    stamp: action ? (row.basis ?? "") : stampOf(subject, draft),
     ...done,
     can_undo,
   };
@@ -1138,6 +1190,7 @@ export async function readyToShow(
         utterance_id: utteranceId,
         ...(input.proposal ? { proposal_id: input.proposal.id } : {}),
         ...(input.review_id ? { review_id: input.review_id } : {}),
+        ...(input.reply_id ? { reply_id: input.reply_id } : {}),
         ...(input.words ? { words: input.words } : {}),
         ...(input.subject ? { subject: input.subject } : {}),
         ...found,
@@ -1303,7 +1356,6 @@ async function sayYes(
     role,
     utteranceId: args.utteranceId,
     proposals: [proposal],
-    shown: true,
     onRefused: (_id, error) => {
       why = wordsOf(error);
     },
@@ -1372,6 +1424,24 @@ export const carryOut: CarryOut = async (input, seams) => {
       kind: "approved",
       proposal_id: posted.proposal_id,
       why: posted.result === "posted" ? null : posted.message,
+    };
+  }
+  if (runner === "social_reply") {
+    const { answerOnYes } = await import("../support-desk/social-answer");
+    const sent = await answerOnYes({
+      profileId,
+      userId,
+      replyId: payload.reply_id ?? "",
+      text: payload.draft.exact?.text ?? "",
+      seen: payload.draft.pin,
+    });
+    if (sent.proposal_id === null) {
+      return { kind: "not_approved", why: sent.note ?? "that one isn't there any more" };
+    }
+    return {
+      kind: "approved",
+      proposal_id: sent.proposal_id,
+      why: sent.status === "sent" ? null : sent.note,
     };
   }
   const id = payload.proposal_id;
@@ -1471,6 +1541,7 @@ export async function pressShown(args: PressArgs, seams: ShowSeams = {}): Promis
       accountId,
       proposal: facts.proposal,
       ...(payload.review_id ? { review_id: payload.review_id } : {}),
+      ...(payload.reply_id ? { reply_id: payload.reply_id } : {}),
       ...(payload.words ? { words: payload.words } : {}),
       ...(payload.subject ? { subject: payload.subject } : {}),
     },
@@ -1526,7 +1597,11 @@ export async function pressShown(args: PressArgs, seams: ShowSeams = {}): Promis
     if (nothingApproved(subject, after)) {
       await store.release(row.id, claimedAt);
       return {
-        view: { ...viewOf(current, after, who, now()), state: "refused", said: done.why },
+        view: {
+          ...viewOf(current, after, who, now()),
+          state: "refused",
+          said: inTheirWords(subject, done.why, who),
+        },
         change: null,
       };
     }
@@ -1592,12 +1667,6 @@ async function pressChange(
   }
   const { proposal } = await factsOf(store, done);
   if (proposal?.status !== "pending" || userId === null) return pressed(done);
-  // Their own rule is read before the yes: until the card has quoted it, this press only shows it.
-  const weigh = rulesLine([proposal.action], tr);
-  if (weigh !== null && done.result_text !== weigh) {
-    await store.settle(done.id, { result_text: weigh, result_ref: done.result_ref });
-    return pressed({ ...done, result_text: weigh });
-  }
   const why = await sayYes(
     { profileId, accountId, userId, role, proposal, utteranceId: row.owner_utterance_id },
     seams,

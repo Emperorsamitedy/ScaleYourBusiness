@@ -311,14 +311,9 @@
   gap: 8px 16px;
   align-items: center;
 }
-.pg .partner-ask p {
+.pg .partner-ask > p {
   margin: 0;
   font-size: 14px;
-}
-.pg .partner-ask .partner-rule {
-  margin-top: 4px;
-  font-size: 13px;
-  font-weight: 500;
 }
 .pg .ph-aside .pg-acts {
   margin-top: 0;

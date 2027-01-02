@@ -75,8 +75,7 @@ describe("P3-54 — special ad categories: set with restricted targeting, or ref
   it("a real-estate business is housing, whatever the post says", () => {
     expect(
       specialCategories({
-        kind: { code: "real_estate", words: null },
-        own_words: [],
+        business_type: "real_estate",
         restrictions_text: null,
         item_text: "Open day",
       }),
@@ -85,16 +84,14 @@ describe("P3-54 — special ad categories: set with restricted targeting, or ref
   it("the owner's own words (11.3) or the item's own caption put an ad in a category", () => {
     expect(
       specialCategories({
-        kind: { code: "cafe", words: null },
-        own_words: [],
+        business_type: "cafe",
         restrictions_text: "We offer financing on catering packages.",
         item_text: "Lunch",
       }).categories,
     ).toEqual(["FINANCIAL_PRODUCTS_SERVICES"]);
     expect(
       specialCategories({
-        kind: { code: "cafe", words: null },
-        own_words: [],
+        business_type: "cafe",
         restrictions_text: null,
         item_text: "We're hiring baristas!",
       }).categories,
@@ -102,101 +99,17 @@ describe("P3-54 — special ad categories: set with restricted targeting, or ref
   });
   it("politics and gambling are refused outright, saying why", () => {
     const v = specialCategories({
-      kind: null,
-      own_words: [],
+      business_type: null,
       restrictions_text: null,
       item_text: "Join our poker night",
     });
     expect(v.categories).toEqual(["ONLINE_GAMBLING_AND_GAMING"]);
     expect(v.refused).toMatch(/gambling.*won't run it/);
   });
-  const wrote = (words: string, near: string | null = null) =>
-    specialCategories({
-      kind: near === null ? null : { code: near, words },
-      own_words: [words],
-      restrictions_text: null,
-      item_text: "Open day",
-    });
-  it("reads what they wrote for the kind of business, in any of the seven languages", () => {
-    for (const [words, category] of [
-      ["letting agency", "HOUSING"],
-      ["ingatlaniroda", "HOUSING"],
-      ["Zeitarbeitsfirma", "EMPLOYMENT"],
-      ["correduría de seguros", "FINANCIAL_PRODUCTS_SERVICES"],
-      ["ломбард", "FINANCIAL_PRODUCTS_SERVICES"],
-      ["博彩店", "ONLINE_GAMBLING_AND_GAMING"],
-    ] as const) {
-      const v = wrote(words);
-      expect(v.categories, words).toContain(category);
-      expect(v.why[0]).toContain(words);
-    }
-    for (const words of ["dog grooming van", "kutyakozmetika", "Blumenladen", "prêt-à-porter"]) {
-      expect(wrote(words).categories, words).toEqual([]);
-    }
-  });
-  it("isn't misled by a word that only holds one, and still reads the trade beside it", () => {
-    for (const words of [
-      ...["plats prêts à emporter", "prêt à porter femme", "apprêts textiles"],
-      ...["akkreditált képzések", "akkreditierte Kurse", "formations accréditées"],
-      ...["аккредитованные курсы", "minőségbiztosítás", "quality assurance consulting"],
-      ...["assurance qualité", "juguetes seguros", "juegos más seguros para bebés"],
-      ...["kerékpárkölcsönző", "jelmezkölcsönző", "Autókölcsönzés", "szerszámkölcsönzés"],
-      ...["prêt de vélos", "préstamo de bicicletas", "car alarms and immobilisers"],
-      ...["房屋清洁", "房屋维修", "ingatlantakarítás", "ingatlanok takarítása"],
-    ]) {
-      expect(wrote(words).categories, words).toEqual([]);
-    }
-    for (const words of [
-      ...["prêt à taux zéro", "plats prêts à emporter et prêts aux particuliers"],
-      ...["Kleinkredit", "автокредит", "microcrédit", "аккредитив", "hitelközvetítő"],
-      ...["lakásbiztosítás", "assurance auto et assurance qualité"],
-      ...["pénzkölcsönző", "pénz kölcsönzése", "gyorskölcsön", "kölcsön és jelmezkölcsönző"],
-      ...["préstamo de dinero", "préstamos personales", "prêt d'argent"],
-      ...["ofrecemos seguros", "los mejores seguros", "inversiones y seguros"],
-    ]) {
-      expect(wrote(words).categories, words).toContain("FINANCIAL_PRODUCTS_SERVICES");
-    }
-    for (const words of ["房屋出租", "出租房屋", "ingatlantakarítás és ingatlanközvetítés"]) {
-      expect(wrote(words).categories, words).toEqual(["HOUSING"]);
-    }
-  });
-  it.each<[words: string, lends: boolean]>([
-    ["kerékpárkölcsönző", false],
-    ["szerszámkölcsönző és javítás", false],
-    ["személyautó-kölcsönző", false],
-    ["ruhakölcsönzés", false],
-    ["csónak kölcsönzése", false],
-    ["könyvkölcsönzés", false],
-    ["munkagép-kölcsönzés", false],
-    ["munkaerő-kölcsönzés", true],
-    ["Munkaerőkölcsönző cég", true],
-    ["személyzet kölcsönzés", true],
-    ["hitelkölcsönző", true],
-    ["zálogkölcsönző", true],
-    ["uzsorakölcsönzés", true],
-    ["készpénzkölcsönző", true],
-    ["pénz- és értékkölcsönzés", true],
-    ["személyi kölcsönző cég", true],
-    ["ingatlankölcsönzés", true],
-    ["lakáskölcsönzés", true],
-    ["szerszámkölcsönző és pénzkölcsönző", true],
-    ["autókölcsönzés készpénzért", true],
-    // A word nobody here knows keeps the category: the safe side.
-    ["kölcsönző", true],
-    ["kütyükölcsönző", true],
-  ])("hires out a thing, or lends: %s", (words, lends) => {
-    expect(wrote(words).categories.includes("FINANCIAL_PRODUCTS_SERVICES")).toBe(lends);
-  });
-  it("lets a nearest kind add a category and never take one away", () => {
-    expect(wrote("we find flats for students", "real_estate").categories).toEqual(["HOUSING"]);
-    expect(wrote("letting agency", "cafe").categories).toEqual(["HOUSING"]);
-    expect(wrote("we find cats for students", "cafe").categories).toEqual([]);
-  });
   it("an ordinary café post is no category at all", () => {
     expect(
       specialCategories({
-        kind: { code: "cafe", words: null },
-        own_words: [],
+        business_type: "cafe",
         restrictions_text: null,
         item_text: "Pumpkin soup is back",
       }),

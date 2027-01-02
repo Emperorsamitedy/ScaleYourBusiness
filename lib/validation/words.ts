@@ -16,6 +16,7 @@ import type { Tr } from "../i18n/tr";
 const STATIC = new Set([
   "inventory_without_supplier",
   "channel_without_revenue",
+  "key_person_undocumented",
   "stage_vs_revenue",
   "launched_without_sales_answer",
   "single_supplier_top_offer",
@@ -26,15 +27,8 @@ const NEEDS: Record<string, readonly string[]> = {
   product_costs_nothing: ["which", "product"],
   margin_mismatch: ["stated", "computed"],
   revenue_vs_offers: ["stated", "sum"],
-  costs_exceed_revenue: ["total", "revenue", "least", "said", "words"],
-  key_person_undocumented: ["said", "words"],
+  costs_exceed_revenue: ["total", "revenue"],
   stale_financials: ["days"],
-};
-
-/** What a finding stored before these were kept beside it said. */
-const BEFORE: Record<string, Readonly<Record<string, string>>> = {
-  costs_exceed_revenue: { least: "no", said: "picked", words: "" },
-  key_person_undocumented: { said: "picked", words: "" },
 };
 
 interface MoneyArg {
@@ -59,11 +53,8 @@ export function findingWords(
   if (locale === "en") return english;
   if (STATIC.has(ruleId)) return tr(ruleId);
   const needs = NEEDS[ruleId];
-  const stored = message?.args;
-  const before = BEFORE[ruleId];
-  const args =
-    typeof stored === "object" && stored !== null ? { ...before, ...stored } : (before ?? null);
-  if (!needs || args === null) return english;
+  const args = message?.args;
+  if (!needs || typeof args !== "object" || args === null) return english;
   const values: Record<string, string | number> = {};
   for (const name of needs) {
     const v = (args as Record<string, unknown>)[name];

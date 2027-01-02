@@ -23,7 +23,13 @@ export const GROUPS: readonly { key: string; capabilities: readonly string[] }[]
   { key: "ads", capabilities: ["meta_ads", "tiktok_ads", "google_ads"] },
   {
     key: "customers",
-    capabilities: ["email_campaign", "followup_email", "google_business_reviews"],
+    capabilities: [
+      "email_campaign",
+      "followup_email",
+      "google_business_reviews",
+      // TASKS-TEDI 190: comments and messages on Instagram, Facebook and TikTok.
+      "service_inbox",
+    ],
   },
   { key: "suppliers", capabilities: ["purchase_order"] },
 ];

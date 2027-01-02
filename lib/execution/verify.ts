@@ -3,6 +3,7 @@
 // before touching any asset, and the providers map stays importable
 // without a database. connections.ts re-exports all of it.
 
+import { isPostingServiceProvider } from "./posting-service-route";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
 
@@ -38,8 +39,21 @@ export function expectedExecutionScopes(provider: ExecutionProviderId): readonly
 }
 
 /**
- * Connect-time check: granted must equal the expected set. Throws naming
- * every extra scope (too many) and every missing one (too few).
+ * What a connection can't do without. Everything, except on the three posting
+ * service sign-ins (TASKS-TEDI 189): there posting and figures are needed, and
+ * comments and messages are the business's to give or to leave.
+ */
+export function requiredExecutionScopes(provider: ExecutionProviderId): readonly string[] {
+  const all = expectedExecutionScopes(provider);
+  return isPostingServiceProvider(provider)
+    ? all.filter((s) => /^posting_service\.(publish_|read_[a-z]+_figures$)/.test(s))
+    : all;
+}
+
+/**
+ * Connect-time check: granted must equal the expected set, less only what the
+ * business may leave out. Throws naming every extra scope (too many) and
+ * every missing one (too few).
  */
 export function verifyExecutionScopes(
   provider: ExecutionProviderId,
@@ -48,7 +62,7 @@ export function verifyExecutionScopes(
   const expected = expectedExecutionScopes(provider);
   const have = unique(granted);
   const extra = have.filter((s) => !expected.includes(s));
-  const missing = expected.filter((s) => !have.includes(s));
+  const missing = requiredExecutionScopes(provider).filter((s) => !have.includes(s));
   if (extra.length === 0 && missing.length === 0) return;
   const label = EXECUTION_SCOPE_REGISTRY[provider].label;
   const parts: string[] = [];

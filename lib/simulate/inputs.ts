@@ -16,17 +16,13 @@ import {
 } from "../../db/schema";
 import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
+import { followersOn } from "../social/figures";
 import { loadCampaignSeries, monthlyAdCeiling, platformOfSeries } from "../ads/proposals";
 import { CADENCE, listChannels } from "../content/plan";
 import { listContacts, outboundPosture } from "../crm/contacts";
 import { SEGMENT_KIND, SEGMENT_MODULE } from "../crm/segment-proposals";
 import { computeSegments } from "../crm/segments";
-import {
-  computeEconomics,
-  perCount,
-  saleCostsBp,
-  uncountedSaleCosts,
-} from "../economics/unit-economics";
+import { computeEconomics, perCount, saleCostsBp } from "../economics/unit-economics";
 import { perUnit } from "../core/money";
 import type { ProposalRow } from "../proposals/service";
 import type { Field } from "../core/field";
@@ -249,7 +245,6 @@ export async function gatherInputs(
       stated_pct: statedPct,
       stated_basis: statedPct === null ? null : factBasis(statedMargin),
       sale_costs_pct: saleCostsBp(economics) / 100,
-      sale_costs_uncounted: uncountedSaleCosts(economics),
     },
     aov: {
       measured_daily_minor: aovDays,
@@ -411,6 +406,7 @@ async function contentInputs(
     platform,
     publish_connected: publishConnected,
     posts,
+    followers: platform === null ? null : await followersOn(accountId, platform, to),
     social_channels: channels.filter((c) => c.type === "social_organic").length,
     per_week: CADENCE.social_organic?.per_week ?? 0,
     analytics_connected: ga4.length > 0,

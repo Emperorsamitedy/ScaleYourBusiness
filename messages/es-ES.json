@@ -495,11 +495,7 @@
       "estimate": "Es una estimación",
       "estimated": "Marcado como estimación",
       "which": "¿Qué quería decir?",
-      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales.",
-      "range": "Eso es un intervalo. ¿Qué cifra única se acerca más?",
-      "other_period": "Eso es para otro período. ¿Cuánto es para el que se pregunta aquí?",
-      "condition": "Eso depende de algo. ¿Cuánto es la mayoría de las veces?",
-      "unread": "Ahora mismo no puedo leer palabras. Escríbalo en dígitos."
+      "unreadable": "Eso no parece una cifra. Use dígitos, con coma o punto para los decimales."
     },
     "typed": {
       "reading": "Leyendo su respuesta…",
@@ -520,16 +516,6 @@
       "names": "Ha mencionado estos nombres. Marque los que también quiera en su lista. Sus palabras se guardan en cualquier caso."
     },
     "own": {
-      "nearest": "Lo más parecido de la lista: {value}",
-      "nearestYours": "Sus palabras: {words}.",
-      "nearestYes": "Eso es",
-      "nearestChange": "Cambiar",
-      "nearestChangeLabel": "Cambiar lo más parecido",
-      "nearestNo": "No del todo",
-      "nearestPick": "¿Qué se parece más a «{words}»?",
-      "nearestOpen": "Lo más parecido de la lista: sin elegir",
-      "nearestChoose": "Elegir",
-      "nearestNone": "Anotado. Sus propias palabras se quedan como están.",
       "placeholder": "O escriba su propia respuesta",
       "choose": "Escribir mi propia respuesta",
       "keep": "Conservar mis palabras",
@@ -539,10 +525,7 @@
       "takeOrChoose": "Pulse «{take}» si es lo que quiere decir, o elija una respuesta arriba.",
       "takeOrKeep": "De esto depende lo que le pregunte después. Pulse «{take}» o «{keep}».",
       "yesOrNo": "No sé si eso es un sí o un no. Escriba uno de los dos o elija arriba.",
-      "notListed": "No encuentro eso en esta lista, y de la respuesta depende lo que le pregunte después. Elija algo de ella o pulse «{leave}».",
-      "notListedFigures": "No encuentro eso en esta lista, y de la respuesta dependen las cifras. Elija algo de ella o pulse «{leave}».",
-      "closest": "Necesito una respuesta de esta lista, porque de ella depende lo que le pregunte después. Lo más parecido a sus palabras:",
-      "closestFigures": "Necesito una respuesta de esta lista, porque de ella dependen las cifras. Lo más parecido a sus palabras:",
+      "notListed": "No encuentro eso en esta lista. Elija algo de ella o pulse «{leave}».",
       "tooLong": "Es demasiado largo. Use como máximo {limit} caracteres.",
       "unread": "Ahora mismo no puedo leerlo. Elija una opción arriba o pulse «{next}» otra vez para conservar sus palabras.",
       "unreadAgain": "Ahora mismo no puedo leerlo. Elija una opción arriba o pulse «{next}» para volver a intentarlo.",
@@ -1104,14 +1087,11 @@
         "lost": "Sus anuncios costaron {amount} más de lo que ganaron{losing, plural, =0 {} one {, # de {total} pierde dinero} many {, # de {total} pierden dinero} other {, # de {total} pierden dinero}}",
         "losing": "Anuncios: {losing, plural, one {# de {total} pierde dinero} many {# de {total} pierden dinero} other {# de {total} pierden dinero}}",
         "unknown": "Si sus anuncios compensan depende de su margen",
-        "uncounted": "Si sus anuncios compensan depende de un coste que aún no puedo contar",
         "even": "Ninguno de sus anuncios pierde dinero",
         "answer": "Decirle su margen a Lex",
-        "answerCost": "Decirle ese coste a Lex",
         "next": "Probar un cambio sobre el papel",
         "source": "{platform}, del {from} al {to}, ventas según las cuenta la plataforma.",
         "breaksEven": "se paga sola con {back}",
-        "breaksEvenFrom": "se paga sola con {back} como mínimo",
         "spentBack": "{spent} gastados, {back} de vuelta",
         "rowLost": "{amount} perdidos",
         "rowEarned": "{amount} ganados",
@@ -1120,8 +1100,7 @@
           "more": "Admite más",
           "leave": "Déjelo como está",
           "early": "Es pronto para saberlo",
-          "unknown": "Necesita su margen",
-          "uncounted": "Falta un coste de cada venta"
+          "unknown": "Necesita su margen"
         },
         "axis": "Ventas por cada {spent} gastados"
       }
@@ -1277,8 +1256,7 @@
       "print": "Imprimir / PDF"
     },
     "fact": {
-      "notInSnapshot": "no figura en esta instantánea",
-      "withheld": "en palabras del propietario, no se comparte"
+      "notInSnapshot": "no figura en esta instantánea"
     },
     "panel": {
       "prior": "Informe anterior: {date}",
@@ -1485,8 +1463,6 @@
       "lede": "Una copia de solo lectura del informe tal como está hoy, sin sus respuestas a las recomendaciones ni acceso a su cuenta. Puede revocarla cuando quiera.",
       "lasts": "Duración",
       "days": "{days, plural, one {# día} many {# días} other {# días}}",
-      "quotes": "Lo que he encontrado puede citar textualmente lo que usted escribió, así que lea el informe antes de crear un enlace.",
-      "readFirst": "Leerlo antes",
       "make": "Crear enlace",
       "newLink": "El nuevo enlace",
       "copied": "Copiado",
@@ -2632,7 +2608,8 @@
       "connectAnother": "Conectar otra plataforma",
       "social": {
         "posts": "Publica solo con su aprobación",
-        "postsAndReads": "Publica con su aprobación y lee los resultados"
+        "postsAndReads": "Publica con su aprobación y lee los resultados",
+        "postsAndPeople": "Publica con su aprobación y lee resultados, comentarios y mensajes"
       },
       "source": "Fuente",
       "lastRead": "Última lectura",
@@ -2695,9 +2672,9 @@
         "google_business_reviews": "Leer sus reseñas. Publicar las respuestas y el horario que usted apruebe",
         "google_ads": "Leer sus campañas. Pausarlas y cambiar presupuestos si usted lo aprueba",
         "email_campaign": "Enviar los correos de campañas que usted apruebe",
-        "instagram_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
-        "facebook_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
-        "tiktok_service": "Publicar los vídeos que usted apruebe. Leer cómo fue cada uno"
+        "instagram_service": "Publicar lo que usted apruebe. Leer sus publicaciones, comentarios y mensajes",
+        "facebook_service": "Publicar lo que usted apruebe. Leer sus publicaciones, comentarios y mensajes",
+        "tiktok_service": "Publicar los vídeos que usted apruebe. Leer sus vídeos y cómo fueron"
       },
       "may": {
         "meta_ads": "Puede crear y pausar anuncios y cambiar presupuestos, siempre con su aprobación",
@@ -2709,9 +2686,9 @@
         "google_business_reviews": "Lee sus reseñas. Puede publicar respuestas y el horario, siempre con su aprobación",
         "google_ads": "Lee sus campañas. Puede pausarlas y cambiar presupuestos, siempre con su aprobación",
         "email_campaign": "Puede enviar correos de campañas, siempre con su aprobación",
-        "instagram_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
-        "facebook_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
-        "tiktok_service": "Puede publicar vídeos, siempre con su aprobación. Lee cómo fue cada uno"
+        "instagram_service": "Puede publicar, siempre con su aprobación. Lee sus publicaciones y cómo fueron",
+        "facebook_service": "Puede publicar, siempre con su aprobación. Lee sus publicaciones y cómo fueron",
+        "tiktok_service": "Puede publicar vídeos, siempre con su aprobación. Lee sus vídeos y cómo fueron"
       }
     },
     "need": {
@@ -3118,6 +3095,11 @@
         "google_ads": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
         "google": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
         "facebook_service": "Debe ser una página, no su perfil personal."
+      },
+      "beside": {
+        "figures": "ScaleX lee sus publicaciones, sus cifras y cuántos seguidores tiene.",
+        "comments": "ScaleX lee los comentarios y puede responderlos u ocultarlos.",
+        "both": "ScaleX lee los comentarios y mensajes, y puede responderlos."
       }
     },
     "write": {
@@ -3900,15 +3882,15 @@
         "pick": "Si hay varias opciones, elija la que ScaleX debe leer."
       },
       "instagram_service": {
-        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
+        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo. ScaleX también lee sus cifras, comentarios y mensajes.",
         "ready": "su acceso de Instagram."
       },
       "facebook_service": {
-        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla.",
+        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla. ScaleX también lee sus cifras, comentarios y mensajes.",
         "ready": "un acceso de Facebook con control total de su página."
       },
       "tiktok_service": {
-        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos.",
+        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos. ScaleX también lee sus cifras.",
         "ready": "el acceso de TikTok en el que saldrán los vídeos."
       }
     },
@@ -3966,9 +3948,9 @@
         "google_business_reviews": "Sus reseñas se están leyendo ahora y, después, una vez al día.",
         "own_app_meta_ads": "A partir de ahora, los cambios en los anuncios que usted aprueba se hacen por usted.",
         "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted.",
-        "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
-        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
-        "tiktok_service": "A partir de ahora, los vídeos que usted aprueba salen solos."
+        "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas. Sus publicaciones y cifras se están leyendo ahora.",
+        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas. Sus publicaciones y cifras se están leyendo ahora.",
+        "tiktok_service": "A partir de ahora, los vídeos que usted aprueba salen solos. Sus publicaciones y cifras se están leyendo ahora."
       }
     },
     "guides": {
@@ -5108,7 +5090,11 @@
             "do": "Hágalo allí y continúe. Si se queda en Instagram, vuelva a ScaleX y pulse otra vez el botón."
           },
           "permissions": {
-            "expect": "El nombre del servicio de publicación, el de su cuenta y lo que pide: publicar y leer los resultados."
+            "expect": "El nombre del servicio de publicación, el de su cuenta y lo que pide: publicaciones, cifras, comentarios y mensajes."
+          },
+          "quiet": {
+            "says": "No llegan los mensajes de Instagram.",
+            "do": "En la app de Instagram, abra los ajustes de mensajes y active «Permitir acceso a los mensajes»."
           }
         },
         "fb": {
@@ -5120,7 +5106,7 @@
           },
           "permissions": {
             "expect": "Listas de lo que el servicio de publicación puede usar y hacer. En una están sus páginas.",
-            "do": "Marque la página de su tienda. Deje todo lo demás activado y siga hasta el final.",
+            "do": "Marque la página de su tienda. Deje marcadas todas las demás casillas: publicaciones, cifras, comentarios y mensajes. Siga hasta el final.",
             "then": "La página del servicio de publicación, con sus páginas de Facebook.",
             "portfolio": {
               "when": "Su página pertenece a un portfolio comercial de Meta.",
@@ -5311,9 +5297,9 @@
         "tiktok": "Conectar TikTok"
       },
       "who": {
-        "instagram": "Inicia sesión en la página de Instagram. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
-        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector.",
-        "tiktok": "Inicia sesión en la página de TikTok. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con TikTok, y por eso allí aparece el nombre de ese servicio."
+        "instagram": "Inicia sesión en la página de Instagram. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
+        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector.",
+        "tiktok": "Inicia sesión en la página de TikTok. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con TikTok, y por eso allí aparece el nombre de ese servicio."
       },
       "connectedAs": "{platform} está conectado como {who}.",
       "connected": "{platform} está conectado.",
@@ -5325,7 +5311,7 @@
         "canDown": "ScaleX se lo pide a {platform}",
         "noDown": "solo en la app de {platform}"
       },
-      "disconnectAsk": "ScaleX deja de publicar en {platform}. Las publicaciones que ya están allí se quedan.",
+      "disconnectAsk": "ScaleX deja de publicar y de leer en {platform}. Las publicaciones que ya están allí se quedan.",
       "disconnected": {
         "instagram": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
         "facebook": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
@@ -5375,7 +5361,51 @@
       "notWorking": "La publicación en {platform} no funciona en este momento. ScaleX tiene que arreglarlo por su parte.",
       "leftoverWaiting": "{count, plural, one {# publicación aprobada aún espera este inicio de sesión. Si lo desconecta, ScaleX le pedirá que la apruebe de nuevo.} many {# publicaciones aprobadas aún esperan este inicio de sesión. Si lo desconecta, ScaleX le pedirá que las apruebe de nuevo.} other {# publicaciones aprobadas aún esperan este inicio de sesión. Si lo desconecta, ScaleX le pedirá que las apruebe de nuevo.}}",
       "leftoverDown": "{count, plural, one {# publicación de su página salió a través de Zernio. Después de desconectar, solo podrá eliminarla en Facebook.} many {# publicaciones de su página salieron a través de Zernio. Después de desconectar, solo podrá eliminarlas en Facebook.} other {# publicaciones de su página salieron a través de Zernio. Después de desconectar, solo podrá eliminarlas en Facebook.}}",
-      "askedAgain": "{count, plural, one {Hay que aprobar de nuevo # publicación.} many {Hay que aprobar de nuevo # publicaciones.} other {Hay que aprobar de nuevo # publicaciones.}}"
+      "leftoverReads": "A través de ella, ScaleX sigue leyendo {what, select, comments {los comentarios} messages {los mensajes} other {los comentarios y mensajes}} de {platform}. Eso termina cuando la desconecta.",
+      "leftoverAsk": "La sesión de Zernio para {platform} termina y ScaleX ya no lee nada a través de ella. Las publicaciones siguen saliendo con la sesión propia que usted inició.",
+      "leftoverDisconnected": {
+        "instagram": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
+        "facebook": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
+        "tiktok": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
+      },
+      "leftoverDisconnecting": {
+        "instagram": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
+        "facebook": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
+        "tiktok": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
+      },
+      "askedAgain": "{count, plural, one {Hay que aprobar de nuevo # publicación.} many {Hay que aprobar de nuevo # publicaciones.} other {Hay que aprobar de nuevo # publicaciones.}}",
+      "cancelledKept": "Ha cancelado en la página de {platform}. No ha cambiado nada.",
+      "stillWorks": "Lo que ya estaba conectado sigue funcionando.",
+      "mayHaveStopped": "Hasta que inicie sesión de nuevo con todo activado, puede que no se publique nada.",
+      "leftOut": "No se ha dado todo. Para dar el resto, pulse «{button}».",
+      "ownOnly": "ScaleX solo lee los comentarios y mensajes de {platform} si inicia sesión a través de {service}. Para ello, desconecte antes la sesión propia que usted inició.",
+      "part": {
+        "posts": "publicaciones",
+        "figures": "cifras",
+        "comments": "comentarios",
+        "messages": "mensajes",
+        "both": "comentarios y mensajes"
+      },
+      "given": {
+        "posts": "Publica lo que usted aprueba.",
+        "noPosts": "Sin permiso. ScaleX no puede publicar.",
+        "figures": "Lee sus publicaciones y cuántos seguidores tiene.",
+        "noFigures": "Sin permiso. ScaleX no ve sus publicaciones ni sus seguidores.",
+        "notRead": "Aún sin leer.",
+        "readAt": "Última lectura: {at}.",
+        "older": "Aún se están leyendo sus publicaciones anteriores.",
+        "postsFrom": "Publicaciones desde el {day}.",
+        "followersFrom": "Los seguidores se cuentan desde el {day}.",
+        "comments": "Lee los comentarios. Los responde y los oculta cuando usted dice que sí.",
+        "commentsApp": "Lee los comentarios. Usted responde en la app.",
+        "noComments": "Sin permiso. ScaleX no ve los comentarios.",
+        "messages": "Lee los mensajes. Los responde cuando usted dice que sí, hasta {hours} horas después del último mensaje de la persona.",
+        "messagesApp": "Lee los mensajes. Usted responde en la app.",
+        "noMessages": "Sin permiso. ScaleX no ve los mensajes.",
+        "quiet": "Esta semana no ha llegado ningún mensaje. Compruebe en la app de Instagram que «Permitir acceso a los mensajes» esté activado.",
+        "tiktokLater": "ScaleX aún no lee los comentarios ni los mensajes de TikTok.",
+        "tiktokMessages": "ScaleX no lee los mensajes de TikTok. En la UE, el Reino Unido y Suiza, TikTok no lo permite."
+      }
     },
     "signInRead": {
       "reading": "Leyendo. La primera vez tarda unos minutos.",
@@ -5710,11 +5740,16 @@
       "speaking": "Cuando pulsa Hablar, su navegador convierte su voz en texto. Si el navegador puede hacerlo en su dispositivo, el audio se queda en él. Si no, lo hace el fabricante de su navegador: en Chrome, Google. ScaleX nunca recibe el audio ni guarda nada de él. Solo se guardan las palabras que usted decide registrar, preguntar o enviar, exactamente como si las hubiera escrito, y no se registra nada solo por hablar.",
       "postingHead": "Instagram, Facebook y TikTok",
       "postingWho": "Si conecta una de estas plataformas a través de nuestro servicio de publicación, una empresa llamada Zernio (ZERNIO SOFTWARE SL, en España) conecta su cuenta y publica lo que usted aprueba. Si no lo hace, Zernio no recibe nada sobre usted.",
-      "postingWhat": "Zernio recibe las publicaciones, imágenes y vídeos que usted aprueba, el nombre y el identificador de la cuenta que conecta, el acceso que le da Instagram, Facebook o TikTok, un número de identificación de su negocio y las cifras de cada publicación, como visualizaciones y me gusta. Las usa para publicar lo suyo y enviarnos las cifras.",
+      "postingWhat": "Zernio recibe las publicaciones, imágenes y vídeos que usted aprueba, el nombre y el identificador de la cuenta que conecta, el acceso que le da Instagram, Facebook o TikTok y un número de identificación de su negocio. También recibe y guarda sus publicaciones anteriores, las cifras de cada una, como visualizaciones y me gusta, y el total de sus seguidores. Lo usa para publicar lo suyo y enviarnos las cifras. A través de él, ScaleX también lee la edad, el género, el país y la ciudad de sus seguidores, solo en totales (en Facebook, solo el país y la ciudad).",
       "postingWhere": "Zernio indica que su base de datos principal está en Londres y que guarda los archivos multimedia en Europa Occidental. Algunas de las empresas con las que trabaja están en otros lugares, como Estados Unidos.",
       "postingEnd": "Para terminarlo, pulse Desconectar en Plataformas conectadas. Zernio borra entonces el acceso y las cifras de la cuenta, y conserva lo ya publicado, con sus fotos y vídeos. También puede quitarle el acceso en los ajustes de Instagram, Facebook o TikTok. Lo ya publicado sigue publicado.",
       "postingPolicy": "Política de privacidad de Zernio",
-      "postingHelpers": "Las empresas con las que trabaja Zernio"
+      "postingHelpers": "Las empresas con las que trabaja Zernio",
+      "postingPeople": "Si permite los comentarios y mensajes, Zernio también recibe y guarda los comentarios de sus publicaciones y los mensajes que le envían, con el nombre que muestra cada persona. Los leemos allí para que usted los vea en ScaleX y pueda responder. Una respuesta solo sale a través de Zernio después de que usted diga que sí.",
+      "postingKeep": "ScaleX borra las conversaciones terminadas a los {messages} días, los comentarios terminados a los {comments} días y lo que no necesitaba respuesta a los {aside} días. Si desconecta, los comentarios y mensajes se borran a los {gone} días. Sus propias publicaciones, sus cifras y las de sus seguidores se quedan en ScaleX como su historial. Zernio guarda los comentarios sin indicar una fecha.",
+      "postingErase": "Se puede borrar a una persona en cualquier momento: lo que escribió y su nombre se borran en ScaleX, y hacemos borrar sus mensajes en Zernio. Zernio no ofrece ninguna forma de borrar su copia de un comentario. Lo que escribió en Instagram, Facebook o TikTok sigue allí.",
+      "writersHead": "Si escribió a un negocio",
+      "writers": "El negocio que usa ScaleX decide qué se hace con lo que usted le escribe. ScaleX lo guarda solo para ese negocio. Para verlo o hacer que se borre, pídaselo al negocio. Puede hacer ambas cosas en ScaleX."
     },
     "notFound": {
       "title": "Página no encontrada",
@@ -5749,10 +5784,6 @@
     }
   },
   "benchmarks": {
-    "nearest": {
-      "check": "¿Es correcto?",
-      "change": "Cambiarlo"
-    },
     "meta": {
       "title": "Comparado con negocios similares · ScaleX"
     },
@@ -5826,8 +5857,7 @@
         "staff_cost_per_employee": "Sueldo al año por cada empleado"
       },
       "totals": "Las cifras de Eurostat son totales de todos esos negocios, incluidos los grandes, no las de uno típico."
-    },
-    "fromWords": "Leído de sus propias palabras"
+    }
   },
   "blindspots": {
     "meta": {
@@ -6101,8 +6131,7 @@
       "weekOption": "Semana {n} · {day}",
       "twelfth": "{item} (una doceava parte)",
       "signedRange": "{low} a {high}",
-      "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana",
-      "part": "{item} (una parte)"
+      "chartLabel": "Las próximas {weeks} semanas · saldo al final de cada semana"
     },
     "how": "Cómo funciona",
     "details": "Detalles",
@@ -6176,8 +6205,7 @@
         "assumed": "Lo que Lex supone"
       },
       "updateBalance": "Actualizar saldo",
-      "setMinimum": "Fijar un mínimo",
-      "part": "{item} (una parte)"
+      "setMinimum": "Fijar un mínimo"
     }
   },
   "competitors": {
@@ -6347,8 +6375,7 @@
       "notSaved": "No se ha guardado.",
       "savedNoBaseline": "Guardado. Todavía no hay valor de partida: {note}.",
       "horizon": "Sin fecha, vale el plazo del objetivo.",
-      "track": "Seguir este objetivo",
-      "horizonWords": "Usted escribió «{words}». ¿Qué día es?"
+      "track": "Seguir este objetivo"
     },
     "review": {
       "head": "Revisión de alertas · {day}",
@@ -7279,8 +7306,7 @@
         "volume": "unas {volume} {kind, select, service {reservas cada {days} días} other {ventas al mes}}",
         "volumeUnknown": "{kind, select, service {reservas} other {ventas}} desconocidas",
         "cost": "cuesta {cost} entregarlo",
-        "costUnknown": "coste de entrega desconocido",
-        "soldWords": "contado como aún a la venta; escribió «{words}»"
+        "costUnknown": "coste de entrega desconocido"
       },
       "perOrder": "No incluido en el coste de una unidad: {list}. {count, plural, one {Lo paga} many {Los paga} other {Los paga}} por pedido, no por unidad, y un pedido puede incluir varias unidades. Donde una venta es un pedido, una subida puede perder algunas ventas más de las indicadas, y una bajada necesita algunas más.",
       "first": {
@@ -7297,8 +7323,7 @@
         "assumed": "Cómo reaccionan sus clientes a un precio nuevo es una suposición mía para un negocio como el suyo. Nadie lo ha medido todavía.",
         "most": "De todo lo que vende, aquí es donde más puede ganar con un precio nuevo.",
         "compare": "Compararlo con otros precios"
-      },
-      "unreadCost": "{also, select, yes {Tampoco incluido} other {No incluido}} en el coste de una unidad: {list}. No sé con qué frecuencia {count, plural, one {lo paga} many {los paga} other {los paga}}."
+      }
     },
     "adsMeasured": "{name} · medida en {days} de los últimos {window} días",
     "basis": {
@@ -7734,7 +7759,10 @@
         "ladderNotYet": "{capability} todavía no puede subir: {reasons}",
         "ladderDone": "Hecho: {capability} está ahora en la estación {station}.",
         "cancelNone": "No hay ningún pedido enviado a un proveedor que pueda cancelar.",
-        "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo."
+        "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo.",
+        "socialNone": "No encuentro ningún comentario ni mensaje pendiente de respuesta.",
+        "socialByHand": "He escrito la respuesta, pero no puede salir desde ScaleX: {why} Puede copiarla en {screen}.",
+        "socialOnScreen": "He escrito la respuesta. Léala y envíela desde {screen}, o active “Lex actúa con mi palabra” y vuelva a pedírmelo."
       },
       "pages": "Busco sus páginas por el nombre, la localidad y el sitio web de su negocio. No se guarda ninguna antes de su sí.",
       "shown": {
@@ -7760,7 +7788,9 @@
           "order": "Pedido {number} a {supplier}",
           "cancel": "Cancelación del pedido {number} con {supplier}",
           "payment": "Un pago a {payee}, para que lo envíe desde su banco",
-          "promote": "{capability} está ahora en la estación {station}"
+          "promote": "{capability} está ahora en la estación {station}",
+          "comment": "Su respuesta a un comentario en {platform}",
+          "message": "Su respuesta a un mensaje en {platform}"
         },
         "said": {
           "posted": "Ya está publicado.",
@@ -7780,8 +7810,7 @@
           "moved": "Esto ha cambiado desde que se lo mostré, así que no ha salido nada. Así está ahora.",
           "cantRead": "Ahora mismo no puedo mostrarlo entero, así que no ha salido nada."
         }
-      },
-      "yourRules": "{count, plural, one {Su propia regla, que no puedo comprobar: {rules}. Valórela usted antes de decir que sí.} many {Sus propias reglas, que no puedo comprobar: {rules}. Valórelas usted antes de decir que sí.} other {Sus propias reglas, que no puedo comprobar: {rules}. Valórelas usted antes de decir que sí.}}"
+      }
     }
   },
   "mode": {
@@ -8288,10 +8317,13 @@
       "ask_for_the_sale": "venta"
     },
     "moving": {
-      "any": "{count, plural, one {# idea de vídeo está en alza entre los pequeños negocios esta semana} many {# de ideas de vídeo están en alza entre los pequeños negocios esta semana} other {# ideas de vídeo están en alza entre los pequeños negocios esta semana}}",
-      "near": "{count, plural, one {# idea de vídeo está en alza en un sector parecido al suyo esta semana} many {# de ideas de vídeo están en alza en un sector parecido al suyo esta semana} other {# ideas de vídeo están en alza en un sector parecido al suyo esta semana}}",
       "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
       "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
+    },
+    "ownPosts": {
+      "title": "Sus propias publicaciones",
+      "noWords": "Una publicación sin texto",
+      "noFigures": "aún sin cifras"
     }
   },
   "customers": {
@@ -8764,8 +8796,6 @@
         "moment": "Momento"
       },
       "scope": {
-        "any": "pequeños negocios",
-        "near": "un sector parecido al suyo",
         "trade": "su sector",
         "general": "vídeos cortos en general"
       },
@@ -9191,7 +9221,6 @@
       "unknown": "Aún no se sabe"
     },
     "basis": {
-      "ownWords": "Lo escribió como lugar donde vende: «{quote}»",
       "connected": "Conectado para publicar.",
       "salesChannel": "Uno de sus canales de venta funciona ahí.",
       "platforms": "Dijo que vende ahí.",
@@ -9303,7 +9332,7 @@
       "unanswered": "Agrupadas. Nadie ha respondido todavía a estas preguntas: responda una en su conversación y vuelva a agrupar."
     },
     "convos": {
-      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web y los correos a su dirección de soporte.",
+      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web, los correos a su dirección de soporte y los comentarios y mensajes de sus plataformas conectadas.",
       "messages": "{count, plural, one {{n} mensaje} many {{n} mensajes} other {{n} mensajes}} · {when}",
       "title": "Mensajes"
     },
@@ -9333,13 +9362,16 @@
     },
     "channel": {
       "email": "Correo",
-      "chat": "Chat"
+      "chat": "Chat",
+      "comment": "Comentario de {platform}",
+      "message": "Mensaje de {platform}"
     },
     "who": {
       "visitor": "Visitante",
       "customer": "Cliente",
       "noAddress": "sin dirección",
-      "visitorNoAddress": "Visitante · sin dirección"
+      "visitorNoAddress": "Visitante · sin dirección",
+      "noName": "Sin nombre"
     },
     "senderNote": {
       "notVerified": "remitente no verificado",
@@ -9372,7 +9404,9 @@
       "no_answer": "no hay respuesta aprobada",
       "cost_cap": "se alcanzó el límite de gasto",
       "conversation_cap": "la conversación se alargó demasiado",
-      "emailed": "le escribió por correo"
+      "emailed": "le escribió por correo",
+      "commented": "comentó una publicación",
+      "messaged": "le escribió un mensaje"
     },
     "via": {
       "widget": "en el chat del sitio web",
@@ -9401,7 +9435,9 @@
       "ticket": "Borrar este ticket",
       "conversation": "Borrar esta conversación",
       "confirm": "Borrar definitivamente",
-      "cannotUndo": "No se puede deshacer. El registro solo conserva que ocurrió."
+      "cannotUndo": "No se puede deshacer. El registro solo conserva que ocurrió.",
+      "person": "Borrar a esta persona",
+      "personWhat": "Todo lo que esta persona le escribió en {platform} se borra de ScaleX, junto con sus respuestas. No se puede deshacer. En {platform} sigue estando, y Zernio, el servicio con el que lee ScaleX, conserva su copia de un comentario."
     },
     "answers": {
       "title": "Lo que tiene permitido decir",
@@ -9455,8 +9491,8 @@
       "clear": "Borrar",
       "fine": "Horas naturales, no horas de horario laboral. El chat solo indica este tiempo a los clientes si usted lo fija.",
       "setAt": "Fijado {when}.",
-      "notify": "Avisarme en mi dirección de inicio de sesión cuando un cliente escriba por correo (como máximo un aviso por hora, y solo cuando el correo esté configurado)",
-      "notifyShort": "Avisarme por correo cuando un cliente envíe un correo"
+      "notify": "Avisarme en mi dirección de inicio de sesión cuando un cliente escriba (como máximo un aviso por hora, y solo cuando el correo esté configurado)",
+      "notifyShort": "Avisarme por correo cuando un cliente escriba"
     },
     "notice": {
       "answeredBlank": "Marcado como respondido. La próxima vez, escriba lo que dijo: puede convertirse en una respuesta aprobada.",
@@ -9473,14 +9509,20 @@
       "rotatedInbound": "Dirección nueva. El correo enviado a la antigua ya no llega, así que actualice su reenvío.",
       "savedHours": "Guardado: usted responde en un plazo de {hours} h.",
       "cleared": "Borrado. No se promete ningún tiempo de respuesta.",
-      "notifyOn": "Activado: cada nuevo correo de soporte le envía un breve aviso, como máximo uno por hora.",
+      "notifyOn": "Activado: cuando un cliente escriba, recibirá un breve aviso, como máximo uno por hora.",
       "notifyOff": "Desactivado: sin avisos. El contador del menú sigue mostrando lo que está pendiente.",
       "drafted": "Redactado a partir de sus respuestas aprobadas. Léalo, edítelo y después apruébelo o rechácelo.",
       "noDraft": "No hay borrador.",
       "savedReply": "Guardado. Pulse «Aprobar y enviar» cuando esté bien.",
       "declined": "Rechazado. No se ha enviado nada.",
       "sent": "Enviado, exactamente como usted lo aprobó.",
-      "approvedNotSent": "Aprobado, no enviado."
+      "approvedNotSent": "Aprobado, no enviado.",
+      "hidden": "Oculto.",
+      "shown": "Visible de nuevo.",
+      "erasedPerson": "Borrado de ScaleX. El registro solo deja constancia de que ocurrió.",
+      "openedAside": "Ahora espera su respuesta.",
+      "notThere": "Cuenta como no enviada. Puede escribir de nuevo.",
+      "answeredInApp": "Marcado como respondido."
     },
     "replyState": {
       "drafted": "borrador · no enviado",
@@ -9508,7 +9550,13 @@
       "cancel": "Cancelar",
       "untilApprove": "No le llega nada al cliente sin su aprobación.",
       "sendNow": "Enviarla ahora",
-      "approvedExact": "Aprobada; sale exactamente como está escrita arriba."
+      "approvedExact": "Aprobada; sale exactamente como está escrita arriba.",
+      "labelOn": "Responder en {platform}",
+      "behind": "Después de esto volvió a escribir. Léala una vez más.",
+      "disclosureCopied": "Se copia con ella: «{line}»",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "notThere": "No está allí"
     },
     "test": {
       "meta": {
@@ -9602,6 +9650,36 @@
       "inbox": "Bandeja de entrada",
       "answers": "Respuestas",
       "setup": "Configuración"
+    },
+    "kinds": {
+      "label": "Mostrar",
+      "all": "Todo",
+      "chat": "Chat de la web",
+      "email": "Correo",
+      "comment": "Comentarios",
+      "message": "Mensajes"
+    },
+    "social": {
+      "answerToday": "Responda antes de hoy a las {time}",
+      "answerTomorrow": "Responda antes de mañana a las {time}",
+      "answerDay": "Responda antes del {day} a las {time}",
+      "noWords": "Sin palabras: una imagen, un sticker o un mensaje de voz",
+      "onPost": "En su publicación",
+      "thePost": "abrirla",
+      "openIn": "Abrir en {platform}",
+      "deleted": "Borrado por quien lo escribió",
+      "attachment": "Con una imagen, un vídeo o un mensaje de voz. Véalo en {platform}.",
+      "youHere": "Usted, con ScaleX",
+      "youInApp": "Usted, en la app",
+      "edited": "editado",
+      "hidden": "oculto",
+      "hide": "Ocultar",
+      "show": "Mostrar de nuevo",
+      "hideWho": "El comentario se oculta en su publicación. La persona que lo escribió lo sigue viendo.",
+      "hideWhoFriends": "Después solo lo verán la persona que lo escribió y sus amigos.",
+      "hideInstead": "Ocultarlo en su lugar",
+      "answerIt": "Responder",
+      "aside": "{count, plural, one {No necesita respuesta ({n})} many {No necesitan respuesta ({n})} other {No necesitan respuesta ({n})}}"
     }
   },
   "phoneLine": {
@@ -9983,12 +10061,7 @@
       "noPrice": "ninguna oferta tiene todavía un precio registrado",
       "mixedCurrency": "el precio y el coste están en monedas distintas",
       "noCost": "no hay ningún coste de entrega registrado, así que el margen es desconocido, no supuesto",
-      "offerCurrency": "algunas ofertas tienen el precio en una moneda distinta de la de sus costes, y no convierto entre monedas",
-      "fixedRange": "ha escrito más de un número de veces para {cost}, así que no puedo pasarlo a meses",
-      "fixedCondition": "la frecuencia con la que paga {cost} depende de otra cosa, así que no puedo pasarlo a meses",
-      "fixedUnreadable": "no sé con qué frecuencia paga {cost}, así que no puedo pasarlo a meses",
-      "breakEvenWords": "no sé con qué frecuencia paga {costs}, así que el punto de equilibrio saldría demasiado bajo",
-      "fixedNotCounted": "algunos costes fijos no tienen importe, no tienen una frecuencia que pueda contar o están en otra moneda, así que el punto de equilibrio saldría demasiado bajo"
+      "offerCurrency": "algunas ofertas tienen el precio en una moneda distinta de la de sus costes, y no convierto entre monedas"
     },
     "formula": {
       "offerMargin": "(precio − coste de entrega) ÷ precio × {hundred}",
@@ -10005,8 +10078,7 @@
       "aov": "ingresos mensuales ÷ pedidos mensuales",
       "cpa": "gasto en anuncios ÷ (pedidos × ({one} − tasa de repetición))",
       "roas": "ingresos mensuales ÷ gasto mensual en anuncios (combinado: todos los ingresos sobre todo el gasto en anuncios, sin atribución)",
-      "blendedTakings": "Σ(margen de la oferta × precio × unidades vendidas) ÷ Σ(precio × unidades vendidas)",
-      "fixedRead": "Σ(coste fijo ÷ meses de su periodicidad), con la frecuencia leída de sus propias palabras: {rows}"
+      "blendedTakings": "Σ(margen de la oferta × precio × unidades vendidas) ÷ Σ(precio × unidades vendidas)"
     },
     "live": {
       "label": "Lo que le queda de cada venta",
@@ -10040,10 +10112,10 @@
     "margin_mismatch": "Me dijo que su margen bruto ronda el {stated} %. Los precios y costes de sus ofertas dan aproximadamente un {computed} %.",
     "product_costs_nothing": "Me dijo que {which, select, several {{product} y otros productos no le cuestan} unnamed {un producto no le cuesta} other {{product} no le cuesta}} nada. Entonces cada venta cuenta como ganancia pura. Si paga por cada unidad, dígame cuánto.",
     "revenue_vs_offers": "Me dijo que sus ingresos rondan los {stated} al mes. Los precios de sus ofertas multiplicados por sus volúmenes suman aproximadamente {sum}.",
-    "costs_exceed_revenue": "Sus costes mensuales suman {least, select, yes {al menos} other {unos}} {total}, más que los {revenue} que entran, mientras {said, select, words {dice de sus ingresos: «{words}»} other {los ingresos figuran como en crecimiento}}.",
+    "costs_exceed_revenue": "Sus costes mensuales suman aproximadamente {total}, más que los {revenue} de ingresos que entran, y eso con los ingresos marcados como en crecimiento.",
     "inventory_without_supplier": "Sus productos tienen existencias en almacén, pero todavía no tengo registrado ningún proveedor.",
     "channel_without_revenue": "Marcó un canal de venta principal, pero todavía no tiene ninguna cifra de ingresos.",
-    "key_person_undocumented": "{said, select, words {Sobre quién podría hacerse cargo del trabajo dijo: «{words}». Todavía no hay procedimientos escritos.} other {El servicio depende mucho de una sola persona y todavía no existen procedimientos por escrito.}}",
+    "key_person_undocumented": "El servicio depende mucho de una sola persona y todavía no existen procedimientos por escrito.",
     "stage_vs_revenue": "Describió el negocio como una idea. También me dijo que ya entran ingresos.",
     "launched_without_sales_answer": "Me dijo que el negocio ya se ha lanzado. Su respuesta sobre los ingresos todavía dice que no se ha lanzado.",
     "stale_financials": "La cifra de ingresos más reciente que tengo se observó hace {days, plural, one {# día} many {# días} other {# días}}.",
@@ -10270,8 +10342,6 @@
       "condition": "un retorno de la inversión publicitaria de {even}, con un margen del {margin} %",
       "conditionNotKnown": "no se conoce hasta que su margen esté registrado",
       "saleCosts": "El {margin} % es su margen del {before} % menos el {costs} % que se llevan de cada venta las comisiones de tarjeta, el embalaje y el envío.",
-      "uncounted": "Aún falta contar un coste de cada venta, así que el margen real es menor.",
-      "uncountedNamed": "Aún sin contar: {names}. Cada venta cuesta más que esto, así que el margen real es menor.",
       "tiktokPublic": "En TikTok puede verlo todo el mundo"
     },
     "duration": {
@@ -10351,7 +10421,11 @@
       "quietDay": "Retomar una oportunidad parada: {stage}, {days, plural, one {# día} many {# días} other {# días}} desde la última conversación",
       "quietDays": "Retomar una oportunidad parada: {stage}, {days, plural, one {# día} many {# días} other {# días}} desde la última conversación",
       "quietAddedDay": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado",
-      "quietAddedDays": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado"
+      "quietAddedDays": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado",
+      "answerComment": "Responder a un comentario en {platform}",
+      "answerMessage": "Responder a un mensaje en {platform}",
+      "hideComment": "Ocultar un comentario en {platform}",
+      "showComment": "Volver a mostrar un comentario en {platform}"
     },
     "titlePart": {
       "item": "{count, plural, one {# artículo} many {# artículos} other {# artículos}}",
@@ -10831,10 +10905,7 @@
       "noFrequency": "{label} no tiene frecuencia, así que no puedo situarlo en una semana.",
       "bufferCurrency": "Su colchón está en {buffer} y su efectivo en {cash}, así que trazo la línea en cero en lugar de convertir.",
       "debt": "Tiene {amount} de deuda, pero en su lista de costes no figura ningún pago, así que no se cuenta ninguno. Sí se contaría un pago anotado como cuota de préstamo.",
-      "otherSeries": "Se excluyen sus {noun} en {currency}: el dinero en dos monedas nunca se suma.",
-      "words": "{label}: ha escrito «{words}». {reason, select, range {Es más de un número de veces} condition {Depende de otra cosa} other {No sé cada cuánto es}}, así que no se cuenta.",
-      "debtMaybe": "Tiene una deuda de {amount}. No sé si esto la devuelve: {names}. Está contado con sus costes fijos.",
-      "debtMissed": "Tiene una deuda de {amount}. {how, select, missed {En su lista de costes hay una devolución} other {En su lista de costes hay algo que puede ser una devolución}}, pero no puedo contarla: {names}."
+      "otherSeries": "Se excluyen sus {noun} en {currency}: el dinero en dos monedas nunca se suma."
     },
     "needs": {
       "offersCost": "lo que le cuesta entregar cada oferta",
@@ -10844,8 +10915,7 @@
       "cashIn": "su efectivo de hoy en {currency}",
       "provider": "qué proveedor de pagos le abona sus ventas",
       "buffer": "lo mínimo que querría tener en la cuenta en todo momento",
-      "debt": "cuánto devuelve de su deuda y con qué frecuencia",
-      "howOften": "con qué frecuencia paga {label}"
+      "debt": "cuánto devuelve de su deuda y con qué frecuencia"
     },
     "refusal": {
       "addUp": "Sumar lo que sale en las fechas que indicó: unos {amount} al mes en costes fijos.",
@@ -10877,12 +10947,7 @@
       "annual": "Un coste anual sin fecha de vencimiento se aparta de doceava parte en doceava parte el día {day, selectordinal, one {#} many {#} other {#}} de cada mes, en lugar de suponerlo en una sola semana.",
       "perSale": "Los costes por venta se pagan en la semana de la venta.",
       "statement": "El efectivo de hoy es el saldo de cierre de su extracto bancario del {day}. Lo que haya entrado o salido desde entonces no se cuenta.",
-      "nothingElse": "No cambia nada más: ningún coste, pago ni gasto puntual aparte de los que indicó. Los impuestos solo cuentan si figuran en su lista de costes.",
-      "everyWeek": "Leído de sus propias palabras como pago semanal, así que está en cada semana: {names}.",
-      "byWeek": "La frecuencia se lee de sus propias palabras y los días no se conocen, así que se aparta una parte cada semana: {names}.",
-      "byMonth": "La frecuencia se lee de sus propias palabras y los días no se conocen, así que se aparta la parte de un mes al empezar cada mes: {names}.",
-      "asDebt": "Contado como devolución de deuda, como usted dijo: {names}.",
-      "stillSold": "Contado como aún a la venta, porque sus palabras no lo dejan claro: {names}."
+      "nothingElse": "No cambia nada más: ningún coste, pago ni gasto puntual aparte de los que indicó. Los impuestos solo cuentan si figuran en su lista de costes."
     },
     "source": {
       "label": {
@@ -10909,9 +10974,7 @@
       "debtNoRepayment": "ningún pago en la lista",
       "lineBuffer": "lo mínimo que quiere tener en la cuenta, tal como me indicó",
       "lineUnknown": "no tiene claro cuál es el mínimo que querría tener en la cuenta, así que la línea es una cuenta vacía",
-      "lineNone": "no indicó un mínimo, así que la línea es una cuenta vacía",
-      "debtMaybe": "puede ser una devolución, contada con sus costes fijos: {names}",
-      "debtMissed": "{how, select, missed {hay una devolución en la lista} other {hay algo en la lista que puede ser una devolución}}, pero no puedo contarla: {names}"
+      "lineNone": "no indicó un mínimo, así que la línea es una cuenta vacía"
     },
     "payout": {
       "provider": {
@@ -10936,12 +10999,7 @@
       "days": "{count, plural, one {# día} many {# días} other {# días}}",
       "sameDayTo": "{count, plural, one {del mismo día a # día} many {del mismo día a # días} other {del mismo día a # días}}",
       "range": "{low} a {high, plural, one {# día} many {# días} other {# días}}",
-      "newAccount": "me dijo que cobra a través de {provider}, y el negocio es nuevo: los primeros pagos de una cuenta nueva pueden retenerse para las comprobaciones del proveedor, así que cuento con {days}, {source}",
-      "words": "me dijo que le pagan a través de «{words}»; no conozco sus días de pago habituales, así que dejo un margen amplio de {days}",
-      "wordsNamed": "me dijo que le pagan a través de «{words}», así que tomo el plazo habitual más amplio ({names}){room, select, yes {, con margen para cualquier otro} other {}}{held, select, yes {, y por si se retienen los primeros pagos de una cuenta nueva} other {}}: {days}, {source}",
-      "wordsEvery": "me dijo que le pagan a través de «{words}»; me guío por la frecuencia que indica: {days}",
-      "methodWords": "escribió «{words}» como forma de pago{read, select, yes {} other { y no sé cuánto tarda}}, así que cuento desde el mismo día hasta {days, plural, one {# día} many {# de días} other {# días}}",
-      "alsoWords": "{why}; también escribió «{words}» como forma de pago{read, select, yes {} other { y no sé cuánto tarda}}, así que dejo más margen: {days}"
+      "newAccount": "me dijo que cobra a través de {provider}, y el negocio es nuevo: los primeros pagos de una cuenta nueva pueden retenerse para las comprobaciones del proveedor, así que cuento con {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, trimestral)",
@@ -11012,8 +11070,7 @@
       "summary": "Su saldo {weeks, plural, one {en la próxima semana} many {en las próximas # semanas} other {en las próximas # semanas}}, de {start} hoy a {end}.",
       "summaryAbove": "{line, select, buffer {Se mantiene por encima de su colchón de {amount}.} other {Se mantiene por encima de cero.}}",
       "summaryUnder": "{line, select, buffer {El extremo prudente baja de su colchón de {amount} la semana del {day}.} other {El extremo prudente baja de cero la semana del {day}.}}"
-    },
-    "named": "{label} («{words}»)"
+    }
   },
   "stockWords": {
     "why": {
@@ -11066,9 +11123,7 @@
       "phraseUnnamed": "su proveedor tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} en entregar",
       "phraseAssumed": "una entrega tarda {count, plural, one {{days} día} many {{days} días} other {{days} días}} (supuesto)",
       "line": "plazo de entrega: {why}",
-      "yourSupplier": "Su proveedor",
-      "words": "dijo que {supplier} suministra «{words}», y no sé si eso incluye este artículo",
-      "wordsOnly": "dijo que {supplier} suministra «{words}», y no sé si eso incluye este artículo. Si lo incluye, elíjalo en la lista de ese proveedor y se {count, plural, one {usará {days} día} many {usarán {days} días} other {usarán {days} días}}"
+      "yourSupplier": "Su proveedor"
     },
     "reorder": {
       "arithmetic": "{rate} al día (hasta {high}) durante {count, plural, one {{days} día} many {{days} días} other {{days} días}} = {mid}, + {safety} de margen de seguridad (el extremo rápido del rango) = {before}{moq}.",
@@ -11324,9 +11379,7 @@
         "formulaDefault": "precio menos coste de entrega",
         "stated": "tal como me lo indicó (su margen bruto)",
         "needs": "su margen bruto, o lo que le cuesta entregar cada producto; así se puede calcular el beneficio",
-        "lessSaleCosts": "{source}, menos el {costs} de cada venta que se llevan las comisiones de tarjeta, el embalaje y el envío",
-        "uncounted": "{source}; aún falta contar un coste de cada venta, así que el margen real es menor",
-        "uncountedNamed": "{source}; aún sin contar: {names}, así que el margen real es menor"
+        "lessSaleCosts": "{source}, menos el {costs} de cada venta que se llevan las comisiones de tarjeta, el embalaje y el envío"
       },
       "aov": {
         "measured": "ingresos ÷ pedidos en {count, plural, one {# día medido} many {# días medidos} other {# días medidos}} de los últimos {window}, mitad central",
@@ -11451,8 +11504,6 @@
       "contentNotAdded": "Todavía sin medir: las publicaciones de un calendario se valoran una a una, y todavía no las sumo para compararlas con el rango previsto del calendario."
     },
     "pricing": {
-      "bandPlaced": "{why} (el tipo que usted dijo que más se parece a «{words}»)",
-      "bandOwn": "no tengo una banda propia para «{words}», así que la banda es la más amplia que uso",
       "refuse": {
         "zero": "un precio nuevo tiene que ser mayor que cero",
         "notAChange": "eso no es un cambio de precio",
@@ -11544,14 +11595,6 @@
     }
   },
   "benchmarksWords": {
-    "note": {
-      "monthly": "La frecuencia, leída de sus propias palabras y pasada a meses: {sums}.",
-      "asPay": "Contado como sueldos, como usted dijo: {names}.",
-      "maybeLoan": "Contado como gasto corriente: {names}. Si devuelve un préstamo, no va aquí y el margen es mayor.",
-      "maybePay": "Contado como gasto corriente: {names}. Si es el sueldo de su equipo, aquí está contado dos veces.",
-      "stillSold": "Contado como aún a la venta, porque sus palabras no lo dejan claro: {names}."
-    },
-    "nearest": "Escribió «{words}». Comparado con {group}, el grupo más cercano a lo que escribió.",
     "group": {
       "G47": "tiendas",
       "G479": "tiendas online y de venta por correo",
@@ -11697,14 +11740,9 @@
       "noAmount": "{label}: no tiene importe.",
       "perPiece": "{label}: es por unidad, y su lista de ofertas no dice cuántas vende al mes.",
       "perOrder": "{label}: es por pedido, y no sé cuántos pedidos recibe al mes.",
-      "payPerSale": "{label}: se paga por unidad o por pedido, así que no está en la paga del año.",
       "loan": "{label}: es la cuota de un préstamo, y el ratio de Eurostat es anterior a los intereses y no cuenta el propio préstamo.",
       "noConvert": "{label}: está en {currency}, y no convierto sus propios costes.",
-      "noFrequency": "{label}: no tiene frecuencia, así que no puedo pasarlo a meses.",
-      "words": "{label}: ha escrito «{words}». {reason, select, range {Es más de un número de veces} condition {Depende de otra cosa} other {No sé cada cuánto es}}, así que no puedo pasarlo a meses.",
-      "maybeInGrossMargin": "{label}: puede que ya esté dentro del margen bruto que indicó.",
-      "person": "Sin coste mensual, y no sé quién está en su nómina: {names}.",
-      "unsureStaff": "Ni en los sueldos ni en el número de personas, porque no sé si están en su nómina: {names}."
+      "noFrequency": "{label}: no tiene frecuencia, así que no puedo pasarlo a meses."
     },
     "need": {
       "revenue": "sus ingresos mensuales",
@@ -11720,12 +11758,9 @@
       "teamSize": "cuántas personas trabajan en el negocio, contándole a usted",
       "team": "quién trabaja en el negocio",
       "type": "qué tipo de negocio es",
-      "country": "en qué país opera el negocio",
-      "isPay": "si esto son sueldos: {names}",
-      "onPayroll": "quién está en su nómina: {names}"
+      "country": "en qué país opera el negocio"
     },
     "why": {
-      "ownWords": "Eurostat no tiene un grupo para «{words}», así que no hay con qué compararlo.",
       "unpricedEmployees": "{count, plural, one {Una persona empleada de su lista de equipo no tiene coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} many {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.} other {{n} personas empleadas de su lista de equipo no tienen coste mensual en {currency}, y los sueldos son una parte demasiado grande de un margen como para excluirlos.}}",
       "unknownStaff": "No sé si alguien aparte de usted cobra un sueldo, y los sueldos son una parte demasiado grande de un margen como para excluirlos.",
       "needsRevenue": "Necesita sus ingresos mensuales.",
@@ -11742,13 +11777,8 @@
       "noGroup": "No tengo ningún grupo de Eurostat para este tipo de negocio.",
       "noCountry": "No sé en qué país está el negocio.",
       "unknownCountry": "No sé qué país es «{country}».",
-      "outsideEu": "Las cifras de Eurostat cubren los {count} países de la UE, y {country} no es uno de ellos.",
-      "maybePay": "No sé si esto es el sueldo de su equipo: {names}. Contado junto con los sueldos de su equipo, podría restarse dos veces.",
-      "unsureStaff": "No sé quién de estas personas está en su nómina: {names}. Los sueldos son una parte demasiado grande del margen para dejarlos fuera.",
-      "noSureEmployees": "No sé si alguna de estas personas está en su nómina: {names}."
-    },
-    "named": "{label} («{words}»)",
-    "unnamedPerson": "Alguien de su lista del equipo"
+      "outsideEu": "Las cifras de Eurostat cubren los {count} países de la UE, y {country} no es uno de ellos."
+    }
   },
   "blindspotsWords": {
     "check": {
@@ -11780,7 +11810,6 @@
       "default": "un cambio en el sitio web a través de la cola de aprobación, o una respuesta en su asistente de soporte"
     },
     "arithmetic": {
-      "nearest": "Se buscó porque «{words}» se parece más a: {kind}",
       "notFound": "no se encuentra en su sitio; {details}",
       "asked": "{count, plural, one {se preguntó {n} vez en su chat de soporte} many {se preguntó {n} veces en su chat de soporte} other {se preguntó {n} veces en su chat de soporte}}",
       "askedUnanswered": "{count, plural, one {se preguntó {n} vez en su chat de soporte, sin respuesta: {unanswered}} many {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}} other {se preguntó {n} veces en su chat de soporte, sin respuesta: {unanswered}}}",
@@ -12786,6 +12815,36 @@
       "custom": "Publicar una respuesta escrita por usted: «{question}»",
       "faq": "{count, plural, one {Publicar {n} respuesta que los clientes siguen pidiendo, con sus propias palabras} many {Publicar {n} respuestas que los clientes siguen pidiendo, con sus propias palabras} other {Publicar {n} respuestas que los clientes siguen pidiendo, con sus propias palabras}}",
       "fallback": "propuesta de conocimiento"
+    },
+    "social": {
+      "answeredInApp": "Ha respondido en la app, así que esto no se ha enviado.",
+      "notDelivered": "La plataforma no ha entregado esta respuesta. Escríbala de nuevo.",
+      "wroteAgain": "Han vuelto a escribir. Mírelo otra vez antes de enviar.",
+      "cutOff": "Esto se interrumpió antes de enviarse, así que no ha salido nada. Mírelo otra vez antes de enviar.",
+      "maybeAnswered": "Puede que esto se haya enviado. Mire en la app antes de responder otra vez.",
+      "otherApp": "Otra app lleva esta conversación.",
+      "gone": "Este comentario o esta conversación ya no está.",
+      "notThere": "No estaba en la app, así que cuenta como no enviado. Puede escribir de nuevo.",
+      "alreadyClosed": "Esto ya está respondido o cerrado, así que no se ha enviado nada.",
+      "stopped": "Todo está detenido. Su respuesta espera y sale cuando lo reanude, si aún hay tiempo.",
+      "sendingOff": "El envío aún no está activado en ScaleX. Su respuesta espera mientras haya tiempo para responder.",
+      "busy": "Ahora mismo no salen las respuestas. No se ha enviado nada. ScaleX lo intenta otra vez antes de una hora, mientras haya tiempo.",
+      "team": "ScaleX tiene que arreglar antes algo por su parte. Ya lo sabemos. Su respuesta espera mientras haya tiempo.",
+      "held": "Ahora mismo ScaleX no envía respuestas por usted. Cópiela y responda en la app.",
+      "hideNotDone": "Ahora mismo no se ha podido ocultar ni mostrar el comentario. No ha cambiado nada.",
+      "tiktokKeepsHidden": "TikTok mantiene oculto este comentario. Cámbielo en la app de TikTok.",
+      "removeInApp": "Elimínelo en la app.",
+      "alreadyChanged": "Alguien lo ha cambiado desde entonces, así que ScaleX lo ha dejado como está.",
+      "windowOver": "{platform} deja responder durante {hours} horas. Ese tiempo ha pasado. Responda en la app si puede.",
+      "tooMany": "TikTok deja enviar {max} mensajes hasta que la persona vuelva a escribir. Espere su respuesta.",
+      "commentTooOld": "Lo aprobó hace más de {days} días, así que no se ha enviado. Mírelo otra vez.",
+      "notConnected": "{platform} no está conectado, así que esto no se puede enviar. Conéctelo en Plataformas conectadas.",
+      "signInEnded": "{platform} pide iniciar sesión de nuevo, así que esto no se ha enviado. Inicie sesión otra vez en Plataformas conectadas.",
+      "moreAccess": "ScaleX no puede responder allí. Pulse «Dar más acceso» junto a {platform} en Plataformas conectadas.",
+      "notTaken": "{platform} no ha aceptado esta respuesta. Escríbala de otra forma o responda en la app.",
+      "tooLong": "La respuesta debe tener menos de {max} caracteres, incluida la línea sobre la IA.",
+      "noContacts": "Una respuesta pública no puede llevar un correo electrónico ni un teléfono. Quítelos.",
+      "noNames": "Una respuesta pública no puede nombrar a la persona. Quite el nombre."
     }
   },
   "connectionsWords": {
@@ -12799,7 +12858,8 @@
       "instagram_publish": "Publicación en Instagram (con sesión iniciada en Instagram)",
       "instagram_service": "Publicación en Instagram (mediante un servicio de publicación)",
       "facebook_service": "Publicación en Facebook (mediante un servicio de publicación)",
-      "tiktok_service": "Publicación en TikTok (mediante un servicio de publicación)"
+      "tiktok_service": "Publicación en TikTok (mediante un servicio de publicación)",
+      "service_inbox": "Respuestas a comentarios y mensajes"
     },
     "part": {
       "extra": "se ha concedido {scopes}, que el consentimiento no menciona (un permiso de más es un rechazo, no un extra)",
@@ -13017,7 +13077,14 @@
         "gadsReads": "ScaleX lee con él su gasto diario y sus resultados. ScaleX solo cambia algo tras su aprobación de una propuesta: pausar o reanudar una campaña, o cambiar su presupuesto diario como máximo en la mitad. ScaleX nunca toca la facturación ni los métodos de pago.",
         "shopItems": "ScaleX puede crear un pack que usted haya aprobado y rebajar un artículo que haya aprobado, como máximo a la mitad y nunca por debajo de su coste. Ambas cosas se pueden deshacer desde ScaleX.",
         "shopPages": "ScaleX puede cambiar el texto de una de las páginas de su tienda tras su aprobación del cambio exacto, y comprueba después que la página sigue cargando.",
-        "shopNever": "ScaleX nunca toca el proceso de pago, los cobros, los pedidos, los clientes, los envíos, los impuestos ni los descuentos, y nunca borra nada."
+        "shopNever": "ScaleX nunca toca el proceso de pago, los cobros, los pedidos, los clientes, los envíos, los impuestos ni los descuentos, y nunca borra nada.",
+        "serviceAnswerComments": "ScaleX puede responder y ocultar comentarios de sus publicaciones, cada uno solo después de que usted diga que sí.",
+        "serviceAnswerMessages": "ScaleX puede responder los mensajes que le envían, cada uno solo después de que usted diga que sí.",
+        "serviceReadFigures": "ScaleX lee sus publicaciones y sus cifras, también las que hizo usted mismo, cuántos seguidores tiene y, solo en totales, qué edad, género, país y ciudad tienen.",
+        "serviceReadFiguresPage": "ScaleX lee sus publicaciones y sus cifras, también las que hizo usted mismo, cuántos seguidores tiene y, solo en totales, de qué país y ciudad son.",
+        "serviceReadComments": "ScaleX lee los comentarios de sus publicaciones.",
+        "serviceReadMessages": "ScaleX lee los mensajes que le envían.",
+        "serviceInbox": "ScaleX solo puede responder a un comentario o mensaje donde usted lo permitió al conectar Instagram, Facebook o TikTok, y solo después de que diga que sí a esa respuesta."
       },
       "tiktokAds": {
         "auth": "TikTok no ha aceptado el acceso de ScaleX. Vuelva a conectar TikTok Ads en Plataformas conectadas.",
@@ -13261,8 +13328,7 @@
         "declined": "{count, plural, one {ha rechazado la publicación # vez; ya no la propongo} many {ha rechazado la publicación # veces; ya no la propongo} other {ha rechazado la publicación # veces; ya no la propongo}}",
         "passed": "su fecha ({date}) ya ha pasado",
         "connectTikTok": "conecte la publicación en TikTok en Plataformas conectadas para publicar esto en TikTok",
-        "tiktokNeedsVideo": "TikTok necesita un vídeo, y este elemento aún no tiene ninguno",
-        "severalPlatforms": "«{channel}» nombra más de una plataforma: ponga cada una como un canal propio en su ficha de datos para publicar esto"
+        "tiktokNeedsVideo": "TikTok necesita un vídeo, y este elemento aún no tiene ninguno"
       },
       "zoneReason": {
         "noCountry": "no se ha indicado ningún país",
@@ -13547,9 +13613,7 @@
         "what": "Qué",
         "amount": "Importe",
         "prepare": "Preparar",
-        "quarterly": "Trimestral",
-        "undated": "Sin fecha asignada: {items}",
-        "undatedItem": "{label}, {amount}, «{words}»"
+        "quarterly": "Trimestral"
       }
     }
   },
@@ -13632,7 +13696,8 @@
       "purchase_order": "Pedidos a proveedores",
       "google_business_reviews": "Respuestas a reseñas de Google",
       "shopify_write": "Cambios en su tienda Shopify",
-      "presence_site": "Su sitio web de una página"
+      "presence_site": "Su sitio web de una página",
+      "service_inbox": "Respuestas a comentarios y mensajes"
     },
     "col": {
       "action": "Tipo de trabajo",
@@ -13759,9 +13824,6 @@
     }
   },
   "peers": {
-    "nearest": "Agrupado por el tipo que usted dijo que más se parece a «{words}».",
-    "sayNearest": "Elegir el más parecido",
-    "ownWords": "Todavía no puedo agrupar «{words}» con otros negocios. Dígame qué tipo de la lista se parece más.",
     "title": "Frente a otros negocios de ScaleX como el suyo",
     "metric": {
       "average_order_value": "Valor medio del pedido",
@@ -14510,7 +14572,6 @@
       "saved": "Guardado",
       "awaiting": "Esperando aprobación",
       "approve": "Aprobar",
-      "rule": "La regla del propio cliente: «{limits}». ScaleX no puede comprobarla; compruébela usted antes de aprobar.",
       "nudge": "Pedir al cliente que conecte algo",
       "nudgeWhat": "Qué conectar, por ejemplo su caja",
       "nudgeSend": "Enviar petición",
@@ -16045,18 +16106,10 @@
       "last_channel_twice": "Aquí dos pruebas seguidas quedaron demasiado igualadas, así que este canal se para.",
       "last_ad_twice": "Dos anuncios seguidos de esta oferta quedaron demasiado igualados, así que no se gasta en anuncios para ella.",
       "pages_published": "Ya {posts, plural, one {salió # publicación} many {salieron # publicaciones} other {salieron # publicaciones}} desde aquí, así que hay algo que ver.",
-      "pages_empty": "Usted dijo que ahora no publica nada, así que primero van contenidos y pruebas.",
+      "pages_empty": "Usted dijo que aún no se publica nada, así que primero van contenidos y pruebas.",
       "pages_posting": "Usted dijo que ya publica, así que hay algo que ver.",
       "pages_new": "Aún no hay ventas, así que sus páginas también se consideran nuevas. Es una suposición nuestra.",
-      "money_nothing_to_see": "Un anuncio lleva a la gente a ver su página, así que primero van las publicaciones y las pruebas.",
-      "channel_near_social_organic": "Usted escribió «{words}». Se planifica como redes sociales sin anuncios, lo más parecido que tenemos.",
-      "channel_near_email": "Usted escribió «{words}». Se planifica como correo electrónico, lo más parecido que tenemos.",
-      "channel_near_website": "Usted escribió «{words}». Se planifica como un sitio web, lo más parecido que tenemos.",
-      "channel_near_direct_message": "Usted escribió «{words}». Se planifica como mensajes directos, lo más parecido que tenemos.",
-      "offer_sale_words": "Usted escribió sobre ello: «{words}». Compruebe que lo vende ahora.",
-      "offer_held": "{offer} espera, porque usted escribió: «{words}».",
-      "channel_most_unread": "Sobre lo que más vende usted escribió «{words}». Eso no indica un solo canal para publicaciones o correos, así que aquí no cuenta.",
-      "channel_less_unread": "Sobre lo que vende poco usted escribió «{words}». Eso no indica un solo canal para publicaciones o correos, así que aquí no cuenta."
+      "money_nothing_to_see": "Un anuncio lleva a la gente a ver su página, así que primero van las publicaciones y las pruebas."
     },
     "over": "Estas cuatro semanas han terminado. El próximo plan parte de lo que mostraron.",
     "result": {
@@ -16178,8 +16231,7 @@
         "out": "Publicadas",
         "planned": "Previstas"
       }
-    },
-    "holdsBack": "Usted dijo que esto le frena: «{words}». Compruebe que este plan encaja con ello."
+    }
   },
   "graphs": {
     "common": {
@@ -16669,8 +16721,7 @@
         "off": "sus anuncios llevan más de dos semanas parados.",
         "clear": "necesita una relación más clara entre gasto y ventas. Cada semana de anuncios la afina.",
         "margin": "necesita su margen: lo que queda de una venta tras sus costes.",
-        "noMargin": "con su margen, una venta no deja nada para pagar anuncios. Revise sus precios y costes.",
-        "saleCosts": "necesita todos los costes de una venta. Uno de los suyos aún no se puede contar."
+        "noMargin": "con su margen, una venta no deja nada para pagar anuncios. Revise sus precios y costes."
       },
       "nameOn": "Gasto en anuncios: {platform}"
     },
@@ -17319,7 +17370,6 @@
     "hold": {
       "first_month": "Hasta el {day} ScaleX solo practica: revisa esta publicación y no la envía.",
       "sole_trader": "Con autónomos y negocios sin registrar ScaleX solo practica: revisa esta publicación y no la envía.",
-      "legal_form": "Su forma jurídica está en sus propias palabras, así que voy con cuidado: ScaleX solo practica, revisa esta publicación y no la envía. Elija la forma más parecida en su ficha de datos.",
       "plan": "En su plan ScaleX solo practica: revisa esta publicación y no la envía.",
       "set": "ScaleX todavía no puede publicar aquí, así que esta publicación no se envía.",
       "no_decision": "Elija primero cómo trabaja Lex. Hasta entonces esta publicación no se envía.",
@@ -17330,13 +17380,22 @@
     "posts": {
       "first_month": "Hasta el {day} ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
       "sole_trader": "Con autónomos y negocios sin registrar ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
-      "legal_form": "Su forma jurídica está en sus propias palabras, así que voy con cuidado: ScaleX solo practica, revisa las publicaciones que usted aprueba y no las envía. Elija la forma más parecida en su ficha de datos.",
       "plan": "En su plan ScaleX solo practica: revisa las publicaciones que usted aprueba y no las envía.",
       "set": "ScaleX todavía no puede publicar aquí, así que las publicaciones aprobadas no se envían.",
       "no_decision": "Elija primero cómo trabaja Lex. Hasta entonces las publicaciones aprobadas no se envían.",
       "watching": "Lex todavía observa su negocio, así que las publicaciones aprobadas aún no se envían.",
       "stopped": "Todo está detenido, así que las publicaciones aprobadas no se envían hasta que usted lo reanude.",
       "switched_off": "Las publicaciones aprobadas esperan hasta que se active la publicación en ScaleX."
+    },
+    "reply": {
+      "first_month": "Hasta el {day} ScaleX no envía respuestas. Cópiela y responda en la app.",
+      "sole_trader": "Para un autónomo o un negocio sin registrar, ScaleX no envía respuestas. Cópiela y responda en la app.",
+      "plan": "En su plan, ScaleX no envía respuestas. Cópiela y responda en la app.",
+      "set": "ScaleX aún no puede enviar respuestas aquí. Cópiela y responda en la app.",
+      "watching": "Lex aún está observando su negocio, así que todavía no envía respuestas.",
+      "no_decision": "Elija primero cómo trabaja Lex.",
+      "stopped": "Todo está detenido, así que las respuestas esperan hasta que lo reanude.",
+      "switched_off": "Las respuestas esperan hasta que se active el envío en ScaleX."
     }
   }
 }

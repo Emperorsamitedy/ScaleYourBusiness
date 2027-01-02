@@ -9,14 +9,19 @@
 // Only posts count, and only ones still up: a video's figures are the
 // video's, not its caption's, and a post the owner took down again is no
 // example of what to write, whatever it measured.
+//
+// Beside them stand up to ten captions the owner wrote and posted by hand
+// (TASKS-TEDI 189), best and weakest of the settled ones.
 
 import { and, desc, eq, isNotNull } from "drizzle-orm";
 import { db } from "../../db";
 import { contentItems } from "../../db/schema";
+import { enumCode } from "../core/enum-value";
+import { readCurrentField } from "../profile/field-store";
 import { postOutcome } from "../trust/post-readback";
-import { readChannel } from "./channel-kind";
 import type { DraftLessons, JudgedPost, LessonPlatform } from "./lessons";
 import { LESSONS, isLessonPlatform, pickLessons } from "./lessons";
+import { ownExamples } from "./own-posts";
 
 /** The lessons a business's own posts on one platform hold, or null when none is judged yet. */
 export async function lessonsFor(
@@ -58,7 +63,10 @@ export async function lessonsFor(
       arithmetic: outcome.arithmetic,
     });
   }
-  return pickLessons(platform, judged);
+  const lessons = pickLessons(platform, judged);
+  const by_hand = await ownExamples(profileId, platform);
+  if (by_hand === null) return lessons;
+  return { ...(lessons ?? { platform, helped: [], backfired: [] }), by_hand };
 }
 
 /**
@@ -70,6 +78,7 @@ export async function lessonsForChannel(
   profileId: string,
   channelId: string,
 ): Promise<DraftLessons | null> {
-  const platform = (await readChannel(profileId, channelId))?.platform ?? null;
+  const field = await readCurrentField<unknown>(profileId, `channels.${channelId}.platform`);
+  const platform = enumCode(field?.value);
   return isLessonPlatform(platform) ? lessonsFor(profileId, platform) : null;
 }

@@ -1,0 +1,1 @@
+[{"name": "msgshu", "path": "/support", "widths": [1280], "lang": "hu-HU", "acts": [{"as": "comment", "do": "const e=[...document.querySelectorAll('main button, main a, main summary')].filter(x=>/dishwasher|Dora/.test(x.textContent)).at(0); e?.scrollIntoView({block:'center'}); e?.click(); await wait(2500); return (e?.textContent||'none').slice(0,200)"}]}]

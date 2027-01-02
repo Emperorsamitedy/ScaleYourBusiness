@@ -77,6 +77,12 @@ export interface DraftLessons {
   helped: PostLesson[];
   /** Posts that did worse than usual, newest first. */
   backfired: PostLesson[];
+  /**
+   * TASKS-TEDI 189: posts the owner made by hand, the best and the weakest of
+   * the settled ones (./own-posts). Examples of their own writing. They change
+   * nothing about what counts as helped or backfired.
+   */
+  by_hand?: { best: PostLesson[]; worst: PostLesson[] };
 }
 
 /** What a draft's provenance keeps of its lessons: which posts, never their text twice. */
@@ -84,6 +90,8 @@ export interface LessonsRecord {
   platform: LessonPlatform;
   helped: string[];
   backfired: string[];
+  /** The owner's own posts that were in view. */
+  by_hand?: string[];
 }
 
 /** Every label a post's caption may end with, longest first so a whole label comes off. */
@@ -144,14 +152,26 @@ const block = (lessons: readonly PostLesson[]) =>
  */
 export function renderLessons(lessons: DraftLessons): string {
   const where = PLATFORM_WORD[lessons.platform];
-  const parts: string[] = [
-    `What this business's own followers answered on ${where}. Each post below went out under the owner's name and was measured over its first week against the posts before it.`,
-  ];
+  const parts: string[] = [];
+  if (lessons.helped.length > 0 || lessons.backfired.length > 0) {
+    parts.push(
+      `What this business's own followers answered on ${where}. Each post below went out under the owner's name and was measured over its first week against the posts before it.`,
+    );
+  }
   if (lessons.helped.length > 0) {
     parts.push("", "Did better than usual:", block(lessons.helped));
   }
   if (lessons.backfired.length > 0) {
     parts.push("", "Did worse than usual:", block(lessons.backfired));
+  }
+  const mine = lessons.by_hand;
+  if (mine && mine.best.length + mine.worst.length > 0) {
+    if (parts.length > 0) parts.push("");
+    parts.push(
+      `Posts the owner wrote and put up on ${where} by hand, compared with each other on what they have had to date.`,
+    );
+    if (mine.best.length > 0) parts.push("", "Their best:", block(mine.best));
+    if (mine.worst.length > 0) parts.push("", "Their weakest:", block(mine.worst));
   }
   parts.push(
     "",
@@ -166,5 +186,8 @@ export function lessonsRecord(lessons: DraftLessons): LessonsRecord {
     platform: lessons.platform,
     helped: lessons.helped.map((l) => l.item_id),
     backfired: lessons.backfired.map((l) => l.item_id),
+    ...(lessons.by_hand
+      ? { by_hand: [...lessons.by_hand.best, ...lessons.by_hand.worst].map((l) => l.item_id) }
+      : {}),
   };
 }

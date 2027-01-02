@@ -33,6 +33,14 @@ vi.mock("next/headers", () => ({
   headers: async () => new Headers(),
 }));
 
+/** Which accounts are read again once the person has their answer. */
+const looked = vi.hoisted(() => [] as [string, string][]);
+vi.mock("../../../../lib/connectors/sign-in-reads", async (actual) => ({
+  ...(await actual<object>()),
+  scheduleFirstRead: (accountId: string, provider: string) =>
+    void looked.push([accountId, provider]),
+}));
+
 const base = await import("./route");
 const start = await import("./start/route");
 const callback = await import("./callback/route");
@@ -68,6 +76,7 @@ beforeEach(() => {
   put("APP_URL", ORIGIN);
   jar.clear();
   lines.length = 0;
+  looked.length = 0;
 });
 afterAll(async () => {
   vi.unstubAllGlobals();
@@ -178,6 +187,43 @@ describe("the press", () => {
     ].join("\n");
     expect(seen).not.toContain(FAKE_KEY);
     expect(view).not.toContain(account.id);
+  });
+});
+
+describe("more access that ends badly (TASKS-TEDI 191)", () => {
+  /** Press "Give more access", finish at the service, and come back with what its address says. */
+  const more = async (b: ServiceBusiness, extra: string) => {
+    await signIn(b);
+    const gone = await press({ ...GOOD, more: "yes" });
+    const [pair = ""] = gone.headers.getSetCookie().join("\n").split(";");
+    jar.set(pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1));
+    service.finishSignIn();
+    const sent = service.sent("POST", "/connections").at(-1)!.body as { redirectUrl: string };
+    const state = new URL(sent.redirectUrl).searchParams.get(STATE_PARAM)!;
+    const done = await callback.GET(
+      new NextRequest(`${at("/callback")}?${STATE_PARAM}=${state}${extra}`),
+    );
+    return new URL(done.headers.get("location") as string).searchParams;
+  };
+
+  it("posting switched off there: it isn't said to still work, and the platform is asked", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    const said = await more(b, "&missing_permissions=posting");
+    expect(said.get("reason")).toBe("permissions");
+    expect(said.get("kept")).toBe("no");
+    expect(looked).toEqual([[b.account_id, "instagram_service"]]);
+  });
+
+  it("refused before anybody left for the platform: what there was still works", async () => {
+    const b = await serviceBusiness(service, { connect: ["instagram"] });
+    await signIn(b);
+    const keptOf = (r: Response) =>
+      new URL(r.headers.get("location") as string).searchParams.get("kept");
+    const wrong = { ...GOOD, confirmation: "yes" };
+    expect(keptOf(await press({ ...wrong, more: "yes" }))).toBe("yes");
+    // A first sign-in has nothing to keep.
+    expect(keptOf(await press(wrong))).toBeNull();
+    expect(looked).toEqual([]);
   });
 });
 

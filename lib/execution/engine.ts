@@ -79,6 +79,7 @@ import {
 import { postingServiceEnv, sessionDRealWritesOn } from "../env";
 import { businessCountryIso, check as complianceCheck } from "../compliance/gate";
 import { releaseUnpublishedMedia } from "../content/media";
+import { holdsLifted } from "../ladder/answer-holds";
 import { authorize, resumeAll, stopAll } from "../ladder/ladder";
 import { approvedOnWord, waitsForPress } from "../assistant/on-word";
 import { planFromProposal } from "../ledger/from-proposal";
@@ -394,8 +395,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // else waits for the owner's yes, as at station 3. So does one Lex drafted
   // and is showing the owner first (specs/lex-shows-v1.md section 7): the
   // limits never stand in for a press the owner asked for. And so does a TikTok
-  // post through the posting service, which is told that a person saw it. And
-  // so does one that carries a rule of theirs to weigh (rulesToWeigh).
+  // post through the posting service, which is told that a person saw it.
   if (
     proposal.status === "pending" &&
     args.provider.id !== "tiktok_service" &&
@@ -405,7 +405,6 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       profileId: proposal.profile_id,
       capability: args.provider.id,
       facts: args.provider.capFacts?.(args.op, args.params) ?? null,
-      action: proposal.action,
       now: now(),
     });
     if (within.verdict === "within") {
@@ -469,7 +468,10 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // Guard 4 — the watching block (step 67). No decision is also a block:
   // a profile the mode rule has never cleared does not get written for.
   const decision = await modeInForce(proposal.profile_id);
-  if (!decision) {
+  // TASKS-TEDI 190: an answer to somebody is held here like a post, unless the
+  // owner decided otherwise (lib/ladder/answer-holds). Everything else always is.
+  const answersPass = holdsLifted(args.provider.id);
+  if (!decision && !answersPass) {
     throw new ExecutionRefused(
       "no_mode_decision",
       "no mode decision on record: nothing executes before one",
@@ -479,7 +481,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // is an action the owner asked Lex for and approved in their own words
   // (prompt_approvals). Everything the system proposed on its own, and
   // anything approved any other way, stays blocked until the watch ends.
-  if (decision.mode === "watching" && !(await approvedOnWord(proposal.id))) {
+  if (decision?.mode === "watching" && !answersPass && !(await approvedOnWord(proposal.id))) {
     throw new ExecutionRefused(
       "watching",
       "this business is being watched, not changed: the watch blocks every write until it ends",
@@ -567,6 +569,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
     profileId: proposal.profile_id,
     accountId: ctx.account_id,
     capability: args.provider.id,
+    consent_capability: args.provider.consentFrom?.(args.op, args.params),
     country: await businessCountryIso(proposal.profile_id),
     payload: { op: args.op, params: args.params },
     external: args.provider.external === true,
@@ -796,7 +799,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
  * decision-log row, as for any expiry: it is the absence of an execution.
  * False when the row had already moved on (another run, a click).
  */
-async function lapseApproval(
+export async function lapseApproval(
   proposal: { id: string; profile_id: string },
   sentence: string,
   accountId: string,
@@ -934,7 +937,7 @@ export async function undoExecution(args: {
   // The watching block applies to undo like any other write (the comment
   // above said so; the code didn't check — security review 2026-10-17).
   const decision = await modeInForce(ctx.profile_id);
-  if (decision?.mode === "watching") {
+  if (decision?.mode === "watching" && !holdsLifted(provider.id)) {
     throw new ExecutionRefused(
       "watching",
       "this business is being watched, not changed: the watch blocks every write, undo included",

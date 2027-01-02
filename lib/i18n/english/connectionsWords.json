@@ -10,7 +10,8 @@
       "instagram_publish": "Instagram posting (signed in with Instagram)",
       "instagram_service": "Instagram posting (through a posting service)",
       "facebook_service": "Facebook posting (through a posting service)",
-      "tiktok_service": "TikTok posting (through a posting service)"
+      "tiktok_service": "TikTok posting (through a posting service)",
+      "service_inbox": "Answering comments and messages"
     },
     "part": {
       "extra": "granted {scopes} which the consent does not name (one scope too many is a refusal, not a bonus)",
@@ -228,7 +229,14 @@
         "gadsReads": "ScaleX reads your daily spend and results with it. ScaleX changes something only when you approve a proposal: pausing or resuming a campaign, or changing its daily budget by at most half. ScaleX never touches billing or payment methods.",
         "shopItems": "ScaleX may create a bundle you approved and mark down an item you approved, by at most half and never below its cost. Each one can be undone from ScaleX.",
         "shopPages": "ScaleX may change the words on one of your store's pages after you approve the exact change, and checks the page still loads afterwards.",
-        "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything."
+        "shopNever": "ScaleX never touches checkout, payments, orders, customers, shipping, taxes or discounts, and never deletes anything.",
+        "serviceAnswerComments": "ScaleX may answer and hide comments under your posts, each one only after you say yes.",
+        "serviceAnswerMessages": "ScaleX may answer messages people send you, each one only after you say yes.",
+        "serviceReadFigures": "ScaleX reads your posts and their figures, also the ones you made yourself, how many people follow you and, only in totals, their age, gender, country and city.",
+        "serviceReadFiguresPage": "ScaleX reads your posts and their figures, also the ones you made yourself, how many people follow you and, only in totals, their country and city.",
+        "serviceReadComments": "ScaleX reads the comments under your posts.",
+        "serviceReadMessages": "ScaleX reads the messages people send you.",
+        "serviceInbox": "ScaleX may answer a comment or a message only where you allowed it when you connected Instagram, Facebook or TikTok, and only after you say yes to that answer."
       },
       "tiktokAds": {
         "auth": "TikTok didn't accept ScaleX's access. Connect TikTok Ads again on Connected platforms.",
