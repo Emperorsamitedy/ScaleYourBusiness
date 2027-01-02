@@ -1,0 +1,17 @@
+6461df72cd54564981c7370972f04164ece45fe5
+FAILED lint
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok build
+ok types
+=== lint
+12:[warn] TASKS-TEDI.md
+13:[warn] Code style issues found in the above file. Run Prettier with --write to fix.
