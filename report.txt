@@ -1,0 +1,4 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+msgshu-1280-comment: none 
