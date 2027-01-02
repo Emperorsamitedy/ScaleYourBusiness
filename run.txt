@@ -1,0 +1,65 @@
+08:16:19 signed in at http://app.localhost:3361/home 27.2
+08:16:19 has {"VideoDecoder":"function","VideoEncoder":"function","AudioDecoder":"function","AudioEncoder":"function","webgl2":true,"idb":true,"worklet":"function","ua":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15"}
+08:16:26 open ok (4.0s) 3989
+08:17:40 files ok (73.1s) {"s":73.095,"files":[["flash","ready",100,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+08:17:40 edit ok (0.0s) 6
+08:17:41 seek 1 422
+08:17:43 seek 5.5 1616
+08:17:44 seek 8 322
+08:17:46 seek 11 1120
+08:17:58 play ok (11.8s) {"from":0,"moved":10.82,"wall":11.03,"draws_s":29.8,"whole_pictures_s":12.8,"with_holes":137,"draw_ms":6,"draw_ms_95":36,"gap_ms_95":63,"gap_max":368,"timeline_ms":1,"paint_ms":20}
+08:17:58 state {"players":4,"open_videos":3,"videos_made":15,"gpu_mb":[68],"js_mb":null,"sound_mb":39,"errors":[]} running
+08:17:58 saved saved
+08:18:05 export page Instagram
+Reel
+9:16, 1080p, 30 a second, high, -14 LUFS
+The size reels are shown at. Anything bigger is shrunk by the app, and looks worse for it.
+Story
+9:16, 1080p, 30 a second, good, -14 LUFS, to 60 s
+A story shows one minute at a time, so this stops at a cut before 60 seconds.
+Feed video
+4:5, 1080p, 30 a second, high, -14 LUFS
+4:5 takes the most room in the feed.
+Cover picture
+9:16, JPEG, 1080p
+The frame at the playhead, for the grid.
+TikTok
+TikTok video
+9:16, 1080p, 30 a second, 12 Mbps, -14 LUFS
+A higher rate than the app asks for, because it packs the file once more.
+TikTok, 15 seconds
+9:16, 1080p, 30 a second, high, -14 LUFS, to 15 s
+Runs up to 8% faster, which is hardly heard, and then ends at a cut.
+YouTube
+Shorts
+9:16, 1080p, high, -14 LUFS
+Up to three minutes, tall. Counts as a Short by its shape and length.
+Video, 1080p
+16:9, 1080p, 10 Mbps, -14 LUFS
+A little over the rate YouTube asks for, so its own copy starts from a good one.
+Video, 4K
+16:9, 4K, 42 Mbps, -14 LUFS
+A 4K upload gets a better copy from YouTube, even when people watch in 1080p.
+Facebook
+Reel
+9:16, 1080p, 30 a second, good, -14 LUFS
+Same picture as Instagram, a little lighter.
+Feed video
+1:1, 1080p, 30 a second, good, -14 LUFS
+Square fits phone and computer alike.
+LinkedIn
+Feed video
+4:5, 1080p, 30 a second, good, -14 LUFS
+Most people watch without sound: the captions stay in the picture.
+Wide video
+16:9, 1080p, 30 a second, good, -14 LUFS
+For a talk or a demonstration watched on a computer.
+X
+Post
+
+08:18:05 asks ok (0.0s) {"h264":true,"h265":true,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":false,"steady-vp9":false,"hardware":true,"exact":true,"aac":true,"opus":true}
+08:18:05 can write {"h264":true,"h265":true,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":false,"steady-vp9":false,"hardware":true,"exact":true,"aac":true,"opus":true}
+08:19:55   export small {"state":"done","stage":"Putting the file together","k":1,"err":"","warn":"","fps":37.91469194312796,"loud":-13.999999998180236,"peak":191344,"codec":"H.264 high, level 3.1","heard":"AAC","took":104.875,"rate":16,"files":[["Kiln day 9x16 720x1280.mp4",361279,12]],"wall_s":110,"ram_top":1796}
+08:19:55 export ok (110.0s) /tmp/small.mp4
+08:19:55 file {"frames":360,"black":300,"black_at":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],"repeated":334,"repeated_at":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],"sound_after_picture_ms":{"start":null,"middle":null,"end":null},"sound_s":1.7026666666666668,"flashes":0,"loud":"I:          -9.5 LRA:         0.0 Peak:       -1.3","streams":["Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(tv, bt709, progressive), 720x1280, 43 kb/s, SAR 1:1 DAR 9:16, 30 fps, 30 tbr, 3","Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 41 kb/s (default)"],"mb":0.36}
+08:19:55 says [["done","",""]]
