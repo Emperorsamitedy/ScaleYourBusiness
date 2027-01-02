@@ -33,7 +33,7 @@ import { practisedOf } from "../../../lib/execution/practice";
 import { PRACTICE_RUN } from "../../../lib/execution/practice-words";
 import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
-import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
+import { ContentError, proposeContentPlan, waitingPlan } from "../../../lib/content/plan";
 import { postsContext } from "../../../lib/content/context";
 import { ownPostsCard } from "../../../lib/content/own-posts";
 import { marketSummary } from "../../../lib/research/market";
@@ -99,7 +99,11 @@ function onError(error: unknown, say: Say = (text) => text): NextResponse {
     error instanceof ExecutionRefused ||
     error instanceof ExecutionConnectionError
   ) {
-    return NextResponse.json({ error: say(error.message) }, { status: error.status });
+    const waiting = error instanceof ContentError ? error.waiting : null;
+    return NextResponse.json(
+      { error: say(error.message), ...(waiting ? { waiting_proposal_id: waiting } : {}) },
+      { status: error.status },
+    );
   }
   // The owner's sentence from the publish path (meta-errors / P3-24a), never Meta's raw text.
   if (error instanceof PublishError) {
@@ -289,6 +293,8 @@ export async function GET(): Promise<NextResponse> {
       })(),
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
+      // TASKS-TEDI 198: the plan waiting for a yes, so the page leads to it.
+      plan_waiting: await waitingPlan(profileId),
       // P3-23b: each published item's own measured figures and verdict.
       // TikTok's figures aren't read, so a live TikTok video says nothing rather than "not published".
       performance: Object.fromEntries(

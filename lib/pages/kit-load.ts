@@ -11,7 +11,8 @@
 // Reads only. No request goes to a platform from here, and no model is called.
 
 import { loadFactWords } from "../bank/words";
-import { listChannels } from "../content/plan";
+import { listPlaces } from "../content/places";
+import { firstPostPlaces } from "../content/plan";
 import { metaAssets, postingServiceAssets } from "../content/publish";
 import { contentWatchUntil } from "../content/watch";
 import type { Facts } from "../core/own-words";
@@ -99,8 +100,8 @@ export interface PageSetupView {
     instagram: boolean;
   };
   /**
-   * G-5: the first three posts. They are planned onto the fact sheet's Facebook
-   * or Instagram channels, so the count says whether there is one to plan onto.
+   * G-5: the first three posts. They are planned onto the business's Facebook and
+   * Instagram (lib/content/places), so the count says whether there is one to plan onto.
    */
   first_posts: {
     channels: number;
@@ -115,13 +116,13 @@ export async function loadPageSetup(
   profileId: string,
   locale: AppLocale,
 ): Promise<PageSetupView> {
-  const [facts, assets, service, channelList, watchingUntil] = await Promise.all([
+  const [facts, assets, service, places, watchingUntil] = await Promise.all([
     loadPlaceFacts(profileId, locale),
     // A connection that cannot be read (a credential from another key) is "not connected" here:
     // the guide still shows, and Connections says what is wrong with the connection itself.
     metaAssets(accountId).catch(() => null),
     postingServiceAssets(accountId).catch(() => null),
-    listChannels(profileId),
+    listPlaces(profileId),
     contentWatchUntil(profileId),
   ]);
   return {
@@ -135,8 +136,7 @@ export async function loadPageSetup(
         (assets !== null && assets.ig_user_id !== null) || (service?.instagram ?? null) !== null,
     },
     first_posts: {
-      channels: channelList.filter((c) => c.platform === "facebook" || c.platform === "instagram")
-        .length,
+      channels: firstPostPlaces(places).length,
       watching_until: watchingUntil,
     },
   };
