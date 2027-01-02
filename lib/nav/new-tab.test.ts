@@ -95,7 +95,6 @@ const MAY_MOVE: Readonly<Record<string, readonly [times: number, why: string]>> 
   "components/auth/Login.tsx": [2, "signs in; starts a sign-in on another site"],
   "components/billing/BillingButton.tsx": [1, "opens a payment"],
   "components/chat/LexShow.tsx": [1, "Lex goes to the page it is changing"],
-  "components/clips/open-editor.ts": [1, "makes the edit, then goes to its own page"],
   "components/entry/EntryForm.tsx": [1, "keeps the answers, then begins"],
   "components/home/HomeScreen.tsx": [1, "the sign-in ended while the page was open"],
   "components/ideas/IdeaActions.tsx": [1, "keeps the idea, then goes to it"],

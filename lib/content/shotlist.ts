@@ -19,9 +19,8 @@ import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/ha
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
-import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
-import { listChannels, videoChannelOf } from "./plan";
+import { videoPlace } from "./plan";
 import { ContentError } from "./plan";
 import { marketingGoals } from "./jobs";
 import { offerEvidence as keysOf, offerWhy } from "./offer-choice";
@@ -93,9 +92,14 @@ export async function proposeShotList(
   const offerName = choice.offer.name ?? "the flagship";
   const offerEvidence = keysOf(choice);
 
-  const videoChannel = videoChannelOf(await listChannels(profileId));
+  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
+  const videoChannel = await videoPlace(profileId, limits);
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
-  const channelEvidence = videoChannel ? [`channels.${videoChannel.channel_id}.platform`] : [];
+  const channelEvidence = !videoChannel
+    ? []
+    : videoChannel.account
+      ? videoChannel.evidence
+      : [`channels.${videoChannel.channel_id}.platform`];
   const summary = `A shot list for ${offerName}: 7 shots, filmed by you, cut for ${channelLabel}`;
   const waiting = await waitingShotList(
     profileId,
@@ -158,14 +162,12 @@ export async function proposeShotList(
     },
   ];
 
-  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(
     limits,
     "content_publishing",
     videoChannel?.platform ? { platforms: [videoChannel.platform] } : {},
   );
   const performed = await performanceEvidence(profileId);
-  const byHand = await ownEvidence(profileId);
 
   return createProposal({
     profile_id: profileId,
@@ -179,7 +181,6 @@ export async function proposeShotList(
         channel_label: channelLabel,
         // The video cut from this list is offered for publishing on this channel.
         channel_id: videoChannel?.channel_id ?? null,
-        ...(videoChannel?.platform ? { platform: videoChannel.platform } : {}),
         manual_limits: verdict.manual.map((l) => l.quote),
         rationale:
           "Real footage first. You film these on a phone; the cutting room trims, captions and crops per platform.",
@@ -189,7 +190,6 @@ export async function proposeShotList(
     scenario: {
       assumptions: [
         ...(performed ? [evidenceAssumption(performed)] : []),
-        ...(byHand ? [evidenceAssumption(byHand)] : []),
         {
           statement: offerWhy(choice, offerName),
           value: null,

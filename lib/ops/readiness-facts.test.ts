@@ -3,21 +3,10 @@
 // expects): the facts it reads, and the verdicts they produce.
 
 import "dotenv/config";
-import { eq, sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
-import { db } from "../../db";
-import { clipStoreMonths } from "../../db/schema";
-import { countMonth, monthOf } from "../clips/month";
 import journal from "../../db/migrations/meta/_journal.json";
 import { BUNDLED_BANK_VERSION, bundledMigrations, readReadinessFacts } from "./readiness-facts";
-import {
-  EXECUTE_DUE_MARK,
-  SOCIAL_READ_MARK,
-  SOCIAL_SWEEP_MARK,
-  clearMark,
-  readMark,
-  setMark,
-} from "../core/marks";
+import { EXECUTE_DUE_MARK, clearMark, readMark, setMark } from "../core/marks";
 import { teamTroubleOver, tellTeam } from "../posting-service/team";
 import { launchReadiness } from "./readiness";
 
@@ -68,25 +57,6 @@ describe("readReadinessFacts — what the database says", () => {
     expect(items.map((i) => i.status)).toEqual(["ready", "ready"]);
   });
 
-  it("reads what the clips hold and what this month took of the file store", async () => {
-    const before = (await readReadinessFacts(known)).clip_store!;
-    expect(before.held).toBeGreaterThanOrEqual(0);
-    await countMonth({ uploads: 3, bytes_out: 5_000 });
-    try {
-      const now = (await readReadinessFacts(known)).clip_store!;
-      expect(now.uploads - before.uploads).toBeGreaterThanOrEqual(3);
-      expect(now.bytes_out - before.bytes_out).toBeGreaterThanOrEqual(5_000);
-    } finally {
-      await db
-        .update(clipStoreMonths)
-        .set({
-          uploads: sql`greatest(0, ${clipStoreMonths.uploads} - 3)`,
-          bytes_out: sql`greatest(0, ${clipStoreMonths.bytes_out} - 5000)`,
-        })
-        .where(eq(clipStoreMonths.month, monthOf(new Date())));
-    }
-  });
-
   it("says when the posting run last ended, and what the posting service refused", async () => {
     const before = await readMark(EXECUTE_DUE_MARK);
     const now = new Date("2026-12-31T12:00:00Z");
@@ -111,39 +81,6 @@ describe("readReadinessFacts — what the database says", () => {
       await teamTroubleOver();
       await clearMark(EXECUTE_DUE_MARK);
       if (before) await setMark(EXECUTE_DUE_MARK, before);
-    }
-  });
-
-  it("counts reading and answering through the posting service, and names nobody", async () => {
-    const facts = await readReadinessFacts(known);
-    expect(facts.social).not.toBeNull();
-    for (const [key, n] of Object.entries(facts.social!)) {
-      expect(n === null || (Number.isInteger(n) && n >= 0), key).toBe(true);
-    }
-  });
-
-  it("says when each run on those accounts last ended, by its own mark", async () => {
-    const marks = [SOCIAL_SWEEP_MARK, SOCIAL_READ_MARK] as const;
-    const before = await Promise.all(marks.map((m) => readMark(m)));
-    const now = new Date("2026-12-31T12:00:00Z");
-    try {
-      for (const m of marks) await clearMark(m);
-      expect((await readReadinessFacts(known, now)).social).toMatchObject({
-        sweep_minutes: null,
-        read_minutes: null,
-      });
-      await setMark(SOCIAL_SWEEP_MARK, new Date("2026-12-31T11:20:00Z"));
-      await setMark(SOCIAL_READ_MARK, new Date("2026-12-31T05:00:00Z"));
-      expect((await readReadinessFacts(known, now)).social).toMatchObject({
-        sweep_minutes: 40,
-        read_minutes: 420,
-      });
-    } finally {
-      for (const [i, m] of marks.entries()) {
-        await clearMark(m);
-        const was = before[i];
-        if (was) await setMark(m, was);
-      }
     }
   });
 

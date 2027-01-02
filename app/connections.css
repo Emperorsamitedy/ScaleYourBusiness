@@ -71,7 +71,6 @@
 /* A link to a section stops under the bar across the top. */
 .cn-table tbody > tr,
 .cn-change,
-.cn-instead,
 .cn-files {
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
@@ -785,7 +784,6 @@
   scroll-margin-top: calc(var(--sx-top, 0px) + 40px);
 }
 /* It takes the keyboard's place when it is brought into sight, but it is nothing to press. */
-.cn-instead:focus,
 .cn-write-head .cs-title:focus,
 #cn-panel-title:focus {
   outline: none;

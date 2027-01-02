@@ -54,16 +54,6 @@ export type MediaSource =
       model: string;
       cost: { amount_minor: number; currency: string };
       prompt_sha256: string;
-    }
-  | {
-      /** TASKS-TEDI 194: put together by a person in the clip editor (lib/clips/finish). */
-      kind: "edited";
-      project_id: string;
-      finish_id: string;
-      clips: number;
-      /** A clip or picture in it was made by AI: the whole video is labelled so. */
-      ai: boolean;
-      metrics: { duration_ms: number; bytes: number; output_s: number };
     };
 
 export interface MediaProvenance {
@@ -78,7 +68,6 @@ export interface MediaProvenance {
 }
 
 export function originOf(source: MediaSource): MediaOrigin {
-  if (source.kind === "edited") return source.ai ? "generated_video" : "footage";
   return source.kind === "footage" ? "footage" : `generated_${source.media}`;
 }
 
@@ -166,17 +155,13 @@ export interface Placed {
  */
 export async function placeMedia(args: PlaceArgs): Promise<Placed> {
   const { target, source } = args;
-  // The editor's own draft, made for this video or by an earlier one, takes the newer one.
-  const onDraft =
-    source.kind === "edited" && target.kind === "video" && target.status === "drafted";
-  const refusal = onDraft ? null : mediaTargetRefusal(target);
+  const refusal = mediaTargetRefusal(target);
   if (refusal) throw new ContentError(refusal, 409);
   const origin = originOf(source);
   const at = (args.now ?? new Date()).toISOString();
 
-  let dest: ContentItemRow | null = onDraft
-    ? target
-    : target.kind === "post"
+  let dest: ContentItemRow | null =
+    target.kind === "post"
       ? target.status === "drafted"
         ? target
         : null

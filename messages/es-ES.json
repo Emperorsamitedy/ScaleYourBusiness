@@ -2632,8 +2632,7 @@
       "connectAnother": "Conectar otra plataforma",
       "social": {
         "posts": "Publica solo con su aprobación",
-        "postsAndReads": "Publica con su aprobación y lee los resultados",
-        "postsAndPeople": "Publica con su aprobación y lee resultados, comentarios y mensajes"
+        "postsAndReads": "Publica con su aprobación y lee los resultados"
       },
       "source": "Fuente",
       "lastRead": "Última lectura",
@@ -2696,9 +2695,9 @@
         "google_business_reviews": "Leer sus reseñas. Publicar las respuestas y el horario que usted apruebe",
         "google_ads": "Leer sus campañas. Pausarlas y cambiar presupuestos si usted lo aprueba",
         "email_campaign": "Enviar los correos de campañas que usted apruebe",
-        "instagram_service": "Publicar lo que usted apruebe. Leer sus publicaciones, comentarios y mensajes",
-        "facebook_service": "Publicar lo que usted apruebe. Leer sus publicaciones, comentarios y mensajes",
-        "tiktok_service": "Publicar los vídeos que usted apruebe. Leer sus vídeos y cómo fueron"
+        "instagram_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
+        "facebook_service": "Publicar lo que usted apruebe. Leer cómo fue cada publicación",
+        "tiktok_service": "Publicar los vídeos que usted apruebe. Leer cómo fue cada uno"
       },
       "may": {
         "meta_ads": "Puede crear y pausar anuncios y cambiar presupuestos, siempre con su aprobación",
@@ -2710,9 +2709,9 @@
         "google_business_reviews": "Lee sus reseñas. Puede publicar respuestas y el horario, siempre con su aprobación",
         "google_ads": "Lee sus campañas. Puede pausarlas y cambiar presupuestos, siempre con su aprobación",
         "email_campaign": "Puede enviar correos de campañas, siempre con su aprobación",
-        "instagram_service": "Puede publicar, siempre con su aprobación. Lee sus publicaciones y cómo fueron",
-        "facebook_service": "Puede publicar, siempre con su aprobación. Lee sus publicaciones y cómo fueron",
-        "tiktok_service": "Puede publicar vídeos, siempre con su aprobación. Lee sus vídeos y cómo fueron"
+        "instagram_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
+        "facebook_service": "Puede publicar, siempre con su aprobación. Lee cómo fue cada publicación",
+        "tiktok_service": "Puede publicar vídeos, siempre con su aprobación. Lee cómo fue cada uno"
       }
     },
     "need": {
@@ -3119,11 +3118,6 @@
         "google_ads": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
         "google": "El permiso de Google abarca más. ScaleX solo usa esta parte.",
         "facebook_service": "Debe ser una página, no su perfil personal."
-      },
-      "beside": {
-        "figures": "ScaleX lee sus publicaciones, sus cifras y cuántos seguidores tiene.",
-        "comments": "ScaleX lee los comentarios y puede responderlos u ocultarlos.",
-        "both": "ScaleX lee los comentarios y mensajes, y puede responderlos."
       }
     },
     "write": {
@@ -3906,15 +3900,15 @@
         "pick": "Si hay varias opciones, elija la que ScaleX debe leer."
       },
       "instagram_service": {
-        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo. ScaleX también lee sus cifras, comentarios y mensajes.",
+        "gives": "Las publicaciones que usted aprueba salen en Instagram sin que tenga que abrirlo.",
         "ready": "su acceso de Instagram."
       },
       "facebook_service": {
-        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla. ScaleX también lee sus cifras, comentarios y mensajes.",
+        "gives": "Las publicaciones que usted aprueba salen en su página de Facebook sin que tenga que abrirla.",
         "ready": "un acceso de Facebook con control total de su página."
       },
       "tiktok_service": {
-        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos. ScaleX también lee sus cifras.",
+        "gives": "Los vídeos que usted aprueba salen en TikTok sin que tenga que subirlos.",
         "ready": "el acceso de TikTok en el que saldrán los vídeos."
       }
     },
@@ -3972,9 +3966,9 @@
         "google_business_reviews": "Sus reseñas se están leyendo ahora y, después, una vez al día.",
         "own_app_meta_ads": "A partir de ahora, los cambios en los anuncios que usted aprueba se hacen por usted.",
         "own_app_shopify_write": "A partir de ahora, los cambios en la tienda que usted aprueba se hacen por usted.",
-        "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas. Sus publicaciones y cifras se están leyendo ahora.",
-        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas. Sus publicaciones y cifras se están leyendo ahora.",
-        "tiktok_service": "A partir de ahora, los vídeos que usted aprueba salen solos. Sus publicaciones y cifras se están leyendo ahora."
+        "instagram_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "facebook_service": "A partir de ahora, las publicaciones que usted aprueba salen solas.",
+        "tiktok_service": "A partir de ahora, los vídeos que usted aprueba salen solos."
       }
     },
     "guides": {
@@ -5114,11 +5108,7 @@
             "do": "Hágalo allí y continúe. Si se queda en Instagram, vuelva a ScaleX y pulse otra vez el botón."
           },
           "permissions": {
-            "expect": "El nombre del servicio de publicación, el de su cuenta y lo que pide: publicaciones, cifras, comentarios y mensajes."
-          },
-          "quiet": {
-            "says": "No llegan los mensajes de Instagram.",
-            "do": "En la app de Instagram, abra los ajustes de mensajes y active «Permitir acceso a los mensajes»."
+            "expect": "El nombre del servicio de publicación, el de su cuenta y lo que pide: publicar y leer los resultados."
           }
         },
         "fb": {
@@ -5130,7 +5120,7 @@
           },
           "permissions": {
             "expect": "Listas de lo que el servicio de publicación puede usar y hacer. En una están sus páginas.",
-            "do": "Marque la página de su tienda. Deje marcadas todas las demás casillas: publicaciones, cifras, comentarios y mensajes. Siga hasta el final.",
+            "do": "Marque la página de su tienda. Deje todo lo demás activado y siga hasta el final.",
             "then": "La página del servicio de publicación, con sus páginas de Facebook.",
             "portfolio": {
               "when": "Su página pertenece a un portfolio comercial de Meta.",
@@ -5321,9 +5311,9 @@
         "tiktok": "Conectar TikTok"
       },
       "who": {
-        "instagram": "Inicia sesión en la página de Instagram. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
-        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector.",
-        "tiktok": "Inicia sesión en la página de TikTok. ScaleX publica y lee a través de Zernio, un servicio de publicación que trabaja con TikTok, y por eso allí aparece el nombre de ese servicio."
+        "instagram": "Inicia sesión en la página de Instagram. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Instagram, y por eso allí aparece el nombre de ese servicio.",
+        "facebook": "Inicia sesión en la página de Facebook. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con Facebook y que allí aparece como Social Media Connector.",
+        "tiktok": "Inicia sesión en la página de TikTok. ScaleX publica a través de Zernio, un servicio de publicación que trabaja con TikTok, y por eso allí aparece el nombre de ese servicio."
       },
       "connectedAs": "{platform} está conectado como {who}.",
       "connected": "{platform} está conectado.",
@@ -5335,7 +5325,7 @@
         "canDown": "ScaleX se lo pide a {platform}",
         "noDown": "solo en la app de {platform}"
       },
-      "disconnectAsk": "ScaleX deja de publicar y de leer en {platform}. Las publicaciones que ya están allí se quedan.",
+      "disconnectAsk": "ScaleX deja de publicar en {platform}. Las publicaciones que ya están allí se quedan.",
       "disconnected": {
         "instagram": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
         "facebook": "Desconectado. ScaleX ya no publica en {platform}. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
@@ -5385,51 +5375,7 @@
       "notWorking": "La publicación en {platform} no funciona en este momento. ScaleX tiene que arreglarlo por su parte.",
       "leftoverWaiting": "{count, plural, one {# publicación aprobada aún espera este inicio de sesión. Si lo desconecta, ScaleX le pedirá que la apruebe de nuevo.} many {# publicaciones aprobadas aún esperan este inicio de sesión. Si lo desconecta, ScaleX le pedirá que las apruebe de nuevo.} other {# publicaciones aprobadas aún esperan este inicio de sesión. Si lo desconecta, ScaleX le pedirá que las apruebe de nuevo.}}",
       "leftoverDown": "{count, plural, one {# publicación de su página salió a través de Zernio. Después de desconectar, solo podrá eliminarla en Facebook.} many {# publicaciones de su página salieron a través de Zernio. Después de desconectar, solo podrá eliminarlas en Facebook.} other {# publicaciones de su página salieron a través de Zernio. Después de desconectar, solo podrá eliminarlas en Facebook.}}",
-      "leftoverReads": "A través de ella, ScaleX sigue leyendo {what, select, comments {los comentarios} messages {los mensajes} other {los comentarios y mensajes}} de {platform}. Eso termina cuando la desconecta.",
-      "leftoverAsk": "La sesión de Zernio para {platform} termina y ScaleX ya no lee nada a través de ella. Las publicaciones siguen saliendo con la sesión propia que usted inició.",
-      "leftoverDisconnected": {
-        "instagram": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
-        "facebook": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
-        "tiktok": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
-      },
-      "leftoverDisconnecting": {
-        "instagram": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps.",
-        "facebook": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite Social Media Connector de la lista de apps.",
-        "tiktok": "Desconectado. Las publicaciones siguen saliendo con la sesión propia que usted inició. Zernio aún no ha confirmado que la cuenta se haya quitado allí. ScaleX lo vuelve a preguntar cada día hasta que sea así. Para quitar el acceso también allí, abra los ajustes de {platform} y quite el servicio de publicación de la lista de apps."
-      },
-      "askedAgain": "{count, plural, one {Hay que aprobar de nuevo # publicación.} many {Hay que aprobar de nuevo # publicaciones.} other {Hay que aprobar de nuevo # publicaciones.}}",
-      "cancelledKept": "Ha cancelado en la página de {platform}. No ha cambiado nada.",
-      "stillWorks": "Lo que ya estaba conectado sigue funcionando.",
-      "mayHaveStopped": "Hasta que inicie sesión de nuevo con todo activado, puede que no se publique nada.",
-      "leftOut": "No se ha dado todo. Para dar el resto, pulse «{button}».",
-      "ownOnly": "ScaleX solo lee los comentarios y mensajes de {platform} si inicia sesión a través de {service}. Para ello, desconecte antes la sesión propia que usted inició.",
-      "part": {
-        "posts": "publicaciones",
-        "figures": "cifras",
-        "comments": "comentarios",
-        "messages": "mensajes",
-        "both": "comentarios y mensajes"
-      },
-      "given": {
-        "posts": "Publica lo que usted aprueba.",
-        "noPosts": "Sin permiso. ScaleX no puede publicar.",
-        "figures": "Lee sus publicaciones y cuántos seguidores tiene.",
-        "noFigures": "Sin permiso. ScaleX no ve sus publicaciones ni sus seguidores.",
-        "notRead": "Aún sin leer.",
-        "readAt": "Última lectura: {at}.",
-        "older": "Aún se están leyendo sus publicaciones anteriores.",
-        "postsFrom": "Publicaciones desde el {day}.",
-        "followersFrom": "Los seguidores se cuentan desde el {day}.",
-        "comments": "Lee los comentarios. Los responde y los oculta cuando usted dice que sí.",
-        "commentsApp": "Lee los comentarios. Usted responde en la app.",
-        "noComments": "Sin permiso. ScaleX no ve los comentarios.",
-        "messages": "Lee los mensajes. Los responde cuando usted dice que sí, hasta {hours} horas después del último mensaje de la persona.",
-        "messagesApp": "Lee los mensajes. Usted responde en la app.",
-        "noMessages": "Sin permiso. ScaleX no ve los mensajes.",
-        "quiet": "Esta semana no ha llegado ningún mensaje. Compruebe en la app de Instagram que «Permitir acceso a los mensajes» esté activado.",
-        "tiktokLater": "ScaleX aún no lee los comentarios ni los mensajes de TikTok.",
-        "tiktokMessages": "ScaleX no lee los mensajes de TikTok. En la UE, el Reino Unido y Suiza, TikTok no lo permite."
-      }
+      "askedAgain": "{count, plural, one {Hay que aprobar de nuevo # publicación.} many {Hay que aprobar de nuevo # publicaciones.} other {Hay que aprobar de nuevo # publicaciones.}}"
     },
     "signInRead": {
       "reading": "Leyendo. La primera vez tarda unos minutos.",
@@ -5764,16 +5710,11 @@
       "speaking": "Cuando pulsa Hablar, su navegador convierte su voz en texto. Si el navegador puede hacerlo en su dispositivo, el audio se queda en él. Si no, lo hace el fabricante de su navegador: en Chrome, Google. ScaleX nunca recibe el audio ni guarda nada de él. Solo se guardan las palabras que usted decide registrar, preguntar o enviar, exactamente como si las hubiera escrito, y no se registra nada solo por hablar.",
       "postingHead": "Instagram, Facebook y TikTok",
       "postingWho": "Si conecta una de estas plataformas a través de nuestro servicio de publicación, una empresa llamada Zernio (ZERNIO SOFTWARE SL, en España) conecta su cuenta y publica lo que usted aprueba. Si no lo hace, Zernio no recibe nada sobre usted.",
-      "postingWhat": "Zernio recibe las publicaciones, imágenes y vídeos que usted aprueba, el nombre y el identificador de la cuenta que conecta, el acceso que le da Instagram, Facebook o TikTok y un número de identificación de su negocio. También recibe y guarda sus publicaciones anteriores, las cifras de cada una, como visualizaciones y me gusta, y el total de sus seguidores. Lo usa para publicar lo suyo y enviarnos las cifras. A través de él, ScaleX también lee la edad, el género, el país y la ciudad de sus seguidores, solo en totales (en Facebook, solo el país y la ciudad).",
+      "postingWhat": "Zernio recibe las publicaciones, imágenes y vídeos que usted aprueba, el nombre y el identificador de la cuenta que conecta, el acceso que le da Instagram, Facebook o TikTok, un número de identificación de su negocio y las cifras de cada publicación, como visualizaciones y me gusta. Las usa para publicar lo suyo y enviarnos las cifras.",
       "postingWhere": "Zernio indica que su base de datos principal está en Londres y que guarda los archivos multimedia en Europa Occidental. Algunas de las empresas con las que trabaja están en otros lugares, como Estados Unidos.",
       "postingEnd": "Para terminarlo, pulse Desconectar en Plataformas conectadas. Zernio borra entonces el acceso y las cifras de la cuenta, y conserva lo ya publicado, con sus fotos y vídeos. También puede quitarle el acceso en los ajustes de Instagram, Facebook o TikTok. Lo ya publicado sigue publicado.",
       "postingPolicy": "Política de privacidad de Zernio",
-      "postingHelpers": "Las empresas con las que trabaja Zernio",
-      "postingPeople": "Si permite los comentarios y mensajes, Zernio también recibe y guarda los comentarios de sus publicaciones y los mensajes que le envían, con el nombre que muestra cada persona. Los leemos allí para que usted los vea en ScaleX y pueda responder. Una respuesta solo sale a través de Zernio después de que usted diga que sí.",
-      "postingKeep": "ScaleX borra las conversaciones terminadas a los {messages} días, los comentarios terminados a los {comments} días y lo que no necesitaba respuesta a los {aside} días. Si desconecta, los comentarios y mensajes se borran a los {gone} días. Sus propias publicaciones, sus cifras y las de sus seguidores se quedan en ScaleX como su historial. Zernio guarda los comentarios sin indicar una fecha.",
-      "postingErase": "Se puede borrar a una persona en cualquier momento: lo que escribió y su nombre se borran en ScaleX, y hacemos borrar sus mensajes en Zernio. Zernio no ofrece ninguna forma de borrar su copia de un comentario. Lo que escribió en Instagram, Facebook o TikTok sigue allí.",
-      "writersHead": "Si escribió a un negocio",
-      "writers": "El negocio que usa ScaleX decide qué se hace con lo que usted le escribe. ScaleX lo guarda solo para ese negocio. Para verlo o hacer que se borre, pídaselo al negocio. Puede hacer ambas cosas en ScaleX."
+      "postingHelpers": "Las empresas con las que trabaja Zernio"
     },
     "notFound": {
       "title": "Página no encontrada",
@@ -7793,10 +7734,7 @@
         "ladderNotYet": "{capability} todavía no puede subir: {reasons}",
         "ladderDone": "Hecho: {capability} está ahora en la estación {station}.",
         "cancelNone": "No hay ningún pedido enviado a un proveedor que pueda cancelar.",
-        "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo.",
-        "socialNone": "No encuentro ningún comentario ni mensaje pendiente de respuesta.",
-        "socialByHand": "He escrito la respuesta, pero no puede salir desde ScaleX: {why} Puede copiarla en {screen}.",
-        "socialOnScreen": "He escrito la respuesta. Léala y envíela desde {screen}, o active “Lex actúa con mi palabra” y vuelva a pedírmelo."
+        "cancelThenOrder": "El correo avisa al proveedor de que sigue un pedido nuevo. Pídamelo y enviaré el nuevo."
       },
       "pages": "Busco sus páginas por el nombre, la localidad y el sitio web de su negocio. No se guarda ninguna antes de su sí.",
       "shown": {
@@ -7822,9 +7760,7 @@
           "order": "Pedido {number} a {supplier}",
           "cancel": "Cancelación del pedido {number} con {supplier}",
           "payment": "Un pago a {payee}, para que lo envíe desde su banco",
-          "promote": "{capability} está ahora en la estación {station}",
-          "comment": "Su respuesta a un comentario en {platform}",
-          "message": "Su respuesta a un mensaje en {platform}"
+          "promote": "{capability} está ahora en la estación {station}"
         },
         "said": {
           "posted": "Ya está publicado.",
@@ -8356,11 +8292,6 @@
       "near": "{count, plural, one {# idea de vídeo está en alza en un sector parecido al suyo esta semana} many {# de ideas de vídeo están en alza en un sector parecido al suyo esta semana} other {# ideas de vídeo están en alza en un sector parecido al suyo esta semana}}",
       "trade": "{count, plural, one {# idea de vídeo está en alza en su sector esta semana} many {# de ideas de vídeo están en alza en su sector esta semana} other {# ideas de vídeo están en alza en su sector esta semana}}",
       "general": "{count, plural, one {# idea está en alza en los vídeos cortos esta semana} many {# de ideas están en alza en los vídeos cortos esta semana} other {# ideas están en alza en los vídeos cortos esta semana}}"
-    },
-    "ownPosts": {
-      "title": "Sus propias publicaciones",
-      "noWords": "Una publicación sin texto",
-      "noFigures": "aún sin cifras"
     }
   },
   "customers": {
@@ -9372,7 +9303,7 @@
       "unanswered": "Agrupadas. Nadie ha respondido todavía a estas preguntas: responda una en su conversación y vuelva a agrupar."
     },
     "convos": {
-      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web, los correos a su dirección de soporte y los comentarios y mensajes de sus plataformas conectadas.",
+      "empty": "Aún no hay mensajes. Aquí llegan las preguntas del chat de su web y los correos a su dirección de soporte.",
       "messages": "{count, plural, one {{n} mensaje} many {{n} mensajes} other {{n} mensajes}} · {when}",
       "title": "Mensajes"
     },
@@ -9402,16 +9333,13 @@
     },
     "channel": {
       "email": "Correo",
-      "chat": "Chat",
-      "comment": "Comentario de {platform}",
-      "message": "Mensaje de {platform}"
+      "chat": "Chat"
     },
     "who": {
       "visitor": "Visitante",
       "customer": "Cliente",
       "noAddress": "sin dirección",
-      "visitorNoAddress": "Visitante · sin dirección",
-      "noName": "Sin nombre"
+      "visitorNoAddress": "Visitante · sin dirección"
     },
     "senderNote": {
       "notVerified": "remitente no verificado",
@@ -9444,9 +9372,7 @@
       "no_answer": "no hay respuesta aprobada",
       "cost_cap": "se alcanzó el límite de gasto",
       "conversation_cap": "la conversación se alargó demasiado",
-      "emailed": "le escribió por correo",
-      "commented": "comentó una publicación",
-      "messaged": "le escribió un mensaje"
+      "emailed": "le escribió por correo"
     },
     "via": {
       "widget": "en el chat del sitio web",
@@ -9475,9 +9401,7 @@
       "ticket": "Borrar este ticket",
       "conversation": "Borrar esta conversación",
       "confirm": "Borrar definitivamente",
-      "cannotUndo": "No se puede deshacer. El registro solo conserva que ocurrió.",
-      "person": "Borrar a esta persona",
-      "personWhat": "Todo lo que esta persona le escribió en {platform} se borra de ScaleX, junto con sus respuestas. No se puede deshacer. En {platform} sigue estando, y Zernio, el servicio con el que lee ScaleX, conserva su copia de un comentario."
+      "cannotUndo": "No se puede deshacer. El registro solo conserva que ocurrió."
     },
     "answers": {
       "title": "Lo que tiene permitido decir",
@@ -9531,8 +9455,8 @@
       "clear": "Borrar",
       "fine": "Horas naturales, no horas de horario laboral. El chat solo indica este tiempo a los clientes si usted lo fija.",
       "setAt": "Fijado {when}.",
-      "notify": "Avisarme en mi dirección de inicio de sesión cuando un cliente escriba (como máximo un aviso por hora, y solo cuando el correo esté configurado)",
-      "notifyShort": "Avisarme por correo cuando un cliente escriba"
+      "notify": "Avisarme en mi dirección de inicio de sesión cuando un cliente escriba por correo (como máximo un aviso por hora, y solo cuando el correo esté configurado)",
+      "notifyShort": "Avisarme por correo cuando un cliente envíe un correo"
     },
     "notice": {
       "answeredBlank": "Marcado como respondido. La próxima vez, escriba lo que dijo: puede convertirse en una respuesta aprobada.",
@@ -9549,20 +9473,14 @@
       "rotatedInbound": "Dirección nueva. El correo enviado a la antigua ya no llega, así que actualice su reenvío.",
       "savedHours": "Guardado: usted responde en un plazo de {hours} h.",
       "cleared": "Borrado. No se promete ningún tiempo de respuesta.",
-      "notifyOn": "Activado: cuando un cliente escriba, recibirá un breve aviso, como máximo uno por hora.",
+      "notifyOn": "Activado: cada nuevo correo de soporte le envía un breve aviso, como máximo uno por hora.",
       "notifyOff": "Desactivado: sin avisos. El contador del menú sigue mostrando lo que está pendiente.",
       "drafted": "Redactado a partir de sus respuestas aprobadas. Léalo, edítelo y después apruébelo o rechácelo.",
       "noDraft": "No hay borrador.",
       "savedReply": "Guardado. Pulse «Aprobar y enviar» cuando esté bien.",
       "declined": "Rechazado. No se ha enviado nada.",
       "sent": "Enviado, exactamente como usted lo aprobó.",
-      "approvedNotSent": "Aprobado, no enviado.",
-      "hidden": "Oculto.",
-      "shown": "Visible de nuevo.",
-      "erasedPerson": "Borrado de ScaleX. El registro solo deja constancia de que ocurrió.",
-      "openedAside": "Ahora espera su respuesta.",
-      "notThere": "Cuenta como no enviada. Puede escribir de nuevo.",
-      "answeredInApp": "Marcado como respondido."
+      "approvedNotSent": "Aprobado, no enviado."
     },
     "replyState": {
       "drafted": "borrador · no enviado",
@@ -9590,13 +9508,7 @@
       "cancel": "Cancelar",
       "untilApprove": "No le llega nada al cliente sin su aprobación.",
       "sendNow": "Enviarla ahora",
-      "approvedExact": "Aprobada; sale exactamente como está escrita arriba.",
-      "labelOn": "Responder en {platform}",
-      "behind": "Después de esto volvió a escribir. Léala una vez más.",
-      "disclosureCopied": "Se copia con ella: «{line}»",
-      "copy": "Copiar",
-      "copied": "Copiado",
-      "notThere": "No está allí"
+      "approvedExact": "Aprobada; sale exactamente como está escrita arriba."
     },
     "test": {
       "meta": {
@@ -9690,36 +9602,6 @@
       "inbox": "Bandeja de entrada",
       "answers": "Respuestas",
       "setup": "Configuración"
-    },
-    "kinds": {
-      "label": "Mostrar",
-      "all": "Todo",
-      "chat": "Chat de la web",
-      "email": "Correo",
-      "comment": "Comentarios",
-      "message": "Mensajes"
-    },
-    "social": {
-      "answerToday": "Responda antes de hoy a las {time}",
-      "answerTomorrow": "Responda antes de mañana a las {time}",
-      "answerDay": "Responda antes del {day} a las {time}",
-      "noWords": "Sin palabras: una imagen, un sticker o un mensaje de voz",
-      "onPost": "En su publicación",
-      "thePost": "abrirla",
-      "openIn": "Abrir en {platform}",
-      "deleted": "Borrado por quien lo escribió",
-      "attachment": "Con una imagen, un vídeo o un mensaje de voz. Véalo en {platform}.",
-      "youHere": "Usted, con ScaleX",
-      "youInApp": "Usted, en la app",
-      "edited": "editado",
-      "hidden": "oculto",
-      "hide": "Ocultar",
-      "show": "Mostrar de nuevo",
-      "hideWho": "El comentario se oculta en su publicación. La persona que lo escribió lo sigue viendo.",
-      "hideWhoFriends": "Después solo lo verán la persona que lo escribió y sus amigos.",
-      "hideInstead": "Ocultarlo en su lugar",
-      "answerIt": "Responder",
-      "aside": "{count, plural, one {No necesita respuesta ({n})} many {No necesitan respuesta ({n})} other {No necesitan respuesta ({n})}}"
     }
   },
   "phoneLine": {
@@ -10469,11 +10351,7 @@
       "quietDay": "Retomar una oportunidad parada: {stage}, {days, plural, one {# día} many {# días} other {# días}} desde la última conversación",
       "quietDays": "Retomar una oportunidad parada: {stage}, {days, plural, one {# día} many {# días} other {# días}} desde la última conversación",
       "quietAddedDay": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado",
-      "quietAddedDays": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado",
-      "answerComment": "Responder a un comentario en {platform}",
-      "answerMessage": "Responder a un mensaje en {platform}",
-      "hideComment": "Ocultar un comentario en {platform}",
-      "showComment": "Volver a mostrar un comentario en {platform}"
+      "quietAddedDays": "Retomar una oportunidad parada: {stage}, añadida hace {days, plural, one {# día} many {# días} other {# días}}, sin ningún contacto registrado"
     },
     "titlePart": {
       "item": "{count, plural, one {# artículo} many {# artículos} other {# artículos}}",
@@ -12908,36 +12786,6 @@
       "custom": "Publicar una respuesta escrita por usted: «{question}»",
       "faq": "{count, plural, one {Publicar {n} respuesta que los clientes siguen pidiendo, con sus propias palabras} many {Publicar {n} respuestas que los clientes siguen pidiendo, con sus propias palabras} other {Publicar {n} respuestas que los clientes siguen pidiendo, con sus propias palabras}}",
       "fallback": "propuesta de conocimiento"
-    },
-    "social": {
-      "answeredInApp": "Ha respondido en la app, así que esto no se ha enviado.",
-      "notDelivered": "La plataforma no ha entregado esta respuesta. Escríbala de nuevo.",
-      "wroteAgain": "Han vuelto a escribir. Mírelo otra vez antes de enviar.",
-      "cutOff": "Esto se interrumpió antes de enviarse, así que no ha salido nada. Mírelo otra vez antes de enviar.",
-      "maybeAnswered": "Puede que esto se haya enviado. Mire en la app antes de responder otra vez.",
-      "otherApp": "Otra app lleva esta conversación.",
-      "gone": "Este comentario o esta conversación ya no está.",
-      "notThere": "No estaba en la app, así que cuenta como no enviado. Puede escribir de nuevo.",
-      "alreadyClosed": "Esto ya está respondido o cerrado, así que no se ha enviado nada.",
-      "stopped": "Todo está detenido. Su respuesta espera y sale cuando lo reanude, si aún hay tiempo.",
-      "sendingOff": "El envío aún no está activado en ScaleX. Su respuesta espera mientras haya tiempo para responder.",
-      "busy": "Ahora mismo no salen las respuestas. No se ha enviado nada. ScaleX lo intenta otra vez antes de una hora, mientras haya tiempo.",
-      "team": "ScaleX tiene que arreglar antes algo por su parte. Ya lo sabemos. Su respuesta espera mientras haya tiempo.",
-      "held": "Ahora mismo ScaleX no envía respuestas por usted. Cópiela y responda en la app.",
-      "hideNotDone": "Ahora mismo no se ha podido ocultar ni mostrar el comentario. No ha cambiado nada.",
-      "tiktokKeepsHidden": "TikTok mantiene oculto este comentario. Cámbielo en la app de TikTok.",
-      "removeInApp": "Elimínelo en la app.",
-      "alreadyChanged": "Alguien lo ha cambiado desde entonces, así que ScaleX lo ha dejado como está.",
-      "windowOver": "{platform} deja responder durante {hours} horas. Ese tiempo ha pasado. Responda en la app si puede.",
-      "tooMany": "TikTok deja enviar {max} mensajes hasta que la persona vuelva a escribir. Espere su respuesta.",
-      "commentTooOld": "Lo aprobó hace más de {days} días, así que no se ha enviado. Mírelo otra vez.",
-      "notConnected": "{platform} no está conectado, así que esto no se puede enviar. Conéctelo en Plataformas conectadas.",
-      "signInEnded": "{platform} pide iniciar sesión de nuevo, así que esto no se ha enviado. Inicie sesión otra vez en Plataformas conectadas.",
-      "moreAccess": "ScaleX no puede responder allí. Pulse «Dar más acceso» junto a {platform} en Plataformas conectadas.",
-      "notTaken": "{platform} no ha aceptado esta respuesta. Escríbala de otra forma o responda en la app.",
-      "tooLong": "La respuesta debe tener menos de {max} caracteres, incluida la línea sobre la IA.",
-      "noContacts": "Una respuesta pública no puede llevar un correo electrónico ni un teléfono. Quítelos.",
-      "noNames": "Una respuesta pública no puede nombrar a la persona. Quite el nombre."
     }
   },
   "connectionsWords": {
@@ -12951,8 +12799,7 @@
       "instagram_publish": "Publicación en Instagram (con sesión iniciada en Instagram)",
       "instagram_service": "Publicación en Instagram (mediante un servicio de publicación)",
       "facebook_service": "Publicación en Facebook (mediante un servicio de publicación)",
-      "tiktok_service": "Publicación en TikTok (mediante un servicio de publicación)",
-      "service_inbox": "Respuestas a comentarios y mensajes"
+      "tiktok_service": "Publicación en TikTok (mediante un servicio de publicación)"
     },
     "part": {
       "extra": "se ha concedido {scopes}, que el consentimiento no menciona (un permiso de más es un rechazo, no un extra)",
@@ -13170,14 +13017,7 @@
         "gadsReads": "ScaleX lee con él su gasto diario y sus resultados. ScaleX solo cambia algo tras su aprobación de una propuesta: pausar o reanudar una campaña, o cambiar su presupuesto diario como máximo en la mitad. ScaleX nunca toca la facturación ni los métodos de pago.",
         "shopItems": "ScaleX puede crear un pack que usted haya aprobado y rebajar un artículo que haya aprobado, como máximo a la mitad y nunca por debajo de su coste. Ambas cosas se pueden deshacer desde ScaleX.",
         "shopPages": "ScaleX puede cambiar el texto de una de las páginas de su tienda tras su aprobación del cambio exacto, y comprueba después que la página sigue cargando.",
-        "shopNever": "ScaleX nunca toca el proceso de pago, los cobros, los pedidos, los clientes, los envíos, los impuestos ni los descuentos, y nunca borra nada.",
-        "serviceAnswerComments": "ScaleX puede responder y ocultar comentarios de sus publicaciones, cada uno solo después de que usted diga que sí.",
-        "serviceAnswerMessages": "ScaleX puede responder los mensajes que le envían, cada uno solo después de que usted diga que sí.",
-        "serviceReadFigures": "ScaleX lee sus publicaciones y sus cifras, también las que hizo usted mismo, cuántos seguidores tiene y, solo en totales, qué edad, género, país y ciudad tienen.",
-        "serviceReadFiguresPage": "ScaleX lee sus publicaciones y sus cifras, también las que hizo usted mismo, cuántos seguidores tiene y, solo en totales, de qué país y ciudad son.",
-        "serviceReadComments": "ScaleX lee los comentarios de sus publicaciones.",
-        "serviceReadMessages": "ScaleX lee los mensajes que le envían.",
-        "serviceInbox": "ScaleX solo puede responder a un comentario o mensaje donde usted lo permitió al conectar Instagram, Facebook o TikTok, y solo después de que diga que sí a esa respuesta."
+        "shopNever": "ScaleX nunca toca el proceso de pago, los cobros, los pedidos, los clientes, los envíos, los impuestos ni los descuentos, y nunca borra nada."
       },
       "tiktokAds": {
         "auth": "TikTok no ha aceptado el acceso de ScaleX. Vuelva a conectar TikTok Ads en Plataformas conectadas.",
@@ -13792,8 +13632,7 @@
       "purchase_order": "Pedidos a proveedores",
       "google_business_reviews": "Respuestas a reseñas de Google",
       "shopify_write": "Cambios en su tienda Shopify",
-      "presence_site": "Su sitio web de una página",
-      "service_inbox": "Respuestas a comentarios y mensajes"
+      "presence_site": "Su sitio web de una página"
     },
     "col": {
       "action": "Tipo de trabajo",
@@ -17498,16 +17337,6 @@
       "watching": "Lex todavía observa su negocio, así que las publicaciones aprobadas aún no se envían.",
       "stopped": "Todo está detenido, así que las publicaciones aprobadas no se envían hasta que usted lo reanude.",
       "switched_off": "Las publicaciones aprobadas esperan hasta que se active la publicación en ScaleX."
-    },
-    "reply": {
-      "first_month": "Hasta el {day} ScaleX no envía respuestas. Cópiela y responda en la app.",
-      "sole_trader": "Para un autónomo o un negocio sin registrar, ScaleX no envía respuestas. Cópiela y responda en la app.",
-      "plan": "En su plan, ScaleX no envía respuestas. Cópiela y responda en la app.",
-      "set": "ScaleX aún no puede enviar respuestas aquí. Cópiela y responda en la app.",
-      "watching": "Lex aún está observando su negocio, así que todavía no envía respuestas.",
-      "no_decision": "Elija primero cómo trabaja Lex.",
-      "stopped": "Todo está detenido, así que las respuestas esperan hasta que lo reanude.",
-      "switched_off": "Las respuestas esperan hasta que se active el envío en ScaleX."
     }
   }
 }

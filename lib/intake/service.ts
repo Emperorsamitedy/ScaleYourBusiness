@@ -1936,11 +1936,6 @@ export async function recordAnswer(
     }),
     derived ? { actor: "owner" } : {},
   );
-  // A rule of theirs: what waits or is approved is checked against it now.
-  if (question.writes_to === "goals.owner_boundaries") {
-    const { lookAtRulesSoon } = await import("../proposals/new-rule");
-    lookAtRulesSoon(profileId);
-  }
   if (action.kind === "look_up") await handToLex(accountId, profileId, question);
   else if (status === "unknown") {
     if (action.kind === "skip") await notePassedOver(profileId, question);

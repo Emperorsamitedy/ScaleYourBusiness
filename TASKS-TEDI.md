@@ -513,75 +513,44 @@ remove (data-model §3.4). Built in this order; ticked when seen working:
 - [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
       decide with the owner, since each costs a model call
 
-- [x] Live on 2 January 2027 (183 to 187). Still open: a reading by the live model, and 188. Found on the live fact sheet
-      the same day: "Hard limits: other, other, other" for limits in the owner's own words; the row shows the words now
-      (`limitWords`, `lib/profile/factsheet.ts`)
-
-## Once connected, ScaleX reads everything and looks after the account (1 January 2027)
-
-The owner: once a user gives the permission, ScaleX "should be able to read everything, like maintain everything".
-Ticked when built and tested against a stand-in for the posting service; what only a real account can show stands apart:
-
-- [ ] 189. Reading: the account, every past post and its figures
-  - [x] On Instagram and Facebook the sign-in asks for posts, figures, comments and messages, never ads. TikTok stays at posts
-        and figures until an EU account on a test store has given more. What was really given is read from the
-        posting service every day and kept (`social_accounts`, migration 0150)
-  - [x] Right after connecting, and every day in a run of its own: followers, reach or views, and posts up to a year back
-        (`lib/social/account-read.ts`)
-  - [x] Posts made by hand stand apart (`own_posts`) and never count as ScaleX's work
-  - [x] "What worked", the plan, the brief, the lessons and Lex use them, and say they are the owner's own
-  - [x] The service's list of calls is fixed in one file and held by its test: nothing for ads, billing or webhooks,
-        and each call held to one business's account
-  - [ ] Seen live: a real account's old posts and followers are there within minutes of connecting
-- [ ] 190. Comments and messages in the Messages screen
-  - [x] They come in by webhook, signed, and by an hourly check of its own behind it (`.github/workflows/social-sweep.yml`).
-        One thread each, with the platform and post named, and the writer's name at each message
-  - [x] ScaleX drafts when asked, and sends only on the yes, through the engine (`service_inbox`), once and never twice, and
-        not when the owner has already answered in the app. A comment can be hidden and shown again the same way
-  - [x] What someone writes never approves, changes or sends anything (tests with such words)
-  - [x] When the time to answer is over, or the platform refuses, it says so and links to the app
-  - [x] Erasing a person removes what they wrote here, also in threads others wrote in, and their messages at the posting service
-  - [ ] The webhook, its secret (`ZERNIO_WEBHOOK_SECRET`) and the key's permissions are in at Zernio (the owner)
-  - [ ] Do answers the owner approves go out in a new business's first 30 days? They wait like posts until this is answered
-        (`ANSWER_HOLDS`; the owner)
-  - [ ] How long comments and messages are kept, and whether ScaleX also keeps a Facebook Page's own details right (the owner)
-  - [ ] Seen live: a real comment and a real message on each platform are answered from ScaleX
-- [ ] 191. What the owner sees about it
-  - [x] Each row says what ScaleX reads and does. "Highest access given" only when all of it was given; otherwise "Give
-        more access", which works while connected
-  - [x] The limits stand where they matter: deleting, 24 and 48 hours, TikTok comments and messages
-  - [x] The privacy page says what Zernio then gets
-  - [x] /ops shows the webhook, the last event, the last check and what the service will cost
-  - [x] A business that posts through its own Instagram, Facebook or TikTok sign-in is offered more access too, where
-        Zernio is open to it and would give more. One sign-in changes over: the old one works until the new one has
-        succeeded on the same account, then ends, with both on the decision log. Approved posts that wait go out once
-        through the new one (`lib/execution/own-sign-in-switch.ts`). Not yet tried with a real account
-  - [ ] Seen live on the connections page and in Messages
-
 - [ ] 192. The clip editor: a real editing workspace for a business's own clips, which Lex works too (owner, 2027-01-01)
   - [x] A finished video carries nothing private from the phone's file: no place, phone, owner, filming time, clock
         track or chapter names. Uploads open only as MP4 or MOV, from our own disk (`lib/content/edit.ts`,
         `lib/content/footage.ts`). Tested on made clips tagged as Android and iPhone tag theirs, not on a real phone's clip
-  - [ ] The workspace, Lex's editing and videos ScaleX makes by itself: 194 to 197
-- [ ] 194. The ground under the editor: projects, uploads straight to the file store, small copies, saving, versions
-  - [x] Projects, files and saved versions in tables of their own (`0151_clip_editor.sql`, `lib/clips`); every route finds
-        a project by its business first, and a viewer can look only
-  - [x] Clips go up in parts of 32 MB, two at a time, go on after a dropped line, and are checked on the server before use
-  - [x] New clips stop at 70% of the month's free room for uploads and downloads, said in a plain sentence, and /ops shows it
-  - [ ] Seen live with the real file store
-- [ ] 195. The editor itself (`/studio/editor/<id>`), as the owner approved it on 2 January 2027
-  - [x] Clips, sounds, words, captions, shapes, effects, transitions and looks; a timeline with tracks and graphs; colour
-        with scopes; a mixer; 29 ready export settings; "Use in ScaleX" makes a draft post
-  - [x] English and Hungarian
-  - [x] Work is kept when a page is reloaded during an upload, in a second tab, when another device saved meanwhile, and
-        without a connection
-  - [x] Every tool has a test that it does what its name says (`lib/clip-editor/tools.test.ts`)
-  - [ ] Seen live: a clip uploaded, edited, exported and used in a post
-  - [ ] Tried on a real iPhone and a real Android phone: keyboard, memory, sound and picture in Safari
-  - [ ] Later: preview and file differ slightly in four blend modes (pin light, vivid light, colour dodge, subtract)
-- [ ] 196. Lex edits with the same commands as a person, each request shown and undone alone. Built and checked, off until
-      `CLIP_LEX=on`; goes live with its sentence on the privacy page
-- [ ] 197. ScaleX makes a video by itself from the clips, and its owner can open it in the editor
+  - [ ] The workspace: clips, preview, a timeline with several tracks, graphs, colour with scopes, sound, words.
+        A working preview was shown to the owner on 2027-01-01; the first, simpler screens were turned down
+  - [ ] Lex edits with the same commands as a person, each step shown and undone alone
+  - [ ] The finished file is made on the server and looks like the preview
+
+- [ ] 198. A content plan covers every account where the business posts, and its card lists the posts. Built and tested;
+      not yet seen on the live site
+  - **Where a post goes when the business posts there but doesn't sell there.** A planned piece names its place by an id.
+    A sales channel keeps its own id. An account that is no sales channel gets the id `account:<platform>`
+    (`account:instagram`), which names the platform by itself. It has no row in `channels` and needs no migration
+  - **Why.** A row in `channels` would have said the business sells there, and the report, the simulator, the
+    concentration of sales and the questions about channels all count those rows. A second field beside the channel would
+    have been a second truth that every reader has to know of. The id is read in one place (`readChannels`,
+    `lib/content/channel-kind.ts`), plans made before this keep working, and a piece still knows its platform after the
+    account is disconnected
+  - **Which accounts** (`lib/content/places.ts`): connected for posting, by either sign-in, first; then those named as
+    marketing platforms. One platform is planned once. Left out: one the owner ruled out, also in everyday words in a
+    note ("please don't post on TikTok"), one under a hard limit, and one marked as not needed that isn't connected.
+    Messages on a platform are no page there, so its page still counts
+  - **How many.** A connected account has its full pace. The platforms only named share one account's pace between them,
+    however many they are, so the filming stays what one person can do
+  - **Under an approved marketing plan** the calendar holds as many pieces as that plan says and never more: its pace
+    comes from the hours they have. A connected account the plan couldn't choose gets a piece a week out of those, never
+    more than half in all; a platform only named gets none. The card says both
+  - **One channel named for two platforms** ("Insta and Facebook") is told apart once one of the two is connected. The
+    simulator and the marketing plan know it as one channel, so its pace goes to the connected account
+  - The simulator reads sales channels only, and a calendar proposed from it holds the posts it counted
+  - The page promises two weeks, as the plan does. The card lists each post with its day, place, kind and subject, all
+    in one look. The notice and a second press lead to the waiting plan. The evidence names the accounts, and the plan's
+    own sentences are said in the reader's language, in older plans too
+  - Posts made through Instagram's own sign-in: their likes and comments are read every day, which that consent
+    allows, and such a post is judged on those alone
+  - [ ] Their views and reach: that needs a wider permission from Instagram, and every owner signing in again
+  - [ ] Still English on a Hungarian plan's card: the line about last year's busy weeks, and the one about what worked before
 
 ## Waiting on them
 

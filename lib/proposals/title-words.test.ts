@@ -68,11 +68,6 @@ const TITLES: readonly [string, string, string][] = [
     "„Cut” és „Colour” együtt felkínálva egy látogatás során, teljes áron",
   ],
   [
-    "editedVideo",
-    'Keep the edited video "Autumn mugs" as a draft',
-    "A megvágott „Autumn mugs” videó megtartása piszkozatként",
-  ],
-  [
     "shotList",
     "A shot list for “Mug secrets”: 6 shots from your creative brief, cut for Instagram",
     "Felvételi lista ehhez: „Mug secrets”. 6 felvétel a kreatív terve alapján, erre a csatornára vágva: Instagram",
@@ -241,14 +236,6 @@ const TITLES: readonly [string, string, string][] = [
     "poSend",
     "Email purchase order PO-0007 to Midland Clay: 3 items, €1,240.00 at the prices on file for 2 lines, 1 line to be priced by the supplier",
     "PO-0007 számú megrendelés elküldése e-mailben, címzett: Midland Clay. 3 termék, 1240,00 EUR a nyilvántartott árakon (2 tétel), a beszállító árazza be: 1 tétel",
-  ],
-  ["answerComment", "Answer a comment on Instagram", "Válasz egy hozzászólásra itt: Instagram"],
-  ["answerMessage", "Answer a message on Facebook", "Válasz egy üzenetre itt: Facebook"],
-  ["hideComment", "Hide a comment on TikTok", "Egy hozzászólás elrejtése itt: TikTok"],
-  [
-    "showComment",
-    "Show a comment on Instagram again",
-    "Egy hozzászólás újbóli megjelenítése itt: Instagram",
   ],
   [
     "replyStars",
@@ -473,7 +460,6 @@ const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
   "lib/ads/adcreate.ts": ["adRun", "adLive"],
   "lib/ads/proposals.ts": ["adPauseSpent", "adPause", "adResume", "adRaise", "adCut"],
   "lib/bundles/propose.ts": ["bundleShow", "bundleOffer"],
-  "lib/clips/finish.ts": ["editedVideo"],
   "lib/content/brief.ts": ["shotList"],
   "lib/content/plan.ts": ["firstPosts"],
   "lib/content/publish.ts": ["publish"],
@@ -482,12 +468,6 @@ const WRITTEN_IN: Readonly<Record<string, readonly string[]>> = {
   "lib/presence/propose.ts": ["website", "pageSetup", "tiktokSetup"],
   "lib/stock/propose.ts": ["pair", "markdown", "sellOff", "emailAbout"],
   "lib/proposals/generate.ts": ["investigate"],
-  "lib/support-desk/social-send.ts": [
-    "answerComment",
-    "answerMessage",
-    "hideComment",
-    "showComment",
-  ],
 };
 
 describe("the catalogue's English is what the code writes", () => {
@@ -528,7 +508,6 @@ describe("the catalogue's English is what the code writes", () => {
       "lib/assistant/proposal.ts", // passes on what it is given
       "lib/proposals/service.ts", // passes on what it is given
       "lib/content/readback-fixture.ts", // test data
-      "lib/clips/test-business.ts", // test data
       "lib/content/posting-service-fixture.ts", // test data
     ];
     const lib = join(process.cwd(), "lib");

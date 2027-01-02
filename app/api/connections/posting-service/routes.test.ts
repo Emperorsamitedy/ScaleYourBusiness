@@ -17,10 +17,6 @@ import {
   cleanUpServiceBusinesses,
   serviceBusiness,
 } from "../../../../lib/content/posting-service-fixture";
-import {
-  connectForExecution,
-  expectedExecutionScopes,
-} from "../../../../lib/execution/connections";
 import { STATE_PARAM } from "../../../../lib/execution/posting-service-login";
 import type { FakePostingService } from "../../../../lib/posting-service/fake";
 import { FAKE_KEY, fakePostingService } from "../../../../lib/posting-service/fake";
@@ -35,14 +31,6 @@ vi.mock("next/headers", () => ({
     delete: () => undefined,
   }),
   headers: async () => new Headers(),
-}));
-
-/** Which accounts are read again once the person has their answer. */
-const looked = vi.hoisted(() => [] as [string, string][]);
-vi.mock("../../../../lib/connectors/sign-in-reads", async (actual) => ({
-  ...(await actual<object>()),
-  scheduleFirstRead: (accountId: string, provider: string) =>
-    void looked.push([accountId, provider]),
 }));
 
 const base = await import("./route");
@@ -80,7 +68,6 @@ beforeEach(() => {
   put("APP_URL", ORIGIN);
   jar.clear();
   lines.length = 0;
-  looked.length = 0;
 });
 afterAll(async () => {
   vi.unstubAllGlobals();
@@ -191,94 +178,6 @@ describe("the press", () => {
     ].join("\n");
     expect(seen).not.toContain(FAKE_KEY);
     expect(view).not.toContain(account.id);
-  });
-});
-
-describe("more access that ends badly (TASKS-TEDI 191)", () => {
-  /** Press "Give more access", finish at the service, and come back with what its address says. */
-  const more = async (b: ServiceBusiness, extra: string) => {
-    await signIn(b);
-    const gone = await press({ ...GOOD, more: "yes" });
-    const [pair = ""] = gone.headers.getSetCookie().join("\n").split(";");
-    jar.set(pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1));
-    service.finishSignIn();
-    const sent = service.sent("POST", "/connections").at(-1)!.body as { redirectUrl: string };
-    const state = new URL(sent.redirectUrl).searchParams.get(STATE_PARAM)!;
-    const done = await callback.GET(
-      new NextRequest(`${at("/callback")}?${STATE_PARAM}=${state}${extra}`),
-    );
-    return new URL(done.headers.get("location") as string).searchParams;
-  };
-
-  it("posting switched off there: it isn't said to still work, and the platform is asked", async () => {
-    const b = await serviceBusiness(service, { connect: ["instagram"] });
-    const said = await more(b, "&missing_permissions=posting");
-    expect(said.get("reason")).toBe("permissions");
-    expect(said.get("kept")).toBe("no");
-    expect(looked).toEqual([[b.account_id, "instagram_service"]]);
-  });
-
-  it("refused before anybody left for the platform: what there was still works", async () => {
-    const b = await serviceBusiness(service, { connect: ["instagram"] });
-    await signIn(b);
-    const keptOf = (r: Response) =>
-      new URL(r.headers.get("location") as string).searchParams.get("kept");
-    const wrong = { ...GOOD, confirmation: "yes" };
-    expect(keptOf(await press({ ...wrong, more: "yes" }))).toBe("yes");
-    // A first sign-in has nothing to keep.
-    expect(keptOf(await press(wrong))).toBeNull();
-    expect(looked).toEqual([]);
-  });
-});
-
-describe("in place of the business's own sign-in (TASKS-TEDI 191)", () => {
-  const own = (b: ServiceBusiness) =>
-    connectForExecution({
-      accountId: b.account_id,
-      provider: "instagram_publish",
-      secret: JSON.stringify({
-        v: 1,
-        access_token: "IGtest",
-        ig_user_id: "17841400000000001",
-        username: "fernhill_candles",
-        scopes: [],
-        issued_at: Date.now(),
-        expires_at: Date.now() + 50 * 86_400_000,
-      }),
-      verify: async () => ({ granted_scopes: expectedExecutionScopes("instagram_publish") }),
-    });
-  const posts = async (b: ServiceBusiness) =>
-    (await db.select().from(connections).where(eq(connections.account_id, b.account_id)))
-      .filter((c) => c.status === "connected")
-      .map((c) => c.provider);
-
-  it("a viewer or a manager can't, and nothing is asked of the service", async () => {
-    const b = await serviceBusiness(service);
-    await own(b);
-    for (const role of ["viewer", "manager"] as const) {
-      await signIn(b, role);
-      expect(reasonOf(await press({ ...GOOD, instead: "yes" })), role).toBe("owner_only");
-    }
-    expect(service.sent("POST", "/connections")).toHaveLength(0);
-    expect(await posts(b)).toEqual(["instagram_publish"]);
-  });
-
-  it("there and back; and a wrong word says the old one still works", async () => {
-    const b = await serviceBusiness(service);
-    await own(b);
-    await signIn(b);
-    const wrong = await press({ ...GOOD, confirmation: "yes", instead: "yes" });
-    expect(new URL(wrong.headers.get("location")!).searchParams.get("kept")).toBe("yes");
-    const gone = await press({ ...GOOD, instead: "yes" });
-    const [pair = ""] = gone.headers.getSetCookie().join("\n").split(";");
-    jar.set(pair.slice(0, pair.indexOf("=")), pair.slice(pair.indexOf("=") + 1));
-    service.finishSignIn({ username: "fernhill_candles" });
-    const sent = service.sent("POST", "/connections").at(-1)!.body as { redirectUrl: string };
-    const state = new URL(sent.redirectUrl).searchParams.get(STATE_PARAM)!;
-    const done = await callback.GET(new NextRequest(`${at("/callback")}?${STATE_PARAM}=${state}`));
-    expect(new URL(done.headers.get("location")!).searchParams.get("posting")).toBe("connected");
-    expect(await posts(b)).toEqual(["instagram_service"]);
-    expect(looked).toEqual([[b.account_id, "instagram_service"]]);
   });
 });
 

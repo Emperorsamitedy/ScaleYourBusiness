@@ -62,11 +62,11 @@ describe("the customers screen's figures in the reader's locale", () => {
   it("joins the headline's two halves the way each language does", () => {
     const trIn = (locale: AppLocale, messages: typeof en): Tr =>
       createTranslator({ locale, messages, namespace: "customers" }) as unknown as Tr;
-    expect(customersHeadline(54, 8, trIn("de-DE", de as unknown as typeof en))).toBe(
+    expect(customersHeadline(54, 8, trIn("de-DE", de as typeof en))).toBe(
       "54 Kunden, 8 kaufen nicht mehr",
     );
     // No space after the full-width comma.
-    expect(customersHeadline(54, 8, trIn("zh-Hans", zh as unknown as typeof en))).toBe(
+    expect(customersHeadline(54, 8, trIn("zh-Hans", zh as typeof en))).toBe(
       "54 位客户，其中 8 位不再购买",
     );
   });

@@ -11,7 +11,7 @@ import nextConfig from "../../next.config";
 
 /** The calls that reach FFmpeg or ffprobe. */
 const FFMPEG_ENTRY_POINTS =
-  /\b(generateFromProposal|generateCandidatesFromProposal|collectCandidates|pickCandidate|runRender|sweepRenders|readDueClips|sweepClips|confirmFinish|saveFinish)\b/;
+  /\b(generateFromProposal|generateCandidatesFromProposal|collectCandidates|pickCandidate|runRender|sweepRenders)\b/;
 
 async function routeFiles(dir: string): Promise<string[]> {
   const out: string[] = [];
@@ -26,11 +26,7 @@ async function routeFiles(dir: string): Promise<string[]> {
 describe("FFmpeg reaches every route that needs it", () => {
   it("traces the binaries into each route calling a cut, a label or a read-back", async () => {
     const appDir = path.resolve(__dirname, "../../app");
-    // The keys are patterns: the brackets of a route like /api/clips/[id] are escaped in them.
-    const traced = Object.keys(nextConfig.outputFileTracingIncludes ?? {}).map((key) => {
-      expect(key.replace(/\\[[\]]/g, ""), "an unescaped bracket").not.toMatch(/[[\]]/);
-      return key.replaceAll("\\", "");
-    });
+    const traced = Object.keys(nextConfig.outputFileTracingIncludes ?? {});
     const needing: string[] = [];
     for (const file of await routeFiles(path.join(appDir, "api"))) {
       if (!FFMPEG_ENTRY_POINTS.test(await fs.readFile(file, "utf8"))) continue;
@@ -39,8 +35,6 @@ describe("FFmpeg reaches every route that needs it", () => {
     }
     expect(needing).toContain("/api/studio");
     expect(needing).toContain("/api/cron/collect-video");
-    expect(needing).toContain("/api/clips/[id]/files");
-    expect(needing).toContain("/api/clips/[id]/finish");
     for (const route of needing) expect(traced, route).toContain(route);
   });
 });

@@ -2217,11 +2217,6 @@ export async function confirmChange(args: {
   }
   // Validation reads committed rows, so it runs after the commit (P0-81).
   for (const key of outcome.validate) await runFieldValidation(args.profileId, key);
-  // A rule of theirs: what waits or is approved is checked against it now.
-  if (outcome.validate.includes(BOUNDARIES_KEY)) {
-    const { lookAtRulesSoon } = await import("../proposals/new-rule");
-    lookAtRulesSoon(args.profileId);
-  }
   return outcome.row;
 }
 

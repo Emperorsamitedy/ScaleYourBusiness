@@ -8,7 +8,6 @@ import { isOptionalGrant } from "../../lib/connectors/scopes";
 import type { HeldConnection, Raise } from "../../lib/execution/raises";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { needsFixing } from "./fix";
-import { accessGiven, newestRead, offersMore } from "./given";
 import type { CountedConnection, SocialRow } from "./patch";
 import { canConnect, joinSentences, lastRead, listParts, socialRows } from "./patch";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
@@ -48,8 +47,6 @@ export interface ListRow {
   through: "facebook" | null;
   /** Its button's own words, where "Connect" doesn't say it all; null elsewhere. */
   connect: string | null;
-  /** Through the posting service: how much was really given (TASKS-TEDI 191); absent elsewhere. */
-  given?: Access | null;
   /** What ScaleX can do there without connecting it, and where; absent elsewhere. */
   instead?: { words: string; href: string };
 }
@@ -134,14 +131,6 @@ const cardApart = (id: string): WriteCardId | null =>
 /** Pure: what a row says of its last read; nothing where the row itself is to be put right. */
 const readState = (works: boolean, failed: boolean, at: string | null): ListRow["read"] =>
   !works ? null : failed ? "failed" : at === null ? "never" : null;
-
-/** Pure: comments and messages are read there, or will be once it is connected. */
-function readsWhatPeopleWrite(card: PostingCard): boolean {
-  const parts = ["comments", "messaging"] as const;
-  return card.connection_id === null
-    ? parts.every((a) => card.can_ask?.includes(a) === true)
-    : parts.every((a) => card.areas?.[a] === "granted");
-}
 
 /** Pure: every platform once. */
 export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number): ListRow[] {
@@ -243,21 +232,12 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       tiktok: i.posting.find((p) => p.platform === "tiktok") ?? null,
     },
   }).map((s): ListRow => {
+    const posts = t(s.reads ? "panel.social.postsAndReads" : "panel.social.posts");
     const card = SOCIAL_CARD[s.via];
     const through = s.id === "instagram" && s.via === "meta_publish" ? "facebook" : null;
     const service = i.posting.find((p) => SERVICE_ID[p.platform] === s.via);
-    // The business's own sign-in posts, and the service's would give more (TASKS-TEDI 191).
-    const instead = i.posting.some((p) => p.platform === s.id && offersMore(p));
-    const posts = t(
-      service !== undefined && readsWhatPeopleWrite(service)
-        ? "panel.social.postsAndPeople"
-        : s.reads
-          ? "panel.social.postsAndReads"
-          : "panel.social.posts",
-    );
     // Whose reading of the posts' figures is told here: the posting service's and the Page's own.
     const figures = service ?? (s.via === "meta_publish" ? i.metaRead : null) ?? null;
-    const read = service === undefined ? (figures?.last_read ?? null) : newestRead(service);
     return {
       id: s.id,
       label: s.label,
@@ -270,11 +250,11 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       broken: s.status !== null && needsFixing(s.status, null),
       available: s.available,
       unread: s.available && !i.drawn.has(card),
-      at: at(read),
+      at: at(figures?.last_read ?? null),
       read: readState(
         figures !== null && s.status === "connected",
         figures?.last_read_failed === true,
-        read,
+        figures?.last_read ?? null,
       ),
       reading: true,
       source: null,
@@ -282,11 +262,6 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       changes: false,
       through,
       connect: service === undefined ? null : t(`posting.connect.${service.platform}`),
-      ...(service !== undefined
-        ? { given: accessGiven(service) }
-        : instead
-          ? { given: "part" as const }
-          : {}),
     };
   });
   const rows: ListRow[] = [
@@ -465,7 +440,7 @@ export type Access = "all" | "part";
 export function accessOf(
   row: Pick<
     ListRow,
-    "id" | "held" | "broken" | "available" | "unread" | "source" | "card" | "through" | "given"
+    "id" | "held" | "broken" | "available" | "unread" | "source" | "card" | "through"
   >,
   i: {
     /** Whether this person may connect and give permissions; false while that isn't known. */
@@ -486,8 +461,6 @@ export function accessOf(
     if (held?.status !== "connected" || held.earlier_consent !== false) return null;
     if (i.more.some((r) => r.write === permission)) return null;
   }
-  // Through the posting service it goes by what was really given, never by what was asked.
-  if (row.given !== undefined) return row.given;
   if (row.source === null) return permission === null ? null : "all";
   const { provider, connection } = row.source;
   if (provider === null || connection?.status !== "connected") return null;

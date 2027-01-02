@@ -27,9 +27,7 @@ const SCREENS: ReadonlySet<string> = new Set([
   "/settings/alerts",
 ]);
 
-/** The queue, one of its cards, or one clip editor project: its address is opened on a second device. */
-const CARD_PATH =
-  /^\/(proposals|(proposals|studio\/editor)\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/;
+const CARD_PATH = /^\/proposals(\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})?$/;
 
 /**
  * TASKS-IDEAS: a signed-out person keeping an idea comes back to its shared

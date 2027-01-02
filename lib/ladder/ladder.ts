@@ -32,7 +32,6 @@ import {
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
 import { ceilingFor } from "../segments/segment";
-import { holdsLifted } from "./answer-holds";
 import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
@@ -149,10 +148,6 @@ export async function standingOf(
   executor: DbOrTx = db,
   now: Date = new Date(),
 ): Promise<{ station: Station; held: StandingHold | null }> {
-  // TASKS-TEDI 190: answers to comments and messages, once the owner decides
-  // they go out like emailed ones. A station the owner set lower, and the
-  // stop, hold them all the same.
-  const lifted = holdsLifted(capability);
   const [row] = await executor
     .select({ station: capabilityStations.station })
     .from(capabilityStations)
@@ -166,8 +161,6 @@ export async function standingOf(
   let why: StandingHold = { reason: "set", until: null };
   if (row && isStation(row.station)) {
     raw = row.station;
-  } else if (lifted) {
-    raw = DEFAULT_STATION;
   } else {
     const [p] = await executor
       .select({
@@ -183,10 +176,6 @@ export async function standingOf(
       Date.parse(p.shadow_until) > now.getTime();
     raw = inShadow ? 2 : DEFAULT_STATION;
     if (inShadow) why = { reason: "first_month", until: p?.shadow_until as string };
-  }
-  if (lifted) {
-    const station = raw > DEFAULT_STATION ? DEFAULT_STATION : raw;
-    return station > 2 ? { station, held: null } : { station, held: why };
   }
   // The multi-market spec §C and the tier (D49): ceilings hold whatever is
   // stored — no path, the owner's, a partner's or the engine's, passes them.
@@ -320,59 +309,6 @@ export async function setStation(args: {
     );
   }
   await setStationUnchecked({ ...args, reason: args.reason ?? "lowered by the owner" });
-}
-
-/**
- * One sign-in takes over another's work on the same account (TASKS-TEDI 191):
- * the station the owner had set goes over with it, in the caller's
- * transaction. Never above asking first, and never above one already set for
- * the new one. While the stop is on it is what a resume puts back (D9). With
- * none set there is nothing to carry: both start from the same default.
- */
-export async function carryStation(
-  tx: DbOrTx,
-  args: { profileId: string; from: string; to: string; by: string | null },
-): Promise<void> {
-  const rows = await tx
-    .select()
-    .from(capabilityStations)
-    .where(
-      and(
-        eq(capabilityStations.profile_id, args.profileId),
-        inArray(capabilityStations.capability, [args.from, args.to]),
-      ),
-    );
-  const old = rows.find((r) => r.capability === args.from);
-  if (!old) return;
-  const set = rows.find((r) => r.capability === args.to) ?? null;
-  const level = (r: typeof old) => r.pre_stop_station ?? r.station;
-  const station = Math.min(
-    DEFAULT_STATION,
-    level(old),
-    set === null ? DEFAULT_STATION : level(set),
-  );
-  if (set !== null && level(set) === station) return;
-  const stopped = old.pre_stop_station !== null;
-  const values = stopped
-    ? { station: 1, pre_stop_station: station, updated_by: args.by }
-    : { station, updated_by: args.by };
-  const from = set === null ? await stationOf(args.profileId, args.to, tx) : level(set);
-  await tx
-    .insert(capabilityStations)
-    .values({ profile_id: args.profileId, capability: args.to, ...values })
-    .onConflictDoUpdate({
-      target: [capabilityStations.profile_id, capabilityStations.capability],
-      set: { ...values, updated_at: sql`now()` },
-    });
-  await tx.insert(ladderEvents).values({
-    profile_id: args.profileId,
-    capability: args.to,
-    kind: "set",
-    from_station: from,
-    to_station: station,
-    by: args.by,
-    reason: `as it was for ${args.from}, which it replaces`,
-  });
 }
 
 /**

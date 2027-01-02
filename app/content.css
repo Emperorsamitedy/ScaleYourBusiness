@@ -757,11 +757,3 @@ main.ct-screen a.ct-pick:hover {
   font-size: 13px;
   color: var(--sheet-ink-2);
 }
-
-/* the way into the clip editor, under a filming list or a video draft */
-.ct-screen .ct-editor {
-  margin: 12px 0 16px;
-}
-.ct-screen .ct-editor .ct-fine {
-  margin-top: 8px;
-}

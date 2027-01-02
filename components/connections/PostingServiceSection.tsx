@@ -8,11 +8,9 @@
 // What is its own is one line before the button: who does the posting, since
 // that page names the service and not ScaleX. It comes back to this row with
 // whose account it is, or with what stopped it and the step that puts it right.
-// Connected, it says line by line what was really given and, where something
-// is left, asks for it with the same form (TASKS-TEDI 191).
 
 import type { ReactNode } from "react";
-import { Fragment, useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { consentWord, consentWordMatches } from "../../lib/execution/consent-word";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
 import { ChangeHead } from "./ChangeHead";
@@ -21,7 +19,6 @@ import { ConsentFold } from "./ConsentFold";
 import { ConsentRecord } from "./ConsentRecord";
 import { FixNote, WithSteps, useSteps } from "./ConnectSteps";
 import type { FixPoint, FixStep } from "./fix";
-import { askedBeside, givenLines, leftOut } from "./given";
 import { nowKey } from "./openings";
 import type { PostingPlatform, PostingReturn } from "./posting";
 import {
@@ -35,7 +32,6 @@ import {
   serviceStatus,
 } from "./posting";
 import { Refusal } from "./Refusal";
-import { SignInRead } from "./SignInRead";
 import { bold, useCn, useSaid } from "./useCn";
 import { joinSentences } from "./words";
 
@@ -85,8 +81,6 @@ function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<Said | null>(null);
   const platform = POSTING_NAME[card.platform];
-  // Beside the business's own sign-in posting goes on: only this one ends.
-  const beside = card.route === "own";
 
   const disconnect = async () => {
     setBusy(true);
@@ -111,12 +105,7 @@ function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
       setAsking(false);
       // Ended here either way; the second says the service still has to confirm it.
       const how = payload?.removed === false ? "disconnecting" : "disconnected";
-      const ended = beside
-        ? how === "disconnecting"
-          ? "leftoverDisconnecting"
-          : "leftoverDisconnected"
-        : how;
-      const text = t(`${ended}.${card.platform}`, { platform });
+      const text = t(`${how}.${card.platform}`, { platform });
       const again = typeof payload?.asked_again === "number" ? payload.asked_again : 0;
       setOutcome({
         ok: true,
@@ -130,22 +119,32 @@ function useDisconnect(card: PostingCard, onChanged: () => Promise<void>) {
     }
   };
 
-  const acts = asking ? (
-    <>
-      <span className="cn-note">{t(beside ? "leftoverAsk" : "disconnectAsk", { platform })}</span>
-      <button type="button" className="ghost" disabled={busy} onClick={() => void disconnect()}>
-        {busy ? ti("disconnecting") : ti("yesDisconnect")}
-      </button>
-      <button type="button" className="ghost" ref={keep} onClick={() => ask(false)}>
-        {ti("keepIt")}
-      </button>
-    </>
-  ) : (
-    <button type="button" className="ghost" disabled={busy} ref={keep} onClick={() => ask(true)}>
-      {ti("disconnect")}
-    </button>
+  const acts = (
+    <div className="cn-acts">
+      {asking ? (
+        <>
+          <span className="cn-note">{t("disconnectAsk", { platform })}</span>
+          <button type="button" className="ghost" disabled={busy} onClick={() => void disconnect()}>
+            {busy ? ti("disconnecting") : ti("yesDisconnect")}
+          </button>
+          <button type="button" className="ghost" ref={keep} onClick={() => ask(false)}>
+            {ti("keepIt")}
+          </button>
+        </>
+      ) : (
+        <button
+          type="button"
+          className="ghost"
+          disabled={busy}
+          ref={keep}
+          onClick={() => ask(true)}
+        >
+          {ti("disconnect")}
+        </button>
+      )}
+    </div>
   );
-  return { acts, asking, outcome };
+  return { acts, outcome };
 }
 
 function Outcome({
@@ -189,196 +188,22 @@ export function PostingLeftover({
   const { acts, outcome } = useDisconnect(card, onChanged);
   if (card.connection_id === null && outcome === null) return null;
   // What ends with it, said before the button.
-  const { waiting = 0, can_come_down = 0, reads = null } = card.leftover ?? {};
-  const platform = POSTING_NAME[card.platform];
+  const { waiting = 0, can_come_down = 0 } = card.leftover ?? {};
   return (
     <div className="cn-part">
       {card.connection_id !== null && (
         <>
-          <p className="cn-change-line">{t("leftover", { platform })}</p>
-          {reads !== null && (
-            <p className="cn-note">{t("leftoverReads", { platform, what: reads })}</p>
-          )}
+          <p className="cn-change-line">
+            {t("leftover", { platform: POSTING_NAME[card.platform] })}
+          </p>
           {waiting > 0 && <p className="cn-note">{t("leftoverWaiting", { count: waiting })}</p>}
           {can_come_down > 0 && (
             <p className="cn-note">{t("leftoverDown", { count: can_come_down })}</p>
           )}
-          <div className="cn-acts">{acts}</div>
+          {acts}
         </>
       )}
       {outcome !== null && <Outcome said={outcome} take />}
-    </div>
-  );
-}
-
-/** What a sign-in asks for: its short lines while it is being given, the full wording one press away. */
-function Agreed({
-  platform,
-  open,
-  limit = true,
-  consent,
-}: {
-  platform: PostingPlatform;
-  open: boolean;
-  /** False where what the platform needs is there already: an account it posts to. */
-  limit?: boolean;
-  consent: PostingCard["consent"];
-}) {
-  const said = useSaid();
-  return (
-    <ConsentFold of={CONSENT[platform]} open={open} limit={limit} beside={askedBeside(consent)}>
-      <ul className="cn-consent">
-        {consent.map((c) => (
-          <li key={c.why}>
-            <span className="cn-consent-why">{said(c.why)}</span>
-            <span className="cn-scope">{c.scope}</span>
-          </li>
-        ))}
-      </ul>
-      <ConsentRecord lines={consent.map((c) => c.why)} />
-    </ConsentFold>
-  );
-}
-
-/** The typed word, and the button that leaves for the platform's own page. */
-function SignInForm({
-  platform,
-  how,
-  portfolio = false,
-}: {
-  platform: PostingPlatform;
-  /** What the sign-in is beside a new one: more on what works, or in place of the business's own. */
-  how: "more" | "instead" | null;
-  portfolio?: boolean;
-}) {
-  const { t, locale } = useCn("connections.posting");
-  const { t: ti } = useCn("connections.instagram");
-  const { t: tc } = useCn();
-  const [typed, setTyped] = useState("");
-  const [leaving, setLeaving] = useState(false);
-
-  // Back from the platform's page by the browser's own button, the page can come up as it was left.
-  useEffect(() => {
-    const shown = () => setLeaving(false);
-    window.addEventListener("pageshow", shown);
-    return () => window.removeEventListener("pageshow", shown);
-  }, []);
-
-  const typedRight = consentWordMatches(typed);
-  const missing = `cn-posting-${platform}-missing`;
-  return (
-    <form
-      className="cn-form"
-      method="post"
-      action="/api/connections/posting-service/start"
-      onSubmit={() => setLeaving(true)}
-    >
-      <input type="hidden" name="platform" value={platform} />
-      {how !== null && <input type="hidden" name={how} value="yes" />}
-      {portfolio && (
-        <label className="cn-check">
-          <input type="checkbox" name="portfolio" value="yes" />
-          <span>{t("portfolio")}</span>
-        </label>
-      )}
-      <label className="cn-field">
-        <span className="cn-field-label">
-          {ti.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
-        </span>
-        <input
-          className="cn-input"
-          type="text"
-          name="confirmation"
-          autoComplete="off"
-          spellCheck={false}
-          value={typed}
-          onChange={(e) => setTyped(e.target.value)}
-          // Locked, not disabled: a disabled field is left out of the form it submits.
-          readOnly={leaving}
-        />
-      </label>
-      <button
-        className="next"
-        type="submit"
-        disabled={leaving || !typedRight}
-        aria-describedby={typedRight ? undefined : missing}
-      >
-        {tc(SIGN_IN[platform][leaving ? "leaving" : "rest"])}
-      </button>
-      {!typedRight && (
-        <p className="cn-key-note" id={missing}>
-          {t.rich("missing", { ...bold, word: consentWord(locale) })}
-        </p>
-      )}
-    </form>
-  );
-}
-
-/** Where "Give more access" leads in a row whose posts go through the business's own sign-in. */
-export const insteadPlace = (platform: PostingPlatform): string => `cn-instead-${platform}`;
-
-/**
- * The business's own sign-in only posts. Where the posting service's would
- * also read, it is offered under it, in one sign-in: until that has succeeded
- * the own one works on, and then it ends (TASKS-TEDI 191). One that didn't
- * succeed comes back to here, and says what is still there.
- */
-export function PostingInstead({
-  card,
-  came,
-  onFirst,
-}: {
-  card: PostingCard;
-  /** How that sign-in just came back, when it did. */
-  came: PostingReturn | null;
-  /** To the platform that has to go first. */
-  onFirst: (platform: PostingPlatform) => void;
-}) {
-  const { t, locale } = useCn("connections.posting");
-  const { t: tc } = useCn();
-  const { platform } = card;
-  const name = POSTING_NAME[platform];
-  const who = postingWho(card);
-  const [back] = useState<Said | null>(() => {
-    if (came === null || came.kind === "connected") return null;
-    if (came.kind === "cancelled")
-      return { ok: true, text: t("cancelledKept", { platform: name }) };
-    const why = t(postingReasonKey(came.reason, platform, who), { platform: name, who: who ?? "" });
-    return {
-      ok: false,
-      text: joinSentences([why, came.kept === true ? t("stillWorks") : ""], locale),
-    };
-  });
-  const offer = card.instead ?? null;
-  if (card.route !== "own" || offer === null) return null;
-  const { first } = offer;
-  return (
-    <div className="cn-part cn-instead" id={insteadPlace(platform)}>
-      <p className="cn-more-of">{tc("status.more")}</p>
-      {back !== null && <Outcome said={back} />}
-      <p className="cn-change-line">
-        {t(`instead.does.${offer.now}`, {
-          what: offer.areas.includes("messaging") ? "both" : "comments",
-        })}
-      </p>
-      {first !== null ? (
-        <>
-          <p className="cn-change-line">{t("instead.first", { platform: POSTING_NAME[first] })}</p>
-          <div className="cn-acts">
-            <button type="button" className="prop-btn" onClick={() => onFirst(first)}>
-              {t("instead.open", { platform: POSTING_NAME[first] })}
-            </button>
-          </div>
-        </>
-      ) : (
-        <>
-          <p className="cn-change-line">{t("instead.ends")}</p>
-          {platform === "facebook" && <p className="cn-change-line">{t("instead.older")}</p>}
-          <p className="cn-change-line">{t(`who.${platform}`)}</p>
-          <Agreed platform={platform} open limit={false} consent={offer.consent} />
-          <SignInForm platform={platform} how="instead" />
-        </>
-      )}
     </div>
   );
 }
@@ -397,9 +222,9 @@ export function PostingServiceSection({
   const { t: ti } = useCn("connections.instagram");
   const { t: tw } = useCn("connections.write");
   const { t: tc } = useCn();
+  const said = useSaid();
   const steps = useSteps();
-  const [now] = useState(() => Date.now());
-  const { acts, asking, outcome } = useDisconnect(card, onChanged);
+  const { acts, outcome } = useDisconnect(card, onChanged);
 
   const { platform } = card;
   const id = SERVICE_ID[platform];
@@ -411,9 +236,7 @@ export function PostingServiceSection({
     status === null ? null : { status, created_at: card.connected_at ?? new Date().toISOString() };
   // Nothing to press while the service itself is out: a new sign-in wouldn't help.
   const notWorking = card.state === "not_working";
-  /** "Give more access": a sign-in for what is left, while what there is works on. */
-  const gain = status === "connected" ? (card.more ?? null) : null;
-  const grantable = !notWorking && (status !== "connected" || gain !== null);
+  const grantable = status !== "connected" && !notWorking;
 
   /** Said once, about the sign-in that just came back. */
   const [back] = useState<(Said & { fix: FixPoint | null }) | null>(() => {
@@ -426,42 +249,73 @@ export function PostingServiceSection({
             : t("connectedAs", { platform: name, who }),
           // Only when it is true for this business; what holds it is said in the row below.
           card.held ? "" : tc(nowKey(id)),
-          leftOut(card) ? t("leftOut", { button: tc("status.more") }) : "",
         ],
         locale,
       );
       return { ok: true, text, fix: null };
     }
     if (came.kind === "cancelled") {
-      const text = t(status === "connected" ? "cancelledKept" : "cancelled", { platform: name });
-      return { ok: true, text, fix: null };
+      return { ok: true, text: t("cancelled", { platform: name }), fix: null };
     }
-    const why = t(postingReasonKey(came.reason, platform, who), {
-      platform: name,
-      who: who ?? "",
-    });
-    // Asked for more and it didn't work: what there was is untouched, unless the
-    // same account was signed in again with less. Only the server knows which.
-    const afterMore =
-      status !== "connected" || came.kept == null
-        ? ""
-        : t(came.kept ? "stillWorks" : "mayHaveStopped");
     return {
       ok: false,
-      text: joinSentences([why, afterMore], locale),
+      text: t(postingReasonKey(came.reason, platform, who), { platform: name, who: who ?? "" }),
       fix: postingReasonPoint(came.reason, platform),
     };
   });
   const noPage = came?.kind === "error" && came.reason === "no_pages" && platform === "facebook";
   // Stopped on the way: the form is there again, so trying once more is one press.
   const [open, setOpen] = useState(came !== null && came.kind !== "connected");
+  const [typed, setTyped] = useState("");
+  const [leaving, setLeaving] = useState(false);
+
+  // Back from the platform's page by the browser's own button, the page can come up as it was left.
+  useEffect(() => {
+    const shown = () => setLeaving(false);
+    window.addEventListener("pageshow", shown);
+    return () => window.removeEventListener("pageshow", shown);
+  }, []);
+
   const showStep = (step: FixStep) => {
     setOpen(true);
     steps.show(step);
   };
   const granting = grantable && open;
-  const agreed = granting && gain !== null ? gain.consent : card.consent;
-  const consent = <Agreed platform={platform} open={granting} consent={agreed} />;
+  const lines = card.consent.map((c) => c.why);
+
+  const consent = (
+    <ConsentFold of={CONSENT[platform]} open={granting}>
+      <ul className="cn-consent">
+        {card.consent.map((c) => (
+          <li key={c.why}>
+            <span className="cn-consent-why">{said(c.why)}</span>
+            <span className="cn-scope">{c.scope}</span>
+          </li>
+        ))}
+      </ul>
+      <ConsentRecord lines={lines} />
+    </ConsentFold>
+  );
+  const word = (
+    <label className="cn-field">
+      <span className="cn-field-label">
+        {ti.rich("typeToConfirm", { ...bold, phrase: consentWord(locale) })}
+      </span>
+      <input
+        className="cn-input"
+        type="text"
+        name="confirmation"
+        autoComplete="off"
+        spellCheck={false}
+        value={typed}
+        onChange={(e) => setTyped(e.target.value)}
+        // Locked, not disabled: a disabled field is left out of the form it submits.
+        readOnly={leaving}
+      />
+    </label>
+  );
+  const typedRight = consentWordMatches(typed);
+  const missing = `cn-posting-${platform}-missing`;
   return (
     <div className="cn-write cn-email-wrap">
       <section className="cn-change" aria-labelledby={TITLE[platform]}>
@@ -475,18 +329,12 @@ export function PostingServiceSection({
           {grantable && (
             <button
               type="button"
-              className={held !== null && gain === null && !open ? "prop-btn cn-lead" : "prop-btn"}
+              className={held !== null && !open ? "prop-btn cn-lead" : "prop-btn"}
               aria-expanded={open}
               aria-controls={`cn-grant-posting-${platform}`}
               onClick={() => setOpen(!open)}
             >
-              {open
-                ? ti("close")
-                : held === null
-                  ? t(`connect.${platform}`)
-                  : gain === null
-                    ? tw("reconnect")
-                    : tc("status.more")}
+              {open ? ti("close") : held === null ? t(`connect.${platform}`) : tw("reconnect")}
             </button>
           )}
         </ChangeHead>
@@ -534,13 +382,6 @@ export function PostingServiceSection({
                   <dd>
                     {t(card.can_take_down ? "fact.canDown" : "fact.noDown", { platform: name })}
                   </dd>
-                  {status === "connected" &&
-                    givenLines(card, t, locale, now).map((line) => (
-                      <Fragment key={line.part}>
-                        <dt>{t(`part.${line.part}`)}</dt>
-                        <dd>{line.text}</dd>
-                      </Fragment>
-                    ))}
                 </dl>
                 {status === "connected" && card.held && <p className="cn-note">{card.held}</p>}
                 {notWorking && <p className="cn-note">{t("notWorking", { platform: name })}</p>}
@@ -557,13 +398,7 @@ export function PostingServiceSection({
                     />
                   </div>
                 )}
-                <SignInRead
-                  provider={id}
-                  quiet={status !== "connected" || asking}
-                  onRead={onChanged}
-                >
-                  {acts}
-                </SignInRead>
+                {acts}
               </div>
             )}
             {granting && (
@@ -571,12 +406,34 @@ export function PostingServiceSection({
                 <WithSteps id={id} steps={steps} gain={false} column ask={came === null}>
                   <p className="cn-change-line">{t(`who.${platform}`)}</p>
                   {consent}
-                  <SignInForm
-                    platform={platform}
-                    how={gain === null ? null : "more"}
-                    // More access is for the Page there is, found the way it was before.
-                    portfolio={platform === "facebook" && gain === null}
-                  />
+                  <form
+                    className="cn-form"
+                    method="post"
+                    action="/api/connections/posting-service/start"
+                    onSubmit={() => setLeaving(true)}
+                  >
+                    <input type="hidden" name="platform" value={platform} />
+                    {platform === "facebook" && (
+                      <label className="cn-check">
+                        <input type="checkbox" name="portfolio" value="yes" />
+                        <span>{t("portfolio")}</span>
+                      </label>
+                    )}
+                    {word}
+                    <button
+                      className="next"
+                      type="submit"
+                      disabled={leaving || !typedRight}
+                      aria-describedby={typedRight ? undefined : missing}
+                    >
+                      {tc(SIGN_IN[platform][leaving ? "leaving" : "rest"])}
+                    </button>
+                    {!typedRight && (
+                      <p className="cn-key-note" id={missing}>
+                        {t.rich("missing", { ...bold, word: consentWord(locale) })}
+                      </p>
+                    )}
+                  </form>
                 </WithSteps>
               </div>
             )}

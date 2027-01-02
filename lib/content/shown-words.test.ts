@@ -33,6 +33,9 @@ describe("a stored item's title", () => {
     };
     expect(itemTitle(item, trFor("en", "content"))).toBe("The business itself");
     for (const l of OTHERS) expect(itemTitle(item, trFor(l, "content"))).not.toMatch(/business/);
+    const unnamed = { ...item, title: "the flagship" };
+    expect(itemTitle(unnamed, trFor("en", "content"))).toBe("Your main offer");
+    expect(itemTitle(unnamed, trFor("hu-HU", "content"))).toBe("A fő ajánlata");
   });
   it("keeps a title that isn't ScaleX's wrapping", () => {
     expect(of("Bread · fresh, daily")).toBe("Bread · fresh, daily");

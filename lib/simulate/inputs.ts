@@ -16,7 +16,6 @@ import {
 } from "../../db/schema";
 import type { Basis } from "../../components/report/basis";
 import { basisOf } from "../../components/report/basis";
-import { followersOn } from "../social/figures";
 import { loadCampaignSeries, monthlyAdCeiling, platformOfSeries } from "../ads/proposals";
 import { CADENCE, listChannels } from "../content/plan";
 import { listContacts, outboundPosture } from "../crm/contacts";
@@ -412,7 +411,6 @@ async function contentInputs(
     platform,
     publish_connected: publishConnected,
     posts,
-    followers: platform === null ? null : await followersOn(accountId, platform, to),
     social_channels: channels.filter((c) => c.type === "social_organic").length,
     per_week: CADENCE.social_organic?.per_week ?? 0,
     analytics_connected: ga4.length > 0,

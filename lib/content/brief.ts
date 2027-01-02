@@ -109,9 +109,8 @@ import {
 } from "./market-source";
 import { comingUp, daysBetween } from "./moments";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
-import { ownEvidence } from "./own-posts";
 import { performanceEvidence } from "./performance";
-import { ContentError, listChannels, videoChannelOf } from "./plan";
+import { ContentError, videoPlace } from "./plan";
 import { type Shot, waitingShotList } from "./shotlist";
 import { type OpenSlot, openSlot } from "./slot";
 import { buildVoiceCard } from "./voice";
@@ -613,9 +612,6 @@ export async function gatherBriefSources(
   }
   const evidence = await performanceEvidence(profileId);
   if (evidence) add("post", `performance:${evidence.platform}`, evidence.line);
-  // TASKS-TEDI 189: the posts the owner made by hand, said to be theirs, after ScaleX's own result.
-  const byHand = await ownEvidence(profileId, opts.now);
-  if (byHand) add("post", `own_posts:${byHand.platform}`, byHand.line);
   // D101: how each hook pattern did, judged by the winner rule.
   const verdicts = await videoVerdicts(profileId);
   const lessons = lessonsFrom(verdicts, opts.now);
@@ -2048,7 +2044,8 @@ export async function proposeShotListFromBrief(
         timeZone: "UTC",
       })
     : null;
-  const videoChannel = slot ?? videoChannelOf(await listChannels(profileId));
+  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
+  const videoChannel = slot ?? (await videoPlace(profileId, limits));
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
   const shots = hook.shots.map((s, i) => ({ ...s, order: i + 1 }));
   const summary = `A shot list for “${hook.hook}”: ${shots.length} shots from your creative brief, cut for ${channelLabel}`;
@@ -2059,7 +2056,6 @@ export async function proposeShotListFromBrief(
     now,
   );
   if (waiting) return waiting;
-  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(limits, "content_publishing");
 
   return createProposal({

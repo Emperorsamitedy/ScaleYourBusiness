@@ -50,20 +50,9 @@ describe("a channel rule is never silently passed over", () => {
     }
   });
 
-  it("says nothing of Google's own posts and a website, which aren't social media", () => {
-    expect(post("No social media", "google")).toBe("nothing");
-    const page = (platform: string) =>
-      says("no_new_platforms", "No social media", "channel_expansion", { platforms: [platform] });
-    expect([page("website"), page("facebook")]).toEqual(["nothing", "blocked"]);
-    expect(
-      says("no_new_platforms", "No new platforms", "channel_expansion", { platforms: ["website"] }),
-    ).toBe("weigh");
-    // Facebook and Instagram proposed together, and only one of them ruled out.
-    expect(
-      says("no_new_platforms", "Never on Instagram", "channel_expansion", {
-        platforms: ["facebook", "instagram"],
-      }),
-    ).toBe("weigh");
+  it("leaves the one it makes an exception of for the owner to weigh", () => {
+    expect(post("No social media except Instagram", "instagram")).toBe("weigh");
+    expect(post("No social media except Instagram", "tiktok")).toBe("blocked");
   });
 
   it.each([
@@ -117,15 +106,9 @@ describe("a channel rule is never silently passed over", () => {
     "Instagram igen, TikTok nem",
     "Инстаграм да, ТикТок нет",
     "Instagram可以，TikTok不行",
-    ...["No social media except Instagram", "We use Instagram not Facebook"],
-    ...["Instát igen Facebookot nem", "No Facebook, please use Instagram instead"],
-    ...["Facebookra mehet minden", "No problem with TikTok", "Don't forget Instagram"],
-    ...["Ne csak Facebookra posztoljunk", "Instagram is fine if I see it first"],
-    ...["No hashtags on Instagram", "Facebookra csak jóváhagyással"],
-  ])("names one they want or a condition, so it is shown on every platform: %s", (quote) => {
-    for (const platform of ["facebook", "instagram", "tiktok"]) {
-      expect(post(quote, platform), platform).toBe("weigh");
-    }
+  ])("blocks TikTok and not Instagram: %s", (quote) => {
+    expect(post(quote, "tiktok")).toBe("blocked");
+    expect(post(quote, "instagram")).toBe("weigh");
   });
 
   it.each([
@@ -133,9 +116,9 @@ describe("a channel rule is never silently passed over", () => {
     ["Instagram works, but stay away from it", "instagram"],
     ["Facebook ist gut, aber nicht für uns", "facebook"],
   ])(
-    "a 'no' that goes back to the platform before it is the owner's to weigh: %s",
+    "a 'no' that goes back to the platform before it takes it out again: %s",
     (quote, platform) => {
-      expect(post(quote, platform)).toBe("weigh");
+      expect(post(quote, platform)).toBe("blocked");
     },
   );
 });
@@ -177,28 +160,17 @@ describe("a discount ceiling lets a smaller one by only when it is the whole rul
     "a 30% feletti árrésű termékekre nincs kedvezmény",
     ...["Только постоянным клиентам до 30%", "Нет скидок на товары с маржой выше 30%"],
     ...["只有老客户最多30%折扣", "利润超过30%的产品不打折", "只在周末折扣不超过30%"],
-    ...["Our competitors give max 50%, we never discount", "Keep margin under 30%"],
-    ...["Never discount, our margin limit is 30%", "20% discount", "Discounts no less than 20%"],
-    ...["20%, no more", "max 20% nem több", "ne adj többet mint 20%", "csak 20%"],
-    ...["anything under 20% is fine", "dont go over 20", "Discounts are fine up to 20%"],
   ])("something more is said, so the owner weighs it: %s", (quote) => {
-    expect(cut(quote, 15)).not.toBe("blocked");
-    expect(cut(quote, 35)).not.toBe("nothing");
+    expect(cut(quote, 25)).toBe("weigh");
+    expect(cut(quote, 35)).toBe("blocked");
   });
 
   it.each([
-    ...[
-      "No discounts",
-      "No coupons",
-      "Ne legyen akció",
-      "Kupon ne legyen",
-      "Keine Rabatte",
-      "Sin descuentos",
-      "Jamais de remise",
-      "Soha semmi akció",
-    ],
+    ...["Our competitors give max 50%, we never discount", "Keep margin under 30%"],
+    ...["Never discount, our margin limit is 30%", "20% discount", "Discounts no less than 20%"],
+    ...["Keine Rabatte", "Sin descuentos", "Jamais de remise", "Soha semmi akció"],
     ...["Никаких скидок", "从不打折"],
-  ])("a plain ban, every discount is out: %s", (quote) => {
+  ])("with no ceiling of theirs in it, every discount is out: %s", (quote) => {
     expect(cut(quote, 5)).toBe("blocked");
   });
 });
@@ -208,82 +180,12 @@ describe("two rules in one sentence", () => {
     ...["No discounts over 20% and no sales", "Max 20% off, no sales"],
     ...["No sales and no discounts above 20%", "20% fölé ne menjünk és ne legyen akció"],
   ])("the ceiling doesn't hide the ban beside it: %s", (quote) => {
-    for (const percent of [15, 30]) expect(cut(quote, percent)).toBe("weigh");
+    expect(cut(quote, 15)).toBe("weigh");
+    expect(cut(quote, 30)).toBe("blocked");
   });
 
   it.each(["Never more than 20% off", "20% fölé soha ne menjünk", "20% at most, never more"])(
     "a ceiling said alone stays one: %s",
     (quote) => expect(cut(quote, 15)).toBe("nothing"),
   );
-});
-
-describe("every code's words are read, not only the channels' and the discounts'", () => {
-  const META = { platforms: ["facebook", "instagram"] };
-  const ad = (quote: string, platform: string) =>
-    says("no_paid_ads", quote, "paid_ads_start_or_increase", {
-      platforms: platform === "meta" ? META.platforms : [platform],
-    });
-
-  it.each([
-    ["no_price_increase", "Never touch my prices", "price_decrease"],
-    ["no_price_increase", "Az áraimhoz ne nyúlj", "price_decrease"],
-    ["no_cold_outreach", "Never email my customers", "customer_email"],
-    ["no_cold_outreach", "Ne írj a vevőimnek", "deal_followup"],
-    ["no_discounts", "No discounts, no bundles", "offer_change"],
-    ["no_discounts", "Never email people about sales", "customer_email"],
-    ["no_discounts", "Ne posztoljunk akciókról", "content_publishing"],
-  ] as const)("%s, %s: shown on a %s", (code, quote, kind) => {
-    expect(says(code, quote, kind, { platforms: ["facebook"] })).toBe("weigh");
-  });
-
-  it("a plain one blocks its own kind and is silent on the rest", () => {
-    expect(says("no_price_increase", "Never raise prices", "price_increase", {})).toBe("blocked");
-    expect(says("no_price_increase", "Never raise prices", "price_decrease", {})).toBe("nothing");
-    expect(says("no_cold_outreach", "No cold emails", "cold_outreach", {})).toBe("blocked");
-    expect(says("no_cold_outreach", "No cold emails", "customer_email", {})).toBe("nothing");
-    expect(says("no_paid_ads", "No ads", "content_publishing", {})).toBe("nothing");
-    const both = (platform: string) =>
-      says("no_paid_ads", "No ads or posts on Facebook", "content_publishing", {
-        platforms: [platform],
-      });
-    expect([both("facebook"), both("instagram")]).toEqual(["blocked", "weigh"]);
-  });
-
-  it.each(["No ads", "Never advertise", "Semmilyen hirdetést ne indíts"])(
-    "no ads anywhere: %s",
-    (quote) => {
-      for (const platform of ["meta", "google", "tiktok"])
-        expect(ad(quote, platform), platform).toBe("blocked");
-    },
-  );
-
-  it.each(["Stop Google ads", "No ads on tiktok please"])("only the one it names: %s", (quote) => {
-    expect(ad(quote, "meta")).toBe("nothing");
-    expect(ad(quote, quote.includes("Google") ? "google" : "tiktok")).toBe("blocked");
-  });
-
-  it.each([
-    "Csak Facebookon hirdessünk",
-    "Ads only on Facebook",
-    "No TikTok ads, Meta ads are fine",
-  ])("names one they allow, so it is shown: %s", (quote) => {
-    for (const platform of ["meta", "google", "tiktok"]) expect(ad(quote, platform)).toBe("weigh");
-  });
-
-  it.each(["Never raise prices by more than 5%", "Legfeljebb 5%-os áremelés"])(
-    "a ceiling on a rise doesn't rule out every rise: %s",
-    (quote) => expect(says("no_price_increase", quote, "price_increase", {})).toBe("weigh"),
-  );
-});
-
-describe("plain short rules", () => {
-  it.each([
-    "Never on TikTok",
-    "Soha ne legyünk TikTokon",
-    "TikTokra ne posztolj",
-    "No TikTok, no Facebook",
-  ])("blocks TikTok and leaves Instagram alone: %s", (quote) => {
-    expect(post(quote, "tiktok")).toBe("blocked");
-    expect(post(quote, "instagram")).toBe("nothing");
-  });
 });

@@ -23,17 +23,10 @@ import {
   proposals,
   utterances,
 } from "../../db/schema";
-import { confidence } from "../core/confidence";
-import { createField } from "../core/field";
-import { fieldId } from "../core/ids";
-import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
 import { setCaps } from "../ladder/caps";
 import { withinLimits } from "../ladder/limits";
 import { addStandingRule } from "../ladder/standing-rules";
-import { writeField } from "../profile/field-store";
-import { BOUNDARIES_KEY } from "../proposals/hard-limits";
-import { rulesToWeigh } from "../proposals/rules-to-weigh";
 import { createProposal } from "../proposals/service";
 import { executeProposal } from "./engine";
 import { fixtureExecuteCalls, fixtureExecutor, fixtureReset } from "./providers/fixture";
@@ -231,40 +224,6 @@ describe("station 4 — acts within the owner's limits, reports after", () => {
     // With none to weigh it acts, as before.
     const clear = await pending(s.profile_id, { manual_limits: [] });
     expect((await run(clear.id, { key: "k", value: "v" })).status).toBe("succeeded");
-  });
-
-  it("so does one made before the rule was typed: the rule is on its card, and nothing runs", async () => {
-    const s = await atStation4();
-    const p = await pending(s.profile_id);
-    const at = isoDateTime(new Date().toISOString());
-    await writeField(
-      s.profile_id,
-      createField<string>({
-        id: fieldId(BOUNDARIES_KEY),
-        value: "Ask my sister first.",
-        status: "answered",
-        confidence: confidence(0.75),
-        source: { kind: "owner_input" },
-        observed_at: at,
-        recorded_at: at,
-      }),
-    );
-    await expect(
-      executeProposal({
-        proposalId: p.id,
-        provider: fixtureExecutor,
-        op: "set_value",
-        params: { key: "k", value: "v" },
-        limitLlm: async () => ({
-          text: JSON.stringify({ limits: [{ code: "other", quote: "Ask my sister first." }] }),
-          calls: [],
-        }),
-      }),
-    ).rejects.toMatchObject({ code: "not_approved" });
-    expect(fixtureExecuteCalls()).toBe(0);
-    const [row] = await db.select().from(proposals).where(eq(proposals.id, p.id));
-    expect(row?.status).toBe("pending");
-    expect(rulesToWeigh(row?.action)).toEqual(["Ask my sister first."]);
   });
 
   it("a TikTok post through the posting service always waits for a person who saw it", async () => {

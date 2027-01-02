@@ -15,7 +15,6 @@ import { CHECKS, checkLabel } from "../blindspots/checks";
 import { dayMonthYear } from "../i18n/format";
 import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
-import { ruleHeldIn } from "../watch/line";
 import type { EuroFigure, SiteFinding } from "./audit/findings";
 import { siteFindings, speedAssumed, speedFormula } from "./audit/findings";
 import type { PageSpeedResult } from "./audit/pagespeed";
@@ -47,7 +46,7 @@ export function siteErrorWords(error: Error, tr: Tr, locale: AppLocale): string 
     return tr(error.words.key, error.words.values);
   }
   if (error instanceof SiteFetchError) return sayStored(error.message, tr, locale);
-  return ruleHeldIn(error.message, locale);
+  return error.message;
 }
 
 /* ── a site change's proposal ── */

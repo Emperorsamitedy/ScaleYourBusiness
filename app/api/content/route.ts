@@ -33,9 +33,8 @@ import { practisedOf } from "../../../lib/execution/practice";
 import { PRACTICE_RUN } from "../../../lib/execution/practice-words";
 import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
-import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
+import { ContentError, proposeContentPlan, waitingPlan } from "../../../lib/content/plan";
 import { postsContext } from "../../../lib/content/context";
-import { ownPostsCard } from "../../../lib/content/own-posts";
 import { marketSummary } from "../../../lib/research/market";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
@@ -58,7 +57,6 @@ import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
 import type { AppLocale } from "../../../lib/i18n/locales";
 import { trFor } from "../../../lib/i18n/server-tr";
-import { ruleHeldIn } from "../../../lib/watch/line";
 import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
 import { withdrawable } from "../../../lib/content/posting-service-publish";
@@ -86,10 +84,7 @@ type Say = (text: string) => string;
 /** A sentence the server wrote about a post, in the reader's language; one it doesn't know stays as it is. */
 async function serverSay(): Promise<Say> {
   const { tr, locale } = await requestTr(CONNECTIONS_WORDS);
-  return (text) => {
-    const held = ruleHeldIn(text, locale);
-    return held === text ? sayServer(text, tr, locale) : held;
-  };
+  return (text) => sayServer(text, tr, locale);
 }
 
 function onError(error: unknown, say: Say = (text) => text): NextResponse {
@@ -99,7 +94,11 @@ function onError(error: unknown, say: Say = (text) => text): NextResponse {
     error instanceof ExecutionRefused ||
     error instanceof ExecutionConnectionError
   ) {
-    return NextResponse.json({ error: say(error.message) }, { status: error.status });
+    const waiting = error instanceof ContentError ? error.waiting : null;
+    return NextResponse.json(
+      { error: say(error.message), ...(waiting ? { waiting_proposal_id: waiting } : {}) },
+      { status: error.status },
+    );
   }
   // The owner's sentence from the publish path (meta-errors / P3-24a), never Meta's raw text.
   if (error instanceof PublishError) {
@@ -224,17 +223,6 @@ export async function GET(): Promise<NextResponse> {
         );
         return null;
       }),
-      // TASKS-TEDI 189: the posts the owner made by hand. A read that fails must not take the rest with it.
-      own_posts: await ownPostsCard(profileId).catch((error: unknown) => {
-        console.error(
-          JSON.stringify({
-            event: "own_posts_card_failed",
-            account_id: access.account_id,
-            ...logSafeError(error),
-          }),
-        );
-        return [];
-      }),
       media: {
         upload_mode: mode,
         limits: {
@@ -289,6 +277,8 @@ export async function GET(): Promise<NextResponse> {
       })(),
       // Rule 15: while the watch runs, nothing is proposed — the screen says so up front.
       watching_until: await contentWatchUntil(profileId),
+      // TASKS-TEDI 198: the plan waiting for a yes, so the page leads to it.
+      plan_waiting: await waitingPlan(profileId),
       // P3-23b: each published item's own measured figures and verdict.
       // TikTok's figures aren't read, so a live TikTok video says nothing rather than "not published".
       performance: Object.fromEntries(

@@ -45,7 +45,6 @@ Everything merged since the 17 October audit, in one list. The older list below 
    - 0077 `forecast_checks`: the kind check admits `pipeline_close`, the pipeline's "likely won by" range graded by the deals marked won (I-54b)
    - 0078 languages and currency (L-1, TASKS-LANGUAGES.md): `users.language` (nullable, checked against the seven languages), `business_profiles.language` (default `en`, checked), `accounts.reporting_currency_chosen_at` (nullable: once set, the intake's country never replaces the currency), and `login_tokens.language` / `login_tokens.currency` (nullable: the sign-up screen's choices carried by the link). Additive only; existing rows read as English and an unchosen currency
    - 0146 `market_reads`, what public pages report as moving in short video, by trade, country and language; no business, account or person in it, and no page's text, only its address, title and date (TASKS-TEDI 160, 2026-12-31)
-   - 0151 `clip_projects`, `clip_versions`, `clip_files`, `clip_finishes`, `clip_removals` and `clip_store_months` (a monthly count of uploads and bytes for all of ScaleX, no business in it), the clip editor, with two triggers that put the storage paths of a deleted file or finish on the list to go (2027-01-02)
 
    0055's unique index fails to build if two stock proposals already share a `stock:` ref. Stock proposals only exist since PR #25, so check before migrating if any were made.
 
@@ -307,35 +306,6 @@ A new company handles customer data: Zernio (ZERNIO SOFTWARE SL, Spain). `specs/
 - **Who sees it:** marked test stores, or everyone with `POSTING_SERVICE_OPEN_TO=everyone`. That opens connecting only. The approval, the stop, `SESSION_D_REAL_WRITES`, the watch, the first month and the Trust Ladder are unchanged.
 - **Said to people:** `/privacy` names Zernio, what it gets and how to end it. The rest of the privacy notice and the terms are still to be supplied.
 - **Not verified:** whether Zernio encrypts Meta's and TikTok's tokens when stored. Its privacy policy names other platforms' tokens.
-
-## Added 2027-01-01 — reading those accounts, and answering on them (TASKS-TEDI 189, 190, 191)
-
-- **New public route:** `POST /api/social/inbound`, where the service sends comments and messages. Signed (HMAC-SHA256 over id, time and body, secret `ZERNIO_WEBHOOK_SECRET`), at most five minutes old, 256 KB at most, and each event once by its id. Without the secret it answers 503 and takes nothing.
-- **What a stranger can set off:** a ticket in Messages, and nothing else. The route may not import the engine, proposals, the posting client or any model (`lib/support/structure.test.ts`). Words in a comment or a message approve nothing and change no setting.
-- **Whose it is:** the account id in the event must be a row in `social_accounts`, and the business's own id at the service must match when it is given. Anything else is dropped as not ours.
-- **Personal data now kept:** the name and handle people show and the platform's id for them, in `social_threads` and `social_messages`. What they write stands there too, and in three more tables: the newest words in `support_tickets.summary` (an answer in `answer`), the drafts and answers, which can name the person, in `support_replies`, and the answers Lex has shown in `assistant_changes`. Look in all five when checking an erasure or an export. `social_erasures.left_to_erase` holds the service's ids of a conversation and a contact until its copies are erased. Proposals, runs, undo data, the ledger, the decision log and log lines hold ScaleX's own row ids and a hash of the text.
-- **How long:** `SOCIAL_KEEP` (`lib/social/keep.ts`), the same numbers `/privacy` says. Finished conversations, finished comments, what needed no answer, and the comments and messages of an account that was disconnected each have their days. The business's own posts and figures stay after a disconnection, as its history; `/privacy` says so.
-- **Erasing a person:** their words in all five tables, also in threads others wrote in (the business's answers there go too), and their conversation and contact at the service. Keyed hashes keep them from being filed again. The service has no way to delete a comment's copy, and the platform keeps what was written there; `/privacy` and the screen say both.
-- **Consent:** each part has its own line (read figures, read comments, read messages, answer comments, answer messages), and only the lines of what was asked are shown and recorded. Comments and messages can be refused and posting still works. "Give more access" asks again for what is left and never ends the connection there is.
-- **Answering:** its own capability, `service_inbox`, through the same engine: a recorded yes for the exact text, the stop, `SESSION_D_REAL_WRITES`, ComplianceGate and the ledger. It can't be promoted to run by itself. While a business is in its first month, on the Watch plan, a sole trader or still being watched, nothing is sent and the owner answers in the app.
-- **One key, every business:** each call names the account and an answer naming another is refused; a send is never repeated when no answer came.
-- **/ops** shows counts and times of it, never a business, a name or a word.
-- **Not seen live:** everything here stands on the service's documentation and on tests with fakes.
-
-## Added 2027-01-02 — the clip editor (`/studio/editor`, `/api/clips`)
-
-Not findings. These are the controls it was built with, recorded so a later review can check them.
-
-- **Who:** every route needs a session for this profile's account. Reading is for anyone on the team; every change needs `content.draft` and a same-origin request (`isSameOriginPost`), and a viewer gets 403. Projects, files and finishes are looked up with the profile in the WHERE clause, so a foreign id is a 404.
-- **The document:** written by the browser, so nothing in it is believed (`lib/clips/document.ts`). Closed lists of kinds and tracks, ranges on every number, 2 MB, a depth limit, no addresses, and every `src` at any depth must be a file of this project. It is never put into an FFmpeg command.
-- **What may be sent:** thirteen named types. Each has a size and a length limit, a project 60 files, a business 200 grants a day and 2 GB, and all of ScaleX `CLIPS_STORE_GB` (900 MB when unset: the free store closes for 30 days when its gigabyte is passed). Uploads and bytes sent out are counted by the month, and new clips stop at 70% of `CLIPS_STORE_UPLOADS` and `CLIPS_STORE_OUT_GB` (2,000 and 10 GB when unset). Room is counted under a lock, with grants not yet used counted in full for an hour, after which they are let go.
-- **Where:** the same rules as the footage upload. ScaleX chooses the path, the token is for that path, type and size for 30 minutes, and a confirm is believed only from the store's own `head()`, for exactly the size that was granted.
-- **Opening a stranger's file:** the demuxer is named from the granted type and FFmpeg may use the `file` protocol only, so a playlist named `.mp4` can't make it fetch an address or read a file of ours. Codecs are a closed list. Every run has a time limit, each file three tries, and one file of a business is read at a time.
-- **Private notes:** every copy is made anew without the place, the phone, names or comments the file carried, pictures included. The upload is deleted once both copies are checked. A finished video is wiped of its tags the same way before it gets ScaleX's own label.
-- **The page's own headers** (`next.config.ts`, `/studio/editor/:id` only): scripts, styles and fonts from ScaleX alone with no inline script, connections to ScaleX and the file store alone, no framing, `no-store`. The camera, the microphone and screen recording may be asked for there and on no other page.
-- **How long:** see `specs/data-model-v1.md`. Erasing the business deletes the rows, and the triggers of 0151 put every path on the list to go, pieces of an unfinished reading and unused grants included. A copy is on that list before it is sent and comes off it when a row has it, so a server that dies in between leaves nothing behind.
-- **Still public:** copies sit at unguessable PUBLIC addresses in the same store as the renders, and the store's own caches can keep answering at an address for up to a month after the delete ([Vercel's words](https://vercel.com/docs/vercel-blob/public-storage)). Somebody who was given the address could open it. Private access needs a private store.
-- **Not verified:** how the store behaves with a real token. The tests use a store in memory.
 
 ## Checked and sound
 

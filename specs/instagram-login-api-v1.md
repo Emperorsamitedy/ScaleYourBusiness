@@ -56,7 +56,7 @@ against fakes, never the network.
 | Scope | Why | verified |
 | --- | --- | --- |
 | `instagram_business_content_publish` (write) | publish posts and Reels | true |
-| `instagram_business_basic` (read) | the account's id and username; needed to refresh the token | true |
+| `instagram_business_basic` (read) | the account's id and username, and the likes and comments of its posts; needed to refresh the token | true |
 | `instagram_business_manage_comments`, `instagram_business_manage_messages` | **not asked for** | — |
 | The older names `business_basic`, `business_content_publish` stopped on 27 Jan 2025 | true |
 
@@ -73,6 +73,8 @@ against fakes, never the network.
 | `GET /{ig-user-id}/content_publishing_limit?fields=quota_usage,config` | false (same) |
 | `GET /{ig-user-id}/media?fields=id,caption,timestamp,permalink` lists the account's media (the read-back) | false (same) |
 | `GET /{ig-media-id}?fields=permalink` | true (the IG Media reference lists GET for Instagram Login) |
+| `GET /{ig-media-id}?fields=like_count,comments_count` gives a post's likes and comments under `instagram_business_basic`; `like_count` can be left out where the account hides its likes | true (IG Media reference, read 2027-01-02: `instagram_business_basic` is the one permission it lists for Instagram Login, and neither field is marked Facebook Login only) |
+| Views, reach, shares and saves of a post | not read: they need `instagram_business_manage_insights`, which ScaleX doesn't ask for |
 | Container parameter `is_ai_generated=true` (rule 17) is accepted here | false. The IG Media reference lists `is_ai_generated` as a field with no login-type restriction; whether a container takes it under Instagram Login isn't stated. ScaleX sends it (rule 17 is not optional); if Instagram refuses it, the post fails with nothing published |
 
 ## No delete

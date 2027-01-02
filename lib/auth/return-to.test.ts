@@ -33,13 +33,6 @@ describe("returnPath", () => {
     expect(returnPath(`/proposals/${ID}`)).toBe(`/proposals/${ID}`);
   });
 
-  it("takes one project of the clip editor, which is opened on a second device by its address", () => {
-    expect(returnPath(`/studio/editor/${ID}`)).toBe(`/studio/editor/${ID}`);
-    for (const raw of ["/studio/editor", "/studio/editor/1", `/studio/editor/${ID}/x`]) {
-      expect(returnPath(raw)).toBeNull();
-    }
-  });
-
   it("refuses every other path and every other site", () => {
     for (const raw of [
       "https://evil.example/proposals",

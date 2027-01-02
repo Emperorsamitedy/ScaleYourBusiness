@@ -56,8 +56,6 @@ import { loadStockHistory } from "../../../lib/charts/load";
 import type { StockHistoryModel } from "../../../lib/charts/stock-history";
 import { stockHistorySummary } from "../../../lib/charts/stock-history";
 import { requestWords } from "../../../lib/i18n/request-words";
-import { requestLocale } from "../../../lib/i18n/server";
-import { ruleHeldIn } from "../../../lib/watch/line";
 import { STOCK_WORDS, isoDay } from "../../../lib/stock/words";
 import { CLEARANCE, efficiencyLine } from "../../../lib/stock/options";
 import {
@@ -624,8 +622,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         proposalId: body.id,
         userId: access.session?.user_id ?? null,
       });
-      const message = ruleHeldIn(outcome.message ?? "", await requestLocale()) || undefined;
-      return NextResponse.json({ ...outcome, message });
+      return NextResponse.json(outcome);
     }
     if (body.action === "po_sent_by_hand") {
       if (typeof body.id !== "string") {
