@@ -7,6 +7,7 @@
 
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import { needsFixing } from "./needs-fixing";
+import { isPostingServiceProvider } from "../execution/posting-service-route";
 import type { WantedId } from "./wanted";
 import { WANTED_NAMES } from "./wanted";
 
@@ -35,7 +36,8 @@ export interface PlatformStanding {
   state: RowState;
   /**
    * Its figures or reviews are being read now, whatever its permission to change
-   * things is waiting for. A sign-in that only posts reads none.
+   * things is waiting for. A sign-in that only posts reads none; one through the
+   * posting service reads the account too (TASKS-TEDI 189).
    */
   reads: boolean;
   /** A permission to change things is held, working or not. */
@@ -123,14 +125,17 @@ export function standings(
     id: "instagram" | "facebook" | "tiktok" | typeof EMAIL_ROW,
     label: string,
     on: HeldRow | null,
-  ): PlatformStanding => ({
-    id,
-    label,
-    state: state(on),
-    reads: false,
-    acts: on !== null,
-    last_read: null,
-  });
+  ): PlatformStanding => {
+    const reading = on !== null && isPostingServiceProvider(on.provider);
+    return {
+      id,
+      label,
+      state: state(on),
+      reads: reading && works(on),
+      acts: on !== null,
+      last_read: reading ? on.last_sync_at : null,
+    };
+  };
   const page = find("execute", "meta_publish");
   const pageInstagram = works(page) && i.pageHasInstagram ? page : null;
   const instagram = find("execute", "instagram_publish");

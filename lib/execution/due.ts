@@ -65,6 +65,13 @@
 //     googleReplyPlanFor routes a reviews review_reply proposal to
 //     { google_business_reviews, reply_to_review, {the approved words} },
 //     built from the approved row. Approving it schedules it for now
+//   - an answer to a comment or a message, or hiding a comment (TASKS-TEDI
+//     190): lib/support-desk/social-send's socialReplyPlanFor routes a
+//     replies social_reply / social_hide proposal to { service_inbox,
+//     reply_to_comment | send_message | hide_comment, ScaleX's own row ids }.
+//     It is sent on the yes itself; what comes here is one that waited (the
+//     stop, sending off, the service busy), and only while there is still
+//     time to answer. One that may have gone is never taken up again
 //   - an hours trial on a Google listing (I-45a lifted 2026-11-16):
 //     lib/hours/trials' hoursPlanFor routes an hours proposal that carries a
 //     google_change (made while the Google connection could write) to
@@ -127,6 +134,7 @@ import { purchaseOrderPlanFor } from "../purchasing/send";
 import { poCancellationPlanFor } from "../purchasing/cancel";
 import { followUpPlanFor } from "../pipeline/followup-send";
 import { googleReplyPlanFor } from "../review-desk/post";
+import { socialReplyPlanFor } from "../support-desk/social-send";
 import { hoursPlanFor } from "../hours/trials";
 import { shopPlanFor } from "../shop/writes";
 import { presencePlanFor } from "../presence/publish";
@@ -414,6 +422,7 @@ export async function planFor(
     poCancellationPlanFor(proposal) ??
     followUpPlanFor(proposal) ??
     googleReplyPlanFor(proposal) ??
+    socialReplyPlanFor(proposal) ??
     hoursPlanFor(proposal) ??
     presencePlanFor(proposal);
   if (plan) return { plan };
