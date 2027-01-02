@@ -1,0 +1,37 @@
+951357143dfd0e3989fdde6217811924795b780b
+FAILED 6
+FAILED 7
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 6
+1060:sound one.mp4 TypeError: r.arrayBuffer is not a function
+1063:sound song.mp3 TypeError: r.arrayBuffer is not a function
+1068:sound one.mp4 TypeError: r.arrayBuffer is not a function
+1073:sound one.mp4 TypeError: r.arrayBuffer is not a function
+1624:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1652: FAIL  lib/clip-editor/tools.test.ts > every command > is in the list of tools, or in the one for a real browser
+1653:AssertionError: expected [ 'item.closer' ] to deeply equal []
+1673: FAIL  lib/clip-editor/tools.test.ts > every command > join.play
+1674:AssertionError: expected 'it didn\'t do what it says' to be '' // Object.is equality
+1692: Test Files  1 failed | 89 passed (90)
+1693:      Tests  2 failed | 1398 passed | 1 skipped (1401)
+1698:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/tools.test.ts,title=lib/clip-editor/tools.test.ts > every command > is in the list of tools%2C or in the one for a real browser,line=75,column=53::AssertionError: expected [ 'item.closer' ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "item.closer",%0A+ ]%0A%0A ❯ lib/clip-editor/tools.t
+1700:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/tools.test.ts,title=lib/clip-editor/tools.test.ts > every command > join.play,line=80,column=30::AssertionError: expected 'it didn\'t do what it says' to be '' // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A+ it didn't do what it says%0A%0A ❯ lib/clip-editor/tools.test.ts:80:30%0A%0A
+=== 7
+960: FAIL  lib/clip-editor/words.test.ts > words/en.json > is where every visible text of the code is found
+961:AssertionError: put it through T(), as a whole sentence: expected [ …(2) ] to deeply equal []
+982: FAIL  lib/clip-editor/words.test.ts > nothing is said past T() > on any panel, menu or list, with anything picked
+983:AssertionError: expected [ 'set, captions: Archivo', …(6) ] to deeply equal []
+1010: Test Files  1 failed | 89 passed (90)
+1011:      Tests  2 failed | 1163 passed (1165)
+1016:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > words/en.json > is where every visible text of the code is found,line=40,column=61::AssertionError: put it through T(), as a whole sentence: expected [ …(2) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "text.js:263: Haettenschweiler"
+1018:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > nothing is said past T() > on any panel%2C menu or list%2C with anything picked,line=230,column=67::AssertionError: expected [ 'set, captions: Archivo', …(6) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "set, captions: Archivo",%0A+ 
