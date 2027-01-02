@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.10">
+  <resources>
+    <format id="r1" frameDuration="1/30s" width="1080" height="1920" colorSpace="1-1-1 (Rec. 709)"/>
+    <effect id="r2" name="Basic Title" uid=".../Titles.localized/Bumper:Opener.localized/Basic Title.localized/Basic Title.moti"/>
+    <format id="fr10" frameDuration="1/30s" width="1080" height="1920"/><asset id="r10" name="video" start="0s" duration="360/30s" hasVideo="1" format="fr10" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="./video.mp4"/></asset>
+    <format id="fr11" name="FFVideoFormatRateUndefined" width="1080" height="1920"/><asset id="r11" name="photo" start="0s" duration="0s" hasVideo="1" format="fr11"><media-rep kind="original-media" src="./photo.png"/></asset>
+    <asset id="r12" name="song" start="0s" duration="360/30s" hasAudio="1" audioSources="1" audioChannels="2" audioRate="48000"><media-rep kind="original-media" src="./song.wav"/></asset>
+  </resources>
+  <library><event name="ScaleX"><project name="The kiln opens on Friday"><sequence format="r1" duration="90/30s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k"><spine>
+<asset-clip ref="r10" offset="0s" name="video" duration="45/30s" start="30/30s"><adjust-conform type="fill"/><asset-clip ref="r12" lane="-2" offset="30/30s" name="song" duration="90/30s" start="0s" audioRole="effects"></asset-clip><title ref="r2" lane="2" offset="30/30s" name="Now open" duration="90/30s" start="0s"><text><text-style ref="ts1">Now open</text-style></text><text-style-def id="ts1"><text-style font="archivo" fontSize="88" fontColor="1.000 1.000 1.000 1" alignment="center"/></text-style-def><adjust-transform position="0.000 -20.000" scale="1.0000 1.0000" rotation="0.00"/></title><title ref="r2" lane="3" offset="30/30s" name="Fresh bread today" duration="90/30s" start="0s"><text><text-style ref="ts2">Fresh bread today</text-style></text><text-style-def id="ts2"><text-style font="archivo" fontSize="66" fontColor="1.000 1.000 1.000 1" alignment="center"/></text-style-def><adjust-transform position="0.000 -21.780" scale="1.0000 1.0000" rotation="0.00"/></title></asset-clip>
+<video ref="r11" offset="45/30s" name="photo" duration="45/30s" start="0s"><adjust-conform type="fill"/></video>
+</spine></sequence></project></event></library>
+</fcpxml>
