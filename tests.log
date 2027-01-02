@@ -1,0 +1,225 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ❯ lib/clip-editor/lex-edit.test.ts (50 tests | 9 failed) 2111ms
+     ✓ is made, in order, and gives back the ids and the numbers 187ms
+     ✓ is not made at all when one of them is wrong, and says which 41ms
+     ✓ refuses a command of another tool 28ms
+     ✓ refuses a command that is the person's 31ms
+     ✓ refuses deleting a file 28ms
+     ✓ refuses a setting there isn't 30ms
+     ✓ refuses a setting of every object 51ms
+     ✓ refuses a number out of range 29ms
+     ✓ refuses words for a number 37ms
+     ✓ refuses an effect there isn't 45ms
+     ✓ refuses a file there isn't 28ms
+     ✓ leaves a track alone that the person locked 28ms
+     × nor is anything on it changed taken away with others 51ms
+     × nor is anything on it changed with a new shot on it 31ms
+     ✓ nor is anything on it changed through every shot at once 20ms
+     × nor is anything on it changed by its own settings 45ms
+     × nor is anything on it changed by being unlocked 38ms
+     × nor is a locked track removed, and the others still can be changed 65ms
+     × isn't made when the project couldn't be saved after it: a shot longer than a video may be 27ms
+     ✓ isn't made when the project couldn't be saved after it: a shot of no length 28ms
+     ✓ isn't made when the project couldn't be saved after it: a shot of less than no length 30ms
+     × leaves a project the server keeps, whatever the numbers were 38ms
+     ✓ refuse a shot of two frames, and say what would work 32ms
+     ✓ refuse words nobody can read in the time 42ms
+     ✓ don't hold what was wrong before against a later edit 31ms
+     ✓ is one step back, however many edits it took 27ms
+     ✓ says where each change was made, with its time 34ms
+     ✓ refuses an edit made on an older video, and shows the new one 56ms
+     ✓ never takes back what the person did 43ms
+     ✓ takes its own last edit back, and puts it there again 65ms
+     ✓ does nothing once Stop is pressed, and keeps what is done 30ms
+     ✓ changes nothing for somebody who may only look 38ms
+     ✓ has the items, the ids and the numbers, and the files when asked 58ms
+     × names nothing the person named, until they use the name themselves 29ms
+     ✓ finds effects by a word and gives their settings 56ms
+     ✓ is refused a view and a second that aren't there 90ms
+     ✓ asks, runs what comes back, answers, and says what was done 41ms
+     ✓ saves before every question, and sends the version it has then 33ms
+     ✓ says a limit as it is, and keeps what was done 39ms
+     ✓ asks once more when the line breaks, from where the talk stands 25ms
+     × is done without the second look when that can't be had 54ms
+     ✓ gives up after two broken lines, and says so 58ms
+     ✓ Stop runs nothing more, and tells the server 37ms
+     ✓ sends what the person says meanwhile with the next answers 34ms
+     ✓ shows words of the model and of the project as words, never as code 43ms
+     ✓ goes by the name the business gave it 20ms
+     ✓ its ready requests are the ones the server has a brief for 30ms
+     ✓ gives a person the same rule as a hint, and leaves their edit alone 36ms
+     ✓ the page loads none of its files, and with it all of them, before the start 28ms
+     ✓ there is no Lex in the editor 62ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed taken away with others
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed with a new shot on it
+AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": true,
+-   "nothing_changed": true,
++   "error": false,
+  }
+
+ ❯ lib/clip-editor/lex-edit.test.ts:149:15
+    147|     const was = snap();
+    148|     const r = await tool(name, { changes: [one()] });
+    149|     expect(r).toMatchObject({ error: true, nothing_changed: true });
+       |               ^
+    150|     expect(why(r)).toMatch(/lock/);
+    151|     expect(snap()).toBe(was);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by its own settings
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by being unlocked
+AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } to match object { error: true, nothing_changed: true }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": true,
+-   "nothing_changed": true,
++   "error": false,
+  }
+
+ ❯ lib/clip-editor/lex-edit.test.ts:149:15
+    147|     const was = snap();
+    148|     const r = await tool(name, { changes: [one()] });
+    149|     expect(r).toMatchObject({ error: true, nothing_changed: true });
+       |               ^
+    150|     expect(why(r)).toMatch(/lock/);
+    151|     expect(snap()).toBe(was);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is a locked track removed, and the others still can be changed
+AssertionError: expected '' to match /track k5, which the person has locked/
+
+- Expected:
+/track k5, which the person has locked/
+
++ Received:
+""
+
+ ❯ lib/clip-editor/lex-edit.test.ts:159:20
+    157|     const id = stage.run<string>("S.tracks.find((t) => t.lock).id");
+    158|     const r = await tool("edit_clips", { changes: [change("track.remov…
+    159|     expect(why(r)).toMatch(new RegExp(`track ${id}, which the person h…
+       |                    ^
+    160|     const ok = await tool("edit_clips", { changes: [change("item.remov…
+    161|     expect(ok.error).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > isn't made when the project couldn't be saved after it: a shot longer than a video may be
+AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": true,
+-   "nothing_changed": true,
++   "error": false,
+  }
+
+ ❯ lib/clip-editor/lex-edit.test.ts:171:15
+    169|     const was = snap();
+    170|     const r = await tool("edit_clips", { changes: [change("item.add", …
+    171|     expect(r).toMatchObject({ error: true, nothing_changed: true });
+       |               ^
+    172|     expect(snap()).toBe(was);
+    173|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > leaves a project the server keeps, whatever the numbers were
+AssertionError: mark.in with -2000 left a project nobody can save: expected [Function] to not throw an error but 'ClipError: document' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"ClipError: document"
+
+ ❯ lib/clip-editor/lex-edit.test.ts:195:15
+    193|           () => checkDocument(JSON.parse(snap()), files),
+    194|           `${c.do} with ${n} left a project nobody can save`,
+    195|         ).not.toThrow();
+       |               ^
+    196|       }
+    197|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > what Lex reads > names nothing the person named, until they use the name themselves
+AssertionError: expected '[{"length":9,"shape":"9:16","tracks":…' not to match /anna|refund/i
+
+- Expected:
+/anna|refund/i
+
++ Received:
+"[{\"length\":9,\"shape\":\"9:16\",\"tracks\":[{\"id\":\"t1\",\"name\":\"For Anna\",\"kind\":\"text\"},{\"id\":\"v2\",\"name\":\"Over\",\"kind\":\"video\"},{\"id\":\"v1\",\"name\":\"Main\",\"kind\":\"video\"},{\"id\":\"a1\",\"name\":\"Clip sound\",\"kind\":\"linked\"},{\"id\":\"s1\",\"name\":\"Effects\",\"kind\":\"audio\"},{\"id\":\"m1\",\"name\":\"Music\",\"kind\":\"audio\"}],\"items\":[{\"id\":\"c3\",\"kind\":\"clip\",\"track\":\"v1\",\"name\":\"Anna Kovacs kitchen.mov\",\"at\":0,\"dur\":6,\"src\":\"11111111-1111-4111-8111-111111111111\",\"in\":1},{\"id\":\"c4\",\"kind\":\"clip\",\"track\":\"v1\",\"name\":\"two.jpg\",\"at\":6,\"dur\":3,\"src\":\"22222222-2222-4222-8222-222222222222\",\"in\":0}],\"markers\":[[1,\"Anna laughs\"]],\"marker_ids\":[\"n5\"],\"sound\":{\"vol\":1,\"limiter\":true},\"numbers\":{\"length\":9,\"shots\":2,\"cuts_a_minute\":6.67,\"first_change\":6,\"shortest_shot\":3,\"middle_shot\":6,\"longest_shot\":6,\"hard_cuts\":1,\"shots_with_effects\":0,\"titles\":0,\"captions\":0,\"faults\":0},\"error\":false},{\"files\":[{\"id\":\"11111111-1111-4111-8111-111111111111\",\"name\":\"Anna Kovacs kitchen.mov\",\"kind\":\"video\",\"dur\":12,\"shape\":\"tall\",\"used\":1,\"tags\":[\"product\",\"Anna\"],\"note\":\"wants a refund\"},{\"id\":\"22222222-2222-4222-8222-222222222222\",\"name\":\"two.jpg\",\"kind\":\"image\",\"shape\":\"square\",\"used\":1,\"silent\":true},{\"id\":\"33333333-3333-4333-8333-333333333333\",\"name\":\"song.mp3\",\"kind\":\"music\",\"dur\":40,\"used\":0}],\"error\":false}]"
+
+ ❯ lib/clip-editor/lex-edit.test.ts:338:24
+    336|       ]);
+    337|     const before = await read();
+    338|     expect(before).not.toMatch(/anna|refund/i);
+       |                        ^
+    339|     expect(before).toContain('"clip 1"');
+    340|     expect(before).toContain('"picture 1"');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  lib/clip-editor/lex-edit.test.ts > the Lex tab > is done without the second look when that can't be had
+AssertionError: expected 'Too large' to be 'Done' // Object.is equality
+
+Expected: "Done"
+Received: "Too large"
+
+ ❯ lib/clip-editor/lex-edit.test.ts:507:20
+    505|     server([lines({ t: "talk", id: TALK }, { t: "check" }), no]);
+    506|     await say("x");
+    507|     expect(last()).toBe("Done");
+       |                    ^
+    508|   });
+    509|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 41 passed (50)
+   Start at  08:42:07
+   Duration  2.95s (transform 427ms, setup 0ms, import 543ms, tests 2.11s, environment 0ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed taken away with others,line=149,column=15::AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }%0A(14 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "error": true,%0A-   "nothing_changed": true,%0A+   "error": false,%0A  }%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:149:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed with a new shot on it,line=149,column=15::AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }%0A(14 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "error": true,%0A-   "nothing_changed": true,%0A+   "error": false,%0A  }%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:149:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by its own settings,line=149,column=15::AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } to match object { error: true, nothing_changed: true }%0A(14 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "error": true,%0A-   "nothing_changed": true,%0A+   "error": false,%0A  }%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:149:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by being unlocked,line=149,column=15::AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } to match object { error: true, nothing_changed: true }%0A(14 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "error": true,%0A-   "nothing_changed": true,%0A+   "error": false,%0A  }%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:149:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is a locked track removed%2C and the others still can be changed,line=159,column=20::AssertionError: expected '' to match /track k5, which the person has locked/%0A%0A- Expected:%0A/track k5, which the person has locked/%0A%0A+ Received:%0A""%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:159:20%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > isn't made when the project couldn't be saved after it%3A a shot longer than a video may be,line=171,column=15::AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }%0A(14 matching properties omitted from actual)%0A%0A- Expected%0A+ Received%0A%0A  {%0A-   "error": true,%0A-   "nothing_changed": true,%0A+   "error": false,%0A  }%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:171:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > leaves a project the server keeps%2C whatever the numbers were,line=195,column=15::AssertionError: mark.in with -2000 left a project nobody can save: expected [Function] to not throw an error but 'ClipError: document' was thrown%0A%0A- Expected:%0Aundefined%0A%0A+ Received:%0A"ClipError: document"%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:195:15%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > what Lex reads > names nothing the person named%2C until they use the name themselves,line=338,column=24::AssertionError: expected '[{"length":9,"shape":"9:16","tracks":…' not to match /anna|refund/i%0A%0A- Expected:%0A/anna|refund/i%0A%0A+ Received:%0A"[{\"length\":9,\"shape\":\"9:16\",\"tracks\":[{\"id\":\"t1\",\"name\":\"For Anna\",\"kind\":\"text\"},{\"id\":\"v2\",\"name\":\"Over\",\"kind\":\"video\"},{\"id\":\"v1\",\"name\":\"Main\",\"kind\":\"video\"},{\"id\":\"a1\",\"name\":\"Clip sound\",\"kind\":\"linked\"},{\"id\":\"s1\",\"name\":\"Effects\",\"kind\":\"audio\"},{\"id\":\"m1\",\"name\":\"Music\",\"kind\":\"audio\"}],\"items\":[{\"id\":\"c3\",\"kind\":\"clip\",\"track\":\"v1\",\"name\":\"Anna Kovacs kitchen.mov\",\"at\":0,\"dur\":6,\"src\":\"11111111-1111-4111-8111-111111111111\",\"in\":1},{\"id\":\"c4\",\"kind\":\"clip\",\"track\":\"v1\",\"name\":\"two.jpg\",\"at\":6,\"dur\":3,\"src\":\"22222222-2222-4222-8222-222222222222\",\"in\":0}],\"markers\":[[1,\"Anna laughs\"]],\"marker_ids\":[\"n5\"],\"sound\":{\"vol\":1,\"limiter\":true},\"numbers\":{\"length\":9,\"shots\":2,\"cuts_a_minute\":6.67,\"first_change\":6,\"shortest_shot\":3,\"middle_shot\":6,\"longest_shot\":6,\"hard_cuts\":1,\"shots_with_effects\":0,\"titles\":0,\"captions\":0,\"faults\":0},\"error\":false},{\"files\":[{\"id\":\"11111111-1111-4111-8111-111111111111\",\"name\":\"Anna Kovacs kitchen.mov\",\"kind\":\"video\",\"dur\":12,\"shape\":\"tall\",\"used\":1,\"tags\":[\"product\",\"Anna\"],\"note\":\"wants a refund\"},{\"id\":\"22222222-2222-4222-8222-222222222222\",\"name\":\"two.jpg\",\"kind\":\"image\",\"shape\":\"square\",\"used\":1,\"silent\":true},{\"id\":\"33333333-3333-4333-8333-333333333333\",\"name\":\"song.mp3\",\"kind\":\"music\",\"dur\":40,\"used\":0}],\"error\":false}]"%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:338:24%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > the Lex tab > is done without the second look when that can't be had,line=507,column=20::AssertionError: expected 'Too large' to be 'Done' // Object.is equality%0A%0AExpected: "Done"%0AReceived: "Too large"%0A%0A ❯ lib/clip-editor/lex-edit.test.ts:507:20%0A%0A

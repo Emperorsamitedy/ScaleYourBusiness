@@ -1,0 +1,65 @@
+41f0188db738950a799680b676dc6888cd882883
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed (1)
+      Tests  9 failed | 41 passed (50)
+=== tests
+4: ❯ lib/clip-editor/lex-edit.test.ts (50 tests | 9 failed) 2111ms
+58: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed taken away with others
+59: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed with a new shot on it
+60:AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }
+63:- Expected
+64:+ Received
+67:-   "error": true,
+68:-   "nothing_changed": true,
+69:+   "error": false,
+72: ❯ lib/clip-editor/lex-edit.test.ts:149:15
+82: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by its own settings
+83: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by being unlocked
+84:AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } to match object { error: true, nothing_changed: true }
+87:- Expected
+88:+ Received
+91:-   "error": true,
+92:-   "nothing_changed": true,
+93:+   "error": false,
+96: ❯ lib/clip-editor/lex-edit.test.ts:149:15
+106: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > nor is a locked track removed, and the others still can be changed
+107:AssertionError: expected '' to match /track k5, which the person has locked/
+109:- Expected:
+112:+ Received:
+115: ❯ lib/clip-editor/lex-edit.test.ts:159:20
+125: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > isn't made when the project couldn't be saved after it: a shot longer than a video may be
+126:AssertionError: expected { …(3) } to match object { error: true, nothing_changed: true }
+129:- Expected
+130:+ Received
+133:-   "error": true,
+134:-   "nothing_changed": true,
+135:+   "error": false,
+138: ❯ lib/clip-editor/lex-edit.test.ts:171:15
+148: FAIL  lib/clip-editor/lex-edit.test.ts > a list of changes > leaves a project the server keeps, whatever the numbers were
+149:AssertionError: mark.in with -2000 left a project nobody can save: expected [Function] to not throw an error but 'ClipError: document' was thrown
+151:- Expected:
+154:+ Received:
+155:"ClipError: document"
+157: ❯ lib/clip-editor/lex-edit.test.ts:195:15
+167: FAIL  lib/clip-editor/lex-edit.test.ts > what Lex reads > names nothing the person named, until they use the name themselves
+168:AssertionError: expected '[{"length":9,"shape":"9:16","tracks":…' not to match /anna|refund/i
+170:- Expected:
+173:+ Received:
+176: ❯ lib/clip-editor/lex-edit.test.ts:338:24
+186: FAIL  lib/clip-editor/lex-edit.test.ts > the Lex tab > is done without the second look when that can't be had
+187:AssertionError: expected 'Too large' to be 'Done' // Object.is equality
+192: ❯ lib/clip-editor/lex-edit.test.ts:507:20
+209:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed taken away with others,line=149,column=15::AssertionError: expected { …(3) } to match object { error: tru
+211:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed with a new shot on it,line=149,column=15::AssertionError: expected { …(3) } to match object { error: true
+213:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by its own settings,line=149,column=15::AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } 
+215:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is anything on it changed by being unlocked,line=149,column=15::AssertionError: expected { done: [ { do: 'track.set' } ], …(2) } to
+217:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > nor is a locked track removed%2C and the others still can be changed,line=159,column=20::AssertionError: expected '' to match /track k5
+219:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > isn't made when the project couldn't be saved after it%3A a shot longer than a video may be,line=171,column=15::AssertionError: expecte
+221:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > a list of changes > leaves a project the server keeps%2C whatever the numbers were,line=195,column=15::AssertionError: mark.in with -2000 left a project no
+223:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > what Lex reads > names nothing the person named%2C until they use the name themselves,line=338,column=24::AssertionError: expected '[{"length":9,"shape":"9
+225:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/lex-edit.test.ts,title=lib/clip-editor/lex-edit.test.ts > the Lex tab > is done without the second look when that can't be had,line=507,column=20::AssertionError: expected 'Too large' to be 'Done' // Object.is equ
