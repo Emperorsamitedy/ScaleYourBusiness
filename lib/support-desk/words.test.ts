@@ -15,6 +15,7 @@ import type { AppLocale } from "../i18n/locales";
 import type { Tr } from "../i18n/tr";
 import { CANT_DRAFT } from "./draft";
 import { MAYBE_SENT, NOT_SET_UP, STOPPED } from "./replies";
+import { ANSWER_SENTENCES } from "./social-rules";
 import {
   draftRefusalWords,
   knowledgeSummaryWords,
@@ -103,6 +104,27 @@ describe("English is what the desk always said", () => {
     expect(
       knowledgeSummaryWords("Publish 1 answers the customer assistant may give", de, "de-DE"),
     ).toBe("Publish 1 answers the customer assistant may give");
+  });
+});
+
+describe("what is said about comments and messages (TASKS-TEDI 190)", () => {
+  const languages = ["de-DE", "es-ES", "fr-FR", "hu-HU", "ru-RU", "zh-Hans"] as const;
+  it("every sentence is said in every language, as a refusal and as a reply's note", () => {
+    expect(ANSWER_SENTENCES.length).toBeGreaterThan(25);
+    for (const l of languages) {
+      const tr = lang(l);
+      for (const said of ANSWER_SENTENCES) {
+        expect(supportErrorWords(said, tr, l), `${l}: ${said}`).not.toBe(said);
+        expect(outcomeNoteWords(said, tr, l), `${l}: ${said}`).not.toBe(said);
+      }
+    }
+    for (const said of ANSWER_SENTENCES) expect(supportErrorWords(said, EN, "en")).toBe(said);
+  });
+
+  it("one that isn't there stays as it came", () => {
+    expect(supportErrorWords("Myspace isn't connected.", de, "de-DE")).toBe(
+      "Myspace isn't connected.",
+    );
   });
 });
 

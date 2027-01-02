@@ -29,6 +29,7 @@ export function ConsentFold({
   of,
   open,
   limit = true,
+  beside = [],
   children,
 }: {
   of: ConsentId;
@@ -36,11 +37,18 @@ export function ConsentFold({
   open: boolean;
   /** False when the platform's limit doesn't apply to this account. */
   limit?: boolean;
+  /** What else this sign-in asks for, beside posting: keys of `connections.consent.beside`. */
+  beside?: readonly string[];
   children: ReactNode;
 }) {
   const { t } = useCn("connections.write");
   const { t: tc } = useCn("connections.consent");
-  const lines = [`may.${of}.a`, `may.${of}.b`, ...(limit ? [`limit.${of}`] : [])];
+  const lines = [
+    `may.${of}.a`,
+    `may.${of}.b`,
+    ...beside.map((what) => `beside.${what}`),
+    ...(limit ? [`limit.${of}`] : []),
+  ];
   return (
     <>
       {open && (

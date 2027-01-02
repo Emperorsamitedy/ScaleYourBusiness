@@ -26,6 +26,10 @@
 // which. The three-second view rate is still not read: Meta's media
 // insights don't offer it for organic Reels.
 //
+// TASKS-TEDI 189: videos the owner made by hand count among the earlier ones
+// where ScaleX read them from their first day, and the arithmetic says how
+// many were theirs. A call is only ever made about a video ScaleX posted.
+//
 // The calls feed the briefs (./brief.ts): which hook patterns (./hooks.ts)
 // won, and which were dropped. All arithmetic, no model.
 
@@ -39,6 +43,7 @@ import {
   loadPostSnapshots,
   median,
 } from "../trust/post-readback";
+import { ownPostsOf, readFromTheStart } from "../social/own-posts";
 import { shiftDay } from "../trust/series";
 import { VIDEO_PATTERN_NAMES, type VideoPattern, briefRefOf, isVideoPattern } from "./hooks";
 
@@ -71,6 +76,8 @@ export interface VideoFigures {
   interactions: number | null;
   /** HW-4: Instagram shares to date; null when not read. */
   shares?: number | null;
+  /** TASKS-TEDI 189: a video the owner made and posted by hand. Only ever one to compare with. */
+  by_hand?: boolean;
 }
 
 /** Pure: linear-interpolated quantile; null for no values. */
@@ -137,7 +144,9 @@ export function judgeVideo(args: {
       ? `${by} per person reached ${rate(mine!)} against a top quarter from ${rate(rateTop!)} and a median of ${rate(rateMid!)}`
       : "interactions per person reached not measured for enough videos",
   ];
-  const arithmetic = `day ${args.age_days}, ${audiences.length} earlier videos: ${parts.join("; ")}`;
+  const byHand = baseline.filter((b) => b.by_hand === true && b.audience !== null).length;
+  const whose = byHand > 0 ? `, ${byHand} of them made by you` : "";
+  const arithmetic = `day ${args.age_days}, ${audiences.length} earlier videos${whose}: ${parts.join("; ")}`;
 
   if (travelled && reacted) return { call: "winner", arithmetic };
   if (travelled) return { call: "rework_body", arithmetic };
@@ -230,14 +239,25 @@ export async function videoVerdicts(profileId: string): Promise<VideoVerdict[]> 
   for (const platform of ["instagram", "facebook"] as const) {
     const mine = videos.filter((v) => v.platform === platform);
     if (mine.length === 0) continue;
+    // The owner's own videos count among the earlier ones, where they were read since they were new.
+    const byHand = (await ownPostsOf(profileId, platform))
+      .filter((p) => p.media_kind === "video" && readFromTheStart(p))
+      .map((p) => ({
+        post_id: p.platform_post_id,
+        published_at: new Date(p.published_at).toISOString(),
+        by_hand: true,
+      }));
     const snaps = await loadPostSnapshots(
       profile.account_id,
       platform,
-      mine.map((v) => v.post_id),
+      [...mine, ...byHand].map((v) => v.post_id),
     );
     const word = audienceMetricFor(platform) === "reach" ? "reach" : "views";
     mine.forEach((v, i) => {
-      const earlier = mine.slice(0, i);
+      const earlier = [
+        ...mine.slice(0, i).map((e) => ({ ...e, by_hand: false })),
+        ...byHand.filter((e) => Date.parse(e.published_at) < Date.parse(v.published_at)),
+      ].sort((a, b) => Date.parse(a.published_at) - Date.parse(b.published_at));
       let verdict: { call: VideoCall; arithmetic: string } | null = null;
       let age: number | null = null;
       for (const [a, final] of [
@@ -247,7 +267,10 @@ export async function videoVerdicts(profileId: string): Promise<VideoVerdict[]> 
         const figures = figuresAt(snaps.get(v.post_id), v.published_at, a, platform);
         if (!figures) continue;
         const baseline = earlier
-          .map((e) => figuresAt(snaps.get(e.post_id), e.published_at, a, platform))
+          .map((e): VideoFigures | null => {
+            const f = figuresAt(snaps.get(e.post_id), e.published_at, a, platform);
+            return f === null ? null : { ...f, by_hand: e.by_hand };
+          })
           .filter((f): f is VideoFigures => f !== null)
           .slice(-WINNER_RULE.baseline_videos);
         verdict = judgeVideo({ figures, baseline, age_days: a, final, audience_word: word });

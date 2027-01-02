@@ -79,6 +79,9 @@ export const ALLOWED: Record<string, Partial<Record<Method, string>>> = {
     POST: "Resend's inbound webhook, Svix-signed — support mail and idea 45's r-<token> review mail alike",
   },
   "email/events/route.ts": { POST: "Resend's delivery-events webhook, Svix-signed" },
+  "social/inbound/route.ts": {
+    POST: "the posting service's webhook, signature-verified: a stranger's comment or message, no business session (TASKS-TEDI 190)",
+  },
   "phone/voice/route.ts": {
     POST: "Twilio's voice webhook, X-Twilio-Signature: a stranger's call, no business session (P6-02)",
   },
