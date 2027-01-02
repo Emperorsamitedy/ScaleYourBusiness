@@ -2,7 +2,6 @@
 
 import { describe, expect, it } from "vitest";
 import { weekRows } from "../../components/cash/cash-view";
-import { howOften } from "../economics/how-often";
 import { trFor } from "../i18n/server-tr";
 import { cashDoc } from "./cash-download";
 import { baseInputs, cost } from "./fixtures";
@@ -81,19 +80,6 @@ describe("cashDoc", () => {
       f.assumptions,
     );
     expect(d.foot).toMatch(/planning aid/);
-  });
-
-  it("gives a cost counted week by week its week, and a dated one its day", () => {
-    const often = howOften({ code: "other", label_raw: "every Friday" });
-    const cleaner = { ...cost("Cleaner", 60, "monthly"), cadence: null, often };
-    const d = doc(ready([cost("Rent", 800, "monthly"), cleaner]));
-    const bills = d.sections.find((x) => x.columns.some((c) => c.key === "bill"))!.rows;
-    const days = (name: string) =>
-      bills.filter((r) => (r[1] as { text: string }).text === name).map((r) => r[0]!);
-    expect(days("Cleaner")).toHaveLength(13);
-    expect(days("Cleaner")[0]).toEqual({ kind: "text", text: "Week of 27 Oct" });
-    expect(days("Cleaner").every((c) => c.kind === "text")).toBe(true);
-    expect(days("Rent").every((c) => c.kind === "date")).toBe(true);
   });
 
   it("shows what the owner keeps only when they said so", () => {

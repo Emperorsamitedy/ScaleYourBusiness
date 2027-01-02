@@ -18,12 +18,13 @@ import { shiftDay } from "../anomaly/baseline";
 import { BOOKINGS_IMPORT_PROVIDER } from "../bookings/source";
 import { SELLS_KEY, TYPE_KEY, sourceLabel } from "../charts/load";
 import type { ArchetypeKey } from "../charts/profiles";
-import { CHART_ARCHETYPES, chartFor } from "../charts/profiles";
+import { CHART_ARCHETYPES, archetypeFor } from "../charts/profiles";
 import { MONEY_METRICS, type MetricKey } from "../connectors/provider";
-import { readOwnersChoices } from "../profile/choices";
+import { readCurrentField } from "../profile/field-store";
 import { STOCK_IMPORT_PROVIDER } from "../stock/import";
 import type { SeasonResult, SeasonWords, SeriesInfo } from "./forecast";
 import { SEASONS, englishSeasonWords, rewordSeason, seasonForecast } from "./forecast";
+import { isOwnersAnswer } from "../core/source-ref";
 
 export interface SeasonsView {
   result: SeasonResult;
@@ -113,9 +114,12 @@ export async function loadSeasons(
   // Enough for the widest range: SEASONS.max_years of weeks, plus a week.
   const from = shiftDay(today, -(364 * SEASONS.max_years + 14));
 
-  // The order decides which series the forecast is of, so it is the kind's own:
-  // what the owner's words are only closest to puts nothing first here.
-  const { archetype } = chartFor(await readOwnersChoices(profileId, [TYPE_KEY, SELLS_KEY]));
+  const type = await readCurrentField<unknown>(profileId, TYPE_KEY);
+  const sells = await readCurrentField<unknown>(profileId, SELLS_KEY);
+  const archetype = archetypeFor(
+    isOwnersAnswer(type) ? type.value : null,
+    isOwnersAnswer(sells) ? sells.value : null,
+  );
   const row = CHART_ARCHETYPES[archetype];
   const candidates: Candidate[] = [
     ...row.price.map((p) => ({ metric: p.metric, noun: p.noun })),

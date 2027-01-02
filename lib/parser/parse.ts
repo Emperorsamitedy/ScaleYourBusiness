@@ -177,14 +177,7 @@ export function parserUserMessage(
 export async function callParser(
   { system, user, accountId }: { system: string; user: string; accountId: string },
   schema: { [key: string]: unknown },
-  {
-    workload = "parser",
-    ...options
-  }: {
-    maxRetries?: number;
-    timeout?: number;
-    /** What it is metered as. */ workload?: string;
-  } = {},
+  options: { maxRetries?: number; timeout?: number } = {},
 ): Promise<{ text: string; calls: LlmCallRecord[] }> {
   const started = Date.now();
   const response = await anthropicClient().messages.create(
@@ -203,7 +196,7 @@ export async function callParser(
     options,
   );
   const record = buildCallRecord({
-    workload,
+    workload: "parser",
     account_id: accountId,
     model: PARSER_MODEL,
     duration_ms: Date.now() - started,

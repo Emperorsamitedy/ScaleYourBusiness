@@ -95,8 +95,6 @@ export const SHOW_RULES: Record<ShowSubject, ShowRule> = {
 
   /* actions (lib/assistant/actions.ts) */
   review_reply: { leaves: "always", press: "post", exact: ["to", "where", "text"] },
-  // No name here: the row outlives the screen, and the person can be erased.
-  social_reply: { leaves: "always", press: "send", exact: ["where", "text"] },
   publish_post: { leaves: "always", press: "post", exact: ["where", "when", "text"] },
   site_change: { leaves: "always", press: "change", exact: ["where", "text"] },
   purchase_order: { leaves: "always", press: "order", exact: ["to", "text", "amount"] },
@@ -223,13 +221,12 @@ export interface PlaceRule {
   /** An element's id, its data-focus, or its data-lex. */
   target: string;
   /** What the slot holds, for the reader of the table. */
-  slot: "proposal" | "order_proposal" | "review" | "item" | "deal" | "capability" | "ticket";
+  slot: "proposal" | "order_proposal" | "review" | "item" | "deal" | "capability";
 }
 
 /** Where each action is shown. The catalogue already says it for each change. */
 export const ACTION_PLACES: Record<ActionRunner, PlaceRule> = {
   review_reply: { route: "/reviews", target: "review-{slot}", slot: "review" },
-  social_reply: { route: "/support", target: "ticket-{slot}", slot: "ticket" },
   publish_post: { route: "/content", target: "item-{slot}", slot: "item" },
   site_change: { route: "/site", target: "proposal-{slot}", slot: "proposal" },
   purchase_order: { route: "/stock", target: "proposal-{slot}", slot: "proposal" },

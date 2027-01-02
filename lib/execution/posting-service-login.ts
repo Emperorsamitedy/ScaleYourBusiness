@@ -13,12 +13,9 @@
 //   2. callback: the press is spent the first time its state comes back,
 //      whatever the answer. Nothing in the address is believed about what was
 //      connected: the service is asked how the sign-in ended, and the account
-//      has to be in this business's own profile, opened for what was asked
-//      and nothing else. Posting and figures are needed; comments and messages
-//      are the business's to give or to leave (TASKS-TEDI 189).
+//      has to be in this business's own profile, opened for posting and
+//      figures and nothing else.
 //      A return that connects nothing takes the account off the service again.
-//      "Give more access" is the same sign-in on a connection that works: it
-//      ends in the same connection with more on it, or changes nothing.
 //   3. disconnect: the consent ends here at once; the account is then removed
 //      at the service, and asked for again daily until it says so.
 //   4. daily: every business that started a sign-in is looked at once more, and
@@ -30,16 +27,9 @@
 // service's. The key, and who the team is there, never reach a screen or a log.
 
 import { createHash, createHmac, randomBytes } from "node:crypto";
-import { and, eq, inArray, isNull, like, ne } from "drizzle-orm";
-import type { DbTx } from "../../db";
+import { and, eq, inArray, isNull, like } from "drizzle-orm";
 import { db } from "../../db";
-import {
-  businessProfiles,
-  connectAttempts,
-  connections,
-  decisionLog,
-  socialAccounts,
-} from "../../db/schema";
+import { businessProfiles, connectAttempts, connections, decisionLog } from "../../db/schema";
 import { derivedKey } from "../core/derived-key";
 import { logSafeError } from "../core/log-safe";
 import { clearMark, marksUnder, setMark } from "../core/marks";
@@ -48,41 +38,20 @@ import type { PostingServiceEnv } from "../env";
 import { appUrl, postingServiceEnv, postingServiceOpenToEveryone } from "../env";
 import type { AppLocale } from "../i18n/locales";
 import { accountHasTestStore } from "../ladder/test-store";
-import { businessCountryIso } from "../phone/countries";
 import type {
   PostingServiceClient,
   ServiceAccount,
-  ServiceArea,
   ServiceConnection,
   ServicePlatform,
 } from "../posting-service/client";
 import {
   PORTFOLIO_AREA,
   POSTING_SERVICE_AREAS,
-  POSTING_SERVICE_NEEDED,
   PostingServiceError,
   accountTrouble,
   postingServiceClient,
 } from "../posting-service/client";
 import { teamTroubleOver, tellTeam } from "../posting-service/team";
-import type { SocialAccountRow } from "../social/accounts";
-import {
-  AccountHeldElsewhereError,
-  dropSocialAccount,
-  saveSocialAccount,
-  socialAccountOf,
-} from "../social/accounts";
-import type { Areas } from "../social/areas";
-import type { AccountReading } from "../social/reading";
-import {
-  areaOfScope,
-  areasAfterSignIn,
-  areasFor,
-  linesForAreas,
-  moreAreas,
-  scopesForAreas,
-  storedAreas,
-} from "../social/areas";
 import type { ExecutionConnectionRow, PublicExecutionConnection } from "./connections";
 import {
   ExecutionConnectionError,
@@ -90,7 +59,6 @@ import {
   connectForExecution,
   disconnectExecution,
   executionSecret,
-  widenForExecution,
 } from "./connections";
 import { CONSENT_WORD, consentWordMatches } from "./consent-word";
 import { NO_READBACK, lastReadbacks } from "./last-readbacks";
@@ -201,35 +169,19 @@ export type PostingServiceOutcome =
       proposed: number;
     }
   | { kind: "cancelled"; platform: ServicePlatform }
-  | {
-      kind: "failed";
-      platform: ServicePlatform | null;
-      reason: PostingServiceReason;
-      /** After "Give more access": see FailedMore. Absent where nobody knows, or nothing was there. */
-      kept?: boolean;
-      /** The platform has to be asked what is left of this business's access. */
-      look_again?: { account_id: string; platform: ServicePlatform };
-    };
+  | { kind: "failed"; platform: ServicePlatform | null; reason: PostingServiceReason };
 
-/** /connections with how it ended, as closed codes: ?posting=…&platform=…&reason=…&kept=… */
+/** /connections with how it ended, as closed codes: ?posting=…&platform=…&reason=… */
 export function postingServiceReturnUrl(
   origin: string,
   outcome:
     | { kind: "connected" | "cancelled"; platform: ServicePlatform }
-    | {
-        kind: "failed";
-        platform: ServicePlatform | null;
-        reason: PostingServiceReason;
-        kept?: boolean;
-      },
+    | { kind: "failed"; platform: ServicePlatform | null; reason: PostingServiceReason },
 ): string {
   const url = new URL("/connections", origin);
   url.searchParams.set("posting", outcome.kind === "failed" ? "error" : outcome.kind);
   if (outcome.platform !== null) url.searchParams.set("platform", outcome.platform);
-  if (outcome.kind === "failed") {
-    url.searchParams.set("reason", outcome.reason);
-    if (outcome.kept !== undefined) url.searchParams.set("kept", outcome.kept ? "yes" : "no");
-  }
+  if (outcome.kind === "failed") url.searchParams.set("reason", outcome.reason);
   return url.toString();
 }
 
@@ -251,10 +203,6 @@ interface Target {
   connection_id: string;
   profile_id: string;
   portfolio: boolean;
-  /** Every part this sign-in asked for (areasFor). Nothing beyond it is taken. */
-  areas: ServiceArea[];
-  /** "Give more access" on a working connection: the same account, or nothing changes. */
-  more: boolean;
   /** The account a paused connection held, when this is a new sign-in for it. */
   replaces: string | null;
 }
@@ -291,11 +239,6 @@ function readTarget(value: string | null): Target | null {
           connection_id: t.connection_id,
           profile_id: t.profile_id,
           portfolio: t.portfolio === true,
-          // A press from before this was kept asked for these two.
-          areas: Array.isArray(t.areas)
-            ? POSTING_SERVICE_AREAS.filter((a) => (t.areas as unknown[]).includes(a))
-            : [...POSTING_SERVICE_NEEDED],
-          more: t.more === true,
           replaces: typeof t.replaces === "string" ? t.replaces : null,
         }
       : null;
@@ -382,7 +325,6 @@ export async function serviceProfileFor(
 /** Pure: a failure of the service, or of the sign-in, as a reason the screen has words for. */
 export function reasonFor(error: unknown): PostingServiceReason {
   if (error instanceof PostingServiceLoginError) return error.reason;
-  if (error instanceof AccountHeldElsewhereError) return "refused";
   if (error instanceof PostingServiceError) {
     if (error.kind === "team") return "team";
     return error.kind === "refused" || error.kind === "not_found" ? "refused" : "later";
@@ -420,29 +362,6 @@ export async function postingServiceOpenFor(accountId: string): Promise<boolean>
   return postingServiceOpenToEveryone() || (await accountHasTestStore(accountId));
 }
 
-/** What a connection has of the four parts: its own row, else what it was opened for. */
-async function areasOf(row: ExecutionConnectionRow): Promise<Areas> {
-  const kept = await socialAccountOf(row.id);
-  if (kept) return storedAreas(kept.areas);
-  const opened = heldIds(row)?.areas ?? [];
-  return areasAfterSignIn({
-    asked: opened,
-    opened: opened.filter((a) => row.granted_scopes.some((s) => areaOfScope(s) === a)),
-    refused: [],
-  });
-}
-
-/** What areasFor needs to know of a business. */
-async function askingBusiness(
-  accountId: string,
-  profileId: string | null,
-): Promise<{ country: string | null; testStore: boolean }> {
-  return {
-    country: profileId === null ? null : await businessCountryIso(profileId),
-    testStore: await accountHasTestStore(accountId),
-  };
-}
-
 /** A sign-in was opened for this business, and when: what the daily look for leftovers goes by. */
 const STARTED = "posting_service_started:";
 
@@ -468,8 +387,6 @@ async function openSignIn(args: {
   confirmation: unknown;
   /** The Page is in a business portfolio at Meta: ask to see those Pages too. */
   portfolio?: boolean;
-  /** "Give more access": on a connection that works, for what it doesn't have yet. */
-  more?: boolean;
   origin: string;
   client?: PostingServiceClient;
   now?: Date;
@@ -487,22 +404,8 @@ async function openSignIn(args: {
     throw new PostingServiceLoginError("word");
   }
   const live = await activeExecutionConnection(accountId, provider);
-  const working = live !== null && live.status !== "paused";
-  const more = args.more === true && working;
-  if (working && !more) throw new PostingServiceLoginError("already_connected", 409);
-  // Nothing to add to: connect first.
-  if (args.more === true && live === null) throw new PostingServiceLoginError("start_here", 409);
-  const held = heldIds(live);
-  const who = await askingBusiness(accountId, args.profileId);
-  const widest = areasFor(platform, { ...who, more: true });
-  if (more && (held === null || moreAreas(platform, who, await areasOf(live)).length === 0)) {
+  if (live && live.status !== "paused")
     throw new PostingServiceLoginError("already_connected", 409);
-  }
-  // A connection that is signed in again is asked for what it had as well.
-  const firstAsked = areasFor(platform, { ...who, more });
-  const areas = POSTING_SERVICE_AREAS.filter(
-    (a) => firstAsked.includes(a) || (held?.areas.includes(a) === true && widest.includes(a)),
-  );
   if (await hasOwnSignIn(accountId, platform))
     throw new PostingServiceLoginError("own_sign_in", 409);
 
@@ -531,16 +434,13 @@ async function openSignIn(args: {
   const back = new URL(POSTING_SERVICE_CALLBACK_PATH, args.origin);
   back.searchParams.set(STATE_PARAM, state);
 
-  const portfolio =
-    platform === "facebook" &&
-    (args.portfolio === true || (more && held?.areas.includes(PORTFOLIO_AREA) === true));
-  const replaces = held?.account_id ?? null;
+  const portfolio = platform === "facebook" && args.portfolio === true;
+  const replaces = heldIds(live)?.account_id ?? null;
   const begin = (reconnect: string | null) =>
     client.connectionStart({
       platform,
       profile_id: serviceProfile,
       redirect_url: back.toString(),
-      areas,
       portfolio,
       reconnect_account_id: reconnect,
     });
@@ -552,8 +452,7 @@ async function openSignIn(args: {
       connection = await begin(replaces);
     } catch (error) {
       // The account it was is gone there: a new one is signed in instead.
-      // Never for more access: that is for this account or for none.
-      if (more || replaces === null || !(error instanceof PostingServiceError)) throw error;
+      if (replaces === null || !(error instanceof PostingServiceError)) throw error;
       if (error.kind !== "not_found" && error.kind !== "refused") throw error;
       connection = await begin(null);
     }
@@ -561,8 +460,6 @@ async function openSignIn(args: {
       connection_id: connection.id,
       profile_id: serviceProfile,
       portfolio,
-      areas,
-      more,
       replaces,
     };
     await db
@@ -580,46 +477,39 @@ async function openSignIn(args: {
     await db.delete(connectAttempts).where(eq(connectAttempts.id, row.id));
     throw new PostingServiceLoginError("later", 502);
   }
-  log("posting_service_start", accountId, { platform, outcome: "redirected", areas, more });
+  log("posting_service_start", accountId, { platform, outcome: "redirected" });
   return { url, nonce };
 }
 
 /* ── the return ────────────────────────────────────────────────────── */
 
-/**
- * Pure: opened for what this sign-in asked and nothing beyond it (the
- * portfolio's Pages only when asked). Posting and figures have to be there;
- * comments and messages may be missing.
- */
-export function areasMatch(
-  areas: readonly string[] | null,
-  asked: readonly ServiceArea[],
-  portfolio: boolean,
-): boolean {
+/** Pure: opened for posting and figures, and nothing else (the portfolio's Pages only when asked). */
+export function areasMatch(areas: readonly string[] | null, portfolio: boolean): boolean {
   // Null = the service asked Meta for everything it can: more than was agreed.
   if (areas === null) return false;
-  const allowed: readonly string[] = [...asked, ...(portfolio ? [PORTFOLIO_AREA] : [])];
+  const allowed: readonly string[] = [
+    ...POSTING_SERVICE_AREAS,
+    ...(portfolio ? [PORTFOLIO_AREA] : []),
+  ];
   return (
-    POSTING_SERVICE_NEEDED.every((a) => areas.includes(a)) &&
-    areas.every((a) => allowed.includes(a))
+    POSTING_SERVICE_AREAS.every((a) => areas.includes(a)) && areas.every((a) => allowed.includes(a))
   );
 }
 
-const refusedParts = (missing: string | null): string[] =>
-  (missing ?? "")
-    .toLowerCase()
-    .split(/[\s,]+/)
-    .filter((w) => w !== "");
-
 /** Pure: the service's list of what was refused names something posting needs. Comments, messages and ads aren't. */
 export function neededRefused(missing: string | null): boolean {
-  const refused = refusedParts(missing);
-  return POSTING_SERVICE_NEEDED.some((a) => refused.includes(a));
+  const refused = (missing ?? "").toLowerCase().split(/[\s,]+/);
+  return POSTING_SERVICE_AREAS.some((a) => refused.includes(a));
 }
 
-/** The lines the owner read: only those of the parts this sign-in asked for. */
-export function consentLines(platform: ServicePlatform, asked: readonly ServiceArea[]): string[] {
-  return linesForAreas(platform, asked).map((l) => l.why);
+/** The consent's own scope names, from the areas the sign-in was opened for. */
+function scopesOf(provider: PostingServiceProviderId): string[] {
+  const spec = EXECUTION_SCOPE_REGISTRY[provider];
+  return [...spec.write_scopes, ...spec.readback_scopes];
+}
+
+export function consentLines(platform: ServicePlatform): string[] {
+  return EXECUTION_SCOPE_REGISTRY[SERVICE_PROVIDER[platform]].consent.map((c) => c.why);
 }
 
 function consentHash(p: {
@@ -627,8 +517,6 @@ function consentHash(p: {
   connection_id: string;
   provider: string;
   cred: PostingServiceCredential;
-  asked: readonly ServiceArea[];
-  granted_scopes: readonly string[];
 }): string {
   return createHash("sha256")
     .update(
@@ -637,8 +525,8 @@ function consentHash(p: {
         account_id: p.account_id,
         connection_id: p.connection_id,
         provider: p.provider,
-        granted_scopes: [...p.granted_scopes].sort(),
-        consent_lines: consentLines(p.cred.platform, p.asked),
+        granted_scopes: scopesOf(SERVICE_PROVIDER[p.cred.platform]).sort(),
+        consent_lines: consentLines(p.cred.platform),
         typed_confirmation: CONSENT_WORD,
         service: p.cred.service,
         service_account_id: p.cred.account_id,
@@ -647,36 +535,6 @@ function consentHash(p: {
       }),
     )
     .digest("hex");
-}
-
-/** What is known of a sign-in at the service once it didn't end well here. */
-interface SignInSeen {
-  /** The accounts it ended on there; empty when it connected none, null when nobody said. */
-  ended: readonly string[] | null;
-  /** All that posting needs was given: whatever failed after that took nothing away. */
-  whole: boolean;
-}
-
-/**
- * Pure: "Give more access" that didn't work. Signing in again renews the
- * account's access at the service at once, also where ScaleX then refuses the
- * answer. So what there was surely works on (`kept`) only when that sign-in
- * connected nothing, or another account, or had all that posting needs.
- * Otherwise the platform is asked what is left.
- */
-function failedMore(
-  press: SpentPress | null,
-  seen: SignInSeen,
-  accountId: string | null,
-): Pick<Extract<PostingServiceOutcome, { kind: "failed" }>, "kept" | "look_again"> {
-  const replaces = press?.target?.more === true ? press.target.replaces : null;
-  if (press === null || replaces === null || (seen.ended === null && !seen.whole)) return {};
-  const kept = seen.whole || seen.ended?.includes(replaces) !== true;
-  return {
-    // Said to the business it is about, and to no other.
-    ...(press.account_id === accountId ? { kept } : {}),
-    ...(kept ? {} : { look_again: { account_id: press.account_id, platform: press.platform } }),
-  };
 }
 
 export async function completePostingServiceLogin(args: {
@@ -699,12 +557,11 @@ export async function completePostingServiceLogin(args: {
   const now = args.now ?? new Date();
   let platform: ServicePlatform | null = null;
   const press = { spent: null as SpentPress | null };
-  const seen: SignInSeen = { ended: null, whole: false };
   const done = (outcome: PostingServiceOutcome): PostingServiceOutcome => {
     log("posting_service_callback", args.accountId, {
       platform: outcome.platform,
       outcome: outcome.kind,
-      ...(outcome.kind === "failed" ? { reason: outcome.reason, kept: outcome.kept } : {}),
+      ...(outcome.kind === "failed" ? { reason: outcome.reason } : {}),
     });
     return outcome;
   };
@@ -724,7 +581,6 @@ export async function completePostingServiceLogin(args: {
     const accountId = args.accountId as string;
     // The address may say it was cancelled; only the service says it was connected.
     const read = await client.connectionRead(claimed.target.connection_id);
-    seen.ended = read.status === "connected" ? read.account_ids : [];
     if (read.status !== "connected") {
       const code = read.error_code ?? args.query.error;
       // TikTok turned the sign-in down without saying why: nobody cancelled, so "try again".
@@ -758,12 +614,8 @@ export async function completePostingServiceLogin(args: {
       platform,
       target: claimed.target,
       read,
-      missing: args.query.missing_permissions,
-      whole: () => {
-        seen.whole = true;
-      },
+      partly_refused: neededRefused(args.query.missing_permissions),
       client,
-      now,
     });
     await teamTroubleOver().catch((error: unknown) =>
       logFailure("posting_service_team_mark_failed", accountId, error),
@@ -776,17 +628,12 @@ export async function completePostingServiceLogin(args: {
     }
     // Refused here, but it may be signed in there. The daily job is behind this one.
     if (press.spent !== null && reason !== "later" && reason !== "team") {
-      seen.ended = (await removeSignedIn(press.spent, client)) ?? seen.ended;
+      await removeSignedIn(press.spent, client);
     }
     if (reason === "internal" || reason === "later") {
       logFailure("posting_service_callback_failed", args.accountId, error);
     }
-    return done({
-      kind: "failed",
-      platform,
-      reason,
-      ...failedMore(press.spent, seen, args.accountId),
-    });
+    return done({ kind: "failed", platform, reason });
   }
 }
 
@@ -797,12 +644,8 @@ async function consentToPostingService(args: {
   platform: ServicePlatform;
   target: Target;
   read: ServiceConnection;
-  /** The service's own list of what the platform said no to. */
-  missing: string | null;
-  /** Called once all that posting needs was found given. */
-  whole: () => void;
+  partly_refused: boolean;
   client: PostingServiceClient;
-  now: Date;
 }): Promise<{ connection: PublicExecutionConnection; proposed: number }> {
   const { accountId, platform, target, client } = args;
   const provider = SERVICE_PROVIDER[platform];
@@ -823,76 +666,38 @@ async function consentToPostingService(args: {
   if (!account || accounts.length !== 1 || args.read.account_ids.length !== 1) {
     throw new PostingServiceLoginError("refused");
   }
-  // More access is for the account that is connected: signed in to another, nothing changes.
-  if (target.more && account.id !== target.replaces) {
-    throw new PostingServiceLoginError("other_account");
-  }
-  if (neededRefused(args.missing) || !areasMatch(account.areas, target.areas, target.portfolio)) {
+  if (args.partly_refused || !areasMatch(account.areas, target.portfolio)) {
     throw new PostingServiceLoginError("permissions");
   }
   if (accountTrouble(account) !== null) throw new PostingServiceLoginError("refused");
-  args.whole();
   const cred = credentialOf(account, platform, target.profile_id);
   const before = await activeExecutionConnection(accountId, provider);
-  // The lines of what was asked, opened and not refused on the platform's own
-  // screen: the account's own list says only what was asked of it.
-  const refused = refusedParts(args.missing);
-  const granted_scopes = scopesForAreas(
-    platform,
-    target.areas.filter((a) => cred.areas.includes(a) && !refused.includes(a)),
-  );
-  // In the connection's own transaction: no consent on record means no access,
-  // and whatever worked before this sign-in works on.
-  const stored = async (tx: DbTx, row: ExecutionConnectionRow): Promise<void> => {
-    await saveSocialAccount(tx, {
-      connectionId: row.id,
-      accountId,
-      profileId: profile.id,
-      cred,
-      asked: target.areas,
-      refused,
-      now: args.now,
-    });
-    await tx.insert(decisionLog).values({
-      profile_id: profile.id,
-      actor: "owner",
-      kind: "consent",
-      ref_id: row.id,
-      payload_hash: consentHash({
-        account_id: accountId,
-        connection_id: row.id,
-        provider,
-        cred,
-        asked: target.areas,
-        granted_scopes,
-      }),
-      user_id: args.userId,
-    });
-  };
-  if (target.more) {
-    // Disconnected in the meantime: there is nothing to add to.
-    if (before === null) throw new PostingServiceLoginError("start_again");
-    if (before.status === "connected") {
-      const connection = await widenForExecution({
-        accountId,
-        provider,
-        connectionId: before.id,
-        secret: JSON.stringify(cred),
-        granted_scopes,
-        sameAccount: (secret) => parsePostingServiceCredential(secret).account_id === account.id,
-        stored,
-      });
-      log("execution_consent", accountId, { provider, connection_id: connection.id, more: true });
-      return { connection, proposed: 0 };
-    }
-  }
   const connection = await connectForExecution({
     accountId,
     provider,
     secret: JSON.stringify(cred),
-    verify: async () => ({ granted_scopes }),
-    stored,
+    // Proven above: the service names the account and what it was opened for.
+    verify: async () => ({ granted_scopes: scopesOf(provider) }),
   });
+  try {
+    await db.insert(decisionLog).values({
+      profile_id: profile.id,
+      actor: "owner",
+      kind: "consent",
+      ref_id: connection.id,
+      payload_hash: consentHash({
+        account_id: accountId,
+        connection_id: connection.id,
+        provider,
+        cred,
+      }),
+      user_id: args.userId,
+    });
+  } catch (error) {
+    // No consent on record means no access.
+    await disconnectExecution(accountId, connection.id);
+    throw error;
+  }
   log("execution_consent", accountId, { provider, connection_id: connection.id });
   if (target.replaces !== null && target.replaces !== account.id) {
     // On the retired row, so the daily job asks until the service confirms it.
@@ -962,14 +767,6 @@ async function removeUnheld(
   for (const id of ids) {
     if (held.has(id)) continue;
     try {
-      // Another business's connection stands on it: not this one's to take off.
-      const [other] = await db
-        .select({ id: socialAccounts.id })
-        .from(socialAccounts)
-        .where(
-          and(eq(socialAccounts.service_account_id, id), ne(socialAccounts.account_id, accountId)),
-        );
-      if (other) continue;
       // A key of its own each time: the same key again only answers with the earlier job.
       await client.accountRemove(id, `remove-${id}-${Date.now().toString(36)}`);
     } catch (error) {
@@ -981,20 +778,14 @@ async function removeUnheld(
 /**
  * A return that connected nothing: what it signed in at the service, in this
  * business's own profile, is taken off it again. Never throws; what is missed
- * here the daily job removes (removeLeftovers). Answers the accounts that
- * sign-in ended on, one that stays in use included; null when nobody said.
+ * here the daily job removes (removeLeftovers).
  */
-async function removeSignedIn(
-  press: SpentPress,
-  client: PostingServiceClient,
-): Promise<readonly string[] | null> {
+async function removeSignedIn(press: SpentPress, client: PostingServiceClient): Promise<void> {
   const { account_id, platform, target } = press;
-  if (target === null) return null;
-  let ended: readonly string[] | null = null;
+  if (target === null) return;
   try {
     const read = await client.connectionRead(target.connection_id);
-    ended = read.status === "connected" ? read.account_ids : [];
-    if (ended.length === 0) return ended;
+    if (read.status !== "connected" || read.account_ids.length === 0) return;
     const mine = (await client.accounts(target.profile_id, platform)).filter(
       (a) => a.profile_id === target.profile_id && read.account_ids.includes(a.id),
     );
@@ -1006,7 +797,6 @@ async function removeSignedIn(
   } catch (error) {
     logFailure("posting_service_remove_failed", account_id, error);
   }
-  return ended;
 }
 
 /** On the disconnected row's cursor until the service says the account is gone. */
@@ -1064,8 +854,6 @@ export async function disconnectPostingService(args: {
     // calls. A run cut off there still leaves the daily job what to remove.
     if (held !== null) await noteRemoval(row.id, held.account_id);
     const connection = await disconnectExecution(args.accountId, row.id);
-    // From here on nothing that comes in for that account is this business's.
-    await dropSocialAccount(row.id);
     // A post still waiting there would go out on a consent that has ended.
     try {
       const { takeBackOnDisconnect } = await import("../content/posting-service-publish");
@@ -1238,28 +1026,6 @@ export interface PostingCard {
   /** When its posts' figures were last read, and whether the newest read failed. */
   last_read?: string | null;
   last_read_failed?: boolean;
-  /**
-   * TASKS-TEDI 189: what the business gave of posting, figures, comments and
-   * messages. Null when nothing is connected through the service.
-   */
-  areas?: Areas | null;
-  /** When the platform's own answer to that was last read; null until then, when `areas` is only what was asked and not refused. */
-  areas_read_at?: string | null;
-  /** When the account itself was last read: its own posts, followers and figures. */
-  last_read_at?: string | null;
-  /**
-   * "Give more access": what a new sign-in could add, and the lines it asks
-   * for. Null when there is nothing to add or none can be made now. The form
-   * posts `more` beside the platform and the word.
-   */
-  more?: { areas: ServiceArea[]; consent: { scope: string; why: string }[] } | null;
-  /**
-   * TASKS-TEDI 191: every part ScaleX can ask this business for there today, the
-   * measure of "Highest access given". Empty while nobody can sign in here.
-   */
-  can_ask?: ServiceArea[];
-  /** How far it is read and how answers go out; null when nothing is connected through the service. */
-  reading?: AccountReading | null;
   /** Why it asks for a new sign-in, in English, or null. */
   trouble: string | null;
   /** What to do next. "none" also when the business's own sign-in posts there. */
@@ -1267,18 +1033,10 @@ export interface PostingCard {
   /** Whether ScaleX can ask for a post made this way to be taken down. */
   can_take_down: boolean;
   /** Beside the business's own sign-in: what disconnecting this one would end. */
-  leftover?: {
-    waiting: number;
-    can_come_down: number;
-    /** What people write there that is still read through it; null when none is. */
-    reads: "comments" | "messages" | "both" | null;
-  } | null;
+  leftover?: { waiting: number; can_come_down: number } | null;
   /** Why posts approved for it aren't sent today, in the reader's words; null when they go out. */
   held?: string | null;
-  /**
-   * The permission, line by line, from the consent registry: what a sign-in
-   * asks for now, or what was given to the connection that works.
-   */
+  /** The permission asked for, line by line, from the consent registry. */
   consent: { scope: string; why: string }[];
 }
 
@@ -1308,7 +1066,6 @@ export async function postingServiceView(
     if (held.every((row) => row === null)) return null;
   }
   const cards: PostingCard[] = [];
-  const who = await askingBusiness(accountId, reader?.profileId ?? null);
   for (const platform of SERVICE_PLATFORMS) {
     const provider = SERVICE_PROVIDER[platform];
     const row = await activeExecutionConnection(accountId, provider);
@@ -1326,16 +1083,6 @@ export async function postingServiceView(
           : paused
             ? "sign_in_again"
             : "connected";
-    const kept = row === null ? null : await socialAccountOf(row.id);
-    const areas = row === null ? null : await areasOf(row);
-    const working = state === "connected" && !own && areas !== null;
-    const gain = working && usable ? moreAreas(platform, who, areas) : [];
-    const asked = [
-      ...areasFor(platform, { ...who, more: false }),
-      // Signed in again, it is asked for what it had as well.
-      ...areasFor(platform, { ...who, more: true }).filter((a) => held?.areas.includes(a)),
-    ];
-    const moreAsked = areasFor(platform, { ...who, more: true });
     cards.push({
       platform,
       name: CARD_NAME[platform],
@@ -1350,12 +1097,6 @@ export async function postingServiceView(
       connection_id: row?.id ?? null,
       connected_at: row?.created_at ?? null,
       ...(row === null ? NO_READBACK : await readOf(row.id)),
-      areas,
-      areas_read_at: kept?.areas_read_at ?? null,
-      last_read_at: kept?.last_read_at ?? null,
-      more: gain.length > 0 ? { areas: gain, consent: linesForAreas(platform, moreAsked) } : null,
-      can_ask: usable ? moreAsked : [],
-      reading: kept !== null && working ? await readingFor(kept) : null,
       // Where a new sign-in can't be made, none is asked for.
       trouble: state === "sign_in_again" && row !== null ? row.last_error : null,
       next:
@@ -1365,40 +1106,18 @@ export async function postingServiceView(
             ? "sign_in"
             : "none",
       can_take_down: EXECUTION_SCOPE_REGISTRY[provider].operations.every((o) => o.reversible),
-      leftover:
-        own && row !== null
-          ? {
-              ...(await leftoverPosts(accountId, platform)),
-              // The hourly check goes by the connection, not by where posts go.
-              reads:
-                areas === null || paused || postingServiceEnv() === null
-                  ? null
-                  : writtenRead(areas),
-            }
-          : null,
+      leftover: own && row !== null ? await leftoverPosts(accountId, platform) : null,
       held:
         reader && state === "connected" && !own
           ? await heldWords(accountId, provider, reader)
           : null,
-      consent: linesForAreas(
-        platform,
-        working ? POSTING_SERVICE_AREAS.filter((a) => areas[a] === "granted") : asked,
-      ),
+      consent: EXECUTION_SCOPE_REGISTRY[provider].consent.map((c) => ({
+        scope: c.scope,
+        why: c.why,
+      })),
     });
   }
   return { cards, confirm_word: CONSENT_WORD };
-}
-
-/** Pure: what of people's own words the given parts let ScaleX read. */
-function writtenRead(areas: Areas): "comments" | "messages" | "both" | null {
-  const comments = areas.comments === "granted";
-  const messages = areas.messaging === "granted";
-  return comments && messages ? "both" : comments ? "comments" : messages ? "messages" : null;
-}
-
-async function readingFor(kept: SocialAccountRow): Promise<AccountReading> {
-  const { accountReading } = await import("../social/reading");
-  return accountReading(kept);
 }
 
 const readOf = async (id: string) => (await lastReadbacks([id])).get(id) ?? NO_READBACK;

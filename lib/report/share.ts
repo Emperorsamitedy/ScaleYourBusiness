@@ -33,10 +33,7 @@ import { and, desc, eq, isNull, sql } from "drizzle-orm";
 import { db } from "../../db";
 import { decisionLog, diagnosisReports, reportShares } from "../../db/schema";
 import { secretMatches } from "../core/secret-compare";
-import { ownWordsIn } from "../core/enum-value";
-import { bareOther, besideWhich } from "../core/own-words";
-import type { EntityNames, FactHistory } from "../profile/factsheet";
-import { displayValue, entityNamesOf } from "../profile/factsheet";
+import type { FactHistory } from "../profile/factsheet";
 import { reportForProfile } from "./service";
 import type { ReportView } from "./service";
 
@@ -365,69 +362,6 @@ export interface SharedReport {
   shared_at: string;
 }
 
-/**
- * Pure: whether a fact is the owner's own writing and not an option they
- * picked. It can hold a partner's trouble or a supplier's phone number, and was
- * written for ScaleX, so a shared link leaves it out and says so. What it is
- * nearest to isn't put in its place either: that isn't what they said.
- */
-const inOwnWords = (key: string, f: { in_words?: true; choice?: unknown }): boolean =>
-  f.in_words === true || f.choice !== undefined || besideWhich(key) !== null;
-
-/** Pure: what a list still says without the owner's own words: the options they picked; null when none. */
-function picksOf(choice: unknown, names: EntityNames): string | null {
-  if (!Array.isArray(choice)) return null;
-  const picked = choice.filter((v) => ownWordsIn(v) === null && !bareOther(v));
-  return picked.length > 0 ? displayValue(picked, names) : null;
-}
-
-/** Every string in a value with `change` made to it, however deep. */
-function eachString<T>(value: T, change: (s: string) => string): T {
-  if (typeof value === "string") return change(value) as T;
-  if (Array.isArray(value)) return value.map((v: unknown) => eachString(v, change)) as T;
-  if (typeof value !== "object" || value === null) return value;
-  return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, eachString(v, change)])) as T;
-}
-
-/**
- * Pure: the figures with every cost by its name alone. Their working quotes
- * what the owner wrote for how often ("Insurance (“twice a year”): …"), and a
- * cost with no name of its own is called by their words for its kind (`kinds`).
- * The words for how often (`often`) are looked for whole: what they wrote can
- * hold quotation marks of its own, and then the first closing one isn't the end.
- * The kinds go first, for the same reason: what is taken out between quotation
- * marks would leave the rest of a kind that holds some. Longest first, so a kind
- * inside another leaves none of it.
- */
-function withoutOwnWords<T extends ReportView["unit_economics"]>(
-  economics: T,
-  kinds: readonly string[],
-  often: readonly string[],
-): T {
-  const literal = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const longest = (all: readonly string[]) =>
-    [...new Set(all)].filter((w) => w !== "").sort((x, y) => y.length - x.length);
-  const names = longest(kinds).map(
-    (k) => new RegExp(`(?<![\\p{L}\\p{N}])${literal(k)}(?![\\p{L}\\p{N}])`, "gu"),
-  );
-  const named = (s: string) => names.reduce((text, name) => text.replace(name, "a cost"), s);
-  const quoted = (economics.costs_per_sale_uncounted ?? [])
-    .flatMap((c) => c.words ?? [])
-    .concat(often);
-  // How often can name a kind too: by now it reads "a cost" there.
-  const said = longest(quoted.map(named)).map(literal).concat("[^”]*").join("|");
-  const inBrackets = new RegExp(` \\(“(?:${said})”\\)`, "g");
-  const alone = new RegExp(`“(?:${said})”`, "g");
-  const clean = eachString(economics, (s) =>
-    named(s).replace(inBrackets, "").replace(alone, "a cost"),
-  );
-  const uncounted = economics.costs_per_sale_uncounted?.map(({ words: _words, ...c }) => {
-    void _words;
-    return { ...c, name: c.name !== null && kinds.includes(c.name) ? null : c.name };
-  });
-  return uncounted ? { ...clean, costs_per_sale_uncounted: uncounted } : clean;
-}
-
 /** Every string in a value, however deep — what the report itself refers to. */
 function stringsIn(value: unknown, out: Set<string>): void {
   if (typeof value === "string") out.add(value);
@@ -441,9 +375,7 @@ function stringsIn(value: unknown, out: Set<string>): void {
  * Pure: the owner's report as a reader may see it. Only facts the report
  * cites (findings' evidence, the economics' inputs, the assumptions) and
  * never a personal one; history only for those facts and only up to the
- * moment the link was made. What the owner wrote in their own words is kept
- * from the facts and the figures' working. The summary, the findings and the
- * recommendations are the report's own sentences and go as they were written.
+ * moment the link was made.
  */
 export function sharedView(report: ReportView, sharedAt: string): SharedReport {
   const cited = new Set<string>();
@@ -468,54 +400,25 @@ export function sharedView(report: ReportView, sharedAt: string): SharedReport {
   }
   const visible = (key: string) => cited.has(key) && !isPersonalKey(key);
 
-  const names = entityNamesOf(
-    Object.entries(report.fact_map).filter(([key]) => !isPersonalKey(key)),
-  );
   const factMap: ReportView["fact_map"] = {};
   for (const [key, fact] of Object.entries(report.fact_map)) {
-    if (!visible(key)) continue;
-    if (!inOwnWords(key, fact)) {
-      factMap[key] = fact;
-      continue;
-    }
-    // The fact is in the report, so its line stays and says what is kept back.
-    const { choice, in_words: _inWords, ...rest } = fact;
-    void _inWords;
-    const value = picksOf(choice, names);
-    factMap[key] = { ...rest, value, source_detail: null, note: null, withheld: true };
+    // Words written for the owner's own list can hold a supplier's phone number or prices.
+    if (visible(key) && !fact.in_words) factMap[key] = fact;
   }
   const cutoff = new Date(sharedAt).getTime();
   const history: FactHistory = {};
   for (const [key, lines] of Object.entries(report.history)) {
     if (!visible(key)) continue;
-    const kept = lines
-      .filter((h) => new Date(h.superseded_at).getTime() <= cutoff)
-      .flatMap((h) => {
-        if (!inOwnWords(key, h)) return [h];
-        const { choice, in_words: _inWords, ...rest } = h;
-        void _inWords;
-        const value = picksOf(choice, names);
-        return value === null ? [] : [{ ...rest, value, source_detail: null, note: null }];
-      });
+    const kept = lines.filter((h) => !h.in_words && new Date(h.superseded_at).getTime() <= cutoff);
     if (kept.length > 0) history[key] = kept;
   }
-
-  // What they wrote of a cost, now or before.
-  const ofCosts = (field: RegExp): string[] =>
-    [...Object.entries(report.fact_map), ...Object.entries(report.history)].flatMap(
-      ([key, held]) =>
-        field.test(key) ? [held].flat().flatMap((f) => ownWordsIn(f.choice)?.trim() ?? []) : [],
-    );
-  // A cost with no name is called by its kind.
-  const kinds = ofCosts(/^costs\..+\.category$/);
-  const often = ofCosts(/^costs\..+\.cadence$/);
 
   return {
     id: report.id,
     generated_at: report.generated_at,
     summary: report.summary,
     completeness: report.completeness,
-    unit_economics: withoutOwnWords(report.unit_economics, kinds, often),
+    unit_economics: report.unit_economics,
     findings: report.findings,
     recommendations: report.recommendations.map((r) => {
       const { status: _status, rejection_reason: _reason, ...rest } = r;
@@ -531,7 +434,7 @@ export function sharedView(report: ReportView, sharedAt: string): SharedReport {
       ? {
           id: "",
           generated_at: report.prior.generated_at,
-          unit_economics: withoutOwnWords(report.prior.unit_economics, kinds, often),
+          unit_economics: report.prior.unit_economics,
         }
       : null,
     shared_at: sharedAt,
