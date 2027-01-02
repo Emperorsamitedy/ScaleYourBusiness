@@ -2,12 +2,13 @@
 // business's customers read.
 
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "../i18n/locales";
+import type { AppLocale } from "../i18n/locales";
+import { ALL_LOCALES } from "../i18n/locales";
 import { replyDisclosure } from "./disclosure";
 import { textToSend } from "./replies";
 
 /** "Automatic" in each language: the word that says a machine wrote it. */
-const AUTOMATIC: Record<(typeof LOCALES)[number], string> = {
+const AUTOMATIC: Record<AppLocale, string> = {
   en: "automated assistant",
   "es-ES": "asistente automático",
   "de-DE": "automatischen Assistenten",
@@ -18,17 +19,17 @@ const AUTOMATIC: Record<(typeof LOCALES)[number], string> = {
 };
 
 describe("the reply's disclosure", () => {
-  it("says an assistant drafted it and names the business, in each of the seven languages", () => {
-    const lines = LOCALES.map((l) => replyDisclosure("Fernhill", l));
-    expect(new Set(lines).size).toBe(LOCALES.length);
-    for (const [i, l] of LOCALES.entries()) {
+  it("says an assistant drafted it and names the business, in each language, the parked ones included", () => {
+    const lines = ALL_LOCALES.map((l) => replyDisclosure("Fernhill", l));
+    expect(new Set(lines).size).toBe(ALL_LOCALES.length);
+    for (const [i, l] of ALL_LOCALES.entries()) {
       expect(lines[i], l).toContain(AUTOMATIC[l]);
       expect(lines[i], l).toContain("Fernhill");
     }
   });
 
   it("ends every drafted reply, and is not on one the owner wrote", () => {
-    for (const l of LOCALES) {
+    for (const l of ALL_LOCALES) {
       expect(textToSend("Text.", true, "Fernhill", l), l).toBe(
         `Text.\n\n--\n${replyDisclosure("Fernhill", l)}`,
       );

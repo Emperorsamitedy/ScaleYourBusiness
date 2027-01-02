@@ -301,26 +301,26 @@ describe("L-5 — the report is written in its generator's language, and says so
       profileId,
       findingsLlm: (a) => (systems.push(a.system), findingsLlm(a)),
       recommendationsLlm: (a) => (systems.push(a.system), recommendationsLlm(a)),
-      locale: "de-DE",
+      locale: "hu-HU",
     });
     expect(fresh).toBe(true);
     expect(systems).toHaveLength(2);
     for (const s of systems) {
-      expect(s.endsWith(ownerLanguageLine("de-DE"))).toBe(true);
-      expect(s).toContain('in German, addressing them formally, as "Sie"');
+      expect(s.endsWith(ownerLanguageLine("hu-HU"))).toBe(true);
+      expect(s).toContain('in Hungarian, addressing them formally, as "Ön"');
     }
-    expect(report.language).toBe("de-DE");
-    expect((await latestReport(profileId))?.language).toBe("de-DE");
-    // A reader in Chinese asking again gets the German report, nothing spent.
+    expect(report.language).toBe("hu-HU");
+    expect((await latestReport(profileId))?.language).toBe("hu-HU");
+    // A reader in English asking again gets the Hungarian report, nothing spent.
     const again = await generateReport({
       accountId,
       profileId,
       findingsLlm,
       recommendationsLlm,
-      locale: "zh-Hans",
+      locale: "en",
     });
     expect(again.fresh).toBe(false);
-    expect(again.report.language).toBe("de-DE");
+    expect(again.report.language).toBe("hu-HU");
   });
 });
 
