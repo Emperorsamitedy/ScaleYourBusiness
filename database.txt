@@ -1,0 +1,28 @@
+live: 188a080 The fact sheet shows your own limits in your words, not "other" (TASKS-TEDI 183-187)
+db/migrations/0150_social_accounts.sql
+vocabularies: {"vocabularies":61,"entries":471}
+bank: {"bank_version":"1.17.0","questions":172,"vocabularies":61,"entity_schemas":8,"overlays":["hu-HU"]}
+Sign in as demo-viewer@syb.test — Fernhill's viewer: reads everything, presses stop, approves nothing:
+  https://scalex.test/api/auth/redeem?token=-atXr_apOkESziqbXqaxpIof1ujJKtzsaAWsTdjrsSo
+A fresh link any time: npm run db:seed-demo -- --link
+rows in 0150's tables: account 1, thread 1, message 1, ticket 0
+whatsapp_optins 0 d41d8cd98f00b204e9800998ecf8427e
+migrations 147
+rows in all 47889
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!27a28,33
+> clip_files 0 d41d8cd98f00b204e9800998ecf8427e
+> clip_finishes 0 d41d8cd98f00b204e9800998ecf8427e
+> clip_projects 0 d41d8cd98f00b204e9800998ecf8427e
+> clip_removals 0 d41d8cd98f00b204e9800998ecf8427e
+> clip_store_months 0 d41d8cd98f00b204e9800998ecf8427e
+> clip_versions 0 d41d8cd98f00b204e9800998ecf8427e
+172c178
+< migrations 147
+---
+> migrations 148
+[⣷] applying migrations...[2K[1G[✓] migrations applied successfully!whatsapp_optins 10 columns 2 indexes 2 fks
+
+No schema changes, nothing to migrate 😴
+item f4709b32-b894-4853-98c4-594675a88eb6

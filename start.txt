@@ -1,0 +1,14 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3000
+- Network:       http://10.1.0.211:3000
+✓ Ready in 175ms
+✓ Running next.config.ts took 104ms
+{"event":"account_switched","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","from":"546bcbf2-8705-47ea-a992-3ab8df39587c"}
+{"event":"clip_read","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","file_id":"49be30d6-1d11-4921-9534-b4d21f642583","kind":"image","status":"ready","tries":1,"bytes_in":24062,"bytes_out":61450,"duration_ms":124}
+{"event":"clip_read","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","file_id":"041f7b04-10fb-4d94-8d91-0cdcdb789522","kind":"audio","status":"ready","tries":1,"bytes_in":96565,"bytes_out":208585,"duration_ms":903}
+{"event":"clip_read","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","file_id":"4c2c921a-7356-4fca-a021-7d4ed57e9258","kind":"video","status":"ready","tries":1,"bytes_in":11810401,"bytes_out":8218324,"duration_ms":2583}
+{"event":"clip_read","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","file_id":"b54176cf-a9a8-494b-b764-6efeeaa23fb5","kind":"video","status":"ready","tries":1,"bytes_in":139359220,"bytes_out":43331831,"duration_ms":16022}
+{"event":"clip_read","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","account_id":"ded9ab8a-2c90-4e45-9d32-a7472195cf02","file_id":"4f2c4f81-d270-44c0-863c-de2b08ce5ff0","kind":"video","status":"ready","tries":1,"bytes_in":290216,"bytes_out":356077,"duration_ms":1685}
+{"event":"content_media_attached","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","item_id":"2773d2d2-354b-4e0f-9d9a-a22793274532","store":"vercel_blob","content_type":"video/mp4","bytes":3916578}
+{"event":"content_media_placed","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","item_id":"2773d2d2-354b-4e0f-9d9a-a22793274532","source_item_id":"f4709b32-b894-4853-98c4-594675a88eb6","origin":"footage","created":true}
+{"event":"clip_finish_placed","profile_id":"7d4aecf6-4037-4361-a9fe-45f1c6649806","project_id":"0ad50822-4e8f-43fb-98ae-eb1283526b5f","item_id":"2773d2d2-354b-4e0f-9d9a-a22793274532","new_draft":false,"ai":false,"seconds":5.4,"bytes":3926308,"duration_ms":478}
