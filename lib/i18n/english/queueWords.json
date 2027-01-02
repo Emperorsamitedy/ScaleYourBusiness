@@ -74,6 +74,8 @@
       "condition": "a return of {even} on ad spend, at a {margin}% margin",
       "conditionNotKnown": "not known until your margin is on record",
       "saleCosts": "The {margin}% is your {before}% margin less the {costs}% that card fees, packing and delivery take of a sale.",
+      "uncounted": "A cost of each sale isn't counted yet, so the real margin is lower.",
+      "uncountedNamed": "Not counted yet: {names}. Each sale costs more than this, so the real margin is lower.",
       "tiktokPublic": "Everyone can see it on TikTok"
     },
     "duration": { "s": "{s} s", "ms": "{m} m {ss} s", "hm": "{h} h {mm} m", "dh": "{d} d {h} h" },

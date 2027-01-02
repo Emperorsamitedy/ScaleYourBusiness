@@ -22,10 +22,12 @@ import { fieldId } from "../core/ids";
 import { isConfirmed } from "../core/source-ref";
 import { isoDateTime } from "../core/iso";
 import { ownWordsIn } from "../core/enum-value";
+import { answerWithWords, ownWordsListed, saidBeside } from "../core/own-words";
 import type { Money } from "../core/money";
 import { toDecimalString } from "../core/money";
 import type { InputSpec } from "../interviewer/harness/answers";
 import { coerceParsedValue } from "../parser/coerce";
+import type { NearestRead } from "../parser/read-typed";
 import { writeField } from "../profile/field-store";
 import { marginFact } from "../profile/fill-rows";
 import { MARGIN_AMOUNT_FIELD, MARGIN_FIELD, marginPercent } from "../profile/margin";
@@ -46,21 +48,23 @@ import {
 import type { EntityFieldSpec } from "./entities";
 import { fieldsAsAsked, loadEntityFields, setOfferKind, writeEntityRows } from "./entities";
 import { noteNotSure } from "./look-up/store";
+import { nearestSent, settleBeside } from "./nearest";
 import { ENTITY_KEY } from "./record-view";
 import type { RecordsView } from "./service";
 import {
   IntakeError,
-  alsoSaid,
   suggestedNote,
   followCountry,
   getIntakeState,
   loadRecords,
+  nearestTold,
   optionsFor,
   reportingCurrency,
   rowLists,
   settle,
   takeRowsOff,
   toIntakeQuestion,
+  whereItGoes,
   wordsForList,
 } from "./service";
 import type { AnswerAction, ChangeCard, IntakeState, Shown, StoredRow } from "./types";
@@ -139,7 +143,11 @@ interface Opened {
 }
 
 /** The question, or the row, a fact opens; refused for one the owner didn't give. */
-async function open(profileId: string, key: string, locale: AppLocale): Promise<Opened> {
+export async function openAnswer(
+  profileId: string,
+  key: string,
+  locale: AppLocale,
+): Promise<Opened> {
   const words = await loadBankWords(locale);
   const [applicable, view, currency] = await Promise.all([
     applicableQuestions(profileId),
@@ -202,8 +210,9 @@ async function open(profileId: string, key: string, locale: AppLocale): Promise<
 function cellNow(o: Opened, id: string, field: string): { status: FieldStatus; value: unknown } {
   const at = o.view.byKey.get(`${o.list!.prefix}.${id}.${field}`);
   if (at && at.status !== "unasked") return { status: at.status, value: at.value };
+  // One filed without knowing its kind, or taken back, shows none (./offer-kind).
   const kind =
-    o.list!.prefix === "offers" && field === "kind"
+    o.list!.prefix === "offers" && field === "kind" && at === undefined
       ? o.view.entities.find((e) => e.id === id)?.kind
       : null;
   return kind
@@ -226,7 +235,7 @@ export async function openChange(
   key: string,
   locale: AppLocale = "en",
 ): Promise<ChangeCard> {
-  const o = await open(profileId, key, locale);
+  const o = await openAnswer(profileId, key, locale);
   const { question: q, view, list } = o;
   const question = await toIntakeQuestion(
     profileId,
@@ -248,7 +257,7 @@ export async function openChange(
       now: holds(current.status)
         ? {
             kind: "value",
-            wire: wireOf(o.spec.type, current.value),
+            wire: wireOf(o.spec.type, answerWithWords(key, view.byKey)),
             estimate: wasEstimate(o, key),
           }
         : current.status === "unknown"
@@ -314,28 +323,40 @@ const backTo = (accountId: string, profileId: string, from: ChangeFrom): Promise
 export async function changeAnswer(
   accountId: string,
   profileId: string,
-  key: string,
+  opened: string,
   action: AnswerAction,
   from: ChangeFrom = {},
 ): Promise<IntakeState> {
-  const o = await open(profileId, key, from.locale ?? "en");
+  const o = await openAnswer(profileId, opened, from.locale ?? "en");
   const { question, spec, list } = o;
   if (action.kind === "skip" || action.kind === "reopen" || action.kind === "look_up" || o.row) {
-    throw gone(key);
+    throw gone(opened);
   }
   const rows = list?.ids ?? [];
   if (rows.length > 0 && (action.kind !== "none" || !rowsComeOff(question.writes_to))) {
-    throw gone(key);
+    throw gone(opened);
   }
   const options = await optionsFor(profileId, spec, o.words, question.id);
-  const now = o.view.byKey.get(key)!;
-  const next = settle(spec, action, options, o.currency, now.status, suggestedNote(spec, action));
+  const now = o.view.byKey.get(opened)!;
+  const said = settle(
+    spec,
+    action,
+    options,
+    o.currency,
+    now.status,
+    suggestedNote(spec, action),
+    ownWordsListed(answerWithWords(opened, o.view.byKey)),
+  );
+  const { question: into, settled: next } = whereItGoes(question, said, o.applicable, o.view);
+  const key = into.writes_to;
   // "Not sure" chosen once more is a choice of its own, and counted (lib/intake/look-up).
   const notSure = next.status === "unknown";
   const same =
     !notSure &&
     next.status === now.status &&
     isDeepStrictEqual(next.value, now.value) &&
+    // Said again with other words beside it, it says something new; with none, what was said stays.
+    [null, saidBeside(now.note).said].includes(saidBeside(next.note).said) &&
     (next.basis === "estimate") === wasEstimate(o, key);
   if (!same) {
     notNewer(o, [key], from.shown);
@@ -349,15 +370,34 @@ export async function changeAnswer(
     // Rows an earlier answer named go too: none of them comes back when this one changes.
     if (rowsComeOff(key))
       await takeRowsOff(profileId, o.view, key, rowsOfList(key, o.view.entities));
-    await alsoSaid(profileId, question, next, now.value);
     if (key === "legal.country" && next.status === "answered") {
       await followCountry(accountId, next.value, o.currency);
     }
   }
+  // The same words sent once more can still bring what they are nearest to.
+  const choice = into.input as InputSpec;
+  const offered =
+    into === question ? options : await optionsFor(profileId, choice, o.words, into.id);
+  await settleBeside({
+    profileId,
+    key,
+    spec: choice,
+    offered: offered.map((x) => x.code),
+    value: next.value,
+    sent: await nearestTold(profileId, choice, action),
+  });
   return backTo(accountId, profileId, from);
 }
 
-type CellWrite = { id: string; field: string; status: FieldStatus; value: unknown; est: boolean };
+type CellWrite = {
+  id: string;
+  field: string;
+  status: FieldStatus;
+  value: unknown;
+  est: boolean;
+  /** What its own words were read as nearest to. */
+  nearest: NearestRead | null;
+};
 
 /** One sent cell against what is on file; null when it says the same. */
 function cellChange(
@@ -381,13 +421,14 @@ function cellChange(
     if (first) {
       throw new IntakeError(`${key} names the row`, 422, "needs_answer", { field: field.prompt });
     }
-    next = { id, field: key, status: gap, value: null, est: false };
+    next = { id, field: key, status: gap, value: null, est: false, nearest: null };
   } else {
     const c = coerceParsedValue(
       field.input,
       wire,
       field.options.map((x) => x.code),
       o.currency,
+      ownWordsListed(answerWithWords(at, o.view.byKey)),
     );
     if (!c.ok) {
       throw new IntakeError(`${field.prompt}: ${c.reason}`, 422, c.code, {
@@ -404,6 +445,7 @@ function cellChange(
       status: unsure ? "unknown" : "answered",
       value: unsure ? null : c.value,
       est: !unsure && basisOfAnswer(c.value, estimate) === "estimate",
+      nearest: nearestSent(wire),
     };
   }
   if (
@@ -441,7 +483,7 @@ export async function changeRows(
   from: ChangeFrom = {},
   sent?: unknown,
 ): Promise<IntakeState> {
-  const o = await open(profileId, key, from.locale ?? "en");
+  const o = await openAnswer(profileId, key, from.locale ?? "en");
   const { question, list } = o;
   if (!list || (o.row && sent !== undefined)) throw gone(key);
   const had = o.row ? null : inWordsOf(o.view.byKey.get(key)?.value);
@@ -525,6 +567,15 @@ export async function changeRows(
       value: w.value,
       confidence: ownerConfidence(w.status, basis),
       note: noted(basisNote(basis)),
+    });
+    const field = list.fields.find((f) => f.key === w.field)!;
+    await settleBeside({
+      profileId,
+      key: `${list.prefix}.${w.id}.${w.field}`,
+      spec: field.input,
+      offered: field.options.map((x) => x.code),
+      value: w.value,
+      sent: w.nearest,
     });
     if (list.prefix === "offers" && w.field === "kind" && w.status === "answered") {
       await setOfferKind(w.id, codesIn(w.value)[0] ?? "");

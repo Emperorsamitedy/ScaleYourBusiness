@@ -98,6 +98,8 @@ export interface PriceItemRaw {
   name: string;
   /** Where a product with no name yet gets one; absent once it has it. */
   name_href?: string;
+  /** What they wrote for whether they sell it now, when nobody has placed it on the list. */
+  sold_words?: string;
   /** The item's currency: its price's. */
   currency: string;
   price: MoneyFact | null;
@@ -109,13 +111,27 @@ export interface PriceItemRaw {
   asks: Asks;
 }
 
+/** The owner's own words for the kind of business; `placed` once they said which one on the list it is. */
+export interface OwnKind {
+  words: string;
+  placed: boolean;
+}
+
 export interface PricingInputs {
   as_of: string;
   currency: string;
   archetype: ArchetypeKey;
+  /** What they wrote for the kind of business, when it isn't an option of the list. */
+  own_kind?: OwnKind | null;
   items: PriceItemRaw[];
   /** Per-order costs the owner told me about (cost items charged per order), shown, not counted. */
-  per_order_costs: { label: string; amount_minor: number; currency: string }[];
+  per_order_costs: {
+    label: string;
+    amount_minor: number;
+    currency: string;
+    /** What they wrote for how often, when it can't be read: it may be per order, and isn't counted. */
+    words?: string;
+  }[];
 }
 
 /* ── the words ── */
@@ -404,7 +420,11 @@ function responseInput(
   archetype: ArchetypeKey,
   item: PriceItemRaw,
   { t, L }: W,
+  own: OwnKind | null,
 ): PriceInput {
+  let why = t(`band.${archetype}`);
+  if (own !== null && archetype === "default") why = t("bandOwn", { words: own.words });
+  else if (own?.placed) why = t("bandPlaced", { why, words: own.words });
   return {
     key: "response",
     ...labelled(t, "response"),
@@ -415,7 +435,7 @@ function responseInput(
       low: bandPct(band.low, L),
       high: bandPct(band.high, L),
       kind: item.kind,
-      why: t(`band.${archetype}`),
+      why,
     }),
     needs: null,
   };
@@ -659,6 +679,7 @@ export function simulatePrice(
   change: PriceChange,
   archetype: ArchetypeKey,
   w: SimText = englishSimText(),
+  own: OwnKind | null = null,
 ): PriceResult {
   const words = wordsOf(w);
   const { t, L } = words;
@@ -685,7 +706,7 @@ export function simulatePrice(
   ];
   const cap = capacityInput(item, words);
   if (cap) inputs.push(cap);
-  inputs.push(responseInput(band, archetype, item, words));
+  inputs.push(responseInput(band, archetype, item, words, own));
 
   const needs = (keys: PriceInput["key"][]) =>
     inputs
@@ -826,6 +847,7 @@ export function comparePrices(
   changes: readonly PriceChange[],
   archetype: ArchetypeKey,
   w: SimText = englishSimText(),
+  own: OwnKind | null = null,
 ): PriceComparison {
   if (changes.length > PRICING.max_changes) {
     throw new SimulateError(
@@ -849,7 +871,7 @@ export function comparePrices(
     const next = newPriceOf(item.price.amount_minor, c);
     if (seen.has(next)) continue;
     seen.add(next);
-    results.push(simulatePrice(item, c, archetype, w));
+    results.push(simulatePrice(item, c, archetype, w, own));
   }
   // Cheapest first, so the columns read as a price scale.
   results.sort((a, b) => a.new_price_minor - b.new_price_minor);

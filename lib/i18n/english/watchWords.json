@@ -88,6 +88,8 @@
       "shopMarkdown": "Marked \"{title}\" down by {share}% in Shopify; the old price shows as the compare-at price.",
       "lapsedPost": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
       "lapsedPractice": "This was a practice run: I checked it and sent nothing.",
+      "ruledOut": "You set a rule after this was proposed: “{rule}”. It rules this out, so nothing was sent.",
+      "ruleWaits": "You set a rule after this was proposed: “{rule}”. Nothing was sent; it waits for your yes.",
       "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers.",
       "summaryEmail": "The week''s summary was sent to you by email.",
       "summaryWhatsapp": "The week''s summary was sent to you on WhatsApp.",

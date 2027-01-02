@@ -208,6 +208,17 @@ describe("M-5 — a new ad is judged against its break-even, not a past it doesn
     });
   });
 
+  it("with a cost of each sale not counted, only a loss can be told", () => {
+    const m = adMarginOf({
+      ...{ computed_pct: 25, computed_formula: null, stated_pct: null, stated_basis: null },
+      sale_costs_uncounted: "Gift box",
+    });
+    const well = fresh(span(7, 10_000, 90_000), m);
+    expect(well).toMatchObject({ verdict: "unmeasured", delta_pct: null });
+    expect(well.arithmetic).toContain("isn't counted yet (Gift box)");
+    expect(fresh(span(7, 10_000, 38_000), m).verdict).toBe("backfired");
+  });
+
   it("is read after 5 days of spend, or 3 once it has stopped; before that it is too early", () => {
     const { new_ad_min_days: min, new_ad_ended_min_days: ended } = AD_READBACK;
     expect([min, ended]).toEqual([5, 3]);
