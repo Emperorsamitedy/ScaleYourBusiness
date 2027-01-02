@@ -291,9 +291,6 @@ const WRITE_CAPABLE = [
   /publish/i,
   // P4-15: sending email is a write (migration 0048 mirrors it in the trigger).
   /send/i,
-  // TASKS-TEDI 190: answering somebody is a write (migration 0150 mirrors it).
-  // "answered" is a question's status everywhere else here, and no scope.
-  /answer(?!ed)/i,
   /full[_.-]?access/i,
   // P2-20, 2026-11-08: Google Ads has ONE scope, and its name says nothing
   // about writing — but it can change campaigns, budgets and bids. Named

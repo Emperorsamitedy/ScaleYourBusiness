@@ -99,8 +99,6 @@ export const PROVIDER_CAPABILITY: Readonly<Record<string, PlanCapability>> = {
   purchase_order: "purchase_order",
   followup_email: "deal_followup",
   google_business_reviews: "review_reply",
-  // TASKS-TEDI 190: an answer to a comment or message, logged like a review reply: no figure is claimed for it.
-  service_inbox: "review_reply",
   // D6: the default for reads that name no op (connector health); the op decides in a plan.
   shopify_write: "site_copy",
   // P-4a: a business's first website is site copy, scored on revenue, pre/post.

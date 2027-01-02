@@ -90,13 +90,6 @@ export interface ExecutionProvider {
    * off (lib/env.ts, sessionDRealWritesOn). The fixtures leave it unset.
    */
   readonly external?: boolean;
-  /**
-   * Optional, pure: which connection's write consent this action stands on,
-   * where the capability has no sign-in of its own (TASKS-TEDI 190: answering
-   * a comment stands on the consent given with Instagram, Facebook or TikTok).
-   * Without it the consent looked for is the capability's own.
-   */
-  consentFrom?(op: string, params: Record<string, unknown>): ExecutionProviderId;
   /** Optional; null = go ahead. Reads only — nothing here may write. */
   preflight?(
     op: string,

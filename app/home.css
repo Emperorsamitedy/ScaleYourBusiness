@@ -456,13 +456,6 @@
   line-height: 1.5;
   color: var(--sheet-ink-2);
 }
-.hd-rule {
-  margin: 0;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
 .hd-note,
 .hd-done {
   margin: 0;
