@@ -46,10 +46,10 @@ import { tokenHash } from "../unsubscribe/unsubscribe";
 import { addressLocale } from "./people";
 import { customerLocale, englishWords, personLocale, wordsFor } from "./recipient";
 
-// These hold the review gate itself. All six languages went live on
-// 2026-11-08 (the owner's override), so the gate is tested the way the
-// owner would use it: with LANGUAGES_IN_REVIEW sending them back.
-const IN_REVIEW = "es-ES,de-DE,fr-FR,hu-HU,ru-RU,zh-Hans";
+// These hold the review gate itself. Hungarian is live, so the gate is
+// tested the way the owner would use it: with LANGUAGES_IN_REVIEW sending
+// it back. The five parked languages are closed to everyone (locales.test).
+const IN_REVIEW = "hu-HU";
 beforeAll(() => {
   process.env.LANGUAGES_IN_REVIEW = IN_REVIEW;
 });
@@ -121,20 +121,20 @@ function fakeSender() {
 describe("L-6 — the gate, pure", () => {
   it("a person's language only while it is open to them", () => {
     const who = { email: "Rev@Example.test", account_id: "acc-1" };
-    expect(personLocale("de-DE", who, "rev@example.test")).toBe("de-DE");
-    expect(personLocale("de-DE", who, "acc-1")).toBe("de-DE");
-    expect(personLocale("de-DE", who, "someone@else.test")).toBe("en");
-    expect(personLocale("de-DE", who, "")).toBe("en");
+    expect(personLocale("hu-HU", who, "rev@example.test")).toBe("hu-HU");
+    expect(personLocale("hu-HU", who, "acc-1")).toBe("hu-HU");
+    expect(personLocale("hu-HU", who, "someone@else.test")).toBe("en");
+    expect(personLocale("hu-HU", who, "")).toBe("en");
     expect(personLocale("xx", who, "rev@example.test")).toBe("en");
     expect(personLocale(null, who, "rev@example.test")).toBe("en");
   });
 
   it("the business's customers: a review language only while the business is under review", () => {
     const biz = { account_id: "acc-2", owner_email: "owner@shop.test" };
-    expect(customerLocale("fr-FR", biz, "owner@shop.test")).toBe("fr-FR");
-    expect(customerLocale("fr-FR", biz, "acc-2")).toBe("fr-FR");
-    expect(customerLocale("fr-FR", biz, "")).toBe("en");
-    expect(customerLocale("fr-FR", { ...biz, owner_email: null }, "owner@shop.test")).toBe("en");
+    expect(customerLocale("hu-HU", biz, "owner@shop.test")).toBe("hu-HU");
+    expect(customerLocale("hu-HU", biz, "acc-2")).toBe("hu-HU");
+    expect(customerLocale("hu-HU", biz, "")).toBe("en");
+    expect(customerLocale("hu-HU", { ...biz, owner_email: null }, "owner@shop.test")).toBe("en");
   });
 });
 
@@ -202,9 +202,9 @@ describe("L-6 — the weekly summary", () => {
     expect(one).not.toMatch(/[A-Za-z]{3}/);
   });
 
-  it("sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English", async () => {
-    const reviewer = await ownedBusiness("de-DE");
-    const other = await ownedBusiness("de-DE");
+  it("sent to a Hungarian reviewer: Hungarian; to someone who chose Hungarian but isn't a reviewer: English", async () => {
+    const reviewer = await ownedBusiness("hu-HU");
+    const other = await ownedBusiness("hu-HU");
     process.env.LANGUAGE_REVIEW_ACCOUNTS = reviewer.email;
     const fake = fakeSender();
     const out = await runWeeklySummaries(new Date(), {
@@ -213,11 +213,11 @@ describe("L-6 — the weekly summary", () => {
       origin: "https://app.example",
     });
     expect(out.sent).toBe(2);
-    const de = await wordsFor("de-DE", "emails.summary");
+    const hu = await wordsFor("hu-HU", "emails.summary");
     const toReviewer = fake.sent.find((m) => m.to === reviewer.email)!;
     const toOther = fake.sent.find((m) => m.to === other.email)!;
-    expect(toReviewer.subject).toBe(de.t("subjectQuiet"));
-    expect(toReviewer.text).toContain(de.t("quiet"));
+    expect(toReviewer.subject).toBe(hu.t("subjectQuiet"));
+    expect(toReviewer.text).toContain(hu.t("quiet"));
     expect(toOther.subject).toBe("Your week with ScaleX: a quiet one");
     expect(toOther.html).toContain('<html lang="en">');
   });
@@ -286,7 +286,7 @@ describe("L-6 — the weekly summary", () => {
 describe("L-6 — phone alerts", () => {
   it("each device gets the alert in its person's language, through the gate", async () => {
     const b = await pushBusiness();
-    await db.update(users).set({ language: "de-DE" }).where(eq(users.id, b.user_id));
+    await db.update(users).set({ language: "hu-HU" }).where(eq(users.id, b.user_id));
     const [owner] = await db.select().from(users).where(eq(users.id, b.user_id));
     await device(b);
     const draft = {
@@ -315,9 +315,9 @@ describe("L-6 — phone alerts", () => {
     const fake = fakePushService();
     vi.spyOn(console, "log").mockImplementation(() => {});
     await flushPushes(b.profile_id, { service: fake, now: morning });
-    const de = await wordsFor("de-DE", "push");
+    const hu = await wordsFor("hu-HU", "push");
     expect(fake.sent.map((s) => s.payload.body)).toEqual([
-      de.t("one", { count: 1, what: de.t("kinds.price_increase") }),
+      hu.t("one", { count: 1, what: hu.t("kinds.price_increase") }),
     ]);
     expect(fake.sent[0]!.payload.body).not.toContain("Anna");
 
@@ -383,9 +383,9 @@ describe("L-6 — sign-in and invite emails", () => {
     process.env.LANGUAGE_REVIEW_ACCOUNTS = "";
     expect(await addressLocale(fresh, "hu-HU")).toBe("en");
     // With an account that holds a language, theirs wins over the link's.
-    const b = await ownedBusiness("es-ES");
+    const b = await ownedBusiness("hu-HU");
     process.env.LANGUAGE_REVIEW_ACCOUNTS = b.account_id;
-    expect(await addressLocale(b.email, "hu-HU")).toBe("es-ES");
+    expect(await addressLocale(b.email, "en")).toBe("hu-HU");
   });
 
   it("the email that goes out (a stubbed Resend) is in that language", async () => {
@@ -460,12 +460,12 @@ describe("L-6 — the business's customers", () => {
   };
 
   it("the unsubscribe page speaks the business's language while it is under review", async () => {
-    const r = await sentRow("fr-FR");
-    const fr = await wordsFor("fr-FR", "unsubscribe");
+    const r = await sentRow("hu-HU");
+    const hu = await wordsFor("hu-HU", "unsubscribe");
     process.env.LANGUAGE_REVIEW_ACCOUNTS = r.email;
     const html = await page(r.token);
-    expect(html).toContain('lang="fr-FR"');
-    expect(html).toContain(fr.t("campaign.button"));
+    expect(html).toContain('lang="hu-HU"');
+    expect(html).toContain(hu.t("campaign.button"));
     expect(html).toContain("Emberworks");
     expect(html).not.toContain("Stop marketing email");
 

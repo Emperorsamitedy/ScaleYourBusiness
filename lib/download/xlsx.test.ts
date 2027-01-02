@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LOCALES } from "../i18n/locales";
+import { ALL_LOCALES, LOCALES } from "../i18n/locales";
 import { markPng } from "./brand";
 import { all, one, parseXml, readXlsx, unzip } from "./read-xlsx.test-util";
 import { cash, date, gap, number, percent, sample, text } from "./sample.test-util";
@@ -64,16 +64,16 @@ describe("money", () => {
   });
 
   it("puts the sign where the reader's language does, unless the currency has its own way", () => {
-    expect(LOCALES.map((l) => moneyFormat("EUR", l))).toEqual([
+    expect(ALL_LOCALES.map((l) => moneyFormat("EUR", l))).toEqual([
       "[$€]#,##0.00",
-      '#,##0.00"\u00a0"[$€]',
-      '#,##0.00"\u00a0"[$€]',
-      '#,##0.00"\u00a0"[$€]',
       '#,##0.00"\u00a0"[$EUR]',
+      '#,##0.00"\u00a0"[$€]',
+      '#,##0.00"\u00a0"[$€]',
+      '#,##0.00"\u00a0"[$€]',
       '#,##0.00"\u00a0"[$€]',
       "[$€]#,##0.00",
     ]);
-    expect(new Set(LOCALES.map((l) => moneyFormat("HUF", l))).size).toBe(1);
+    expect(new Set(ALL_LOCALES.map((l) => moneyFormat("HUF", l))).size).toBe(1);
   });
 
   it("keeps each currency its own in one column", () => {
@@ -115,7 +115,7 @@ describe("dates, percents and numbers", () => {
   });
 
   it("writes a day the way each language does", () => {
-    for (const l of LOCALES) {
+    for (const l of ALL_LOCALES) {
       const c = only(date("2026-11-03"), l);
       expect(c.value, l).toBe(46_329);
       expect(c.format, l).toMatch(/y{4}/);

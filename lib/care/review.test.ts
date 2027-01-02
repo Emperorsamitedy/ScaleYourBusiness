@@ -326,7 +326,7 @@ describe("P3-46 — validation is code, not prompt", () => {
 describe("L-5 — the review is written in the owner's language", () => {
   it("names the owner's own language (through the gate) after the instructions", async () => {
     const s = await stalled(2);
-    await db.update(users).set({ language: "zh-Hans" }).where(eq(users.id, s.user_id));
+    await db.update(users).set({ language: "hu-HU" }).where(eq(users.id, s.user_id));
     vi.stubEnv("LANGUAGE_REVIEW_ACCOUNTS", s.account_id);
     try {
       const systems: string[] = [];
@@ -334,7 +334,7 @@ describe("L-5 — the review is written in the owner's language", () => {
       const llm: ReviewLlm = async (args) => (systems.push(args.system), inner(args));
       await toAlert(s, { llm });
       expect(systems).toHaveLength(1);
-      expect(systems[0]!.endsWith(ownerLanguageLine("zh-Hans"))).toBe(true);
+      expect(systems[0]!.endsWith(ownerLanguageLine("hu-HU"))).toBe(true);
     } finally {
       vi.unstubAllEnvs();
     }
