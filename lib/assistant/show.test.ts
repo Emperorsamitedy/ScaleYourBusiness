@@ -123,7 +123,6 @@ describe("what waits for the press", () => {
       "abandoned_carts",
       "publish_post",
       "review_reply",
-      "social_reply",
       "ad_changes",
       "site_change",
       "purchase_order",

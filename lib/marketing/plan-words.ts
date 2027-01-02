@@ -488,6 +488,29 @@ export function bansOnlyPlatforms(typed: string): boolean {
   });
 }
 
+/**
+ * Pure: the platforms some words plainly keep the business's own posts off:
+ * "never on TikTok", "TikTok? Never again". `named` is for an answer where a
+ * bare name says it too ("what won't you try again?" "TikTok"). A part about
+ * ads, a group or a shop there says nothing of posts, and one with more in it
+ * ("no Instagram on Sundays") is no ban of the platform.
+ */
+export function postsRefused(typed: string, named = false): string[] {
+  return [
+    ...new Set(
+      withBareNo(partsAlone(typed)).flatMap((part) =>
+        NOT_ITS_PAGE.some((re) => re.test(part)) ||
+        AD_WORDS.some((re) => re.test(part)) ||
+        BAN_ADS.test(part) ||
+        !(named || saysNo(part)) ||
+        !bansOnlyPlatforms(part)
+          ? []
+          : platformsRuledOut(part),
+      ),
+    ),
+  ];
+}
+
 /** Every platform at once: "social media", "közösségi média", "соцсети". */
 const ALL_SOCIAL = [
   latin(

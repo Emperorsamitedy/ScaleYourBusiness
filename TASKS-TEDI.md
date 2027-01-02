@@ -513,47 +513,6 @@ remove (data-model §3.4). Built in this order; ticked when seen working:
 - [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
       decide with the owner, since each costs a model call
 
-- [x] Live on 2 January 2027 (183 to 187). Still open: a reading by the live model, and 188. Found on the live fact sheet
-      the same day: "Hard limits: other, other, other" for limits in the owner's own words; the row shows the words now
-      (`limitWords`, `lib/profile/factsheet.ts`)
-
-## Once connected, ScaleX reads everything and looks after the account (1 January 2027)
-
-The owner: once a user gives the permission, ScaleX "should be able to read everything, like maintain everything".
-Ticked when built and tested against a stand-in for the posting service; what only a real account can show stands apart:
-
-- [ ] 189. Reading: the account, every past post and its figures
-  - [x] On Instagram and Facebook the sign-in asks for posts, figures, comments and messages, never ads. TikTok stays at posts
-        and figures until an EU account on a test store has given more. What was really given is read from the
-        posting service every day and kept (`social_accounts`, migration 0150)
-  - [x] Right after connecting, and every day in a run of its own: followers, reach or views, and posts up to a year back
-        (`lib/social/account-read.ts`)
-  - [x] Posts made by hand stand apart (`own_posts`) and never count as ScaleX's work
-  - [x] "What worked", the plan, the brief, the lessons and Lex use them, and say they are the owner's own
-  - [x] The service's list of calls is fixed in one file and held by its test: nothing for ads, billing or webhooks,
-        and each call held to one business's account
-  - [ ] Seen live: a real account's old posts and followers are there within minutes of connecting
-- [ ] 190. Comments and messages in the Messages screen
-  - [x] They come in by webhook, signed, and by an hourly check of its own behind it (`.github/workflows/social-sweep.yml`).
-        One thread each, with the platform and post named, and the writer's name at each message
-  - [x] ScaleX drafts when asked, and sends only on the yes, through the engine (`service_inbox`), once and never twice, and
-        not when the owner has already answered in the app. A comment can be hidden and shown again the same way
-  - [x] What someone writes never approves, changes or sends anything (tests with such words)
-  - [x] When the time to answer is over, or the platform refuses, it says so and links to the app
-  - [x] Erasing a person removes what they wrote here, also in threads others wrote in, and their messages at the posting service
-  - [ ] The webhook, its secret (`ZERNIO_WEBHOOK_SECRET`) and the key's permissions are in at Zernio (the owner)
-  - [ ] Do answers the owner approves go out in a new business's first 30 days? They wait like posts until this is answered
-        (`ANSWER_HOLDS`; the owner)
-  - [ ] How long comments and messages are kept, and whether ScaleX also keeps a Facebook Page's own details right (the owner)
-  - [ ] Seen live: a real comment and a real message on each platform are answered from ScaleX
-- [ ] 191. What the owner sees about it
-  - [x] Each row says what ScaleX reads and does. "Highest access given" only when all of it was given; otherwise "Give
-        more access", which works while connected
-  - [x] The limits stand where they matter: deleting, 24 and 48 hours, TikTok comments and messages
-  - [x] The privacy page says what Zernio then gets
-  - [x] /ops shows the webhook, the last event, the last check and what the service will cost
-  - [ ] Seen live on the connections page and in Messages
-
 - [ ] 192. The clip editor: a real editing workspace for a business's own clips, which Lex works too (owner, 2027-01-01)
   - [x] A finished video carries nothing private from the phone's file: no place, phone, owner, filming time, clock
         track or chapter names. Uploads open only as MP4 or MOV, from our own disk (`lib/content/edit.ts`,
@@ -562,6 +521,26 @@ Ticked when built and tested against a stand-in for the posting service; what on
         A working preview was shown to the owner on 2027-01-01; the first, simpler screens were turned down
   - [ ] Lex edits with the same commands as a person, each step shown and undone alone
   - [ ] The finished file is made on the server and looks like the preview
+
+- [ ] 198. A content plan covers every account where the business posts, and its card lists the posts. Built and tested;
+      not yet seen on the live site
+  - **Where a post goes when the business posts there but doesn't sell there.** A planned piece names its place by an id.
+    A sales channel keeps its own id. An account that is no sales channel gets the id `account:<platform>`
+    (`account:instagram`), which names the platform by itself. It has no row in `channels` and needs no migration
+  - **Why.** A row in `channels` would have said the business sells there, and the report, the simulator, the
+    concentration of sales and the questions about channels all count those rows. A second field beside the channel would
+    have been a second truth that every reader has to know of. The id is read in one place (`readChannels`,
+    `lib/content/channel-kind.ts`), plans made before this keep working, and a piece still knows its platform after the
+    account is disconnected
+  - **Which accounts** (`lib/content/places.ts`): connected for posting, by either sign-in, first; then those named as
+    marketing platforms. One platform is planned once. Left out: one the owner ruled out, one under a hard limit, and
+    one marked as not needed that isn't connected. A named account that isn't connected yet gets the same number of posts
+  - **Unchanged:** the simulator reads sales channels only, and a marketing plan keeps its own channels and pace, with
+    the accounts beside them
+  - The page promises two weeks, as the plan does. The card lists each post with its day, place, kind and subject. The
+    notice and a second press lead to the waiting plan. The evidence names the accounts
+  - [ ] Figures of posts made through Instagram's own sign-in: that consent doesn't ask to read them, so none are read.
+        Posts through the posting service and through Facebook's sign-in have theirs
 
 ## Waiting on them
 

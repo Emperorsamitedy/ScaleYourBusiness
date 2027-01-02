@@ -60,7 +60,7 @@
       "link": "Link"
     },
     "span": { "over": "over {days} days", "month": "a month" },
-    "evidence": { "noSource": "no source on record" },
+    "evidence": { "noSource": "no source on record", "account": "your connected account" },
     "adWhy": {
       "loses": "Break-even is a return of {even} at a {margin}% margin ({whole} ÷ {margin}). This campaign returned {roas}, so it loses money.",
       "more": "Break-even is a return of {even} at a {margin}% margin ({whole} ÷ {margin}). This campaign returned {roas}. ScaleX's own line for spending more is {from}.",
@@ -150,11 +150,7 @@
       "quietDay": "Follow up a quiet deal: {stage}, {days} day since you last spoke",
       "quietDays": "Follow up a quiet deal: {stage}, {days} days since you last spoke",
       "quietAddedDay": "Follow up a quiet deal: {stage}, {days} day since you added it, with no word recorded",
-      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded",
-      "answerComment": "Answer a comment on {platform}",
-      "answerMessage": "Answer a message on {platform}",
-      "hideComment": "Hide a comment on {platform}",
-      "showComment": "Show a comment on {platform} again"
+      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded"
     },
     "titlePart": {
       "item": "{count} item",
@@ -164,6 +160,40 @@
       "line": "{count} line",
       "items": "{count} items",
       "lines": "{count} lines"
+    },
+    "plan": {
+      "business": "Your business",
+      "kind": { "video": "Video", "post": "Post", "email": "Email" },
+      "place": {
+        "website": "your website",
+        "shop": "your web shop",
+        "email": "email",
+        "messages": "direct messages",
+        "social": "social media",
+        "market": "a local marketplace",
+        "person": "in person",
+        "other": "another channel"
+      },
+      "about": {
+        "demo": "{what}, shown for real",
+        "trend": "{what}, built on a rising trend",
+        "proof": "{what}: the proof you have",
+        "problem": "{what}: the problem it solves",
+        "hesitation": "{what}: what makes people hesitate",
+        "questions": "{what}: what customers ask most",
+        "different": "{what}: what makes you different",
+        "sale": "{what}: how to order",
+        "noticed": "{what}: an introduction",
+        "trust": "{what}: why to trust it",
+        "intro": "Who you are and why you started",
+        "find": "How to find you and when you are open"
+      },
+      "rests": {
+        "connected": "Connected to ScaleX: {places}",
+        "named": "You said you post on: {places}",
+        "sells": "You sell through: {places}",
+        "planned": "Planned for: {places}"
+      }
     }
   }
 }
