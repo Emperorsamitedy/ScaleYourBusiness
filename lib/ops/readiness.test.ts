@@ -1126,6 +1126,38 @@ describe("the posting service (TASKS-TEDI 144)", () => {
   });
 });
 
+describe("what the clips take of the file store", () => {
+  const name = "clips in the file store";
+  const GB = 1024 ** 3;
+  const using = (held: number, uploads: number, bytes_out: number): ReadinessFacts => ({
+    ...FACTS,
+    clip_store: { held, uploads, bytes_out },
+  });
+
+  it("is said in three figures, each beside its limit", () => {
+    const it = find(GOOD, name, using(0.25 * GB, 310, 1.5 * GB));
+    expect(it.status).toBe("ready");
+    expect(it.says).toContain("Uploads this month: 310 of 2000.");
+    expect(it.says).toContain("Sent out this month: 1.50 of 10.00 GB.");
+    expect(it.says).toMatch(/Stored: 0\.25 of \d+\.\d\d GB\./);
+    expect(it.says).toContain("stop at 70%");
+  });
+
+  it("asks to be looked at once new clips are refused, and follows a larger plan", () => {
+    for (const full of [using(0, 1_400, 0), using(0, 0, 7 * GB), using(500 * GB, 0, 0)]) {
+      const it = find(GOOD, name, full);
+      expect(it.status).toBe("check");
+      expect(it.says).toContain("New clips are refused");
+    }
+    const larger = { ...GOOD, CLIPS_STORE_UPLOADS: "10000" };
+    expect(status(larger, name, using(0, 1_400, 0))).toBe("ready");
+  });
+
+  it("says so when it couldn't be read", () => {
+    expect(status(GOOD, name, { ...FACTS, clip_store: null })).toBe("check");
+  });
+});
+
 describe("optional", () => {
   it("each sign-in provider: all keys is READY, none is OFF, some is MISSING", () => {
     const name = "GOOGLE_CLIENT_ID + SECRET";
