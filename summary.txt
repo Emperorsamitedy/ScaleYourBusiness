@@ -1,0 +1,23 @@
+ff7c5886635ae27c64ecc4a59f8ba03f80f2dd27
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 338 passed (339)
+=== tests
+252: ❯ lib/clip-editor/store.test.ts (20 tests | 1 failed) 696ms
+274:sound one.mp4 TypeError: r.arrayBuffer is not a function
+277:sound song.mp3 TypeError: r.arrayBuffer is not a function
+282:sound one.mp4 TypeError: r.arrayBuffer is not a function
+287:sound one.mp4 TypeError: r.arrayBuffer is not a function
+297:fx.save Error: There are no effects on it
+323: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > is marked whole from a part of it, and shows it on both
+324:TypeError: Cannot read properties of null (reading 'innerHTML')
+325: ❯ evalmachine.<anonymous>:3:19
+326: ❯ evalmachine.<anonymous>:4:7
+327: ❯ Object.run lib/clip-editor/stage.ts:350:23
+334: ❯ menuOf lib/clip-editor/store.test.ts:184:11
+335: ❯ lib/clip-editor/store.test.ts:244:14
+346:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > is marked whole from a part of it%2C and shows it on both,line=350,column=23::TypeError: Cannot read properties of null (reading
