@@ -1,0 +1,39 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+first-1280-fb: Facebook
+Posts what you approve, reads the results
+	Connected
+Not read yet
+	Close
+Facebook 
+first-375-fb: Facebook
+Posts what you approve, reads the results
+Connected
+Not read yet
+Close
+Facebook 
+first-1280-ig: Instagram
+Posts what you approve, reads the results
+	Connected
+Not read yet
+	Close
+Instagram 
+first-375-ig: Instagram
+Posts what you approve, reads the results
+Connected
+Not read yet
+Close
+Instagram 
+firsthu-1280-fb: Facebook
+Közzéteszi, amit Ön jóváhagy, és beolvassa az eredményt
+	Összekapcsolva
+Még nincs beolvasva
+	Bezárás
+Facebook 
+firsthu-375-fb: Facebook
+Közzéteszi, amit Ön jóváhagy, és beolvassa az eredményt
+Összekapcsolva
+Még nincs beolvasva
+Bezárás
+Facebook 
