@@ -1,7 +1,6 @@
 // Rules 1–3 of TASKS-LANGUAGES.md, held by the build (L-1).
 //
-//   1. No English left behind: every catalogue in use (lib/i18n/locales LOCALES;
-//      the parked five are kept as they were and not checked) has exactly English's keys,
+//   1. No English left behind: every catalogue has exactly English's keys,
 //      every message parses as ICU, carries English's placeholders and
 //      tags, and every plural it uses has each form its language needs
 //      (Intl.PluralRules' categories — Russian one/few/many/other, French
@@ -653,7 +652,8 @@ describe("the glossary (rule 2: one term, one translation)", () => {
     }
     expect(misses).toEqual([]);
     // The check has teeth: the shell's English uses glossary terms in dozens of messages.
-    expect(checked).toBeGreaterThan(50 * OTHERS.length);
+    // (Six languages' worth; one language alone, CATALOGUE_LOCALE, is a sixth of it.)
+    expect(checked).toBeGreaterThan(ONLY === undefined ? 300 : 50);
   });
 
   it("allows another word only where English uses the term in another sense, and never stale", () => {
@@ -672,12 +672,13 @@ describe("the glossary (rule 2: one term, one translation)", () => {
   });
 
   it("would catch a translation that uses another word for a term (the check itself)", () => {
+    const de = new Map(CATALOGUES.get("de-DE"));
+    de.set("locale.onlyOwner", "Nur ein Eigentümer kann die Sprache oder Währung ändern.");
     const owner = GLOSSARY.terms.find((t) => t.id === "owner")!;
-    const stems = (owner["hu-HU"] as { stems: string[] }).stems;
-    const uses = (said: string) =>
-      stems.some((s) => visibleText(said).toLowerCase().includes(s.toLowerCase()));
-    expect(uses(CATALOGUES.get("hu-HU")!.get("locale.onlyOwner")!)).toBe(true);
-    expect(uses("Csak a gazdája módosíthatja a nyelvet vagy a pénznemet.")).toBe(false);
+    const stems = (owner["de-DE"] as { stems: string[] }).stems;
+    expect(
+      stems.some((s) => visibleText(de.get("locale.onlyOwner")!).toLowerCase().includes(s)),
+    ).toBe(false);
   });
 });
 

@@ -420,7 +420,6 @@ export async function proposeHoursTrials(
   const suppression = (await suppressedKinds(profileId)).get(TRIAL_KIND);
   const { limits } = await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm);
   const verdict = checkHardLimits(limits, TRIAL_KIND);
-  const manual_limits = verdict.manual.map((l) => l.quote);
   const month = now.toISOString().slice(0, 7);
   const listing = await writableListing(profileId);
 
@@ -464,14 +463,12 @@ export async function proposeHoursTrials(
           detail: google
             ? {
                 ...trial.detail,
-                manual_limits,
                 google_change: google,
                 execute_on_approval: true,
                 how: `When you approve, ScaleX changes this on your Google listing (${listing!.title}). Your website and your door sign you change yourself. The trial starts the first such day after, the verdict comes from what's measured, and when it ends ScaleX asks before putting the hour back.`,
               }
             : {
                 ...trial.detail,
-                manual_limits,
                 how: "You change your own hours: we won't touch your Google listing or website. The trial starts the first such day after you approve, and the verdict comes from what's measured.",
               },
         },

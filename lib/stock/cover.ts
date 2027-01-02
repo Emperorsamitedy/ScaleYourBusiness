@@ -462,8 +462,6 @@ export interface SupplierInfo {
   moq: number | null;
   /** The offers the owner said this supplier supplies. */
   offer_ids: readonly string[];
-  /** What they wrote for it instead, or beside them: it may cover more of their products. */
-  supplies_words?: string;
   /** "Typical purchase price" (1.4.1.3), as answered: a stated price, when the owner gave one. */
   purchase_price?: Money | null;
 }
@@ -520,19 +518,8 @@ export function leadTimeFor(
           : tr("lead.answer", { supplier: pick.name, ...dayCount(pick.lead_time_days!, locale) }),
     };
   }
-  // A supplier in words that may mean this item is named, and its days are
-  // shown for the owner to confirm: never used as if they had said so.
-  const maybe =
-    item.offer_id && mine.length === 0
-      ? suppliers.find((s) => s.supplies_words !== undefined)
-      : undefined;
-  const reason = maybe
-    ? tr(suppliers.length === 1 && usable(maybe.lead_time_days) ? "lead.wordsOnly" : "lead.words", {
-        supplier: maybe.name,
-        words: maybe.supplies_words!,
-        ...dayCount(maybe.lead_time_days ?? 0, locale),
-      })
-    : mine.length > 0
+  const reason =
+    mine.length > 0
       ? tr("lead.noTimeFor", {
           suppliers: orList(
             mine.map((s) => s.name),

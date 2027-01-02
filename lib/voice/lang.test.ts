@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { ALL_LOCALES } from "../i18n/locales";
+import { LOCALES } from "../i18n/locales";
 import { SPEECH_LANG, speechLang } from "./lang";
 
 const ROOT = join(__dirname, "..", "..");
@@ -11,8 +11,8 @@ const read = (rel: string) => readFileSync(join(ROOT, rel), "utf8");
 
 describe("speechLang", () => {
   it("gives every app language a recogniser tag", () => {
-    expect(Object.keys(SPEECH_LANG).sort()).toEqual([...ALL_LOCALES].sort());
-    for (const l of ALL_LOCALES) expect(speechLang(l)).toMatch(/^[a-z]{2}-[A-Z]{2}$/);
+    expect(Object.keys(SPEECH_LANG).sort()).toEqual([...LOCALES].sort());
+    for (const l of LOCALES) expect(speechLang(l)).toMatch(/^[a-z]{2}-[A-Z]{2}$/);
   });
 
   it("keeps English as it listened before, and names each region", () => {

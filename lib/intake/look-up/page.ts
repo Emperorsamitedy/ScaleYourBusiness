@@ -13,14 +13,12 @@
 
 import type { LookUpFound } from "../../../db/schema";
 import type { InputSpec } from "../../interviewer/harness/answers";
-import { OTHER_CODE, ownWordsIn } from "../../core/enum-value";
 import { coerceParsedValue } from "../../parser/coerce";
 import { isDynamicVocabulary } from "../../profile/dynamic-vocab";
 import { OWN_UNKNOWN_CODES, valueSaysUnknown } from "../basis";
-import { ofOwnThings, takesOwnWords } from "../closed-lists";
 import { saidIn } from "../leftover/findings";
 import type { ReadPage } from "../recon-core";
-import { RECON_CAPS, normText, pageOf, wordsOnPage } from "../recon-core";
+import { RECON_CAPS, normText, pageOf } from "../recon-core";
 import type { IntakeOption } from "../types";
 import { plain, stems } from "./wording";
 
@@ -48,11 +46,10 @@ export const LOOK_SCHEMA: { [key: string]: unknown } = {
         properties: {
           question: { type: "string" },
           value: { type: "string" },
-          own_words: { type: "string" },
           currency: { type: "string" },
           quote: { type: "string" },
         },
-        required: ["question", "value", "own_words", "currency", "quote"],
+        required: ["question", "value", "currency", "quote"],
         additionalProperties: false,
       },
     },
@@ -67,7 +64,6 @@ export const LOOK_SYSTEM = [
   "answers: one entry for each question the pages clearly answer. Leave a question out when they do not: most questions are not answered on a website, and an empty list is a right answer. Never guess, never work anything out, never generalise from the industry, never take silence for a no.",
   "quote: words copied exactly from one page (at least a few words, under 200 characters) that state the answer by themselves. For a choice of a product or service, the quote must name it. For a number, an amount or a date, the quote must contain it.",
   "value: for a choice, the code given for the option; for several choices, their codes separated by commas; for yes or no, `yes` or `no`; for a number or an amount, digits and a decimal point only; for a date, YYYY, YYYY-MM or YYYY-MM-DD as precise as the page is; for text, the page's own words, copied.",
-  "own_words: only for a choice marked `or own words`, and only when no option says what the page says: the few words the page itself uses for it, copied exactly from inside the quote. Then value is empty, or holds the codes that do fit beside them. In every other case an empty string.",
   "currency: the ISO 4217 code of an amount when the page shows one, otherwise an empty string.",
 ].join("\n");
 
@@ -80,23 +76,15 @@ const KIND: Readonly<Record<string, string>> = {
   date: "a date",
 };
 
-/** The options a page can give: "Other" alone says nothing about a business. */
-const canGive = (q: PageQuestion): readonly IntakeOption[] =>
-  q.options.filter((o) => o.code !== OTHER_CODE);
-
-/** Whether the page's own words can be the answer: not where one of the owner's own things is asked for. */
-const pagesWords = (q: PageQuestion): boolean => takesOwnWords(q.input) && !ofOwnThings(q.input);
-
 /** Pure: the questions, then the pages, each fenced and capped. */
 export function lookMessage(
   questions: readonly PageQuestion[],
   pages: readonly ReadPage[],
 ): string {
   const qs = questions.map((q) => {
-    const options = canGive(q).map((o) => `  ${o.code} = ${JSON.stringify(o.label)}`);
-    const own = pagesWords(q) ? ", or own words" : "";
+    const options = q.options.map((o) => `  ${o.code} = ${JSON.stringify(o.label)}`);
     return [
-      `- ${q.id} (${KIND[q.input.type] ?? "text"}${own}): ${q.prompt}`,
+      `- ${q.id} (${KIND[q.input.type] ?? "text"}): ${q.prompt}`,
       ...(q.help ? [`  ${q.help}`] : []),
       ...options,
     ].join("\n");
@@ -113,16 +101,14 @@ export function lookMessage(
 }
 
 /** The value as the interview's own answer takes it; null when it is not one. */
-function wireOf(q: PageQuestion, value: string, currency: string, own: () => unknown[]): unknown {
-  const codes = canGive(q).map((o) => o.code);
+function wireOf(q: PageQuestion, value: string, currency: string): unknown {
+  const codes = q.options.map((o) => o.code);
   switch (q.input.type) {
     case "single_select":
-      return codes.includes(value) ? value : (own()[0] ?? null);
+      return codes.includes(value) ? value : null;
     case "multi_select": {
-      const said = value === "" ? [] : value.split(",").map((c) => c.trim());
-      if (!said.every((c) => codes.includes(c))) return null;
-      const all = [...new Set([...said, ...own()])];
-      return all.length > 0 ? all : null;
+      const said = [...new Set(value.split(",").map((c) => c.trim()))];
+      return said.every((c) => codes.includes(c)) ? said : null;
     }
     case "boolean":
       return value === "yes" ? true : value === "no" ? false : null;
@@ -166,12 +152,6 @@ const names = (quote: string, label: string): boolean =>
   (plain(label) !== "" && ` ${plain(quote)} `.includes(` ${plain(label)} `)) ||
   sharesSubject(quote, [label]);
 
-/**
- * Where a phrase of the page is an answer by itself: the trade, and what is
- * sold. Which of those brings in the most (`words_from`) is another question.
- */
-const SAYS_ITSELF: ReadonlySet<string> = new Set(["business_type", "sells_type"]);
-
 /** Pure: whether the quoted words themselves hold this answer. */
 function supports(q: PageQuestion, wire: unknown, value: unknown, quote: string, own: string) {
   const { type, vocabulary_id } = q.input;
@@ -179,13 +159,6 @@ function supports(q: PageQuestion, wire: unknown, value: unknown, quote: string,
   if (type === "single_select" || type === "multi_select") {
     const codes = Array.isArray(wire) ? wire : [wire];
     if (codes.some((c) => OWN_UNKNOWN_CODES.has(String(c)))) return false;
-    const about = sharesSubject(quote, asks);
-    const picked = codes.filter((c) => ownWordsIn(c) === null);
-    // The page's own words are in the quote, or they were not taken (recon-core wordsOnPage).
-    // They answer the question only where the quote speaks of it.
-    const phrase = SAYS_ITSELF.has(vocabulary_id ?? "") && q.input.words_from === undefined;
-    if (picked.length < codes.length && !about && !phrase) return false;
-    if (picked.length === 0) return true;
     // The owner's own products are named, never recognised.
     if (vocabulary_id !== undefined && isDynamicVocabulary(vocabulary_id)) {
       return codes.every((c) => {
@@ -195,8 +168,8 @@ function supports(q: PageQuestion, wire: unknown, value: unknown, quote: string,
     }
     // One of the bank's own answers: the quote speaks of the question, or names the answer.
     return (
-      about ||
-      picked.every((c) =>
+      sharesSubject(quote, asks) ||
+      codes.every((c) =>
         [q, ...(q.others ?? [])].some((w) =>
           w.options.some((o) => o.code === c && names(quote, o.label)),
         ),
@@ -237,14 +210,7 @@ export function foundOnPages(
     const quote = a.quote.trim();
     const url = quote.length > 300 ? null : pageOf(quote, pages);
     if (url === null) continue;
-    const currencyOf = typeof a.currency === "string" ? a.currency.trim() : "";
-    const wire = wireOf(q, a.value.trim(), currencyOf, () =>
-      wordsOnPage(
-        { type: q.input.type, options: q.options, own_words: pagesWords(q) },
-        a.own_words,
-        quote,
-      ),
-    );
+    const wire = wireOf(q, a.value.trim(), typeof a.currency === "string" ? a.currency.trim() : "");
     if (wire === null || wire === "") continue;
     const coerced = coerceParsedValue(
       q.input,
