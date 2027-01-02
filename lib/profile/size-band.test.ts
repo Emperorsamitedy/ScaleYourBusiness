@@ -40,6 +40,13 @@ describe("resolveSizeBand — the owner's words win, the inference fills in", ()
     expect(resolveSizeBand(band("medium"), team(1))).toEqual({ band: "medium", via: "stated" });
   });
 
+  it("takes the headcount's band, as inferred, beside a size said in their own words", () => {
+    const own = { ...band("other"), value: { code: "other", label_raw: "family, four of us" } };
+    expect(resolveSizeBand(own, team(4))).toMatchObject({ band: "small", via: "inferred" });
+    expect(resolveSizeBand(own, null)).toBeNull();
+    expect(resolveSizeBand(band("other"), team(4))).toBeNull();
+  });
+
   it("keeps a band the owner said yes to, and works out again one nobody confirmed", () => {
     const source = { kind: "inferred", derived_from: [TEAM_SIZE_KEY], method: SIZE_BAND_METHOD };
     const yes = { ...band("small", "inferred"), source: { ...source, confirmed: true } };

@@ -16,7 +16,7 @@
 // says (uploads are not open yet). Typed words that plainly ask for the
 // interview start it, with no model.
 
-import { ownWordsIn } from "../../lib/core/enum-value";
+import { OTHER_CODE, ownWordsIn } from "../../lib/core/enum-value";
 import { readBoxFigure } from "../../lib/intake/amount-input";
 import type { CellGap } from "../../lib/intake/basis";
 import { gapOfCell, readCell } from "../../lib/intake/basis";
@@ -198,7 +198,10 @@ export function withOwnWords(
   ids: readonly string[],
   words: string | null,
 ): { wire: unknown; said: string } {
-  const picked = choices.filter((c) => ids.includes(c.id));
+  // "Other" said in words is the words alone.
+  const picked = choices.filter(
+    (c) => ids.includes(c.id) && (words === null || c.id !== OTHER_CODE),
+  );
   if (!several && words !== null) return { wire: ownAnswer(words), said: words };
   if (!several) return { wire: picked[0]?.wire, said: picked[0]?.label ?? "" };
   return {
