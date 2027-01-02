@@ -1,0 +1,8 @@
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/execution/engine.test.ts(676,21): error TS2379: Argument of type '{ proposalId: string; provider: ExecutionProvider; op: string; params: { key: string; value: string; }; sleep: () => Promise<undefined>; limitLlm: LimitLlm | undefined; }' is not assignable to parameter of type 'ExecuteArgs' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties.
+  Types of property 'limitLlm' are incompatible.
+    Type 'LimitLlm | undefined' is not assignable to type 'LimitLlm'.
+      Type 'undefined' is not assignable to type 'LimitLlm'.
