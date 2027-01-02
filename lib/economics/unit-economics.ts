@@ -23,7 +23,6 @@ import { isMeasuredSource } from "../connectors/measured";
 import type { StatedVsMeasured } from "../connectors/measured";
 import type { Money } from "../core/money";
 import {
-  minorUnitExponent,
   money,
   multiply,
   perUnit,
@@ -31,15 +30,12 @@ import {
   scaleMinor,
   scaleMinorBy,
   subtract,
-  sumScaled,
 } from "../core/money";
 import type { Grade } from "../core/grade";
 import { lowestGrade, provenanceGrade, sourceGrade } from "../core/grade";
 import { isOwnersAnswer } from "../core/source-ref";
 import { saidNone } from "../profile/named-rows";
 import type { SnapshotEntity, SnapshotView } from "../profile/snapshot";
-import type { HowOften, Unread } from "./how-often";
-import { aMonth, costNameOf, howOften, monthlyMinor, monthlySum } from "./how-often";
 
 /** A number nobody has to take on faith. */
 export interface Computed<T> {
@@ -94,17 +90,6 @@ export interface PerSaleCosts {
   share_of_sale_pct: number;
 }
 
-/** A cost the figures could not count, and the real reason. */
-export interface UncountedCost {
-  /** The fact that would settle it: "costs.<id>.cadence", or "costs.<id>" for a row with no amount. */
-  key: string;
-  /** What the owner calls it: its name, else their own words for its kind; null when it has neither. */
-  name: string | null;
-  why: "amount" | "often" | "words" | "currency";
-  /** What they wrote for how often, when that is what couldn't be read. */
-  words?: string;
-}
-
 export interface StatedVsComputed {
   stated_pct: number;
   computed_pct: number;
@@ -130,13 +115,6 @@ export interface EconomicsResult {
    * reports generated before 2026-12-21.
    */
   costs_per_sale?: Computed<PerSaleCosts> | null;
-  /**
-   * The costs that come with each sale and could not be counted. While there
-   * is one, costs_per_sale is a floor: what a sale leaves is less than it
-   * reads, and a reader says so or gives no verdict. Absent on reports
-   * generated before 2027-01-01, and when there is none.
-   */
-  costs_per_sale_uncounted?: UncountedCost[];
   stated_vs_computed_margin: StatedVsComputed | null;
   refusals: Refusal[];
   /**
@@ -183,6 +161,14 @@ function asMoney(v: unknown): Money | null {
 
 function asNumber(v: unknown): number | null {
   return typeof v === "number" && Number.isFinite(v) ? v : null;
+}
+
+function asCode(v: unknown): string | null {
+  if (typeof v === "string") return v;
+  if (v !== null && typeof v === "object" && typeof (v as { code?: unknown }).code === "string") {
+    return (v as { code: string }).code;
+  }
+  return null;
 }
 
 /** §8.1: an inference is never more certain than its weakest input. */
@@ -232,36 +218,11 @@ export function perCount(amountMinor: number, count: number): number {
   return scaleMinorBy(amountMinor, 1000, Math.max(1, Math.round(count * 1000)));
 }
 
-/** An amount as these sentences print it ("1,234.50 EUR"), said again in the reader's language by econText. */
-function amountText(m: Money): string {
-  const places = minorUnitExponent(m.currency);
-  const digits = String(Math.abs(m.amount_minor)).padStart(places + 1, "0");
-  const whole = digits.slice(0, digits.length - places).replace(/\B(?=(\d{3})+$)/g, ",");
-  const part = digits.slice(digits.length - places);
-  const shown = places === 0 || /^0*$/.test(part) ? whole : `${whole}.${part}`;
-  return `${m.amount_minor < 0 ? "-" : ""}${shown} ${m.currency}`;
-}
-
-/** What a cost is called in a sentence, with what they wrote for how often. */
-const saidCost = (c: Pick<UncountedCost, "name" | "words">): string => {
-  const words = c.words === undefined ? null : `“${c.words}”`;
-  return c.name === null ? (words ?? "a cost") : words === null ? c.name : `${c.name} (${words})`;
+const CADENCE_DIVISOR: Record<string, number> = {
+  monthly: 1,
+  quarterly: 3,
+  annual: 12,
 };
-
-const UNREAD_WHY: Readonly<Record<Unread, (cost: string) => string>> = {
-  range: (cost) =>
-    `you wrote more than one number of times for ${cost}, so I can't make it a month`,
-  condition: (cost) =>
-    `how often you pay ${cost} depends on something else, so I can't make it a month`,
-  unreadable: (cost) => `I can't tell how often you pay ${cost}, so I can't make it a month`,
-};
-
-/** Why break-even waits for these costs: their own words where that is the whole reason. */
-function breakEvenWhy(uncounted: readonly UncountedCost[], otherwise: string): string {
-  return uncounted.every((c) => c.why === "words")
-    ? `I can't tell how often you pay ${uncounted.map(saidCost).join(", ")}, so break-even would come out too low`
-    : otherwise;
-}
 
 /* ── the computations ── */
 
@@ -377,16 +338,6 @@ function blendedMargin(offers: OfferEconomics[]): Computed<number> | null {
 }
 
 /**
- * Pure: the costs of each sale that aren't counted, by the names the owner
- * gave them; "" when none has a name, null when every one is counted. While it
- * isn't null, what a sale leaves is less than the figures say.
- */
-export function uncountedSaleCosts(e: EconomicsResult): string | null {
-  const list = e.costs_per_sale_uncounted ?? [];
-  return list.length === 0 ? null : list.flatMap((c) => c.name ?? []).join(", ");
-}
-
-/**
  * What a sale costs besides the product (card fees, packing, delivery: 5.2),
  * in basis points of its price: for one offer, or across what the business
  * takes. 0 when none is on record.
@@ -427,7 +378,7 @@ export function saleCostsBp(e: EconomicsResult, offerId: string | null = null): 
  */
 interface FixedTotal {
   computed: Computed<Money> | null;
-  uncounted: UncountedCost[];
+  uncounted: string[];
 }
 
 /** The answer to a cost list when it is "None"; null while it has rows, or no answer. */
@@ -436,9 +387,7 @@ function noneSaid(view: SnapshotView, key: string): FactLike | null {
   return answer && saidNone(answer) ? answer : null;
 }
 
-const isPerSale = (often: HowOften): boolean => often.is === "per_sale";
-
-/** Fixed monthly costs, normalised from how often each is paid. */
+/** Fixed monthly costs, normalised from their cadence. */
 function fixedMonthly(
   view: SnapshotView,
   entities: SnapshotEntity[],
@@ -451,33 +400,31 @@ function fixedMonthly(
   const fixed = entities.filter((e) => {
     if (e.spine !== "cost_items") return false;
     const f = entityFacts(view, "costs", e.id);
-    const often = howOften(f.get("cadence")?.value);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
     const amount = asMoney(f.get("amount")?.value);
-    if (amount && isPerSale(often)) return false;
+    if (amount && isPerSale(cadence)) return false;
     if (e.kind === "fixed") return true;
-    return amount !== null && often.is === "dated";
+    return amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
   });
-  // Each amount at its own exact ratio; the one rounding happens at the end (hard rule 1).
-  const parts: { amount_minor: number; num: number; den: number }[] = [];
+  // Totalled in twelfths of a month's minor units, so every cadence divides exactly
+  // and the one rounding happens at the end (hard rule 1).
+  let totalTwelfths = 0;
   const from: string[] = [];
   const inputs: FactLike[] = [];
   const skipped: string[] = [];
-  const uncounted: UncountedCost[] = [];
-  // Rule 6: a figure read from the owner's own words shows the sum it was read as.
-  const read: string[] = [];
+  const uncounted: string[] = [];
   let anyFrom51 = false;
 
   for (const e of fixed) {
     const f = entityFacts(view, "costs", e.id);
     const amountFact = f.get("amount") ?? null;
     const amount = asMoney(amountFact?.value);
-    const often = howOften(f.get("cadence")?.value);
-    const name = costNameOf(f.get("label")?.value, f.get("category")?.value);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
     // A row that is only a share of each sale is a per-sale cost (perSaleCosts).
     if (!amount && (asNumber(f.get("share_of_sale")?.value) ?? 0) > 0) continue;
-    if (!amount || often.is === "none") {
+    if (!amount || !cadence) {
       skipped.push(`costs.${e.id}`);
-      uncounted.push({ key: `costs.${e.id}`, name, why: amount ? "often" : "amount" });
+      uncounted.push(`costs.${e.id}`);
       continue;
     }
     if (amount.currency !== currency) {
@@ -488,32 +435,17 @@ function fixedMonthly(
         missing: [`costs.${e.id}.amount`],
         why: `recorded in ${amount.currency}, the profile reports in ${currency}: converting would need an FX rate nobody has given me`,
       });
-      uncounted.push({ key: `costs.${e.id}.amount`, name, why: "currency" });
+      uncounted.push(`costs.${e.id}.amount`);
       continue;
     }
-    if (often.is === "unread") {
-      // An amount and a frequency were both given: say what stands in the way, never "no frequency".
-      const cost = {
-        key: `costs.${e.id}.cadence`,
-        name,
-        why: "words" as const,
-        words: often.words,
-      };
-      refusals.push({
-        what: "fixed costs per month (partial)",
-        missing: [cost.key],
-        why: UNREAD_WHY[often.reason](saidCost(cost)),
-      });
-      uncounted.push(cost);
+    const divisor = CADENCE_DIVISOR[cadence];
+    if (divisor === undefined) {
+      skipped.push(`costs.${e.id} (${cadence})`);
+      uncounted.push(`costs.${e.id}.cadence`);
       continue;
     }
-    if (often.is !== "dated") continue; // per sale with an amount: filtered out above
-    parts.push({ amount_minor: amount.amount_minor, ...aMonth(often.interval) });
-    if (often.words !== null) {
-      const month = money(monthlyMinor(amount.amount_minor, often.interval), currency);
-      const sum = monthlySum(amountText(amount), often.interval, amountText(month));
-      read.push(`${saidCost({ name, words: often.words })}: ${sum}`);
-    }
+    const twelfths = 12 / divisor; // 12, 4 or 1: whole
+    totalTwelfths += amount.amount_minor * twelfths;
     from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
     if (amountFact) inputs.push(amountFact);
     if (e.kind === "fixed") anyFrom51 = true;
@@ -539,12 +471,9 @@ function fixedMonthly(
 
   return {
     computed: {
-      value: money(sumScaled(parts), currency),
+      value: money(perUnit(totalTwelfths, 12), currency),
       derived_from: from,
-      formula:
-        read.length > 0
-          ? `Σ(fixed cost ÷ cadence months), with how often read from your own words: ${read.join("; ")}`
-          : "Σ(fixed cost ÷ cadence months)",
+      formula: "Σ(fixed cost ÷ cadence months)",
       confidence: derivedConfidence(inputs),
       grade: inputsGrade(inputs),
     },
@@ -552,17 +481,20 @@ function fixedMonthly(
   };
 }
 
+const isPerSale = (cadence: string | null): boolean =>
+  cadence === "per_unit" || cadence === "per_job";
+
 interface PerSaleTotal {
   computed: Computed<PerSaleCosts> | null;
-  uncounted: UncountedCost[];
+  uncounted: string[];
 }
 
 /**
  * Audit S5: 5.2's rows. A row is a per-item amount, a per-order amount,
  * or a share of the sale (`share_of_sale`, bank 1.11.0), or both an
  * amount and a share. A row in another currency, with neither, or with an
- * amount and no frequency I can read, can't be counted, and break-even on
- * what is left would come out too low: whatever share it has beside. A share, or a per-sale
+ * amount but no word on how often, can't be counted, and break-even on
+ * what is left would come out too low. A share, or a per-sale
  * amount, given on a 5.1 row counts here too; an amount paid by the month,
  * quarter or year is fixedMonthly's, whichever list holds it.
  */
@@ -583,38 +515,30 @@ function perSaleCosts(
   let shareBps = 0; // hundredths of a percent, so the sum stays whole
   const from: string[] = [];
   const inputs: FactLike[] = [];
-  const uncounted: UncountedCost[] = [];
+  const uncounted: string[] = [];
 
   for (const e of rows) {
     const f = entityFacts(view, "costs", e.id);
     const amountFact = f.get("amount") ?? null;
     const amount = asMoney(amountFact?.value);
-    const often = howOften(f.get("cadence")?.value);
+    const cadence = asCode(f.get("cadence")?.value ?? null);
     const shareFact = f.get("share_of_sale") ?? null;
     const share = asNumber(shareFact?.value);
-    const perSale = isPerSale(often);
-    const name = costNameOf(f.get("label")?.value, f.get("category")?.value);
+    const perSale = isPerSale(cadence);
     // fixedMonthly counts or names a dated amount, and any other 5.1 row.
-    const dated = amount !== null && often.is === "dated";
+    const dated = amount !== null && cadence !== null && CADENCE_DIVISOR[cadence] !== undefined;
     let counted = !(amount && perSale) && (e.kind === "fixed" || dated);
 
-    if (e.kind === "variable" && amount && (often.is === "none" || often.is === "unread")) {
-      // Its share, when it has one, still counts below; the amount is named all the same.
-      uncounted.push({
-        key: `costs.${e.id}.cadence`,
-        name,
-        ...(often.is === "unread"
-          ? { why: "words" as const, words: often.words }
-          : { why: "often" as const }),
-      });
-      counted = true;
+    if (e.kind === "variable" && amount && cadence === null) {
+      uncounted.push(`costs.${e.id}.cadence`);
+      continue;
     }
     if (amount && perSale) {
       if (amount.currency !== currency) {
-        uncounted.push({ key: `costs.${e.id}.amount`, name, why: "currency" });
+        uncounted.push(`costs.${e.id}.amount`);
         continue;
       }
-      if (often.is === "per_sale" && often.per === "per_unit") perItem += amount.amount_minor;
+      if (cadence === "per_unit") perItem += amount.amount_minor;
       else perOrder += amount.amount_minor;
       from.push(`costs.${e.id}.amount`, `costs.${e.id}.cadence`);
       if (amountFact) inputs.push(amountFact);
@@ -627,7 +551,7 @@ function perSaleCosts(
       counted = true;
     }
     if (!counted) {
-      uncounted.push({ key: `costs.${e.id}`, name, why: "amount" });
+      uncounted.push(`costs.${e.id}`);
     }
   }
   if (none) {
@@ -695,11 +619,8 @@ function breakEven(
   if (perSale.uncounted.length > 0) {
     refusals.push({
       what: "break-even",
-      missing: perSale.uncounted.map((c) => c.key),
-      why: breakEvenWhy(
-        perSale.uncounted,
-        "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
-      ),
+      missing: perSale.uncounted,
+      why: "some per-sale costs have no amount, share or frequency, or are in another currency, so break-even would come out too low",
     });
     return null;
   }
@@ -707,13 +628,8 @@ function breakEven(
     // S5: a total missing a row is a floor; break-even on it is too low.
     refusals.push({
       what: "break-even",
-      missing: fixedTotal.uncounted.map((c) => c.key),
-      why: breakEvenWhy(
-        fixedTotal.uncounted,
-        fixedTotal.uncounted.some((c) => c.why === "often" || c.why === "words")
-          ? "some fixed costs have no amount, no frequency I can count, or are in another currency, so break-even would come out too low"
-          : "some fixed costs have no amount or are in another currency, so break-even would come out too low",
-      ),
+      missing: fixedTotal.uncounted,
+      why: "some fixed costs have no amount or are in another currency, so break-even would come out too low",
     });
     return null;
   }
@@ -1016,7 +932,6 @@ export function computeEconomics(view: SnapshotView, currency: string): Economic
     return_on_ad_spend: returnOnAdSpend(view, currency, refusals),
     fixed_costs_monthly: fixed,
     costs_per_sale: perSale.computed,
-    ...(perSale.uncounted.length > 0 ? { costs_per_sale_uncounted: perSale.uncounted } : {}),
     stated_vs_computed_margin: statedVsComputed(view, blended),
     refusals,
   };

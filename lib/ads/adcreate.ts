@@ -43,8 +43,8 @@ import {
   proposals,
 } from "../../db/schema";
 import { careState } from "../care/day-zero";
+import { enumCode } from "../core/enum-value";
 import { format, money, roundMinorTo } from "../core/money";
-import { kindFor, wordsFor } from "../core/own-words";
 import { isOwnersAnswer } from "../core/source-ref";
 import type { ScenarioBlock } from "../diagnosis/recommendations";
 import { activeExecutionConnection, executionSecret } from "../execution/connections";
@@ -59,7 +59,6 @@ import {
   publishCaption,
 } from "../execution/providers/meta";
 import { countryCode } from "../hours/timezone";
-import { readOwnersChoices } from "../profile/choices";
 import { readCurrentField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
 import {
@@ -69,7 +68,6 @@ import {
   liveLimitLlm,
 } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
-import { whoBuys } from "../marketing/who-buys";
 import { createProposal } from "../proposals/service";
 import { gatherInputs } from "../simulate/inputs";
 import {
@@ -90,7 +88,6 @@ import {
   accountDailySpend,
   loadCampaignSeries,
   monthlyAdCeiling,
-  META_PLATFORMS,
 } from "./proposals";
 import { briefAudienceOf, briefForItem } from "../content/brief-links";
 import { taggedLink } from "../content/links";
@@ -123,6 +120,12 @@ async function textField(profileId: string, key: string): Promise<string | null>
   const f = await readCurrentField<unknown>(profileId, key);
   if (!isOwnersAnswer(f)) return null;
   return typeof f.value === "string" && f.value.trim() !== "" ? f.value.trim() : null;
+}
+
+async function codeField(profileId: string, key: string): Promise<string | null> {
+  const f = await readCurrentField<unknown>(profileId, key);
+  if (!isOwnersAnswer(f)) return null;
+  return enumCode(f.value) ?? null;
 }
 
 /**
@@ -287,10 +290,7 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   const ready = adReadiness(item);
   if (!ready.ok) return { skipped: `I can't run this as an ad: ${ready.reason}` };
   // Session K: an item made from a creative brief brings the brief's audience.
-  const given = args.audience ?? briefAudienceOf(await briefForItem(profileId, item.provenance));
-  // With neither, who buys as the owner wrote it: shown on the proposal, and never sent.
-  const buyers = given ? null : await whoBuys(profileId);
-  const audience = given ?? (buyers === null ? null : { interests: buyers });
+  const audience = args.audience ?? briefAudienceOf(await briefForItem(profileId, item.provenance));
 
   const ref = `ads:run:${item.id}`;
   const [already] = await db
@@ -382,18 +382,15 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
   }
 
   // Who it's for: special categories first (no bypass), then the audience.
-  const TYPE = "identity.business_type";
-  const SELLS = "identity.sells";
-  const [choices, restrictions, countryRaw, website, legalName] = await Promise.all([
-    readOwnersChoices(profileId, [TYPE, SELLS]),
+  const [businessType, restrictions, countryRaw, website, legalName] = await Promise.all([
+    codeField(profileId, "identity.business_type"),
     textField(profileId, "legal.advertising_restrictions"),
     textField(profileId, "legal.country"),
     textField(profileId, "presence.website_url"),
     textField(profileId, "identity.legal_name"),
   ]);
   const verdict = specialCategories({
-    kind: kindFor(TYPE, choices),
-    own_words: [wordsFor(TYPE, choices), wordsFor(SELLS, choices)].filter((w) => w !== null),
+    business_type: businessType,
     restrictions_text: restrictions,
     item_text: `${item.title}\n${item.body}`,
   });
@@ -476,7 +473,7 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
     as_of: inputs.as_of,
   });
   const limits = (await ensureHardLimits(profileId, args.limitLlm ?? liveLimitLlm)).limits;
-  const hard = checkHardLimits(limits, AD_RUN_KIND, { platforms: META_PLATFORMS });
+  const hard = checkHardLimits(limits, AD_RUN_KIND);
   const fmt = (v: number) => format(money(v, currency));
 
   const row = await createProposal({
@@ -518,7 +515,7 @@ export async function proposeAdRun(profileId: string, args: AdRunArgs): Promise<
         execute_on_approval: true,
         sending: AD_RUN_SENDING,
         manual_limits: hard.manual.map((l) => l.quote),
-        ...(given ? { audience_from: "brief" } : { audience_from: "profile" }),
+        ...(audience ? { audience_from: "brief" } : { audience_from: "profile" }),
         ...(args.evidence ? { suggested: true, evidence: args.evidence } : {}),
       },
     },
@@ -580,7 +577,7 @@ export async function proposeGoLive(
   const ad = detail?.ad;
   if (!source || !ad) return { skipped: "the approved ad can't be read" };
   const limits = (await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm)).limits;
-  const hard = checkHardLimits(limits, AD_RUN_KIND, { platforms: META_PLATFORMS });
+  const hard = checkHardLimits(limits, AD_RUN_KIND);
   const fmt = (v: number) => format(money(v, ad.currency));
 
   const row = await createProposal({

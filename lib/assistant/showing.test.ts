@@ -689,7 +689,7 @@ describe("an answer customers will read", () => {
       decided_at: null,
       ...over,
     }) as unknown as AssistantChangeRow;
-  const setup = (rules: string[] = []) => {
+  const setup = () => {
     const w = world();
     w.rows.push(answer());
     const done: string[] = [];
@@ -703,11 +703,7 @@ describe("an answer customers will read", () => {
         Object.assign(live, { status: "queued", result_ref: "proposal:p-9" });
         w.facts.set("c-1", {
           ...NO_FACTS,
-          proposal: proposalOf({
-            id: "p-9",
-            module: "support",
-            action: { kind: "support_knowledge", detail: { manual_limits: rules } },
-          }),
+          proposal: proposalOf({ id: "p-9", module: "support" }),
         });
         return { ...live };
       },
@@ -738,21 +734,6 @@ describe("an answer customers will read", () => {
     expect(out.view.state).toBe("done");
     expect(out.view.said).toContain("published");
     await go(view!.stamp);
-    expect(done).toEqual(["confirm", "approve", "publish"]);
-  });
-
-  it("a rule of theirs that code can't check is quoted before the yes, never after it", async () => {
-    const { w, seams, done, go } = setup(["never promise delivery times"]);
-    const [view] = await viewsOf(w.rows, OWNER, seams);
-    const first = await go(view!.stamp);
-    expect(first.view.state).toBe("waiting");
-    expect(first.view.line).toContain("never promise delivery times");
-    expect(first.change?.result_text).toContain("never promise delivery times");
-    expect(done).toEqual(["confirm"]);
-    // The stamp from before the rule was there approves nothing.
-    expect((await go(view!.stamp)).view.state).toBe("moved");
-    expect(done).toEqual(["confirm"]);
-    expect((await go(first.view.stamp)).view.state).toBe("done");
     expect(done).toEqual(["confirm", "approve", "publish"]);
   });
 

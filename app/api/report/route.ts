@@ -45,7 +45,7 @@ export const maxDuration = 300;
  */
 async function inLanguage<
   T extends {
-    fact_map: Record<string, { value: string | null; choice?: unknown }>;
+    fact_map: Record<string, { value: string | null }>;
     data_gaps: { question_id: string; prompt: string }[];
   },
 >(report: T): Promise<T> {

@@ -81,22 +81,6 @@ describe("a large margin gap (I-44a)", () => {
     expect(g?.severity).toBe("medium");
   });
 
-  it("is never large on a margin with a cost in it that may be a loan", () => {
-    const maybe = (near?: string): BenchInputs => ({
-      ...inputs(8_000),
-      costs: [
-        ...inputs(8_000).costs,
-        {
-          ...cost("van", "other", money(1_000)),
-          ...{ category_words: "the van" },
-          ...(near === undefined ? {} : { category_near: near }),
-        },
-      ],
-    });
-    expect(run(maybe("loan_payments"), snap([sectorAt(40)]))).toBeNull();
-    expect(run(maybe(), snap([sectorAt(40)]))?.own_pct).toBe(15);
-  });
-
   it("is not large just under the threshold", () => {
     expect(run(inputs(8_000), snap([sectorAt(29.9)]))).toBeNull();
   });
@@ -190,26 +174,5 @@ describe("the gap as a report finding", () => {
 
   it("is no finding without the revenue in the snapshot (P1-24)", () => {
     expect(gapFinding(g, new Set(["costs.gross_margin"]))).toBeNull();
-  });
-});
-
-describe("a group read from the owner's own words", () => {
-  const at = (basis: "nearest" | "confirmed") =>
-    run(
-      inputs(8_000, {
-        own_kind: {
-          words: "supper club",
-          kind: { code: "restaurant", basis, words: "supper club", near: null },
-        },
-      }),
-      snap([sectorAt(30)]),
-    );
-  it("is no finding until they say it is theirs", () => {
-    expect(at("nearest")).toBeNull();
-  });
-  it("is one once they do, and the finding names their words", () => {
-    const g = at("confirmed");
-    expect(g?.points).toBe(LARGE_GAP.margin_points);
-    expect(gapBasis(g!)).toContain('nearest to what you wrote: "supper club"');
   });
 });

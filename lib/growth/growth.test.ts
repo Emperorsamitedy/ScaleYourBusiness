@@ -409,7 +409,6 @@ describe("§10.6 — stations: publish at 3, promote to an ad at 4, and the firs
       profileId: s.profile_id,
       capability: "meta_publish",
       facts: { targets: [] },
-      action: {},
       now: new Date(),
     });
     expect(verdict).toEqual({
