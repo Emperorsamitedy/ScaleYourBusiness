@@ -11,10 +11,10 @@ import { eq, inArray } from "drizzle-orm";
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import type * as CostLog from "./cost-log";
 
-// These hold the review gate itself. Hungarian is live, so the gate is
-// tested the way the owner would use it: with LANGUAGES_IN_REVIEW sending
-// it back. The five parked languages are closed to everyone (locales.test).
-const IN_REVIEW = "hu-HU";
+// These hold the review gate itself. All six languages went live on
+// 2026-11-08 (the owner's override), so the gate is tested the way the
+// owner would use it: with LANGUAGES_IN_REVIEW sending them back.
+const IN_REVIEW = "es-ES,de-DE,fr-FR,hu-HU,ru-RU,zh-Hans";
 beforeAll(() => {
   process.env.LANGUAGES_IN_REVIEW = IN_REVIEW;
 });
@@ -316,7 +316,7 @@ describe("whose language: the business's setting, and the owner's own through th
       .returning();
     const [profile] = await db
       .insert(businessProfiles)
-      .values({ account_id: account!.id, schema_version: "1.0.0", language: "hu-HU" })
+      .values({ account_id: account!.id, schema_version: "1.0.0", language: "fr-FR" })
       .returning();
     made.push({ account: account!.id, profile: profile!.id });
     await db.insert(users).values({
@@ -324,13 +324,13 @@ describe("whose language: the business's setting, and the owner's own through th
       email: "l5-owner@example.test",
       display_name: "Owner",
       role: "owner",
-      language: "hu-HU",
+      language: "de-DE",
     });
-    expect(await businessLanguage(profile!.id)).toBe("hu-HU");
+    expect(await businessLanguage(profile!.id)).toBe("fr-FR");
     vi.stubEnv("LANGUAGE_REVIEW_ACCOUNTS", "");
     expect(await ownerLanguage(account!.id)).toBe("en"); // the gate (rule 6)
     vi.stubEnv("LANGUAGE_REVIEW_ACCOUNTS", "l5-owner@example.test");
-    expect(await ownerLanguage(account!.id)).toBe("hu-HU");
+    expect(await ownerLanguage(account!.id)).toBe("de-DE");
     expect(await ownerLanguage("00000000-0000-0000-0000-000000000000")).toBe("en");
   });
 });

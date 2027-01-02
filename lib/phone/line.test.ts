@@ -249,16 +249,16 @@ describe("rule 31: the first sentence names the business and says it is ScaleX's
     expect(turns[0]?.text).toMatch(/^This call is transcribed/);
   });
 
-  it("speaks the business's own language: a Hungarian business greets in Hungarian, with a Hungarian voice", async () => {
-    const b = await business({ language: "hu-HU" });
+  it("speaks the business's own language: a German business greets in German, with a German voice", async () => {
+    const b = await business({ language: "de-DE" });
     const { sid, xml } = await start(b);
-    expect(xml).toContain('language="hu-HU"');
-    expect(xml).toContain("Google.hu-HU-Standard-A");
+    expect(xml).toContain('language="de-DE"');
+    expect(xml).toContain("Google.de-DE-Standard-A");
     const first = saysOf(xml)[0]!;
-    expect(first).toMatch(/^Jó napot/);
+    expect(first).toMatch(/^Guten Tag/);
     expect(first).toContain("ScaleX");
     expect(first).toContain("Rosa&apos;s Bakery");
-    expect((await callRow(sid)).language).toBe("hu-HU");
+    expect((await callRow(sid)).language).toBe("de-DE");
   });
 
   it("a line that is switched off says so and keeps nothing", async () => {

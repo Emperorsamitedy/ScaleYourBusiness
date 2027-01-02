@@ -11,7 +11,6 @@ import {
   stalePurchaseOrder,
 } from "../execution/stale";
 import { englishWords, wordsFor } from "../i18n/recipient";
-import { linePrice } from "./propose";
 import type { PurchaseOrder, SuggestedLine } from "./po";
 import {
   PO,
@@ -312,22 +311,5 @@ describe("the words", () => {
     expect(poDocument(order(), w, { kind: "not_sent" })).toContain(
       "Approved, not emailed: send it yourself",
     );
-  });
-});
-
-describe("the supplier's price for a line", () => {
-  const row = {
-    item: { offer_id: "o1", unit_cost: null },
-    cover: { lead: { supplier: { id: "s1", name: "Clay" } } },
-  } as unknown as Parameters<typeof linePrice>[0];
-  const clay = {
-    ...{ id: "s1", name: "Clay", lead_time_days: 7, moq: null, offer_ids: ["o1"] },
-    purchase_price: { amount_minor: 420, currency: "EUR" },
-  };
-  it("is theirs when this is the one thing they supply", () => {
-    expect(linePrice(row, [clay])).toMatchObject({ basis: "supplier" });
-  });
-  it("is left to them when own words say they supply more", () => {
-    expect(linePrice(row, [{ ...clay, supplies_words: "and the rest" }])).toBeNull();
   });
 });

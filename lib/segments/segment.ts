@@ -14,14 +14,6 @@
 // across currencies is forbidden. A business whose legal form or size
 // isn't known yet has no segment — it isn't guessed into one.
 //
-// A legal form in the owner's own words (data-model §3.4) is not a company
-// because its code is "other". Until they say what it is on the list:
-//   · nearest to a sole-trader form → micro_sole, which holds more back;
-//   · anything else → no segment, and the ladder is held at station 2, since a
-//     guess never raises a ceiling.
-// Saying that what was shown is not quite it takes the guess away and nothing
-// more: it says nothing about the law, so the hold stays.
-//
 // Derived from the current facts every time it is read, so it can't go
 // stale when the owner corrects a fact; pure here, read in ./read.ts.
 
@@ -41,14 +33,9 @@ export const COMPANY_FORMS: ReadonlySet<string> = new Set([
   "other",
 ]);
 
-import type { Kind } from "../core/own-words";
-import { isOwnersKind } from "../core/own-words";
-
 export interface SegmentFacts {
   /** legal.entity_type's code, or null when unknown. */
   legal_form: string | null;
-  /** What was written in place of a legal form, with what it is nearest to; left out when nothing was. */
-  legal_words?: { words: string; kind: Kind | null } | null;
   /** identity.team_size: people including the owner, or null. */
   team_size: number | null;
   /** identity.size_band: solo | small | medium | large, or null. */
@@ -59,32 +46,10 @@ export interface SegmentResult {
   segment: Segment | null;
   /** In plain words: what decided it, or what is missing. */
   basis: string;
-  /** The legal form is in the owner's own words, and they haven't said what it is on the list. */
-  unsure?: true;
 }
 
 /** Pure: the segment these facts make, or null with the reason. */
-export function deriveSegment(facts: SegmentFacts): SegmentResult {
-  let f = facts;
-  const own = facts.legal_words;
-  if (own) {
-    const { kind } = own;
-    const placed: boolean = isOwnersKind(kind);
-    if (kind === null || !placed) {
-      return kind !== null && SOLE_FORMS.has(kind.code)
-        ? {
-            segment: "micro_sole",
-            basis: `"${own.words}" is nearest to a sole-trader form`,
-            unsure: true,
-          }
-        : {
-            segment: null,
-            basis: `the legal form is in your own words: ${own.words}`,
-            unsure: true,
-          };
-    }
-    f = { ...facts, legal_form: kind.code };
-  }
+export function deriveSegment(f: SegmentFacts): SegmentResult {
   if (f.legal_form !== null && SOLE_FORMS.has(f.legal_form)) {
     return { segment: "micro_sole", basis: "a sole-trader form, whatever its size" };
   }
@@ -113,10 +78,6 @@ export function deriveSegment(facts: SegmentFacts): SegmentResult {
 export function segmentStationCeiling(segment: Segment | null): 1 | 2 | 3 | 4 {
   return segment === "micro_sole" ? 2 : 4;
 }
-
-/** The ceiling for what was worked out: with the legal form still in doubt, a sole trader's. */
-export const ceilingFor = (r: SegmentResult): 1 | 2 | 3 | 4 =>
-  r.unsure ? segmentStationCeiling("micro_sole") : segmentStationCeiling(r.segment);
 
 /** The tiers a segment may subscribe to (§C): a micro_sole gets Watch only. */
 export function tierAllowed(segment: Segment | null, tier: string): boolean {
