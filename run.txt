@@ -1,0 +1,60 @@
+signed out goes to http://app.localhost:3361/login?next=%2Fstudio%2Feditor%2F4a048111-39cc-4edd-a90f-ac17e4da1462 200
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+signed in at http://app.localhost:3361/home
+  console The resource http://app.localhost:3361/_next/static/chunks/app_auth-v2_0l8bpnsyfz5ww.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropr
+  console [.WebGL-0x3e0c00393200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x3e0c00393200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x3e0c00393200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x3e0c00393200]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+project ok [["clip","clip","clip","sound","text","shape","adjust"],[["clips","left"],["set","right"],["history","right"],["effects","left"],["joins","left"],["looks","left"],["colour","deck"],["words","left"],["stickers","left"],["captions","left"],["sounds","left"],["mixer","deck"],["export","page"]]]
+warning ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 1920 240 240
+size 1920 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 1440 240 240
+size 1440 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 1280 280 280
+size 1280 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 1180 310 310
+size 1180 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 1024 106 106
+  made 1024 ok 
+size 1024 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 820 225 225
+   820 menus can't be seen
+size 820 ok 
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   shelf keeps its place 390 196 196
+   390 menus can't be seen
+  made 390 ok 
+size 390 ok 
+  no ring: ["Scale\nFile\nEdit\nClip\nMar | none 3px rgb(242, 247, 244) | 0,0 1440x900"] stops 132
+   File then Escape -> File | solid 2px rgb(57, 217, 138) | 94,9 37x28 menu false dialog false
+   File then Tab -> Edit | solid 2px rgb(57, 217, 138) | 131,9 39x28 menu false dialog false
+   File then Right -> Undo
+Ctrl+Z | solid 2px rgb(57, 217, 138) | 136,44 388x28 menu true dialog false
+   Guides -> Thirds | solid 2px rgb(57, 217, 138) | 852,84 220x28 menu true dialog false
+   Guides, Escape -> guides | solid 2px rgb(57, 217, 138) | 1049,49 28x28 menu false dialog false
+   More of a clip -> guides | solid 2px rgb(57, 217, 138) | 1049,49 28x28 menu false dialog false
+   More of a clip -> Open it | solid 2px rgb(57, 217, 138) | 106,359 220x28 menu true dialog false
+   ..Escape -> More for photo | solid 2px rgb(57, 217, 138) | 303,324 28x28 menu false dialog false
+   Find -> find-in | solid 2px rgb(57, 217, 138) | 462,224 516x38 menu false dialog true
+   ..Escape -> finder | solid 2px rgb(57, 217, 138) | 1193,9 105x28 menu false dialog false
+   Keys page shift F2 -> Scale
+File
+Edit
+Clip
+Mar | none 3px rgb(242, 247, 244) | 0,0 1440x900 menu false dialog false
+  reduced motion: []
+keys ok 
+sheets ok 

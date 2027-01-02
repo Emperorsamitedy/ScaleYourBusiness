@@ -1,0 +1,199 @@
+To your studio | solid 2px rgb(57, 217, 138) | 12,10 68x26
+File | solid 2px rgb(57, 217, 138) | 94,9 37x28
+Edit | solid 2px rgb(57, 217, 138) | 131,9 39x28
+Clip | solid 2px rgb(57, 217, 138) | 171,9 39x28
+Mark | solid 2px rgb(57, 217, 138) | 210,9 46x28
+View | solid 2px rgb(57, 217, 138) | 255,9 44x28
+Help | solid 2px rgb(57, 217, 138) | 300,9 43x28
+name | solid 2px rgb(57, 217, 138) | 349,9 200x28
+saved | solid 2px rgb(57, 217, 138) | 555,9 59x28
+Edit | solid 2px rgb(57, 217, 138) | 627,0 48x46
+Colour | solid 2px rgb(57, 217, 138) | 676,0 64x46
+Sound | solid 2px rgb(57, 217, 138) | 743,0 63x46
+Export | solid 2px rgb(57, 217, 138) | 808,0 64x46
+finder | solid 2px rgb(57, 217, 138) | 1193,9 105x28
+ratio | solid 2px rgb(57, 217, 138) | 1303,9 59x28
+to-export | solid 2px rgb(57, 217, 138) | 1368,9 62x28
+Clips | solid 2px rgb(57, 217, 138) | 0,51 62x49
+Sounds | solid 2px rgb(57, 217, 138) | 0,100 62x49
+Words | solid 2px rgb(57, 217, 138) | 0,149 62x49
+Captions | solid 2px rgb(57, 217, 138) | 0,199 62x49
+Shapes | solid 2px rgb(57, 217, 138) | 0,248 62x49
+Effects | solid 2px rgb(57, 217, 138) | 0,297 62x49
+Transitions | solid 2px rgb(57, 217, 138) | 0,346 62x49
+Looks | solid 2px rgb(57, 217, 138) | 0,395 62x49
+Add files from this computer | solid 2px rgb(57, 217, 138) | 63,47 276x83
+Phone | solid 2px rgb(57, 217, 138) | 63,130 55x49
+Voice | solid 2px rgb(57, 217, 138) | 118,130 55x49
+Screen | solid 2px rgb(57, 217, 138) | 173,130 55x49
+Camera | solid 2px rgb(57, 217, 138) | 229,130 55x49
+Plain | solid 2px rgb(57, 217, 138) | 284,130 55x49
+libq | solid 2px rgb(57, 217, 138) | 99,189 198x28
+Show as pictures | solid 2px rgb(57, 217, 138) | 303,189 28x28
+All | solid 2px rgb(57, 217, 138) | 75,224 15x26
+Shoot | solid 2px rgb(57, 217, 138) | 102,224 35x26
+Sound | solid 2px rgb(57, 217, 138) | 150,224 39x26
+Pictures | solid 2px rgb(57, 217, 138) | 200,224 48x26
+Show | solid 2px rgb(57, 217, 138) | 75,256 123x26
+Sort by | solid 2px rgb(57, 217, 138) | 204,256 123x26
+Open photo | solid 2px rgb(57, 217, 138) | 75,297 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,332 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,332 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,332 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,332 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,332 13x19
+Add photo to the timeline | solid 2px rgb(57, 217, 138) | 303,296 28x28
+More for photo | solid 2px rgb(57, 217, 138) | 303,324 28x28
+Open song | solid 2px rgb(57, 217, 138) | 75,366 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,401 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,401 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,401 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,401 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,401 13x19
+Add song to the timeline | solid 2px rgb(57, 217, 138) | 303,365 28x28
+More for song | solid 2px rgb(57, 217, 138) | 303,393 28x28
+Open one | solid 2px rgb(57, 217, 138) | 75,435 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,470 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,470 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,470 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,470 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,470 13x19
+Add one to the timeline | solid 2px rgb(57, 217, 138) | 303,434 28x28
+More for one | solid 2px rgb(57, 217, 138) | 303,462 28x28
+Open two | solid 2px rgb(57, 217, 138) | 75,430 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,465 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,465 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,465 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,465 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,465 13x19
+Add two to the timeline | solid 2px rgb(57, 217, 138) | 303,429 28x28
+More for two | solid 2px rgb(57, 217, 138) | 303,457 28x28
+src-play | solid 2px rgb(57, 217, 138) | 348,457 28x28
+In | solid 2px rgb(57, 217, 138) | 380,457 29x28
+Out | solid 2px rgb(57, 217, 138) | 413,457 40x28
+Insert | solid 2px rgb(57, 217, 138) | 496,457 52x28
+Overwrite | solid 2px rgb(57, 217, 138) | 551,457 75x28
+Lay over | solid 2px rgb(57, 217, 138) | 630,457 68x28
+fine | solid 2px rgb(57, 217, 138) | 968,51 75x24
+guides | solid 2px rgb(57, 217, 138) | 1049,49 28x28
+big | solid 2px rgb(57, 217, 138) | 1083,49 28x28
+first | solid 2px rgb(57, 217, 138) | 821,457 28x28
+back | solid 2px rgb(57, 217, 138) | 849,457 28x28
+play | solid 2px rgb(57, 217, 138) | 881,455 36x32
+fwd | solid 2px rgb(57, 217, 138) | 921,457 28x28
+last | solid 2px rgb(57, 217, 138) | 949,457 28x28
+loopb | solid 2px rgb(57, 217, 138) | 977,457 28x28
+Settings | solid 2px rgb(57, 217, 138) | 1126,47 68x36
+History | solid 2px rgb(57, 217, 138) | 1196,47 61x36
+Project | solid 2px rgb(57, 217, 138) | 1118,192 322x32
+9:16
+4:5
+1:1
+16:9
+4:3
+21 | solid 2px rgb(57, 217, 138) | 1232,224 203x28
+INPUT | solid 2px rgb(57, 217, 138) | 1232,278 44x24
+Pick and move | solid 2px rgb(57, 217, 138) | 10,497 30x28
+Cut | solid 2px rgb(57, 217, 138) | 41,497 30x28
+Trim and close the hole | solid 2px rgb(57, 217, 138) | 72,497 30x28
+Move a cut | solid 2px rgb(57, 217, 138) | 103,497 30x28
+Slip: another moment of the file | solid 2px rgb(57, 217, 138) | 134,497 30x28
+Slide between neighbours | solid 2px rgb(57, 217, 138) | 165,497 30x28
+Stretch: change speed by length | solid 2px rgb(57, 217, 138) | 196,497 30x28
+Draw on the graph | solid 2px rgb(57, 217, 138) | 227,497 30x28
+Move the view | solid 2px rgb(57, 217, 138) | 258,497 30x28
+Split at the playhead | solid 2px rgb(57, 217, 138) | 297,497 28x28
+Delete | solid 2px rgb(57, 217, 138) | 328,497 28x28
+Freeze this frame | solid 2px rgb(57, 217, 138) | 359,497 28x28
+Play backwards | solid 2px rgb(57, 217, 138) | 390,497 28x28
+Add an adjustment layer | solid 2px rgb(57, 217, 138) | 421,497 28x28
+Add a marker | solid 2px rgb(57, 217, 138) | 452,497 28x28
+Snap to cuts and beats | solid 2px rgb(57, 217, 138) | 483,497 28x28
+Keep the main track without holes | solid 2px rgb(57, 217, 138) | 514,497 28x28
+Cuts to beats | solid 2px rgb(57, 217, 138) | 545,497 97x28
+lane | solid 2px rgb(57, 217, 138) | 688,497 135x28
+ease | solid 2px rgb(57, 217, 138) | 826,497 77x28
+Show the whole video | solid 2px rgb(57, 217, 138) | 956,497 28x28
+zoom | solid 2px rgb(57, 217, 138) | 987,501 120x20
+Add a track | solid 2px rgb(57, 217, 138) | 117,530 28x28
+Hide Words | solid 2px rgb(57, 217, 138) | 105,562 20x20
+Lock Words | solid 2px rgb(57, 217, 138) | 125,562 20x20
+Hide Over 3 | solid 2px rgb(57, 217, 138) | 105,599 20x20
+Lock Over 3 | solid 2px rgb(57, 217, 138) | 125,599 20x20
+Hide Over | solid 2px rgb(57, 217, 138) | 105,643 20x20
+Lock Over | solid 2px rgb(57, 217, 138) | 125,643 20x20
+Hide Main | solid 2px rgb(57, 217, 138) | 105,696 20x20
+Lock Main | solid 2px rgb(57, 217, 138) | 125,696 20x20
+Mute Clip sound | solid 2px rgb(57, 217, 138) | 85,747 20x20
+Hear only Clip sound | solid 2px rgb(57, 217, 138) | 105,747 20x20
+Lock Clip sound | solid 2px rgb(57, 217, 138) | 125,747 20x20
+Mute Effects | solid 2px rgb(57, 217, 138) | 85,782 20x20
+Hear only Effects | solid 2px rgb(57, 217, 138) | 105,782 20x20
+Lock Effects | solid 2px rgb(57, 217, 138) | 125,782 20x20
+Mute Music | solid 2px rgb(57, 217, 138) | 85,819 20x20
+Hear only Music | solid 2px rgb(57, 217, 138) | 105,819 20x20
+Lock Music | solid 2px rgb(57, 217, 138) | 125,819 20x20
+tl | solid 2px rgb(57, 217, 138) | 148,531 939x369
+Scale
+File
+Edit
+Clip
+Mar | none 3px rgb(242, 247, 244) | 0,0 1440x900
+To your studio | solid 2px rgb(57, 217, 138) | 12,10 68x26
+File | solid 2px rgb(57, 217, 138) | 94,9 37x28
+Edit | solid 2px rgb(57, 217, 138) | 131,9 39x28
+Clip | solid 2px rgb(57, 217, 138) | 171,9 39x28
+Mark | solid 2px rgb(57, 217, 138) | 210,9 46x28
+View | solid 2px rgb(57, 217, 138) | 255,9 44x28
+Help | solid 2px rgb(57, 217, 138) | 300,9 43x28
+name | solid 2px rgb(57, 217, 138) | 349,9 200x28
+saved | solid 2px rgb(57, 217, 138) | 555,9 59x28
+Edit | solid 2px rgb(57, 217, 138) | 627,0 48x46
+Colour | solid 2px rgb(57, 217, 138) | 676,0 64x46
+Sound | solid 2px rgb(57, 217, 138) | 743,0 63x46
+Export | solid 2px rgb(57, 217, 138) | 808,0 64x46
+finder | solid 2px rgb(57, 217, 138) | 1193,9 105x28
+ratio | solid 2px rgb(57, 217, 138) | 1303,9 59x28
+to-export | solid 2px rgb(57, 217, 138) | 1368,9 62x28
+Clips | solid 2px rgb(57, 217, 138) | 0,51 62x49
+Sounds | solid 2px rgb(57, 217, 138) | 0,100 62x49
+Words | solid 2px rgb(57, 217, 138) | 0,149 62x49
+Captions | solid 2px rgb(57, 217, 138) | 0,199 62x49
+Shapes | solid 2px rgb(57, 217, 138) | 0,248 62x49
+Effects | solid 2px rgb(57, 217, 138) | 0,297 62x49
+Transitions | solid 2px rgb(57, 217, 138) | 0,346 62x49
+Looks | solid 2px rgb(57, 217, 138) | 0,395 62x49
+Add files from this computer | solid 2px rgb(57, 217, 138) | 63,47 276x83
+Phone | solid 2px rgb(57, 217, 138) | 63,130 55x49
+Voice | solid 2px rgb(57, 217, 138) | 118,130 55x49
+Screen | solid 2px rgb(57, 217, 138) | 173,130 55x49
+Camera | solid 2px rgb(57, 217, 138) | 229,130 55x49
+Plain | solid 2px rgb(57, 217, 138) | 284,130 55x49
+libq | solid 2px rgb(57, 217, 138) | 99,189 198x28
+Show as pictures | solid 2px rgb(57, 217, 138) | 303,189 28x28
+All | solid 2px rgb(57, 217, 138) | 75,224 15x26
+Shoot | solid 2px rgb(57, 217, 138) | 102,224 35x26
+Sound | solid 2px rgb(57, 217, 138) | 150,224 39x26
+Pictures | solid 2px rgb(57, 217, 138) | 200,224 48x26
+Show | solid 2px rgb(57, 217, 138) | 75,256 123x26
+Sort by | solid 2px rgb(57, 217, 138) | 204,256 123x26
+Open photo | solid 2px rgb(57, 217, 138) | 75,297 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,332 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,332 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,332 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,332 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,332 13x19
+Add photo to the timeline | solid 2px rgb(57, 217, 138) | 303,296 28x28
+More for photo | solid 2px rgb(57, 217, 138) | 303,324 28x28
+Open song | solid 2px rgb(57, 217, 138) | 75,366 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,401 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,401 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,401 13x19
+4 stars | solid 2px rgb(57, 217, 138) | 201,401 13x19
+5 stars | solid 2px rgb(57, 217, 138) | 214,401 13x19
+Add song to the timeline | solid 2px rgb(57, 217, 138) | 303,365 28x28
+More for song | solid 2px rgb(57, 217, 138) | 303,393 28x28
+Open one | solid 2px rgb(57, 217, 138) | 75,435 78x54
+1 stars | solid 2px rgb(57, 217, 138) | 162,470 13x19
+2 stars | solid 2px rgb(57, 217, 138) | 175,470 13x19
+3 stars | solid 2px rgb(57, 217, 138) | 188,470 13x19
