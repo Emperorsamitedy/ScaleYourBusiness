@@ -19,7 +19,6 @@ import { createHash } from "node:crypto";
 import type { LeftoverFinding, RestsOn } from "../../../db/schema";
 import type { EnumValue } from "../../core/enum-value";
 import type { FieldStatus } from "../../core/field-status";
-import { ownWordsOf } from "../../core/own-words";
 import { toDecimalString } from "../../core/money";
 import type { InputSpec } from "../../interviewer/harness/answers";
 import { isIsoCurrency } from "../../core/currencies";
@@ -311,9 +310,7 @@ export function stands(f: LeftoverFinding, ctx: CheckContext): boolean {
   for (const { key, hash } of f.rests_on) {
     const fact = ctx.told.get(key);
     if (!fact || factHash(fact.value) !== hash) return false;
-    // Their own words on a list say as much as the same sentence in a text box.
-    const own = ownWordsOf(fact.value);
-    facts.push(fact.value, ...(own === null ? [] : [own]));
+    facts.push(fact.value);
   }
   // The diagnosis does not run without a core question, so none is left out.
   if (f.kind === "settled") return ctx.question.priority !== "core";

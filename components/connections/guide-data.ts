@@ -660,7 +660,7 @@ export const GUIDE_DATA: Readonly<Record<WalkId, ConnectGuide<string>>> = {
         name: "ig.permissions.name",
         do: "tiktok.permissions.do",
         variants: [ANOTHER_ACCOUNT],
-        stuck: [trouble("tiktok.permissions.missing"), trouble("posting.ig.quiet")],
+        stuck: [trouble("tiktok.permissions.missing")],
       }),
     ],
     done: throughService("Instagram"),

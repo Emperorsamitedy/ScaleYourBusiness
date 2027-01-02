@@ -1,5 +1,5 @@
 {
-  "bank_version": "1.17.0",
+  "bank_version": "1.16.0",
   "schema_version": "1.0.0",
   "locale_base": "en",
   "source_document": "MAIN.txt",
@@ -219,8 +219,7 @@
       "online_payment",
       "installments",
       "deposits",
-      "invoice_terms",
-      "other"
+      "invoice_terms"
     ],
     "payment_provider": [
       "stripe",
@@ -728,8 +727,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "offer_lifecycle",
-            "nearest": true
+            "vocabulary_id": "offer_lifecycle"
           },
           "priority": "important"
         },
@@ -907,8 +905,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "channel_type",
-            "nearest": true
+            "vocabulary_id": "channel_type"
           },
           "priority": "core"
         },
@@ -922,8 +919,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "channel_platform",
-            "nearest": true
+            "vocabulary_id": "channel_platform"
           },
           "priority": "important"
         },
@@ -1205,8 +1201,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "engagement_type",
-            "nearest": true
+            "vocabulary_id": "engagement_type"
           },
           "priority": "important"
         },
@@ -1273,8 +1268,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "cost_category",
-            "nearest": true
+            "vocabulary_id": "cost_category"
           },
           "priority": "core"
         },
@@ -1425,8 +1419,7 @@
           },
           "input": {
             "type": "single_select",
-            "vocabulary_id": "focus_area",
-            "nearest": true
+            "vocabulary_id": "focus_area"
           },
           "priority": "core"
         },
@@ -1549,8 +1542,7 @@
       "input": {
         "type": "single_select",
         "vocabulary_id": "business_type",
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": null,
       "priority": "core",
@@ -1558,7 +1550,7 @@
     },
     {
       "id": "1.2a",
-      "version": 3,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.business_type_other",
       "prompt": {
@@ -1572,8 +1564,9 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "other_without_words",
-        "field": "identity.business_type"
+        "op": "eq",
+        "field": "identity.business_type",
+        "value": "other"
       },
       "priority": "important",
       "cost": 1
@@ -1611,8 +1604,7 @@
       "input": {
         "type": "multi_select",
         "vocabulary_id": "sells_type",
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": null,
       "priority": "core",
@@ -1626,7 +1618,7 @@
     },
     {
       "id": "1.4a",
-      "version": 3,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.sells_other",
       "prompt": {
@@ -1640,8 +1632,9 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "other_without_words",
-        "field": "identity.sells"
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "other"
       },
       "priority": "important",
       "cost": 1
@@ -1659,9 +1652,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "sells_type",
-        "words_from": "identity.sells",
-        "nearest": true
+        "vocabulary_id": "sells_type"
       },
       "condition": {
         "op": "and",
@@ -1850,8 +1841,7 @@
       "input": {
         "type": "multi_select",
         "vocabulary_id": "focus_area",
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": null,
       "priority": "core",
@@ -1859,7 +1849,7 @@
     },
     {
       "id": "1.5.1a",
-      "version": 3,
+      "version": 2,
       "section": "identity",
       "writes_to": "identity.current_focus_other",
       "prompt": {
@@ -1873,8 +1863,9 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "other_without_words",
-        "field": "identity.current_focus"
+        "op": "includes",
+        "field": "identity.current_focus",
+        "value": "other"
       },
       "priority": "important",
       "cost": 1
@@ -1927,8 +1918,7 @@
             "en": "A larger business"
           }
         },
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": {
         "op": "not",
@@ -2001,8 +1991,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "location_type",
-        "nearest": true
+        "vocabulary_id": "location_type"
       },
       "condition": {
         "op": "and",
@@ -2236,8 +2225,7 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "ecommerce_platform",
-        "nearest": true
+        "vocabulary_id": "ecommerce_platform"
       },
       "condition": {
         "op": "neq",
@@ -2280,8 +2268,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "website_purpose",
-        "nearest": true
+        "vocabulary_id": "website_purpose"
       },
       "condition": {
         "op": "web_address",
@@ -2427,7 +2414,7 @@
     },
     {
       "id": "1.4.1.2",
-      "version": 4,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.physical.holds_inventory",
       "prompt": {
@@ -2441,19 +2428,9 @@
         "vocabulary_id": "yes_no_partly"
       },
       "condition": {
-        "op": "or",
-        "terms": [
-          {
-            "op": "includes",
-            "field": "identity.sells",
-            "value": "physical_products"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "physical_products"
-          }
-        ]
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "physical_products"
       },
       "priority": "core",
       "cost": 1,
@@ -2475,8 +2452,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "inventory_tracking",
-        "nearest": true
+        "vocabulary_id": "inventory_tracking"
       },
       "condition": {
         "op": "neq",
@@ -2832,8 +2808,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "no_inventory_model",
-        "nearest": true
+        "vocabulary_id": "no_inventory_model"
       },
       "condition": {
         "op": "eq",
@@ -2845,7 +2820,7 @@
     },
     {
       "id": "1.4.1.3",
-      "version": 6,
+      "version": 5,
       "section": "offers",
       "writes_to": "suppliers",
       "prompt": {
@@ -2864,26 +2839,16 @@
         }
       },
       "condition": {
-        "op": "or",
-        "terms": [
-          {
-            "op": "includes",
-            "field": "identity.sells",
-            "value": "physical_products"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "physical_products"
-          }
-        ]
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "physical_products"
       },
       "priority": "important",
       "cost": 3
     },
     {
       "id": "1.4.1.4",
-      "version": 4,
+      "version": 3,
       "section": "offers",
       "writes_to": "offers.physical.manufactures_in_house",
       "prompt": {
@@ -2899,19 +2864,9 @@
         "op": "and",
         "terms": [
           {
-            "op": "or",
-            "terms": [
-              {
-                "op": "includes",
-                "field": "identity.sells",
-                "value": "physical_products"
-              },
-              {
-                "op": "includes",
-                "field": "identity.sells_nearest",
-                "value": "physical_products"
-              }
-            ]
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
           },
           {
             "op": "not",
@@ -3061,7 +3016,7 @@
     },
     {
       "id": "1.4.1.5y",
-      "version": 3,
+      "version": 2,
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
@@ -3077,19 +3032,9 @@
         "op": "and",
         "terms": [
           {
-            "op": "or",
-            "terms": [
-              {
-                "op": "includes",
-                "field": "identity.sells",
-                "value": "physical_products"
-              },
-              {
-                "op": "includes",
-                "field": "identity.sells_nearest",
-                "value": "physical_products"
-              }
-            ]
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
           },
           {
             "op": "and",
@@ -3128,7 +3073,7 @@
     },
     {
       "id": "1.4.1.5",
-      "version": 4,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.ships_products",
       "prompt": {
@@ -3144,19 +3089,9 @@
         "op": "and",
         "terms": [
           {
-            "op": "or",
-            "terms": [
-              {
-                "op": "includes",
-                "field": "identity.sells",
-                "value": "physical_products"
-              },
-              {
-                "op": "includes",
-                "field": "identity.sells_nearest",
-                "value": "physical_products"
-              }
-            ]
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
           },
           {
             "op": "not",
@@ -3232,8 +3167,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "shipping_payer",
-        "nearest": true
+        "vocabulary_id": "shipping_payer"
       },
       "condition": {
         "op": "eq",
@@ -3313,7 +3247,7 @@
     },
     {
       "id": "1.4.1.6",
-      "version": 4,
+      "version": 3,
       "section": "offers",
       "writes_to": "fulfilment.local_delivery",
       "prompt": {
@@ -3329,19 +3263,9 @@
         "op": "and",
         "terms": [
           {
-            "op": "or",
-            "terms": [
-              {
-                "op": "includes",
-                "field": "identity.sells",
-                "value": "physical_products"
-              },
-              {
-                "op": "includes",
-                "field": "identity.sells_nearest",
-                "value": "physical_products"
-              }
-            ]
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "physical_products"
           },
           {
             "op": "not",
@@ -3446,7 +3370,7 @@
     },
     {
       "id": "1.4.2.2",
-      "version": 3,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.delivery_steps",
       "prompt": {
@@ -3459,26 +3383,16 @@
         "type": "long_text"
       },
       "condition": {
-        "op": "or",
-        "terms": [
-          {
-            "op": "includes",
-            "field": "identity.sells",
-            "value": "services"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "services"
-          }
-        ]
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "services"
       },
       "priority": "important",
       "cost": 3
     },
     {
       "id": "1.4.2.3",
-      "version": 3,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.uses_booking",
       "prompt": {
@@ -3491,19 +3405,9 @@
         "type": "boolean"
       },
       "condition": {
-        "op": "or",
-        "terms": [
-          {
-            "op": "includes",
-            "field": "identity.sells",
-            "value": "services"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "services"
-          }
-        ]
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "services"
       },
       "priority": "important",
       "cost": 1,
@@ -3629,7 +3533,7 @@
     },
     {
       "id": "1.4.2.4",
-      "version": 4,
+      "version": 3,
       "section": "offers",
       "writes_to": "service.key_person_dependency",
       "prompt": {
@@ -3640,30 +3544,19 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "replaceability",
-        "nearest": true
+        "vocabulary_id": "replaceability"
       },
       "condition": {
-        "op": "or",
-        "terms": [
-          {
-            "op": "includes",
-            "field": "identity.sells",
-            "value": "services"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "services"
-          }
-        ]
+        "op": "includes",
+        "field": "identity.sells",
+        "value": "services"
       },
       "priority": "core",
       "cost": 1
     },
     {
       "id": "1.4.2.5",
-      "version": 3,
+      "version": 2,
       "section": "offers",
       "writes_to": "service.quality_process",
       "prompt": {
@@ -3674,26 +3567,15 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "quality_process",
-        "nearest": true
+        "vocabulary_id": "quality_process"
       },
       "condition": {
         "op": "and",
         "terms": [
           {
-            "op": "or",
-            "terms": [
-              {
-                "op": "includes",
-                "field": "identity.sells",
-                "value": "services"
-              },
-              {
-                "op": "includes",
-                "field": "identity.sells_nearest",
-                "value": "services"
-              }
-            ]
+            "op": "includes",
+            "field": "identity.sells",
+            "value": "services"
           },
           {
             "op": "or",
@@ -3760,7 +3642,7 @@
     },
     {
       "id": "1.4.3.1",
-      "version": 3,
+      "version": 2,
       "section": "offers",
       "writes_to": "digital.product_type",
       "prompt": {
@@ -3771,8 +3653,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "digital_product_type",
-        "nearest": true
+        "vocabulary_id": "digital_product_type"
       },
       "condition": {
         "op": "or",
@@ -3784,27 +3665,12 @@
           },
           {
             "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "software"
-          },
-          {
-            "op": "includes",
             "field": "identity.sells",
             "value": "digital_products"
           },
           {
             "op": "includes",
-            "field": "identity.sells_nearest",
-            "value": "digital_products"
-          },
-          {
-            "op": "includes",
             "field": "identity.sells",
-            "value": "subscriptions"
-          },
-          {
-            "op": "includes",
-            "field": "identity.sells_nearest",
             "value": "subscriptions"
           }
         ]
@@ -4277,8 +4143,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "revenue_trend",
-        "nearest": true
+        "vocabulary_id": "revenue_trend"
       },
       "condition": {
         "op": "eq",
@@ -4349,8 +4214,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "seasonality",
-        "nearest": true
+        "vocabulary_id": "seasonality"
       },
       "condition": {
         "op": "eq",
@@ -4449,7 +4313,7 @@
     },
     {
       "id": "4.2a",
-      "version": 4,
+      "version": 3,
       "section": "revenue",
       "writes_to": "revenue.payment.methods",
       "prompt": {
@@ -4537,8 +4401,7 @@
       "input": {
         "type": "single_select",
         "vocabulary_id": "payment_provider",
-        "allow_unknown": true,
-        "nearest": true
+        "allow_unknown": true
       },
       "condition": {
         "op": "includes",
@@ -4607,8 +4470,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "price_feeling",
-        "nearest": true
+        "vocabulary_id": "price_feeling"
       },
       "condition": {
         "op": "or",
@@ -5526,8 +5388,7 @@
       "input": {
         "type": "multi_select",
         "vocabulary_id": "sales_asset",
-        "allow_unknown": true,
-        "nearest": true
+        "allow_unknown": true
       },
       "condition": null,
       "priority": "important",
@@ -5628,8 +5489,7 @@
           "offline_print",
           "events",
           "other"
-        ],
-        "nearest": true
+        ]
       },
       "condition": {
         "op": "neq",
@@ -5767,8 +5627,7 @@
       "input": {
         "type": "multi_select",
         "vocabulary_id": "marketing_platform",
-        "allow_unknown": true,
-        "nearest": true
+        "allow_unknown": true
       },
       "condition": {
         "op": "or",
@@ -5833,8 +5692,7 @@
           "linkedin",
           "other"
         ],
-        "allow_unknown": true,
-        "nearest": true
+        "allow_unknown": true
       },
       "condition": {
         "op": "and",
@@ -6471,8 +6329,7 @@
       "input": {
         "type": "multi_select",
         "vocabulary_id": "support_channel",
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": {
         "op": "or",
@@ -6832,8 +6689,7 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "tool_category",
-        "nearest": true
+        "vocabulary_id": "tool_category"
       },
       "condition": null,
       "priority": "important",
@@ -6870,8 +6726,7 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "manual_task",
-        "nearest": true
+        "vocabulary_id": "manual_task"
       },
       "condition": {
         "op": "or",
@@ -7031,8 +6886,7 @@
       "input": {
         "type": "single_select",
         "vocabulary_id": "legal_entity_type",
-        "allow_unknown": true,
-        "nearest": true
+        "allow_unknown": true
       },
       "condition": null,
       "priority": "important",
@@ -7072,8 +6926,7 @@
           "unsure": {
             "en": "Unsure"
           }
-        },
-        "nearest": true
+        }
       },
       "condition": {
         "op": "not",
@@ -7359,8 +7212,7 @@
       },
       "input": {
         "type": "single_select",
-        "vocabulary_id": "demand_trend",
-        "nearest": true
+        "vocabulary_id": "demand_trend"
       },
       "condition": null,
       "priority": "important",
@@ -7419,8 +7271,7 @@
       "input": {
         "type": "single_select",
         "vocabulary_id": "growth_blocker",
-        "allow_unknown": false,
-        "nearest": true
+        "allow_unknown": false
       },
       "condition": null,
       "priority": "core",
@@ -7428,7 +7279,7 @@
     },
     {
       "id": "13.2a",
-      "version": 4,
+      "version": 3,
       "section": "goals",
       "writes_to": "goals.growth_blocker_other",
       "prompt": {
@@ -7442,8 +7293,9 @@
         "allow_unknown": true
       },
       "condition": {
-        "op": "other_without_words",
-        "field": "goals.growth_blocker"
+        "op": "eq",
+        "field": "goals.growth_blocker",
+        "value": "other"
       },
       "priority": "important",
       "cost": 1
@@ -7646,8 +7498,7 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "expansion_type",
-        "nearest": true
+        "vocabulary_id": "expansion_type"
       },
       "condition": null,
       "priority": "important",
@@ -7704,8 +7555,7 @@
       },
       "input": {
         "type": "multi_select",
-        "vocabulary_id": "asset_type",
-        "nearest": true
+        "vocabulary_id": "asset_type"
       },
       "condition": null,
       "priority": "important",

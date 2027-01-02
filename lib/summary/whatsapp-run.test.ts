@@ -40,7 +40,7 @@ import {
 process.env.CONNECTOR_KEY ??= "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
 
 const EN_SID = `HX${"e".repeat(32)}`;
-const HU_SID = `HX${"d".repeat(32)}`;
+const DE_SID = `HX${"d".repeat(32)}`;
 const KEYS = [
   "TWILIO_ACCOUNT_SID",
   "TWILIO_AUTH_TOKEN",
@@ -55,7 +55,7 @@ beforeAll(() => {
   process.env.TWILIO_ACCOUNT_SID = `AC${"a1".repeat(16)}`;
   process.env.TWILIO_AUTH_TOKEN = "fake-twilio-auth-token";
   process.env.TWILIO_WHATSAPP_FROM = "+447700900001";
-  process.env.TWILIO_WHATSAPP_SUMMARY_TEMPLATES = JSON.stringify({ en: EN_SID, "hu-HU": HU_SID });
+  process.env.TWILIO_WHATSAPP_SUMMARY_TEMPLATES = JSON.stringify({ en: EN_SID, "de-DE": DE_SID });
   delete process.env.LANGUAGES_IN_REVIEW;
 });
 
@@ -425,7 +425,7 @@ describe("P6-07 — one claim a week, never retried", () => {
 
 describe("P6-07 — the owner's language", () => {
   it("a language with its own template uses it, in that language", async () => {
-    const b = await business({ channel: "whatsapp", language: "hu-HU" });
+    const b = await business({ channel: "whatsapp", language: "de-DE" });
     await yes(b);
     const twilio = fakeTwilio();
     await runWeeklySummaries(NOW, {
@@ -434,14 +434,13 @@ describe("P6-07 — the owner's language", () => {
       twilioFetch: twilio.fetch,
     });
     const form = twilio.calls[0]!.form;
-    expect(form.get("ContentSid")).toBe(HU_SID);
+    expect(form.get("ContentSid")).toBe(DE_SID);
     const vars = JSON.parse(form.get("ContentVariables")!) as Record<string, string>;
-    expect(vars["1"]).toBe("az Ön vállalkozása");
+    expect(vars["1"]).toBe("Ihr Unternehmen");
   });
 
   it("a language without one falls back to English's template, and English words", async () => {
-    process.env.TWILIO_WHATSAPP_SUMMARY_TEMPLATES = JSON.stringify({ en: EN_SID });
-    const b = await business({ channel: "whatsapp", language: "hu-HU" });
+    const b = await business({ channel: "whatsapp", language: "fr-FR" });
     await yes(b);
     const twilio = fakeTwilio();
     await runWeeklySummaries(NOW, {
@@ -486,7 +485,7 @@ describe("P6-07 — the yes as a recorded fact, and erasable", () => {
     expect(
       await optIn({
         ...base,
-        locale: "hu-HU",
+        locale: "de-DE",
         number: number(),
         shown: await consentSentence("en"),
       }),

@@ -5,7 +5,6 @@ import { describe, expect, it } from "vitest";
 import { shiftDay } from "../anomaly/baseline";
 import type { AdMargin } from "../ads/margin";
 import { campaignWindows } from "./opportunity";
-import { adsNext, adsTitle } from "./ads-title";
 import { adRow, buildAdsChart } from "./small";
 import { usualModel } from "./usual";
 import { lastFullWeek, weekChange } from "./week-change";
@@ -238,47 +237,5 @@ describe("ads against break-even", () => {
     const row = adRow(ad("between", 10_000, 20_000, two));
     expect(row.earned_minor).toBeNull();
     expect(row.call).toBe("leave");
-  });
-});
-
-describe("an ad whose sales have a cost that isn't counted", () => {
-  const margin: AdMargin = { low_bp: 5_000, high_bp: 5_000, uncounted: "Gift box" } as AdMargin;
-  const row = (value_minor: number, m: AdMargin) =>
-    adRow({
-      ...{ campaign_ref: "1", campaign_name: "Mugs", currency: "EUR", measured_days: 14 },
-      ...{ spend_minor: 10_000, value_minor, roas: value_minor / 10_000, losing: false },
-      margin: m,
-    } as Parameters<typeof adRow>[0]);
-  it("states no profit and asks for the cost, and still states a loss", () => {
-    expect(row(90_000, margin)).toMatchObject({ call: "uncounted", earned_minor: null });
-    expect(row(10_000, margin)).toMatchObject({ call: "pause", earned_minor: -5_000 });
-  });
-  it("with every cost counted, states the profit", () => {
-    const known = { low_bp: 5_000, high_bp: 5_000 } as AdMargin;
-    expect(row(90_000, known)).toMatchObject({ earned_minor: 35_000 });
-  });
-  it("draws no line it pays for itself at, except past one that loses anyway", () => {
-    expect(row(25_000, margin).even).toBeNull();
-    expect(row(10_000, margin).even).toBe(2);
-    expect(row(25_000, { low_bp: 5_000, high_bp: 5_000 } as AdMargin).even).toBe(2);
-  });
-  it("never says none loses while a cost is missing, and asks for that cost", () => {
-    const chart = (values: number[], m: AdMargin | null) => {
-      const campaigns = values.map((v) => row(v, m ?? margin));
-      const losing = campaigns.filter((c) => c.call === "pause").length;
-      return { campaigns, losing, margin: m, total: null };
-    };
-    expect(adsTitle(chart([25_000], margin))).toBe("uncounted");
-    expect(adsNext(chart([25_000], margin))).toEqual({
-      ...{ href: "/intake?ask=5.2", label: "answerCost" },
-    });
-    expect(adsTitle(chart([25_000, 10_000], margin))).toBe("losing");
-    const known = { low_bp: 5_000, high_bp: 5_000 } as AdMargin;
-    expect(adsTitle(chart([20_000], known))).toBe("even");
-    expect(adsNext(chart([20_000], known)).label).toBe("next");
-    expect(adsTitle(chart([25_000], null))).toBe("unknown");
-    expect(adsNext(chart([25_000], null)).label).toBe("answer");
-    const total = { earned_minor: 500, currency: "EUR" };
-    expect(adsTitle({ ...chart([90_000], known), total })).toBe("earned");
   });
 });

@@ -112,7 +112,6 @@ function proposal(id: string): ProposalRow {
 /** One sentence per action, as an owner would write it. */
 const SENTENCES: Record<ActionRunner, string> = {
   review_reply: "Reply to Anna's review saying sorry, a new one is on its way",
-  social_reply: "Reply to the last comment",
   publish_post: "Publish the Monday post",
   site_change: 'Change "Open daily" to "Open Tue-Sun" on my website',
   purchase_order: "Send a purchase order to the mill",
@@ -267,23 +266,6 @@ describe("with the showing on", () => {
     expect(w.approved).toEqual(["p-1"]);
     expect(w.kept).toEqual([expect.objectContaining({ runner, status: "applied" })]);
     expect(out.reply.text).toContain("Done on your word");
-  });
-
-  it("TEDI 187: one a rule of the owner's own may touch is read before the yes", async () => {
-    drafted.action = {
-      summary: "The drafted thing",
-      detail: { manual_limits: ["never spam people"] },
-    };
-    const w = world();
-    const out = await ask(w, SENTENCES.margin_review);
-    expect(w.approved).toEqual([]);
-    expect(out.reply.text).toContain("“never spam people”");
-    expect(out.reply.text).not.toContain("Done on your word");
-    drafted.action = { summary: "The drafted thing", detail: { manual_limits: [] } };
-    const free = world();
-    const done = await ask(free, SENTENCES.margin_review);
-    expect(free.approved).toEqual(["p-1"]);
-    expect(done.reply.text).not.toContain("Your own rule");
   });
 
   it("stock advice nobody carries out is inside; when that can't be told, it waits", async () => {

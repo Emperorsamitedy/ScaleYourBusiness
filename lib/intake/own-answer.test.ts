@@ -12,12 +12,9 @@ import {
   afterReading,
   namedOptions,
   ownAnswer,
-  ownOption,
-  ownOptionWords,
   ownStep,
   ownWordsAmong,
   plainly,
-  saidWith,
   saysAnything,
   unknownOption,
   unsureOffer,
@@ -147,27 +144,6 @@ describe("own words on their way in", () => {
     });
   });
 
-  it("with 'other' ticked too are the words alone; ticked with none it stays", () => {
-    const codes = ["customer_pays", "other"];
-    const said = (wire: unknown) => coerceParsedValue(MANY, wire, codes, "EUR");
-    expect(said(["customer_pays", "other", ownAnswer("by bike")])).toEqual({
-      ok: true,
-      value: [{ code: "customer_pays" }, { code: "other", label_raw: "by bike" }],
-    });
-    expect(said(["customer_pays", "other"])).toEqual({
-      ok: true,
-      value: [{ code: "customer_pays" }, { code: "other" }],
-    });
-  });
-
-  it("lose what they were read as nearest to: that is kept beside the answer, never in it", () => {
-    const nearest = { codes: ["customer_pays"], near: "loosely" };
-    expect(take(ONE, { ...ownAnswer("by bike"), nearest })).toEqual({
-      ok: true,
-      value: { code: "other", label_raw: "by bike" },
-    });
-  });
-
   it("are kept beside the person's own things, and refused when empty and when too long", () => {
     const records: InputSpec = { type: "single_select", vocabulary_id: "__offers__" };
     expect(take(records, ownAnswer("the gift sets"))).toMatchObject({
@@ -179,15 +155,6 @@ describe("own words on their way in", () => {
       code: "words_too_long",
       values: { limit: MAX_OWN_WORDS },
     });
-  });
-
-  it("that were kept before the limit are no reason to refuse another tick, and new long ones are", () => {
-    const several: InputSpec = { ...ONE, type: "multi_select" };
-    const long = "we also ".repeat(30).trim();
-    const again = (words: string) =>
-      coerceParsedValue(several, [CODES[0]!, ownAnswer(words)], CODES, "EUR", [`${long}\n`]);
-    expect(again(long)).toMatchObject({ ok: true });
-    expect(again(`${long} more`)).toMatchObject({ code: "words_too_long" });
   });
 
   it("a code that isn't on the list is still refused, with or without words", () => {
@@ -238,10 +205,7 @@ describe("what Next does with typed words", () => {
     });
     expect(ownStep(one(" it's  free "), null)).toEqual({ do: "read", words: "it's free" });
     expect(ownStep(one("?!"), null)).toEqual({ do: "empty" });
-    const long = "a ".repeat(MAX_OWN_WORDS).trim();
-    expect(ownStep(one(long), null)).toEqual({ do: "too_long" });
-    // Left as they were, on however many lines they stood.
-    expect(ownStep(one(long), null, long.replace(" ", "\n"))).toMatchObject({ do: "send" });
+    expect(ownStep(one("a".repeat(MAX_OWN_WORDS + 1)), null)).toEqual({ do: "too_long" });
   });
 
   it("an option that was read is only offered; Next records the words, never the option", () => {
@@ -386,39 +350,5 @@ describe("what Next does with typed words", () => {
       words: "by bike",
     });
     expect(ownStep(one("by boat"), null, "by bike")).toEqual({ do: "read", words: "by boat" });
-  });
-});
-
-describe("words typed under another choice, offered here", () => {
-  const typed = ownOption("handmade candles");
-  const take = (wire: unknown, codes = [...CODES, typed.code]) =>
-    coerceParsedValue(ONE, wire, codes, "EUR");
-  it("are those words once taken, and an option's code stays the option", () => {
-    expect(ownOptionWords(typed.code)).toBe("handmade candles");
-    expect(take(typed.code)).toEqual({ ok: true, value: ownAnswer("handmade candles") });
-    expect(ownOptionWords("customer_pays")).toBeNull();
-    expect(take("customer_pays")).toEqual({ ok: true, value: { code: "customer_pays" } });
-  });
-});
-
-describe("words beside an option that can't hold them", () => {
-  it("are kept with it when they say more than an option does", () => {
-    expect(saidWith("boolean", "only in summer", YES_NO, false)).toBe("only in summer");
-  });
-  it("are not where they are the answer, an option, or nothing", () => {
-    expect(saidWith("single_select", "only in summer", PAYS, true)).toBeNull();
-    expect(saidWith("boolean", "Yes", YES_NO, false)).toBeNull();
-    expect(saidWith("boolean", " ?! ", YES_NO, false)).toBeNull();
-  });
-});
-
-describe("a list that only picks", () => {
-  const closed = {
-    ...{ type: "single_select", text: "we did until the move", offered: PAYS, picked: [] },
-    ...{ takesUnknown: true, ownWords: false },
-  } as unknown as Parameters<typeof afterReading>[0];
-  it("offers what is closest, and says so when nothing is", () => {
-    expect(afterReading(closed, "closest")).toEqual({ do: "offer" });
-    expect(afterReading(closed, "nothing")).toEqual({ do: "not_listed" });
   });
 });

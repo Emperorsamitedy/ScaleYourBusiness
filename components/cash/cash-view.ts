@@ -279,9 +279,7 @@ export function weekRows(f: CashReady, words: CashWords = ENGLISH()): WeekRow[] 
           : w.due
               .map((d) => {
                 const item = `${d.label} ${wholeMoney(d.amount_minor, cur, locale)}`;
-                return d.set_aside
-                  ? tr(d.cadence === "annual" ? "view.twelfth" : "view.part", { item })
-                  : item;
+                return d.set_aside ? tr("view.twelfth", { item }) : item;
               })
               .join(" · "),
       balance: rangeText(w.balance, cur, words),
@@ -436,9 +434,8 @@ export function weekBills(week: Pick<CashReady["weeks"][number], "due">): {
   day: string | null;
 } {
   const total = week.due.reduce((s, d) => s + d.amount_minor, 0);
-  // A cost paid every week has no day of its own: it stands in the week, not on a date.
-  const days = new Set(week.due.map((d) => (d.cadence === "weekly" ? null : d.on)));
-  return { total, day: days.size === 1 ? ([...days][0] ?? null) : null };
+  const days = new Set(week.due.map((d) => d.on));
+  return { total, day: days.size === 1 ? [...days][0]! : null };
 }
 
 /** The line under the title: why the week runs short, in the forecast's own figures. */
@@ -521,9 +518,7 @@ export function billsLine(
       total: wholeMoney(b.total, currency, locale),
     }),
     items: week.due.map((d) => ({
-      label: d.set_aside
-        ? tr(d.cadence === "annual" ? "twelfth" : "part", { item: d.label })
-        : d.label,
+      label: d.set_aside ? tr("twelfth", { item: d.label }) : d.label,
       amount: wholeMoney(d.amount_minor, currency, locale),
     })),
   };
