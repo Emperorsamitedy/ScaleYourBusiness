@@ -42,6 +42,7 @@ import { useTranslations } from "next-intl";
 import "../../app/content.css";
 import { FilmSheet } from "./FilmSheet";
 import { GoalRow } from "./GoalRow";
+import { EditorWay } from "./EditorWay";
 import { MediaPanel } from "./MediaPanel";
 import { OwnPosts } from "./OwnPosts";
 import type { OwnPostCard } from "../../lib/content/own-posts";
@@ -1154,6 +1155,13 @@ export function ContentScreen() {
                   onPick={pick}
                 />
               )}
+              {s.media &&
+                s.media.upload_mode !== "off" &&
+                open.kind === "video" &&
+                open.status === "drafted" &&
+                s.media.footage[open.id] === undefined && (
+                  <EditorWay key={`editor-${open.id}`} itemId={open.id} video busy={s.busy} />
+                )}
               {s.tiktok[open.id] && (
                 <TikTokPostForm
                   key={`tiktok-${open.id}`}
