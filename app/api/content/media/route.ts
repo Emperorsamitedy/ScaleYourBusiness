@@ -9,7 +9,7 @@
 //                                                 for ONE server-chosen pathname, type and size
 //   {action:"confirm", item_id, clip_id}          the upload landed — checked with Blob itself
 //   {action:"remove_clip", clip_id}               the bytes leave storage before any cut
-//   {action:"cut", item_id, on_screen, caption, date, clip_ids?}
+//   {action:"cut", item_id, on_screen, caption, date, clip_ids?, has_ai?}
 //                                                 clip_ids: every uploaded clip, in the owner's order;
 //                                                 the cutting room runs after the response
 //                                                 (and on the cron sweep if it is cut short)
@@ -195,6 +195,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           caption: body.caption,
           scheduledFor: body.date,
           clipIds: body.clip_ids,
+          hasAi: body.has_ai,
         });
         // After the response, inside this function's maxDuration; the cron sweep is the backstop.
         after(async () => {

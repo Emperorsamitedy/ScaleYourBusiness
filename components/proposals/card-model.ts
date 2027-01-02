@@ -12,6 +12,7 @@
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
+import { quoteMarks } from "../../lib/i18n/punctuation";
 import { rulesToWeigh } from "../../lib/proposals/rules-to-weigh";
 import type { ReversibilityLike, ScenarioOutcomeLike } from "./queue-model";
 import {
@@ -186,7 +187,7 @@ export function undoLine(
 export function limitLines(
   limits: readonly CardLimit[] | null,
   p: Pick<CardProposal, "action"> & Partial<Pick<CardProposal, "blocked_by_limit">>,
-  tr: Tr = ENGLISH().tr,
+  { tr, locale }: CardWords = ENGLISH(),
 ): string[] {
   const held = limits ?? [];
   const carried = rulesToWeigh(p.action);
@@ -197,8 +198,9 @@ export function limitLines(
   const checked = held.filter(
     (l) => l.enforcement === "auto" && !carried.includes(l.quote) && l.quote !== blockedBy(p),
   );
+  const [before, after] = quoteMarks(locale);
   const list = (quotes: readonly string[]) =>
-    quotes.map((q) => `“${q}”`).join(` ${tr("card.and")} `);
+    quotes.map((q) => `${before}${q}${after}`).join(` ${tr("card.and")} `);
   return [
     ...(checked.length > 0
       ? [tr("card.checked", { limits: list(checked.map((l) => l.quote)) })]

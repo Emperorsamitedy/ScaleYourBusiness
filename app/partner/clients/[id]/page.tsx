@@ -29,10 +29,12 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
   const tr = trFor(locale, "partner");
   const session = await partnerSession();
   if (!session || !/^[0-9a-f-]{36}$/.test(id)) notFound();
-  const view = await clientView({ userId: session.user_id, profileId: id }).catch((e: unknown) => {
-    if (e instanceof PartnerAccessError) return null;
-    throw e;
-  });
+  const view = await clientView({ userId: session.user_id, profileId: id, locale }).catch(
+    (e: unknown) => {
+      if (e instanceof PartnerAccessError) return null;
+      throw e;
+    },
+  );
   if (!view) notFound();
   const failed = tr("failed", { why: "{why}" });
   const comment = (section: (typeof COMMENTARY_SECTIONS)[number], summary: string) => (

@@ -1,0 +1,94 @@
+/* A plan's posts by day (components/proposals/PlanDays.tsx). Where there is
+   room the day stands in the card's label column, as wide as the one beside
+   "Downside" (.q-case, .q-facts in app/queue.css); elsewhere above its posts. */
+
+.pd {
+  container-type: inline-size;
+  font-size: 14px;
+  line-height: 21px;
+}
+.pd > dl {
+  display: grid;
+  gap: 20px;
+  margin: 0;
+}
+.pd-day[hidden] {
+  display: none;
+}
+.pd-day dt {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--sheet-ink-2);
+}
+.pd-day dt::first-letter {
+  text-transform: var(--caps-first, inherit);
+}
+.pd-day dd {
+  margin: 0;
+  color: var(--sheet-ink);
+  overflow-wrap: anywhere;
+}
+.pd-day dd + dd {
+  margin-top: 10px;
+}
+.pd-kind {
+  display: block;
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+}
+@media (min-width: 480px) {
+  @container (min-width: 384px) {
+    .pd-day:not([hidden]) {
+      display: grid;
+      grid-template-columns: 8.5em minmax(0, 1fr);
+      column-gap: 16px;
+    }
+    .pd-day dt {
+      margin: 0;
+    }
+    .pd-day dt > span {
+      display: block;
+    }
+    .pd-day dt > .pd-join {
+      display: none;
+    }
+    .pd-day dd {
+      grid-column: 2;
+    }
+  }
+}
+/* The line that opens the rest, as every fold's (app/fold.css). */
+.pd-more {
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--sheet-ink-2);
+  cursor: pointer;
+}
+.pd-more::before {
+  content: "+";
+  display: inline-block;
+  width: 1ch;
+  margin-right: 6px;
+  text-align: left;
+}
+.pd-more[aria-expanded="true"]::before {
+  content: "\2212";
+}
+.pd-more:hover {
+  color: var(--sheet-ink);
+}
+.pd-more:focus-visible {
+  outline: 2px solid var(--sheet-ink);
+  outline-offset: 2px;
+}
+@media (max-width: 719px) {
+  .pd-more {
+    padding-block: 12px;
+    margin-block: 5px -9px;
+  }
+}

@@ -104,6 +104,7 @@ import {
 
 /** Each basis's colour on the evidence ring, strongest (measured) to weakest. */
 const BASIS_COLOR: Record<string, string> = {
+  CONNECTED: "#9ad9a8",
   OBSERVED: "#cdeeff",
   DERIVED: "#5fc7b0",
   ESTIMATED: "#8aa7ff",
@@ -318,9 +319,11 @@ export function QueueScreen() {
   const qw = useTr("queueWords");
   const moduleWord = (m: string) => t("module", { module: m });
   const evidenceBasis = (b: string) =>
-    (BASES as readonly string[]).includes(b)
-      ? sentenceCase(basisName(b as Basis, st), locale)
-      : t("evidence.notRecorded");
+    b === "CONNECTED"
+      ? t("evidence.connected")
+      : (BASES as readonly string[]).includes(b)
+        ? sentenceCase(basisName(b as Basis, st), locale)
+        : t("evidence.notRecorded");
   const narrow = useNarrow();
   // Idea 52: a viewer reads the queue; deciding is an owner's or a manager's.
   const role = useRole();
@@ -913,7 +916,7 @@ export function QueueScreen() {
 
   /** What the owner must weigh before answering: never folded away. */
   const cautions = (p: Proposal) => {
-    const rules = rulesQuoted(p.action);
+    const rules = rulesQuoted(p.action, locale);
     return (
       <>
         {disagreementsOf(p).map((d) => (
@@ -931,26 +934,31 @@ export function QueueScreen() {
 
   const noSource = qw.tr("evidence.noSource");
   const evidenceBlock = (p: Proposal) => {
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     return (
       <>
         {lines.length === 0 ? (
           <p className="q-nolines">{t("evidence.none")}</p>
         ) : (
           <ul className="q-evidence">
-            {lines.map((l, i) => (
-              <li key={`${i}-${l.statement}`}>
-                <span className="q-ev-text">
-                  {l.statement}
-                  {l.leansHard && <span className="q-leans">{t("evidence.leans")}</span>}
-                </span>
-                <span className="q-ev-src">
-                  {/* An assumption says so in its own word: "no source on record" beside it said it twice. */}
-                  {l.source !== noSource && `${l.source} · `}
-                  <b>{evidenceBasis(l.basis)}</b>
-                </span>
-              </li>
-            ))}
+            {lines.map((l, i) => {
+              // What is assumed, and an account that is connected, is said once.
+              const source = l.source === noSource ? "" : l.source;
+              const classed = l.basis !== "CONNECTED";
+              return (
+                <li key={`${i}-${l.statement}`}>
+                  <span className="q-ev-text">
+                    {l.statement}
+                    {l.leansHard && <span className="q-leans">{t("evidence.leans")}</span>}
+                  </span>
+                  <span className="q-ev-src">
+                    {source}
+                    {source && classed && " · "}
+                    {classed && <b>{evidenceBasis(l.basis)}</b>}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         )}
         <p className="q-breakeven">
@@ -963,12 +971,17 @@ export function QueueScreen() {
 
   /** What it rests on and how it was built, drawn: beside the words, never instead of them. */
   const evidenceCharts = (p: Proposal) => {
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     return (
       <div className="q-fig-duo">
         {lines.length > 0 && (
           <EvidenceRing
-            slices={basisCounts(BASES, lines).map((c): RingSlice => ({
+            slices={basisCounts(
+              lines.some((l) => l.basis === "CONNECTED")
+                ? (["CONNECTED", ...BASES] as const)
+                : BASES,
+              lines,
+            ).map((c): RingSlice => ({
               key: c.basis,
               label: evidenceBasis(c.basis),
               count: c.count,
@@ -1101,7 +1114,7 @@ export function QueueScreen() {
 
   const mobileCard = (p: Proposal) => {
     const rev = reversibilityLabel(p.reversibility, p.action.detail, tr);
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     const shown = evidenceOpen[p.id] === true;
     const range = effectOf(p);
     const runAt = runAtFor(p, schedules[p.id] ?? "now", Date.now());

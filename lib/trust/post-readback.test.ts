@@ -9,7 +9,7 @@ import "dotenv/config";
 import { eq } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
-import { contentItems, metricObservations } from "../../db/schema";
+import { connections, contentItems, metricObservations } from "../../db/schema";
 import {
   fxAdChange,
   fxBusiness,
@@ -297,6 +297,53 @@ describe("P3-23b — readbackForProposal chooses its series by kind", () => {
     expect(judged.verdict).toBe("too_early");
     expect(judged.measured_days).toBe(3);
     expect(judged.arithmetic).toContain("0 earlier Facebook post(s) measured on day 3");
+  });
+
+  it("an Instagram post with no reach is judged on its interactions, and one with no figure at all isn't", async () => {
+    const b = await fxBusiness();
+    const conn = await fxExecuteConnection(b.account_id);
+    await db
+      .update(connections)
+      .set({ provider: "instagram_publish" })
+      .where(eq(connections.id, conn.id));
+    for (let i = 0; i < 3; i++) {
+      const day = shiftDay("2026-09-01", i * 3);
+      await fxPublishedItem(b, {
+        platform: "instagram",
+        post_id: `1790000000000030${i}`,
+        published_at: `${day}T10:00:00Z`,
+      });
+      await fxSnapshots(conn.id, "instagram", `1790000000000030${i}`, day, [
+        { age: 3, interactions: 10 },
+      ]);
+    }
+    const { item, proposal } = await fxPublishedItem(b, {
+      platform: "instagram",
+      post_id: "17900000000000400",
+      published_at: "2026-10-01T10:00:00Z",
+    });
+    await fxSnapshots(conn.id, "instagram", "17900000000000400", "2026-10-01", [
+      { age: 1, interactions: 5 },
+      { age: 2, interactions: 9 },
+      { age: 3, interactions: 15 },
+    ]);
+    const out = await postOutcome(item);
+    expect(out).toMatchObject({ verdict: "helped", audience_metric: null, delta_pct: 50 });
+    expect(out.arithmetic).toContain("interactions 15 against a median of 10 (+50%)");
+    expect(out.arithmetic).not.toContain("reach");
+    expect((await readbackForProposal(proposal, NOW)).metric).toBe("content.interactions.daily");
+
+    const { item: silent } = await fxPublishedItem(b, {
+      platform: "instagram",
+      post_id: "17900000000000401",
+      published_at: "2026-10-02T10:00:00Z",
+    });
+    await fxSnapshots(conn.id, "instagram", "17900000000000401", "2026-10-02", [
+      { age: 1, shares: 0 },
+      { age: 2, shares: 0 },
+      { age: 3, shares: 0 },
+    ]);
+    expect((await postOutcome(silent)).verdict).toBe("unmeasured");
   });
 
   it("a post never published is unmeasured, not too early", async () => {

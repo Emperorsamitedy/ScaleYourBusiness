@@ -235,7 +235,7 @@ async function loadViews(
     }
   }
   if (read > 0) return { count: views, sources, seen: { read, posts: posts.length } };
-  // "Soon" only where something reads them: a post sent by the Instagram sign-in is read by nothing.
+  // "Soon" only where something reads the views: Instagram's own sign-in gives likes and comments, never views.
   const readers = await db
     .select({ provider: connections.provider })
     .from(connections)
@@ -249,7 +249,10 @@ async function loadViews(
     );
   return posts.some((p) =>
     readers.some(
-      (c) => p.platform !== null && (POST_READER[p.platform] ?? []).includes(c.provider),
+      (c) =>
+        c.provider !== "instagram_publish" &&
+        p.platform !== null &&
+        (POST_READER[p.platform] ?? []).includes(c.provider),
     ),
   )
     ? "soon"

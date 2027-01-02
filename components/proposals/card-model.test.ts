@@ -214,6 +214,13 @@ describe("limitLines", () => {
     expect(limitLines([{ quote: "never discount", enforcement: "auto" }], held)).toEqual([]);
   });
 
+  it("quotes them as the reader's language does", () => {
+    const tr = (k: string, v?: Record<string, string | number>) => String(v?.limits ?? k);
+    expect(
+      limitLines(null, carrying("no cold email", "no sales"), { tr, locale: "hu-HU" }),
+    ).toEqual(["„no cold email” card.and „no sales”"]);
+  });
+
   it("says plainly when there was nothing to check against", () => {
     expect(limitLines(null, carrying())[0]).toMatch(/None set/);
     expect(limitLines([], carrying())[0]).toMatch(/nothing to check/);

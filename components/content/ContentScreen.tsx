@@ -104,6 +104,9 @@ import {
   WINNER_MIN_BASELINE,
   OPEN_PIECE,
   pieceHref,
+  beforePosts,
+  leadsTo,
+  type Leads,
 } from "./content-view";
 import { slotLink } from "../studio/studio-view";
 import { Logo } from "../brand/Mark";
@@ -235,6 +238,10 @@ type State =
       confirmWithdraw: string | null;
       busy: boolean;
       notice: string | null;
+      /** Where the notice above leads: the suggestion it speaks of. Nothing for any other notice. */
+      leads: Leads | null;
+      /** The plan waiting for a yes, by its proposal. */
+      planWaiting: string | null;
       newGoal: string;
       open: string | null;
     };
@@ -430,6 +437,7 @@ export function ContentScreen() {
       connect_at?: Record<string, string>;
       real_writes?: boolean;
       watching_until?: string | null;
+      plan_waiting?: string | null;
       performance?: Record<string, PerformanceLike>;
       video_calls?: Record<string, VideoCallLike>;
       market?: MarketView | null;
@@ -468,6 +476,7 @@ export function ContentScreen() {
       connectAt: content.connect_at ?? {},
       realWrites: content.real_writes === true,
       watchingUntil: content.watching_until ?? null,
+      planWaiting: content.plan_waiting ?? null,
       performance: content.performance ?? {},
       videoCalls: content.video_calls ?? {},
       market: content.market ?? null,
@@ -482,6 +491,7 @@ export function ContentScreen() {
       confirmWithdraw: null,
       busy: false,
       notice: null,
+      leads: null,
       newGoal: "",
       // A piece opened in a tab of its own is named in the address.
       open: cur.phase === "ready" ? cur.open : askedOpen(window.location.search, "item"),
@@ -571,10 +581,16 @@ export function ContentScreen() {
   }
 
   const s = state;
-  const act = async (payload: Record<string, unknown>, doneNotice: string) => {
+  /** `open` names the suggestion it makes, so the notice leads to it. */
+  const act = async (payload: Record<string, unknown>, doneNotice: string, open?: string) => {
     setState({ ...s, busy: true, notice: null });
     let ok = false;
-    let j: { error?: string; item_ids?: string[] };
+    let j: {
+      error?: string;
+      item_ids?: string[];
+      proposal_id?: string;
+      waiting_proposal_id?: string;
+    };
     try {
       const res = await fetch("/api/content", {
         method: "POST",
@@ -587,11 +603,16 @@ export function ContentScreen() {
       j = { error: common("unreachable") };
     }
     if (!ok) {
-      setState({ ...s, busy: false, notice: j.error ?? tr("failed") });
+      // One is waiting already: the refusal leads to it.
+      const waits = j.waiting_proposal_id;
+      const notice = waits ? tr("propose.planWaiting") : (j.error ?? tr("failed"));
+      const leads = leadsTo(notice, waits, tr("propose.openPlan"));
+      setState({ ...s, busy: false, notice, leads, planWaiting: waits ?? s.planWaiting });
       return null;
     }
     await load();
-    setState((cur) => (cur.phase === "ready" ? { ...cur, notice: doneNotice } : cur));
+    const leads = leadsTo(doneNotice, j.proposal_id, open);
+    setState((cur) => (cur.phase === "ready" ? { ...cur, notice: doneNotice, leads } : cur));
     return j;
   };
 
@@ -649,7 +670,8 @@ export function ContentScreen() {
     },
     tr,
   );
-  const headline = empty ? plainTr("title") : headline0;
+  const headline = !empty ? headline0 : plainTr(beforePosts(s.planWaiting).title);
+  const leads = s.leads !== null && s.leads.notice === s.notice ? s.leads : null;
 
   // The open draft: the owner's pick, else the first one waiting on them, else the first draft.
   const open =
@@ -708,6 +730,8 @@ export function ContentScreen() {
       const g = m[2] ? goalById.get(m[2]) : undefined;
       return tr("evidence.goal", { goal: g?.statement ?? tr("evidence.goalUnknown") });
     }
+    if (key.startsWith("account:"))
+      return tr("evidence.account", { channel: channelWord(key.slice("account:".length), tr) });
     const words = s.evidenceWords[key] ?? tr("evidence.unnamed");
     // An ad, a finding or a post it learned from ("ad:…") is not a profile fact.
     return /^[a-z_]+:/.test(key) ? words : tr("evidence.fact", { fact: words });
@@ -738,7 +762,13 @@ export function ContentScreen() {
                   type="button"
                   className="ghost"
                   disabled={s.busy}
-                  onClick={() => void act({ action: "shotlist" }, tr("propose.shotlistDone"))}
+                  onClick={() =>
+                    void act(
+                      { action: "shotlist" },
+                      tr("propose.shotlistDone"),
+                      tr("propose.openShotlist"),
+                    )
+                  }
                 >
                   {tr("propose.shotlist")}
                 </button>
@@ -746,7 +776,9 @@ export function ContentScreen() {
                   type="button"
                   className="next"
                   disabled={s.busy}
-                  onClick={() => void act({ action: "plan" }, tr("propose.calendarDone"))}
+                  onClick={() =>
+                    void act({ action: "plan" }, tr("propose.calendarDone"), tr("propose.openPlan"))
+                  }
                 >
                   {tr("propose.calendar")}
                 </button>
@@ -760,13 +792,29 @@ export function ContentScreen() {
             {tr("propose.watching", { day: watchDay(s.watchingUntil, locale) })}
           </p>
         ) : (
-          empty && <p className="ph-lede">{plainTr("lede")}</p>
+          empty && (
+            <p className="ph-lede">
+              {plainTr(beforePosts(s.planWaiting).lede)}
+              {s.planWaiting && !leads && (
+                <>
+                  {" "}
+                  <Link href={`/proposals/${s.planWaiting}`}>{tr("propose.openPlan")}</Link>
+                </>
+              )}
+            </p>
+          )
         )}
       </PageHead>
 
       {s.notice && (
         <p className="ct-notice" aria-live="polite">
           {s.notice}
+          {leads && (
+            <>
+              {" "}
+              <Link href={leads.href}>{leads.word}</Link>
+            </>
+          )}
         </p>
       )}
 
