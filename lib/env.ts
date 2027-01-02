@@ -458,16 +458,6 @@ export function postingServiceOpenToEveryone(source: EnvSource = process.env): b
   return source.POSTING_SERVICE_OPEN_TO?.trim().toLowerCase() === "everyone";
 }
 
-/**
- * The secret the posting service signs its messages to ScaleX with
- * (TASKS-TEDI 190, /api/social/inbound). Null when it isn't set: then nothing
- * is taken from that address, and the hourly check alone reads comments and
- * messages.
- */
-export function postingServiceWebhookSecret(source: EnvSource = process.env): string | null {
-  return source.ZERNIO_WEBHOOK_SECRET?.trim() || null;
-}
-
 export type TikTokAuditStatus = "unaudited" | "audited";
 
 /**
@@ -629,6 +619,15 @@ export function pagespeedApiKey(): string | null {
  */
 export function sessionDRealWritesOn(source: EnvSource = process.env): boolean {
   return source.SESSION_D_REAL_WRITES?.trim() === "on";
+}
+
+/**
+ * Lex in the clip editor (TASKS-TEDI 196). Until CLIP_LEX is exactly "on" the
+ * editor has no Lex tab, its route answers 404, and /privacy doesn't speak of
+ * it. Off is the default: on, stills of a person's clips go to the model.
+ */
+export function clipLexOn(source: EnvSource = process.env): boolean {
+  return source.CLIP_LEX?.trim() === "on";
 }
 
 /**

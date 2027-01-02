@@ -114,13 +114,6 @@ export function ShareCard() {
       ) : (
         <>
           <p className="rq-prose">{t("lede")}</p>
-          {/* The owner's own words can stand in a finding: said before the link is made. */}
-          <p className="rq-prose">
-            {t("quotes")}{" "}
-            <a className="act" href="#rq-findings">
-              {t("readFirst")}
-            </a>
-          </p>
           <div className="rq-share-row">
             <label className="rq-label" htmlFor="rq-share-days">
               {t("lasts")}

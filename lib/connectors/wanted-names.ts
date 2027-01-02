@@ -19,8 +19,6 @@ const ADS: ReadonlySet<WantedId> = new Set(["meta_ads", "google_ads", "tiktok_ad
 
 /** A channel's platform lives under its own id: `channels.<id>.platform`. */
 const CHANNEL = "channels.*.platform";
-/** 4.2b, who pays them out. */
-const PAYMENT_PROVIDER = "revenue.payment.provider";
 
 interface CodedAnswer {
   vocabulary: string;
@@ -98,7 +96,7 @@ export const WANTED_CODES: Readonly<Record<string, CodedAnswer>> = {
       messenger: "messenger",
     },
   },
-  [PAYMENT_PROVIDER]: {
+  "revenue.payment.provider": {
     vocabulary: "payment_provider",
     why: "tools",
     codes: {
@@ -208,14 +206,6 @@ function writtenNames(clause: string, id: WantedId, field: string): boolean {
 
 const text = (v: unknown): string =>
   Array.isArray(v) ? v.map(text).join("\n") : typeof v === "string" ? v : "";
-
-/** Pure: the payment providers an answer to 4.2b names, by the list's own codes. */
-export function providersNamed(value: unknown): string[] {
-  const names = new Set(wantedIn(PAYMENT_PROVIDER, value).map((n) => n.id));
-  return Object.entries(WANTED_CODES[PAYMENT_PROVIDER]!.codes).flatMap(([code, id]) =>
-    names.has(id) ? [code] : [],
-  );
-}
 
 /** Pure: the platforms one answer names, each with the reason it is on the list. */
 export function wantedIn(field: string, value: unknown): NamedBy[] {

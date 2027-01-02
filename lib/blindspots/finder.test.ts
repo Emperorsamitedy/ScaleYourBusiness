@@ -315,23 +315,3 @@ describe("P2-37 — grouping what matches no checklist item", () => {
     expect(calls).toBe(0);
   });
 });
-
-describe("what is looked for only because of the nearest kind", () => {
-  const run = (d: Parameters<typeof demand>[0], shown: Record<string, string | null>) =>
-    rankBlindspots({
-      codes: ["booking"],
-      shown,
-      demand: new Map([["booking", demand(d)]]),
-      competitorShows: new Map([["booking", 3]]),
-      competitorsChecked: 4,
-      soft: { codes: ["booking"], kind: "Hair or beauty salon", words: "dog grooming van" },
-    }).blindspots;
-  it("is listed when its own customers asked, and says why it was looked for", () => {
-    const [b] = run({ support_asked: 2 }, { booking: null });
-    expect(b?.arithmetic).toMatch(/“dog grooming van” is nearest to: Hair or beauty salon/);
-  });
-  it("is not listed on competitors alone, nor when the site was never read for it", () => {
-    expect(run({}, { booking: null })).toEqual([]);
-    expect(run({ support_asked: 2 }, {})).toEqual([]);
-  });
-});

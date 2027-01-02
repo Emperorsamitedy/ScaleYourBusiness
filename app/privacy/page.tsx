@@ -4,7 +4,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { LegalPlaceholder } from "../../components/auth/LegalPlaceholder";
-import { SOCIAL_KEEP } from "../../lib/social/keep";
+import { clipLexOn } from "../../lib/env";
 
 /** What Zernio publishes about itself; the facts said here were read there on 2027-01-01. */
 const ZERNIO_PRIVACY = "https://zernio.com/privacy-policy";
@@ -24,20 +24,17 @@ export default async function PrivacyPage() {
         <>
           <h2 className="au-sheet-label">{t("speakingHead")}</h2>
           <p>{t("speaking")}</p>
+          {/* TASKS-TEDI 196: said only where Lex edits clips at all. */}
+          {clipLexOn() && (
+            <>
+              <h2 className="au-sheet-label">{t("lexClipsHead")}</h2>
+              <p>{t("lexClips")}</p>
+            </>
+          )}
           <h2 className="au-sheet-label">{t("postingHead")}</h2>
           <p>{t("postingWho")}</p>
           <p>{t("postingWhat")}</p>
-          <p>{t("postingPeople")}</p>
           <p>{t("postingWhere")}</p>
-          <p>
-            {t("postingKeep", {
-              messages: SOCIAL_KEEP.messages,
-              comments: SOCIAL_KEEP.comments,
-              aside: SOCIAL_KEEP.set_aside,
-              gone: SOCIAL_KEEP.disconnected,
-            })}
-          </p>
-          <p>{t("postingErase")}</p>
           <p>{t("postingEnd")}</p>
           <p>
             <a href={ZERNIO_PRIVACY} rel="noopener noreferrer">
@@ -49,8 +46,6 @@ export default async function PrivacyPage() {
               {t("postingHelpers")}
             </a>
           </p>
-          <h2 className="au-sheet-label">{t("writersHead")}</h2>
-          <p>{t("writers")}</p>
         </>
       }
     />

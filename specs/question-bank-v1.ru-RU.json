@@ -1,7 +1,7 @@
 {
-  "about": "Russian words for question bank 1.17.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
+  "about": "Russian words for question bank 1.16.0, keyed by the bank's ids. A draft by Claude from specs/glossary-v1.json; in review until the native reviewer checks it (TASKS-LANGUAGES.md, L-7).",
   "locale": "ru-RU",
-  "bank_version": "1.17.0",
+  "bank_version": "1.16.0",
   "questions": {
     "1.1": {
       "prompt": "Как называется ваш бизнес?",
@@ -1091,8 +1091,7 @@
       "online_payment": "Онлайн-оплата",
       "installments": "Рассрочка",
       "deposits": "Предоплата",
-      "invoice_terms": "Оплата по счёту с отсрочкой",
-      "other": "Другое"
+      "invoice_terms": "Оплата по счёту с отсрочкой"
     },
     "payment_provider": {
       "stripe": "Stripe",

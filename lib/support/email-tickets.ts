@@ -448,12 +448,10 @@ export const GIVEN_IN_CHAT = "given in chat, not verified";
  * an address typed into the widget can never be verified, and says so.
  */
 export function senderNote(t: {
-  channel: "chat" | "email" | "social";
+  channel: "chat" | "email";
   has_address: boolean;
   from_auth: SenderAuth | null;
 }): string | null {
-  // A comment or a message came signed in at the platform: no address to check.
-  if (t.channel === "social") return null;
   if (t.channel === "chat") return t.has_address ? GIVEN_IN_CHAT : null;
   return t.from_auth === "verified" ? null : SENDER_NOT_VERIFIED;
 }

@@ -28,6 +28,7 @@ import type { ShowPress, ShowingView } from "../../lib/assistant/show";
 import type { Arrival, PressResult } from "./lex-show-model";
 import { mergeShowing, pressResult, readAgainIn } from "./lex-show-model";
 import { STOP_CHANGED } from "../execution/stop-model";
+import { openTheEditor } from "../clips/open-editor";
 
 export type ChatState =
   | { phase: "loading" }
@@ -357,8 +358,10 @@ export function useChatCore(lazy = false): SharedChat {
           proposal_id?: string | null;
           change?: ChangeCardView | null;
           showing?: ShowingView[];
+          open?: string;
           error?: string;
         };
+        if (j.open) openTheEditor(j.open, text);
         reply = j.reply ? { ...j.reply, intent: j.reply.intent ?? null } : null;
         error = j.error ?? null;
         proposal = j.proposal_id ?? null;

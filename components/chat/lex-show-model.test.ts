@@ -352,7 +352,6 @@ describe("finding the place", () => {
   /** Where each action's element is drawn (the spec's "Attributes to add"). */
   const DRAWN: Record<keyof typeof ACTION_PLACES, string> = {
     review_reply: "components/reviews/ReviewsScreen.tsx",
-    social_reply: "components/support/SupportScreen.tsx",
     publish_post: "components/content/ContentScreen.tsx",
     site_change: "components/site/SiteScreen.tsx",
     purchase_order: "components/stock/PurchaseOrders.tsx",

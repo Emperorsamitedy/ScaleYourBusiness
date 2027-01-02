@@ -137,6 +137,19 @@ export const SONNET_ANSWER: Readonly<
  */
 const WRITER: Partial<Record<SonnetAnswerSite, AnswerModel>> = { creative_brief: SONNET_5_6 };
 
+/**
+ * Lex in the clip editor and the reader that checks its edit (TASKS-TEDI 196):
+ * always Sonnet 5.6, chosen with the owner. Thinking can't be switched off on
+ * it, so none is sent. Medium for an edit, low for one small change; the effort
+ * stays the same through a request, because changing it empties the cache.
+ */
+export const CLIP_EDITOR = {
+  model: SONNET_5_6,
+  edit: "medium",
+  small: "low",
+  check: "medium",
+} as const satisfies { model: AnswerModel; edit: Effort; small: Effort; check: Effort };
+
 /** One Sonnet answer site's model, max_tokens and the effort to merge into output_config. */
 export function sonnetAnswerShape(
   site: SonnetAnswerSite,

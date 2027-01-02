@@ -39,6 +39,7 @@ import { askedOpen, openAt } from "../../lib/nav/new-tab";
 import { followedWords } from "../style/followed";
 import type { Tr } from "../../lib/i18n/tr";
 import { MovingNow, type MovingNotice } from "./MovingNow";
+import { OwnClips } from "./OwnClips";
 import {
   canPick,
   candidateStateWord,
@@ -1170,6 +1171,7 @@ export function StudioScreen() {
           onPick={(id) => void pickVideo(id)}
         />
       )}
+      <OwnClips />
       {/* How their own ads did, above what others in the trade keep running. */}
       <Figures keys={["ads", "duel"]} className="two" />
       <NicheAds niche={data.niche} busy={reading} onRead={research} />

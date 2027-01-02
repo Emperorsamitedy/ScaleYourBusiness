@@ -1,0 +1,6 @@
+lib/clips
+lib/clip-editor
+app/api/clips
+app/privacy
+lib/chat/edit-clips.test.ts
+db/
