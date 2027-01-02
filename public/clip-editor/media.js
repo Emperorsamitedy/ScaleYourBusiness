@@ -543,7 +543,7 @@ cmd(
   "Rate, tag, rename or move a library file to a folder",
   {
     src: "s library id",
-    set: "o {rating: 0 to 5} {tags: [..]} {name: '…'} {bin: '…'} {colour: '#…'} {note: 'what it shows'}",
+    set: "o {rating: 0 to 5} {tags: [..]} {name: '…'} {bin: '…'} {colour: '#…'} {note: 'what it shows'} {ai: true when AI made it}",
   },
   ({ src: s, set }) => {
     const m = src(s);

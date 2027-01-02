@@ -68,8 +68,7 @@ describe.skipIf(!available)("P3-18 — the cutting room", () => {
       output,
     ]);
     const tags = JSON.parse(stdout) as { format?: { tags?: { comment?: string } } };
-    expect(tags.format?.tags?.comment).toContain("AI-assisted edit of real footage");
-    expect(tags.format?.tags?.comment).toContain("No AI-generated imagery");
+    expect(tags.format?.tags?.comment).toBe("Edited with AI assistance.");
   }, 120_000);
 
   /** The first frame of a flat blue clip with this line burned in, at a tenth of its size. */

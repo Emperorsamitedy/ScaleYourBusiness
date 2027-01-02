@@ -73,9 +73,10 @@ export function previewOf(
   const line = lines?.[0];
   if (line) {
     if (line.before === NOTHING_BEFORE) {
-      // An order's items each by name: one amount alone would read as the whole order's.
-      const order = typeof detail === "object" && detail !== null && "po" in detail;
-      const said = order ? lines.map((l) => `${l.line}: ${l.after}`).join("; ") : line.after;
+      // An order's items and a plan's posts each by name: one alone would read as the whole of it.
+      const several =
+        typeof detail === "object" && detail !== null && ("po" in detail || "items" in detail);
+      const said = several ? lines.map((l) => `${l.line}: ${l.after}`).join("; ") : line.after;
       return clip(said, max);
     }
     const pair = `${line.before} → ${line.after}`;

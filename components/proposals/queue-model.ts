@@ -19,6 +19,13 @@ import { moneyExact, moneyText, num } from "../sheet/num";
 import { CREATES_PAUSED_NOTE } from "../../lib/ads/ad-words";
 import { PRACTICE_RUN } from "../../lib/execution/practice-words";
 import { platformName } from "../../lib/content/shown-words";
+import {
+  countedWords,
+  pieceAbout,
+  pieceKind,
+  plannedPieces,
+  restsWords,
+} from "../../lib/content/plan-lines";
 import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -438,6 +445,8 @@ export interface ChangeLine {
   sub: string | null;
   before: string;
   after: string;
+  /** Always set as words, however short: a list of them keeps one look. */
+  words?: true;
 }
 
 /**
@@ -698,6 +707,8 @@ function orderLines(po: unknown, { tr, locale }: QueueWords): ChangeLine[] | nul
  *     prepared payment (detail.amount): exactly what is posted, ordered, owed
  *   - a customer email (detail.contact_ids): who receives it, and what
  *   - a publish (detail.platform + publish_at): not posted → posted then
+ *   - a content plan (detail.items): each piece with its day, its place, its
+ *     kind and what it is about
  */
 export function changeLines(
   action: ActionLike,
@@ -835,8 +846,29 @@ export function changeLines(
       ...linkLines(d.links, tr),
     ];
   }
+
+  // A piece that can't be read is never left out in silence: the summary stands alone then.
+  const pieces = plannedPieces(d);
+  if (pieces) {
+    return [...pieces]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((p) => ({
+        line: dayWord(`${p.date}T00:00:00Z`, "UTC", locale),
+        sub: pieceKind(p, tr),
+        before: NOTHING_BEFORE,
+        after: pieceAbout(p, tr),
+        words: true,
+      }));
+  }
   return null;
 }
+
+/** A plan's pieces shown at first; the others are one press away. */
+export const PIECES_SHOWN = 4;
+
+/** Pure: how many of a proposal's lines stand open; what a yes orders, pays or sends is never folded. */
+export const linesShown = (action: ActionLike): number =>
+  plannedPieces(action.detail) ? PIECES_SHOWN : Number.POSITIVE_INFINITY;
 
 /**
  * The primary button states the consequence (the owner's mobile design):
@@ -929,9 +961,16 @@ export function evidenceLines(
   w: QueueWords = QW(),
   /** The "sheet" catalogue, for the source words (L-3a); English by default. */
   st?: Tr,
+  /** The proposal's own detail: a plan's pieces name its channels. */
+  detail?: unknown,
 ): EvidenceLine[] {
+  const labels = (plannedPieces(detail) ?? []).map((p) => p.channel_label);
   return assumptions.map((said) => {
-    const a = { ...said, statement: adWhyWords(said.statement, w) };
+    const statement =
+      restsWords(said.statement, w.tr) ??
+      countedWords(said.statement, labels, w.tr) ??
+      adWhyWords(said.statement, w);
+    const a = { ...said, statement };
     const key = str(a.source_field);
     const leansHard = a.sensitivity === "high";
     if (!key) {
@@ -950,9 +989,19 @@ export function evidenceLines(
         leansHard,
       };
     }
+    // A connection is no fact on the sheet: it is read where it stands.
+    if (key.startsWith("account:"))
+      return {
+        statement: a.statement,
+        source: w.tr("evidence.account"),
+        basis: "OBSERVED",
+        leansHard,
+      };
     const fact = facts[key];
     const basis = basisOfKey(key, facts);
-    const field = w.locale === "en" ? keyWords(key) : null;
+    // "type" says nothing of a channel the line has just named.
+    const named = /^channels\.[^.]+\.(?:type|platform)$/.test(key);
+    const field = w.locale === "en" && !named ? keyWords(key) : null;
     const source = [fact ? sourceLabel(fact.source_kind, st) : null, field]
       .filter(Boolean)
       .join(" · ");
