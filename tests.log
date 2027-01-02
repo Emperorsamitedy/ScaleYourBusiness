@@ -1,0 +1,32 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stderr | lib/clip-editor/tools.test.ts > every command > join.play
+sound one.mp4 TypeError: r.arrayBuffer is not a function
+    at store.js:1367:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+sound song.mp3 TypeError: r.arrayBuffer is not a function
+    at store.js:1367:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+stderr | lib/clip-editor/tools.test.ts > every command > play.toggle
+sound one.mp4 TypeError: r.arrayBuffer is not a function
+    at store.js:1367:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+stderr | lib/clip-editor/tools.test.ts > every command > play.fast
+sound one.mp4 TypeError: r.arrayBuffer is not a function
+    at store.js:1367:26
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+
+ ✓ lib/clip-editor/tools.test.ts (174 tests) 5581ms
+     ✓ effects, each of their settings at both ends, and a graph on each that can have one  698ms
+     ✓ transitions  387ms
+     ✓ titles, shapes, movements and captions  1571ms
+     ✓ graphs: every setting of a clip, of words and of a shape that can have one  685ms
+
+ Test Files  1 passed (1)
+      Tests  174 passed (174)
+   Start at  08:36:33
+   Duration  6.09s (transform 223ms, setup 0ms, import 283ms, tests 5.58s, environment 0ms)
+
