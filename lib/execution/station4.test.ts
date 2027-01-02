@@ -25,7 +25,6 @@ import {
 } from "../../db/schema";
 import { bootstrapIntake } from "../intake/service";
 import { setCaps } from "../ladder/caps";
-import { withinLimits } from "../ladder/limits";
 import { addStandingRule } from "../ladder/standing-rules";
 import { createProposal } from "../proposals/service";
 import { executeProposal } from "./engine";
@@ -88,15 +87,11 @@ async function atStation4() {
   return s;
 }
 
-async function pending(profileId: string, detail?: Record<string, unknown>) {
+async function pending(profileId: string) {
   return createProposal({
     profile_id: profileId,
     module: "diagnosis",
-    action: {
-      kind: "operations_change",
-      summary: "fixture action within limits",
-      ...(detail ? { detail } : {}),
-    },
+    action: { kind: "operations_change", summary: "fixture action within limits" },
     scenario: {
       assumptions: [],
       base_case: { case: "base", statement: "t", profit_delta_monthly: null, formula: null },
@@ -197,33 +192,6 @@ describe("station 4 — acts within the owner's limits, reports after", () => {
     ).rejects.toMatchObject({
       code: "not_approved",
     });
-  });
-
-  // TASKS-TEDI 187: what code can't tell of a rule of theirs, the ladder doesn't decide for them.
-  it("one that carries a rule of the owner's to weigh waits for their own yes", async () => {
-    const s = await atStation4();
-    const rule = "Never more than 20% off";
-    const p = await pending(s.profile_id, { manual_limits: [rule] });
-    await expect(run(p.id, { key: "k", value: "v" })).rejects.toMatchObject({
-      code: "not_approved",
-    });
-    expect(fixtureExecuteCalls()).toBe(0);
-    const [row] = await db.select().from(proposals).where(eq(proposals.id, p.id));
-    expect(row?.status).toBe("pending");
-    const verdict = await withinLimits({
-      profileId: s.profile_id,
-      capability: "fixture",
-      facts: { targets: [] },
-      action: p.action,
-      now: new Date(),
-    });
-    expect(verdict).toEqual({
-      verdict: "needs_approval",
-      reasons: [`you set a rule I can't check for this one, so it waits for your yes: “${rule}”`],
-    });
-    // With none to weigh it acts, as before.
-    const clear = await pending(s.profile_id, { manual_limits: [] });
-    expect((await run(clear.id, { key: "k", value: "v" })).status).toBe("succeeded");
   });
 
   it("a TikTok post through the posting service always waits for a person who saw it", async () => {

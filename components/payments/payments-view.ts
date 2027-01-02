@@ -181,18 +181,6 @@ export function dueBills(
   );
 }
 
-/** Pure: the costs with an amount whose own words for how often put no day on them, largest first. */
-export function undatedBills<
-  C extends { label: string | null; amount: Money | null; cadence_words?: string },
->(costs: readonly C[]): (C & { amount: Money; cadence_words: string })[] {
-  return costs
-    .filter(
-      (c): c is C & { amount: Money; cadence_words: string } =>
-        c.amount !== null && c.cadence_words !== undefined,
-    )
-    .sort((a, b) => b.amount.amount_minor - a.amount.amount_minor);
-}
-
 /** Pure: the soonest day's bills in one currency: the head's figure. Null when there are none. */
 export function soonest(
   bills: readonly DueBill[],

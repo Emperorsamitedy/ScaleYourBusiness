@@ -12,7 +12,6 @@
 import type { AppLocale } from "../../lib/i18n/locales";
 import type { Tr } from "../../lib/i18n/tr";
 import { englishTr } from "../../lib/i18n/tr";
-import { rulesToWeigh } from "../../lib/proposals/rules-to-weigh";
 import type { ReversibilityLike, ScenarioOutcomeLike } from "./queue-model";
 import {
   dayWord,
@@ -50,10 +49,6 @@ export interface CardWords {
   locale: AppLocale;
 }
 const ENGLISH = (): CardWords => ({ tr: englishTr("proposals"), locale: "en" });
-
-/** The owner's words for the limit that holds it back (hard-limits' limitCaption); null when none does. */
-const blockedBy = (p: Partial<Pick<CardProposal, "blocked_by_limit">>): string | null =>
-  p.blocked_by_limit?.replace(/^13\.5:\s*/, "") ?? null;
 
 /** Whether the card can be decided, and if not, the sentence that says why. No buttons unless "decide". */
 export type CardState = { kind: "decide" } | { kind: "closed"; word: string; sentence: string };
@@ -102,7 +97,7 @@ export function cardState(
     };
   }
   if (p.status === "blocked") {
-    const said = blockedBy(p) ?? "";
+    const said = p.blocked_by_limit?.replace(/^13\.5:\s*/, "") ?? "";
     return {
       kind: "closed",
       word: tr("card.heldBack"),
@@ -177,32 +172,23 @@ export function undoLine(
 }
 
 /**
- * What it was checked against: the owner's 13.5 answer. A proposal that broke
- * a machine-checked limit is born blocked (rule 14) and its own sentence names
- * that one. The rules it carries for the owner to weigh are never said to be
- * met: the ones code can't check, and a limit it couldn't check for this one
- * ("never more than 20% off", with no figure asked for).
+ * What it was checked against: the owner's 13.5 answer. Machine-checked
+ * limits passed (a proposal that broke one is born blocked, rule 14); the
+ * ones code can't check ride along for the owner to weigh.
  */
-export function limitLines(
-  limits: readonly CardLimit[] | null,
-  p: Pick<CardProposal, "action"> & Partial<Pick<CardProposal, "blocked_by_limit">>,
-  tr: Tr = ENGLISH().tr,
-): string[] {
-  const held = limits ?? [];
-  const carried = rulesToWeigh(p.action);
-  const weigh = [
-    ...new Set([...held.filter((l) => l.enforcement === "manual").map((l) => l.quote), ...carried]),
-  ];
-  if (held.length === 0 && weigh.length === 0) return [tr("card.noLimits")];
-  const checked = held.filter(
-    (l) => l.enforcement === "auto" && !carried.includes(l.quote) && l.quote !== blockedBy(p),
-  );
-  const list = (quotes: readonly string[]) =>
-    quotes.map((q) => `“${q}”`).join(` ${tr("card.and")} `);
-  return [
-    ...(checked.length > 0
-      ? [tr("card.checked", { limits: list(checked.map((l) => l.quote)) })]
-      : []),
-    ...(weigh.length > 0 ? [tr("card.cantCheck", { limits: list(weigh) })] : []),
-  ];
+export function limitLines(limits: readonly CardLimit[] | null, tr: Tr = ENGLISH().tr): string[] {
+  if (limits === null || limits.length === 0) {
+    return [tr("card.noLimits")];
+  }
+  const and = tr("card.and");
+  const auto = limits.filter((l) => l.enforcement === "auto").map((l) => `“${l.quote}”`);
+  const manual = limits.filter((l) => l.enforcement === "manual").map((l) => `“${l.quote}”`);
+  const lines: string[] = [];
+  if (auto.length > 0) {
+    lines.push(tr("card.checked", { limits: auto.join(` ${and} `) }));
+  }
+  if (manual.length > 0) {
+    lines.push(tr("card.cantCheck", { limits: manual.join(` ${and} `) }));
+  }
+  return lines;
 }

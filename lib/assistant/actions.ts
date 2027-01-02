@@ -34,7 +34,6 @@ export type ActionMode = "module" | "screen" | "never";
 /** Which proposer a "module" row calls (lib/assistant/run-action.ts). */
 export const ACTION_RUNNERS = [
   "review_reply",
-  "social_reply",
   "publish_post",
   "site_change",
   "purchase_order",
@@ -225,20 +224,6 @@ export const ACTION_MAP: readonly ActionEntry[] = [
     role_action: "reviews.answer",
     cues: [
       /^\s*(please\s+)?((can|could|would|will) you\s+)?(reply|respond|answer)\b[^.?!]{0,30}\breviews?\b/i,
-    ],
-  },
-  {
-    // TASKS-TEDI 190: one comment or message, the newest that waits.
-    id: "social_reply",
-    mode: "module",
-    runner: "social_reply",
-    carried_by: "engine",
-    route: "/support",
-    nav: "support",
-    role_action: "support.answer",
-    cues: [
-      // One at a time: "all" and "automatically" are nobody's answer to one person.
-      /^(?![^.?!]*\b(all|every|each|always|automatic\w*)\b)\s*(please\s+)?((can|could|would|will) you\s+)?(reply|respond|answer|write back)\b[^.?!]{0,40}\b(comments?|dms?|direct messages?|(instagram|insta|facebook|messenger|tik ?tok) messages?|(last|latest|newest|new) messages?)\b/i,
     ],
   },
   {

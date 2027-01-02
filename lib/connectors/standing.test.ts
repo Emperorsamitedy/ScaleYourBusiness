@@ -297,21 +297,6 @@ describe("the figures", () => {
     expect(read(measure("shopify"), execute("shopify_write", { status: "paused" }))).toBe(1);
     expect(read(execute("shopify_write"))).toBe(0);
   });
-
-  it("count an account through the posting service, which is read as well, while it works", () => {
-    const at = "2027-01-01T04:50:00Z";
-    const of = (...rows: HeldRow[]) => standings(rows, { pageHasInstagram: false });
-    const all = of(
-      execute("instagram_service", { last_sync_at: at }),
-      execute("facebook_service"),
-      execute("tiktok_service", { status: "paused" }),
-    );
-    expect(countStandings(all).reading).toBe(2);
-    expect(all.find((s) => s.id === "instagram")).toMatchObject({ reads: true, last_read: at });
-    // The business's own sign-in there only posts.
-    const own = of(execute("instagram_publish", { last_sync_at: at }));
-    expect(own.find((s) => s.id === "instagram")).toMatchObject({ reads: false, last_read: null });
-  });
 });
 
 describe("the permission to make changes", () => {
