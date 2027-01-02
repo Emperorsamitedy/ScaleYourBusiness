@@ -1,0 +1,17 @@
+08:15:33 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:16:29 files ok (45.2s) {"s":45.173,"files":[["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+08:16:31 timeline {"top":483.171875,"h":303.828125,"rows":{"t1":[28,21],"v2":[51,32],"v1":[85,50],"a1":[137,29],"s1":[168,24],"m1":[194,32],"lane":[232,78],"need":[null,null]}}
+08:16:33 drag a text that isn't picked by 60 points: moved 2 s, should be 2.109375 scrolled 0
+08:16:35 again, now picked: moved 1.5 should be 1.40625
+08:16:37 pull the end, finger 0 points inside: shorter by 1.03 moved 0 should be 1.05
+08:16:39 pull the end, finger 6 points inside: shorter by 1.17 moved 0 should be 1.05
+08:16:41 pull the end, finger 10 points inside: shorter by 1.5 moved 0 should be 1.05
+08:16:43 pull the end, finger 14 points inside: shorter by 1.53 moved 0 should be 1.05
+08:16:45 pull the end, finger 18 points inside: shorter by 0 moved -1 should be 1.05
+08:16:48 shot moved before the first one [1,1,5]
+08:16:50 pinch out 28.444444444444443 -> 74.66666666666666 project unchanged true undo steps 8 8
+08:16:51 tap a text, open its panel ok (0.9s) [1,["Timeline 67x56 at 0","Clips 62x56 at 67","Sounds 63x56 at 129","Words 62x56 at 191","Captions 69x56 at 253","Shapes 62x56 at 322","Effects 62x56 at 384","Transitions 79x56 at 446","Looks 62x56 at 525","Settings 65x56 at 587","History 62x56 at 652","Colour 62x56 at 714","Mixer 62x56 at 776","Export 62x56 at 838"]]
+08:17:01 fields and the keyboard ok (10.2s) [["Timeline","no sheet"],["Clips",[["libq",453,481,"16px"]]],["Sounds",[["libq",453,481,"16px"]]],["Words",[["libq",453,481,"16px"]]],["Captions",[["libq",453,481,"16px"]]],["Shapes",[["libq",453,481,"16px"]]],["Effects",[["libq",453,481,"16px"]]],["Transitions",[["libq",453,481,"16px"]]],["Looks",[["libq",453,481,"16px"]]],["Settings",[["libq",453,481,"16px"]]],["History",[["libq",453,481,"16px"]]],["Colour",[["libq",453,481,"16px"]]],["Mixer",[["libq",453,481,"16px"]]],["Export",[["libq",453,481,"16px"]]]]
+08:17:11 fields under a keyboard of 336 points ok (10.1s) []
+08:17:20 play ok (9.0s) {"from":0,"moved":7.9,"wall":8.16,"draws_s":17.6,"whole_pictures_s":17,"with_holes":3,"draw_ms":23.9,"draw_ms_95":29.7,"gap_ms_95":73.8,"gap_max":115.3,"timeline_ms":0.6,"paint_ms":null}
+08:17:30 end {"players":3,"open_videos":3,"videos_made":8,"gpu_mb":[26,1,8,19],"js_mb":50,"sound_mb":20,"errors":[]} [390,390]
