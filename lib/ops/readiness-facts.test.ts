@@ -3,7 +3,11 @@
 // expects): the facts it reads, and the verdicts they produce.
 
 import "dotenv/config";
+import { eq, sql } from "drizzle-orm";
 import { describe, expect, it } from "vitest";
+import { db } from "../../db";
+import { clipStoreMonths } from "../../db/schema";
+import { countMonth, monthOf } from "../clips/month";
 import journal from "../../db/migrations/meta/_journal.json";
 import { BUNDLED_BANK_VERSION, bundledMigrations, readReadinessFacts } from "./readiness-facts";
 import {
@@ -62,6 +66,25 @@ describe("readReadinessFacts — what the database says", () => {
 
     const items = launchReadiness({}, facts).groups.find((g) => g.key === "database")!.items;
     expect(items.map((i) => i.status)).toEqual(["ready", "ready"]);
+  });
+
+  it("reads what the clips hold and what this month took of the file store", async () => {
+    const before = (await readReadinessFacts(known)).clip_store!;
+    expect(before.held).toBeGreaterThanOrEqual(0);
+    await countMonth({ uploads: 3, bytes_out: 5_000 });
+    try {
+      const now = (await readReadinessFacts(known)).clip_store!;
+      expect(now.uploads - before.uploads).toBeGreaterThanOrEqual(3);
+      expect(now.bytes_out - before.bytes_out).toBeGreaterThanOrEqual(5_000);
+    } finally {
+      await db
+        .update(clipStoreMonths)
+        .set({
+          uploads: sql`greatest(0, ${clipStoreMonths.uploads} - 3)`,
+          bytes_out: sql`greatest(0, ${clipStoreMonths.bytes_out} - 5000)`,
+        })
+        .where(eq(clipStoreMonths.month, monthOf(new Date())));
+    }
   });
 
   it("says when the posting run last ended, and what the posting service refused", async () => {
