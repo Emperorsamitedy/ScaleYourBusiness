@@ -230,10 +230,21 @@ describe("P3-53 — the prompt and the label, pure", () => {
     expect(mediaDisclosureLabel("video", "footage")).toBe(disclosureLabel("video"));
     expect(isGeneratedLabel(image)).toBe(true);
     expect(isGeneratedLabel(disclosureLabel("video"))).toBe(false);
+    expect(isGeneratedLabel(mediaDisclosureLabel("video", "edited_ai"))).toBe(true);
     const once = relabel("Soup.\n\nWritten with AI assistance.", image);
     expect(once).toBe(`Soup.\n\n${image}`);
     expect(relabel(once, image)).toBe(once);
     expect(relabel(once, disclosureLabel("post"))).toBe("Soup.\n\nWritten with AI assistance.");
+    // The label of before 2027-01-02 promised "no AI-generated imagery": no new
+    // label does, a caption that still carries it is labelled, and it comes off whole.
+    const earlier = "Soup.\n\nAI-assisted edit of real footage. No AI-generated imagery.";
+    for (const origin of ["footage", "edited_ai"] as const) {
+      expect(mediaDisclosureLabel("video", origin)).not.toMatch(/real footage|No AI/);
+      expect(relabel(earlier, mediaDisclosureLabel("video", origin))).toBe(
+        `Soup.\n\n${mediaDisclosureLabel("video", origin)}`,
+      );
+    }
+    expect(isDisclosed(earlier)).toBe(true);
     expect(isDisclosed(once)).toBe(true);
   });
 

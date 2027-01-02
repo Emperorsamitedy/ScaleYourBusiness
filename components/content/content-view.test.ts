@@ -293,6 +293,7 @@ describe("P3-52/53 — what an item's media is, in the owner's words", () => {
     expect(mediaWord({ media: { origin: "footage" } })).toBe("your footage");
     expect(mediaWord({ media: { origin: "generated_image" } })).toBe("AI-generated image");
     expect(mediaWord({ media: { origin: "generated_video" } })).toBe("AI-generated video");
+    expect(mediaWord({ media: { origin: "edited_ai" } })).toBe("your video, with AI-made parts");
     expect(mediaWord(null)).toBe("your footage");
   });
 

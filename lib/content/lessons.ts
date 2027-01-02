@@ -29,7 +29,7 @@
 // their verdicts; nothing here touches the database or a model.
 
 import type { PostVerdict } from "../trust/post-readback";
-import { disclosureLabel, mediaDisclosureLabel } from "./disclosure";
+import { relabel } from "./disclosure";
 
 export const LESSONS = {
   /** At most this many examples of each kind reach a draft. */
@@ -94,23 +94,13 @@ export interface LessonsRecord {
   by_hand?: string[];
 }
 
-/** Every label a post's caption may end with, longest first so a whole label comes off. */
-const POST_LABELS: readonly string[] = [
-  mediaDisclosureLabel("post", "generated_image"),
-  mediaDisclosureLabel("post", "generated_video"),
-  mediaDisclosureLabel("post", "footage"),
-  disclosureLabel("post"),
-].sort((a, b) => b.length - a.length);
-
 /**
  * A stored caption as an example: the label code appended comes off. The
  * stored item is untouched, and the draft this example informs is labelled
  * by code like every other.
  */
 export function exampleText(body: string): string {
-  const text = body.trimEnd();
-  const label = POST_LABELS.find((l) => text.endsWith(l));
-  return label ? text.slice(0, text.length - label.length).trimEnd() : text;
+  return relabel(body, "").trimEnd();
 }
 
 const newestFirst = (a: JudgedPost, b: JudgedPost) =>
