@@ -112,6 +112,7 @@ function proposal(id: string): ProposalRow {
 /** One sentence per action, as an owner would write it. */
 const SENTENCES: Record<ActionRunner, string> = {
   review_reply: "Reply to Anna's review saying sorry, a new one is on its way",
+  social_reply: "Reply to the last comment",
   publish_post: "Publish the Monday post",
   site_change: 'Change "Open daily" to "Open Tue-Sun" on my website',
   purchase_order: "Send a purchase order to the mill",

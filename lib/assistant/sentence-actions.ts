@@ -156,6 +156,80 @@ const reviewReply: RunAction = async (ctx) => {
   }
 };
 
+/* ── an answer to a comment or a message (TASKS-TEDI 190) ── */
+
+/**
+ * The newest one that waits. Its answer is written on the Messages screen and
+ * read there: chat says where it is, never the words or the name, because a
+ * person who wrote can be erased and a conversation with Lex is kept.
+ */
+const socialReply: RunAction = async (ctx) => {
+  const { answerOnYes, exactAnswer, writeAnswer } = await import("../support-desk/social-answer");
+  const { threadProblem, waitsOnly } = await import("../support-desk/social-rules");
+  const { SUPPORT_WORDS, outcomeNoteWords, draftRefusalWords, supportErrorWords } =
+    await import("../support-desk/words");
+  const tr = trFor(ctx.locale, SUPPORT_WORDS);
+  const say = (said: string | null) => outcomeNoteWords(said, tr, ctx.locale) ?? "";
+  const failed = (error: unknown): Say => ({
+    key: "lex.do.failed",
+    values: { why: supportErrorWords(why(error), tr, ctx.locale) },
+  });
+  try {
+    const written = await writeAnswer({
+      profileId: ctx.profileId,
+      text: ctx.text,
+      words: wordsToSay(ctx.text),
+      now: ctx.now,
+    });
+    if (written.kind === "none") return nothing({ key: "lex.do.socialNone" });
+    if (written.kind === "not_written") {
+      const refusal = written.draft
+        ? draftRefusalWords(written.why, tr, ctx.locale)
+        : supportErrorWords(written.why, tr, ctx.locale);
+      return nothing({ key: "lex.do.failed", values: { why: refusal } });
+    }
+    const { view, reply_id } = written;
+    const held = view.hold !== null && !waitsOnly(view.hold) ? view.hold : null;
+    const problem = threadProblem(view.state, view.area, ctx.now);
+    if (held !== null || problem !== null) {
+      // It can't go from here: the words wait on the screen, to be copied.
+      const { holdWords } = await import("../execution/outlook");
+      const said =
+        held === null
+          ? say(problem)
+          : holdWords(held, trFor(ctx.locale, "outlookWords"), ctx.locale, "reply");
+      return {
+        created: [],
+        blocked: [],
+        notes: [{ key: "lex.do.socialByHand", values: { why: said } }],
+      };
+    }
+    if (!ctx.onWord || ctx.userId === null) {
+      return { created: [], blocked: [], notes: [{ key: "lex.do.socialOnScreen" }] };
+    }
+    if (ctx.showFirst !== false) return { created: [], blocked: [], reply: { reply_id } };
+    const exact = await exactAnswer(ctx.profileId, reply_id, ctx.now);
+    if (!exact) return nothing({ key: "lex.do.socialNone" });
+    const sent = await answerOnYes({
+      profileId: ctx.profileId,
+      replyId: reply_id,
+      userId: ctx.userId,
+      text: exact.text,
+      seen: exact.last_in_id,
+    });
+    const note: Say =
+      sent.status === "sent"
+        ? { key: "lex.do.sent" }
+        : {
+            key: sent.status === "approved" ? "lex.do.held" : "lex.do.failed",
+            values: { why: say(sent.note) },
+          };
+    return { created: [], blocked: [], notes: [note] };
+  } catch (error) {
+    return nothing(failed(error));
+  }
+};
+
 /* ── publishing a drafted post ── */
 
 interface PostCandidate {
@@ -638,6 +712,7 @@ const cancelOrder: RunAction = async (ctx) => {
 export const SENTENCE_RUNNERS = {
   cancel_order: cancelOrder,
   review_reply: reviewReply,
+  social_reply: socialReply,
   publish_post: publishPost,
   site_change: siteChange,
   purchase_order: purchaseOrder,

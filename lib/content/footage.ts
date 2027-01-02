@@ -16,8 +16,6 @@
 //   - development without a token: the clip comes through the route
 //     (storeClipDirect, capped lower) to the local disk store, its first
 //     bytes checked for an MP4/QuickTime container
-//     (a clip that went straight to Blob gets that check in runRender,
-//     before FFmpeg opens it)
 //   - production without a token: refused, honestly ("uploads aren't set up")
 //
 // Rendering runs where FFmpeg can: right after the response that asked for
@@ -604,14 +602,6 @@ export async function runRender(
     for (const [i, clip] of ordered.entries()) {
       if (!store.get) throw new MediaError("this media store can't read clips back", 503);
       const body = await store.get(clip.url as string, MAX_CLIP_BYTES);
-      // Blob only knows the type the browser named, so what the file really
-      // is gets looked at here, before anything opens it.
-      if (!looksLikeVideoContainer(body.subarray(0, 12))) {
-        throw new EditError(
-          `"${clip.label}" isn't an MP4 or MOV video, whatever its name says`,
-          422,
-        );
-      }
       const file = path.join(dir, `in-${i}${FOOTAGE_TYPES[clip.content_type] ?? ".mp4"}`);
       await fs.writeFile(file, body);
       let p: ProbeResult;

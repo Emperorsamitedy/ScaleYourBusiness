@@ -1,11 +1,18 @@
 import { describe, expect, it } from "vitest";
 import {
+  answerByWords,
   clusterBars,
   conversationWord,
+  inboxKind,
+  kindsThere,
+  socialWord,
   standingSegs,
   supportHeadline,
+  ticketLine,
+  toCopy,
   waitingBars,
   waitingTitle,
+  webLink,
   whenShort,
 } from "./support-view";
 
@@ -200,5 +207,59 @@ describe("the tickets, drawn", () => {
       members: ["a", "b", "c"],
     }));
     expect(clusterBars(ten)).toHaveLength(8);
+  });
+});
+
+describe("comments and messages (TASKS-TEDI 190)", () => {
+  const NOON = new Date("2027-01-02T12:00:00");
+  const in_ = (hours: number) => new Date(NOON.getTime() + hours * 3_600_000).toISOString();
+
+  it("says until when an answer may go, and nothing where there is no end or it is over", () => {
+    expect(answerByWords(in_(2), NOON)).toMatch(/14:00/);
+    expect(answerByWords(in_(2), NOON)).not.toMatch(/tomorrow/i);
+    expect(answerByWords(in_(20), NOON)).toMatch(/tomorrow/i);
+    expect(answerByWords(in_(46), NOON)).toMatch(/Monday/);
+    expect(answerByWords(null, NOON)).toBeNull();
+    expect(answerByWords(in_(-1), NOON)).toBeNull();
+    expect(answerByWords("nonsense", NOON)).toBeNull();
+  });
+
+  it("opens web addresses only", () => {
+    expect(webLink("https://posts.test/1")).toBe("https://posts.test/1");
+    for (const bad of ["javascript:alert(1)", "http://posts.test", "data:x", "", null]) {
+      expect(webLink(bad)).toBeNull();
+    }
+  });
+
+  it("copies a drafted answer with its line about AI, and the owner's own without", () => {
+    const s = { kind: "comment", disclosure: "Written with AI assistance." } as const;
+    expect(toCopy(" Yes. ", true, s)).toBe("Yes.\nWritten with AI assistance.");
+    expect(toCopy(" Yes. ", false, s)).toBe("Yes.");
+  });
+
+  it("narrows the list only when there is something to choose", () => {
+    const comment = { channel: "social", social: { platform: "tiktok", kind: "comment" } } as const;
+    const email = { channel: "email", social: null } as const;
+    expect(inboxKind(comment)).toBe("comment");
+    expect(inboxKind(null)).toBe("chat");
+    expect(kindsThere([comment, comment])).toEqual([]);
+    expect(kindsThere([comment, null, email])).toEqual(["chat", "email", "comment"]);
+  });
+
+  it("names the platform on the row, and a person only when they have a name", () => {
+    const base = {
+      channel: "social" as const,
+      status: "open" as const,
+      has_address: false,
+      summary: "",
+      waiting_since: NOON.toISOString(),
+      social: { platform: "facebook" as const, kind: "message" as const },
+    };
+    const line = ticketLine({ ...base, from: null }, NOON, null);
+    expect(line.channel).toBe(socialWord(base.social));
+    expect(line.channel).toContain("Facebook");
+    expect(line.who).not.toBe("");
+    expect(line.what).not.toBe("");
+    expect(ticketLine({ ...base, from: "Anna" }, NOON, null).who).toBe("Anna");
   });
 });

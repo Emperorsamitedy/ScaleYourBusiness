@@ -352,7 +352,7 @@ const VERDICT_TONE: Readonly<Record<PerformanceLike["verdict"], Tone>> = {
 };
 
 /** English groups with a space here ("1 240"); other languages group their own way. */
-const grouped = (n: number, locale: AppLocale) =>
+export const grouped = (n: number, locale: AppLocale) =>
   locale === "en" ? n.toLocaleString("en-GB").replace(/,/g, " ") : num(n, 0, locale);
 
 /**
