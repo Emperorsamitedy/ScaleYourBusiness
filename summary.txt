@@ -1,0 +1,59 @@
+4de4e00ca532c54aa6b9483e59e22bf85f880f77
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  3 failed | 2 passed (5)
+      Tests  7 failed | 52 passed (59)
+=== tests
+4: ❯ lib/clip-editor/store.test.ts (13 tests | 2 failed) 1002ms
+19:fx.save Error: There are no effects on it
+33: ❯ lib/clip-editor/words.test.ts (14 tests | 4 failed) 7697ms
+48: ❯ lib/clip-editor/export.test.ts (7 tests | 1 failed) 570ms
+60: FAIL  lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared, until the person leaves them out
+61:AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/
+63:- Expected:
+66:+ Received:
+69: ❯ lib/clip-editor/export.test.ts:55:20
+79: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here, goes on to the next one, and takes another try
+80:TypeError: Cannot read properties of undefined (reading 'html')
+81: ❯ evalmachine.<anonymous>:1:14
+82: ❯ Object.run lib/clip-editor/stage.ts:319:23
+89: ❯ lib/clip-editor/store.test.ts:263:18
+93: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used
+94:TypeError: Cannot read properties of undefined (reading 'html')
+95: ❯ evalmachine.<anonymous>:1:14
+96: ❯ Object.run lib/clip-editor/stage.ts:319:23
+103: ❯ lib/clip-editor/store.test.ts:278:18
+107: FAIL  lib/clip-editor/words.test.ts > words/en.json > is where every visible text of the code is found
+108:AssertionError: put it through T(), as a whole sentence: expected [ …(2) ] to deeply equal []
+110:- Expected
+111:+ Received
+113:- []
+114:+ [
+115:+   "text.js:259: Haettenschweiler",
+116:+   "text.js:263: Hamburg 123",
+117:+ ]
+119: ❯ lib/clip-editor/words.test.ts:40:61
+129: FAIL  lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed, on the video and on the cards of a finished file
+130:AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'
+135: ❯ lib/clip-editor/words.test.ts:112:40
+145: FAIL  lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library, and an example becomes a word once, when it is put in
+146:TypeError: Cannot read properties of undefined (reading 'html')
+147: ❯ evalmachine.<anonymous>:1:14
+148: ❯ Object.run lib/clip-editor/stage.ts:319:23
+155: ❯ lib/clip-editor/words.test.ts:127:18
+159: FAIL  lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page, such as its words
+160:AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/
+162:- Expected:
+165:+ Received:
+2338: ❯ lib/clip-editor/words.test.ts:145:22
+2355:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared%2C until the person leaves them out,line=55,column=20::AssertionError: expected '4|undef
+2357:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here%2C goes on to the next one%2C and takes another try,line=319,column=23::TypeError: Cannot read properties of undefined
+2359:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0
+2361:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > words/en.json > is where every visible text of the code is found,line=40,column=61::AssertionError: put it through T(), as a whole sentence: expected [ …(2) ] t
+2363:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed%2C on the video and on the cards of a finished file,line=112,column=40::AssertionError: expected 'UndoWordsU
+2365:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library%2C and an example becomes a word once%2C when it is put in,line=319,column=23::TypeError: Cannot read properti
+2367:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page%2C such as its words,line=145,column=22::AssertionError: expected 'let sndWhite = null; const sn
