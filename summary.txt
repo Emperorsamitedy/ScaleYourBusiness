@@ -1,0 +1,18 @@
+bf64cb5d07cae38348c407afc11830c70da25485
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 44 passed (45)
+      Tests  1 failed | 578 passed (579)
+=== tests
+31: ❯ components/proposals/plan-card.test.ts (21 tests | 1 failed) 236ms
+250: FAIL  components/proposals/plan-card.test.ts > what the plan rests on, in plain words > says where a measured figure is from once, not in the class again
+251:AssertionError: expected { statement: 'x', …(3) } to match object { source: 'sold per month', …(1) }
+254:- Expected
+255:+ Received
+259:-   "source": "sold per month",
+260:+   "source": "x · sold per month",
+263: ❯ components/proposals/plan-card.test.ts:208:22
+280:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/proposals/plan-card.test.ts,title=components/proposals/plan-card.test.ts > what the plan rests on%2C in plain words > says where a measured figure is from once%2C not in the class again,line=208,column=22::AssertionErr
