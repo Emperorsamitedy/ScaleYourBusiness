@@ -1,0 +1,40 @@
+○ Compiling /api/clips ...
+ POST /api/clips 201 in 158ms (next.js: 116ms, application-code: 41ms)
+ GET /studio/editor/7decfef2-3f3f-43f3-b832-19d54c3f3cc5 200 in 1620ms (next.js: 1605ms, application-code: 15ms)
+ GET /icon/32 200 in 151ms (next.js: 1.7ms, generate-params: 114ms, application-code: 35ms)
+ GET /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5 200 in 1456ms (next.js: 1430ms, application-code: 26ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.2s (next.js: 2.2s, application-code: 49ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.1s (next.js: 1863ms, application-code: 220ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.1s (next.js: 1844ms, application-code: 233ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.1s (next.js: 1851ms, application-code: 239ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 164ms (next.js: 112ms, application-code: 53ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.1s (next.js: 1834ms, application-code: 258ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 2.1s (next.js: 1825ms, application-code: 266ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 32ms (next.js: 2ms, application-code: 30ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 47ms (next.js: 4ms, application-code: 43ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 409 in 54ms (next.js: 2.0ms, application-code: 52ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 93ms (next.js: 8ms, application-code: 85ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 131ms (next.js: 2ms, application-code: 129ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 66ms (next.js: 3ms, application-code: 63ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 114ms (next.js: 2ms, application-code: 112ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 143ms (next.js: 9ms, application-code: 134ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 170ms (next.js: 2ms, application-code: 168ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 84ms (next.js: 2ms, application-code: 82ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 901ms (next.js: 4ms, application-code: 897ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 159ms (next.js: 10ms, application-code: 149ms)
+ POST /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 201 in 1315ms (next.js: 2ms, application-code: 1313ms)
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"f15f0bc8-242f-4b65-a593-61b52f5783e8","kind":"video","status":"ready","tries":1,"bytes_in":175361,"bytes_out":91578,"duration_ms":2567}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"a50fbaf7-c8a2-4256-b5ed-d4b6abfc9e6b","kind":"image","status":"ready","tries":1,"bytes_in":208279,"bytes_out":324213,"duration_ms":148}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"b5dd8a9a-2ae3-42d6-8500-cc84801a7af6","kind":"image","status":"ready","tries":1,"bytes_in":123331,"bytes_out":262200,"duration_ms":140}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"2de9d9fb-1452-4897-a99b-35d5629742db","kind":"image","status":"ready","tries":1,"bytes_in":199049,"bytes_out":314234,"duration_ms":145}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"1b11932c-1209-4af0-af02-89203044492d","kind":"image","status":"ready","tries":1,"bytes_in":48445,"bytes_out":54990,"duration_ms":178}
+ GET /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 200 in 218ms (next.js: 94ms, application-code: 123ms)
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"9ab72f77-f3af-473b-a7e1-38e35ef96a2d","kind":"video","status":"ready","tries":1,"bytes_in":3681361,"bytes_out":1807771,"duration_ms":3586}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"44cc41d3-a874-4a15-b9af-192a4487417a","kind":"audio","status":"ready","tries":1,"bytes_in":96565,"bytes_out":208585,"duration_ms":1232}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"634c861f-202d-4f62-b489-2038057cad50","kind":"video","status":"ready","tries":1,"bytes_in":7627146,"bytes_out":7445087,"duration_ms":2416}
+ GET /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 200 in 109ms (next.js: 82ms, application-code: 27ms)
+ GET /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 200 in 89ms (next.js: 53ms, application-code: 36ms)
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"6444f49e-93fe-4f3f-8955-d9dddd177a44","kind":"video","status":"ready","tries":1,"bytes_in":23973125,"bytes_out":16361318,"duration_ms":5784}
+{"event":"clip_read","profile_id":"1c5d78f0-89b7-48c4-95c7-73d35c4df5da","account_id":"a278070c-b620-490d-b016-4c63fd6bc517","file_id":"d94254f1-53c6-4527-aec8-0339ad60fdb9","kind":"audio","status":"ready","tries":1,"bytes_in":529278,"bytes_out":146390,"duration_ms":372}
+ GET /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5/files 200 in 70ms (next.js: 56ms, application-code: 14ms)
+ PUT /api/clips/7decfef2-3f3f-43f3-b832-19d54c3f3cc5 200 in 155ms (next.js: 84ms, application-code: 71ms)

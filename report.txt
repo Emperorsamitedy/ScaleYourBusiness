@@ -1,0 +1,23 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+opens, and the clips go in ok [["voice","audio",6,null,null],["video2","video",5,1280,720],["video","video",12,1080,1920],["song","audio",12,null,null],["skin","image",0,1080,1920],["shaky","video",4,1080,1920],["photo2","image",0,1080,1920],["photo","image",0,1080,1920],["moving","video",4,1080,1920],["cut","image",0,900,900]] 40 s
+effects 1 to 48 255 fine, 0 not 88 s
+effects 49 to 96 277 fine, 0 not 37 s
+effects 97 to 144 290 fine, 0 not 59 s
+effects 145 to 186 293 fine, 0 not 47 s
+transitions 1 to 56 374 fine, 0 not 228 s
+  LOOK transition gTube - it doesn't end on the second shot: mean 13.085 max 255 share 9.40%, and to the first 121.0
+transitions 57 to 109 339 fine, 1 not 153 s
+colour 218 fine, 0 not 35 s
+not measured: strobe, tint only with another kind; lens, edges only with another amount; rough, tint only with another burn; split2, x only with another way; frame, back only with another behind; wipeLine, tint only with another line; wipeFan, tint only with another line; wipeIris, tint only with another line; wipeBox, tint only with another line; wipeBarn, tint only with another line; wipeStar, tint only with another line; wipeZigzag, tint only with another line; wipeCross, tint only with another line
+ALL 2046 fine, 0 not, 724 s
