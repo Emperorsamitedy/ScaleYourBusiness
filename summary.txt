@@ -1,0 +1,28 @@
+7c5618c9c3c16b41671d33e55e82631d065264ab
+ok bank
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 24 passed (25)
+      Tests  1 failed | 381 passed (382)
+=== tests
+317:fx.save Error: There are no effects on it
+330: ❯ lib/clip-editor/words.test.ts (14 tests | 1 failed) 5032ms
+362: FAIL  lib/clip-editor/words.test.ts > nothing is said past T() > on any panel, menu or list, with anything picked
+363:AssertionError: expected [ 'set, captions: Archivo', …(6) ] to deeply equal []
+365:- Expected
+366:+ Received
+368:- []
+369:+ [
+370:+   "set, captions: Archivo",
+371:+   "set, captions: Impact",
+372:+   "set, captions: Arial Black",
+373:+   "set, captions: Trebuchet",
+374:+   "set, captions: Georgia",
+375:+   "set, captions: Times",
+376:+   "set, captions: Courier",
+377:+ ]
+379: ❯ lib/clip-editor/words.test.ts:195:67
+396:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > nothing is said past T() > on any panel%2C menu or list%2C with anything picked,line=195,column=67::AssertionError: expected [ 'set, captions: Archivo', …(6) ] t

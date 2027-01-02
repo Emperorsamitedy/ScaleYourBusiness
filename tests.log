@@ -1,0 +1,396 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/ops/readiness.test.ts (87 tests) 6989ms
+     ✓ the callback paths are the features' own  6630ms
+stdout | lib/clips/real.test.ts > real clips > a tall phone clip: two copies, a strip, peaks and movement, and nothing private
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"c105d367-0873-4b79-a6f3-2caba2822e8c","kind":"video","status":"ready","tries":1,"bytes_in":9912345,"bytes_out":3318937,"duration_ms":2151}
+
+stdout | lib/clips/real.test.ts > real clips > the small copy has a whole picture at least every ten frames
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"bdcbd9b3-ebb6-47ef-8eb6-504fb6783697","kind":"video","status":"ready","tries":1,"bytes_in":475402,"bytes_out":553874,"duration_ms":470}
+
+stdout | lib/clips/real.test.ts > real clips > a wide one stays wide, and without sound says so
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"1fead44f-edf0-453f-aeb7-7601c2536195","kind":"video","status":"ready","tries":1,"bytes_in":1851316,"bytes_out":1477715,"duration_ms":807}
+
+stdout | lib/clips/real.test.ts > real clips > a silent sound track counts as no sound
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"8669f24a-0a0b-46c8-bc25-2f820b2bd342","kind":"video","status":"ready","tries":1,"bytes_in":40872,"bytes_out":119564,"duration_ms":363}
+
+stdout | lib/clips/real.test.ts > real clips > one filmed on its side comes out upright
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"beeb820e-cbd2-43ce-af1d-3a77af2705f3","kind":"video","status":"ready","tries":1,"bytes_in":2680,"bytes_out":8664,"duration_ms":289}
+
+stdout | lib/clips/real.test.ts > real clips > bright phone film comes out in normal colours, and as H.264
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"f0c09f0d-f4f7-4903-818b-fe016e9669d3","kind":"video","status":"ready","tries":1,"bytes_in":5018,"bytes_out":9423,"duration_ms":397}
+
+stdout | lib/clips/real.test.ts > real clips > an uneven frame rate becomes a steady thirty, and the length stays
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"0a55789c-1613-49c0-bbeb-8317c9dfc808","kind":"video","status":"ready","tries":1,"bytes_in":105573,"bytes_out":274072,"duration_ms":359}
+
+stdout | lib/clips/real.test.ts > real clips > a clip longer than a piece is joined without a gap
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"32f62cb8-b589-4590-a97e-e117456ab63f","kind":"video","status":"ready","tries":1,"bytes_in":1330012,"bytes_out":2010873,"duration_ms":1882}
+
+stdout | lib/clips/real.test.ts > real clips > a screen that stood still shows the right picture, in every piece
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"8bfc7386-ada6-4b9d-9e07-1fac77c79fa8","kind":"video","status":"ready","tries":1,"bytes_in":126443,"bytes_out":722663,"duration_ms":1491}
+
+stdout | lib/clips/real.test.ts > real clips > a screen that stood still shows the right picture, in every piece
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"f9e05be5-5d0f-4e90-b667-d934f146de10","kind":"video","status":"ready","tries":1,"bytes_in":331242,"bytes_out":1646498,"duration_ms":3076}
+
+stdout | lib/clips/real.test.ts > real clips > an MP4 a browser records, in fragments and without a length, is read whole
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"ec530bf5-804c-4c2d-ba7c-840f22227a5a","kind":"video","status":"ready","tries":1,"bytes_in":1349386,"bytes_out":2020501,"duration_ms":1548}
+
+stdout | lib/clips/real.test.ts > real clips > HD film that doesn't name its colours keeps them
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"9ead7df1-ce50-416f-9ad5-9835afcd9e6f","kind":"video","status":"ready","tries":1,"bytes_in":4660,"bytes_out":7989,"duration_ms":434}
+
+stderr | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"45ac9cd5-47df-4a56-a05a-a1a9db34a9f3","tries":1,"error_name":"UnreadableFile","error_message":"unreadable"}
+
+stdout | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"45ac9cd5-47df-4a56-a05a-a1a9db34a9f3","kind":"video","status":"failed","note":"unreadable","tries":1,"bytes_in":60,"bytes_out":0,"duration_ms":15}
+
+stderr | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"ee47076f-66d3-4b42-8177-65460b103108","tries":1,"error_name":"UnreadableFile","error_message":"unreadable"}
+
+stdout | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"ee47076f-66d3-4b42-8177-65460b103108","kind":"video","status":"failed","note":"unreadable","tries":1,"bytes_in":38,"bytes_out":0,"duration_ms":15}
+
+stderr | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"ea307045-bd4b-46af-974e-02e2914ff0da","tries":1,"error_name":"UnreadableFile","error_message":"unreadable"}
+
+stdout | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"ea307045-bd4b-46af-974e-02e2914ff0da","kind":"video","status":"failed","note":"unreadable","tries":1,"bytes_in":56233,"bytes_out":0,"duration_ms":28}
+
+stderr | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"5ba9737b-6191-449d-bad8-6f7b78b00022","tries":1,"error_name":"UnreadableFile","error_message":"noPicture"}
+
+stdout | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"5ba9737b-6191-449d-bad8-6f7b78b00022","kind":"video","status":"failed","note":"noPicture","tries":1,"bytes_in":9996,"bytes_out":0,"duration_ms":28}
+
+stderr | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"7ece3cf1-c3d0-4176-b058-dedf7d87a807","tries":1,"error_name":"UnreadableFile","error_message":"unreadable"}
+
+stdout | lib/clips/real.test.ts > real clips > what isn't a clip is refused with a reason, and its bytes go
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"7ece3cf1-c3d0-4176-b058-dedf7d87a807","kind":"image","status":"failed","note":"unreadable","tries":1,"bytes_in":38,"bytes_out":0,"duration_ms":9}
+
+stderr | lib/clips/real.test.ts > real clips > the store being away costs a try, and the next one is fine
+{"event":"clip_read_failed","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"c7453962-76a3-476c-a9a9-1e801f23a166","tries":1,"error_name":"Error","error_message":"away"}
+
+stdout | lib/clips/real.test.ts > real clips > the store being away costs a try, and the next one is fine
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"c7453962-76a3-476c-a9a9-1e801f23a166","kind":"video","status":"retrying","tries":1,"bytes_in":102167,"bytes_out":64869,"duration_ms":321}
+
+stdout | lib/clips/real.test.ts > real clips > the store being away costs a try, and the next one is fine
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"c7453962-76a3-476c-a9a9-1e801f23a166","kind":"video","status":"ready","tries":2,"bytes_in":102167,"bytes_out":124408,"duration_ms":312}
+
+stdout | lib/clips/real.test.ts > real clips > music becomes one clean copy with its peaks
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"2e8d9d5b-8f12-4eb4-8798-5c3f61456a68","kind":"audio","status":"ready","tries":1,"bytes_in":16546,"bytes_out":49507,"duration_ms":127}
+
+stdout | lib/clips/real.test.ts > real clips > music becomes one clean copy with its peaks
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"4a29de7e-6dbd-45dd-8847-a0e0324a7a04","kind":"audio","status":"ready","tries":1,"bytes_in":176478,"bytes_out":49548,"duration_ms":166}
+
+stdout | lib/clips/real.test.ts > real clips > music becomes one clean copy with its peaks
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"b7fde23e-b236-40b3-b024-dfeaa65666f3","kind":"audio","status":"ready","tries":1,"bytes_in":17899,"bytes_out":49721,"duration_ms":161}
+
+stdout | lib/clips/real.test.ts > real clips > what the browser records (WebM, no length written) is read like any other
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"c0b457f2-1a50-421a-af49-211cfccbf425","kind":"video","status":"ready","tries":1,"bytes_in":80793,"bytes_out":369252,"duration_ms":816}
+
+stdout | lib/clips/real.test.ts > real clips > a photo is made upright and no bigger than 4096, and a see-through one stays so
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"9bc2a1a7-2de5-4e93-b668-1250a7d345c0","kind":"image","status":"ready","tries":1,"bytes_in":452564,"bytes_out":492214,"duration_ms":676}
+
+stdout | lib/clips/real.test.ts > real clips > a photo is made upright and no bigger than 4096, and a see-through one stays so
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"bd6a7a88-d0bf-4c06-b5f4-a93ba48b459b","kind":"image","status":"ready","tries":1,"bytes_in":759,"bytes_out":2053,"duration_ms":37}
+
+stdout | lib/clips/real.test.ts > real clips > a clip a machine made is known for it
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"5aba1634-77f5-488f-a1c7-624fabc3b44b","kind":"video","status":"ready","tries":1,"bytes_in":102289,"bytes_out":124408,"duration_ms":249}
+
+stdout | lib/clips/real.test.ts > real clips > a clip a machine made is known for it
+{"event":"clip_read","profile_id":"61a47c29-41c1-42f1-ac6b-bdcc413101a3","account_id":"01ce0c05-18e0-4445-a460-8dcbe382acdc","file_id":"8fec64f9-ea7a-4730-afec-3fa083509b0a","kind":"video","status":"ready","tries":1,"bytes_in":102167,"bytes_out":124408,"duration_ms":278}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","source_item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"3fe9ceed-d307-4ce9-b923-f91b7c579f21","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":239}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","source_item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"3fe9ceed-d307-4ce9-b923-f91b7c579f21","item_id":"0f778510-3e88-4e48-b9af-e91685bf480e","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":140}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"8c4c1342-b199-4f0c-b746-a427736c2267","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"8c4c1342-b199-4f0c-b746-a427736c2267","source_item_id":"8c4c1342-b199-4f0c-b746-a427736c2267","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"3fe9ceed-d307-4ce9-b923-f91b7c579f21","item_id":"8c4c1342-b199-4f0c-b746-a427736c2267","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":119}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"be0527aa-08aa-4d7e-a771-ba41a5ddee36","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"be0527aa-08aa-4d7e-a771-ba41a5ddee36","source_item_id":"a497e9d4-a5ff-4242-8ca9-f07c3dcceade","origin":"footage","created":true}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"6f423376-fdc9-45ac-89db-2ccbbbb19afc","item_id":"be0527aa-08aa-4d7e-a771-ba41a5ddee36","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":163}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"ed2c9cab-c58c-414c-836f-df78d47dd308","store":"memory","content_type":"video/mp4","bytes":2227675}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"ed2c9cab-c58c-414c-836f-df78d47dd308","source_item_id":"ed2c9cab-c58c-414c-836f-df78d47dd308","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"19f51f22-f51b-4896-8b36-cf7e3dd3b421","item_id":"ed2c9cab-c58c-414c-836f-df78d47dd308","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":102}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","source_item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"02804c5f-9b0a-4d85-9523-9b7ff312ad1b","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":137}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","store":"memory","content_type":"video/mp4","bytes":2227577}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","source_item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","origin":"generated_video","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"02804c5f-9b0a-4d85-9523-9b7ff312ad1b","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","new_draft":false,"ai":true,"seconds":4,"bytes":2227571,"duration_ms":178}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","store":"memory","content_type":"video/mp4","bytes":2227577}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","source_item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","origin":"generated_video","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"02804c5f-9b0a-4d85-9523-9b7ff312ad1b","item_id":"d20c6f9b-13cb-484b-b115-3d63785a15be","new_draft":false,"ai":true,"seconds":4,"bytes":2227571,"duration_ms":118}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0939bb2e-707d-4ff8-8c56-519d5002e787","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"0939bb2e-707d-4ff8-8c56-519d5002e787","source_item_id":"0939bb2e-707d-4ff8-8c56-519d5002e787","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"d7d119cd-0f43-449a-bd21-7d6857b8e223","item_id":"0939bb2e-707d-4ff8-8c56-519d5002e787","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":161}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","source_item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"ffd2029c-6f40-4236-8674-dba958e97080","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":139}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","source_item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > is on one draft only, when the server died half way and it is confirmed again
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"ffd2029c-6f40-4236-8674-dba958e97080","item_id":"9fdd0a36-ae49-4783-8a93-56d0627ce785","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":138}
+
+stdout | lib/clips/real.test.ts > the finished video > may have its darks and lights at full range, as some computers write it
+{"event":"content_media_attached","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"c45bad64-8734-4487-8af4-07ea279e0713","store":"memory","content_type":"video/mp4","bytes":2298581}
+
+stdout | lib/clips/real.test.ts > the finished video > may have its darks and lights at full range, as some computers write it
+{"event":"content_media_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","item_id":"c45bad64-8734-4487-8af4-07ea279e0713","source_item_id":"c45bad64-8734-4487-8af4-07ea279e0713","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > may have its darks and lights at full range, as some computers write it
+{"event":"clip_finish_placed","profile_id":"de087d3b-8d19-4362-bb74-e8618db30d57","project_id":"b2206eaa-6ead-4723-9105-31fb4ab9dcea","item_id":"c45bad64-8734-4487-8af4-07ea279e0713","new_draft":true,"ai":false,"seconds":4,"bytes":2298453,"duration_ms":132}
+
+ ✓ lib/clips/real.test.ts (28 tests) 35783ms
+     ✓ a tall phone clip: two copies, a strip, peaks and movement, and nothing private  3374ms
+     ✓ the small copy has a whole picture at least every ten frames  624ms
+     ✓ a wide one stays wide, and without sound says so  1112ms
+     ✓ a silent sound track counts as no sound  503ms
+     ✓ one filmed on its side comes out upright  644ms
+     ✓ bright phone film comes out in normal colours, and as H.264  659ms
+     ✓ an uneven frame rate becomes a steady thirty, and the length stays  625ms
+     ✓ a clip longer than a piece is joined without a gap  2528ms
+     ✓ a screen that stood still shows the right picture, in every piece  6580ms
+     ✓ an MP4 a browser records, in fragments and without a length, is read whole  1991ms
+     ✓ HD film that doesn't name its colours keeps them  645ms
+     ✓ a reading cut short goes on from its pieces, and the try isn't counted  2951ms
+     ✓ what isn't a clip is refused with a reason, and its bytes go  401ms
+     ✓ the store being away costs a try, and the next one is fine  767ms
+     ✓ music becomes one clean copy with its peaks  808ms
+     ✓ what the browser records (WebM, no length written) is read like any other  2305ms
+     ✓ a photo is made upright and no bigger than 4096, and a see-through one stays so  1214ms
+     ✓ a clip a machine made is known for it  649ms
+     ✓ with no item, lands on a new draft; the next one replaces it there  603ms
+     ✓ from a filming list, lands as its video; on a post that is out, not at all  404ms
+     ✓ with a clip made by AI in it, is labelled so; with one only in the library, not  597ms
+     ✓ that isn't one, or that nobody would post, is refused and leaves storage  3472ms
+     ✓ is on one draft only, when the server died half way and it is confirmed again  337ms
+     ✓ may have its darks and lights at full range, as some computers write it  679ms
+stderr | lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+{"event":"clips_month_full","uploads":14,"bytes_out":0,"max":{"uploads":20,"bytes_out":1073741824}}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+{"event":"clips_month_full","uploads":2,"bytes_out":1468008400,"max":{"uploads":20,"bytes_out":1073741824}}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+ ✓ lib/clips/clips.db.test.ts (34 tests) 2962ms
+     ✓ keeps the last forty, and goes back to one by making a new one  357ms
+     ✓ keeps the ones a person asked for, however much is saved after them  313ms
+     ✓ holds the kept ones to their number too, the oldest making room  358ms
+ ✓ components/content/content-view.test.ts (36 tests) 69ms
+ ✓ lib/billing/lifecycle.test.ts (17 tests) 805ms
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > THE ATTACK: a completed checkout still awaiting a delayed payment does NOT unlock the report
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"unpaid"}
+
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > THE ATTACK: a completed checkout still awaiting a delayed payment does NOT unlock the report
+{"event":"stripe_webhook","type":"checkout.session.async_payment_succeeded","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > a completed, paid checkout unlocks at once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a 100% code opens the report, records 0 and leaves nothing to credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a 100% code opens the report, records 0 and leaves nothing to credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"already"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a full payment records and credits the whole price, once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a full payment records and credits the whole price, once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"already"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a part discount records and credits the smaller amount
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > fails: an unpaid session opens nothing and keeps its price, whatever its total
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"unpaid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > fails: an unpaid session opens nothing and keeps its price, whatever its total
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"no_payment_required"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > two businesses in one checkout share what was paid, to the cent
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > two businesses made free by one code both open, with no credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+ ✓ lib/billing/stripe.test.ts (27 tests) 499ms
+ ✓ lib/clip-editor/store.test.ts (13 tests) 719ms
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"clip_read","profile_id":"04ab7cc7-8c40-4ad6-ba7a-612723d58297","account_id":"4a4ae9ef-16a7-448a-8158-77280f3f8e46","file_id":"7994238a-036a-4ed6-b775-bad4d42647fc","kind":"video","status":"ready","tries":1,"bytes_in":1064850,"bytes_out":1379648,"duration_ms":713}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"content_media_attached","profile_id":"04ab7cc7-8c40-4ad6-ba7a-612723d58297","item_id":"f0cfeb45-fc00-475c-aa45-0119af76324d","store":"local_disk","content_type":"video/mp4","bytes":1064978}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"content_media_placed","profile_id":"04ab7cc7-8c40-4ad6-ba7a-612723d58297","item_id":"f0cfeb45-fc00-475c-aa45-0119af76324d","source_item_id":"f0cfeb45-fc00-475c-aa45-0119af76324d","origin":"footage","created":false}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"clip_finish_placed","profile_id":"04ab7cc7-8c40-4ad6-ba7a-612723d58297","project_id":"b608d972-a3e0-492a-aa32-0be43b58c6f7","item_id":"f0cfeb45-fc00-475c-aa45-0119af76324d","new_draft":true,"ai":false,"seconds":4,"bytes":1064850,"duration_ms":123}
+
+ ✓ app/api/clips/clips.test.ts (7 tests) 1703ms
+     ✓ carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished  1126ms
+ ✓ lib/clips/rules.test.ts (19 tests) 20ms
+ ✓ components/studio/studio-view.test.ts (19 tests) 33ms
+stderr | lib/clip-editor/commands.test.ts > saving and opening again > gives the same project, and the server takes it
+fx.save Error: There are no effects on it
+    at Object.f (fx.js:4380:26)
+    at run (core.js:533:14)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts:319:23)
+    at press (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:29:9)
+    at fill (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:152:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:156:5
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+
+ ✓ lib/clip-editor/commands.test.ts (14 tests) 575ms
+ ❯ lib/clip-editor/words.test.ts (14 tests | 1 failed) 5032ms
+     ✓ holds every text the editor can show, and none it no longer does  2235ms
+     ✓ says each text as itself 3ms
+     ✓ is where every visible text of the code is found  553ms
+     ✓ would catch a text that goes past T(), and a sentence made of pieces 1ms
+     ✓ has a word for every text, with the same gaps in it 159ms
+     ✓ carries them 10ms
+     ✓ gives one English word with two meanings two words 67ms
+     ✓ finds an effect by its Hungarian name and by its English one 46ms
+     ✓ are drawn as they were typed, on the video and on the cards of a finished file 24ms
+     ✓ stay as they are in the library, and an example becomes a word once, when it is put in 36ms
+     ✓ gets functions that need nothing of the page, such as its words 47ms
+     × on any panel, menu or list, with anything picked 1820ms
+     ✓ in the language of the page, numbers as well 19ms
+     ✓ names no outside editor and no model maker 7ms
+ ✓ lib/billing/price-book.test.ts (10 tests) 253ms
+ ✓ lib/billing/guarantee-run.test.ts (2 tests) 722ms
+     ✓ a shortfall over 8+ plans writes the evaluation and a credit, unasked, and tells the owner  373ms
+ ✓ lib/clips/document.test.ts (8 tests) 38ms
+ ✓ lib/clip-editor/export.test.ts (7 tests) 370ms
+ ✓ lib/billing/guarantee.test.ts (8 tests) 11ms
+ ✓ lib/clip-editor/page.test.ts (7 tests) 53ms
+ ✓ lib/auth/return-to.test.ts (11 tests) 8ms
+ ✓ components/content/words.test.ts (5 tests) 27ms
+ ✓ components/content/tiktok-form.test.ts (3 tests) 50ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 75ms
+ ✓ lib/billing/report-gate.test.ts (2 tests) 164ms
+ ✓ lib/clips/tools.test.ts (1 test) 9ms
+ ✓ components/studio/own-clips.test.ts (2 tests) 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/clip-editor/words.test.ts > nothing is said past T() > on any panel, menu or list, with anything picked
+AssertionError: expected [ 'set, captions: Archivo', …(6) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "set, captions: Archivo",
++   "set, captions: Impact",
++   "set, captions: Arial Black",
++   "set, captions: Trebuchet",
++   "set, captions: Georgia",
++   "set, captions: Times",
++   "set, captions: Courier",
++ ]
+
+ ❯ lib/clip-editor/words.test.ts:195:67
+    193|       }
+    194|     }
+    195|     expect([...past].map(([text, where]) => `${where}: ${text}`)).toEq…
+       |                                                                   ^
+    196|   }, 60_000);
+    197|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 24 passed (25)
+      Tests  1 failed | 381 passed (382)
+   Start at  08:53:28
+   Duration  85.51s (transform 9.13s, setup 0ms, import 23.88s, tests 56.97s, environment 5ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > nothing is said past T() > on any panel%2C menu or list%2C with anything picked,line=195,column=67::AssertionError: expected [ 'set, captions: Archivo', …(6) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "set, captions: Archivo",%0A+   "set, captions: Impact",%0A+   "set, captions: Arial Black",%0A+   "set, captions: Trebuchet",%0A+   "set, captions: Georgia",%0A+   "set, captions: Times",%0A+   "set, captions: Courier",%0A+ ]%0A%0A ❯ lib/clip-editor/words.test.ts:195:67%0A%0A
