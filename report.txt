@@ -1,0 +1,30 @@
+signed out goes to http://app.localhost:3361/login?next=%2Fstudio%2Feditor%2Fb5ecce2d-2f52-4673-a117-5b17ea5ad59e 200
+   401 GET http://app.localhost:3361/api/nav undefined {"error":"no intake session"}
+   401 GET http://app.localhost:3361/api/nav undefined {"error":"no intake session"}
+signed in at http://app.localhost:3361/home
+   404 GET host:3361/studio/editor/b5ecce2d-2f52-4673-a117-5b17ea5ad59e undefined <!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>This video isn&#39;t here, ScaleX</title>
+<meta name="viewport" content="width=device-widt
+another id ok 404
+  content 1440 1440/1440 way in is there
+  content 390 390/390 way in is there
+content ok 
+opens from the filming list ok http://app.localhost:3361/studio/editor/75c56b68-cc00-4972-b7a2-a4c4585a6e57
+   409 POST st:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57/files {"action":"grant","name":"song","content_type":"audio/mpeg","bytes":96565,"bin":"Sound"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57/files {"action":"grant","name":"two","content_type":"video/mp4","bytes":7976069,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57/files {"action":"grant","name":"photo","content_type":"image/jpeg","bytes":24062,"bin":"Pictures"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57/files {"action":"grant","name":"one","content_type":"video/mp4","bytes":11810401,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+clips in ok [["song","f9f030a0-ed9b-4821-877b-6c487cdd02ea","ready",12,null,null,false,600,""],["photo","465abf26-9bbd-4681-a732-2b48a30c27de","ready",0,1200,1200,true,null,""],["two","42082cb3-a256-4c79-9196-9090c556b592","ready",5,1280,720,true,250,""],["one","59b7468a-4084-4a54-a27b-9c8ddb0cef48","ready",6,1080,1920,true,300,""]]
+edit ok saved version 3 length 5.4
+reload gives the same ok true
+the page dies 500 ms after a change ok [["The kiln is open","Kept 500"],"saved",0]
+the page dies 1500 ms after a change ok [["The kiln is open","Kept 500","Kept 1500"],"saved",0]
+  console sound one RangeError: no memory
+  console sound two RangeError: no memory
+  console sound song RangeError: no memory
+a sound that can't be read ok [["done","","The sound of one, two, song couldn't be read and is missing from the file. Close other pages and make it again",-120]]
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   422 PUT ocalhost:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57 {"version":5,"doc":{"tracks":[{"h":26,"id":"k9","kind":"text","name":"Words 2"},{"h":26,"id":"t1","kind":"text","name":" {"error":"This edit couldn't be read, so it wasn't saved. Undo the last step and try again."}
+   422 PUT ocalhost:3361/api/clips/75c56b68-cc00-4972-b7a2-a4c4585a6e57 {"version":5,"doc":{"tracks":[{"h":26,"id":"k9","kind":"text","name":"Words 2"},{"h":26,"id":"t1","kind":"text","name":" {"error":"This edit couldn't be read, so it wasn't saved. Undo the last step and try again."}
+every command of the menus is there ok [13,7,133]
