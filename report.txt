@@ -1,0 +1,172 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+opens, and the clips go in ok [["voice","audio",6,null,null],["video2","video",5,1280,720],["video","video",12,1080,1920],["song","audio",12,null,null],["skin","image",0,1080,1920],["shaky","video",4,1080,1920],["photo2","image",0,1080,1920],["photo","image",0,1080,1920],["moving","video",4,1080,1920],["cut","image",0,900,900]] 42 s
+this browser can write: {"h264":true,"h265":false,"av1":true,"vp9":true,"high":true,"main":true,"baseline":true,"steady-h264":false,"steady-h265":false,"steady-av1":true,"steady-vp9":true,"hardware":false,"exact":true,"aac":false,"opus":true}
+  FAIL effect roll in the file - another picture than on the screen at 46.5: 10.9
+  FAIL effect signal in the file - another picture than on the screen at 47.5: 30.0
+  FAIL effect mosh in the file - another picture than on the screen at 48.5: 12.1
+  FAIL effect slices in the file - another picture than on the screen at 51.5: 33.2
+  FAIL effect wave in the file - another picture than on the screen at 61.5: 9.7
+   effect 1 62 in 60 s, 620 frames
+  FAIL effect tile in the file - another picture than on the screen at 8.5: 19.5
+  FAIL effect offset in the file - another picture than on the screen at 9.5: 31.6
+  FAIL effect planet in the file - another picture than on the screen at 10.5: 10.1
+  FAIL effect displace in the file - another picture than on the screen at 11.5: 10.0
+  FAIL effect marble in the file - another picture than on the screen at 12.5: 9.3
+  FAIL effect skew in the file - another picture than on the screen at 15.5: 9.1
+  FAIL effect ribs in the file - another picture than on the screen at 19.5: 15.1
+  FAIL effect blocks in the file - another picture than on the screen at 20.5: 10.5
+  FAIL effect flag in the file - another picture than on the screen at 22.5: 9.4
+  FAIL effect letters in the file - another picture than on the screen at 35.5: 10.3
+  FAIL effect stained in the file - another picture than on the screen at 45.5: 13.2
+  FAIL effect lowpoly in the file - another picture than on the screen at 50.5: 9.2
+  FAIL effect feather in the file - another picture than on the screen at 59.5: 10.1
+  FAIL effect outline in the file - another picture than on the screen at 60.5: 10.3
+  FAIL effect sticker in the file - another picture than on the screen at 61.5: 10.3
+   effect 63 62 in 40 s, 620 frames
+  FAIL effect shadow in the file - another picture than on the screen at 0.5: 9.9
+  FAIL effect longShadow in the file - another picture than on the screen at 1.5: 9.7
+  FAIL effect outerGlow in the file - another picture than on the screen at 2.5: 10.1
+  FAIL effect bevel in the file - another picture than on the screen at 3.5: 10.0
+  FAIL effect rough in the file - another picture than on the screen at 4.5: 9.9
+  FAIL effect rim in the file - another picture than on the screen at 5.5: 10.0
+  FAIL effect pulse in the file - another picture than on the screen at 7.5: 20.6
+  FAIL effect punch in the file - another picture than on the screen at 9.5: 27.0
+  FAIL effect spin in the file - another picture than on the screen at 11.5: 16.0
+  FAIL effect bounce in the file - another picture than on the screen at 12.5: 16.7
+  FAIL effect wiggle in the file - another picture than on the screen at 13.5: 28.0
+  FAIL effect jelly in the file - another picture than on the screen at 17.5: 13.8
+  FAIL effect split4 in the file - another picture than on the screen at 20.5: 17.7
+  FAIL effect grid in the file - another picture than on the screen at 22.5: 17.6
+  FAIL effect frame in the file - another picture than on the screen at 24.5: 9.8
+  FAIL effect strip in the file - another picture than on the screen at 28.5: 27.6
+  FAIL effect droste in the file - another picture than on the screen at 30.5: 17.1
+  FAIL effect snow in the file - another picture than on the screen at 51.5: 10.8
+  FAIL effect confetti in the file - another picture than on the screen at 53.5: 13.7
+  FAIL effect hearts in the file - another picture than on the screen at 60.5: 10.8
+   effect 125 62 in 39 s, 620 frames
+  FAIL transition dipBlack in the file - another picture than on the screen at 1.2: 19.0
+  FAIL transition dipWhite in the file - another picture than on the screen at 2.2: 28.1
+  FAIL transition lumaFade in the file - another picture than on the screen at 6.2: 13.4
+  FAIL transition blurFade in the file - another picture than on the screen at 7.2: 16.8
+  FAIL transition grainFade in the file - another picture than on the screen at 8.2: 10.4
+  FAIL transition drain in the file - another picture than on the screen at 9.2: 9.4
+  FAIL transition channels in the file - another picture than on the screen at 10.2: 10.7
+  FAIL transition whip in the file - another picture than on the screen at 11.2: 58.6
+  FAIL transition push in the file - another picture than on the screen at 12.2: 110.2
+  FAIL transition slide in the file - another picture than on the screen at 13.2: 65.7
+  FAIL transition uncover in the file - another picture than on the screen at 14.2: 10.8
+  FAIL transition split in the file - another picture than on the screen at 15.2: 41.7
+  FAIL transition zoomIn in the file - another picture than on the screen at 16.2: 22.7
+  FAIL transition zoomOut in the file - another picture than on the screen at 17.2: 16.8
+  FAIL transition zoomThrough in the file - another picture than on the screen at 18.2: 32.0
+  FAIL transition spin in the file - another picture than on the screen at 19.2: 71.4
+  FAIL transition roll in the file - another picture than on the screen at 20.2: 85.7
+  FAIL transition bounceIn in the file - another picture than on the screen at 21.2: 10.5
+  FAIL transition elastic in the file - another picture than on the screen at 22.2: 38.2
+  FAIL transition swing in the file - another picture than on the screen at 23.2: 70.5
+  FAIL transition drop in the file - another picture than on the screen at 24.2: 15.3
+  FAIL transition filmRoll in the file - another picture than on the screen at 25.2: 65.2
+  FAIL transition columns in the file - another picture than on the screen at 26.2: 22.9
+  FAIL transition swap in the file - another picture than on the screen at 27.2: 83.6
+  FAIL transition pop in the file - another picture than on the screen at 28.2: 27.8
+  FAIL transition squeeze in the file - another picture than on the screen at 29.2: 65.9
+  FAIL transition shakeCut in the file - another picture than on the screen at 31.2: 65.0
+  FAIL transition wipeLine in the file - another picture than on the screen at 32.2: 15.3
+  FAIL transition wipeClock in the file - another picture than on the screen at 33.2: 12.9
+  FAIL transition wipeFan in the file - another picture than on the screen at 34.2: 14.5
+  FAIL transition wipeIris in the file - another picture than on the screen at 35.2: 9.7
+  FAIL transition wipeBarn in the file - another picture than on the screen at 37.2: 13.7
+  FAIL transition wipeBlinds in the file - another picture than on the screen at 38.2: 10.6
+  FAIL transition wipeChecker in the file - another picture than on the screen at 39.2: 9.9
+  FAIL transition wipeDiamonds in the file - another picture than on the screen at 40.2: 10.5
+  FAIL transition wipeStar in the file - another picture than on the screen at 41.2: 11.7
+  FAIL transition wipeHeart in the file - another picture than on the screen at 42.2: 14.6
+  FAIL transition wipeZigzag in the file - another picture than on the screen at 43.2: 17.3
+  FAIL transition wipeWave in the file - another picture than on the screen at 44.2: 40.2
+  FAIL transition wipePaint in the file - another picture than on the screen at 46.2: 24.5
+  FAIL transition wipeTorn in the file - another picture than on the screen at 47.2: 17.5
+  FAIL transition wipeStrips in the file - another picture than on the screen at 49.2: 9.0
+  FAIL transition wipeCross in the file - another picture than on the screen at 50.2: 17.9
+  FAIL transition wipeDots in the file - another picture than on the screen at 51.2: 10.8
+  FAIL transition wipeTriangles in the file - another picture than on the screen at 52.2: 19.4
+  FAIL transition wipePanels in the file - another picture than on the screen at 53.2: 80.8
+  FAIL transition flash in the file - another picture than on the screen at 54.2: 27.8
+   transition 1 55 in 105 s, 550 frames
+  FAIL transition burn in the file - another picture than on the screen at 1.2: 20.5
+  FAIL transition glowThrough in the file - another picture than on the screen at 2.2: 18.4
+  FAIL transition flarePass in the file - another picture than on the screen at 3.2: 19.5
+  FAIL transition exposure in the file - another picture than on the screen at 4.2: 23.5
+  FAIL transition filmBurn in the file - another picture than on the screen at 5.2: 52.1
+  FAIL transition lightBar in the file - another picture than on the screen at 6.2: 33.8
+  FAIL transition strobeCut in the file - another picture than on the screen at 7.2: 169.6
+  FAIL transition lamp in the file - another picture than on the screen at 8.2: 17.3
+  FAIL transition gBlocks in the file - another picture than on the screen at 9.2: 24.9
+  FAIL transition gSlices in the file - another picture than on the screen at 10.2: 89.2
+  FAIL transition gTear in the file - another picture than on the screen at 11.2: 19.9
+  FAIL transition gStatic in the file - another picture than on the screen at 12.2: 24.3
+  FAIL transition gTape in the file - another picture than on the screen at 13.2: 31.8
+  FAIL transition gStreaks in the file - another picture than on the screen at 14.2: 22.6
+  FAIL transition gMosh in the file - another picture than on the screen at 15.2: 20.2
+  FAIL transition gRoll in the file - another picture than on the screen at 16.2: 38.4
+  FAIL transition gInterlace in the file - another picture than on the screen at 18.2: 92.1
+  FAIL transition cube in the file - another picture than on the screen at 20.2: 60.1
+  FAIL transition room in the file - another picture than on the screen at 21.2: 79.8
+  FAIL transition flip in the file - another picture than on the screen at 22.2: 44.6
+  FAIL transition page in the file - another picture than on the screen at 23.2: 29.7
+  FAIL transition fold in the file - another picture than on the screen at 24.2: 68.4
+  FAIL transition doors in the file - another picture than on the screen at 25.2: 22.0
+  FAIL transition tumble in the file - another picture than on the screen at 26.2: 37.9
+  FAIL transition slats in the file - another picture than on the screen at 27.2: 36.5
+  FAIL transition flipTiles in the file - another picture than on the screen at 28.2: 35.6
+  FAIL transition deck in the file - another picture than on the screen at 29.2: 83.3
+  FAIL transition ink in the file - another picture than on the screen at 30.2: 29.9
+  FAIL transition smoke in the file - another picture than on the screen at 31.2: 23.5
+  FAIL transition liquid in the file - another picture than on the screen at 32.2: 20.8
+  FAIL transition rippleJ in the file - another picture than on the screen at 33.2: 21.0
+  FAIL transition hexJ in the file - another picture than on the screen at 34.2: 13.4
+  FAIL transition mosaicJ in the file - another picture than on the screen at 35.2: 22.6
+  FAIL transition dotsJ in the file - another picture than on the screen at 36.2: 25.7
+  FAIL transition shatter in the file - another picture than on the screen at 37.2: 60.9
+  FAIL transition crumple in the file - another picture than on the screen at 38.2: 26.5
+  FAIL transition cells in the file - another picture than on the screen at 39.2: 27.7
+  FAIL transition meltJ in the file - another picture than on the screen at 40.2: 10.1
+  FAIL transition glassJ in the file - another picture than on the screen at 41.2: 16.6
+  FAIL transition kaleidoJ in the file - another picture than on the screen at 42.2: 15.0
+  FAIL transition swirl in the file - another picture than on the screen at 43.2: 55.7
+  FAIL transition matchZoom in the file - another picture than on the screen at 44.2: 30.0
+  FAIL transition mirrorSlide in the file - another picture than on the screen at 45.2: 56.9
+  FAIL transition spinZoom in the file - another picture than on the screen at 46.2: 62.7
+  FAIL transition warpZoom in the file - another picture than on the screen at 47.2: 14.7
+  FAIL transition smear in the file - another picture than on the screen at 48.2: 24.0
+  FAIL transition stretch in the file - another picture than on the screen at 49.2: 30.2
+  FAIL transition morphBlur in the file - another picture than on the screen at 50.2: 22.5
+  FAIL transition parallax in the file - another picture than on the screen at 51.2: 76.2
+  FAIL transition pullFocus in the file - another picture than on the screen at 52.2: 11.4
+  FAIL transition rush in the file - another picture than on the screen at 53.2: 34.5
+   transition 56 54 in 121 s, 540 frames
+   look 1 51 in 33 s, 510 frames
+   blend 1 24 in 14 s, 240 frames
+  FAIL title hookFix in the file - another picture than on the screen at 8.5: 18.1
+  FAIL title titleDeep in the file - another picture than on the screen at 12.5: 11.8
+  FAIL title baStack in the file - another picture than on the screen at 64.5: 14.3
+   title 1 70 in 36 s, 700 frames
+   title 71 69 in 35 s, 690 frames
+   shape 1 60 in 28 s, 600 frames
+   shape 61 57 in 26 s, 570 frames
+   movement 1 47 in 23 s, 470 frames
+   movement 48 46 in 22 s, 460 frames
+   mask 1 6 in 3 s, 60 frames
+   caption 1 32 in 15 s, 320 frames
+everything on the shelves in one finished file, against the preview ok  679 s
+ALL 631 fine, 141 not, 758 s
