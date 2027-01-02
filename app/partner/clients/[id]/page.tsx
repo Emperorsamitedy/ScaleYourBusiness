@@ -98,12 +98,7 @@ export default async function ClientPage({ params }: { params: Promise<{ id: str
           <SheetCard title={tr("client.awaiting")}>
             {view.waiting.map((w) => (
               <div key={w.id} className="pg-row partner-ask">
-                <div>
-                  <p>{w.summary}</p>
-                  {w.rules && (
-                    <p className="partner-rule">{tr("client.rule", { limits: w.rules })}</p>
-                  )}
-                </div>
+                <p>{w.summary}</p>
                 <PostForm
                   endpoint="/api/partner"
                   fixed={{ action: "approve", client: id, proposal_id: w.id }}

@@ -6,9 +6,7 @@
 // rule (completeness) is what guards against deciding on too little.
 
 import type { EnumValue } from "../core/enum-value";
-import { OTHER_CODE } from "../core/enum-value";
 import type { Money } from "../core/money";
-import { isOwnersKind, kindFor, nearestKey } from "../core/own-words";
 import { readCurrentField } from "../profile/field-store";
 import { computeCompleteness } from "../scorer/completeness";
 import { applicableQuestions } from "../resolver/applicability";
@@ -68,8 +66,7 @@ async function coreDataConfidence(profileId: string): Promise<number> {
  * someone who owns part of the business (TASKS-TEDI 40). Those rows are roles, not people (one owner can
  * hold two), so they never cancel out staff the list names: any "employee"
  * row means at least one. With no team size, the rows engaged as
- * "employee" are the count, and so are those in the owner's own words
- * ("other"), until the owner says which they are: the wait is the safe side.
+ * "employee" are the count.
  */
 export function employeeCount(
   teamSize: number | null,
@@ -77,16 +74,11 @@ export function employeeCount(
 ): number {
   const owners = (engagements ?? []).filter((e) => e === "owner" || e === "partner").length;
   const employees = (engagements ?? []).filter((e) => e === "employee").length;
-  if (teamSize === null)
-    return employees + (engagements ?? []).filter((e) => e === OTHER_CODE).length;
+  if (teamSize === null) return employees;
   return Math.max(employees > 0 ? 1 : 0, teamSize - Math.max(1, owners));
 }
 
-/**
- * 9.2's engagement codes, one per row; null when the team list was never given.
- * Own words are the code the owner said yes to, and "other" until then: what
- * they are merely nearest to counts nobody in or out.
- */
+/** 9.2's engagement codes, one per row; null when the team list was never given. */
 async function staffEngagements(profileId: string): Promise<(string | null)[] | null> {
   const marker = await readCurrentField<unknown>(profileId, "operations.staff");
   if (!marker || marker.status !== "answered" || marker.value === null) return null;
@@ -96,13 +88,8 @@ async function staffEngagements(profileId: string): Promise<(string | null)[] | 
     ids
       .filter((id): id is string => typeof id === "string")
       .map(async (id) => {
-        const key = `operations.${id}.engagement`;
-        const f = await readCurrentField<unknown>(profileId, key);
-        if (!f || f.status !== "answered") return null;
-        if (asCode(f.value) !== OTHER_CODE) return asCode(f.value);
-        const beside = await readCurrentField<unknown>(profileId, nearestKey(key));
-        const kind = kindFor(key, (k) => (k === key ? f : k === nearestKey(key) ? beside : null));
-        return isOwnersKind(kind) ? kind.code : OTHER_CODE;
+        const f = await readCurrentField<unknown>(profileId, `operations.${id}.engagement`);
+        return f && f.status === "answered" ? asCode(f.value) : null;
       }),
   );
 }

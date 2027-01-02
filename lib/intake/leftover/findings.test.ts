@@ -188,20 +188,6 @@ describe("what a finding must hold up to", () => {
     expect(stands(answered, at())).toBe(true);
   });
 
-  it("reads own words on a list as what they said, and no option's code", () => {
-    const count = q("6.4a", "customers.contact_count", { type: "number", min: 0 });
-    const on = (value: unknown) => {
-      const said = { "customers.main_problem_solved": value };
-      return stands(
-        { ...answered, wire: 120, rests_on: rests(said) },
-        at({ question: count, told: told(said) }),
-      );
-    };
-    expect(on({ code: "other", label_raw: "a list of 120 people" })).toBe(true);
-    expect(on({ code: "other", label_raw: "a list of people" })).toBe(false);
-    expect(on({ code: "list_of_120" })).toBe(false);
-  });
-
   it("falls with a fact that is gone, changed, or was never named", () => {
     for (const f of [settled, answered]) {
       expect(stands(f, at({ told: told({}) }))).toBe(false);

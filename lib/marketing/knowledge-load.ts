@@ -1,22 +1,12 @@
 // TASKS-TEDI 160: the facts a marketing rule may ask about, read from one
 // business's profile. The picking is lib/marketing/knowledge.ts.
 
-import { eq } from "drizzle-orm";
+import { and, eq, inArray, isNull, like, or } from "drizzle-orm";
 import { db } from "../../db";
-import { channels } from "../../db/schema";
-import { channelView } from "../content/channel-kind";
-import { OTHER_CODE } from "../core/enum-value";
+import { channels, fieldRecords } from "../../db/schema";
+import { enumCode } from "../core/enum-value";
 import { logSafeError } from "../core/log-safe";
-import type { Facts } from "../core/own-words";
-import { isOwnersKind, kindsFor, wordsFor } from "../core/own-words";
-import { readChoices } from "../profile/choices";
-import {
-  type MarketingFacts,
-  type MarketingRule,
-  type RuleAsk,
-  type RuleFact,
-  pickRules,
-} from "./knowledge";
+import { type MarketingFacts, type MarketingRule, type RuleAsk, pickRules } from "./knowledge";
 
 const KEYS = {
   "identity.business_type": "trades",
@@ -24,55 +14,38 @@ const KEYS = {
   "identity.stage": "stage",
 } as const;
 
-/**
- * Pure: what some answers say, for the rules: the options the owner picked or
- * said yes to, and apart from them what their own words are only nearest to.
- * "other" is no code: it says nothing of the business.
- */
-export function factsIn(
-  keys: readonly string[],
-  facts: Facts,
-): { known: string[]; near: string[] | undefined } {
-  const kinds = keys.flatMap((key) => kindsFor(key, facts));
-  const unplaced = keys.some(
-    (key) =>
-      wordsFor(key, facts) !== null &&
-      !kindsFor(key, facts).some((k) => k.words !== null && isOwnersKind(k)),
-  );
-  return {
-    known: kinds.filter(isOwnersKind).map((k) => k.code),
-    near: unplaced ? kinds.filter((k) => k.basis === "nearest").map((k) => k.code) : undefined,
-  };
-}
+const codesOf = (value: unknown): string[] =>
+  (Array.isArray(value) ? value : [value]).map(enumCode).filter((c): c is string => c !== null);
 
 /** What the profile says of the kind of business it is; what it doesn't say is left out. */
 export async function marketingFacts(profileId: string): Promise<MarketingFacts> {
-  const live = await db
-    .select({ id: channels.id })
-    .from(channels)
-    .where(eq(channels.profile_id, profileId));
-  const ids = live.map((c) => c.id);
-  const platforms = ids.map((id) => `channels.${id}.platform`);
-  const facts = await readChoices(profileId, [
-    ...Object.keys(KEYS),
-    ...platforms,
-    ...ids.map((id) => `channels.${id}.type`),
-  ]);
-  const near: Partial<Record<RuleFact, readonly string[]>> = {};
-  const out: MarketingFacts = {};
-  for (const [key, fact] of Object.entries(KEYS)) {
-    const said = factsIn([key], facts);
-    if (said.known.length > 0) out[fact] = said.known;
-    if (said.near) near[fact] = said.near;
-  }
-  // A platform is picked, placed by the owner, or named in their words ("Insta reels").
-  const views = ids.map((id) => channelView(id, (key) => facts.get(key)));
-  out.platforms = views.flatMap((v) =>
-    v.platform === null || v.platform === OTHER_CODE ? (v.several ?? []) : [v.platform],
+  const rows = await db
+    .select({ key: fieldRecords.field_key, value: fieldRecords.value })
+    .from(fieldRecords)
+    .where(
+      and(
+        eq(fieldRecords.profile_id, profileId),
+        isNull(fieldRecords.superseded_at),
+        inArray(fieldRecords.status, ["answered", "inferred"]),
+        or(
+          inArray(fieldRecords.field_key, Object.keys(KEYS)),
+          like(fieldRecords.field_key, "channels.%.platform"),
+        ),
+      ),
+    );
+  const live = new Set(
+    (
+      await db.select({ id: channels.id }).from(channels).where(eq(channels.profile_id, profileId))
+    ).map((c) => `channels.${c.id}.platform`),
   );
-  const loose = factsIn(platforms, facts).near;
-  if (loose) near.platforms = loose;
-  return { ...out, near };
+  const facts: { trades?: string[]; sells?: string[]; stage?: string[]; platforms: string[] } = {
+    platforms: [],
+  };
+  for (const r of rows) {
+    if (live.has(r.key)) facts.platforms.push(...codesOf(r.value));
+    else if (r.key in KEYS) facts[KEYS[r.key as keyof typeof KEYS]] = codesOf(r.value);
+  }
+  return facts;
 }
 
 /** What an email to customers is about; the rest is for planning, not for writing one. */
@@ -100,10 +73,7 @@ export const postRules = (
 ): Promise<MarketingRule[]> =>
   rulesFor(profileId, {
     uses: ["caption"],
-    facts: {
-      platforms: platform && platform !== OTHER_CODE ? [platform] : [],
-      goals: job ? [job] : [],
-    },
+    facts: { platforms: platform ? [platform] : [], goals: job ? [job] : [] },
     max: PIECE_RULES,
   });
 
@@ -127,11 +97,7 @@ export async function rulesFor(
 ): Promise<MarketingRule[]> {
   try {
     const known = await marketingFacts(profileId);
-    // What is asked about stands by itself: what the business's other channels are near is no part of it.
-    const near = Object.fromEntries(
-      Object.entries(known.near ?? {}).filter(([fact]) => !(fact in (ask.facts ?? {}))),
-    );
-    return pickRules({ ...ask, facts: { ...known, near, ...ask.facts } });
+    return pickRules({ ...ask, facts: { ...known, ...ask.facts } });
   } catch (error) {
     console.error(
       JSON.stringify({

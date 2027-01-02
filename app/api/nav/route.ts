@@ -14,14 +14,12 @@ import type { FieldStatus } from "../../../lib/core/field-status";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { countStandings } from "../../../lib/connectors/standing";
 import { readStandings } from "../../../lib/connectors/standing-read";
-import { kindFor } from "../../../lib/core/own-words";
 import type { SizeBand } from "../../../lib/core/size-features";
-import { choiceKeys } from "../../../lib/profile/choices";
 import { modeInForce } from "../../../lib/mode/service";
 import { measuredMetricsFor } from "../../../lib/interviewer/first-interview";
 import { firstAskedAt, longestWaitingFirst } from "../../../lib/profile/asked-at";
 import { type OpenQuestion, openQuestions } from "../../../lib/profile/open-questions";
-import { SIZE_BAND_KEY, TEAM_SIZE_KEY, menuBand } from "../../../lib/profile/size-band";
+import { SIZE_BAND_KEY, TEAM_SIZE_KEY, resolveSizeBand } from "../../../lib/profile/size-band";
 import { buildConditionContext } from "../../../lib/resolver/applicability";
 import { watchDays } from "../../../lib/watch/watch-view";
 import { stockApplies } from "../../../lib/stock/load";
@@ -268,14 +266,13 @@ export async function GET(): Promise<NextResponse> {
           value: fieldRecords.value,
           confidence: fieldRecords.confidence,
           source: fieldRecords.source,
-          note: fieldRecords.note,
           observed_at: fieldRecords.observed_at,
         })
         .from(fieldRecords)
         .where(
           and(
             eq(fieldRecords.profile_id, profileId),
-            inArray(fieldRecords.field_key, [...choiceKeys([SIZE_BAND_KEY]), TEAM_SIZE_KEY]),
+            inArray(fieldRecords.field_key, [SIZE_BAND_KEY, TEAM_SIZE_KEY]),
             isNull(fieldRecords.superseded_at),
           ),
         ),
@@ -304,10 +301,9 @@ export async function GET(): Promise<NextResponse> {
     const days = watchDays(decision, new Date());
     const watch: NavCounts["watch"] = days ? { day: days.day, of: days.of } : null;
 
-    const sized = menuBand(
+    const sized = resolveSizeBand(
       sizeRows.find((r) => r.field_key === SIZE_BAND_KEY),
       sizeRows.find((r) => r.field_key === TEAM_SIZE_KEY),
-      kindFor(SIZE_BAND_KEY, sizeRows),
     );
 
     const name = idRows.find((r) => r.key === NAME_KEY)?.value;

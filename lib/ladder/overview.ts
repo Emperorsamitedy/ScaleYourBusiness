@@ -17,7 +17,6 @@ import type { Eligibility } from "./promotion";
 import { eligibility } from "./promotion";
 import type { StandingRule } from "./standing-rules";
 import { dueForRenewal, standingRulesOf } from "./standing-rules";
-import { ANSWER_CAPABILITY } from "./answer-holds";
 import { isTestStore } from "./test-store";
 
 export interface LadderRow {
@@ -73,15 +72,12 @@ export async function ladderOverview(
   const ceiling = await stationCeiling(profileId);
   const rows: LadderRow[] = [];
   // The in-repo fixtures exist for tests; an owner never sees them.
-  // Where the posting service isn't open its ways to post (Instagram, Facebook, TikTok) don't
-  // exist (TASKS-TEDI 144), nor do the answers that go out through it (TASKS-TEDI 190).
+  // Where the posting service isn't open its ways to post (Instagram, Facebook, TikTok) don't exist (TASKS-TEDI 144).
   const service =
     postingServiceEnv() !== null &&
     (postingServiceOpenToEveryone() || (await isTestStore(profileId)));
   for (const capability of CAPABILITIES.filter(
-    (c) =>
-      !c.startsWith("fixture") &&
-      (service || (!isPostingServiceProvider(c) && c !== ANSWER_CAPABILITY)),
+    (c) => !c.startsWith("fixture") && (service || !isPostingServiceProvider(c)),
   )) {
     const station = await stationOf(profileId, capability, db, now);
     const mine = [...standing.values()].filter((e) => e.provider === capability);

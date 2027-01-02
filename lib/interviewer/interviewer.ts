@@ -12,7 +12,6 @@ import type Anthropic from "@anthropic-ai/sdk";
 import { and, eq, isNull } from "drizzle-orm";
 import { db } from "../../db";
 import { fieldRecords } from "../../db/schema";
-import { standsBeside } from "../core/own-words";
 import { readAnswer } from "../llm/answer";
 import { anthropicClient } from "../llm/client";
 import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
@@ -34,7 +33,6 @@ import {
 } from "../../db/schema";
 import type { AskedEntry, InterviewerBank, SystemBlock } from "./prompt";
 import { buildSystemBlocks, buildUserMessage, loadInterviewerBank } from "./prompt";
-import { answerRepr } from "./repr";
 import type { CandidateSelection } from "./select";
 import { QuotaError, assertWithinQuota } from "../billing/usage";
 import { applyFirstInterview } from "./first-interview";
@@ -151,14 +149,17 @@ interface ProfileState {
   unknownOrSkipped: string[];
 }
 
+function repr(value: unknown): string {
+  const s = JSON.stringify(value);
+  return s === undefined ? "null" : s.length > 80 ? `${s.slice(0, 77)}…` : s;
+}
+
 async function loadProfileState(profileId: string): Promise<ProfileState> {
   const records = await db
     .select({
       field_key: fieldRecords.field_key,
       status: fieldRecords.status,
       value: fieldRecords.value,
-      source: fieldRecords.source,
-      note: fieldRecords.note,
     })
     .from(fieldRecords)
     .where(and(eq(fieldRecords.profile_id, profileId), isNull(fieldRecords.superseded_at)));
@@ -166,13 +167,10 @@ async function loadProfileState(profileId: string): Promise<ProfileState> {
   const responded = new Set<string>();
   const summary: { field_key: string; repr: string }[] = [];
   const unknownOrSkipped: string[] = [];
-  const recorded = new Map(records.map((r) => [r.field_key, r]));
   for (const r of records) {
-    // Kept beside an answer in their own words: no fact of its own (data-model §3.4).
-    if (standsBeside(r.field_key, (key) => recorded.has(key))) continue;
     if (r.status === "answered" || r.status === "inferred") {
       responded.add(r.field_key);
-      summary.push({ field_key: r.field_key, repr: answerRepr(r.field_key, r.value, recorded) });
+      summary.push({ field_key: r.field_key, repr: repr(r.value) });
     } else if (r.status === "unknown") {
       responded.add(r.field_key);
       unknownOrSkipped.push(r.field_key);

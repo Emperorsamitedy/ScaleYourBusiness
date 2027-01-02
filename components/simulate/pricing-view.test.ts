@@ -150,21 +150,6 @@ describe("the words around it", () => {
     expect(line).not.toMatch(/dollar/);
     expect(perOrderLine(inputs([item()]), item({ kind: "service" }))).toBeNull();
   });
-  it("says a cost isn't in it when its own words don't say how often, and names an offer's own words", () => {
-    const ribbon = { label: "Ribbon", amount_minor: 60, currency: "EUR", words: "each gift box" };
-    const x = { ...inputs([item()]), per_order_costs: [ribbon] };
-    const line = perOrderLine(x, item())!;
-    expect(line).toContain("Ribbon");
-    expect(line).toContain("I can't tell how often you pay it.");
-    // "Also" only stands after another line.
-    expect(line).toMatch(/^Not in the cost of one: Ribbon/);
-    const both = { ...x, per_order_costs: [...inputs([item()]).per_order_costs, ribbon] };
-    expect(perOrderLine(both, item())).toContain(" Also not in the cost of one: Ribbon");
-    expect(itemLine(item({ sold_words: "stopped last year" }))).toContain(
-      "counted as still on sale; you wrote “stopped last year”",
-    );
-    expect(itemLine(item())).not.toContain("on sale");
-  });
   it("the whiskers draw price changes on one axis through zero", () => {
     const cmp = comparePrices(item(), defaultChanges(), "shop");
     const chart = whiskerChart(cmp.results);
