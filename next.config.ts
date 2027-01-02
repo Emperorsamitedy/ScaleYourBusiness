@@ -61,6 +61,45 @@ const FFMPEG_FILES = [
 // picks AI video candidates, and /api/cron/collect-video collects them in
 // the background; without the binaries there, every paid clip failed to be
 // labelled. lib/content/ffmpeg-routes.test.ts holds this to the imports.
+/** Where the clip editor's clips are, and where a browser sends one (@vercel/blob's own address). */
+const FILE_STORE = "https://*.public.blob.vercel-storage.com";
+const FILE_STORE_UPLOADS = "https://vercel.com/api/blob/";
+
+// The clip editor (TASKS-TEDI 194) is a page of its own, and the strictest one:
+// no script but our own files, and no talking to anyone but us and the file
+// store. So a clip, a font or a pasted document can't bring code in or send
+// anything out. Its sizes and colours are set on the elements themselves, hence
+// style-src-attr; a <style> element isn't allowed. blob: and data: are what the
+// page made itself: pictures it drew, sound it mixed, the worker that mixes it.
+// Recording a clip needs the camera, the microphone and the screen: allowed
+// here and nowhere else, and the browser still asks the person.
+const EDITOR_HEADERS = [
+  {
+    key: "Content-Security-Policy",
+    value: [
+      "default-src 'none'",
+      "script-src 'self'",
+      "worker-src 'self' blob:",
+      "style-src 'self'",
+      "style-src-attr 'unsafe-inline'",
+      "font-src 'self' data: blob:",
+      `img-src 'self' data: blob: ${FILE_STORE}`,
+      `media-src 'self' data: blob: ${FILE_STORE}`,
+      `connect-src 'self' data: blob: ${FILE_STORE} ${FILE_STORE_UPLOADS}`,
+      "manifest-src 'self'",
+      "object-src 'none'",
+      "base-uri 'none'",
+      "form-action 'none'",
+      "frame-ancestors 'none'",
+    ].join("; "),
+  },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=()",
+  },
+  { key: "Cache-Control", value: "private, no-store" },
+];
+
 const nextConfig: NextConfig = {
   serverExternalPackages: ["ffmpeg-static", "ffprobe-static"],
   outputFileTracingIncludes: {
@@ -68,6 +107,9 @@ const nextConfig: NextConfig = {
     "/api/cron/render-footage": FFMPEG_FILES,
     "/api/studio": FFMPEG_FILES,
     "/api/cron/collect-video": FFMPEG_FILES,
+    // The keys are patterns: a bracket in a route's name is escaped, or it means "one of these letters".
+    "/api/clips/\\[id\\]/files": FFMPEG_FILES,
+    "/api/clips/\\[id\\]/finish": FFMPEG_FILES,
   },
   async headers() {
     return [
@@ -88,6 +130,7 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      { source: "/studio/editor/:id", headers: EDITOR_HEADERS },
       // Idea 51: a shared report's token is its URL. It must never leave in a
       // Referer, never be indexed, and never sit in a shared cache.
       {

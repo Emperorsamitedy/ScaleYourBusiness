@@ -1,0 +1,10 @@
+lib/clips
+app/api/clips
+lib/content
+lib/billing
+app/api/content
+app/api/cron
+lib/voice/policy.test.ts
+app/api/role-wiring.test.ts
+app/api/isolation.test.ts
+messages

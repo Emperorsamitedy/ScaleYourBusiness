@@ -8255,6 +8255,14 @@
     "moving": {
       "trade": "{count, plural, one {# idée de vidéo est en hausse dans votre secteur cette semaine} many {# d’idées de vidéo sont en hausse dans votre secteur cette semaine} other {# idées de vidéo sont en hausse dans votre secteur cette semaine}}",
       "general": "{count, plural, one {# idée est en hausse dans les vidéos courtes cette semaine} many {# d’idées sont en hausse dans les vidéos courtes cette semaine} other {# idées sont en hausse dans les vidéos courtes cette semaine}}"
+    },
+    "editor": {
+      "open": "Monter dans l’éditeur de clips",
+      "again": "Remonter cette vidéo",
+      "opening": "Ouverture",
+      "fine": "Coupes, texte, musique et effets, sur cet appareil. La vidéo terminée revient ici comme brouillon.",
+      "fineAgain": "Votre montage s’ouvre là où vous l’avez laissé. La nouvelle vidéo remplace celle-ci, toujours en brouillon.",
+      "failed": "L’éditeur ne s’est pas ouvert. Réessayez."
     }
   },
   "customers": {
@@ -8831,6 +8839,32 @@
       "rated": "note {rating}/{best}{count, plural, =0 {} one { (# avis)} many { (# avis)} other { (# avis)}}",
       "dated": "{day} : {text}",
       "market": "{state, select, rising {En hausse} fading {En recul} other {Vu}}, {day} : {text}"
+    },
+    "editor": {
+      "opening": "Ouverture",
+      "failed": "L’éditeur ne s’est pas ouvert. Réessayez."
+    },
+    "clips": {
+      "title": "Montez vos propres clips",
+      "new": "Nouvelle vidéo",
+      "what": "Coupez vos clips, ajoutez du texte, de la musique et des effets, puis mettez la vidéo sur une publication.",
+      "unnamed": "Vidéo sans titre",
+      "line": "{seconds} s, modifiée le {day}",
+      "note": {
+        "until": "Ses clips sont gardés jusqu’au {day}. L’ouvrir les garde 30 jours de plus.",
+        "soon": "Ouvrez-la avant le {day}, sinon ses clips seront supprimés. Le montage reste.",
+        "gone": "Ses clips ont été supprimés après 30 jours. Le montage est gardé : ajoutez les clips à nouveau."
+      },
+      "delete": "Supprimer",
+      "deleteOf": "Supprimer {name}",
+      "sure": "Supprimer {name} et ses clips ?",
+      "yes": "Oui, supprimer",
+      "no": "La garder",
+      "gone": {
+        "title": "Cette vidéo n’est pas ici",
+        "text": "Elle a été supprimée, ou elle est à une autre entreprise.",
+        "back": "Retour à vos vidéos"
+      }
     }
   },
   "site": {
@@ -13148,6 +13182,53 @@
         "whichSystem": "indiquez de quel système de réservation il provient",
         "ourSide": "un problème est survenu de notre côté"
       }
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "Ceci doit venir de la page de ScaleX elle-même.",
+      "signIn": "Connectez-vous pour utiliser l’éditeur.",
+      "ours": "Quelque chose a échoué de notre côté. Rien n’est perdu : réessayez.",
+      "request": "Cette demande n’a pas pu être lue. Rechargez la page et réessayez.",
+      "business": "Votre entreprise garde déjà {gb} Go de clips ici. Retirez d’abord ceux dont vous n’avez plus besoin.",
+      "changedMeanwhile": "Quelqu’un a enregistré ce projet après que vous l’avez ouvert. Rien n’a été écrasé : rechargez pour voir le plus récent.",
+      "daily": "Cela fait {count} fichiers en un jour. Ajoutez-en d’autres demain.",
+      "document": "Ce montage n’a pas pu être lu, il n’a donc pas été enregistré. Annulez la dernière étape et réessayez.",
+      "documentSize": "Ce montage est devenu trop lourd pour être enregistré. Partagez-le en deux projets.",
+      "expired": "L’envoi a pris plus d’une demi-heure. Envoyez le fichier à nouveau.",
+      "fileGone": "Ce fichier n’est plus ici.",
+      "fileInUse": "Ce clip est sur la ligne de temps. Retirez-le d’abord de là.",
+      "fileLimit": "Un projet peut contenir {count} fichiers. Retirez-en un d’abord.",
+      "fileSize": "Ce fichier est trop lourd : {mb} Mo au plus.",
+      "fileUnknown": "Le montage utilise un fichier qui n’est pas dans ce projet, il n’a donc pas été enregistré.",
+      "finishBusy": "Cette vidéo est déjà en cours de vérification. Patientez un instant.",
+      "finishLength": "Pour être publiée, la vidéo doit durer entre {min} et {max} secondes.",
+      "finishNotVideo": "Les plateformes n’acceptent pas cette vidéo. Exportez-la à nouveau depuis l’éditeur.",
+      "finishSide": "L’image doit mesurer entre {min} et {max} pixels de chaque côté.",
+      "finishSize": "La vidéo terminée est trop lourde : {mb} Mo au plus. Exportez-la en qualité plus basse.",
+      "itemGone": "Ce brouillon n’est plus ici.",
+      "itemTaken": "Il est déjà approuvé pour partir, ou déjà publié : sa vidéo ne peut plus changer.",
+      "noUploads": "L’envoi de fichiers n’est pas encore configuré sur ce serveur.",
+      "notArrived": "Le fichier n’est pas arrivé. Envoyez-le à nouveau.",
+      "notGranted": "Ce qui est arrivé n’est pas le fichier choisi. Envoyez-le à nouveau.",
+      "notReady": "Ce serveur ne peut pas lire de vidéos pour le moment. Votre vidéo est en sécurité sur votre ordinateur : réessayez plus tard.",
+      "projectGone": "Ce projet n’est plus ici.",
+      "projectLimit": "Vous avez {count} projets. Supprimez d’abord celui dont vous n’avez plus besoin.",
+      "storeFull": "Il n’y a plus de place pour d’autres clips dans ScaleX pour le moment. Nous sommes prévenus : réessayez plus tard.",
+      "throughScaleX": "Sur ce serveur, les fichiers passent par ScaleX.",
+      "type": "ScaleX ne peut pas ouvrir ce type de fichier. Prenez une vidéo, une photo ou un son de votre téléphone ou de votre ordinateur.",
+      "versionGone": "Cette version n’est plus gardée."
+    },
+    "file": {
+      "unreadable": "Ce fichier n’a pas pu être ouvert. Il est peut-être abîmé, ou n’est pas ce que dit son nom.",
+      "tooLong": "C’est plus long que ce que ScaleX accepte. Raccourcissez-le d’abord.",
+      "tooShort": "C’est trop court pour servir.",
+      "tooWide": "L’image est plus grande que ce que ScaleX accepte.",
+      "noPicture": "Il n’y a pas d’image dans ce fichier.",
+      "noSound": "Il n’y a pas de son dans ce fichier.",
+      "codec": "Ce fichier a été fait d’une façon que ScaleX ne sait pas lire.",
+      "stopped": "La lecture s’est arrêtée à chaque essai. Envoyez le fichier à nouveau.",
+      "waiting": "En attente d’un serveur qui peut le lire."
     }
   },
   "contentWords": {
