@@ -1,0 +1,13 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+settings-375 /settings/language h902 fits 
+settings-1440 /settings/language h900 fits 
+landing-1440 / h10425 fits 
+landing-375 / h11144 fits 
+start-1440 /start h1131 fits 
+start-375 /start h1656 fits 
+settings-hu-1440 /settings/language h900 fits 
+settings-hu-375 /settings/language h902 fits 
+home-de-1440 /home h1978 fits 
+home-de-375 /home h4459 fits 
