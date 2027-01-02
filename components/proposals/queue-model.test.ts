@@ -377,7 +377,7 @@ describe("evidenceLines — source and basis from the record", () => {
     );
     expect(lines[0]).toEqual({
       statement: "Average order €67.40",
-      source: "measured · aov",
+      source: "aov",
       basis: "OBSERVED",
       leansHard: true,
     });

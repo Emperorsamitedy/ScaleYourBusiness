@@ -29,6 +29,12 @@ const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   "google business profile": "Google Business Profile",
   "google ads": "Google Ads",
   "meta ads": "Meta Ads",
+  "tiktok ads": "TikTok Ads",
+  "google search": "Google",
+  messenger: "Messenger",
+  amazon: "Amazon",
+  etsy: "Etsy",
+  ebay: "eBay",
 };
 
 /** A platform's own name for a stored value ("instagram", "google_business"), or null when it isn't one. */
@@ -45,7 +51,9 @@ export function channelWord(label: string, tr: Tr): string {
 }
 
 /** What a plan calls an item about no one product (lib/content/plan.ts). */
-const WHOLE_BUSINESS = "the business itself";
+export const WHOLE_BUSINESS = "the business itself";
+/** And one about a product nobody named. */
+export const UNNAMED_OFFER = "the flagship";
 
 /**
  * An item's title without what ScaleX put round it: the channel, the kind and
@@ -66,7 +74,8 @@ export function itemTitle(item: { title: string; channel_label: string }, tr?: T
   );
   const bare = tail ? undated.slice(0, -tail.length) : base;
   const title = bare.replace(/^“([^“”]*)”$/, "$1").trim() || item.title;
-  return tr && title === WHOLE_BUSINESS ? tr("wholeBusiness") : title;
+  if (tr && title === WHOLE_BUSINESS) return tr("wholeBusiness");
+  return tr && title === UNNAMED_OFFER ? tr("mainOffer") : title;
 }
 
 /** A disclosure label in the reader's language; `tr` is over "content.stored". Two said together are both read. */

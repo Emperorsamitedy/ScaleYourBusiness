@@ -39,6 +39,7 @@ import { businessProfiles, contentItems, footageClips, footageRenders } from "..
 import { logSafeError } from "../core/log-safe";
 import { env } from "../env";
 import type { LimitLlm } from "../proposals/hard-limits";
+import { fileSaysMachineMade } from "../clips/machine-made";
 import { EditError, editClips, ffmpegAvailable, probe } from "./edit";
 import type { ClipCut, ProbeResult } from "./edit";
 import type { MediaStore } from "./media";
@@ -440,6 +441,8 @@ export async function requestRender(args: {
   scheduledFor?: unknown;
   /** The clips in the order the owner put them; every uploaded clip, once. Absent = as uploaded. */
   clipIds?: unknown;
+  /** The person says that AI made some of these clips. */
+  hasAi?: unknown;
 }): Promise<RenderRow> {
   const target = await targetItem(args.profileId, args.itemId);
   const clips = (await liveClips(args.itemId)).filter((c) => c.status === "uploaded");
@@ -484,6 +487,7 @@ export async function requestRender(args: {
         on_screen: onScreen || null,
         caption: caption || null,
         scheduled_for: date,
+        has_ai: args.hasAi === true,
         requested_by: args.userId,
       })
       .returning();
@@ -601,6 +605,7 @@ export async function runRender(
 
     await fs.mkdir(dir, { recursive: true });
     const probed: (ProbeResult & { clip_id: string; input: string })[] = [];
+    let ai = run.has_ai;
     for (const [i, clip] of ordered.entries()) {
       if (!store.get) throw new MediaError("this media store can't read clips back", 503);
       const body = await store.get(clip.url as string, MAX_CLIP_BYTES);
@@ -621,6 +626,7 @@ export async function runRender(
         if (error instanceof EditError) throw error;
         throw new EditError(`"${clip.label}" isn't a video the cutting room can read`, 422);
       }
+      ai ||= await fileSaysMachineMade(file);
       probed.push({ ...p, clip_id: clip.id, input: file });
     }
     const cuts = cutPlan(probed);
@@ -630,6 +636,7 @@ export async function runRender(
       cuts,
       aspect: "vertical",
       account_id: accountId ?? run.profile_id,
+      origin: ai ? "edited_ai" : "footage",
       ...(run.on_screen ? { caption: run.on_screen } : {}),
     });
     const outputS = Math.round(cuts.reduce((n, c) => n + c.duration, 0) * 100) / 100;
@@ -643,7 +650,7 @@ export async function runRender(
     const placed = await placeMedia({
       target,
       file: output,
-      source: { kind: "footage", render_id: run.id, clips: cuts.length, metrics },
+      source: { kind: "footage", render_id: run.id, clips: cuts.length, ai, metrics },
       caption: run.caption,
       scheduledFor: run.scheduled_for,
       store,

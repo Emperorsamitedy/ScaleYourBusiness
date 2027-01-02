@@ -19,6 +19,13 @@ import { moneyExact, moneyText, num } from "../sheet/num";
 import { CREATES_PAUSED_NOTE } from "../../lib/ads/ad-words";
 import { PRACTICE_RUN } from "../../lib/execution/practice-words";
 import { platformName } from "../../lib/content/shown-words";
+import {
+  countedWords,
+  pieceAbout,
+  pieceKind,
+  plannedPieces,
+  restsWords,
+} from "../../lib/content/plan-lines";
 import { minorUnitExponent, roundMinorTo } from "../../lib/core/money";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { intlTag } from "../../lib/i18n/locales";
@@ -259,6 +266,26 @@ export function dayWord(iso: string, timeZone?: string, locale: AppLocale = "en"
   });
 }
 
+/**
+ * Pure: a day's words as they stand on two lines, and what joins them on one:
+ * "Monday" and "4 January", "január 4." and "hétfő". The language keeps its order.
+ */
+export function dayParts(
+  day: string,
+  locale: AppLocale = "en",
+): { first: string; join: string; second: string } {
+  const at = `${day}T00:00:00Z`;
+  const whole = dayWord(at, "UTC", locale);
+  const weekday = new Date(at).toLocaleDateString(dateTag(locale), {
+    weekday: "long",
+    timeZone: "UTC",
+  });
+  const [before = "", after = ""] = whole.split(weekday);
+  const first = before === "" ? weekday : before.replace(/[\s,]+$/, "");
+  const second = before === "" ? after.replace(/^[\s,]+/, "") : weekday;
+  return { first, join: whole.slice(first.length, whole.length - second.length), second };
+}
+
 /** "14:02" in 24-hour time. */
 export function clockWord(iso: string, timeZone?: string, locale: AppLocale = "en"): string {
   return new Date(iso).toLocaleTimeString(dateTag(locale), {
@@ -438,6 +465,8 @@ export interface ChangeLine {
   sub: string | null;
   before: string;
   after: string;
+  /** A planned post's day, "2027-01-11": lines that have one are drawn as a calendar (PlanDays.tsx). */
+  day?: string;
 }
 
 /**
@@ -698,6 +727,8 @@ function orderLines(po: unknown, { tr, locale }: QueueWords): ChangeLine[] | nul
  *     prepared payment (detail.amount): exactly what is posted, ordered, owed
  *   - a customer email (detail.contact_ids): who receives it, and what
  *   - a publish (detail.platform + publish_at): not posted → posted then
+ *   - a content plan (detail.items): each piece with its day, its place, its
+ *     kind and what it is about
  */
 export function changeLines(
   action: ActionLike,
@@ -835,7 +866,43 @@ export function changeLines(
       ...linkLines(d.links, tr),
     ];
   }
+
+  // A piece that can't be read is never left out in silence: the summary stands alone then.
+  const pieces = plannedPieces(d);
+  if (pieces) {
+    return [...pieces]
+      .sort((a, b) => a.date.localeCompare(b.date))
+      .map((p) => ({
+        line: dayWord(`${p.date}T00:00:00Z`, "UTC", locale),
+        sub: pieceKind(p, tr),
+        before: NOTHING_BEFORE,
+        after: pieceAbout(p, tr),
+        day: p.date,
+      }));
+  }
   return null;
+}
+
+/** A plan opens with at least this many posts; the days after them are one press away. */
+export const PIECES_SHOWN = 4;
+
+export interface PlanDay {
+  day: string;
+  lines: ChangeLine[];
+  /** It stands open from the start. A day is never cut in two. */
+  shown: boolean;
+}
+
+/** Pure: a plan's posts by day, each day once; null when a line is no planned post. */
+export function planDays(lines: readonly ChangeLine[]): PlanDay[] | null {
+  const days: PlanDay[] = [];
+  for (const [i, l] of lines.entries()) {
+    if (!l.day) return null;
+    const last = days.at(-1);
+    if (last?.day === l.day) last.lines.push(l);
+    else days.push({ day: l.day, lines: [l], shown: i < PIECES_SHOWN });
+  }
+  return days;
 }
 
 /**
@@ -909,7 +976,7 @@ export interface EvidenceLine {
   statement: string;
   /** The source half of the mono line. */
   source: string;
-  /** OBSERVED · DERIVED · ESTIMATED · STATED · ASSUMED, or NOT RECORDED. */
+  /** OBSERVED · DERIVED · ESTIMATED · STATED · ASSUMED, CONNECTED (an account, no figure), or NOT RECORDED. */
   basis: string;
   leansHard: boolean;
 }
@@ -929,9 +996,16 @@ export function evidenceLines(
   w: QueueWords = QW(),
   /** The "sheet" catalogue, for the source words (L-3a); English by default. */
   st?: Tr,
+  /** The proposal's own detail: a plan's pieces name its channels. */
+  detail?: unknown,
 ): EvidenceLine[] {
-  return assumptions.map((said) => {
-    const a = { ...said, statement: adWhyWords(said.statement, w) };
+  const labels = (plannedPieces(detail) ?? []).map((p) => p.channel_label);
+  return assumptions.map((raw) => {
+    const statement =
+      restsWords(raw.statement, w.tr) ??
+      countedWords(raw.statement, labels, w.tr) ??
+      adWhyWords(raw.statement, w);
+    const a = { ...raw, statement };
     const key = str(a.source_field);
     const leansHard = a.sensitivity === "high";
     if (!key) {
@@ -950,15 +1024,26 @@ export function evidenceLines(
         leansHard,
       };
     }
+    // A connection is no fact on the sheet: it is read where it stands.
+    if (key.startsWith("account:"))
+      return {
+        statement: a.statement,
+        source: w.tr("evidence.account"),
+        basis: "CONNECTED",
+        leansHard,
+      };
     const fact = facts[key];
     const basis = basisOfKey(key, facts);
-    const field = w.locale === "en" ? keyWords(key) : null;
-    const source = [fact ? sourceLabel(fact.source_kind, st) : null, field]
-      .filter(Boolean)
-      .join(" · ");
+    // "type" says nothing of a channel the line has just named.
+    const named = /^channels\.[^.]+\.(?:type|platform)$/.test(key);
+    const field = w.locale === "en" && !named ? keyWords(key) : null;
+    // The class beside it already says "Measured" or "Calculated".
+    const said = basis !== null && ["connector", "inferred"].includes(fact?.source_kind ?? "");
+    const from = fact && !said ? sourceLabel(fact.source_kind, st) : null;
+    const source = [from, field].filter(Boolean).join(" · ");
     return {
       statement: a.statement,
-      source: source || w.tr("evidence.noSource"),
+      source: source || (fact ? "" : w.tr("evidence.noSource")),
       basis: basis ?? "NOT RECORDED",
       leansHard,
     };

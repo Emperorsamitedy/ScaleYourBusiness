@@ -30,9 +30,11 @@ import {
   chipLabel,
   consequence,
   heldAt,
+  planDays,
 } from "../proposals/queue-model";
-import type { PostOutlook } from "../proposals/queue-model";
+import type { ChangeLine, PostOutlook } from "../proposals/queue-model";
 import type { TikTokSeen } from "../../lib/content/tiktok-card";
+import { PlanDays } from "../proposals/PlanDays";
 import { TikTokSeenLines, seenBody } from "../proposals/TikTokSeen";
 import { rulesQuoted } from "../../lib/proposals/rules-to-weigh";
 import { useTr } from "../sheet/useTr";
@@ -63,6 +65,21 @@ const postTimeOf = (detail: unknown): string | null => {
   const at = (detail as { publish_at?: unknown } | null | undefined)?.publish_at;
   return typeof at === "string" ? at : null;
 };
+
+/** What a yes adds, one under the other. */
+const NewLines = ({ lines }: { lines: readonly ChangeLine[] }) => (
+  <dl className="hd-words hd-new">
+    {lines.map((l, i) => (
+      <div key={`${i}:${l.line}`}>
+        <dt>{l.line}</dt>
+        <dd>
+          {l.after}
+          {l.sub && <span className="hd-new-sub">{l.sub}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+);
 
 export interface DecisionLike {
   id: string;
@@ -116,8 +133,9 @@ export function DecisionCard({
   const held = heldAt(outlook, postTimeOf(p.action.detail));
   // What a yes posts, orders or prepares, whole, beside the button that gives it.
   const lines = changeLines(p.action, undefined, qw);
-  const rules = rulesQuoted(p.action);
+  const rules = rulesQuoted(p.action, locale);
   const added = lines?.every((l) => l.before === NOTHING_BEFORE) ? lines : null;
+  const days = added && planDays(added);
 
   const decide = async (answer: Answer) => {
     if (busy) return;
@@ -177,19 +195,7 @@ export function DecisionCard({
           <dd>{words.replace}</dd>
         </dl>
       )}
-      {added && (
-        <dl className="hd-words hd-new">
-          {added.map((l, i) => (
-            <div key={`${i}:${l.line}`}>
-              <dt>{l.line}</dt>
-              <dd>
-                {l.after}
-                {l.sub && <span className="hd-new-sub">{l.sub}</span>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      )}
+      {days ? <PlanDays days={days} /> : added && <NewLines lines={added} />}
       <TikTokSeenLines seen={tiktok} />
       {range && <p className="hd-amt fig">{range}</p>}
       {recorded ? (

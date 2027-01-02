@@ -31,7 +31,7 @@ describe("an example is the post as it went out, without the label code adds", (
     expect(exampleText(`Back on the bench this week.\n\n${disclosureLabel("post")}`)).toBe(
       "Back on the bench this week.",
     );
-    for (const origin of ["generated_image", "generated_video", "footage"] as const) {
+    for (const origin of ["generated_image", "generated_video", "edited_ai", "footage"] as const) {
       expect(exampleText(`Two scents.\n\n${mediaDisclosureLabel("post", origin)}`)).toBe(
         "Two scents.",
       );

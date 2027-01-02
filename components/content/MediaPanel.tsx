@@ -109,6 +109,7 @@ export function MediaPanel(props: {
     props.film?.caption || (item.provenance?.item?.focus ?? ""),
   );
   const [onScreen, setOnScreen] = useState(props.film?.on_screen ?? "");
+  const [hasAi, setHasAi] = useState(false);
   const [order, setOrder] = useState<readonly string[]>([]);
   /** The clip just moved: its button keeps the keyboard, and its new place is read out. */
   const [moved, setMoved] = useState<{ id: string; name: string; to: number; up: boolean } | null>(
@@ -302,6 +303,7 @@ export function MediaPanel(props: {
                 on_screen: onScreen,
                 date,
                 clip_ids: clips.map((c) => c.id),
+                has_ai: hasAi,
               });
               return tr("mediaPanel.cut.done");
             });
@@ -341,6 +343,13 @@ export function MediaPanel(props: {
             value={date}
             onChange={(e) => setDate(e.target.value)}
           />
+          <label className="ct-check">
+            <input type="checkbox" checked={hasAi} onChange={(e) => setHasAi(e.target.checked)} />
+            <span>{tr("mediaPanel.cut.ai")}</span>
+            <span className="src ct-sub" aria-live="polite">
+              {tr(hasAi ? "mediaPanel.cut.saysAi" : "mediaPanel.cut.says")}
+            </span>
+          </label>
           <button
             className="prop-btn"
             disabled={props.busy || (item.kind === "shot_list" && caption.trim() === "")}

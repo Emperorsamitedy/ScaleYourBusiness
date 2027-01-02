@@ -27,6 +27,7 @@ import type { WhiteLabel } from "../../db/schema";
 import { tiktokSeen } from "../content/tiktok-publish";
 import { headlineMoneyAllowed } from "../diagnosis/diagnosis-grade";
 import type { Grade } from "../core/grade";
+import type { AppLocale } from "../i18n/locales";
 import { rulesQuoted } from "../proposals/rules-to-weigh";
 import { approveProposal } from "../proposals/service";
 import { logPartnerAction, partnerMay, requirePartner } from "./access";
@@ -197,7 +198,7 @@ export function whiteLabelReport(args: {
  * read under read_diagnosis; plus what the partner may do there and the
  * proposals waiting (only with approve_actions).
  */
-export async function clientView(args: { userId: string; profileId: string }) {
+export async function clientView(args: { userId: string; profileId: string; locale?: AppLocale }) {
   const report = await reportFor({ ...args, scope: "read_diagnosis", log: false });
   const scopes = {
     approve: await partnerMay(args.userId, args.profileId, "approve_actions"),
@@ -221,7 +222,7 @@ export async function clientView(args: { userId: string; profileId: string }) {
           ? (w.action as { summary: string }).summary
           : "",
       /** The client's own rules it carries, to be read before the yes. */
-      rules: rulesQuoted(w.action),
+      rules: rulesQuoted(w.action, args.locale),
     })),
   };
 }

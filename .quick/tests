@@ -1,0 +1,12 @@
+components/proposals
+components/home
+components/content
+lib/proposals/rules-to-weigh.test.ts
+messages
+lib/i18n
+lib/partners
+lib/ads/break-even.test.ts
+lib/ladder
+components/sheet
+components/partner
+app/partner

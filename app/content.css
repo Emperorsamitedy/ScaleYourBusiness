@@ -22,10 +22,19 @@
   margin: 0 0 14px;
   font-size: 14px;
 }
-.ct-moving a {
+/* A link on the desk: the page's light ink, thicker under the pointer, as .desk a. */
+.ct-screen :is(.ph-lede, .ct-notice, .ct-moving) a {
   color: var(--desk-ink);
   text-decoration: underline;
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+}
+.ct-screen :is(.ph-lede, .ct-notice, .ct-moving) a:hover {
+  text-decoration-thickness: 2px;
+}
+.ct-screen :is(.ph-lede, .ct-notice, .ct-moving) a:focus-visible {
+  outline: 2px solid var(--desk-ink);
+  outline-offset: 2px;
 }
 .ct-screen .ct-notice {
   margin: 0 0 14px;
@@ -267,6 +276,9 @@ main.ct-screen a:is(.ct-tile, .ct-cal-pick, .ct-pick) {
   grid-template-columns: minmax(0, 1fr);
 }
 .ct-screen .cs + .ct-grid {
+  margin-top: 20px;
+}
+.ct-screen .ct-grid + .cs {
   margin-top: 20px;
 }
 .ct-screen .ct-grid:empty {
@@ -594,6 +606,9 @@ main.ct-screen a.ct-pick:hover {
 .ct-screen .ct-form .cs-label {
   flex: 1 0 100%;
   margin: 0;
+}
+.ct-screen .ct-form .ct-check {
+  flex: 1 0 100%;
 }
 .ct-screen .ct-input {
   flex: 1 1 220px;

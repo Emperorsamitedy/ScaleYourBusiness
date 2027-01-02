@@ -7,6 +7,19 @@
 import type { AppLocale } from "./locales";
 import type { Tr } from "./tr";
 
+const QUOTES: Readonly<Record<AppLocale, readonly [string, string]>> = {
+  en: ["“", "”"],
+  "hu-HU": ["„", "”"],
+  "de-DE": ["„", "“"],
+  "es-ES": ["«", "»"],
+  "fr-FR": ["«\u00a0", "\u00a0»"],
+  "ru-RU": ["«", "»"],
+  "zh-Hans": ["“", "”"],
+};
+
+/** The quotation marks of a language, as its catalogue writes them. */
+export const quoteMarks = (locale: AppLocale = "en"): readonly [string, string] => QUOTES[locale];
+
 /** "; " between list items — "；" in Chinese. */
 export function listSep(locale: AppLocale = "en"): string {
   return locale === "zh-Hans" ? "；" : "; ";

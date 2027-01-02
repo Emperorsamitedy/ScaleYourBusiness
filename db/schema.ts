@@ -2328,6 +2328,8 @@ export const footageRenders = pgTable(
     /** The post's caption, for a video item made from a shot list. */
     caption: text("caption"),
     scheduled_for: date("scheduled_for", { mode: "string" }),
+    /** The person said that AI made some of these clips: the video's label says so. */
+    has_ai: boolean("has_ai").notNull().default(false),
     attempts: integer("attempts").notNull().default(0),
     /** The owner's sentence: why it is waiting, or why it failed. */
     note: text("note"),

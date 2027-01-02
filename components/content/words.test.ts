@@ -35,7 +35,7 @@ describe("the content screen's English is the code's own words", () => {
       "2 drafts. Two need your yes.",
     );
     expect(h([item({})], 2)).toBe("1 draft. Two more approved plans to draft.");
-    expect(h([item({})], 0, 0, "Thu 22 Oct")).toBe("1 draft. The next one is due Thu 22 Oct.");
+    expect(h([item({})], 0, 0, "Thu 22 Oct")).toBe("1 draft. It is due Thu 22 Oct.");
   });
 
   it("words each goal horizon and strip count with English's plural", () => {

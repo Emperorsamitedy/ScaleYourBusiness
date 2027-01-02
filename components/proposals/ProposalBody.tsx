@@ -77,7 +77,7 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
   const { title, rest } = splitSummary(p.action.summary);
   const rationale = typeof p.action.detail?.rationale === "string" ? p.action.detail.rationale : "";
   /** None where the one limit there is holds it back: its own sentence says so. */
-  const checked = limitLines(data.limits, p, tr);
+  const checked = limitLines(data.limits, p, { tr, locale });
   const noLimits = !data.limits || data.limits.length === 0;
   return (
     <>
