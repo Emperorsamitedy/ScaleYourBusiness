@@ -205,7 +205,8 @@ export const EXECUTION_SCOPE_REGISTRY = {
    * password typed on instagram.com, the token here. Meta's delete exists
    * only through Facebook Login (specs/instagram-login-api-v1.md), so the
    * one op is IRREVERSIBLE and labelled so before approval. The readback
-   * scope names the account and is what Instagram needs to refresh the token.
+   * scope names the account, counts a post's likes and comments, and is what
+   * Instagram needs to refresh the token.
    */
   instagram_publish: {
     label: "Instagram posting (signed in with Instagram)",

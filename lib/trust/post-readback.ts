@@ -9,12 +9,15 @@
 // compared with what its predecessors had on their own third day — never
 // with their totals a month on.
 //
+// Instagram's own sign-in gives no reach (TASKS-TEDI 198): a post read by it
+// is judged on its interactions alone.
+//
 // Deterministic, thresholds pinned in POST_READBACK and boundary-tested in
 // both directions (post-readback.test.ts):
 //
 //   too_early   fewer than 3 measured days since it went out, or fewer than
 //               3 earlier posts measured at the same age to compare with
-//   unmeasured  never published, or Meta gave no audience figure for it
+//   unmeasured  never published, or nobody gave a figure for it
 //   helped      a figure at least +20% over the median and neither at or
 //               below −20%
 //   backfired   a figure at or below −20% and neither at or above +20%
@@ -66,7 +69,7 @@ export interface PostOutcome {
   item_id: string;
   verdict: PostVerdict;
   platform: "facebook" | "instagram" | null;
-  /** The audience figure the platform has: reach on Instagram, views on Facebook. */
+  /** The audience figure it was judged on: reach on Instagram, views on Facebook; null without one. */
   audience_metric: AudienceMetric | null;
   /** The comparison age in days after the posting day, and the figures then. */
   age_days: number | null;
@@ -106,7 +109,8 @@ const n = (v: number) => (Number.isInteger(v) ? String(v) : v.toFixed(1));
 
 /**
  * Pure: the verdict over the comparisons a post has. The first comparison
- * is the audience figure, required; interactions join when measured.
+ * is required: the audience figure, which interactions join when measured, or
+ * the interactions alone where there is no audience figure.
  */
 export function judgePost(args: {
   platform_word: string;
@@ -167,7 +171,8 @@ const METRIC_FIGURE: Readonly<Record<string, keyof PostFigures>> = {
 /** The publishing connections that read each platform's posts back (the service's since TASKS-TEDI 144). */
 export const POST_READER: Readonly<Record<string, readonly string[]>> = {
   facebook: ["meta_publish", "facebook_service"],
-  instagram: ["meta_publish", "instagram_service"],
+  // Instagram's own sign-in gives likes and comments, and no reach (TASKS-TEDI 198).
+  instagram: ["meta_publish", "instagram_publish", "instagram_service"],
   tiktok: ["tiktok_publish", "tiktok_service"],
 };
 
@@ -374,7 +379,7 @@ export async function postOutcome(item: PostItem): Promise<PostOutcome> {
   const figures = own?.get(shiftDay(publishedDay, age)) ?? null;
   base.figures = figures;
   const audience = figures?.[audienceMetric] ?? null;
-  if (figures === null || audience === null) {
+  if (figures === null || (audience === null && figures.interactions === null)) {
     return {
       ...base,
       arithmetic: `Meta gave no ${audienceMetric} for this post on day ${age}: nothing to compare`,
@@ -388,9 +393,14 @@ export async function postOutcome(item: PostItem): Promise<PostOutcome> {
       const v = snapshots.get(e.platform_post_id)?.get(day)?.[key];
       return v === null || v === undefined ? [] : [v];
     });
-  const comparisons: Comparison[] = [
-    { label: audienceMetric, value: audience, baseline: atSameAge(audienceMetric) },
-  ];
+  const comparisons: Comparison[] = [];
+  if (audience === null) base.audience_metric = null;
+  else
+    comparisons.push({
+      label: audienceMetric,
+      value: audience,
+      baseline: atSameAge(audienceMetric),
+    });
   if (figures.interactions !== null) {
     comparisons.push({
       label: "interactions",

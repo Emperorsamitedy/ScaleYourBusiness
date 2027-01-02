@@ -3,7 +3,7 @@
 // watch (rule 15), the owner's limits (rule 14) and one waiting at a time all
 // hold, and each only leaves a suggestion that waits for its own yes.
 
-import { proposeContentPlan } from "../content/plan";
+import { ContentError, proposeContentPlan } from "../content/plan";
 import { proposeShotList } from "../content/shotlist";
 import { drawUp } from "../marketing/plan-service";
 import type { Start } from "./types";
@@ -16,9 +16,17 @@ export interface BeginFor {
 export type Begin = (start: Start, who: BeginFor) => Promise<{ href: string }>;
 
 const BEGIN: Readonly<Record<Start, (who: BeginFor) => Promise<{ href: string }>>> = {
-  posts: async ({ profileId }) => ({
-    href: `/proposals/${(await proposeContentPlan(profileId)).id}`,
-  }),
+  posts: async ({ profileId }) => {
+    try {
+      return { href: `/proposals/${(await proposeContentPlan(profileId)).id}` };
+    } catch (error) {
+      // One is waiting already: that is where the posts begin.
+      if (error instanceof ContentError && error.waiting !== null) {
+        return { href: `/proposals/${error.waiting}` };
+      }
+      throw error;
+    }
+  },
   filming: async ({ profileId }) => ({
     href: `/proposals/${(await proposeShotList(profileId)).id}`,
   }),

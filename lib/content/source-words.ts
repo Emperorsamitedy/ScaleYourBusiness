@@ -24,6 +24,7 @@ const COMPETITOR = /^(.+?): ((?:sells|prices|strong at|weak at|rated) .+)$/s;
 
 /** What a brief's reference points at, by its prefix; any other is the owner's own words. */
 const SOURCE_OF: Readonly<Record<string, string>> = {
+  account: "fact",
   ad: "ad",
   finding: "finding",
   competitor: "competitor",

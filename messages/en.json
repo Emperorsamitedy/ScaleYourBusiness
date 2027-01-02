@@ -2074,7 +2074,8 @@
       "becomes": "becomes",
       "line": "Line",
       "before": "Before",
-      "after": "After"
+      "after": "After",
+      "showRest": "{count, plural, one {Show # more} other {Show # more}}"
     },
     "effect": {
       "profit": "profit {span}, downside to upside",
@@ -2693,7 +2694,7 @@
       "does": {
         "meta_ads": "Create ads, pause ads and change budgets you approve",
         "meta_publish": "Post what you approve",
-        "instagram_publish": "Post what you approve",
+        "instagram_publish": "Post what you approve. Count the likes and comments on those posts",
         "tiktok_publish": "Post the videos you approve",
         "tiktok_ads": "Read your campaigns. Pause them and change budgets, as you approve",
         "shopify_write": "Lower prices, change page text and make bundles you approve",
@@ -2707,7 +2708,7 @@
       "may": {
         "meta_ads": "May create and pause ads and change budgets, with your yes each time",
         "meta_publish": "May post, with your yes each time",
-        "instagram_publish": "May post, with your yes each time",
+        "instagram_publish": "May post, with your yes each time. Counts the likes and comments on those posts",
         "tiktok_publish": "May post videos, with your yes each time",
         "tiktok_ads": "Reads your campaigns. May pause them and change budgets, with your yes each time",
         "shopify_write": "May lower prices, change page text and make bundles, with your yes each time",
@@ -8046,7 +8047,8 @@
     "origin": {
       "footage": "your footage",
       "generatedImage": "AI-generated image",
-      "generatedVideo": "AI-generated video"
+      "generatedVideo": "AI-generated video",
+      "editedAi": "your video, with AI-made parts"
     },
     "kind": {
       "post": "post",
@@ -8104,7 +8106,8 @@
       "goal": "Goal: {goal}",
       "goalUnknown": "a goal you set",
       "fact": "From your profile: {fact}",
-      "unnamed": "a fact"
+      "unnamed": "a fact",
+      "account": "Account: {channel} · connected when this was planned"
     },
     "withdraw": {
       "confirm": "Withdraw it? This deletes the post on {platform}. The record stays here; the post can't be put back.",
@@ -8150,7 +8153,10 @@
       "ready": "Approved: ready to draft",
       "openFilm": "Open filming sheet",
       "draft": "Draft it",
-      "drafted": "Drafted. Each one shows its label and its sources."
+      "drafted": "Drafted. Each one shows its label and its sources.",
+      "openPlan": "Open the plan",
+      "planWaiting": "A plan is already waiting for your yes.",
+      "openShotlist": "Open the shot list"
     },
     "film": {
       "first": "The first second",
@@ -8199,7 +8205,8 @@
         "onScreen": "On-screen text (optional, becomes part of the video)",
         "date": "Goes out on",
         "button": "Cut it",
-        "fine": "Cut from your own clips, in {ratio} with captions. Licensed music only. Labelled “AI-assisted edit of real footage”. Publishing it needs its own yes in the queue."
+        "ai": "AI made some of these clips",
+        "fine": "Cut from your own clips, in {ratio} with captions. Licensed music only. The post says it was edited with AI assistance. Publishing it needs its own yes in the queue."
       },
       "fallback": {
         "label": "No footage? Use AI",
@@ -8259,7 +8266,7 @@
     },
     "plain": {
       "title": "No posts yet",
-      "lede": "Say what your posts are for. Lex drafts the next four weeks.",
+      "lede": "Say what your posts are for. Lex plans the next two weeks.",
       "knows": "What Lex would plan around",
       "busy": {
         "now": "<b>Your busiest {weeks, plural, one {week is} other {# weeks are}} under way.</b> Last year {start} to {end} sold about {times} times a normal week, {total} in all.",
@@ -8280,7 +8287,9 @@
         "shopify": "Measured by your store · Fact sheet",
         "ads": "From Meta’s Ad Library, read {day} · Ads and videos",
         "adsUndated": "From Meta’s Ad Library · Ads and videos"
-      }
+      },
+      "waitingTitle": "Your plan is waiting for you",
+      "waitingLede": "Once you say yes, Lex can write the posts."
     },
     "call": {
       "label": "Against your earlier videos, day {day}:",
@@ -8332,6 +8341,8 @@
         "shotList": "Shot list prepared with AI assistance.",
         "brief": "Brief prepared with AI assistance.",
         "edit": "AI-assisted edit of real footage. No AI-generated imagery.",
+        "cut": "Edited with AI assistance.",
+        "cutAi": "Edited with AI assistance. Some of it was made by AI.",
         "image": "AI-generated image. Not a real photo.",
         "video": "AI-generated video. Not real footage."
       },
@@ -8360,6 +8371,7 @@
       }
     },
     "wholeBusiness": "The business itself",
+    "mainOffer": "Your main offer",
     "again": "Try again",
     "job": {
       "get_noticed": "reach",
@@ -10431,7 +10443,8 @@
       "month": "a month"
     },
     "evidence": {
-      "noSource": "no source on record"
+      "noSource": "no source on record",
+      "account": "your connected account"
     },
     "adWhy": {
       "loses": "Break-even is a return of {even} at a {margin}% margin ({whole} ÷ {margin}). This campaign returned {roas}, so it loses money.",
@@ -10542,6 +10555,64 @@
       "line": "{count} line",
       "items": "{count} items",
       "lines": "{count} lines"
+    },
+    "plan": {
+      "business": "Your business",
+      "offer": "Your main offer",
+      "kind": {
+        "video": "Video",
+        "post": "Post",
+        "email": "Email"
+      },
+      "place": {
+        "website": "your website",
+        "shop": "your web shop",
+        "email": "email",
+        "messages": "direct messages",
+        "social": "social media",
+        "market": "a local marketplace",
+        "person": "in person",
+        "other": "another channel"
+      },
+      "about": {
+        "demo": "{what}, shown for real",
+        "trend": "{what}, built on a rising trend",
+        "proof": "{what}: the proof you have",
+        "problem": "{what}: the problem it solves",
+        "hesitation": "{what}: what makes people hesitate",
+        "questions": "{what}: what customers ask most",
+        "different": "{what}: what makes you different",
+        "sale": "{what}: how to order",
+        "noticed": "{what}: an introduction",
+        "trust": "{what}: why to trust it",
+        "intro": "Who you are and why you started",
+        "find": "How to find you and when you are open"
+      },
+      "rests": {
+        "connected": "Connected to ScaleX: {places}",
+        "named": "You said you post on: {places}",
+        "sells": "You sell through: {places}",
+        "planned": "Planned for: {places}",
+        "follows": "It follows the marketing plan you approved: {count} pieces a week on {places}",
+        "followsOne": "It follows the marketing plan you approved: one piece a week on {places}",
+        "beside": "Some of those pieces go where you also post: {places}",
+        "near": "\"{words}\" is planned like {places}, the nearest to what you wrote: you can change that on your fact sheet"
+      },
+      "case": {
+        "base": "Regular posts where you already post, at a pace you can keep.",
+        "downside": "It costs the time you spend reading drafts. A draft you decline costs nothing more.",
+        "upside": "Each post's own figures show which ones to make more of.",
+        "breakeven": "no spend: the cost is your time, and every draft waits for your yes",
+        "undo": "Drafts can be deleted. Nothing has been published.",
+        "why": "What it is about: {what}. Every piece has one job and serves a goal you set. Nothing is published where you don't already post.",
+        "whyNoGoal": "What it is about: {what}. Every piece has one job. No goal you set is one that posts can move, so no piece claims to serve one. Nothing is published where you don't already post."
+      },
+      "focus": {
+        "earns": "{what} earns the most each month: what is left of a sale after its cost, times how many you sell",
+        "plan": "{what} is what the marketing plan you approved puts forward",
+        "best": "{what} is the best seller you named",
+        "first": "{what} is the first offer on your fact sheet: prices, costs and how many you sell would show which one earns the most"
+      }
     }
   },
   "trackWords": {

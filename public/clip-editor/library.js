@@ -93,7 +93,7 @@ function clipCard(m) {
             .filter(Boolean)
             .join(", "),
     r = m.best[0] || [0, Math.min(3, m.dur || 3)];
-  return `<li class="clip${lib.pick === m.id ? " on" : ""}" draggable="true" data-drag="${attr({ cmd: "item.add", args: m.kind === "video" ? { src: m.id, in: r[0], dur: r[1] - r[0] } : { src: m.id } })}"><button class="thumb" data-act="open" data-id="${m.id}" aria-label="${T("Open {1}", esc(fileName(m)))}"><canvas data-clip="${m.id}"></canvas>${m.dur ? `<span>${fmt(m.dur)}</span>` : ""}</button><div class="about"><b>${esc(fileName(m))}</b><small${m.lost || m.up?.no ? ' class="why"' : ` title="${facts}"`}>${facts}</small>${lib.grid ? "" : m.move ? `<canvas class="move" data-move="${m.id}"></canvas>` : ""}${m.lost && !m.of ? `<button class="tog" data-act="again" data-id="${m.id}">${T("Add it again")}</button>` : m.up?.no ? `<button class="tog" data-act="up-again">${T("Try again")}</button>` : starsOf(m)}</div>${m.lost ? "" : `<button class="ic" data-act="clip-add" data-id="${m.id}" aria-label="${T("Add {1} to the timeline", esc(fileName(m)))}">${I.plus}</button>`}<button class="ic" data-act="clip-menu" data-id="${m.id}" aria-label="${T("More for {1}", esc(fileName(m)))}">${I.more}</button></li>`;
+  return `<li class="clip${lib.pick === m.id ? " on" : ""}" draggable="true" data-drag="${attr({ cmd: "item.add", args: m.kind === "video" ? { src: m.id, in: r[0], dur: r[1] - r[0] } : { src: m.id } })}"><button class="thumb" data-act="open" data-id="${m.id}" aria-label="${T("Open {1}", esc(fileName(m)))}"><canvas data-clip="${m.id}"></canvas>${m.dur ? `<span>${fmt(m.dur)}</span>` : ""}</button><div class="about"><b>${esc(fileName(m))}</b><small${m.lost || m.up?.no ? ' class="why"' : ` title="${facts}"`}>${facts}</small>${m.ai ? `<small>${T("Made by AI")}</small>` : ""}${lib.grid ? "" : m.move ? `<canvas class="move" data-move="${m.id}"></canvas>` : ""}${m.lost && !m.of ? `<button class="tog" data-act="again" data-id="${m.id}">${T("Add it again")}</button>` : m.up?.no ? `<button class="tog" data-act="up-again">${T("Try again")}</button>` : starsOf(m)}</div>${m.lost ? "" : `<button class="ic" data-act="clip-add" data-id="${m.id}" aria-label="${T("Add {1} to the timeline", esc(fileName(m)))}">${I.plus}</button>`}<button class="ic" data-act="clip-menu" data-id="${m.id}" aria-label="${T("More for {1}", esc(fileName(m)))}">${I.more}</button></li>`;
 }
 panel({
   id: "clips",
@@ -288,6 +288,9 @@ act("clip-menu", (el) => {
     ...(m.kind === "audio"
       ? [["clip-music", m.music ? T("It isn't music") : T("It is music")]]
       : []),
+    ...(m.kind !== "audio" && !m.aiMarked
+      ? [["clip-ai", m.ai ? T("Remove the AI mark") : T("Mark as made by AI")]]
+      : []),
     ["clip-out", T("Take it out of the project")],
   ]
     .map(([a, n]) => `<button data-act="${a}" data-id="${m.id}"><span>${n}</span></button>`)
@@ -317,6 +320,10 @@ act("clip-music", (el) => {
   const m = src(el.dataset.id);
   m.music = !m.music;
   run("media.set", { src: m.id, set: { tags: m.tags } });
+});
+act("clip-ai", (el) => {
+  const m = src(el.dataset.id);
+  run("media.set", { src: m.id, set: { ai: !m.ai } });
 });
 act("clip-out", (el) => run("media.remove", { src: el.dataset.id }));
 function makeDialog() {

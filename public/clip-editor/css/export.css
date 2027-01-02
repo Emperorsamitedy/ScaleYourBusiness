@@ -353,6 +353,12 @@
   height: 42px;
   flex: none;
 }
+.exp-que > p {
+  flex: none;
+  margin: 0;
+  padding: 0 14px 8px;
+  max-width: 90ch;
+}
 .exp-que > ul {
   min-height: 0;
   padding-bottom: 6px;
@@ -528,13 +534,30 @@
     bottom: 0;
     background: var(--desk);
   }
+  /* The name, how far it is and the buttons each have a line; taking it out stands beside the name. */
   .exp-que li {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 6px 10px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    position: relative;
+    padding-block: 8px;
   }
-  .exp-run {
-    grid-column: 1/-1;
-    grid-row: 2;
+  .exp-que li:not(.working) .exp-id {
+    padding-right: 44px;
+  }
+  .exp-id b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .exp-do {
+    flex-wrap: wrap;
+  }
+  .exp-do > :not(.ic) {
+    white-space: nowrap;
+  }
+  .exp-do > .ic {
+    position: absolute;
+    right: 10px;
+    top: 6px;
   }
   .exp-que > header {
     height: auto;

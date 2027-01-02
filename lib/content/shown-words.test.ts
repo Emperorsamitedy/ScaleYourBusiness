@@ -33,6 +33,9 @@ describe("a stored item's title", () => {
     };
     expect(itemTitle(item, trFor("en", "content"))).toBe("The business itself");
     for (const l of OTHERS) expect(itemTitle(item, trFor(l, "content"))).not.toMatch(/business/);
+    const unnamed = { ...item, title: "the flagship" };
+    expect(itemTitle(unnamed, trFor("en", "content"))).toBe("Your main offer");
+    expect(itemTitle(unnamed, trFor("hu-HU", "content"))).toBe("A fő ajánlata");
   });
   it("keeps a title that isn't ScaleX's wrapping", () => {
     expect(of("Bread · fresh, daily")).toBe("Bread · fresh, daily");
@@ -56,6 +59,10 @@ describe("stored lines in the reader's language", () => {
       BRIEF_DISCLOSURE,
       mediaDisclosureLabel("post", "generated_image"),
       mediaDisclosureLabel("video", "generated_video"),
+      mediaDisclosureLabel("video", "edited_ai"),
+      mediaDisclosureLabel("post", "edited_ai"),
+      // What a video said before 2027-01-02: posts that went out with it are still read.
+      "AI-assisted edit of real footage. No AI-generated imagery.",
     ];
     for (const label of labels) {
       expect(disclosureWords(label, stored("en"))).toBe(label);
