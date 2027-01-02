@@ -5,11 +5,8 @@ import { createElement as h, type ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { NextIntlClientProvider } from "next-intl";
 import { describe, expect, it } from "vitest";
-import de from "../../messages/de-DE.json";
 import en from "../../messages/en.json";
-import fr from "../../messages/fr-FR.json";
 import hu from "../../messages/hu-HU.json";
-import ru from "../../messages/ru-RU.json";
 import type { Ready } from "../../lib/graphs/model";
 import { textWidth } from "../charts/useChartWidth";
 import { ArcsFigureView } from "./ArcsFigure";
@@ -20,7 +17,7 @@ import { PriceFigureView } from "./PriceFigure";
 import { StockFigureView } from "./StockFigure";
 import { TrackFigureView } from "./TrackFigure";
 
-const LOCALES = { en, "de-DE": de, "fr-FR": fr, "hu-HU": hu, "ru-RU": ru };
+const LOCALES = { en, "hu-HU": hu };
 const html = (figure: ReactElement, w: number, locale: keyof typeof LOCALES = "en") =>
   renderToStaticMarkup(
     h(
@@ -118,10 +115,10 @@ describe("when it runs out", () => {
     expect(mark.x - line).toBeGreaterThan(20);
   });
   it.each([816, 339])("the count is never crossed by the order line, at %i", (w) => {
-    for (const locale of ["en", "fr-FR"] as const) {
+    for (const locale of ["en", "hu-HU"] as const) {
       const words = wordsOf(html(h(StockFigureView, { m: stock }), w, locale));
       const count = words.find((t) => /^90 /.test(t.text))!;
-      const line = words.find((t) => /^(order|commander) /.test(t.text))!.x - 7;
+      const line = words.find((t) => /^(order|rendeljen) /.test(t.text))!.x - 7;
       expect(count.from > line || count.to < line).toBe(true);
       expect(count.to).toBeLessThanOrEqual(w);
     }
@@ -143,8 +140,8 @@ const arcs = {
 
 describe("bought together", () => {
   it.each([432, 500, 816])("keeps every order count inside and apart, at %i", (w) => {
-    const words = wordsOf(html(h(ArcsFigureView, { m: arcs }), w, "de-DE"));
-    const counts = words.filter((t) => /^(505|1\.427|715|2\.474)/.test(t.text));
+    const words = wordsOf(html(h(ArcsFigureView, { m: arcs }), w, "hu-HU"));
+    const counts = words.filter((t) => /^(505|1427|715|2474)/.test(t.text));
     expect(counts).toHaveLength(4);
     counts.forEach((t, i) => {
       expect(t.from).toBeGreaterThanOrEqual(0);
@@ -212,7 +209,7 @@ const price = {
 
 describe("the best price", () => {
   it("is named on its dot even where the words are long", () => {
-    const words = wordsOf(html(h(PriceFigureView, { m: price }), 339, "ru-RU"));
+    const words = wordsOf(html(h(PriceFigureView, { m: price }), 339, "hu-HU"));
     expect(words.some((t) => /^12\s100/.test(t.text))).toBe(true);
     for (const t of words) expect(t.to).toBeLessThanOrEqual(345);
   });

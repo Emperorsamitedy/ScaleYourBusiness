@@ -55,6 +55,17 @@ describe("chooseOffer", () => {
     expect(pick([])).toBeNull();
   });
 
+  it("never lets one picked as no longer sold hold back one in the owner's own words", () => {
+    const gone = { ...offer("gone", 5_000, 90), picked_off: true as const };
+    const words = { ...offer("words", 100, 10), sale: "unclear" as const };
+    expect(pick([gone, words], "words")?.[0]).toBe("words");
+    expect(pick([gone, words])?.[0]).toBe("words");
+    // One plainly on sale still comes before the unclear one.
+    expect(pick([gone, words, offer("sold", 6_000, 90)], "words")?.[0]).toBe("sold");
+    // With nothing in own words, a picked option moves nothing.
+    expect(pick([gone, offer("sold", 100, 10)])).toEqual(["gone", "earns_most"]);
+  });
+
   it("names the facts it rests on, and only those", () => {
     expect(offerEvidence(chooseOffer([offer("a", 100, 10)], null)!)).toEqual([
       "offers.a.name",

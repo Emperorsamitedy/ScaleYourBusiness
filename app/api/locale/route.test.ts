@@ -17,10 +17,10 @@ import { redeemLogin } from "../../../lib/auth/sign-in";
 import { CURRENCY_COOKIE, LANGUAGE_COOKIE } from "../../../lib/i18n/locales";
 import { bootstrapIntake } from "../../../lib/intake/service";
 
-// These hold the review gate itself. All six languages went live on
-// 2026-11-08 (the owner's override), so the gate is tested the way the
-// owner would use it: with LANGUAGES_IN_REVIEW sending them back.
-const IN_REVIEW = "es-ES,de-DE,fr-FR,hu-HU,ru-RU,zh-Hans";
+// These hold the review gate itself. Hungarian is live, so the gate is
+// tested the way the owner would use it: with LANGUAGES_IN_REVIEW sending
+// it back. The five parked languages are closed to everyone (locales.test).
+const IN_REVIEW = "hu-HU";
 beforeAll(() => {
   process.env.LANGUAGES_IN_REVIEW = IN_REVIEW;
 });
@@ -109,7 +109,7 @@ describe("PUT /api/locale — the person's own language", () => {
 
   it("refuses a language still in review to someone not on the allowlist (the gate)", async () => {
     signIn(null, null);
-    const anon = await ownPUT(put("/api/locale", { language: "de-DE" }));
+    const anon = await ownPUT(put("/api/locale", { language: "hu-HU" }));
     expect(anon.status).toBe(422);
     expect((await anon.json()).code).toBe("language");
     expect(anon.cookies.get(LANGUAGE_COOKIE)).toBeUndefined();
@@ -118,7 +118,7 @@ describe("PUT /api/locale — the person's own language", () => {
     signIn(biz.owner.token, biz.profile_id);
     process.env.LANGUAGE_REVIEW_ACCOUNTS =
       "someone-else@example.com, 00000000-0000-0000-0000-000000000000";
-    expect((await ownPUT(put("/api/locale", { language: "de-DE" }))).status).toBe(422);
+    expect((await ownPUT(put("/api/locale", { language: "hu-HU" }))).status).toBe(422);
     expect(await languageOf(biz.owner.user_id)).toBeNull();
   });
 
@@ -133,14 +133,18 @@ describe("PUT /api/locale — the person's own language", () => {
     const biz = await ownedBusiness();
     signIn(biz.owner.token, biz.profile_id);
     process.env.LANGUAGE_REVIEW_ACCOUNTS = ` ${biz.owner.email.toUpperCase()} `;
-    const res = await ownPUT(put("/api/locale", { language: "ru-RU" }));
+    const res = await ownPUT(put("/api/locale", { language: "hu-HU" }));
     expect(res.status).toBe(200);
-    expect(res.cookies.get(LANGUAGE_COOKIE)?.value).toBe("ru-RU");
-    expect(await languageOf(biz.owner.user_id)).toBe("ru-RU");
+    expect(res.cookies.get(LANGUAGE_COOKIE)?.value).toBe("hu-HU");
+    expect(await languageOf(biz.owner.user_id)).toBe("hu-HU");
 
     process.env.LANGUAGE_REVIEW_ACCOUNTS = biz.account_id;
-    expect((await ownPUT(put("/api/locale", { language: "zh-Hans" }))).status).toBe(200);
-    expect(await languageOf(biz.owner.user_id)).toBe("zh-Hans");
+    expect((await ownPUT(put("/api/locale", { language: "en" }))).status).toBe(200);
+    expect((await ownPUT(put("/api/locale", { language: "hu-HU" }))).status).toBe(200);
+    expect(await languageOf(biz.owner.user_id)).toBe("hu-HU");
+    // A parked language is refused to everyone, a named reviewer included.
+    expect((await ownPUT(put("/api/locale", { language: "zh-Hans" }))).status).toBe(422);
+    expect(await languageOf(biz.owner.user_id)).toBe("hu-HU");
     // The business's own language is not the person's: it stays as it was.
     expect(await profileLanguage(biz.profile_id)).toBe("en");
   });
@@ -209,14 +213,14 @@ describe("PUT /api/locale/business — the business's language and currency", ()
   it("sets the business's language for its customers, behind the same gate", async () => {
     const biz = await ownedBusiness();
     signIn(biz.owner.token, biz.profile_id);
-    expect((await businessPUT(put("/api/locale/business", { language: "fr-FR" }))).status).toBe(
+    expect((await businessPUT(put("/api/locale/business", { language: "hu-HU" }))).status).toBe(
       422,
     );
     process.env.LANGUAGE_REVIEW_ACCOUNTS = biz.owner.email;
-    expect((await businessPUT(put("/api/locale/business", { language: "fr-FR" }))).status).toBe(
+    expect((await businessPUT(put("/api/locale/business", { language: "hu-HU" }))).status).toBe(
       200,
     );
-    expect(await profileLanguage(biz.profile_id)).toBe("fr-FR");
+    expect(await profileLanguage(biz.profile_id)).toBe("hu-HU");
   });
 
   it("acts as the owner for an intake nobody owns yet, on that intake only", async () => {
@@ -237,8 +241,8 @@ describe("PUT /api/locale/business — the business's language and currency", ()
 
 describe("where the first step's choices land", () => {
   it("starts a new intake in the chosen language and currency", async () => {
-    const boot = await bootstrapIntake({ language: "de-DE", currency: "EUR" });
-    expect(await profileLanguage(boot.profile_id)).toBe("de-DE");
+    const boot = await bootstrapIntake({ language: "hu-HU", currency: "EUR" });
+    expect(await profileLanguage(boot.profile_id)).toBe("hu-HU");
     const a = await accountOf(boot.account_id);
     expect(a?.reporting_currency).toBe("EUR");
     expect(a?.reporting_currency_chosen_at).not.toBeNull();
@@ -253,15 +257,15 @@ describe("where the first step's choices land", () => {
 
   it("carries the language and currency on the sign-in link, into the account it creates", async () => {
     const email = mail("link");
-    const login = await requestLogin(email, null, null, { language: "es-ES", currency: "MXN" });
+    const login = await requestLogin(email, null, null, { language: "hu-HU", currency: "MXN" });
     const [row] = await db
       .select()
       .from(loginTokens)
       .where(eq(loginTokens.token_hash, hash(login.token)));
-    expect(row).toMatchObject({ language: "es-ES", currency: "MXN" });
+    expect(row).toMatchObject({ language: "hu-HU", currency: "MXN" });
     const session = await redeemLogin(login.token);
-    expect(session.language).toBe("es-ES");
-    expect(await languageOf(session.user_id)).toBe("es-ES");
+    expect(session.language).toBe("hu-HU");
+    expect(await languageOf(session.user_id)).toBe("hu-HU");
     const a = await accountOf(session.account_id);
     expect(a?.reporting_currency).toBe("MXN");
     expect(a?.reporting_currency_chosen_at).not.toBeNull();
@@ -274,7 +278,7 @@ describe("where the first step's choices land", () => {
     );
     expect(first.language).toBe("hu-HU");
     const second = await redeemLogin(
-      (await requestLogin(email, null, null, { language: "fr-FR", currency: "EUR" })).token,
+      (await requestLogin(email, null, null, { language: "hu-HU", currency: "EUR" })).token,
     );
     expect(second.language).toBe("hu-HU");
     // An existing account's currency is never changed by a sign-in.
@@ -306,14 +310,14 @@ describe("the language a request renders in", () => {
 
   it("shows a review language only to a signed-in reviewer — a hand-set cookie opens nothing", async () => {
     signIn(null, null);
-    jar.set(LANGUAGE_COOKIE, "de-DE");
+    jar.set(LANGUAGE_COOKIE, "hu-HU");
     expect(await requestLocale()).toBe("en");
     const biz = await ownedBusiness();
     signIn(biz.owner.token, biz.profile_id);
-    jar.set(LANGUAGE_COOKIE, "de-DE");
+    jar.set(LANGUAGE_COOKIE, "hu-HU");
     expect(await requestLocale()).toBe("en");
     process.env.LANGUAGE_REVIEW_ACCOUNTS = biz.account_id;
-    expect(await requestLocale()).toBe("de-DE");
+    expect(await requestLocale()).toBe("hu-HU");
   });
 
   it("offers the picker only what the gate opens, and says who may set the business's choices", async () => {
@@ -329,16 +333,8 @@ describe("the language a request renders in", () => {
     signIn(viewer.token, biz.profile_id);
     process.env.LANGUAGE_REVIEW_ACCOUNTS = biz.account_id;
     const ctx = await pickerContext();
-    expect(ctx.data.languages.map((l) => l.code)).toEqual([
-      "en",
-      "es-ES",
-      "de-DE",
-      "fr-FR",
-      "hu-HU",
-      "ru-RU",
-      "zh-Hans",
-    ]);
-    expect(ctx.data.languages.filter((l) => l.checking).length).toBe(6);
+    expect(ctx.data.languages.map((l) => l.code)).toEqual(["en", "hu-HU"]);
+    expect(ctx.data.languages.filter((l) => l.checking).length).toBe(1);
     expect(ctx.data.canSetBusiness).toBe(false);
     expect(ctx.business).toMatchObject({ language: "en", currency: "HUF", currency_chosen: false });
     // A default currency isn't a choice: the first step asks for one.

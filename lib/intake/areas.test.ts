@@ -260,6 +260,16 @@ describe("unmetDependencies reads the ConditionExpr, not per-question code", () 
     expect(unmetDependencies(expr, ctxOf({}))).toEqual(["identity.sells", "offers"]);
   });
 
+  it("never waits for what somebody's words are nearest to, only for the answer itself", () => {
+    const sold: ConditionExpr = {
+      op: "or",
+      terms: [sellsPhysical, { ...sellsPhysical, field: "identity.sells_nearest" }],
+    };
+    expect(unmetDependencies(sold, ctxOf({}))).toEqual(["identity.sells"]);
+    const words = answered([{ code: "other", label_raw: "my time" }]);
+    expect(unmetDependencies(sold, ctxOf({ "identity.sells": words }))).toEqual([]);
+  });
+
   it("a negated `unanswered` needs its field recorded", () => {
     const expr: ConditionExpr = { op: "not", term: { op: "unanswered", field: "goals.primary" } };
     expect(unmetDependencies(expr, ctxOf({}))).toEqual(["goals.primary"]);

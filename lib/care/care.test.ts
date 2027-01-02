@@ -111,7 +111,7 @@ async function seedRevenue(accountId: string, from: string, to: string, perDay: 
   await db.insert(metricObservations).values(rows).onConflictDoNothing();
 }
 
-async function newGoal(profileId: string, horizon: string | null = "6_months") {
+async function newGoal(profileId: string, horizon: unknown = "6_months") {
   const [g] = await db.insert(goals).values({ profile_id: profileId }).returning({ id: goals.id });
   if (horizon) {
     const { writeField } = await import("../profile/field-store");
@@ -121,7 +121,7 @@ async function newGoal(profileId: string, horizon: string | null = "6_months") {
     const at = isoDateTime(new Date().toISOString());
     await writeField(
       profileId,
-      createField<string>({
+      createField<unknown>({
         id: fieldId(`goals.${g!.id}.horizon`),
         value: horizon,
         status: "answered",
@@ -336,6 +336,22 @@ describe("P3-42 — measurable goals", () => {
     await expect(
       setGoalMeasure((await fresh()).profile_id, goalId, { metric: "orders", target_per_30d: 5 }),
     ).rejects.toBeInstanceOf(GoalMeasureError);
+  });
+
+  it("TEDI 187: takes the day from a timeframe in own words, or asks by those words", async () => {
+    const s = await fresh();
+    const plain = await newGoal(s.profile_id, { code: "other", label_raw: "18 months" });
+    const vague = await newGoal(s.profile_id, { code: "other", label_raw: "by Easter" });
+    const set = await setGoalMeasure(
+      s.profile_id,
+      plain,
+      { metric: "orders", target_per_30d: 50 },
+      new Date("2027-01-15T12:00:00Z"),
+    );
+    expect(set.measure.deadline).toBe("2028-07-15");
+    await expect(
+      setGoalMeasure(s.profile_id, vague, { metric: "orders", target_per_30d: 50 }, NOW),
+    ).rejects.toThrow("by Easter");
   });
 
   it("measures the baseline from the 28 days before, naming the series it came from", async () => {

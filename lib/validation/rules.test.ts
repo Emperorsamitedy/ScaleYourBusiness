@@ -19,10 +19,13 @@ import {
 import { createField } from "../core/field";
 import { fieldId } from "../core/ids";
 import { isoDateTime } from "../core/iso";
+import { nearestKey, nearestNote } from "../core/own-words";
+import type { NearestSays } from "../core/own-words";
 import { writeField } from "../profile/field-store";
 import { trFor } from "../i18n/server-tr";
 import { confirmedKeys, resolveFinding, runValidationForWrite } from "./engine";
 import { RULES, RULES_VERSION } from "./rules";
+import { findingWords } from "./words";
 
 const HUF = "HUF";
 const createdAccounts: string[] = [];
@@ -108,7 +111,7 @@ afterAll(async () => {
 describe("the rule set is declarative and versioned (P0-78/79)", () => {
   it("carries eleven rules and a version", () => {
     expect(RULES).toHaveLength(11);
-    expect(RULES_VERSION).toBe("1.3.0");
+    expect(RULES_VERSION).toBe("1.4.0");
     for (const rule of RULES) {
       expect(rule.triggers.length).toBeGreaterThan(0);
     }
@@ -383,5 +386,110 @@ describe("resolutions persist (P0-84)", () => {
     await resolveFinding(finding.id, "dismissed", "should not overwrite");
     const final = await latest(p, "stage_vs_revenue");
     expect((final?.resolution as { method: string }).method).toBe("owner_confirmed");
+  });
+});
+
+describe("answers in the owner's own words (TASKS-TEDI 185, 186)", () => {
+  const own = (label_raw: string) => ({ code: "other", label_raw });
+  const nearest = async (
+    pid: string,
+    key: string,
+    code: string,
+    says: NearestSays,
+    said: string,
+  ) => {
+    const at = isoDateTime(new Date().toISOString());
+    await writeField(
+      pid,
+      createField<unknown>({
+        id: fieldId(nearestKey(key)),
+        value: { code },
+        status: "inferred",
+        confidence: 0.5,
+        source: { kind: "inferred", derived_from: [fieldId(key)], method: "nearest option" },
+        observed_at: at,
+        recorded_at: at,
+        note: nearestNote(says, said),
+      }),
+    );
+  };
+
+  it("asks about the one person by their words when they plainly mean it, and not when loosely", async () => {
+    const words = "only my brother could, and he lives abroad";
+    const key = "service.key_person_dependency";
+    for (const says of ["same_kind", "loosely"] as const) {
+      const pid = await newProfile();
+      await w(pid, key, own(words));
+      await nearest(pid, key, "single_point_of_failure", says, words);
+      await w(pid, "operations.has_sops", false);
+      const found = await open(pid, "key_person_undocumented");
+      expect(found !== null).toBe(says === "same_kind");
+      if (found) {
+        expect((found.message as { en: string }).en).toContain(words);
+        expect(found.field_keys).toContain(nearestKey(key));
+      }
+    }
+  });
+
+  it("makes a month of a cost in own words, and says at least where one can't be read", async () => {
+    const pid = await newProfile();
+    const [a, b] = [crypto.randomUUID(), crypto.randomUUID()];
+    await w(pid, "revenue.monthly_revenue", money(1_000));
+    await w(pid, "revenue.trend", { code: "growing" });
+    await w(pid, `costs.${a}.amount`, money(600));
+    await w(pid, `costs.${a}.cadence`, own("every week"));
+    const first = await open(pid, "costs_exceed_revenue");
+    expect((first!.message as { en: string }).en).toContain("about 2");
+    const other = await newProfile();
+    await w(other, "revenue.monthly_revenue", money(1_000));
+    await w(other, "revenue.trend", { code: "growing" });
+    await w(other, `costs.${b}.amount`, money(10));
+    await w(other, `costs.${b}.cadence`, own("now and then"));
+    expect(await open(other, "costs_exceed_revenue")).toBeNull();
+    await w(other, `costs.${a}.amount`, money(2_000));
+    await w(other, `costs.${a}.cadence`, { code: "monthly" });
+    const second = await open(other, "costs_exceed_revenue");
+    expect((second!.message as { en: string }).en).toContain("at least");
+  });
+
+  it("quotes what the owner says now when a rule still fires, and keeps the finding when it is the same", async () => {
+    const pid = await newProfile();
+    const key = "service.key_person_dependency";
+    const say = async (said: string) => {
+      await w(pid, key, own(said));
+      await nearest(pid, key, "single_point_of_failure", "same_kind", said);
+    };
+    const first = "only me";
+    await w(pid, "operations.has_sops", false);
+    await say(first);
+    const before = (await open(pid, "key_person_undocumented"))!;
+    // Nothing it quotes changed: the first detection stays.
+    await runValidationForWrite(pid, "operations.has_sops");
+    expect((await open(pid, "key_person_undocumented"))!.id).toBe(before.id);
+    // As one write with both records in it: the rule runs once, after them.
+    const second = "nobody but me can run it";
+    await db
+      .update(validationFindings)
+      .set({ message: { en: `“${second}”`, args: { said: "words", words: second } } })
+      .where(eq(validationFindings.id, before.id));
+    await runValidationForWrite(pid, key);
+    const after = (await open(pid, "key_person_undocumented"))!;
+    expect(after.id).not.toBe(before.id);
+    expect((after.message as { en: string }).en).toContain(first);
+    const [closed] = await db
+      .select()
+      .from(validationFindings)
+      .where(eq(validationFindings.id, before.id));
+    expect(closed!.resolution).toMatchObject({ method: "auto_resolved" });
+  });
+
+  it("reads a finding stored before its words were kept, in another language", () => {
+    const tr = trFor("de-DE", "validationWords");
+    const before = findingWords("key_person_undocumented", { en: "x" }, tr, "de-DE");
+    expect(before).toContain("Person");
+    const args = { said: "words", words: "nur mein Bruder" };
+    expect(findingWords("key_person_undocumented", { en: "x", args }, tr, "de-DE")).toContain(
+      "nur mein Bruder",
+    );
   });
 });

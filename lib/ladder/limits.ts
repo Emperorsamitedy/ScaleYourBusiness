@@ -7,6 +7,8 @@
 //   · the stored caps say within — today's count and moved spend read from
 //     limit_actions, never from anything the caller sends
 //   · no standing rule forbids it or asks for the owner's approval
+//   · it carries none of the owner's own rules (13.5) for them to weigh: what
+//     code couldn't tell is theirs to tell
 // "needs_approval" leaves the proposal pending for the owner, as at station
 // 3; "refused" says why it won't run at all. A "within" is recorded in
 // limit_actions as it is granted, so the next action counts it.
@@ -17,6 +19,7 @@ import { limitActions } from "../../db/schema";
 import { utcOfZonedHour } from "../connectors/hourly";
 import { TIMEZONE_KEY, isValidZone } from "../hours/timezone";
 import { readCurrentField } from "../profile/field-store";
+import { rulesQuoted } from "../proposals/rules-to-weigh";
 import type { ActionFacts, CapsVerdict } from "./caps";
 import { capsOf, checkCaps, localClock } from "./caps";
 import { authorize } from "./ladder";
@@ -63,9 +66,17 @@ export async function withinLimits(args: {
   profileId: string;
   capability: string;
   facts: ActionFacts | null;
+  /** The proposal's own action: the rules it carries to weigh are read from it. */
+  action: unknown;
   now: Date;
-  proposalId?: string;
 }): Promise<LimitsVerdict> {
+  const weigh = rulesQuoted(args.action);
+  if (weigh !== null) {
+    return {
+      verdict: "needs_approval",
+      reasons: [`you set a rule I can't check for this one, so it waits for your yes: “${weigh}”`],
+    };
+  }
   // The v1 spec §10.3: the first three generated pieces always wait for the owner's yes.
   if (CONTENT_CAPABILITIES.has(args.capability) && (await firstThreePending(args.profileId))) {
     return {
