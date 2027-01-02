@@ -1,0 +1,88 @@
+signed out goes to http://app.localhost:3361/login?next=%2Fstudio%2Feditor%2F5d94a235-a879-41f0-9049-712041233f38 200
+   401 GET http://app.localhost:3361/api/nav undefined {"error":"no intake session"}
+   401 GET http://app.localhost:3361/api/nav undefined {"error":"no intake session"}
+signed in at http://app.localhost:3361/home
+   404 GET host:3361/studio/editor/5d94a235-a879-41f0-9049-712041233f38 undefined <!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><title>This video isn&#39;t here, ScaleX</title>
+<meta name="viewport" content="width=device-widt
+another id ok 404
+  content 1440 1440/1440 way in is there
+  content 390 390/390 way in is there
+content ok 
+opens from the filming list ok http://app.localhost:3361/studio/editor/fa0a8906-94a9-45c8-a4d9-bc6bb0826810
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"song","content_type":"audio/mpeg","bytes":96565,"bin":"Sound"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"two","content_type":"video/mp4","bytes":7976097,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"one","content_type":"video/mp4","bytes":11810401,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"photo","content_type":"image/jpeg","bytes":24062,"bin":"Pictures"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+clips in ok [["song","ec3060ff-015a-4ad1-920b-7069ea5a4964","ready",12,null,null,false,600,""],["photo","a064ea6c-7f02-4f00-8039-6c02e895149f","ready",0,1200,1200,true,null,""],["two","62fa6b25-bc48-47b9-9cc0-459a53f7c470","ready",5,1280,720,true,250,""],["one","0dd18b68-3d81-4715-b969-0888416e5d9e","ready",6,1080,1920,true,300,""]]
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"Camera 08:54","content_type":"video/webm","bytes":405866,"bin":"Recorded"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+a recording ok [["Camera 08:54","ready",5.266666666666667,1280,720,""]]
+edit ok saved version 3 length 5.4
+reload gives the same ok true
+history ok 
+export ok [["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound",[["The kiln opens on Friday 9x16 1080x1920.mp4",3837159]]]]
+   409 POST t:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/finish {"action":"grant","bytes":3837159,"content_type":"video/mp4","version":3} {"error":"Files go through ScaleX itself on this server.","direct":true}
+use in ScaleX ok [[{"item_id":"0f60a4f7-36a8-42b5-a07d-a776c364b927","href":"/content?item=0f60a4f7-36a8-42b5-a07d-a776c364b927&focus=ct-open"},""]]
+  again way back is there
+the post ok /content?item=0f60a4f7-36a8-42b5-a07d-a776c364b927&focus=ct-open
+  studio 1440  1440/1440 list is there
+  studio 390  390/390 list is there
+  studio 1440 hu-HU 1440/1440 list is there
+studio ok 
+   phone en 390/390 []
+      bright dots in the top quarter 680
+     clips []
+      bright dots in the top quarter 680
+     words []
+      bright dots in the top quarter 680
+     effects []
+      bright dots in the top quarter 680
+     sounds []
+     export 390/390 []
+   tablet en 820/820 []
+     set []
+     words []
+     export 820/820 []
+   phone hu-HU 390/390 []
+      bright dots in the top quarter 680
+     clips []
+      bright dots in the top quarter 680
+     words []
+      bright dots in the top quarter 680
+     effects []
+      bright dots in the top quarter 680
+     sounds []
+     export 390/390 []
+   tablet hu-HU 820/820 []
+     set []
+     words []
+     export 820/820 []
+phone and tablet ok 
+   clips ["SPAN.nm:Felfelé egy vonaltól","SPAN.nm:Lefelé egy vonaltól","SPAN.nm:Spirálban érkezik","SPAN.nm:A két fél összeér"]
+   set ["SPAN.nm:Felfelé egy vonaltól","SPAN.nm:Lefelé egy vonaltól","SPAN.nm:Spirálban érkezik","SPAN.nm:A két fél összeér"]
+   history []
+   effects []
+   joins []
+  console Canvas2D: Multiple readback operations using getImageData are faster with the willReadFrequently attribute set to true. See: https://html.spec.whatwg.org/multipage/canvas.html#concept-canvas-will-read-frequently
+   looks []
+   colour ["SPAN.:Színek forgatása"]
+   words []
+   stickers []
+   captions []
+   sounds []
+   mixer []
+   export []
+   text ["SPAN.nm:Felfelé egy vonaltól","SPAN.nm:Lefelé egy vonaltól","SPAN.nm:Elszámol a számig","SPAN.nm:Pörgő számjegyek","SPAN.nm:Spirálban érkezik","SPAN.nm:A két fél összeér"]
+hungarian, every panel ok 
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"late","content_type":"video/mp4","bytes":11810401,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+  half way [0.03468129490268789,"waiting"]
+  dialog beforeunload
+   409 POST st:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810/files {"action":"grant","name":"late","content_type":"video/mp4","bytes":11810401,"bin":"Shoot"} {"error":"Files go through ScaleX itself on this server.","direct":true}
+closed while sending ok was 4, now files, late ones, items without a file, items of it, state: [6,2,0,1,"saved"]
+two tabs without a line ok [["The kiln is open","Second tab"],[true]] then ["The kiln is open","First tab"]
+   409 PUT ocalhost:3361/api/clips/fa0a8906-94a9-45c8-a4d9-bc6bb0826810 {"version":5,"doc":{"tracks":[{"id":"k9","name":"Words 2","kind":"text","h":26},{"h":26,"id":"t1","kind":"text","name":" {"error":"Somebody saved this project after you opened it. Nothing was overwritten: reload to see the newer one.","version":6,"updated_at":"2027-01-02 08:59:01.
+another device saved ok conflict
+the graphics chip goes while editing ok bright before 1757, lost true, bright after 1757, [false,8]
+  console export Error: The graphics chip stopped while the file was made. Nothing is lost: start it again
+the graphics chip goes while a file is made ok [["failed","The graphics chip stopped while the file was made. Nothing is lost: start it again"]] then [["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound",[8152258]]]
+forty clips ok {"was":40,"len":20,"at":19.999,"ticks":842,"worst":97,"lost":false}
