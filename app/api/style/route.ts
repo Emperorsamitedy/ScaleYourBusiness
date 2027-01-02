@@ -30,7 +30,7 @@ import {
 import { savedFiles, uploadMode } from "../../../lib/uploads/files";
 import { uploadType } from "../../../lib/uploads/kinds";
 
-export const maxDuration = 60;
+export const maxDuration = 120;
 
 /** Asked in the interview already (8.2c and the brand's tone): shown here, not asked again. */
 const ALREADY_SAID = ["marketing.brand.desired_feeling", "presence.brand_tone"] as const;

@@ -43,6 +43,7 @@ import { createProposal } from "../proposals/service";
 import { POTTERY_HOOKS } from "./brief-fixture";
 import { briefForItem, briefInputOf } from "./brief-links";
 import { disclosureLabel, mediaDisclosureLabel } from "./disclosure";
+import { readVideoComment, stampVideo } from "./generate/label";
 import { ffmpegAvailable, makeTestClip } from "./edit";
 import {
   MAX_CLIP_BYTES,
@@ -62,7 +63,13 @@ import {
 import { filmSheetOf, filmSheets } from "./film";
 import { buildPrompt } from "./generation";
 import { memoryMediaStore } from "./media";
-import { mediaOf, placeMedia, supersededByFootage } from "./media-item";
+import {
+  hasFootageFor,
+  mediaOf,
+  placeMedia,
+  recordMediaLabel,
+  supersededByFootage,
+} from "./media-item";
 import { publishPlan } from "./publishing";
 
 const run = promisify(execFile);
@@ -657,6 +664,51 @@ describe.skipIf(!ffmpegAvailable())("P3-52 — end to end through the cutting ro
     expect(sweep.ran.find((x) => x.render_id === r.id)).toBeUndefined();
   }, 120_000);
 
+  it("says so when AI made a clip: by the clip's own mark, or because the person said it", async () => {
+    const b = await business();
+    const store = memoryMediaStore();
+    const plain = path.join(TMP, "silent-clip.mp4");
+    const marked = path.join(TMP, "marked-clip.mp4");
+    await makeTestClip(plain, 3);
+    await stampVideo(plain, marked, mediaDisclosureLabel("video", "generated_video"));
+    const cut = async (file: string, hasAi?: unknown) => {
+      const sl = await b.shotList();
+      await storeClipDirect({
+        profileId: b.profile_id,
+        itemId: sl.id,
+        name: "IMG_1.mp4",
+        contentType: "video/mp4",
+        body: new Uint8Array(await fs.readFile(file)),
+        store,
+      });
+      const r = await requestRender({
+        profileId: b.profile_id,
+        itemId: sl.id,
+        userId: b.user_id,
+        caption: "Soup.",
+        hasAi,
+      });
+      const out = await runRender(r.id, { store, limitLlm: limitsLlm });
+      expect(out.status).toBe("rendered");
+      const [video] = await db
+        .select()
+        .from(contentItems)
+        .where(eq(contentItems.id, out.item_id as string));
+      const file2 = path.join(TMP, "says.mp4");
+      await fs.writeFile(file2, store.read(video!.media_path as string)!);
+      return {
+        label: video!.disclosure,
+        inFile: await readVideoComment(file2),
+        flagged: mediaOf(video!.provenance)?.is_ai_generated,
+      };
+    };
+    const withAi = mediaDisclosureLabel("video", "edited_ai");
+    expect(await cut(marked)).toEqual({ label: withAi, inFile: withAi, flagged: true });
+    expect(await cut(plain, true)).toEqual({ label: withAi, inFile: withAi, flagged: true });
+    const without = disclosureLabel("video");
+    expect(await cut(plain, "yes")).toEqual({ label: without, inFile: without, flagged: false });
+  }, 120_000);
+
   it("the place, phone, date and owner in a clip reach neither the video, the records nor the log", async () => {
     const b = await business();
     const sl = await b.shotList();
@@ -743,7 +795,10 @@ describe.skipIf(!ffmpegAvailable())("P3-52 — end to end through the cutting ro
 });
 
 describe("Session K — real footage wins", () => {
-  it("an approved generated version is never published once footage for it exists", async () => {
+  it.each([
+    ["footage for it exists", false],
+    ["their own video for it exists, with an AI-made part", true],
+  ])("an approved generated version is never published once %s", async (_, ai) => {
     const b = await business();
     const sl = await b.shotList();
     const store = memoryMediaStore();
@@ -790,6 +845,7 @@ describe("Session K — real footage wins", () => {
         kind: "footage",
         render_id: crypto.randomUUID(),
         clips: 1,
+        ai,
         metrics: { duration_ms: 1, bytes: 13, output_s: 3, segments: 1 },
       },
       caption: "Soup season, filmed.",
@@ -799,6 +855,7 @@ describe("Session K — real footage wins", () => {
     expect(footage.created).toBe(true); // the approved one is left as it is
     expect(await supersededByFootage(generated.item)).toBe(true);
     expect(await supersededByFootage(footage.item)).toBe(false);
+    expect(await hasFootageFor(b.profile_id, sl.id)).toBe(true);
 
     const [pp] = await db
       .select()
@@ -808,6 +865,28 @@ describe("Session K — real footage wins", () => {
     expect(routed).toEqual({
       unroutable: "your own footage for this replaced the generated version, so it isn't published",
     });
+
+    // A newer one of their own never stops one of their own that is approved.
+    await recordMediaLabel(footage.item, new Date());
+    await db
+      .update(contentItems)
+      .set({ status: "queued" })
+      .where(eq(contentItems.id, footage.item.id));
+    const newer = await placeMedia({
+      target: sl,
+      file: mp4,
+      source: {
+        kind: "footage",
+        render_id: crypto.randomUUID(),
+        clips: 1,
+        ai: false,
+        metrics: { duration_ms: 1, bytes: 13, output_s: 3, segments: 1 },
+      },
+      store,
+      limitLlm: limitsLlm,
+    });
+    expect(newer.created).toBe(true);
+    expect(await supersededByFootage(footage.item)).toBe(false);
   });
 
   it("footage replaces generated media IN PLACE on a draft, and the label stops saying generated", async () => {
@@ -843,6 +922,7 @@ describe("Session K — real footage wins", () => {
         kind: "footage",
         render_id: crypto.randomUUID(),
         clips: 1,
+        ai: false,
         metrics: { duration_ms: 1, bytes: 13, output_s: 3, segments: 1 },
       },
       store,

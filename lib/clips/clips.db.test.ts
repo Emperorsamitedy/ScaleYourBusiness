@@ -581,7 +581,15 @@ describe("a file in the library", () => {
     const p = await project();
     const f = await readyFile(store, p, { facts: { ai: true } });
     await setFile({ ...at(p), fileId: f.id, set: { ai: false } });
-    expect((await listFiles(p.id))[0]!.ai).toBe(true);
+    expect((await listFiles(p.id))[0]).toMatchObject({ ai: true, ai_marked: true });
+    // Said by the person, it can be taken back.
+    const own = await readyFile(store, p);
+    const said = async (ai: boolean) => {
+      await setFile({ ...at(p), fileId: own.id, set: { ai } });
+      return (await listFiles(p.id, [own.id]))[0];
+    };
+    expect(await said(true)).toMatchObject({ ai: true, ai_marked: false });
+    expect(await said(false)).toMatchObject({ ai: false, ai_marked: false });
   });
 
   it("counts as used inside letters too: for whose it is, for taking it out and for what is kept", async () => {

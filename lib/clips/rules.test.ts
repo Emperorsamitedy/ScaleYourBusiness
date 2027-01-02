@@ -1,9 +1,12 @@
 // The limits, the types, and the pure half of reading: sizes, turns, notes.
 
-import { readFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import nextConfig from "../../next.config";
-import { exifTurn, pictureFacts, saysMachineMade, withoutNotes } from "./picture";
+import { fileSaysMachineMade, saysMachineMade } from "./machine-made";
+import { exifTurn, pictureFacts, withoutNotes } from "./picture";
 import { copySize, planVideo } from "./read";
 import {
   CLIP_LIMITS,
@@ -224,6 +227,33 @@ describe("what a photo says about itself", () => {
     const mark = "http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia";
     expect(saysMachineMade(jpeg([0xe1, Buffer.from(mark)], [0xc0, frame]))).toBe(true);
     expect(saysMachineMade(photo)).toBe(false);
+    // Our own label in a clip ScaleX made or finished; "edited" alone says nothing of who made the clips.
+    expect(saysMachineMade(Buffer.from("x AI-generated video. Not real footage. y"))).toBe(true);
+    expect(saysMachineMade(Buffer.from("x Edited with AI assistance. y"))).toBe(false);
+  });
+
+  it("whether a machine made it, wherever in a large file it says so", async () => {
+    const MB = 1024 * 1024;
+    const dir = mkdtempSync(path.join(os.tmpdir(), "mark-test-"));
+    const file = path.join(dir, "large.mp4");
+    const mark = Buffer.from("trainedAlgorithmicMedia");
+    try {
+      const says = async (at: number | null) => {
+        const bytes = Buffer.alloc(13 * MB, 7);
+        if (at !== null) mark.copy(bytes, at);
+        writeFileSync(file, bytes);
+        return fileSaysMachineMade(file);
+      };
+      expect(await says(null)).toBe(false);
+      // At both ends, in the middle, and across the border of two pieces.
+      for (const at of [0, 4 * MB - 9, 6 * MB, 8 * MB - 9, 13 * MB - mark.length]) {
+        expect(await says(at), String(at)).toBe(true);
+      }
+      writeFileSync(file, "");
+      expect(await fileSaysMachineMade(file)).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 

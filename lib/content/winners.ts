@@ -265,7 +265,8 @@ export async function videoVerdicts(profileId: string): Promise<VideoVerdict[]> 
         [WINNER_RULE.early_age_days, false],
       ] as const) {
         const figures = figuresAt(snaps.get(v.post_id), v.published_at, a, platform);
-        if (!figures) continue;
+        // The rule is about how far a video travelled: without that figure there is no call to show.
+        if (!figures || figures.audience === null) continue;
         const baseline = earlier
           .map((e): VideoFigures | null => {
             const f = figuresAt(snaps.get(e.post_id), e.published_at, a, platform);

@@ -23,8 +23,9 @@
 
 import { and, desc, eq, inArray, ne, sql } from "drizzle-orm";
 import { db } from "../../db";
-import { contentItems } from "../../db/schema";
+import { contentItems, labellingRecords } from "../../db/schema";
 import { logSafeError } from "../core/log-safe";
+import { recordLabelling } from "../growth/library";
 import type { LimitLlm } from "../proposals/hard-limits";
 import { briefForItem } from "./brief-links";
 import type { MediaOrigin } from "./disclosure";
@@ -43,6 +44,8 @@ export type MediaSource =
       kind: "footage";
       render_id: string;
       clips: number;
+      /** A clip in it was made by AI: its own mark says so, or the person did. */
+      ai: boolean;
       metrics: { duration_ms: number; bytes: number; output_s: number; segments: number };
     }
   | {
@@ -78,8 +81,8 @@ export interface MediaProvenance {
 }
 
 export function originOf(source: MediaSource): MediaOrigin {
-  if (source.kind === "edited") return source.ai ? "generated_video" : "footage";
-  return source.kind === "footage" ? "footage" : `generated_${source.media}`;
+  if (source.kind === "generated") return `generated_${source.media}`;
+  return source.ai ? "edited_ai" : "footage";
 }
 
 /** The media record on an item's provenance, or null. */
@@ -91,6 +94,10 @@ export function mediaOf(provenance: unknown): MediaProvenance | null {
     ? (r as MediaProvenance)
     : null;
 }
+
+/** Made by AI as a whole. A business's own video with an AI-made part in it is still its own. */
+const isGenerated = (provenance: unknown): boolean =>
+  mediaOf(provenance)?.origin.startsWith("generated_") === true;
 
 /** Which items can take footage or generated media, and why the rest can't. */
 export function mediaTargetRefusal(item: {
@@ -105,7 +112,7 @@ export function mediaTargetRefusal(item: {
       : "only a shot list, or a post that needs a picture or a video, takes media";
   }
   if (item.status === "drafted") return null;
-  if (item.status === "queued" && mediaOf(item.provenance)?.is_ai_generated === true) return null;
+  if (item.status === "queued" && isGenerated(item.provenance)) return null;
   return item.status === "queued"
     ? "it's already approved to go out as it is"
     : `it is ${item.status}: its media can't change now`;
@@ -299,6 +306,33 @@ export async function placeMedia(args: PlaceArgs): Promise<Placed> {
 }
 
 /**
+ * A video with something made by AI in it has its label on record, once for
+ * each video: without it the database lets nobody approve the item.
+ */
+export async function recordMediaLabel(item: ContentItemRow, at: Date): Promise<void> {
+  const media = mediaOf(item.provenance);
+  if (!media?.is_ai_generated || !item.media_path) return;
+  const [has] = await db
+    .select({ id: labellingRecords.id })
+    .from(labellingRecords)
+    .where(
+      and(
+        eq(labellingRecords.content_item_id, item.id),
+        eq(labellingRecords.media_url, item.media_path),
+      ),
+    );
+  if (has) return;
+  await recordLabelling({
+    profileId: item.profile_id,
+    mediaUrl: item.media_path,
+    label: media.label,
+    media: "video",
+    contentItemId: item.id,
+    at,
+  });
+}
+
+/**
  * Real footage wins: true when this item's media was generated and footage
  * for the same source now sits on another live item. publishPlan refuses
  * such an item, so an approved generated version never goes out once the
@@ -310,7 +344,7 @@ export async function supersededByFootage(item: {
   provenance: unknown;
 }): Promise<boolean> {
   const media = mediaOf(item.provenance);
-  if (!media?.is_ai_generated) return false;
+  if (!media || !isGenerated(item.provenance)) return false;
   const [other] = await db
     .select({ id: contentItems.id })
     .from(contentItems)
@@ -320,7 +354,7 @@ export async function supersededByFootage(item: {
         ne(contentItems.id, item.id),
         inArray(contentItems.status, ["drafted", "queued", "publishing", "published"]),
         sql`${contentItems.provenance}->'media'->>'source_item_id' = ${media.source_item_id}`,
-        sql`${contentItems.provenance}->'media'->>'origin' = 'footage'`,
+        sql`${contentItems.provenance}->'media'->>'origin' in ('footage', 'edited_ai')`,
       ),
     )
     .limit(1);
@@ -337,7 +371,7 @@ export async function hasFootageFor(profileId: string, sourceItemId: string): Pr
         eq(contentItems.profile_id, profileId),
         inArray(contentItems.status, ["drafted", "queued", "publishing", "published"]),
         sql`${contentItems.provenance}->'media'->>'source_item_id' = ${sourceItemId}`,
-        sql`${contentItems.provenance}->'media'->>'origin' = 'footage'`,
+        sql`${contentItems.provenance}->'media'->>'origin' in ('footage', 'edited_ai')`,
       ),
     )
     .limit(1);

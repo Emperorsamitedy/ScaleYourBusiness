@@ -18,16 +18,15 @@ import {
   clipRemovals,
   clipVersions,
   contentItems,
-  labellingRecords,
 } from "../../db/schema";
 import { mediaDisclosureLabel } from "../content/disclosure";
 import { ffmpegAvailable } from "../content/edit";
 import type { MediaSource } from "../content/media-item";
-import { mediaOf, mediaTargetRefusal, originOf, placeMedia } from "../content/media-item";
-import { ContentError, listChannels, videoChannelOf } from "../content/plan";
-import { recordLabelling } from "../growth/library";
+import { mediaTargetRefusal, originOf, placeMedia, recordMediaLabel } from "../content/media-item";
+import { ContentError, videoPlace } from "../content/plan";
 import { logSafeError } from "../core/log-safe";
-import type { LimitLlm } from "../proposals/hard-limits";
+import type { HardLimit, LimitLlm } from "../proposals/hard-limits";
+import { ensureHardLimits } from "../proposals/hard-limits";
 import { approveProposal, createProposal, recordExecution } from "../proposals/service";
 import type { ClipErrorCode } from "./error";
 import { ClipError, UnreadableFile } from "./error";
@@ -273,6 +272,22 @@ async function targetOf(project: ProjectRow): Promise<ContentItemRow | null> {
   return item;
 }
 
+/** What the owner ruled out. Rules that can't be read keep nobody from saving: posting reads them again. */
+async function limitsOf(profileId: string, limitLlm?: LimitLlm): Promise<HardLimit[]> {
+  try {
+    return (await ensureHardLimits(profileId, limitLlm)).limits;
+  } catch (error) {
+    console.error(
+      JSON.stringify({
+        event: "clip_finish_limits_unread",
+        profile_id: profileId,
+        ...logSafeError(error),
+      }),
+    );
+    return [];
+  }
+}
+
 /**
  * A draft for a video nobody had planned. Every item comes from an approved
  * proposal: this one is the person's own press of "Use in ScaleX", recorded as
@@ -283,9 +298,10 @@ async function newDraft(
   userId: string,
   label: string,
   now: Date,
+  limitLlm?: LimitLlm,
 ): Promise<ContentItemRow> {
   const title = project.title || "Video";
-  const channel = videoChannelOf(await listChannels(project.profile_id));
+  const place = await videoPlace(project.profile_id, await limitsOf(project.profile_id, limitLlm));
   const proposal = await createProposal({
     profile_id: project.profile_id,
     module: "content",
@@ -331,15 +347,13 @@ async function newDraft(
         profile_id: project.profile_id,
         proposal_id: proposal.id,
         kind: "video",
-        channel_label: channel?.label ?? "video",
+        channel_label: place?.label ?? "video",
         scheduled_for: null,
         title,
         body: `${title}\n\n${label}`,
         disclosure: label,
         provenance: {
-          ...(channel
-            ? { item: { channel_id: channel.channel_id, channel_label: channel.label } }
-            : {}),
+          ...(place ? { item: { channel_id: place.channel_id, channel_label: place.label } } : {}),
           clip_project_id: project.id,
         },
       })
@@ -391,30 +405,6 @@ async function leftBy(
     )
     .limit(1);
   return { placed: placed ?? null, draft: draft ?? null };
-}
-
-/** A video with something made by AI in it has its label on record, once for each video. */
-async function recordLabel(item: ContentItemRow, at: Date): Promise<void> {
-  const media = mediaOf(item.provenance);
-  if (!media?.is_ai_generated || !item.media_path) return;
-  const [has] = await db
-    .select({ id: labellingRecords.id })
-    .from(labellingRecords)
-    .where(
-      and(
-        eq(labellingRecords.content_item_id, item.id),
-        eq(labellingRecords.media_url, item.media_path),
-      ),
-    );
-  if (has) return;
-  await recordLabelling({
-    profileId: item.profile_id,
-    mediaUrl: item.media_path,
-    label: media.label,
-    media: "video",
-    contentItemId: item.id,
-    at,
-  });
 }
 
 /** The finish is done and says where; its upload goes. */
@@ -493,7 +483,7 @@ export async function confirmFinish(args: {
     const left = await leftBy(project, row);
     if (left.placed) {
       const { item, isNew } = left.placed;
-      await recordLabel(item, now);
+      await recordMediaLabel(item, now);
       await markPlaced(project, row, item.id, { url: row.url, isNew });
       await args.store.del(row.url ?? row.pathname).catch(() => undefined);
       return placedAt(item.id);
@@ -534,7 +524,7 @@ export async function confirmFinish(args: {
     const target = await targetOf(await projectOf(args.profileId, project.id));
     const draft = target
       ? null
-      : (left.draft ?? (await newDraft(project, args.userId, label, now)));
+      : (left.draft ?? (await newDraft(project, args.userId, label, now, args.limitLlm)));
     let item: ContentItemRow;
     try {
       const placed = await placeMedia({
@@ -559,7 +549,7 @@ export async function confirmFinish(args: {
       throw error;
     }
 
-    await recordLabel(item, now);
+    await recordMediaLabel(item, now);
     await markPlaced(project, row, item.id, { url: landed.url, isNew: !target });
     // The post has its own copy: this one goes now, and the queue has it if the store is away.
     await args.store.del(landed.url).catch(() => undefined);

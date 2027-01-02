@@ -68,7 +68,7 @@ The code lives in `lib/execution/providers/tiktok.ts` (the provider),
 | --- | --- |
 | `POST /v2/post/publish/video/init/`, Bearer, JSON, scope `video.publish`, 6 requests a minute | true |
 | `post_info`: `privacy_level` (required, one of creator_info's options), `title` (≤ 2200 UTF-16 units), `disable_duet`, `disable_stitch`, `disable_comment`, `video_cover_timestamp_ms`, `brand_content_toggle`, `brand_organic_toggle`, `is_aigc` | true |
-| `is_aigc`: "Set to true if the video is AI generated content" — TikTok labels it as AI-generated | true. SYB sets it from the item's own provenance (`media.is_ai_generated`): true for generated clips, false for edited real footage, whose caption still ends with "AI-assisted edit of real footage" (rule 17) |
+| `is_aigc`: "Set to true if the video is AI generated content" — TikTok labels it as AI-generated | true. SYB sets it from the item's own provenance (`media.is_ai_generated`): true for a generated clip and for a video with a clip or picture in it that AI made, whose caption ends with "Edited with AI assistance. Some of it was made by AI."; false for any other edited video, whose caption ends with "Edited with AI assistance." (rule 17) |
 | `source_info.source`: `FILE_UPLOAD` (with `video_size`, `chunk_size`, `total_chunk_count`) or `PULL_FROM_URL` (with `video_url`) | true |
 | `PULL_FROM_URL` only from a domain or URL prefix verified in the developer portal | true — SYB's renders sit in Vercel Blob storage, a domain SYB can't verify, so SYB uses FILE_UPLOAD only (a build gate refuses PULL_FROM_URL) |
 | Answer: `publish_id`, and `upload_url` for FILE_UPLOAD, valid one hour | true |
