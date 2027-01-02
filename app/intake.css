@@ -418,13 +418,6 @@ button.ix-tile:disabled {
 .ix-notice .ix-link {
   color: var(--desk-ink);
 }
-/* what an answer in their own words is closest to, under it or above the next question */
-.ix-notice .ix-note {
-  color: inherit;
-}
-.ix-near .ix-offer {
-  margin: 4px 0 8px;
-}
 
 /* ── the two columns ── */
 

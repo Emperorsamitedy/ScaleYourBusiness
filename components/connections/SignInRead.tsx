@@ -1,8 +1,7 @@
 "use client";
 
 // "Sync now" for a platform the owner signed in to (Google Ads, TikTok Ads,
-// Google Business Profile, and Instagram, Facebook and TikTok through the
-// posting service), and how it went (TASKS-TEDI 159, 191). The read itself
+// Google Business Profile), and how it went (TASKS-TEDI 159). The read itself
 // is /api/connections/read; a read cut off or already under way goes on there,
 // and is said to.
 
@@ -16,13 +15,7 @@ export function SignInRead({
   onRead,
   children,
 }: {
-  provider:
-    | "google_ads"
-    | "tiktok_ads"
-    | "google_business_reviews"
-    | "instagram_service"
-    | "facebook_service"
-    | "tiktok_service";
+  provider: "google_ads" | "tiktok_ads" | "google_business_reviews";
   /** Not offered now: it stopped, or something else is being asked. */
   quiet: boolean;
   /** The card is read again: when it was last read, and what went wrong. */

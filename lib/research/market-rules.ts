@@ -8,7 +8,7 @@
 
 import { borrowedIndex, findBorrowings, overlapWords } from "../content/overlap";
 import { HANDLE, LINK, TREND_RULES } from "../content/trend-rules";
-import { ALL_LOCALES } from "../i18n/locales";
+import { LOCALES } from "../i18n/locales";
 import { AISLES, aisleOf } from "./market-aisles";
 
 export const MARKET_KINDS = ["format", "topic", "hook", "moment"] as const;
@@ -456,7 +456,7 @@ export function dayStands(day: string, text: string): boolean {
   const d = date.getUTCDate();
   const low = text.toLowerCase();
   if (low.includes(`${date.getUTCMonth() + 1}月${d}日`)) return true;
-  for (const locale of ALL_LOCALES) {
+  for (const locale of LOCALES) {
     for (const month of ["long", "short"] as const) {
       const parts = new Intl.DateTimeFormat(locale, { month, day: "numeric", timeZone: "UTC" });
       const word = parts
@@ -496,7 +496,7 @@ export function aboutCountry(country: string, text: string, urls: readonly strin
   const own = `.${country === "GB" ? "uk" : country.toLowerCase()}`;
   if (urls.some((u) => hostOf(u)?.endsWith(own))) return true;
   const low = text.toLowerCase();
-  return ALL_LOCALES.some((l) => {
+  return LOCALES.some((l) => {
     const name = new Intl.DisplayNames([l], { type: "region", fallback: "none" }).of(country);
     return name !== undefined && low.includes(name.toLowerCase());
   });

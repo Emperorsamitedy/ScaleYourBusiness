@@ -72,37 +72,6 @@ export const decidesNext = (field: string): boolean => DECIDING.has(field);
 export const ofOwnThings = (spec: { vocabulary_id?: string }): boolean =>
   /^__\w+__$/.test(spec.vocabulary_id ?? "");
 
-/** Pure: whether what own words are nearest to is kept beside them: the bank says so (rule 4). */
-export const takesNearest = (
-  spec: Pick<InputSpec, "type" | "vocabulary_id" | "nearest">,
-): boolean => spec.nearest === true && takesOwnWords(spec) && !ofOwnThings(spec);
-
-/**
- * Pure: whether a choice has to be one of its options, a yes or no aside. Words
- * can't answer it, so what they come closest to is named for the owner to pick
- * from, and is kept nowhere.
- */
-export const takesOptionsAlone = (spec: Pick<InputSpec, "type" | "vocabulary_id">): boolean =>
-  (spec.type === "single_select" || spec.type === "multi_select") && !takesOwnWords(spec);
-
-/** Every field whose own words keep a nearest, a row's as "offers.*.lifecycle". */
-const NEAREST_AT = new Set<string>();
-{
-  const { questions, entity_schemas } = bank as unknown as {
-    questions: readonly { writes_to: string; input: InputSpec }[];
-    entity_schemas: Record<string, { fields: readonly { key: string; input: InputSpec }[] }>;
-  };
-  for (const { writes_to, input } of questions) {
-    if (takesNearest(input)) NEAREST_AT.add(writes_to);
-    for (const f of entity_schemas[input.entity_schema ?? ""]?.fields ?? []) {
-      if (takesNearest(f.input)) NEAREST_AT.add(`${writes_to.split(".")[0]}.*.${f.key}`);
-    }
-  }
-}
-/** Pure: the same by a fact's own key, for a reader with no question at hand. */
-export const takesNearestAt = (key: string): boolean =>
-  NEAREST_AT.has(key.replace(/\.[0-9a-f-]{36}\./, ".*."));
-
 /** Pure: whether this choice can hold words of the person's own. A yes or no can't. */
 export function takesOwnWords(spec: Pick<InputSpec, "type" | "vocabulary_id">): boolean {
   return (
