@@ -41,10 +41,11 @@ import { TikTokAdsSection } from "./TikTokAdsSection";
 import type { InstagramLoginView } from "./InstagramLoginSection";
 import { InstagramLoginSection } from "./InstagramLoginSection";
 import {
-  OwnSignInNote,
   OwnWay,
+  PostingInstead,
   PostingLeftover,
   PostingServiceSection,
+  insteadPlace,
 } from "./PostingServiceSection";
 import type { PostingPlatform, PostingReturn } from "./posting";
 import {
@@ -73,6 +74,7 @@ import {
   useSteps,
 } from "./ConnectSteps";
 import { FilePick } from "./FilePick";
+import { offersMore } from "./given";
 import type { GoogleDataFailed } from "./GoogleData";
 import { GoogleData, googleDataCardIn, isGoogleDataCard } from "./GoogleData";
 import type { OneButtonResult } from "../../lib/connectors/oauth/platforms";
@@ -976,12 +978,12 @@ function bringIntoSight(id: string): void {
 }
 
 /** What a row just opened for: the link that was pressed goes, so the keyboard goes on from there. */
-function goOnFrom(selector: string): void {
+function goOnFrom(selector: string, block: "nearest" | "start" = "nearest"): void {
   requestAnimationFrame(() => {
     const at = document.querySelector<HTMLElement>(selector);
     if (at === null) return;
     if (at.tabIndex < 0) at.tabIndex = -1;
-    at.scrollIntoView({ block: "nearest" });
+    at.scrollIntoView({ block });
     at.focus({ preventScroll: true });
   });
 }
@@ -1092,6 +1094,17 @@ export function ConnectionsScreen() {
               tiktok: holds("tiktok_publish"),
             },
           });
+    // Back from a sign-in that was to take the place of the business's own: it is said under that one.
+    const back = goTo.card === null ? null : WRITE_CARDS[goTo.card].row;
+    if (
+      isPostingPlatform(back) &&
+      goTo.card === SERVICE_ID[back] &&
+      offersMore(posting?.cards.find((p) => p.platform === back) ?? null)
+    ) {
+      setGoTo(null);
+      goOnFrom(`#${insteadPlace(back)}`, "start");
+      return;
+    }
     if (card !== null && !cardDrawn(card)) return;
     setGoTo(null);
     if (card !== null) {
@@ -1548,7 +1561,8 @@ export function ConnectionsScreen() {
   const unplaced =
     posted !== null &&
     posted.kind === "error" &&
-    !rows.some((r) => posted.platform !== null && r.card === SERVICE_ID[posted.platform])
+    !rows.some((r) => posted.platform !== null && r.card === SERVICE_ID[posted.platform]) &&
+    (posted.platform === null || !offersMore(service(posted.platform)))
       ? t(`posting.${postingReasonKey(posted.reason, posted.platform)}`, {
           platform: posted.platform === null ? "" : POSTING_NAME[posted.platform],
         })
@@ -1749,7 +1763,18 @@ export function ConnectionsScreen() {
             </fieldset>
           </div>
         )}
-        {service(r.id)?.route === "own" && <OwnSignInNote card={service(r.id) as PostingCard} />}
+        {offersMore(service(r.id)) && (
+          <fieldset className="role-lock" disabled={consentWhy !== null}>
+            <PostingInstead
+              card={service(r.id) as PostingCard}
+              came={posted !== null && posted.platform === r.id ? posted : null}
+              onFirst={(platform) => {
+                openRow(platform);
+                goOnFrom(`#${insteadPlace(platform)}`, "start");
+              }}
+            />
+          </fieldset>
+        )}
         {service(r.id)?.route === "own" && (
           // The service still holds a sign-in the business no longer posts through.
           <fieldset className="role-lock" disabled={consentWhy !== null}>
@@ -1817,7 +1842,9 @@ export function ConnectionsScreen() {
             onGive={() => {
               openRow(r.id);
               // The rest of a sign-in through the posting service has a form of its own.
-              if ((give !== null || r.given === "part") && r.card !== null) {
+              if (isPostingPlatform(r.id) && offersMore(service(r.id))) {
+                goOnFrom(`#${insteadPlace(r.id)}`, "start");
+              } else if ((give !== null || r.given === "part") && r.card !== null) {
                 setGoTo({ row: null, card: r.card, form: true, bring: "card" });
               } else {
                 goOnFrom(`#cn-row-${r.id} .cn-more`);

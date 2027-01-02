@@ -594,6 +594,31 @@ describe("how much access a row has (TASKS-TEDI 145)", () => {
     expect(at({ ...lessGiven, more: null })).toBeNull();
   });
 
+  it("the business's own sign-in is not the highest access where the service's would give more (TASKS-TEDI 191)", () => {
+    const instead = { areas: ["comments", "messaging"], consent: [], now: "posts", first: null };
+    const at = (platform: "instagram" | "facebook", over: Partial<PostingCard>, by: string) =>
+      access(platform, {
+        writes: [write(by)],
+        over: {
+          ...(by === "instagram_publish"
+            ? ({ instagram: signedIn } as Partial<ListInput>)
+            : { metaHasInstagram: true }),
+          posting: [card(platform, { route: "own", ...over })],
+        },
+      });
+    for (const [platform, by] of [
+      ["instagram", "instagram_publish"],
+      ["instagram", "meta_publish"],
+      ["facebook", "meta_publish"],
+    ] as const) {
+      const offer = { instead } as Partial<PostingCard>;
+      expect(at(platform, offer, by), `${platform} ${by}`).toBe("part");
+      // Closed to this business, or nothing more there: as it was.
+      expect(at(platform, { instead: null }, by), `${platform} ${by}`).toBe("all");
+      expect(at(platform, {}, by), `${platform} ${by}`).toBe("all");
+    }
+  });
+
   it("a row says comments and messages are read only where they are, or will be", () => {
     const gives = (over: Partial<PostingCard>) =>
       row(list({ posting: [card("instagram", over)] }), "instagram").gives;

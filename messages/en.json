@@ -5358,6 +5358,8 @@
         "word": "The word didn't match. Type it as shown, then press the button again.",
         "already_connected": "{platform} is connected already. To use another account, disconnect this one first.",
         "own_sign_in": "Your own sign-in already posts to {platform}. There is nothing more to do.",
+        "cant_tell": "ScaleX couldn't confirm that this is the same account, so nothing changed. Sign in with the account your posts go to now.",
+        "posting_now": "A post is going out right now, so nothing changed. Try again a little later.",
         "start_again": "That sign-in ran out or was used already. Start again and stay in the same window.",
         "foreign": "That sign-in was started by another person or for another business. Start again from here.",
         "not_finished": {
@@ -5402,7 +5404,16 @@
       "stillWorks": "What was connected before still works.",
       "mayHaveStopped": "Until you sign in again with everything on, posting may not work.",
       "leftOut": "Not everything was given. To give the rest, press “{button}”.",
-      "ownOnly": "ScaleX reads comments and messages on {platform} only when you sign in through {service}. Disconnect your own sign-in first.",
+      "instead": {
+        "does": {
+          "posts": "The sign-in you have now only posts. The new one also reads your results, comments and messages.",
+          "results": "The sign-in you have now posts and reads your results. The new one also reads {what, select, comments {comments} other {comments and messages}}."
+        },
+        "ends": "The old one ends once you have signed in. Approved posts then go out through the new one.",
+        "older": "Posts already on your Page can then only be deleted on Facebook.",
+        "first": "{platform} uses this sign-in too. Give more access there first, then here.",
+        "open": "Open {platform}"
+      },
       "part": {
         "posts": "posts",
         "figures": "figures",
