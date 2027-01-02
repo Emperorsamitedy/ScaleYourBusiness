@@ -35,7 +35,6 @@ import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
 import { postsContext } from "../../../lib/content/context";
-import { ownPostsCard } from "../../../lib/content/own-posts";
 import { marketSummary } from "../../../lib/research/market";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
@@ -219,17 +218,6 @@ export async function GET(): Promise<NextResponse> {
           }),
         );
         return null;
-      }),
-      // TASKS-TEDI 189: the posts the owner made by hand. A read that fails must not take the rest with it.
-      own_posts: await ownPostsCard(profileId).catch((error: unknown) => {
-        console.error(
-          JSON.stringify({
-            event: "own_posts_card_failed",
-            account_id: access.account_id,
-            ...logSafeError(error),
-          }),
-        );
-        return [];
       }),
       media: {
         upload_mode: mode,

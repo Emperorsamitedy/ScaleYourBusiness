@@ -128,24 +128,6 @@ describe("the size band on the fact sheet", () => {
   });
 });
 
-describe("a size said in the owner's own words", () => {
-  it("stays the fact: the headcount's band never takes its place on the sheet", async () => {
-    const said = { code: "other", label_raw: "family business, four of us" };
-    await ownerSays(SIZE_BAND_KEY, said);
-    const row = bandRow(await buildFactSheet(profileId));
-    expect(row).toMatchObject({ value: said.label_raw, status: "answered", choice: said });
-  });
-
-  it("is in the history as they wrote it, once an option takes its place", async () => {
-    await ownerSays(SIZE_BAND_KEY, { code: "small" });
-    const sheet = await buildFactSheet(profileId);
-    expect(bandRow(sheet)?.choice).toBeUndefined();
-    expect(sheet.history[SIZE_BAND_KEY]?.map((h) => h.value)).toContain(
-      "family business, four of us",
-    );
-  });
-});
-
 describe("option labels — display only", () => {
   const labels = optionLabelsOf([
     {

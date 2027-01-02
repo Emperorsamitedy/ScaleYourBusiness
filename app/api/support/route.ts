@@ -9,12 +9,7 @@
 //                                             publish | retire | resolve_ticket |
 //                                             erase_conversation | erase_ticket |
 //                                             cluster_faq | draft_reply | save_reply |
-//                                             approve_reply | send_reply | decline_reply |
-//                                             hide_comment | show_comment | open_set_aside |
-//                                             not_there | erase_person
-//
-// TASKS-TEDI 190: comments and messages from Instagram, Facebook and TikTok
-// are tickets here too. Their answer takes the same two actions.
+//                                             approve_reply | send_reply | decline_reply
 //
 // P4-10: approve_reply and send_reply are the ONLY path by which a reply
 // reaches a customer — one call site of sendApprovedReply, after the
@@ -38,7 +33,6 @@ import { type NextRequest, NextResponse } from "next/server";
 import {
   ContactError,
   eraseConversation,
-  erasePerson,
   eraseTicket,
   isSuppressed,
 } from "../../../lib/crm/contacts";
@@ -77,7 +71,7 @@ import {
   senderNote,
   ticketEmailFacts,
 } from "../../../lib/support/email-tickets";
-import { commentDisclosure, replyDisclosure } from "../../../lib/support-desk/disclosure";
+import { replyDisclosure } from "../../../lib/support-desk/disclosure";
 import { draftReply } from "../../../lib/support-desk/draft";
 import {
   ReplyError,
@@ -88,28 +82,6 @@ import {
   saveReplyText,
   sendApprovedReply,
 } from "../../../lib/support-desk/replies";
-import {
-  ANSWER_MAX,
-  COMMENT_ANSWER_MAX,
-  MAYBE_ANSWERED,
-  THREAD_GONE,
-  threadProblem,
-  waitsOnly,
-} from "../../../lib/support-desk/social-rules";
-import {
-  answerNotThere,
-  setCommentHidden,
-  stillOnItsWay,
-} from "../../../lib/support-desk/social-send";
-import { lastIn } from "../../../lib/support-desk/social-thread";
-import {
-  openSetAside,
-  readThread,
-  setAsideLines,
-  socialFacts,
-} from "../../../lib/support-desk/social-view";
-import { holdWords } from "../../../lib/execution/outlook";
-import { trFor } from "../../../lib/i18n/server-tr";
 import { settingsForProfile } from "../../../lib/support/settings";
 import { widgetSnippet } from "../../../lib/support/snippet";
 import { TicketError, listTickets, resolveTicket } from "../../../lib/support/tickets";
@@ -127,51 +99,6 @@ import {
   outcomeNoteWords,
   supportErrorWords,
 } from "../../../lib/support-desk/words";
-
-/** An answer is sent, and looked for, while the owner waits. */
-export const maxDuration = 120;
-
-/** One comment thread or conversation as the owner reads it, and what stands in the way of an answer. */
-async function socialDetail(
-  profileId: string,
-  threadId: string,
-  tr: Tr,
-  locale: AppLocale,
-): Promise<Record<string, unknown> | null> {
-  const now = new Date();
-  const view = await readThread(profileId, threadId, now);
-  if (!view) return null;
-  const { thread, state } = view;
-  const settings = await ensureSupportSettings(profileId);
-  const customer = await businessCustomerLocale(profileId);
-  const held = view.hold !== null && !waitsOnly(view.hold) ? view.hold : null;
-  const facts = (await socialFacts(profileId, [thread.id])).get(thread.id);
-  return {
-    ...facts,
-    last_in_id: lastIn(view.lines)?.id ?? null,
-    last_in_at: lastIn(view.lines)?.sent_at ?? null,
-    max: state.kind === "comment" ? COMMENT_ANSWER_MAX : ANSWER_MAX[state.platform],
-    disclosure:
-      state.kind === "comment"
-        ? commentDisclosure(customer)
-        : replyDisclosure(settings.business_name, customer),
-    // Held like a post: nothing is approved here, so the words are copied instead.
-    held: held === null ? null : holdWords(held, trFor(locale, "outlookWords"), locale, "reply"),
-    problem: outcomeNoteWords(threadProblem(state, view.area, now), tr, locale),
-    lines: view.lines.map((m) => ({
-      id: m.id,
-      direction: m.direction,
-      from: m.person_name ?? m.person_handle,
-      words: m.words,
-      has_attachment: m.has_attachment,
-      by_scalex: m.by_scalex,
-      edited: m.edited_at !== null,
-      hidden: m.hidden_at !== null,
-      deleted: m.deleted_at !== null,
-      at: m.sent_at,
-    })),
-  };
-}
 
 async function resolveProfile(): Promise<string | null> {
   // The one door (lib/auth/access): a signed cookie, and an owned business only for its own account.
@@ -209,12 +136,8 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
       if (!ticket) return NextResponse.json({ error: tr("error.noTicket") }, { status: 404 });
       const thread = await emailThread(ticket.id);
       const target = await replyTarget(ticket);
-      const social = ticket.social_thread_id
-        ? await socialDetail(profileId, ticket.social_thread_id, tr, locale)
-        : null;
       return NextResponse.json({
         reachable: target !== null,
-        social,
         replies: (await repliesFor(profileId, ticket.id)).map((r) => ({
           id: r.id,
           status: r.status,
@@ -224,7 +147,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
           approved_at: r.approved_at,
           sent_at: r.sent_at,
           outcome_note: outcomeNoteWords(r.outcome_note, tr, locale),
-          seen_id: r.seen_message_id,
           created_at: r.created_at,
         })),
         emails: thread.map((m) => ({
@@ -262,10 +184,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     const domain = supportInboundDomain();
     // Who each ticket is from, whether anyone can reply, and when they last wrote.
     const facts = await ticketEmailFacts(profileId);
-    const posted = await socialFacts(
-      profileId,
-      tickets.flatMap((t) => t.social_thread_id ?? []),
-    );
     const contactIds = tickets.map((t) => t.contact_id).filter((id): id is string => id !== null);
     const people = new Map(
       (contactIds.length > 0
@@ -278,28 +196,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
     );
     const shaped = [];
     for (const t of tickets) {
-      const social = t.social_thread_id ? posted.get(t.social_thread_id) : undefined;
-      if (social) {
-        shaped.push({
-          id: t.id,
-          conversation_id: null,
-          contact_id: null,
-          channel: t.channel,
-          reason: t.reason,
-          summary: t.summary,
-          status: t.status,
-          answer: t.answer,
-          created_at: social.waiting_since ?? social.last_reply_at ?? t.created_at,
-          suppressed_address: false,
-          from: social.from,
-          has_address: true,
-          sender_note: null,
-          waiting_since: social.waiting_since,
-          last_reply_at: social.last_reply_at,
-          social,
-        });
-        continue;
-      }
       const f = facts.get(t.id);
       const person = t.contact_id ? people.get(t.contact_id) : undefined;
       const address = person?.email ?? f?.from_address ?? null;
@@ -330,7 +226,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         // A ticket with no email side waits from when it was handed over.
         waiting_since: f ? f.unanswered_since : t.created_at,
         last_reply_at: f?.last_outbound_at ?? null,
-        social: null,
       });
     }
     return NextResponse.json({
@@ -366,8 +261,6 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
         ),
       })),
       tickets: shaped,
-      // Comments and messages nobody has to answer, until the owner opens one.
-      set_aside: await setAsideLines(profileId),
       conversations,
     });
   } catch (error) {
@@ -395,11 +288,6 @@ const SUPPORT_ROLE: Record<string, RoleAction> = {
   approve_reply: "support.answer",
   send_reply: "support.answer",
   decline_reply: "support.answer",
-  hide_comment: "support.answer",
-  show_comment: "support.answer",
-  open_set_aside: "support.answer",
-  not_there: "support.answer",
-  erase_person: "erasure.run",
 };
 
 /** The actions POST takes, as its refusal names them. */
@@ -422,11 +310,6 @@ const SUPPORT_ACTIONS = [
   "approve_reply",
   "send_reply",
   "decline_reply",
-  "hide_comment",
-  "show_comment",
-  "open_set_aside",
-  "not_there",
-  "erase_person",
 ] as const;
 
 export async function POST(request: NextRequest): Promise<NextResponse> {
@@ -464,9 +347,6 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       answer?: unknown;
       question?: unknown;
       conversation_id?: unknown;
-      message_id?: unknown;
-      thread_id?: unknown;
-      seen?: unknown;
     };
     const denied = requireRole(session, SUPPORT_ROLE[String(body.action)] ?? "support.settings");
     if (denied) return denied;
@@ -602,47 +482,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
             replyId: body.reply_id,
             userId: session.user_id,
             body: body.body,
-            // A comment or a message: the newest line that was on the screen.
-            seen: typeof body.seen === "string" ? body.seen : null,
           });
         }
         const sent = await sendApprovedReply({ profileId, replyId: body.reply_id });
         return NextResponse.json({ ...sent, note: outcomeNoteWords(sent.note, tr, locale) });
-      }
-      case "hide_comment":
-      case "show_comment": {
-        // The press that confirmed it, with the comment on the screen, is the yes.
-        if (typeof body.message_id !== "string") return required("message_id");
-        const end = await setCommentHidden({
-          profileId,
-          messageId: body.message_id,
-          userId: session.user_id,
-          hidden: body.action === "hide_comment",
-        });
-        return NextResponse.json({ ...end, note: outcomeNoteWords(end.note, tr, locale) });
-      }
-      case "open_set_aside": {
-        if (typeof body.thread_id !== "string") return required("thread_id");
-        const ticketId = await openSetAside(profileId, body.thread_id);
-        if (ticketId === null) throw new ReplyError(THREAD_GONE, 404);
-        return NextResponse.json({ ticket_id: ticketId });
-      }
-      case "not_there": {
-        // The owner looked in the app and the answer isn't there: it counts as not sent.
-        if (typeof body.reply_id !== "string") return required("reply_id");
-        const { reply_id } = body;
-        if (!(await answerNotThere(profileId, reply_id))) {
-          // Pressed within the first minute: it may still be on its way, so it stays as it is.
-          if (await stillOnItsWay(profileId, reply_id)) throw new ReplyError(MAYBE_ANSWERED, 409);
-          throw new ReplyError("no such reply", 404);
-        }
-        return NextResponse.json({ status: "failed" });
-      }
-      case "erase_person": {
-        // GDPR erasure of everything one person wrote there (rule 22). Irreversible.
-        if (typeof body.message_id !== "string") return required("message_id");
-        await erasePerson(session.account_id, profileId, body.message_id);
-        return NextResponse.json({ erased: true });
       }
       case "cluster_faq": {
         const outcome = await clusterQuestions(profileId, session.account_id);
