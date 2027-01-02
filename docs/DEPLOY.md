@@ -43,7 +43,10 @@ The sections below hold the detail.
    the new domain: Stripe's webhook (`/api/stripe/webhook`), Meta's
    `META_OAUTH_REDIRECT_URI`, the Google, Microsoft and Apple sign-in
    redirects. Only for the ones you switch on.
-7. **Deploy.** Redeploy `main` from Vercel. Then walk section 4's checks
+7. **Count the server parts** before a release that adds a route or a time
+   limit: GitHub → Actions → Server parts → Run workflow. Vercel's free plan
+   refuses a deployment with more than 12 (it did on 2 January 2027).
+8. **Deploy.** Redeploy `main` from Vercel. Then walk section 4's checks
    in a private window. Set `OPS_KEY` to any long string and open
    `/ops?key=<OPS_KEY>` to see which keys are still missing.
 

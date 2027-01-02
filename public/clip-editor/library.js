@@ -89,6 +89,7 @@ function clipCard(m) {
                     ? ""
                     : T("no sound"),
             timesUsed(m) ? T("used {1}x", timesUsed(m)) : "",
+            m.ai ? T("made by AI") : "",
           ]
             .filter(Boolean)
             .join(", "),
@@ -288,6 +289,9 @@ act("clip-menu", (el) => {
     ...(m.kind === "audio"
       ? [["clip-music", m.music ? T("It isn't music") : T("It is music")]]
       : []),
+    ...(m.kind !== "audio" && !m.aiMarked
+      ? [["clip-ai", m.ai ? T("AI didn't make it") : T("AI made it")]]
+      : []),
     ["clip-out", T("Take it out of the project")],
   ]
     .map(([a, n]) => `<button data-act="${a}" data-id="${m.id}"><span>${n}</span></button>`)
@@ -317,6 +321,10 @@ act("clip-music", (el) => {
   const m = src(el.dataset.id);
   m.music = !m.music;
   run("media.set", { src: m.id, set: { tags: m.tags } });
+});
+act("clip-ai", (el) => {
+  const m = src(el.dataset.id);
+  run("media.set", { src: m.id, set: { ai: !m.ai } });
 });
 act("clip-out", (el) => run("media.remove", { src: el.dataset.id }));
 function makeDialog() {

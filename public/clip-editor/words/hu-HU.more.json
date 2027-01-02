@@ -314,5 +314,9 @@
   "{left}\nseconds to go": "{left}\nmásodperc van hátra",
   "“\nWrite what a real\ncustomer told you.\nTheir first name": "„\nÍrja le, mit mondott\negy valódi vásárló.\nA keresztneve",
   "“In their own words,\none short line.”": "„A saját szavaikkal,\negy rövid sorban.”",
-  "✓ What it does\n✓ Who it's for\n✓ What it costs": "✓ Mit tud ez\n✓ Kinek jó ez\n✓ Mennyibe kerül"
+  "✓ What it does\n✓ Who it's for\n✓ What it costs": "✓ Mit tud ez\n✓ Kinek jó ez\n✓ Mennyibe kerül",
+  "made by AI": "MI készítette",
+  "AI made it": "MI készítette",
+  "AI didn't make it": "Nem MI készítette",
+  "Did AI make one of your clips? Say so in Clips, under its three dots, and the post will say it too": "MI készítette valamelyik klipjét? Jelölje a Klipek között, a klip három pontja alatt, és a bejegyzés is jelezni fogja"
 }

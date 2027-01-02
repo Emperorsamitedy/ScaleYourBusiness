@@ -133,8 +133,8 @@ export const WORDS_OVER = 48;
  * on one right-aligned line ("€38.00 → €41.40"); sentences stack, each side
  * named, so the two can't run together.
  */
-export function readsAsWords(line: { before: string; after: string }): boolean {
-  return line.before.length + line.after.length > WORDS_OVER;
+export function readsAsWords(line: { before: string; after: string; words?: true }): boolean {
+  return line.words === true || line.before.length + line.after.length > WORDS_OVER;
 }
 
 /** Past this many characters a summary is a paragraph, not a title. */

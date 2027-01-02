@@ -21,7 +21,7 @@ import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
 import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
-import { listChannels, videoChannelOf } from "./plan";
+import { videoPlace } from "./plan";
 import { ContentError } from "./plan";
 import { marketingGoals } from "./jobs";
 import { offerEvidence as keysOf, offerWhy } from "./offer-choice";
@@ -93,9 +93,14 @@ export async function proposeShotList(
   const offerName = choice.offer.name ?? "the flagship";
   const offerEvidence = keysOf(choice);
 
-  const videoChannel = videoChannelOf(await listChannels(profileId));
+  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
+  const videoChannel = await videoPlace(profileId, limits);
   const channelLabel = videoChannel?.label ?? "your strongest video channel";
-  const channelEvidence = videoChannel ? [`channels.${videoChannel.channel_id}.platform`] : [];
+  const channelEvidence = !videoChannel
+    ? []
+    : videoChannel.account
+      ? videoChannel.evidence
+      : [`channels.${videoChannel.channel_id}.platform`];
   const summary = `A shot list for ${offerName}: 7 shots, filmed by you, cut for ${channelLabel}`;
   const waiting = await waitingShotList(
     profileId,
@@ -158,7 +163,6 @@ export async function proposeShotList(
     },
   ];
 
-  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
   const verdict = checkHardLimits(
     limits,
     "content_publishing",

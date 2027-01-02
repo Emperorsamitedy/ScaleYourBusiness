@@ -1,0 +1,1 @@
+ALTER TABLE "footage_renders" ADD COLUMN "has_ai" boolean DEFAULT false NOT NULL;
