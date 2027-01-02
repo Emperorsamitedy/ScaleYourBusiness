@@ -1,0 +1,41 @@
+   401 GET http://app.localhost:3361/api/nav {"error":"no intake session"}
+   401 GET http://app.localhost:3361/api/nav {"error":"no intake session"}
+sign in ok http://app.localhost:3361/home
+proposals-en-1280 ok 1280/1280  unfolds: Show 12 more
+plan-en-1280 ok 1280/1280  unfolds: Show 12 more
+home-en-1280 ok 1280/1280  unfolds: Show 12 more
+   409 POST http://app.localhost:3361/api/content {"error":"a content calendar is already waiting in your queue: approve or decline that one first","waiting_proposal_id":"bff3b0c4-6d58-4ebe-bc15-adfcf222a627"}
+content-en-1280 ok 1280/1280 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100 links: Open the plan -> /proposals/bff3b0c4-6d58-4ebe-bc15-adfcf222a627
+proposals-en-375 ok 375/375  unfolds: Show 12 more
+plan-en-375 ok 375/375  unfolds: Show 12 more
+home-en-375 ok 375/375  unfolds: Show 12 more
+   409 POST http://app.localhost:3361/api/content {"error":"a content calendar is already waiting in your queue: approve or decline that one first","waiting_proposal_id":"bff3b0c4-6d58-4ebe-bc15-adfcf222a627"}
+content-en-375 ok 375/375 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100 links: Open the plan -> /proposals/bff3b0c4-6d58-4ebe-bc15-adfcf222a627
+proposals-hu-1280 ok 1280/1280  unfolds: További 12 megjelenítése
+plan-hu-1280 ok 1280/1280  unfolds: További 12 megjelenítése
+home-hu-1280 ok 1280/1280  unfolds: További 12 megjelenítése
+   409 POST http://app.localhost:3361/api/content {"error":"a content calendar is already waiting in your queue: approve or decline that one first","waiting_proposal_id":"bff3b0c4-6d58-4ebe-bc15-adfcf222a627"}
+content-hu-1280 ok 1280/1280 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100 links: Terv megnyitása -> /proposals/bff3b0c4-6d58-4ebe-bc15-adfcf222a627
+proposals-hu-375 ok 375/375  unfolds: További 12 megjelenítése
+plan-hu-375 ok 375/375  unfolds: További 12 megjelenítése
+home-hu-375 ok 375/375  unfolds: További 12 megjelenítése
+   409 POST http://app.localhost:3361/api/content {"error":"a content calendar is already waiting in your queue: approve or decline that one first","waiting_proposal_id":"bff3b0c4-6d58-4ebe-bc15-adfcf222a627"}
+content-hu-375 ok 375/375 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100 links: Terv megnyitása -> /proposals/bff3b0c4-6d58-4ebe-bc15-adfcf222a627
+filming list 9d6ed762-8373-46ab-95b6-980924384171
+clip onto the list ok 
+cut-en-1280 ok 1280/1280 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100
+cut-en-375 ok 375/375 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100
+cut-hu-1280 ok 1280/1280 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100
+cut-hu-375 ok 375/375 : Grow online revenue to €50,000 a month | : Reach 750 orders a month | : Get website visits to 50,000 a month | : Cut breakage refunds to under 1 in 100
+   409 POST st:3361/api/clips/00a5e7c1-565e-4d52-87df-c7526f19599e/files {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/00a5e7c1-565e-4d52-87df-c7526f19599e/files {"error":"Files go through ScaleX itself on this server.","direct":true}
+   409 POST st:3361/api/clips/00a5e7c1-565e-4d52-87df-c7526f19599e/files {"error":"Files go through ScaleX itself on this server.","direct":true}
+editor: clips in ok http://app.localhost:3361/studio/editor/00a5e7c1-565e-4d52-87df-c7526f19599e [["song",false,false,"audio"],["photo",false,false,"image"],["two",false,false,"video"]]
+  menu true
+editor-en-1280 ok menu: Open it | Change its name | Move it to a folder | AI didn't make it | Take it out of the project kept: [["video",true],["audio",false],["image",false]] [[["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound"]],"Queue\n1 ready\nClear\n\nDid AI make one of your clips? Say so in Clips, under its three dots, and the post will say it too\n\nThe kiln opens on Friday 9x16 360x640\nReel, 360 by 640, 2.0 s\n113 KB, made in 3 s. The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound\nUse in ScaleX\nWatch\nSave","1280/1280"] CUT 1280/1280 113 KB, made in 3 s. The sound is packed
+  menu true
+editor-en-375 ok menu: Open it | Change its name | Move it to a folder | AI didn't make it | Take it out of the project kept: [["video",true],["audio",false],["image",false]] [[["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound"]],"Queue\n1 ready\nClear\n\nDid AI make one of your clips? Say so in Clips, under its three dots, and the post will say it too\n\nThe kiln opens on Friday 9x16 360x640\nReel, 360 by 640, 2.0 s\n113 KB, made in 3 s. The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound\nUse in ScaleX\nWatch\nSave","375/375"] CUT 375/375 The kiln opens on Friday 9x16 360x640 | Reel, 360 by 640, 2.0 s | 113 KB, made in 3 s. The sound is packed
+  menu true
+editor-hu-1280 ok menu: Megnyitás | Átnevezés | Áthelyezés mappába | Nem MI készítette | Törlés a projektből kept: [["video",true],["audio",false],["image",false]] [[["done","","A hang Opus formátumban készült, mert ez a böngésző nem tud AAC-be tömöríteni. Néhány app az ilyen fájlt hang nélkül játssza le"]],"Várólista\n1 kész\nÜrítés\n\nMI készítette valamelyik klipjét? Jelölje a Klipek között, a klip három pontja alatt, és a bejegyzés is jelezni fogja\n\nThe kiln opens on Friday 9x16 360x640\nReel, 360 × 640, 2,0 s\n113 KB, ennyi idő alatt: 3 s. A hang Opus formátumban készült, mert ez a böngésző nem tud AAC-be tömöríteni. Néhány app az ilyen fájlt hang nélkül játssza le\nHasználat a ScaleX-ben\nMegnézés\nMentés","1280/1280"] CUT 1280/1280 113 KB, ennyi idő alatt: 3 s. A hang Opu
+  menu true
+editor-hu-375 ok menu: Megnyitás | Átnevezés | Áthelyezés mappába | Nem MI készítette | Törlés a projektből kept: [["video",true],["audio",false],["image",false]] [[["done","","A hang Opus formátumban készült, mert ez a böngésző nem tud AAC-be tömöríteni. Néhány app az ilyen fájlt hang nélkül játssza le"]],"Várólista\n1 kész\nÜrítés\n\nMI készítette valamelyik klipjét? Jelölje a Klipek között, a klip három pontja alatt, és a bejegyzés is jelezni fogja\n\nThe kiln opens on Friday 9x16 360x640\nReel, 360 × 640, 2,0 s\n113 KB, ennyi idő alatt: 3 s. A hang Opus formátumban készült, mert ez a böngésző nem tud AAC-be tömöríteni. Néhány app az ilyen fájlt hang nélkül játssza le\nHasználat a ScaleX-ben\nMegnézés\nMentés","375/375"] CUT 375/375 113 KB, ennyi idő alatt: 3 s. A hang Opu
