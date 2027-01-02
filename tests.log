@@ -1,0 +1,245 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+ ✓ lib/chat/chat.test.ts (38 tests) 9394ms
+     ✓ an ask gets a grounded answer, both turns land on the thread with intents  1014ms
+     ✓ gets answers to questions  502ms
+     ✓ the system prompt goes out as one block with a cache breakpoint, byte-identical across turns  693ms
+     ✓ Lex knows ScaleX: the guide rides in front, the same for every turn, and the owner's screen goes with the question  925ms
+     ✓ L-5: the asker's language rides beside it, and the cached system is the same in every language  1044ms
+     ✓ asks the same question again, in full, and shows the words as the owner's  388ms
+     ✓ comes with a few sourced rules; any other question goes out as it was asked  383ms
+stderr | lib/assistant/showing.test.ts > when it doesn't go through > an error after the yes was recorded is never read as nothing done
+{"event":"lex_press_failed","account_id":"acc","change_id":"row-1","error_name":"Error","error_message":"the connection dropped"}
+
+ ✓ lib/assistant/showing.test.ts (78 tests) 208ms
+ ✓ lib/assistant/changes.test.ts (22 tests) 5738ms
+     ✓ holds a percent to the bank's 0–100 and asks back on a fraction (review 2026-10-23, #13)  473ms
+stdout | lib/clips/lex/turn.db.test.ts > a request > goes round until Lex is done, and every turn is kept as it was said
+{"at":"2027-01-02T08:12:02.089Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > goes round until Lex is done, and every turn is kept as it was said
+{"at":"2027-01-02T08:12:02.126Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > can't be changed afterwards, not even by us
+{"at":"2027-01-02T08:12:02.211Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > holds what was asked and answered before, in words
+{"at":"2027-01-02T08:12:02.311Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > holds what was asked and answered before, in words
+{"at":"2027-01-02T08:12:02.358Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > a request > needs words, and there is one at a time
+{"at":"2027-01-02T08:12:02.453Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is answers to the calls that are open, and nothing else
+{"at":"2027-01-02T08:12:02.502Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is never in a talk that is over, or isn't there
+{"at":"2027-01-02T08:12:02.573Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > is never in another business's project, or another project's talk
+{"at":"2027-01-02T08:12:02.617Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > an order in a clip's name reaches the model inside the mark only
+{"at":"2027-01-02T08:12:02.666Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > what the page may add > an order in a clip's name reaches the model inside the mark only
+{"at":"2027-01-02T08:12:02.684Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > of last month doesn't count, nor of another business
+{"at":"2027-01-02T08:12:02.771Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > is held while the model answers, and the answer is no longer than what is held
+{"at":"2027-01-02T08:12:02.849Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":2,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > money > and turns run out: the request ends, and says so
+{"at":"2027-01-02T08:12:02.881Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a declined request ends in plain words, is paid for, and runs nothing
+{"at":"2027-01-02T08:12:02.931Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a declined request ends in plain words, is paid for, and runs nothing
+{"event":"llm_refusal","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","workload":"clip_edit","model":"claude-sonnet-5-6","category":"cyber"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that broke its shape is thrown away and asked for once more
+{"at":"2027-01-02T08:12:02.984Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that broke its shape is thrown away and asked for once more
+{"at":"2027-01-02T08:12:02.995Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"at":"2027-01-02T08:12:03.048Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"at":"2027-01-02T08:12:03.055Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > but not for ever
+{"event":"clip_lex_error","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","error_name":"Error","error_message":"two answers in a row broke their shape"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer cut off by its length runs no call of it
+{"at":"2027-01-02T08:12:03.092Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"at":"2027-01-02T08:12:03.124Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":10,"output_tokens":400,"cache_creation_input_tokens":0,"cache_read_input_tokens":9000,"cost_eur":0.0045264}
+
+stderr | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"event":"clip_lex_error","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","error_name":"CutCall","error_message":"the answer broke off"}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a line that broke keeps nothing of it, counts what it cost, and can be asked again
+{"at":"2027-01-02T08:12:03.141Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that was whole but never arrived is said again, not asked again
+{"at":"2027-01-02T08:12:03.167Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > an answer that was whole but never arrived is said again, not asked again
+{"at":"2027-01-02T08:12:03.188Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop, while the model answers, keeps nothing of that answer
+{"at":"2027-01-02T08:12:03.222Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":3,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop, while the model answers, keeps nothing of that answer
+{"at":"2027-01-02T08:12:03.251Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > Stop reaches a call that is still running
+{"at":"2027-01-02T08:12:05.289Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":2004,"input_tokens":10,"output_tokens":400,"cache_creation_input_tokens":0,"cache_read_input_tokens":9000,"cost_eur":0.0045264}
+
+stdout | lib/clips/lex/turn.db.test.ts > when it doesn't go as it should > a talk from before ScaleX was renewed isn't gone on with
+{"at":"2027-01-02T08:12:05.321Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > isn't asked after a small change
+{"at":"2027-01-02T08:12:05.356Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > isn't asked after a small change
+{"at":"2027-01-02T08:12:05.377Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:12:05.414Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:12:05.442Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sees a whole edit, and lets a good one be
+{"at":"2027-01-02T08:12:05.459Z","event":"llm_call","workload":"clip_check","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.487Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.506Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.519Z","event":"llm_call","workload":"clip_check","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.532Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.546Z","event":"llm_call","workload":"clip_check","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > sends Lex back twice at most
+{"at":"2027-01-02T08:12:05.558Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"at":"2027-01-02T08:12:05.590Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"at":"2027-01-02T08:12:05.608Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | lib/clips/lex/turn.db.test.ts > the second reader > when it fails or there is no money for it, the edit stands
+{"event":"clip_lex_error","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","error_name":"Error","error_message":"away"}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > are made once, by Haiku, and kept
+{"at":"2027-01-02T08:12:05.651Z","event":"llm_call","workload":"clip_cards","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > one that fails is left out, and the others stay
+{"at":"2027-01-02T08:12:05.713Z","event":"llm_call","workload":"clip_cards","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+{"at":"2027-01-02T08:12:05.713Z","event":"llm_call","workload":"clip_cards","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stderr | lib/clips/lex/turn.db.test.ts > the cards of the clips > one that fails is left out, and the others stay
+{"event":"llm_refusal","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","workload":"clip_cards","model":"claude-haiku-5-5","category":"unspecified"}
+
+stdout | lib/clips/lex/turn.db.test.ts > the cards of the clips > go with their clip
+{"at":"2027-01-02T08:12:05.759Z","event":"llm_call","workload":"clip_cards","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.000278484}
+
+stdout | lib/clips/lex/turn.db.test.ts > what is forgotten > a talk 30 days after its last word, and not before
+{"at":"2027-01-02T08:12:05.793Z","event":"llm_call","workload":"clip_edit","account_id":"1f816976-0f49-4238-90c6-cad71bf0c7ef","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+ ✓ lib/clips/lex/turn.db.test.ts (34 tests) 4227ms
+     ✓ Stop reaches a call that is still running  2040ms
+ ✓ lib/i18n/l4a-words.test.ts (24 tests) 225ms
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"a2d7bfe2-6f22-47fe-915f-470b9bd2d8b4","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > sent to a German reviewer: German; to someone who chose German but isn't a reviewer: English
+{"event":"weekly_summary","account_id":"dd023c55-80be-42a9-8b65-6437137b6222","iso_week":"2026-W53","outcome":"sent"}
+
+stdout | lib/i18n/recipient.test.ts > L-6 — the weekly summary > the week's lines and ScaleX's own titles in the owner's language; a person's title and the log as they were
+{"event":"weekly_summary","account_id":"cb8989b1-d97f-4a49-b487-48c98c5e109d","iso_week":"2026-W53","outcome":"sent"}
+
+ ✓ lib/i18n/recipient.test.ts (14 tests) 847ms
+ ✓ lib/clip-editor/lex-edit.test.ts (38 tests) 1677ms
+ ✓ lib/chat/show-first.test.ts (63 tests) 472ms
+ ✓ lib/clips/lex/lex.test.ts (49 tests) 66ms
+ ✓ lib/assistant/intent.test.ts (18 tests) 45ms
+ ✓ lib/assistant/show.test.ts (29 tests) 91ms
+ ✓ lib/assistant/actions.test.ts (23 tests) 148ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 45ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 282ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 27ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 23ms
+ ✓ lib/assistant/sentence-parse.test.ts (21 tests) 31ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 477ms
+stderr | lib/clip-editor/commands.test.ts > saving and opening again > gives the same project, and the server takes it
+fx.save Error: There are no effects on it
+    at Object.f (fx.js:4380:26)
+    at run (core.js:523:14)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at Object.run (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts:226:23)
+    at press (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:29:9)
+    at fill (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:152:5)
+    at /home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/commands.test.ts:156:5
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+
+ ✓ lib/clip-editor/commands.test.ts (12 tests) 462ms
+ ✓ app/api/clips/clips.test.ts (5 tests) 559ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 870ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 395ms
+ ✓ lib/assistant/name.test.ts (30 tests) 374ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 26876ms
+ ✓ lib/clip-editor/lex-tools.test.ts (7 tests) 168ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 56ms
+stdout | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"at":"2027-01-02T08:13:26.540Z","event":"llm_call","workload":"clip_edit","account_id":"47a18973-3cf2-420d-85c6-38fae8729669","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stdout | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"at":"2027-01-02T08:13:26.575Z","event":"llm_call","workload":"clip_edit","account_id":"47a18973-3cf2-420d-85c6-38fae8729669","model":"claude-sonnet-5-6","duration_ms":1,"input_tokens":2,"output_tokens":300,"cache_creation_input_tokens":500,"cache_read_input_tokens":9000,"cost_eur":0.00474168}
+
+stderr | app/api/clips/[id]/lex/lex.test.ts > /api/clips/<id>/lex > answers in lines, a failure in the reader's words
+{"event":"llm_refusal","account_id":"47a18973-3cf2-420d-85c6-38fae8729669","workload":"clip_edit","model":"claude-sonnet-5-6","category":"unspecified"}
+
+ ✓ app/api/clips/[id]/lex/lex.test.ts (7 tests) 421ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 79ms
+ ✓ lib/clip-editor/page.test.ts (7 tests) 10ms
+ ✓ lib/assistant/on-word.test.ts (9 tests) 117ms
+ ✓ app/privacy/page.test.ts (10 tests) 23ms
+ ✓ lib/clip-editor/words.test.ts (5 tests) 4145ms
+     ✓ holds every text the editor can show, and none it no longer does  2284ms
+     ✓ on any panel, menu or list, with anything picked  1817ms
+ ✓ lib/assistant/wire.test.ts (5 tests) 15ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 11ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 339ms
+ ✓ lib/chat/edit-clips.test.ts (3 tests) 268ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 20ms
+ ✓ lib/i18n/range.test.ts (4 tests) 5ms
+ ✓ lib/chat/longer.test.ts (4 tests) 7ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 4ms
+
+ Test Files  40 passed (40)
+      Tests  774 passed (774)
+   Start at  08:11:28
+   Duration  132.17s (transform 11.93s, setup 0ms, import 64.79s, tests 59.25s, environment 10ms)
+
