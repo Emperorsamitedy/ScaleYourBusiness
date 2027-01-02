@@ -1,0 +1,18 @@
+93dea9f61a16e8f4b8a146bcf148a63dd8c58e7d
+FAILED build
+FAILED types
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 7
+ok 8
+ok 9
+ok lint
+=== build
+27:lib/ops/readiness.ts(1943,17): error TS2339: Property 'githubActions' does not exist on type '{ resendKeys: { label: string; href: string; }; resendDomains: { label: string; href: string; }; resendWebhooks: { label: string; href: string; }; resendReceiving: { label: string; href: string; }; anthropic: { ...; }; ... 21 more ...; shopifyDev: { ...; }; }'.
+=== types
+6:lib/ops/readiness.ts(1943,17): error TS2339: Property 'githubActions' does not exist on type '{ resendKeys: { label: string; href: string; }; resendDomains: { label: string; href: string; }; resendWebhooks: { label: string; href: string; }; resendReceiving: { label: string; href: string; }; anthropic: { ...; }; ... 21 more ...; shopifyDev: { ...; }; }'.

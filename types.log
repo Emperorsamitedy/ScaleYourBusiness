@@ -1,0 +1,6 @@
+$ npm run typecheck
+
+> syb@0.15.0 typecheck
+> tsc --noEmit
+
+lib/ops/readiness.ts(1943,17): error TS2339: Property 'githubActions' does not exist on type '{ resendKeys: { label: string; href: string; }; resendDomains: { label: string; href: string; }; resendWebhooks: { label: string; href: string; }; resendReceiving: { label: string; href: string; }; anthropic: { ...; }; ... 21 more ...; shopifyDev: { ...; }; }'.
