@@ -1,0 +1,52 @@
+name: Parts
+on:
+  push:
+    branches: ["parts-*"]
+permissions:
+  contents: write
+concurrency:
+  group: parts-${{ github.ref_name }}
+  cancel-in-progress: true
+env:
+  DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+  CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+  VERCEL_TELEMETRY_DISABLED: 1
+jobs:
+  parts:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: syb, POSTGRES_PASSWORD: syb_ci, POSTGRES_DB: syb }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U syb -d syb" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci || npm ci --ignore-scripts
+      - env: { NODE_OPTIONS: --max-old-space-size=6144 }
+        run: |
+          mkdir -p out .vercel
+          echo '{"projectId":"prj_local","orgId":"team_local","settings":{"framework":"nextjs","nodeVersion":"24.x"}}' > .vercel/project.json
+          { npm run db:migrate && npx -y vercel@65.16.0 build --yes --token none; } > out/build.log 2>&1 || echo "build failed" > out/failed.txt
+          sed -i 's/\x1b\[[0-9;]*m//g' out/build.log
+          node -e '
+            const fs=require("fs"),p=require("path"),R=".vercel/output/functions",by=new Map();
+            const walk=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,e.name);
+              if(e.name.endsWith(".func")){const t=fs.realpathSync(q);(by.get(t)||by.set(t,[]).get(t)).push(p.relative(R,q).replace(/\.func$/,""))}
+              else if(e.isDirectory())walk(q)}};
+            walk(R);let out=[];
+            for(const [t,names] of by){let c={};try{c=JSON.parse(fs.readFileSync(p.join(t,".vc-config.json"),"utf8"))}catch{}
+              let n=0;const top={};const add=(f,k)=>{try{const s=fs.statSync(f);if(s.isFile()){n+=s.size;const r=k.split("/");const g=r[0]==="node_modules"?r.slice(0,r[1][0]==="@"?3:2).join("/"):r.slice(0,2).join("/");top[g]=(top[g]||0)+s.size}}catch{}};
+              for(const [k,v] of Object.entries(c.filePathMap||{}))add(v,k);
+              const own=(d)=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const q=p.join(d,e.name);e.isDirectory()?own(q):add(q,p.relative(t,q))}};own(t);
+              out.push({n,names,c,top})}
+            out.sort((a,b)=>b.n-a.n);console.log("PARTS",out.length);
+            for(const o of out)console.log((o.n/1048576).toFixed(0)+" MiB","max",o.c.maxDuration||"-",o.c.runtime,o.names.length,"routes:",o.names.slice(0,6).join(" "),"|",Object.entries(o.top).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+" "+(v/1048576).toFixed(1)).join(", "))
+          ' > out/parts.txt 2>&1 || true
+          tail -c 30000 out/build.log > t && mv t out/build.log
+          cat out/parts.txt | head -40
+          cd out; echo '{"git":{"deploymentEnabled":false}}' > vercel.json; echo "$GITHUB_SHA" > sha.txt; git init -q -b x && git add -A && git -c user.name=cloud -c user.email=cloud@users.noreply.github.com commit -qm results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/got-${GITHUB_REF_NAME}
