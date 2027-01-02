@@ -1,0 +1,403 @@
+ its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"240b19a1-04d1-4247-8254-f8c1e67f9346","provider":"fixture","connection_id":"33705049-2da1-4547-9444-dae1435022c3"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > one that failed is connected again in place: its old secret is wiped; a refused try leaves it as it was
+{"event":"execution_connected","account_id":"240b19a1-04d1-4247-8254-f8c1e67f9346","provider":"fixture","connection_id":"775f6560-6203-44f7-9f52-0d0ec676bf1b","replaced":"33705049-2da1-4547-9444-dae1435022c3","replaced_status":"failed"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"e62817f8-1b99-4992-a703-7e2c1ae3c9e9","provider":"fixture","connection_id":"e207086f-9cae-48dd-95a3-ffd7ea67d64d"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — connectForExecution > disconnecting wipes the secret, keeps the row, and allows a reconnect; a foreign id is not found
+{"event":"execution_connected","account_id":"e62817f8-1b99-4992-a703-7e2c1ae3c9e9","provider":"fixture","connection_id":"b829e399-e3ad-4e58-ac8a-0d547bf0263c"}
+
+stdout | lib/execution/connections.test.ts > P3-20b — the invariants > the measurement side never sees an execute connection
+{"event":"execution_connected","account_id":"9a409c14-feca-40a1-bd69-681183907e9f","provider":"fixture","connection_id":"ff354f7f-b097-4e81-ae50-87f5499d8dd1"}
+
+ ✓ lib/execution/connections.test.ts (9 tests) 332ms
+ ✓ components/connections/words.test.ts (13 tests) 69ms
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > raises once: a content calendar through the existing path, drafting nothing
+{"event":"season_content_push","account_id":"40340ff8-c04e-40de-b788-05eb22fbb71b","profile_id":"682f52be-b270-4e1f-87b7-bb23c71b7f30","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice: the same stretch a week later, two weeks out, raises nothing more
+{"event":"season_content_push","account_id":"acf95bd6-376f-4535-a0a8-b7a5388bb976","profile_id":"45130f72-2d29-4e6c-8f0a-6b1407de54ea","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice when two runs race: one proposal, held by the unique index
+{"event":"season_content_push","account_id":"0571e336-c91d-4b78-83d7-871ca000459d","profile_id":"a8810007-1180-4fc6-9b82-7c21e4f4d21c","ref":"season:content:2026-11-23","status":"created"}
+
+ ✓ lib/content/season-push.test.ts (8 tests) 331ms
+ ✓ lib/ads/suggest-ad.test.ts (10 tests) 253ms
+ ✓ lib/execution/providers/google-business.test.ts (16 tests) 42ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 109ms
+ ✓ components/connections/guide/shots.test.ts (15 tests) 16ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 43ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"f7d8f165-8e17-48ee-b14a-dd6718fc63ac","item_id":"c2713c4b-1ee0-400f-b290-61dd8f4255e1","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"f7d8f165-8e17-48ee-b14a-dd6718fc63ac","item_id":"c2713c4b-1ee0-400f-b290-61dd8f4255e1","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"5904d31d-d23e-4e0e-acd6-7caf0f49a479","item_id":"6c20204f-a52c-4ac3-82c6-d3f7e4c3e95a","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"5904d31d-d23e-4e0e-acd6-7caf0f49a479","item_id":"6c20204f-a52c-4ac3-82c6-d3f7e4c3e95a","store":"memory","content_type":"image/jpeg","bytes":6}
+
+ ✓ lib/content/media.test.ts (8 tests | 1 skipped) 199ms
+ ✓ components/connections/given.test.ts (21 tests) 96ms
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > an approved action at the default station opens its plan, then executes
+{"event":"execution_attempt","account_id":"aa75e201-021a-488a-a931-69e0e507ed7d","execution_id":"7a34dede-67bd-473d-bde5-40a009e84a3e","attempt":1,"ok":true}
+
+stdout | lib/execution/architecture-v2.test.ts > I1 — nothing runs without an open measurement plan, opened before it runs > a retried execution reads the same plan — one plan per action
+{"event":"execution_attempt","account_id":"271ceda3-75d5-49ae-88bb-79d90b3d8a3c","execution_id":"ed9e6e4d-53bc-4896-90db-fa5d0437c6fb","attempt":1,"ok":true}
+
+ ✓ lib/execution/architecture-v2.test.ts (7 tests) 281ms
+ ✓ components/connections/patch.test.ts (20 tests) 19ms
+ ✓ lib/social-settings/rules.test.ts (30 tests) 16ms
+ ✓ lib/execution/providers/email-campaign.test.ts (10 tests) 81ms
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > sends each page as it lands and ends with the summary
+{"event":"connector_sync_started","account_id":"becf79b2-f51f-4623-85c2-8833e3b65500","connection_id":"f091ed5a-5935-4d6a-a0a8-31cb3d3a62da","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > sends each page as it lands and ends with the summary
+{"event":"connector_sync","account_id":"becf79b2-f51f-4623-85c2-8833e3b65500","connection_id":"f091ed5a-5935-4d6a-a0a8-31cb3d3a62da","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":156,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > starts a source that stopped again, with the key it has
+{"event":"connector_sync_started","account_id":"a42820dd-1759-4196-92e3-672c2a68e333","connection_id":"51f60eeb-12e5-4da6-9541-46a92b476ed6","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > starts a source that stopped again, with the key it has
+{"event":"connector_sync","account_id":"a42820dd-1759-4196-92e3-672c2a68e333","connection_id":"51f60eeb-12e5-4da6-9541-46a92b476ed6","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":116,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > answers a plain request exactly as before
+{"event":"connector_sync_started","account_id":"f254c3f4-ab1a-48f8-8153-a99f3e3e080f","connection_id":"2f517eac-4bd6-44df-8745-8605485b0f06","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > answers a plain request exactly as before
+{"event":"connector_sync","account_id":"f254c3f4-ab1a-48f8-8153-a99f3e3e080f","connection_id":"2f517eac-4bd6-44df-8745-8605485b0f06","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":186,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+ ✓ app/api/connections/sync/route.test.ts (5 tests) 658ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 203ms
+ ✓ lib/proposals/typed-rules.test.ts (128 tests) 159ms
+ ✓ app/api/connections/google-business/routes.test.ts (6 tests) 129ms
+stdout | lib/ladder/answer-holds.test.ts > the setting > with nothing holding the business, an answer goes out under both
+{"event":"execution_connected","account_id":"d9012f05-75b4-4702-b226-bcdc2aa53539","provider":"instagram_service","connection_id":"36784b48-33be-4ef9-8a89-c59af5c8c7ca"}
+
+stdout | lib/ladder/answer-holds.test.ts > the setting > with nothing holding the business, an answer goes out under both
+{"event":"execution_attempt","account_id":"d9012f05-75b4-4702-b226-bcdc2aa53539","execution_id":"db75e93a-ba71-45d9-873b-c9663daa8af2","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > the setting > with nothing holding the business, an answer goes out under both
+{"event":"execution_connected","account_id":"1a3d6341-354d-43b8-8530-466fdd97df5e","provider":"instagram_service","connection_id":"41c19371-2bdf-4a1e-a315-1b8fa1060039"}
+
+stdout | lib/ladder/answer-holds.test.ts > the setting > with nothing holding the business, an answer goes out under both
+{"event":"execution_attempt","account_id":"1a3d6341-354d-43b8-8530-466fdd97df5e","execution_id":"76642228-c35a-4028-8fdc-562437d656ef","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execution_connected","account_id":"41940ff1-eb5a-412d-bcf8-40d305870a68","provider":"instagram_service","connection_id":"183c7edc-aede-4eda-88ab-9d16c078b0d1"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execute_due","account_id":"41940ff1-eb5a-412d-bcf8-40d305870a68","profile_id":"8f07bdd5-fa38-4b97-b2fc-ba7c9a165327","proposal_id":"05375dc4-df6f-4a9e-801d-e39cdeaab5f7","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execute_due","account_id":"41940ff1-eb5a-412d-bcf8-40d305870a68","profile_id":"8f07bdd5-fa38-4b97-b2fc-ba7c9a165327","proposal_id":"62fa894c-4fc9-4078-9952-8d907ae68f1d","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execution_connected","account_id":"756c4676-99b2-4ddf-b5b7-8d6f6f2dae3d","provider":"instagram_service","connection_id":"6c17489c-fdc5-4ef1-bee2-cd6abad6b23f"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execution_attempt","account_id":"756c4676-99b2-4ddf-b5b7-8d6f6f2dae3d","execution_id":"9a12db3a-1cda-42d3-9885-3fac6d19e767","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the first month
+{"event":"execute_due","account_id":"756c4676-99b2-4ddf-b5b7-8d6f6f2dae3d","profile_id":"ed87f63e-321a-4321-8472-9f1400de20dd","proposal_id":"46841e33-d6ed-4aa0-ac8f-2a484b01c3e1","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execution_connected","account_id":"5f751ac0-0e67-4216-af15-f5ac5e48bfe2","provider":"instagram_service","connection_id":"96d9a040-228a-441b-b771-095e95e4e3a7"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execute_due","account_id":"5f751ac0-0e67-4216-af15-f5ac5e48bfe2","profile_id":"da3eb3de-0a4a-4c4c-9f47-f0a7a996b45f","proposal_id":"e2a76c51-61e6-4555-8996-df8876157f31","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execute_due","account_id":"5f751ac0-0e67-4216-af15-f5ac5e48bfe2","profile_id":"da3eb3de-0a4a-4c4c-9f47-f0a7a996b45f","proposal_id":"e339833b-6bfd-45df-becd-e7d8048756ac","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execution_connected","account_id":"c932e004-7a04-4b34-b28d-df4c00c9bf71","provider":"instagram_service","connection_id":"29fd3c9e-71bc-4407-82a6-5e86af1d6cd3"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execution_attempt","account_id":"c932e004-7a04-4b34-b28d-df4c00c9bf71","execution_id":"fc65505c-64a6-4804-9be0-0fad87dd9244","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a sole trader
+{"event":"execute_due","account_id":"c932e004-7a04-4b34-b28d-df4c00c9bf71","profile_id":"ae2900fe-d9e8-4d9a-b0aa-1fe345a32cf8","proposal_id":"54078627-5db8-4be0-bfb2-c3fcfddcc677","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execution_connected","account_id":"7390c494-0576-4f19-9f27-589cc50f21c1","provider":"instagram_service","connection_id":"abe3951c-d356-4a75-9bcd-6b0017f75e2a"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execute_due","account_id":"7390c494-0576-4f19-9f27-589cc50f21c1","profile_id":"a896ff13-5195-455f-8865-3d695a017839","proposal_id":"823235e8-dd2b-4072-b748-a4adc15c0dcf","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execute_due","account_id":"7390c494-0576-4f19-9f27-589cc50f21c1","profile_id":"a896ff13-5195-455f-8865-3d695a017839","proposal_id":"f5c6c091-f3c5-434e-a5be-c6479c294483","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execution_connected","account_id":"afe06175-e916-42b6-986a-4b617f658cd7","provider":"instagram_service","connection_id":"4325ab3e-0ce4-4f27-9adf-ea96570405f1"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execution_attempt","account_id":"afe06175-e916-42b6-986a-4b617f658cd7","execution_id":"beb8404f-6180-4580-abb2-1239eee9947c","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > the Watch plan
+{"event":"execute_due","account_id":"afe06175-e916-42b6-986a-4b617f658cd7","profile_id":"28777d26-e242-47c0-a898-e4033e19e59f","proposal_id":"741f9ba8-964c-414a-b4e2-6e8fb2992f90","module":"content","result":"refused","detail":"shadow: Instagram posting (through a posting service) is in shadow on the trust ladder: I recorded what I would have done, and sent nothing. This stays approved."}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execution_connected","account_id":"44f403b1-38ea-4ae5-bb27-c98fad4e6d53","provider":"instagram_service","connection_id":"9e54fe45-ba17-4bba-b90b-3cbf631253c7"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execute_due","account_id":"44f403b1-38ea-4ae5-bb27-c98fad4e6d53","profile_id":"a56dc5ba-3588-45f3-a677-53affa128dc8","proposal_id":"388b066f-d213-49ce-8880-b107a143ecb3","module":"content","result":"refused","detail":"watching: this business is being watched, not changed: the watch blocks every write until it ends"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execute_due","account_id":"44f403b1-38ea-4ae5-bb27-c98fad4e6d53","profile_id":"a56dc5ba-3588-45f3-a677-53affa128dc8","proposal_id":"a70dddcc-1bd9-4d81-8390-b83f3f5df2a5","module":"content","result":"refused","detail":"watching: this business is being watched, not changed: the watch blocks every write until it ends"}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execution_connected","account_id":"0b214d6a-19a1-4ac6-87f5-8d69a18f31f7","provider":"instagram_service","connection_id":"af5efa3d-dd80-4e04-a72e-2d0898b4e66c"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execution_attempt","account_id":"0b214d6a-19a1-4ac6-87f5-8d69a18f31f7","execution_id":"d79f4989-8ce0-4cea-ad7e-ded185c6d93d","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > a business still being watched
+{"event":"execute_due","account_id":"0b214d6a-19a1-4ac6-87f5-8d69a18f31f7","profile_id":"b249cb87-b941-4f1f-bf17-af60b1b621ce","proposal_id":"29aee619-531e-4a94-878c-81a1ab00f131","module":"content","result":"refused","detail":"watching: this business is being watched, not changed: the watch blocks every write until it ends"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execution_connected","account_id":"e9e8fdaa-a973-45a1-bbad-76d740d284da","provider":"instagram_service","connection_id":"f6f50a5a-d77b-490a-b544-4d6d5ac91ccc"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execute_due","account_id":"e9e8fdaa-a973-45a1-bbad-76d740d284da","profile_id":"680adad6-7e48-4dca-9b90-3c55fe35fdef","proposal_id":"436eb23a-bded-4145-9a74-08fbd744b217","module":"content","result":"refused","detail":"no_mode_decision: no mode decision on record: nothing executes before one"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execute_due","account_id":"e9e8fdaa-a973-45a1-bbad-76d740d284da","profile_id":"680adad6-7e48-4dca-9b90-3c55fe35fdef","proposal_id":"08181fa4-b01b-4307-84ce-6a0b57d44bbe","module":"content","result":"refused","detail":"no_mode_decision: no mode decision on record: nothing executes before one"}
+{"event":"execute_due_run","expired":0,"due":2,"executed":0,"failed":0,"refused":2,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execution_connected","account_id":"c65e3103-7b59-4918-9e29-a53f43c98624","provider":"instagram_service","connection_id":"aa27af33-9a7d-4c7a-bf2f-96f719aafb57"}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execution_attempt","account_id":"c65e3103-7b59-4918-9e29-a53f43c98624","execution_id":"843bd20c-69dd-49a4-857a-c0103b3f01bf","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/ladder/answer-holds.test.ts > each of the five > no decision on how ScaleX works
+{"event":"execute_due","account_id":"c65e3103-7b59-4918-9e29-a53f43c98624","profile_id":"d4b793f9-c4b1-48e1-b078-64a37609859a","proposal_id":"436f448b-3a4e-476c-970f-4ec52233d5eb","module":"content","result":"refused","detail":"no_mode_decision: no mode decision on record: nothing executes before one"}
+{"event":"execute_due_run","expired":0,"due":1,"executed":0,"failed":0,"refused":1,"halted":0,"paused":0,"unroutable":0,"reconciled":{"checked":0,"published":0,"not_sent":0,"uncertain":0},"resumed":0,"reclaimed_campaigns":0,"reclaimed_ad_builds":0}
+
+stdout | lib/ladder/answer-holds.test.ts > what no setting lifts > a station the owner set lower
+{"event":"execution_connected","account_id":"88830521-c9d7-44b4-8644-c2eec8a00f7d","provider":"instagram_service","connection_id":"1affc0aa-260e-468a-9ebc-5194e1a33b8b"}
+
+stdout | lib/ladder/answer-holds.test.ts > what no setting lifts > the emergency stop, and real writes being off
+{"event":"execution_connected","account_id":"19d83aba-097b-4839-b102-b0322afd389b","provider":"instagram_service","connection_id":"85a6ebd2-6a8d-4dd5-b402-5663421155a3"}
+
+stdout | lib/ladder/answer-holds.test.ts > what no setting lifts > the emergency stop, and real writes being off
+{"event":"execution_refused","account_id":"19d83aba-097b-4839-b102-b0322afd389b","proposal_id":"1b36d09f-2016-4679-bc3a-d2a60c477b56","provider":"service_inbox","op":"reply_to_comment","code":"real_writes_off"}
+
+stdout | lib/ladder/answer-holds.test.ts > what no setting lifts > the consent: posting was allowed, answering wasn't
+{"event":"execution_connected","account_id":"ee94d2f2-3925-4e1a-b771-4c1098156a28","provider":"instagram_service","connection_id":"a214c8ce-17c2-4f7d-b57e-9e05c3d241df"}
+
+ ✓ lib/ladder/answer-holds.test.ts (10 tests) 1200ms
+ ✓ lib/proposals/generate.test.ts (3 tests) 131ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 24ms
+ ✓ lib/content/performance.test.ts (7 tests) 446ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 408ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 45ms
+stdout | lib/ladder/test-store.test.ts > a marked test store > skips the 30-day shadow and the sole-trader ceiling: it asks first, from day one
+{"event":"test_store_marked","account_id":"889a3afc-0d2c-486a-8ff8-0d03073436c7","profile_id":"a48c1b42-b647-4324-8368-8e754e9891e7","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is listed with who marked it and why, and a second mark changes nothing
+{"event":"test_store_marked","account_id":"91949dcf-5173-437d-8e42-30065ded110d","profile_id":"10b97d6b-1fbb-42de-bddd-1fe63b5a46cf","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > is still raised only on the ledger's evidence: the mark is not station 4
+{"event":"test_store_marked","account_id":"b627de80-213c-4f52-9d55-f30ae8a3fc76","profile_id":"6307e709-2a0e-46aa-a9db-02124325fa50","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_marked","account_id":"3f35a20b-82ea-4a30-96b3-3336a040ef8c","profile_id":"5e41a200-c7a3-41db-94b0-afbad58b140c","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > a marked test store > goes back to shadow when the mark is removed
+{"event":"test_store_unmarked","account_id":"3f35a20b-82ea-4a30-96b3-3336a040ef8c","profile_id":"5e41a200-c7a3-41db-94b0-afbad58b140c","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > is skipped by a marked store, with the stored decision left as it was
+{"event":"test_store_marked","account_id":"75e71d32-28e8-4a26-a4c0-cadbea5002e4","profile_id":"46d18ce3-32ef-4f89-9c4e-2762caff7efc","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_marked","account_id":"5076d86f-ebfd-497f-891a-e14f1d175b88","profile_id":"dc6b68fc-4c69-44c8-983f-74f23f792da6","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/ladder/test-store.test.ts > the watch (TS-4) > holds an unmarked business, and comes back when the mark is removed
+{"event":"test_store_unmarked","account_id":"5076d86f-ebfd-497f-891a-e14f1d175b88","profile_id":"dc6b68fc-4c69-44c8-983f-74f23f792da6","actor":"Sam","reason":null}
+
+stdout | lib/ladder/test-store.test.ts > what the mark refuses > the route answers a wrong key like a missing route, and marks with the right one
+{"event":"test_store_marked","account_id":"aa2bbd3a-0ba5-4099-b4ff-68a193a533c7","profile_id":"5dc58a65-b38a-406e-87c8-a88c1845be8f","actor":"Sam","reason":"the dropshipping test"}
+
+ ✓ lib/ladder/test-store.test.ts (9 tests) 228ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 92ms
+ ✓ lib/ladder/ladder.test.ts (8 tests) 338ms
+ ✓ lib/content/hooks.test.ts (13 tests) 11ms
+stdout | lib/proposals/ownership.test.ts > ownership clauses — foreign ids are 'no such', own ids still work > undo: another profile's execution id is 'no such execution'
+{"event":"execution_attempt","account_id":"cc6869fb-d7a9-4b62-89e9-d436ab4ad104","execution_id":"ae21b230-c66a-4078-92a2-98cab89bbff2","attempt":1,"ok":true}
+
+ ✓ lib/proposals/ownership.test.ts (4 tests) 194ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 14ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 68ms
+ ✓ lib/ads/guard.test.ts (16 tests) 5ms
+ ✓ components/connections/openings.test.ts (11 tests) 50ms
+ ✓ components/connections/raise.test.ts (10 tests) 8ms
+ ✓ components/crm/campaign-view.test.ts (10 tests) 17ms
+ ✓ lib/proposals/table.test.ts (7 tests) 199ms
+ ✓ lib/execution/setup.test.ts (11 tests) 5ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 194ms
+ ✓ app/api/connections/read/route.test.ts (5 tests) 513ms
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"6990efb6-5ba1-48bf-b31e-cbf827b8f3e9","provider":"email_campaign","connection_id":"2ff453bc-3932-4d78-bc21-650f0aa7870c"}
+
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"6990efb6-5ba1-48bf-b31e-cbf827b8f3e9","provider":"email_campaign","connection_id":"bf6c6a7e-2ac1-4c1b-9ae5-a09af3e9ac37"}
+
+ ✓ lib/execution/email-consent.test.ts (5 tests) 122ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 60ms
+ ✓ lib/social-settings/read.test.ts (9 tests) 6ms
+ ✓ app/api/connections/show-lex/route.test.ts (5 tests) 164ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"1b1c8000-07d3-4ee1-89e9-511e47f05b0c","platform":"instagram","outcome":"redirected","areas":["posting","analytics","comments","messaging"],"more":false,"instead":false}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"a0d9156c-f88f-492c-a894-93594d489fad","platform":"facebook","outcome":"redirected","areas":["posting","analytics","comments","messaging"],"more":false,"instead":false}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+{"event":"posting_service_start","account_id":"bd3d8033-159e-4cdd-83cc-46f866c4cb4c","platform":"tiktok","outcome":"redirected","areas":["posting","analytics"],"more":false,"instead":false}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"b96d2226-432c-4255-b1e0-204128d7093a","platform":"instagram","outcome":"redirected","areas":["posting","analytics","comments","messaging"],"more":false,"instead":false}
+
+ ✓ app/api/connections/posting-service/new-business.test.ts (8 tests) 241ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 12708ms
+ ✓ lib/content/claims.test.ts (3 tests) 80ms
+ ✓ lib/content/words.test.ts (5 tests) 10ms
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_connected","account_id":"d7fcc889-d4a1-47cf-83d7-6d7de1fb89c5","provider":"meta_publish","connection_id":"e2f5abc8-15ed-44c8-9d6b-28734a38decb"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_consent","account_id":"d7fcc889-d4a1-47cf-83d7-6d7de1fb89c5","provider":"meta_publish","connection_id":"e2f5abc8-15ed-44c8-9d6b-28734a38decb"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_connected","account_id":"c6f0426f-3753-4289-ad77-8074f2b758b7","provider":"meta_publish","connection_id":"5c3221a0-daa5-46e9-8516-b21b07f30df9"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_consent","account_id":"c6f0426f-3753-4289-ad77-8074f2b758b7","provider":"meta_publish","connection_id":"5c3221a0-daa5-46e9-8516-b21b07f30df9"}
+
+ ✓ lib/execution/consent.test.ts (4 tests) 119ms
+ ✓ lib/content/channel-kind.test.ts (7 tests) 31ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 20ms
+ ✓ lib/social/areas.test.ts (9 tests) 5ms
+ ✓ lib/execution/raises.test.ts (10 tests) 7ms
+ ✓ components/crm/words.test.ts (6 tests) 19ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 41ms
+ ✓ lib/execution/meta-errors.test.ts (9 tests) 4ms
+ ✓ lib/execution/stale.test.ts (7 tests) 4ms
+ ✓ lib/content/links.test.ts (11 tests) 6ms
+ ✓ lib/content/offer-choice.test.ts (7 tests) 4ms
+ ✓ components/connections/setup-steps.test.ts (4 tests) 48ms
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > Instagram and Facebook given for posts and figures alone are earlier; TikTok asks for no more
+{"event":"execution_connected","account_id":"88fd4308-8b48-40da-bfd8-7f60b9ea1b99","provider":"instagram_service","connection_id":"8eaf3654-7be2-4b31-8878-ab6915d8e6a7"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > Instagram and Facebook given for posts and figures alone are earlier; TikTok asks for no more
+{"event":"execution_connected","account_id":"88fd4308-8b48-40da-bfd8-7f60b9ea1b99","provider":"facebook_service","connection_id":"0bbf43d0-58d3-43d2-a1e3-ae3652e40de8"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > Instagram and Facebook given for posts and figures alone are earlier; TikTok asks for no more
+{"event":"execution_connected","account_id":"88fd4308-8b48-40da-bfd8-7f60b9ea1b99","provider":"tiktok_service","connection_id":"38e3b7de-48af-48b0-9392-62e107bd53d4"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > one the owner was asked for and refused isn't an earlier wording
+{"event":"execution_connected","account_id":"0b22012d-4c8f-4181-b47c-3d38474e0fa1","provider":"instagram_service","connection_id":"d47dbd7a-1e54-4075-ac3c-21b036b46657"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > one the owner was asked for and refused isn't an earlier wording
+{"event":"execution_connected","account_id":"0b22012d-4c8f-4181-b47c-3d38474e0fa1","provider":"facebook_service","connection_id":"1cd2a9b6-5c70-45df-80bf-68ace20046cc"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > with today's lines given, none is
+{"event":"execution_connected","account_id":"999b9306-d29f-4f08-af3e-4693a2cdcb92","provider":"instagram_service","connection_id":"04a35796-4d18-4ef1-947c-d2b08e17bc31"}
+
+stdout | lib/execution/earlier-consent.test.ts > connected through the posting service (TASKS-TEDI 189) > with today's lines given, none is
+{"event":"execution_connected","account_id":"999b9306-d29f-4f08-af3e-4693a2cdcb92","provider":"facebook_service","connection_id":"678f46b1-64e3-4fdb-9bc8-586a68b89c49"}
+
+ ✓ lib/execution/earlier-consent.test.ts (5 tests) 225ms
+ ✓ app/api/connections/tiktok/finish/route.test.ts (2 tests) 60ms
+ ✓ lib/trust/history-download.test.ts (4 tests) 8ms
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+ ✓ app/api/connections/meta/start/route.test.ts (3 tests) 10ms
+ ✓ lib/ladder/overview.test.ts (3 tests) 510ms
+ ✓ lib/content/moments.test.ts (6 tests) 5ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 4ms
+ ✓ components/connections/google-data.test.ts (6 tests) 33ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 3ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 14ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 33ms
+ ✓ lib/ads/chance.test.ts (8 tests) 5ms
+ ✓ components/crm/PeopleToday.test.ts (3 tests) 34ms
+ ✓ lib/ads/typed-trade.test.ts (69 tests) 44ms
+ ✓ components/connections/guide/device.test.ts (6 tests) 3ms
+ ✓ lib/ladder/share-render.test.ts (3 tests) 24ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 42ms
+ ✓ components/crm/customers-view.test.ts (8 tests) 14ms
+ ✓ lib/proposals/evidence.test.ts (5 tests) 4ms
+ ✓ lib/content/context.test.ts (3 tests) 3ms
+ ✓ lib/trust/latest.test.ts (3 tests) 12ms
+ ✓ lib/content/video-title.test.ts (4 tests) 2ms
+ ✓ lib/social/reading.test.ts (4 tests) 3ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 3ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 3ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 38ms
+ ✓ lib/content/overlap.test.ts (6 tests) 3ms
+ ✓ lib/proposals/readable.test.ts (3 tests) 3ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 3ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 11ms
+ ✓ components/connections/live-word.test.ts (2 tests) 3ms
+ ✓ lib/content/caption.test.ts (3 tests) 13ms
+ ✓ lib/social/pace.test.ts (3 tests) 4ms
+ ✓ lib/content/jobs.test.ts (5 tests) 3ms
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"key","request":null,"http_status":401,"code":null}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/posting-service/team.test.ts (2 tests) 28ms
+ ✓ lib/i18n/range.test.ts (4 tests) 2ms
+ ✓ lib/i18n/reply-holds.test.ts (3 tests) 84ms
+ ✓ components/connections/read-file.test.ts (3 tests) 3ms
+ ✓ components/connections/permissions.test.ts (2 tests) 40ms
+ ✓ components/connections/key-file.test.ts (3 tests) 2ms
+ ✓ lib/trust/fact-change-view.test.ts (2 tests) 3ms
+ ✓ lib/execution/providers/index.test.ts (2 tests) 4ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 3ms
+ ✓ lib/execution/consent-word.test.ts (3 tests) 3ms
+ ✓ lib/social/comment-calls.test.ts (1 test) 25ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 26ms
+ ✓ lib/execution/pause.test.ts (2 tests) 2ms
+ ✓ lib/execution/due-beat.test.ts (2 tests) 3ms
+ ✓ components/connections/guide/slide.test.ts (2 tests) 2ms
+
+ Test Files  170 passed (170)
+      Tests  2629 passed | 37 skipped (2666)
+   Start at  09:09:28
+   Duration  190.85s (transform 9.02s, setup 0ms, import 101.32s, tests 73.49s, environment 11ms)
+
