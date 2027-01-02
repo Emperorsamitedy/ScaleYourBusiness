@@ -8,7 +8,7 @@ import { isOptionalGrant } from "../../lib/connectors/scopes";
 import type { HeldConnection, Raise } from "../../lib/execution/raises";
 import type { AppLocale } from "../../lib/i18n/locales";
 import { needsFixing } from "./fix";
-import { accessGiven, newestRead } from "./given";
+import { accessGiven, newestRead, offersMore } from "./given";
 import type { CountedConnection, SocialRow } from "./patch";
 import { canConnect, joinSentences, lastRead, listParts, socialRows } from "./patch";
 import type { PostingCard } from "../../lib/execution/posting-service-login";
@@ -246,6 +246,8 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
     const card = SOCIAL_CARD[s.via];
     const through = s.id === "instagram" && s.via === "meta_publish" ? "facebook" : null;
     const service = i.posting.find((p) => SERVICE_ID[p.platform] === s.via);
+    // The business's own sign-in posts, and the service's would give more (TASKS-TEDI 191).
+    const instead = i.posting.some((p) => p.platform === s.id && offersMore(p));
     const posts = t(
       service !== undefined && readsWhatPeopleWrite(service)
         ? "panel.social.postsAndPeople"
@@ -280,7 +282,11 @@ export function listRows(i: ListInput, t: CnTr, locale: AppLocale, now: number):
       changes: false,
       through,
       connect: service === undefined ? null : t(`posting.connect.${service.platform}`),
-      ...(service === undefined ? {} : { given: accessGiven(service) }),
+      ...(service !== undefined
+        ? { given: accessGiven(service) }
+        : instead
+          ? { given: "part" as const }
+          : {}),
     };
   });
   const rows: ListRow[] = [

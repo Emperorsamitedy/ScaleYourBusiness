@@ -5358,6 +5358,8 @@
         "word": "A szó nem egyezett. Írja be pontosan úgy, ahogy látható, majd nyomja meg újra a gombot.",
         "already_connected": "{platform}: már össze van kapcsolva. Másik fiók használatához előbb válassza le ezt.",
         "own_sign_in": "{platform}: a saját bejelentkezésén keresztül már megy a közzététel. Nincs több teendő.",
+        "cant_tell": "A ScaleX nem tudta megállapítani, hogy ez ugyanaz a fiók, ezért semmi sem változott. Azzal a fiókkal jelentkezzen be, ahová a bejegyzései most kerülnek.",
+        "posting_now": "Éppen kimegy egy bejegyzés, ezért semmi sem változott. Próbálja újra kicsit később.",
         "start_again": "Ez a bejelentkezés lejárt, vagy már felhasználták. Kezdje újra, és maradjon ugyanabban az ablakban.",
         "foreign": "Ezt a bejelentkezést más indította, vagy másik vállalkozáshoz tartozik. Kezdje újra innen.",
         "not_finished": {
@@ -5402,7 +5404,16 @@
       "stillWorks": "Ami korábban össze volt kapcsolva, továbbra is működik.",
       "mayHaveStopped": "Az újabb bejelentkezésig, amelynél mindent bekapcsolva hagy, lehet, hogy a közzététel nem működik.",
       "leftOut": "Nem mindent engedélyezett. A többihez nyomja meg ezt: „{button}”.",
-      "ownOnly": "{platform}: a hozzászólásokat és üzeneteket a ScaleX csak akkor olvassa, ha a bejelentkezés ezen keresztül történik: {service}. Ehhez előbb válassza le a saját bejelentkezését.",
+      "instead": {
+        "does": {
+          "posts": "A mostani bejelentkezés csak közzétesz. Az új az eredményeket, a hozzászólásokat és az üzeneteket is olvassa.",
+          "results": "A mostani bejelentkezés közzétesz, és olvassa az eredményeket. Az új {what, select, comments {a hozzászólásokat} other {a hozzászólásokat és az üzeneteket}} is olvassa."
+        },
+        "ends": "A régi megszűnik, amint Ön bejelentkezett. A jóváhagyott bejegyzések ezután az újon keresztül mennek ki.",
+        "older": "Ha törölni szeretne egy bejegyzést, amely már kint van az oldalán, a Facebookon teheti meg.",
+        "first": "{platform}: ugyanezt a bejelentkezést használja. Előbb ott adjon több hozzáférést, utána itt.",
+        "open": "{platform} megnyitása"
+      },
       "part": {
         "posts": "bejegyzések",
         "figures": "számok",

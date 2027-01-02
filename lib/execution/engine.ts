@@ -64,6 +64,7 @@
 
 import { logSafeError } from "../core/log-safe";
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { db } from "../../db";
 import type { DbOrTx } from "../../db";
@@ -113,6 +114,10 @@ export function realWritesOffSentence(label: string, staleNote?: string): string
 export function undoRaisesSpendOffSentence(label: string): string {
   return `${label} is switched off for now, and this undo would raise spend again, so I won't make it. Nothing was changed. An undo that lowers spend still works.`;
 }
+
+/** The approval was rewritten for another way out between the plan and the claim. */
+const CHANGED_MEANWHILE =
+  "The way this goes out changed a moment ago. Nothing was sent; it goes out on the next run.";
 
 /**
  * A provider marks an error `retryable: false` when another attempt could
@@ -662,11 +667,36 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
         held_until: null,
         started_at: now().toISOString(),
         finished_at: null,
+        // Its post goes out another way than when it was held (TASKS-TEDI 191): the
+        // run is that way's now, and so is whatever undo it can capture.
+        ...(existing.provider === args.provider.id
+          ? {}
+          : { provider: args.provider.id, op: args.op, undo_payload: null }),
       })
       .where(and(eq(executions.id, existing.id), eq(executions.status, "failed")))
       .returning();
     if (!reclaimed) throw new ExecutionRefused("in_flight", "this proposal is already executing");
     execution = reclaimed;
+  }
+
+  // TASKS-TEDI 191: changing over to another sign-in locks the approval while it
+  // rewrites which way it goes, and the claim above waited for that. This run was
+  // planned before it: it sends nothing, and the next one takes the way on record.
+  const [onRecord] = await db
+    .select({ action: proposals.action })
+    .from(proposals)
+    .where(eq(proposals.id, proposal.id));
+  if (!isDeepStrictEqual(onRecord?.action, proposal.action)) {
+    await db
+      .update(executions)
+      .set({
+        status: "failed",
+        error: CHANGED_MEANWHILE,
+        finished_at: now().toISOString(),
+        held_for: "remaining",
+      })
+      .where(ownRun(execution));
+    throw new ExecutionRefused("deferred", CHANGED_MEANWHILE);
   }
 
   const runCtx: ExecutionContext = { ...ctx, execution_id: execution.id };
