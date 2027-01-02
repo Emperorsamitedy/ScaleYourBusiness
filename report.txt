@@ -1,0 +1,32 @@
+08:17:05 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:18:01 files ok (45.5s) {"s":45.518,"files":[["photo48","ready",0,4096,3072,"",""],["song","ready",95,null,null,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+08:18:01 ground ok (0.0s) 10
+08:18:06   console File chooser dialog can only be shown with a user activation.
+08:18:06   console File chooser dialog can only be shown with a user activation.
+08:18:06   console File chooser dialog can only be shown with a user activation.
+08:18:06   console File chooser dialog can only be shown with a user activation.
+08:18:07 seed 1 ok (4.0s) {"done":200,"changed":82,"undone":82,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:08   console File chooser dialog can only be shown with a user activation.
+08:18:08 seed 2 ok (1.0s) {"done":200,"changed":95,"undone":95,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:09   console File chooser dialog can only be shown with a user activation.
+08:18:10 seed 3 ok (1.4s) {"done":200,"changed":97,"undone":97,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:10   console File chooser dialog can only be shown with a user activation.
+08:18:10   console File chooser dialog can only be shown with a user activation.
+08:18:11 seed 4 ok (1.1s) {"done":200,"changed":105,"undone":105,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:11   console File chooser dialog can only be shown with a user activation.
+08:18:12   console File chooser dialog can only be shown with a user activation.
+08:18:12 seed 5 ok (1.5s) {"done":200,"changed":102,"undone":102,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:13 seed 6 ok (0.8s) {"done":200,"changed":77,"undone":77,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:14 seed 7 ok (1.0s) {"done":200,"changed":81,"undone":81,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:15 seed 8 ok (1.4s) {"done":200,"changed":96,"undone":96,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:16   console File chooser dialog can only be shown with a user activation.
+08:18:17 seed 9 ok (1.7s) {"done":200,"changed":91,"undone":91,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:18   console File chooser dialog can only be shown with a user activation.
+08:18:18   console File chooser dialog can only be shown with a user activation.
+08:18:19 seed 10 ok (1.8s) {"done":200,"changed":98,"undone":98,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:20   console File chooser dialog can only be shown with a user activation.
+08:18:20 seed 11 ok (1.6s) {"done":200,"changed":106,"undone":106,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:22 seed 12 ok (1.2s) {"done":200,"changed":95,"undone":95,"backToStart":true,"forward":true,"undoBad":0,"redoBad":0}
+08:18:22 states checked by the server's own check 1125 refused first by {}
+08:18:22 undo that differs []
+08:18:22 said no {"grade.all: This shot has no colour yet":9,"text.style: Pick some words first":19,"item.slide: It needs a shot on both sides":13,"caption.split: One word can't be cut in two":11,"item.roll: There's no shot right after it":13,"sound.clean: There is no sound in that":14,"follow.item: There's no video under it":19,"fx.set: That effect isn't on it":10,"item.freeze: Put the playhead on a clip first":6,"caption.word: There's no word 0.01":5,"fx.random: That effect isn't on it":13,"item.slip: Cannot read properties of undefined (reading 'dur')":8,"grade.set: No colour step 0.43775629671290517":1,"grade.off: Put the playhead on a shot first":7,"caption.word: There's no word 1":2,"speed.ramp: No such curve":14,"grade.reset: Put the playhead on a shot first":7,"sound.fit: There is no music on the timeline yet":2,"text.set: This stands on its own":20,"sound.level: There is no sound in that":9,"shape.swap: No shape called thumb":1,"grade.step: Put the playhead on a shot first":5,"fx.reset: That effect isn't on it":16,"desk.set: That effect isn't there":18,"grade.matchAll: This can't be measured":5,"sound.reset: There is no sound in that":4,"shape.swap: No shape called box":1,"caption.word: There's no word 0.26512520224787295":1,"fx.preset: No effects kept under that name":21,"text.same: Pick some words first":19,"grade.window: Put the playhead on a shot first":9,"fx.everywhere: No effect called radio":1,"grade.set: No colour step 1.3025091192685068":1,"item.replace: Choose a file of the same kind: sound for sound, picture for picture":8,"source.part: That file isn't in the library":1,"caption.word: There's no word 0.8031615447252989":1,"mask.set: Cannot convert undefined or null to object":14,"sound.add: No sound called c212":1,"grade.drop: Put the playhead on a shot first":5,"caption.word: There's no word 0.7864423494320363":1,"desk.remove: Cannot read properties of undefined (reading 'splice')":14,"fx.spread: There are no effects on it":14,"caption.word: There's no word 0.5996957281604409":1,"sound.add: No sound called s13":3,"sound.loop: There is no sound in that":8,"item.copy: Music is locked":1,"item.roll: Music is locked":1,"item.split: Nothing under the playhead to cut":1,"grade.set: Put the playhead on a shot first":7,"sound.silence: No silence that long in it":5,"fx.everywhere: No effect called nextroom":1,"sound.silence: There is no sound in that":10,"shape.style: Pick a shape first":15,"sound.level: There is nothing to hear in that part":2,"grade.auto: This can't be measured":3,"caption.make: There's no video to put them on yet":2,"desk.remove: T
