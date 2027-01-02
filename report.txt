@@ -1,0 +1,30 @@
+08:17:27 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:21:15 files ok (219.3s) {"s":219.258,"files":[["bars","ready",12,720,576,"",""],["tri","ready",12,1080,1920,"",""],["cell","ready",12,1080,1920,"",""],["four5","ready",12,1080,1350,"",""],["wide60","ready",10,1920,1080,"",""],["long2","ready",170,720,1280,"",""],["long1","ready",178,1280,720,"",""],["life","ready",12,1080,1920,"",""],["odd2","ready",12,1084,1080,"",""],["odd1","ready",12,854,476,"",""],["silent","ready",12,1080,1920,"",""],["tall60","ready",12,1080,1920,"",""],["phone","ready",6,1080,1920,"",""],["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["flash","ready",100,1080,1920,"",""],["long1","issued",0,null,null,"","Not here yet. It's being sent from another device"]]}
+08:21:16 big ok (0.7s) {"items":135,"tracks":7,"length":90,"bad":[],"bytes":120970}
+08:21:44 minute 0 ok (24.3s) {"ram":{"all":2949,"page":1614,"graphics":284},"els":{"players":17,"open_videos":13,"videos_made":43,"gpu_mb":[42],"js_mb":209,"sound_mb":208,"errors":[]}}
+08:22:08 minute 1 ok (24.6s) {"ram":{"all":2839,"page":1492,"graphics":296},"els":{"players":17,"open_videos":13,"videos_made":75,"gpu_mb":[40],"js_mb":95,"sound_mb":209,"errors":[]}}
+08:22:31 minute 2 ok (23.0s) {"ram":{"all":2892,"page":1530,"graphics":310},"els":{"players":17,"open_videos":13,"videos_made":109,"gpu_mb":[45],"js_mb":102,"sound_mb":210,"errors":[]}}
+08:22:55 minute 3 ok (24.1s) {"ram":{"all":2857,"page":1483,"graphics":325},"els":{"players":18,"open_videos":13,"videos_made":146,"gpu_mb":[52],"js_mb":118,"sound_mb":210,"errors":[]}}
+08:23:20 minute 4 ok (25.0s) {"ram":{"all":2857,"page":1473,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":189,"gpu_mb":[52],"js_mb":118,"sound_mb":210,"errors":[]}}
+08:23:44 minute 5 ok (23.7s) {"ram":{"all":2892,"page":1510,"graphics":334},"els":{"players":18,"open_videos":13,"videos_made":229,"gpu_mb":[50],"js_mb":114,"sound_mb":210,"errors":[]}}
+08:24:08 minute 6 ok (23.5s) {"ram":{"all":2898,"page":1514,"graphics":335},"els":{"players":18,"open_videos":13,"videos_made":271,"gpu_mb":[56],"js_mb":113,"sound_mb":210,"errors":[]}}
+08:24:31 minute 7 ok (23.6s) {"ram":{"all":2885,"page":1500,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":321,"gpu_mb":[51],"js_mb":130,"sound_mb":210,"errors":[]}}
+08:24:55 minute 8 ok (23.7s) {"ram":{"all":2900,"page":1515,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":373,"gpu_mb":[48],"js_mb":132,"sound_mb":210,"errors":[]}}
+08:25:19 minute 9 ok (24.0s) {"ram":{"all":2888,"page":1502,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":421,"gpu_mb":[51],"js_mb":128,"sound_mb":210,"errors":[]}}
+08:25:43 minute 10 ok (24.0s) {"ram":{"all":2873,"page":1492,"graphics":333},"els":{"players":18,"open_videos":13,"videos_made":472,"gpu_mb":[52],"js_mb":110,"sound_mb":210,"errors":[]}}
+08:26:07 minute 11 ok (23.9s) {"ram":{"all":2900,"page":1518,"graphics":337},"els":{"players":18,"open_videos":13,"videos_made":529,"gpu_mb":[48],"js_mb":135,"sound_mb":210,"errors":[]}}
+08:26:30 minute 12 ok (23.6s) {"ram":{"all":2930,"page":1546,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":587,"gpu_mb":[52],"js_mb":141,"sound_mb":210,"errors":[]}}
+08:26:54 minute 13 ok (23.9s) {"ram":{"all":2889,"page":1515,"graphics":326},"els":{"players":18,"open_videos":13,"videos_made":645,"gpu_mb":[50],"js_mb":111,"sound_mb":210,"errors":[]}}
+08:27:18 minute 14 ok (23.7s) {"ram":{"all":2876,"page":1501,"graphics":328},"els":{"players":18,"open_videos":13,"videos_made":700,"gpu_mb":[48],"js_mb":123,"sound_mb":210,"errors":[]}}
+08:27:41 minute 15 ok (23.4s) {"ram":{"all":2978,"page":1598,"graphics":333},"els":{"players":18,"open_videos":13,"videos_made":760,"gpu_mb":[50],"js_mb":139,"sound_mb":210,"errors":[]}}
+08:28:05 minute 16 ok (23.7s) {"ram":{"all":2943,"page":1564,"graphics":332},"els":{"players":18,"open_videos":13,"videos_made":825,"gpu_mb":[48],"js_mb":122,"sound_mb":210,"errors":[]}}
+08:28:29 minute 17 ok (23.7s) {"ram":{"all":2937,"page":1562,"graphics":328},"els":{"players":18,"open_videos":13,"videos_made":890,"gpu_mb":[46],"js_mb":132,"sound_mb":210,"errors":[]}}
+08:28:53 minute 18 ok (24.0s) {"ram":{"all":2992,"page":1612,"graphics":331},"els":{"players":18,"open_videos":13,"videos_made":952,"gpu_mb":[51],"js_mb":145,"sound_mb":210,"errors":[]}}
+08:29:17 minute 19 ok (24.2s) {"ram":{"all":3001,"page":1617,"graphics":335},"els":{"players":18,"open_videos":13,"videos_made":1022,"gpu_mb":[50],"js_mb":136,"sound_mb":210,"errors":[]}}
+08:29:41 minute 20 ok (23.8s) {"ram":{"all":2962,"page":1580,"graphics":335},"els":{"players":18,"open_videos":13,"videos_made":1095,"gpu_mb":[48],"js_mb":151,"sound_mb":210,"errors":[]}}
+08:30:05 minute 21 ok (24.2s) {"ram":{"all":2969,"page":1583,"graphics":336},"els":{"players":18,"open_videos":13,"videos_made":1164,"gpu_mb":[49],"js_mb":142,"sound_mb":210,"errors":[]}}
+08:30:31 minute 22 ok (25.7s) {"ram":{"all":3001,"page":1621,"graphics":331},"els":{"players":18,"open_videos":13,"videos_made":1236,"gpu_mb":[50],"js_mb":139,"sound_mb":210,"errors":[]}}
+08:30:55 minute 23 ok (24.1s) {"ram":{"all":3006,"page":1625,"graphics":334},"els":{"players":18,"open_videos":13,"videos_made":1312,"gpu_mb":[48],"js_mb":151,"sound_mb":210,"errors":[]}}
+08:31:19 minute 24 ok (24.4s) {"ram":{"all":3020,"page":1644,"graphics":328},"els":{"players":18,"open_videos":13,"videos_made":1392,"gpu_mb":[50],"js_mb":139,"sound_mb":210,"errors":[]}}
+08:31:44 minute 25 ok (25.3s) {"ram":{"all":3034,"page":1652,"graphics":333},"els":{"players":18,"open_videos":13,"videos_made":1475,"gpu_mb":[52],"js_mb":158,"sound_mb":210,"errors":[]}}
+08:31:56 play after {"from":0,"moved":9.95,"wall":10.14,"draws_s":10.6,"whole_pictures_s":9.8,"with_holes":5,"draw_ms":8.4,"draw_ms_95":15.1,"gap_ms_95":215.1,"gap_max":279.2,"timeline_ms":4.4,"paint_ms":null}
