@@ -1,0 +1,508 @@
+uest exactly as before
+{"event":"connector_sync_started","account_id":"ac84855a-9da8-401b-a9a0-7dc51be87d09","connection_id":"7f4c30df-8d3b-4658-b3ea-af809a61cd60","provider":"fixture","kind":"backfill"}
+
+stdout | app/api/connections/sync/route.test.ts > a read's progress, asked for as lines > answers a plain request exactly as before
+{"event":"connector_sync","account_id":"ac84855a-9da8-401b-a9a0-7dc51be87d09","connection_id":"7f4c30df-8d3b-4658-b3ea-af809a61cd60","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":114,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+ ✓ app/api/connections/sync/route.test.ts (5 tests) 915ms
+     ✓ sends each page as it lands and ends with the summary  355ms
+ ✓ lib/assistant/calendar-edit.test.ts (5 tests) 309ms
+ ✓ components/proposals/plan-card.test.ts (13 tests) 47ms
+ ✓ lib/connectors/show-lex.test.ts (17 tests) 143ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 278ms
+ ✓ lib/proposals/typed-rules.test.ts (128 tests) 235ms
+ ✓ app/api/connections/google-business/routes.test.ts (6 tests) 151ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 772ms
+ ✓ lib/proposals/generate.test.ts (3 tests) 158ms
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync_started","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"stock_snapshot","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"carts_read","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":99,"duration_ms":92,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync_started","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","kind":"incremental"}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"stock_snapshot","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"carts_read","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/baskets.test.ts > the sync stores baskets with each page > stores one per counted order, and a re-read replaces its days
+{"event":"connector_sync","account_id":"06999e1c-72ce-47fd-9de9-6941e60ebac3","connection_id":"6457e84c-8d79-4b82-9d0c-6faffe634f47","provider":"shopify","kind":"incremental","ok":true,"pages":1,"observations":65,"duration_ms":50,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/baskets.test.ts (6 tests) 264ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 36ms
+ ✓ lib/profile/money-download.test.ts (12 tests) 24ms
+ ✓ components/graphs/drawn.test.ts (12 tests) 159ms
+ ✓ lib/content/performance.test.ts (7 tests) 673ms
+     ✓ DONE-WHEN: a shot-list proposal cites a measured per-post outcome; so does the calendar  353ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 440ms
+ ✓ lib/connectors/materiality.test.ts (15 tests) 19ms
+ ✓ lib/profile/display-value.test.ts (16 tests) 8ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 61ms
+ ✓ lib/pages/fence.test.ts (18 tests) 9ms
+ ✓ components/proposals/card-model.test.ts (16 tests) 25ms
+ ✓ components/connections/refusal-cases.test.ts (13 tests) 123ms
+ ✓ lib/content/places.test.ts (18 tests) 95ms
+ ✓ components/site/outside.test.ts (11 tests) 119ms
+stderr | components/intake/own-answer-view.test.ts > the field for an answer of one's own > is under a yes or no, one choice and several, before 'Not sure'
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:208:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/own-answer-view.test.ts (11 tests) 104ms
+ ✓ lib/content/hooks.test.ts (13 tests) 14ms
+stdout | app/api/chat/route.test.ts > what Lex shows > a press carries what was on screen and who pressed it, and answers with the row
+{"event":"assistant_change_confirmed","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+stdout | app/api/chat/route.test.ts > what Lex shows > an old page's press has no stamp, and nothing is made up for it
+{"event":"assistant_change_confirmed","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+stdout | app/api/chat/route.test.ts > what Lex shows > undo is its own action, and neither does anything without a row
+{"event":"assistant_change_undone","account_id":"acc-1","kind":"deal_followups","state":"done"}
+
+ ✓ app/api/chat/route.test.ts (10 tests) 46ms
+ ✓ app/api/cron/weekly-watch/route.test.ts (7 tests) 874ms
+     ✓ a failing step is logged and reported as null; the summaries still go  852ms
+stdout | lib/proposals/ownership.test.ts > ownership clauses — foreign ids are 'no such', own ids still work > undo: another profile's execution id is 'no such execution'
+{"event":"execution_attempt","account_id":"fc1b54c6-aeea-4f75-bafa-05f4d06e94da","execution_id":"9d838743-1184-4d31-a278-e3335da55546","attempt":1,"ok":true}
+
+ ✓ lib/proposals/ownership.test.ts (4 tests) 237ms
+ ✓ lib/connectors/named-tools.test.ts (8 tests) 948ms
+     ✓ reminds, stops once connected, starts again if disconnected, and stays away once put away  841ms
+ ✓ lib/simulate/first.test.ts (14 tests) 64ms
+ ✓ components/connections/key-kind.test.ts (7 tests) 20ms
+ ✓ lib/profile/snapshot.test.ts (9 tests) 285ms
+ ✓ components/simulate/pricing-view.test.ts (17 tests) 32ms
+ ✓ lib/profile/round-trip.test.ts (3 tests) 129ms
+ ✓ components/connections/platform-row.test.ts (12 tests) 97ms
+ ✓ lib/ads/guard.test.ts (16 tests) 8ms
+ ✓ components/connections/openings.test.ts (11 tests) 65ms
+ ✓ lib/marketing/knowledge.test.ts (9 tests) 26ms
+ ✓ app/api/nav/route.test.ts (5 tests) 797ms
+ ✓ components/connections/raise.test.ts (10 tests) 10ms
+ ✓ lib/assistant/showing.db.test.ts (5 tests) 304ms
+ ✓ app/api/phone/recording/route.test.ts (5 tests) 277ms
+ ✓ app/api/phone/voice/route.test.ts (7 tests) 262ms
+ ✓ components/home/first-day-model.test.ts (17 tests) 30ms
+ ✓ components/marketing/words.test.ts (8 tests) 30ms
+ ✓ app/api/support/phone/recording/route.test.ts (5 tests) 335ms
+ ✓ components/home/home-model.test.ts (15 tests) 8ms
+ ✓ components/site/last-check.test.ts (11 tests) 94ms
+ ✓ components/crm/campaign-view.test.ts (10 tests) 23ms
+ ✓ components/support/support-view.test.ts (12 tests) 25ms
+ ✓ lib/stock/assess.test.ts (13 tests) 24ms
+ ✓ lib/stock/words.test.ts (6 tests) 28ms
+ ✓ lib/pages/kit.test.ts (15 tests) 9ms
+stderr | components/intake/in-words.test.ts > the box for the person's own words > comes first, with the rows one press away
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at useIntakeWords (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/words.ts:47:13)
+    at QuestionCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/intake/QuestionCard.tsx:208:26)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/intake/in-words.test.ts (11 tests) 75ms
+ ✓ components/ideas/render.test.ts (17 tests) 216ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 275ms
+ ✓ components/reviews/reviews-view.test.ts (12 tests) 25ms
+ ✓ app/api/outside/route.test.ts (4 tests) 410ms
+ ✓ lib/proposals/table.test.ts (7 tests) 230ms
+ ✓ lib/solutions/think.test.ts (16 tests) 11ms
+ ✓ lib/profile/factsheet-size.test.ts (7 tests) 685ms
+ ✓ lib/execution/setup.test.ts (11 tests) 7ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 239ms
+ ✓ lib/pages/kit-load.test.ts (4 tests) 383ms
+ ✓ app/api/connections/read/route.test.ts (5 tests) 526ms
+ ✓ lib/connectors/ad-platforms-derive.test.ts (3 tests) 263ms
+ ✓ lib/assistant/list-change.test.ts (9 tests) 27ms
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"4a9176bc-2a3c-46a8-85bd-9ac234ad16c3","provider":"email_campaign","connection_id":"d8402ce9-e1cd-464f-b6a9-4547877db2ec"}
+
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"4a9176bc-2a3c-46a8-85bd-9ac234ad16c3","provider":"email_campaign","connection_id":"777500ca-4ace-470b-a215-1fa7e0ef3aa4"}
+
+ ✓ lib/execution/email-consent.test.ts (5 tests) 160ms
+ ✓ lib/assistant/name.test.ts (30 tests) 265ms
+ ✓ app/api/downloads.test.ts (16 tests) 567ms
+     ✓ without a session: refused, and nothing is read  374ms
+ ✓ lib/stock/options.test.ts (12 tests) 7ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 82ms
+ ✓ app/api/connections/show-lex/route.test.ts (5 tests) 196ms
+ ✓ lib/profile/field-store.test.ts (5 tests) 141ms
+ ✓ app/api/stock/po/[id]/route.test.ts (8 tests) 234ms
+ ✓ components/payments/payments-view.test.ts (10 tests) 22ms
+ ✓ components/nav/attention.test.ts (11 tests) 7ms
+ ✓ components/execution/stop-model.test.ts (14 tests) 42ms
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for instagram opens
+{"event":"posting_service_start","account_id":"c29652fe-499f-4ede-b48f-2fe50e2a3c5c","platform":"instagram","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for facebook opens
+{"event":"posting_service_start","account_id":"7c1aa773-97f9-4907-a6c5-f3b65efa57a6","platform":"facebook","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > open to everyone: the sign-in for tiktok opens
+{"event":"posting_service_start","account_id":"ce850263-041b-4d4d-95d7-3c899c866a37","platform":"tiktok","outcome":"redirected"}
+
+stdout | app/api/connections/posting-service/new-business.test.ts > a business that signed up a moment ago > the stop holds posting, not connecting
+{"event":"posting_service_start","account_id":"5a821634-7007-4fab-b79c-d259c37e859c","platform":"instagram","outcome":"redirected"}
+
+ ✓ app/api/connections/posting-service/new-business.test.ts (8 tests) 296ms
+ ✓ components/forms/take-up.test.ts (10 tests) 62ms
+ ✓ lib/i18n/browser-english.test.ts (18 tests) 16374ms
+ ✓ lib/connectors/live-fetch.test.ts (10 tests) 48ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 13ms
+ ✓ components/pipeline/pipeline-view.test.ts (10 tests) 13ms
+ ✓ components/ladder/ladder-view.test.ts (16 tests) 8ms
+ ✓ components/report/figures.test.ts (20 tests) 9ms
+ ✓ lib/simulate/words.test.ts (4 tests) 42ms
+ ✓ lib/marketing/chance.test.ts (9 tests) 73ms
+ ✓ lib/content/claims.test.ts (3 tests) 124ms
+ ✓ app/api/payments/route.test.ts (18 tests) 22ms
+ ✓ lib/content/words.test.ts (5 tests) 13ms
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_connected","account_id":"a9fa9d09-6ddb-4e5c-a6a9-1e7946db6da0","provider":"meta_publish","connection_id":"6e50760d-cd01-47dd-a3cf-89a343dd1d01"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_consent","account_id":"a9fa9d09-6ddb-4e5c-a6a9-1e7946db6da0","provider":"meta_publish","connection_id":"6e50760d-cd01-47dd-a3cf-89a343dd1d01"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_connected","account_id":"97f19afa-a390-4303-8a74-ef8ff2da748d","provider":"meta_publish","connection_id":"f6d25255-a7e9-44fa-afff-e04ee49012d5"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_consent","account_id":"97f19afa-a390-4303-8a74-ef8ff2da748d","provider":"meta_publish","connection_id":"f6d25255-a7e9-44fa-afff-e04ee49012d5"}
+
+ ✓ lib/execution/consent.test.ts (4 tests) 152ms
+ ✓ components/patterns/patterns-view.test.ts (10 tests) 33ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 8ms
+ ✓ lib/push/app-shell.test.ts (9 tests) 10ms
+ ✓ app/api/cron/connector-sync/route.test.ts (6 tests) 27ms
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a backfill writes one line naming the days read and the facts now measured
+{"event":"connector_sync_started","account_id":"aed8d947-f03e-4283-92ad-403366187e4b","connection_id":"609def85-86b5-4fd2-9b0e-d6d010630218","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a backfill writes one line naming the days read and the facts now measured
+{"event":"connector_sync","account_id":"aed8d947-f03e-4283-92ad-403366187e4b","connection_id":"609def85-86b5-4fd2-9b0e-d6d010630218","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":191,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync_started","account_id":"ea9624d6-a2fd-40ff-afeb-4161e0cd8315","connection_id":"61e2fa94-1bf3-4884-bfc1-117f466c4cfa","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync","account_id":"ea9624d6-a2fd-40ff-afeb-4161e0cd8315","connection_id":"61e2fa94-1bf3-4884-bfc1-117f466c4cfa","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":147,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync_started","account_id":"ea9624d6-a2fd-40ff-afeb-4161e0cd8315","connection_id":"61e2fa94-1bf3-4884-bfc1-117f466c4cfa","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a second run the same day reads nothing new and writes nothing
+{"event":"connector_sync","account_id":"ea9624d6-a2fd-40ff-afeb-4161e0cd8315","connection_id":"61e2fa94-1bf3-4884-bfc1-117f466c4cfa","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":0,"duration_ms":19,"error":null,"derived":["revenue.monthly_revenue:unchanged","revenue.order_count_monthly:unchanged","marketing.monthly_ad_spend:unchanged","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync_started","account_id":"1dcac03a-60e2-4c86-b3b8-019c3a74bd84","connection_id":"097d41f3-978f-4c42-b958-f7037cfe37c9","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync","account_id":"1dcac03a-60e2-4c86-b3b8-019c3a74bd84","connection_id":"097d41f3-978f-4c42-b958-f7037cfe37c9","provider":"fixture","kind":"backfill","ok":true,"pages":5,"observations":1095,"duration_ms":111,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync_started","account_id":"1dcac03a-60e2-4c86-b3b8-019c3a74bd84","connection_id":"097d41f3-978f-4c42-b958-f7037cfe37c9","provider":"fixture","kind":"incremental"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > the next day adds one line for one new day
+{"event":"connector_sync","account_id":"1dcac03a-60e2-4c86-b3b8-019c3a74bd84","connection_id":"097d41f3-978f-4c42-b958-f7037cfe37c9","provider":"fixture","kind":"incremental","ok":true,"pages":1,"observations":3,"duration_ms":31,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a failed sync writes nothing to the activity log
+{"event":"connector_sync_started","account_id":"df15aea0-556b-42ac-9584-3d28055159ec","connection_id":"e443eac9-6423-487c-9aa4-8fce574c54ce","provider":"fixture","kind":"backfill"}
+
+stdout | lib/connectors/activity.test.ts > P2-13 — the log > a failed sync writes nothing to the activity log
+{"event":"connector_sync","account_id":"df15aea0-556b-42ac-9584-3d28055159ec","connection_id":"e443eac9-6423-487c-9aa4-8fce574c54ce","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+
+ ✓ lib/connectors/activity.test.ts (7 tests) 662ms
+ ✓ components/intake/Explain.test.ts (8 tests) 43ms
+ ✓ app/api/page-setup/route.test.ts (3 tests) 203ms
+ ✓ components/proposals/waiting.test.ts (8 tests) 56ms
+ ✓ lib/solutions/rules.test.ts (15 tests) 7ms
+ ✓ lib/content/channel-kind.test.ts (7 tests) 44ms
+ ✓ components/watch/summary-card.test.ts (7 tests) 84ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 26ms
+ ✓ components/pages/own-pages.test.ts (12 tests) 67ms
+ ✓ lib/assistant/catalogue.test.ts (7 tests) 43ms
+stdout | app/api/bank-statement/route.test.ts > I-54a — importing a bank statement > an owner imports, and GET then says the latest balance
+{"event":"balance_imported","account_id":"70a18dfe-bb2c-4221-aede-733a1077e2c1","batch_id":"406d786e-190c-4b74-a8a8-4afcdfe2e62f","from":"2027-01-01","through":"2027-01-01","days":1,"skipped":{"date_unreadable":0,"balance_unreadable":0,"day_unclear":0}}
+
+ ✓ app/api/bank-statement/route.test.ts (4 tests) 125ms
+ ✓ components/stock/po-view.test.ts (8 tests) 37ms
+ ✓ lib/pages/places.test.ts (10 tests) 8ms
+ ✓ app/api/content/media/serve.test.ts (6 tests) 13ms
+ ✓ lib/connectors/sync-stream.test.ts (7 tests) 11ms
+ ✓ components/graphs/board.test.ts (10 tests) 14ms
+ ✓ lib/connectors/ownership.test.ts (5 tests) 192ms
+ ✓ components/site/marks.test.ts (6 tests) 88ms
+ ✓ lib/marketing/tour.test.ts (16 tests) 12ms
+ ✓ lib/execution/raises.test.ts (10 tests) 7ms
+ ✓ lib/connectors/scopes.test.ts (13 tests) 7ms
+ ✓ lib/profile/decision-log.test.ts (5 tests) 180ms
+ ✓ components/crm/words.test.ts (6 tests) 24ms
+ ✓ components/home/first-day.test.ts (6 tests) 360ms
+ ✓ components/ladder/ladder-row.test.ts (6 tests) 30ms
+ ✓ lib/i18n/sentences.test.ts (5 tests) 52ms
+ ✓ lib/execution/meta-errors.test.ts (9 tests) 6ms
+ ✓ lib/marketing/typed-answers.test.ts (81 tests) 131ms
+ ✓ components/benchmarks/view.test.ts (9 tests) 22ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 80ms
+ ✓ lib/execution/stale.test.ts (7 tests) 5ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 9ms
+ ✓ components/report/basis.test.ts (12 tests) 6ms
+ ✓ lib/profile/dynamic-vocab.test.ts (4 tests) 131ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 22ms
+ ✓ lib/profile/size-band.test.ts (10 tests) 7ms
+ ✓ lib/connectors/oauth-google/websites.test.ts (11 tests) 7ms
+ ✓ components/watch/quiet-save.test.ts (6 tests) 6ms
+ ✓ components/nav/palette-model.test.ts (7 tests) 6ms
+ ✓ app/api/team/people/route.test.ts (8 tests) 88ms
+ ✓ components/charts/MarketChart.test.ts (2 tests) 71ms
+ ✓ lib/content/links.test.ts (11 tests) 8ms
+ ✓ components/content/words.test.ts (5 tests) 20ms
+ ✓ lib/content/offer-choice.test.ts (7 tests) 5ms
+ ✓ components/intake/found-answer.test.ts (5 tests) 54ms
+ ✓ lib/connectors/secrets.test.ts (12 tests) 8ms
+ ✓ lib/stock/stock-download.test.ts (5 tests) 21ms
+ ✓ lib/profile/asked-at.test.ts (4 tests) 120ms
+ ✓ components/mode/mode-view.test.ts (8 tests) 17ms
+ ✓ components/connections/setup-steps.test.ts (4 tests) 57ms
+ ✓ components/grow/GrowScreen.test.ts (6 tests) 57ms
+ ✓ components/site/words.test.ts (4 tests) 22ms
+ ✓ lib/profile/margin.test.ts (8 tests) 5ms
+ ✓ components/home/read-model.test.ts (9 tests) 5ms
+ ✓ components/chat/useChat.test.ts (8 tests) 5ms
+ ✓ components/chat/chat-view.test.ts (8 tests) 17ms
+ ✓ app/billing/unpaid.test.ts (5 tests) 572ms
+     ✓ Stripe's page opened and left is no plan, and the plans are one press away  552ms
+ ✓ lib/connectors/first.test.ts (6 tests) 836ms
+     ✓ reads its type and what it said it uses  733ms
+ ✓ components/charts/words.test.ts (6 tests) 21ms
+ ✓ lib/profile/named-rows.test.ts (8 tests) 6ms
+ ✓ app/api/connections/tiktok/finish/route.test.ts (2 tests) 70ms
+ ✓ components/start/wanted-list.test.ts (5 tests) 49ms
+ ✓ components/watch/quiet-hours.test.ts (5 tests) 76ms
+ ✓ components/home/card-title.test.ts (5 tests) 34ms
+ ✓ components/home/money-model.test.ts (8 tests) 5ms
+ ✓ app/api/ops/compliance-matrix/route.test.ts (5 tests) 51ms
+ ✓ lib/report/runs.test.ts (5 tests) 389ms
+ ✓ components/hours/hours-view.test.ts (4 tests) 4ms
+ ✓ components/nav/reminders.test.ts (5 tests) 52ms
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+stderr | app/api/connections/meta/start/route.test.ts > Review D #8 — Facebook Login starts only from a same-origin POST > THE ATTACK: a POST with neither Sec-Fetch-Site nor Origin, or from another site, is refused
+{"event":"meta_login_start_refused","account_id":null}
+
+ ✓ app/api/connections/meta/start/route.test.ts (3 tests) 12ms
+ ✓ app/api/intake/nearest/route.test.ts (4 tests) 15ms
+ ✓ components/intake/leftover-panel.test.ts (4 tests) 50ms
+ ✓ components/support/words.test.ts (6 tests) 29ms
+ ✓ components/content/tiktok-form.test.ts (3 tests) 34ms
+ ✓ lib/content/moments.test.ts (6 tests) 7ms
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > keeps a tidied name on this business
+{"event":"assistant_named","account_id":"acc-1","own_name":true}
+
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > goes back to Lex when emptied
+{"event":"assistant_named","account_id":"acc-1","own_name":false}
+
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > keeps how it should talk, and leaves the name alone (110)
+{"event":"assistant_manner","account_id":"acc-1","manner":"friendly"}
+
+ ✓ app/api/assistant/route.test.ts (6 tests) 18ms
+ ✓ components/voice/MicButton.test.ts (7 tests) 19ms
+ ✓ components/report/field-names.test.ts (7 tests) 15ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 5ms
+ ✓ components/intake/send-file.test.ts (4 tests) 102ms
+ ✓ components/connections/google-data.test.ts (6 tests) 41ms
+ ✓ components/intake/Explain.escape.test.ts (2 tests) 16ms
+ ✓ components/home/next-steps.test.ts (7 tests) 5ms
+ ✓ lib/connectors/coverage.test.ts (8 tests) 5ms
+ ✓ components/home/live-model.test.ts (8 tests) 5ms
+ ✓ components/chat/words.test.ts (4 tests) 22ms
+ ✓ app/pricing/first-payment.test.ts (3 tests) 404ms
+     ✓ a discount code, where nothing else does  394ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 4ms
+ ✓ components/connections/disconnect-act.test.ts (4 tests) 20ms
+ ✓ components/proposals/chart-model.test.ts (10 tests) 8ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 49ms
+ ✓ components/graphs/chance.test.ts (4 tests) 198ms
+ ✓ lib/ads/chance.test.ts (8 tests) 6ms
+ ✓ app/api/graphs/route.test.ts (4 tests) 11ms
+ ✓ components/crm/PeopleToday.test.ts (3 tests) 48ms
+ ✓ lib/marketing/result.test.ts (4 tests) 5ms
+ ✓ lib/ads/typed-trade.test.ts (69 tests) 62ms
+ ✓ components/chat/chat-turn.test.ts (6 tests) 35ms
+ ✓ components/home/made-model.test.ts (5 tests) 5ms
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > works a margin given in money out from the price
+{"event":"intake_field_filled","account_id":"a-1","field_key":"money"}
+
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > fills a margin in %, and an amount for any other field, as they are
+{"event":"intake_field_filled","account_id":"a-1","field_key":"plain"}
+
+stdout | app/api/intake/fill/route.test.ts > POST /api/intake/fill > fills a margin in %, and an amount for any other field, as they are
+{"event":"intake_field_filled","account_id":"a-1","field_key":"plain"}
+
+ ✓ app/api/intake/fill/route.test.ts (3 tests) 13ms
+ ✓ lib/marketing/sample-chart.test.ts (14 tests) 30ms
+ ✓ components/watch/settings-columns.test.ts (3 tests) 43ms
+ ✓ components/nav/shortcuts-model.test.ts (6 tests) 4ms
+ ✓ components/connections/guide/device.test.ts (6 tests) 4ms
+ ✓ app/privacy/page.test.ts (9 tests) 13ms
+ ✓ lib/marketing/walkthrough.test.ts (10 tests) 13ms
+ ✓ components/payments/due.test.ts (6 tests) 16ms
+ ✓ components/simulate/plan-steps.test.ts (4 tests) 103ms
+ ✓ components/home/home-layout.test.ts (6 tests) 5ms
+ ✓ components/team/words.test.ts (3 tests) 21ms
+ ✓ components/ui/overlay.test.ts (10 tests) 7ms
+ ✓ components/connections/consent-fold.test.ts (4 tests) 54ms
+ ✓ components/crm/customers-view.test.ts (8 tests) 17ms
+ ✓ components/entry/rough.test.ts (3 tests) 28ms
+ ✓ components/locale/words-fade.test.ts (6 tests) 6ms
+ ✓ lib/assistant/order-amount.test.ts (3 tests) 9ms
+ ✓ components/intake/live-reading.test.ts (3 tests) 41ms
+ ✓ lib/proposals/evidence.test.ts (5 tests) 5ms
+ ✓ lib/marketing/ask.test.ts (4 tests) 110ms
+ ✓ lib/connectors/nav/guide.test.ts (3 tests) 5ms
+ ✓ components/competitors/headline.test.ts (2 tests) 16ms
+ ✓ lib/assistant/sentence-actions.test.ts (1 test) 236ms
+ ✓ lib/assistant/yes-or-no.test.ts (4 tests) 6ms
+ ✓ lib/content/context.test.ts (3 tests) 4ms
+ ✓ components/simulate/words.test.ts (3 tests) 16ms
+ ✓ components/download/download-buttons.test.ts (3 tests) 39ms
+ ✓ lib/content/video-title.test.ts (4 tests) 3ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 4ms
+ ✓ components/chat/rows-draft.test.ts (2 tests) 33ms
+ ✓ app/api/cron/market-read/route.test.ts (3 tests) 20ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 4ms
+ ✓ app/api/cron/daily-warnings/route.test.ts (3 tests) 20ms
+ ✓ components/carts/carts-context.test.ts (2 tests) 3ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 51ms
+ ✓ lib/content/overlap.test.ts (6 tests) 4ms
+ ✓ app/api/cron/collect-video/route.test.ts (3 tests) 22ms
+stderr | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"files_upkeep_failed","error_name":"TypeError","error_message":"__vite_ssr_import_2__.db.delete is not a function"}
+
+stderr | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"faq_cluster_business_failed","account_id":"a-1","profile_id":"p-1","error_name":"Error","error_message":"the model declined"}
+
+stdout | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"faq_cluster_cron","businesses":2,"proposed":1,"unanswered":0,"failed":1,"cost_eur":0.0002}
+
+ ✓ app/api/cron/faq-cluster/route.test.ts (2 tests) 281ms
+ ✓ lib/proposals/readable.test.ts (3 tests) 4ms
+ ✓ components/trust/ledger-group.test.ts (2 tests) 3ms
+ ✓ lib/profile/offer.test.ts (5 tests) 4ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 4ms
+ ✓ lib/i18n/present-money.test.ts (5 tests) 14ms
+ ✓ components/ladder/shadow-viz.test.ts (4 tests) 9ms
+stderr | components/report/share-card.test.ts > what is said before a link is made > is that the findings can quote them, with the way to read them first
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at ShareCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/report/ShareCard.tsx:34:13)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6063:15) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/report/share-card.test.ts (2 tests) 52ms
+ ✓ components/connections/live-word.test.ts (2 tests) 3ms
+ ✓ lib/content/caption.test.ts (3 tests) 14ms
+ ✓ lib/execution/earlier-consent.test.ts (2 tests) 4ms
+ ✓ components/entry/missing.test.ts (2 tests) 48ms
+ ✓ lib/report/changed-since.test.ts (3 tests) 4ms
+ ✓ lib/connectors/decimal.test.ts (5 tests) 4ms
+ ✓ app/api/cron/customers-today/route.test.ts (3 tests) 21ms
+ ✓ components/sheet/paper.test.ts (3 tests) 3ms
+ ✓ components/home/read-now.test.ts (4 tests) 3ms
+ ✓ app/api/words/route.test.ts (3 tests) 114ms
+ ✓ lib/content/jobs.test.ts (5 tests) 4ms
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"key","request":null,"http_status":401,"code":null}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+stderr | lib/posting-service/team.test.ts > what the team has to look at > is kept once for each, with its last time, until a sign-in works
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/posting-service/team.test.ts (2 tests) 32ms
+ ✓ components/watch/install.test.ts (4 tests) 4ms
+ ✓ lib/profile/menu-band.test.ts (3 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ components/grow/grow-tools.test.ts (3 tests) 3ms
+ ✓ components/sheet/num.test.ts (6 tests) 4ms
+ ✓ components/connections/read-file.test.ts (3 tests) 4ms
+ ✓ components/competitors/plain.test.ts (2 tests) 15ms
+ ✓ components/intake/tape-boxes.test.ts (3 tests) 4ms
+ ✓ components/connections/permissions.test.ts (2 tests) 48ms
+ ✓ components/connections/key-file.test.ts (3 tests) 3ms
+ ✓ components/billing/BillingButton.test.ts (2 tests) 4ms
+ ✓ lib/profile/sections.test.ts (5 tests) 4ms
+ ✓ lib/execution/providers/index.test.ts (2 tests) 5ms
+ ✓ components/pipeline/words.test.ts (2 tests) 6ms
+ ✓ components/benchmarks/peer-strip.test.ts (4 tests) 3ms
+ ✓ components/care/goal-view.test.ts (2 tests) 4ms
+ ✓ components/nav/palette-look.test.ts (3 tests) 3ms
+ ✓ lib/ads/routing-google.test.ts (2 tests) 3ms
+ ✓ lib/execution/consent-word.test.ts (3 tests) 4ms
+ ✓ components/connections/bookings-square.test.ts (1 test) 34ms
+ ✓ components/report/payment-return.test.ts (3 tests) 36ms
+ ✓ app/api/team/route.test.ts (2 tests) 38ms
+ ✓ lib/execution/pause.test.ts (2 tests) 3ms
+ ✓ components/home/useAddressParam.test.ts (3 tests) 5ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+ ✓ lib/execution/due-beat.test.ts (2 tests) 4ms
+ ✓ components/brand/lex-face.test.ts (4 tests) 4ms
+ ✓ components/ui/Tabs.test.ts (3 tests) 3ms
+ ✓ lib/auth/mail-app.test.ts (3 tests) 3ms
+ ✓ components/trust/track-segs.test.ts (2 tests) 3ms
+ ✓ lib/assistant/manner.test.ts (2 tests) 3ms
+ ✓ components/connections/guide/slide.test.ts (2 tests) 3ms
+
+ Test Files  432 passed (432)
+      Tests  5896 passed | 37 skipped (5933)
+   Start at  08:54:56
+   Duration  410.41s (transform 16.74s, setup 0ms, import 221.35s, tests 139.10s, environment 35ms)
+
