@@ -1,0 +1,62 @@
+name: Cloud
+on:
+  push:
+    branches: ["try-*"]
+permissions:
+  contents: write
+concurrency:
+  group: cloud-${{ github.ref_name }}
+  cancel-in-progress: true
+env:
+  DATABASE_URL: postgresql://syb:syb_ci@127.0.0.1:5433/syb
+  CONNECTOR_KEY: 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+jobs:
+  part:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [types, lint, build, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: syb, POSTGRES_PASSWORD: syb_ci, POSTGRES_DB: syb }
+        ports: ["5433:5432"]
+        options: >-
+          --health-cmd "pg_isready -U syb -d syb" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci || { npm ci --ignore-scripts; echo "FFMPEG_INSTALL_SKIPPED=1" >> "$GITHUB_ENV"; }
+      - env:
+          P: ${{ matrix.part }}
+          NODE_OPTIONS: --max-old-space-size=6144
+        run: |
+          mkdir -p out; ok=0; run(){ echo "\$ $*"; "$@" || ok=1; }
+          { case "$P" in
+            types) run npm run typecheck;;
+            lint) run npm run lint; run npm run format:check; run python3 scripts/lint_bank.py;;
+            build) run npm run db:migrate; run npm run build;;
+            *) run npm run db:migrate; run npm test -- --shard=$P/10;;
+          esac; } > out/$P.log 2>&1
+          sed -i 's/\x1b\[[0-9;]*m//g' out/$P.log
+          [ $ok = 0 ] && echo "ok $P" > out/$P.state || echo "FAILED $P" > out/$P.state
+          cat out/$P.state; exit $ok
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "p-${{ matrix.part }}", path: out }
+  report:
+    needs: part
+    if: always() && !cancelled()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: |
+          cd all; { echo "$GITHUB_SHA"; cat *.state | sort; } > summary.txt
+          for s in $(grep -l FAILED *.state); do n=${s%.state}; echo "=== $n"; grep -nE "error TS|^\s*FAIL |AssertionError|✖|  error  |\[warn\]|Error:|Test Files|Tests  " $n.log | cut -c1-400 | head -60; done >> summary.txt
+          for s in $(grep -l "^ok" *.state); do rm -f ${s%.state}.log; done
+          for l in *.log; do [ -f "$l" ] && tail -c 60000 "$l" > t && mv t "$l"; done
+          echo '{"git":{"deploymentEnabled":false}}' > vercel.json; git init -q -b x && git add -A && git -c user.name=cloud -c user.email=cloud@users.noreply.github.com commit -qm results
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/res-${GITHUB_REF_NAME#try-}

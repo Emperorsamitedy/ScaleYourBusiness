@@ -27,6 +27,7 @@ import {
   displayValue,
   gapBuys,
   groupHistory,
+  limitWords,
   monthStart,
   repr,
   scheduleWords,
@@ -301,6 +302,20 @@ describe("rule 3 on the sheet — superseded values are kept and shown", () => {
     expect(displayValue({ amount_minor: 4_000, currency: "EUR" })).toBe("40 EUR");
     // repr itself is untouched: the diagnosis evidence was written from it
     expect(repr({ days: { mon: [] } })).toContain("{");
+  });
+
+  it("hard limits show what the owner wrote, never the code each was sorted under", () => {
+    const limits = [
+      { code: "other", quote: "No hidden refund conditions", enforcement: "manual" },
+      { code: "no_discounts", quote: "never more than 20% off", enforcement: "auto" },
+    ];
+    expect(displayValue(limits)).toBe("No hidden refund conditions · never more than 20% off");
+    // Without the words of every one, or for another list, it says nothing of its own.
+    expect(limitWords([{ code: "other", enforcement: "manual" }])).toBeNull();
+    expect(limitWords([{ code: "other", quote: "x" }])).toBeNull();
+    expect(limitWords([null])).toBeNull();
+    expect(limitWords([])).toBeNull();
+    expect(displayValue([{ code: "email" }, { code: "phone" }])).toBe("email, phone");
   });
 
   it("the sheet carries the old value after a correction, and marks it changed this month", async () => {
