@@ -1,6 +1,7 @@
 // A photo in: its size and how it was turned, read from its own first bytes
 // before anything opens it, then a clean copy made upright by FFmpeg.
 
+import { saysMachineMade } from "./machine-made";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { readJpegLabels } from "../content/generate/label";
@@ -161,11 +162,6 @@ export function withoutNotes(b: Buffer): Buffer {
     }
   }
   return Buffer.concat(out);
-}
-
-/** The mark every maker puts on a picture or clip a machine made (IPTC), however it is packed. */
-export function saysMachineMade(bytes: Buffer): boolean {
-  return bytes.includes("rainedAlgorithmicMedia", 0, "latin1");
 }
 
 export interface PictureCopies {

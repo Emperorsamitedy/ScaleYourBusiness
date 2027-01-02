@@ -237,7 +237,7 @@ async function publishedItemReadback(proposal: ProposalRow, base: Base): Promise
   return {
     ...base,
     judged_on: "post",
-    metric,
+    metric: post.figures && post.audience_metric === null ? "content.interactions.daily" : metric,
     verdict: post.verdict,
     delta_pct: post.delta_pct,
     arithmetic: post.arithmetic,

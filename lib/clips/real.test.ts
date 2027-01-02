@@ -816,7 +816,7 @@ describe.skipIf(!ready)("the finished video", () => {
       await save(2, made);
       const f = await finish(good, 3);
       const ai = await itemOf((await f.confirm()).item_id);
-      const label = mediaDisclosureLabel("video", "generated_video");
+      const label = mediaDisclosureLabel("video", "edited_ai");
       expect(ai.disclosure).toBe(label);
       expect(ai.body).toContain(label);
       expect(ai.provenance).toMatchObject({ media: { is_ai_generated: true } });
