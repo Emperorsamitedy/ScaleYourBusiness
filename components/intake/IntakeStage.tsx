@@ -35,6 +35,7 @@ import type {
   RecordFact,
   ReconcileResponse,
 } from "@/lib/intake/types";
+import type { NearestShown } from "@/lib/intake/nearest-view";
 import "@/app/intake.css";
 import { AreaTiles } from "./AreaTiles";
 import { DoneCard } from "./DoneCard";
@@ -47,6 +48,7 @@ import { Masthead } from "./Masthead";
 import { departMs } from "./motion";
 import { QuestionCard } from "./QuestionCard";
 import type { PickedProducts } from "./SiteProducts";
+import { NearestLine } from "./Nearest";
 import { ReconcilePanel } from "./ReconcilePanel";
 import { RecordSheet } from "./RecordSheet";
 import { Tape } from "./Tape";
@@ -57,6 +59,7 @@ import {
   connectorLegend,
   factLabel,
   factValue,
+  justNear,
   leftInArea,
   previousQuestion,
   showFromStart,
@@ -140,6 +143,8 @@ export function IntakeStage({
   const [focusSection, setFocusSection] = useState<string | null>(null);
   // The record row just laid down — it carries the marker.
   const [freshKey, setFreshKey] = useState<string | null>(null);
+  // What own words in the answer just given are closest to, said once, above what is asked next.
+  const [near, setNear] = useState<NearestShown[]>([]);
   // What a screen reader hears after a record.
   const [announce, setAnnounce] = useState("");
   const booted = useRef(false);
@@ -312,8 +317,8 @@ export function IntakeStage({
         });
         await departed;
         if (res.ok) {
-          const { chip, state: next } = (await res.json()) as AnswerResponse;
-          void chip;
+          const { state: next } = (await res.json()) as AnswerResponse;
+          setNear(justNear(state?.record.facts ?? [], next.record.facts));
           const newest = next.record.facts[0] ?? null;
           setFreshKey(newest?.key ?? null);
           const w = words.current;
@@ -340,7 +345,7 @@ export function IntakeStage({
         end();
       }
     },
-    [adopt, begin, end, focusSection, refusal],
+    [adopt, begin, end, focusSection, refusal, state?.record.facts],
   );
 
   /** Read a state with a preference: an area from the tiles, one question, or all that is open. */
@@ -527,6 +532,7 @@ export function IntakeStage({
           return;
         }
         const { state: next } = (await res.json()) as { state: IntakeState };
+        setNear(justNear(state?.record.facts ?? [], next.record.facts));
         const w = words.current;
         const saved = next.record.facts.find((f) => f.key === changing.key);
         setFreshKey(null);
@@ -542,7 +548,17 @@ export function IntakeStage({
         end();
       }
     },
-    [adopt, begin, changing, end, focusSection, phase, refusal, state?.question],
+    [
+      adopt,
+      begin,
+      changing,
+      end,
+      focusSection,
+      phase,
+      refusal,
+      state?.question,
+      state?.record.facts,
+    ],
   );
 
   const chooseArea = useCallback(
@@ -553,6 +569,24 @@ export function IntakeStage({
     },
     [phase, state?.done, steer],
   );
+
+  /** What was said about own words can open or close questions: the interview as it stands now. */
+  const refresh = useCallback(async (): Promise<void> => {
+    const press = pressed.current;
+    const at = state?.question && !state.check ? { ask: state.question.id } : {};
+    const query = new URLSearchParams({
+      ...at,
+      ...(again.current ? { again: again.current } : {}),
+    });
+    const res = await fetch(`/api/intake?${query}`).catch(() => null);
+    const next = res?.ok ? ((await res.json()) as IntakeState) : null;
+    // Pressed or typed on meanwhile: the next answer brings the record up to date.
+    if (next === null || press !== pressed.current || edited.current || changing) return;
+    if (questionEdited.current && next.question?.id !== state?.question?.id) return;
+    const typed = questionEdited.current;
+    adopt(next, focusSection);
+    questionEdited.current = typed;
+  }, [adopt, changing, focusSection, state?.check, state?.question]);
 
   const askQuestion = useCallback(
     (questionId: string): void => {
@@ -786,6 +820,13 @@ export function IntakeStage({
               </details>
             </article>
           )}
+          {!changing &&
+            !viewing &&
+            near.map((n) => (
+              <div className="ix-notice" key={`${n.key}:${n.words}`}>
+                <NearestLine nearest={n} showWords onSaid={() => void refresh()} />
+              </div>
+            ))}
           {changing && (
             <QuestionCard
               key={`change-${changing.key}`}
@@ -887,6 +928,7 @@ export function IntakeStage({
                 flagged={flagged}
                 onReopen={(id, reason) => void handleReopen(id, reason)}
                 onAsk={askQuestion}
+                onNearest={() => void refresh()}
               />
             )}
           </aside>

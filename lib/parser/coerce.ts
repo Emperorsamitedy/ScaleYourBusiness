@@ -9,10 +9,11 @@
 
 import type { EnumValue } from "../core/enum-value";
 import { ALL_CODE, MAX_OWN_WORDS, enumValue, ownWordsIn, tidyWords } from "../core/enum-value";
+import { bareOther, ownWordsOf } from "../core/own-words";
 import { digitsToMinor, isIsoCurrency, money } from "../core/money";
 import { isoDate, isoPartialDate } from "../core/iso";
 import { takesOwnWords } from "../intake/closed-lists";
-import { ownAnswer, saysAnything } from "../intake/own-answer";
+import { ownAnswer, ownOptionWords, saysAnything } from "../intake/own-answer";
 import type { InputSpec } from "../interviewer/harness/answers";
 
 export type WireValue = unknown;
@@ -54,6 +55,8 @@ const fail = (
   values?: Record<string, string | number>,
 ): CoerceResult => (values ? { ok: false, reason, code, values } : { ok: false, reason, code });
 
+const saysMore = (choice: EnumValue): boolean => !bareOther(choice);
+
 /**
  * One choice off the wire: a code of the vocabulary, or the person's own words
  * ({ code: "other", label_raw }), which need no "other" on the list but do
@@ -63,17 +66,19 @@ function coerceChoice(
   spec: InputSpec,
   wire: WireValue,
   vocabCodes: readonly string[],
+  kept: readonly string[],
 ): { ok: true; value: EnumValue } | Extract<CoerceResult, { ok: false }> {
   const refused = (reason: string, code: CoerceCode, values?: Record<string, number>) =>
     fail(reason, code, values) as Extract<CoerceResult, { ok: false }>;
-  const own = ownWordsIn(wire);
+  // An option made of words they typed under another choice is those words.
+  const own = ownWordsIn(wire) ?? (typeof wire === "string" ? ownOptionWords(wire) : null);
   if (own !== null) {
     if (!takesOwnWords(spec)) {
       return refused("own words can't answer this choice", "unknown_option");
     }
     const words = tidyWords(own);
     if (!saysAnything(words)) return refused("expected non-empty text", "expected_text");
-    if (words.length > MAX_OWN_WORDS) {
+    if (words.length > MAX_OWN_WORDS && !kept.some((k) => tidyWords(k) === words)) {
       return refused(`longer than ${MAX_OWN_WORDS} characters`, "words_too_long", {
         limit: MAX_OWN_WORDS,
       });
@@ -95,13 +100,15 @@ function coerceChoice(
  * Convert one extracted wire value into the typed value for a question's
  * input spec. `vocabCodes` must be the question's vocabulary (empty for
  * non-select types); `reportingCurrency` fills in when the owner names an
- * amount without a currency.
+ * amount without a currency. `kept`: the own words this answer holds already. They
+ * may be longer than new ones can be, and are no reason to refuse another change.
  */
 export function coerceParsedValue(
   spec: InputSpec,
   wire: WireValue,
   vocabCodes: readonly string[],
   reportingCurrency: string,
+  kept: readonly string[] = [],
 ): CoerceResult {
   switch (spec.type) {
     case "text":
@@ -176,7 +183,7 @@ export function coerceParsedValue(
       }
     }
     case "single_select":
-      return coerceChoice(spec, wire, vocabCodes);
+      return coerceChoice(spec, wire, vocabCodes, kept);
     case "multi_select": {
       if (!Array.isArray(wire) || wire.length === 0) {
         return fail("expected a non-empty code array", "unknown_option");
@@ -191,11 +198,12 @@ export function coerceParsedValue(
           : (wire as unknown[]);
       const values: EnumValue[] = [];
       for (const item of each) {
-        const one = coerceChoice(spec, item, vocabCodes);
+        const one = coerceChoice(spec, item, vocabCodes, kept);
         if (!one.ok) return one;
         values.push(one.value);
       }
-      return { ok: true, value: values };
+      // "Other" ticked and said in words is the words alone (data-model §3.4).
+      return { ok: true, value: ownWordsOf(values) === null ? values : values.filter(saysMore) };
     }
     case "entity_list":
     case "file":

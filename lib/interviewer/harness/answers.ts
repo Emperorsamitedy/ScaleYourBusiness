@@ -23,6 +23,8 @@ import { createField } from "../../core/field";
 import type { FieldStatus } from "../../core/field-status";
 import { fieldId } from "../../core/ids";
 import { isoDateTime } from "../../core/iso";
+import { settleBeside } from "../../intake/nearest";
+import { ownAnswer } from "../../intake/own-answer";
 import { money } from "../../core/money";
 import { dynamicVocabularyOptions, isDynamicVocabulary } from "../../profile/dynamic-vocab";
 import { writeField } from "../../profile/field-store";
@@ -54,6 +56,17 @@ export interface InputSpec {
   option_labels?: Readonly<Record<string, Readonly<Record<string, string>>>>;
   /** The codes of the vocabulary this question offers, in this order; absent, all of them. */
   options?: readonly string[];
+  /**
+   * What the person's own words are nearest to on this list is kept beside them
+   * (data-model §3.4). Not on a list of times: "every six weeks" is read by plain
+   * code (lib/core/interval), never as the nearest of its options.
+   */
+  nearest?: boolean;
+  /**
+   * Another choice on the same list whose own words are offered here too, as
+   * they were typed: what sells most is asked among everything they sell.
+   */
+  words_from?: string;
   entity_schema?: string;
   allow_unknown?: boolean;
   /** A list where having nothing is a real answer: "None" is offered (TASKS-TEDI 74). */
@@ -250,8 +263,13 @@ function syntheticValue(
 
 function overrideValue(
   override: NonNullable<Persona["overrides"][string]>,
+  several: boolean,
 ): { value: unknown } | { unknown: true } {
   if ("unknown" in override) return { unknown: true };
+  if ("words" in override) {
+    const own = ownAnswer(override.words);
+    return { value: several ? [own] : own };
+  }
   if ("code" in override) return { value: enumValue(override.code) };
   if ("codes" in override) return { value: override.codes.map((c) => enumValue(c)) };
   return { value: override.value };
@@ -306,12 +324,19 @@ export async function answerQuestion(
   // Persona-pinned answers first.
   const override = persona.overrides[key];
   if (override) {
-    const o = overrideValue(override);
+    const o = overrideValue(override, spec.type === "multi_select");
     if ("unknown" in o) {
       await write(null, "unknown");
       return { status: "unknown", repr: "unknown", entities_created: 0 };
     }
     await write(o.value, "answered");
+    if ("words" in override && override.nearest) {
+      await settleBeside({
+        ...{ profileId, key, spec, value: o.value },
+        offered: override.nearest,
+        sent: { codes: [...override.nearest], near: "same_kind" },
+      });
+    }
     return { status: "answered", repr: reprOf(o.value, "answered"), entities_created: 0 };
   }
 

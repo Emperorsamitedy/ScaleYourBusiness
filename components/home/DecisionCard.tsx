@@ -34,6 +34,7 @@ import {
 import type { PostOutlook } from "../proposals/queue-model";
 import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import { TikTokSeenLines, seenBody } from "../proposals/TikTokSeen";
+import { rulesQuoted } from "../../lib/proposals/rules-to-weigh";
 import { useTr } from "../sheet/useTr";
 import { InPlaceLink } from "../ui/InPlaceLink";
 
@@ -115,6 +116,7 @@ export function DecisionCard({
   const held = heldAt(outlook, postTimeOf(p.action.detail));
   // What a yes posts, orders or prepares, whole, beside the button that gives it.
   const lines = changeLines(p.action, undefined, qw);
+  const rules = rulesQuoted(p.action);
   const added = lines?.every((l) => l.before === NOTHING_BEFORE) ? lines : null;
 
   const decide = async (answer: Answer) => {
@@ -206,6 +208,8 @@ export function DecisionCard({
         </p>
       ) : (
         <>
+          {/* Their own rule that code can't check is read before the yes, here as in the queue. */}
+          {rules && <p className="hd-rule">{t("evidence.manual", { limits: rules })}</p>}
           <div className="hd-pair">
             <button
               type="button"
