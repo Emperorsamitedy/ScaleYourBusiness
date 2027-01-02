@@ -22,14 +22,11 @@ import { and, desc, eq, gte, inArray, isNull, like, lte, or } from "drizzle-orm"
 import { db } from "../../db";
 import { connections, costItems, fieldRecords, metricObservations, offers } from "../../db/schema";
 import { SELLS_KEY, TYPE_KEY, sourceLabel } from "../charts/load";
-import { CHART_ARCHETYPES, chartFor } from "../charts/profiles";
+import { CHART_ARCHETYPES, archetypeFor } from "../charts/profiles";
 import type { Field } from "../core/field";
 import { earliestDay } from "../core/iso";
 import { isOwnersAnswer } from "../core/source-ref";
 import { MONEY_METRICS, type MetricKey } from "../connectors/provider";
-import { providersNamed } from "../connectors/wanted-names";
-import { isOwnersKind, kindFor, wordsFor } from "../core/own-words";
-import { choiceKeys, ownersFacts } from "../profile/choices";
 import type { FieldRecordRow } from "../profile/field-codec";
 import { rowToField } from "../profile/field-codec";
 import { SEASONS, addDays } from "../seasons/forecast";
@@ -65,24 +62,6 @@ function dateOf(f: Field<unknown> | undefined): string | null {
   return earliestDay(f.value);
 }
 
-/** What the owner wrote for who pays them and how customers pay, with the listed providers it names. */
-function payoutWords(
-  facts: ReadonlyMap<string, Field<unknown>>,
-): Pick<
-  CashInputs["payout"],
-  "provider_words" | "provider_named" | "provider_placed" | "method_words"
-> {
-  const provider = facts.get(PAYMENT_PROVIDER_KEY);
-  const words = wordsFor(PAYMENT_PROVIDER_KEY, facts);
-  const kind = words === null ? null : kindFor(PAYMENT_PROVIDER_KEY, facts);
-  return {
-    provider_words: words,
-    provider_named: words === null ? [] : providersNamed(provider?.value),
-    provider_placed: isOwnersKind(kind) ? kind.code : null,
-    method_words: wordsFor(PAYMENT_METHODS_KEY, facts),
-  };
-}
-
 /** The profile's current facts under the keys the forecast reads. */
 async function currentFacts(profileId: string): Promise<Map<string, Field<unknown>>> {
   const rows = await db
@@ -96,9 +75,10 @@ async function currentFacts(profileId: string): Promise<Map<string, Field<unknow
           like(fieldRecords.field_key, "costs.%"),
           like(fieldRecords.field_key, "offers.%"),
           inArray(fieldRecords.field_key, [
-            ...choiceKeys([TYPE_KEY, SELLS_KEY]),
+            TYPE_KEY,
+            SELLS_KEY,
             PAYMENT_METHODS_KEY,
-            ...choiceKeys([PAYMENT_PROVIDER_KEY]),
+            PAYMENT_PROVIDER_KEY,
             ORDERS_MONTHLY_KEY,
             FOUNDED_KEY,
           ]),
@@ -181,9 +161,12 @@ export async function loadCashInputs(
     (await latestBalance(accountId, today))?.fact ?? null,
     today,
   );
-  // The order decides which money the balance runs on, so it is the kind's own:
-  // what the owner's words are only closest to puts nothing first here.
-  const { archetype } = chartFor(ownersFacts(facts));
+  const type = facts.get(TYPE_KEY);
+  const sells = facts.get(SELLS_KEY);
+  const archetype = archetypeFor(
+    isOwnersAnswer(type) ? type.value : null,
+    isOwnersAnswer(sells) ? sells.value : null,
+  );
   const row = CHART_ARCHETYPES[archetype];
 
   const [items, offerRows, conns] = await Promise.all([
@@ -296,7 +279,6 @@ export async function loadCashInputs(
     payout: {
       provider: codesOf(facts.get(PAYMENT_PROVIDER_KEY))?.[0] ?? null,
       methods: codesOf(facts.get(PAYMENT_METHODS_KEY)),
-      ...payoutWords(facts),
       founded: dateOf(facts.get(FOUNDED_KEY)),
     },
     costs: costLines(facts, items),

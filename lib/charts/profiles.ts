@@ -23,13 +23,8 @@
 
 import type { MetricKey } from "../connectors/provider";
 import { enumCode } from "../core/enum-value";
-import type { Facts } from "../core/own-words";
-import { answerWithWords, isOwnersKind, kindFor, kindsFor } from "../core/own-words";
 import type { Bucket } from "./candles";
 import type { ComponentKey } from "./opportunity";
-
-const TYPE_KEY = "identity.business_type";
-const SELLS_KEY = "identity.sells";
 
 export const ARCHETYPE_KEYS = [
   "shop",
@@ -205,45 +200,4 @@ export function archetypeFor(businessType: unknown, sells: unknown = null): Arch
 
 export function chartProfile(businessType: unknown, sells: unknown = null): ChartArchetype {
   return CHART_ARCHETYPES[archetypeFor(businessType, sells)];
-}
-
-/** One list and then another, each thing once, by what names it. */
-const then = <T>(first: readonly T[], rest: readonly T[], name: (t: T) => string): T[] => [
-  ...first,
-  ...rest.filter((r) => !first.some((f) => name(f) === name(r))),
-];
-
-/**
- * What is read for one business. The archetype is its own answer's: an option
- * picked, or the one the owner said their words are. Own words nobody placed
- * stay the default row, whose figures all still show; what they come closest to
- * only puts its own first (data-model §3.4).
- */
-export function chartFor(facts: Facts): { archetype: ArchetypeKey; row: ChartArchetype } {
-  const kind = kindFor(TYPE_KEY, facts);
-  const sold = kindsFor(SELLS_KEY, facts);
-  const archetype = archetypeFor(
-    isOwnersKind(kind) ? kind.code : answerWithWords(TYPE_KEY, facts),
-    sold.filter(isOwnersKind).map((k) => k.code),
-  );
-  const row = CHART_ARCHETYPES[archetype];
-  if (archetype !== "default") return { archetype, row };
-  const near =
-    CHART_ARCHETYPES[
-      archetypeFor(
-        kind?.code ?? null,
-        sold.map((k) => k.code),
-      )
-    ];
-  if (near === row) return { archetype, row };
-  return {
-    archetype,
-    row: {
-      ...row,
-      bucket: near.bucket,
-      price: then(near.price, row.price, (p) => p.metric),
-      volume: then(near.volume, row.volume, (v) => v.metric),
-      components: then(near.components, row.components, (c) => c),
-    },
-  };
 }

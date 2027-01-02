@@ -28,13 +28,6 @@
 // `kind: "benchmark"`, citing the margin's own fact keys. Neither prompt's
 // text changes: the recommendations model reads it in its FINDINGS list.
 
-import {
-  answerWithWords,
-  besideWhich,
-  isNearestKey,
-  saidBeside,
-  standsBeside,
-} from "../core/own-words";
 import { logSafeError } from "../core/log-safe";
 import { createHash } from "node:crypto";
 import { and, desc, eq, gt, isNull } from "drizzle-orm";
@@ -50,7 +43,6 @@ import {
 } from "../../db/schema";
 import { displaySourceKind } from "../connectors/measured";
 import { statedVsMeasured } from "../connectors/stated-vs-measured";
-import type { Field } from "../core/field";
 import { format, money } from "../core/money";
 import { computeEconomics } from "../economics/unit-economics";
 import type { EconomicsResult } from "../economics/unit-economics";
@@ -65,7 +57,6 @@ import {
   displayValue,
   entityNamesOf,
   gapBuys,
-  ownChoice,
   readSupersededFacts,
   sourceDetail,
 } from "../profile/factsheet";
@@ -204,10 +195,6 @@ export interface ReportView {
       note: string | null;
       /** A list told in the person's own words: never shown to a reader of a shared report. */
       in_words?: true;
-      /** The stored answer, where it holds the person's own words: no reader of a shared report sees it. */
-      choice?: unknown;
-      /** On a shared link: the owner's own words stood here, and only the options they picked are in `value`. */
-      withheld?: true;
     }
   >;
   /**
@@ -279,11 +266,7 @@ async function factsChangedSince(profileId: string, snapshotId: string): Promise
         gt(fieldRecords.recorded_at, snap.taken_at),
       ),
     );
-  // What stands beside an answer moves with it, and is no change of its own (data-model §3.4).
-  return changedSince(
-    rows.filter((r) => besideWhich(r.field_key) === null),
-    snap.taken_at,
-  );
+  return changedSince(rows, snap.taken_at);
 }
 
 export interface PriorReport {
@@ -292,41 +275,23 @@ export interface PriorReport {
   unit_economics: EconomicsResult;
 }
 
-/**
- * Pure: the snapshot's facts as the report names them. What stands beside an
- * answer in the owner's own words is no fact of its own (data-model §3.4). A
- * report from before that may rest a finding on the words kept apart, so those
- * stay where `cited` says so.
- */
-export function factMapOf(
-  facts: ReadonlyMap<string, Field<unknown>>,
-  cited: (key: string) => boolean,
-): ReportView["fact_map"] {
+async function factMap(snapshotId: string): Promise<ReportView["fact_map"]> {
+  const view = await readSnapshot(snapshotId);
   const out: ReportView["fact_map"] = {};
-  const names = entityNamesOf(facts);
-  for (const [key, f] of facts) {
-    if (standsBeside(key, (k) => facts.has(k)) && (isNearestKey(key) || !cited(key))) continue;
-    const value = f.value === null ? null : answerWithWords(key, facts);
+  const names = entityNamesOf(view.facts);
+  for (const [key, f] of view.facts) {
     out[key] = {
-      value: displayValue(value, names),
+      value: displayValue(f.value, names),
       status: f.status,
       confidence: f.confidence,
       source_kind: displaySourceKind(f.source),
       observed_at: f.observed_at,
       source_detail: sourceDetail(f.source),
-      // What the owner typed beside an option is on their fact sheet, and in no copy of a report.
-      note: saidBeside(f.note).note,
+      note: f.note ?? null,
       ...(inWordsOf(f.value) === null ? {} : { in_words: true as const }),
-      ...ownChoice(value),
     };
   }
   return out;
-}
-
-async function factMap(row: typeof diagnosisReports.$inferSelect): Promise<ReportView["fact_map"]> {
-  const said = JSON.stringify([row.findings, row.recommendations]);
-  const { facts } = await readSnapshot(row.snapshot_id);
-  return factMapOf(facts, (key) => said.includes(JSON.stringify(key)));
 }
 
 /** Pure: the prior-report slice of an earlier row, or null when there is none. */
@@ -353,7 +318,7 @@ async function priorReport(row: typeof diagnosisReports.$inferSelect): Promise<P
 
 async function viewOf(row: typeof diagnosisReports.$inferSelect): Promise<ReportView> {
   const [facts, history, prior, changed] = await Promise.all([
-    factMap(row),
+    factMap(row.snapshot_id),
     readSupersededFacts(row.profile_id),
     priorReport(row),
     factsChangedSince(row.profile_id, row.snapshot_id),

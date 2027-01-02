@@ -173,11 +173,6 @@ While it is empty, SYB sends nothing to NAV.
       `<APP_URL>/api/connections/posting-service/callback`. Only marked test
       stores see it until `POSTING_SERVICE_OPEN_TO=everyone`. The steps are in
       `docs/DEPLOY.md`.
-- [ ] Comments and messages on those accounts within seconds:
-      `ZERNIO_WEBHOOK_SECRET`, the secret of a webhook made in Zernio to
-      `<APP_URL>/api/social/inbound`. Without it they are read once an hour.
-      The events to choose, and what the key must allow, are in
-      `docs/DEPLOY.md`.
 - [ ] TikTok posting: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET`,
       `TIKTOK_REDIRECT_URI`, `TIKTOK_AUDIT_STATUS`.
 - [ ] TikTok ads: `TIKTOK_ADS_APP_ID`, `TIKTOK_ADS_SECRET`,

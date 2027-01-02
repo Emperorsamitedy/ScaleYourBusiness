@@ -48,9 +48,6 @@ import type { AppLocale } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
 import { ownWordsIn } from "../core/enum-value";
 import { takesOwnWords } from "./closed-lists";
-import { nearestSent, settleBeside } from "./nearest";
-import { readChoices } from "../profile/choices";
-import { KIND_FACTS, UNPLACED_KIND, kindNotAsked, offerKindFrom } from "./offer-kind";
 export { FILLABLE_INPUTS, missingEntityFields } from "./fill-fields";
 
 export interface EntityFieldSpec extends EntityField {
@@ -187,15 +184,12 @@ async function createSpineRow(
 ): Promise<string> {
   switch (schemaKey) {
     case "offer": {
-      const kind =
-        (kindCode && OFFER_KIND_BY_CODE[kindCode]) ||
-        offerKindFrom(await readChoices(profileId, KIND_FACTS));
+      const kind = (kindCode && OFFER_KIND_BY_CODE[kindCode]) || "physical";
       const [r] = await db
         .insert(offers)
-        .values({ profile_id: profileId, kind: kind ?? UNPLACED_KIND })
+        .values({ profile_id: profileId, kind })
         .returning({ id: offers.id });
       if (!r) throw new Error("offer insert failed");
-      if (kind === null) await writeField(profileId, kindNotAsked(r.id));
       return r.id;
     }
     case "supplier": {
@@ -437,17 +431,6 @@ export async function writeEntityRows(args: {
               .join("; ") || null,
         }),
       );
-      const field = byKey.get(key);
-      if (field) {
-        await settleBeside({
-          profileId: args.profileId,
-          key: `${prefix}.${entityId}.${key}`,
-          spec: field.input,
-          offered: field.options.map((o) => o.code),
-          value: saysUnknown ? null : value,
-          sent: nearestSent(readCell(row[key]).wire),
-        });
-      }
       if (saysUnknown) continue;
       if (COST_KEYS.has(key)) rowHasCost = true;
       if (NAME_KEYS.includes(key) && labelParts.length === 0) {

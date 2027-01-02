@@ -65,11 +65,6 @@ export interface PostingReturn {
   /** Null when the sign-in ended before the server knew which it was. */
   platform: PostingPlatform | null;
   reason: string | null;
-  /**
-   * After "Give more access" that didn't work: what there was surely works on,
-   * or the same account was signed in again with less. Null = nobody knows.
-   */
-  kept?: boolean | null;
 }
 
 /** How a sign-in came back, from the address; null when it carries none. */
@@ -78,19 +73,17 @@ export function readPostingReturn(search: string): PostingReturn | null {
   const kind = q.get("posting");
   if (kind !== "connected" && kind !== "cancelled" && kind !== "error") return null;
   const platform = q.get("platform");
-  const kept = q.get("kept");
   return {
     kind,
     platform: isPostingPlatform(platform) ? platform : null,
     reason: q.get("reason"),
-    ...(kept === "yes" || kept === "no" ? { kept: kept === "yes" } : {}),
   };
 }
 
 /** The address without it, so a reload doesn't say it again. */
 export function clearPostingReturn(): void {
   const url = new URL(window.location.href);
-  for (const key of ["posting", "platform", "reason", "kept"]) url.searchParams.delete(key);
+  for (const key of ["posting", "platform", "reason"]) url.searchParams.delete(key);
   window.history.replaceState(null, "", url.pathname + url.search + url.hash);
 }
 
