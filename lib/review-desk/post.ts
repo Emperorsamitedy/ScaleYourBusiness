@@ -23,7 +23,7 @@
 // public words, so they may not name the reviewer or carry an address or a
 // phone number (the draft's own rules, I-45.3) — checked here, in code.
 
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray } from "drizzle-orm";
 import { db } from "../../db";
 import { executions, proposals, reviews } from "../../db/schema";
 import { disclosureLabel, relabel } from "../content/disclosure";
@@ -241,22 +241,35 @@ export async function approveGoogleReply(args: {
   }
 }
 
-/** An approved reply for this review that has no run yet (waiting for the gate or the runner). */
+/**
+ * Approved, or put back by a rule for another yes (lib/proposals/new-rule): that one
+ * kept its time, which no reply that is waiting for its first yes has.
+ */
+const waitsOn = (r: { status: string; execute_not_before: string | null }): boolean =>
+  r.status === "approved" || (r.status === "pending" && r.execute_not_before !== null);
+
+/** A reply for this review that has no run yet (waiting for the gate, the runner or a second yes). */
 async function waitingReply(profileId: string, reviewId: string): Promise<boolean> {
   const rows = await db
-    .select({ id: proposals.id, action: proposals.action, execution: executions.id })
+    .select({
+      status: proposals.status,
+      execute_not_before: proposals.execute_not_before,
+      action: proposals.action,
+      execution: executions.id,
+    })
     .from(proposals)
     .leftJoin(executions, eq(executions.proposal_id, proposals.id))
     .where(
       and(
         eq(proposals.profile_id, profileId),
         eq(proposals.module, REVIEWS_MODULE),
-        eq(proposals.status, "approved"),
+        inArray(proposals.status, ["approved", "pending"]),
       ),
     );
   return rows.some(
     (r) =>
       r.execution === null &&
+      waitsOn(r) &&
       (r.action as { detail?: { review_id?: unknown } } | null)?.detail?.review_id === reviewId,
   );
 }
@@ -269,6 +282,7 @@ export async function replyStates(profileId: string): Promise<Map<string, ReplyS
     .select({
       action: proposals.action,
       status: proposals.status,
+      execute_not_before: proposals.execute_not_before,
       execution: executions.status,
       created_at: proposals.created_at,
     })
@@ -283,7 +297,7 @@ export async function replyStates(profileId: string): Promise<Map<string, ReplyS
     if (r.execution === "succeeded") out.set(id, "posted");
     else if (r.execution === "undone") out.set(id, "withdrawn");
     else if (r.execution === "failed") out.set(id, "failed");
-    else if (r.status === "approved") out.set(id, "waiting");
+    else if (waitsOn(r)) out.set(id, "waiting");
   }
   return out;
 }

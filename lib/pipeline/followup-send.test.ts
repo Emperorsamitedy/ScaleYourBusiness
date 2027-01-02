@@ -21,6 +21,7 @@ import type { DraftLlm } from "../content/draft";
 import { addContact } from "../crm/contacts";
 import type { LawReviewVerdict } from "../crm/law-review";
 import type { LimitLlm } from "../proposals/hard-limits";
+import { heldByNewRule } from "../proposals/new-rule";
 import { approveProposal } from "../proposals/service";
 import { FOLLOWUP_NAME_SLOT } from "../execution/providers/followup-email";
 import { addDeal } from "./deals";
@@ -31,7 +32,7 @@ import {
   hashFollowUpApproval,
 } from "./followup-send";
 import { NAME_SLOT, draftFollowUp, followUpsFor, proposeFollowUps } from "./followups";
-import { cleanupBusinesses, freshBusiness, ownerUser } from "./test-fixtures";
+import { answer, cleanupBusinesses, freshBusiness, ownerUser } from "./test-fixtures";
 
 afterAll(cleanupBusinesses);
 
@@ -144,6 +145,34 @@ describe("P5-16b — the owner approves the exact email", () => {
       send: "waiting",
       body_sha256: sha(draft.body),
     });
+  });
+
+  it("put back by a rule typed since, it is due again with the new yes", async () => {
+    const { s, proposal, userId, draft } = await drafted();
+    const args = {
+      profileId: s.profile_id,
+      proposalId: proposal.id,
+      userId,
+      subject: "Checking in",
+      bodySha256: sha(draft.body),
+    };
+    await approveFollowUpEmail(args);
+    const row = async () =>
+      (await db.select().from(proposals).where(eq(proposals.id, proposal.id)))[0]!;
+    await answer(s.profile_id, "goals.owner_boundaries", "Ask my sister first.");
+    const held = await heldByNewRule(await row(), new Date(), async () => ({
+      text: JSON.stringify({ limits: [{ code: "other", quote: "Ask my sister first." }] }),
+      calls: [],
+    }));
+    expect(held).toMatch(/waits for your yes again/);
+    expect((await row()).status).toBe("pending");
+
+    await approveProposal({ proposalId: proposal.id, userId, profileId: s.profile_id });
+    await approveFollowUpEmail(args);
+    const after = await row();
+    expect(after.status).toBe("approved");
+    expect(Date.parse(after.execute_not_before!)).toBeLessThanOrEqual(Date.now() + 1_000);
+    expect(await followUpPlanFor(after)).not.toBeNull();
   });
 
   it("refuses a changed body, a bad subject, and a follow-up labelled undoable", async () => {

@@ -307,20 +307,6 @@ A new company handles customer data: Zernio (ZERNIO SOFTWARE SL, Spain). `specs/
 - **Said to people:** `/privacy` names Zernio, what it gets and how to end it. The rest of the privacy notice and the terms are still to be supplied.
 - **Not verified:** whether Zernio encrypts Meta's and TikTok's tokens when stored. Its privacy policy names other platforms' tokens.
 
-## Added 2027-01-01 — reading those accounts, and answering on them (TASKS-TEDI 189, 190, 191)
-
-- **New public route:** `POST /api/social/inbound`, where the service sends comments and messages. Signed (HMAC-SHA256 over id, time and body, secret `ZERNIO_WEBHOOK_SECRET`), at most five minutes old, 256 KB at most, and each event once by its id. Without the secret it answers 503 and takes nothing.
-- **What a stranger can set off:** a ticket in Messages, and nothing else. The route may not import the engine, proposals, the posting client or any model (`lib/support/structure.test.ts`). Words in a comment or a message approve nothing and change no setting.
-- **Whose it is:** the account id in the event must be a row in `social_accounts`, and the business's own id at the service must match when it is given. Anything else is dropped as not ours.
-- **Personal data now kept:** the name and handle people show and the platform's id for them, in `social_threads` and `social_messages`. What they write stands there too, and in three more tables: the newest words in `support_tickets.summary` (an answer in `answer`), the drafts and answers, which can name the person, in `support_replies`, and the answers Lex has shown in `assistant_changes`. Look in all five when checking an erasure or an export. `social_erasures.left_to_erase` holds the service's ids of a conversation and a contact until its copies are erased. Proposals, runs, undo data, the ledger, the decision log and log lines hold ScaleX's own row ids and a hash of the text.
-- **How long:** `SOCIAL_KEEP` (`lib/social/keep.ts`), the same numbers `/privacy` says. Finished conversations, finished comments, what needed no answer, and the comments and messages of an account that was disconnected each have their days. The business's own posts and figures stay after a disconnection, as its history; `/privacy` says so.
-- **Erasing a person:** their words in all five tables, also in threads others wrote in (the business's answers there go too), and their conversation and contact at the service. Keyed hashes keep them from being filed again. The service has no way to delete a comment's copy, and the platform keeps what was written there; `/privacy` and the screen say both.
-- **Consent:** each part has its own line (read figures, read comments, read messages, answer comments, answer messages), and only the lines of what was asked are shown and recorded. Comments and messages can be refused and posting still works. "Give more access" asks again for what is left and never ends the connection there is.
-- **Answering:** its own capability, `service_inbox`, through the same engine: a recorded yes for the exact text, the stop, `SESSION_D_REAL_WRITES`, ComplianceGate and the ledger. It can't be promoted to run by itself. While a business is in its first month, on the Watch plan, a sole trader or still being watched, nothing is sent and the owner answers in the app.
-- **One key, every business:** each call names the account and an answer naming another is refused; a send is never repeated when no answer came.
-- **/ops** shows counts and times of it, never a business, a name or a word.
-- **Not seen live:** everything here stands on the service's documentation and on tests with fakes.
-
 ## Checked and sound
 
 - **Encryption at rest:** AES-256-GCM with a fresh IV every time, and a strict key length.

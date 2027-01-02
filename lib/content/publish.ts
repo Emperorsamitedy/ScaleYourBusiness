@@ -557,7 +557,8 @@ export async function proposePublishing(
     await db
       .update(contentItems)
       .set({
-        publish_proposal_id: row.id,
+        // One a rule blocks is not in the queue: it can be proposed again once the rule is gone.
+        publish_proposal_id: row.status === "blocked" ? null : row.id,
         ...(publicSettings
           ? { tiktok_settings: sql`${JSON.stringify(publicSettings)}::jsonb` }
           : // Filled in for the service, not chosen: on the own sign-in the owner picks.
@@ -567,6 +568,10 @@ export async function proposePublishing(
       })
       .where(eq(contentItems.id, item.id));
     out.created.push(row);
+    if (row.status === "blocked") {
+      const rule = (row.blocked_by_limit ?? "").replace(/^13\.5:\s*/, "");
+      skip(out, item.id, { code: "ruled", values: { rule } });
+    }
   }
   return out;
 }

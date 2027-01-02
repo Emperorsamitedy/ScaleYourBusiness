@@ -35,7 +35,6 @@ import { ExecutionConnectionError } from "../../../lib/execution/connections";
 import { PublishError } from "../../../lib/execution/providers/meta";
 import { ContentError, proposeContentPlan } from "../../../lib/content/plan";
 import { postsContext } from "../../../lib/content/context";
-import { ownPostsCard } from "../../../lib/content/own-posts";
 import { marketSummary } from "../../../lib/research/market";
 import { contentQueue, produceFromProposal } from "../../../lib/content/produce";
 import {
@@ -58,6 +57,7 @@ import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
 import type { AppLocale } from "../../../lib/i18n/locales";
 import { trFor } from "../../../lib/i18n/server-tr";
+import { ruleHeldIn } from "../../../lib/watch/line";
 import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
 import { withdrawable } from "../../../lib/content/posting-service-publish";
@@ -85,7 +85,10 @@ type Say = (text: string) => string;
 /** A sentence the server wrote about a post, in the reader's language; one it doesn't know stays as it is. */
 async function serverSay(): Promise<Say> {
   const { tr, locale } = await requestTr(CONNECTIONS_WORDS);
-  return (text) => sayServer(text, tr, locale);
+  return (text) => {
+    const held = ruleHeldIn(text, locale);
+    return held === text ? sayServer(text, tr, locale) : held;
+  };
 }
 
 function onError(error: unknown, say: Say = (text) => text): NextResponse {
@@ -219,17 +222,6 @@ export async function GET(): Promise<NextResponse> {
           }),
         );
         return null;
-      }),
-      // TASKS-TEDI 189: the posts the owner made by hand. A read that fails must not take the rest with it.
-      own_posts: await ownPostsCard(profileId).catch((error: unknown) => {
-        console.error(
-          JSON.stringify({
-            event: "own_posts_card_failed",
-            account_id: access.account_id,
-            ...logSafeError(error),
-          }),
-        );
-        return [];
       }),
       media: {
         upload_mode: mode,

@@ -11,6 +11,7 @@ import { factInWords } from "../content/video-prompt";
 import { ownChoice, renderBriefPrompt } from "../content/brief";
 import { money } from "../core/money";
 import { OWN_WORDS_RULE } from "../llm/own-words";
+import { checkHardLimits } from "../proposals/hard-limits";
 import { chose, ownWords, said as fact } from "../profile/choices.fixtures";
 import { MARKETING_RULES, ruleFits } from "./knowledge";
 import { factsIn } from "./knowledge-load";
@@ -26,12 +27,9 @@ import {
 import { channelName } from "./plan-inputs";
 import {
   adsRuledOut,
-  bansOnlyPlatforms,
   channelMeant,
   foundAt,
   pagesNamed,
-  platformsBanned,
-  platformsRuledOut,
   postsAtAPace,
   saysNoPosts,
 } from "./plan-words";
@@ -504,39 +502,8 @@ describe("what was ruled out", () => {
       expect(adsRuledOut(yes), yes).toBe(false);
   });
 
-  it("takes a ban for one on the platform alone only when nothing else is said", () => {
-    expect(bansOnlyPlatforms("never advertise on TikTok")).toBe(true);
-    expect(bansOnlyPlatforms("no Facebook or Google ads")).toBe(true);
-    for (const more of [
-      "no ads no Facebook",
-      "never advertise, TikTok is a scam",
-      "never advertise",
-    ])
-      expect(bansOnlyPlatforms(more), more).toBe(false);
-  });
-
-  it("tells a platform that is ruled out from one that is only mentioned", () => {
-    for (const mentioned of [
-      "No new platforms, Instagram is enough",
-      "Nem akarok új platformot, elég az Instagram",
-      "No new platforms because we have Instagram",
-      "No new platforms – Instagram is enough",
-      "Instagram is enough and we don't want others",
-    ])
-      expect(platformsBanned(mentioned), mentioned).toEqual([]);
-    expect(platformsBanned("No TikTok, Instagram is where we belong")).toEqual(["tiktok"]);
-    for (const banned of [
-      "I never want to be on TikTok",
-      "TikTok? Never.",
-      "TikTok",
-      "No new platforms like TikTok",
-      "Basta de TikTok, nunca más",
-      "Ya no queremos TikTok",
-    ])
-      expect(platformsBanned(banned), banned).toEqual(["tiktok"]);
-  });
-
-  // A platform a rule names is ruled out, unless the words are plainly content with it.
+  // The platforms each rule rules out. Most of these say more than a plain "no", so the
+  // owner is shown them (lib/proposals/rule-words); none may be silent, or block another.
   it.each<[rule: string, banned: string[]]>([
     ["Never open a TikTok channel", ["tiktok"]],
     ["No TikTok channel", ["tiktok"]],
@@ -677,20 +644,20 @@ describe("what was ruled out", () => {
     ["Никаких новых, у нас уже есть Инстаграм", []],
     ["只用Instagram，不要TikTok", ["tiktok"]],
   ])("%s", (rule, banned) => {
-    expect(platformsBanned(rule).sort()).toEqual(banned);
+    for (const platform of ["facebook", "instagram", "tiktok", "youtube", "google"]) {
+      const quote = { code: "no_new_platforms", quote: rule, enforcement: "auto" } as const;
+      const verdict = checkHardLimits([quote], "content_publishing", { platforms: [platform] });
+      const silent = verdict.verdict === "pass" && verdict.manual.length === 0;
+      // One they rule out is never passed over; one they only mention is never blocked.
+      if (banned.includes(platform)) expect(silent, platform).toBe(false);
+      else expect(verdict.verdict, platform).toBe("pass");
+    }
   });
 
   it("names the platforms some words are about", () => {
     expect(pagesNamed("Insta reels")).toEqual(["instagram"]);
     expect(pagesNamed("Facebook Marketplace")).toEqual([]);
     expect(pagesNamed("我们的Instagram")).toEqual(["instagram"]);
-    expect(platformsRuledOut("no Facebook ads")).toEqual(["facebook"]);
-    expect(platformsRuledOut("never on Google or Meta")).toEqual([
-      "google",
-      "facebook",
-      "instagram",
-    ]);
-    expect(platformsRuledOut("never spam people")).toEqual([]);
   });
 });
 

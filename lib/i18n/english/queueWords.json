@@ -150,11 +150,7 @@
       "quietDay": "Follow up a quiet deal: {stage}, {days} day since you last spoke",
       "quietDays": "Follow up a quiet deal: {stage}, {days} days since you last spoke",
       "quietAddedDay": "Follow up a quiet deal: {stage}, {days} day since you added it, with no word recorded",
-      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded",
-      "answerComment": "Answer a comment on {platform}",
-      "answerMessage": "Answer a message on {platform}",
-      "hideComment": "Hide a comment on {platform}",
-      "showComment": "Show a comment on {platform} again"
+      "quietAddedDays": "Follow up a quiet deal: {stage}, {days} days since you added it, with no word recorded"
     },
     "titlePart": {
       "item": "{count} item",

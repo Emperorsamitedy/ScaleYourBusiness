@@ -387,28 +387,10 @@ export function displayValue(value: unknown, names: EntityNames = NO_NAMES): str
   return (
     scheduleWords(value) ??
     goalWords(value) ??
-    limitWords(value) ??
     siteCheckWords(value) ??
     fileCountWords(value) ??
     repr(named(value, names))
   );
-}
-
-/**
- * The owner's hard limits (goals.hard_limits, lib/proposals/hard-limits): what
- * they wrote, never the code each was sorted under ("other, other"). Null for
- * any other value.
- */
-export function limitWords(value: unknown): string | null {
-  if (!Array.isArray(value) || value.length === 0) return null;
-  const quotes: string[] = [];
-  for (const v of value as unknown[]) {
-    const l = v as { quote?: unknown; enforcement?: unknown } | null;
-    if (typeof l !== "object" || l === null || !("enforcement" in l)) return null;
-    if (typeof l.quote !== "string" || l.quote.trim() === "") return null;
-    quotes.push(l.quote.trim());
-  }
-  return quotes.join(" · ");
 }
 
 /**

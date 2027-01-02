@@ -22,12 +22,7 @@ import {
   postingWho,
   readPostingReturn,
 } from "./posting";
-import {
-  OwnSignInNote,
-  OwnWay,
-  PostingLeftover,
-  PostingServiceSection,
-} from "./PostingServiceSection";
+import { OwnWay, PostingLeftover, PostingServiceSection } from "./PostingServiceSection";
 
 const C = en.connections;
 const P = C.posting;
@@ -79,31 +74,6 @@ const wrap = (child: ReturnType<typeof createElement>): string =>
   ).replace(/&#x27;/g, "'");
 const draw = (of: PostingCard, came: PostingReturn | null = null): string =>
   wrap(createElement(PostingServiceSection, { card: of, came, onChanged }));
-const GIVEN = {
-  posting: "granted",
-  analytics: "granted",
-  comments: "granted",
-  messaging: "granted",
-} as const;
-/** Connected with everything given, or with the messages kept back. */
-const whole = (over: Partial<PostingCard> = {}): PostingCard =>
-  held("instagram", {
-    areas: GIVEN,
-    can_ask: ["posting", "analytics", "comments", "messaging"],
-    more: null,
-    ...over,
-  });
-const less = (over: Partial<PostingCard> = {}): PostingCard =>
-  whole({
-    areas: { ...GIVEN, messaging: "missing" },
-    more: {
-      areas: ["messaging"],
-      consent: EXECUTION_SCOPE_REGISTRY.instagram_service.consent
-        .filter((c) => c.scope.endsWith("_messages"))
-        .map((c) => ({ scope: c.scope, why: c.why })),
-    },
-    ...over,
-  });
 const back = (over: Partial<PostingReturn>): PostingReturn => ({
   kind: "error",
   platform: "instagram",
@@ -309,13 +279,6 @@ describe("when it isn't connected", () => {
       platform: null,
       reason: "later",
     });
-    // Whether what there was works on is one of two words, or nobody said.
-    const kept = (said: string) =>
-      readPostingReturn(`?posting=error&platform=instagram&reason=permissions${said}`)?.kept;
-    expect(kept("&kept=yes")).toBe(true);
-    expect(kept("&kept=no")).toBe(false);
-    expect(kept("&kept=maybe")).toBeUndefined();
-    expect(kept("")).toBeUndefined();
     expect(readPostingReturn("?posting=hello")).toBeNull();
     expect(readPostingReturn("?instagram=connected")).toBeNull();
   });
@@ -337,17 +300,6 @@ describe("once it is disconnected", () => {
       // TikTok lists the service by its own name too, as Instagram does.
       for (const p of PLATFORMS) expect(P[how][p], `${how} ${p}`).not.toBe("");
     }
-  });
-
-  it("beside the business's own sign-in it never says posting ends", () => {
-    for (const how of ["leftoverDisconnected", "leftoverDisconnecting"] as const) {
-      for (const p of PLATFORMS) {
-        expect(P[how][p], `${how} ${p}`).toContain("Posts still go out through your own sign-in.");
-        expect(P[how][p], `${how} ${p}`).not.toContain("no longer posts");
-      }
-    }
-    expect(P.disconnected.instagram).toContain("no longer posts");
-    expect(P.leftoverAsk).toContain("Posts still go out through your own sign-in.");
   });
 });
 
@@ -372,19 +324,6 @@ describe("the business's own sign-in beside it", () => {
     expect(way(false, false)).not.toContain("hidden");
   });
 
-  it("the business's own sign-in says where comments and messages come from, only where they can", () => {
-    const note = (over: Partial<PostingCard>) =>
-      wrap(createElement(OwnSignInNote, { card: card("instagram", over) }));
-    const only = note({ route: "own", can_ask: ["posting", "comments"] });
-    expect(only).toContain("only when you sign in through Zernio");
-    // The service refuses a sign-in beside it, so what comes first is said.
-    expect(only).toContain("Disconnect your own sign-in first.");
-    // One the service still holds may be reading them: then this isn't true.
-    expect(note({ route: "own", can_ask: ["posting", "comments"], connection_id: "s1" })).toBe("");
-    expect(note({ route: "own", can_ask: ["posting", "analytics"] })).toBe("");
-    expect(note({ route: "service", can_ask: ["comments"] })).toBe("");
-  });
-
   it("a sign-in the service still holds can be ended there", () => {
     const left = (of: PostingCard) => wrap(createElement(PostingLeftover, { card: of, onChanged }));
     const html = left(held("facebook", { route: "own" }));
@@ -394,77 +333,9 @@ describe("the business's own sign-in beside it", () => {
     // What ends with it is said before the button, and only when there is some.
     expect(html).not.toContain("approved post");
     const some = left(
-      held("facebook", { route: "own", leftover: { waiting: 1, can_come_down: 2, reads: null } }),
+      held("facebook", { route: "own", leftover: { waiting: 1, can_come_down: 2 } }),
     );
     expect(some).toContain("1 approved post still waits for this sign-in.");
     expect(some).toContain("2 posts on your Page were sent through Zernio.");
-    expect(some).not.toContain("still reads");
-  });
-
-  it("what is still read through it is named, and only that", () => {
-    const reads = (what: "comments" | "messages" | "both" | null) =>
-      wrap(
-        createElement(PostingLeftover, {
-          card: held("instagram", {
-            route: "own",
-            leftover: { waiting: 0, can_come_down: 0, reads: what },
-          }),
-          onChanged,
-        }),
-      );
-    expect(reads("both")).toContain(
-      "ScaleX still reads comments and messages on Instagram through it. That ends when you disconnect it.",
-    );
-    expect(reads("comments")).toContain("still reads comments on Instagram");
-    expect(reads("messages")).toContain("still reads messages on Instagram");
-    expect(reads(null)).not.toContain("still reads");
-  });
-});
-
-describe("more access while it works (TASKS-TEDI 191)", () => {
-  it("is offered where something is left, and asks for that alone", () => {
-    // At rest the button; the form itself once it is open, as after a sign-in that was stopped.
-    expect(draw(less())).toContain(C.status.more);
-    expect(draw(less())).not.toContain('name="more"');
-    const html = draw(less(), back({ kind: "cancelled" }));
-    expect(html).toContain('name="more"');
-    expect(html).toContain("ScaleX reads the messages people send you.");
-    expect(html).not.toContain("ScaleX reads the comments under your posts.");
-    expect(html).toContain("Not given. ScaleX can't see messages.");
-  });
-
-  it("is not where everything was given, or the service isn't working", () => {
-    expect(draw(whole())).not.toContain(C.status.more);
-    const stopped = back({ kind: "cancelled" });
-    expect(draw(whole(), stopped)).not.toContain('name="more"');
-    expect(draw(less({ state: "not_working" }), stopped)).not.toContain('name="more"');
-  });
-
-  it("the account can be read at once, and not when its sign-in stopped", () => {
-    expect(draw(whole())).toContain(C.settings.syncNow);
-    expect(draw(whole({ state: "sign_in_again", next: "sign_in" }))).not.toContain(
-      C.settings.syncNow,
-    );
-  });
-
-  it("when it isn't finished, it says what there was still works", () => {
-    const stopped = back({ kind: "cancelled", reason: null });
-    expect(draw(less(), stopped)).toContain("Nothing changed.");
-    expect(draw(card("instagram"), stopped)).toContain("Nothing was connected.");
-    const failed = (kept?: boolean) =>
-      back({ reason: "permissions", ...(kept === undefined ? {} : { kept }) });
-    expect(draw(less(), failed(true))).toContain(P.stillWorks);
-    expect(draw(less(), failed(true))).not.toContain(P.mayHaveStopped);
-    expect(draw(card("instagram"), failed(true))).not.toContain(P.stillWorks);
-  });
-
-  it("signed in again with less: it says posting may not work, never that all still does", () => {
-    const html = draw(less(), back({ reason: "permissions", kept: false }));
-    expect(html).toContain(P.mayHaveStopped);
-    expect(html).not.toContain(P.stillWorks);
-    // Nobody knows: neither is said.
-    const unknown = draw(less(), back({ reason: "later" }));
-    expect(unknown).not.toContain(P.stillWorks);
-    expect(unknown).not.toContain(P.mayHaveStopped);
   });
 });

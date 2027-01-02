@@ -63,6 +63,7 @@ import {
 import { bootstrapIntake } from "../intake/service";
 import { writeField } from "../profile/field-store";
 import type { LimitLlm } from "../proposals/hard-limits";
+import { lookAtRules } from "../proposals/new-rule";
 import { approveProposal, createProposal } from "../proposals/service";
 import { unsubscribe, viewUnsubscribe } from "../unsubscribe/unsubscribe";
 import { draftCampaign } from "./campaign-draft";
@@ -1138,6 +1139,38 @@ describe("P4-15 — the owner approves the exact email", () => {
     });
     expect(out.message).toMatch(/^The email changed after you approved it/);
     expect(fake.calls).toHaveLength(0);
+  });
+
+  // TASKS-TEDI 187.
+  it("put back by a rule typed since, it goes out once after the new yes, and not before", async () => {
+    const b = await business();
+    const ann = await person(b, "ann", "explicit_consent");
+    const c = await campaign(b, [ann.id]);
+    await owner(b.profile_id, "goals.owner_boundaries", "Ask my sister first.");
+    const limitLlm: LimitLlm = async () => ({
+      text: JSON.stringify({ limits: [{ code: "other", quote: "Ask my sister first." }] }),
+      calls: [],
+    });
+    const fake = fakeResend();
+    const due = () =>
+      runDueExecutions({
+        profileId: b.profile_id,
+        sleep: noSleep,
+        limitLlm,
+        providers: { email_campaign: provider(fake) },
+      });
+    expect(await lookAtRules({ profileId: b.profile_id, limitLlm })).toBe(1);
+    await due();
+    expect(fake.calls).toHaveLength(0);
+
+    await approveProposal({
+      proposalId: c.proposal_id,
+      userId: b.user_id,
+      profileId: b.profile_id,
+    });
+    await due();
+    await due();
+    expect(fake.calls).toHaveLength(1);
   });
 
   it("an approved campaign whose email nobody approved is never picked up by the due runner", async () => {

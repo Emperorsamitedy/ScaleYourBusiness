@@ -21,12 +21,22 @@ import {
   modeDecisions,
   proposals,
   users,
+  watchActivity,
 } from "../../db/schema";
+import { confidence } from "../core/confidence";
+import { createField } from "../core/field";
+import { fieldId } from "../core/ids";
+import { isoDateTime } from "../core/iso";
 import { bootstrapIntake } from "../intake/service";
 import { connectForExecution, expectedExecutionScopes } from "./connections";
 import { markTestStores, unmarkTestStore } from "../ladder/test-store";
 import { approveProposal, createProposal } from "../proposals/service";
 import type { ProposalRow } from "../proposals/service";
+import { BOUNDARIES_KEY, cutPercent, ensureHardLimits } from "../proposals/hard-limits";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { heldByNewRule } from "../proposals/new-rule";
+import { rulesToWeigh } from "../proposals/rules-to-weigh";
+import { writeField } from "../profile/field-store";
 import type { ExecutionRefused } from "./engine";
 import {
   executeProposal,
@@ -116,6 +126,7 @@ afterAll(async () => {
     if (eids.length > 0)
       await db.delete(executionAttempts).where(inArray(executionAttempts.execution_id, eids));
     await db.delete(executions).where(inArray(executions.profile_id, ids));
+    await db.delete(watchActivity).where(inArray(watchActivity.profile_id, ids));
     await db.delete(proposals).where(inArray(proposals.profile_id, ids));
     await db.delete(modeDecisions).where(inArray(modeDecisions.profile_id, ids));
     await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
@@ -634,5 +645,233 @@ describe("P3-12 — the emergency stop (rule 15)", () => {
     expect(row?.status).toBe("failed");
     expect(row?.error).toContain("halted");
     await resumeExecutions(s.account_id);
+  });
+});
+
+describe("TASKS-TEDI 187 — a rule typed after the yes (guard 2a)", () => {
+  const says = (limits: { code: string; quote: string }[]) => {
+    let calls = 0;
+    const llm = async () => {
+      calls += 1;
+      return { text: JSON.stringify({ limits }), calls: [] };
+    };
+    return { llm, calls: () => calls };
+  };
+  const rule = async (profileId: string, text: string, at = Date.now()) => {
+    const when = isoDateTime(new Date(at).toISOString());
+    await writeField(
+      profileId,
+      createField<string>({
+        id: fieldId(BOUNDARIES_KEY),
+        value: text,
+        status: "answered",
+        confidence: confidence(0.75),
+        source: { kind: "owner_input" },
+        observed_at: when,
+        recorded_at: when,
+      }),
+    );
+  };
+  const go = (proposalId: string, limitLlm?: LimitLlm) =>
+    executeProposal({
+      proposalId,
+      provider: fixtureExecutor,
+      op: "set_value",
+      params: { key: "k", value: "new" },
+      sleep: noSleep,
+      ...(limitLlm ? { limitLlm } : {}),
+    });
+  const discount = async (s: { profile_id: string; user_id: string }) => {
+    const row = await createProposal({
+      profile_id: s.profile_id,
+      module: "diagnosis",
+      action: { kind: "discount_or_promotion", summary: "10% off for a week" },
+      scenario,
+      reversibility: { level: "easy", if_you_change_your_mind: "n/a" },
+      expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+    });
+    return approveProposal({ proposalId: row.id, userId: s.user_id });
+  };
+  const stored = async (id: string) =>
+    (await db.select().from(proposals).where(eq(proposals.id, id)))[0]!;
+
+  it("one that rules the action out blocks it, and nothing is sent", async () => {
+    const s = await fresh();
+    const p = await discount(s);
+    await rule(s.profile_id, "No discounts any more.");
+    const read = says([{ code: "no_discounts", quote: "No discounts any more." }]);
+    await expect(go(p.id, read.llm)).rejects.toThrow(
+      /No discounts any more” rules this out\. I didn't do it/,
+    );
+    expect(fixtureExecuteCalls()).toBe(0);
+    const row = await stored(p.id);
+    expect(row.status).toBe("blocked");
+    expect(row.decided_by).toBeNull();
+    const told = await db
+      .select()
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, s.profile_id));
+    expect(told.map((t) => t.kind)).toEqual(["held_by_rule"]);
+    // Blocked for good: the next run says so, and reads nothing again.
+    await expect(go(p.id, read.llm)).rejects.toThrow(/blocked/);
+    expect(read.calls()).toBe(1);
+  });
+
+  it("a price cut is held against a new limit by how deep it is", async () => {
+    const s = await fresh();
+    const cut = (after: number) => ({
+      kind: "discount_or_promotion" as const,
+      detail: {
+        before: { amount_minor: 1_000, currency: "EUR" },
+        after: { amount_minor: after, currency: "EUR" },
+      },
+    });
+    expect(cutPercent(cut(800))).toBe(20);
+    expect(cutPercent({ kind: "operations_change" })).toBeUndefined();
+    const make = async (after: number) => {
+      const row = await createProposal({
+        profile_id: s.profile_id,
+        module: "diagnosis",
+        action: { ...cut(after), summary: "a price cut" },
+        scenario,
+        reversibility: { level: "easy", if_you_change_your_mind: "n/a" },
+        expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+      });
+      return approveProposal({ proposalId: row.id, userId: s.user_id });
+    };
+    const [small, deep] = [await make(900), await make(600)];
+    await rule(s.profile_id, "Never more than 20% off.");
+    const read = says([{ code: "no_discounts", quote: "Never more than 20% off." }]);
+    await expect(go(deep.id, read.llm)).rejects.toThrow(/rules this out/);
+    expect(await heldByNewRule(await stored(small.id), new Date(), read.llm)).toBeNull();
+  });
+
+  it("one only the owner can weigh goes onto the card; their new yes lets it run", async () => {
+    const s = await fresh();
+    const p = await approved(s);
+    await rule(s.profile_id, "Ask my sister first.");
+    const read = says([{ code: "other", quote: "Ask my sister first." }]);
+    await expect(go(p.id, read.llm)).rejects.toThrow(/it waits for your yes again/);
+    const row = await stored(p.id);
+    expect(row.status).toBe("pending");
+    expect(rulesToWeigh(row.action)).toEqual(["Ask my sister first."]);
+    expect(fixtureExecuteCalls()).toBe(0);
+
+    await approveProposal({ proposalId: p.id, userId: s.user_id });
+    expect((await go(p.id, read.llm)).status).toBe("succeeded");
+    expect(fixtureExecuteCalls()).toBe(1);
+  });
+
+  it("a rule already there when it was proposed asks nothing again", async () => {
+    const s = await fresh();
+    await rule(s.profile_id, "Never sound corporate.", Date.now() - 60_000);
+    const read = says([{ code: "other", quote: "Never sound corporate." }]);
+    await ensureHardLimits(s.profile_id, read.llm);
+    const p = await approved(s);
+    expect(rulesToWeigh(p.action)).toEqual(["Never sound corporate."]);
+    expect((await go(p.id, read.llm)).status).toBe("succeeded");
+    expect(read.calls()).toBe(1);
+  });
+
+  it("the old rule kept in the new answer is not asked again; only what is new counts", async () => {
+    const s = await fresh();
+    await rule(s.profile_id, "Never sound corporate.", Date.now() - 60_000);
+    await ensureHardLimits(
+      s.profile_id,
+      says([{ code: "other", quote: "Never sound corporate." }]).llm,
+    );
+    const p = await approved(s);
+    await rule(s.profile_id, "Never sound corporate. No discounts.");
+    const read = says([
+      { code: "other", quote: "Never sound corporate." },
+      { code: "no_discounts", quote: "No discounts." },
+    ]);
+    // The new half is about discounts, and this changes none.
+    expect((await go(p.id, read.llm)).status).toBe("succeeded");
+  });
+
+  it("a new rule that can't be read sends nothing and leaves the yes as it was", async () => {
+    const s = await fresh();
+    const p = await approved(s);
+    await rule(s.profile_id, "No discounts any more.");
+    const down = async () => {
+      throw new Error("no answer");
+    };
+    await expect(go(p.id, down)).rejects.toMatchObject({ code: "deferred" });
+    expect(fixtureExecuteCalls()).toBe(0);
+    expect((await stored(p.id)).status).toBe("approved");
+  });
+
+  it("a rule whose words are part of a longer one they saw is still news", async () => {
+    const s = await fresh();
+    const [seen, now] = ["Ask my sister first about Mondays.", "Ask my sister first."];
+    await rule(s.profile_id, seen, Date.now() - 60_000);
+    await ensureHardLimits(s.profile_id, says([{ code: "other", quote: seen }]).llm);
+    const p = await approved(s);
+    await rule(s.profile_id, now);
+    await expect(go(p.id, says([{ code: "other", quote: now }]).llm)).rejects.toThrow(
+      /Ask my sister first” wasn't on this/,
+    );
+    expect(rulesToWeigh((await stored(p.id)).action)).toEqual([now]);
+  });
+
+  it("so is the same rule with another number in it", async () => {
+    const s = await fresh();
+    await rule(s.profile_id, "Ask me above 50%.", Date.now() - 60_000);
+    await ensureHardLimits(s.profile_id, says([{ code: "other", quote: "Ask me above 50%." }]).llm);
+    const p = await approved(s);
+    await rule(s.profile_id, "Ask me above 5%.");
+    await expect(
+      go(p.id, says([{ code: "other", quote: "Ask me above 5%." }]).llm),
+    ).rejects.toThrow(/Ask me above 5%” wasn't on this/);
+  });
+
+  it("two runs at once: neither goes out, and the owner is told once", async () => {
+    const s = await fresh();
+    const p = await approved(s);
+    await rule(s.profile_id, "Ask my sister first.");
+    const { llm } = says([{ code: "other", quote: "Ask my sister first." }]);
+    await ensureHardLimits(s.profile_id, llm);
+    const ran = await Promise.allSettled([go(p.id, llm), go(p.id, llm), go(p.id, llm)]);
+    expect(ran.map((r) => r.status)).toEqual(["rejected", "rejected", "rejected"]);
+    expect(fixtureExecuteCalls()).toBe(0);
+    expect((await stored(p.id)).status).toBe("pending");
+    const told = await db
+      .select()
+      .from(watchActivity)
+      .where(eq(watchActivity.profile_id, s.profile_id));
+    expect(told.map((t) => t.kind)).toEqual(["held_by_rule"]);
+  });
+
+  it("after a run that began, it never says nothing went out", async () => {
+    const s = await fresh();
+    const p = await approved(s);
+    fixtureFailNextAttempts(99);
+    await go(p.id).catch(() => undefined);
+    expect(fixtureExecuteCalls()).toBeGreaterThan(0);
+    await rule(s.profile_id, "Ask my sister first.");
+    const held = await heldByNewRule(
+      await stored(p.id),
+      new Date(),
+      says([{ code: "other", quote: "Ask my sister first." }]).llm,
+    );
+    expect(held).toMatch(/so I stopped\. Anything that had already gone out stays as it is/);
+    expect(held).not.toMatch(/didn't do it|nothing/i);
+  });
+
+  it("an undo that starts an ad again is refused by 'no ads', and runs without that rule", async () => {
+    const raising = { ...fixtureExecutor, undoRaisesSpend: () => true };
+    for (const ruled of [true, false]) {
+      const s = await fresh();
+      const done = await run((await approved(s)).id);
+      if (ruled) {
+        await rule(s.profile_id, "No ads.");
+        await ensureHardLimits(s.profile_id, says([{ code: "no_paid_ads", quote: "No ads." }]).llm);
+      }
+      const undo = undoExecution({ executionId: done.id, provider: raising, userId: s.user_id });
+      if (ruled)
+        await expect(undo).rejects.toThrow(/Your rule “No ads” rules out putting this ad back/);
+      else expect((await undo).status).toBe("undone");
+    }
   });
 });

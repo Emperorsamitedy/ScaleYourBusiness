@@ -274,4 +274,21 @@ describe("the owner's own rule (rule 14)", () => {
     expect(out.blocked[0]!.originating_finding).toBe("presence:tiktok");
     expect(out.blocked[0]!.blocked_by_limit).toContain("no new social media, ever");
   });
+
+  it("no social media blocks the page and not a first website", async () => {
+    const s = await business();
+    await answer(s.profile_id, BOUNDARIES_KEY, "No social media");
+    await answer(s.profile_id, "presence.type", "physical_only");
+    await answer(s.profile_id, "identity.legal_name", "A Bakery");
+    await answer(s.profile_id, "identity.description", "Sourdough every morning.");
+    await answer(s.profile_id, "marketing.social_accounts", "just Facebook and Instagram");
+    const out = await proposePresence(s.profile_id, {
+      limitLlm: async () => ({
+        text: JSON.stringify({ limits: [{ code: "no_new_platforms", quote: "No social media" }] }),
+        calls: [],
+      }),
+    });
+    expect(out.created.map((p) => p.originating_finding)).toEqual(["presence:website"]);
+    expect(out.blocked.map((p) => p.originating_finding)).toEqual(["presence:tiktok"]);
+  });
 });

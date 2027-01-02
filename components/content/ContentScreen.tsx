@@ -43,8 +43,6 @@ import "../../app/content.css";
 import { FilmSheet } from "./FilmSheet";
 import { GoalRow } from "./GoalRow";
 import { MediaPanel } from "./MediaPanel";
-import { OwnPosts } from "./OwnPosts";
-import type { OwnPostCard } from "../../lib/content/own-posts";
 import type { TikTokItemStateLike } from "./TikTokPostForm";
 import { TikTokPostForm } from "./TikTokPostForm";
 import { HBars } from "../charts/Viz";
@@ -216,8 +214,6 @@ type State =
       market: MarketView | null;
       /** TASKS-TEDI 160: video ideas rising this week; null when there is nothing to say. */
       moving: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
-      /** TASKS-TEDI 189: the newest posts the owner made by hand. */
-      ownPosts: OwnPostCard[];
       /** D108: the country the open item's ad would be shown in; "" = every sell-to country. */
       adCountry: string;
       /** P3-54: item id → whether it can run as an ad, and where its ad stands. */
@@ -433,7 +429,6 @@ export function ContentScreen() {
       video_calls?: Record<string, VideoCallLike>;
       market?: MarketView | null;
       moving?: { rising: number; where: "trade" | "near" | "any" | "general" } | null;
-      own_posts?: OwnPostCard[];
       ads?: Record<string, AdStateLike>;
       tiktok?: Record<string, TikTokItemStateLike>;
       media?: MediaState;
@@ -471,7 +466,6 @@ export function ContentScreen() {
       videoCalls: content.video_calls ?? {},
       market: content.market ?? null,
       moving: content.moving ?? null,
-      ownPosts: content.own_posts ?? [],
       adCountry: cur.phase === "ready" ? cur.adCountry : "",
       ads: content.ads ?? {},
       tiktok: content.tiktok ?? {},
@@ -1527,8 +1521,6 @@ export function ContentScreen() {
             <SellToLine market={s.market} />
           </SheetCard>
         )}
-
-        <OwnPosts posts={s.ownPosts} />
       </div>
 
       <ToolIntro tool="posts">

@@ -34,12 +34,13 @@ export type PublishBlockCode =
   | "noDate"
   | "zone"
   | "declined"
-  | "passed";
+  | "passed"
+  | "ruled";
 
 /** One reason an item isn't proposed for publishing. Values are as the data holds them. */
 export interface PublishBlock {
   code: PublishBlockCode;
-  /** status, kind, channel, platform, reason (English, from the timezone lookup), count, date (ISO). */
+  /** status, kind, channel, platform, reason (English, from the timezone lookup), count, date (ISO), rule. */
   values?: Record<string, string | number>;
 }
 

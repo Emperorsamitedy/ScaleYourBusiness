@@ -7,6 +7,9 @@
 //      attempt inside the retry loop, so a halt lands mid-flight
 //   2. the proposal's status — only "approved" executes; pending,
 //      rejected, blocked, expired and executed each refuse distinctly
+//   2a. a rule typed since (TASKS-TEDI 187) — the owner's own rules are read
+//      again: one that rules this out blocks it, one only they can weigh
+//      puts it back for their yes
 //   3. the schedule floor — execute_not_before is honoured (P3-05)
 //   3a. staleness (review 2026-10-23, Session D #1) — a provider that can
 //      tell (Meta's two) refuses an approval gone stale: a post more than
@@ -79,13 +82,14 @@ import {
 import { postingServiceEnv, sessionDRealWritesOn } from "../env";
 import { businessCountryIso, check as complianceCheck } from "../compliance/gate";
 import { releaseUnpublishedMedia } from "../content/media";
-import { holdsLifted } from "../ladder/answer-holds";
 import { authorize, resumeAll, stopAll } from "../ladder/ladder";
 import { approvedOnWord, waitsForPress } from "../assistant/on-word";
 import { planFromProposal } from "../ledger/from-proposal";
 import { MeasurementRequiredError, openPlan, requireOpenPlan } from "../ledger/plans";
 import { modeInForce } from "../mode/service";
 import { approveWithinLimits, cancelPendingProposals, recordExecution } from "../proposals/service";
+import type { LimitLlm } from "../proposals/hard-limits";
+import { heldByNewRule, ruleAgainst } from "../proposals/new-rule";
 import { recordLimitAction, withinLimits } from "../ladder/limits";
 import type { ExecutionProviderId } from "./scopes";
 import { EXECUTION_SCOPE_REGISTRY } from "./scopes";
@@ -353,7 +357,13 @@ export interface ExecuteArgs {
   /** Injectable for tests; real backoff by default. */
   sleep?: (ms: number) => Promise<void>;
   now?: () => Date;
+  /** Injectable for tests: reads a rule typed since the proposal was made. */
+  limitLlm?: LimitLlm;
 }
+
+/** Rules not read yet: nothing they may be about goes out. As "watchWords.log" words it. */
+export const RULES_UNREAD =
+  "I haven't read your new rules yet, so I didn't do this. I read them again within the hour.";
 
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -388,6 +398,30 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
       .where(eq(executions.proposal_id, proposal.id));
     if (existing) return existing;
     throw new ExecutionRefused("not_approved", "already executed, before this engine existed", 409);
+  }
+  // Guard 2a (TASKS-TEDI 187) — a rule the owner typed since this was last
+  // checked against them: the yes, or the limits below, never saw it. It blocks
+  // this, or puts it back for them with the rule on the card. A rule that can't
+  // be read yet sends nothing. Another run may have done that a moment ago, so
+  // everything below goes by the proposal as it is stored now.
+  if (proposal.status === "approved" || proposal.status === "pending") {
+    const held = await heldByNewRule(proposal, now(), args.limitLlm).catch((error: unknown) => {
+      console.error(
+        JSON.stringify({
+          event: "new_rule_unread",
+          account_id: ctx.account_id,
+          proposal_id: proposal.id,
+          ...logSafeError(error),
+        }),
+      );
+      throw new ExecutionRefused("deferred", RULES_UNREAD);
+    });
+    if (held !== null) throw new ExecutionRefused("limits", held);
+    const [stored] = await db.select().from(proposals).where(eq(proposals.id, proposal.id));
+    if (!stored) throw new ExecutionRefused("not_found", "no such proposal", 404);
+    // Done by another run meanwhile: its result is the answer, as above.
+    if (stored.status === "executed") return executeProposal(args);
+    proposal = stored;
   }
   // The v1 spec §4.1, D21/D36: at station 4 a pending proposal acts without
   // a per-action approval — only within the owner's stored caps and
@@ -470,10 +504,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // Guard 4 — the watching block (step 67). No decision is also a block:
   // a profile the mode rule has never cleared does not get written for.
   const decision = await modeInForce(proposal.profile_id);
-  // TASKS-TEDI 190: an answer to somebody is held here like a post, unless the
-  // owner decided otherwise (lib/ladder/answer-holds). Everything else always is.
-  const answersPass = holdsLifted(args.provider.id);
-  if (!decision && !answersPass) {
+  if (!decision) {
     throw new ExecutionRefused(
       "no_mode_decision",
       "no mode decision on record: nothing executes before one",
@@ -483,7 +514,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
   // is an action the owner asked Lex for and approved in their own words
   // (prompt_approvals). Everything the system proposed on its own, and
   // anything approved any other way, stays blocked until the watch ends.
-  if (decision?.mode === "watching" && !answersPass && !(await approvedOnWord(proposal.id))) {
+  if (decision.mode === "watching" && !(await approvedOnWord(proposal.id))) {
     throw new ExecutionRefused(
       "watching",
       "this business is being watched, not changed: the watch blocks every write until it ends",
@@ -571,7 +602,6 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
     profileId: proposal.profile_id,
     accountId: ctx.account_id,
     capability: args.provider.id,
-    consent_capability: args.provider.consentFrom?.(args.op, args.params),
     country: await businessCountryIso(proposal.profile_id),
     payload: { op: args.op, params: args.params },
     external: args.provider.external === true,
@@ -801,7 +831,7 @@ export async function executeProposal(args: ExecuteArgs): Promise<ExecutionRow> 
  * decision-log row, as for any expiry: it is the absence of an execution.
  * False when the row had already moved on (another run, a click).
  */
-export async function lapseApproval(
+async function lapseApproval(
   proposal: { id: string; profile_id: string },
   sentence: string,
   accountId: string,
@@ -921,17 +951,37 @@ export async function undoExecution(args: {
   if (await isHalted(ctx.account_id)) {
     throw new ExecutionRefused("halted", "the emergency stop is on: resume before undoing");
   }
+  const raises =
+    provider.undoRaisesSpend?.(execution.op, execution.undo_payload, execution.result) ?? false;
+  // An undo that puts an ad back on, or its budget back up, is a new start: a
+  // rule typed since the pause says no to it too. One that lowers spend, or
+  // takes something down, always may.
+  if (raises) {
+    const [made] = await db
+      .select({ action: proposals.action })
+      .from(proposals)
+      .where(eq(proposals.id, execution.proposal_id));
+    const detail = (made?.action as { detail?: unknown } | undefined)?.detail;
+    const rule = await ruleAgainst(ctx.profile_id, {
+      kind: "paid_ads_start_or_increase",
+      detail,
+    }).catch(() => {
+      throw new ExecutionRefused("deferred", RULES_UNREAD);
+    });
+    if (rule !== null) {
+      throw new ExecutionRefused(
+        "limits",
+        `Your rule “${rule.replace(/[.。]$/u, "")}” rules out putting this ad back as it was. Change the rule first, then undo this.`,
+      );
+    }
+  }
   // The Session D real-write gate (guard 6a) applies to an undo only when the
   // undo would INCREASE spend — re-activating a campaign SYB paused, or
   // putting a lowered budget back up (review 2026-10-23, Session D #4). An
   // undo that lowers spend or removes a post is a safety action and stays
   // allowed with the gate off: refusing it would keep up a post or a spend
   // the owner wants gone. The stop above applies to every undo.
-  if (
-    provider.external === true &&
-    !sessionDRealWritesOn() &&
-    (provider.undoRaisesSpend?.(execution.op, execution.undo_payload, execution.result) ?? false)
-  ) {
+  if (provider.external === true && !sessionDRealWritesOn() && raises) {
     const label =
       EXECUTION_SCOPE_REGISTRY[provider.id as ExecutionProviderId]?.label ?? provider.id;
     throw new ExecutionRefused("real_writes_off", undoRaisesSpendOffSentence(label));
@@ -939,7 +989,7 @@ export async function undoExecution(args: {
   // The watching block applies to undo like any other write (the comment
   // above said so; the code didn't check — security review 2026-10-17).
   const decision = await modeInForce(ctx.profile_id);
-  if (decision?.mode === "watching" && !holdsLifted(provider.id)) {
+  if (decision?.mode === "watching") {
     throw new ExecutionRefused(
       "watching",
       "this business is being watched, not changed: the watch blocks every write, undo included",
