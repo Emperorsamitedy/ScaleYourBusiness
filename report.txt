@@ -1,0 +1,42 @@
+signed in at /login/confirm
+pressed Sign in, then /login/choose
+pressed Fernhill CeramicsOwner, then /home
+row-375-list: Instagram
+Posts what you approve
+Give more access
+Instagram
+Connected
+Settings
+Instagram 
+row-1280-list: Instagram
+Posts what you approve
+Give more access
+Instagram
+	Connected	Settings
+Instagram 
+row-375-open: Give more access Instagram 
+row-1280-open: Give more access Instagram 
+row-375-typed: false 
+row-1280-typed: false 
+row-375-page: Give more access Facebook 
+row-1280-page: Give more access Facebook 
+other-1280 /connections h3305 fits 
+other-375 /connections h5129 fits 
+rowhu-1280-list: Instagram
+Közzéteszi, amit Ön jóváhagy
+Több hozzáférés megadása
+Instagram
+	Összekapcsolva	Beállítások
+Instagram 
+rowhu-1280-open: Több hozzáférés megadása Instagram 
+rowhu-1280-page: Több hozzáférés megadása Facebook 
+rowhu-375-list: Instagram
+Közzéteszi, amit Ön jóváhagy
+Több hozzáférés megadása
+Instagram
+Összekapcsolva
+Beállítások
+Instagram 
+rowhu-375-open: Több hozzáférés megadása Instagram 
+rowhu-375-page: Több hozzáférés megadása Facebook 
+otherhu-375 /connections h5477 fits 
