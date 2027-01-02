@@ -29,6 +29,12 @@ const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   "google business profile": "Google Business Profile",
   "google ads": "Google Ads",
   "meta ads": "Meta Ads",
+  "tiktok ads": "TikTok Ads",
+  "google search": "Google",
+  messenger: "Messenger",
+  amazon: "Amazon",
+  etsy: "Etsy",
+  ebay: "eBay",
 };
 
 /** A platform's own name for a stored value ("instagram", "google_business"), or null when it isn't one. */

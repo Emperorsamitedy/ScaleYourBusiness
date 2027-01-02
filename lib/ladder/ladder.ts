@@ -32,7 +32,6 @@ import {
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { segmentOf } from "../segments/read";
 import { ceilingFor } from "../segments/segment";
-import { holdsLifted } from "./answer-holds";
 import { isTestStore } from "./test-store";
 
 export type LadderState = "BLOCKED" | "SHADOW" | "NEEDS_APPROVAL" | "AUTHORIZED";
@@ -149,10 +148,6 @@ export async function standingOf(
   executor: DbOrTx = db,
   now: Date = new Date(),
 ): Promise<{ station: Station; held: StandingHold | null }> {
-  // TASKS-TEDI 190: answers to comments and messages, once the owner decides
-  // they go out like emailed ones. A station the owner set lower, and the
-  // stop, hold them all the same.
-  const lifted = holdsLifted(capability);
   const [row] = await executor
     .select({ station: capabilityStations.station })
     .from(capabilityStations)
@@ -166,8 +161,6 @@ export async function standingOf(
   let why: StandingHold = { reason: "set", until: null };
   if (row && isStation(row.station)) {
     raw = row.station;
-  } else if (lifted) {
-    raw = DEFAULT_STATION;
   } else {
     const [p] = await executor
       .select({
@@ -183,10 +176,6 @@ export async function standingOf(
       Date.parse(p.shadow_until) > now.getTime();
     raw = inShadow ? 2 : DEFAULT_STATION;
     if (inShadow) why = { reason: "first_month", until: p?.shadow_until as string };
-  }
-  if (lifted) {
-    const station = raw > DEFAULT_STATION ? DEFAULT_STATION : raw;
-    return station > 2 ? { station, held: null } : { station, held: why };
   }
   // The multi-market spec §C and the tier (D49): ceilings hold whatever is
   // stored — no path, the owner's, a partner's or the engine's, passes them.

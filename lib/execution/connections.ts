@@ -15,7 +15,6 @@
 // touches the database. Nothing here returns a row with the secret on it.
 
 import { and, eq, inArray, ne } from "drizzle-orm";
-import type { DbTx } from "../../db";
 import { db } from "../../db";
 import { connections } from "../../db/schema";
 import { decryptSecret, encryptSecret } from "../connectors/secrets";
@@ -121,12 +120,6 @@ export interface ConnectForExecutionArgs {
   provider: string;
   secret: string;
   verify: CredentialVerifier;
-  /**
-   * What has to stand or fall with the connection (TASKS-TEDI 189: the consent
-   * and the account's own row): run in the same transaction. Throwing undoes
-   * all of it, and a stopped connection this one replaces stays as it was.
-   */
-  stored?: (tx: DbTx, row: ExecutionConnectionRow) => Promise<void>;
 }
 
 /**
@@ -190,7 +183,6 @@ export async function connectForExecution(
         granted_scopes: unique(proof.granted_scopes),
       })
       .returning();
-    if (inserted) await args.stored?.(tx, inserted);
     return inserted;
   });
   if (!row) throw new ExecutionConnectionError("connection could not be stored", 500);
@@ -201,66 +193,6 @@ export async function connectForExecution(
       provider,
       connection_id: row.id,
       ...(existing ? { replaced: existing.id, replaced_status: existing.status } : {}),
-    }),
-  );
-  return toPublicExecutionConnection(row);
-}
-
-/**
- * More access on a connection that works — TASKS-TEDI 189. Connecting again is
- * refused on a live one, and disconnecting first would leave the business
- * without its posting if anything went wrong. So the live row itself is
- * changed: same id, same account, a new secret and what the new consent
- * covers, with `stored` in the one transaction. If any of it fails, all of it
- * is undone and the old access works on.
- */
-export async function widenForExecution(args: {
-  accountId: string;
-  provider: ExecutionProviderId;
-  connectionId: string;
-  secret: string;
-  granted_scopes: readonly string[];
-  /** Whether the stored credential is for the same account as the new one. */
-  sameAccount: (storedSecret: string) => boolean;
-  stored: (tx: DbTx, row: ExecutionConnectionRow) => Promise<void>;
-}): Promise<PublicExecutionConnection> {
-  verifyExecutionScopes(args.provider, args.granted_scopes);
-  const row = await db.transaction(async (tx) => {
-    const [live] = await tx
-      .select()
-      .from(connections)
-      .where(
-        and(
-          eq(connections.id, args.connectionId),
-          eq(connections.account_id, args.accountId),
-          eq(connections.provider, args.provider),
-          eq(connections.purpose, "execute"),
-          eq(connections.status, "connected"),
-        ),
-      )
-      .for("update");
-    if (!live) throw new ExecutionConnectionError("connection not found", 404);
-    if (!args.sameAccount(executionSecret(live))) {
-      throw new ExecutionConnectionError("more access is for the same account only", 409);
-    }
-    const [widened] = await tx
-      .update(connections)
-      .set({
-        encrypted_secret: encryptSecret(args.secret),
-        granted_scopes: unique(args.granted_scopes),
-      })
-      .where(eq(connections.id, live.id))
-      .returning();
-    if (!widened) throw new ExecutionConnectionError("connection could not be stored", 500);
-    await args.stored(tx, widened);
-    return widened;
-  });
-  console.log(
-    JSON.stringify({
-      event: "execution_widened",
-      account_id: args.accountId,
-      provider: args.provider,
-      connection_id: row.id,
     }),
   );
   return toPublicExecutionConnection(row);
