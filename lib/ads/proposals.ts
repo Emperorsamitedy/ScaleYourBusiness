@@ -174,9 +174,6 @@ export const PLATFORM_WORDS: Readonly<
   },
 };
 
-/** Where a Meta ad is shown, for a limit that names one of them. */
-export const META_PLATFORMS: readonly string[] = ["facebook", "instagram"];
-
 /** A series' platform: Meta when absent (series built before Google and TikTok). */
 export function platformOfSeries(series: Pick<CampaignSeries, "platform">): AdPlatform {
   return series.platform ?? "meta";
@@ -693,9 +690,7 @@ async function recordAdChange(
     });
     if (refused) return { skipped: { ref, reason: refused } };
   }
-  const verdict = checkHardLimits(await ctx.limits(), kind, {
-    platforms: platform === "meta" ? META_PLATFORMS : [platform],
-  });
+  const verdict = checkHardLimits(await ctx.limits(), kind);
 
   const arithmetic =
     change.change === "resume"

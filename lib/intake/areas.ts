@@ -18,7 +18,6 @@
 import type { ConditionContext, ConditionExpr } from "../conditions/evaluate";
 import { evaluate } from "../conditions/evaluate";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
-import { isNearestKey } from "../core/own-words";
 import type { ProfileSection } from "../profile/sections";
 import { PROFILE_SECTIONS, sectionOfFieldKey } from "../profile/sections";
 import type { AreaBar, IntakeArea } from "./types";
@@ -107,8 +106,6 @@ export function unmetDependencies(
       // that would have to be recorded for it to turn false.
       return !want && !recorded(expr.field, ctx) ? [baseKey(expr.field)] : [];
     default:
-      // Nobody can be asked for what their words are nearest to: an area never waits for it.
-      if (isNearestKey(baseKey(expr.field))) return [];
       return want && !recorded(expr.field, ctx) ? [baseKey(expr.field)] : [];
   }
 }

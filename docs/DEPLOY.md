@@ -151,7 +151,22 @@ MISSING.
   `GOOGLE_ADS_REDIRECT_URI`. Without the required ones the Google Ads card
   says only that it isn't available yet; `/ops` names what is missing. While
   the level is `test`, owners aren't told to connect it. The steps on Google's side are below.
+- Lex in the clip editor: `CLIP_LEX`, off unless it is exactly `on`. On, the
+  editor has a Lex tab, and /privacy says that stills and spoken words of the
+  clips go to Anthropic. It uses `ANTHROPIC_API_KEY`; its limits are
+  `LEX_LIMITS` in `lib/clips/rules.ts`.
 - Media storage: `BLOB_READ_WRITE_TOKEN`.
+- The clip editor (`/studio/editor`, migration 0151) uses the same public store
+  and needs nothing new to start. Optional: `CLIPS_STORE_GB`, how much all
+  businesses' clips together may take. Unset it is 900 MB, because on
+  Vercel's free plan a store that passes its 1 GB (or 10 GB sent in a month)
+  is closed for 30 days, and with it every picture and video ScaleX made. On
+  Pro set it to what you want to pay for: $0.023 a GB a month stored and
+  $0.05 a GB sent (https://vercel.com/docs/vercel-blob/usage-and-pricing,
+  read 2027-01-02). When it is full, people are told there is no room and the
+  log has `clips_store_full`. The cron `/api/cron/render-footage` also clears
+  clips: it reads what was cut short, and deletes what was removed or not
+  opened for 30 days.
 - Files people give in the interview (question 14.1):
   `PRIVATE_BLOB_READ_WRITE_TOKEN`. It is the token of a **second** Blob store,
   made as **Private** (Vercel → Storage → Create → Blob → access: Private; a
@@ -189,24 +204,6 @@ MISSING.
      Real posts also wait for `SESSION_D_REAL_WRITES=on` and
      `BLOB_READ_WRITE_TOKEN`, like Meta's. The daily job reads the figures and
      finishes any removal the service hadn't confirmed.
-  6. Comments and messages (TASKS-TEDI 190): in Zernio, make a webhook to
-     `<APP_URL>/api/social/inbound` with these events: `message.received`,
-     `message.sent`, `message.edited`, `message.deleted`, `message.failed`,
-     `comment.received`, `comment.updated`, `comment.deleted`,
-     `account.disconnected`, `account.permissions_changed`. Put its secret in
-     Production as `ZERNIO_WEBHOOK_SECRET` (it starts `whsec_`), mark it
-     Sensitive and deploy again. Without it everything still works, but only
-     by the hourly check, so a comment can be an hour or more late. A key that
-     was limited when it was made also needs the groups `engagement`,
-     `messages` and `contacts`; a key can't be changed afterwards, so that
-     takes a new one.
-  7. Two runs of their own belong to it: `/api/cron/social-read` once a day
-     (Vercel) for posts, figures and followers, and
-     `/api/cron/social-sweep` every hour (the GitHub workflow
-     `social-sweep.yml`, with the same two repository secrets as
-     `execute-due.yml`) for comments and messages. /ops shows when each last
-     ran, what was used of the service's limits and whether the next account
-     needs a payment card.
 - Niche research: `META_AD_LIBRARY_TOKEN`.
 - TikTok posting: `TIKTOK_CLIENT_KEY`, `TIKTOK_CLIENT_SECRET` and
   `TIKTOK_REDIRECT_URI`; keep `TIKTOK_AUDIT_STATUS=unaudited` until TikTok's
