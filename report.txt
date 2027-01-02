@@ -1,0 +1,18 @@
+08:52:16 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:53:03 files ok (37.4s) {"s":37.398,"files":[["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""],["bars","ready",12,720,576,"",""]]}
+08:53:03 places 63 []
+08:53:04   looked at plain 1449 ms
+08:53:31   looked at blend overlay 2701 ms
+08:53:56   looked at blend divide 2130 ms
+08:54:22   looked at look epic 4008 ms
+08:54:50   looked at title priceGreen 3637 ms
+08:55:20   looked at caption clean 2010 ms
+08:55:45   looked at wide on a soft copy 7735 ms
+08:55:51 preview on the full copies [[],[["photo48",4096,3072,false],["wide1",1920,1080,true],["tall1",1080,1920,true],["bars",720,576,true]]]
+08:55:52   looked at plain 1397 ms
+08:56:19   looked at blend overlay 2575 ms
+08:56:46   looked at blend divide 2521 ms
+08:57:11   looked at look epic 3898 ms
+08:57:34   looked at title priceGreen 1502 ms
+08:57:53   looked at caption clean 1483 ms
+08:58:15   looked at wide on a soft copy 3291 ms
