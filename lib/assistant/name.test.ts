@@ -98,7 +98,8 @@ describe("the whole catalogue", () => {
     const after = sentences(namedCatalogue(ALL[locale], "Anna", locale));
     expect(after.length).toBe(before.size);
     const left = after.filter(([, s]) => /Lex/u.test(s)).map(([k]) => k);
-    expect(left).toEqual([]);
+    // The privacy page's sentence on Lex stands as the owner approved it, for every reader.
+    expect(left.filter((k) => k !== "legal.privacy.lexClips")).toEqual([]);
     const changed = after.filter(([k, s]) => before.get(k) !== s);
     expect(changed.length).toBeGreaterThan(70);
     // Nothing but the name's own place moves: the same placeholders, in the same order.

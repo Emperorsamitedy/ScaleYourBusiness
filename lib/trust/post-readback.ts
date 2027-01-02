@@ -20,10 +20,6 @@
 //   backfired   a figure at or below −20% and neither at or above +20%
 //   did_nothing everything between, including one up and one down
 //
-// TASKS-TEDI 189: a post the owner made by hand may stand among the previous
-// ten where it was read from its first day. Nothing is ever judged but a post
-// ScaleX put up.
-//
 // The scorecard's verdicts are unchanged; only the series is finer.
 
 import { and, desc, eq, inArray, isNotNull, lt, sql } from "drizzle-orm";
@@ -31,7 +27,6 @@ import { db } from "../../db";
 import { businessProfiles, connections, contentItems, metricObservations } from "../../db/schema";
 import { canonicalDimensions } from "../connectors/service";
 import type { PostFigures } from "../execution/providers/meta";
-import { ownPostsOf, readFromTheStart } from "../social/own-posts";
 import { shiftDay } from "./series";
 
 export const POST_READBACK = {
@@ -327,7 +322,7 @@ export async function postOutcome(item: PostItem): Promise<PostOutcome> {
     .where(eq(businessProfiles.id, item.profile_id));
   if (!profile) return { ...base, arithmetic: "no business for this item" };
 
-  const byScaleX = await db
+  const earlier = await db
     .select({
       platform_post_id: contentItems.platform_post_id,
       published_at: contentItems.published_at,
@@ -344,16 +339,6 @@ export async function postOutcome(item: PostItem): Promise<PostOutcome> {
     )
     .orderBy(desc(contentItems.published_at))
     .limit(POST_READBACK.baseline_posts);
-  const byHand = (
-    await ownPostsOf(item.profile_id, platform, {
-      before: item.published_at,
-      limit: POST_READBACK.baseline_posts,
-    })
-  ).filter(readFromTheStart);
-  const at = (e: { published_at: string | null }) => Date.parse(e.published_at ?? "");
-  const earlier = [...byScaleX, ...byHand]
-    .sort((a, b) => at(b) - at(a))
-    .slice(0, POST_READBACK.baseline_posts);
 
   const snapshots = await loadPostSnapshots(profile.account_id, platform, [
     item.platform_post_id,

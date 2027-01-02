@@ -134,6 +134,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       },
       change: outcome.change ? cardView(outcome.change) : null,
       showing: outcome.showing,
+      ...(outcome.open ? { open: outcome.open } : {}),
     });
   } catch (error) {
     if (error instanceof ChatError || error instanceof ChangeError) {

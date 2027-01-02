@@ -609,36 +609,3 @@ describe("against the committed snapshot", () => {
     );
   });
 });
-
-describe("a kind of business in the owner's own words", () => {
-  const wrote = (code: string | null, basis: "nearest" | "confirmed" = "nearest") =>
-    compareWithSimilar(
-      inputs({
-        business_type: { code: "other", label_raw: "bike café" },
-        own_kind: {
-          words: "bike café",
-          kind: code === null ? null : { code, basis, words: "bike café", near: null },
-        },
-      }),
-    );
-  it("is compared with the nearest group, and says so", () => {
-    const r = wrote("cafe");
-    if (r.status !== "ready") throw new Error(r.status);
-    expect(r.head.nearest).toMatchObject({ words: "bike café", confirmed: false });
-    expect(r.head.nearest?.line).toMatch(/“bike café”.*nearest/);
-    const placed = wrote("cafe", "confirmed");
-    expect(placed.status === "ready" && placed.head.nearest?.confirmed).toBe(true);
-  });
-  it("says there is no group for the words, and never calls it other", () => {
-    for (const r of [wrote(null), wrote("other")]) {
-      if (r.status !== "unmapped") throw new Error(r.status);
-      expect(r.why).toContain("“bike café”");
-      expect(r.why).not.toMatch(/other/);
-      expect(r.needs?.[0]?.href).toBe(BENCH_ASK.nearest);
-    }
-  });
-  it("says nothing of a nearest for an option that was picked", () => {
-    const r = compareWithSimilar(inputs());
-    expect(r.status === "ready" && r.head.nearest).toBeNull();
-  });
-});

@@ -495,11 +495,7 @@
       "estimate": "Ez becslés",
       "estimated": "Becslésként megjelölve",
       "which": "Melyikre gondolt?",
-      "unreadable": "Ezt nem tudom számként értelmezni. Számjegyeket használjon, a tizedesekhez vesszőt vagy pontot.",
-      "range": "Ez egy tartomány. Melyik az az egy szám, amelyik a legközelebb áll?",
-      "other_period": "Ez egy másik időszakra szól. Mennyi az itt kérdezettre?",
-      "condition": "Ez függ valamitől. Mennyi a legtöbbször?",
-      "unread": "Szavakat most nem tudok elolvasni. Kérem, számjegyekkel írja be."
+      "unreadable": "Ezt nem tudom számként értelmezni. Számjegyeket használjon, a tizedesekhez vesszőt vagy pontot."
     },
     "typed": {
       "reading": "Olvasom a válaszát…",
@@ -520,16 +516,6 @@
       "names": "Ezeket említette. Jelölje be, amelyiket a listájára is felvenné. A saját szavai mindenképp megmaradnak."
     },
     "own": {
-      "nearest": "A listán ehhez áll legközelebb: {value}",
-      "nearestYours": "Az Ön szavai: {words}.",
-      "nearestYes": "Így van",
-      "nearestChange": "Módosítás",
-      "nearestChangeLabel": "A legközelebbi módosítása",
-      "nearestNo": "Nem egészen",
-      "nearestPick": "Mi áll legközelebb ehhez: „{words}”?",
-      "nearestOpen": "A listán ehhez áll legközelebb: nincs kiválasztva",
-      "nearestChoose": "Kiválasztás",
-      "nearestNone": "Rendben. A saját szavai változatlanok maradnak.",
       "placeholder": "Vagy írja be a saját válaszát",
       "choose": "Saját válasz beírása",
       "keep": "Maradjon, ahogy írtam",
@@ -539,10 +525,7 @@
       "takeOrChoose": "Ha erre gondolt, nyomja meg ezt: „{take}”, vagy válasszon fent.",
       "takeOrKeep": "Ettől függ, mit kérdezek ezután. Nyomja meg az egyiket: „{take}” vagy „{keep}”.",
       "yesOrNo": "Nem derült ki, hogy ez igen vagy nem. Írja be az egyiket, vagy válasszon fent.",
-      "notListed": "Ezt nem találom a listán, és a választól függ, mit kérdezek ezután. Válasszon belőle, vagy nyomja meg ezt: „{leave}”.",
-      "notListedFigures": "Ezt nem találom a listán, és a választól függnek a számok. Válasszon belőle, vagy nyomja meg ezt: „{leave}”.",
-      "closest": "A listáról kell válaszolnia, mert ettől függ, mit kérdezek ezután. Ez áll legközelebb a szavaihoz:",
-      "closestFigures": "A listáról kell válaszolnia, mert ettől függnek a számok. Ez áll legközelebb a szavaihoz:",
+      "notListed": "Ezt nem találom a listán. Válasszon belőle, vagy nyomja meg ezt: „{leave}”.",
       "tooLong": "Ez túl hosszú. Legfeljebb {limit} karakter lehet.",
       "unread": "Ezt most nem tudom elolvasni. Válasszon fent, vagy nyomja meg újra ezt: „{next}”, és megmaradnak a saját szavai.",
       "unreadAgain": "Ezt most nem tudom elolvasni. Válasszon fent, vagy próbálja újra ezzel: „{next}”.",
@@ -843,8 +826,7 @@
       "print": "Nyomtatás / PDF"
     },
     "fact": {
-      "notInSnapshot": "nincs ebben a pillanatképben",
-      "withheld": "a tulajdonos saját szavai, nincsenek megosztva"
+      "notInSnapshot": "nincs ebben a pillanatképben"
     },
     "panel": {
       "prior": "Előző jelentés: {date}",
@@ -1051,8 +1033,6 @@
       "lede": "Csak olvasható másolat a mai állapotról, az ajánlásokra adott válaszai nélkül. A fiókjába nem enged be. Bármikor visszavonhatja.",
       "lasts": "Érvényesség",
       "days": "{days, plural, one {# nap} other {# nap}}",
-      "quotes": "Amit találtam, szó szerint idézheti azt, amit Ön beírt, ezért olvassa el a jelentést, mielőtt linket készít.",
-      "readFirst": "Előbb elolvasom",
       "make": "Link készítése",
       "newLink": "Az új link",
       "copied": "Másolva",
@@ -1415,14 +1395,11 @@
         "lost": "A hirdetései {amount} összeggel többe kerültek, mint amennyit hoztak{losing, plural, =0 {} one {, {total} közül # veszteséges} other {, {total} közül # veszteséges}}",
         "losing": "Hirdetések: {losing, plural, one {{total} közül # veszteséges} other {{total} közül # veszteséges}}",
         "unknown": "Az árrésén múlik, megérik-e a hirdetései",
-        "uncounted": "Egy költségen múlik, amit még nem tudok beszámítani, hogy megérik-e a hirdetései",
         "even": "Egyik hirdetése sem veszteséges",
         "answer": "Adja meg az árrését",
-        "answerCost": "Adja meg ezt a költséget",
         "next": "Próbáljon ki egy változtatást papíron",
         "source": "{platform}, {from} és {to} között, az eladások a platform számolása szerint.",
         "breaksEven": "itt térül meg: {back}",
-        "breaksEvenFrom": "legalább ennyinél térül meg: {back}",
         "spentBack": "{spent} kiadás, {back} bevétel",
         "rowLost": "{amount} veszteség",
         "rowEarned": "{amount} nyereség",
@@ -1431,8 +1408,7 @@
           "more": "Többet is elbírna",
           "leave": "Hagyja így",
           "early": "Még korai megmondani",
-          "unknown": "Az árrése kell hozzá",
-          "uncounted": "Hiányzik egy eladási költség"
+          "unknown": "Az árrése kell hozzá"
         },
         "axis": "Eladás minden elköltött {spent} után"
       }
@@ -2632,8 +2608,7 @@
       "connectAnother": "Másik platform összekapcsolása",
       "social": {
         "posts": "Közzéteszi, amit Ön jóváhagy",
-        "postsAndReads": "Közzéteszi, amit Ön jóváhagy, és beolvassa az eredményt",
-        "postsAndPeople": "Közzéteszi, amit Ön jóváhagy, és olvassa az eredményt, a hozzászólásokat és az üzeneteket"
+        "postsAndReads": "Közzéteszi, amit Ön jóváhagy, és beolvassa az eredményt"
       },
       "source": "Forrás",
       "lastRead": "Utolsó beolvasás",
@@ -2696,9 +2671,9 @@
         "google_business_reviews": "Értékelések olvasása. Válaszok és nyitvatartás közzététele, ha Ön jóváhagyja",
         "google_ads": "Kampányok olvasása. Szüneteltetés és keretmódosítás, ha Ön jóváhagyja",
         "email_campaign": "Az Ön által jóváhagyott kampány-e-mailek küldése",
-        "instagram_service": "Közzététel, ha Ön jóváhagyja. A bejegyzések, hozzászólások és üzenetek olvasása",
-        "facebook_service": "Közzététel, ha Ön jóváhagyja. A bejegyzések, hozzászólások és üzenetek olvasása",
-        "tiktok_service": "Az Ön által jóváhagyott videók közzététele. A videói és az eredményük beolvasása"
+        "instagram_service": "Közzététel, ha Ön jóváhagyja. Az egyes bejegyzések eredményének beolvasása",
+        "facebook_service": "Közzététel, ha Ön jóváhagyja. Az egyes bejegyzések eredményének beolvasása",
+        "tiktok_service": "Az Ön által jóváhagyott videók közzététele. Az egyes videók eredményének beolvasása"
       },
       "may": {
         "meta_ads": "Hirdetést hozhat létre, szüneteltethet, és keretet módosíthat, mindig az Ön jóváhagyásával",
@@ -2710,9 +2685,9 @@
         "google_business_reviews": "Olvassa az értékeléseit. Választ és nyitvatartást tehet közzé, mindig az Ön jóváhagyásával",
         "google_ads": "Olvassa a kampányait. Szüneteltetheti őket, és keretet módosíthat, mindig az Ön jóváhagyásával",
         "email_campaign": "Kampány-e-mailt küldhet, mindig az Ön jóváhagyásával",
-        "instagram_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa a bejegyzéseit és az eredményüket",
-        "facebook_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa a bejegyzéseit és az eredményüket",
-        "tiktok_service": "Videót tehet közzé, mindig az Ön jóváhagyásával. Beolvassa a videóit és az eredményüket"
+        "instagram_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa az egyes bejegyzések eredményét",
+        "facebook_service": "Közzétehet, mindig az Ön jóváhagyásával. Beolvassa az egyes bejegyzések eredményét",
+        "tiktok_service": "Videót tehet közzé, mindig az Ön jóváhagyásával. Beolvassa az egyes videók eredményét"
       }
     },
     "need": {
@@ -3119,11 +3094,6 @@
         "google_ads": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja.",
         "google": "A Google engedélye ennél többre szól. A ScaleX csak ezt a részt használja.",
         "facebook_service": "Oldalnak kell lennie, nem a személyes profiljának."
-      },
-      "beside": {
-        "figures": "A ScaleX beolvassa a bejegyzéseit, azok számait és a követői számát.",
-        "comments": "A ScaleX olvassa a hozzászólásokat, válaszolhat rájuk, és elrejtheti őket.",
-        "both": "A ScaleX olvassa a hozzászólásokat és üzeneteket, és válaszolhat rájuk."
       }
     },
     "write": {
@@ -3906,15 +3876,15 @@
         "pick": "Ha több közül lehet választani, válassza ki azt, amelyiket a ScaleX olvassa."
       },
       "instagram_service": {
-        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná. A ScaleX a számait, a hozzászólásokat és az üzeneteket is olvassa.",
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek az Instagramon anélkül, hogy megnyitná.",
         "ready": "az Instagram-belépése."
       },
       "facebook_service": {
-        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek a Facebook-oldalán anélkül, hogy megnyitná. A ScaleX a számait, a hozzászólásokat és az üzeneteket is olvassa.",
+        "gives": "Az Ön által jóváhagyott bejegyzések megjelennek a Facebook-oldalán anélkül, hogy megnyitná.",
         "ready": "olyan Facebook-belépés, amely teljes körűen kezeli az oldalát."
       },
       "tiktok_service": {
-        "gives": "Az Ön által jóváhagyott videók megjelennek a TikTokon anélkül, hogy feltöltené őket. A ScaleX a számait is beolvassa.",
+        "gives": "Az Ön által jóváhagyott videók megjelennek a TikTokon anélkül, hogy feltöltené őket.",
         "ready": "az a TikTok-belépés, ahová a videók kerülnek."
       }
     },
@@ -3972,9 +3942,9 @@
         "google_business_reviews": "Az értékeléseit most olvassuk be, utána naponta egyszer.",
         "own_app_meta_ads": "Mostantól az Ön által jóváhagyott hirdetésmódosításokat elvégezzük.",
         "own_app_shopify_write": "Mostantól az Ön által jóváhagyott webshop-módosításokat elvégezzük.",
-        "instagram_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek. A bejegyzéseit és a számait most olvassuk be.",
-        "facebook_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek. A bejegyzéseit és a számait most olvassuk be.",
-        "tiktok_service": "Mostantól az Ön által jóváhagyott videók maguktól megjelennek. A bejegyzéseit és a számait most olvassuk be."
+        "instagram_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek.",
+        "facebook_service": "Mostantól az Ön által jóváhagyott bejegyzések maguktól megjelennek.",
+        "tiktok_service": "Mostantól az Ön által jóváhagyott videók maguktól megjelennek."
       }
     },
     "guides": {
@@ -5114,11 +5084,7 @@
             "do": "Tegye meg ott, és lépjen tovább. Ha az Instagramon marad, térjen vissza a ScaleX-be, és nyomja meg újra a gombot."
           },
           "permissions": {
-            "expect": "A közzétételi szolgáltatás neve, a fiókja neve, és hogy mit kér: bejegyzéseket, számokat, hozzászólásokat és üzeneteket."
-          },
-          "quiet": {
-            "says": "Nem jönnek be az Instagram-üzenetek.",
-            "do": "Az Instagram alkalmazásban nyissa meg az üzenetek beállításait, és kapcsolja be az „Üzenetekhez való hozzáférés engedélyezése” pontot."
+            "expect": "A közzétételi szolgáltatás neve, a fiókja neve, és amit kér: közzététel és az eredmények olvasása."
           }
         },
         "fb": {
@@ -5130,7 +5096,7 @@
           },
           "permissions": {
             "expect": "Listák arról, mit használhat és mit tehet a közzétételi szolgáltatás. Az egyikben az oldalai vannak.",
-            "do": "Jelölje be az üzlete oldalát. Hagyja bejelölve az összes többit: bejegyzések, számok, hozzászólások és üzenetek. Menjen tovább a végéig.",
+            "do": "Jelölje be a boltja oldalát. Minden mást hagyjon bekapcsolva, és menjen végig.",
             "then": "A közzétételi szolgáltatás lapja, az oldalaival.",
             "portfolio": {
               "when": "Az oldala egy üzleti portfólióhoz tartozik a Metánál.",
@@ -5321,9 +5287,9 @@
         "tiktok": "TikTok összekapcsolása"
       },
       "who": {
-        "instagram": "A bejelentkezés az Instagram saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé és olvas: ez az Instagrammal együttműködő közzétételi szolgáltatás, ezért azon az oldalon a szolgáltatás neve áll.",
-        "facebook": "A bejelentkezés a Facebook saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé és olvas: ez a Facebookkal együttműködő közzétételi szolgáltatás. Azon az oldalon Social Media Connector néven szerepel.",
-        "tiktok": "A bejelentkezés a TikTok saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé és olvas: ez a TikTokkal együttműködő közzétételi szolgáltatás, ezért azon az oldalon a szolgáltatás neve áll."
+        "instagram": "A bejelentkezés az Instagram saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé: ez az Instagrammal együttműködő közzétételi szolgáltatás, ezért azon az oldalon a szolgáltatás neve áll.",
+        "facebook": "A bejelentkezés a Facebook saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé: ez a Facebookkal együttműködő közzétételi szolgáltatás. Azon az oldalon Social Media Connector néven szerepel.",
+        "tiktok": "A bejelentkezés a TikTok saját oldalán történik. A ScaleX a Zernión keresztül tesz közzé: ez a TikTokkal együttműködő közzétételi szolgáltatás, ezért azon az oldalon a szolgáltatás neve áll."
       },
       "connectedAs": "{platform}: összekapcsolva mint {who}.",
       "connected": "{platform}: összekapcsolva.",
@@ -5335,7 +5301,7 @@
         "canDown": "a ScaleX kéri a levételét ({platform})",
         "noDown": "csak a platform alkalmazásában ({platform})"
       },
-      "disconnectAsk": "A ScaleX nem tesz közzé és nem olvas többet itt: {platform}. A már kint lévő bejegyzések maradnak.",
+      "disconnectAsk": "A ScaleX nem tesz közzé többet itt: {platform}. A már kint lévő bejegyzések maradnak.",
       "disconnected": {
         "instagram": "Leválasztva. A ScaleX nem tesz közzé többet itt: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül.",
         "facebook": "Leválasztva. A ScaleX nem tesz közzé többet itt: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje ezt az alkalmazások közül: Social Media Connector.",
@@ -5385,51 +5351,7 @@
       "notWorking": "A közzététel most nem működik itt: {platform}. Ezt a ScaleX-nek kell a saját oldalán kijavítania.",
       "leftoverWaiting": "{count} jóváhagyott bejegyzés még erre a bejelentkezésre vár. Ha leválasztja, a ScaleX újra kéri a jóváhagyását.",
       "leftoverDown": "Az oldalán {count} bejegyzés a Zernión keresztül ment ki. A leválasztás után ezeket csak a Facebookon törölheti.",
-      "leftoverReads": "Ezen keresztül a ScaleX még olvassa {what, select, comments {a hozzászólásokat} messages {az üzeneteket} other {a hozzászólásokat és üzeneteket}} itt: {platform}. Ez a leválasztással véget ér.",
-      "leftoverAsk": "A Zerniónál lévő bejelentkezés megszűnik, és a ScaleX azon keresztül már semmit sem olvas itt: {platform}. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki.",
-      "leftoverDisconnected": {
-        "instagram": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül.",
-        "facebook": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje ezt az alkalmazások közül: Social Media Connector.",
-        "tiktok": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül."
-      },
-      "leftoverDisconnecting": {
-        "instagram": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. A Zernio még nem erősítette meg, hogy nála is törölte a fiókot. A ScaleX naponta újra megkérdezi, amíg meg nem történik. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül.",
-        "facebook": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. A Zernio még nem erősítette meg, hogy nála is törölte a fiókot. A ScaleX naponta újra megkérdezi, amíg meg nem történik. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje ezt az alkalmazások közül: Social Media Connector.",
-        "tiktok": "Leválasztva. A bejegyzések továbbra is az Ön saját bejelentkezésén keresztül mennek ki ide: {platform}. A Zernio még nem erősítette meg, hogy nála is törölte a fiókot. A ScaleX naponta újra megkérdezi, amíg meg nem történik. Ha a hozzáférést ott is meg akarja szüntetni, nyissa meg a platform beállításait, és törölje a közzétételi szolgáltatást az alkalmazások közül."
-      },
-      "askedAgain": "{count} bejegyzést újra jóvá kell hagyni.",
-      "cancelledKept": "{platform}: a saját oldalán megszakította a bejelentkezést. Semmi sem változott.",
-      "stillWorks": "Ami korábban össze volt kapcsolva, továbbra is működik.",
-      "mayHaveStopped": "Az újabb bejelentkezésig, amelynél mindent bekapcsolva hagy, lehet, hogy a közzététel nem működik.",
-      "leftOut": "Nem mindent engedélyezett. A többihez nyomja meg ezt: „{button}”.",
-      "ownOnly": "{platform}: a hozzászólásokat és üzeneteket a ScaleX csak akkor olvassa, ha a bejelentkezés ezen keresztül történik: {service}. Ehhez előbb válassza le a saját bejelentkezését.",
-      "part": {
-        "posts": "bejegyzések",
-        "figures": "számok",
-        "comments": "hozzászólások",
-        "messages": "üzenetek",
-        "both": "hozzászólások és üzenetek"
-      },
-      "given": {
-        "posts": "Közzéteszi, amit Ön jóváhagy.",
-        "noPosts": "Nincs megadva. A ScaleX nem tud közzétenni.",
-        "figures": "Beolvassa a bejegyzéseit és a követői számát.",
-        "noFigures": "Nincs megadva. A ScaleX nem látja a bejegyzéseit és a követőit.",
-        "notRead": "Még nincs beolvasva.",
-        "readAt": "Utolsó beolvasás: {at}.",
-        "older": "A régebbi bejegyzések beolvasása még tart.",
-        "postsFrom": "Bejegyzések ettől a naptól: {day}.",
-        "followersFrom": "A követők számolása ekkor kezdődött: {day}.",
-        "comments": "Olvassa a hozzászólásokat. Ha Ön igent mond, válaszol rájuk, vagy elrejti őket.",
-        "commentsApp": "Olvassa a hozzászólásokat. Ön az alkalmazásban válaszol.",
-        "noComments": "Nincs megadva. A ScaleX nem látja a hozzászólásokat.",
-        "messages": "Olvassa az üzeneteket. Ha Ön igent mond, válaszol, legfeljebb {hours} órával az illető utolsó üzenete után.",
-        "messagesApp": "Olvassa az üzeneteket. Ön az alkalmazásban válaszol.",
-        "noMessages": "Nincs megadva. A ScaleX nem látja az üzeneteket.",
-        "quiet": "Ezen a héten nem jött üzenet. Nézze meg az Instagram alkalmazásban, hogy be van-e kapcsolva az „Üzenetekhez való hozzáférés engedélyezése”.",
-        "tiktokLater": "A TikTokon a ScaleX még nem olvas hozzászólásokat és üzeneteket.",
-        "tiktokMessages": "A TikTokon a ScaleX nem olvas üzeneteket. Az EU-ban, az Egyesült Királyságban és Svájcban a TikTok ezt nem engedi."
-      }
+      "askedAgain": "{count} bejegyzést újra jóvá kell hagyni."
     },
     "signInRead": {
       "reading": "Beolvasás folyamatban. Az első alkalom néhány percig tart.",
@@ -5762,18 +5684,15 @@
       "title": "Adatvédelmi tájékoztató",
       "speakingHead": "Válasz szóban",
       "speaking": "Amikor megnyomja a Diktálás gombot, a böngészője szöveggé alakítja a beszédét. Ahol a böngésző ezt az Ön eszközén is meg tudja tenni, a hang az eszközön marad. Egyébként a böngészője gyártója végzi: Chrome-ban a Google. A ScaleX soha nem kapja meg a hangot, és semmit sem tárol belőle. Csak azok a szavak mentődnek, amelyeket Ön rögzít, kérdez vagy elküld, pontosan úgy, mintha begépelte volna őket, és a puszta beszéddel semmi sem kerül rögzítésre.",
+      "lexClipsHead": "A klipjei vágása",
+      "lexClips": "Amikor azt kéri, hogy Lex vágja meg a klipjeit, a klipekből vett állóképeket és a bennük elhangzó szavakat elküldjük az Anthropicnak, a Claude mögött álló cégnek. Ezekből készül el a vágása.",
       "postingHead": "Instagram, Facebook és TikTok",
       "postingWho": "Ha ezek egyikét a közzétételi szolgáltatásunkon keresztül kapcsolja össze, a Zernio nevű cég (ZERNIO SOFTWARE SL, Spanyolország) kapcsolja össze a fiókját, és az teszi közzé az Ön által jóváhagyott bejegyzéseket. Ha nem így tesz, a Zernio semmit sem kap Önről.",
-      "postingWhat": "A Zernio megkapja az Ön által jóváhagyott bejegyzéseket, képeket és videókat, az összekapcsolt fiók nevét és azonosítóját, a hozzáférést, amelyet az Instagram, a Facebook vagy a TikTok ad neki, és a vállalkozása azonosítószámát. Megkapja és megőrzi a korábbi bejegyzéseit, az egyes bejegyzések számait, például a megtekintéseket és a kedveléseket, valamint a követői összesített számát is. Ezeket arra használja, hogy közzétegye a bejegyzéseit, és elküldje nekünk a számokat. Rajta keresztül a ScaleX a követői életkorát, nemét, országát és városát is beolvassa, csak összesítve (a Facebookon csak az országot és a várost).",
+      "postingWhat": "A Zernio megkapja az Ön által jóváhagyott bejegyzéseket, képeket és videókat, az összekapcsolt fiók nevét és azonosítóját, a hozzáférést, amelyet az Instagram, a Facebook vagy a TikTok ad neki, a vállalkozása azonosítószámát, valamint az egyes bejegyzések számait, például a megtekintéseket és a kedveléseket. Ezeket arra használja, hogy közzétegye a bejegyzéseit, és elküldje nekünk a számokat.",
       "postingWhere": "A Zernio közlése szerint a fő adatbázisa Londonban van, a médiafájlokat pedig Nyugat-Európában tárolja. A vele dolgozó cégek egy része máshol van, például az Egyesült Államokban.",
       "postingEnd": "Ha véget akar vetni ennek, nyomja meg a Leválasztás gombot az Összekapcsolt platformok oldalon. A Zernio ekkor törli a hozzáférést és a fiók számait, és megőrzi a már közzétett bejegyzéseket, a képeikkel és videóikkal együtt. A hozzáférését az Instagram, a Facebook vagy a TikTok beállításaiban is megszüntetheti. A már kint lévő bejegyzések kint maradnak.",
       "postingPolicy": "A Zernio adatvédelmi tájékoztatója",
-      "postingHelpers": "A Zernióval dolgozó cégek",
-      "postingPeople": "Ha engedélyezi a hozzászólásokat és üzeneteket, a Zernio megkapja és megőrzi a bejegyzései alatti hozzászólásokat és az Önnek küldött üzeneteket is, azzal a névvel, amelyet az írójuk mutat. Mi onnan olvassuk be őket, hogy Ön a ScaleX-ben lássa őket, és válaszolhasson. Válasz csak az Ön igenje után megy ki a Zernión keresztül.",
-      "postingKeep": "A ScaleX a lezárt üzenetváltásokat {messages} nap, a lezárt hozzászólásokat {comments} nap, a választ nem igénylőket {aside} nap után törli. Leválasztás után a hozzászólások és üzenetek {gone} nap múlva törlődnek. Az Ön saját bejegyzései, azok számai és a követőiről szóló számok a ScaleX-ben maradnak, ezek az előzményei. A Zernio úgy őrzi meg a hozzászólásokat, hogy nem ad meg dátumot.",
-      "postingErase": "Egy személy adatai bármikor törölhetők: amit írt, és a neve törlődik a ScaleX-ből, az üzeneteit pedig a Zerniónál is töröltetjük. A hozzászólásról őrzött másolatának törlésére a Zernio nem ad módot. Amit az Instagramon, a Facebookon vagy a TikTokon írt, ott marad.",
-      "writersHead": "Ha egy vállalkozásnak írt",
-      "writers": "A ScaleX-et használó vállalkozás dönti el, mi történjen azzal, amit Ön neki ír. A ScaleX csak ennek a vállalkozásnak őrzi meg. Ha látni szeretné vagy töröltetné, kérje a vállalkozástól. Mindkettőt meg tudja tenni a ScaleX-ben."
+      "postingHelpers": "A Zernióval dolgozó cégek"
     },
     "notFound": {
       "title": "Az oldal nem található",
@@ -5808,10 +5727,6 @@
     }
   },
   "benchmarks": {
-    "nearest": {
-      "check": "Jól gondolom?",
-      "change": "Módosítás"
-    },
     "meta": {
       "title": "Összehasonlítás hasonló vállalkozásokkal · ScaleX"
     },
@@ -5885,8 +5800,7 @@
         "staff_cost_per_employee": "Éves bér alkalmazottanként"
       },
       "totals": "Az övéik az összes ilyen vállalkozás összesített számai, a nagyokéval együtt, nem egy átlagos vállalkozáséi."
-    },
-    "fromWords": "Az Ön szavaiból"
+    }
   },
   "blindspots": {
     "meta": {
@@ -6160,8 +6074,7 @@
       "weekOption": "{n}. hét · {day}",
       "twelfth": "{item} (egy tizenketted)",
       "signedRange": "{low} - {high}",
-      "chartLabel": "A következő {weeks} hét · egyenleg minden hét végén",
-      "part": "{item} (egy része)"
+      "chartLabel": "A következő {weeks} hét · egyenleg minden hét végén"
     },
     "how": "Hogyan működik",
     "details": "Részletek",
@@ -6235,8 +6148,7 @@
         "assumed": "Amit Lex feltételez"
       },
       "updateBalance": "Egyenleg frissítése",
-      "setMinimum": "Minimum megadása",
-      "part": "{item} (egy része)"
+      "setMinimum": "Minimum megadása"
     }
   },
   "competitors": {
@@ -6406,8 +6318,7 @@
       "notSaved": "Ezt nem sikerült menteni.",
       "savedNoBaseline": "Mentve. Még nincs kiinduló érték: {note}.",
       "horizon": "Dátum nélkül a cél saját időtávja érvényes.",
-      "track": "A cél követése",
-      "horizonWords": "Ön ezt írta: „{words}”. Melyik nap ez?"
+      "track": "A cél követése"
     },
     "review": {
       "head": "Riasztás-felülvizsgálat · {day}",
@@ -7338,8 +7249,7 @@
         "volume": "~{volume} {kind, select, service {foglalás {days} naponként} other {eladás havonta}}",
         "volumeUnknown": "a {kind, select, service {foglalások} other {eladások}} száma nem ismert",
         "cost": "a teljesítése {cost}",
-        "costUnknown": "a teljesítés költsége nem ismert",
-        "soldWords": "továbbra is árultként számolva; ezt írta: „{words}”"
+        "costUnknown": "a teljesítés költsége nem ismert"
       },
       "perOrder": "Nem része az egy darabra jutó költségnek: {list}. {count, plural, one {Ezt} other {Ezeket}} rendelésenként fizeti, nem darabonként, és egy rendelésben több darab is lehet. Ahol egy eladás egy rendelés, ott egy áremelés valamivel több eladást veszíthet, mint amennyi látszik, egy árcsökkentéshez pedig valamivel több eladás kell.",
       "first": {
@@ -7356,8 +7266,7 @@
         "assumed": "Az, hogy az ügyfelei hogyan reagálnak egy új árra, az én feltevésem egy ilyen vállalkozásnál. Ezt még senki sem mérte meg.",
         "most": "Mindabból, amit kínál, ennél hozhat a legtöbbet egy új ár.",
         "compare": "Összevetem más árakkal"
-      },
-      "unreadCost": "{also, select, yes {Ez sem} other {Nem}} része az egy darabra jutó költségnek: {list}. Nem derül ki, milyen gyakran fizeti {count, plural, one {ezt} other {ezeket}}."
+      }
     },
     "adsMeasured": "{name} · az utolsó {window} napból {days} napon mérve",
     "basis": {
@@ -7793,10 +7702,7 @@
         "ladderNotYet": "{capability} még nem léphet feljebb: {reasons}",
         "ladderDone": "Kész: {capability}, új szint: {station}.",
         "cancelNone": "Nincs olyan beszállítónak elküldött rendelés, amelyet lemondhatnék.",
-        "cancelThenOrder": "Az e-mail jelzi a beszállítónak, hogy új rendelés következik. Kérje, és elküldöm az újat.",
-        "socialNone": "Nem találok válaszra váró hozzászólást vagy üzenetet.",
-        "socialByHand": "Megírtam a választ, de a ScaleX-ből nem mehet ki: {why} Innen kimásolhatja: {screen}.",
-        "socialOnScreen": "Megírtam a választ. Olvassa el, és küldje el innen: {screen}, vagy kapcsolja be a „Lex a szavamra cselekszik” beállítást, és kérje újra."
+        "cancelThenOrder": "Az e-mail jelzi a beszállítónak, hogy új rendelés következik. Kérje, és elküldöm az újat."
       },
       "pages": "A vállalkozás neve, települése és weboldala alapján keresem az oldalaikat. Az Ön igenje előtt egyiket sem mentem el.",
       "shown": {
@@ -7822,9 +7728,7 @@
           "order": "Megrendelés ({number}): {supplier}",
           "cancel": "Megrendelés ({number}) lemondása nála: {supplier}",
           "payment": "Kifizetés, amelyet a saját bankjából indít: {payee}",
-          "promote": "{capability}, mostani szint: {station}",
-          "comment": "Az Ön válasza egy hozzászólásra itt: {platform}",
-          "message": "Az Ön válasza egy üzenetre itt: {platform}"
+          "promote": "{capability}, mostani szint: {station}"
         },
         "said": {
           "posted": "Kikerült.",
@@ -7844,8 +7748,7 @@
           "moved": "Ez megváltozott, mióta megmutattam, ezért semmi sem ment ki. Most így áll.",
           "cantRead": "Ezt most nem tudom teljes egészében megmutatni, ezért semmi sem ment ki."
         }
-      },
-      "yourRules": "{count, plural, one {Az Ön saját szabálya, amelyet nem tudok ellenőrizni: {rules}. Mérlegelje, mielőtt igent mond.} other {Az Ön saját szabályai, amelyeket nem tudok ellenőrizni: {rules}. Mérlegelje őket, mielőtt igent mond.}}"
+      }
     }
   },
   "mode": {
@@ -8352,15 +8255,16 @@
       "ask_for_the_sale": "eladás"
     },
     "moving": {
-      "any": "{count, plural, one {# videóötlet van emelkedőben a kisvállalkozások között ezen a héten} other {# videóötlet van emelkedőben a kisvállalkozások között ezen a héten}}",
-      "near": "{count, plural, one {# videóötlet van emelkedőben egy Önéhez közeli szakmában ezen a héten} other {# videóötlet van emelkedőben egy Önéhez közeli szakmában ezen a héten}}",
       "trade": "{count, plural, one {# videóötlet van emelkedőben a szakmájában ezen a héten} other {# videóötlet van emelkedőben a szakmájában ezen a héten}}",
       "general": "{count, plural, one {# videóötlet van emelkedőben a rövid videók között ezen a héten} other {# videóötlet van emelkedőben a rövid videók között ezen a héten}}"
     },
-    "ownPosts": {
-      "title": "A saját bejegyzései",
-      "noWords": "Szöveg nélküli bejegyzés",
-      "noFigures": "még nincsenek számok"
+    "editor": {
+      "open": "Vágás a klipszerkesztőben",
+      "again": "A videó újravágása",
+      "opening": "Megnyitás",
+      "fine": "Vágás, feliratok, zene és effektek, ezen az eszközön. A kész videó vázlatként ide kerül vissza.",
+      "fineAgain": "A vágás ott nyílik meg, ahol abbahagyta. Az új videó ennek a helyére kerül, továbbra is vázlatként.",
+      "failed": "A szerkesztő nem nyílt meg. Próbálja újra."
     }
   },
   "customers": {
@@ -8833,8 +8737,6 @@
         "moment": "Alkalom"
       },
       "scope": {
-        "any": "kisvállalkozások",
-        "near": "az Önéhez közeli szakma",
         "trade": "az Ön szakmája",
         "general": "rövid videók általában"
       },
@@ -8939,6 +8841,32 @@
       "rated": "értékelése {rating}/{best}{count, plural, =0 {} one { (# vélemény)} other { (# vélemény)}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {Felfutóban} fading {Lecsengőben} other {Láttuk}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Megnyitás",
+      "failed": "A szerkesztő nem nyílt meg. Próbálja újra."
+    },
+    "clips": {
+      "title": "Saját klipek szerkesztése",
+      "new": "Új videó",
+      "what": "Vágja meg a klipjeit, tegyen rájuk feliratot, zenét és effekteket, majd tegye a videót egy bejegyzésre.",
+      "unnamed": "Névtelen videó",
+      "line": "{seconds} mp, módosítva: {day}",
+      "note": {
+        "until": "A klipjeit eddig őrizzük: {day}. Ha megnyitja, további 30 napig maradnak.",
+        "soon": "Nyissa meg eddig: {day}, különben a klipjeit töröljük. Maga a vágás megmarad.",
+        "gone": "A klipjeit 30 nap után töröltük. A vágás megmaradt: adja hozzá újra a klipeket."
+      },
+      "delete": "Törlés",
+      "deleteOf": "{name} törlése",
+      "sure": "Törli ezt a klipjeivel együtt: {name}?",
+      "yes": "Igen, törlöm",
+      "no": "Megtartom",
+      "gone": {
+        "title": "Ez a videó nincs itt",
+        "text": "Törölték, vagy egy másik vállalkozásé.",
+        "back": "Vissza a videóihoz"
+      }
     }
   },
   "site": {
@@ -9260,7 +9188,6 @@
       "unknown": "Még nem tudni"
     },
     "basis": {
-      "ownWords": "Ezt írta arra, hol értékesít: „{quote}”",
       "connected": "Közzétételhez kapcsolva.",
       "salesChannel": "Az egyik értékesítési csatornája ott működik.",
       "platforms": "Azt mondta, ott értékesít.",
@@ -9372,7 +9299,7 @@
       "unanswered": "Csoportosítva. Ezekre még senki sem válaszolt. Válaszoljon egyre a saját beszélgetésében, majd csoportosítson újra."
     },
     "convos": {
-      "empty": "Még nincs üzenet. A weboldala csevegőjéből érkező kérdések, a támogatási címére küldött e-mailek, valamint az összekapcsolt platformokról érkező hozzászólások és üzenetek ide érkeznek.",
+      "empty": "Még nincs üzenet. A weboldala csevegőjéből érkező kérdések és a támogatási címére küldött e-mailek ide érkeznek.",
       "messages": "{count, plural, one {{n} üzenet} other {{n} üzenet}} · {when}",
       "title": "Üzenetek"
     },
@@ -9402,16 +9329,13 @@
     },
     "channel": {
       "email": "E-mail",
-      "chat": "Csevegés",
-      "comment": "{platform}-hozzászólás",
-      "message": "{platform}-üzenet"
+      "chat": "Csevegés"
     },
     "who": {
       "visitor": "Látogató",
       "customer": "Ügyfél",
       "noAddress": "nincs cím",
-      "visitorNoAddress": "Látogató · nincs cím",
-      "noName": "Nincs megadott név"
+      "visitorNoAddress": "Látogató · nincs cím"
     },
     "senderNote": {
       "notVerified": "a feladó nincs ellenőrizve",
@@ -9444,9 +9368,7 @@
       "no_answer": "nincs jóváhagyott válasz",
       "cost_cap": "elérte a költségkeretet",
       "conversation_cap": "túl hosszúra nyúlt a beszélgetés",
-      "emailed": "e-mailt írt Önnek",
-      "commented": "hozzászólt egy bejegyzéshez",
-      "messaged": "üzenetet írt Önnek"
+      "emailed": "e-mailt írt Önnek"
     },
     "via": {
       "widget": "a weboldal csevegőjében",
@@ -9475,9 +9397,7 @@
       "ticket": "A jegy törlése",
       "conversation": "A beszélgetés törlése",
       "confirm": "Végleges törlés",
-      "cannotUndo": "Ez nem vonható vissza. A napló csak azt őrzi meg, hogy megtörtént.",
-      "person": "A személy törlése",
-      "personWhat": "Minden, amit ez a személy itt írt Önnek: {platform}, törlődik a ScaleX-ből, az Ön válaszaival együtt. Ez nem vonható vissza. Magán a platformon megmarad, és a Zernio, amelyen keresztül a ScaleX olvas, megőrzi a hozzászólások másolatát."
+      "cannotUndo": "Ez nem vonható vissza. A napló csak azt őrzi meg, hogy megtörtént."
     },
     "answers": {
       "title": "Amit mondhat",
@@ -9531,8 +9451,8 @@
       "clear": "Törlés",
       "fine": "Naptári órák, nem munkaórák. A csevegés csak akkor közli ezt az időt az ügyfelekkel, ha Ön megadja.",
       "setAt": "Beállítva: {when}.",
-      "notify": "Kérek e-mailt a bejelentkezési címemre, ha egy ügyfél ír (legfeljebb óránként egyet, és csak ha az e-mail be van állítva)",
-      "notifyShort": "Értesítést kérek e-mailben, ha egy ügyfél ír"
+      "notify": "Kérek e-mailt a bejelentkezési címemre, ha egy ügyfél e-mailt ír (legfeljebb óránként egyet, és csak ha az e-mail be van állítva)",
+      "notifyShort": "Értesítést kérek e-mailben, ha egy ügyfél e-mailt ír"
     },
     "notice": {
       "answeredBlank": "Megválaszoltként jelölve. Legközelebb írja le, mit mondott. Abból jóváhagyott válasz lehet.",
@@ -9549,20 +9469,14 @@
       "rotatedInbound": "Új cím. A régire küldött levelek mostantól nem érkeznek meg, ezért frissítse a továbbítást.",
       "savedHours": "Mentve: Ön {hours} órán belül válaszol.",
       "cleared": "Törölve. Nincs megígért válaszidő.",
-      "notifyOn": "Bekapcsolva: ha egy ügyfél ír, rövid értesítést kap, legfeljebb óránként egyet.",
+      "notifyOn": "Bekapcsolva: egy új ügyféltámogatási e-mailről rövid értesítést kap, legfeljebb óránként egyet.",
       "notifyOff": "Kikapcsolva: nincsenek értesítések. A menüben lévő szám továbbra is mutatja, mi vár.",
       "drafted": "A jóváhagyott válaszaiból írva. Olvassa el, szerkessze, majd döntsön a jóváhagyásról vagy az elutasításról.",
       "noDraft": "Nincs piszkozat.",
       "savedReply": "Mentve. Ha rendben van, a jóváhagyás után küldje el.",
       "declined": "Elutasítva. Semmi sem ment ki.",
       "sent": "Elküldve, pontosan úgy, ahogy jóváhagyta.",
-      "approvedNotSent": "Jóváhagyva, nincs elküldve.",
-      "hidden": "Elrejtve.",
-      "shown": "Újra látható.",
-      "erasedPerson": "Törölve a ScaleX-ből. A napló csak azt rögzíti, hogy megtörtént.",
-      "openedAside": "Most már az Ön válaszára vár.",
-      "notThere": "Nem elküldöttnek számít. Írhat újat.",
-      "answeredInApp": "Megválaszoltként jelölve."
+      "approvedNotSent": "Jóváhagyva, nincs elküldve."
     },
     "replyState": {
       "drafted": "piszkozat · nincs elküldve",
@@ -9590,13 +9504,7 @@
       "cancel": "Mégse",
       "untilApprove": "Semmi sem jut el az ügyfélhez az Ön jóváhagyása nélkül.",
       "sendNow": "Küldés most",
-      "approvedExact": "Jóváhagyva; pontosan úgy megy ki, ahogy fent áll.",
-      "labelOn": "Válasz itt: {platform}",
-      "behind": "Azóta újra írt. Olvassa át még egyszer.",
-      "disclosureCopied": "Vele együtt másoljuk: „{line}”",
-      "copy": "Másolás",
-      "copied": "Másolva",
-      "notThere": "Nincs ott"
+      "approvedExact": "Jóváhagyva; pontosan úgy megy ki, ahogy fent áll."
     },
     "test": {
       "meta": {
@@ -9690,37 +9598,6 @@
       "inbox": "Beérkezett",
       "answers": "Válaszok",
       "setup": "Beállítás"
-    },
-    "kinds": {
-      "label": "Mutatás",
-      "all": "Mind",
-      "chat": "Weboldal csevegője",
-      "email": "E-mail",
-      "comment": "Hozzászólások",
-      "message": "Üzenetek"
-    },
-    "social": {
-      "answerToday": "Válaszoljon ma eddig: {time}",
-      "answerTomorrow": "Válaszoljon holnap eddig: {time}",
-      "answerDay": "Válaszoljon eddig: {day}, {time}",
-      "noWords": "Szöveg nélkül: kép, matrica vagy hangüzenet",
-      "onPost": "Az Ön bejegyzése alatt:",
-      "postWords": "„{words}”",
-      "thePost": "megnyitás",
-      "openIn": "Megnyitás itt: {platform}",
-      "deleted": "Törölte, aki írta",
-      "attachment": "Képpel, videóval vagy hangüzenettel. Itt nézheti meg: {platform}.",
-      "youHere": "Ön, a ScaleX-szel",
-      "youInApp": "Ön, az alkalmazásban",
-      "edited": "szerkesztve",
-      "hidden": "elrejtve",
-      "hide": "Elrejtés",
-      "show": "Mutatás újra",
-      "hideWho": "A hozzászólás rejtve lesz az Ön bejegyzése alatt. Aki írta, továbbra is látja.",
-      "hideWhoFriends": "Ezután már csak az látja, aki írta, és az ismerősei.",
-      "hideInstead": "Inkább elrejtés",
-      "answerIt": "Válasz rá",
-      "aside": "{count, plural, one {Nem igényel választ ({n})} other {Nem igényel választ ({n})}}"
     }
   },
   "phoneLine": {
@@ -10102,12 +9979,7 @@
       "noPrice": "még egyik ajánlatnál sincs rögzített ár",
       "mixedCurrency": "az ár és a költség különböző pénznemben van",
       "noCost": "nincs rögzített teljesítési költség, így az árrés ismeretlen, nem pedig feltételezett",
-      "offerCurrency": "néhány ajánlat ára más pénznemben van, mint az Ön költségei, és pénznemek között nem váltok át",
-      "fixedRange": "{cost}: egynél több alkalomszámot írt, így nem tudom havira átszámítani",
-      "fixedCondition": "{cost}: a gyakorisága mástól függ, így nem tudom havira átszámítani",
-      "fixedUnreadable": "{cost}: nem derül ki, milyen gyakran fizeti, így nem tudom havira átszámítani",
-      "breakEvenWords": "{costs}: nem derül ki, milyen gyakran fizeti, így a fedezeti pont túl alacsonyra jönne ki",
-      "fixedNotCounted": "néhány fix költségnek nincs összege, nincs számolható gyakorisága, vagy más pénznemben van, így a fedezeti pont túl alacsonyra jönne ki"
+      "offerCurrency": "néhány ajánlat ára más pénznemben van, mint az Ön költségei, és pénznemek között nem váltok át"
     },
     "formula": {
       "offerMargin": "(ár − teljesítési költség) ÷ ár × {hundred}",
@@ -10124,8 +9996,7 @@
       "aov": "havi árbevétel ÷ havi rendelések száma",
       "cpa": "hirdetési költés ÷ (rendelések × ({one} − visszatérési arány))",
       "roas": "havi árbevétel ÷ havi hirdetési költés (összesítve: a teljes árbevétel a teljes hirdetési költéshez viszonyítva, nem hirdetésekhez rendelve)",
-      "blendedTakings": "Σ(ajánlat árrése × ár × eladott darab) ÷ Σ(ár × eladott darab)",
-      "fixedRead": "Σ(fix költség ÷ gyakoriság hónapokban), a gyakoriság az Ön szavaiból: {rows}"
+      "blendedTakings": "Σ(ajánlat árrése × ár × eladott darab) ÷ Σ(ár × eladott darab)"
     },
     "live": {
       "label": "Ennyi marad Önnek az eladásokból",
@@ -10159,10 +10030,10 @@
     "margin_mismatch": "Azt mondta, a bruttó árrése körülbelül {stated}%. Az ajánlatai árai és költségei alapján ez körülbelül {computed}%.",
     "product_costs_nothing": "Azt mondta, hogy {which, select, several {ezek nem kerülnek Önnek semmibe: {product} és más termékek} unnamed {az egyik termék nem kerül Önnek semmibe} other {ez nem kerül Önnek semmibe: {product}}}. Így minden eladás tiszta haszonnak számít. Ha fizet értük, írja meg, darabja mennyibe kerül.",
     "revenue_vs_offers": "Azt mondta, az árbevétele havonta körülbelül {stated}. Az ajánlatai árai a mennyiségekkel szorozva összesen körülbelül ennyit adnak ki: {sum}.",
-    "costs_exceed_revenue": "A havi költségei összesen {least, select, yes {legalább} other {körülbelül}} {total}, több, mint a befolyó {revenue}, miközben {said, select, words {a bevételéről ezt mondja: „{words}”} other {a bevétel növekvőként szerepel}}.",
+    "costs_exceed_revenue": "A havi költségei összesen körülbelül {total}, ami több, mint a befolyó {revenue}, miközben az árbevétel növekvőként van megjelölve.",
     "inventory_without_supplier": "A termékeihez készlet tartozik, de még nincs rögzítve beszállító.",
     "channel_without_revenue": "Megjelölt egy elsődleges értékesítési csatornát, de ahhoz még nincs árbevételi adat.",
-    "key_person_undocumented": "{said, select, words {Arról, hogy ki vehetné át a munkát, ezt mondta: „{words}”. Írott folyamatok még nincsenek.} other {A szolgáltatás erősen egyetlen emberen múlik, és még nincsenek írásos eljárásrendek.}}",
+    "key_person_undocumented": "A szolgáltatás erősen egyetlen emberen múlik, és még nincsenek írásos eljárásrendek.",
     "stage_vs_revenue": "A vállalkozást ötletként írta le. Azt is mondta, hogy már van árbevétele.",
     "launched_without_sales_answer": "Azt mondta, hogy a vállalkozás már elindult. A bevételről adott válasza szerint viszont még nem.",
     "stale_financials": "A legfrissebb árbevételi adatot {days, plural, one {# nappal} other {# nappal}} ezelőtt figyeltem meg.",
@@ -10389,8 +10260,6 @@
       "condition": "{even} hirdetési megtérülés, {margin}%-os árrésnél",
       "conditionNotKnown": "nem ismert, amíg az Ön árrése nincs rögzítve",
       "saleCosts": "A {margin}% az Ön {before}%-os árrése, levonva belőle azt a {costs}%-ot, amelyet a kártyadíj, a csomagolás és a szállítás visz el egy eladásból.",
-      "uncounted": "Egy eladásonkénti költség még nincs beszámítva, így a valódi árrés alacsonyabb.",
-      "uncountedNamed": "Még nincs beszámítva: {names}. Minden eladás többe kerül ennél, így a valódi árrés alacsonyabb.",
       "tiktokPublic": "A TikTokon mindenki láthatja"
     },
     "duration": {
@@ -10470,11 +10339,7 @@
       "quietDay": "Elakadt üzlet utókövetése: {stage}, {days} napja nem beszéltek",
       "quietDays": "Elakadt üzlet utókövetése: {stage}, {days} napja nem beszéltek",
       "quietAddedDay": "Elakadt üzlet utókövetése: {stage}, {days} napja vette fel, és azóta nincs rögzített kapcsolatfelvétel",
-      "quietAddedDays": "Elakadt üzlet utókövetése: {stage}, {days} napja vette fel, és azóta nincs rögzített kapcsolatfelvétel",
-      "answerComment": "Válasz egy hozzászólásra itt: {platform}",
-      "answerMessage": "Válasz egy üzenetre itt: {platform}",
-      "hideComment": "Egy hozzászólás elrejtése itt: {platform}",
-      "showComment": "Egy hozzászólás újbóli megjelenítése itt: {platform}"
+      "quietAddedDays": "Elakadt üzlet utókövetése: {stage}, {days} napja vette fel, és azóta nincs rögzített kapcsolatfelvétel"
     },
     "titlePart": {
       "item": "{count} termék",
@@ -10697,9 +10562,9 @@
       "button": "Meghívás elfogadása"
     },
     "supportNotice": {
-      "subject": "Egy ügyfél írt Önnek · ScaleX",
-      "waiting": "{business}: egy ügyfél írt, és az üzenet a Támogatás képernyőn várja Önt: {url}",
-      "waitingNoLink": "{business}: egy ügyfél írt, és az üzenet a Támogatás képernyőn várja Önt.",
+      "subject": "Egy ügyfél e-mailt írt Önnek · ScaleX",
+      "waiting": "{business}: egy ügyfél e-mailt írt, és az üzenet a Támogatás képernyőn várja Önt: {url}",
+      "waitingNoLink": "{business}: egy ügyfél e-mailt írt, és az üzenet a Támogatás képernyőn várja Önt.",
       "nothingSent": "Még semmit sem küldtem neki. Válasz csak az Ön jóváhagyásával megy ki.",
       "atMost": "Ilyen értesítést óránként legfeljebb egyet kap. A Támogatás képernyőn kikapcsolhatja őket.",
       "button": "A Támogatás megnyitása"
@@ -10954,10 +10819,7 @@
       "noFrequency": "{label}: nincs megadva, milyen gyakran esedékes, így nem tudom egy héthez rendelni.",
       "bufferCurrency": "A tartalékának pénzneme {buffer}, a pénzkészletéé {cash}, ezért átváltás helyett a nullánál húzom meg a vonalat.",
       "debt": "{amount} összegű tartozása van, de a költséglistáján nem szerepel törlesztés, ezért egyik sem számít bele. A hiteltörlesztések között felvett törlesztés beleszámítana.",
-      "otherSeries": "Ez kimarad: {noun} {currency} pénznemben; két pénznemben lévő pénzt soha nem adok össze.",
-      "words": "{label}: ezt írta: „{words}”. {reason, select, range {Ez egynél több alkalomszám} condition {Ez mástól függ} other {Ebből nem derül ki, milyen gyakran van}}, ezért nincs beszámítva.",
-      "debtMaybe": "{amount} adóssága van. Nem derül ki, hogy ez törleszti-e: {names}. A fix költségek között van beszámítva.",
-      "debtMissed": "{amount} adóssága van. {how, select, missed {A költséglistáján van törlesztés} other {A költséglistáján van, ami törlesztés lehet}}, de nem tudom beszámítani: {names}."
+      "otherSeries": "Ez kimarad: {noun} {currency} pénznemben; két pénznemben lévő pénzt soha nem adok össze."
     },
     "needs": {
       "offersCost": "mennyibe kerül Önnek az egyes ajánlatok teljesítése",
@@ -10967,8 +10829,7 @@
       "cashIn": "a mai pénzkészlete ebben a pénznemben: {currency}",
       "provider": "melyik fizetési szolgáltató fizeti ki Önnek az eladásait",
       "buffer": "a legkevesebb, amit bármikor a számláján szeretne tudni",
-      "debt": "mennyit és milyen gyakran törleszt a tartozásából",
-      "howOften": "milyen gyakran fizeti ezt: {label}"
+      "debt": "mennyit és milyen gyakran törleszt a tartozásából"
     },
     "refusal": {
       "addUp": "Összeadom, ami az Ön által megadott dátumokon kimegy: nagyjából havi {amount} állandó költség.",
@@ -11000,12 +10861,7 @@
       "annual": "Az esedékességi dátum nélküli éves költséget tizenketted részenként, minden hónap {day, selectordinal, one {#.} other {#.}} napján teszem félre, ahelyett hogy találomra egyetlen hétre tenném.",
       "perSale": "Az eladásonkénti költségeket az eladás hetében fizeti ki.",
       "statement": "A mai pénzkészlet a bankszámlakivonata záróegyenlege, {day} állapot szerint. Ami azóta bejött vagy kiment, nem számít bele.",
-      "nothingElse": "Semmi más nem változik: nincs a felsoroltakon túli költség, fizetés vagy egyszeri tétel. Adó csak ott számít, ahol szerepel a költséglistáján.",
-      "everyWeek": "Az Ön szavai szerint hetente fizeti, ezért minden hétben benne van: {names}.",
-      "byWeek": "A gyakoriság az Ön szavaiból van, a napok nem ismertek, ezért minden héten félreteszek egy részt: {names}.",
-      "byMonth": "A gyakoriság az Ön szavaiból van, a napok nem ismertek, ezért minden hónap elején félreteszek egy havi részt: {names}.",
-      "asDebt": "Adósságtörlesztésként beszámítva, ahogy Ön mondta: {names}.",
-      "stillSold": "Továbbra is árultként beszámítva, mert az Ön szavaiból nem derül ki: {names}."
+      "nothingElse": "Semmi más nem változik: nincs a felsoroltakon túli költség, fizetés vagy egyszeri tétel. Adó csak ott számít, ahol szerepel a költséglistáján."
     },
     "source": {
       "label": {
@@ -11032,9 +10888,7 @@
       "debtNoRepayment": "nincs felvett törlesztés",
       "lineBuffer": "a legkevesebb, amit a számláján szeretne tudni, ahogy Ön elmondta",
       "lineUnknown": "nem biztos benne, legalább mennyit szeretne a számláján tartani, ezért a vonal a nullánál van",
-      "lineNone": "nem adott meg minimumot, ezért a vonal a nullánál van",
-      "debtMaybe": "lehet törlesztés, a fix költségek között beszámítva: {names}",
-      "debtMissed": "{how, select, missed {van felvett törlesztés} other {van, ami törlesztés lehet}}, de nem tudom beszámítani: {names}"
+      "lineNone": "nem adott meg minimumot, ezért a vonal a nullánál van"
     },
     "payout": {
       "provider": {
@@ -11059,12 +10913,7 @@
       "days": "{count, plural, one {# nap} other {# nap}}",
       "sameDayTo": "ugyanaznaptól {count, plural, one {# napig} other {# napig}}",
       "range": "{low}-{high, plural, one {# nap} other {# nap}}",
-      "newAccount": "azt mondta, hogy a pénzt ezen keresztül kapja: {provider}, és a vállalkozás új: egy új fiók első kifizetéseit a szolgáltató az ellenőrzései miatt visszatarthatja, ezért ennyivel számolok: {days}, {source}",
-      "words": "azt mondta, hogy ezen keresztül kapja a pénzt: „{words}”. A szokásos kifizetési napjait nem ismerem, ezért tágan számolok: {days}",
-      "wordsNamed": "azt mondta, hogy ezen keresztül kapja a pénzt: „{words}”, ezért a legtágabb szokásos idővel számolok ({names}){room, select, yes {, helyet hagyva bármely másiknak} other {}}{held, select, yes {, és arra is, hogy egy új fiók első kifizetéseit visszatarthatják} other {}}: {days}, {source}",
-      "wordsEvery": "azt mondta, hogy ezen keresztül kapja a pénzt: „{words}”. Az Ön által írt gyakoriság szerint számolok: {days}",
-      "methodWords": "ezt írta fizetési módnak: „{words}”{read, select, yes {} other {. Nem derül ki, mennyi ideig tart}}, ezért az aznapitól {days, plural, one {# napig} other {# napig}} számolok",
-      "alsoWords": "{why}; ezt is írta fizetési módnak: „{words}”{read, select, yes {} other {. Nem derül ki, mennyi ideig tart}}, ezért több időt hagyok: {days}"
+      "newAccount": "azt mondta, hogy a pénzt ezen keresztül kapja: {provider}, és a vállalkozás új: egy új fiók első kifizetéseit a szolgáltató az ellenőrzései miatt visszatarthatja, ezért ennyivel számolok: {days}, {source}"
     },
     "tight": {
       "quarterly": "{label} ({amount}, negyedéves)",
@@ -11135,8 +10984,7 @@
       "summary": "Az egyenlege a következő {weeks, plural, one {# hétben} other {# hétben}}: ma {start}, a végén {end}.",
       "summaryAbove": "{line, select, buffer {Végig az Ön {amount} összegű tartaléka felett marad.} other {Végig nulla felett marad.}}",
       "summaryUnder": "{line, select, buffer {Az óvatos vég az Ön {amount} összegű tartaléka alá süllyed azon a héten, amelynek első napja {day}.} other {Az óvatos vég nulla alá süllyed azon a héten, amelynek első napja {day}.}}"
-    },
-    "named": "{label} („{words}”)"
+    }
   },
   "stockWords": {
     "why": {
@@ -11189,9 +11037,7 @@
       "phraseUnnamed": "az Ön beszállítójának szállítási ideje {count, plural, one {{days} nap} other {{days} nap}}",
       "phraseAssumed": "egy szállítás {count, plural, one {{days} napig} other {{days} napig}} tart (feltételezett)",
       "line": "szállítási idő: {why}",
-      "yourSupplier": "Az Ön beszállítója",
-      "words": "azt mondta, {supplier} ezt szállítja: „{words}”, és nem derül ki, hogy ez a termék is köztük van-e",
-      "wordsOnly": "azt mondta, {supplier} ezt szállítja: „{words}”, és nem derül ki, hogy ez a termék is köztük van-e. Ha igen, jelölje be ennél a beszállítónál, és {count, plural, one {{days} nappal} other {{days} nappal}} számolok"
+      "yourSupplier": "Az Ön beszállítója"
     },
     "reorder": {
       "arithmetic": "napi {rate} (legfeljebb {high}) × {count, plural, one {{days} nap} other {{days} nap}} = {mid}, + {safety} biztonsági tartalék (a sáv gyors vége) = {before}{moq}.",
@@ -11447,9 +11293,7 @@
         "formulaDefault": "ár mínusz a teljesítés költsége",
         "stated": "ahogy Ön elmondta (az Ön bruttó árrése)",
         "needs": "az Ön bruttó árrése, vagy hogy mennyibe kerül Önnek az egyes termékek teljesítése, ezekből kiszámítható a nyereség",
-        "lessSaleCosts": "{source}, levonva azt a részt ({costs}), amelyet a kártyadíj, a csomagolás és a szállítás visz el minden eladásból",
-        "uncounted": "{source}; egy eladásonkénti költség még nincs beszámítva, így a valódi árrés alacsonyabb",
-        "uncountedNamed": "{source}; még nincs beszámítva: {names}, így a valódi árrés alacsonyabb"
+        "lessSaleCosts": "{source}, levonva azt a részt ({costs}), amelyet a kártyadíj, a csomagolás és a szállítás visz el minden eladásból"
       },
       "aov": {
         "measured": "árbevétel ÷ rendelések az utolsó {window} nap {count, plural, one {# mért napján} other {# mért napján}}, középső fele",
@@ -11574,8 +11418,6 @@
       "contentNotAdded": "Még nincs mérve: egy naptár bejegyzéseit egyenként ítélem meg, és még nem adom össze őket, hogy a naptár előrejelzett sávjához mérjem."
     },
     "pricing": {
-      "bandPlaced": "{why} (az a fajta, amelyet Ön ehhez a legközelebbinek mondott: „{words}”)",
-      "bandOwn": "erre nincs külön sávom: „{words}”, ezért a legszélesebb sávot használom",
       "refuse": {
         "zero": "az új árnak nullánál nagyobbnak kell lennie",
         "notAChange": "ez nem árváltozás",
@@ -11667,14 +11509,6 @@
     }
   },
   "benchmarksWords": {
-    "note": {
-      "monthly": "A gyakoriság az Ön szavaiból, havira átszámítva: {sums}.",
-      "asPay": "Bérként beszámítva, ahogy Ön mondta: {names}.",
-      "maybeLoan": "Működési költségként beszámítva: {names}. Ha hitelt törleszt, nem ide tartozik, és az árrés magasabb.",
-      "maybePay": "Működési költségként beszámítva: {names}. Ha ez a csapata bére, itt kétszer szerepel.",
-      "stillSold": "Továbbra is árultként beszámítva, mert az Ön szavaiból nem derül ki: {names}."
-    },
-    "nearest": "Ezt írta: „{words}”. Ehhez a csoporthoz hasonlítom: {group}. Ez áll a legközelebb ahhoz, amit írt.",
     "group": {
       "G47": "boltok",
       "G479": "online és csomagküldő kereskedések",
@@ -11820,14 +11654,9 @@
       "noAmount": "{label}: nincs összege.",
       "perPiece": "{label}: darabonkénti költség, és az ajánlatlistája nem mondja meg, havonta hányat ad el.",
       "perOrder": "{label}: rendelésenkénti költség, és nem tudom, havonta hány rendelést kap.",
-      "payPerSale": "{label}: darabonként vagy rendelésenként fizeti, ezért nincs benne az éves bérben.",
       "loan": "{label}: hiteltörlesztés, az Eurostat aránya pedig a kamat előtt értendő, és magát a hitelt nem számolja.",
       "noConvert": "{label}: {currency} pénznemben van, és a saját költségeit nem váltom át.",
-      "noFrequency": "{label}: nincs gyakorisága, így nem tudom havira átszámítani.",
-      "words": "{label}: ezt írta: „{words}”. {reason, select, range {Ez egynél több alkalomszám} condition {Ez mástól függ} other {Ebből nem derül ki, milyen gyakran van}}, így nem tudom havira átszámítani.",
-      "maybeInGrossMargin": "{label}: lehet, hogy már benne van a megadott bruttó árrésben.",
-      "person": "Nincs megadva havi költség, és nem derül ki, ki az Ön alkalmazottja: {names}.",
-      "unsureStaff": "Sem a bérben, sem a létszámban nincs benne, mert nem derül ki, hogy az Ön alkalmazottja-e: {names}."
+      "noFrequency": "{label}: nincs gyakorisága, így nem tudom havira átszámítani."
     },
     "need": {
       "revenue": "a havi árbevétele",
@@ -11843,12 +11672,9 @@
       "teamSize": "hányan dolgoznak a vállalkozásban, Önt is beleértve",
       "team": "kik dolgoznak a vállalkozásban",
       "type": "milyen fajta vállalkozásról van szó",
-      "country": "melyik országban működik a vállalkozás",
-      "isPay": "hogy ez bér-e: {names}",
-      "onPayroll": "ki az Ön alkalmazottja: {names}"
+      "country": "melyik országban működik a vállalkozás"
     },
     "why": {
-      "ownWords": "Az Eurostatnak nincs csoportja erre: „{words}”, ezért nincs mihez hasonlítani.",
       "unpricedEmployees": "{count, plural, one {A csapatlistáján egy alkalmazottnak nincs havi költsége {currency} pénznemben, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.} other {A csapatlistáján {n} alkalmazottnak nincs havi költsége {currency} pénznemben, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.}}",
       "unknownStaff": "Nem tudom, hogy Önön kívül kap-e valaki fizetést, a személyi költség pedig túl nagy része az árrésnek ahhoz, hogy kihagyjam.",
       "needsRevenue": "Ehhez szükség van a havi árbevételére.",
@@ -11865,13 +11691,8 @@
       "noGroup": "Ehhez a vállalkozásfajtához nincs Eurostat-csoportom.",
       "noCountry": "Nem tudom, melyik országban működik a vállalkozás.",
       "unknownCountry": "Nem tudom megállapítani, melyik ország ez: „{country}”.",
-      "outsideEu": "Az Eurostat adatai {count} uniós országra terjednek ki, és {country} nem tartozik közéjük.",
-      "maybePay": "Nem derül ki, hogy ez a csapata bére-e: {names}. A csapatlista béreivel együtt kétszer vonódhatna le.",
-      "unsureStaff": "Nem derül ki, melyikük az Ön alkalmazottja: {names}. A bér túl nagy része az árrésnek ahhoz, hogy kimaradjon.",
-      "noSureEmployees": "Nem derül ki, hogy közülük bárki az Ön alkalmazottja-e: {names}."
-    },
-    "named": "{label} („{words}”)",
-    "unnamedPerson": "Valaki a csapatlistáján"
+      "outsideEu": "Az Eurostat adatai {count} uniós országra terjednek ki, és {country} nem tartozik közéjük."
+    }
   },
   "blindspotsWords": {
     "check": {
@@ -11903,7 +11724,6 @@
       "default": "a weboldal módosítása a jóváhagyási soron keresztül, vagy egy válasz a támogatási asszisztensében"
     },
     "arithmetic": {
-      "nearest": "Azért kerestem, mert „{words}” ehhez áll a legközelebb: {kind}",
       "notFound": "nem található az oldalán; {details}",
       "asked": "{count, plural, one {{n} alkalommal kérdezték a támogatási chatben} other {{n} alkalommal kérdezték a támogatási chatben}}",
       "askedUnanswered": "{count, plural, one {{n} alkalommal kérdezték a támogatási chatben, ebből {unanswered} megválaszolatlan maradt} other {{n} alkalommal kérdezték a támogatási chatben, ebből {unanswered} megválaszolatlan maradt}}",
@@ -12909,36 +12729,6 @@
       "custom": "Egy Ön által írt válasz közzététele: „{question}”",
       "faq": "{count, plural, one {{n} válasz közzététele, amelyet az ügyfelek újra és újra kérdeznek, az Ön saját szavaival} other {{n} válasz közzététele, amelyeket az ügyfelek újra és újra kérdeznek, az Ön saját szavaival}}",
       "fallback": "tudásbázis-javaslat"
-    },
-    "social": {
-      "answeredInApp": "Ön az alkalmazásban válaszolt, ezért ez nem ment el.",
-      "notDelivered": "A platform nem kézbesítette ezt a választ. Írja meg újra.",
-      "wroteAgain": "Azóta újra írtak. Nézze meg még egyszer, mielőtt elküldi.",
-      "cutOff": "Ez még az elküldés előtt megszakadt, így semmi sem ment el. Nézze meg még egyszer, mielőtt elküldi.",
-      "maybeAnswered": "Lehet, hogy ez elment. Nézze meg az alkalmazásban, mielőtt újra válaszol.",
-      "otherApp": "Ezt a beszélgetést egy másik alkalmazás kezeli.",
-      "gone": "Ez a hozzászólás vagy beszélgetés már nincs meg.",
-      "notThere": "Nem volt az alkalmazásban, ezért el nem küldöttnek számít. Írhat újra.",
-      "alreadyClosed": "Erre már válaszoltak, vagy le van zárva, ezért semmi sem ment el.",
-      "stopped": "Minden le van állítva. A válasza vár, és kimegy, amint újraindítja, ha még van rá idő.",
-      "sendingOff": "A küldés még nincs bekapcsolva a ScaleX-ben. A válasza vár, amíg még lehet válaszolni.",
-      "busy": "A válaszok most nem mennek át. Semmi sem ment el. A ScaleX egy órán belül újra próbálja, amíg van rá idő.",
-      "team": "A ScaleX-nek előbb meg kell javítania valamit a saját oldalán. Már tudunk róla. A válasza vár, amíg van rá idő.",
-      "held": "A ScaleX most nem küld válaszokat Ön helyett. Másolja ki, és válaszoljon az alkalmazásban.",
-      "hideNotDone": "A hozzászólást most nem lehetett elrejteni vagy megjeleníteni. Semmi sem változott.",
-      "tiktokKeepsHidden": "A TikTok rejtve tartja ezt a hozzászólást. A TikTok alkalmazásban változtathatja meg.",
-      "removeInApp": "Távolítsa el az alkalmazásban.",
-      "alreadyChanged": "Azóta valaki megváltoztatta, ezért a ScaleX úgy hagyta, ahogy van.",
-      "windowOver": "{platform}: {hours} óráig lehet válaszolni. Ez az idő lejárt. Ha tud, válaszoljon az alkalmazásban.",
-      "tooMany": "A TikTok {max} üzenetet enged, amíg az illető újra nem ír. Várja meg a válaszát.",
-      "commentTooOld": "Ezt több mint {days} napja hagyta jóvá, ezért nem ment el. Nézze meg még egyszer.",
-      "notConnected": "{platform}: nincs összekapcsolva, ezért ez nem küldhető el. Kapcsolja össze az Összekapcsolt platformok oldalon.",
-      "signInEnded": "{platform}: új bejelentkezést kér, ezért ez nem ment el. Jelentkezzen be újra az Összekapcsolt platformok oldalon.",
-      "moreAccess": "A ScaleX ott nem válaszolhat. Nyomja meg a „Több hozzáférés megadása” gombot az Összekapcsolt platformok oldalon, itt: {platform}.",
-      "notTaken": "{platform}: nem fogadta el ezt a választ. Írja meg másképp, vagy válaszoljon az alkalmazásban.",
-      "tooLong": "A válasz legyen {max} karakternél rövidebb, az MI-re utaló sorral együtt.",
-      "noContacts": "Nyilvános válaszban nem lehet e-mail-cím vagy telefonszám. Vegye ki őket.",
-      "noNames": "Nyilvános válasz nem nevezheti meg az illetőt. Vegye ki a nevet."
     }
   },
   "connectionsWords": {
@@ -12952,8 +12742,7 @@
       "instagram_publish": "Instagram-közzététel (Instagram-bejelentkezéssel)",
       "instagram_service": "Instagram-közzététel (közzétételi szolgáltatáson keresztül)",
       "facebook_service": "Facebook-közzététel (közzétételi szolgáltatáson keresztül)",
-      "tiktok_service": "TikTok-közzététel (közzétételi szolgáltatáson keresztül)",
-      "service_inbox": "Válaszok hozzászólásokra és üzenetekre"
+      "tiktok_service": "TikTok-közzététel (közzétételi szolgáltatáson keresztül)"
     },
     "part": {
       "extra": "olyan engedélyt is megadtak, amelyet a hozzájárulás nem nevez meg: {scopes} (egy engedéllyel több elutasítást jelent, nem bónuszt)",
@@ -13171,14 +12960,7 @@
         "gadsReads": "A ScaleX a napi költését és az eredményeit olvassa vele. Csak akkor módosít valamit, ha Ön jóváhagy egy javaslatot: szüneteltet vagy folytat egy kampányt, vagy legfeljebb a felével módosítja a napi keretét. A ScaleX soha nem nyúl a számlázáshoz és a fizetési módokhoz.",
         "shopItems": "A ScaleX létrehozhat egy Ön által jóváhagyott csomagot, és leértékelhet egy Ön által jóváhagyott terméket, legfeljebb a felével és soha nem az önköltsége alá. Mindegyik visszavonható a ScaleX-ből.",
         "shopPages": "A ScaleX módosíthatja a boltja egyik oldalának szövegét, miután Ön jóváhagyta a pontos változtatást, és utána ellenőrzi, hogy az oldal továbbra is betöltődik-e.",
-        "shopNever": "A ScaleX soha nem nyúl a pénztárhoz, a fizetésekhez, a rendelésekhez, az ügyfelekhez, a szállításhoz, az adókhoz és a kedvezményekhez, és soha nem töröl semmit.",
-        "serviceAnswerComments": "A ScaleX válaszolhat a bejegyzései alatti hozzászólásokra, és elrejtheti őket, mindegyiket csak az Ön igenje után.",
-        "serviceAnswerMessages": "A ScaleX válaszolhat az Önnek küldött üzenetekre, mindegyikre csak az Ön igenje után.",
-        "serviceReadFigures": "A ScaleX beolvassa a bejegyzéseit és azok számait, az Ön által készítettekét is, a követői számát, valamint, csak összesítve, a követői életkorát, nemét, országát és városát.",
-        "serviceReadFiguresPage": "A ScaleX beolvassa a bejegyzéseit és azok számait, az Ön által készítettekét is, a követői számát, valamint, csak összesítve, a követői országát és városát.",
-        "serviceReadComments": "A ScaleX olvassa a bejegyzései alatti hozzászólásokat.",
-        "serviceReadMessages": "A ScaleX olvassa az Önnek küldött üzeneteket.",
-        "serviceInbox": "A ScaleX csak ott válaszolhat hozzászólásra vagy üzenetre, ahol Ön ezt az Instagram, a Facebook vagy a TikTok összekapcsolásakor engedélyezte, és csak miután igent mondott arra a válaszra."
+        "shopNever": "A ScaleX soha nem nyúl a pénztárhoz, a fizetésekhez, a rendelésekhez, az ügyfelekhez, a szállításhoz, az adókhoz és a kedvezményekhez, és soha nem töröl semmit."
       },
       "tiktokAds": {
         "auth": "A TikTok nem fogadta el a ScaleX hozzáférését. Kapcsolja össze újra a TikTok Ads-et az Összekapcsolt platformok oldalon.",
@@ -13404,6 +13186,70 @@
       }
     }
   },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "Ennek a ScaleX saját oldaláról kell érkeznie.",
+      "signIn": "A szerkesztő használatához bejelentkezés szükséges.",
+      "ours": "Nálunk valami hiba történt. Semmi nem veszett el: próbálja újra.",
+      "request": "Ezt a kérést nem sikerült beolvasni. Töltse újra az oldalt, és próbálja újra.",
+      "business": "A vállalkozása már {gb} GB klipet tart itt. Előbb töröljön néhányat, amelyre már nincs szüksége.",
+      "changedMeanwhile": "Valaki elmentette ezt a projektet, miután Ön megnyitotta. Semmi nem íródott felül: töltse újra az oldalt, hogy lássa az újabbat.",
+      "daily": "Ez már {count} fájl egy napon belül. Holnap adhat hozzá többet.",
+      "document": "Ezt a vágást nem sikerült beolvasni, ezért nem lett elmentve. Vonja vissza az utolsó lépést, és próbálja újra.",
+      "documentSize": "Ez a vágás túl nagy lett a mentéshez. Ossza két projektre.",
+      "expired": "A küldés több mint fél óráig tartott. Küldje el újra.",
+      "fileGone": "Ez a fájl már nincs itt.",
+      "fileInUse": "Ez a klip az idővonalon van. Előbb vegye le onnan.",
+      "fileLimit": "Egy projektben {count} fájl lehet. Előbb töröljön egyet.",
+      "fileSize": "Ez a fájl túl nagy: legfeljebb {mb} MB lehet.",
+      "fileUnknown": "A vágás olyan fájlt használ, amely nincs ebben a projektben, ezért nem lett elmentve.",
+      "finishBusy": "Ennek a videónak az ellenőrzése már folyik. Várjon egy kicsit.",
+      "finishLength": "A közzétételhez a videó hossza {min} és {max} másodperc között legyen.",
+      "finishNotVideo": "Ezt a videót a platformok nem fogadják el. Exportálja újra a szerkesztőből.",
+      "finishSide": "A kép minden oldala {min} és {max} képpont között legyen.",
+      "finishSize": "A kész videó túl nagy: legfeljebb {mb} MB lehet. Exportálja gyengébb minőségben.",
+      "itemGone": "Ez a piszkozat már nincs itt.",
+      "itemTaken": "Ez már jóváhagyva várja a közzétételt, vagy már kint van, ezért a videója most nem cserélhető.",
+      "noUploads": "Ezen a szerveren még nincs beállítva a fájlküldés.",
+      "notArrived": "A fájl nem érkezett meg. Küldje el újra.",
+      "notGranted": "Nem az a fájl érkezett meg, amelyet kiválasztott. Küldje el újra.",
+      "notReady": "Ez a szerver most nem tud videót olvasni. A videója biztonságban van a gépén: próbálja később.",
+      "projectGone": "Ez a projekt már nincs itt.",
+      "projectLimit": "Önnek {count} projektje van. Előbb töröljön egyet, amelyre már nincs szüksége.",
+      "storeFull": "Most nincs hely több klipnek a ScaleX-ben. Már tudunk róla: próbálja később.",
+      "throughScaleX": "Ezen a szerveren a fájlok magán a ScaleX-en mennek keresztül.",
+      "type": "Ilyen fájlt a ScaleX nem tud megnyitni. Használjon videót, fotót vagy hangot a telefonjáról vagy a gépéről.",
+      "versionGone": "Ez a változat már nincs meg.",
+      "lexAll": "Lex ebben a hónapban annyit vágott, amennyit a ScaleX összesen enged neki. A jövő hónapban folytatja. Itt minden eszköz működik, és a vágása el van mentve.",
+      "lexBroke": "Megszakadt a kapcsolat. Ami elkészült, az idővonalon van.",
+      "lexBusy": "Lex még dolgozik ezen a projekten, lehet, hogy egy másik képernyőn. Várja meg, vagy nyomja meg ott a Leállítás gombot.",
+      "lexDeclined": "Ebben Lex nem tud segíteni. Kérje másképp, vagy csinálja meg saját kezűleg az itteni eszközökkel.",
+      "lexLong": "Ez egyszerre túl sok volt. Ami elkészült, az idővonalon van. Kérje a következő részt.",
+      "lexMonth": "Lex ebben a hónapban annyit vágott a vállalkozásának, amennyit lehet. A jövő hónapban folytatja. Itt minden eszköz működik, és a vágása el van mentve.",
+      "lexOff": "Lex még nincs benne a szerkesztőben.",
+      "lexOver": "Ez a kérés már lezárult. Kérje újra.",
+      "lexProject": "Lex ebben a hónapban ennyit dolgozhat ezen a projekten. Itt minden eszköz működik, és egy másik projekt vágható.",
+      "lexRequest": "Egy kérésre Lex ennyit dolgozhat. Ami elkészült, az idővonalon van. Kérje a következő részt.",
+      "lexTurns": "Lex {count} körben dolgozott ezen, és nem ért a végére. Ami elkészült, az idővonalon van. Kérje a következő részt.",
+      "lexPlan": "A csomagja e havi MI-kerete elfogyott. Elsején újraindul. Itt minden eszköz működik."
+    },
+    "file": {
+      "unreadable": "Ezt a fájlt nem sikerült megnyitni. Lehet, hogy sérült, vagy nem az, amit a neve mond.",
+      "tooLong": "Ez hosszabb, mint amit a ScaleX elfogad. Előbb vágja rövidebbre.",
+      "tooShort": "Ez túl rövid ahhoz, hogy használható legyen.",
+      "tooWide": "A kép nagyobb, mint amit a ScaleX elfogad.",
+      "noPicture": "Ebben a fájlban nincs kép.",
+      "noSound": "Ebben a fájlban nincs hang.",
+      "codec": "Ez a fájl olyan módon készült, amelyet a ScaleX nem tud olvasni.",
+      "stopped": "A beolvasás minden próbálkozásnál megállt. Küldje el újra.",
+      "waiting": "Olyan szerverre vár, amely be tudja olvasni."
+    },
+    "lex": {
+      "opens": "Megnyitom a szerkesztőben: {title}. Ott kezdek neki.",
+      "opensEmpty": "Megnyitom a szerkesztőt. Adja hozzá ott a klipjeit, és megvágom őket.",
+      "unnamed": "a videója"
+    }
+  },
   "contentWords": {
     "publish": {
       "block": {
@@ -13422,8 +13268,7 @@
         "declined": "{count, plural, one {a közzétételt ennyiszer utasította el: #; már nem javaslom} other {a közzétételt ennyiszer utasította el: #; már nem javaslom}}",
         "passed": "a dátuma már elmúlt: {date}",
         "connectTikTok": "kapcsolja össze a TikTok-közzétételt az Összekapcsolt platformok oldalon, hogy ezt közzétehesse a TikTokon",
-        "tiktokNeedsVideo": "a TikTokhoz videó kell, és ennek az elemnek még nincs",
-        "severalPlatforms": "„{channel}”: ez egynél több platformot nevez meg. A közzétételhez vegye fel mindegyiket külön csatornaként a ténylapján"
+        "tiktokNeedsVideo": "a TikTokhoz videó kell, és ennek az elemnek még nincs"
       },
       "zoneReason": {
         "noCountry": "nincs megadva ország",
@@ -13708,9 +13553,7 @@
         "what": "Tétel",
         "amount": "Összeg",
         "prepare": "Előkészítés",
-        "quarterly": "Negyedévente",
-        "undated": "Nincs dátumhoz rendelve: {items}",
-        "undatedItem": "{label}, {amount}, „{words}”"
+        "quarterly": "Negyedévente"
       }
     }
   },
@@ -13793,8 +13636,7 @@
       "purchase_order": "Megrendelések a beszállítóknak",
       "google_business_reviews": "Válaszok a Google-értékelésekre",
       "shopify_write": "Változtatások a Shopify-boltjában",
-      "presence_site": "Az egyoldalas weboldala",
-      "service_inbox": "Válaszok hozzászólásokra és üzenetekre"
+      "presence_site": "Az egyoldalas weboldala"
     },
     "col": {
       "action": "Munkafajta",
@@ -13921,9 +13763,6 @@
     }
   },
   "peers": {
-    "nearest": "Aszerint csoportosítva, amit Ön ehhez a legközelebbinek mondott: „{words}”.",
-    "sayNearest": "A legközelebbi kiválasztása",
-    "ownWords": "A(z) „{words}” még nem sorolható más vállalkozások közé. Mondja el, a listáról melyik fajta áll hozzá a legközelebb.",
     "title": "Összevetés az Önéhez hasonló vállalkozásokkal a ScaleX-ben",
     "metric": {
       "average_order_value": "Átlagos kosárérték",
@@ -14672,7 +14511,6 @@
       "saved": "Mentve",
       "awaiting": "Jóváhagyásra vár",
       "approve": "Jóváhagyás",
-      "rule": "Az ügyfél saját szabálya: „{limits}”. A ScaleX ezt nem tudja ellenőrizni, kérjük, jóváhagyás előtt ellenőrizze Ön.",
       "nudge": "Kérje meg az ügyfelet, hogy kapcsoljon össze valamit",
       "nudgeWhat": "Mit kapcsoljon össze, például a kasszáját",
       "nudgeSend": "Kérés elküldése",
@@ -16207,18 +16045,10 @@
       "last_channel_twice": "Itt egymás után két próba sem dőlt el, ezért ez a csatorna leáll.",
       "last_ad_twice": "Az ajánlat két egymás utáni hirdetése sem dőlt el, ezért hirdetésre most nem megy pénz.",
       "pages_published": "Innen már {posts, number} bejegyzés jelent meg, tehát van mit megnézni.",
-      "pages_empty": "Ön szerint most nem tesznek közzé semmit, ezért előbb a látnivaló és a bizonyíték jön.",
+      "pages_empty": "Ön szerint még semmit sem tettek közzé, ezért előbb a látnivaló és a bizonyíték jön.",
       "pages_posting": "Ön szerint már rendszeresen posztolnak, tehát van mit megnézni.",
       "pages_new": "Még nincs eladás, ezért az oldalait is újnak vesszük. Ez a mi feltételezésünk.",
-      "money_nothing_to_see": "A hirdetés az oldalára küldi az embereket, ezért előbb a bejegyzések és a bizonyítékok kerülnek ki.",
-      "channel_near_social_organic": "Ön ezt írta: „{words}”. Hirdetés nélküli közösségi médiaként tervezzük, ez áll hozzá a legközelebb.",
-      "channel_near_email": "Ön ezt írta: „{words}”. E-mailként tervezzük, ez áll hozzá a legközelebb.",
-      "channel_near_website": "Ön ezt írta: „{words}”. Weboldalként tervezzük, ez áll hozzá a legközelebb.",
-      "channel_near_direct_message": "Ön ezt írta: „{words}”. Közvetlen üzenetként tervezzük, ez áll hozzá a legközelebb.",
-      "offer_sale_words": "Ön ezt írta róla: „{words}”. Ellenőrizze, hogy most árulja-e.",
-      "offer_held": "Ez most vár: {offer}, mert Ön ezt írta róla: „{words}”.",
-      "channel_most_unread": "Arra, hogy mi hozza a legtöbb eladást, Ön ezt írta: „{words}”. Ez nem egyetlen csatornát nevez meg bejegyzésekhez vagy e-mailekhez, ezért itt nem számít.",
-      "channel_less_unread": "Arra, hogy mi hoz túl keveset, Ön ezt írta: „{words}”. Ez nem egyetlen csatornát nevez meg bejegyzésekhez vagy e-mailekhez, ezért itt nem számít."
+      "money_nothing_to_see": "A hirdetés az oldalára küldi az embereket, ezért előbb a bejegyzések és a bizonyítékok kerülnek ki."
     },
     "over": "Ez a négy hét lejárt. A következő terv arra épül, amit megmutatott.",
     "result": {
@@ -16340,8 +16170,7 @@
         "out": "Megjelent",
         "planned": "Tervezett"
       }
-    },
-    "holdsBack": "Ön szerint ez tartja vissza: „{words}”. Nézze meg, illik-e hozzá ez a terv."
+    }
   },
   "graphs": {
     "common": {
@@ -16831,8 +16660,7 @@
         "off": "a hirdetései több mint két hete állnak.",
         "clear": "tisztább kapcsolat kell a költés és az eladás között. Minden hét hirdetés pontosítja.",
         "margin": "az árrése kell hozzá: ami egy eladásból a költségek után megmarad.",
-        "noMargin": "ekkora árrésnél egy eladásból nem marad hirdetésre. Nézze át az árait és a költségeit.",
-        "saleCosts": "ehhez egy eladás minden költsége kell. Az egyik még nem számolható be."
+        "noMargin": "ekkora árrésnél egy eladásból nem marad hirdetésre. Nézze át az árait és a költségeit."
       },
       "nameOn": "Hirdetési költés: {platform}"
     },
@@ -17481,7 +17309,6 @@
     "hold": {
       "first_month": "A ScaleX eddig csak gyakorol: {day}. Ellenőrzi ezt a bejegyzést, de nem küldi el.",
       "sole_trader": "Egyéni vállalkozónál és be nem jegyzett vállalkozásnál a ScaleX csak gyakorol: ellenőrzi ezt a bejegyzést, de nem küldi el.",
-      "legal_form": "A jogi formát a saját szavaival adta meg, ezért óvatos vagyok: a ScaleX csak gyakorol, ellenőrzi ezt a bejegyzést, de nem küldi el. Válassza ki a ténylapján a legközelebbi formát.",
       "plan": "Az Ön csomagjában a ScaleX csak gyakorol: ellenőrzi ezt a bejegyzést, de nem küldi el.",
       "set": "A ScaleX itt még nem tehet közzé semmit, ezért ez a bejegyzés nem megy ki.",
       "no_decision": "Előbb döntse el, hogyan dolgozzon Lex. Addig ez a bejegyzés nem megy ki.",
@@ -17492,23 +17319,12 @@
     "posts": {
       "first_month": "A ScaleX eddig csak gyakorol: {day}. Ellenőrzi a jóváhagyott bejegyzéseket, de nem küldi el őket.",
       "sole_trader": "Egyéni vállalkozónál és be nem jegyzett vállalkozásnál a ScaleX csak gyakorol: ellenőrzi a jóváhagyott bejegyzéseket, de nem küldi el őket.",
-      "legal_form": "A jogi formát a saját szavaival adta meg, ezért óvatos vagyok: a ScaleX csak gyakorol, ellenőrzi a jóváhagyott bejegyzéseket, de nem küldi el őket. Válassza ki a ténylapján a legközelebbi formát.",
       "plan": "Az Ön csomagjában a ScaleX csak gyakorol: ellenőrzi a jóváhagyott bejegyzéseket, de nem küldi el őket.",
       "set": "A ScaleX itt még nem tehet közzé semmit, ezért a jóváhagyott bejegyzések nem mennek ki.",
       "no_decision": "Előbb döntse el, hogyan dolgozzon Lex. Addig a jóváhagyott bejegyzések nem mennek ki.",
       "watching": "Lex még figyeli a vállalkozását, ezért a jóváhagyott bejegyzések még nem mennek ki.",
       "stopped": "Minden le van állítva, ezért a jóváhagyott bejegyzések nem mennek ki, amíg újra el nem indítja.",
       "switched_off": "A jóváhagyott bejegyzések várnak, amíg a ScaleX-ben be nem kapcsolják a közzétételt."
-    },
-    "reply": {
-      "first_month": "Eddig a ScaleX nem küld válaszokat: {day}. Másolja ki, és válaszoljon az alkalmazásban.",
-      "sole_trader": "Egyéni vállalkozóknál és be nem jegyzett vállalkozásoknál a ScaleX nem küld válaszokat. Másolja ki, és válaszoljon az alkalmazásban.",
-      "plan": "Az Ön csomagjában a ScaleX nem küld válaszokat. Másolja ki, és válaszoljon az alkalmazásban.",
-      "set": "A ScaleX itt még nem küldhet válaszokat. Másolja ki, és válaszoljon az alkalmazásban.",
-      "watching": "Lex még figyeli a vállalkozását, ezért egyelőre nem küld válaszokat.",
-      "no_decision": "Előbb válassza ki, hogyan dolgozzon Lex.",
-      "stopped": "Minden le van állítva, ezért a válaszok várnak, amíg újra nem indítja.",
-      "switched_off": "A válaszok várnak, amíg a küldés be nincs kapcsolva a ScaleX-ben."
     }
   }
 }

@@ -60,8 +60,6 @@ import {
 } from "../../db/schema";
 import { loadCompetitors, recentChanges } from "../competitors/service";
 import { logSafeError } from "../core/log-safe";
-import type { Facts } from "../core/own-words";
-import { answerWithWords } from "../core/own-words";
 import { rulesBlock } from "../marketing/knowledge";
 import type { MarketingRule } from "../marketing/knowledge";
 import { rulesFor } from "../marketing/knowledge-load";
@@ -74,7 +72,6 @@ import { buildCallRecord, recordLlmCall } from "../llm/cost-log";
 import { sonnetAnswerShape } from "../llm/models";
 import { splitLanguageLine, withLanguage } from "../llm/language";
 import { businessLanguage } from "../llm/language-of";
-import { OWN_WORDS_RULE, ownWordsSaid } from "../llm/own-words";
 import type { AppLocale } from "../i18n/locales";
 import { repr } from "../profile/factsheet";
 import type { LimitLlm } from "../proposals/hard-limits";
@@ -109,7 +106,6 @@ import {
 } from "./market-source";
 import { comingUp, daysBetween } from "./moments";
 import { type HookWords, alikeIn, borrowedIndex, findBorrowings } from "./overlap";
-import { ownEvidence } from "./own-posts";
 import { performanceEvidence } from "./performance";
 import { ContentError, listChannels, videoChannelOf } from "./plan";
 import { type Shot, waitingShotList } from "./shotlist";
@@ -118,13 +114,7 @@ import { buildVoiceCard } from "./voice";
 import { sellToCountries } from "../market/buyers";
 import { assertNotWatching } from "./watch";
 import { BEST_SELLER_KEY, offerIdOf } from "./offer-choice";
-import {
-  BACKGROUND_KEYS,
-  OWN_WORDS_KEYS,
-  PROOF_KEY,
-  WEAK_CHANNEL_KEY,
-  channelNamed,
-} from "./marketing-answers";
+import { BACKGROUND_KEYS, PROOF_KEY, WEAK_CHANNEL_KEY, channelNamed } from "./marketing-answers";
 import { loadOfferChoice } from "./offer-choice-load";
 import {
   CALL_WORDS,
@@ -227,8 +217,6 @@ export interface BriefSource {
   text: string;
   /** A change on a competitor's page, in its stored parts, so the screen says it in the reader's language. */
   change?: { on: string; detail: string; meta: Record<string, unknown> };
-  /** A question with a list, answered in the owner's own words: they stand in quotes in `text`. */
-  own?: true;
 }
 
 /** Before the value, so a long one that is cut short keeps it. */
@@ -275,24 +263,9 @@ const ENTITY_FACTS: readonly { prefix: string; attrs: readonly string[] }[] = [
       "main_customer_segment",
     ],
   },
-  { prefix: "customers.", attrs: ["name", "who_they_are", "what_they_buy", "purchase_frequency"] },
+  { prefix: "customers.", attrs: ["name", "who_they_are", "what_they_buy"] },
 ];
-const MAX_FACTS = 52;
-/** What ownWordsSaid puts after the words; the prompt says it again where the screen needn't. */
-const OWN_MARK = " (in quotes: the owner's own words)";
-
-/**
- * Pure: a choice with the owner's own words in it, as a source says it; null
- * for a picked option, which is said as it always was.
- */
-export function ownChoice(key: string, facts: Facts): string | null {
-  const said = ownWordsSaid(answerWithWords(key, facts), null, repr);
-  return said === null ? null : said.slice(0, -OWN_MARK.length);
-}
-
-/** Given to a brief only where the owner answered in their own words. */
-const onlyInWords = (key: string): boolean =>
-  OWN_WORDS_KEYS.has(key) || (key.startsWith("customers.") && key.endsWith(".purchase_frequency"));
+const MAX_FACTS = 47;
 const MAX_FINDINGS = 5;
 const MAX_VOICE = 4;
 const MAX_POSTS = 3;
@@ -538,23 +511,20 @@ export async function gatherBriefSources(
       ? FACT_KEYS.length
       : FACT_KEYS.length + 1;
   };
-  const choices = new Map(rows.map((r) => [r.key, r]));
   const facts = rows
-    .filter((r) => allowed(r.key) && (!onlyInWords(r.key) || ownChoice(r.key, choices) !== null))
+    .filter((r) => allowed(r.key))
     .sort((a, b) => rank(a.key) - rank(b.key) || a.key.localeCompare(b.key));
   let country: string | null = null;
   for (const f of facts.slice(0, MAX_FACTS)) {
     // A pointer to a channel is read as the channel's name.
-    const own = f.key === WEAK_CHANNEL_KEY ? null : ownChoice(f.key, choices);
     const value =
-      own ?? (f.key === WEAK_CHANNEL_KEY ? await channelNamed(profileId, f.value) : repr(f.value));
+      f.key === WEAK_CHANNEL_KEY ? await channelNamed(profileId, f.value) : repr(f.value);
     if (value === null || value.trim() === "") continue;
     if (f.key === "legal.country") country = countryCode(f.value);
     add(
       "fact",
       f.key,
       `${f.key}${BACKGROUND_KEYS.includes(f.key) ? BACKGROUND : ""}${f.status === "inferred" ? ESTIMATE : ""} = ${value}`,
-      own === null ? {} : { own: true },
     );
   }
 
@@ -613,9 +583,6 @@ export async function gatherBriefSources(
   }
   const evidence = await performanceEvidence(profileId);
   if (evidence) add("post", `performance:${evidence.platform}`, evidence.line);
-  // TASKS-TEDI 189: the posts the owner made by hand, said to be theirs, after ScaleX's own result.
-  const byHand = await ownEvidence(profileId, opts.now);
-  if (byHand) add("post", `own_posts:${byHand.platform}`, byHand.line);
   // D101: how each hook pattern did, judged by the winner rule.
   const verdicts = await videoVerdicts(profileId);
   const lessons = lessonsFrom(verdicts, opts.now);
@@ -979,9 +946,8 @@ export function renderBriefPrompt(
     const mine = g.sources.filter((s) => s.kind === kind);
     if (mine.length === 0) continue;
     lines.push("", heading[kind]);
-    for (const s of mine) lines.push(`[${s.id}] ${s.text}${s.own ? OWN_MARK : ""}`);
+    for (const s of mine) lines.push(`[${s.id}] ${s.text}`);
   }
-  if (g.sources.some((s) => s.own)) lines.push("", OWN_WORDS_RULE);
   lines.push("", "Write the brief.");
   return lines.join("\n");
 }

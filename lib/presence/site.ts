@@ -44,10 +44,8 @@ export interface SiteFacts {
   description: string | null;
   /** identity.business_type, in words in the page's language. */
   business_type: string | null;
-  /** identity.business_type's code, as the owner said it: the schema.org type, and the accent colour. */
+  /** identity.business_type's code, for the accent colour and the schema.org type. */
   business_type_code?: string | null;
-  /** The kind the accent follows, when it is only nearest to what the owner wrote. */
-  accent_code?: string | null;
   /** presence.opening_hours, as typed. */
   opening_hours: string | null;
   /** presence.opening_schedule: the week parsed from the owner's words (P2-26). */
@@ -113,8 +111,6 @@ export interface SiteDraft {
   business_type: SitePiece | null;
   /** The kind of business as its code, for the accent and the schema.org type. */
   business_type_code: string | null;
-  /** The kind the accent follows when nobody said one; left out of a page saved before it was kept. */
-  accent_code?: string | null;
   /** The longer description, whole. */
   about: SitePiece | null;
   offers: SiteOffer[];
@@ -219,7 +215,6 @@ export function draftSite(facts: SiteFacts): SiteDraft {
     business_type:
       type === null ? null : { value: type, source_field: SITE_FIELDS.business_type.field },
     business_type_code: clean(facts.business_type_code),
-    ...(clean(facts.accent_code) === null ? {} : { accent_code: clean(facts.accent_code) }),
     about:
       description === null
         ? null
@@ -388,7 +383,7 @@ function structuredData(draft: SiteDraft): string {
 export function renderSiteHtml(draft: SiteDraft, words: SiteWords, lang: string): string {
   const e = escapeHtml;
   const title = draft.name?.value ?? "";
-  const accent = accentFor(draft.business_type_code ?? draft.accent_code ?? null);
+  const accent = accentFor(draft.business_type_code);
   // Said once: a short description is the lede and nothing more; a long one
   // leads with its short line, and the rest (or all of it) follows below.
   const full = draft.about?.value ?? "";

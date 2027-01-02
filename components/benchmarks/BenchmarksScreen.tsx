@@ -216,16 +216,6 @@ function Line({ line, others }: { line: BenchLine; others: string }) {
             </tbody>
           </table>
         </div>
-        {(line.notes?.length ?? 0) > 0 && (
-          <>
-            <p className="bm-sub">{tr("fromWords")}</p>
-            <ul className="bm-list">
-              {line.notes!.map((l) => (
-                <li key={l}>{l}</li>
-              ))}
-            </ul>
-          </>
-        )}
         {line.left_out.length > 0 && (
           <>
             <p className="bm-sub">{tr("notCounted")}</p>
@@ -355,7 +345,7 @@ export function BenchmarksScreen({ peers }: { peers?: ReactNode } = {}) {
         {peers}
         <SheetCard title={tr("nothingToCompare")}>
           <p className="bm-copy">{r.why}</p>
-          {"needs" in r && r.needs && <Needs needs={r.needs} />}
+          {"needs" in r && <Needs needs={r.needs} />}
         </SheetCard>
       </Frame>
     );
@@ -375,19 +365,7 @@ export function BenchmarksScreen({ peers }: { peers?: ReactNode } = {}) {
           </span>
         )
       }
-      notes={
-        <>
-          {r.head.nearest && (
-            <p className="ph-lede">
-              {r.head.nearest.line}{" "}
-              <Link className="act" href={r.head.nearest.href}>
-                {tr(r.head.nearest.confirmed ? "nearest.change" : "nearest.check")}
-              </Link>
-            </p>
-          )}
-          <p className="ph-lede">{tr("plain.lede")}</p>
-        </>
-      }
+      notes={<p className="ph-lede">{tr("plain.lede")}</p>}
     >
       <GapCard view={load.view} onProposed={read} />
       <div className="bm-cards">

@@ -643,23 +643,3 @@ describe("the cover column's flag", () => {
     expect(flag(item(5, () => 1, {}, 10))).toBe("TOO EARLY");
   });
 });
-
-describe("what a supplier supplies, in the owner's own words", () => {
-  const nord = {
-    ...{ id: "s-nord", name: "Nord", lead_time_days: 21, moq: null, offer_ids: [] },
-    supplies_words: "all the grooming stuff",
-  };
-  it("names the supplier and its days to confirm, and uses neither", () => {
-    const lead = leadTimeFor({ offer_id: "offer-mug" }, [nord]);
-    expect(lead).toMatchObject({ basis: "assumed", supplier: null });
-    expect(lead.why).toContain("Nord supplies “all the grooming stuff”");
-    expect(lead.why).toContain("21 days");
-    // Two suppliers: whose days they would be isn't said.
-    const two = leadTimeFor({ offer_id: "offer-mug" }, [nord, { ...CLAY, offer_ids: ["x"] }]);
-    expect(two.why).not.toContain("21 days");
-  });
-  it("changes nothing for an item a supplier is named for", () => {
-    const lead = leadTimeFor({ offer_id: "offer-mug" }, [nord, { ...CLAY, lead_time_days: 7 }]);
-    expect(lead).toMatchObject({ basis: "stated", days: 7 });
-  });
-});

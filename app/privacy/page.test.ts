@@ -4,8 +4,7 @@
 import { createTranslator } from "next-intl";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
-import { SOCIAL_KEEP } from "../../lib/social/keep";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import de from "../../messages/de-DE.json";
 import en from "../../messages/en.json";
 import es from "../../messages/es-ES.json";
@@ -59,72 +58,29 @@ describe("/privacy on the posting service", () => {
     expect(html).toMatch(/press Disconnect/);
   });
 
-  // TASKS-TEDI 191: what people write is read too, kept for a time, and erased on request.
-  const WORDS: Record<keyof typeof ALL, [comments: string, messages: string, erase: string]> = {
-    en: ["comments", "messages", "erased"],
-    "de-DE": ["Kommentare", "Nachrichten", "gelöscht"],
-    "es-ES": ["comentarios", "mensajes", "borrar"],
-    "fr-FR": ["commentaires", "messages", "effacée"],
-    "hu-HU": ["hozzászólás", "üzenet", "törölhetők"],
-    "ru-RU": ["комментарии", "сообщения", "удалить"],
-    "zh-Hans": ["评论", "消息", "删除"],
-  };
-  const KEPT: Record<keyof typeof ALL, [goes: string, stays: string, age: string, city: string]> = {
-    en: ["deleted after {gone} days", "stay in ScaleX", "age", "city"],
-    "de-DE": ["nach {gone} Tagen gelöscht", "bleiben in ScaleX", "Alter", "Stadt"],
-    "es-ES": ["se borran a los {gone} días", "se quedan en ScaleX", "edad", "ciudad"],
-    "fr-FR": ["supprimés après {gone} jours", "restent dans ScaleX", "âge", "ville"],
-    "hu-HU": ["{gone} nap múlva törlődnek", "a ScaleX-ben maradnak", "életkor", "város"],
-    "ru-RU": ["удаляются через {gone} дней", "остаются в ScaleX", "возраст", "город"],
-    "zh-Hans": ["会在 {gone} 天后删除", "留在 ScaleX 中", "年龄", "城市"],
-  };
-  const ALL_OR_WITHIN = [
-    "all of it goes",
-    "wird alles",
-    "todo se borra",
-    "tout est supprimé",
-    "mindez",
-    "всё удаляется",
-    "所有这些",
-  ];
-  it.each(Object.entries(ALL))(
-    "names comments, messages, how long they stay and the erasing, in %s",
-    async (locale, m) => {
-      const html = await page(locale, m);
-      for (const word of WORDS[locale as keyof typeof ALL]) expect(html).toContain(word);
-      for (const days of [SOCIAL_KEEP.messages, SOCIAL_KEEP.comments, SOCIAL_KEEP.set_aside]) {
-        expect(html).toContain(String(days));
-      }
-      expect(html).toContain(m.legal.privacy.writersHead);
-    },
-  );
-
-  it.each(Object.entries(ALL))(
-    "says what goes after disconnecting and what stays, and what is read of who follows, in %s",
-    async (locale, m) => {
-      // Only people's words go, once the days are over: never "all of it", never "within".
-      const [goes, stays, age, city] = KEPT[locale as keyof typeof ALL];
-      const keep = m.legal.privacy.postingKeep;
-      expect(keep).toContain(goes);
-      expect(keep).toContain(stays);
-      for (const word of ALL_OR_WITHIN) expect(keep).not.toContain(word);
-      const html = await page(locale, m);
-      expect(html).toContain(String(SOCIAL_KEEP.disconnected));
-      for (const word of [age, city]) expect(html).toContain(word);
-    },
-  );
-
-  it("a language without the words on erasing fails", async () => {
-    const privacy: Record<string, string> = { ...en.legal.privacy };
-    delete privacy.postingErase;
-    const missing = { ...en, legal: { ...en.legal, privacy } };
-    await expect(page("en", missing)).rejects.toThrow(/postingErase/);
-  });
-
   it("a language without those words isn't passed over in silence", async () => {
     const privacy: Record<string, string> = { ...en.legal.privacy };
     delete privacy.postingWho;
     const missing = { ...en, legal: { ...en.legal, privacy } };
     await expect(page("en", missing)).rejects.toThrow(/postingWho/);
+  });
+});
+
+// TASKS-TEDI 196. English and Hungarian are the two live languages; the others are parked.
+describe("/privacy on Lex editing clips", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const SAID =
+    "When you ask Lex to edit your clips, still pictures from them and the words spoken in them are sent to Anthropic, the company behind Claude. They are used to make your edit.";
+
+  it("says it in the words the owner approved, only while Lex is in the editor", async () => {
+    expect(en.legal.privacy.lexClips).toBe(SAID);
+    for (const off of ["", "off"]) {
+      vi.stubEnv("CLIP_LEX", off);
+      expect(await page("en", en)).not.toContain("Anthropic");
+      expect(await page("hu-HU", hu)).not.toContain("Anthropic");
+    }
+    vi.stubEnv("CLIP_LEX", "on");
+    expect(await page("en", en)).toContain(SAID);
+    expect(await page("hu-HU", hu)).toContain("Anthropic");
   });
 });

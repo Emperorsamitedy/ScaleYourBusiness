@@ -9,7 +9,7 @@
 // returned as it was written, never left out.
 
 import { countryCode } from "../core/country";
-import { ALL_LOCALES } from "../i18n/locales";
+import { LOCALES } from "../i18n/locales";
 
 /** The European Union, when it is named as one market. */
 export const WHOLE_EU = "EU";
@@ -59,7 +59,7 @@ function nameList(): ReadonlyMap<string, string> {
       // A code since replaced (DD, SU) stands for the country it became.
       (c) => !NO_COUNTRY.has(c) && new Intl.Locale(`und-${c}`).region === c,
     );
-  for (const locale of ALL_LOCALES) {
+  for (const locale of LOCALES) {
     const of = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
     for (const code of codes) {
       const name = of.of(code);
