@@ -8361,6 +8361,14 @@
       "title": "A saját bejegyzései",
       "noWords": "Szöveg nélküli bejegyzés",
       "noFigures": "még nincsenek számok"
+    },
+    "editor": {
+      "open": "Vágás a klipszerkesztőben",
+      "again": "A videó újravágása",
+      "opening": "Megnyitás",
+      "fine": "Vágás, feliratok, zene és effektek, ezen az eszközön. A kész videó vázlatként ide kerül vissza.",
+      "fineAgain": "A vágás ott nyílik meg, ahol abbahagyta. Az új videó ennek a helyére kerül, továbbra is vázlatként.",
+      "failed": "A szerkesztő nem nyílt meg. Próbálja újra."
     }
   },
   "customers": {
@@ -8939,6 +8947,32 @@
       "rated": "értékelése {rating}/{best}{count, plural, =0 {} one { (# vélemény)} other { (# vélemény)}}",
       "dated": "{day}: {text}",
       "market": "{state, select, rising {Felfutóban} fading {Lecsengőben} other {Láttuk}}, {day}: {text}"
+    },
+    "editor": {
+      "opening": "Megnyitás",
+      "failed": "A szerkesztő nem nyílt meg. Próbálja újra."
+    },
+    "clips": {
+      "title": "Saját klipek szerkesztése",
+      "new": "Új videó",
+      "what": "Vágja meg a klipjeit, tegyen rájuk feliratot, zenét és effekteket, majd tegye a videót egy bejegyzésre.",
+      "unnamed": "Névtelen videó",
+      "line": "{seconds} mp, módosítva: {day}",
+      "note": {
+        "until": "A klipjeit eddig őrizzük: {day}. Ha megnyitja, további {days} napig maradnak.",
+        "soon": "Nyissa meg eddig: {day}, különben a klipjeit töröljük. Maga a vágás megmarad.",
+        "gone": "A klipjeit {days} nap után töröltük. A vágás megmaradt: adja hozzá újra a klipeket."
+      },
+      "delete": "Törlés",
+      "deleteOf": "{name} törlése",
+      "sure": "Törli ezt a klipjeivel együtt: {name}?",
+      "yes": "Igen, törlöm",
+      "no": "Megtartom",
+      "gone": {
+        "title": "Ez a videó nincs itt",
+        "text": "Törölték, vagy egy másik vállalkozásé.",
+        "back": "Vissza a videóihoz"
+      }
     }
   },
   "site": {
@@ -13402,6 +13436,53 @@
         "whichSystem": "adja meg, melyik foglalási rendszerből származik",
         "ourSide": "nálunk történt hiba"
       }
+    }
+  },
+  "clipWords": {
+    "error": {
+      "sameOrigin": "Ennek a ScaleX saját oldaláról kell érkeznie.",
+      "signIn": "A szerkesztő használatához bejelentkezés szükséges.",
+      "ours": "Nálunk valami hiba történt. Semmi nem veszett el: próbálja újra.",
+      "request": "Ezt a kérést nem sikerült beolvasni. Töltse újra az oldalt, és próbálja újra.",
+      "business": "A vállalkozása már {gb} GB klipet tart itt. Előbb töröljön néhányat, amelyre már nincs szüksége.",
+      "changedMeanwhile": "Valaki elmentette ezt a projektet, miután Ön megnyitotta. Semmi nem íródott felül: töltse újra az oldalt, hogy lássa az újabbat.",
+      "daily": "Ez már {count} fájl egy napon belül. Holnap adhat hozzá többet.",
+      "document": "Ezt a vágást nem sikerült beolvasni, ezért nem lett elmentve. Vonja vissza az utolsó lépést, és próbálja újra.",
+      "documentSize": "Ez a vágás túl nagy lett a mentéshez. Ossza két projektre.",
+      "expired": "A küldés több mint fél óráig tartott. Küldje el újra.",
+      "fileGone": "Ez a fájl már nincs itt.",
+      "fileInUse": "Ez a klip az idővonalon van. Előbb vegye le onnan.",
+      "fileLimit": "Egy projektben {count} fájl lehet. Előbb töröljön egyet.",
+      "fileSize": "Ez a fájl túl nagy: legfeljebb {mb} MB lehet.",
+      "fileUnknown": "A vágás olyan fájlt használ, amely nincs ebben a projektben, ezért nem lett elmentve.",
+      "finishBusy": "Ennek a videónak az ellenőrzése már folyik. Várjon egy kicsit.",
+      "finishLength": "A közzétételhez a videó hossza {min} és {max} másodperc között legyen.",
+      "finishNotVideo": "Ezt a videót a platformok nem fogadják el. Exportálja újra a szerkesztőből.",
+      "finishSide": "A kép minden oldala {min} és {max} képpont között legyen.",
+      "finishSize": "A kész videó túl nagy: legfeljebb {mb} MB lehet. Exportálja gyengébb minőségben.",
+      "itemGone": "Ez a piszkozat már nincs itt.",
+      "itemTaken": "Ez már jóváhagyva várja a közzétételt, vagy már kint van, ezért a videója most nem cserélhető.",
+      "noUploads": "Ezen a szerveren még nincs beállítva a fájlküldés.",
+      "notArrived": "A fájl nem érkezett meg. Küldje el újra.",
+      "notGranted": "Nem az a fájl érkezett meg, amelyet kiválasztott. Küldje el újra.",
+      "notReady": "Ez a szerver most nem tud videót olvasni. A videója biztonságban van a gépén: próbálja később.",
+      "projectGone": "Ez a projekt már nincs itt.",
+      "projectLimit": "Önnek {count} projektje van. Előbb töröljön egyet, amelyre már nincs szüksége.",
+      "storeFull": "Most nincs hely több klipnek a ScaleX-ben. Már tudunk róla: próbálja később.",
+      "throughScaleX": "Ezen a szerveren a fájlok magán a ScaleX-en mennek keresztül.",
+      "type": "Ilyen fájlt a ScaleX nem tud megnyitni. Használjon videót, fotót vagy hangot a telefonjáról vagy a gépéről.",
+      "versionGone": "Ez a változat már nincs meg."
+    },
+    "file": {
+      "unreadable": "Ezt a fájlt nem sikerült megnyitni. Lehet, hogy sérült, vagy nem az, amit a neve mond.",
+      "tooLong": "Ez hosszabb, mint {minutes} perc, és a ScaleX ennél többet nem fogad el. Előbb vágja rövidebbre.",
+      "tooShort": "Ez túl rövid ahhoz, hogy használható legyen.",
+      "tooWide": "A kép nagyobb, mint amit a ScaleX elfogad.",
+      "noPicture": "Ebben a fájlban nincs kép.",
+      "noSound": "Ebben a fájlban nincs hang.",
+      "codec": "Ez a fájl olyan módon készült, amelyet a ScaleX nem tud olvasni.",
+      "stopped": "A beolvasás minden próbálkozásnál megállt. Küldje el újra.",
+      "waiting": "Olyan szerverre vár, amely be tudja olvasni."
     }
   },
   "contentWords": {
