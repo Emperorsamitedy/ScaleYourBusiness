@@ -23,6 +23,7 @@
 
 import { oneButtonConfig } from "../connectors/oauth/config";
 import type { OneButtonPlatform } from "../connectors/oauth/platforms";
+import { MONTH_SHARE, monthFull, monthLimits, storeBytes } from "../clips/rules";
 import { parseKey } from "../connectors/secrets";
 import { format, isIsoCurrency, money } from "../core/money";
 import {
@@ -129,6 +130,8 @@ export interface ReadinessFacts {
   posting_trouble?: { trouble: "billing" | "key"; days_ago: number }[] | null;
   /** Reading and answering through the posting service, in counts and minutes (./social-facts). */
   social?: SocialFacts | null;
+  /** What the clip editor holds, and took this month, from the file store all of ScaleX shares (lib/clips/month.ts). */
+  clip_store?: { held: number; uploads: number; bytes_out: number } | null;
   /** The multi-market spec's Hungary gates; absent when the database couldn't say. */
   hungary?: {
     /** NAV guide screenshots still missing, by file name. */
@@ -772,7 +775,32 @@ function campaignGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup
   };
 }
 
-function metaGroup(env: ReadinessEnv): ReadinessGroup {
+/** The clips' share of the one file store: full, and every picture and video of ScaleX is closed for 30 days. */
+function clipStoreItem(env: ReadinessEnv, facts: ReadinessFacts): ReadinessItem {
+  const name = "clips in the file store";
+  const use = facts.clip_store;
+  if (!use) {
+    return item(name, "check", "How much the clips take couldn't be read.", LINKS.vercelBlob);
+  }
+  const most = monthLimits(env);
+  const room = storeBytes(env.CLIPS_STORE_GB);
+  const gb = (bytes: number) => (bytes / 1024 ** 3).toFixed(2);
+  const figures =
+    `Stored: ${gb(use.held)} of ${gb(room)} GB. ` +
+    `Uploads this month: ${use.uploads} of ${most.uploads}. ` +
+    `Sent out this month: ${gb(use.bytes_out)} of ${gb(most.bytes_out)} GB.`;
+  const full = use.held >= room * 0.95 || monthFull(use, most);
+  return item(
+    name,
+    full ? "check" : "ready",
+    full
+      ? `${figures} New clips are refused until clips go or the month ends. To take more, raise the store's plan, then CLIPS_STORE_GB, CLIPS_STORE_UPLOADS and CLIPS_STORE_OUT_GB.`
+      : `${figures} New clips stop at ${Math.round(MONTH_SHARE * 100)}% of the month's two.`,
+    LINKS.vercelBlob,
+  );
+}
+
+function metaGroup(env: ReadinessEnv, facts: ReadinessFacts): ReadinessGroup {
   const app = appOrigin(env.APP_URL);
   const expected = app ? `${app.origin}${META_CALLBACK_PATH}` : null;
   const id = has(env, "META_APP_ID");
@@ -874,6 +902,7 @@ function metaGroup(env: ReadinessEnv): ReadinessGroup {
             "It isn't set, so attaching a render to a content item fails. Create a Blob store and paste its read-write token.",
             LINKS.vercelBlob,
           ),
+      ...(facts.clip_store === undefined ? [] : [clipStoreItem(env, facts)]),
       has(env, "PRIVATE_BLOB_READ_WRITE_TOKEN")
         ? item(
             "PRIVATE_BLOB_READ_WRITE_TOKEN",
@@ -2318,7 +2347,7 @@ export function launchReadiness(env: ReadinessEnv, facts: ReadinessFacts): Readi
     coreGroup(env),
     supportGroup(env),
     campaignGroup(env, facts),
-    metaGroup(env),
+    metaGroup(env, facts),
     videoGroup(env),
     postingServiceGroup(env, facts),
     tiktokPostingGroup(env),
