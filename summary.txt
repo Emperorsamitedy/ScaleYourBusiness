@@ -1,0 +1,37 @@
+e23df4afafce486763bee1e31370c37ed429d107
+FAILED 6
+FAILED 7
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 6
+1470: FAIL  components/graphs/drawn.test.ts > when it runs out > the count is never crossed by the order line, at 816
+1471: FAIL  components/graphs/drawn.test.ts > when it runs out > the count is never crossed by the order line, at 339
+1472:TypeError: Cannot read properties of undefined (reading 'x')
+1484: Test Files  1 failed | 83 passed (84)
+1485:      Tests  2 failed | 1128 passed | 1 skipped (1131)
+1490:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/graphs/drawn.test.ts,title=components/graphs/drawn.test.ts > when it runs out > the count is never crossed by the order line%2C at 816,line=121,column=73::TypeError: Cannot read properties of undefined (reading 'x')%0A ❯ components/graphs/drawn.test.ts:121:73%0A%0A
+1492:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/graphs/drawn.test.ts,title=components/graphs/drawn.test.ts > when it runs out > the count is never crossed by the order line%2C at 339,line=121,column=73::TypeError: Cannot read properties of undefined (reading 'x')%0A ❯ components/graphs/drawn.test.ts:121:73%0A%0A
+=== 7
+457: FAIL  lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language, through the gate
+458:AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+478: FAIL  lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account: the link's language, through the gate
+479:AssertionError: expected 'en' to be 'es-ES' // Object.is equality
+494: FAIL  lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review
+495:AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'
+510: FAIL  lib/interviewer/language-cache.test.ts > rule 8, per language: turn two reads the cache > tells the model the language and gives it the overlay's words
+511:AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'
+702: Test Files  2 failed | 82 passed (84)
+703:      Tests  4 failed | 1039 passed (1043)
+708:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language%2C through the gate,line=319,column=50::AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A-   "1 Sache wartet auf Ihr Ja: eine Preisänder
+710:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account%3A the link's language%2C through the gate,line=388,column=51::AssertionError: expected 'en' to be 'es-ES' // Object.is equality%0A%0AExpected: "es-ES"%0AReceived: "en"%0A%0A ❯ lib/i18n/recipient.t
+712:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review,line=467,column=18::AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'%0A%0AExpected: "lang="fr-FR""%0AReceived: "<m
+714:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/interviewer/language-cache.test.ts,title=lib/interviewer/language-cache.test.ts > rule 8%2C per language%3A turn two reads the cache > tells the model the language and gives it the overlay's words,line=225,column=25::AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'%0A%0A- Expecte
