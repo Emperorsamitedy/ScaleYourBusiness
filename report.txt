@@ -1,0 +1,130 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+opens, and the clips go in ok [["voice","audio",6,null,null],["video2","video",5,1280,720],["video","video",12,1080,1920],["song","audio",12,null,null],["skin","image",0,1080,1920],["shaky","video",4,1080,1920],["photo2","image",0,1080,1920],["photo","image",0,1080,1920],["moving","video",4,1080,1920],["cut","image",0,900,900]] 30 s
+  FAIL normal - the upper picture isn't shown as it is: mean 0.193 max 31 share 1.15%
+layers 137 fine, 1 not 7 s
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+follow and steady 4 fine, 0 not 9 s
+titles 1 to 70 140 fine, 0 not 4 s
+  LOOK title newTape 9:16 - words run out of the picture: x 0.00 width 1.52, y 0.00 height 0.06
+titles 71 to 139 138 fine, 1 not 4 s
+titles-wide 1 to 70 140 fine, 0 not 4 s
+titles-wide 71 to 139 138 fine, 0 not 4 s
+  FAIL words, shadows.1.on true - it changes nothing
+words, every setting 94 fine, 1 not 8 s
+captions 60 fine, 0 not 2 s
+  FAIL shape triangle, shown - the setting changes nothing
+  FAIL shape diamond, shown - the setting changes nothing
+  FAIL shape hexagon, shown - the setting changes nothing
+  FAIL shape plus, shown - the setting changes nothing
+  FAIL shape blob, shown - the setting changes nothing
+  FAIL shape paper, shown - the setting changes nothing
+  FAIL shape ticket, shown - the setting changes nothing
+  FAIL shape arrowDown, sw - the setting changes nothing
+  FAIL shape arrowRow, shown - the setting changes nothing
+  FAIL shape callout, fillOn - the setting changes nothing
+  FAIL shape callout, two - the setting changes nothing
+  FAIL shape under1, sh - the setting changes nothing
+  FAIL shape under2, sh - the setting changes nothing
+  FAIL shape underWave, dash - the setting changes nothing
+  FAIL shape brace, dash - the setting changes nothing
+  FAIL shape mark1, shown - the setting changes nothing
+  FAIL shape star, shown - the setting changes nothing
+  FAIL shape star8, shown - the setting changes nothing
+  FAIL shape burst, shown - the setting changes nothing
+  FAIL shape burstLong, shown - the setting changes nothing
+  FAIL shape flower, shown - the setting changes nothing
+  FAIL shape glint, sw - the setting changes nothing
+  FAIL shape glint, shown - the setting changes nothing
+  FAIL shape sparkles, shown - the setting changes nothing
+  FAIL shape confetti, shown - the setting changes nothing
+  FAIL shape firework, shown - the setting changes nothing
+  FAIL shape tag, shown - the setting changes nothing
+  FAIL shape tagHang, shown - the setting changes nothing
+  FAIL shape percent, shown - the setting changes nothing
+shapes 1 to 60 643 fine, 29 not 22 s
+  FAIL shape seal, shown - the setting changes nothing
+  FAIL shape stampRound, shown - the setting changes nothing
+  FAIL shape bubble, shown - the setting changes nothing
+  FAIL shape bubbleType, shown - the setting changes nothing
+  FAIL shape bubbleThink, shown - the setting changes nothing
+  FAIL shape bubbleShout, shown - the setting changes nothing
+  FAIL shape progress, shown - the setting changes nothing
+  FAIL shape progressRing, sh - the setting changes nothing
+  FAIL shape progressRing, shown - the setting changes nothing
+  FAIL shape progressRing, fillOn - the setting changes nothing
+  FAIL shape countdown, sh - the setting changes nothing
+  FAIL shape countdown, shown - the setting changes nothing
+  FAIL shape countdown, fillOn - the setting changes nothing
+  FAIL shape stopwatch, shown - the setting changes nothing
+  FAIL shape hourglass, shown - the setting changes nothing
+  FAIL shape hourglass, fillOn - the setting changes nothing
+  FAIL shape hourglass, two - the setting changes nothing
+  FAIL shape storyBars, shown - the setting changes nothing
+  FAIL shape steps, shown - the setting changes nothing
+  FAIL shape loadRing, sh - the setting changes nothing
+  FAIL shape loadRing, shown - the setting changes nothing
+  FAIL shape loadDots, shown - the setting changes nothing
+  FAIL shape cursor, shown - the setting changes nothing
+  FAIL shape hand, shown - the setting changes nothing
+  FAIL shape ripple, sh - the setting changes nothing
+  FAIL shape ripple, shown - the setting changes nothing
+  FAIL shape hotspot, sh - the setting changes nothing
+  FAIL shape hotspot, shown - the setting changes nothing
+  FAIL shape target, sh - the setting changes nothing
+  FAIL shape lens, fillOn - the setting changes nothing
+  FAIL shape lens, two - the setting changes nothing
+  FAIL shape line, sh - the setting changes nothing
+  FAIL shape lineDash, sh - the setting changes nothing
+  FAIL shape splitV, sw - the setting changes nothing
+  FAIL shape splitH, sh - the setting changes nothing
+  FAIL shape slider, fillOn - the setting changes nothing
+  FAIL shape slider, two - the setting changes nothing
+  FAIL shape scan, shown - the setting changes nothing
+  FAIL shape recFrame, shown - the setting changes nothing
+  FAIL shape recFrame, fillOn - the setting changes nothing
+  FAIL shape recFrame, two - the setting changes nothing
+  FAIL shape measure, fillOn - the setting changes nothing
+  FAIL shape measure, two - the setting changes nothing
+  FAIL shape waves, shown - the setting changes nothing
+  FAIL shape heart, shown - the setting changes nothing
+  FAIL shape thumb, shown - the setting changes nothing
+  FAIL shape comment, shown - the setting changes nothing
+  FAIL shape share, shown - the setting changes nothing
+  FAIL shape save, shown - the setting changes nothing
+  FAIL shape play, shown - the setting changes nothing
+  FAIL shape bell, shown - the setting changes nothing
+  FAIL shape bag, shown - the setting changes nothing
+  FAIL shape cart, shown - the setting changes nothing
+  FAIL shape gift, shown - the setting changes nothing
+  FAIL shape truck, shown - the setting changes nothing
+  FAIL shape phone, shown - the setting changes nothing
+  FAIL shape lock, shown - the setting changes nothing
+  FAIL shape leaf, shown - the setting changes nothing
+  FAIL shape flame, shown - the setting changes nothing
+  FAIL shape bolt, shown - the setting changes nothing
+  FAIL shape shop, shown - the setting changes nothing
+  FAIL shape eye, shown - the setting changes nothing
+shapes 61 to 117 591 fine, 62 not 22 s
+movements 1 to 48 184 fine, 0 not 8 s
+  FAIL movement flicker on a picture - nothing moves
+movements 49 to 93 128 fine, 1 not 8 s
+not measured: no sum for blend soft light; no sum for blend vivid light; no sum for blend pin light; no sum for blend hard mix; no sum for blend hue; no sum for blend saturation; no sum for blend colour; no sum for blend brightness; steady 371 to 243; captions stay still: clean; captions stay still: film; captions stay still: small; captions stay still: hollow
+ALL 2397 fine, 94 not, 158 s
