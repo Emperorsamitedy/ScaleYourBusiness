@@ -31,9 +31,7 @@ pulling those and using them in the inquiry section so build this feature".
   unconfirmed fact without showing it".)
 - **R2. Nothing is invented.** Every proposal must quote words that occur on
   a page that was read; a proposal whose quote is not found is dropped. A
-  choice must be one of the question's own codes, never a bare "Other"; where
-  the list takes own words and none of its codes says it, the page's own words
-  from inside the quote are proposed instead. A price is proposed only
+  choice must be one of the question's own codes. A price is proposed only
   in the business's reporting currency; in another currency the product is
   proposed without one.
 - **R3. Answers already on record are never replaced.** A confirmed proposal

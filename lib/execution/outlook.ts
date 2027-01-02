@@ -14,7 +14,6 @@ import { sessionDRealWritesOn } from "../env";
 import type { Tr } from "../i18n/tr";
 import { intlTag, type AppLocale } from "../i18n/locales";
 import { trFor } from "../i18n/server-tr";
-import { holdsLifted } from "../ladder/answer-holds";
 import { standingOf } from "../ladder/ladder";
 import { modeInForce } from "../mode/service";
 import type { ProposalRow } from "../proposals/service";
@@ -24,14 +23,7 @@ import { executionProvider } from "./providers";
 export type Hold =
   | {
       reason:
-        | "stopped"
-        | "no_decision"
-        | "watching"
-        | "switched_off"
-        | "sole_trader"
-        | "legal_form"
-        | "plan"
-        | "set";
+        "stopped" | "no_decision" | "watching" | "switched_off" | "sole_trader" | "plan" | "set";
       until: null;
     }
   /** Practised only until this instant; what is due after it goes out. */
@@ -51,12 +43,9 @@ export async function holdOn(args: {
   const { profileId, capability } = args;
   if (await isHalted(args.accountId)) return { reason: "stopped", until: null };
   const decision = await modeInForce(profileId);
-  // The engine's own exemption for answers (guard 4), asked the same way.
-  const lifted = holdsLifted(capability);
-  if (!decision && !lifted) return { reason: "no_decision", until: null };
+  if (!decision) return { reason: "no_decision", until: null };
   if (
-    !lifted &&
-    decision?.mode === "watching" &&
+    decision.mode === "watching" &&
     !(args.proposalId !== undefined && (await approvedOnWord(args.proposalId)))
   ) {
     return { reason: "watching", until: null };
@@ -151,8 +140,8 @@ export function holdWords(
   hold: Hold,
   tr: Tr,
   locale: AppLocale,
-  /** One post, every post the owner approves there (a connection's own row), or an answer. */
-  about: "hold" | "posts" | "reply" = "hold",
+  /** One post, or every post the owner approves there (a connection's own row). */
+  about: "hold" | "posts" = "hold",
 ): string {
   if (hold.until === null) return tr(`${about}.${hold.reason}`);
   const day = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : intlTag(locale), {

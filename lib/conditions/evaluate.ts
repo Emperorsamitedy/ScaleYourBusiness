@@ -15,14 +15,9 @@
 // never-asked field is not unknown (rule 5), so "ask unless the parent is
 // unknown" is `not unknown(parent)`, and "ask unless it is settled" is
 // `not eq(...)`: both keep asking while the earlier answer is missing.
-//
-// `other_without_words` is "Other" picked with nothing said: the one case an
-// in-your-words question is for. Words of the person's own are the answer
-// already (data-model §3.4).
 
 import type { FieldStatus } from "../core/field-status";
 import { VALUE_BEARING_STATUSES } from "../core/field-status";
-import { bareOther } from "../core/own-words";
 import type { LookUps } from "../intake/look-up/standing";
 import { addressIn } from "../presence/detect";
 
@@ -30,10 +25,7 @@ export type ConditionExpr =
   | { op: "eq" | "neq"; field: string; value: unknown }
   | { op: "includes"; field: string; value: string }
   | { op: "gt" | "gte" | "lt" | "lte"; field: string; value: number }
-  | {
-      op: "answered" | "unanswered" | "unknown" | "web_address" | "other_without_words";
-      field: string;
-    }
+  | { op: "answered" | "unanswered" | "unknown" | "web_address"; field: string }
   | { op: "and" | "or"; terms: ConditionExpr[] }
   | { op: "not"; term: ConditionExpr };
 
@@ -107,8 +99,6 @@ export function evaluate(expr: ConditionExpr, ctx: ConditionContext): boolean {
       if (!Array.isArray(value)) return false;
       return value.some((entry) => unwrap(entry) === expr.value);
     }
-    case "other_without_words":
-      return bareOther(resolve(expr.field, ctx));
     case "web_address": {
       const value = resolve(expr.field, ctx);
       return typeof value === "string" && addressIn(value) !== null;

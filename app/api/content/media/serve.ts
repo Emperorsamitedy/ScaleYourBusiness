@@ -29,7 +29,7 @@ function refuse(error: string, status: number, extra: Record<string, string> = {
 }
 
 /** One `bytes=a-b` range over `size` bytes; null when there is none, "bad" when it can't be met. */
-function rangeOf(
+export function rangeOf(
   header: string | null,
   size: number,
 ): { start: number; end: number } | "bad" | null {

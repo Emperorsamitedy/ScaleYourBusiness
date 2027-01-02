@@ -767,21 +767,6 @@
 .fs-back {
   margin: 0 0 12px;
 }
-/* what an answer in their own words is closest to, under it */
-.fs-sub .fs-link {
-  margin-left: 12px;
-}
-.fs-near {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 6px;
-  margin: 6px 0;
-}
-.fs-near .act.on {
-  background: var(--sheet-ink);
-  color: var(--paper);
-}
 .fs-link {
   padding: 0;
   border: 0;

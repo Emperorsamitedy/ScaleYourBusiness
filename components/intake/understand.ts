@@ -12,8 +12,6 @@ import type { AppLocale } from "@/lib/i18n/locales";
 import { intlTag } from "@/lib/i18n/locales";
 import { partialDate } from "@/lib/i18n/format";
 import type { Offered } from "@/lib/intake/own-answer";
-import { nearestIn } from "@/lib/intake/own-answer";
-import { ownWordsIn } from "@/lib/core/enum-value";
 import type { TypedReading } from "@/lib/parser/read-typed";
 
 /** What goes back into the box, and the words that say what was read. */
@@ -82,8 +80,6 @@ export interface OwnRead {
   value: string;
   /** False when the words say more than these options do. */
   whole: boolean;
-  /** Where the answer has to be an option and none says it: the nearest, to pick one from. */
-  closest?: readonly Offered[];
 }
 
 /** Pure: a reading as options that are on the list, or null when it names none. */
@@ -95,17 +91,9 @@ export function ownReadFrom(
   locale: AppLocale,
   /** What to offer when they were read as "not sure" (lib/intake/own-answer unsureOffer). */
   unsure: Offered | null = null,
-  /** The list takes its own options alone: what is only near is named too. */
-  closed = false,
 ): OwnRead | null {
   if (reading.kind === "unknown" && unsure) {
     return { words, codes: [unsure.code], value: unsure.label, whole: true };
-  }
-  if (reading.kind === "not_clear" && closed) {
-    const near = (reading.nearest?.codes ?? []).flatMap(
-      (code) => options.find((o) => o.code === code) ?? [],
-    );
-    return near.length === 0 ? null : { words, codes: [], value: "", whole: false, closest: near };
   }
   if (reading.kind !== "options") return null;
   const read = options.filter((o) => reading.codes.includes(o.code));
@@ -123,22 +111,20 @@ export function ownReadFrom(
 
 /** Pure: the reading to offer: none once each of its options is ticked. */
 export const offerOf = (read: OwnRead | null, ticked: readonly string[]): OwnRead | null =>
-  read && (read.closest || read.codes.some((c) => !ticked.includes(c))) ? read : null;
+  read?.codes.some((c) => !ticked.includes(c)) ? read : null;
 
 /** Pure: how a reading of words under a choice came out, for lib/intake/own-answer afterReading. */
 export const ownOutcome = (
   reading: TypedReading,
   found: OwnRead | null,
-): "options" | "closest" | "ticked" | "nothing" | "unread" =>
-  found?.closest
-    ? "closest"
-    : found
-      ? found.codes.length > 0
-        ? "options"
-        : "ticked"
-      : reading.kind === "unread"
-        ? "unread"
-        : "nothing";
+): "options" | "ticked" | "nothing" | "unread" =>
+  found
+    ? found.codes.length > 0
+      ? "options"
+      : "ticked"
+    : reading.kind === "unread"
+      ? "unread"
+      : "nothing";
 
 /** Pure: words that couldn't be read, waiting for the press that keeps them. */
 export const unreadWords = (words: string): OwnRead => ({
@@ -165,47 +151,11 @@ export function filledNow(
   );
 }
 
-/** Pure: what to say of a figure that couldn't be read: what is wrong with it, or that nobody read it. */
-export function unclearKey(
-  reading: TypedReading,
-): `amount.${"range" | "other_period" | "condition" | "unread" | "unreadable"}` {
-  if (reading.kind === "unread") return "amount.unread";
-  return `amount.${(reading.kind === "not_clear" && reading.why) || "unreadable"}`;
-}
-
-/**
- * Pure: what is said where the answer has to be one of the options, with the
- * reason that is true: what is asked next depends on it, or else, for what kind
- * of thing a row is, the figures do.
- */
-export function listedKey(
-  says: "closest" | "notListed",
-  decidesNext: boolean,
-): `own.${"closest" | "notListed" | "closestFigures" | "notListedFigures"}` {
-  return decidesNext ? `own.${says}` : `own.${says}Figures`;
-}
-
 const KINDS: ReadonlySet<string> = new Set([
   ...["amount", "number", "date", "options", "names", "unknown", "not_clear", "unread"],
 ]);
 /** Replies already read on this page: pressing Next twice asks once. */
 const read = new Map<string, TypedReading>();
-const readingKey = (questionId: string, field: string | null, text: string): string =>
-  JSON.stringify([questionId, field, text]);
-
-/**
- * An answer about to be sent, with what its own words were read as nearest to
- * beside them (data-model §3.4). Words nobody read here go as they are.
- */
-export function withNearest(questionId: string, field: string | null, wire: unknown): unknown {
-  if (Array.isArray(wire)) {
-    return (wire as unknown[]).map((w) => withNearest(questionId, field, w));
-  }
-  const words = ownWordsIn(wire);
-  const reading = words === null ? undefined : read.get(readingKey(questionId, field, words));
-  const nearest = reading ? nearestIn(reading) : null;
-  return nearest ? { ...(wire as object), nearest } : wire;
-}
 
 /** Read what was typed for a question, or for one field of its rows. A failure is "unread", and is asked again. */
 export async function understand(
@@ -217,7 +167,7 @@ export async function understand(
 ): Promise<TypedReading> {
   if (saysUnknown(text)) return { kind: "unknown" };
   if (!choice && saysNotApplicable(text)) return { kind: "not_clear" };
-  const key = readingKey(questionId, field, text);
+  const key = JSON.stringify([questionId, field, text]);
   const known = read.get(key);
   if (known) return known;
   try {

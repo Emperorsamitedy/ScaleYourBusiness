@@ -25,8 +25,6 @@ export interface Missing {
   field_key: string;
   /** The question has an answer that doesn't settle it, so that answer is opened to be changed. */
   answered?: true;
-  /** Answers in the owner's own words that couldn't settle it, each quoted. */
-  because?: readonly Because[];
 }
 
 export type PlanPart = "goal" | "audience" | "offer" | "channels" | "money" | "test";
@@ -112,8 +110,6 @@ export interface MarketingPlanBody {
   /** M-8: what the stages were weighed on; absent on a plan stored before it. */
   funnel?: PlanFunnel;
   test: Choice<PlanTest> | null;
-  /** What holds the business back, in the owner's own words: to weigh beside the plan. No choice rests on it. */
-  holds_back?: { field_key: string; text: string };
   missing: readonly Missing[];
 }
 
