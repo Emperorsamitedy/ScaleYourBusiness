@@ -1,0 +1,35 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+signed in at http://app.localhost:3361/home
+  console The resource http://app.localhost:3361/_next/static/chunks/app_auth-v2_0l8bpnsyfz5ww.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropr
+  console The resource http://app.localhost:3361/_next/static/chunks/app_auth-v2_0l8bpnsyfz5ww.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropr
+  console [.WebGL-0xbfc02a6ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0xbfc02a6ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0xbfc02a6ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0xbfc02a6ba00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+opens ok 
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+   [["song",20,null,null,120,40,true,true,[]],["packs",5,1080,1920,0,0,true,0,[[0,1.2],[1,2.2],[2.5,3.7]]],["rim",5,1080,1920,0,0,true,0,[[0,1.2],[1.5,2.7],[3,4.2]]],["pours",6,1080,1920,0,0,true,0,[[0.5,1.7],[2,3.2],[3.5,4.7]]],["kiln",5,1080,1920,0,0,true,0,[[0.5,1.7],[2,3.2],[3.5,4.7]]],["dips",5,1080,1920,0,0,true,0,[[0,1.2],[1.5,2.7],[3,4.2]]],["shelf",6,1080,1920,0,0,true,0,[[0,1.2],[1,2.2],[2.5,3.7]]],["turns",6,1080,1920,0,0,true,0,[[0,1.2],[1,2.2],[2.5,3.7]]],["lands",4,1080,1920,0,0,true,0,[[0.5,1.7],[2,3.2]]]]
+files in ok 83 s
+  after speed [["song","m1",0,15.5,0,"",""],["lands","v1",0,1.5,0.95,"",""],["turns","v1",1.5,1.5,0.4,"",""],["shelf","v1",3,1.5,0.5,"",""],["dips","v1",4.5,1.5,0.9,"",""],["kiln","v1",6,1,1.2,"",""],["pours","v1",7,2,0.5,"",""],["rim","v1",9,1.5,0.6,"",""],["shelf","v1",10.5,0.5,3.2,"",""],["dips","v1",11,0.5,2.2,"",""],["kiln","v1",11.5,0.5,2.8,"",""],["packs","v1",12,1,2.1,"",""],["turns","v1",13,2.5,2.6,"",""]]
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  console Failed to load resource: the server responded with a status of 409 (Conflict)
+  the cut [["song","m1",0,15.5,0,"",""],["lands","v1",0,1.5,0.95,"",""],["Made by hand","t1",0,1.5,"","",""],["turns","v1",1.5,0.75,0.4,"",""],["turns","v1",2.25,0.75,1.15,"",""],["Quick whoosh","s1",2.83,0.4,0,"",""],["shelf","v1",3,0.5,0.5,"whip0.4",""],["This is why we make it","t1",3,1.5,"","",""],["shelf","v1",3.5,1,1,"",""],["dips","v1",4.5,1.5,0.9,"",""],["Deep whoosh","s1",5.4,1,0,"",""],["kiln","v1",6,1,1.2,"zoomIn0.45",""],["Fired twice","t1",6,1,"","",""],["pours","v1",7,2,0.5,"",""],["Filled daily","t1",7.1,1.8,"","",""],["Quick whoosh","s1",8.83,0.4,0,"",""],["rim","v1",9,1.5,0.6,"whip0.4",""],["shelf","v1",10.5,0.5,3.2,"",""],["dips","v1",11,0.5,2.2,"",""],["kiln","v1",11.5,0.5,2.8,"",""],["packs","v1",12,1,2.1,"",""],["turns","v1",13,2.5,2.6,"flash0.35",""],["Camera shutter","s1",13,0.32,0,"",""],["Shop now","t1",13,2,"","",""]]
+   on a beat? [[0,0],[1.5,0],[2.25,-0.25],[3,0],[3.5,0],[4.5,0],[6,0],[7,0],[9,0],[10.5,0],[11,0],[11.5,0],[12,0],[13,0]]
+the cut ok 
+preview wide-preview-a ok 0 late
+preview wide-preview-b ok 0 late
+export wide ok 442 s ["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound",[["The kiln opens on Friday 16x9 1920x1080.mp4",17736756]]]
+  loudness  Integrated loudness: I: -14.2 LUFS Threshold: -24.2 LUFS Loudness range: LRA: 2.4 LU Threshold: -34.1 LUFS LRA low: -15.9 LUFS LRA high: -13.5 LUFS True peak: Peak: -1.1 dBFS [out#0/null @ 0x3e1fdf00] video:0KiB audio:2909KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unk
+  black or frozen lavfi.freezedetect.freeze_start: 1.033333; lavfi.freezedetect.freeze_duration: 0.133333; lavfi.freezedetect.freeze_end: 1.166667; frame=   80 fps=0.0 q=-0.0 size=N/A time=00:00:02.66 bitrate=N/A speed=5.33x    [freezedetect @ 0x7f8448002c40] lavfi.freezedetect.freeze_start: 5.233333; lavfi.freezedetect.freeze_duration: 0.133333; lavfi.freezedetect.freeze_end: 5.366667; lavfi.freezedetect.freeze_start: 5.433333; lavfi.freezedetect.freeze_duration: 0.333333; lavfi.freezedetect.freeze_end: 5.766667
+what the editor said 
+errors []
