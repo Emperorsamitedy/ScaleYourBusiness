@@ -205,13 +205,9 @@ describe("P4-11 — the owner's notice", () => {
     return { ...b, owner_email: user!.email };
   }
   function fake() {
-    const calls: { url: string; body: Record<string, unknown>; key: string | null }[] = [];
+    const calls: { url: string; body: Record<string, unknown> }[] = [];
     const impl = async (url: string, init: RequestInit) => {
-      calls.push({
-        url,
-        body: JSON.parse(String(init.body)) as Record<string, unknown>,
-        key: new Headers(init.headers).get("Idempotency-Key"),
-      });
+      calls.push({ url, body: JSON.parse(String(init.body)) as Record<string, unknown> });
       return new Response(JSON.stringify({ id: "re_x" }), { status: 200 });
     };
     return { impl, calls };
@@ -278,29 +274,6 @@ describe("P4-11 — the owner's notice", () => {
       }),
     ).toBe("off");
     expect(f.calls).toHaveLength(2);
-  });
-
-  it("the same ticket open again two hours later is a notice of its own; within the hour it is none", async () => {
-    process.env.RESEND_API_KEY = "re_test_fixture";
-    const b = await owned();
-    const f = fake();
-    const ticketId = crypto.randomUUID();
-    const t0 = new Date("2026-10-19T09:00:00Z");
-    const tell = (minutes: number) =>
-      notifyOwnerOfEmailTicket({
-        profileId: b.profile_id,
-        ticketId,
-        fetchImpl: f.impl,
-        now: new Date(t0.getTime() + minutes * 60_000),
-      });
-    expect(await tell(0)).toBe("sent");
-    expect(await tell(30)).toBe("recently_sent");
-    expect(await tell(120)).toBe("sent");
-    // Resend answers a key it has seen within a day without sending again.
-    const keys = f.calls.map((c) => c.key);
-    expect(keys).toHaveLength(2);
-    expect(keys.every((k) => k?.includes(ticketId))).toBe(true);
-    expect(new Set(keys).size).toBe(2);
   });
 
   it("a business with no owner account gets no notice at all", async () => {

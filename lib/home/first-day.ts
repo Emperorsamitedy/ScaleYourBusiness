@@ -9,7 +9,6 @@ import { forecastRange } from "../../components/report/figures";
 import type { ForecastCase } from "../../components/report/figures";
 import type { ConditionContext, ConditionExpr } from "../conditions/evaluate";
 import { evaluate } from "../conditions/evaluate";
-import { nearestKey } from "../core/own-words";
 import { isMeasuredSource } from "../connectors/measured";
 import { countryCode } from "../core/country";
 import { enumCode, tidyWords } from "../core/enum-value";
@@ -800,12 +799,9 @@ function readyNow(i: FirstDayInputs, e: EconomicsResult): FirstDayItem {
 
 /* ── 5. the one thing worth connecting ── */
 
-/** The kind they picked, or what their own words come closest to: it only orders what is offered. */
 const type = (...codes: string[]): ConditionExpr => ({
   op: "or",
-  terms: ["identity.business_type", nearestKey("identity.business_type")].flatMap((field) =>
-    codes.map((value) => ({ op: "eq" as const, field, value })),
-  ),
+  terms: codes.map((value) => ({ op: "eq", field: "identity.business_type", value })),
 });
 
 /** The connections that count sales, by the platform the owner named; the first is worth most. */

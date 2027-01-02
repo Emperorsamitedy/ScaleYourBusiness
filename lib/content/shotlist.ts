@@ -19,7 +19,6 @@ import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/ha
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
-import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
 import { listChannels, videoChannelOf } from "./plan";
 import { ContentError } from "./plan";
@@ -159,13 +158,8 @@ export async function proposeShotList(
   ];
 
   const { limits } = await ensureHardLimits(profileId, args.limitLlm);
-  const verdict = checkHardLimits(
-    limits,
-    "content_publishing",
-    videoChannel?.platform ? { platforms: [videoChannel.platform] } : {},
-  );
+  const verdict = checkHardLimits(limits, "content_publishing");
   const performed = await performanceEvidence(profileId);
-  const byHand = await ownEvidence(profileId);
 
   return createProposal({
     profile_id: profileId,
@@ -188,7 +182,6 @@ export async function proposeShotList(
     scenario: {
       assumptions: [
         ...(performed ? [evidenceAssumption(performed)] : []),
-        ...(byHand ? [evidenceAssumption(byHand)] : []),
         {
           statement: offerWhy(choice, offerName),
           value: null,

@@ -13,7 +13,7 @@
 import { minorUnitExponent } from "../core/money";
 import type { ArchetypeKey } from "../charts/profiles";
 import type { OptionResult, Range } from "./model";
-import type { OwnKind, PriceItemRaw, PriceResult, PricingInputs } from "./pricing";
+import type { PriceItemRaw, PriceResult, PricingInputs } from "./pricing";
 import {
   PRICING,
   newPriceOf,
@@ -139,7 +139,6 @@ export function bestPrice(
   item: PriceItemRaw,
   archetype: ArchetypeKey,
   w: SimText = englishSimText(),
-  own: OwnKind | null = null,
 ): FirstPrice | null {
   if (!item.price) return null;
   const cost = usableCost(item);
@@ -173,7 +172,7 @@ export function bestPrice(
     if (best === null || beats(found, best)) best = found;
   }
   if (best === null) return { status: "keep", lowest_minor: lowest, highest_minor: highest };
-  const result = simulatePrice(item, { kind: "share", share: best.share }, archetype, w, own);
+  const result = simulatePrice(item, { kind: "share", share: best.share }, archetype, w);
   return { status: best.surety, result, profit: best.profit };
 }
 

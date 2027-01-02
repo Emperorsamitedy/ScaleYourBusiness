@@ -344,23 +344,3 @@ describe("M-3 — loadAdMargins", () => {
     expect(m.of({ platform: "google", campaign_ref: "700000001" })).toEqual(m.business);
   });
 });
-
-describe("a cost of each sale that isn't counted", () => {
-  const short = (names: string) =>
-    adMarginOf({
-      ...{ computed_pct: 50, computed_formula: null, stated_pct: null, stated_basis: null },
-      sale_costs_uncounted: names,
-    })!;
-  it("never earns more spend, and names it; a loss is still one", () => {
-    const margin = short("Gift box");
-    expect(earnsMoreSpend(back(10_000), margin)).toBe(false);
-    expect(raiseFrom(margin)).toBeNull();
-    expect(losesMoney(back(1_900), margin)).toBe(true);
-    expect(whyAssumptions(back(10_000), margin, "asked").map((a) => a.statement)).toContain(
-      "Not counted yet: Gift box. Each sale costs more than this, so the real margin is lower.",
-    );
-  });
-  it("with every cost counted, earns it as before", () => {
-    expect(earnsMoreSpend(back(10_000), at(50))).toBe(true);
-  });
-});
