@@ -1,0 +1,8 @@
+4cbb84af1ba1e75c3f5fd7482ee2b66316fd3630
+ok format
+ok lint
+ok migrate
+ok tests
+ok types
+ Test Files  2 passed (2)
+      Tests  60 passed (60)
