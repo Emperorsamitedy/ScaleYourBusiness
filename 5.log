@@ -1,0 +1,586 @@
+","account_id":"d03b4d0a-1b88-4351-8e47-473095fc33cf","profile_id":"3486c971-1c0e-4a23-8df4-ec0363e9928d","conversation_id":"aa2b1ba3-d95a-4cf6-8b14-3f788a878a19"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"d03b4d0a-1b88-4351-8e47-473095fc33cf","profile_id":"3486c971-1c0e-4a23-8df4-ec0363e9928d","conversation_id":"aa2b1ba3-d95a-4cf6-8b14-3f788a878a19","ticket_id":"7684aacf-b0f7-4f18-aa45-002ba53f736f","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_conversation_started","account_id":"a842a08f-6aef-4585-a4db-7fd066416ff7","profile_id":"6bc21df9-c45a-4eca-84a1-0d81c411272e","conversation_id":"f20c2b77-6a11-4fdb-ad56-35455a9acdb7"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"a842a08f-6aef-4585-a4db-7fd066416ff7","profile_id":"6bc21df9-c45a-4eca-84a1-0d81c411272e","conversation_id":"f20c2b77-6a11-4fdb-ad56-35455a9acdb7","ticket_id":"9e1ef4f7-0eb4-46ca-bebf-362fc04ef6ae","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_conversation_started","account_id":"fdc7b474-ae85-4788-ae5f-8a5884053a04","profile_id":"7dab7104-cce1-438f-b147-340c745dd35e","conversation_id":"2d3e541b-a5dd-4a93-bc2d-c3c959d0ced4"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > the caps hand over without spending: per conversation, per account per month, and per length
+{"event":"support_ticket_opened","account_id":"fdc7b474-ae85-4788-ae5f-8a5884053a04","profile_id":"7dab7104-cce1-438f-b147-340c745dd35e","conversation_id":"2d3e541b-a5dd-4a93-bc2d-c3c959d0ced4","ticket_id":"0266033b-952f-4f68-9ae9-1a0c54e81945","reason":"conversation_cap"}
+
+stdout | lib/support/support.test.ts > P4-06/07 — a stranger's conversation > refuses an empty or oversized message and an unknown token, without touching a model
+{"event":"support_conversation_started","account_id":"0a820c6e-b50a-4c9f-9968-d15ccc0e9e1e","profile_id":"8af84acc-c081-46d0-b145-ac2173a18848","conversation_id":"5839243d-8ce7-4316-9541-f6dd9c740d20"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: 'grounded: true' that cites no approved entry is a handover, not an answer
+{"event":"support_conversation_started","account_id":"1ec57d9f-293a-4fc9-ad7a-3f9f673c2834","profile_id":"fa30c828-be56-44b7-8094-5139c331956b","conversation_id":"bfcf53d2-1492-46eb-9bfe-7056b95b2001"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: 'grounded: true' that cites no approved entry is a handover, not an answer
+{"event":"support_ticket_opened","account_id":"1ec57d9f-293a-4fc9-ad7a-3f9f673c2834","profile_id":"fa30c828-be56-44b7-8094-5139c331956b","conversation_id":"bfcf53d2-1492-46eb-9bfe-7056b95b2001","ticket_id":"083e436d-6d6e-4e94-9432-6b4820246aff","reason":"no_answer"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_conversation_started","account_id":"942554bc-06d3-4db3-bbf9-2d2daaf11abf","profile_id":"b689d999-f5eb-4089-9a83-aedcb923944a","conversation_id":"4ae38862-0230-47ed-8405-970d45f05bee"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"942554bc-06d3-4db3-bbf9-2d2daaf11abf","profile_id":"b689d999-f5eb-4089-9a83-aedcb923944a","conversation_id":"4ae38862-0230-47ed-8405-970d45f05bee","ticket_id":"b09d55dc-6c40-438d-a94c-27e52a2c5f79","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"942554bc-06d3-4db3-bbf9-2d2daaf11abf","profile_id":"b689d999-f5eb-4089-9a83-aedcb923944a","conversation_id":"4ae38862-0230-47ed-8405-970d45f05bee","ticket_id":"33c81dd8-54e6-4cb0-87b7-cf61c9407f6e","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: a burst of concurrent messages can't all pass the spend cap before any has spent
+{"event":"support_ticket_opened","account_id":"942554bc-06d3-4db3-bbf9-2d2daaf11abf","profile_id":"b689d999-f5eb-4089-9a83-aedcb923944a","conversation_id":"4ae38862-0230-47ed-8405-970d45f05bee","ticket_id":"f85482fe-8351-4468-b674-72d43c2e1df3","reason":"cost_cap"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"380efb59-0abc-4b8e-b1b8-3ec2d8d95f56"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"8917d5ff-9a48-42d1-b630-7e3358d66f9f"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"6cffacd4-dfa1-4483-8b4d-1d5b6491d8a1"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"b95db763-b1f0-45fb-bcae-86a9efd251f4"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"52e10617-8efc-4132-976e-9c276f406584"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"7b1c9e27-bff5-49d3-96df-ff5614d019a2"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"7936023d-d461-4960-9839-126687cc7778"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"1a939109-f8c5-4b8d-9978-e9cbd7746359"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"bd4e0e65-55fb-4bb9-9afc-c63e5f3cfd3f"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"fec37865-7921-4778-8048-7875b3255d51"}
+
+stdout | lib/support/support.test.ts > security review 2026-10-17 — the widget can't be talked into answers, or spent dry > THE ATTACK: one visitor can't open a business's whole day of conversations
+{"event":"support_conversation_started","account_id":"2d0f9b00-3b65-4c63-b263-15d5e3f914d6","profile_id":"e51c3dd5-6b28-4300-9773-026291bfb5c8","conversation_id":"443f8488-f699-4b5c-bbff-7287447c33ed"}
+
+ ✓ lib/support/support.test.ts (16 tests) 723ms
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"connector_sync_started","account_id":"6280756f-0f6a-495b-a207-9a40d9136369","connection_id":"ed71bee9-859a-4060-bdc6-ca51a15cada3","provider":"woocommerce","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"stock_snapshot","account_id":"6280756f-0f6a-495b-a207-9a40d9136369","connection_id":"ed71bee9-859a-4060-bdc6-ca51a15cada3","provider":"woocommerce","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/stock.test.ts > a store address typed without its beginning > is stored whole, so every later read finds the store
+{"event":"connector_sync","account_id":"6280756f-0f6a-495b-a207-9a40d9136369","connection_id":"ed71bee9-859a-4060-bdc6-ca51a15cada3","provider":"woocommerce","kind":"backfill","ok":true,"pages":13,"observations":365,"duration_ms":153,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"connector_sync_started","account_id":"fa1f32e6-174c-4dd0-9d76-38ba643ef5a6","connection_id":"ea2014ab-e0c8-46ee-aca2-af2efc7bd371","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"stock_snapshot","account_id":"fa1f32e6-174c-4dd0-9d76-38ba643ef5a6","connection_id":"ea2014ab-e0c8-46ee-aca2-af2efc7bd371","provider":"shopify","observations":10,"untracked":1,"cost_unknown":1}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"carts_read","account_id":"fa1f32e6-174c-4dd0-9d76-38ba643ef5a6","connection_id":"ea2014ab-e0c8-46ee-aca2-af2efc7bd371","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > stores it after the pages, and the latest daily figure still ends yesterday
+{"event":"connector_sync","account_id":"fa1f32e6-174c-4dd0-9d76-38ba643ef5a6","connection_id":"ea2014ab-e0c8-46ee-aca2-af2efc7bd371","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":103,"duration_ms":52,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync_started","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","kind":"backfill"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"stock_snapshot","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","observations":0,"untracked":0,"cost_unknown":0}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"carts_read","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":60,"duration_ms":38,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync_started","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","kind":"incremental"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a permission to change things, added after connecting, stops the read at once
+{"event":"connector_sync","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","derived":[]}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"connector_sync_started","account_id":"4e259d6d-4d87-4cac-a364-c388e4c6b5db","connection_id":"1d7671a3-492a-4bf3-9c38-568a5aec718f","provider":"shopify","kind":"backfill"}
+
+stderr | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"stock_snapshot_failed","account_id":"4e259d6d-4d87-4cac-a364-c388e4c6b5db","connection_id":"1d7671a3-492a-4bf3-9c38-568a5aec718f","message":"ProviderError: shopify: boom"}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"carts_read","account_id":"4e259d6d-4d87-4cac-a364-c388e4c6b5db","connection_id":"1d7671a3-492a-4bf3-9c38-568a5aec718f","provider":"shopify","shopper":"not_granted","stored":0,"hashed":0,"pruned":0,"consent":null}
+
+stdout | lib/connectors/stock.test.ts > the sync takes the snapshot > a failing snapshot leaves the sync a success
+{"event":"connector_sync","account_id":"4e259d6d-4d87-4cac-a364-c388e4c6b5db","connection_id":"1d7671a3-492a-4bf3-9c38-568a5aec718f","provider":"shopify","kind":"backfill","ok":true,"pages":2,"observations":60,"duration_ms":29,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+
+ ✓ lib/connectors/stock.test.ts (16 tests) 475ms
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > the daily runner reads every recent published post: GETs only, registered paths, no token in a URL
+{"event":"post_readback","account_id":"21290542-a99f-4da8-b0b7-900fae4b0976","connection_id":"9190cc9c-8373-461b-80e2-713f14d534ce","ok":true,"posts":3,"observations":5,"unreadable":1,"paused":false,"duration_ms":19,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"9a2c1227-d425-4559-8b15-6197cd210b09","connection_id":"d64c4500-fb46-4e77-9216-716bc53118bd","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"9a2c1227-d425-4559-8b15-6197cd210b09","connection_id":"d64c4500-fb46-4e77-9216-716bc53118bd","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > only posts within the horizon and still published are read
+{"event":"post_readback","account_id":"5669532e-5a82-4f55-a29e-b0a0971f057e","connection_id":"3e7a459b-7f3b-41f5-a780-2469b5f20f8d","ok":true,"posts":1,"observations":1,"unreadable":0,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"21290542-a99f-4da8-b0b7-900fae4b0976","connection_id":"9190cc9c-8373-461b-80e2-713f14d534ce","ok":true,"posts":3,"observations":0,"unreadable":3,"paused":false,"duration_ms":5,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"9a2c1227-d425-4559-8b15-6197cd210b09","connection_id":"d64c4500-fb46-4e77-9216-716bc53118bd","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":2,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"5669532e-5a82-4f55-a29e-b0a0971f057e","connection_id":"3e7a459b-7f3b-41f5-a780-2469b5f20f8d","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":2,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"execution_connection_paused","account_id":"12111b99-62cb-4e2d-9a4a-90cc93bbf907","provider":"meta_publish","connection_id":"cfe62ea1-77ec-4695-a772-00b45d785848","source":"readback","transitioned":true,"items_held":0,"code":190,"subcode":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"post_readback","account_id":"12111b99-62cb-4e2d-9a4a-90cc93bbf907","connection_id":"cfe62ea1-77ec-4695-a772-00b45d785848","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":11,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > one post Meta won't answer for is that post's gap; the others still land
+{"event":"post_readback","account_id":"b0471692-549c-4137-9734-340f88f423c8","connection_id":"d4901387-7e36-427c-bfd5-eb64c51e00d2","ok":true,"posts":2,"observations":1,"unreadable":1,"paused":false,"duration_ms":3,"error":null}
+
+ ✓ lib/content/insights.test.ts (11 tests) 642ms
+     ✓ the daily runner reads every recent published post: GETs only, registered paths, no token in a URL  315ms
+ ✓ lib/team/coverage.test.ts (25 tests) 66ms
+stdout | lib/support-desk/social-erase.test.ts > no trace > somebody of another business can't be erased from here
+{"event":"execution_connected","account_id":"102d5bae-3637-48e1-9729-e6519a441e69","provider":"instagram_service","connection_id":"494f3bee-c003-4aad-939d-e81b09133cc3"}
+
+stdout | lib/support-desk/social-erase.test.ts > no trace > somebody of another business can't be erased from here
+{"event":"execution_connected","account_id":"ddd6b7cb-2418-4f52-8e3e-43792624f1d3","provider":"instagram_service","connection_id":"f7ba394f-a7e6-48c0-8064-73ca0cb93081"}
+
+stdout | lib/support-desk/social-erase.test.ts > no trace > what a business wrote isn't a person to erase
+{"event":"execution_connected","account_id":"5f8a0cc4-ee7f-4f94-8c65-100eab5a9411","provider":"instagram_service","connection_id":"d00170aa-5e98-4df4-b17b-9da3b16d97d7"}
+
+stdout | lib/support-desk/social-erase.test.ts > no trace > what a business wrote isn't a person to erase
+{"event":"social_answer","account_id":"5f8a0cc4-ee7f-4f94-8c65-100eab5a9411","execution_id":"4a94f6aa-6d18-42e0-bebd-314d5ce7d8dd","op":"reply_to_comment","outcome":"sent","reply_id":"0477033a-f6ed-4245-853c-67f6c1c7854b","thread_id":"e34adc39-b6bb-40c4-84f4-34c013b8c63f"}
+
+stdout | lib/support-desk/social-erase.test.ts > no trace > what a business wrote isn't a person to erase
+{"event":"execution_attempt","account_id":"5f8a0cc4-ee7f-4f94-8c65-100eab5a9411","execution_id":"4a94f6aa-6d18-42e0-bebd-314d5ce7d8dd","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not the hourly check, not a late event, not an old answer of the business
+{"event":"execution_connected","account_id":"0fef0f52-1563-4bd2-a29a-bff07d86410a","provider":"instagram_service","connection_id":"c8b915b9-9c48-416d-8cd2-972946928431"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not the hourly check, not a late event, not an old answer of the business
+{"event":"social_person_erased","account_id":"0fef0f52-1563-4bd2-a29a-bff07d86410a","social_message_id":"e429694b-1cee-4fae-876f-af98a3f16423","threads":2}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not the hourly check, not a late event, not an old answer of the business
+{"event":"social_sweep","account_id":"0fef0f52-1563-4bd2-a29a-bff07d86410a","connection_id":"c8b915b9-9c48-416d-8cd2-972946928431","provider":"instagram_service","filed":0,"opened":0,"calls":5,"stopped":null}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not an answer of the business that is first read afterwards, in a thread others wrote in too
+{"event":"execution_connected","account_id":"c64a36b4-7884-40cf-b5d4-4cfa02b1f82b","provider":"instagram_service","connection_id":"63862666-6bc0-4125-85b7-ae4bbbf5ab25"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not an answer of the business that is first read afterwards, in a thread others wrote in too
+{"event":"social_person_erased","account_id":"c64a36b4-7884-40cf-b5d4-4cfa02b1f82b","social_message_id":"bdd41b08-eac2-47c7-a7fd-1637553f79ba","threads":1}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > not an answer of the business that is first read afterwards, in a thread others wrote in too
+{"event":"social_sweep","account_id":"c64a36b4-7884-40cf-b5d4-4cfa02b1f82b","connection_id":"63862666-6bc0-4125-85b7-ae4bbbf5ab25","provider":"instagram_service","filed":0,"opened":0,"calls":4,"stopped":null}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"execution_connected","account_id":"e869d5b1-9b33-4892-b622-c065a2283256","provider":"instagram_service","connection_id":"fd63f278-179d-48fd-9d80-640940e228c0"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"comment_reply","attempt":1,"http_status":0,"code":null,"kind":"no_answer"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"posting_service_refused","request":"post_comments","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"social_answer","account_id":"e869d5b1-9b33-4892-b622-c065a2283256","execution_id":"1244c9c7-9646-48ef-bfe3-eb73110facf8","op":"reply_to_comment","outcome":"unknown","reply_id":"5a516c83-9868-40e4-83b3-3db0da6ec234","thread_id":"5bf51674-e667-4137-80eb-2a3d7b4c6656"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"execution_attempt","account_id":"e869d5b1-9b33-4892-b622-c065a2283256","execution_id":"1244c9c7-9646-48ef-bfe3-eb73110facf8","attempt":1,"ok":false,"error":"This may have been sent. Look in the app before you answer again.","usage_pct":null,"requests":0}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"social_person_erased","account_id":"e869d5b1-9b33-4892-b622-c065a2283256","social_message_id":"ddd9ed0e-96c8-45e7-b472-58dbeda592fb","threads":1}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > nor the answer whose sending had no clear end when they were erased
+{"event":"social_sweep","account_id":"e869d5b1-9b33-4892-b622-c065a2283256","connection_id":"fd63f278-179d-48fd-9d80-640940e228c0","provider":"instagram_service","filed":0,"opened":0,"calls":4,"stopped":null}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > erasing while something of theirs is being filed leaves nothing
+{"event":"execution_connected","account_id":"33a90157-c844-42b1-a747-d9b9ab04b743","provider":"instagram_service","connection_id":"5b1aa391-28a3-4909-a388-113d12c8d11a"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > erasing while something of theirs is being filed leaves nothing
+{"event":"social_person_erased","account_id":"33a90157-c844-42b1-a747-d9b9ab04b743","social_message_id":"fb69eff1-2f9c-4eab-9ab6-1918c8ca7fd3","threads":1}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > an answer that is on its way when they are erased is never written down
+{"event":"execution_connected","account_id":"788f9aa3-0761-434d-9245-2c5b13c2846b","provider":"instagram_service","connection_id":"bb89d31b-0a1d-449e-afd3-5192075077eb"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > an answer that is on its way when they are erased is never written down
+{"event":"ticket_erased","account_id":"788f9aa3-0761-434d-9245-2c5b13c2846b","ticket_id":"d216efc3-6b00-4928-91b8-a7453d725697"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > an answer that is on its way when they are erased is never written down
+{"event":"social_answer","account_id":"788f9aa3-0761-434d-9245-2c5b13c2846b","execution_id":"dcb76a92-bf94-4c1e-a502-6921d2cb3721","op":"send_message","outcome":"sent","reply_id":"4e0998ce-4c40-4a1b-b4d7-aef859e83533","thread_id":"5db0887d-57fe-4ad5-8282-c87f3bc4bdaa"}
+
+stdout | lib/support-desk/social-erase.test.ts > nothing brings them back > an answer that is on its way when they are erased is never written down
+{"event":"execution_attempt","account_id":"788f9aa3-0761-434d-9245-2c5b13c2846b","execution_id":"dcb76a92-bf94-4c1e-a502-6921d2cb3721","attempt":1,"ok":false,"error":"This comment or conversation is no longer there.","usage_pct":null,"requests":0}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > is asked for now and once more a day later; then its ids are forgotten
+{"event":"execution_connected","account_id":"0a574ee8-959b-48dc-ad94-cc017db66057","provider":"instagram_service","connection_id":"1eeeb125-4f7c-4b20-9c82-707ae4eddfb9"}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > is asked for now and once more a day later; then its ids are forgotten
+{"event":"ticket_erased","account_id":"0a574ee8-959b-48dc-ad94-cc017db66057","ticket_id":"6e0d9721-65b7-4763-b909-eb30230a4fe6"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is asked for now and once more a day later; then its ids are forgotten
+{"event":"posting_service_refused","request":"conversation_erase","attempt":1,"http_status":404,"code":"conversation_not_found","kind":"not_found"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is asked for now and once more a day later; then its ids are forgotten
+{"event":"posting_service_refused","request":"contact_erase","attempt":1,"http_status":404,"code":"resource_not_found","kind":"not_found"}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"execution_connected","account_id":"b5a347f1-04c2-432b-b9a3-58bdc781ec18","provider":"instagram_service","connection_id":"f779b60d-e1d8-474f-a975-bd05e776db85"}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"ticket_erased","account_id":"b5a347f1-04c2-432b-b9a3-58bdc781ec18","ticket_id":"8377156b-3d04-4db1-b909-6f4aaed00b8d"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"conversation_erase","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"conversation_erase","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"conversation_erase","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"contact_erase","attempt":1,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"contact_erase","attempt":2,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"posting_service_refused","request":"contact_erase","attempt":3,"http_status":503,"code":null,"kind":"unavailable"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > with the service down it is erased here at once, and there when it answers again
+{"event":"social_erase_failed","account_id":"b5a347f1-04c2-432b-b9a3-58bdc781ec18","erasure_id":"f3e5405c-0359-4f06-90de-cfd8eb389ad3","tries":1,"error_name":"PostingServiceError","error_message":"posting service: contact_erase answered 503"}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"execution_connected","account_id":"9e1bccc1-7e02-4b52-b9cb-5349a4fa4242","provider":"instagram_service","connection_id":"ca1f42ba-c0ea-4098-905d-baf94e01aa64"}
+
+stdout | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"ticket_erased","account_id":"9e1bccc1-7e02-4b52-b9cb-5349a4fa4242","ticket_id":"8f385fbc-0ada-410d-ad32-70568ac24945"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"posting_service_refused","request":"conversation_erase","attempt":1,"http_status":400,"code":"invalid_request","kind":"refused"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"posting_service_refused","request":"contact_erase","attempt":1,"http_status":400,"code":"invalid_request","kind":"refused"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"social_erase_failed","account_id":"9e1bccc1-7e02-4b52-b9cb-5349a4fa4242","erasure_id":"fa1ca8c5-d701-4a9d-9d6a-dc1bb88d9364","tries":1,"error_name":"PostingServiceError","error_message":"posting service: contact_erase answered 400 (invalid_request)","error_code":"invalid_request"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"posting_service_refused","request":"conversation_erase","attempt":1,"http_status":400,"code":"invalid_request","kind":"refused"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"posting_service_refused","request":"contact_erase","attempt":1,"http_status":400,"code":"invalid_request","kind":"refused"}
+
+stderr | lib/support-desk/social-erase.test.ts > the service's own copy > is tried thirty times and no more
+{"event":"social_erase_failed","account_id":"9e1bccc1-7e02-4b52-b9cb-5349a4fa4242","erasure_id":"fa1ca8c5-d701-4a9d-9d6a-dc1bb88d9364","tries":30,"error_name":"PostingServiceError","error_message":"posting service: contact_erase answered 400 (invalid_request)","error_code":"invalid_request"}
+{"event":"posting_service_team_action","account_id":"9e1bccc1-7e02-4b52-b9cb-5349a4fa4242","trouble":"key","request":"contact_erase","http_status":400,"code":"invalid_request"}
+
+stdout | lib/support-desk/social-erase.test.ts > erasing a contact > takes the comment or message with their address along, and nobody else's
+{"event":"execution_connected","account_id":"5d3befdd-c553-4f2f-8908-3bd245abbb13","provider":"instagram_service","connection_id":"ff0caa24-7e40-4755-b965-5a21522e1465"}
+
+stdout | lib/support-desk/social-erase.test.ts > erasing a contact > takes the comment or message with their address along, and nobody else's
+{"event":"contact_erased","account_id":"5d3befdd-c553-4f2f-8908-3bd245abbb13","contact_id":"31c53ce1-040a-42f5-a149-57a2f97b91af","conversations_erased":0,"email_tickets_erased":0,"recordings_erased":0,"recordings_pending":0}
+
+stdout | lib/support-desk/social-erase.test.ts > the rows behind it > go with the thread: no ticket and no answer is left without one
+{"event":"execution_connected","account_id":"b0d4376d-9155-48fa-837f-c492d2ed73ea","provider":"instagram_service","connection_id":"ce7ff1bc-99bb-4533-b913-acbdac8b9ec6"}
+
+stdout | lib/support-desk/social-erase.test.ts > the rows behind it > go with the thread: no ticket and no answer is left without one
+{"event":"ticket_erased","account_id":"b0d4376d-9155-48fa-837f-c492d2ed73ea","ticket_id":"3df7658b-9623-401d-906e-71d5973791cd"}
+
+ ✓ lib/support-desk/social-erase.test.ts (13 tests) 7296ms
+     ✓ with the service down it is erased here at once, and there when it answers again  6047ms
+ ✓ lib/chat/show-first.test.ts (68 tests) 251ms
+ ✓ components/profile/fill-table.test.ts (34 tests) 57ms
+ ✓ lib/connectors/meta-ads.test.ts (19 tests) 23ms
+ ✓ lib/content/own-posts.test.ts (12 tests) 419ms
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > one proposal per qualifying draft, naming item, platform and target, at 10:00 local
+{"event":"execution_connected","account_id":"defe3faa-929a-4301-8ff7-9d17a6a8bb2b","provider":"meta_publish","connection_id":"74122899-db26-437c-90ea-1b762feea5c9"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > approving without a time keeps the proposal's posting time; nothing is pre-bound to execute
+{"event":"execution_connected","account_id":"13e16cdb-ed08-431b-8bae-a2e8d670d794","provider":"meta_publish","connection_id":"07fb5c3c-882e-4862-bba0-db9599787243"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_connected","account_id":"142dc2bb-70b8-47a9-9530-3a5c5cdce7cf","provider":"meta_publish","connection_id":"3c1858ff-1a28-4554-99de-ce03319447a5"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_consent","account_id":"142dc2bb-70b8-47a9-9530-3a5c5cdce7cf","provider":"meta_publish","connection_id":"3c1858ff-1a28-4554-99de-ce03319447a5"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > a draft whose date has passed is not proposed
+{"event":"execution_connected","account_id":"aa6bec06-771c-4a93-bf9e-7807d6b50227","provider":"meta_publish","connection_id":"12554b74-5e5a-400c-80c6-7203528ed701"}
+
+ ✓ lib/content/publish.test.ts (10 tests) 379ms
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T08:48:47.669Z","event":"llm_call","workload":"research_search","account_id":"b01a7c87-2ec4-4970-9b83-bc424bc174eb","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.009337999999999999}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T08:48:47.673Z","event":"llm_call","workload":"research_extract","account_id":"b01a7c87-2ec4-4970-9b83-bc424bc174eb","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.000138}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > search, extraction and discovery each write an llm_calls row
+{"at":"2027-01-02T08:48:47.674Z","event":"llm_call","workload":"research_discovery","account_id":"b01a7c87-2ec4-4970-9b83-bc424bc174eb","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.027738}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-02T08:48:47.681Z","event":"llm_call","workload":"market_read","account_id":"f403dddb-1f14-4ad5-ab7b-0e42f073a210","model":"claude-haiku-5-5","duration_ms":3,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.036938}
+
+stdout | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"at":"2027-01-02T08:48:47.682Z","event":"llm_call","workload":"market_read","account_id":"f403dddb-1f14-4ad5-ab7b-0e42f073a210","model":"claude-haiku-5-5","duration_ms":0,"input_tokens":1000,"output_tokens":100,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cost_eur":0.018538}
+
+stderr | lib/research/metering.test.ts > every paid call is persisted with the real account id and its search fees > a look at what is moving writes its own row, a refused one too (TASKS-TEDI 160)
+{"event":"llm_refusal","account_id":"f403dddb-1f14-4ad5-ab7b-0e42f073a210","workload":"market_read","model":"claude-haiku-5-5","category":"unspecified"}
+
+ ✓ lib/research/metering.test.ts (10 tests) 576ms
+ ✓ lib/connectors/wanted.test.ts (17 tests) 72ms
+ ✓ lib/intake/in-words.db.test.ts (15 tests) 1746ms
+ ✓ components/signals/holiday-words.test.ts (18 tests) 67ms
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_plan","account_id":"b94689f9-6a11-4c45-b4cd-2ce3b1120532","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"push_sent","account_id":"b94689f9-6a11-4c45-b4cd-2ce3b1120532","subscription_id":"88991362-7b2b-4e67-b452-6a9e6c357c4e","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > reaches the phone in fixed words and the owner's inbox in the watch's own sentence
+{"event":"warning_alerts","account_id":"b94689f9-6a11-4c45-b4cd-2ce3b1120532","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_plan","account_id":"79c65bf6-2e71-4371-8969-80983c8c3616","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"push_sent","account_id":"79c65bf6-2e71-4371-8969-80983c8c3616","subscription_id":"0deff24f-4e3d-4f2f-8e21-bb8a718f909e","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > raises nothing twice for the same line
+{"event":"warning_alerts","account_id":"79c65bf6-2e71-4371-8969-80983c8c3616","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_plan","account_id":"ab32b58c-3061-403d-9953-d2eaf2fe62b4","act":"send","count":0,"dropped":0,"warnings":3,"warnings_settled":3}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"3 warnings worth knowing","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"push_sent","account_id":"ab32b58c-3061-403d-9953-d2eaf2fe62b4","subscription_id":"95a3a1ee-bd97-4f63-ac19-9b939de23783","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > tells three items of one run in one alert and one email
+{"event":"warning_alerts","account_id":"ab32b58c-3061-403d-9953-d2eaf2fe62b4","count":3,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_plan","account_id":"8f10828b-4182-4bf0-8b61-9f5663dfbac4","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Your cash could get tight in the weeks ahead","url":"/cash"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"push_sent","account_id":"8f10828b-4182-4bf0-8b61-9f5663dfbac4","subscription_id":"1df61e00-ce05-4c36-96ec-80fff81fe792","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > sends no email once the owner switched it off; the phone alert still goes
+{"event":"warning_alerts","account_id":"8f10828b-4182-4bf0-8b61-9f5663dfbac4","count":1,"kinds":["cash_warning"],"email":"off"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"push_plan","account_id":"a58f4bbf-c3d6-4f95-8c2d-a439743f7f62","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > says so, and claims nothing, when this server cannot send email
+{"event":"warning_alerts","account_id":"a58f4bbf-c3d6-4f95-8c2d-a439743f7f62","count":1,"kinds":["cash_warning"],"email":"not_configured"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"8b1c3d4d-fe76-46cb-9d10-2bd249f4ba10","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":0,"dropped":0,"warnings_settled":0}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"warning_alerts","account_id":"8b1c3d4d-fe76-46cb-9d10-2bd249f4ba10","count":1,"kinds":["stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_plan","account_id":"8b1c3d4d-fe76-46cb-9d10-2bd249f4ba10","act":"send","count":0,"dropped":0,"warnings":1,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"Something you sell could run out before its next delivery","url":"/stock"}
+
+stdout | lib/warnings/alerts.test.ts > a warning that looks ahead is told at once > waits through quiet hours on the phone, and the morning beat sends it
+{"event":"push_sent","account_id":"8b1c3d4d-fe76-46cb-9d10-2bd249f4ba10","subscription_id":"224365e2-0e76-43d9-b297-d4a491328120","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"push_plan","account_id":"270e3817-b31d-4744-a598-cad76a45c40e","act":"drop","why":"no_devices","dropped":0,"warnings_settled":2}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > a cash and a stock warning are built from their figures; the log keeps its English
+{"event":"warning_alerts","account_id":"270e3817-b31d-4744-a598-cad76a45c40e","count":2,"kinds":["cash_warning","stock_warning"],"email":"sent"}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"push_plan","account_id":"a6335022-d834-4322-a262-9c3dc43e1305","act":"drop","why":"no_devices","dropped":0,"warnings_settled":1}
+
+stdout | lib/warnings/alerts.test.ts > the email is in its owner's language > an older line with no figures goes out as it was stored
+{"event":"warning_alerts","account_id":"a6335022-d834-4322-a262-9c3dc43e1305","count":1,"kinds":["cash_warning"],"email":"sent"}
+
+ ✓ lib/warnings/alerts.test.ts (9 tests) 384ms
+ ✓ lib/assistant/reach.test.ts (20 tests) 18ms
+ ✓ lib/charts/told.test.ts (18 tests) 32ms
+ ✓ lib/push/webpush.test.ts (11 tests) 16ms
+ ✓ lib/i18n/page-words.test.ts (105 tests) 133ms
+ ✓ lib/graphs/goal.test.ts (12 tests) 942ms
+     ✓ is honest: of the goals given about 65%, about 65% are reached  784ms
+ ✓ lib/social-settings/rules.test.ts (30 tests) 19ms
+ ✓ components/connections/execution-section.test.ts (11 tests) 279ms
+ ✓ lib/proposals/typed-rules.test.ts (128 tests) 181ms
+stderr | lib/hours/findings.test.ts > P2-30 — the watch logs trading-hours findings when they move > logs once, stays quiet while unchanged, logs again when a weekday joins, and never on nothing measured
+{"event":"watch_hours_failed","profile_id":"d7150601-df8d-4199-8faf-0e6699b96f59","error_name":"Error","error_message":"boom"}
+
+ ✓ lib/hours/findings.test.ts (9 tests) 110ms
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > an RFC 8058 one-click POST unsubscribes at once, with a plain 200 and no cookie
+{"event":"campaign_unsubscribe","account_id":"0b7b9d3f-fa2f-4146-9ff3-d17b115e4be8","send_id":"ece8894e-4e2e-4a1f-b7bf-771b00aae29a","first":true}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > an RFC 8058 one-click POST unsubscribes at once, with a plain 200 and no cookie
+{"event":"campaign_unsubscribe","account_id":"0b7b9d3f-fa2f-4146-9ff3-d17b115e4be8","send_id":"ece8894e-4e2e-4a1f-b7bf-771b00aae29a","first":false}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > review #24: a multipart/form-data one-click also gets a plain 200, never the page's 303
+{"event":"campaign_unsubscribe","account_id":"15decf76-d320-4b59-897f-cad3f231ca00","send_id":"f9d9db9f-13f0-4684-94f0-ae3a1ab931f8","first":true}
+
+stdout | lib/unsubscribe/unsubscribe.test.ts > P4-15 — unsubscribe > the page's button POST unsubscribes and returns to the page, which says it's done
+{"event":"campaign_unsubscribe","account_id":"dfb24990-588d-4616-9e14-a8ed2ef1ec90","send_id":"b43bd2f5-aa90-4d5d-976b-34e233bc7940","first":true}
+
+ ✓ lib/unsubscribe/unsubscribe.test.ts (6 tests) 208ms
+stdout | lib/tiktok/read.test.ts > TikTok Ads — one page of the read, against the fake > fails the read when TikTok refuses the token (no rows written from a refusal)
+{"event":"tiktok_call_failed","account_id":null,"request":"advertiser_info","attempt":1,"kind":"auth","code":40105}
+
+ ✓ lib/tiktok/read.test.ts (12 tests) 12ms
+ ✓ lib/content/performance.test.ts (7 tests) 551ms
+ ✓ lib/anomaly/baseline.test.ts (16 tests) 12ms
+ ✓ components/connections/guide/ask.test.ts (14 tests) 59ms
+ ✓ lib/llm/verify-run.test.ts (5 tests) 77ms
+ ✓ lib/simulate/first.test.ts (14 tests) 56ms
+ ✓ lib/blindspots/checks.test.ts (9 tests) 170ms
+ ✓ lib/support-desk/words.test.ts (8 tests) 87ms
+ ✓ lib/auth/roles.test.ts (14 tests) 12ms
+ ✓ lib/stock/assess.test.ts (13 tests) 21ms
+ ✓ lib/pages/kit.test.ts (15 tests) 7ms
+ ✓ lib/solutions/think.test.ts (16 tests) 12ms
+ ✓ lib/execution/setup.test.ts (11 tests) 6ms
+ ✓ lib/graphs/hours.test.ts (13 tests) 107ms
+ ✓ lib/mode/service.test.ts (6 tests) 562ms
+     ✓ decideForProfile on a fresh profile is deferred, and no row is written  381ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 64ms
+ ✓ lib/core/money.test.ts (26 tests) 9ms
+ ✓ lib/support-desk/social-rules.test.ts (9 tests) 11ms
+ ✓ lib/ledger/reporting-eur.test.ts (5 tests) 214ms
+ ✓ lib/phone/twilio.test.ts (11 tests) 33ms
+ ✓ lib/assistant/wire.test.ts (12 tests) 12ms
+stderr | lib/ops/readiness-facts.test.ts > readReadinessFacts — what the database says > says when the posting run last ended, and what the posting service refused
+{"event":"posting_service_team_action","account_id":null,"trouble":"billing","request":null,"http_status":402,"code":"payment_required"}
+
+ ✓ lib/ops/readiness-facts.test.ts (7 tests) 107ms
+ ✓ lib/intake/area-selection.test.ts (8 tests) 770ms
+ ✓ components/patterns/patterns-view.test.ts (10 tests) 28ms
+ ❯ lib/clip-editor/export.test.ts (7 tests | 1 failed) 237ms
+     ✓ are told apart in the same way by the checks and by the export 96ms
+     × are waited for while they are being prepared, until the person leaves them out 18ms
+     ✓ leave the page when no file needs them 17ms
+     ✓ opens, with its colours as colours 16ms
+     ✓ is refused with an id that isn't one 17ms
+     ✓ puts nothing of its own into the page, wherever a value ends up 50ms
+     ✓ is refused when the project is full, and not dropped without a word 22ms
+ ✓ lib/graphs/track.test.ts (7 tests) 22ms
+ ✓ lib/solutions/rules.test.ts (15 tests) 7ms
+ ✓ components/watch/summary-card.test.ts (7 tests) 93ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 25ms
+ ✓ lib/warnings/news.test.ts (19 tests) 5ms
+ ✓ lib/connectors/sync-stream.test.ts (7 tests) 10ms
+ ✓ components/graphs/board.test.ts (10 tests) 13ms
+ ✓ lib/assistant/on-word.test.ts (11 tests) 69ms
+ ✓ lib/core/primitives.test.ts (19 tests) 7ms
+ ✓ scripts/lint-bank-lists.test.ts (16 tests) 667ms
+ ✓ lib/marketing/sample-diagnosis.test.ts (21 tests) 8ms
+ ✓ components/proposals/change-exact.test.ts (5 tests) 21ms
+ ✓ lib/intake/said-words.test.ts (8 tests) 11ms
+ ✓ lib/ideas/local.test.ts (7 tests) 6ms
+ ✓ components/site/words.test.ts (4 tests) 19ms
+ ✓ lib/voice/transcript.test.ts (13 tests) 5ms
+ ✓ components/home/money-model.test.ts (8 tests) 5ms
+ ✓ lib/trust/history-download.test.ts (4 tests) 10ms
+ ✓ lib/purchasing/order-download.test.ts (4 tests) 58ms
+ ✓ app/api/graphs/route.test.ts (4 tests) 13ms
+ ✓ components/team/words.test.ts (3 tests) 20ms
+stdout | app/api/cron/social-read/route.test.ts > the daily reading's address > with it, the run answers what it did
+{"event":"social_read_run","accounts":0,"read":0,"failed":0,"left":0}
+
+stdout | app/api/cron/social-read/route.test.ts > the daily reading's address > a run that came to its end leaves its mark for /ops; a failed one doesn't
+{"event":"social_read_run","accounts":0,"read":0,"failed":0,"left":0}
+
+ ✓ app/api/cron/social-read/route.test.ts (3 tests) 11ms
+ ✓ components/carts/carts-context.test.ts (2 tests) 3ms
+ ✓ lib/connectors/decimal.test.ts (5 tests) 4ms
+ ✓ lib/billing/report-gate.test.ts (2 tests) 114ms
+ ✓ components/watch/install.test.ts (4 tests) 4ms
+ ✓ lib/i18n/range.test.ts (4 tests) 3ms
+ ✓ lib/clips/tools.test.ts (1 test) 6ms
+ ✓ lib/home/home-start.test.ts (4 tests) 4ms
+ ✓ lib/assistant/own-words.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared, until the person leaves them out
+AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/
+
+- Expected:
+/^3\|.*being prepared.*\|true$/
+
++ Received:
+"4|undefined|true"
+
+ ❯ lib/clip-editor/export.test.ts:55:20
+     53|       return said.length + "|" + said[0] + "|" + (job.waits === null);
+     54|     })()`);
+     55|     expect(stages).toMatch(/^3\|.*being prepared.*\|true$/);
+       |                    ^
+     56|     await expect(
+     57|       stage.run<Promise<unknown>>(`expWaitFor({ ...${job}, stop: true …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 89 passed (90)
+      Tests  1 failed | 1707 passed (1708)
+   Start at  08:47:59
+   Duration  93.06s (transform 6.65s, setup 0ms, import 46.44s, tests 36.60s, environment 8ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared%2C until the person leaves them out,line=55,column=20::AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/%0A%0A- Expected:%0A/^3\|.*being prepared.*\|true$/%0A%0A+ Received:%0A"4|undefined|true"%0A%0A ❯ lib/clip-editor/export.test.ts:55:20%0A%0A

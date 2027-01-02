@@ -1,0 +1,53 @@
+80d0a3dea3dae18ada180236de598c6c85ff4b5f
+FAILED 2
+FAILED 5
+FAILED 7
+ok 1
+ok 10
+ok 3
+ok 4
+ok 6
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 2
+2435:{"event":"connector_sync","account_id":"0a12e9cc-a4c0-41ba-9161-f135495ce2bc","connection_id":"374ac831-df0c-4c7d-8863-07ce5a942ceb","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+2499:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2512:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2531: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here, goes on to the next one, and takes another try
+2532:TypeError: Cannot read properties of undefined (reading 'html')
+2545: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used
+2546:TypeError: Cannot read properties of undefined (reading 'html')
+2559: FAIL  lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+2560:AssertionError: expected 'storeFull' to be 'taken' // Object.is equality
+2576: Test Files  2 failed | 88 passed (90)
+2577:      Tests  3 failed | 1300 passed (1303)
+2582:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here%2C goes on to the next one%2C and takes another try,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/stage.ts:319:23%
+2584:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/stage.ts:319:23%0A ❯ lib/clip-edito
+2586:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/clips.db.test.ts,title=lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads%2C and stops new clips at 70%25 of either,line=492,column=37::AssertionError: expected 'storeFull' to be 'taken' // Object.is equality%0A%0AExpected: "taken"%0AReceived: "storeFull"%0A%0A ❯ lib/clips/clips.db
+=== 5
+601:{"event":"carts_read_failed","account_id":"8a31fc30-ae84-4dc2-99b7-900a3b25b961","connection_id":"7aec18bf-c044-460e-bf53-7c63a40bea44","message":"ProviderError: shopify: boom"}
+625:{"event":"carts_read_failed","account_id":"9c196758-1c58-4ee3-8f5a-79c62d6f763b","connection_id":"3813234e-da59-47a0-9b4d-7236bab89cf3","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+673:{"event":"carts_read_failed","account_id":"4599d7ee-75ab-46f1-a2a3-1f845a20ce74","connection_id":"315ba505-2925-4f2d-bd0d-bca48d08867d","message":"ProviderError: shopify: boom"}
+871:{"event":"connector_sync","account_id":"36a7dac0-6e71-4a74-99a6-f4daee4598a9","connection_id":"b4603ecd-a240-4f0a-b717-fa1baaaf1f75","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","der
+877:{"event":"stock_snapshot_failed","account_id":"4e259d6d-4d87-4cac-a364-c388e4c6b5db","connection_id":"1d7671a3-492a-4bf3-9c38-568a5aec718f","message":"ProviderError: shopify: boom"}
+911:{"event":"post_readback","account_id":"12111b99-62cb-4e2d-9a4a-90cc93bbf907","connection_id":"cfe62ea1-77ec-4695-a772-00b45d785848","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":11,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+1321: FAIL  lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared, until the person leaves them out
+1322:AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/
+1341: Test Files  1 failed | 89 passed (90)
+1342:      Tests  1 failed | 1707 passed (1708)
+1347:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared%2C until the person leaves them out,line=55,column=20::AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/%0A%0A- Expected:%0A/^3\|.*being prepared.*\|true
+=== 7
+958: FAIL  lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed, on the video and on the cards of a finished file
+959:AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'
+974: FAIL  lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library, and an example becomes a word once, when it is put in
+975:TypeError: Cannot read properties of undefined (reading 'html')
+988: FAIL  lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page, such as its words
+989:AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/
+3178: Test Files  1 failed | 89 passed (90)
+3179:      Tests  3 failed | 1158 passed (1161)
+3184:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed%2C on the video and on the cards of a finished file,line=112,column=40::AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'%0A%0AExpected: "UndoWordsSave"%0AReceived: "UndoWordsU
+3186:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library%2C and an example becomes a word once%2C when it is put in,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/s
+3188:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page%2C such as its words,line=145,column=22::AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/%0A%0A- Expected:%0A/\b(PAGE|WORDS|docu
