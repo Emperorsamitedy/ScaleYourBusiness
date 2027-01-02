@@ -76,41 +76,6 @@ export const NOTE_KEYS = [
   "note.serviceRefused",
 ] as const;
 
-/**
- * An answer to a comment or a message (lib/support-desk/social-rules): why it
- * can't be approved, why it waits, how it ended. Thrown and stored alike.
- */
-export const SOCIAL_KEYS = [
-  "social.answeredInApp",
-  "social.notDelivered",
-  "social.wroteAgain",
-  "social.cutOff",
-  "social.maybeAnswered",
-  "social.otherApp",
-  "social.gone",
-  "social.notThere",
-  "social.alreadyClosed",
-  "social.stopped",
-  "social.sendingOff",
-  "social.busy",
-  "social.team",
-  "social.held",
-  "social.hideNotDone",
-  "social.tiktokKeepsHidden",
-  "social.removeInApp",
-  "social.alreadyChanged",
-  "social.windowOver",
-  "social.tooMany",
-  "social.commentTooOld",
-  "social.notConnected",
-  "social.signInEnded",
-  "social.moreAccess",
-  "social.notTaken",
-  "social.tooLong",
-  "social.noContacts",
-  "social.noNames",
-] as const;
-
 /** A knowledge proposal's summary (lib/crm/knowledge, lib/crm/faq), stored on the proposal. */
 export const SUMMARY_KEYS = [
   "summary.facts",
@@ -128,15 +93,9 @@ function budget(name: string, value: string, _tr: Tr, locale: AppLocale): string
   return intlMoney(n, "EUR", Number.isInteger(n) ? 0 : 2, locale);
 }
 
-const errors = sayer(SUPPORT_WORDS, [
-  ...ERROR_KEYS,
-  ...DRAFT_KEYS,
-  ...SOCIAL_KEYS,
-  // An email's note too; an answer's refusal says it before anything is stored.
-  "note.textChanged",
-]);
+const errors = sayer(SUPPORT_WORDS, [...ERROR_KEYS, ...DRAFT_KEYS]);
 const drafts = sayer(SUPPORT_WORDS, DRAFT_KEYS, { format: budget });
-const notes = sayer(SUPPORT_WORDS, [...NOTE_KEYS, ...SOCIAL_KEYS]);
+const notes = sayer(SUPPORT_WORDS, NOTE_KEYS);
 const summaries = sayer(SUPPORT_WORDS, SUMMARY_KEYS);
 
 /** A refusal thrown in lib/ (error.message), in the reader's language; another module's as it came. */

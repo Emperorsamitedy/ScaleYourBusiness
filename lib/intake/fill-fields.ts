@@ -20,8 +20,7 @@ export const FILLABLE_INPUTS: ReadonlySet<string> = new Set([
  * filled on their own. A field with a value, or an "I don't know", is an
  * answer (rule 5), so it is left alone; one left out ("skipped") is still
  * missing, and the caller does not count it as recorded (TASKS-TEDI 46);
- * an offer's kind lives on its spine row, not in a field record, so it is asked
- * for only where that row was filed without knowing it (`kindOpen`). A cost is
+ * an offer's kind lives on its spine row, not in a field record. A cost is
  * an amount and how often, or a share of each sale: the one it has means
  * the other isn't missing. A share of 0 is no cost at all, so it stands in
  * for nothing (`zeroShare`): the amount is still wanted.
@@ -31,13 +30,12 @@ export function missingEntityFields<F extends { key: string; input: InputSpec }>
   fields: readonly F[],
   recordedKeys: ReadonlySet<string>,
   zeroShare = false,
-  kindOpen = false,
 ): F[] {
   return fields.filter(
     (f) =>
       !recordedKeys.has(f.key) &&
       FILLABLE_INPUTS.has(f.input.type) &&
-      !(schemaKey === "offer" && f.key === "kind" && !kindOpen) &&
+      !(schemaKey === "offer" && f.key === "kind") &&
       !givenAnotherWay(schemaKey, f.key, recordedKeys, zeroShare),
   );
 }

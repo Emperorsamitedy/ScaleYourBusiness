@@ -21,14 +21,13 @@ import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/ha
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
-import { type ChannelView, readChannels } from "./channel-kind";
 import { jobInTurn, marketingGoals, videoJob } from "./jobs";
 import { pieceLink, siteLink } from "./links";
 import { PROOF_KEY } from "./marketing-answers";
 import { offerEvidence, offerWhy } from "./offer-choice";
 import { loadOfferChoice } from "./offer-choice-load";
-import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
+import { enumCode, ownWordsIn } from "../core/enum-value";
 import { isOwnersAnswer } from "../core/source-ref";
 import { approvedPlan } from "../marketing/running";
 import type { PieceJob } from "../marketing/types";
@@ -48,19 +47,34 @@ export class ContentError extends Error {
   }
 }
 
-export type { ChannelView };
+export interface ChannelView {
+  channel_id: string;
+  type: string | null;
+  platform: string | null;
+  label: string;
+}
 
-/** The business's channels, each with what its own words say it is (./channel-kind). */
 export async function listChannels(profileId: string): Promise<ChannelView[]> {
   const spine = await db
     .select({ id: channels.id })
     .from(channels)
     .where(eq(channels.profile_id, profileId))
     .orderBy(channels.created_at);
-  return readChannels(
-    profileId,
-    spine.map((c) => c.id),
-  );
+  const views: ChannelView[] = [];
+  const own = (f: { value: unknown } | null) => ownWordsIn(f?.value);
+  for (const row of spine) {
+    const type = await readCurrentField<unknown>(profileId, `channels.${row.id}.type`);
+    const platform = await readCurrentField<unknown>(profileId, `channels.${row.id}.platform`);
+    const t = enumCode(type?.value);
+    const p = enumCode(platform?.value);
+    views.push({
+      channel_id: row.id,
+      type: t,
+      platform: p,
+      label: own(platform) ?? p ?? own(type) ?? t ?? "channel",
+    });
+  }
+  return views;
 }
 
 const VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "youtube", "facebook"]);
@@ -70,17 +84,12 @@ const PUBLISHABLE_VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "facebook"])
 /**
  * Pure: the channel a shot list's video is made for. One ScaleX can publish
  * to comes first, so the finished video can be offered for publishing; else
- * any video platform; else one whose own words name several of them, which is
- * filmed for and not published to until it is told apart; else null. Within
- * each, the profile's own order.
+ * any video platform; else null. Within each, the profile's own order.
  */
 export function videoChannelOf(views: readonly ChannelView[]): ChannelView | null {
   const video = views.filter((c) => c.platform !== null && VIDEO_PLATFORMS.has(c.platform));
   return (
-    video.find((c) => PUBLISHABLE_VIDEO_PLATFORMS.has(c.platform as string)) ??
-    video[0] ??
-    views.find((c) => c.several?.some((p) => VIDEO_PLATFORMS.has(p))) ??
-    null
+    video.find((c) => PUBLISHABLE_VIDEO_PLATFORMS.has(c.platform as string)) ?? video[0] ?? null
   );
 }
 
@@ -129,18 +138,6 @@ export type VideoAngle = "demo" | "trend_bridge";
 export function videoAngle(n: number): VideoAngle {
   return n % 2 === 0 ? "demo" : "trend_bridge";
 }
-
-/** Why nothing is planned, when the business's channel is in its own words and nothing on the list is near. */
-export const notPlannedOn = (label: string): string =>
-  `you wrote ${JSON.stringify(label)} as a channel, and I can't tell yet how to plan posts for it: say what it is closest to on the list, under that channel on your fact sheet`;
-
-/** What a channel in the owner's own words is planned like, in English: it goes into the stored proposal. */
-const PLANNED_LIKE: Readonly<Record<string, string>> = {
-  social_organic: "unpaid social media",
-  email: "email",
-  website: "your website",
-  direct_message: "direct messages",
-};
 
 /** Offsets from the Monday start: Mon/Wed/Fri first, then Tue/Thu/Sat/Sun. */
 const WEEK_SLOTS = [0, 2, 4, 1, 3, 5, 6];
@@ -317,10 +314,6 @@ export async function proposeContentPlan(
       422,
     );
   }
-  const unplaced = allChannels.find((c) => c.words !== undefined);
-  if (channelsKnown.length === 0 && unplaced) {
-    throw new ContentError(notPlannedOn(unplaced.label), 422);
-  }
   if (channelsKnown.length === 0) {
     throw new ContentError(
       "no plannable channels on the profile: the calendar only plans onto channels you already run",
@@ -471,7 +464,6 @@ export async function proposeContentPlan(
   const verdict = checkHardLimits(limits, "content_publishing");
   // P3-23c: what performed before, when enough has been measured per post.
   const performed = await performanceEvidence(profileId);
-  const byHand = await ownEvidence(profileId);
 
   const planScenario: ScenarioBlock = {
     assumptions: [
@@ -485,21 +477,8 @@ export async function proposeContentPlan(
             },
           ]
         : []),
-      ...plannable.flatMap((c) =>
-        c.near === undefined || c.type === null
-          ? []
-          : [
-              {
-                statement: `${JSON.stringify(c.near)} is planned like ${PLANNED_LIKE[c.type] ?? c.type}, the nearest to what you wrote: you can change that on your fact sheet`,
-                value: null,
-                source_field: `channels.${c.channel_id}.type`,
-                sensitivity: "medium" as const,
-              },
-            ],
-      ),
       ...(args.occasion ? [args.occasion.assumption] : []),
       ...(performed ? [evidenceAssumption(performed)] : []),
-      ...(byHand ? [evidenceAssumption(byHand)] : []),
       {
         statement: `${plannable.length} plannable channel(s) on the profile`,
         value: null,

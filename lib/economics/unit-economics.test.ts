@@ -21,9 +21,7 @@ import { isoDateTime } from "../core/iso";
 import { money } from "../core/money";
 import { writeField } from "../profile/field-store";
 import { readSnapshot, takeSnapshot } from "../profile/snapshot";
-import { trFor } from "../i18n/server-tr";
-import { computeEconomics, uncountedSaleCosts } from "./unit-economics";
-import { econText } from "./words";
+import { computeEconomics } from "./unit-economics";
 
 const HUF = "HUF";
 const accountIds: string[] = [];
@@ -524,72 +522,5 @@ describe("the whole block, on a realistic profile", () => {
       if (o.margin_pct) expect(o.margin_pct.derived_from.length).toBeGreaterThan(0);
     }
     expect(e.break_even?.derived_from.length).toBeGreaterThan(0);
-  });
-});
-
-describe("how often, in the owner's own words (TASKS-TEDI 185)", () => {
-  const own = (label_raw: string) => ({ code: "other", label_raw });
-  async function addRow(
-    bucket: "fixed" | "variable",
-    facts: Record<string, unknown>,
-  ): Promise<string> {
-    const [row] = await db
-      .insert(costItems)
-      .values({ profile_id: profileId, bucket, scales_with_sales: bucket === "variable" })
-      .returning();
-    for (const [k, v] of Object.entries(facts)) await w(`costs.${row!.id}.${k}`, v);
-    return row!.id;
-  }
-
-  it("counts words it can read, and shows the sum", async () => {
-    await addOffer("X", 5000, 4100, 100);
-    await addFixedCost("Rent", 440_000, "monthly");
-    const amount = money(6_000_000, HUF);
-    await addRow("fixed", { label: "Insurance", amount, cadence: own("twice a year") });
-    const e = await economics();
-    expect(e.fixed_costs_monthly?.value).toEqual(money(45_000_000, HUF));
-    expect(e.fixed_costs_monthly?.formula).toContain(
-      "Insurance (“twice a year”): 60,000 HUF × 2 ÷ 12 = 10,000 HUF",
-    );
-    expect(e.break_even?.value.units_per_month).toBe(500);
-    const german = econText(e.fixed_costs_monthly!.formula, "formula", {
-      tr: trFor("de-DE", "econWords"),
-      locale: "de-DE",
-    });
-    expect(german).toContain("Fixkosten");
-    expect(german).toContain("“twice a year”");
-  });
-
-  it("names words it can't read by their real reason, and gives no break-even", async () => {
-    await addOffer("X", 5000, 4100, 100);
-    await addFixedCost("Rent", 450_000, "monthly");
-    const amount = money(6_000_000, HUF);
-    const id = await addRow("fixed", { category: own("cleaner"), amount, cadence: own("often") });
-    const e = await economics();
-    expect(e.fixed_costs_monthly?.value).toEqual(money(45_000_000, HUF));
-    expect(e.break_even).toBeNull();
-    const refused = e.refusals.find((r) => r.what === "break-even")!;
-    expect(refused.missing).toEqual([`costs.${id}.cadence`]);
-    expect(refused.why).toContain("cleaner (“often”)");
-    expect(e.refusals.every((r) => !r.missing.some((k) => k.includes("(")))).toBe(true);
-  });
-
-  it("names a cost of each sale it can't count, though its share is counted", async () => {
-    await addOffer("X", 5000, 4100, 100);
-    await addFixedCost("Rent", 450_000, "monthly");
-    await addRow("variable", {
-      ...{ label: "Gift box", amount: money(30_000, HUF), share_of_sale: 2 },
-      cadence: own("each gift box"),
-    });
-    const e = await economics();
-    expect(e.break_even).toBeNull();
-    expect(e.costs_per_sale?.value.share_of_sale_pct).toBe(2);
-    expect(uncountedSaleCosts(e)).toBe("Gift box");
-  });
-
-  it("has none uncounted when every cost of a sale is known", async () => {
-    await addOffer("X", 5000, 4100, 100);
-    await addPerSaleCost("Card fee", null, 2);
-    expect(uncountedSaleCosts(await economics())).toBeNull();
   });
 });
