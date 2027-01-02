@@ -1,0 +1,188 @@
+
+> syb@0.15.0 db:migrate
+> drizzle-kit migrate
+
+No config path provided, using default 'drizzle.config.ts'
+Reading config file '/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/drizzle.config.ts'
+Using 'pg' driver for database querying
+[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[⡿] applying migrations...[2K[1G[⢿] applying migrations...[2K[1G[⣻] applying migrations...[2K[1G[⣽] applying migrations...[2K[1G[⣷] applying migrations...[2K[1G[⣯] applying migrations...[2K[1G[⣟] applying migrations...[2K[1G[✓] migrations applied successfully!vocabularies: {"vocabularies":61,"entries":471}
+bank: {"bank_version":"1.17.0","questions":172,"vocabularies":61,"entity_schemas":8,"overlays":["hu-HU"]}
+seed-demo · 2026-12-07 19:30 · intake: identity, presence and offers
+seed-demo · 2026-12-07 20:10 · intake: revenue, costs, customers, channels
+seed-demo · 2026-12-07 20:50 · intake: marketing, operations, tooling, legal, competition, goals
+seed-demo · 2026-12-11 08:15 · connect Shopify, Meta Ads and Google Analytics; first sync
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","kind":"backfill"}
+{"event":"stock_snapshot","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","observations":28,"untracked":1,"cost_unknown":0}
+{"event":"carts_read","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","shopper":"not_granted","stored":25,"hashed":0,"pruned":0,"consent":null}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","kind":"backfill","ok":true,"pages":13,"observations":11459,"duration_ms":3691,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused"]}
+seed-demo ·   shopify: 11459 observations, 2 facts
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"18e37e85-c624-4aff-b5f5-745fb8f722a2","provider":"meta_ads","kind":"backfill"}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"18e37e85-c624-4aff-b5f5-745fb8f722a2","provider":"meta_ads","kind":"backfill","ok":true,"pages":13,"observations":1903,"duration_ms":334,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:refused","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused","marketing.cost_per_purchase:written"]}
+seed-demo ·   meta_ads: 1903 observations, 2 facts
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"8cb986bb-3048-4bee-94a3-c965a30b2e26","provider":"ga4","kind":"backfill"}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"8cb986bb-3048-4bee-94a3-c965a30b2e26","provider":"ga4","kind":"backfill","ok":true,"pages":13,"observations":17627,"duration_ms":3929,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:refused","marketing.monthly_ad_spend:refused","presence.monthly_sessions:written"]}
+seed-demo ·   ga4: 17627 observations, 1 facts
+seed-demo · 2026-12-12 10:00 · diagnosis report (hand-written findings, computed economics)
+seed-demo ·   report: 5 findings, 4 recommendations
+seed-demo · 2026-12-13 21:05 · owner marks the mug price rise 'look into it'
+seed-demo · 2026-12-14 09:30 · mode decision: watching, then shortened to 4 weeks
+seed-demo ·   ruling: watching 8 weeks
+seed-demo · 2026-12-16 20:00 · goals made measurable
+seed-demo ·   goal revenue: baseline 7774950 (measured)
+seed-demo ·   goal orders: baseline 1140 (measured)
+seed-demo ·   goal sessions: baseline 63810 (measured)
+seed-demo · 2026-12-17 18:40 · support: approved answers published
+seed-demo · 2026-12-19 07:00 · weekly goal check
+seed-demo · 2026-12-21 07:00 · weekly snapshot and trading hours
+seed-demo · 2026-12-23 21:30 · owner corrects the gross margin
+seed-demo · 2026-12-24 12:15 · owner corrects the pour-over set's cost
+seed-demo · 2026-12-26 07:00 · weekly goal check
+seed-demo · 2026-12-28 07:00 · weekly snapshot and trading hours
+seed-demo · 2026-12-27 13:12 · support conversation: "Hi! Are the mugs dishwasher safe?…"
+{"event":"support_conversation_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"12e72da4-cf7c-43a3-b6f3-5e716e4f0cde"}
+seed-demo · 2026-12-29 10:41 · support conversation: "What time are you open on Sunday?…"
+{"event":"support_conversation_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"43f5e915-e40d-4548-ac41-e97a06248af4"}
+seed-demo · 2026-12-31 20:47 · support conversation: "Do you ship to Canada? How long would it…"
+{"event":"support_conversation_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"680c5897-89b3-4d22-a48e-b77fa832d056"}
+{"event":"support_ticket_opened","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"680c5897-89b3-4d22-a48e-b77fa832d056","ticket_id":"564a9390-ee94-4e10-ac96-b0391ddcdeec","reason":"no_answer"}
+seed-demo · 2027-01-01 08:20 · owner answers the Canada shipping question
+seed-demo · 2027-01-01 18:05 · support conversation: "My serving bowl arrived cracked (order 2…"
+{"event":"support_conversation_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"8fa5d651-8e34-4080-a9ec-58a6713ac555"}
+{"event":"support_ticket_opened","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","conversation_id":"8fa5d651-8e34-4080-a9ec-58a6713ac555","ticket_id":"37b08191-c3c2-4149-be2f-22655e3dbd23","reason":"customer_asked"}
+seed-demo · 2026-12-30 09:10 · owner sets a reply time of 24 hours
+seed-demo · 2026-12-31 13:33 · support email: a chipped plate (overdue)
+{"event":"support_inbound_filed","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","ticket_id":"20f2a135-e28f-4055-bd9a-c6f6dcc49bff","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+seed-demo · 2027-01-01 15:33 · support email: a wholesale enquiry (due soon)
+{"event":"support_inbound_filed","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","ticket_id":"08622adc-b882-487a-b1f1-a777dd59c175","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+seed-demo · 2027-01-02 09:33 · support email: a dishwasher question, drafted
+{"event":"support_inbound_filed","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","ticket_id":"1a95ec35-3fbf-402c-b272-1f7215c6c934","created":true,"contact":"created","sender_auth":"verified","truncated":false}
+{"event":"support_draft","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","ticket_id":"1a95ec35-3fbf-402c-b272-1f7215c6c934","grounded":true,"cost_eur":0}
+seed-demo · 2026-12-31 06:30 · website checked for what customers look for
+seed-demo · 2026-12-31 06:45 · website measured: speed, phones and the path to buying
+{"event":"site_audit","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","origin":"https://fernhill-ceramics.example","page_reads":8,"pagespeed_calls":8,"pagespeed_keyed":true,"findings":7}
+seed-demo ·   site audit: 7 measured findings, 4 clicks to checkout, 8 PageSpeed calls (fake)
+seed-demo · today · sync, customers, proposals and decisions
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","kind":"incremental"}
+{"event":"stock_snapshot","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","observations":28,"untracked":1,"cost_unknown":0}
+{"event":"carts_read","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","shopper":"not_granted","stored":67,"hashed":0,"pruned":0,"consent":null}
+{"event":"anomaly_detected","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","anomaly_id":"1a44e82e-3b9d-4d7b-9a85-60a9e7dd6c42","metric_key":"orders.daily","direction":"drop","deviation":-4.721,"rule":null}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"4cf20faf-bd87-402b-bbbf-41321bf061a3","provider":"shopify","kind":"incremental","ok":true,"pages":1,"observations":788,"duration_ms":432,"error":null,"derived":["revenue.monthly_revenue:written","revenue.order_count_monthly:written","marketing.monthly_ad_spend:refused","presence.monthly_sessions:refused","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period:written","offers.b2782b95-825c-4de0-86bc-fb3426e3ba8c.volume_period:written","offers.bc0ac52e-ff6b-45c4-9c5a-230ff782668e.volume_period:written","offers.84fc2177-b601-4423-ac02-048b9a53b8ed.volume_period:written","offers.1b4019de-5ca8-40cc-a696-c075d1e662ae.volume_period:written","offers.fa2ee171-0c40-45a8-a8ba-082312013f16.volume_period:written"]}
+seed-demo ·   shopify: 788 observations, 1 anomalies opened
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"18e37e85-c624-4aff-b5f5-745fb8f722a2","provider":"meta_ads","kind":"incremental"}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"18e37e85-c624-4aff-b5f5-745fb8f722a2","provider":"meta_ads","kind":"incremental","ok":true,"pages":1,"observations":176,"duration_ms":67,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:refused","marketing.monthly_ad_spend:written","presence.monthly_sessions:refused","marketing.cost_per_purchase:written"]}
+seed-demo ·   meta_ads: 176 observations, 0 anomalies opened
+{"event":"connector_sync_started","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"8cb986bb-3048-4bee-94a3-c965a30b2e26","provider":"ga4","kind":"incremental"}
+{"event":"connector_sync","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","connection_id":"8cb986bb-3048-4bee-94a3-c965a30b2e26","provider":"ga4","kind":"incremental","ok":true,"pages":1,"observations":1132,"duration_ms":328,"error":null,"derived":["revenue.monthly_revenue:refused","revenue.order_count_monthly:refused","marketing.monthly_ad_spend:refused","presence.monthly_sessions:written","channels.0a04196d-13ed-410b-b579-d18b6830f7d9.monthly_sessions:written","channels.d69d3a5c-0869-4703-8545-2f0ece86ef93.monthly_sessions:written","channels.77627b31-0643-48b7-809c-ce80584934dc.monthly_sessions:written","channels.241c4177-fd93-4f32-8ba7-109e18309666.monthly_sessions:written"]}
+seed-demo ·   ga4: 1132 observations, 0 anomalies opened
+seed-demo ·   carts: 67 abandoned checkouts read; 13 shoppers hashed by the seed (I-47b)
+{"event":"forecast_graded","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","forecast_id":"122de69a-df23-4806-bea0-a321d2c6f98f","kind":"stock_out","verdict":"above"}
+{"event":"forecast_graded","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","forecast_id":"f2dc6d3e-abd5-4b40-8f00-32598c35f143","kind":"stock_out","verdict":"cant_tell"}
+{"event":"forecast_graded","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","forecast_id":"bcf983dc-62b2-4965-9bbb-dfc7282ad445","kind":"season_week","verdict":"inside"}
+{"event":"forecast_graded","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","forecast_id":"8e086549-777d-4c95-95df-ca0220cca206","kind":"season_week","verdict":"above"}
+seed-demo ·   track record: 7 season weeks and 2 stock forecasts backdated to 2026-12-12; 4 graded, 0 waiting for their rows
+{"event":"forecasts_recorded_stock","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","written":1}
+{"event":"stock_warnings","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","warnings":1,"written":1}
+seed-demo ·   stock: 1 stock-out warning logged
+seed-demo · today · the owner states cash in the bank and her buffer
+seed-demo ·   cash €1200, buffer €6000: Money could get tight this week: at the cautious end the balance is about €4,221, under the €6,000 you want to keep. Why: a quiet week (last year the same week ran 0.7× your normal week).
+{"event":"contacts_imported","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","batch_id":"2c6cf9bc-1386-4fe5-8a49-1135ff9ef902","imported":32,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":true,"country_unreadable":0}
+{"event":"contacts_imported","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","batch_id":"cd33dae8-0960-47aa-8ee3-629a48b51641","imported":8,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders","spent"],"purchase_refreshed":0,"unreadable":0,"country_column":true,"country_unreadable":0}
+{"event":"deals_imported","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","batch_id":"b1699102-bfc3-4c5e-9a93-3aabebcb160a","imported":9,"contacts_created":9,"contacts_linked":0,"suppressed":0,"already_exists":0,"invalid":0,"unreadable":{"value":0,"stage":0,"dates":0}}
+seed-demo ·   pipeline: 9 trade deals imported, 2 added by hand
+{"event":"niche_read","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","requests":9,"ads":8}
+{"event":"creative_brief_written","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","profile_id":"ba22d7ec-47e7-40f2-897d-b457935f36b6","attempts":1,"hooks_dropped":0,"uses_market":false,"cost_eur":0}
+seed-demo ·   creative studio: 8 niche ads read from the fake Ad Library; one brief stored (1 attempt)
+seed-demo · 2026-10-24 10:00 · Emberworks: intake answers and the shop export
+{"event":"contacts_imported","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","batch_id":"b3deb99f-4b7c-4d86-9de0-573e6466dcea","imported":12,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+{"event":"contacts_imported","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","batch_id":"4e6ccb6c-6cad-4852-9c9c-8c921e601948","imported":10,"suppressed":0,"already_exists":0,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders"],"purchase_refreshed":0,"unreadable":0,"country_column":false,"country_unreadable":0}
+seed-demo · 2026-11-13 09:00 · Emberworks: the watch ended, instant mode
+seed-demo · 2026-12-27 09:30 · Emberworks: content calendar proposed, approved and drafted
+seed-demo ·   content: 7 items
+seed-demo · 2026-11-21 10:30 · Emberworks: win-back proposed, approved, drafted and sent
+{"event":"segment_proposals","profile_id":"d6444551-4b36-49f9-a3d7-18759b0820e0","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","created":2,"blocked":0,"skipped":[]}
+{"event":"execution_consent","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","provider":"email_campaign","connection_id":"176a68f7-3883-4cb8-aa03-8a304453ffa9"}
+{"event":"campaign_email_approved","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","proposal_id":"46aa2466-2cb7-444a-8b43-4b710841c315","draft_id":"b4a049ed-f8e8-4d87-8c0a-0b92e2a46b9e"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"00681d00-66fb-4dc3-a119-35c1f7973d9f","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"0ecc0a4d-cb77-4eb3-a90e-59b083fb4b7d","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"2ff9deb9-4f45-4f84-b629-332e3cd19a79","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"3b7ee113-b898-47c0-bc1c-296f71877c1e","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"42e70786-d467-4f6f-816e-f6e74923b38d","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"6276b179-b157-40ed-9f52-839ae802f1a3","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"6b5d9964-f299-4819-b81e-0dfbe196873a","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"772b0cc2-b77a-48eb-84e1-56eff2e5b5db","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"7dbd76ce-56cf-45de-a6a2-3def46592b9f","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"a9011c15-50ec-4292-b6bc-372a7843436a","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"b18da85e-1ad4-42ac-ab63-a07eeb63603a","outcome":"sent"}
+{"event":"campaign_send","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"send_id":"c163d0dd-2820-4816-a7b2-878f926851a2","outcome":"sent"}
+{"event":"execution_attempt","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","execution_id":"5dda6a3b-539e-41e6-8ddc-b7a67bf643e3","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+seed-demo ·   win-back sent to 12 (a fake email service, in process)
+seed-demo · 2026-11-22 08:00 · Emberworks: delivery reports and one unsubscribe
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"00681d00-66fb-4dc3-a119-35c1f7973d9f","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"0ecc0a4d-cb77-4eb3-a90e-59b083fb4b7d","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"2ff9deb9-4f45-4f84-b629-332e3cd19a79","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"3b7ee113-b898-47c0-bc1c-296f71877c1e","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"42e70786-d467-4f6f-816e-f6e74923b38d","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"6276b179-b157-40ed-9f52-839ae802f1a3","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"6b5d9964-f299-4819-b81e-0dfbe196873a","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"772b0cc2-b77a-48eb-84e1-56eff2e5b5db","type":"bounced","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"7dbd76ce-56cf-45de-a6a2-3def46592b9f","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"a9011c15-50ec-4292-b6bc-372a7843436a","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"b18da85e-1ad4-42ac-ab63-a07eeb63603a","type":"delivered","first":true}
+{"event":"campaign_event","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"c163d0dd-2820-4816-a7b2-878f926851a2","type":"delivered","first":true}
+{"event":"campaign_unsubscribe","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","send_id":"2ff9deb9-4f45-4f84-b629-332e3cd19a79","first":true}
+seed-demo · 2026-12-27 18:00 · Emberworks: the October shop export
+{"event":"contacts_imported","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","batch_id":"c4cc4f67-e22c-4271-9b85-012cb22e6790","imported":0,"suppressed":1,"already_exists":11,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders"],"purchase_refreshed":12,"unreadable":0,"country_column":false,"country_unreadable":0}
+{"event":"contacts_imported","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","batch_id":"4a1d0ada-a7f3-4e81-b177-a9cd0275d659","imported":0,"suppressed":0,"already_exists":10,"duplicate_in_batch":0,"invalid":0,"purchase_columns":["last_purchase","orders"],"purchase_refreshed":10,"unreadable":0,"country_column":false,"country_unreadable":0}
+{"event":"segment_proposals","profile_id":"d6444551-4b36-49f9-a3d7-18759b0820e0","account_id":"b21d8616-0d21-450f-8ee9-37e92682791e","created":1,"blocked":0,"skipped":[]}
+seed-demo ·   Emberworks carts: 18 read, 8 shoppers hashed; Remind 3 shoppers who left a cart this week and said yes to email
+seed-demo ·   Emberworks win-back readback: helped. 1 recipient unsubscribed or marked it as spam (1 unsubscribed, 0 complained) of 12 sent, 8.3%, backfired at 2% with at least 2 people, or any complaints at 0.3% or more; bought again since: 4 of 12 measured recipients (33.3%), against 1 of 10 past customers I couldn't email (10.0%): +23.3 points (helped at +5, backfired at −5); not randomised: the comparison group never said yes to email, so they differ in more than the email
+seed-demo · 2026-12-03 20:00 · Lumen Hair Studio: who they are and their weekly capacity
+seed-demo · 2027-01-02 11:32 · Lumen Hair Studio: the bookings export imported
+{"event":"anomaly_detected","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","connection_id":"41d36563-db20-480d-b2a0-3ff47fe90efe","anomaly_id":"799e7c1a-47d9-49c3-83dd-871d86080314","metric_key":"appointments_completed.daily","direction":"drop","deviation":-4.047,"rule":null}
+{"event":"bookings_imported","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","batch_id":"541cc2f6-772e-4b19-8e7e-9b9ed2c723b4","kind":"bookings","platform":"fresha","rows_read":1885,"added":1885,"updated":0,"unchanged":0,"skipped":{},"columns":["client_email","date","price","ref","service","staff","status","time"]}
+seed-demo ·   salon: 1885 rows read, 1885 appointments, measured 2026-09-04 to 2027-01-01
+seed-demo · 2027-01-02 11:33 · Lumen Hair Studio: a deposit rule proposed
+{"event":"review_phone_alert_waiting","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"afc90bca-3466-4d65-83b1-0b6e5587e78c"}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"afc90bca-3466-4d65-83b1-0b6e5587e78c","platform":"google","source":"email","read_by":"parser","stars":2,"worth_knowing":true,"alerted":true}
+{"event":"review_phone_alert_waiting","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"cda60809-0ea2-4cee-b1be-ae6d913a03d7"}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"cda60809-0ea2-4cee-b1be-ae6d913a03d7","platform":"fresha","source":"email","read_by":"parser","stars":3,"worth_knowing":true,"alerted":true}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"9f1a7aff-95ce-4b2c-baa4-68924e52ed19","platform":"google","source":"email","read_by":"parser","stars":5,"worth_knowing":false,"alerted":false}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"5939314e-e6af-4f1c-aee9-cd71a9032b3d","platform":"trustpilot","source":"email","read_by":"parser","stars":5,"worth_knowing":false,"alerted":false}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"46bab19d-2a5b-4029-80e4-fa0dd3b4a057","platform":"booksy","source":"email","read_by":"parser","stars":4,"worth_knowing":false,"alerted":false}
+{"event":"review_filed","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","profile_id":"e8e8c2ee-9314-4baa-bc5b-533d83edc63f","review_id":"cd1be0ac-91f2-4411-9cee-4178d5664241","platform":"google","source":"email","read_by":"parser","stars":5,"worth_knowing":false,"alerted":false}
+{"event":"review_reply_drafted","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","review_id":"afc90bca-3466-4d65-83b1-0b6e5587e78c","outcome":"drafted","cost_eur":0}
+seed-demo ·   salon: six reviews filed from forwarded notifications, one 2-star with a reply
+{"event":"push_plan","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","act":"send","count":4,"dropped":0}
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"4 things wait for your yes","url":"/proposals"}
+{"event":"push_sent","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","subscription_id":"d20066cf-8ca9-485f-9c45-3be87fc7d453","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+seed-demo · phone: a fake iPhone is on for demo@syb.test; 4 pending proposals; the fake push service recorded "4 things wait for your yes" → /proposals. No network was touched.
+seed-demo · done · account 5209278a-3751-48a4-8e5d-f204afe3ceea · profile ba22d7ec-47e7-40f2-897d-b457935f36b6 · report 90b841ab-8661-429c-89c6-50196ca62ac9 · last 28 days: 896 orders, €60,888 net, 20 refunded
+{"event":"team_invite_created","account_id":"610acc26-bd9a-4409-b389-3f27fb64293a","invite_id":"3a584c11-35ac-48d0-ac2e-09c7a47c30f8","role":"owner"}
+seed-demo · team: demo@syb.test joined as owner.
+{"event":"team_invite_created","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","invite_id":"32cb5214-7d23-45c2-9a04-761eb4077a16","role":"manager"}
+seed-demo · team: demo-manager@syb.test joined as manager.
+{"event":"team_invite_created","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","invite_id":"6fa139da-3687-490b-84d8-bbad122cf6f8","role":"viewer"}
+seed-demo · team: demo-viewer@syb.test joined as viewer.
+{"event":"team_invite_created","account_id":"5209278a-3751-48a4-8e5d-f204afe3ceea","invite_id":"f957ec87-364e-441e-8fdc-c175f0fe1ab3","role":"viewer"}
+seed-demo · team: an invite waits for demo-invited@syb.test.
+
+Sign in as demo@syb.test (one use, expires in 15 minutes):
+  http://app.localhost:3361/api/auth/redeem?token=gmZu6lZpyULMwar6KtR7ean3GfAr1rmkCSYLED_mCQ8
+Sign in as demo-outbound@syb.test: a campaign that went out, read back on /customers:
+  http://app.localhost:3361/api/auth/redeem?token=q_F7JZ2XPj8kkXm23t6NCTRFfEGihQEoPUdCaB35t6E
+Sign in as demo-salon@syb.test: a salon read from its bookings export, on /profile, /team and /reviews:
+  http://app.localhost:3361/api/auth/redeem?token=8vVgpLUZMsm1AANdQRIgfOwYrWeh0GCI3vO8z_Vup8E
+Sign in as demo-manager@syb.test — Fernhill's manager: approves and declines, can't connect accounts:
+  http://app.localhost:3361/api/auth/redeem?token=wcD2MpKa90PlrvqmW5qACADSW7UmZPFCI3fu2usZ3as
+Sign in as demo-viewer@syb.test — Fernhill's viewer: reads everything, presses stop, approves nothing:
+  http://app.localhost:3361/api/auth/redeem?token=RMgumWDw41anaQaAH7mKSOtLYXZTCZ_Gg4GREs6ax04
+A fresh link any time: npm run db:seed-demo -- --link
+keeps website
+drops "social_organic"
+drops "paid_ads"
+drops "physical_store"
+drops "email"
+drops "resellers"
+places [["instagram","social_organic",true,true],["website","website",false,false],["tiktok","social_organic",false,true]]
+plan 15f287d8-cb29-4bac-a054-155cc062f7da {"kind":"content_publishing","detail":{"items":[{"job":"build_trust","date":"2027-01-04","angle":"demo","brief":"A problem-and-demo video about Speckled Everyday Mug: the problem in the first 2 seconds, then Speckled Everyday Mug solving it, filmed for real, in the owner's voice.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"567a7a25-c3da-4ace-a06c-ca3277c2e24e","evidence":["account:instagram","marketing.platforms","goals.567a7a25-c3da-4ace-a06c-ca3277c2e24e.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:instagram","channel_label":"instagram"},{"job":"get_noticed","date":"2027-01-06","angle":"trend_bridge","brief":"A trend-bridge video about Speckled Everyday Mug: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into Speckled Everyday Mug, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"d46f667d-2b14-4e16-9818-b6dbf410989b","evidence":["account:instagram","marketing.platforms","goals.d46f667d-2b14-4e16-9818-b6dbf410989b.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:instagram","channel_label":"instagram"},{"job":"ask_for_the_sale","date":"2027-01-08","angle":"demo","brief":"A problem-and-demo video about Speckled Everyday Mug: the problem in the first 2 seconds, then Speckled Everyday Mug solving it, filmed for real, in the owner's voice.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"748ac6f6-0f21-427c-9de0-6bc24db9582b","evidence":["account:instagram","marketing.platforms","goals.748ac6f6-0f21-427c-9de0-6bc24db9582b.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:instagram","channel_label":"instagram"},{"job":"get_noticed","date":"2027-01-10","angle":"trend_bridge","brief":"A trend-bridge video about Speckled Everyday Mug: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into Speckled Everyday Mug, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"567a7a25-c3da-4ace-a06c-ca3277c2e24e","evidence":["account:instagram","marketing.platforms","goals.567a7a25-c3da-4ace-a06c-ca3277c2e24e.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:instagram","channel_label":"instagram"},{"job":"build_trust","date":"2027-01-04","brief":"A post that shows the proof the business has: \"Collectors who buy every seasonal glaze, and the reviews.\". Say it exactly as it stands. If it says there is none yet, show one real detail of the work instead, in the owner's voice.","focus":"Speckled Everyday Mug","format":"post","goal_id":"d46f667d-2b14-4e16-9818-b6dbf410989b","evidence":["channels.0a04196d-13ed-410b-b579-d18b6830f7d9.type","goals.d46f667d-2b14-4e16-9818-b6dbf410989b.statement","positioning.proof","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"0a04196d-13ed-410b-b579-d18b6830f7d9","channel_label":"website"},{"job":"build_trust","date":"2027-01-04","angle":"demo","brief":"A problem-and-demo video about Speckled Everyday Mug: the problem in the first 2 seconds, then Speckled Everyday Mug solving it, filmed for real, in the owner's voice.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"748ac6f6-0f21-427c-9de0-6bc24db9582b","evidence":["marketing.platforms","goals.748ac6f6-0f21-427c-9de0-6bc24db9582b.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:tiktok","channel_label":"tiktok"},{"job":"get_noticed","date":"2027-01-06","angle":"trend_bridge","brief":"A trend-bridge video about Speckled Everyday Mug: pick a format people already know that is rising now, and write a trend-bridge brief for it in the studio. It opens on the trend and turns into Speckled Everyday Mug, which answers what the trend sets up. Recreate the trend with your own or AI footage, never someone else's clip.","focus":"Speckled Everyday Mug","format":"short_video","goal_id":"567a7a25-c3da-4ace-a06c-ca3277c2e24e","evidence":["marketing.platforms","goals.567a7a25-c3da-4ace-a06c-ca3277c2e24e.statement","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.name","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.price","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.cost_to_deliver","offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"],"channel_id":"account:tiktok","channel_label":"tiktok"},{"job":"ask_for_the_sale","date":"2027-01-08","angle":"demo","brief":"A problem-and-demo video about Speckled Everyday Mug: the problem in the first 2 seconds, then Speckled Everyday Mug solving it, filmed for real, in the owner's voice.","focus":"Speckl
+case {"base_case":{"case":"base","formula":null,"statement":"Regular posts where you already post, at a pace you can keep.","profit_delta_monthly":null},"assumptions":[{"value":null,"statement":"Connected to ScaleX: Instagram","sensitivity":"high","source_field":"account:instagram"},{"value":null,"statement":"You said you post on: TikTok","sensitivity":"high","source_field":"marketing.platforms"},{"value":null,"statement":"You sell through: your website","sensitivity":"high","source_field":"channels.0a04196d-13ed-410b-b579-d18b6830f7d9.type"},{"value":null,"statement":"Speckled Everyday Mug earns the most each month: what is left of a sale after its cost, times how many you sell","sensitivity":"medium","source_field":"offers.843d0e76-bd8c-492b-b25d-cb1e21541b59.volume_period"}],"upside_case":{"case":"upside","formula":null,"statement":"Each post's own figures show which ones to make more of.","profit_delta_monthly":null},"downside_case":{"case":"downside","formula":null,"statement":"It costs the time you spend reading drafts. A draft you decline costs nothing more.","profit_delta_monthly":null},"breakeven_condition":"no spend: the cost is your time, and every draft waits for your yes"}
