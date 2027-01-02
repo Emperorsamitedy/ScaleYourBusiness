@@ -1,0 +1,30 @@
+  console Failed to load resource: the server responded with a status of 401 (Unauthorized)
+signed in ok 14.7s https://scalex.test/home
+  console The resource https://scalex.test/_next/static/chunks/3xyzk_vg082z3.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+  console [.WebGL-0x19cc00e1f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x19cc00e1f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x19cc00e1f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+  console [.WebGL-0x19cc00e1f400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+opens from the filming list ok 6.0s first opening: {"api":[2,2940],"editor files":[24,520402],"page":[1,7444],"other":[1,1464]}
+its headers ok 0.0s default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self' data: blob:; img-src 'self' data: blob: https://*.public.blob.vercel-storage.com; media-src 'self' data: blob: https://*.public.blob.vercel-storage.com; connect-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://vercel.com/api/blob/; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none' | camera=(self), microphone=(self), display-capture=(self), geolocation=(), payment=() | private, no-store | DENY | FILE | public, max-age=0 | W/"6e60-1a2d592f35c" | gzip
+(node:5296) Warning: Setting the NODE_TLS_REJECT_UNAUTHORIZED environment variable to '0' makes TLS connections and HTTPS requests insecure by disabling certificate verification.
+(Use `node --trace-warnings ...` to show where the warning was created)
+clips go up ok 9.9s {"browser uploads":3,"browser bytes in":11931028,"asked what landed":3,"server downloads":3,"server bytes out":11931028,"server uploads":8,"server bytes in":8488351,"deleted":3} counted [{"month":"2027-01","uploads":11,"bytes_out":"11931028"}]
+  sent 139390365 bytes
+a 4K clip in parts ok 27.5s [["big","ready",12,1080,1920,""],["song","ready",12,null,null,""],["photo","ready",0,1200,1200,""],["one","ready",6,1080,1920,""]] {"browser uploads":10,"browser bytes in":151321393,"asked what landed":4,"server downloads":4,"server bytes out":151321393,"server uploads":12,"server bytes in":51832501,"deleted":4,"browser downloads":1,"browser bytes out":15406} counted [{"month":"2027-01","uploads":22,"bytes_out":"151321393"}]
+a recording ok 8.2s 
+edit and save ok 4.7s saved version 3 length 4.9
+opened again ok 6.4s browser took {"editor files":[24,0],"page":[1,7444],"api":[2,15928],"store":[6,6046989],"other":[1,1464]}; from the store 6045513 bytes
+the sound worker and a blur ok 2.6s [object HTMLOutputElement]
+export ok 104.4s [["done","","The sound is packed as Opus, because this browser can't pack AAC. Some apps play such a file without sound",[["The kiln opens on Friday 9x16 1080x1920.mp4",2950890]]]]
+use in ScaleX ok 1.8s [[{"item_id":"fd7e96c3-bef4-477e-9401-a7fd20a1719e","href":"/content?item=fd7e96c3-bef4-477e-9401-a7fd20a1719e&focus=ct-open"},""]]
+  console The resource https://scalex.test/_next/static/chunks/3xyzk_vg082z3.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+the post ok 5.8s /content?item=fd7e96c3-bef4-477e-9401-a7fd20a1719e&focus=ct-open
+the daily round ok 0.1s without the key 404; 200 {"ran":0,"rendered":0,"waiting":0,"retrying":0,"failed":0,"left":0,"clips":{"released":0,"deleted":0,"read":0,"failed":0,"left":0}}
+what the store holds ok 0.0s {"tally":{"browser uploads":12,"browser bytes in":154569914,"asked what landed":6,"server downloads":6,"server bytes out":154569914,"server uploads":17,"server bytes in":55141010,"deleted":10,"browser downloads":12,"browser bytes out":57678661},"held":[["renders/*/*/full-~.jpg",26507,"image/jpeg"],["renders/*/*/small-~.jpg",26507,"image/jpeg"],["renders/*/*/poster-~.jpg",8436,"image/jpeg"],["renders/*/*/full-~.m4a",208585,"audio/mp4"],["renders/*/*/full-~.mp4",7459480,"video/mp4"],["renders/*/*/small-~.mp4",730552,"video/mp4"],["renders/*/*/strip-~.jpg",8951,"image/jpeg"],["renders/*/*/poster-~.jpg",19333,"image/jpeg"],["renders/*/*/full-~.mp4",38251277,"video/mp4"],["renders/*/*/small-~.mp4",5055512,"video/mp4"],["renders/*/*/strip-~.jpg",15406,"image/jpeg"],["renders/*/*/poster-~.jpg",21955,"image/jpeg"],["renders/*/*/~.mp4",2940239,"video/mp4"]]} counted [{"month":"2027-01","uploads":28,"bytes_out":"206402415"}] to go [{"n":6,"min":"2027-01-02T09:50:38.420Z"}]
+  console Failed to load resource: the server responded with a status of 503 (Service Unavailable)
+no store ok 10.6s ["none",false,[["one","Sending files isn't set up on this server yet.",null,null]],"","Saved"]
+the month is full ok 10.8s ["client",true,[],"ScaleX takes no new clips until the 1st of next month: this month's room for sending them is used up. What is here already works as before","Saved"]
+in Hungarian ok 4.7s {"api":[2,26862],"page":[1,184748],"editor files":[25,553861],"store":[2,24848],"other":[1,1464]}
+  console The resource https://scalex.test/_next/static/chunks/3xyzk_vg082z3.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.
+gone with the business's project ok 6.5s 200; still held [["renders/*/*/~.mp4",2940239,"video/mp4"]]; waiting to go 6, due 0

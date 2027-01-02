@@ -1,0 +1,10 @@
+▲ Next.js 16.4.5
+- Local:         http://localhost:3001
+- Network:       http://10.1.0.141:3001
+✓ Ready in 298ms
+✓ Running next.config.ts took 156ms
+▲ Next.js 16.4.5
+- Local:         http://localhost:3002
+- Network:       http://10.1.0.141:3002
+✓ Ready in 277ms
+✓ Running next.config.ts took 124ms
