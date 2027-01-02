@@ -1,0 +1,63 @@
+f9d8f4697583d8758649fbb94845dd1c0284c87b
+FAILED 2
+FAILED 5
+FAILED 6
+FAILED 7
+ok 1
+ok 10
+ok 3
+ok 4
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 2
+2428:{"event":"connector_sync","account_id":"4aa63def-8d5a-456c-8851-09201f6ba401","connection_id":"97780471-11cd-45ff-bb6a-7f3b6d640ced","provider":"fixture","kind":"backfill","ok":false,"pages":0,"observations":0,"duration_ms":2,"error":"ProviderError: fixture: upstream unavailable (deliberate)","derived":[]}
+2492:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2505:IntlError: MISSING_MESSAGE: Could not resolve `nav.item.alerts` in messages for locale `en`.
+2524: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here, goes on to the next one, and takes another try
+2525:TypeError: Cannot read properties of undefined (reading 'html')
+2538: FAIL  lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used
+2539:TypeError: Cannot read properties of undefined (reading 'html')
+2552: FAIL  lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads, and stops new clips at 70% of either
+2553:AssertionError: expected 'storeFull' to be 'taken' // Object.is equality
+2569: Test Files  2 failed | 88 passed (90)
+2570:      Tests  3 failed | 1300 passed (1303)
+2575:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says why a clip stays here%2C goes on to the next one%2C and takes another try,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/stage.ts:319:23%
+2577:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/store.test.ts > no room at ScaleX > says before files are picked that this month's room is used,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/stage.ts:319:23%0A ❯ lib/clip-edito
+2579:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clips/clips.db.test.ts,title=lib/clips/clips.db.test.ts > sending a file > counts the month's uploads and downloads%2C and stops new clips at 70%25 of either,line=492,column=37::AssertionError: expected 'storeFull' to be 'taken' // Object.is equality%0A%0AExpected: "taken"%0AReceived: "storeFull"%0A%0A ❯ lib/clips/clips.db
+=== 5
+601:{"event":"carts_read_failed","account_id":"4d86a1bb-12a8-4a95-98ea-54dcb61b4d36","connection_id":"a11cc490-c3ae-4c64-8678-5662e8824bb9","message":"ProviderError: shopify: boom"}
+625:{"event":"carts_read_failed","account_id":"a2539579-e1a8-47c0-a274-942efaec61d2","connection_id":"123ba8d3-dd22-49fc-bfd9-d10a886bdf5f","message":"TooManyCartsError: shopify: more than 2000 checkouts in 60 days, which one sync cannot read yet"}
+673:{"event":"carts_read_failed","account_id":"b6cf2f5b-7c4b-4cd5-b21d-ed1fe772a894","connection_id":"d8c3e055-705d-43bc-a0be-eb2d29219717","message":"ProviderError: shopify: boom"}
+877:{"event":"connector_sync","account_id":"5120343d-7f02-4cd6-945b-e13de12615e4","connection_id":"68a3ab89-c765-4329-945d-04c2674750bb","provider":"shopify","kind":"incremental","ok":false,"pages":0,"observations":0,"duration_ms":3,"error":"ConnectorError: shopify: the app may do more than ScaleX allows. In its Versions, remove write_products from Scopes, choose Release, then press Read now","der
+883:{"event":"stock_snapshot_failed","account_id":"be27eb34-1290-4db0-ae66-5d20d502f117","connection_id":"5300c3b5-e92a-4d6e-a780-90942b23312b","message":"ProviderError: shopify: boom"}
+917:{"event":"post_readback","account_id":"fc298127-a9f6-4db0-8100-49852d34959c","connection_id":"52da57f5-ac6c-4ce6-acd8-829aa0bec76a","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":13,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+1329: FAIL  lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared, until the person leaves them out
+1330:AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/
+1349: Test Files  1 failed | 89 passed (90)
+1350:      Tests  1 failed | 1707 passed (1708)
+1355:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > clips that aren't here > are waited for while they are being prepared%2C until the person leaves them out,line=55,column=20::AssertionError: expected '4|undefined|true' to match /^3\|.*being prepared.*\|true$/%0A%0A- Expected:%0A/^3\|.*being prepared.*\|true
+=== 6
+1444:IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+1472: FAIL  lib/nav/new-tab.test.ts > every screen > leads to its pages by links
+1473:AssertionError: expected { …(16) } to deeply equal { …(15) }
+1502: Test Files  1 failed | 89 passed (90)
+1503:      Tests  1 failed | 1254 passed | 1 skipped (1256)
+1508:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/nav/new-tab.test.ts,title=lib/nav/new-tab.test.ts > every screen > leads to its pages by links,line=215,column=19::AssertionError: expected { …(16) } to deeply equal { …(15) }%0A%0A- Expected%0A+ Received%0A%0A@@ -1,10 +1,11 @@%0A  {%0A    "components/auth/InviteActions.tsx": 1,%0A    "components/auth/Login.tsx": 2,%0A    
+=== 7
+1055: FAIL  lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed, on the video and on the cards of a finished file
+1056:AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'
+1071: FAIL  lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library, and an example becomes a word once, when it is put in
+1072:TypeError: Cannot read properties of undefined (reading 'html')
+1085: FAIL  lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page, such as its words
+1086:AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/
+3274: FAIL  lib/proposals/title-words.test.ts > the catalogue's English is what the code writes > no writer of proposals is left out
+3275:AssertionError: expected [ 'lib/clips/finish.ts', …(1) ] to deeply equal []
+3297: Test Files  2 failed | 88 passed (90)
+3298:      Tests  4 failed | 1155 passed (1159)
+3303:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > a person's own words > are drawn as they were typed%2C on the video and on the cards of a finished file,line=112,column=40::AssertionError: expected 'UndoWordsUndoWordsUndoWords' to contain 'UndoWordsSave'%0A%0AExpected: "UndoWordsSave"%0AReceived: "UndoWordsU
+3305:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/stage.ts,title=lib/clip-editor/words.test.ts > a person's own words > stay as they are in the library%2C and an example becomes a word once%2C when it is put in,line=319,column=23::TypeError: Cannot read properties of undefined (reading 'html')%0A ❯ evalmachine.<anonymous>:1:14%0A ❯ Object.run lib/clip-editor/s
+3307:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/words.test.ts,title=lib/clip-editor/words.test.ts > the sound worker > gets functions that need nothing of the page%2C such as its words,line=145,column=22::AssertionError: expected 'let sndWhite = null; const sndDrumKep…' not to match /\b(PAGE|WORDS|document|note)\b(?!:)/%0A%0A- Expected:%0A/\b(PAGE|WORDS|docu
+3309:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/proposals/title-words.test.ts,title=lib/proposals/title-words.test.ts > the catalogue's English is what the code writes > no writer of proposals is left out,line=534,column=55::AssertionError: expected [ 'lib/clips/finish.ts', …(1) ] to deeply equal []%0A%0A- Expected%0A+ Received%0A%0A- []%0A+ [%0A+   "lib/clips/finish.ts

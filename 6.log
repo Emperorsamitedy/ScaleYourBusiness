@@ -1,0 +1,577 @@
+ner's name, and never emailed after
+{"event":"purchase_order_proposed","account_id":"0fd1faf2-a947-4a6f-9bfc-b00b59e0acf9","profile_id":"04505bc5-4fd1-4f25-82c3-d28f0470513c","proposal_id":"41631b4a-2a8d-4eda-91ee-3533dc0369eb","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > for real: one POST to the email service, to the supplier as approved, replies to the approver — exactly once
+{"event":"purchase_order_proposed","account_id":"00ce2dc9-b10f-4fe7-9022-c6038dc19140","profile_id":"74d05e96-7d44-4188-a449-100db64d06ef","proposal_id":"fb919532-e70d-4102-92d2-112c4af88d1b","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > for real: one POST to the email service, to the supplier as approved, replies to the approver — exactly once
+{"event":"purchase_order_send","account_id":"00ce2dc9-b10f-4fe7-9022-c6038dc19140","execution_id":"6db1437e-a6ba-468c-afb6-2af1fd289c66","attempt":1,"proposal_id":"fb919532-e70d-4102-92d2-112c4af88d1b","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > for real: one POST to the email service, to the supplier as approved, replies to the approver — exactly once
+{"event":"execution_attempt","account_id":"00ce2dc9-b10f-4fe7-9022-c6038dc19140","execution_id":"6db1437e-a6ba-468c-afb6-2af1fd289c66","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a send nobody could confirm is never repeated
+{"event":"purchase_order_proposed","account_id":"02d09584-8feb-4ec7-99f4-6afb28fa0b3a","profile_id":"11fb2c10-2d81-482d-b596-ac5186c48734","proposal_id":"8f3351b6-9054-414c-9714-8fe07f663886","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a send nobody could confirm is never repeated
+{"event":"purchase_order_send","account_id":"02d09584-8feb-4ec7-99f4-6afb28fa0b3a","execution_id":"d37dfed1-a813-42e8-94eb-84c8263e2aea","attempt":1,"proposal_id":"8f3351b6-9054-414c-9714-8fe07f663886","outcome":"unknown","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a send nobody could confirm is never repeated
+{"event":"execution_attempt","account_id":"02d09584-8feb-4ec7-99f4-6afb28fa0b3a","execution_id":"d37dfed1-a813-42e8-94eb-84c8263e2aea","attempt":1,"ok":false,"error":"The email service didn't confirm whether this order went out. It may have reached Midland Clay, so ScaleX won't send it again: download it and check with them.","usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a refusal by the email service sent nothing, and the order can go again
+{"event":"purchase_order_proposed","account_id":"538245d9-1c5f-45e8-8531-f6fc11fbe118","profile_id":"6d382c28-a589-42d6-b20b-f8ae11161f98","proposal_id":"65e2eb9a-3a36-45f0-9d63-333fd5743991","lines":1,"blocked":false}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a refusal by the email service sent nothing, and the order can go again
+{"event":"purchase_order_send","account_id":"538245d9-1c5f-45e8-8531-f6fc11fbe118","execution_id":"8cf0cf0d-e925-43be-b48d-0c541a61cf12","attempt":1,"proposal_id":"65e2eb9a-3a36-45f0-9d63-333fd5743991","outcome":"refused","op":"send_purchase_order","status":422}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a refusal by the email service sent nothing, and the order can go again
+{"event":"execution_attempt","account_id":"538245d9-1c5f-45e8-8531-f6fc11fbe118","execution_id":"8cf0cf0d-e925-43be-b48d-0c541a61cf12","attempt":1,"ok":false,"error":"The email service refused the order (it answered 422). Nothing went out; you can send it again once that is fixed.","usage_pct":null,"requests":0}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a refusal by the email service sent nothing, and the order can go again
+{"event":"purchase_order_send","account_id":"538245d9-1c5f-45e8-8531-f6fc11fbe118","execution_id":"8cf0cf0d-e925-43be-b48d-0c541a61cf12","attempt":1,"proposal_id":"65e2eb9a-3a36-45f0-9d63-333fd5743991","outcome":"sent","op":"send_purchase_order","workload":"purchase_order_email","cost_eur":0.0004}
+
+stdout | lib/purchasing/purchase-order.test.ts > P6-04 approved, the engine runs it > a refusal by the email service sent nothing, and the order can go again
+{"event":"execution_attempt","account_id":"538245d9-1c5f-45e8-8531-f6fc11fbe118","execution_id":"8cf0cf0d-e925-43be-b48d-0c541a61cf12","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+ ✓ lib/purchasing/purchase-order.test.ts (21 tests) 2833ms
+ ✓ lib/chat/chat.test.ts (38 tests) 2196ms
+     ✓ an ask gets a grounded answer, both turns land on the thread with intents  335ms
+ ✓ components/connections/rows.test.ts (55 tests) 53ms
+ ✓ lib/intake/leftover/service.test.ts (22 tests) 3232ms
+     ✓ keeps what it found when a yes opens more questions, and checks nothing new till few are open  302ms
+ ✓ lib/execution/providers/shopify-write.test.ts (30 tests) 99ms
+ ✓ lib/economics/unit-economics.test.ts (36 tests) 1367ms
+ ✓ components/connections/guide/walk.test.ts (41 tests) 190ms
+ ✓ components/chat/lex-show-model.test.ts (46 tests) 72ms
+ ✓ lib/research/social-check.test.ts (18 tests) 423ms
+ ✓ lib/profile/kind-readers.test.ts (23 tests) 974ms
+stdout | lib/payments/store.test.ts > draftPaymentProposal — a payment is a proposal first (rule 12) > records a pending proposal and its payment in one go; the proposal holds the IBAN masked only
+{"event":"payment_drafted","account_id":"9aeceaf4-b04c-47c7-99bd-204621a4884d","profile_id":"20f89193-ec78-4da6-8520-bc560e1ce513","payment_id":"ce4f6950-2e4d-4251-b678-2f1517a362ac","proposal_id":"4c265b19-9801-4374-97fa-b6bc7241cb3b","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > draftPaymentProposal — a payment is a proposal first (rule 12) > links to the business's own supplier or fixed cost, never another's; a supplier lends its name
+{"event":"payment_drafted","account_id":"a09f398c-2eaa-4e1b-9caf-933feb4fffa8","profile_id":"cd47e18e-353a-40af-9078-50d1fd751759","payment_id":"d03fc512-4efc-48ad-8bbe-f5cbb578a62c","proposal_id":"f58bb725-21c7-46ab-a746-373baa404f78","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > draftPaymentProposal — a payment is a proposal first (rule 12) > links to the business's own supplier or fixed cost, never another's; a supplier lends its name
+{"event":"payment_drafted","account_id":"a09f398c-2eaa-4e1b-9caf-933feb4fffa8","profile_id":"cd47e18e-353a-40af-9078-50d1fd751759","payment_id":"4f4ad1b6-dfdc-4860-bb95-9730bdea552c","proposal_id":"3f3ab895-299c-4c09-b47e-a08465b50816","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > draftPaymentProposal — a payment is a proposal first (rule 12) > links to the business's own supplier or fixed cost, never another's; a supplier lends its name
+{"event":"payment_drafted","account_id":"a09f398c-2eaa-4e1b-9caf-933feb4fffa8","profile_id":"cd47e18e-353a-40af-9078-50d1fd751759","payment_id":"f9fc7e2e-b1b7-4368-a2f6-531e476e442c","proposal_id":"019ff2b3-5a28-45a5-8663-9d7d28f4e43f","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > a pending, declined or paid payment is never read for a file; an approved one is
+{"event":"payment_drafted","account_id":"431d1130-9009-47b0-8d73-71d77ad18f99","profile_id":"0b34602b-0a9c-4370-afbf-967e18ce8ee9","payment_id":"fa0c41da-3241-423b-9ec5-e79f57809de4","proposal_id":"79b3916b-9f59-4fa0-81cc-341b446ad232","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > a pending, declined or paid payment is never read for a file; an approved one is
+{"event":"payment_drafted","account_id":"431d1130-9009-47b0-8d73-71d77ad18f99","profile_id":"0b34602b-0a9c-4370-afbf-967e18ce8ee9","payment_id":"0200f281-5a4f-475e-a153-aefd6c73caf6","proposal_id":"f04bffa2-d87f-4375-923f-5ad103f5a323","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > a pending, declined or paid payment is never read for a file; an approved one is
+{"event":"payment_drafted","account_id":"431d1130-9009-47b0-8d73-71d77ad18f99","profile_id":"0b34602b-0a9c-4370-afbf-967e18ce8ee9","payment_id":"9edaa9e3-aabd-461c-900a-86b47bc190a8","proposal_id":"0157006b-da1f-4290-a1b0-74b4df9150f1","status":"pending","iban":"NL•• •••• 4300","amount_minor":12345,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > a pending, declined or paid payment is never read for a file; an approved one is
+{"event":"payment_drafted","account_id":"431d1130-9009-47b0-8d73-71d77ad18f99","profile_id":"0b34602b-0a9c-4370-afbf-967e18ce8ee9","payment_id":"bb4347d5-90e2-4b33-ad64-02da3f06600b","proposal_id":"7f7196bc-000d-4fa9-b24a-bce8e09e330a","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > 'paid in my bank' is the owner's statement: executed, logged as the owner's, out of the ready list, once only
+{"event":"payment_drafted","account_id":"34f2d8b5-ff36-40d3-a8ba-16841768513b","profile_id":"c0b84afe-7ab6-4316-b521-e8cd76f7ef23","payment_id":"0a5b2c6c-0b74-4da2-ba6f-6b83e24ebd83","proposal_id":"76334a7a-3f1a-4861-aea3-dd50b2240c6c","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > ready for your bank — only approved payments ever reach a file > 'paid in my bank' is the owner's statement: executed, logged as the owner's, out of the ready list, once only
+{"event":"payment_marked_paid","account_id":"34f2d8b5-ff36-40d3-a8ba-16841768513b","profile_id":"c0b84afe-7ab6-4316-b521-e8cd76f7ef23","payment_id":"0a5b2c6c-0b74-4da2-ba6f-6b83e24ebd83"}
+
+stdout | lib/payments/store.test.ts > the paying side — a stated fact, superseded never overwritten (rules 2, 3) > states, supersedes, keeps the old one, and refuses a bad IBAN
+{"event":"payer_stated","account_id":"a3ebec89-e7d2-4bb5-be40-eebda5d22111","profile_id":"f4e9b9ee-91d7-4808-990f-fb1838bacd55","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/store.test.ts > the paying side — a stated fact, superseded never overwritten (rules 2, 3) > states, supersedes, keeps the old one, and refuses a bad IBAN
+{"event":"payer_stated","account_id":"a3ebec89-e7d2-4bb5-be40-eebda5d22111","profile_id":"f4e9b9ee-91d7-4808-990f-fb1838bacd55","iban":"BE•• •••• 7034"}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_drafted","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","payment_id":"c3895269-60fd-4b4c-b62e-25fa237530ec","proposal_id":"f641ba71-3713-40ad-abc0-ad62f88aa1b1","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_drafted","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","payment_id":"4a46dcf7-f916-44ea-9912-f11f86570851","proposal_id":"6a5470d1-54de-41af-9d06-6adeff8d9c36","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_drafted","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","payment_id":"73129f5c-99d6-4119-81ed-a4f896e6b112","proposal_id":"e729650c-8833-42b6-ab2e-8fe73c72dde7","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_details_erased","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","by":"supplier","count":2}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_details_erased","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","by":"payment","count":1}
+
+stdout | lib/payments/store.test.ts > erasure (rule 22) — the payee's bank details go, the record stays > by supplier: name, IBAN and BIC are nulled everywhere; the proposal's words lose the name; the log keeps no detail
+{"event":"payment_details_erased","account_id":"7b89feba-76c8-4622-b217-91533c91ea45","profile_id":"1c78d128-be54-40e1-b58d-dae8e5cbd2e2","by":"payment","count":0}
+
+ ✓ lib/payments/store.test.ts (8 tests) 311ms
+ ✓ lib/cash/model.test.ts (28 tests) 55ms
+stdout | lib/content/edit.test.ts > P3-18 — the cutting room > cuts, crops to vertical, captions, and burns the disclosure into metadata
+{"event":"content_render","account_id":"test-account","aspect":"vertical","segments":2,"duration_ms":2050,"bytes":600239,"captioned":true,"scored":false}
+
+stdout | lib/content/edit.test.ts > P3-18 — the cutting room > D110: burns the line into the top third, clear of the platform's buttons
+{"event":"content_render","account_id":"test-account","aspect":"vertical","segments":1,"duration_ms":230,"bytes":36719,"captioned":true,"scored":false}
+
+stdout | lib/content/edit.test.ts > P3-18 — the cutting room > D110: keeps eight long Hungarian words in the top third
+{"event":"content_render","account_id":"test-account","aspect":"vertical","segments":1,"duration_ms":266,"bytes":47483,"captioned":true,"scored":false}
+
+stdout | lib/content/edit.test.ts > P3-18 — the cutting room > square crop frames 1080×1080
+{"event":"content_render","account_id":"test-account","aspect":"square","segments":1,"duration_ms":231,"bytes":429800,"captioned":false,"scored":false}
+
+stdout | lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > android: no place, device, date, owner or chapter in the cut, only our label
+{"event":"content_render","account_id":"test-account","aspect":"square","segments":1,"duration_ms":118,"bytes":152797,"captioned":true,"scored":false}
+
+stdout | lib/content/edit.test.ts > Files from outside: nothing private leaves with the video > iphone: no place, device, date, owner or chapter in the cut, only our label
+{"event":"content_render","account_id":"test-account","aspect":"square","segments":1,"duration_ms":115,"bytes":152797,"captioned":true,"scored":false}
+
+ ✓ lib/content/edit.test.ts (15 tests | 1 skipped) 3765ms
+     ✓ cuts, crops to vertical, captions, and burns the disclosure into metadata  2172ms
+     ✓ D110: burns the line into the top third, clear of the platform's buttons  310ms
+     ✓ D110: keeps eight long Hungarian words in the top third  356ms
+ ✓ lib/llm/language.test.ts (16 tests) 107ms
+ ✓ lib/compliance/gate.test.ts (24 tests) 112ms
+ ✓ lib/profile/open-questions.test.ts (14 tests) 1335ms
+     ✓ agree with the interview's own closing count once it has nothing left to ask  488ms
+ ✓ lib/connectors/standing.test.ts (25 tests) 58ms
+stderr | lib/push/flush.test.ts > queueing in createProposal > a failed enqueue never fails the transaction it sits in
+{"event":"push_enqueue_failed","profile_id":"81b57344-2773-4a18-a746-ba2f052804bd","proposal_id":"not-a-uuid","error_name":"Error","error_message":"invalid input syntax for type uuid: \"not-a-uuid\"","error_code":"22P02"}
+
+stdout | lib/push/flush.test.ts > the flush > sends one alert for a run's proposals, to every device, in a few words
+{"event":"push_plan","account_id":"ace64d7c-2912-44b2-8e63-f612c8f81c5c","act":"send","count":3,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > sends one alert for a run's proposals, to every device, in a few words
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"3 things wait for your yes","url":"/proposals"}
+
+stdout | lib/push/flush.test.ts > the flush > sends one alert for a run's proposals, to every device, in a few words
+{"event":"push_sent","account_id":"ace64d7c-2912-44b2-8e63-f612c8f81c5c","subscription_id":"4b85d549-70a9-4171-9746-7cf273fe4ebc","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"3 things wait for your yes","url":"/proposals"}
+
+stdout | lib/push/flush.test.ts > the flush > sends one alert for a run's proposals, to every device, in a few words
+{"event":"push_sent","account_id":"ace64d7c-2912-44b2-8e63-f612c8f81c5c","subscription_id":"aa4e7b26-122c-4360-b44c-3788abfa98a4","device_label":"Android","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > a single proposal's alert opens its card and carries none of its own words
+{"event":"push_plan","account_id":"c961267b-409c-478d-89d4-3681958d444a","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > a single proposal's alert opens its card and carries none of its own words
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/f36108a5-f48e-453e-ac4c-04d968281037"}
+
+stdout | lib/push/flush.test.ts > the flush > a single proposal's alert opens its card and carries none of its own words
+{"event":"push_sent","account_id":"c961267b-409c-478d-89d4-3681958d444a","subscription_id":"8a04a4c9-ae6a-4d1b-ab3a-e3535c666c97","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_plan","account_id":"0775a8f9-2855-4ee2-af76-ecc33915e250","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_plan","account_id":"0775a8f9-2855-4ee2-af76-ecc33915e250","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/013844c1-89dc-41e5-99ef-6a6f8b799538"}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_sent","account_id":"0775a8f9-2855-4ee2-af76-ecc33915e250","subscription_id":"336b2cd0-5ffa-4c2a-9c4d-7e141d6c7adf","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_plan","account_id":"828d53ac-b933-4190-8a18-09a8451aabb0","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/6d7814be-f7cc-46ec-b149-a1821d6a939c"}
+
+stdout | lib/push/flush.test.ts > the flush > holds through quiet hours and sends at 08:00 on the morning beat
+{"event":"push_sent","account_id":"828d53ac-b933-4190-8a18-09a8451aabb0","subscription_id":"484184b8-d59e-488b-adfd-e46961f5d2a0","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > sends at most one alert a day; the second waits for the next morning
+{"event":"push_plan","account_id":"fec6af88-9c11-4bf9-965f-e8ff1531dc18","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > sends at most one alert a day; the second waits for the next morning
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/02ba1fac-ab28-46c4-a290-b856f85c2789"}
+
+stdout | lib/push/flush.test.ts > the flush > sends at most one alert a day; the second waits for the next morning
+{"event":"push_sent","account_id":"fec6af88-9c11-4bf9-965f-e8ff1531dc18","subscription_id":"d1a707db-95f3-4e60-b24a-ece2f7b81fde","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > sends at most one alert a day; the second waits for the next morning
+{"event":"push_plan","account_id":"fec6af88-9c11-4bf9-965f-e8ff1531dc18","act":"hold","why":"daily_cap","until":"2026-11-11T07:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > sends nothing while the emergency stop is on, and drops what was queued
+{"event":"push_plan","account_id":"c49e4ec3-911d-4b7a-a43e-514c604b054f","act":"drop","why":"halted","dropped":1}
+
+stdout | lib/push/flush.test.ts > the flush > drops a proposal decided before its alert went
+{"event":"push_plan","account_id":"c78f542f-4bc3-4408-9835-a8c3d2252203","act":"drop","why":"nothing_waiting","dropped":1}
+
+stdout | lib/push/flush.test.ts > the flush > a 410 deletes that subscription; a failure is kept and not retried
+{"event":"push_plan","account_id":"24a28d30-9871-47d7-b95c-4ffab0666a7e","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > a 410 deletes that subscription; a failure is kept and not retried
+{"event":"push_subscription_gone","account_id":"24a28d30-9871-47d7-b95c-4ffab0666a7e","subscription_id":"1c85beef-81ce-4c7a-9630-c986a6e9a1f1","device_label":"iPhone","purpose":"proposals","service":"fake","status":410}
+
+stderr | lib/push/flush.test.ts > the flush > a 410 deletes that subscription; a failure is kept and not retried
+{"event":"push_failed","account_id":"24a28d30-9871-47d7-b95c-4ffab0666a7e","subscription_id":"9c91a5e7-bf8e-4a78-8aa6-725bd3f3a33b","device_label":"Android","purpose":"proposals","service":"fake","status":503,"why":"the push service answered 503"}
+
+stdout | lib/push/flush.test.ts > the flush > a 410 deletes that subscription; a failure is kept and not retried
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/41a020be-4ee7-4d87-9de9-51078ba5491b"}
+
+stdout | lib/push/flush.test.ts > the flush > a 410 deletes that subscription; a failure is kept and not retried
+{"event":"push_sent","account_id":"24a28d30-9871-47d7-b95c-4ffab0666a7e","subscription_id":"86b38387-e5a5-407c-a29c-5bf015f6661e","device_label":"Mac","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > the flush > two flushes racing for one account send once
+{"event":"push_plan","account_id":"3c1680e2-e344-4c50-bdc3-e3d5fd553cda","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > the flush > two flushes racing for one account send once
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/4e85c8e5-ad81-4336-8e65-5e44bcc02cfb"}
+
+stdout | lib/push/flush.test.ts > the flush > two flushes racing for one account send once
+{"event":"push_sent","account_id":"3c1680e2-e344-4c50-bdc3-e3d5fd553cda","subscription_id":"96bee39a-05af-4636-a261-ef23e4e3127a","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_plan","account_id":"cd0c55fa-b111-41f5-be9f-f7e807703e87","act":"hold","why":"quiet_hours","until":"2026-11-11T05:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_plan","account_id":"fec6af88-9c11-4bf9-965f-e8ff1531dc18","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_plan","account_id":"cd0c55fa-b111-41f5-be9f-f7e807703e87","act":"hold","why":"quiet_hours","until":"2026-11-11T05:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_plan","account_id":"fec6af88-9c11-4bf9-965f-e8ff1531dc18","act":"hold","why":"quiet_hours","until":"2026-11-11T07:00:00.000Z","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_plan","account_id":"cd0c55fa-b111-41f5-be9f-f7e807703e87","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/673425fd-b37a-44ed-9842-667b7ac6876a"}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > holds until the set hour, and the hourly beat sends it then and not before
+{"event":"push_sent","account_id":"cd0c55fa-b111-41f5-be9f-f7e807703e87","subscription_id":"3722a60f-3a66-4ff9-b31a-90aa8494c86c","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > with none, an evening alert goes at once
+{"event":"push_plan","account_id":"048ff3e8-2553-4e6f-ae3c-f916d6b0f4dd","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > with none, an evening alert goes at once
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/ef343e4b-0fb0-44af-a481-2dfb0fba2b04"}
+
+stdout | lib/push/flush.test.ts > quiet hours a business set (TASKS-TEDI 80) > with none, an evening alert goes at once
+{"event":"push_sent","account_id":"048ff3e8-2553-4e6f-ae3c-f916d6b0f4dd","subscription_id":"a860fc34-237b-4dad-9411-c452f73ebd23","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > a test alongside the real thing > a test doesn't use the day's one alert
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"A test from ScaleX. Alerts will reach this device.","url":"/proposals"}
+
+stdout | lib/push/flush.test.ts > a test alongside the real thing > a test doesn't use the day's one alert
+{"event":"push_sent","account_id":"90a94be2-893a-4259-82fa-b38e675c04c4","subscription_id":"17106ad2-d704-426a-9afc-ab4df2bf8f3b","device_label":"iPhone","purpose":"test","service":"fake","status":201}
+
+stdout | lib/push/flush.test.ts > a test alongside the real thing > a test doesn't use the day's one alert
+{"event":"push_plan","account_id":"90a94be2-893a-4259-82fa-b38e675c04c4","act":"send","count":1,"dropped":0}
+
+stdout | lib/push/flush.test.ts > a test alongside the real thing > a test doesn't use the day's one alert
+{"event":"push_fake_sent","endpoint_host":"push.syb.invalid","title":"ScaleX","body":"1 thing waits for your yes: a price change","url":"/proposals/c3bfbf15-fe6b-41d3-8e5e-bd6201236c67"}
+
+stdout | lib/push/flush.test.ts > a test alongside the real thing > a test doesn't use the day's one alert
+{"event":"push_sent","account_id":"90a94be2-893a-4259-82fa-b38e675c04c4","subscription_id":"17106ad2-d704-426a-9afc-ab4df2bf8f3b","device_label":"iPhone","purpose":"proposals","service":"fake","status":201}
+
+ ✓ lib/push/flush.test.ts (20 tests) 492ms
+ ✓ lib/research/social-profiles.test.ts (17 tests) 15ms
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payer_stated","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payment_drafted","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","payment_id":"9d0f2aa3-999d-4a5b-a963-3ccefc4ecf30","proposal_id":"86b3c180-8d74-47ce-a411-7189e160b991","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payment_drafted","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","payment_id":"6977dea0-d9da-47be-82a1-c00fed001f77","proposal_id":"71014f23-141b-4b2f-b0dc-c92767909d50","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payments_export","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","export_id":"2bf774e1-9342-4cca-9e85-bd2079d25dc2","format":"sepa","msg_id":"ScaleX20261109100000B8AA8386","count":2,"ctrl_sum_minor":12200,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payment_drafted","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","payment_id":"1ca60070-3631-492b-b808-e5058ef18c6d","proposal_id":"ea85b547-0b74-4ba4-85df-a654abea5bab","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > a second new file of either format refuses what the first took, and takes only what is new
+{"event":"payments_export","account_id":"2f3f4701-71a1-40c3-a66d-32aa94196767","profile_id":"98689bb5-81b7-4b89-9ee4-55b29d2e5fcc","export_id":"6683f939-6b39-4d2c-9b2b-fcf0c71ec5ea","format":"sepa","msg_id":"ScaleX2026111009300046A54FED","count":1,"ctrl_sum_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the steps take every ready payment in no file, any currency; the SEPA file then has none left
+{"event":"payer_stated","account_id":"bdefd5f4-539e-4d48-95fb-20a61eea7072","profile_id":"d7d3f54a-69c5-4e52-bd1e-ddbc548a521f","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the steps take every ready payment in no file, any currency; the SEPA file then has none left
+{"event":"payment_drafted","account_id":"bdefd5f4-539e-4d48-95fb-20a61eea7072","profile_id":"d7d3f54a-69c5-4e52-bd1e-ddbc548a521f","payment_id":"3772463f-4024-4a6f-9b95-228adb286858","proposal_id":"8649bd0d-fb38-4bd5-999b-7bfae998f137","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the steps take every ready payment in no file, any currency; the SEPA file then has none left
+{"event":"payment_drafted","account_id":"bdefd5f4-539e-4d48-95fb-20a61eea7072","profile_id":"d7d3f54a-69c5-4e52-bd1e-ddbc548a521f","payment_id":"18d3b596-56f0-4a6c-9544-85b933026aff","proposal_id":"c08a1e03-fdc5-4a4f-9cdf-34f2f58342ec","status":"pending","iban":"NL•• •••• 4300","amount_minor":120000,"currency":"HUF"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the steps take every ready payment in no file, any currency; the SEPA file then has none left
+{"event":"payments_export","account_id":"bdefd5f4-539e-4d48-95fb-20a61eea7072","profile_id":"d7d3f54a-69c5-4e52-bd1e-ddbc548a521f","export_id":"2f2937f1-65f5-410f-8a72-b20ec7b255e7","format":"steps","msg_id":"ScaleX202611091000004BCEE9F0","count":2}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > two downloads at the same moment: one file gets the payments, the other is refused
+{"event":"payer_stated","account_id":"2a9bf9ad-565e-4294-8b3d-12d97df6a1b0","profile_id":"076a63a3-15c0-469d-b8eb-ba3ffa09532c","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > two downloads at the same moment: one file gets the payments, the other is refused
+{"event":"payment_drafted","account_id":"2a9bf9ad-565e-4294-8b3d-12d97df6a1b0","profile_id":"076a63a3-15c0-469d-b8eb-ba3ffa09532c","payment_id":"a5e80986-d92c-4c7a-ad2b-92342c8d52ec","proposal_id":"db26b548-8c5e-4ea4-a568-eac80258252c","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > two downloads at the same moment: one file gets the payments, the other is refused
+{"event":"payment_drafted","account_id":"2a9bf9ad-565e-4294-8b3d-12d97df6a1b0","profile_id":"076a63a3-15c0-469d-b8eb-ba3ffa09532c","payment_id":"bcb142be-484e-4367-99c9-33b7641142d5","proposal_id":"d421ccac-2582-4c4b-aa10-94efa457abcb","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > two downloads at the same moment: one file gets the payments, the other is refused
+{"event":"payments_export","account_id":"2a9bf9ad-565e-4294-8b3d-12d97df6a1b0","profile_id":"076a63a3-15c0-469d-b8eb-ba3ffa09532c","export_id":"df623034-9c82-400e-a2ed-258901dde915","format":"sepa","msg_id":"ScaleX2026110910000061465ED8","count":2,"ctrl_sum_minor":12200,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the database itself refuses a payment in a second file
+{"event":"payer_stated","account_id":"f969ba56-8351-467e-be22-a170c781e5ff","profile_id":"81ba0818-67f8-463f-8cb5-31d0cd7fef1d","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the database itself refuses a payment in a second file
+{"event":"payment_drafted","account_id":"f969ba56-8351-467e-be22-a170c781e5ff","profile_id":"81ba0818-67f8-463f-8cb5-31d0cd7fef1d","payment_id":"4fb693b9-d02a-4d0d-a632-8e9b8112c55a","proposal_id":"8fa641fd-4f68-4f26-9909-9f3466f41f01","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > the database itself refuses a payment in a second file
+{"event":"payments_export","account_id":"f969ba56-8351-467e-be22-a170c781e5ff","profile_id":"81ba0818-67f8-463f-8cb5-31d0cd7fef1d","export_id":"8057e990-d34b-488f-ae20-c7a74415c80d","format":"sepa","msg_id":"ScaleX2026110910000058269B27","count":1,"ctrl_sum_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > refuses when nothing is ready, and SEPA without euros between SEPA banks
+{"event":"payer_stated","account_id":"149ff0cb-ff4f-4740-b9ad-5c61fca07de2","profile_id":"055baac2-c588-423c-a944-9fe12abd82b0","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > a payment is never in two new files > refuses when nothing is ready, and SEPA without euros between SEPA banks
+{"event":"payment_drafted","account_id":"149ff0cb-ff4f-4740-b9ad-5c61fca07de2","profile_id":"055baac2-c588-423c-a944-9fe12abd82b0","payment_id":"6c23833a-d540-46fe-ae1e-bc9092702741","proposal_id":"93d1f011-288b-4f82-94b8-86b4b8d49567","status":"pending","iban":"NL•• •••• 4300","amount_minor":5000,"currency":"USD"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payer_stated","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payment_drafted","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","payment_id":"aef6496d-51c6-4f58-8105-548c8eb8f6d4","proposal_id":"4a9692a7-0f59-421a-8f41-f7fa15f05a73","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payment_drafted","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","payment_id":"c2c6bb7e-dd83-4439-bf68-201b4fc2cff1","proposal_id":"a998431f-487a-49f9-a6dd-f51216954a6e","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payments_export","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","export_id":"be51ee01-7de6-40e8-88c2-99a977ad9db0","format":"sepa","msg_id":"ScaleX20261109100000E9F7D80C","count":2,"ctrl_sum_minor":12200,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payer_stated","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","iban":"NL•• •••• 4300"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payment_marked_paid","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","payment_id":"aef6496d-51c6-4f58-8105-548c8eb8f6d4"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payments_export_again","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","export_id":"be51ee01-7de6-40e8-88c2-99a977ad9db0","format":"sepa","msg_id":"ScaleX20261109100000E9F7D80C","count":2,"same_bytes":true}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > is byte for byte the first download, even after the pay-from details change and a payment is marked paid
+{"event":"payments_export_again","account_id":"a4010b09-b369-4f74-b370-6f2fbd7941aa","profile_id":"c8174df5-eb3b-4ba6-8bbc-eb8f702623e0","export_id":"be51ee01-7de6-40e8-88c2-99a977ad9db0","format":"sepa","msg_id":"ScaleX20261109100000E9F7D80C","count":2,"same_bytes":true}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > a copy of the steps says first that it is a copy, then is the same text
+{"event":"payer_stated","account_id":"a9559c09-cbf5-42cc-8174-5197ac579af2","profile_id":"7abb2564-357c-4c7b-bea3-a0d099bad4b0","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > a copy of the steps says first that it is a copy, then is the same text
+{"event":"payment_drafted","account_id":"a9559c09-cbf5-42cc-8174-5197ac579af2","profile_id":"7abb2564-357c-4c7b-bea3-a0d099bad4b0","payment_id":"ed1ca078-9206-47b1-b63d-6a36c60e1df9","proposal_id":"6a36038b-4220-4802-8dee-a60b064e0c0d","status":"pending","iban":"NL•• •••• 4300","amount_minor":9900,"currency":"GBP"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > a copy of the steps says first that it is a copy, then is the same text
+{"event":"payments_export","account_id":"a9559c09-cbf5-42cc-8174-5197ac579af2","profile_id":"7abb2564-357c-4c7b-bea3-a0d099bad4b0","export_id":"6a8e41e8-9af9-417e-a735-c829985a961c","format":"steps","msg_id":"ScaleX20261109100000F46CD778","count":1}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > a copy of the steps says first that it is a copy, then is the same text
+{"event":"payments_export_again","account_id":"a9559c09-cbf5-42cc-8174-5197ac579af2","profile_id":"7abb2564-357c-4c7b-bea3-a0d099bad4b0","export_id":"6a8e41e8-9af9-417e-a735-c829985a961c","format":"steps","msg_id":"ScaleX20261109100000F46CD778","count":1,"same_bytes":true}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > refuses a file whose payment was erased, and another business's file
+{"event":"payer_stated","account_id":"bfaabde7-5d87-47c2-952c-2f8584c234c7","profile_id":"a0a89a4e-17f3-4688-abb0-73b97c43bd72","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > refuses a file whose payment was erased, and another business's file
+{"event":"payment_drafted","account_id":"bfaabde7-5d87-47c2-952c-2f8584c234c7","profile_id":"a0a89a4e-17f3-4688-abb0-73b97c43bd72","payment_id":"964a7c1c-4eea-492d-b521-ab31023662a7","proposal_id":"f1c53073-947e-48c5-a663-2f5e13b0ffc3","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > refuses a file whose payment was erased, and another business's file
+{"event":"payments_export","account_id":"bfaabde7-5d87-47c2-952c-2f8584c234c7","profile_id":"a0a89a4e-17f3-4688-abb0-73b97c43bd72","export_id":"541287aa-b2de-4a63-98ff-d153d2a0b5e6","format":"sepa","msg_id":"ScaleX202611091000002567026E","count":1,"ctrl_sum_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > refuses a file whose payment was erased, and another business's file
+{"event":"payer_stated","account_id":"678941eb-ab90-4d22-a256-72855739a84e","profile_id":"d61bfe9f-67e5-4e43-8b9b-c55de470c27f","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > download again: the same file, the same MsgId > refuses a file whose payment was erased, and another business's file
+{"event":"payment_details_erased","account_id":"bfaabde7-5d87-47c2-952c-2f8584c234c7","profile_id":"a0a89a4e-17f3-4688-abb0-73b97c43bd72","by":"payment","count":1}
+
+stdout | lib/payments/exports.test.ts > what the screen reads > each payment names its file; the files list says who, how many and how many paid
+{"event":"payer_stated","account_id":"b1e6c901-de83-4ea2-9894-e6c4895ab2c3","profile_id":"299ed4ae-41ef-44e3-8eda-fb106af7e591","iban":"DE•• •••• 3000"}
+
+stdout | lib/payments/exports.test.ts > what the screen reads > each payment names its file; the files list says who, how many and how many paid
+{"event":"payment_drafted","account_id":"b1e6c901-de83-4ea2-9894-e6c4895ab2c3","profile_id":"299ed4ae-41ef-44e3-8eda-fb106af7e591","payment_id":"17cb299a-715b-424b-89bf-d6741bb75e10","proposal_id":"91a82ee0-aa1b-412a-b5ec-5f4aee10d137","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > what the screen reads > each payment names its file; the files list says who, how many and how many paid
+{"event":"payment_drafted","account_id":"b1e6c901-de83-4ea2-9894-e6c4895ab2c3","profile_id":"299ed4ae-41ef-44e3-8eda-fb106af7e591","payment_id":"47548a84-e8a9-45fd-a9f0-da8f7714f361","proposal_id":"ead31d4d-6a37-4e73-b762-76672ae2071e","status":"pending","iban":"NL•• •••• 4300","amount_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > what the screen reads > each payment names its file; the files list says who, how many and how many paid
+{"event":"payments_export","account_id":"b1e6c901-de83-4ea2-9894-e6c4895ab2c3","profile_id":"299ed4ae-41ef-44e3-8eda-fb106af7e591","export_id":"e919d9f8-6b3b-42e8-8c7d-44fd138231a1","format":"sepa","msg_id":"ScaleX202611091000005B9FA65F","count":1,"ctrl_sum_minor":6100,"currency":"EUR"}
+
+stdout | lib/payments/exports.test.ts > what the screen reads > each payment names its file; the files list says who, how many and how many paid
+{"event":"payment_marked_paid","account_id":"b1e6c901-de83-4ea2-9894-e6c4895ab2c3","profile_id":"299ed4ae-41ef-44e3-8eda-fb106af7e591","payment_id":"17cb299a-715b-424b-89bf-d6741bb75e10"}
+
+ ✓ lib/payments/exports.test.ts (9 tests) 382ms
+ ✓ lib/crm/knowledge.test.ts (8 tests) 545ms
+stderr | lib/auth/service.test.ts > a sign-in link asks before it signs in > an attacker's cross-site form can't sign a victim in, and the link survives
+{"event":"redeem_cross_site_refused"}
+
+stderr | lib/auth/service.test.ts > a sign-in link asks before it signs in > an attacker's cross-site form can't sign a victim in, and the link survives
+{"event":"redeem_cross_site_refused"}
+
+stderr | lib/auth/service.test.ts > a sign-in link asks before it signs in > an attacker's cross-site form can't sign a victim in, and the link survives
+{"event":"redeem_cross_site_refused"}
+
+ ✓ lib/auth/service.test.ts (18 tests) 289ms
+ ✓ lib/carts/measure.test.ts (17 tests) 26ms
+ ✓ lib/own-pages/rules.test.ts (54 tests) 37ms
+ ✓ lib/i18n/locales.test.ts (17 tests) 55ms
+ ✓ lib/connectors/contract.test.ts (16 tests) 25ms
+stdout | lib/auth/switch.test.ts > one email on several businesses > switches to the other business only for the exact same email, and logs it with ids
+{"event":"account_switched","account_id":"e6186a72-edfd-4e7b-b2fc-d31f9f8a83a2","from":"1dc19526-5a6a-4659-bd75-3f3ea9cc8da6"}
+
+stdout | lib/auth/switch.test.ts > one email on several businesses > a switch keeps this phone's alerts for the business left; signing out then ends them
+{"event":"account_switched","account_id":"ab3448de-8fcb-4668-a0fc-7ac20a12958d","from":"8495f2d4-5cc4-427b-b216-dcaed440616d"}
+
+stdout | lib/auth/switch.test.ts > one email on several businesses > adds another business: a new account, its profile, an owner row for the same email
+{"event":"business_added","account_id":"e5d0c9ab-9ee1-4218-9be1-aa0dee65a620"}
+
+ ✓ lib/auth/switch.test.ts (8 tests) 157ms
+ ❯ lib/nav/new-tab.test.ts (12 tests | 1 failed) 771ms
+     ✓ is the plain left click 1ms
+     ✓ is never the middle or right button, or a click with a key held 0ms
+     ✓ is read back as it was written, whatever is in it 0ms
+     ✓ names nothing when the address doesn't 0ms
+     ✓ is an ordinary link to the page 5ms
+     ✓ opens here on a plain click 1ms
+     ✓ leaves every other click to the browser 0ms
+     ✓ finds a link that swallows a modified click, written in place or by name 8ms
+     ✓ finds a button that opens a thing with a page of its own 1ms
+     ✓ counts what moves the page, and not a comparison or a comment 4ms
+     × leads to its pages by links 243ms
+     ✓ leaves a middle or modified click to the browser  505ms
+ ✓ lib/intake/left-out.db.test.ts (10 tests) 1578ms
+     ✓ is Getting started's own, so the two cannot disagree  770ms
+ ✓ components/simulate/view.test.ts (16 tests) 45ms
+ ✓ lib/assistant/guide.test.ts (19 tests) 13ms
+ ✓ lib/connectors/show-lex.test.ts (17 tests) 128ms
+ ✓ lib/profile/fill-rows.db.test.ts (8 tests) 651ms
+ ✓ lib/bookings/measures.test.ts (13 tests) 23ms
+ ✓ components/graphs/drawn.test.ts (12 tests) 149ms
+ ✓ lib/pages/fence.test.ts (18 tests) 8ms
+ ✓ lib/intake/own-things.test.ts (15 tests) 16ms
+ ✓ lib/research/ad-rules.test.ts (15 tests) 14ms
+ ✓ components/site/outside.test.ts (11 tests) 103ms
+ ✓ components/marketing/words.test.ts (8 tests) 27ms
+ ✓ lib/google-ads/read.test.ts (5 tests) 13ms
+ ✓ lib/assistant/confirm-atomic.test.ts (3 tests) 223ms
+ ✓ lib/market/buyers.test.ts (8 tests) 164ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 168ms
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"4b280e3e-fa6b-4de6-9664-64c4316c2adc","provider":"email_campaign","connection_id":"8c9284f6-40ef-4c26-be20-82f937dccb3b"}
+
+stdout | lib/execution/email-consent.test.ts > P4-15 — consentToCampaignEmail > the typed phrase grants it: no secret, exact scopes, the sender, and a consent row over what was shown
+{"event":"execution_consent","account_id":"4b280e3e-fa6b-4de6-9664-64c4316c2adc","provider":"email_campaign","connection_id":"6ca96faf-2b65-4b4d-a23d-7697723407fb"}
+
+ ✓ lib/execution/email-consent.test.ts (5 tests) 105ms
+ ✓ lib/social-settings/read.test.ts (9 tests) 7ms
+ ✓ lib/reviews/alert.test.ts (3 tests) 105ms
+ ✓ lib/simulate/words.test.ts (4 tests) 37ms
+ ✓ lib/content/claims.test.ts (3 tests) 111ms
+ ✓ lib/mode/decide.test.ts (19 tests) 5ms
+ ✓ app/api/payments/route.test.ts (18 tests) 21ms
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_connected","account_id":"e7b56b4a-67f7-4901-9098-41b778627310","provider":"meta_publish","connection_id":"0bdfe1ef-89bc-4f24-ae08-c785a65bca30"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > the typed phrase connects and records the consent: owner-actored, ref the connection, hash over what was shown
+{"event":"execution_consent","account_id":"e7b56b4a-67f7-4901-9098-41b778627310","provider":"meta_publish","connection_id":"0bdfe1ef-89bc-4f24-ae08-c785a65bca30"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_connected","account_id":"16c7472c-b920-49ba-a275-eddfa140f641","provider":"meta_publish","connection_id":"2719832c-9d09-4fba-ac39-7233c557ec00"}
+
+stdout | lib/execution/consent.test.ts > P3-20h — consentToExecution > records the signed-in person who consented; none given, none recorded
+{"event":"execution_consent","account_id":"16c7472c-b920-49ba-a275-eddfa140f641","provider":"meta_publish","connection_id":"2719832c-9d09-4fba-ac39-7233c557ec00"}
+
+ ✓ lib/execution/consent.test.ts (4 tests) 104ms
+ ✓ lib/stock/rule27.test.ts (7 tests) 6ms
+ ✓ lib/cash/cash-download.test.ts (6 tests) 41ms
+ ✓ components/site/marks.test.ts (6 tests) 81ms
+ ✓ lib/marketing/typed-answers.test.ts (81 tests) 129ms
+ ✓ scripts/lint-bank-nearest.test.ts (5 tests) 444ms
+ ✓ components/charts/MarketChart.test.ts (2 tests) 64ms
+ ✓ lib/profile/asked-at.test.ts (4 tests) 83ms
+ ✓ lib/economics/how-often.test.ts (7 tests) 7ms
+ ✓ lib/home/first-day-load.test.ts (3 tests) 254ms
+ ✓ components/support/words.test.ts (6 tests) 28ms
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > keeps a tidied name on this business
+{"event":"assistant_named","account_id":"acc-1","own_name":true}
+
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > goes back to Lex when emptied
+{"event":"assistant_named","account_id":"acc-1","own_name":false}
+
+stdout | app/api/assistant/route.test.ts > PUT /api/assistant > keeps how it should talk, and leaves the name alone (110)
+{"event":"assistant_manner","account_id":"acc-1","manner":"friendly"}
+
+ ✓ app/api/assistant/route.test.ts (6 tests) 17ms
+ ✓ lib/presence/publish.test.ts (9 tests) 4ms
+ ✓ components/connections/show-lex.test.ts (4 tests) 43ms
+ ✓ components/crm/PeopleToday.test.ts (3 tests) 41ms
+ ✓ lib/graphs/moves.test.ts (7 tests) 4ms
+ ✓ components/connections/guide/device.test.ts (6 tests) 3ms
+ ✓ lib/intake/asked-entries.test.ts (4 tests) 5ms
+ ✓ lib/care/goal-words.test.ts (3 tests) 18ms
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":1,"error_name":"Error","error_message":"down"}
+
+stderr | lib/parser/read-names.test.ts > the names in an answer > are 'unread' when the model is down or answers something else, and no call for no letters
+{"event":"read_typed_failed","account_id":"a","attempt":2,"error_name":"Error","error_message":"down"}
+
+ ✓ lib/parser/read-names.test.ts (6 tests) 9ms
+ ✓ lib/interviewer/select.test.ts (6 tests) 4ms
+ ✓ components/simulate/plan-steps.test.ts (4 tests) 98ms
+ ✓ components/crm/customers-view.test.ts (8 tests) 16ms
+ ✓ components/intake/live-reading.test.ts (3 tests) 39ms
+ ✓ lib/social/reading.test.ts (4 tests) 4ms
+ ✓ lib/content/overlap.test.ts (6 tests) 5ms
+stderr | components/report/share-card.test.ts > what is said before a link is made > is that the findings can quote them, with the way to read them first
+IntlError: ENVIRONMENT_FALLBACK: There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone
+    at useTranslationsImpl (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:86:13)
+    at useTranslations (file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/use-intl/dist/esm/development/react.js:118:10)
+    at file:///home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/next-intl/dist/esm/development/react-client/index.js:18:14
+    at ShareCard (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/components/report/ShareCard.tsx:34:13)
+    at Object.react_stack_bottom_frame (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:9808:18)
+    at renderWithHooks (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5062:19)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:5497:23)
+    at retryNode (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6428:21)
+    at renderNodeDestructive (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6367:11)
+    at renderElement (/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/node_modules/react-dom/cjs/react-dom-server-legacy.node.development.js:6063:15) {
+  code: 'ENVIRONMENT_FALLBACK',
+  originalMessage: 'There is no `timeZone` configured, this can lead to markup mismatches caused by environment differences. Consider adding a global default: https://next-intl.dev/docs/configuration#time-zone'
+}
+
+ ✓ components/report/share-card.test.ts (2 tests) 49ms
+ ✓ lib/auth/same-origin.test.ts (3 tests) 30ms
+ ✓ components/intake/tape-boxes.test.ts (3 tests) 4ms
+ ✓ components/content/own-posts.test.ts (2 tests) 17ms
+ ✓ lib/profile/sections.test.ts (5 tests) 4ms
+ ✓ components/nav/palette-look.test.ts (3 tests) 3ms
+ ✓ components/report/payment-return.test.ts (3 tests) 31ms
+ ✓ components/home/useAddressParam.test.ts (3 tests) 5ms
+ ✓ lib/charts/ticks.test.ts (4 tests) 3ms
+ ✓ lib/site-origin.test.ts (2 tests) 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/nav/new-tab.test.ts > every screen > leads to its pages by links
+AssertionError: expected { …(16) } to deeply equal { …(15) }
+
+- Expected
++ Received
+
+@@ -1,10 +1,11 @@
+  {
+    "components/auth/InviteActions.tsx": 1,
+    "components/auth/Login.tsx": 2,
+    "components/billing/BillingButton.tsx": 1,
+    "components/chat/LexShow.tsx": 1,
++   "components/clips/open-editor.ts": 1,
+    "components/entry/EntryForm.tsx": 1,
+    "components/home/HomeScreen.tsx": 1,
+    "components/ideas/IdeaActions.tsx": 1,
+    "components/members/TeamAccessScreen.tsx": 1,
+    "components/nav/AppFrame.tsx": 2,
+
+ ❯ lib/nav/new-tab.test.ts:215:19
+    213|       }),
+    214|     );
+    215|     expect(found).toEqual(
+       |                   ^
+    216|       Object.fromEntries(Object.entries(MAY_MOVE).map(([path, [times]]…
+    217|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 89 passed (90)
+      Tests  1 failed | 1254 passed | 1 skipped (1256)
+   Start at  08:16:00
+   Duration  83.63s (transform 6.44s, setup 0ms, import 43.21s, tests 31.09s, environment 8ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/nav/new-tab.test.ts,title=lib/nav/new-tab.test.ts > every screen > leads to its pages by links,line=215,column=19::AssertionError: expected { …(16) } to deeply equal { …(15) }%0A%0A- Expected%0A+ Received%0A%0A@@ -1,10 +1,11 @@%0A  {%0A    "components/auth/InviteActions.tsx": 1,%0A    "components/auth/Login.tsx": 2,%0A    "components/billing/BillingButton.tsx": 1,%0A    "components/chat/LexShow.tsx": 1,%0A+   "components/clips/open-editor.ts": 1,%0A    "components/entry/EntryForm.tsx": 1,%0A    "components/home/HomeScreen.tsx": 1,%0A    "components/ideas/IdeaActions.tsx": 1,%0A    "components/members/TeamAccessScreen.tsx": 1,%0A    "components/nav/AppFrame.tsx": 2,%0A%0A ❯ lib/nav/new-tab.test.ts:215:19%0A%0A
