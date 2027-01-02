@@ -1,0 +1,416 @@
+opy with its peaks
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"79009a66-14f7-4334-b423-d5b8f2f88952","kind":"audio","status":"ready","tries":1,"bytes_in":176478,"bytes_out":49548,"duration_ms":111}
+
+stdout | lib/clips/real.test.ts > real clips > music becomes one clean copy with its peaks
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"33597980-0442-475c-967c-2c1eba021c70","kind":"audio","status":"ready","tries":1,"bytes_in":17899,"bytes_out":49721,"duration_ms":103}
+
+stdout | lib/clips/real.test.ts > real clips > what the browser records (WebM, no length written) is read like any other
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"2ebeda63-7d0c-497c-9f4a-83acc9c45688","kind":"video","status":"ready","tries":1,"bytes_in":80793,"bytes_out":369252,"duration_ms":313}
+
+stdout | lib/clips/real.test.ts > real clips > a photo is made upright and no bigger than 4096, and a see-through one stays so
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"328bb5ff-7876-4d7a-b161-55e1934b86c1","kind":"image","status":"ready","tries":1,"bytes_in":452564,"bytes_out":492214,"duration_ms":315}
+
+stdout | lib/clips/real.test.ts > real clips > a photo is made upright and no bigger than 4096, and a see-through one stays so
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"3676307b-aeaa-4db5-b22c-2c6f67930264","kind":"image","status":"ready","tries":1,"bytes_in":759,"bytes_out":2053,"duration_ms":26}
+
+stdout | lib/clips/real.test.ts > real clips > a clip a machine made is known for it
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"7ecc911a-67ac-482c-825a-31d14cd738e8","kind":"video","status":"ready","tries":1,"bytes_in":102289,"bytes_out":124408,"duration_ms":172}
+
+stdout | lib/clips/real.test.ts > real clips > a clip a machine made is known for it
+{"event":"clip_read","profile_id":"e51d6be9-ef7b-4743-87a6-9ee9a83929b1","account_id":"62090650-bf18-431c-bd83-a0e145e5a395","file_id":"e798b787-edca-40c5-b84b-457eec07373a","kind":"video","status":"ready","tries":1,"bytes_in":102167,"bytes_out":124408,"duration_ms":172}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","source_item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"64931ebb-a976-42fa-9c57-5d4e799b02aa","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":121}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","source_item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"64931ebb-a976-42fa-9c57-5d4e799b02aa","item_id":"40edb71a-6cd4-4e66-a545-8ff80d5ff9e2","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":78}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"4a34f86a-938d-4a0f-b38f-22a3b53ee99a","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"4a34f86a-938d-4a0f-b38f-22a3b53ee99a","source_item_id":"4a34f86a-938d-4a0f-b38f-22a3b53ee99a","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with no item, lands on a new draft; the next one replaces it there
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"64931ebb-a976-42fa-9c57-5d4e799b02aa","item_id":"4a34f86a-938d-4a0f-b38f-22a3b53ee99a","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":96}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"b1fd87b7-e46e-448f-b73a-28a4bc450506","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"b1fd87b7-e46e-448f-b73a-28a4bc450506","source_item_id":"69ea426d-2941-4d02-86e8-a18be25fd3d5","origin":"footage","created":true}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"e55f6139-4fa6-458e-aa59-66312469310a","item_id":"b1fd87b7-e46e-448f-b73a-28a4bc450506","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":110}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"587533cd-99e9-486f-ae91-3fa69098857d","store":"memory","content_type":"video/mp4","bytes":2227675}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"587533cd-99e9-486f-ae91-3fa69098857d","source_item_id":"587533cd-99e9-486f-ae91-3fa69098857d","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > from a filming list, lands as its video; on a post that is out, not at all
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"7e92c1f7-4848-429a-a1c5-0758fdf63e45","item_id":"587533cd-99e9-486f-ae91-3fa69098857d","new_draft":false,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":102}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"612bac09-af33-43a9-8855-a631a75c013c","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"612bac09-af33-43a9-8855-a631a75c013c","source_item_id":"612bac09-af33-43a9-8855-a631a75c013c","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"fec168ce-6ba5-47be-8a9e-464fceba2297","item_id":"612bac09-af33-43a9-8855-a631a75c013c","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":110}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"612bac09-af33-43a9-8855-a631a75c013c","store":"memory","content_type":"video/mp4","bytes":2227577}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"612bac09-af33-43a9-8855-a631a75c013c","source_item_id":"612bac09-af33-43a9-8855-a631a75c013c","origin":"generated_video","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > with a clip made by AI in it, is labelled so; with one only in the library, not
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"fec168ce-6ba5-47be-8a9e-464fceba2297","item_id":"612bac09-af33-43a9-8855-a631a75c013c","new_draft":false,"ai":true,"seconds":4,"bytes":2227571,"duration_ms":79}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_attached","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"703f40e4-9e1a-47aa-9a47-a01822499b58","store":"memory","content_type":"video/mp4","bytes":2227619}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"content_media_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","item_id":"703f40e4-9e1a-47aa-9a47-a01822499b58","source_item_id":"703f40e4-9e1a-47aa-9a47-a01822499b58","origin":"footage","created":false}
+
+stdout | lib/clips/real.test.ts > the finished video > is placed once, when confirmed twice at the same time
+{"event":"clip_finish_placed","profile_id":"59daaaed-6a04-4f9e-9b31-1a511f63da8e","project_id":"225e68ff-bb4e-4e22-8355-91f7b019418f","item_id":"703f40e4-9e1a-47aa-9a47-a01822499b58","new_draft":true,"ai":false,"seconds":4,"bytes":2227571,"duration_ms":136}
+
+ ✓ lib/clips/real.test.ts (22 tests) 18565ms
+     ✓ a tall phone clip: two copies, a strip, peaks and movement, and nothing private  4426ms
+     ✓ the small copy has a whole picture at least every ten frames  452ms
+     ✓ a wide one stays wide, and without sound says so  971ms
+     ✓ a silent sound track counts as no sound  312ms
+     ✓ one filmed on its side comes out upright  514ms
+     ✓ bright phone film comes out in normal colours, and as H.264  459ms
+     ✓ an uneven frame rate becomes a steady thirty, and the length stays  495ms
+     ✓ a clip longer than a piece is joined without a gap  1527ms
+     ✓ a reading cut short goes on from its pieces, and the try isn't counted  2284ms
+     ✓ the store being away costs a try, and the next one is fine  408ms
+     ✓ music becomes one clean copy with its peaks  483ms
+     ✓ what the browser records (WebM, no length written) is read like any other  1175ms
+     ✓ a photo is made upright and no bigger than 4096, and a see-through one stays so  545ms
+     ✓ a clip a machine made is known for it  424ms
+     ✓ with no item, lands on a new draft; the next one replaces it there  380ms
+     ✓ from a filming list, lands as its video; on a post that is out, not at all  301ms
+     ✓ that isn't one, or that nobody would post, is refused and leaves storage  2141ms
+stdout | lib/content/generation.test.ts > P3-53 — proposing > off: nothing is proposed, and the refusal says generation isn't set up
+{"event":"execution_connected","account_id":"396fc0fd-1a5c-4971-9789-7a3007fa60c3","provider":"meta_publish","connection_id":"4861a609-7e81-449a-a970-337ee2490db6"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > a proposal states its cost, caps and prompt, and generates nothing
+{"event":"execution_connected","account_id":"2fdb894b-124c-435d-99f6-beace2ba897f","provider":"meta_publish","connection_id":"9f28df4b-2c33-4a76-a6c1-8ef8fa3e9939"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > refuses a competitor by name, and refuses when the owner's footage exists
+{"event":"execution_connected","account_id":"58ff6822-97a6-4744-abd9-0cdf1a95de6f","provider":"meta_publish","connection_id":"a1a5ad51-6edc-4a58-b4e1-c3729d49a30f"}
+
+stdout | lib/content/generation.test.ts > P3-53 — proposing > the monthly and per-item caps refuse before anything is proposed
+{"event":"execution_connected","account_id":"4878341e-6e24-4487-a3a8-59a742120897","provider":"meta_publish","connection_id":"e21c2465-2825-4b84-8c9f-82b764fb5a36"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"execution_connected","account_id":"df23a2da-43cf-43cd-a737-9752055af341","provider":"meta_publish","connection_id":"368ebb72-76aa-482c-9da4-235bfe9b2493"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_attached","profile_id":"e81de7ad-9d43-49a3-993a-c58242a1fec6","item_id":"6054f553-7766-4524-85ce-b00c481d8ae2","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"content_media_placed","profile_id":"e81de7ad-9d43-49a3-993a-c58242a1fec6","item_id":"6054f553-7766-4524-85ce-b00c481d8ae2","source_item_id":"6054f553-7766-4524-85ce-b00c481d8ae2","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > an image for a post: charged once, labelled in the file, the caption and the record, then proposed
+{"event":"media_generated","account_id":"df23a2da-43cf-43cd-a737-9752055af341","generation_id":"31a24e04-7c7c-4cdb-84e2-c4833fa92678","provider":"fake","model":"fake-image-1","media":"image","cost_minor":4,"currency":"EUR","item_id":"6054f553-7766-4524-85ce-b00c481d8ae2"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"execution_connected","account_id":"6b29fc83-a905-4ffd-b58f-c8546aa8c2fd","provider":"meta_publish","connection_id":"c0009d1f-07fd-41c1-a9d4-df2ba6651f0d"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_attached","profile_id":"83f19276-ac2d-4455-af18-32268b9b9f98","item_id":"af2ae48a-13a9-4e31-97ef-2cbb3e851c21","store":"memory","content_type":"image/jpeg","bytes":1029}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"content_media_placed","profile_id":"83f19276-ac2d-4455-af18-32268b9b9f98","item_id":"af2ae48a-13a9-4e31-97ef-2cbb3e851c21","source_item_id":"af2ae48a-13a9-4e31-97ef-2cbb3e851c21","origin":"generated_image","created":false}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generated","account_id":"6b29fc83-a905-4ffd-b58f-c8546aa8c2fd","generation_id":"fc884605-8c71-40da-9706-33210ceeb75f","provider":"fake","model":"fake-image-1","media":"image","cost_minor":8,"currency":"EUR","item_id":"af2ae48a-13a9-4e31-97ef-2cbb3e851c21"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"6b29fc83-a905-4ffd-b58f-c8546aa8c2fd","generation_id":"1408c9c9-a935-44af-bfef-d055c715c575","provider":"fake","cost_minor":8,"currency":"EUR"}
+
+stderr | lib/content/generation.test.ts > P3-53 — generating, once approved > retries to the hard cap, records every charge, and closes honestly when it fails
+{"event":"media_generation_failed","account_id":"6b29fc83-a905-4ffd-b58f-c8546aa8c2fd","generation_id":"2667d812-0efb-4fca-8f24-547726887963","provider":"fake","cost_minor":0,"currency":"EUR"}
+
+stdout | lib/content/generation.test.ts > P3-53 — generating, once approved > footage that arrived while it waited wins: nothing generated, nothing charged
+{"event":"execution_connected","account_id":"a8f0ba8e-25ca-4138-8af1-2d17dc9229f6","provider":"meta_publish","connection_id":"5737a58e-b622-42df-8012-cfe2ff625f47"}
+
+ ✓ lib/content/generation.test.ts (18 tests | 1 skipped) 932ms
+ ❯ messages/catalogue.test.ts (22 tests | 1 failed) 19165ms
+     ✓ has a catalogue per language, with English's keys exactly 97ms
+     ✓ parses every message as ICU  2834ms
+     ✓ gives every translation English's placeholders and tags, no more and no fewer  1868ms
+     ✓ has every plural form each language needs, wherever a message uses a plural  2508ms
+     ✓ catches a missing Russian plural form (the check itself) 1ms
+     ✓ leaves no longer sentence word for word in English  604ms
+     ✓ formats every message in every language without an error  6882ms
+     × has no digit or currency sign typed into any message 107ms
+     ✓ names every menu group and item as GROUPS does 1ms
+     ✓ says the role lines, counts and role words as the code's English does 11ms
+     ✓ formats the translated counts with the translator 7ms
+     ✓ holds L-3a's English to the code's own words 7ms
+     ✓ gives Russian its three counting forms 13ms
+     ✓ names a term and its stems in every language, and a register for each 6ms
+     ✓ finds whole English words only 2ms
+     ✓ uses each language's term wherever English uses the glossary's  1132ms
+     ✓ allows another word only where English uses the term in another sense, and never stale 10ms
+     ✓ would catch a translation that uses another word for a term (the check itself) 3ms
+     ✓ has no en dash in any language  1036ms
+     ✓ has no em dash either, but for the one Russian needs  882ms
+     ✓ gives no English message the dash where Russian keeps one 141ms
+     ✓ ends no button's label with an arrow (ux-spec §2)  1007ms
+ ✓ lib/content/generate/higgsfield.test.ts (27 tests) 38ms
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > sending a file > holds a business to its room, and all of ScaleX to the store's
+{"event":"clips_store_full","held":2147484648,"max":1073741824}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+stderr | lib/clips/clips.db.test.ts > what leaves storage > stays on the list while the store is away
+{"event":"clip_removal_failed","error_name":"Error","error_message":"away"}
+
+ ✓ lib/clips/clips.db.test.ts (25 tests) 1261ms
+stdout | app/api/isolation.test.ts > real requests: A's session against B's ids > can't remove, re-role or un-invite anyone on B's team
+{"event":"team_invite_created","account_id":"33ddb1e5-17ab-4bd1-85a4-f3d8855d5768","invite_id":"fc71c970-c6d5-4fe0-8712-016ae04cbfda","role":"viewer"}
+
+stdout | app/api/isolation.test.ts > real requests: the roles on the same routes > a viewer can press stop, but only an owner starts again
+{"event":"emergency_stop_engaged","account_id":"83775324-f533-41e6-9619-faa86b7656d3","by":"71c30966-c665-444d-82d3-4f7818bf5fe8"}
+
+stdout | app/api/isolation.test.ts > real requests: the roles on the same routes > a viewer can press stop, but only an owner starts again
+{"event":"emergency_stop_released","account_id":"83775324-f533-41e6-9619-faa86b7656d3","by":"3ffd6ca0-f86d-444c-82f9-5956d16df06c"}
+
+ ✓ app/api/isolation.test.ts (14 tests) 2199ms
+ ✓ lib/billing/lifecycle.test.ts (17 tests) 812ms
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > the daily runner reads every recent published post: GETs only, registered paths, no token in a URL
+{"event":"post_readback","account_id":"a935796b-47c7-422f-bbd5-73fe25380e83","connection_id":"de8957cf-8be7-4902-855d-bb85595673e0","ok":true,"posts":3,"observations":5,"unreadable":1,"paused":false,"duration_ms":26,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"bc05cac3-30bd-4cdb-b726-b6b1cd0b4c0f","connection_id":"3fa5ba7d-0508-4a95-a8e6-189d19664b8a","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > a re-read the same day replaces in place; a figure Meta leaves out writes no row
+{"event":"post_readback","account_id":"bc05cac3-30bd-4cdb-b726-b6b1cd0b4c0f","connection_id":"3fa5ba7d-0508-4a95-a8e6-189d19664b8a","ok":true,"posts":1,"observations":2,"unreadable":0,"paused":false,"duration_ms":5,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — the reads, through the readback scopes only > only posts within the horizon and still published are read
+{"event":"post_readback","account_id":"415bbe60-b74b-408e-b738-2e8747f5d204","connection_id":"1b21b736-4a57-498a-8ddf-ebb46e781a14","ok":true,"posts":1,"observations":1,"unreadable":0,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"a935796b-47c7-422f-bbd5-73fe25380e83","connection_id":"de8957cf-8be7-4902-855d-bb85595673e0","ok":true,"posts":3,"observations":0,"unreadable":3,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"bc05cac3-30bd-4cdb-b726-b6b1cd0b4c0f","connection_id":"3fa5ba7d-0508-4a95-a8e6-189d19664b8a","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":3,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — a measure connection never gains these reads > a measure connection is skipped by name and nothing is sent; the runner never selects it
+{"event":"post_readback","account_id":"415bbe60-b74b-408e-b738-2e8747f5d204","connection_id":"1b21b736-4a57-498a-8ddf-ebb46e781a14","ok":true,"posts":1,"observations":0,"unreadable":1,"paused":false,"duration_ms":4,"error":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"execution_connection_paused","account_id":"75b7f8a0-ed2b-4851-b610-45b14ebcc1f8","provider":"meta_publish","connection_id":"76ece506-0e81-487a-a519-d68c72116596","source":"readback","transitioned":true,"items_held":0,"code":190,"subcode":null}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > a token Meta refuses fails the run, pauses the connection (P3-24b) and never echoes the token
+{"event":"post_readback","account_id":"75b7f8a0-ed2b-4851-b610-45b14ebcc1f8","connection_id":"76ece506-0e81-487a-a519-d68c72116596","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":18,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expired or was revoked. Reconnect it on Connected platforms and I'll pick up where I left off."}
+
+stdout | lib/content/insights.test.ts > P3-23a — failures > one post Meta won't answer for is that post's gap; the others still land
+{"event":"post_readback","account_id":"b0875e25-f688-4cd5-926a-5e6c45333dd7","connection_id":"5ad67e4e-54a5-45bc-b25f-e06a3a6aa916","ok":true,"posts":2,"observations":1,"unreadable":1,"paused":false,"duration_ms":5,"error":null}
+
+ ✓ lib/content/insights.test.ts (11 tests) 877ms
+     ✓ the daily runner reads every recent published post: GETs only, registered paths, no token in a URL  352ms
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > THE ATTACK: a completed checkout still awaiting a delayed payment does NOT unlock the report
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"unpaid"}
+
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > THE ATTACK: a completed checkout still awaiting a delayed payment does NOT unlock the report
+{"event":"stripe_webhook","type":"checkout.session.async_payment_succeeded","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > security review 2026-10-17 — paid means paid > a completed, paid checkout unlocks at once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a 100% code opens the report, records 0 and leaves nothing to credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a 100% code opens the report, records 0 and leaves nothing to credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"already"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a full payment records and credits the whole price, once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a full payment records and credits the whole price, once
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"already"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > a part discount records and credits the smaller amount
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > fails: an unpaid session opens nothing and keeps its price, whatever its total
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"unpaid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > fails: an unpaid session opens nothing and keeps its price, whatever its total
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"awaiting_payment","payment_status":"no_payment_required"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > two businesses in one checkout share what was paid, to the cent
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+stdout | lib/billing/stripe.test.ts > discount codes: the report opens, and only real money is recorded > two businesses made free by one code both open, with no credit
+{"event":"stripe_webhook","type":"checkout.session.completed","outcome":"paid"}
+
+ ✓ lib/billing/stripe.test.ts (27 tests) 503ms
+ ✓ lib/content/winners.test.ts (19 tests) 749ms
+     ✓ judges each published video at 48 hours, finds the pattern it opened with, and says what won  509ms
+stdout | lib/content/trend.test.ts > D102 — writing one > sends the trend as a T source, checks the answer, and stores it for make-this
+{"event":"creative_brief_written","account_id":"9fcbb2d4-aea5-4e21-9559-1e4239e74772","profile_id":"e84101cc-4da3-4c84-a80e-a46b88385f79","attempts":1,"hooks_dropped":0,"cost_eur":0.02}
+
+ ✓ lib/content/trend.test.ts (17 tests) 392ms
+ ✓ lib/content/edit.test.ts (15 tests | 14 skipped) 3ms
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > one proposal per qualifying draft, naming item, platform and target, at 10:00 local
+{"event":"execution_connected","account_id":"4adc40bd-7ba5-48b1-b658-185a76cd15d9","provider":"meta_publish","connection_id":"9a567d9b-3620-4686-9f5a-394f7f070b8d"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > approving without a time keeps the proposal's posting time; nothing is pre-bound to execute
+{"event":"execution_connected","account_id":"4d0a2746-cfcb-4d8b-b3ac-b3d20eec310b","provider":"meta_publish","connection_id":"79c7bfb7-d41e-43e6-b26b-cdd5c2cdc37f"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_connected","account_id":"96b7b3e4-0fbc-4614-a753-42111c96f6c8","provider":"meta_publish","connection_id":"91db19a6-d12e-482a-b3a1-23b5917800c1"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > consenting to Meta publishing offers the drafts that were waiting for it
+{"event":"execution_consent","account_id":"96b7b3e4-0fbc-4614-a753-42111c96f6c8","provider":"meta_publish","connection_id":"91db19a6-d12e-482a-b3a1-23b5917800c1"}
+
+stdout | lib/content/publish.test.ts > P3-21a — proposePublishing > a draft whose date has passed is not proposed
+{"event":"execution_connected","account_id":"4ac5805d-913e-4e99-a97e-8233a66aad19","provider":"meta_publish","connection_id":"48d659b4-0399-40b7-8ab1-64f1f7e44b3d"}
+
+ ✓ lib/content/publish.test.ts (10 tests) 532ms
+ ✓ app/api/role-wiring.test.ts (8 tests) 16ms
+ ✓ lib/content/lessons.test.ts (17 tests) 13ms
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"clip_read","profile_id":"d1ccd733-37bb-42ae-be69-df56f3b3f22a","account_id":"68204d51-7282-418e-a695-f4ca5323a737","file_id":"eb4de35b-ec14-48c9-a313-37f3451a5382","kind":"video","status":"ready","tries":1,"bytes_in":1064850,"bytes_out":1379648,"duration_ms":740}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"content_media_attached","profile_id":"d1ccd733-37bb-42ae-be69-df56f3b3f22a","item_id":"57eabb60-cd33-4b8a-9683-29c72343fa8b","store":"local_disk","content_type":"video/mp4","bytes":1064978}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"content_media_placed","profile_id":"d1ccd733-37bb-42ae-be69-df56f3b3f22a","item_id":"57eabb60-cd33-4b8a-9683-29c72343fa8b","source_item_id":"57eabb60-cd33-4b8a-9683-29c72343fa8b","origin":"footage","created":false}
+
+stdout | app/api/clips/clips.test.ts > the clip editor's routes > carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished
+{"event":"clip_finish_placed","profile_id":"d1ccd733-37bb-42ae-be69-df56f3b3f22a","project_id":"7accc678-ce30-4e54-ad67-914418a13796","item_id":"57eabb60-cd33-4b8a-9683-29c72343fa8b","new_draft":true,"ai":false,"seconds":4,"bytes":1064850,"duration_ms":111}
+
+ ✓ app/api/clips/clips.test.ts (6 tests) 1690ms
+     ✓ carry a clip through on a developer's own disk: sent, read, fetched in pieces, finished  1128ms
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > raises once: a content calendar through the existing path, drafting nothing
+{"event":"season_content_push","account_id":"0af76c8f-bd75-4871-8524-2a53c68616b4","profile_id":"26b8f066-7a15-432f-b4d3-a864ee4d1338","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice: the same stretch a week later, two weeks out, raises nothing more
+{"event":"season_content_push","account_id":"3f05fd17-f07c-4360-b5ca-51a3aef739c7","profile_id":"7d95a1e6-905e-4069-8dcc-e374df04aece","ref":"season:content:2026-11-23","status":"created"}
+
+stdout | lib/content/season-push.test.ts > I-46a — the proposal > not twice when two runs race: one proposal, held by the unique index
+{"event":"season_content_push","account_id":"dc1951ae-98fb-48cf-873e-83d8aa5cf42e","profile_id":"1910869f-7e38-4c0f-a6c6-2e36877f605c","ref":"season:content:2026-11-23","status":"created"}
+
+ ✓ lib/content/season-push.test.ts (8 tests) 530ms
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_attached","profile_id":"c27546f0-eb02-4193-9199-92499ea77e66","item_id":"c3724662-29c6-4057-b1a9-6559c8c06f1c","store":"memory","content_type":"image/png","bytes":11}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > an image lands in the store at a public URL, the item records it, and release deletes it
+{"event":"content_media_released","profile_id":"c27546f0-eb02-4193-9199-92499ea77e66","item_id":"c3724662-29c6-4057-b1a9-6559c8c06f1c","store":"memory"}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"aecc25a0-d72d-468b-ba9e-71f793f3c456","item_id":"29620ccb-782f-442c-aa12-40f51ce32e73","store":"memory","content_type":"image/jpeg","bytes":5}
+
+stdout | lib/content/media.test.ts > P3-20c — attach and release > replacing a render deletes the previous object — one public copy per item, never two
+{"event":"content_media_attached","profile_id":"aecc25a0-d72d-468b-ba9e-71f793f3c456","item_id":"29620ccb-782f-442c-aa12-40f51ce32e73","store":"memory","content_type":"image/jpeg","bytes":6}
+
+ ✓ lib/content/media.test.ts (8 tests | 1 skipped) 300ms
+ ✓ lib/content/shown-words.test.ts (13 tests) 45ms
+ ✓ lib/clips/rules.test.ts (15 tests) 14ms
+ ✓ lib/content/performance.test.ts (7 tests) 693ms
+     ✓ DONE-WHEN: a shot-list proposal cites a measured per-post outcome; so does the calendar  303ms
+ ✓ lib/content/lessons-load.test.ts (4 tests) 602ms
+ ✓ lib/billing/price-book.test.ts (10 tests) 226ms
+ ✓ lib/content/hooks.test.ts (13 tests) 19ms
+ ✓ app/api/cron/weekly-watch/route.test.ts (7 tests) 1095ms
+     ✓ a failing step is logged and reported as null; the summaries still go  1074ms
+ ✓ lib/billing/guarantee-run.test.ts (2 tests) 343ms
+ ✓ lib/content/publish-state.test.ts (5 tests) 342ms
+ ✓ lib/content/video-prompt.test.ts (6 tests) 106ms
+ ✓ lib/clips/document.test.ts (8 tests) 27ms
+ ✓ lib/content/claims.test.ts (3 tests) 166ms
+ ✓ lib/content/words.test.ts (5 tests) 18ms
+ ✓ app/api/cron/connector-sync/route.test.ts (6 tests) 44ms
+ ✓ lib/content/trending-audio.test.ts (7 tests) 35ms
+ ✓ app/api/content/media/serve.test.ts (6 tests) 16ms
+ ✓ lib/billing/guarantee.test.ts (8 tests) 11ms
+ ✓ lib/content/links.test.ts (11 tests) 11ms
+ ✓ lib/content/offer-choice.test.ts (6 tests) 7ms
+ ✓ lib/content/moments.test.ts (6 tests) 9ms
+ ✓ lib/content/follow-plan.test.ts (5 tests) 7ms
+ ✓ lib/content/brief-links.test.ts (3 tests) 5ms
+ ✓ lib/content/ffmpeg-routes.test.ts (1 test) 84ms
+ ✓ lib/content/context.test.ts (3 tests) 5ms
+ ✓ lib/content/video-title.test.ts (4 tests) 4ms
+ ✓ lib/content/marketing-answers.test.ts (4 tests) 5ms
+ ✓ app/api/cron/market-read/route.test.ts (3 tests) 27ms
+ ✓ lib/content/video-channel.test.ts (6 tests) 6ms
+ ✓ app/api/cron/daily-warnings/route.test.ts (3 tests) 26ms
+ ✓ lib/voice/policy.test.ts (3 tests) 5ms
+ ✓ lib/content/overlap.test.ts (6 tests) 6ms
+ ✓ app/api/cron/collect-video/route.test.ts (3 tests) 27ms
+stderr | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"files_upkeep_failed","error_name":"TypeError","error_message":"__vite_ssr_import_2__.db.delete is not a function"}
+
+stderr | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"faq_cluster_business_failed","account_id":"a-1","profile_id":"p-1","error_name":"Error","error_message":"the model declined"}
+
+stdout | app/api/cron/faq-cluster/route.test.ts > GET /api/cron/faq-cluster > logs a business that fails and still clusters the next one
+{"event":"faq_cluster_cron","businesses":2,"proposed":1,"unanswered":0,"failed":1,"cost_eur":0.0002}
+
+ ✓ app/api/cron/faq-cluster/route.test.ts (2 tests) 393ms
+     ✓ logs a business that fails and still clusters the next one  390ms
+ ✓ lib/content/label-at-render.test.ts (2 tests) 5ms
+ ✓ lib/content/caption.test.ts (3 tests) 18ms
+ ✓ app/api/cron/customers-today/route.test.ts (3 tests) 27ms
+ ✓ lib/billing/report-gate.test.ts (2 tests) 151ms
+ ✓ lib/content/jobs.test.ts (5 tests) 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  messages/catalogue.test.ts > rule 3: figures are formatted, never written in > has no digit or currency sign typed into any message
+AssertionError: en studio.clips.note.until: expected 'Its clips are kept until  . Opening i…' not to match /[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/
+
+- Expected:
+/[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/
+
++ Received:
+"Its clips are kept until  . Opening it keeps them for 30 more days."
+
+ ❯ messages/catalogue.test.ts:215:49
+    213|     for (const [l, cat] of CATALOGUES) {
+    214|       for (const [k, v] of cat) {
+    215|         expect(visibleText(v), `${l} ${k}`).not.toMatch(/[0-9€$£¥₽₹₩]|…
+       |                                                 ^
+    216|       }
+    217|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 61 passed (62)
+      Tests  1 failed | 646 passed | 37 skipped (684)
+   Start at  07:03:11
+   Duration  150.25s (transform 11.64s, setup 0ms, import 66.65s, tests 73.48s, environment 11ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > rule 3%3A figures are formatted%2C never written in > has no digit or currency sign typed into any message,line=215,column=49::AssertionError: en studio.clips.note.until: expected 'Its clips are kept until  . Opening i…' not to match /[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/%0A%0A- Expected:%0A/[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/%0A%0A+ Received:%0A"Its clips are kept until  . Opening it keeps them for 30 more days."%0A%0A ❯ messages/catalogue.test.ts:215:49%0A%0A

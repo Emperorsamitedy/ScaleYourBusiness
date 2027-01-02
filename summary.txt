@@ -1,0 +1,17 @@
+eef15a0909242133b29c71ef774c5a043a1e6e3e
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 61 passed (62)
+      Tests  1 failed | 646 passed | 37 skipped (684)
+=== tests
+1438: ❯ messages/catalogue.test.ts (22 tests | 1 failed) 19165ms
+1511:{"event":"post_readback","account_id":"75b7f8a0-ed2b-4851-b610-45b14ebcc1f8","connection_id":"76ece506-0e81-487a-a519-d68c72116596","ok":false,"posts":1,"observations":0,"unreadable":0,"paused":true,"duration_ms":18,"error":"MetaRequestError: I couldn't reach Meta: the connection's sign-in expi
+1670: FAIL  messages/catalogue.test.ts > rule 3: figures are formatted, never written in > has no digit or currency sign typed into any message
+1671:AssertionError: en studio.clips.note.until: expected 'Its clips are kept until  . Opening i…' not to match /[0-9€$£¥₽₹₩]|\bFt\b|\bHUF\b|\bEUR\b/
+1673:- Expected:
+1676:+ Received:
+1679: ❯ messages/catalogue.test.ts:215:49
+1696:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/messages/catalogue.test.ts,title=messages/catalogue.test.ts > rule 3%3A figures are formatted%2C never written in > has no digit or currency sign typed into any message,line=215,column=49::AssertionError: en studio.clips.note.un
