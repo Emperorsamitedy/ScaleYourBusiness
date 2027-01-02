@@ -1,0 +1,29 @@
+4518f2a15216dcd695d5cd7a884a96886265d10b
+FAILED 7
+ok 1
+ok 10
+ok 2
+ok 3
+ok 4
+ok 5
+ok 6
+ok 8
+ok 9
+ok build
+ok lint
+ok types
+=== 7
+461: FAIL  lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language, through the gate
+462:AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+482: FAIL  lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account: the link's language, through the gate
+483:AssertionError: expected 'en' to be 'es-ES' // Object.is equality
+498: FAIL  lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review
+499:AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'
+514: FAIL  lib/interviewer/language-cache.test.ts > rule 8, per language: turn two reads the cache > tells the model the language and gives it the overlay's words
+515:AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'
+706: Test Files  2 failed | 82 passed (84)
+707:      Tests  4 failed | 1039 passed (1043)
+712:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — phone alerts > each device gets the alert in its person's language%2C through the gate,line=319,column=50::AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]%0A%0A- Expected%0A+ Received%0A%0A  [%0A-   "1 Sache wartet auf Ihr Ja: eine Preisänder
+714:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — sign-in and invite emails > a link asked for before any account%3A the link's language%2C through the gate,line=388,column=51::AssertionError: expected 'en' to be 'es-ES' // Object.is equality%0A%0AExpected: "es-ES"%0AReceived: "en"%0A%0A ❯ lib/i18n/recipient.t
+716:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/i18n/recipient.test.ts,title=lib/i18n/recipient.test.ts > L-6 — the business's customers > the unsubscribe page speaks the business's language while it is under review,line=467,column=18::AssertionError: expected '<main class="desk unsub-desk" lang="e…' to contain 'lang="fr-FR"'%0A%0AExpected: "lang="fr-FR""%0AReceived: "<m
+718:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/interviewer/language-cache.test.ts,title=lib/interviewer/language-cache.test.ts > rule 8%2C per language%3A turn two reads the cache > tells the model the language and gives it the overlay's words,line=225,column=25::AssertionError: expected 'QUESTION BANK 1.16.0 (172 questions)\…' to contain 'LANGUAGE de-DE'%0A%0A- Expecte
