@@ -66,6 +66,7 @@ import {
   durationWord,
   effectRange,
   evidenceLines,
+  linesShown,
   executeNotBefore,
   isSameDay,
   isTypingTarget,
@@ -771,7 +772,7 @@ export function QueueScreen() {
     }
     // With nothing before any of them, a "Before" column would stand empty.
     if (compact || lines.every((l) => l.before === NOTHING_BEFORE)) {
-      return <ChangeList lines={lines} />;
+      return <ChangeList lines={lines} shown={linesShown(p.action)} />;
     }
     return (
       <table className="rt q-lines">
@@ -931,7 +932,7 @@ export function QueueScreen() {
 
   const noSource = qw.tr("evidence.noSource");
   const evidenceBlock = (p: Proposal) => {
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     return (
       <>
         {lines.length === 0 ? (
@@ -963,7 +964,7 @@ export function QueueScreen() {
 
   /** What it rests on and how it was built, drawn: beside the words, never instead of them. */
   const evidenceCharts = (p: Proposal) => {
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     return (
       <div className="q-fig-duo">
         {lines.length > 0 && (
@@ -1101,7 +1102,7 @@ export function QueueScreen() {
 
   const mobileCard = (p: Proposal) => {
     const rev = reversibilityLabel(p.reversibility, p.action.detail, tr);
-    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st);
+    const lines = evidenceLines(p.scenario.assumptions, facts, qw, st, p.action.detail);
     const shown = evidenceOpen[p.id] === true;
     const range = effectOf(p);
     const runAt = runAtFor(p, schedules[p.id] ?? "now", Date.now());

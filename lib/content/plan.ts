@@ -8,27 +8,30 @@
 // profile, not taste (CLAUDE.md cost rule). The words come later
 // (P3-16), per item, after the owner has said yes to the plan.
 //
-// Only channels the owner ALREADY runs are planned onto. Expansion to
-// a new platform is a different proposal kind (channel_expansion) with
-// its own 13.5 exposure — a calendar never smuggles a new platform in.
+// Only places the business ALREADY posts are planned onto: its sales
+// channels, and the accounts it connected or named as where it markets
+// (./places, TASKS-TEDI 198). Expansion to a new platform is a different
+// proposal kind (channel_expansion) with its own 13.5 exposure — a
+// calendar never smuggles a new platform in.
 
-import { and, eq } from "drizzle-orm";
+import { and, eq, gt } from "drizzle-orm";
 import { db } from "../../db";
-import { channels, proposals } from "../../db/schema";
+import { proposals } from "../../db/schema";
 import { readCurrentField } from "../profile/field-store";
-import type { LimitLlm } from "../proposals/hard-limits";
-import { checkHardLimits, ensureHardLimits, limitCaption } from "../proposals/hard-limits";
+import type { HardLimit, LimitLlm } from "../proposals/hard-limits";
+import { ensureHardLimits, limitCaption } from "../proposals/hard-limits";
 import type { ProposalRow } from "../proposals/service";
 import { createProposal } from "../proposals/service";
 import { listGoals } from "./goals";
-import { type ChannelView, readChannels } from "./channel-kind";
+import type { ChannelView } from "./channel-kind";
 import { jobInTurn, marketingGoals, videoJob } from "./jobs";
 import { pieceLink, siteLink } from "./links";
 import { PROOF_KEY } from "./marketing-answers";
 import { offerEvidence, offerWhy } from "./offer-choice";
 import { loadOfferChoice } from "./offer-choice-load";
-import { ownEvidence } from "./own-posts";
 import { evidenceAssumption, performanceEvidence } from "./performance";
+import type { Place } from "./places";
+import { listChannels, listPlaces, restsOn, withinLimits } from "./places";
 import { isOwnersAnswer } from "../core/source-ref";
 import { approvedPlan } from "../marketing/running";
 import type { PieceJob } from "../marketing/types";
@@ -41,27 +44,18 @@ import { assertNotWatching } from "./watch";
 
 export class ContentError extends Error {
   readonly status: number;
-  constructor(message: string, status = 400) {
+  /** The suggestion already waiting, when that is the reason: where the person can go. */
+  readonly waiting: string | null;
+  constructor(message: string, status = 400, waiting: string | null = null) {
     super(message);
     this.name = "ContentError";
     this.status = status;
+    this.waiting = waiting;
   }
 }
 
 export type { ChannelView };
-
-/** The business's channels, each with what its own words say it is (./channel-kind). */
-export async function listChannels(profileId: string): Promise<ChannelView[]> {
-  const spine = await db
-    .select({ id: channels.id })
-    .from(channels)
-    .where(eq(channels.profile_id, profileId))
-    .orderBy(channels.created_at);
-  return readChannels(
-    profileId,
-    spine.map((c) => c.id),
-  );
-}
+export { listChannels };
 
 const VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "youtube", "facebook"]);
 /** The video platforms a publish proposal can be made for (PUBLISH_PLATFORMS, lib/content/publish.ts). */
@@ -74,7 +68,7 @@ const PUBLISHABLE_VIDEO_PLATFORMS = new Set(["tiktok", "instagram", "facebook"])
  * filmed for and not published to until it is told apart; else null. Within
  * each, the profile's own order.
  */
-export function videoChannelOf(views: readonly ChannelView[]): ChannelView | null {
+export function videoChannelOf<V extends ChannelView>(views: readonly V[]): V | null {
   const video = views.filter((c) => c.platform !== null && VIDEO_PLATFORMS.has(c.platform));
   return (
     video.find((c) => PUBLISHABLE_VIDEO_PLATFORMS.has(c.platform as string)) ??
@@ -82,6 +76,19 @@ export function videoChannelOf(views: readonly ChannelView[]): ChannelView | nul
     views.find((c) => c.several?.some((p) => VIDEO_PLATFORMS.has(p))) ??
     null
   );
+}
+
+/**
+ * The place a shot list's video is made for (TASKS-TEDI 198): a connected one
+ * before one that isn't, and one a hard limit rules out only where there is no
+ * other, so the limit is what is shown.
+ */
+export async function videoPlace(
+  profileId: string,
+  limits: readonly HardLimit[],
+): Promise<Place | null> {
+  const video = (await listPlaces(profileId)).filter((p) => videoChannelOf([p]) !== null);
+  return videoChannelOf(withinLimits(video, limits).places);
 }
 
 /**
@@ -109,6 +116,8 @@ export interface PlannedItem {
   goal_id: string | null;
   focus: string;
   brief: string;
+  /** What a new Page's first posts are about, where no fact or job says it: who they are, how to find them. */
+  about?: "intro" | "find";
   /**
    * D102: a video slot's angle. The calendar alternates them on each channel,
    * a straight demo first, so the winner rule can compare the two (the 50/50
@@ -250,6 +259,7 @@ export const FIRST_POSTS = 3;
 const FIRST_POST_PLATFORMS = ["facebook", "instagram"] as const;
 /** Who you are, what you sell, how to buy: one job each, in that order. */
 const FIRST_POST_JOBS: readonly PieceJob[] = ["get_noticed", "build_trust", "ask_for_the_sale"];
+const FIRST_POST_ABOUT: readonly PlannedItem["about"][] = ["intro", undefined, "find"];
 const FIRST_POST_BRIEFS: readonly ((focus: string) => string)[] = [
   () =>
     "Introduce the business on its new Page: who you are, what you do, and why you started. In the owner's voice.",
@@ -274,6 +284,47 @@ function isPlanAction(action: unknown): boolean {
   return a?.kind === "content_publishing" && Array.isArray(a.detail?.items);
 }
 
+/** The calendar waiting for an answer, or null. One past its last day no longer waits. */
+export async function waitingPlan(
+  profileId: string,
+  now: Date = new Date(),
+): Promise<string | null> {
+  const waiting = await db
+    .select({ id: proposals.id, action: proposals.action })
+    .from(proposals)
+    .where(
+      and(
+        eq(proposals.profile_id, profileId),
+        eq(proposals.module, "content"),
+        eq(proposals.status, "pending"),
+        gt(proposals.expires_at, now.toISOString()),
+      ),
+    );
+  return waiting.find((p) => isPlanAction(p.action))?.id ?? null;
+}
+
+const plannedOn = (p: Place): boolean => p.type !== null && p.type in CADENCE;
+
+/**
+ * Pure: a new Page's first posts go to its Facebook or Instagram: Facebook first, since a Page post
+ * needs no picture and an Instagram one does. An account counts once it is connected.
+ */
+export const firstPostPlaces = (places: readonly Place[]): Place[] =>
+  FIRST_POST_PLATFORMS.flatMap((platform) =>
+    places.filter((p) => p.platform === platform && (!p.account || p.connected)),
+  );
+
+/** Pure: one place per platform. A second sales channel on a platform is the same page to post on. */
+function oncePerPlatform(places: readonly Place[]): Place[] {
+  const seen = new Set<string>();
+  return places.filter((p) => {
+    if (p.platform === null || p.type !== "social_organic" || p.platform === "other") return true;
+    if (seen.has(p.platform)) return false;
+    seen.add(p.platform);
+    return true;
+  });
+}
+
 /**
  * Propose a content calendar. One proposal, all slots in its detail;
  * the queue renders it; approval hands it to produce (P3-16/produce.ts).
@@ -289,44 +340,37 @@ export async function proposeContentPlan(
   await assertNotWatching(profileId, now);
   // One calendar waiting at a time: a second "plan" (or "Propose this" on
   // the simulator, twice) is the same proposal, not a duplicate in the queue.
-  const waiting = await db
-    .select({ id: proposals.id, action: proposals.action })
-    .from(proposals)
-    .where(
-      and(
-        eq(proposals.profile_id, profileId),
-        eq(proposals.module, "content"),
-        eq(proposals.status, "pending"),
-      ),
-    );
-  if (waiting.some((p) => isPlanAction(p.action))) {
+  const waiting = await waitingPlan(profileId, now);
+  if (waiting !== null) {
     throw new ContentError(
       "a content calendar is already waiting in your queue: approve or decline that one first",
       409,
+      waiting,
     );
   }
 
-  const allChannels = await listChannels(profileId);
-  // First posts: Facebook before Instagram, since a Page post needs no picture and an Instagram one does.
-  const channelsKnown = args.firstPosts
-    ? FIRST_POST_PLATFORMS.flatMap((p) => allChannels.filter((c) => c.platform === p))
-    : allChannels.filter((c) => c.type !== null && c.type in CADENCE);
-  if (channelsKnown.length === 0 && args.firstPosts) {
+  // The simulator counted sales channels, so a calendar proposed from it holds those and no more.
+  const allPlaces = (await listPlaces(profileId)).filter((p) => !args.simulation || !p.account);
+  const placesKnown = args.firstPosts ? firstPostPlaces(allPlaces) : allPlaces.filter(plannedOn);
+  if (placesKnown.length === 0 && args.firstPosts) {
     throw new ContentError(
       "no Facebook or Instagram channel on your fact sheet yet: add it where you're asked where your sales come from, then plan your first posts",
       422,
     );
   }
-  const unplaced = allChannels.find((c) => c.words !== undefined);
-  if (channelsKnown.length === 0 && unplaced) {
+  const unplaced = allPlaces.find((c) => c.words !== undefined);
+  if (placesKnown.length === 0 && unplaced) {
     throw new ContentError(notPlannedOn(unplaced.label), 422);
   }
-  if (channelsKnown.length === 0) {
+  if (placesKnown.length === 0) {
     throw new ContentError(
       "no plannable channels on the profile: the calendar only plans onto channels you already run",
       422,
     );
   }
+  // Rule 14: a platform a hard limit rules out is left out, and the rest is planned.
+  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
+  const { places: channelsKnown, verdict } = withinLimits(placesKnown, limits);
 
   // M-4: only goals a post, a video or an email can move; with none, a piece names none.
   const stated = marketingGoals(await listGoals(profileId)).filter((g) => g.statement !== null);
@@ -347,12 +391,18 @@ export async function proposeContentPlan(
       running.body,
       start.toISOString().slice(0, 10),
       args.weeks ?? 2,
-      channelsKnown.map((c) => c.channel_id),
+      channelsKnown.filter((c) => !c.account).map((c) => c.channel_id),
     );
   const weeks = follow?.weeks ?? args.weeks ?? 2;
+  // The marketing plan chose among the sales channels and keeps what it chose. An account they only
+  // post on was never one of its choices, so it is planned beside them, at the usual pace.
+  const followed =
+    follow?.channels.map((f) => channelsKnown.find((c) => c.channel_id === f.channel_id)!) ?? [];
   const plannable = follow
-    ? follow.channels.map((f) => channelsKnown.find((c) => c.channel_id === f.channel_id)!)
-    : channelsKnown;
+    ? [...followed, ...channelsKnown.filter((c) => c.account)]
+    : args.simulation
+      ? channelsKnown
+      : oncePerPlatform(channelsKnown);
   const planGoal = stated.filter((g) => `goals.${g.goal_id}.statement` === follow?.goal_key);
   const goals = planGoal.length > 0 ? planGoal : stated;
 
@@ -368,6 +418,7 @@ export async function proposeContentPlan(
     day.setUTCDate(day.getUTCDate() + (WEEK_SLOTS[n] ?? 0));
     const goal = goals[n % Math.max(goals.length, 1)] ?? null;
     const job = FIRST_POST_JOBS[n]!;
+    const about = FIRST_POST_ABOUT[n];
     const link = linkFor(job, channel);
     items.push({
       date: day.toISOString().slice(0, 10),
@@ -378,9 +429,10 @@ export async function proposeContentPlan(
       focus: focus?.name ?? "the business itself",
       brief: FIRST_POST_BRIEFS[n]!(focus?.name ?? "what you sell"),
       job,
+      ...(about ? { about } : {}),
       ...(link ? { link } : {}),
       evidence: [
-        `channels.${channel.channel_id}.platform`,
+        ...(channel.account ? channel.evidence : [`channels.${channel.channel_id}.platform`]),
         ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
         ...(focus?.evidence ?? []),
       ],
@@ -408,6 +460,7 @@ export async function proposeContentPlan(
     for (const channel of plannable) {
       const usual = CADENCE[channel.type as keyof typeof CADENCE];
       if (!usual) continue;
+      // Undefined where no plan sets one: without a plan, and on an account it didn't choose among.
       const pace = follow?.channels.find((c) => c.channel_id === channel.channel_id)?.per_week;
       const cadence = pace === undefined ? usual : { per_week: pace, format: usual.format };
       for (const offset of weekOffsets(cadence, week)) {
@@ -416,7 +469,7 @@ export async function proposeContentPlan(
         const goal = goals[items.length % Math.max(goals.length, 1)] ?? null;
         const what = focus?.name ?? "the business";
         let angle: VideoAngle | undefined;
-        const planned = follow ? takeJob(jobsLeft, cadence.format === "email") : null;
+        const planned = pace === undefined ? null : takeJob(jobsLeft, cadence.format === "email");
         let job: PieceJob | null = planned;
         if (cadence.format === "short_video") {
           const n = videoSlots.get(channel.channel_id) ?? 0;
@@ -457,7 +510,7 @@ export async function proposeContentPlan(
           ...(job ? { job } : {}),
           ...(link ? { link } : {}),
           evidence: [
-            `channels.${channel.channel_id}.type`,
+            ...channel.evidence,
             ...(goal ? [`goals.${goal.goal_id}.statement`] : []),
             ...(theme?.key ? [theme.key] : []),
             ...(focus?.evidence ?? []),
@@ -467,18 +520,15 @@ export async function proposeContentPlan(
     }
   }
 
-  const { limits } = await ensureHardLimits(profileId, args.limitLlm);
-  const verdict = checkHardLimits(limits, "content_publishing");
   // P3-23c: what performed before, when enough has been measured per post.
   const performed = await performanceEvidence(profileId);
-  const byHand = await ownEvidence(profileId);
 
   const planScenario: ScenarioBlock = {
     assumptions: [
       ...(follow
         ? [
             {
-              statement: `It follows the marketing plan you approved: ${follow.channels.reduce((n, c) => n + c.per_week, 0)} pieces a week on ${plannable.map((c) => c.label).join(" and ")}`,
+              statement: `It follows the marketing plan you approved: ${follow.channels.reduce((n, c) => n + c.per_week, 0)} pieces a week on ${followed.map((c) => c.label).join(" and ")}`,
               value: null,
               source_field: follow.goal_key,
               sensitivity: "medium" as const,
@@ -499,13 +549,7 @@ export async function proposeContentPlan(
       ),
       ...(args.occasion ? [args.occasion.assumption] : []),
       ...(performed ? [evidenceAssumption(performed)] : []),
-      ...(byHand ? [evidenceAssumption(byHand)] : []),
-      {
-        statement: `${plannable.length} plannable channel(s) on the profile`,
-        value: null,
-        source_field: `channels.${plannable[0]?.channel_id}.type`,
-        sensitivity: "high",
-      },
+      ...restsOn(plannable),
       ...(focus
         ? [
             {

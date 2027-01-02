@@ -191,6 +191,23 @@ export function stateWord(
   }
 }
 
+/** A notice that leads somewhere: the suggestion it speaks of. */
+export interface Leads {
+  notice: string;
+  href: string;
+  word: string;
+}
+
+/** Pure: where a notice leads; nowhere without the suggestion and the words for its link. */
+export const leadsTo = (notice: string, id: string | undefined, word: string | undefined) =>
+  id && word ? { notice, href: `/proposals/${id}`, word } : null;
+
+/** Pure: the page before its first post says a plan is waiting when one is. */
+export const beforePosts = (planWaiting: string | null) =>
+  planWaiting
+    ? ({ title: "waitingTitle", lede: "waitingLede" } as const)
+    : ({ title: "title", lede: "lede" } as const);
+
 /**
  * The page's one sentence, from the queue as it stands. English spells a
  * small count as a word ("One needs your yes"); the catalogue's plurals
@@ -352,7 +369,7 @@ const VERDICT_TONE: Readonly<Record<PerformanceLike["verdict"], Tone>> = {
 };
 
 /** English groups with a space here ("1 240"); other languages group their own way. */
-export const grouped = (n: number, locale: AppLocale) =>
+const grouped = (n: number, locale: AppLocale) =>
   locale === "en" ? n.toLocaleString("en-GB").replace(/,/g, " ") : num(n, 0, locale);
 
 /**

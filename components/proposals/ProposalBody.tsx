@@ -33,6 +33,7 @@ import {
   consequence,
   dayWord,
   effectSpan,
+  linesShown,
 } from "./queue-model";
 import type { TikTokSeen } from "../../lib/content/tiktok-card";
 import { TikTokSeenLines, seenBody } from "./TikTokSeen";
@@ -110,7 +111,7 @@ export function ProposalSections({ data, titleId }: { data: CardData; titleId?: 
       {lines && (
         <section className="q-msec">
           <h2 className="q-mlabel">{t("m.changes")}</h2>
-          <ChangeList lines={lines} />
+          <ChangeList lines={lines} shown={linesShown(p.action)} />
         </section>
       )}
 
