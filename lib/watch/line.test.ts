@@ -15,17 +15,20 @@ import { askedAgainLine } from "../content/posting-service-publish";
 import { INSTAGRAM_SIGN_IN_LAPSED } from "../content/publishing";
 import { classifyTikTokError } from "../execution/providers/tiktok";
 import { serviceSignInEnded } from "../execution/providers/posting-service";
+import { RULES_UNREAD } from "../execution/engine";
 import { resumedLine } from "../execution/pause";
 import { EXECUTION_SCOPE_REGISTRY } from "../execution/scopes";
 import { dayList } from "../hours/findings";
 import { WEEKDAYS } from "../hours/schedule";
 import { LOCALES } from "../i18n/locales";
 import { englishPatterns } from "../i18n/stored";
+import { RULES_BY_HAND_LINE, RULES_WAIT_LINE } from "../proposals/hard-limits";
+import { told } from "../proposals/new-rule";
 import { alertLine } from "../reviews/alert";
 import type { StockWarningFacts } from "../stock/cover";
 import { warningSentence } from "../stock/cover";
 import { hoursDetail } from "./job";
-import { lineIn } from "./line";
+import { lineIn, ruleHeldIn } from "./line";
 
 const OTHERS = LOCALES.filter((l) => l !== "en");
 /** Intl writes no-break spaces; the assertions read plain ones. */
@@ -420,5 +423,31 @@ describe("the lines read back from their own English", () => {
   it("no connection line in the catalogue is ambiguous with another", () => {
     const texts = englishPatterns("watchWords.conn").map(([, t]) => t);
     expect(new Set(texts).size).toBe(texts.length);
+  });
+});
+
+describe("a rule that held something", () => {
+  it("is said in Hungarian, each way it can end, with the owner's words as they typed them", () => {
+    for (const blocked of [true, false])
+      for (const begun of [true, false]) {
+        const line = told("A week of posts", ["Soha TikTok."], blocked, begun);
+        const said = hu("held_by_rule", line);
+        expect(said).toContain("„Soha TikTok”");
+        expect(said).not.toMatch(/your rule|didn't|stopped|waits/);
+        expect(ruleHeldIn(line, "hu-HU")).toBe(
+          lineIn({ kind: "held_by_rule", detail: line, meta: {} }, "hu-HU"),
+        );
+        expect(ruleHeldIn(line, "en")).toBe(line);
+      }
+  });
+
+  it("rules that aren't read yet have their own sentences", () => {
+    expect(ruleHeldIn(RULES_UNREAD, "hu-HU")).toContain("nem olvastam el");
+    for (const line of [RULES_WAIT_LINE, RULES_BY_HAND_LINE])
+      expect(hu("rules_unread", line)).not.toBe(line);
+  });
+
+  it("leaves any other sentence as it came", () => {
+    expect(ruleHeldIn("the emergency stop is on", "hu-HU")).toBe("the emergency stop is on");
   });
 });

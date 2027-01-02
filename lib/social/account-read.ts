@@ -18,6 +18,7 @@ import {
   businessProfiles,
   connections,
   contentItems,
+  executions,
   ownPosts,
   socialAccounts,
 } from "../../db/schema";
@@ -101,16 +102,31 @@ export interface AccountReadReport {
 export interface OurPosts {
   platform_ids: ReadonlySet<string>;
   service_ids: ReadonlySet<string>;
+  /**
+   * Those that went out through the business's own sign-in, where that one
+   * doesn't read them any more: their figures come with the account's list
+   * (TASKS-TEDI 191). By the platform's id.
+   */
+  handed_over?: ReadonlySet<string>;
+  /** An Instagram post's short code to the id it went out under there (instagramCode). */
+  codes?: ReadonlyMap<string, string>;
 }
 
-/** Takes out every post ScaleX made, by the platform's id or the service's. */
-export function splitPosts<T extends { platform_post_id: string | null; post_id: string | null }>(
-  rows: readonly T[],
-  ours: OurPosts,
-): { own: T[]; scalex: T[] } {
+/** Pure: the code in an Instagram post's address: the same post, whoever gave its number. */
+export const instagramCode = (url: string | null): string | null =>
+  /^https:\/\/(?:www\.)?instagram\.com\/(?:[^/]+\/)?(?:p|reel|tv)\/([\w-]+)/.exec(url ?? "")?.[1] ??
+  null;
+
+/** Takes out every post ScaleX made, by the platform's id, the service's, or its address. */
+export function splitPosts<
+  T extends { platform_post_id: string | null; post_id: string | null; url?: string | null },
+>(rows: readonly T[], ours: OurPosts): { own: T[]; scalex: T[] } {
   const own: T[] = [];
   const scalex: T[] = [];
-  for (const row of rows) {
+  for (const listed of rows) {
+    // Under the id it went out with, which everything kept of it goes by.
+    const id = ours.codes?.get(instagramCode(listed.url ?? null) ?? "");
+    const row = id === undefined ? listed : { ...listed, platform_post_id: id };
     const made =
       (row.platform_post_id !== null && ours.platform_ids.has(row.platform_post_id)) ||
       (row.post_id !== null && ours.service_ids.has(row.post_id));
@@ -327,9 +343,13 @@ async function ourPosts(accountId: string, platform: ServicePlatform): Promise<O
   const rows = await db
     .select({
       platform_id: contentItems.platform_post_id,
+      url: contentItems.platform_url,
       service_id: sql<string | null>`${contentItems.publish_attempt}->>'service_post_id'`,
+      status: contentItems.status,
+      sent_by: executions.provider,
     })
     .from(contentItems)
+    .leftJoin(executions, eq(executions.id, contentItems.publish_execution_id))
     .innerJoin(businessProfiles, eq(businessProfiles.id, contentItems.profile_id))
     .where(
       and(
@@ -341,9 +361,36 @@ async function ourPosts(accountId: string, platform: ServicePlatform): Promise<O
         ),
       ),
     );
+  // The own sign-in that reads how its posts do: Meta's and TikTok's do, Instagram's own never did.
+  const [reads] = await db
+    .select({ id: connections.id })
+    .from(connections)
+    .where(
+      and(
+        eq(connections.account_id, accountId),
+        eq(connections.purpose, "execute"),
+        eq(connections.provider, platform === "tiktok" ? "tiktok_publish" : "meta_publish"),
+        eq(connections.status, "connected"),
+      ),
+    );
   return {
     platform_ids: new Set(rows.flatMap((r) => r.platform_id ?? [])),
     service_ids: new Set(rows.flatMap((r) => r.service_id ?? [])),
+    handed_over: new Set(
+      rows.flatMap((r) =>
+        r.status === "published" &&
+        r.service_id === null &&
+        (reads === undefined || r.sent_by === "instagram_publish")
+          ? (r.platform_id ?? [])
+          : [],
+      ),
+    ),
+    codes: new Map(
+      rows.flatMap((r) => {
+        const code = instagramCode(r.url);
+        return code === null || r.platform_id === null ? [] : [[code, r.platform_id] as const];
+      }),
+    ),
   };
 }
 
@@ -359,7 +406,7 @@ async function keepPosts(
   ours: OurPosts,
 ): Promise<{ fresh: number; observations: number }> {
   const platform = account.platform as ServicePlatform;
-  const { own } = splitPosts(rows, ours);
+  const { own, scalex } = splitPosts(rows, ours);
   const others = own.filter((p) => p.by_owner === false).flatMap((p) => p.platform_post_id ?? []);
   const posts = new Map(
     own.flatMap((p) => {
@@ -383,7 +430,17 @@ async function keepPosts(
         ),
       );
   }
-  if (posts.size === 0) return { fresh: 0, observations: 0 };
+  const handed = scalex.flatMap((post) =>
+    post.platform_post_id !== null && ours.handed_over?.has(post.platform_post_id)
+      ? serviceObservations(platform, post.platform_post_id, post)
+      : [],
+  );
+  if (posts.size === 0) {
+    return {
+      fresh: 0,
+      observations: await upsertObservations(connection.id, connection.provider, handed),
+    };
+  }
   const known = new Set(
     (
       await db
@@ -429,10 +486,13 @@ async function keepPosts(
         gone_at: null,
       },
     });
-  const observations: Observation[] = [...posts].flatMap(([id, { post }]) =>
-    // An ad's figures were paid for: kept apart, and compared with nothing.
-    post.is_ad ? [] : serviceObservations(platform, id, post),
-  );
+  const observations: Observation[] = [
+    ...handed,
+    ...[...posts].flatMap(([id, { post }]) =>
+      // An ad's figures were paid for: kept apart, and compared with nothing.
+      post.is_ad ? [] : serviceObservations(platform, id, post),
+    ),
+  ];
   return {
     fresh: [...posts.keys()].filter((id) => !known.has(id)).length,
     observations: await upsertObservations(connection.id, connection.provider, observations),

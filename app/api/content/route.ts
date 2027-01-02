@@ -58,6 +58,7 @@ import { loadFactWords } from "../../../lib/bank/words";
 import { requestTr } from "../../../lib/i18n/request-tr";
 import type { AppLocale } from "../../../lib/i18n/locales";
 import { trFor } from "../../../lib/i18n/server-tr";
+import { ruleHeldIn } from "../../../lib/watch/line";
 import { titleIn } from "../../../lib/proposals/title-words";
 import { withdrawItem } from "../../../lib/content/publishing";
 import { withdrawable } from "../../../lib/content/posting-service-publish";
@@ -85,7 +86,10 @@ type Say = (text: string) => string;
 /** A sentence the server wrote about a post, in the reader's language; one it doesn't know stays as it is. */
 async function serverSay(): Promise<Say> {
   const { tr, locale } = await requestTr(CONNECTIONS_WORDS);
-  return (text) => sayServer(text, tr, locale);
+  return (text) => {
+    const held = ruleHeldIn(text, locale);
+    return held === text ? sayServer(text, tr, locale) : held;
+  };
 }
 
 function onError(error: unknown, say: Say = (text) => text): NextResponse {

@@ -1,7 +1,9 @@
 // POST /api/connections/posting-service/start — the sign-in, step 1 (TASKS-TEDI 144).
 //
 // The card's form posts { platform: "instagram" | "facebook" | "tiktok", confirmation,
-// portfolio?, more? }; `more` is "Give more access" on a connection that works.
+// portfolio?, more?, instead? }; `more` is "Give more access" on a connection that
+// works, `instead` the same in place of the business's own sign-in, which posts on
+// until the new one has succeeded.
 // The signed-in owner must have typed the word on ScaleX's
 // screen. Then a single-use cookie, and the browser goes to the sign-in the
 // posting service opened. Every refusal goes back to /connections with a
@@ -62,6 +64,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const asked = form?.get("platform") ?? null;
   const platform = isServicePlatform(asked) ? asked : null;
   const more = (form?.get("more") ?? null) !== null;
+  const instead = (form?.get("instead") ?? null) !== null;
   const access = await resolveAccess();
   const session = access?.session ?? null;
   if (!access || !session) return back(request, platform, "signed_out");
@@ -81,6 +84,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       confirmation: form?.get("confirmation") ?? null,
       portfolio: form?.get("portfolio") !== null,
       more,
+      instead,
       origin,
     });
     const response = leaveFor(url);
@@ -97,6 +101,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         }),
       );
     }
-    return back(request, platform, reason, more);
+    // "start_here" also says that the sign-in it was to take the place of is gone.
+    return back(request, platform, reason, more || (instead && reason !== "start_here"));
   }
 }

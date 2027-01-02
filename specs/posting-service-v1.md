@@ -375,6 +375,21 @@ sign-in is disconnected or stops working, such a post becomes a draft again, is
 proposed on the new way, and the watch log says how many need approving again.
 A post that is being sent is never touched.
 
+### From the business's own sign-in to this one
+
+Where the service is open to the business and would also read comments or
+messages, the own sign-in's row offers it. The press is marked as such, so the
+rule above bends for that one sign-in only. The own sign-in works until the new
+one has succeeded; then, in the transaction that stores the new one, it ends, its
+secret is wiped, and the decision log gets both facts. Nothing changes when the
+person turns back, the sign-in fails, or a post is going out at that moment.
+
+It has to be the same account: an equal id or name proves it, a different id
+alone doesn't (what the service's id is isn't documented), and where nothing says
+so, nothing changes. Posts approved and waiting stay approved and go out once
+through the service; one that can't go out this way as approved is asked again.
+An Instagram account that hangs on a Page's Meta sign-in changes over first.
+
 A Page post sent through the service can be asked down only while that sign-in is
 held. Once it is disconnected, Withdraw says to delete the post on the Page.
 

@@ -34,6 +34,7 @@ import { careState } from "../care/day-zero";
 import type { ScenarioBlock, ScenarioOutcome } from "../diagnosis/recommendations";
 import type { LimitLlm } from "../proposals/hard-limits";
 import {
+  aboutOf,
   checkHardLimits,
   ensureHardLimits,
   limitCaption,
@@ -208,7 +209,6 @@ export async function proposePresence(
 
   const silenced = (await suppressedKinds(profileId)).get(PRESENCE_KIND);
   const limits = (await ensureHardLimits(profileId, opts.limitLlm ?? liveLimitLlm)).limits;
-  const verdict = checkHardLimits(limits, PRESENCE_KIND);
 
   for (const { target, missing } of targets) {
     const ref = presenceRef(target);
@@ -250,6 +250,12 @@ export async function proposePresence(
       site = { site: page, address: `${SITE_PATH}${page.slug}`, execute_on_approval: true };
     }
     const words = presenceWords(target);
+    const presence = { target, missing: missing.map((s) => ({ kind: s.kind, basis: s.basis })) };
+    const verdict = checkHardLimits(
+      limits,
+      PRESENCE_KIND,
+      aboutOf({ kind: PRESENCE_KIND, detail: { presence } }),
+    );
     const row = await createProposal({
       profile_id: profileId,
       module: PRESENCE_MODULE,
@@ -259,10 +265,7 @@ export async function proposePresence(
         summary: words.summary,
         detail: {
           what: words.what,
-          presence: {
-            target,
-            missing: missing.map((s) => ({ kind: s.kind, basis: s.basis })),
-          },
+          presence,
           steps: words.steps,
           ...site,
           sending: words.sending,

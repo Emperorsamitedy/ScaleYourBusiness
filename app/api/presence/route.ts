@@ -26,15 +26,17 @@ import { requireRole } from "../../../lib/auth/roles";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { ExecutionRefused } from "../../../lib/execution/engine";
 import { requestLocale } from "../../../lib/i18n/server";
+import { ruleHeldIn } from "../../../lib/watch/line";
 import { PRESENCE_TARGETS } from "../../../lib/presence/detect";
 import type { PresenceTarget } from "../../../lib/presence/detect";
 import { PresenceLiveError, liveSite, publishNow, takeDown } from "../../../lib/presence/live";
 import { loadPresence } from "../../../lib/presence/load";
 import { presenceProposals, proposePresence } from "../../../lib/presence/propose";
 
-function failed(event: string, accountId: string, error: unknown): NextResponse {
+async function failed(event: string, accountId: string, error: unknown): Promise<NextResponse> {
   if (error instanceof ExecutionRefused || error instanceof PresenceLiveError) {
-    return NextResponse.json({ error: error.message }, { status: error.status });
+    const words = ruleHeldIn(error.message, await requestLocale());
+    return NextResponse.json({ error: words }, { status: error.status });
   }
   console.error(JSON.stringify({ event, account_id: accountId, ...logSafeError(error) }));
   return NextResponse.json({ error: "something went wrong on our side" }, { status: 500 });

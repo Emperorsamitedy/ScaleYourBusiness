@@ -7,7 +7,13 @@ import "dotenv/config";
 import { eq, inArray } from "drizzle-orm";
 import { afterAll, describe, expect, it } from "vitest";
 import { db } from "../../db";
-import { accounts, businessProfiles, fieldRecords, intakeEvents } from "../../db/schema";
+import {
+  accounts,
+  businessProfiles,
+  fieldRecords,
+  intakeEvents,
+  watchActivity,
+} from "../../db/schema";
 import { createField } from "../core/field";
 import { confidence } from "../core/confidence";
 import { fieldId } from "../core/ids";
@@ -23,7 +29,10 @@ import {
   HARD_LIMITS_KEY,
   LIMIT_EXTRACTION_METHOD,
   limitCaption,
-  percentCap,
+  MAX_READ_TRIES,
+  RulesUnread,
+  RULES_BY_HAND_LINE,
+  RULES_WAIT_LINE,
 } from "./hard-limits";
 
 const created: { account_id: string; profile_id: string }[] = [];
@@ -133,16 +142,6 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     { code, quote, enforcement: "auto" },
   ];
 
-  it("reads the most they allow, and no figure that isn't plainly that", () => {
-    const atMostPercent = (quote: string) => percentCap(quote)?.most ?? null;
-    expect(atMostPercent("Never discount more than 20%")).toBe(20);
-    expect(atMostPercent("Soha ne adjunk 20%-nál több kedvezményt")).toBe(20);
-    expect(atMostPercent("Nie mehr als 12,5 Prozent Rabatt")).toBe(12.5);
-    expect(atMostPercent("折扣不要超过20%")).toBe(20);
-    for (const unclear of ["never discount below 20%", "never over 10% or 20%", "never discount"])
-      expect(atMostPercent(unclear), unclear).toBeNull();
-  });
-
   it("blocks a deeper cut, lets a smaller one by, and shows the rule when it isn't known", () => {
     const limits = one("no_discounts", "Never discount more than 20%");
     const at = (percent?: number) =>
@@ -155,44 +154,13 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     expect(checkHardLimits(never, "discount_or_promotion", { percent: 5 }).verdict).toBe("blocked");
   });
 
-  it("never takes a discount they rule out for the most they allow", () => {
-    for (const quote of [
-      "Soha többé ne adjunk 25%-os kedvezményt",
-      "Soha többé ne adjunk 50%-os kedvezményt",
-      "Больше никаких скидок 25%",
-      "Plus de remises de 30 %, jamais",
-      "Nunca más un 25% de descuento",
-      "Nie wieder 20 % Rabatt über Weihnachten",
-      "Never do up to 50% off sales",
-      "Never again a 25% discount",
-      "No discounts ever. Competitors do more than 20%",
-      "never a discount of 25% or more",
-    ]) {
-      expect(percentCap(quote), quote).toBeNull();
-      for (const percent of [15, 20, 25])
-        expect(
-          checkHardLimits(one("no_discounts", quote), "discount_or_promotion", { percent }).verdict,
-          `${quote}: ${percent}`,
-        ).toBe("blocked");
-    }
-    for (const quote of [
-      "больше 20% скидку никогда",
-      "Jamais plus de 20 % de remise",
-      "Nie über 20 % Rabatt",
-      "Nunca más del 20% de descuento",
-      "Soha többé 20%-nál nagyobb kedvezményt",
-      "20% fölötti kedvezményt soha",
-      "Max 20% discount",
-    ])
-      expect(percentCap(quote), quote).toEqual({ most: 20, plain: true });
-    // "No more than" or "no more of those": a smaller cut goes by with the rule in sight.
-    for (const quote of ["Plus de 20 % de remise", "Больше 20% не давать"])
-      expect(percentCap(quote), quote).toEqual({ most: 20, plain: false });
-    // With more said beside the cap, a smaller cut goes by with the rule in sight.
+  it("keeps a smaller cut in sight when more is said beside the cap", () => {
     const more = one("no_discounts", "Never big discounts, 20% at most");
-    const at = (percent: number) => checkHardLimits(more, "discount_or_promotion", { percent });
-    expect(at(25).verdict).toBe("blocked");
-    expect(at(15)).toEqual({ verdict: "pass", manual: more });
+    for (const percent of [15, 25])
+      expect(checkHardLimits(more, "discount_or_promotion", { percent })).toEqual({
+        verdict: "pass",
+        manual: more,
+      });
   });
 
   const cut = (quote: string, percent: number) => {
@@ -218,8 +186,6 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     "Максимум 15%, никогда больше",
     "15% — это максимум",
     "Скидка до 15%, не больше",
-    "最多15%，绝不更多",
-    "最多15%，绝不再多",
     "15%是最高折扣",
     "折扣上限15%",
     "折扣不超过15%",
@@ -229,8 +195,6 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     "Höchstens 15 %, niemals mehr",
     "Máximo 15%, jamás más",
     "15 % maximum, jamais plus",
-    "Не более 15%, больше никогда",
-    "Скидка не должна быть больше 15%",
     "Soha ne legyen a kedvezmény nagyobb 15%-nál",
     "Rabatte nur bis 15 %",
     "Jusqu'à 15 %, jamais plus",
@@ -267,8 +231,12 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     "never a discount of 25% or more",
     "Jamais 25 % de remise maximum",
     "Never discount, our maximum margin is 25%",
-  ])("is no maximum: %s", (quote) => {
-    expect([10, 25, 60].map((p) => cut(quote, p))).toEqual(["blocked", "blocked", "blocked"]);
+    "No discounts ever. Competitors do more than 20%",
+    // A maximum, and said in words nobody listed: theirs to weigh all the same.
+    ...["最多15%，绝不更多", "最多15%，绝不再多", "Не более 15%, больше никогда"],
+    "Скидка не должна быть больше 15%",
+  ])("isn't plainly a maximum, so the owner weighs it: %s", (quote) => {
+    expect([10, 25, 60].map((p) => cut(quote, p))).toEqual(["shown", "shown", "shown"]);
   });
 
   it("shows the rule where its words can mean a maximum or a ban", () => {
@@ -282,7 +250,7 @@ describe("TEDI 187 — a limit's own number or platform", () => {
       expect(
         [20, 30, 40].map((p) => cut(quote, p)),
         quote,
-      ).toEqual(["shown", "shown", "blocked"]);
+      ).toEqual(["shown", "shown", "shown"]);
   });
 
   it("holds posts and ads on a platform the rule names, and shows the rule where it is content with it", () => {
@@ -293,8 +261,8 @@ describe("TEDI 187 — a limit's own number or platform", () => {
       });
     expect(at("Never open a TikTok channel", "tiktok")).toEqual(["blocked", "blocked"]);
     expect(at("No Facebook or other networks", "facebook")).toEqual(["blocked", "blocked"]);
-    expect(at("Anything but TikTok", "tiktok")).toEqual(["blocked", "blocked"]);
-    expect(at("No TikTok but Instagram is fine", "tiktok")).toEqual(["blocked", "blocked"]);
+    expect(at("Anything but TikTok", "tiktok")).toEqual(["shown", "shown"]);
+    expect(at("No TikTok but Instagram is fine", "tiktok")).toEqual(["shown", "shown"]);
     expect(at("No new platforms, Instagram is enough", "instagram")).toEqual(["shown", "shown"]);
     expect(at("No platforms except Instagram", "instagram")).toEqual(["shown", "shown"]);
   });
@@ -313,16 +281,16 @@ describe("TEDI 187 — a limit's own number or platform", () => {
       "We never want more channels: we already have Instagram",
     ]) {
       const rule = one("no_new_platforms", quote);
-      expect(
-        checkHardLimits(rule, "content_publishing", { platforms: ["instagram"] }),
-        quote,
-      ).toEqual({ verdict: "pass", manual: rule });
-      expect(checkHardLimits(rule, "channel_expansion").verdict, quote).toBe("blocked");
+      for (const kind of ["content_publishing", "channel_expansion"] as const)
+        expect(checkHardLimits(rule, kind, { platforms: ["instagram"] }), quote).toEqual({
+          verdict: "pass",
+          manual: rule,
+        });
     }
-    const tiktok = one("no_new_platforms", "No TikTok, Instagram is where we belong");
-    expect(checkHardLimits(tiktok, "content_publishing", { platforms: ["tiktok"] }).verdict).toBe(
-      "blocked",
-    );
+    // Said alone, it is a plain ban on a new one.
+    expect(
+      checkHardLimits(one("no_new_platforms", "No new platforms"), "channel_expansion").verdict,
+    ).toBe("blocked");
   });
 
   it("holds a ruled-out platform to posts and ads there, and leaves the others alone", () => {
@@ -340,31 +308,32 @@ describe("TEDI 187 — a limit's own number or platform", () => {
     });
   });
 
-  it("blocks every ad when the platform is only an example, a reason or a second thought", () => {
+  it("shows the rule when the platform is an example, a reason or a second thought", () => {
     const start = "paid_ads_start_or_increase" as const;
     for (const quote of [
       "We never pay for ads, not even on Facebook",
       "We never pay for ads not even on Facebook",
       "No ads ever. Facebook took our money",
       "Never run paid ads, I lost money on Google",
-      "No ads at all on Facebook",
       "no ads or Facebook",
       "Keine Werbung, auch nicht auf Facebook",
       "Nunca anuncios, ni siquiera en Facebook",
       "Jamais de publicité, même pas sur Facebook",
-      "Soha semmilyen hirdetés, még a Facebookon sem",
       "Никакой рекламы, даже в Facebook",
       "我们从不打广告，连抖音也不",
     ]) {
       const limits = one("no_paid_ads", quote);
       for (const platforms of [["google"], ["tiktok"], ["facebook"], undefined])
         expect(
-          checkHardLimits(limits, start, platforms ? { platforms } : {}).verdict,
+          checkHardLimits(limits, start, platforms ? { platforms } : {}),
           `${quote}: ${String(platforms)}`,
-        ).toBe("blocked");
+        ).toEqual({ verdict: "pass", manual: limits });
     }
+    const all = one("no_paid_ads", "Soha semmilyen hirdetés, még a Facebookon sem");
+    expect(checkHardLimits(all, start, { platforms: ["google"] }).verdict).toBe("blocked");
     for (const quote of [
       "no Facebook ads",
+      "No ads at all on Facebook",
       "We never pay for ads on Facebook.",
       "I don't want ads on Facebook or Instagram",
       "Keine Werbung auf Facebook",
@@ -382,22 +351,21 @@ describe("TEDI 187 — a limit's own number or platform", () => {
 
   it("shows a ruled-out platform with more said about it beside posts elsewhere", () => {
     const more = one("no_new_platforms", "Never TikTok, or anything like it");
-    const post = (platform: string) =>
-      checkHardLimits(more, "content_publishing", { platforms: [platform] });
-    expect(post("tiktok").verdict).toBe("blocked");
-    expect(post("instagram")).toEqual({ verdict: "pass", manual: more });
-    expect(checkHardLimits(more, "channel_expansion", { platforms: ["pinterest"] }).verdict).toBe(
-      "blocked",
-    );
+    for (const platform of ["tiktok", "instagram"])
+      for (const kind of ["content_publishing", "channel_expansion"] as const)
+        expect(checkHardLimits(more, kind, { platforms: [platform] })).toEqual({
+          verdict: "pass",
+          manual: more,
+        });
   });
 
   it("does not take the platform they do want for the one they ruled out", () => {
     const only = one("no_new_platforms", "nothing but Instagram, ever");
-    expect(checkHardLimits(only, "channel_expansion").verdict).toBe("blocked");
-    expect(checkHardLimits(only, "content_publishing", { platforms: ["instagram"] })).toEqual({
-      verdict: "pass",
-      manual: only,
-    });
+    for (const kind of ["content_publishing", "channel_expansion"] as const)
+      expect(checkHardLimits(only, kind, { platforms: ["instagram"] })).toEqual({
+        verdict: "pass",
+        manual: only,
+      });
   });
 });
 
@@ -449,5 +417,63 @@ describe("P3-03 — parse once, at capture (fake LLM, call-counted)", () => {
     expect(out).toEqual({ limits: [], via: "no_boundaries" });
     expect(calls()).toBe(0);
     expect(await readCurrentField(s.profile_id, HARD_LIMITS_KEY)).toBeNull();
+  });
+
+  it("a reading that finished after the owner typed something else isn't taken for it", async () => {
+    const s = await fresh();
+    await writeBoundaries(s.profile_id, "No discounts.");
+    const read: string[] = [];
+    const llm: LimitLlm = async ({ user }) => {
+      read.push(user);
+      if (read.length === 1) await writeBoundaries(s.profile_id, "No ads.");
+      const code = user === "No ads." ? "no_paid_ads" : "no_discounts";
+      return { text: JSON.stringify({ limits: [{ code, quote: user }] }), calls: [] };
+    };
+    const out = await ensureHardLimits(s.profile_id, llm);
+    expect(read).toEqual(["No discounts.", "No ads."]);
+    expect(out.limits.map((l) => l.quote)).toEqual(["No ads."]);
+    expect((await ensureHardLimits(s.profile_id, llm)).via).toBe("reused");
+    expect(read).toHaveLength(2);
+  });
+
+  it("rules that can't be read: one try at a time, a cap, and one plain line for the owner", async () => {
+    const s = await fresh();
+    await writeBoundaries(s.profile_id, "No discounts, mostly.");
+    let calls = 0;
+    const down: LimitLlm = async () => {
+      calls += 1;
+      throw new Error("no answer");
+    };
+    const lines = async () =>
+      (
+        await db.select().from(watchActivity).where(eq(watchActivity.profile_id, s.profile_id))
+      ).filter((r) => r.kind === "rules_unread");
+    await expect(ensureHardLimits(s.profile_id, down)).rejects.toThrow(/no answer/);
+    // The same run asks again for the next proposal: no second call.
+    await expect(ensureHardLimits(s.profile_id, down)).rejects.toBeInstanceOf(RulesUnread);
+    expect(calls).toBe(1);
+    expect((await lines()).map((l) => l.detail)).toEqual([RULES_WAIT_LINE]);
+
+    const hourPasses = async () => {
+      const [line] = await lines();
+      await db
+        .update(watchActivity)
+        .set({ meta: { ...(line!.meta as object), tried_at: new Date(0).toISOString() } })
+        .where(eq(watchActivity.id, line!.id));
+    };
+    for (let n = 2; n < MAX_READ_TRIES; n++) {
+      await hourPasses();
+      await expect(ensureHardLimits(s.profile_id, down)).rejects.toThrow(/no answer/);
+    }
+    await hourPasses();
+    const out = await ensureHardLimits(s.profile_id, down);
+    expect(calls).toBe(MAX_READ_TRIES);
+    // In the owner's own words, on everything, for them to weigh.
+    expect(out.limits).toEqual([
+      { code: "other", quote: "No discounts, mostly.", enforcement: "manual" },
+    ]);
+    expect((await lines()).map((l) => l.detail)).toEqual([RULES_BY_HAND_LINE]);
+    expect((await ensureHardLimits(s.profile_id, down)).via).toBe("reused");
+    expect(calls).toBe(MAX_READ_TRIES);
   });
 });
