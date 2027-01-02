@@ -1,0 +1,77 @@
+5c29f32524e235a60afbe495ec11eb7049fdc71f
+ok format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  2 failed | 4 passed (6)
+      Tests  7 failed | 242 passed (249)
+=== tests
+4: ❯ lib/clip-editor/store.test.ts (20 tests | 5 failed) 1108ms
+26:sound one.mp4 TypeError: r.arrayBuffer is not a function
+29:sound song.mp3 TypeError: r.arrayBuffer is not a function
+34:sound one.mp4 TypeError: r.arrayBuffer is not a function
+39:sound one.mp4 TypeError: r.arrayBuffer is not a function
+50:fx.save Error: There are no effects on it
+68: ❯ lib/clip-editor/export.test.ts (9 tests | 2 failed) 339ms
+82: FAIL  lib/clip-editor/export.test.ts > the question whether AI made a clip > stands above a finished video until a clip in it is marked
+83:AssertionError: expected '<div class="exp"><aside class="exp-re…' not to contain 'Did AI make one of your clips?'
+85:- Expected
+86:+ Received
+88:- Did AI make one of your clips?
+89:+ <div class="exp"><aside class="exp-ready"><div class="find"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a5 5 0 1 0 0 10A5 5 0 0 0 9 4zM13 13l4 4"/></svg><input
+90:+     <section class="exp-mid"><header><h3>Instagram, Reel</h3><span class="grow"></span><button class="tog" data-act="exp-safe" aria-pressed="true">What the app covers</button></header>
+91:+       <div class="exp-view" id="x-view"><div class="exp-frame" id="x-frame"><canvas id="x-pic" role="img" aria-label="The picture as it will be saved"></canvas><div class="exp-cover" aria-hidden="true"><i style="inset:0 0 auto;height:13%"></i><i style="inset:auto 0 0;height:22%"></i><i style="i
+92:+       <div class="exp-ctl"><button class="ic" data-run="play.back" aria-label="One frame back"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.500 4.500L7 10l5.500
+93:+       <canvas id="x-bar" aria-label="The timeline, with the part that will be saved"></canvas>
+94:+       <div class="exp-checks" data-scroll="checks"><h4>One thing to look at</h4><ul><li class="look"><i></i><span>One shot is blown up, 1.8 times</span><button data-act="exp-show" data-id="soft">Show me</button></li><li class="wait"><i></i><span>Looking for black frames</span></li><li class="wa
+95:+     <aside class="exp-opt"><div class="exp-folds" data-scroll="opt"><details class="fold" data-fold="x-what" open><summary><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path
+96:+     <section class="exp-que" data-exp-free><header><h3>Queue</h3><small>1 ready</small><span class="grow"></span><button data-run="export.remove" data-args="{}" >Clear</button></header><p>Did AI make one of your clips? Say so in Clips, under its three dots, and the post will say it too</p><ul d
+98: ❯ lib/clip-editor/export.test.ts:76:25
+108: FAIL  lib/clip-editor/export.test.ts > the question whether AI made a clip > looks at the clips in that video, not at the others
+109:AssertionError: expected '<div class="exp"><aside class="exp-re…' not to contain 'Did AI make one of your clips?'
+111:- Expected
+112:+ Received
+114:- Did AI make one of your clips?
+115:+ <div class="exp"><aside class="exp-ready"><div class="find"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4a5 5 0 1 0 0 10A5 5 0 0 0 9 4zM13 13l4 4"/></svg><inpu
+116:+     <section class="exp-mid"><header><h3>Instagram, Reel</h3><span class="grow"></span><button class="tog" data-act="exp-safe" aria-pressed="true">What the app covers</button></header>
+117:+       <div class="exp-view" id="x-view"><div class="exp-frame" id="x-frame"><canvas id="x-pic" role="img" aria-label="The picture as it will be saved"></canvas><div class="exp-cover" aria-hidden="true"><i style="inset:0 0 auto;height:13%"></i><i style="inset:auto 0 0;height:22%"></i><i style="
+118:+       <div class="exp-ctl"><button class="ic" data-run="play.back" aria-label="One frame back"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12.500 4.500L7 10l5.50
+119:+       <canvas id="x-bar" aria-label="The timeline, with the part that will be saved"></canvas>
+120:+       <div class="exp-checks" data-scroll="checks"><h4>Checking</h4><ul><li class="wait"><i></i><span>Looking for black frames</span></li><li class="wait"><i></i><span>Listening for silence and peaks</span></li><li class="ok"><i></i><span>All files are here</span></li><li class="ok"><i></i><sp
+121:+     <aside class="exp-opt"><div class="exp-folds" data-scroll="opt"><details class="fold" data-fold="x-what" open><summary><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><pat
+122:+     <section class="exp-que" data-exp-free><header><h3>Queue</h3><small>1 ready</small><span class="grow"></span><button data-run="export.remove" data-args="{}" >Clear</button></header><p>Did AI make one of your clips? Say so in Clips, under its three dots, and the post will say it too</p><ul 
+124: ❯ lib/clip-editor/export.test.ts:86:25
+134: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps the mark when the server hadn't named it yet
+135:AssertionError: expected { id: 'file-1', kind: 'video', …(18) } to match object { ai: true, rating: 4, …(1) }
+138:- Expected
+139:+ Received
+142:-   "ai": true,
+143:-   "name": "The kiln",
+144:-   "rating": 4,
+145:+   "name": "one.mp4",
+146:+   "rating": 0,
+149: ❯ lib/clip-editor/store.test.ts:196:40
+159: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the page is closed before the clip has a name there
+160:AssertionError: expected undefined to be true // Object.is equality
+162:- Expected:
+165:+ Received:
+168: ❯ lib/clip-editor/store.test.ts:215:38
+178: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the clip gets a new place to go to
+179:AssertionError: expected undefined to be true // Object.is equality
+181:- Expected:
+184:+ Received:
+187: ❯ lib/clip-editor/store.test.ts:229:44
+197: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > is marked whole from a part of it, and shows it on both
+198:AssertionError: expected '<button data-act="open" data-id="part…' to contain 'Mark as made by AI'
+203: ❯ lib/clip-editor/store.test.ts:238:33
+213: FAIL  lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the file is added again
+214:AssertionError: expected 'file-1,,4' to be 'file-1,true,4' // Object.is equality
+219: ❯ lib/clip-editor/store.test.ts:274:81
+236:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > the question whether AI made a clip > stands above a finished video until a clip in it is marked,line=76,column=25::AssertionError: expected '<div class="exp">
+238:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/export.test.ts,title=lib/clip-editor/export.test.ts > the question whether AI made a clip > looks at the clips in that video%2C not at the others,line=86,column=25::AssertionError: expected '<div class="exp"><asid
+240:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/store.test.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps the mark when the server hadn't named it yet,line=196,column=40::AssertionError: expected { id: 'file-1', kind: 'vide
+242:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/store.test.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the page is closed before the clip has a name there,line=215,column=38::AssertionError: expected undefined to
+244:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/store.test.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the clip gets a new place to go to,line=229,column=44::AssertionError: expected undefined to be true // Objec
+246:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/store.test.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > is marked whole from a part of it%2C and shows it on both,line=238,column=33::AssertionError: expected '<button data-act="o
+248:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/clip-editor/store.test.ts,title=lib/clip-editor/store.test.ts > a clip a person marks as made by AI > keeps it when the file is added again,line=274,column=81::AssertionError: expected 'file-1,,4' to be 'file-1,true,4' // Obj
