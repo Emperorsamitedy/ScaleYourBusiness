@@ -513,6 +513,10 @@ remove (data-model §3.4). Built in this order; ticked when seen working:
 - [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
       decide with the owner, since each costs a model call
 
+- [x] Live on 2 January 2027 (183 to 187). Still open: a reading by the live model, and 188. Found on the live fact sheet
+      the same day: "Hard limits: other, other, other" for limits in the owner's own words; the row shows the words now
+      (`limitWords`, `lib/profile/factsheet.ts`)
+
 ## Once connected, ScaleX reads everything and looks after the account (1 January 2027)
 
 The owner: once a user gives the permission, ScaleX "should be able to read everything, like maintain everything".
