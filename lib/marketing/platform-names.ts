@@ -139,10 +139,8 @@ export function namesSpelledOut(words: string): string {
       const named = nameIn(joined(part), joined(part.slice(0, -1)).length, hyphens);
       if (named === null) continue;
       const last = part.at(-1)!;
-      // What is written onto the name stays where it says something of its own:
-      // "Facebookhirdetés", and the "-ból" of "elég a Fészbukból", enough OF it.
-      const kept = named.ending !== "bol" && ENDINGS.has(named.ending) ? "" : ` ${named.ending}`;
-      out += text.slice(from, part[0]!.index) + named.code + kept;
+      // "Elég a Fészbukból" keeps its "-ból": enough OF it.
+      out += text.slice(from, part[0]!.index) + named.code + (named.ending === "bol" ? "ból" : "");
       from = last.index + last[0].length;
       i += n - 1;
       break;

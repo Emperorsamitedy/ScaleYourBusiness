@@ -41,13 +41,6 @@ import {
 import { fakeGoogle } from "../google-business/fake";
 import type { GoogleBusinessBackend } from "../google-business/writes";
 import { bootstrapIntake } from "../intake/service";
-import { createField } from "../core/field";
-import { confidence } from "../core/confidence";
-import { fieldId } from "../core/ids";
-import { isoDateTime } from "../core/iso";
-import { writeField } from "../profile/field-store";
-import { BOUNDARIES_KEY } from "../proposals/hard-limits";
-import { lookAtRules } from "../proposals/new-rule";
 import { fileReview } from "../reviews/store";
 import {
   approveGoogleReply,
@@ -268,46 +261,6 @@ describe("I-45a lifted — approve and post", () => {
     } finally {
       gate(false);
     }
-  });
-
-  it("one a new rule put back still counts as waiting: no second reply is made", async () => {
-    gate(false);
-    const s = await business();
-    const { review } = await googleReview(s);
-    const g = fakeGoogle();
-    const args = {
-      profileId: s.profile_id,
-      reviewId: review.id,
-      userId: s.userId,
-      text: WORDS,
-      ...seams(g),
-    };
-    await approveGoogleReply(args);
-    const at = isoDateTime(new Date().toISOString());
-    await writeField(
-      s.profile_id,
-      createField<string>({
-        id: fieldId(BOUNDARIES_KEY),
-        value: "Ask my sister first.",
-        status: "answered",
-        confidence: confidence(0.75),
-        source: { kind: "owner_input" },
-        observed_at: at,
-        recorded_at: at,
-      }),
-    );
-    const held = await lookAtRules({
-      profileId: s.profile_id,
-      limitLlm: async () => ({
-        text: JSON.stringify({ limits: [{ code: "other", quote: "Ask my sister first." }] }),
-        calls: [],
-      }),
-    });
-    expect(held).toBe(1);
-    expect((await replyStates(s.profile_id)).get(review.id)).toBe("waiting");
-    await expect(approveGoogleReply(args)).rejects.toMatchObject({ status: 409 });
-    const made = await db.select().from(proposals).where(eq(proposals.profile_id, s.profile_id));
-    expect(made.map((p) => p.status)).toEqual(["pending"]);
   });
 
   it("refuses, recording nothing, a review that didn't come from Google or words it can't post", async () => {

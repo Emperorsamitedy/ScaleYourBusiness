@@ -5,6 +5,7 @@
 // is "not said".
 
 import { readInterval } from "../core/interval";
+import { namesSpelledOut } from "./platform-names";
 
 /** A word may not start mid-word; Chinese is written without that border, also before one ("在Facebook上"). */
 const latin = (words: string) =>
@@ -116,14 +117,68 @@ export const pagesNamed = (words: string | null): string[] =>
 const GOOGLE = [latin(String.raw`google(?!\s*(?:maps|térkép|reviews?))`), /гугл|谷歌/iu];
 const META = /(?<!\p{L})meta(?!\p{L})/iu;
 
+/** Pure: what a limit's words name ("never on TikTok", "no facebok ads"), whatever stands beside it. */
+export function platformsRuledOut(typed: string): string[] {
+  const words = namesSpelledOut(typed);
+  return [
+    ...Object.entries(PLATFORM_WORDS).flatMap(([code, res]) =>
+      res.some((re) => re.test(words)) ? [code] : [],
+    ),
+    ...(GOOGLE.some((re) => re.test(words)) ? ["google"] : []),
+    // Meta is both of its platforms.
+    ...(META.test(words) ? ["facebook", "instagram"] : []),
+  ];
+}
+
+/** Where a ban ends and a reason or an aside begins, beside the marks that end a part. */
+const ASIDE =
+  /[()–—]|\s-\s|(?<!\p{L})(?:because|since|while|weil|denn|porque|pues|puisque|parce\s+que|car|mert|потому|поскольку|ведь)(?!\p{L})|因为/giu;
+/** Nothing but a "no": it says of the part before it ("TikTok? Never again."). */
+const BARE_NO =
+  /^(?:[\s"'“”„«»]|(?<!\p{L})(?:no|not|never|again|ever|nie|niemals|nicht|wieder|mehr|nunca|jamás|más|jamais|plus|soha|sem|többé|többet|нет|никогда|больше)(?!\p{L})|不|绝|永远)+$/iu;
+
+/** Nothing but a "yes", said the same way ("Instagram? Yes."). */
+const BARE_YES =
+  /^(?:[\s"'“”„«»]|(?<!\p{L})(?:yes|ok|okay|sure|ja|gern|gerne|sí|si|oui|igen|jöhet|да|можно)(?!\p{L})|[是好行])+$/iu;
+
+/** Pure: the parts of an answer, each by itself. */
+export const partsAlone = (words: string): string[] =>
+  words
+    // A comma inside a figure ends nothing.
+    .replace(/(\d)[.,](?=\d)/gu, "$1\u2024")
+    .replace(/(?<!\p{L})max\./giu, "max")
+    .replace(ASIDE, ", ")
+    .split(CLAUSES)
+    .filter((part) => part.trim() !== "");
+
+/** Pure: those parts with a "never" that stands alone kept with the one it is about. */
+export const withBareNo = (parts: readonly string[]): string[] =>
+  parts.reduce<string[]>(
+    (kept, part) =>
+      BARE_NO.test(part) && kept.length > 0
+        ? [...kept.slice(0, -1), `${kept.at(-1)} ${part}`]
+        : [...kept, part],
+    [],
+  );
+/** The same for a "yes", said of a part that names a platform. */
+const withBareYes = (parts: readonly string[]): string[] =>
+  parts.reduce<string[]>(
+    (kept, part) =>
+      BARE_YES.test(part) && /[\ue000-\ue0ef]/u.test(kept.at(-1) ?? "")
+        ? [...kept.slice(0, -1), `${kept.at(-1)} ${part}`]
+        : [...kept, part],
+    [],
+  );
+const partsOf = (words: string): string[] => withBareYes(withBareNo(partsAlone(words)));
+
 /** Every platform a rule can name, each one character of its own while its words are read. */
 const RULE_PLATFORMS = [...Object.keys(PLATFORM_WORDS), "google"];
 const markOf = (code: string) => String.fromCharCode(0xe000 + RULE_PLATFORMS.indexOf(code));
-export const codeOf = (mark: string) => RULE_PLATFORMS[mark.charCodeAt(0) - 0xe000]!;
-export const isMark = (word: string) => /^[\ue000-\ue0ef]$/u.test(word);
+const codeOf = (mark: string) => RULE_PLATFORMS[mark.charCodeAt(0) - 0xe000]!;
+const isMark = (word: string) => /^[\ue000-\ue0ef]$/u.test(word);
 
 /** The words with each platform's name, and what is written onto it ("Facebookon"), as one mark. */
-export function marked(words: string): string {
+function marked(words: string): string {
   const named: [readonly RegExp[], string[]][] = [
     ...Object.entries(PLATFORM_WORDS).map(([code, res]): [readonly RegExp[], string[]] => [
       res,
@@ -147,6 +202,348 @@ export function marked(words: string): string {
     words,
   );
 }
+
+/** "Except", as one mark, wherever it stands before what it leaves out of the ban. */
+const LEFT_OUT = "\ue0ff";
+const EXCEPT =
+  /(?<=(?:nothing|nowhere|anything|anywhere|everything|everywhere|all|platforms?|networks?|channels?)\s+)but(?!\p{L})|(?<!\p{L})(?:except(?:\s+for)?|besides|(?:apart|aside)\s+from|than(?!\s+enough)|au(?:ß|ss)er|bis\s+auf|als(?!\s+(?:genug|ausreichend))|salvo|excepto|menos|aparte\s+de|(?:más\s+)?que(?!\s+(?:suficiente|bast))|sauf|hormis|excepté|à\s+part|en\s+dehors\s+d[eu]|(?:plus\s+)?qu(?:e(?!\s+suffi)(?!\p{L})|['’])|kivéve|кроме|за\s+исключением)(?!\p{L})/giu;
+/** The same, written after the name: "az Instagramon kívül". */
+const EXCEPT_AFTER = wordSet("kívül kivételével \ue0ff");
+
+/** Words that say nothing for or against a platform: between it and "is enough" only these may stand. */
+const SAYS_NOTHING = wordSet(
+  "is are s re ve m am be been on in at to the a an our my us me we i it that which this what where all for with just now then here as or both too also so still very quite more than ever thanks page pages account accounts profile profiles channel channels post posts video videos ads ad organic bring brings gives give do does",
+  "ist sind uns mir wir ich unser unsere unserem unserer mein meine auf bei in im mit der die das den dem ein eine für es da ja völlig vollkommen aus oder auch mehr als noch seite seiten konto kanal beiträge werbung anzeigen",
+  "es son está están nos me nosotros yo nuestro nuestra mi en con el la los las un una para lo ya o también más que página cuenta perfil canal",
+  "est sont nous me moi notre nos mon ma sur avec le la les l un une pour c ça y ou aussi plus que bien page compte profil chaîne",
+  "a az nekünk nekem mi én mienk saját is ott itt fent rajta egy meg vagy most oldal oldalunk fiók csatorna",
+  "нам мне мы я у нас меня наш наша на в с это и или тоже пока вполне страница канал",
+);
+/** Said of what is enough, or good as it is. */
+const ENOUGH_AS_IS = wordSet(
+  "enough sufficient plenty fine good great ok okay works work allowed suffices yes sure",
+  "genug reicht reichen genügt genügen ausreichend gut funktioniert okay ja gern gerne",
+  "basta bastan suficiente suficientes bastante bien funciona sobra sí si",
+  "suffit suffisent suffisant suffisants assez marche fonctionne oui",
+  "elég elegendő bőven jó rendben működik igen jöhet mehet",
+  "хватает хватило достаточно устраивает нормально хорошо работает да можно",
+);
+/** These say it of what stands before them: "enough TikTok!" and "too good for TikTok" are no praise. */
+const AFTER_ITS_NAME = wordSet(
+  "enough sufficient plenty fine good great ok okay works work allowed genug gut ausreichend assez si",
+);
+/** "Enough with TikTok", "ya basta", "ça suffit": had enough of it, not enough with it. */
+const HAD_ENOUGH =
+  /(?<!\p{L})(?:enough|genug|assez)\s+(?:with|mit|avec)|reicht['’\s]+(?:e?s)(?!\p{L})|(?<!\p{L})(?:ya\s+basta|ça\s+suffit|ca\s+suffit)(?!\p{L})/iu;
+/** More than one is meant: "Instagram and Facebook are plenty". */
+const SEVERAL = /(?<!\p{L})(?:are|sind|reichen|genügen|son|bastan|sont|suffisent)(?!\p{L})/iu;
+/** Said of where they are or want to be; these verbs say "we" by themselves. */
+const OURS = wordSet(
+  "stay stick sticking keep",
+  "tenemos tengo estamos estoy usamos uso seguimos",
+  "avons ai sommes suis utilisons restons",
+  "vagyunk vagyok használjuk használunk használom maradunk maradjunk maradok van szeretjük",
+  "есть остаёмся остаемся используем",
+);
+/** And these only beside a "we" of the same language. */
+const OURS_WITH_WE: readonly (readonly [ReadonlySet<string>, ReadonlySet<string>])[] = [
+  [
+    wordSet("have ve got use are re am m belong love like want prefer need"),
+    wordSet("we i already"),
+  ],
+  [
+    wordSet("haben habe nutzen nutze sind bin bleiben bleibe wollen will mögen mag lieben"),
+    wordSet("wir ich schon bereits"),
+  ],
+  [wordSet("utilise reste aime"), wordSet("on")],
+  [wordSet("happy content satisfied"), wordSet("are am re m")],
+  [wordSet("zufrieden glücklich"), wordSet("sind bin")],
+];
+/** Only sure where every other word of the part is known too: "sick of TikTok already" is no praise. */
+const AS_IT_IS = wordSet(
+  "only just already always exclusively nur schon bereits immer ausschließlich solo sólo solamente únicamente exclusivamente siempre seulement uniquement exclusivement déjà toujours csak csakis kizárólag már mindig только лишь исключительно уже всегда",
+);
+/** Against it, without a "no": with one of these in the part, nothing in it is allowed. */
+const AGAINST =
+  /^(?:avoid|ban(?:s|ned)?$|forbid|prohibit|off$|away$|out$|against|hate|quit|leav|stop|delet|remov|block|trouble|problem|bad$|worse|worst|wast|sick$|annoy|doubt|nothing$|neither$|(?:ver)?meid|verzicht|verb[io]e?t|tabu|weg$|raus$|schlecht|ärger|hass|nichts$|weder$|kerül|tilos|tilt|rossz|baj$|gond$|utál|semmi|nincs|evit|prohib|fuera$|lejos$|mal[oa]?$|odi|nada$|ni$|tampoco|évit|interdit|loin$|arrêt|mauvais|déteste|rien$|ne$|n$|избег|запре|прочь|хватит|плох|ненави|ничего|ни$|нельзя|nowhere$|nirgend|sehol|sehov|nulle$|нигде$|никуда$)/u;
+const AND = /(?<!\p{L})(?:and|und|és|y|e|et|и)(?!\p{L})|&|而且|并且/iu;
+
+/** Chinese, which isn't written in words: enough as it is, or the ones they have. */
+const ZH_AGAINST = /[不没别无勿禁避烦厌恨停]|受够|拒绝|远离|问题/u;
+const ZH_ENOUGH =
+  /[\ue000-\ue0ef]\s*(?:就|已经|也)*(?:足够|够|可以|挺好|很好|就好|就行|行|好|是)[用好了的]*\s*$/u;
+const ZH_OURS =
+  /(?:(?<!所)有|只|仅|已经?在|在用|坚持|留在|喜欢)\p{Script=Han}{0,3}\s*(?:[\ue000-\ue0ef][\s和与跟]*)+(?:就|已经|够|足够|可以|[上用好了的])*\s*$/u;
+const ZH_EXCEPT =
+  /除[了开去]?[在用]?((?:\s*[\ue000-\ue0ef][\s和与跟]*)+)上?(?:以外|之外|外)?(.*)$/u;
+
+/** "…but never post there": a "no" that goes back to the platform named just before it. */
+const GOES_BACK = [
+  latin(
+    String.raw`(?:there|(?:from|on|off|with|of)\s+it|for\s+us|dort|davon|damit|für\s+uns|ott|oda|onnan|arra|nekünk\s+való|ahí|allí|para\s+nosotros|là|pour\s+nous|там|туда|оттуда|для\s+нас)(?!\p{L})`,
+  ),
+  /那里|那儿|那上面|不适合/u,
+];
+
+interface RulePart {
+  said: string;
+  /** It follows the part before it after an "and". */
+  joined: boolean;
+}
+
+const wordsIn = (said: string): string[] =>
+  said
+    .toLowerCase()
+    .split(/[\s'’"“”„«»¿¡!?…-]+/u)
+    .filter(Boolean);
+const saysNo = (said: string): boolean =>
+  denies(said) || wordsIn(said).some((w) => BAN_NOT.has(w) || AGAINST.test(w));
+
+/** The platforms one part of a rule lets through; what it only names is not among them. */
+function letThrough(part: string, beside: string | undefined): Set<string> {
+  const marksIn = (words: readonly string[]) => new Set(words.join("").match(/[\ue000-\ue0ef]/gu));
+  const besideNo = beside !== undefined && saysNo(beside);
+  if (/\p{Script=Han}/u.test(part)) {
+    const but = ZH_EXCEPT.exec(part);
+    if (but) {
+      const [before, after] = [part.slice(0, but.index), but[2]!];
+      const alone = before.trim() === "" && /^[\s都就]*$/u.test(after);
+      return ZH_AGAINST.test(before + after) || (alone && besideNo)
+        ? marksIn([but[1]!])
+        : new Set();
+    }
+    const fine = !ZH_AGAINST.test(part) && (ZH_ENOUGH.test(part) || ZH_OURS.test(part));
+    return fine ? marksIn([part]) : new Set();
+  }
+
+  const words = wordsIn(part);
+  const plain = (w: string) => isMark(w) || SAYS_NOTHING.has(w);
+  // "Nothing except Instagram", and "except Instagram" beside "no new platforms".
+  const at = words.indexOf(LEFT_OUT);
+  if (at >= 0 && words.slice(at + 1).every(plain)) {
+    const before = words.slice(0, at);
+    const after = marksIn(words.slice(at + 1));
+    if (after.size > 0)
+      return saysNo(before.join(" ")) || (before.every((w) => SAYS_NOTHING.has(w)) && besideNo)
+        ? after
+        : new Set();
+  }
+  const last = words.findIndex((w, i) => i > 0 && EXCEPT_AFTER.has(w) && isMark(words[i - 1]!));
+  if (last > 0)
+    return saysNo(words.filter((_, i) => i !== last).join(" ")) || besideNo
+      ? marksIn([words[last - 1]!])
+      : new Set();
+
+  if (saysNo(part) || HAD_ENOUGH.test(part)) return new Set();
+  const content = (w: string, i: number) =>
+    (ENOUGH_AS_IS.has(w) && (!AFTER_ITS_NAME.has(w) || words.slice(0, i).some(isMark))) ||
+    OURS.has(w) ||
+    OURS_WITH_WE.some(
+      ([verbs, we]) =>
+        verbs.has(w) && [words[i - 1], words[i + 1]].some((n) => n !== undefined && we.has(n)),
+    );
+  const known = (w: string, i: number) =>
+    plain(w) || content(w, i) || AS_IT_IS.has(w) || OURS_WITH_WE.some(([verbs]) => verbs.has(w));
+  // From the end back to the first word nobody knows: what is said of a platform has to end the part.
+  const from =
+    words.length - [...words].reverse().findIndex((w, i) => !known(w, words.length - 1 - i));
+  const run = words.every(known) ? 0 : from;
+  const tail = words.slice(run);
+  return tail.some((w, i) => content(w, run + i)) ||
+    (run === 0 && tail.some((w) => AS_IT_IS.has(w)))
+    ? marksIn(tail)
+    : new Set();
+}
+
+/**
+ * Pure: the platforms a limit's words forbid. A platform a rule names is ruled
+ * out, unless it stands in a part that is plainly content with it ("Instagram is
+ * enough", "only Instagram") or leaves it out of the ban ("nothing but
+ * Instagram") and says no "no" of it. Words nobody here knows let nothing
+ * through: a post held back can still be made, one sent can't be taken back.
+ */
+export function platformsBanned(typed: string): string[] {
+  const words = namesSpelledOut(typed);
+  if (bansOnlyPlatforms(words)) return platformsRuledOut(words);
+  const parts = partsOf(marked(words).replace(EXCEPT, ` ${LEFT_OUT} `)).flatMap((part) =>
+    part
+      .split(AND)
+      .filter((said) => said.trim() !== "")
+      .map((said, i): RulePart => ({ said, joined: i > 0 })),
+  );
+  const marks = (said: string) => said.match(/[\ue000-\ue0ef]/gu) ?? [];
+  const takenBack = (i: number): boolean => {
+    const next = parts[i + 1]?.said;
+    return (
+      next !== undefined &&
+      marks(next).length === 0 &&
+      saysNo(next) &&
+      GOES_BACK.some((re) => re.test(next))
+    );
+  };
+  const through = parts.map(({ said }, i) =>
+    takenBack(i) ? new Set<string>() : letThrough(said, (parts[i - 1] ?? parts[i + 1])?.said),
+  );
+  // "Facebook and Instagram are enough", "only Facebook and Instagram": names alone go with what they are joined to.
+  const bare = parts.map(
+    ({ said }) =>
+      marks(said).length > 0 && wordsIn(said).every((w) => isMark(w) || SAYS_NOTHING.has(w)),
+  );
+  const goesWith = (i: number): boolean => {
+    let [from, to] = [i, i];
+    while (bare[from - 1]) from -= 1;
+    while (bare[to + 1]) to += 1;
+    const before = parts[from - 1];
+    const after = parts[to + 1];
+    const withNext =
+      after?.joined === true &&
+      marks(after.said).length > 0 &&
+      marks(after.said).every((m) => through[to + 1]!.has(m));
+    const lastNamed = before && marks(before.said).at(-1);
+    if (before === undefined || lastNamed === undefined) return withNext;
+    // "No TikTok, Instagram and Facebook are plenty", and never "no TikTok and Instagram".
+    if (withNext && !parts[from]!.joined && SEVERAL.test(after.said)) return true;
+    return (
+      parts.slice(from, to + 1).some((p) => p.joined) &&
+      before.said.trim().endsWith(lastNamed) &&
+      through[from - 1]!.has(lastNamed)
+    );
+  };
+  return [
+    ...new Set(
+      parts.flatMap(({ said }, i) =>
+        bare[i] && goesWith(i)
+          ? []
+          : marks(said)
+              .filter((m) => !through[i]!.has(m))
+              .map(codeOf),
+      ),
+    ),
+  ];
+}
+
+/** Nothing but how a ban is said, so that a platform named beside them is the whole of what it bans. */
+const BAN_NOT = wordSet(
+  "no not never none don won wouldn nicht nie niemals kein keine keinen keinem keiner nunca jamás ningún ninguna sin pas jamais aucun aucune ne nem soha sose se не нет никогда никакой никакая никаких никакую",
+);
+const BAN_AROUND = wordSet(
+  "i we want to be on in at the a an my our us use using run running place put buy buying pay paying for from of with go going will would like paid post posting t d again",
+  "ich wir will wollen möchte möchten mag auf bei im zu der die das mit für werden wird machen schalten sein bezahlte bezahlten mehr gehen wieder",
+  "yo nosotros quiero queremos estar en con de del la el los las hacer poner usar pagar pagados más para publicar",
+  "je nous on veux voulons être sur avec des du le les faire mettre utiliser payer payante payantes plus l aller",
+  "én mi az akarok akarunk szeretnék szeretnénk lenni fent legyek legyünk legyen ön en n ra re ban ben fizetett többé",
+  "я мы хочу хотим быть в на с для давать делать запускать размещать платить платной платная платную больше использовать",
+);
+const BAN_JOINS = wordSet("or and nor oder und noch o y ni ou et vagy és или и");
+/** Chinese isn't written in words: these are taken out, and nothing may be left. */
+const BAN_CHINESE =
+  /永远不|绝不|从不|不要|不想|不会|不|别|我们|我|在|上面|上|里|做|打|投放|投|发布|发|用|去|再|广告|付费|的/gu;
+const BAN_ADS = latin(String.raw`werb(?:en|e|t)(?!\p{L})|pubs?(?!\p{L})|hirdess\p{L}*`);
+
+function wordSet(...lists: string[]): ReadonlySet<string> {
+  return new Set(lists.flatMap((l) => l.split(" ")));
+}
+
+/**
+ * Pure: whether a ban is about the platforms it names and nothing else: "no
+ * Facebook ads", "never on TikTok". Every other word has to be one that only
+ * says the ban, in one clause. "Not even on Facebook", "no ads ever", a reason
+ * or a second clause is no such ban: what it forbids may be much more.
+ */
+export function bansOnlyPlatforms(typed: string): boolean {
+  const words = namesSpelledOut(typed);
+  if (platformsRuledOut(words).length === 0) return false;
+  const said = words.trim().replace(/^[\s"'“”„«»]+|[\s"'“”„«».!。！]+$/gu, "");
+  if (/[^\p{L}\p{M}\s'’-]/u.test(said)) return false;
+  // A platform with what is written onto its name: "Facebookon", "Facebook-Werbung".
+  const kinds = marked(said)
+    .replace(/\p{Script=Han}+/gu, (run) => {
+      const ads = run.includes("广告") ? " ads " : " ";
+      return /[不别]/u.test(run)
+        ? ` no ${ads}${run.replace(BAN_CHINESE, "")} `
+        : `${ads}${run.replace(BAN_CHINESE, "")} `;
+    })
+    .toLowerCase()
+    .split(/[\s'’-]+/u)
+    .filter(Boolean)
+    .flatMap((w): ("platform" | "ads" | "not" | "join" | "unknown")[] => {
+      if (isMark(w)) return ["platform"];
+      if (BAN_NOT.has(w)) return ["not"];
+      if (BAN_JOINS.has(w)) return ["join"];
+      if (BAN_ADS.test(w) || AD_WORDS.some((re) => re.test(w))) return ["ads"];
+      return BAN_AROUND.has(w) ? [] : ["unknown"];
+    });
+  const said2 = (k: string | undefined) => k === "platform" || k === "ads";
+  const nots = kinds.flatMap((k, i) => (k === "not" ? [i] : []));
+  return kinds.every((k, i) => {
+    if (k === "unknown") return false;
+    // "No Facebook or Google ads": only platforms are joined, never "ads or Facebook".
+    if (k === "join") {
+      const before = kinds[i - 1] === "ads" ? kinds[i - 2] : kinds[i - 1];
+      return before === "platform" && kinds[i + 1] === "platform";
+    }
+    // "No ads no Facebook" is two bans.
+    if (k === "not" && i > nots[0]!) return !kinds.slice(nots[0], i).some(said2);
+    return true;
+  });
+}
+
+/** Every platform at once: "social media", "közösségi média", "соцсети". */
+const ALL_SOCIAL = [
+  latin(
+    String.raw`social[\s-]?(?:media|networks?|networking|platforms?|channels?)|socials(?!\p{L})|sozial\p{L}*[\s-](?:medien|netzwerke\p{L}*|kanäle\p{L}*|plattformen)|(?:redes|medios|plataformas)\s+sociales|redes(?!\p{L})|(?:réseaux?|médias?)\s+socia(?:ux|l)|plateformes?\s+sociales?|(?:réseaux|plateformes)(?:\s+sociales)?(?!\p{L})|közösségi\s+(?:média|oldal|háló|felület|csatorn|platform)\p{L}*|(?:соц(?:иальн\p{L}*)?[\s-]?(?:сет|меди)\p{L}*)|соцсет\p{L}*`,
+  ),
+  /社交(?:媒体|平台|网络|软件)?|社媒/u,
+];
+/** What a plain ban of them may say beside its "no", the name and the words every ban uses. */
+const ALL_AROUND = wordSet(
+  "any all ever whatsoever please single presence have has need",
+  "überhaupt gar irgendwelche keinerlei bitte alle brauchen",
+  "ningún ninguna ningunas ningunos todas nada absoluto absolutamente ya queremos publiques publiquen publiquéis publicar",
+  "aucun aucune tout tous du veut postez publiez poster publier",
+  "semmi semmilyen semmiféle egyáltalán kell kellenek nincs legyenek kérek akarok kérünk posztolj posztoljatok posztoljunk posztolni",
+  "вообще никаких никакие все всех надо нужны нужно",
+);
+/** Ruled out with no "no" of its own; with one beside it ("never avoid"), it says the opposite. */
+const KEPT_OFF = wordSet(
+  "off away out avoid against weg raus fern gegen fuera lejos contra loin contre kerüljük kerüljétek kerülni ellen прочь против",
+);
+
+/**
+ * Pure: whether the rule plainly rules out every platform there is: "no social
+ * media at all". One part of it has to say that and nothing else. With a word
+ * more ("no new social media", "no social media at weekends") the owner weighs it.
+ */
+export function bansAllSocial(typed: string): boolean {
+  return partsOf(marked(namesSpelledOut(typed)).replace(EXCEPT, ` ${LEFT_OUT} `)).some((part) => {
+    // "No social media except Instagram": what is left out is read by platformsBanned.
+    const said = part
+      .replace(/[\ue000-\ue0ef]\s*(?:kívül|kivételével|\ue0ff)/giu, " ")
+      .replace(/\ue0ff.*$/u, " ");
+    if (!ALL_SOCIAL.some((re) => re.test(said))) return false;
+    if (AD_WORDS.some((re) => re.test(said)) || BAN_ADS.test(said)) return false;
+    const rest = ALL_SOCIAL.reduce((s, re) => s.replace(new RegExp(re.source, "giu"), " "), said);
+    if (/\p{Script=Han}/u.test(rest))
+      return (
+        /[不别没勿禁]/u.test(rest) &&
+        rest
+          .replace(BAN_CHINESE, "")
+          .replace(/[做搞碰玩开弄任何完全一律也都都所有没有\s]/gu, "") === ""
+      );
+    const words = wordsIn(rest);
+    const off = words.some((w) => KEPT_OFF.has(w));
+    const not = words.some((w) => BAN_NOT.has(w) || ALL_NONE.has(w));
+    const known = (w: string) =>
+      [BAN_NOT, BAN_AROUND, ALL_AROUND, ALL_NONE, KEPT_OFF].some((set) => set.has(w)) ||
+      (OURS.has(w) && !SAYS_NOTHING.has(w)) ||
+      (SAYS_NOTHING.has(w) && !AD_WORDS.some((re) => re.test(w)));
+    return off !== not && words.every(known);
+  });
+}
+/** "None of them", where the language says the "no" in the count. */
+const ALL_NONE = wordSet(
+  "keinerlei ningún ninguna nada semmi semmilyen semmiféle nincs aucun aucune rien zero nix никаких никакие ни tilos",
+);
 
 const escaped = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 

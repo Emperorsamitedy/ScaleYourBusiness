@@ -238,7 +238,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
         if (!itemId) return NextResponse.json({ error: tr("error.itemId") }, { status: 422 });
         const run = await proposePublishing(profileId, [itemId]);
         return NextResponse.json({
-          proposed: run.created.filter((p) => p.status === "pending").length,
+          proposed: run.created.length,
           // L-4c: why not, in the reader's language.
           reason: (() => {
             const first = run.skipped[0];

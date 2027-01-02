@@ -22,8 +22,6 @@ import type { RoleAction } from "../../../lib/auth/roles";
 import { appOriginOf, isSameOriginPost } from "../../../lib/auth/same-origin";
 import { logSafeError } from "../../../lib/core/log-safe";
 import { requestWords } from "../../../lib/i18n/request-words";
-import { requestLocale } from "../../../lib/i18n/server";
-import { ruleHeldIn } from "../../../lib/watch/line";
 import { draftReviewReply } from "../../../lib/review-desk/draft";
 import { eraseReview } from "../../../lib/review-desk/erase";
 import { pasteReview, readPaste } from "../../../lib/review-desk/paste";
@@ -106,8 +104,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           userId: session.user_id,
           text: body.text,
         });
-        const message = ruleHeldIn(out.message, await requestLocale());
-        return NextResponse.json({ ...out, message }, { status: 201 });
+        return NextResponse.json(out, { status: 201 });
       }
       case "remove": {
         if (!id) return NextResponse.json({ error: "which review?" }, { status: 422 });

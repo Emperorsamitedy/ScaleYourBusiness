@@ -556,10 +556,8 @@ export async function reconcilePublishing(
     profileId?: string;
     /** Only the posting service's items, of every platform or one. */
     service?: "all" | PostingServiceProviderId;
-    /** What isn't live yet is asked back even without a stop: the account is being disconnected, or a rule forbids the post. */
+    /** What isn't live yet is asked back even without a stop: the account is being disconnected. */
     takeBack?: boolean;
-    /** Only this post. */
-    itemId?: string;
   } = {},
 ): Promise<ReconcileSummary> {
   const now = opts.now ?? (() => new Date());
@@ -573,7 +571,6 @@ export async function reconcilePublishing(
     ),
   ];
   if (opts.profileId) conditions.push(eq(contentItems.profile_id, opts.profileId));
-  if (opts.itemId) conditions.push(eq(contentItems.id, opts.itemId));
   if (opts.service) {
     const only = opts.service === "all" ? Object.values(SERVICE_PROVIDER) : [opts.service];
     conditions.push(inArray(executions.provider, only));

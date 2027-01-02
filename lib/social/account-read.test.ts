@@ -7,13 +7,7 @@ import "dotenv/config";
 import { and, eq, inArray } from "drizzle-orm";
 import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { db } from "../../db";
-import {
-  connections,
-  contentItems,
-  metricObservations,
-  ownPosts,
-  socialAccounts,
-} from "../../db/schema";
+import { connections, metricObservations, ownPosts, socialAccounts } from "../../db/schema";
 import { readSignIn } from "../connectors/sign-in-reads";
 import type { ServiceBusiness } from "../content/posting-service-fixture";
 import {
@@ -124,21 +118,6 @@ describe("pure", () => {
       { platform_post_id: null, post_id: null },
     ];
     expect(splitPosts(rows, ours)).toEqual({ own: rows.slice(2), scalex: rows.slice(0, 2) });
-  });
-
-  it("an Instagram post is the same one by its address, and keeps the id it went out with", () => {
-    const ours = {
-      platform_ids: new Set(["m1"]),
-      service_ids: new Set<string>(),
-      codes: new Map([["AbC_1-x", "m1"]]),
-    };
-    const listed = (url: string | null) => ({ platform_post_id: "9", post_id: null, url });
-    const same = listed("https://www.instagram.com/fernhill/reel/AbC_1-x/?a=b");
-    const hand = listed("https://www.instagram.com/p/other/");
-    expect(splitPosts([same, hand, listed(null)], ours)).toEqual({
-      own: [hand, listed(null)],
-      scalex: [{ ...same, platform_post_id: "m1" }],
-    });
   });
 
   it("days go in windows with no day left out and none twice", () => {
@@ -315,33 +294,6 @@ describe("whose post it is", () => {
     post("by-hand", 1);
     await read();
     expect((await own(b)).map((r) => r.platform_post_id)).toEqual(["by-hand"]);
-  });
-
-  it("one that went out through the ended own sign-in keeps its figures (TASKS-TEDI 191)", async () => {
-    const { b, held, post, read } = await shop();
-    const item = await b.draft("instagram");
-    await db
-      .update(contentItems)
-      .set({
-        status: "published",
-        platform: "instagram",
-        published_at: NOW.toISOString(),
-        platform_post_id: "older",
-        platform_url: "https://www.instagram.com/p/Older1/",
-      })
-      .where(eq(contentItems.id, item.id));
-    post("older", 1);
-    await read();
-    expect(await own(b)).toHaveLength(0);
-    const kept = await db
-      .select()
-      .from(metricObservations)
-      .where(eq(metricObservations.connection_id, held.connection_id));
-    expect(
-      kept.some((r) => (r.dimensions as Record<string, string>)["platform_post_id"] === "older"),
-    ).toBe(true);
-    // Its link is where it was.
-    expect((await itemRow(item.id)).platform_url).toBe("https://www.instagram.com/p/Older1/");
   });
 
   it("nor by the service's id, while the platform's isn't known; one filed too early is taken out", async () => {

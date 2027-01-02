@@ -169,11 +169,6 @@ export interface PostingServiceCredential {
   profile_url: string | null;
   /** The areas the sign-in asked Meta for. */
   areas: string[];
-  /**
-   * The Page's number at Meta, where the business's own sign-in to the same
-   * Page proved it (TASKS-TEDI 191). An ad runs as the Page by that number.
-   */
-  meta_page_id?: string;
 }
 
 export function parsePostingServiceCredential(secret: string): PostingServiceCredential {
@@ -184,7 +179,6 @@ export function parsePostingServiceCredential(secret: string): PostingServiceCre
     throw new ExecutionConnectionError("the stored connection can't be read: sign in again", 422);
   }
   const str = (k: string) => (typeof v[k] === "string" && v[k] !== "" ? (v[k] as string) : null);
-  const page = str("meta_page_id");
   const platform = v["platform"];
   const profile_id = str("profile_id");
   const account_id = str("account_id");
@@ -210,7 +204,6 @@ export function parsePostingServiceCredential(secret: string): PostingServiceCre
     areas: Array.isArray(v["areas"])
       ? v["areas"].filter((a): a is string => typeof a === "string")
       : [],
-    ...(page === null ? {} : { meta_page_id: page }),
   };
 }
 
@@ -339,42 +332,6 @@ export function readService(
   return { kind: "going", stoppable: status !== "processing" && status !== "uploading" };
 }
 
-const itemIsVideo = (item: ServicePublishItem): boolean =>
-  item.media_path !== null && mediaKindOf(item.media_path) === "video";
-
-/** Pure: why this item doesn't fit the platform through this route, or null. */
-export function serviceMisfit(platform: ServicePlatform, item: ServicePublishItem): string | null {
-  const caption = publishCaption(item);
-  if (platform === "tiktok") {
-    if (!itemIsVideo(item)) return `TikTok needs a video, and this item has none. ${NOTHING_SENT}`;
-    if (caption.length > TIKTOK_TITLE_MAX) {
-      return `TikTok captions stop at ${TIKTOK_TITLE_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
-    }
-    const settings = item.tiktok_settings ?? null;
-    if (settings === null) return TIKTOK_NO_SETTINGS;
-    if (settings.privacy_level !== "PUBLIC_TO_EVERYONE") return TIKTOK_PUBLIC_ONLY;
-    return null;
-  }
-  if (platform === "instagram") {
-    if (item.media_path === null) {
-      return `Instagram needs a picture or a video, and this item has none. ${NOTHING_SENT}`;
-    }
-    if (caption.length > IG_CAPTION_MAX) {
-      return `Instagram captions stop at ${IG_CAPTION_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
-    }
-  } else if (caption.length > FB_CAPTION_MAX) {
-    return `Facebook posts stop at ${FB_CAPTION_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
-  }
-  if (item.media_path !== null && mediaKindOf(item.media_path) === null) {
-    return `${NAME[platform]} doesn't take this kind of file. ${NOTHING_SENT}`;
-  }
-  // There is no separate field for a link through this route: it has to be in the words.
-  if (item.media_path === null && item.link !== null && !caption.includes(item.link)) {
-    return `The link for this post isn't in its words, and it can't be sent beside them this way. ${NOTHING_SENT} Put the link in the words and approve it again.`;
-  }
-  return null;
-}
-
 /* ── the provider ──────────────────────────────────────────────────── */
 
 /** How a post stands after ScaleX looked, with the item already written to match. */
@@ -468,9 +425,12 @@ export function createPostingServiceProvider(
     return accounts.find((a) => a.id === cred.account_id) ?? null;
   }
 
+  const isVideo = (item: ServicePublishItem): boolean =>
+    item.media_path !== null && mediaKindOf(item.media_path) === "video";
+
   /** Pure: the one op this item can go out as here, or null. */
   function opFor(item: ServicePublishItem): string | null {
-    if (platform === "tiktok") return itemIsVideo(item) ? "publish_tiktok_video" : null;
+    if (platform === "tiktok") return isVideo(item) ? "publish_tiktok_video" : null;
     return publishOpFor(platform, item.media_path);
   }
 
@@ -494,7 +454,38 @@ export function createPostingServiceProvider(
   }
   const notAsApproved = platform === "tiktok" ? TIKTOK_NOT_AS_APPROVED : NOT_AS_APPROVED;
 
-  const misfit = (item: ServicePublishItem): string | null => serviceMisfit(platform, item);
+  /** Pure: why this item doesn't fit the platform through this route, or null. */
+  function misfit(item: ServicePublishItem): string | null {
+    const caption = publishCaption(item);
+    if (platform === "tiktok") {
+      if (!isVideo(item)) return `TikTok needs a video, and this item has none. ${NOTHING_SENT}`;
+      if (caption.length > TIKTOK_TITLE_MAX) {
+        return `TikTok captions stop at ${TIKTOK_TITLE_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
+      }
+      const settings = item.tiktok_settings ?? null;
+      if (settings === null) return TIKTOK_NO_SETTINGS;
+      if (settings.privacy_level !== "PUBLIC_TO_EVERYONE") return TIKTOK_PUBLIC_ONLY;
+      return null;
+    }
+    if (platform === "instagram") {
+      if (item.media_path === null) {
+        return `Instagram needs a picture or a video, and this item has none. ${NOTHING_SENT}`;
+      }
+      if (caption.length > IG_CAPTION_MAX) {
+        return `Instagram captions stop at ${IG_CAPTION_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
+      }
+    } else if (caption.length > FB_CAPTION_MAX) {
+      return `Facebook posts stop at ${FB_CAPTION_MAX} characters, and this one is longer. ${NOTHING_SENT}`;
+    }
+    if (item.media_path !== null && mediaKindOf(item.media_path) === null) {
+      return `${NAME[platform]} doesn't take this kind of file. ${NOTHING_SENT}`;
+    }
+    // There is no separate field for a link through this route: it has to be in the words.
+    if (item.media_path === null && item.link !== null && !caption.includes(item.link)) {
+      return `The link for this post isn't in its words, and it can't be sent beside them this way. ${NOTHING_SENT} Put the link in the words and approve it again.`;
+    }
+    return null;
+  }
 
   function mediaFor(item: ServicePublishItem): NewServicePost["media"] {
     if (item.media_path === null) return null;

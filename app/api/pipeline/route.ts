@@ -82,8 +82,6 @@ import {
 import { requireRole } from "../../../lib/auth/roles";
 import type { RoleAction } from "../../../lib/auth/roles";
 import { requestWords } from "../../../lib/i18n/request-words";
-import { requestLocale } from "../../../lib/i18n/server";
-import { ruleHeldIn } from "../../../lib/watch/line";
 
 /** Won and lost deals stay on the board this long after they close. */
 const CLOSED_SHOWN_DAYS = 90;
@@ -409,8 +407,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
           profileId: access.profile_id,
           proposalId: body.proposal_id,
         });
-        const message = ruleHeldIn(sent.message, await requestLocale());
-        return NextResponse.json({ approved: true, ...sent, message });
+        return NextResponse.json({ approved: true, ...sent });
       }
       default:
         return NextResponse.json(

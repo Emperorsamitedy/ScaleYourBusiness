@@ -2019,10 +2019,6 @@
       "open": "See the video and its words",
       "changed": "This TikTok post has changed. Nothing was approved. Open it again to see it as it is now."
     },
-    "rule": {
-      "blocked": "One of your rules rules this out, so it wasn't approved. The rule is shown with it.",
-      "shown": "You have a rule that wasn't on this yet. It is now: read it, then decide."
-    },
     "module": "{module, select, marketing {marketing} sales {sales} support {support} operations {operations} finance {finance} team {team} diagnosis {report} conversation {from a conversation} site {website} crm {customers} content {posts} ads {ads} alert_review {goals} benchmarks {similar businesses} bundles {bundles} hours {trading hours} payments {payments} pipeline {business deals} presence {website and pages} reviews {reviews} stock {stock} lex_acts {Lex} other {{module}}}",
     "loading": "Reading the queue…",
     "notRecorded": "that decision wasn't recorded",
@@ -5362,8 +5358,6 @@
         "word": "The word didn't match. Type it as shown, then press the button again.",
         "already_connected": "{platform} is connected already. To use another account, disconnect this one first.",
         "own_sign_in": "Your own sign-in already posts to {platform}. There is nothing more to do.",
-        "cant_tell": "ScaleX couldn't confirm that this is the same account, so nothing changed. Sign in with the account your posts go to now.",
-        "posting_now": "A post is going out right now, so nothing changed. Try again a little later.",
         "start_again": "That sign-in ran out or was used already. Start again and stay in the same window.",
         "foreign": "That sign-in was started by another person or for another business. Start again from here.",
         "not_finished": {
@@ -5408,16 +5402,7 @@
       "stillWorks": "What was connected before still works.",
       "mayHaveStopped": "Until you sign in again with everything on, posting may not work.",
       "leftOut": "Not everything was given. To give the rest, press “{button}”.",
-      "instead": {
-        "does": {
-          "posts": "The sign-in you have now only posts. The new one also reads your results, comments and messages.",
-          "results": "The sign-in you have now posts and reads your results. The new one also reads {what, select, comments {comments} other {comments and messages}}."
-        },
-        "ends": "The old one ends once you have signed in. Approved posts then go out through the new one.",
-        "older": "Posts already on your Page can then only be deleted on Facebook.",
-        "first": "{platform} uses this sign-in too. Give more access there first, then here.",
-        "open": "Open {platform}"
-      },
+      "ownOnly": "ScaleX reads comments and messages on {platform} only when you sign in through {service}. Disconnect your own sign-in first.",
       "part": {
         "posts": "posts",
         "figures": "figures",
@@ -10316,14 +10301,6 @@
       "shopMarkdown": "Marked \"{title}\" down by {share}% in Shopify; the old price shows as the compare-at price.",
       "lapsedPost": "I didn''t post this: it was due on {day}; propose it again if it still fits.",
       "lapsedPractice": "This was a practice run: I checked it and sent nothing.",
-      "ruledOut": "{title}: your rule “{rule}” rules this out. I didn''t do it.",
-      "ruledOutBegun": "{title}: your rule “{rule}” rules this out, so I stopped. Anything that had already gone out stays as it is.",
-      "ruleWaits": "{title}: your rule “{rule}” wasn''t on this when you said yes. I didn''t do it; it waits for your yes again.",
-      "ruleWaitsBegun": "{title}: your rule “{rule}” wasn''t on this when you said yes, so I stopped. Anything that had already gone out stays as it is; the rest waits for your yes again.",
-      "ruleStopsUndo": "Your rule “{rule}” rules out putting this ad back as it was. Change the rule first, then undo this.",
-      "rulesUnread": "I haven''t read your new rules yet, so I didn''t do this. I read them again within the hour.",
-      "rulesWait": "I haven''t read your new rules yet. What you approved waits until I have.",
-      "rulesByHand": "Your rules are on every proposal in your own words from now on. Read them there before you say yes.",
       "lapsedChange": "I didn''t make this change: you approved it on {day}, and the numbers behind it are more than {max} days old now. Nothing was changed; it needs proposing again on fresh numbers.",
       "summaryEmail": "The week''s summary was sent to you by email.",
       "summaryWhatsapp": "The week''s summary was sent to you on WhatsApp.",
@@ -13526,7 +13503,6 @@
         "zone": "the posting time can't be set: {reason}",
         "declined": "{count, plural, one {you've declined publishing # time: I've stopped proposing it} other {you've declined publishing # times: I've stopped proposing it}}",
         "passed": "its date ({date}) has passed",
-        "ruled": "your rule ({rule}) doesn't allow it",
         "connectTikTok": "connect TikTok posting on Connected platforms to publish this to TikTok",
         "tiktokNeedsVideo": "TikTok needs a video, and this item has none yet",
         "severalPlatforms": "“{channel}” names more than one platform: give each its own channel on your fact sheet to publish this"

@@ -26,8 +26,7 @@ import { changeIn } from "../competitors/changes";
 import type { AppLocale } from "../i18n/locales";
 import { oneStopTr } from "../i18n/punctuation";
 import { trFor } from "../i18n/server-tr";
-import { englishPatterns, matchStored } from "../i18n/stored";
-import { titleIn } from "../proposals/title-words";
+import { englishPatterns } from "../i18n/stored";
 import type { StockWarningFacts } from "../stock/cover";
 import { warningSentence } from "../stock/cover";
 import { connectionLogWords, logWords } from "./words";
@@ -158,27 +157,6 @@ function fromFigures(
   }
 }
 
-/** The rule lines of lib/proposals/new-rule: a proposal's title in them is said as the queue says it. */
-const RULE_LINES: ReadonlySet<string> = new Set([
-  "ruledOut",
-  "ruledOutBegun",
-  "ruleWaits",
-  "ruleWaitsBegun",
-  "ruleStopsUndo",
-  "rulesUnread",
-]);
-
-/** A sentence that says one of the owner's rules held something, in the reader's language; any other as it came. */
-export function ruleHeldIn(text: string, locale: AppLocale): string {
-  const m = locale === "en" ? null : matchStored(text, "watchWords.log");
-  if (!m || !RULE_LINES.has(m.key)) return text;
-  const { title, ...rest } = m.values;
-  return words(locale, "watchWords").tr(`log.${m.key}`, {
-    ...rest,
-    ...(title === undefined ? {} : { title: titleIn({ summary: title }, locale) ?? title }),
-  });
-}
-
 /** An execution connection's label ("Meta ad management") in the reader's words; a brand as it is. */
 function connectionLabel(english: string, locale: AppLocale): string {
   const hit = englishPatterns("connectionsWords.label").find(([, text]) => text === english);
@@ -189,7 +167,6 @@ function connectionLabel(english: string, locale: AppLocale): string {
 export function lineIn(line: LoggedLine, locale: AppLocale): string {
   const { kind, detail } = line;
   if (locale === "en") return detail;
-  if (kind === "held_by_rule") return ruleHeldIn(detail, locale);
   const meta = record(line.meta);
   if (meta) {
     try {

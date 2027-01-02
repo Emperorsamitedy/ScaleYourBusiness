@@ -19,10 +19,6 @@
 //      A return that connects nothing takes the account off the service again.
 //      "Give more access" is the same sign-in on a connection that works: it
 //      ends in the same connection with more on it, or changes nothing.
-//      From the business's own sign-in to this one (TASKS-TEDI 191,
-//      ./own-sign-in-switch) is the same press too, marked as such: only when
-//      it has succeeded, and is the same account, does the own one end, in the
-//      transaction that stores this one.
 //   3. disconnect: the consent ends here at once; the account is then removed
 //      at the service, and asked for again daily until it says so.
 //   4. daily: every business that started a sign-in is looked at once more, and
@@ -69,7 +65,6 @@ import {
   postingServiceClient,
 } from "../posting-service/client";
 import { teamTroubleOver, tellTeam } from "../posting-service/team";
-import type { Ask } from "../research/social-connected";
 import type { SocialAccountRow } from "../social/accounts";
 import {
   AccountHeldElsewhereError,
@@ -102,13 +97,6 @@ import { NO_READBACK, lastReadbacks } from "./last-readbacks";
 import { proposeWaiting } from "./instagram-login";
 import { phraseHash } from "./meta-login";
 import { resumeAfterReconnect } from "./pause";
-import {
-  SwitchRefused,
-  endOwnSignIn,
-  isSameAccount,
-  ownSignInsOf,
-  sameAccount,
-} from "./own-sign-in-switch";
 import type { PostingServiceProviderId } from "./posting-service-route";
 import { SERVICE_PROVIDER } from "./posting-service-route";
 import type { PostingServiceCredential } from "./providers/posting-service";
@@ -153,10 +141,6 @@ export const POSTING_SERVICE_REASONS = [
   "permissions",
   /** Signed in again, but to another account than the one that is connected. */
   "other_account",
-  /** Nothing says whether it is the account of the business's own sign-in. */
-  "cant_tell",
-  /** A post is going out through the business's own sign-in at this moment. */
-  "posting_now",
   /** ScaleX's sign-in there isn't open to this business. */
   "not_open",
   /** The platform or the service didn't connect the account. */
@@ -273,11 +257,6 @@ interface Target {
   more: boolean;
   /** The account a paused connection held, when this is a new sign-in for it. */
   replaces: string | null;
-  /**
-   * The business's own sign-ins this one takes the place of, by their
-   * connections as they were at the press. Empty for any other sign-in.
-   */
-  instead_of: string[];
 }
 
 /** A press whose state came back: whose it was, and what it opened at the service. */
@@ -318,9 +297,6 @@ function readTarget(value: string | null): Target | null {
             : [...POSTING_SERVICE_NEEDED],
           more: t.more === true,
           replaces: typeof t.replaces === "string" ? t.replaces : null,
-          instead_of: Array.isArray(t.instead_of)
-            ? t.instead_of.filter((id): id is string => typeof id === "string")
-            : [],
         }
       : null;
   } catch {
@@ -406,7 +382,6 @@ export async function serviceProfileFor(
 /** Pure: a failure of the service, or of the sign-in, as a reason the screen has words for. */
 export function reasonFor(error: unknown): PostingServiceReason {
   if (error instanceof PostingServiceLoginError) return error.reason;
-  if (error instanceof SwitchRefused) return error.reason;
   if (error instanceof AccountHeldElsewhereError) return "refused";
   if (error instanceof PostingServiceError) {
     if (error.kind === "team") return "team";
@@ -415,10 +390,7 @@ export function reasonFor(error: unknown): PostingServiceReason {
   return "internal";
 }
 
-/**
- * The business's own Meta, Instagram or TikTok sign-in posts there: it always
- * comes first, until the owner changes over to this one (`instead`).
- */
+/** The business's own Meta, Instagram or TikTok sign-in posts there: it always comes first. */
 export async function hasOwnSignIn(accountId: string, platform: ServicePlatform): Promise<boolean> {
   const { instagramLoginAssets, metaAssets, tiktokAssets } = await import("../content/publish");
   if (platform === "tiktok") return (await tiktokAssets(accountId).catch(() => null)) !== null;
@@ -498,8 +470,6 @@ async function openSignIn(args: {
   portfolio?: boolean;
   /** "Give more access": on a connection that works, for what it doesn't have yet. */
   more?: boolean;
-  /** In place of the business's own sign-in, which ends once this one has succeeded. */
-  instead?: boolean;
   origin: string;
   client?: PostingServiceClient;
   now?: Date;
@@ -518,36 +488,22 @@ async function openSignIn(args: {
   }
   const live = await activeExecutionConnection(accountId, provider);
   const working = live !== null && live.status !== "paused";
-  const own = args.instead === true ? await ownSignInsOf(accountId, platform) : [];
-  if (args.instead === true) {
-    // No own sign-in any more, or the Page's holds its Instagram account too: that one goes first.
-    if (own.length === 0 || (platform === "facebook" && own.some((o) => o.with_instagram))) {
-      throw new PostingServiceLoginError("start_here", 409);
-    }
-    const { ownPostGoingOut } = await import("../content/posting-service-publish");
-    if (await ownPostGoingOut(accountId, platform, now)) {
-      throw new PostingServiceLoginError("posting_now", 409);
-    }
-  }
-  // One the service still holds beside it is added to, never signed out first.
-  const more = (args.more === true || own.length > 0) && working;
+  const more = args.more === true && working;
   if (working && !more) throw new PostingServiceLoginError("already_connected", 409);
   // Nothing to add to: connect first.
   if (args.more === true && live === null) throw new PostingServiceLoginError("start_here", 409);
   const held = heldIds(live);
   const who = await askingBusiness(accountId, args.profileId);
   const widest = areasFor(platform, { ...who, more: true });
-  const nothingLeft = async () =>
-    live === null || moreAreas(platform, who, await areasOf(live)).length === 0;
-  if (more && (held === null || (own.length === 0 && (await nothingLeft())))) {
+  if (more && (held === null || moreAreas(platform, who, await areasOf(live)).length === 0)) {
     throw new PostingServiceLoginError("already_connected", 409);
   }
   // A connection that is signed in again is asked for what it had as well.
-  const firstAsked = areasFor(platform, { ...who, more: more || own.length > 0 });
+  const firstAsked = areasFor(platform, { ...who, more });
   const areas = POSTING_SERVICE_AREAS.filter(
     (a) => firstAsked.includes(a) || (held?.areas.includes(a) === true && widest.includes(a)),
   );
-  if (own.length === 0 && (await hasOwnSignIn(accountId, platform)))
+  if (await hasOwnSignIn(accountId, platform))
     throw new PostingServiceLoginError("own_sign_in", 409);
 
   const serviceProfile = await serviceProfileFor(accountId, client);
@@ -608,7 +564,6 @@ async function openSignIn(args: {
       areas,
       more,
       replaces,
-      instead_of: own.map((o) => o.connection_id),
     };
     await db
       .update(connectAttempts)
@@ -625,13 +580,7 @@ async function openSignIn(args: {
     await db.delete(connectAttempts).where(eq(connectAttempts.id, row.id));
     throw new PostingServiceLoginError("later", 502);
   }
-  log("posting_service_start", accountId, {
-    platform,
-    outcome: "redirected",
-    areas,
-    more,
-    instead: own.length > 0,
-  });
+  log("posting_service_start", accountId, { platform, outcome: "redirected", areas, more });
   return { url, nonce };
 }
 
@@ -706,8 +655,6 @@ interface SignInSeen {
   ended: readonly string[] | null;
   /** All that posting needs was given: whatever failed after that took nothing away. */
   whole: boolean;
-  /** The business's own sign-in it was to take the place of still posts. */
-  own?: boolean;
 }
 
 /**
@@ -723,14 +670,6 @@ function failedMore(
   accountId: string | null,
 ): Pick<Extract<PostingServiceOutcome, { kind: "failed" }>, "kept" | "look_again"> {
   const replaces = press?.target?.more === true ? press.target.replaces : null;
-  // The business's own sign-in ends with the new one's success only: it still posts.
-  if (press !== null && (press.target?.instead_of.length ?? 0) > 0) {
-    const less = replaces !== null && !seen.whole && seen.ended?.includes(replaces) === true;
-    return {
-      ...(press.account_id === accountId && seen.own ? { kept: true } : {}),
-      ...(less ? { look_again: { account_id: press.account_id, platform: press.platform } } : {}),
-    };
-  }
   if (press === null || replaces === null || (seen.ended === null && !seen.whole)) return {};
   const kept = seen.whole || seen.ended?.includes(replaces) !== true;
   return {
@@ -754,8 +693,6 @@ export async function completePostingServiceLogin(args: {
   /** False = this person may not give the permission: the press is spent and connects nothing. */
   mayGrant?: boolean;
   client?: PostingServiceClient;
-  /** Asks the platform, with the business's own sign-in, what its account is called. */
-  ask?: Ask;
   now?: Date;
 }): Promise<PostingServiceOutcome> {
   const client = args.client ?? postingServiceClient;
@@ -826,7 +763,6 @@ export async function completePostingServiceLogin(args: {
         seen.whole = true;
       },
       client,
-      ...(args.ask ? { ask: args.ask } : {}),
       now,
     });
     await teamTroubleOver().catch((error: unknown) =>
@@ -841,9 +777,6 @@ export async function completePostingServiceLogin(args: {
     // Refused here, but it may be signed in there. The daily job is behind this one.
     if (press.spent !== null && reason !== "later" && reason !== "team") {
       seen.ended = (await removeSignedIn(press.spent, client)) ?? seen.ended;
-    }
-    if (press.spent !== null && press.spent.target?.instead_of.length) {
-      seen.own = await hasOwnSignIn(press.spent.account_id, press.spent.platform);
     }
     if (reason === "internal" || reason === "later") {
       logFailure("posting_service_callback_failed", args.accountId, error);
@@ -869,7 +802,6 @@ async function consentToPostingService(args: {
   /** Called once all that posting needs was found given. */
   whole: () => void;
   client: PostingServiceClient;
-  ask?: Ask;
   now: Date;
 }): Promise<{ connection: PublicExecutionConnection; proposed: number }> {
   const { accountId, platform, target, client } = args;
@@ -895,35 +827,13 @@ async function consentToPostingService(args: {
   if (target.more && account.id !== target.replaces) {
     throw new PostingServiceLoginError("other_account");
   }
-  const own = target.instead_of.length > 0 ? await ownSignInsOf(accountId, platform) : [];
-  if (target.instead_of.length > 0) {
-    // Ended, or signed in anew, since the press: there is nothing left to take the place of.
-    const now_there = own.map((o) => o.connection_id).sort();
-    if (now_there.join() !== [...target.instead_of].sort().join()) {
-      throw new PostingServiceLoginError("start_again");
-    }
-    for (const one of own) {
-      const is = await isSameAccount(accountId, platform, one, account, args.ask);
-      if (is !== "same") {
-        throw new PostingServiceLoginError(is === "other" ? "other_account" : "cant_tell");
-      }
-    }
-  }
   if (neededRefused(args.missing) || !areasMatch(account.areas, target.areas, target.portfolio)) {
     throw new PostingServiceLoginError("permissions");
   }
   if (accountTrouble(account) !== null) throw new PostingServiceLoginError("refused");
   args.whole();
+  const cred = credentialOf(account, platform, target.profile_id);
   const before = await activeExecutionConnection(accountId, provider);
-  const known = heldIds(before);
-  const page =
-    platform !== "facebook"
-      ? undefined
-      : (own[0]?.id ?? (known?.account_id === account.id ? known.meta_page_id : undefined));
-  const cred: PostingServiceCredential = {
-    ...credentialOf(account, platform, target.profile_id),
-    ...(page === undefined ? {} : { meta_page_id: page }),
-  };
   // The lines of what was asked, opened and not refused on the platform's own
   // screen: the account's own list says only what was asked of it.
   const refused = refusedParts(args.missing);
@@ -958,24 +868,6 @@ async function consentToPostingService(args: {
       }),
       user_id: args.userId,
     });
-    if (own.length === 0) return;
-    const { moved, asked } = await endOwnSignIn(tx, {
-      accountId,
-      profileId: profile.id,
-      userId: args.userId,
-      platform,
-      own: target.instead_of,
-      connectionId: row.id,
-      target: serviceTargetId(cred),
-      now: args.now,
-    });
-    log("own_sign_in_replaced", accountId, {
-      platform,
-      providers: own.map((o) => o.provider),
-      connection_id: row.id,
-      posts_moved: moved.length,
-      posts_asked_again: [...asked.values()].reduce((sum, n) => sum + n, 0),
-    });
   };
   if (target.more) {
     // Disconnected in the meantime: there is nothing to add to.
@@ -991,7 +883,7 @@ async function consentToPostingService(args: {
         stored,
       });
       log("execution_consent", accountId, { provider, connection_id: connection.id, more: true });
-      return { connection, proposed: own.length === 0 ? 0 : await offerAgain(accountId, provider) };
+      return { connection, proposed: 0 };
     }
   }
   const connection = await connectForExecution({
@@ -1019,24 +911,7 @@ async function consentToPostingService(args: {
   } catch (error) {
     logFailure("consent_resume_failed", accountId, error);
   }
-  return {
-    connection,
-    proposed:
-      own.length === 0
-        ? await proposeWaiting(profile.id, accountId, provider)
-        : await offerAgain(accountId, provider),
-  };
-}
-
-/** Changing over touched the drafts of every business of the account, so each is looked at. */
-async function offerAgain(accountId: string, provider: PostingServiceProviderId): Promise<number> {
-  const profiles = await db
-    .select({ id: businessProfiles.id })
-    .from(businessProfiles)
-    .where(eq(businessProfiles.account_id, accountId));
-  let proposed = 0;
-  for (const { id } of profiles) proposed += await proposeWaiting(id, accountId, provider);
-  return proposed;
+  return { connection, proposed: await proposeWaiting(profile.id, accountId, provider) };
 }
 
 function credentialOf(
@@ -1379,20 +1254,6 @@ export interface PostingCard {
    */
   more?: { areas: ServiceArea[]; consent: { scope: string; why: string }[] } | null;
   /**
-   * TASKS-TEDI 191, only beside the business's own sign-in: what signing in
-   * through the service would add to it, and the lines that sign-in asks for.
-   * The form posts `instead` beside the platform and the word. Null when it
-   * adds nothing, or can't be made now. `first`: the same own sign-in posts to
-   * that platform too, and it has to change over before this one.
-   */
-  instead?: {
-    areas: ServiceArea[];
-    consent: { scope: string; why: string }[];
-    /** What the own one does now: it posts, or also reads how its posts do. */
-    now: "posts" | "results";
-    first: "instagram" | null;
-  } | null;
-  /**
    * TASKS-TEDI 191: every part ScaleX can ask this business for there today, the
    * measure of "Highest access given". Empty while nobody can sign in here.
    */
@@ -1475,14 +1336,6 @@ export async function postingServiceView(
       ...areasFor(platform, { ...who, more: true }).filter((a) => held?.areas.includes(a)),
     ];
     const moreAsked = areasFor(platform, { ...who, more: true });
-    const extra = moreAsked.filter((a) => a === "comments" || a === "messaging");
-    const mine =
-      own && usable && extra.length > 0
-        ? await ownSignInsOf(accountId, platform).catch(() => [])
-        : [];
-    // Through another account at the service: that one is disconnected first.
-    const clear =
-      held === null || mine.every((o) => sameAccount(platform, o, asAccount(held)) === "same");
     cards.push({
       platform,
       name: CARD_NAME[platform],
@@ -1501,16 +1354,6 @@ export async function postingServiceView(
       areas_read_at: kept?.areas_read_at ?? null,
       last_read_at: kept?.last_read_at ?? null,
       more: gain.length > 0 ? { areas: gain, consent: linesForAreas(platform, moreAsked) } : null,
-      instead:
-        mine.length > 0 && clear
-          ? {
-              areas: extra,
-              consent: linesForAreas(platform, moreAsked),
-              now: mine.every((o) => o.provider === "instagram_publish") ? "posts" : "results",
-              first:
-                platform === "facebook" && mine.some((o) => o.with_instagram) ? "instagram" : null,
-            }
-          : null,
       can_ask: usable ? moreAsked : [],
       reading: kept !== null && working ? await readingFor(kept) : null,
       // Where a new sign-in can't be made, none is asked for.
@@ -1545,12 +1388,6 @@ export async function postingServiceView(
   }
   return { cards, confirm_word: CONSENT_WORD };
 }
-
-const asAccount = (held: PostingServiceCredential) => ({
-  platform_user_id: held.platform_user_id,
-  username: held.username,
-  profile_url: held.profile_url,
-});
 
 /** Pure: what of people's own words the given parts let ScaleX read. */
 function writtenRead(areas: Areas): "comments" | "messages" | "both" | null {

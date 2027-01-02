@@ -16,7 +16,6 @@ import {
   llmCalls,
   proposals,
   users,
-  watchActivity,
 } from "../../db/schema";
 import { confidence } from "../core/confidence";
 import { createField } from "../core/field";
@@ -81,7 +80,6 @@ export async function cleanupBusinesses(): Promise<void> {
     await db.delete(contactSuppressions).where(eq(contactSuppressions.account_id, s.account_id));
   }
   if (ids.length > 0) {
-    await db.delete(watchActivity).where(inArray(watchActivity.profile_id, ids));
     await db.delete(proposals).where(inArray(proposals.profile_id, ids));
     await db.delete(intakeEvents).where(inArray(intakeEvents.profile_id, ids));
     await db.delete(fieldRecords).where(inArray(fieldRecords.profile_id, ids));

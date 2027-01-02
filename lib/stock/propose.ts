@@ -475,7 +475,6 @@ function detailFor(option: ClearanceOption, r: RankedItem, shared: Shared, now: 
     const cut = unit === null ? null : Math.round(unit * (1 - CLEARANCE.markdown_share));
     return {
       what: `Cut ${name}'s price by ${Math.round(CLEARANCE.markdown_share * 100)}% until it clears.`,
-      percent_off: Math.round(CLEARANCE.markdown_share * 100),
       ...(unit !== null && cut !== null && r.item.currency
         ? {
             before: { amount_minor: unit, currency: r.item.currency },

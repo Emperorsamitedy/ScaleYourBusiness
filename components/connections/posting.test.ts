@@ -23,8 +23,8 @@ import {
   readPostingReturn,
 } from "./posting";
 import {
+  OwnSignInNote,
   OwnWay,
-  PostingInstead,
   PostingLeftover,
   PostingServiceSection,
 } from "./PostingServiceSection";
@@ -372,62 +372,17 @@ describe("the business's own sign-in beside it", () => {
     expect(way(false, false)).not.toContain("hidden");
   });
 
-  const offer = (platform: PostingPlatform): NonNullable<PostingCard["instead"]> => ({
-    areas: ["comments", "messaging"],
-    consent: card(platform).consent,
-    now: platform === "instagram" ? "posts" : "results",
-    first: null,
-  });
-  const instead = (
-    platform: PostingPlatform,
-    over: Partial<PostingCard> = {},
-    came: PostingReturn | null = null,
-  ) =>
-    wrap(
-      createElement(PostingInstead, {
-        card: card(platform, { route: "own", instead: offer(platform), ...over }),
-        came,
-        onFirst: () => undefined,
-      }),
-    );
-
-  it("the business's own sign-in: what it does, what the new one adds, and one button", () => {
-    const html = instead("instagram");
-    expect(html).toContain("The sign-in you have now only posts.");
-    expect(html).toContain("The new one also reads your results, comments and messages.");
-    expect(html).toContain(P.instead.ends);
-    expect(html.match(/<button/g)).toHaveLength(1);
-    expect(html).toContain('action="/api/connections/posting-service/start"');
-    expect(html).toContain('name="instead"');
-    expect(html).not.toContain('name="more"');
-    // What it asks for is there to read before the word is typed, and the button waits for the word.
-    expect(html).toContain(C.consent.full);
-    expect(html).toMatch(/<button[^>]*disabled=""/);
-    // One that reads results already isn't said to only post.
-    expect(instead("facebook")).toContain("posts and reads your results");
-    expect(instead("facebook")).toContain(P.instead.older);
-    expect(html).not.toContain(P.instead.older);
-  });
-
-  it("nothing of it where the service is closed, gives nothing more, or already posts", () => {
-    expect(instead("instagram", { instead: null })).toBe("");
-    expect(instead("instagram", { route: "service" })).toBe("");
-  });
-
-  it("the Page waits for its Instagram: where to go first, and no form", () => {
-    const html = instead("facebook", { instead: { ...offer("facebook"), first: "instagram" } });
-    expect(html).toContain("Instagram uses this sign-in too.");
-    expect(html).toContain(">Open Instagram</button>");
-    expect(html).not.toContain("<form");
-  });
-
-  it("one that didn't succeed says why, and that the old one still works", () => {
-    const failed = instead("instagram", {}, back({ reason: "other_account", kept: true }));
-    expect(failed).toContain(P.stillWorks);
-    expect(instead("instagram", {}, back({ reason: "posting_now", kept: true }))).toContain(
-      "A post is going out right now",
-    );
-    expect(instead("instagram", {}, back({ kind: "cancelled" }))).toContain("Nothing changed.");
+  it("the business's own sign-in says where comments and messages come from, only where they can", () => {
+    const note = (over: Partial<PostingCard>) =>
+      wrap(createElement(OwnSignInNote, { card: card("instagram", over) }));
+    const only = note({ route: "own", can_ask: ["posting", "comments"] });
+    expect(only).toContain("only when you sign in through Zernio");
+    // The service refuses a sign-in beside it, so what comes first is said.
+    expect(only).toContain("Disconnect your own sign-in first.");
+    // One the service still holds may be reading them: then this isn't true.
+    expect(note({ route: "own", can_ask: ["posting", "comments"], connection_id: "s1" })).toBe("");
+    expect(note({ route: "own", can_ask: ["posting", "analytics"] })).toBe("");
+    expect(note({ route: "service", can_ask: ["comments"] })).toBe("");
   });
 
   it("a sign-in the service still holds can be ended there", () => {

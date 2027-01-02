@@ -179,7 +179,6 @@ export async function proposeShotList(
         channel_label: channelLabel,
         // The video cut from this list is offered for publishing on this channel.
         channel_id: videoChannel?.channel_id ?? null,
-        ...(videoChannel?.platform ? { platform: videoChannel.platform } : {}),
         manual_limits: verdict.manual.map((l) => l.quote),
         rationale:
           "Real footage first. You film these on a phone; the cutting room trims, captions and crops per platform.",

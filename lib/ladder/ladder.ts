@@ -323,59 +323,6 @@ export async function setStation(args: {
 }
 
 /**
- * One sign-in takes over another's work on the same account (TASKS-TEDI 191):
- * the station the owner had set goes over with it, in the caller's
- * transaction. Never above asking first, and never above one already set for
- * the new one. While the stop is on it is what a resume puts back (D9). With
- * none set there is nothing to carry: both start from the same default.
- */
-export async function carryStation(
-  tx: DbOrTx,
-  args: { profileId: string; from: string; to: string; by: string | null },
-): Promise<void> {
-  const rows = await tx
-    .select()
-    .from(capabilityStations)
-    .where(
-      and(
-        eq(capabilityStations.profile_id, args.profileId),
-        inArray(capabilityStations.capability, [args.from, args.to]),
-      ),
-    );
-  const old = rows.find((r) => r.capability === args.from);
-  if (!old) return;
-  const set = rows.find((r) => r.capability === args.to) ?? null;
-  const level = (r: typeof old) => r.pre_stop_station ?? r.station;
-  const station = Math.min(
-    DEFAULT_STATION,
-    level(old),
-    set === null ? DEFAULT_STATION : level(set),
-  );
-  if (set !== null && level(set) === station) return;
-  const stopped = old.pre_stop_station !== null;
-  const values = stopped
-    ? { station: 1, pre_stop_station: station, updated_by: args.by }
-    : { station, updated_by: args.by };
-  const from = set === null ? await stationOf(args.profileId, args.to, tx) : level(set);
-  await tx
-    .insert(capabilityStations)
-    .values({ profile_id: args.profileId, capability: args.to, ...values })
-    .onConflictDoUpdate({
-      target: [capabilityStations.profile_id, capabilityStations.capability],
-      set: { ...values, updated_at: sql`now()` },
-    });
-  await tx.insert(ladderEvents).values({
-    profile_id: args.profileId,
-    capability: args.to,
-    kind: "set",
-    from_station: from,
-    to_station: station,
-    by: args.by,
-    reason: `as it was for ${args.from}, which it replaces`,
-  });
-}
-
-/**
  * I6: every capability of these businesses to station 1, in the caller's
  * transaction (the halt's), keeping the station each one replaced. A second
  * press keeps the first press's record, so a resume still restores it.
