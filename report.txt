@@ -1,0 +1,14 @@
+08:16:10 signed in at http://app.localhost:3361/home 159.0.8154.112
+08:16:55 files ok (36.4s) {"s":36.447,"files":[["song","ready",95,null,null,"",""],["photo48","ready",0,4096,3072,"",""],["wide1","ready",12,1920,1080,"",""],["tall1","ready",12,1080,1920,"",""]]}
+08:16:57 timeline {"top":483.171875,"h":303.828125,"rows":{"t1":[28,21],"v2":[51,32],"v1":[85,50],"a1":[137,29],"s1":[168,24],"m1":[194,32],"lane":[232,78],"need":[null,null]}}
+08:16:58 drag a text that isn't picked by 60 points: moved 0 s, should be 2.109375 scrolled 0
+08:17:00 again, now picked: moved 0 should be 1.40625
+08:17:01 pull the end, finger 0 points inside: shorter by 0 moved 0 should be 1.05
+08:17:03 pull the end, finger 6 points inside: shorter by 0 moved 0 should be 1.05
+08:17:05 pull the end, finger 10 points inside: shorter by 0 moved 0 should be 1.05
+08:17:06 pull the end, finger 14 points inside: shorter by 0 moved 0 should be 1.05
+08:17:08 pull the end, finger 18 points inside: shorter by 0 moved 0 should be 1.05
+08:17:10 shot moved before the first one [1,1,5]
+08:17:11 pinch out 28.444444444444443 -> 28.444444444444443 project unchanged true undo steps 5 5
+08:17:12 tap a text, open its panel ok (0.9s) [0,["Timeline 67x56 at 0","Clips 62x56 at 67","Sounds 63x56 at 129","Words 62x56 at 191","Captions 69x56 at 253","Shapes 62x56 at 322","Effects 62x56 at 384","Transitions 79x56 at 446","Looks 62x56 at 525","Settings 65x56 at 587","History 62x56 at 652","Colour 62x56 at 714","Mixer 62x56 at 776","Export 62x56 at 838"]]
+08:24:21 fields and the keyboard ok (429.6s) [["Timeline","no sheet"],["Clips","no sheet"],["Sounds","no sheet"],["Words","no sheet"],["Captions","no sheet"],["Shapes","no sheet"],["Effects","no sheet"],["Transitions","no sheet"],["Looks","no sheet"],["Settings","no sheet"],["History","no sheet"],["Colour","no sheet"],["Mixer","no sheet"],["Export","no sheet"]]
