@@ -1,0 +1,21 @@
+name: Look
+on:
+  push:
+    branches: ["look-edtrystop"]
+permissions:
+  actions: write
+concurrency: { group: edtry-stop, cancel-in-progress: true }
+jobs:
+  stop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for b in look-edtry look-edtryb look-edtrye look-edtryf look-edtryh; do
+            for s in in_progress queued; do
+              for id in $(gh api "repos/$GITHUB_REPOSITORY/actions/runs?branch=$b&status=$s" --jq ".workflow_runs[] | select(.head_branch==\"$b\") | .id"); do
+                echo "$b $s $id"; gh api -X POST "repos/$GITHUB_REPOSITORY/actions/runs/$id/cancel" || true
+              done
+            done
+          done

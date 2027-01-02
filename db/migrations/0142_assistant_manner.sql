@@ -1,2 +1,0 @@
-ALTER TABLE "business_profiles" ADD COLUMN "assistant_manner" text;--> statement-breakpoint
-ALTER TABLE "business_profiles" ADD CONSTRAINT "business_profiles_assistant_manner" CHECK ("business_profiles"."assistant_manner" IS NULL OR "business_profiles"."assistant_manner" in ('friendly', 'reasons'));

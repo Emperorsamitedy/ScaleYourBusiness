@@ -1,1 +1,0 @@
-ALTER TABLE "idea_checks" ADD COLUMN "label" text;
