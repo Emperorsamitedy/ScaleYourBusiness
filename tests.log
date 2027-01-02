@@ -1,0 +1,259 @@
+
+ RUN  v4.1.12 /home/runner/work/ScaleYourBusiness/ScaleYourBusiness
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"test_store_marked","account_id":"960451e3-5a8d-48df-b5e8-49ac0118ee0f","profile_id":"05085ee3-932c-40dd-ba9c-786526cfd017","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > a marked test store runs an approved action and its undo during the watch
+{"event":"execution_attempt","account_id":"960451e3-5a8d-48df-b5e8-49ac0118ee0f","execution_id":"cd2d5a02-e56c-437b-9785-432d5dcdf60c","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_marked","account_id":"6a7d582b-0b79-4fc1-9113-435a478b3239","profile_id":"3a2e716e-c6bc-4fcf-8c0e-bdb54822d180","actor":"Sam","reason":"the dropshipping test"}
+
+stdout | lib/execution/engine.test.ts > P3-09 — the watching block (step 67) > the mark never stands in for the owner's yes, and removing it brings the watch back
+{"event":"test_store_unmarked","account_id":"6a7d582b-0b79-4fc1-9113-435a478b3239","profile_id":"3a2e716e-c6bc-4fcf-8c0e-bdb54822d180","actor":"Sam","reason":null}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > executes an approved proposal, flips it to executed, and a second call changes nothing
+{"event":"execution_attempt","account_id":"3eb1fe56-dccc-4aba-bf25-9cf05e1da1a3","execution_id":"22699fac-d41e-49df-902a-1882224ecbc6","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10 — approved-only, exactly once > EXACTLY ONCE under a concurrent race — the unique index arbitrates
+{"event":"execution_attempt","account_id":"ed0ef1d2-478b-49de-9824-d3f8dd532c35","execution_id":"d7cae70c-6383-4c62-bc6f-f9cf91cce0e4","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"bd798f08-a0bc-409f-bbaf-ad96dfd6a16f","execution_id":"f0488a7e-55ba-43ca-89c7-223e64a0e178","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"bd798f08-a0bc-409f-bbaf-ad96dfd6a16f","execution_id":"f0488a7e-55ba-43ca-89c7-223e64a0e178","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > retries under the cap and journals every attempt with its duration
+{"event":"execution_attempt","account_id":"bd798f08-a0bc-409f-bbaf-ad96dfd6a16f","execution_id":"f0488a7e-55ba-43ca-89c7-223e64a0e178","attempt":3,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"34a2be22-84cc-4540-8193-055fffd5eb93","execution_id":"5548775d-c376-4e0e-9fa9-9df1c04d79a1","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"34a2be22-84cc-4540-8193-055fffd5eb93","execution_id":"5548775d-c376-4e0e-9fa9-9df1c04d79a1","attempt":2,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"34a2be22-84cc-4540-8193-055fffd5eb93","execution_id":"5548775d-c376-4e0e-9fa9-9df1c04d79a1","attempt":3,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > exhausting the cap fails honestly, and a later re-run resumes and succeeds
+{"event":"execution_attempt","account_id":"34a2be22-84cc-4540-8193-055fffd5eb93","execution_id":"5548775d-c376-4e0e-9fa9-9df1c04d79a1","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"a0eb42cc-4aa0-49e1-b21c-227afaa6ab42","execution_id":"170034a7-44be-4911-b5fa-90100e18c654","attempt":1,"ok":false,"error":"a refusal another attempt would only repeat"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"a0eb42cc-4aa0-49e1-b21c-227afaa6ab42","execution_id":"f76cb382-dfeb-44ec-95d6-ba094ad087b8","attempt":1,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"a0eb42cc-4aa0-49e1-b21c-227afaa6ab42","execution_id":"f76cb382-dfeb-44ec-95d6-ba094ad087b8","attempt":2,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > P3-10/13 — retries, caps, and the attempt journal > P3-21d: an error marked retryable:false stops the loop at once; an unmarked one spends the cap
+{"event":"execution_attempt","account_id":"a0eb42cc-4aa0-49e1-b21c-227afaa6ab42","execution_id":"f76cb382-dfeb-44ec-95d6-ba094ad087b8","attempt":3,"ok":false,"error":"transient"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_refused","account_id":"3cb40551-9a39-4159-8d5c-8a0f8e59a3c5","proposal_id":"09b200ae-a605-46df-bb8f-a45f564e1f13","provider":"fixture","op":"set_value","code":"real_writes_off"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"3cb40551-9a39-4159-8d5c-8a0f8e59a3c5","execution_id":"eca6d9e8-7480-4bfc-a2ce-cfbc417e778e","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_connected","account_id":"3cb40551-9a39-4159-8d5c-8a0f8e59a3c5","provider":"fixture","connection_id":"7b60eae5-46cb-4c5d-b515-b7d94bc1e699"}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > an external provider is refused unclaimed while the gate is off; the fixtures are not external
+{"event":"execution_attempt","account_id":"3cb40551-9a39-4159-8d5c-8a0f8e59a3c5","execution_id":"cf6064ec-06c6-4a57-b254-53ea1e80c335","attempt":1,"ok":true,"usage_pct":null,"requests":0}
+
+stdout | lib/execution/engine.test.ts > Session D — the real-write gate (guard 6a) and the provider's pre-flight (6b) > a pre-flight refusal leaves no execution row and the proposal approved; null goes ahead
+{"event":"execution_attempt","account_id":"32354120-e5a3-4fb7-a6f8-84d0b455aa3c","execution_id":"3f965b0a-7754-41ac-85f7-1b91190fa31a","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"3f23daaf-fbd2-4e7c-b41e-ec1334b83f62","execution_id":"3d2ecc14-e36e-4cf1-a2f5-64a2b5b30b96","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > captures the undo BEFORE executing and restores the previous value months later
+{"event":"execution_attempt","account_id":"3f23daaf-fbd2-4e7c-b41e-ec1334b83f62","execution_id":"4f502c13-9121-42b3-9a2e-76f6b8f8c9bf","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > P3-20a: undo resolves the provider from the execution row itself, and refuses a mismatched one
+{"event":"execution_attempt","account_id":"6197e9a4-316d-49c7-958c-dc933430a546","execution_id":"bb05f6f0-83b7-4f43-ab22-47597048d306","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-11 — the rollback store (rule 16) > an op with no undo must have been labelled 'hard' before approval — else it never runs
+{"event":"execution_attempt","account_id":"b4951041-9287-4b82-8650-8227dc3f161e","execution_id":"123cecf0-ae96-4675-a861-1923af7f7916","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted before start: nothing moves until resume
+{"event":"execution_attempt","account_id":"f7efa1e1-4140-4d63-94cc-cc769739daa8","execution_id":"087ed5d7-3b7b-445d-a3dd-d6540d9b9ebe","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > P3-12 — the emergency stop (rule 15) > halted MID-FLIGHT: the stop lands between attempts and the loop dies
+{"event":"execution_attempt","account_id":"8bee3edb-a541-45b9-9fa3-f7a64ca57bad","execution_id":"bb9e72f6-6181-4685-8f17-5e7ca4b0e548","attempt":1,"ok":false,"error":"fixture: injected failure"}
+
+stdout | lib/execution/engine.test.ts > TASKS-TEDI 187 — a rule typed after the yes (guard 2a) > one only the owner can weigh goes onto the card; their new yes lets it run
+{"event":"execution_attempt","account_id":"82d6bff9-8dcd-4adb-b74c-6106c578c1d3","execution_id":"5f7d4809-8ef2-4716-a0da-c41f8b985561","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > TASKS-TEDI 187 — a rule typed after the yes (guard 2a) > a rule already there when it was proposed asks nothing again
+{"event":"execution_attempt","account_id":"37659d51-2198-4cc2-87fe-63d653590c61","execution_id":"ebb8cdd1-ab25-4958-a492-4313190629e1","attempt":1,"ok":true}
+
+stdout | lib/execution/engine.test.ts > TASKS-TEDI 187 — a rule typed after the yes (guard 2a) > the old rule kept in the new answer is not asked again; only what is new counts
+{"event":"execution_attempt","account_id":"00f02d0c-3a7a-4ba1-9b44-9bfa2ea42ba9","execution_id":"6ef21cdf-2729-41dc-9ca8-baf466438bed","attempt":1,"ok":true}
+
+stderr | lib/execution/engine.test.ts > TASKS-TEDI 187 — a rule typed after the yes (guard 2a) > a new rule that can't be read sends nothing and leaves the yes as it was
+{"event":"new_rule_unread","account_id":"2d631992-2530-4888-b96e-486bcf079773","proposal_id":"e69bc967-ef5c-4d56-9d93-74828c96768a","error_name":"Error","error_message":"no answer"}
+
+ ✓ lib/execution/engine.test.ts (28 tests) 2488ms
+stdout | lib/execution/probe-chk8.test.ts > probe > A2: max 50 changed to max 5, quoted without 'off'
+{"event":"execution_attempt","account_id":"12ab2774-ba4e-4eb7-a979-214ee412cbc4","execution_id":"68ba11dc-1f13-4559-b710-134e7fb26fcf","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > B: no discounts at weekends changed to no discounts stops it
+{"event":"execution_attempt","account_id":"f9ffa82e-665f-4d5f-a07f-0dac0ffdb3c9","execution_id":"fb5805fb-34ae-4787-9391-f733bf5a124c","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"535f89d9-69fb-451c-b81b-21a77bad1ca4","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"cb4a63b9-7b02-4581-b58c-e4a9b341f8e6","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"754b279a-7e1a-44d6-9242-4cc027df6ff3","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"e13bf9e8-624d-40b6-8da3-88366be79609","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"cad7fbf3-2e5b-409a-a69f-9f06cedaee5a","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"c3a76472-4040-408d-b061-43c93e0b8fa0","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"3d92e1f7-5f63-46d3-a777-dae0ae481d68","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"04925796-7da2-478b-a33b-f20b406aebb6","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"340325eb-7be6-4e6e-b2cd-8bd904df8607","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"198865f8-cd7b-42dc-b807-ef8bd2b0d7ba","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+{"event":"execution_attempt","account_id":"2778a603-4cc2-4386-a7f3-c377a62743f8","execution_id":"ef7c4344-165f-4f59-8b67-f2775da6e8ad","attempt":1,"ok":true}
+
+stdout | lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+PROBE C 11 ["blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:only an approved proposal can execute: this one is blocked | You set a rule after this was proposed: “No discounts any mo","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:only an approved proposal can execute: this one is blocked | You set a rule after this was proposed: “No discounts any mo","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:only an approved proposal can execute: this one is blocked | You set a rule after this was proposed: “No discounts any mo","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked","blocked:You set a rule after this was proposed: “No discounts any mo | only an approved proposal can execute: this one is blocked"]
+
+ ❯ lib/execution/probe-chk8.test.ts (6 tests | 5 failed) 4164ms
+     ✓ A: max 50 changed to max 5 stops an approved 30% cut 200ms
+     × A2: max 50 changed to max 5, quoted without 'off' 135ms
+     × B: no discounts at weekends changed to no discounts stops it 87ms
+     × C: two runs at once, twelve times: nothing ruled out is ever carried out 2120ms
+     × D: a rule saved while the earlier one is being read is read too 80ms
+     × E: approved after the rule was typed runs without a second yes 1539ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  lib/execution/probe-chk8.test.ts > probe > A2: max 50 changed to max 5, quoted without 'off'
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/execution/probe-chk8.test.ts:112:35
+    110|     await rule(s.profile_id, "Max 5%", Date.now() + 1_000);
+    111|     await go(p.id, says("Max 5%") as never).catch(() => null);
+    112|     expect(fixtureExecuteCalls()).toBe(0);
+       |                                   ^
+    113|   });
+    114|   it("B: no discounts at weekends changed to no discounts stops it", a…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  lib/execution/probe-chk8.test.ts > probe > B: no discounts at weekends changed to no discounts stops it
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ lib/execution/probe-chk8.test.ts:121:35
+    119|     await rule(s.profile_id, "No discounts", Date.now() + 1_000);
+    120|     await go(p.id, says("No discounts") as never).catch(() => null);
+    121|     expect(fixtureExecuteCalls()).toBe(0);
+       |                                   ^
+    122|   });
+    123|   it("C: two runs at once, twelve times: nothing ruled out is ever car…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+AssertionError: expected 11 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 11
+
+ ❯ lib/execution/probe-chk8.test.ts:143:35
+    141|     }
+    142|     console.log("PROBE C", fixtureExecuteCalls(), JSON.stringify(seen)…
+    143|     expect(fixtureExecuteCalls()).toBe(0);
+       |                                   ^
+    144|   });
+    145|   it("D: a rule saved while the earlier one is being read is read too"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  lib/execution/probe-chk8.test.ts > probe > D: a rule saved while the earlier one is being read is read too
+AssertionError: expected [] to deeply equal [ 'No discounts.' ]
+
+- Expected
++ Received
+
+- [
+-   "No discounts.",
+- ]
++ []
+
+ ❯ lib/execution/probe-chk8.test.ts:154:44
+    152|     }) as never);
+    153|     const now = await ensureHardLimits(s.profile_id, says("No discount…
+    154|     expect(now.limits.map((l) => l.quote)).toEqual(["No discounts."]);
+       |                                            ^
+    155|   });
+    156|   it("E: approved after the rule was typed runs without a second yes",…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  lib/execution/probe-chk8.test.ts > probe > E: approved after the rule was typed runs without a second yes
+ExecutionRefused: You set a rule after this was proposed: “Ask my sister first”. Nothing was sent; it waits for your yes.
+ ❯ executeProposal lib/execution/engine.ts:416:30
+    414|       );
+    415|     });
+    416|     if (held !== null) throw new ExecutionRefused("limits", held);
+       |                              ^
+    417|   }
+    418|   // The v1 spec §4.1, D21/D36: at station 4 a pending proposal acts w…
+ ❯ lib/execution/probe-chk8.test.ts:162:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 29 passed (34)
+   Start at  07:31:50
+   Duration  18.38s (transform 6.36s, setup 0ms, import 11.19s, tests 6.65s, environment 0ms)
+
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > A2%3A max 50 changed to max 5%2C quoted without 'off',line=112,column=35::AssertionError: expected 1 to be +0 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 0%0A+ 1%0A%0A ❯ lib/execution/probe-chk8.test.ts:112:35%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > B%3A no discounts at weekends changed to no discounts stops it,line=121,column=35::AssertionError: expected 1 to be +0 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 0%0A+ 1%0A%0A ❯ lib/execution/probe-chk8.test.ts:121:35%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > C%3A two runs at once%2C twelve times%3A nothing ruled out is ever carried out,line=143,column=35::AssertionError: expected 11 to be +0 // Object.is equality%0A%0A- Expected%0A+ Received%0A%0A- 0%0A+ 11%0A%0A ❯ lib/execution/probe-chk8.test.ts:143:35%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > D%3A a rule saved while the earlier one is being read is read too,line=154,column=44::AssertionError: expected [] to deeply equal [ 'No discounts.' ]%0A%0A- Expected%0A+ Received%0A%0A- [%0A-   "No discounts.",%0A- ]%0A+ []%0A%0A ❯ lib/execution/probe-chk8.test.ts:154:44%0A%0A
+
+::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/engine.ts,title=lib/execution/probe-chk8.test.ts > probe > E%3A approved after the rule was typed runs without a second yes,line=416,column=30::ExecutionRefused: You set a rule after this was proposed: “Ask my sister first”. Nothing was sent; it waits for your yes.%0A ❯ executeProposal lib/execution/engine.ts:416:30%0A ❯ lib/execution/probe-chk8.test.ts:162:5%0A%0A⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯%0ASerialized Error: { code: 'limits', status: 409 }%0A

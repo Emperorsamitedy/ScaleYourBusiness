@@ -1,0 +1,52 @@
+e4461e4d4dd054c94808bd794c6df69170578af1
+ok bank
+FAILED format
+ok lint
+ok migrate
+FAILED tests
+ok types
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 29 passed (34)
+=== format
+2:[warn] lib/execution/probe-chk8.test.ts
+3:[warn] Code style issues found in the above file. Run Prettier with --write to fix.
+=== tests
+143: ❯ lib/execution/probe-chk8.test.ts (6 tests | 5 failed) 4164ms
+153: FAIL  lib/execution/probe-chk8.test.ts > probe > A2: max 50 changed to max 5, quoted without 'off'
+154:AssertionError: expected 1 to be +0 // Object.is equality
+156:- Expected
+157:+ Received
+159:- 0
+160:+ 1
+162: ❯ lib/execution/probe-chk8.test.ts:112:35
+172: FAIL  lib/execution/probe-chk8.test.ts > probe > B: no discounts at weekends changed to no discounts stops it
+173:AssertionError: expected 1 to be +0 // Object.is equality
+175:- Expected
+176:+ Received
+178:- 0
+179:+ 1
+181: ❯ lib/execution/probe-chk8.test.ts:121:35
+191: FAIL  lib/execution/probe-chk8.test.ts > probe > C: two runs at once, twelve times: nothing ruled out is ever carried out
+192:AssertionError: expected 11 to be +0 // Object.is equality
+194:- Expected
+195:+ Received
+197:- 0
+198:+ 11
+200: ❯ lib/execution/probe-chk8.test.ts:143:35
+210: FAIL  lib/execution/probe-chk8.test.ts > probe > D: a rule saved while the earlier one is being read is read too
+211:AssertionError: expected [] to deeply equal [ 'No discounts.' ]
+213:- Expected
+214:+ Received
+216:- [
+217:-   "No discounts.",
+218:- ]
+219:+ []
+221: ❯ lib/execution/probe-chk8.test.ts:154:44
+231: FAIL  lib/execution/probe-chk8.test.ts > probe > E: approved after the rule was typed runs without a second yes
+233: ❯ executeProposal lib/execution/engine.ts:416:30
+240: ❯ lib/execution/probe-chk8.test.ts:162:5
+251:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > A2%3A max 50 changed to max 5%2C quoted without 'off',line=112,column=35::AssertionError: expected 1 to be +0 // Object.is equality%0A%0A- Expected
+253:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > B%3A no discounts at weekends changed to no discounts stops it,line=121,column=35::AssertionError: expected 1 to be +0 // Object.is equality%0A%0A-
+255:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > C%3A two runs at once%2C twelve times%3A nothing ruled out is ever carried out,line=143,column=35::AssertionError: expected 11 to be +0 // Object.i
+257:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/probe-chk8.test.ts,title=lib/execution/probe-chk8.test.ts > probe > D%3A a rule saved while the earlier one is being read is read too,line=154,column=44::AssertionError: expected [] to deeply equal [ 'No discounts.'
+259:::error file=/home/runner/work/ScaleYourBusiness/ScaleYourBusiness/lib/execution/engine.ts,title=lib/execution/probe-chk8.test.ts > probe > E%3A approved after the rule was typed runs without a second yes,line=416,column=30::ExecutionRefused: You set a rule after this was proposed: “Ask my siste
