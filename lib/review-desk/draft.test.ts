@@ -125,7 +125,7 @@ describe("I-45.3 — a suggested reply, on the owner's click only", () => {
   });
 
   it("L-5: the reply is drafted in the business's own language, named last", async () => {
-    for (const language of ["en", "hu-HU"] as const) {
+    for (const language of ["en", "de-DE", "zh-Hans"] as const) {
       const b = await withReview();
       await db
         .update(businessProfiles)

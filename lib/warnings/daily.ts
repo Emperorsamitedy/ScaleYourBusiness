@@ -17,12 +17,11 @@
 //      one email;
 //   4. last, so no alert waits for it: the questions handed to Lex, those still
 //      waiting and those with a new website or connection to look at
-//      (lib/intake/look-up/daily), and then the answers in own words from
-//      before their nearest was kept, a few a day (lib/intake/nearest-daily).
+//      (lib/intake/look-up/daily).
 //
 // Arithmetic over what is already in the database: no connector is read
 // (the daily sync has run by then), nothing is proposed, and no model is
-// called, but for the last step's own, under their caps. One step failing is
+// called, but for the last step's own, under its caps. One step failing is
 // logged and the next still runs.
 
 import { logSafeError } from "../core/log-safe";
@@ -30,8 +29,6 @@ import type { EmailFetch } from "../auth/email";
 import type { PushService } from "../push/send";
 import type { DailyLookUps } from "../intake/look-up/daily";
 import { runDailyLookUps } from "../intake/look-up/daily";
-import type { DailyNearest } from "../intake/nearest-daily";
-import { runDailyNearest } from "../intake/nearest-daily";
 import { runStockWarnings } from "../stock/warnings";
 import { runDailyCashWarnings } from "../watch/job";
 import type { SweepResult } from "./sweep";
@@ -42,7 +39,6 @@ export interface DailyWarningsResult {
   stock: { logged: number; failed: number } | null;
   cash: { looked: number; appeared: number } | null;
   look_ups: DailyLookUps | null;
-  own_words: DailyNearest | null;
   alerts: SweepResult;
 }
 
@@ -71,6 +67,5 @@ export async function runDailyWarnings(
   const cash = await step("cash", () => runDailyCashWarnings(now, scope));
   const alerts = await raiseDueWarningAlerts(now, opts);
   const look_ups = await step("look_ups", () => runDailyLookUps(now, scope));
-  const own_words = await step("own_words", () => runDailyNearest(scope));
-  return { stock, cash, alerts, look_ups, own_words };
+  return { stock, cash, alerts, look_ups };
 }

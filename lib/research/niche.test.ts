@@ -137,7 +137,6 @@ describe("P3-50 — the pure pieces", () => {
     ]);
     expect(derivedTerms("salon_beauty", ["Balayage"])).toEqual(["beauty salon", "balayage"]);
     expect(derivedTerms(null, [])).toEqual([]);
-    expect(derivedTerms(null, ["Pour-over Set"], "coffee van")[0]).toBe("coffee van");
   });
 
   it("cleans an owner's term, and matches business names loosely", () => {

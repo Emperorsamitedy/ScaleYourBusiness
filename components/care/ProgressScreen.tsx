@@ -38,8 +38,6 @@ import type { Tr } from "../../lib/i18n/tr";
 import type { GoalChart } from "../../lib/care/charts";
 import type { GoalWord } from "../../lib/care/chart-view";
 import { goalWord, onPath } from "../../lib/care/chart-view";
-import { deadlineFrom } from "../../lib/care/horizon";
-import { shortened } from "../marketing-plan/view";
 import { GoalLine } from "./GoalLine";
 import { Figures } from "../graphs/Figures";
 import { barShares, pastTarget } from "./goal-view";
@@ -77,8 +75,6 @@ interface CareGoal {
   statement: string | null;
   horizon: string | null;
   area: string | null;
-  /** The area in their own words, where they gave none of the list. */
-  area_words?: string;
   measurable: boolean;
   measure: Measure | null;
   baseline: Baseline | null;
@@ -171,17 +167,9 @@ function MeasureForm({ goal, onSaved }: { goal: CareGoal; onSaved: () => Promise
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
-  // Words that name no length ("by Easter") need the day itself.
-  const needsDay =
-    !deadline &&
-    goal.horizon !== null &&
-    deadlineFrom(goal.horizon, new Date().toISOString().slice(0, 10)) === null;
-  const whichDay = () => tr("form.horizonWords", { words: shortened(goal.horizon ?? "") });
-
   const submit = async () => {
     const value = Number(target.replace(",", "."));
     if (!Number.isFinite(value) || value <= 0) return setMessage(tr("form.aboveZero"));
-    if (needsDay) return setMessage(whichDay());
     const cur = currency.trim().toUpperCase();
     const target_per_30d =
       metric === "revenue" ? Math.round(value * 10 ** minorUnitExponent(cur)) : Math.round(value);
@@ -261,9 +249,7 @@ function MeasureForm({ goal, onSaved }: { goal: CareGoal; onSaved: () => Promise
         {tr("form.track")}
       </button>
       {message && <p className="gl-note">{message}</p>}
-      {!deadline && goal.horizon && !(needsDay && message) && (
-        <p className="gl-note">{needsDay ? whichDay() : tr("form.horizon")}</p>
-      )}
+      {!deadline && goal.horizon && <p className="gl-note">{tr("form.horizon")}</p>}
     </form>
   );
 }
@@ -381,11 +367,9 @@ function GoalCard({
         metric: capitalFirst(metricWord(m.metric, tr)),
         day: dayText(m.deadline, locale),
       })
-    : goal.area_words
-      ? shortened(goal.area_words)
-      : goal.area
-        ? areaWords(goal.area, goalTr)
-        : tr("card.goal");
+    : goal.area
+      ? areaWords(goal.area, goalTr)
+      : tr("card.goal");
 
   if (!m) {
     return (

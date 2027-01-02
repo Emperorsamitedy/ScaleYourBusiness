@@ -13,7 +13,6 @@ import {
   looksPasted,
   meansEverything,
   meansStartAll,
-  parseBand,
   parseDays,
   parseReplyHours,
   parseTimeRange,
@@ -160,38 +159,6 @@ describe("deterministic recognition — no model call", () => {
     expect(two.kinds.length).toBeGreaterThan(1);
     expect(two.change).toBeNull();
     expect(detectByRules("Post something about the new product").change).toBeNull();
-  });
-});
-
-describe("the size in a message", () => {
-  const size = (text: string) => detectByRules(text);
-
-  it("is a size by its name, as a whole", () => {
-    for (const [said, band] of [
-      ["a small team", "small"],
-      ["Medium-sized", "medium"],
-      ["a mid-sized company", "medium"],
-      ["a larger business", "large"],
-      ["just me", "solo"],
-      ["a one-person business now", "solo"],
-    ] as const) {
-      expect(parseBand(said), said).toBe(band);
-    }
-    for (const said of ["a small team, not a big company", "small but growing", "four of us", ""]) {
-      expect(parseBand(said), said).toBeUndefined();
-    }
-    expect(size("We're just me now").change?.params).toEqual({ band: "solo" });
-  });
-
-  it("never comes from a word inside what was said", () => {
-    const mixed = size("We're a small team, not a big company");
-    expect(mixed.final).toBe(false);
-    const told = size("Change my business size to a family business, four of us");
-    expect(told).toMatchObject({
-      final: true,
-      change: { kind: "size_band", params: { value: "a family business, four of us" } },
-    });
-    expect(told.change?.params.band).toBeUndefined();
   });
 });
 

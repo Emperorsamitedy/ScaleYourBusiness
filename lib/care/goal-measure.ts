@@ -29,9 +29,6 @@ import { isoDateTime } from "../core/iso";
 import { readCurrentField, writeField } from "../profile/field-store";
 import { dailySeries, shiftDay, windowStat } from "../trust/series";
 import { enumCode } from "../core/enum-value";
-import { wordsFor } from "../core/own-words";
-import { readChoices } from "../profile/choices";
-import { deadlineFrom } from "./horizon";
 import type { Words } from "../i18n/request-words";
 import { andList, countText, dayText, goalEnglish, metricWords } from "./goal-words";
 
@@ -79,6 +76,14 @@ export interface GoalBaseline {
   from: string;
   to: string;
   days_measured: number;
+}
+
+const HORIZON_MONTHS: Record<string, number> = { "3_months": 3, "6_months": 6, "12_months": 12 };
+
+function addMonths(day: string, months: number): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() + months);
+  return d.toISOString().slice(0, 10);
 }
 
 const isDay = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v));
@@ -244,17 +249,15 @@ export async function setGoalMeasure(
   const setOn = now.toISOString().slice(0, 10);
   let deadline = input.deadline ?? null;
   if (!deadline) {
-    const key = `goals.${goalId}.horizon`;
-    const horizon = await readChoices(profileId, [key]);
-    const words = wordsFor(key, horizon);
-    deadline = deadlineFrom(words ?? enumCode(horizon.get(key)?.value), setOn);
-    if (!deadline) {
+    const horizon = await readCurrentField<unknown>(profileId, `goals.${goalId}.horizon`);
+    const code = horizon ? enumCode(horizon.value) : null;
+    const months = code ? HORIZON_MONTHS[code] : undefined;
+    if (!months) {
       throw new GoalMeasureError(
-        words === null
-          ? "a measurable goal needs a deadline, or a horizon to derive one from"
-          : `you wrote ${JSON.stringify(words)}: say which day that is, as the goal's deadline`,
+        "a measurable goal needs a deadline, or a horizon to derive one from",
       );
     }
+    deadline = addMonths(setOn, months);
   }
   if (!isDay(deadline) || deadline <= setOn) {
     throw new GoalMeasureError("the deadline must be a date (YYYY-MM-DD) after today");

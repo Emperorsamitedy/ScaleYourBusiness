@@ -602,12 +602,11 @@ export function PricingScreen() {
       if (changes.length >= PRICING.max_changes) changes.pop();
       changes.push(exactChange.change);
     }
-    return comparePrices(item, changes, ready.inputs.archetype, text, ready.inputs.own_kind);
+    return comparePrices(item, changes, ready.inputs.archetype, text);
   }, [ready, item, picks, exactChange, text]);
 
   const best = useMemo(
-    () =>
-      ready && item ? bestPrice(item, ready.inputs.archetype, text, ready.inputs.own_kind) : null,
+    () => (ready && item ? bestPrice(item, ready.inputs.archetype, text) : null),
     [ready, item, text],
   );
   const mostToGain = useMemo(
