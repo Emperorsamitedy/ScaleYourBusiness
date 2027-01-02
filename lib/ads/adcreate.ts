@@ -230,8 +230,9 @@ export async function adIdentityFor(
   if (service?.status !== "connected") {
     return { refused: row !== null || service !== null ? AD_PAGE_NEEDS_FIXING : AD_NEEDS_PAGE };
   }
-  const { account_id } = parsePostingServiceCredential(executionSecret(service));
-  const page_id = await servicePageId(accountId, account_id);
+  const { account_id, meta_page_id } = parsePostingServiceCredential(executionSecret(service));
+  // Known already where the business's own sign-in to the same Page came before (TASKS-TEDI 191).
+  const page_id = meta_page_id ?? (await servicePageId(accountId, account_id));
   return page_id === null
     ? { refused: AD_NEEDS_FIRST_POST }
     : { page_id, ig_user_id: null, via: "posting_service" };

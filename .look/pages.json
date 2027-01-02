@@ -1,0 +1,67 @@
+[
+{
+"name": "row",
+"path": "/connections",
+"widths": [
+1280,
+375
+],
+"acts": [
+{
+"as": "list",
+"do": "document.querySelector('#cn-src-instagram').scrollIntoView({block:'center'}); return document.querySelector('#cn-src-instagram').innerText"
+},
+{
+"as": "open",
+"do": "const e=[...document.querySelectorAll('#cn-src-instagram .cn-name button')].at(0); e?.click(); await wait(1200); return e?.textContent||'no link'"
+},
+{
+"as": "typed",
+"do": "const i=document.querySelector('#cn-instead-instagram input[name=confirmation]'); const set=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set; set.call(i,'allow'); i.dispatchEvent(new Event('input',{bubbles:true})); await wait(500); i.scrollIntoView({block:'center'}); return String(document.querySelector('#cn-instead-instagram button[type=submit]').disabled)"
+},
+{
+"as": "page",
+"do": "document.querySelector('#cn-src-instagram .cn-act button').click(); await wait(300); const e=document.querySelector('#cn-src-facebook .cn-name button'); e?.click(); await wait(1200); return e?.textContent||'no link'"
+}
+]
+},
+{
+"name": "rowhu",
+"path": "/connections",
+"widths": [
+1280,
+375
+],
+"lang": "hu-HU",
+"acts": [
+{
+"as": "list",
+"do": "document.querySelector('#cn-src-instagram').scrollIntoView({block:'center'}); return document.querySelector('#cn-src-instagram').innerText"
+},
+{
+"as": "open",
+"do": "const e=[...document.querySelectorAll('#cn-src-instagram .cn-name button')].at(0); e?.click(); await wait(1200); return e?.textContent||'no link'"
+},
+{
+"as": "page",
+"do": "document.querySelector('#cn-src-instagram .cn-act button').click(); await wait(300); const e=document.querySelector('#cn-src-facebook .cn-name button'); e?.click(); await wait(1200); return e?.textContent||'no link'"
+}
+]
+},
+{
+"name": "other",
+"path": "/connections?posting=error&platform=instagram&reason=other_account&kept=yes",
+"widths": [
+1280,
+375
+]
+},
+{
+"name": "otherhu",
+"path": "/connections?posting=error&platform=instagram&reason=other_account&kept=yes",
+"widths": [
+375
+],
+"lang": "hu-HU"
+}
+]

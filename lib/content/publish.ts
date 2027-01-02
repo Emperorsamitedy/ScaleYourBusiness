@@ -88,6 +88,36 @@ export const SERVICE_PUBLISH_UNDO: Readonly<Record<"instagram" | "facebook" | "t
 /** Said on the proposal: TikTok takes only public videos through the posting service. */
 export const TIKTOK_PUBLIC = "Everyone can see it on TikTok";
 
+/** The downside case of a post, by how it can come down again. */
+const DOWNSIDE = {
+  tiktok:
+    "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the TikTok app.",
+  instagram:
+    "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the Instagram app.",
+  page: "It does nothing you can measure. You can ask to take it down while Facebook stays connected here; Facebook may refuse.",
+  easy: "It does nothing you can measure, and you can withdraw it at any time.",
+} as const;
+
+/**
+ * Pure: what an approval says of taking the post down once it goes out through
+ * the posting service. One that changes over to it is told the same (TASKS-TEDI 191).
+ */
+export function serviceTerms(platform: "instagram" | "facebook" | "tiktok"): {
+  irreversible: boolean;
+  downside: string;
+  reversibility: { level: "hard" | "moderate"; if_you_change_your_mind: string };
+} {
+  const irreversible = platform !== "facebook";
+  return {
+    irreversible,
+    downside: DOWNSIDE[platform === "facebook" ? "page" : platform],
+    reversibility: {
+      level: irreversible ? "hard" : "moderate",
+      if_you_change_your_mind: SERVICE_PUBLISH_UNDO[platform],
+    },
+  };
+}
+
 /** The route an Instagram publish proposal takes: Facebook Login (Meta) or Instagram's own sign-in. */
 export const INSTAGRAM_LOGIN_ROUTE = "instagram_login" as const;
 
@@ -522,12 +552,12 @@ export async function proposePublishing(
         downside_case: {
           case: "downside",
           statement: isTikTok
-            ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the TikTok app."
+            ? DOWNSIDE.tiktok
             : irreversible
-              ? "It does nothing you can measure, and ScaleX can't take it down: you'd delete it in the Instagram app."
+              ? DOWNSIDE.instagram
               : serviceUndo !== null
-                ? "It does nothing you can measure. You can ask to take it down while Facebook stays connected here; Facebook may refuse."
-                : "It does nothing you can measure, and you can withdraw it at any time.",
+                ? DOWNSIDE.page
+                : DOWNSIDE.easy,
           profit_delta_monthly: null,
           formula: null,
         },

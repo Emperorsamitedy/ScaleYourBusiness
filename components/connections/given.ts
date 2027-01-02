@@ -38,6 +38,10 @@ export function accessGiven(card: Card): "all" | "part" | null {
   return states.every((s) => s === "granted") ? "all" : null;
 }
 
+/** Pure: posts go through the business's own sign-in, and the service's could take its place and give more. */
+export const offersMore = (card: Pick<PostingCard, "route" | "instead"> | null): boolean =>
+  card !== null && card.route === "own" && card.instead != null;
+
 /** Pure: when anything of the account was last read: the posts ScaleX made, or the account itself. */
 export function newestRead(
   card: Pick<PostingCard, "last_read" | "last_read_at"> | null,

@@ -107,6 +107,8 @@ const FOR_BOTH: ReadonlySet<string> = new Set<PostingServiceReason>([
   "not_open",
   "later",
   "team",
+  "cant_tell",
+  "posting_now",
   "internal",
 ]);
 /** Said with the platform's name in it. */

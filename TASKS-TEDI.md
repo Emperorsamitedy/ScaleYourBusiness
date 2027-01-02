@@ -513,10 +513,6 @@ remove (data-model §3.4). Built in this order; ticked when seen working:
 - [ ] 188. Words typed before today have no nearest: read once, capped, or left until the owner opens the answer. To
       decide with the owner, since each costs a model call
 
-- [x] Live on 2 January 2027 (183 to 187). Still open: a reading by the live model, and 188. Found on the live fact sheet
-      the same day: "Hard limits: other, other, other" for limits in the owner's own words; the row shows the words now
-      (`limitWords`, `lib/profile/factsheet.ts`)
-
 ## Once connected, ScaleX reads everything and looks after the account (1 January 2027)
 
 The owner: once a user gives the permission, ScaleX "should be able to read everything, like maintain everything".
@@ -552,6 +548,10 @@ Ticked when built and tested against a stand-in for the posting service; what on
   - [x] The limits stand where they matter: deleting, 24 and 48 hours, TikTok comments and messages
   - [x] The privacy page says what Zernio then gets
   - [x] /ops shows the webhook, the last event, the last check and what the service will cost
+  - [x] A business that posts through its own Instagram, Facebook or TikTok sign-in is offered more access too, where
+        Zernio is open to it and would give more. One sign-in changes over: the old one works until the new one has
+        succeeded on the same account, then ends, with both on the decision log. Approved posts that wait go out once
+        through the new one (`lib/execution/own-sign-in-switch.ts`). Not yet tried with a real account
   - [ ] Seen live on the connections page and in Messages
 
 - [ ] 192. The clip editor: a real editing workspace for a business's own clips, which Lex works too (owner, 2027-01-01)
